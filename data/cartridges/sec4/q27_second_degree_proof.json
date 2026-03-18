@@ -1,0 +1,190 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q27",
+  "question_type": "algebra",
+  "question_title": "Second-Degree Function Proof (Q27)",
+  "problem_text": "27. The following second-degree function is given:\n\nf(x) = ax² + 2ax + a   (where a > 0)\n\nA student claims that if 'a' is replaced by (a + 1), the zeros of the function remain the same.\n\nIs the student right or wrong? Explain.",
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 130\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"520\" height=\"130\" fill=\"#faf8f4\" rx=\"8\"/>\n<rect x=\"30\" y=\"20\" width=\"460\" height=\"90\" fill=\"white\" fill-opacity=\"0.75\" stroke=\"#d4cfc6\" stroke-width=\"1.5\" rx=\"12\"/>\n<text x=\"260\" y=\"62\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">f(x) = ax² + 2ax + a</text>\n<text x=\"260\" y=\"92\" fill=\"#1a6b62\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">where a &gt; 0</text>\n</svg>",
+    "description": "Multiple parabolas with shared points"
+  },
+  "strategy_overview": "Factor f(x) to reveal that a is a common factor: f(x) = a(x+1)². The zeros depend only on (x+1)², not on a. Replacing a with (a+1) doesn't change the zeros.",
+  "final_answer": "The student is right. The zeros remain x = −1 regardless of the value of a (as long as a ≠ 0).",
+  "solution_path": [
+    "Step 1: Factor f(x) = ax² + 2ax + a:",
+    "  f(x) = a(x² + 2x + 1)",
+    "  f(x) = a(x + 1)²",
+    "Step 2: Find zeros of f(x) = 0:",
+    "  a(x + 1)² = 0",
+    "  Since a > 0, a ≠ 0, so (x + 1)² = 0",
+    "  x + 1 = 0",
+    "  x = −1",
+    "  The function has a double zero at x = −1.",
+    "Step 3: Replace a with (a + 1):",
+    "  g(x) = (a+1)x² + 2(a+1)x + (a+1)",
+    "  g(x) = (a+1)(x² + 2x + 1)",
+    "  g(x) = (a+1)(x + 1)²",
+    "Step 4: Find zeros of g(x) = 0:",
+    "  (a+1)(x+1)² = 0",
+    "  Since a > 0, (a+1) > 0, so (x+1)² = 0",
+    "  x = −1",
+    "Step 5: Conclusion — The student is right.",
+    "  The zeros are x = −1 in both cases.",
+    "  Key insight: a factors out completely, so it acts as a vertical stretch only — it doesn't move the zeros."
+  ],
+  "global_config": {
+    "units": null,
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This problem asks you to prove (or disprove) a mathematical claim.\n\n**Key Question**: Does changing the parameter 'a' affect the zeros of f(x) = ax² + 2ax + a?\n\nStart by factoring: What do all three terms (ax², 2ax, a) have in common?",
+    "novice_scaffold": {
+      "opening": "When you see ax² + 2ax + a, notice that 'a' appears in every single term. That's a huge hint.",
+      "first_question": "**Factor out 'a' from f(x) = ax² + 2ax + a. What expression remains inside the parentheses?**",
+      "options": "f(x) = a(___). What goes in the blank?"
+    },
+    "engagement_response": {
+      "empathy": "Proof questions can feel intimidating, but this one has a beautiful, clean answer once you see the factoring.",
+      "why_it_matters": "Understanding how parameters affect functions is core to math and science — 'a' is like a volume knob, it changes the amplitude but not where the function hits zero.",
+      "choices": [
+        "**I factored out a, now what?** — help me recognize x² + 2x + 1",
+        "**I see it's a(x+1)² — help me write the proof** — structuring the argument",
+        "**Just the answer** — The student is right, zeros stay at x = −1"
+      ]
+    },
+    "clarification_responses": {
+      "common_factor": "Each term has 'a': ax², 2ax, a → a(x² + 2x + 1).",
+      "perfect_square": "x² + 2x + 1 = (x+1)². It's a perfect square trinomial: (x)² + 2(x)(1) + (1)².",
+      "why_a_doesnt_matter": "In a(x+1)² = 0, since a ≠ 0, only (x+1)² = 0 matters. The value of a is irrelevant to the zeros.",
+      "replacing_a": "Replace a by (a+1): (a+1)(x+1)² = 0. Since a > 0, (a+1) > 1 > 0, so again only (x+1)² = 0."
+    }
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "student is right",
+      "x = -1",
+      "x = −1",
+      "a(x+1)²",
+      "a factors out",
+      "zeros remain"
+    ]
+  },
+  "final_reflection": [
+    "What would happen if we replaced a with 0? Why does the problem specify a > 0?",
+    "Can you name other functions where a parameter scales but doesn't move zeros? (e.g., a·sin(x))",
+    "What does changing 'a' actually change about the graph? (Think: vertex y-value, width)"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "factors_out_a",
+    "recognizes_perfect_square",
+    "finds_zeros_original",
+    "replaces_a",
+    "finds_zeros_modified",
+    "concludes_proof"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to find zeros of f(x) and check if they change when a → (a+1)",
+      "evidence_keywords": [
+        "zeros",
+        "replace a",
+        "prove",
+        "same zeros"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Plan:\n1. Find zeros of f(x) = ax² + 2ax + a\n2. Replace a with (a+1) and find zeros again\n3. Compare"
+    },
+    "factors_out_a": {
+      "description": "factors a from all terms: f(x) = a(x² + 2x + 1)",
+      "evidence_keywords": [
+        "a(x² + 2x + 1)",
+        "common factor a",
+        "factor out"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "f(x) = ax² + 2ax + a\n= a(x² + 2x + 1)\n\nEvery term had 'a' as a factor."
+    },
+    "recognizes_perfect_square": {
+      "description": "recognizes x² + 2x + 1 = (x + 1)²",
+      "evidence_keywords": [
+        "(x+1)²",
+        "perfect square",
+        "x² + 2x + 1"
+      ],
+      "depends_on": [
+        "factors_out_a"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "x² + 2x + 1 = (x + 1)²\n\nPerfect square pattern: a² + 2ab + b² = (a+b)²\nHere: x² + 2(x)(1) + 1² = (x+1)²",
+      "misconceptions": {
+        "(x+1)(x-1)": "That's x²−1 (difference of squares). Here it's x²+2x+1 = (x+1)².",
+        "cannot factor": "This is a perfect square trinomial: 1² = 1, 2×1×x = 2x. So (x+1)²."
+      }
+    },
+    "finds_zeros_original": {
+      "description": "finds zeros of a(x+1)² = 0 → x = −1",
+      "evidence_keywords": [
+        "x = -1",
+        "x = −1",
+        "(x+1)² = 0",
+        "a ≠ 0"
+      ],
+      "depends_on": [
+        "recognizes_perfect_square"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "a(x + 1)² = 0\nSince a > 0, we have a ≠ 0.\nSo (x + 1)² = 0\nx + 1 = 0\nx = −1\n\nDouble zero at x = −1."
+    },
+    "replaces_a": {
+      "description": "substitutes (a+1) for a: g(x) = (a+1)(x+1)²",
+      "evidence_keywords": [
+        "(a+1)",
+        "replace",
+        "substitute",
+        "(a+1)(x+1)²"
+      ],
+      "depends_on": [
+        "finds_zeros_original"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "g(x) = (a+1)x² + 2(a+1)x + (a+1)\n= (a+1)(x² + 2x + 1)\n= (a+1)(x + 1)²"
+    },
+    "finds_zeros_modified": {
+      "description": "finds zeros of (a+1)(x+1)² = 0 → x = −1 (same)",
+      "evidence_keywords": [
+        "still x = -1",
+        "same zero",
+        "(a+1) > 0"
+      ],
+      "depends_on": [
+        "replaces_a"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "(a+1)(x + 1)² = 0\nSince a > 0 → (a+1) > 1 > 0 → (a+1) ≠ 0\nSo (x + 1)² = 0\nx = −1\n\nSame zero!"
+    },
+    "concludes_proof": {
+      "description": "concludes the student is right — zeros are x = −1 regardless of a",
+      "evidence_keywords": [
+        "student is right",
+        "correct",
+        "zeros don't change",
+        "proven"
+      ],
+      "depends_on": [
+        "finds_zeros_modified"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "The student is right! The zeros are always x = −1 because 'a' factors out completely — it's just a vertical stretch. Beautiful proof!",
+      "formula_explanation": "Original: a(x+1)² → zero at x = −1\nModified: (a+1)(x+1)² → zero at x = −1\n\nThe parameter 'a' scales the function vertically but never moves the zeros.\nThe student is correct. ∎"
+    }
+  },
+  "concept_tag": "Quadratic function and its properties",
+  "study_tip": "Replace 'a' by a number. Use more than one example to test the claim. Look at what stays the same and what changes.",
+  "diagram_visible": true
+}

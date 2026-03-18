@@ -1,0 +1,171 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q15",
+  "question_type": "geometry",
+  "question_title": "Line Through a Point (Q15)",
+  "problem_text": "15. The following linear equation is given:\n\nl: x/20 + y/5 = 1\n\nA) What is the slope of line l?\n\nB) Determine the equation of the line perpendicular to l that passes through the point (10, −8).",
+  "strategy_overview": "Part A: Isolate y to get slope-intercept form (y = mx + b) and read the slope. Part B: Perpendicular slopes are negative reciprocals; use the point and the new slope to find the equation.",
+  "final_answer": "A) slope = −1/4\nB) y = 4x − 48",
+  "solution_path": [
+    "Part A:",
+    "Step 1: Start with x/20 + y/5 = 1",
+    "Step 2: Isolate y/5: y/5 = 1 − x/20",
+    "Step 3: Multiply by 5: y = 5 − x/4 = −(1/4)x + 5",
+    "Step 4: Slope = −1/4",
+    "",
+    "Part B:",
+    "Step 5: Perpendicular slope = negative reciprocal of −1/4 = 4",
+    "Step 6: Use point-slope with (10, −8): y = 4x + b",
+    "Step 7: Substitute: −8 = 4(10) + b → −8 = 40 + b → b = −48",
+    "Step 8: y = 4x − 48"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This is a two-part line problem.\n\n**Part A**: Find the slope of x/20 + y/5 = 1.\n**Part B**: Find a perpendicular line through (10, −8).\n\n**Strategy**: Isolate y to get the slope, then use it for the perpendicular.\n\nLet's start with Part A: How do you find the slope from x/20 + y/5 = 1?",
+    "novice_scaffold": {
+      "opening": "We need to get y by itself — then the number in front of x is the slope.",
+      "first_question": "**Start with x/20 + y/5 = 1. If you subtract x/20 from both sides, what does y/5 equal?**",
+      "options": "Just rewrite the equation with y/5 alone on one side."
+    },
+    "engagement_response": {
+      "empathy": "Fractions in equations can feel messy. But the strategy is always the same: isolate y.",
+      "why_it_matters": "Slope and perpendicularity are everywhere: construction (right angles), road design (grades), computer graphics (perpendicular normals for lighting).",
+      "choices": [
+        "**Skip** — move on",
+        "**Part A only** — let's find the slope, skip Part B",
+        "**Both parts guided** — I'll walk you through step by step"
+      ]
+    },
+    "clarification_responses": {
+      "intercept_form": "x/20 + y/5 = 1 is called intercept form. x-intercept is 20, y-intercept is 5. But to find slope, isolate y.",
+      "perpendicular_slopes": "Perpendicular lines have slopes that are NEGATIVE RECIPROCALS. If m₁ = −1/4, then m₂ = 4. (Flip and negate.)",
+      "point_slope": "Given a point (x₁, y₁) and slope m, the line is: y − y₁ = m(x − x₁), or equivalently find b from y = mx + b."
+    }
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "slope is −1/4",
+      "−1/4",
+      "y = 4x − 48",
+      "b = −48",
+      "perpendicular slope is 4"
+    ]
+  },
+  "final_reflection": [
+    "How did you get from x/20 + y/5 = 1 to slope = −1/4?",
+    "What's the relationship between −1/4 and 4? (negative reciprocals)",
+    "Can you verify that (10, −8) satisfies y = 4x − 48?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "isolates_y",
+    "identifies_slope",
+    "computes_perpendicular_slope",
+    "uses_point_to_find_b",
+    "writes_perpendicular_equation"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands Part A needs the slope and Part B needs a perpendicular line equation",
+      "evidence_keywords": [
+        "slope",
+        "perpendicular",
+        "isolate y",
+        "two parts"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Part A: Find the slope of the given line.\nPart B: Use the perpendicular slope relationship and a given point to write a new equation."
+    },
+    "isolates_y": {
+      "description": "rewrites x/20 + y/5 = 1 as y = −(1/4)x + 5",
+      "evidence_keywords": [
+        "y = −x/4 + 5",
+        "y = −(1/4)x + 5",
+        "isolate y",
+        "multiply by 5"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "x/20 + y/5 = 1\ny/5 = 1 − x/20\ny = 5 − x/4\ny = −(1/4)x + 5"
+    },
+    "identifies_slope": {
+      "description": "reads slope = −1/4 from the coefficient of x",
+      "evidence_keywords": [
+        "−1/4",
+        "slope",
+        "coefficient of x",
+        "m = −1/4"
+      ],
+      "depends_on": [
+        "isolates_y"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Part A done! Slope = −1/4. Now let's tackle Part B.",
+      "formula_explanation": "In y = mx + b form: y = (−1/4)x + 5\nSlope m = −1/4"
+    },
+    "computes_perpendicular_slope": {
+      "description": "calculates perpendicular slope = 4 (negative reciprocal of −1/4)",
+      "evidence_keywords": [
+        "4",
+        "negative reciprocal",
+        "perpendicular slope",
+        "flip and negate"
+      ],
+      "depends_on": [
+        "identifies_slope"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Perpendicular slopes: m₁ × m₂ = −1\nm₁ = −1/4 → m₂ = −1/(−1/4) = 4",
+      "misconceptions": {
+        "1/4": "That's just the reciprocal, not the NEGATIVE reciprocal. Since the original slope is −1/4 (negative), the perpendicular slope is +4 (positive).",
+        "−4": "The negative reciprocal of −1/4: flip to get −4, then negate to get +4. Remember: flip AND negate."
+      }
+    },
+    "uses_point_to_find_b": {
+      "description": "substitutes (10, −8) to find b = −48",
+      "evidence_keywords": [
+        "−48",
+        "b = −48",
+        "−8 = 40 + b",
+        "10, −8"
+      ],
+      "depends_on": [
+        "computes_perpendicular_slope"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": -48,
+        "tolerance": 0,
+        "feedback_if_wrong": "y = 4x + b, substitute (10, −8): −8 = 4(10) + b → −8 = 40 + b → b = −48."
+      },
+      "formula_explanation": "y = 4x + b\nSubstitute (10, −8):\n−8 = 4(10) + b\n−8 = 40 + b\nb = −8 − 40 = −48"
+    },
+    "writes_perpendicular_equation": {
+      "description": "writes y = 4x − 48",
+      "evidence_keywords": [
+        "y = 4x − 48",
+        "4x − 48"
+      ],
+      "depends_on": [
+        "uses_point_to_find_b"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Part B done! y = 4x − 48. You found the slope from the original line, computed the perpendicular slope, and used the point to find b — nice work!",
+      "formula_explanation": "Substitute the slope and y-intercept into y = mx + b to write the perpendicular line equation.\n\nVerify by substituting the original point back into your equation."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 480 130\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"480\" height=\"130\" fill=\"#faf8f4\" rx=\"8\"/>\n<rect x=\"30\" y=\"25\" width=\"420\" height=\"80\" fill=\"white\" fill-opacity=\"0.75\" stroke=\"#d4cfc6\" stroke-width=\"1.5\" rx=\"12\"/>\n<text x=\"95\" y=\"55\" fill=\"#b64828\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\" font-style=\"italic\">l :</text>\n<text x=\"165\" y=\"47\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<line x1=\"135\" y1=\"53\" x2=\"195\" y2=\"53\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"165\" y=\"77\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">20</text>\n<text x=\"240\" y=\"60\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">+</text>\n<text x=\"305\" y=\"47\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">y</text>\n<line x1=\"285\" y1=\"53\" x2=\"325\" y2=\"53\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"305\" y=\"77\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">5</text>\n<text x=\"370\" y=\"60\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">= 1</text>\n</svg>",
+    "description": "Line on a coordinate grid with a labeled point"
+  },
+  "concept_tag": "Lines in the Cartesian plane — Symmetric form",
+  "study_tip": "Convert to function form y = ax + b or read intercepts directly from symmetric form x/a + y/b = 1. Perpendicular slope = negative reciprocal.",
+  "diagram_visible": true
+}

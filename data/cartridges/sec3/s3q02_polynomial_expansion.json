@@ -1,0 +1,175 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q02",
+  "question_type": "algebra",
+  "question_title": "Polynomial Expansion (S3 Q02)",
+  "problem_text": "2. The following algebraic expression is given:\n\n$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n\nWhich of the following expressions is equivalent to the given expression?\n\nA) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\nB) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\nC) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\nD) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$",
+  "strategy_overview": "Expand each squared binomial separately using FOIL or (a − b)² = a² − 2ab + b², then multiply the two resulting trinomials together and collect like terms.",
+  "final_answer": "B",
+  "solution_path": [
+    "Step 1: Expand (4x − 1)² = (4x)² − 2(4x)(1) + 1² = 16x² − 8x + 1",
+    "Step 2: Expand (3x − 2)² = (3x)² − 2(3x)(2) + 2² = 9x² − 12x + 4",
+    "Step 3: Multiply (16x² − 8x + 1)(9x² − 12x + 4)",
+    "Step 4: 16x² × (9x² − 12x + 4) = 144x⁴ − 192x³ + 64x²",
+    "Step 5: −8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x",
+    "Step 6: 1 × (9x² − 12x + 4) = 9x² − 12x + 4",
+    "Step 7: Add all terms: 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4",
+    "Step 8: Simplify: 144x⁴ − 264x³ + 169x² − 44x + 4"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Expression**: (4x − 1)² × (3x − 2)²\n\n**The Goal**: Expand this fully and match to one of the options.\n\n**The Strategy**: Handle each square SEPARATELY first, then multiply the two results.\n\nLet's start: What is (4x − 1)² expanded?",
+    "novice_scaffold": {
+      "opening": "This looks complex, but we'll break it into small steps. Each squared binomial follows a simple pattern.",
+      "first_question": "**What is (a − b)²?**\nIs it a² − b²? Or a² − 2ab + b²? Or a² + b²?",
+      "options": "Just pick the pattern. We'll apply it to (4x − 1)²."
+    },
+    "engagement_response": {
+      "empathy": "I hear you — multiplying two trinomials is tedious. There are a lot of terms to track.",
+      "why_it_matters": "Polynomial expansion is the foundation for factoring, solving quadratics, and simplifying complex expressions. Getting comfortable with it now saves you massive time later.",
+      "choices": [
+        "**Skip and move on** — no judgment",
+        "**Try ONE part** — just expand (4x − 1)² and I'll do the rest",
+        "**Just the answer** — it's B, but the method is what matters"
+      ]
+    },
+    "clarification_responses": {
+      "square_binomial": "(a − b)² = a² − 2ab + b². It always has THREE terms: the first squared, minus twice the product, plus the second squared.",
+      "foil": "FOIL stands for First, Outer, Inner, Last — multiply each pair of terms from the two brackets, then add.",
+      "like_terms": "Like terms have the same variable and exponent: 64x² + 96x² + 9x² are all x² terms and combine to 169x².",
+      "sign_errors": "The most common mistake is losing a negative sign during multiplication. Track each sign carefully, especially when multiplying −8x through the second trinomial."
+    }
+  },
+  "diagram": {
+    "katex_html": "<div style=\"text-align:center; padding:20px; font-size:1.3em;\"><p style=\"margin-bottom:8px; color:#5a6660; font-size:0.75em; letter-spacing:0.1em; text-transform:uppercase;\">Expression to expand</p>$$\\large (4x - 1)^{2} \\times (3x - 2)^{2}$$</div>",
+    "description": "The expression (4x − 1)² × (3x − 2)² displayed with proper mathematical typesetting",
+    "svg_legacy": "<svg viewBox=\"0 0 520 100\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"100\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"70\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"60\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">(4x − 1)²  ×  (3x − 2)²</text></svg>"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is B",
+      "option B",
+      "144x⁴ − 264x³ + 169x² − 44x + 4",
+      "correct answer is B",
+      "-264x³",
+      "169x²",
+      "-44x"
+    ]
+  },
+  "final_reflection": [
+    "What pattern did you use to expand (4x − 1)²?",
+    "How many terms did you get when multiplying the two trinomials before combining?",
+    "What is the coefficient of x³ and how did you get it?"
+  ],
+  "concept_order": [
+    "understands_strategy",
+    "expands_first_square",
+    "expands_second_square",
+    "multiplies_trinomials",
+    "collects_like_terms",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_strategy": {
+      "description": "understands the product of two squared binomials should be expanded in stages: square each first, then multiply results",
+      "evidence_keywords": [
+        "expand",
+        "square",
+        "first",
+        "then multiply",
+        "FOIL",
+        "stages",
+        "separately"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials"
+    },
+    "expands_first_square": {
+      "description": "expands (4x − 1)² = 16x² − 8x + 1",
+      "evidence_keywords": [
+        "16x²",
+        "8x",
+        "4x − 1",
+        "first square"
+      ],
+      "depends_on": [
+        "understands_strategy"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(4x − 1)² = (4x)² − 2(4x)(1) + 1²\n= 16x² − 8x + 1"
+    },
+    "expands_second_square": {
+      "description": "expands (3x − 2)² = 9x² − 12x + 4",
+      "evidence_keywords": [
+        "9x²",
+        "12x",
+        "3x − 2",
+        "second square"
+      ],
+      "depends_on": [
+        "understands_strategy"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(3x − 2)² = (3x)² − 2(3x)(2) + 2²\n= 9x² − 12x + 4"
+    },
+    "multiplies_trinomials": {
+      "description": "distributes every term of the first trinomial across the second, producing 9 individual terms",
+      "evidence_keywords": [
+        "distribute",
+        "multiply",
+        "144x⁴",
+        "−192x³",
+        "−72x³",
+        "96x²"
+      ],
+      "depends_on": [
+        "expands_first_square",
+        "expands_second_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(16x² − 8x + 1)(9x² − 12x + 4)\n\n16x² × each: 144x⁴ − 192x³ + 64x²\n−8x × each: −72x³ + 96x² − 32x\n1 × each: 9x² − 12x + 4\n\nThat's 9 terms total."
+    },
+    "collects_like_terms": {
+      "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4",
+      "evidence_keywords": [
+        "−264",
+        "169",
+        "−44",
+        "combine",
+        "like terms",
+        "collect"
+      ],
+      "depends_on": [
+        "multiplies_trinomials"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "x⁴: 144\nx³: −192 − 72 = −264\nx²: 64 + 96 + 9 = 169\nx: −32 − 12 = −44\nconstant: 4\n\nResult: 144x⁴ − 264x³ + 169x² − 44x + 4"
+    },
+    "identifies_answer": {
+      "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4",
+      "evidence_keywords": [
+        "b",
+        "option b"
+      ],
+      "validation_pattern": "\\b[Bb]\\b",
+      "auto_celebrate": "Correct! (4x − 1)² × (3x − 2)² = 144x⁴ − 264x³ + 169x² − 44x + 4. Solid polynomial work!",
+      "depends_on": [
+        "collects_like_terms"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "The expanded form matches option B.",
+      "misconceptions": {
+        "A": "Option A has +264x³ (positive). Since both binomials have negative second terms, the x³ coefficient must be negative.",
+        "C": "Option C has −169x² (negative). All three x² contributions (64, 96, 9) are positive, so the x² coefficient must be positive.",
+        "D": "Option D has +44x (positive). Both x contributions (−32 and −12) are negative, so the x coefficient must be negative."
+      }
+    }
+  },
+  "concept_tag": "Algebraic expressions — Polynomial expansion",
+  "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+  "diagram_visible": true
+}

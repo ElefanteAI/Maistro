@@ -1,0 +1,157 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q09",
+  "question_type": "algebra",
+  "question_title": "Rectangle Area and Perimeter (S3 Q9)",
+  "problem_text": "9. The area of the following rectangle is represented by the binomial: $20x^{2} + 45x$.\n\nOne side of the rectangle measures $5x$.\n\nIf the perimeter of the rectangle is 50 cm, what is the numerical value of the area of the rectangle?",
+  "strategy_overview": "Divide the area by the given side to find the other side. Use the perimeter equation to solve for x, then substitute back to find the numerical area.",
+  "final_answer": "Approximately 143.21 cm²",
+  "solution_path": [
+    "Step 1: Find the other side — divide area by width: (20x² + 45x) / 5x = 4x + 9",
+    "Step 2: Set up perimeter equation: P = 2(4x + 9) + 2(5x) = 50",
+    "Step 3: Expand: 8x + 18 + 10x = 50",
+    "Step 4: Combine: 18x + 18 = 50",
+    "Step 5: Solve: 18x = 32 → x = 32/18 = 16/9 ≈ 1.78",
+    "Step 6: Compute area: 20(16/9)² + 45(16/9) = 20(256/81) + 720/9 = 5120/81 + 80 ≈ 63.21 + 80 = 143.21 cm²"
+  ],
+  "global_config": {
+    "units": "cm²",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Shape**: A rectangle with area 20x² + 45x and one side 5x.\n\n**The Goal**: Find the numerical area when the perimeter is 50 cm.\n\n**The Strategy**: Find the missing side, use perimeter to solve for x, then compute area.\n\nLet's start: If the area is 20x² + 45x and one side is 5x, what is the other side?",
+    "novice_scaffold": {
+      "opening": "We know area = length × width. If we know the area and one side, we can find the other side by dividing.",
+      "first_question": "**Area = 20x² + 45x and width = 5x. What is the length?**\nDivide: (20x² + 45x) ÷ 5x = ?",
+      "options": "Factor out 5x from the area: 5x(? + ?) = 20x² + 45x"
+    },
+    "engagement_response": {
+      "empathy": "This combines algebra (factoring, solving) with geometry (area, perimeter) — the kind of problem where every step builds on the last.",
+      "why_it_matters": "Real-world design problems often give you an area constraint and ask you to find practical dimensions.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**Step by step** — find the side, then solve for x, then compute area",
+        "**Just the answer** — approximately 143.21 cm²"
+      ]
+    },
+    "clarification_responses": {
+      "dividing_polynomials": "To divide 20x² + 45x by 5x, divide each term: 20x²/5x = 4x, 45x/5x = 9. So the other side = 4x + 9.",
+      "perimeter": "Perimeter = 2(length) + 2(width) = 2(4x + 9) + 2(5x) = 8x + 18 + 10x = 18x + 18.",
+      "solving_for_x": "18x + 18 = 50 → 18x = 32 → x = 32/18 = 16/9 ≈ 1.78",
+      "computing_area": "Substitute x = 16/9 into 20x² + 45x: 20(256/81) + 45(16/9) = 5120/81 + 80 ≈ 143.21"
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"80\" y=\"60\" width=\"260\" height=\"120\" fill=\"#e8e4dc\" stroke=\"#4a6741\" stroke-width=\"2\" rx=\"2\"/><text x=\"210\" y=\"128\" fill=\"#4a6741\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">Area = 20x² + 45x</text><text x=\"210\" y=\"52\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">?</text><text x=\"50\" y=\"125\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">5x</text><text x=\"210\" y=\"208\" fill=\"#1a6b62\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">Perimeter = 50 cm</text></svg>",
+    "description": "Rectangle with width 5x, unknown length, area = 20x² + 45x, perimeter = 50 cm"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "143.21",
+      "143.2",
+      "4x + 9",
+      "x = 16/9",
+      "x = 1.78",
+      "other side is 4x"
+    ]
+  },
+  "final_reflection": [
+    "Why did we need the perimeter to find the numerical area?",
+    "What are the actual numerical dimensions of the rectangle?",
+    "Could you verify using length × width = 143.21?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_other_side",
+    "sets_up_perimeter_equation",
+    "solves_for_x",
+    "computes_numerical_area"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands that we need to find the missing side, solve for x using perimeter, then compute numerical area",
+      "evidence_keywords": [
+        "divide",
+        "find the other side",
+        "perimeter equation",
+        "solve for x"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Strategy:\n1. Other side = area ÷ known side\n2. Use perimeter = 50 to write an equation in x\n3. Solve for x\n4. Substitute x back into the area formula"
+    },
+    "finds_other_side": {
+      "description": "divides area by 5x to get the other side = 4x + 9",
+      "evidence_keywords": [
+        "4x + 9",
+        "divide",
+        "20x²/5x",
+        "other side"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Other side = (20x² + 45x) / 5x\n= 20x²/5x + 45x/5x\n= 4x + 9",
+      "misconceptions": {
+        "area_is_perimeter": "The area formula uses length × width, but to find the OTHER side, divide the area expression by the KNOWN side: (20x² + 45x) ÷ 5x. Don't confuse area with perimeter."
+      }
+    },
+    "sets_up_perimeter_equation": {
+      "description": "writes perimeter equation: 2(4x + 9) + 2(5x) = 50",
+      "evidence_keywords": [
+        "perimeter",
+        "2(4x + 9)",
+        "18x + 18 = 50"
+      ],
+      "depends_on": [
+        "finds_other_side"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "P = 2(length) + 2(width)\n50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18",
+      "misconceptions": {
+        "forgot_multiply_by_2": "Remember, perimeter of a rectangle is 2 × length + 2 × width, not just length + width. Each side appears twice."
+      }
+    },
+    "solves_for_x": {
+      "description": "solves 18x = 32 → x = 16/9 ≈ 1.78",
+      "evidence_keywords": [
+        "16/9",
+        "1.78",
+        "18x = 32",
+        "x ="
+      ],
+      "depends_on": [
+        "sets_up_perimeter_equation"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "18x + 18 = 50\n18x = 32\nx = 32/18 = 16/9 ≈ 1.78",
+      "misconceptions": {
+        "wrong_fraction": "Check your algebra carefully. 18x = 32 gives x = 32/18 = 16/9. Make sure you're isolating x correctly."
+      }
+    },
+    "computes_numerical_area": {
+      "description": "substitutes x = 16/9 to get area ≈ 143.21 cm²",
+      "evidence_keywords": [
+        "143.21",
+        "143.2",
+        "numerical area"
+      ],
+      "depends_on": [
+        "solves_for_x"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "That's it! Approximately 143.21 cm². You divided a polynomial, set up a perimeter equation, solved for x, and computed the final area. Complete!",
+      "numeric_validation": {
+        "expected": 143.21,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "Substitute x = 16/9 into 20x² + 45x:\n20(16/9)² + 45(16/9) = 20(256/81) + 80 = 5120/81 + 80 ≈ 63.21 + 80 = 143.21 cm²"
+      },
+      "formula_explanation": "Area = 20(16/9)² + 45(16/9)\n= 20(256/81) + 720/9\n= 5120/81 + 80\n≈ 63.21 + 80\n= 143.21 cm²"
+    }
+  },
+  "concept_tag": "Algebra & Geometry — Polynomial division and perimeter equations",
+  "study_tip": "When area is a polynomial and one side is given, divide the area by that side to get the other dimension. This connects factoring with geometry — a classic Sec 3 technique.",
+  "diagram_visible": true
+}

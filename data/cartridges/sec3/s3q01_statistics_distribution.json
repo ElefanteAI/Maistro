@@ -1,0 +1,184 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q01",
+  "question_type": "statistics",
+  "question_title": "Statistical Distribution (S3 Q01)",
+  "problem_text": "1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.",
+  "strategy_overview": "We need to check each statement by computing the relevant statistic: mode (most frequent value), mean (sum ÷ count), median (middle value), interquartile range (Q3 − Q1), and range (max − min).",
+  "final_answer": "D",
+  "solution_path": [
+    "Step 1: Find the mode — count each value: 14 appears 3 times, 15 appears 4 times → mode is 15, not 14 → A is false",
+    "Step 2: Find the mean — sum = 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, count = 15 → mean = 234/15 = 15.6",
+    "Step 3: Find the median — 15 values, middle is the 8th value = 15 → median = 15",
+    "Step 4: Mean (15.6) ≠ median (15) → B is false",
+    "Step 5: Find Q1 and Q3 — lower half: 10 12 14 14 14 15 15 → Q1 = 14; upper half: 16 18 18 19 19 20 → Q3 = 18 (middle of 7 values in each half, taking 4th value)",
+    "Step 6: Interquartile range = Q3 − Q1 = 18 − 14 = 4, not 10 → C is false",
+    "Step 7: Range = max − min = 20 − 10 = 10 → D is true"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nWith multiple statements to evaluate, it's wise to investigate each one thoroughly rather than jumping on the first that seems promising.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?",
+    "novice_scaffold": {
+      "opening": "No worries — statistics has a lot of vocabulary. Let's take it one term at a time.",
+      "first_question": "**What does 'mode' mean?**\nIs it the average? The middle value? Or the most frequent value?",
+      "options": "Just pick one. We'll go from there."
+    },
+    "engagement_response": {
+      "empathy": "I get it — four statements to check can feel like a lot of work.",
+      "why_it_matters": "Being able to quickly compute mean, median, mode, and range is essential — these show up in every statistics question on the exam. Master these and you have guaranteed marks.",
+      "choices": [
+        "**Skip and move on** — no hard feelings",
+        "**Try ONE statistic** — I'll guide you through finding the range (the easiest one)",
+        "**Just the answer** — but you'll miss the practice"
+      ]
+    },
+    "clarification_responses": {
+      "mode": "The mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.",
+      "mean": "The mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.",
+      "median": "The median is the middle value when data is in order. With 15 values, the median is the 8th value (since 15/2 = 7.5, round up to position 8).",
+      "quartiles": "Q1 is the median of the lower half, Q3 is the median of the upper half. The interquartile range is Q3 − Q1.",
+      "range": "The range is simply: largest value − smallest value."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Statistical Distribution</text><text x=\"260\" y=\"85\" fill=\"#172121\" font-size=\"17\" font-family=\"'Courier New', monospace\" text-anchor=\"middle\">10  12  14  14  14  15  15  15  15  16  18  18  19  19  20</text></svg>",
+    "description": "Ordered data set of 15 values displayed in monospace"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is D",
+      "option D",
+      "range is 10",
+      "correct answer is D",
+      "20 minus 10"
+    ]
+  },
+  "final_reflection": [
+    "What is the difference between mode and median?",
+    "Why was the mean NOT equal to the median here?",
+    "How did you compute the interquartile range?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "checks_mode",
+    "checks_mean_median",
+    "checks_iqr",
+    "checks_range",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to verify each statement by computing the relevant statistic",
+      "evidence_keywords": [
+        "check",
+        "compute",
+        "statistics",
+        "mode",
+        "mean",
+        "median",
+        "range"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "We have four statements to verify. Each one claims something about a different statistic:\n• Mode = most frequent value\n• Mean = sum ÷ count\n• Median = middle value\n• IQR = Q3 − Q1\n• Range = max − min\n\nWe compute each and check."
+    },
+    "checks_mode": {
+      "description": "finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false",
+      "evidence_keywords": [
+        "mode",
+        "15",
+        "appears 4",
+        "not 14",
+        "A false"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Count each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.",
+      "misconceptions": {
+        "mode_is_14": "14 appears 3 times, but 15 appears 4 times. The mode is the MOST frequent — that's 15."
+      }
+    },
+    "checks_mean_median": {
+      "description": "computes mean = 234/15 = 15.6 and median = 15 (8th value) — they are different, so B is false",
+      "evidence_keywords": [
+        "mean",
+        "15.6",
+        "234",
+        "median",
+        "15",
+        "8th",
+        "B false",
+        "not equal"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Mean = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15.6\n\nMedian = 8th value (middle of 15 values) = 15\n\n15.6 ≠ 15 → Statement B is false."
+    },
+    "checks_iqr": {
+      "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false",
+      "evidence_keywords": [
+        "Q1",
+        "Q3",
+        "14",
+        "18",
+        "IQR",
+        "4",
+        "C false"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false."
+    },
+    "checks_range": {
+      "description": "computes range = 20 − 10 = 10 — statement D is true",
+      "evidence_keywords": [
+        "range",
+        "20",
+        "10",
+        "D true",
+        "max minus min"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Range = maximum − minimum = 20 − 10 = 10\n\nStatement D says the range is 10. That's TRUE!"
+    },
+    "identifies_answer": {
+      "description": "selects answer D: The range is 10",
+      "evidence_keywords": [
+        "d",
+        "option d",
+        "range"
+      ],
+      "validation_pattern": "\\b[Dd]\\b",
+      "auto_celebrate": "Correct! The range is 20 − 10 = 10. You verified all four statements — great systematic work!",
+      "depends_on": [
+        "checks_mode",
+        "checks_mean_median",
+        "checks_iqr",
+        "checks_range"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Only statement D is true: Range = max − min = 20 − 10 = 10.",
+      "misconceptions": {
+        "A": "The mode is not 14. Count again: 14 appears 3 times, but 15 appears 4 times. The mode is 15.",
+        "B": "The mean is 234/15 = 15.6, while the median (8th value) is 15. They are NOT the same.",
+        "C": "The IQR = Q3 − Q1 = 18 − 14 = 4, not 10. You may be confusing IQR with the range."
+      }
+    }
+  },
+  "concept_tag": "Statistics — Central tendency and dispersion",
+  "study_tip": "The mode is the data value that repeats the most. The median splits the distribution into two equal groups. The interquartile range is the difference between Q3 and Q1. The range is the difference between the maximum and minimum.",
+  "diagram_visible": false
+}

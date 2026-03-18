@@ -1,0 +1,160 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q10",
+  "question_type": "algebra",
+  "question_title": "Exponent Reduction (S3 Q10)",
+  "problem_text": "10. The following expression must be reduced:\n\n$$(2a^{4}b^{3}c^{-1})^{2} \\times \\sqrt{\\frac{16a^{4}b^{2}}{c^{6}}}$$\n\nWhat is the simplified expression that is equivalent to the one given above?",
+  "strategy_overview": "Handle each part separately: (1) Apply the power-of-2 to the first factor using the power-of-a-product rule. (2) Simplify under the square root and take the root. (3) Multiply the results using the product-of-powers rule.",
+  "final_answer": "16a¹⁰b⁷/c⁵",
+  "solution_path": [
+    "Step 1: Expand (2a⁴b³c⁻¹)² = 2² × a⁸ × b⁶ × c⁻² = 4a⁸b⁶c⁻²",
+    "Step 2: Simplify under the root: 16a⁴b²/c⁶",
+    "Step 3: Take the square root: √(16a⁴b²/c⁶) = 4a²b/c³",
+    "Step 4: Multiply: 4a⁸b⁶c⁻² × 4a²b/c³",
+    "Step 5: Coefficients: 4 × 4 = 16",
+    "Step 6: a terms: a⁸ × a² = a¹⁰",
+    "Step 7: b terms: b⁶ × b¹ = b⁷",
+    "Step 8: c terms: c⁻² × c⁻³ = c⁻⁵ = 1/c⁵",
+    "Step 9: Result: 16a¹⁰b⁷/c⁵"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Expression**: (2a⁴b³c⁻¹)² × √(16a⁴b²/c⁶)\n\n**The Goal**: Simplify to a single fraction with positive exponents.\n\n**The Strategy**: Handle the squared term and the square root SEPARATELY, then multiply.\n\nLet's start: What does (2a⁴b³c⁻¹)² become when you apply the exponent to each factor?",
+    "novice_scaffold": {
+      "opening": "We'll take this one factor at a time. No need to do it all at once!",
+      "first_question": "**When you square 2a⁴b³c⁻¹, what happens to each exponent?**\nDo they double? Stay the same? Get added to 2?",
+      "options": "Think about the rule: (xⁿ)ᵐ = x^(n×m)."
+    },
+    "engagement_response": {
+      "empathy": "I totally get that exponent expressions with multiple variables can feel like alphabet soup.",
+      "why_it_matters": "Exponent simplification is one of the most tested skills on the exam. Mastering these rules means quick, reliable marks.",
+      "choices": [
+        "**Skip** — we'll come back",
+        "**Step by step** — I'll guide each operation one at a time",
+        "**Just the answer** — 16a¹⁰b⁷/c⁵"
+      ]
+    },
+    "clarification_responses": {
+      "power_of_product": "When raising a product to a power, raise EACH factor: (abc)² = a²b²c².",
+      "power_of_power": "(aⁿ)ᵐ = a^(n×m). So (a⁴)² = a⁸.",
+      "square_root": "Square root = power of 1/2. So √(a⁴) = a² because 4 × 1/2 = 2.",
+      "negative_exponent": "c⁻² means 1/c². When multiplying: c⁻² × c⁻³ = c⁻⁵ = 1/c⁵."
+    }
+  },
+  "diagram": {
+    "katex_html": "<div style=\"text-align:center; padding:20px; font-size:1.3em;\"><p style=\"margin-bottom:8px; color:#5a6660; font-size:0.75em; letter-spacing:0.1em; text-transform:uppercase;\">Reduce the expression</p>$$\\large (2a^{4}b^{3}c^{-1})^{2} \\times \\sqrt{\\frac{16a^{4}b^{2}}{c^{6}}}$$</div>",
+    "description": "Exponent expression to simplify, rendered with KaTeX",
+    "svg_legacy": "<svg viewBox=\"0 0 520 140\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"140\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"110\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Simplify:</text><text x=\"260\" y=\"88\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">(2a⁴b³c⁻¹)²  ×  √(16a⁴b² / c⁶)</text></svg>"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "16a¹⁰b⁷/c⁵",
+      "16a^10b^7",
+      "a to the 10",
+      "b to the 7",
+      "c to the 5",
+      "4a⁸b⁶",
+      "4a²b/c³"
+    ]
+  },
+  "final_reflection": [
+    "What exponent rule did you use for (2a⁴b³c⁻¹)²?",
+    "How did you handle the square root of a fraction?",
+    "How did you combine the c terms at the end?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "expands_squared_term",
+    "simplifies_root_term",
+    "multiplies_results",
+    "writes_final_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we simplify each part using exponent laws, then multiply",
+      "evidence_keywords": [
+        "simplify",
+        "two parts",
+        "exponent",
+        "multiply"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "The expression has two parts:\n1. (2a⁴b³c⁻¹)² — a power of a product\n2. √(16a⁴b²/c⁶) — a square root of a fraction\n\nSimplify each, then multiply together."
+    },
+    "expands_squared_term": {
+      "description": "expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²",
+      "evidence_keywords": [
+        "4a⁸",
+        "b⁶",
+        "c⁻²",
+        "double exponents"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(2a⁴b³c⁻¹)²\n= 2² × (a⁴)² × (b³)² × (c⁻¹)²\n= 4 × a⁸ × b⁶ × c⁻²\n= 4a⁸b⁶c⁻²",
+      "misconceptions": {
+        "added_instead_of_multiplied": "When squaring (2a⁴b³c⁻¹)², you MULTIPLY each exponent by 2, not add 2. So a⁴ becomes a⁸, not a⁶.",
+        "forgot_coefficient": "Don't forget to square the coefficient too: 2² = 4. The full result is 4a⁸b⁶c⁻²."
+      }
+    },
+    "simplifies_root_term": {
+      "description": "simplifies √(16a⁴b²/c⁶) = 4a²b/c³",
+      "evidence_keywords": [
+        "4a²b",
+        "c³",
+        "square root",
+        "halve exponents"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "√(16a⁴b²/c⁶)\n= √16 × √(a⁴) × √(b²) / √(c⁶)\n= 4 × a² × b / c³\n= 4a²b/c³",
+      "misconceptions": {
+        "wrong_root_exponents": "For a square root, you HALVE the exponents: √(a⁴) = a², √(b²) = b, √(c⁶) = c³. And √16 = 4."
+      }
+    },
+    "multiplies_results": {
+      "description": "multiplies 4a⁸b⁶c⁻² × 4a²b/c³ = 16a¹⁰b⁷c⁻⁵",
+      "evidence_keywords": [
+        "16",
+        "a¹⁰",
+        "b⁷",
+        "c⁻⁵",
+        "add exponents"
+      ],
+      "depends_on": [
+        "expands_squared_term",
+        "simplifies_root_term"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "4 × 4 = 16\na⁸ × a² = a¹⁰\nb⁶ × b¹ = b⁷\nc⁻² × c⁻³ = c⁻⁵",
+      "misconceptions": {
+        "subtracted_exponents": "When multiplying terms with the same base, you ADD exponents, not subtract. a⁸ × a² = a¹⁰."
+      }
+    },
+    "writes_final_answer": {
+      "description": "writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents",
+      "evidence_keywords": [
+        "16a¹⁰b⁷/c⁵",
+        "positive exponents",
+        "fraction"
+      ],
+      "depends_on": [
+        "multiplies_results"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Excellent! 16a¹⁰b⁷/c⁵ — you handled powers, roots, and negative exponents like a pro!",
+      "formula_explanation": "c⁻⁵ = 1/c⁵, so the final answer is:\n16a¹⁰b⁷/c⁵"
+    }
+  },
+  "concept_tag": "Algebra — Laws of exponents",
+  "study_tip": "Handle each factor independently: apply the outer exponent, simplify, then combine. Don't try to do everything at once.",
+  "diagram_visible": true
+}

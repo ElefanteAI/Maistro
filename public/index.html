@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAESTRO V6 Tutor</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+    <style>
+      :root {
+        --bg: #f3efe6;
+        --paper: rgba(255, 250, 241, 0.88);
+        --ink: #172121;
+        --muted: #5a6660;
+        --line: rgba(23, 33, 33, 0.12);
+        --accent: #b64828;
+        --accent-2: #1a6b62;
+        --accent-3: #d2a73b;
+        --shadow: 0 18px 50px rgba(42, 32, 20, 0.14);
+        --radius: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(182, 72, 40, 0.16), transparent 28%),
+          radial-gradient(circle at top right, rgba(26, 107, 98, 0.16), transparent 32%),
+          linear-gradient(180deg, #f9f4ea 0%, #efe6d6 100%);
+        min-height: 100vh;
+      }
+
+      .shell {
+        width: min(1420px, calc(100vw - 32px));
+        margin: 22px auto;
+        display: grid;
+        grid-template-columns: 320px minmax(0, 1fr) 320px;
+        gap: 18px;
+        align-items: start;
+      }
+
+      .panel {
+        background: var(--paper);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      .sidebar,
+      .tracker {
+        padding: 18px;
+        position: sticky;
+        top: 18px;
+        max-height: calc(100vh - 44px);
+        overflow: auto;
+      }
+
+      .main {
+        padding: 18px;
+        display: grid;
+        gap: 16px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 26px;
+        height: 1px;
+        background: currentColor;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(30px, 4vw, 54px);
+        line-height: 0.95;
+        margin-top: 10px;
+      }
+
+      h2 {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+
+      p.subtle,
+      .subtle {
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .status-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      .question-list {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .level-header {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        padding: 14px 0 4px;
+        border-top: 1px solid var(--line);
+        margin-top: 6px;
+        display: none;
+      }
+
+      .level-header:first-child {
+        border-top: none;
+        padding-top: 0;
+        margin-top: 0;
+      }
+
+      .level-tabs {
+        display: flex;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .level-tab {
+        flex: 1;
+        padding: 8px 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255,255,255,0.45);
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        cursor: pointer;
+        transition: all 0.2s;
+        text-align: center;
+      }
+
+      .level-tab:hover {
+        background: rgba(182,72,40,0.08);
+        border-color: rgba(182,72,40,0.25);
+      }
+
+      .level-tab.active {
+        background: var(--accent);
+        color: #fff;
+        border-color: var(--accent);
+      }
+
+      .question-btn {
+        width: 100%;
+        text-align: left;
+        border: 1px solid transparent;
+        background: rgba(255, 255, 255, 0.58);
+        padding: 12px 14px;
+        border-radius: 18px;
+        cursor: pointer;
+        transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+        color: var(--ink);
+      }
+
+      .question-btn:hover,
+      .question-btn.active {
+        transform: translateY(-1px);
+        border-color: rgba(182, 72, 40, 0.35);
+        background: rgba(255, 248, 241, 0.95);
+      }
+
+      .question-btn strong {
+        display: block;
+        font-size: 15px;
+        margin-bottom: 4px;
+      }
+
+      .hero {
+        padding: 22px 24px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: end;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -40px -70px auto;
+        width: 220px;
+        height: 220px;
+        background: radial-gradient(circle, rgba(210, 167, 59, 0.28), transparent 70%);
+        pointer-events: none;
+      }
+
+      .hero-copy {
+        display: grid;
+        gap: 12px;
+        max-width: 760px;
+      }
+
+      .hero-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .diagram-card,
+      .chat-card,
+      .problem-card {
+        padding: 18px;
+      }
+
+      .diagram-stage {
+        margin-top: 14px;
+        border-radius: 18px;
+        border: 1px dashed rgba(23, 33, 33, 0.14);
+        background: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(245,239,228,0.82));
+        padding: 14px;
+        overflow: hidden;
+      }
+
+      .diagram-stage > div {
+        width: 100%;
+      }
+
+      .diagram-stage svg {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 14px;
+      }
+
+      .diagram-stage img {
+        max-width: 100%;
+        max-height: 420px;
+        display: block;
+        border-radius: 14px;
+      }
+
+      .problem-copy {
+        white-space: pre-wrap;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+
+      .chat-log {
+        display: grid;
+        gap: 12px;
+        max-height: 480px;
+        overflow: auto;
+        padding-right: 4px;
+      }
+
+      .message {
+        padding: 14px 16px;
+        border-radius: 18px;
+        line-height: 1.55;
+      }
+
+      .message.user {
+        background: rgba(182, 72, 40, 0.12);
+        border: 1px solid rgba(182, 72, 40, 0.18);
+      }
+
+      .message.assistant {
+        background: rgba(26, 107, 98, 0.11);
+        border: 1px solid rgba(26, 107, 98, 0.17);
+      }
+
+      .message.tip {
+        background: rgba(210, 167, 59, 0.1);
+        border: 1px solid rgba(210, 167, 59, 0.25);
+        font-size: 14px;
+      }
+
+      .composer {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 10px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 76px;
+        resize: vertical;
+        border-radius: 18px;
+        border: 1px solid rgba(23, 33, 33, 0.16);
+        padding: 14px 16px;
+        font: inherit;
+        background: rgba(255, 255, 255, 0.75);
+        color: var(--ink);
+      }
+
+      button.action {
+        border: none;
+        border-radius: 18px;
+        padding: 0 18px;
+        font: inherit;
+        cursor: pointer;
+        min-height: 52px;
+        color: #fff8f1;
+        background: linear-gradient(135deg, var(--accent), #8f3117);
+        box-shadow: 0 12px 24px rgba(182, 72, 40, 0.24);
+      }
+
+      button.secondary {
+        background: linear-gradient(135deg, var(--accent-2), #114742);
+        box-shadow: 0 12px 24px rgba(26, 107, 98, 0.24);
+      }
+
+      .concept-list {
+        margin-top: 18px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .concept {
+        padding: 12px 14px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.58);
+      }
+
+      .concept strong {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 14px;
+      }
+
+      .concept.unlit {
+        opacity: 0.72;
+      }
+
+      .concept.blocked {
+        border-color: rgba(210, 167, 59, 0.5);
+        background: rgba(210, 167, 59, 0.12);
+      }
+
+      .concept.lit {
+        border-color: rgba(26, 107, 98, 0.35);
+        background: rgba(26, 107, 98, 0.14);
+      }
+
+      .legend {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        font-size: 12px;
+      }
+
+      .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+      }
+
+      .muted-note {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+
+      @media (max-width: 1180px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar,
+        .tracker {
+          position: static;
+          max-height: none;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .shell {
+          width: min(100vw - 18px, 100%);
+          margin: 10px auto 18px;
+        }
+
+        .hero {
+          flex-direction: column;
+          align-items: start;
+        }
+
+        .composer {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="panel sidebar">
+        <div class="eyebrow">Question Bank</div>
+        <h2 id="sidebar-count">Loading…</h2>
+        <p class="subtle">Select a level, then pick a problem.</p>
+        <div class="level-tabs" id="level-tabs">
+          <button class="level-tab active" data-level="sec3">Secondary 3</button>
+          <button class="level-tab" data-level="sec4">Secondary 4</button>
+        </div>
+        <div class="legend">
+          <span><i class="swatch" style="background:#b64828"></i>Active</span>
+          <span><i class="swatch" style="background:#1a6b62"></i>Loaded</span>
+        </div>
+        <div id="question-list" class="question-list"></div>
+      </aside>
+
+      <main class="main">
+        <section class="panel hero">
+          <div class="hero-copy">
+            <div class="eyebrow">MAESTRO</div>
+            <h1>Playable Socratic tutor for Quebec secondary math.</h1>
+            <p id="hero-subtitle" class="subtle">Choose a cartridge to begin. Diagrams, prompts, and concept tracking update live.</p>
+          </div>
+          <div class="hero-metrics">
+            <select id="provider-select" class="status-chip" style="cursor:pointer; background:#1a2332; color:#c5c3bd; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:5px 10px; font-size:12px; font-family:inherit;">
+              <option value="xai">xAI Grok</option>
+              <option value="ollama">Ollama local</option>
+            </select>
+            <span id="status-mode" class="status-chip">Mode: checking</span>
+            <span id="status-health" class="status-chip">Server: checking</span>
+            <span id="status-progress" class="status-chip">Progress: 0 / 0</span>
+          </div>
+        </section>
+
+        <section class="panel diagram-card" id="diagram-card">
+          <div class="eyebrow">Diagram</div>
+          <h2 id="diagram-title">No question selected</h2>
+          <p id="diagram-caption" class="subtle">The visual asset for the current problem appears here.</p>
+          <div id="diagram-stage" class="diagram-stage">
+            <p class="subtle">Load a cartridge to view its SVG or extracted image.</p>
+          </div>
+        </section>
+
+        <section class="panel problem-card">
+          <div class="eyebrow">Problem</div>
+          <div id="topic-badge" style="display:none; margin-bottom:10px;">
+            <span style="display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(210,167,59,0.18); border:1px solid rgba(210,167,59,0.35); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8a6d1b; font-weight:700;"></span>
+          </div>
+          <h2>Prompt</h2>
+          <div id="problem-copy" class="problem-copy subtle">Waiting for a cartridge.</div>
+          <div id="study-tip" style="display:none; margin-top:14px; padding:12px 16px; border-radius:14px; background:rgba(26,107,98,0.08); border:1px solid rgba(26,107,98,0.18); font-size:14px; line-height:1.55;">
+            <strong style="color:var(--accent-2); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:6px;">💡 Study Tip</strong>
+            <span id="study-tip-text"></span>
+          </div>
+        </section>
+
+        <section class="panel chat-card">
+          <div class="eyebrow">Conversation</div>
+          <h2>Tutor chat</h2>
+          <div id="chat-log" class="chat-log"></div>
+          <div class="composer">
+            <textarea id="message-input" placeholder="Type your next student response here..."></textarea>
+            <button id="send-btn" class="action">Send</button>
+            <button id="reset-btn" class="action secondary">Restart</button>
+          </div>
+          <div class="muted-note">If no real xAI key is configured yet, the app uses a local Socratic fallback so you can still test flows.</div>
+        </section>
+      </main>
+
+      <aside class="panel tracker">
+        <div class="eyebrow">Concept Engine</div>
+        <h2>Live mastery map</h2>
+        <p class="subtle">Each node shifts from UNLIT to BLOCKED to LIT as the student demonstrates understanding.</p>
+        <div class="legend">
+          <span><i class="swatch" style="background:#b7b5af"></i>UNLIT</span>
+          <span><i class="swatch" style="background:#d2a73b"></i>BLOCKED</span>
+          <span><i class="swatch" style="background:#1a6b62"></i>LIT</span>
+        </div>
+        <div id="concept-list" class="concept-list"></div>
+      </aside>
+    </div>
+
+    <script>
+      const state = {
+        sessionId: `session-${Date.now()}`,
+        currentId: null,
+        currentCartridge: null,
+        conceptStates: {},
+        providerLabel: 'checking',
+        currentLevel: 'sec3',
+        questionIds: [],   // ordered list of question IDs for next-question nav
+      };
+
+      const els = {
+        questionList: document.getElementById('question-list'),
+        heroSubtitle: document.getElementById('hero-subtitle'),
+        statusMode: document.getElementById('status-mode'),
+        statusHealth: document.getElementById('status-health'),
+        statusProgress: document.getElementById('status-progress'),
+        diagramCard: document.getElementById('diagram-card'),
+        diagramTitle: document.getElementById('diagram-title'),
+        diagramCaption: document.getElementById('diagram-caption'),
+        diagramStage: document.getElementById('diagram-stage'),
+        problemCopy: document.getElementById('problem-copy'),
+        topicBadge: document.getElementById('topic-badge'),
+        studyTip: document.getElementById('study-tip'),
+        studyTipText: document.getElementById('study-tip-text'),
+        chatLog: document.getElementById('chat-log'),
+        messageInput: document.getElementById('message-input'),
+        sendBtn: document.getElementById('send-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        conceptList: document.getElementById('concept-list'),
+        providerSelect: document.getElementById('provider-select'),
+      };
+
+      function escapeHtml(text) {
+        return text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function renderMath(el) {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+            ],
+            throwOnError: false,
+          });
+        }
+      }
+
+      function formatMessage(text) {
+        const escaped = escapeHtml(text);
+        return escaped
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/^(\d+)\.\s/gm, '<br><strong>$1.</strong> ')
+          .replace(/\n/g, '<br>');
+      }
+
+      function appendMessage(role, text) {
+        const node = document.createElement('div');
+        node.className = `message ${role}`;
+        node.innerHTML = formatMessage(text);
+        els.chatLog.appendChild(node);
+        renderMath(node);
+        els.chatLog.scrollTop = els.chatLog.scrollHeight;
+      }
+
+      function renderProblem(copy) {
+        if (!copy) {
+          els.problemCopy.textContent = 'No problem loaded.';
+          return;
+        }
+        const escaped = escapeHtml(copy);
+        els.problemCopy.innerHTML = escaped
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br>');
+        renderMath(els.problemCopy);
+      }
+
+      function renderDiagram(diagram, neutralLabel) {
+        els.diagramTitle.textContent = neutralLabel || 'Diagram';
+        els.diagramStage.innerHTML = '';
+
+        if (!diagram) {
+          els.diagramCaption.textContent = 'No diagram payload was provided for this cartridge.';
+          els.diagramStage.innerHTML = '<p class="subtle">No diagram available.</p>';
+          return;
+        }
+
+        els.diagramCaption.textContent = 'Visual representation for the current problem.';
+
+        if (diagram.svg) {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = diagram.svg;
+          els.diagramStage.appendChild(wrap);
+          renderMath(wrap);
+          return;
+        }
+
+        if (diagram.katex_html) {
+          const wrap = document.createElement('div');
+          wrap.innerHTML = diagram.katex_html;
+          els.diagramStage.appendChild(wrap);
+          renderMath(wrap);
+          return;
+        }
+
+        if (diagram.image_file) {
+          const img = document.createElement('img');
+          img.src = `/images/${diagram.image_file}`;
+          img.alt = diagram.description || neutralLabel || 'Problem diagram';
+          els.diagramStage.appendChild(img);
+          return;
+        }
+
+        els.diagramStage.innerHTML = '<p class="subtle">Diagram payload exists but contains no renderable asset.</p>';
+      }
+
+      function renderConcepts() {
+        els.conceptList.innerHTML = '';
+        const order = state.currentCartridge?.concept_order || [];
+        const concepts = state.currentCartridge?.concepts || {};
+
+        for (const id of order) {
+          const concept = concepts[id];
+          const status = state.conceptStates[id] || 'UNLIT';
+          const card = document.createElement('div');
+          card.className = `concept ${status.toLowerCase()}`;
+          card.innerHTML = `
+            <strong>${escapeHtml(id)}</strong>
+            <div>${escapeHtml(concept?.description || id)}</div>
+            <div class="muted-note">State: ${status}</div>
+          `;
+          els.conceptList.appendChild(card);
+        }
+      }
+
+      function updateProgress(lit, total) {
+        els.statusProgress.textContent = `Progress: ${lit} / ${total}`;
+      }
+
+      function showNextQuestionButton() {
+        const idx = state.questionIds.indexOf(state.currentId);
+        const nextId = idx >= 0 && idx < state.questionIds.length - 1 ? state.questionIds[idx + 1] : null;
+        const node = document.createElement('div');
+        node.className = 'message tip';
+        if (nextId) {
+          node.innerHTML = `<button onclick="startQuestion('${nextId}')" style="margin-top:8px; padding:10px 24px; background:#1a6b62; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:1em; font-weight:600;">Next Question ➜</button>`;
+        } else {
+          node.innerHTML = `<strong>🏁 You've completed all questions in this section!</strong>`;
+        }
+        els.chatLog.appendChild(node);
+        els.chatLog.scrollTop = els.chatLog.scrollHeight;
+      }
+
+      async function fetchJson(url, options) {
+        const response = await fetch(url, options);
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.detail || data.error || 'Request failed');
+        }
+        return data;
+      }
+
+      async function loadHealth() {
+        try {
+          const health = await fetchJson('/api/health');
+          els.statusHealth.textContent = `Server: ${health.cartridges_loaded} cartridges`;
+          const provLabel = health.provider === 'ollama' ? `Ollama (${health.model})` : `Grok (${health.model})`;
+          els.statusMode.textContent = `Mode: ${health.llm_available ? provLabel : 'Local fallback'}`;
+          els.providerSelect.value = health.provider;
+        } catch (error) {
+          els.statusHealth.textContent = 'Server: unavailable';
+          els.statusMode.textContent = 'Mode: unavailable';
+        }
+      }
+
+      async function loadQuestions() {
+        const questions = await fetchJson(`/api/cartridges?level=${state.currentLevel}`);
+        els.questionList.innerHTML = '';
+        state.questionIds = [];
+
+        const LEVEL_LABELS = { sec3: 'Secondary 3', sec4: 'Secondary 4', sec5: 'Secondary 5' };
+
+        // Update sidebar count
+        document.getElementById('sidebar-count').textContent = `${questions.length} cartridges`;
+
+        questions.forEach(question => {
+            state.questionIds.push(question.id);
+            const button = document.createElement('button');
+            button.className = 'question-btn';
+            button.dataset.qid = question.id;
+            button.innerHTML = `
+              <strong>${escapeHtml(question.id.toUpperCase())} · ${escapeHtml(question.title)}</strong>
+              <span class="subtle">${escapeHtml(question.type)} · ${question.concepts} concepts</span>
+            `;
+            button.addEventListener('click', () => startQuestion(question.id));
+            els.questionList.appendChild(button);
+        });
+
+        if (questions.length) {
+          await startQuestion(questions[0].id);
+        }
+      }
+
+      function setActiveQuestion(id) {
+        [...document.querySelectorAll('.question-btn')].forEach(button => {
+          button.classList.toggle('active', button.dataset.qid === id);
+        });
+      }
+
+      async function startQuestion(id) {
+        state.currentId = id;
+        state.masteryShown = false;
+        state.nextQuestionShown = false;
+        state.sessionId = `session-${Date.now()}`;
+        setActiveQuestion(id);
+        els.chatLog.innerHTML = '';
+
+        try {
+        const cartridge = await fetchJson(`/api/cartridge/${id}`);
+        state.currentCartridge = cartridge;
+        renderProblem(cartridge.problem_text);
+
+        const qLabel = (cartridge.question_id || id).toUpperCase();
+
+        // Diagram visibility — use neutral label (question ID), never the answer-spoiling title
+        if (cartridge.diagram_visible === false) {
+          els.diagramCard.style.display = 'none';
+        } else {
+          els.diagramCard.style.display = '';
+          renderDiagram(cartridge.diagram, qLabel);
+        }
+
+        // Topic badge (concept_tag)
+        if (cartridge.concept_tag) {
+          els.topicBadge.style.display = '';
+          els.topicBadge.querySelector('span').textContent = cartridge.concept_tag;
+        } else {
+          els.topicBadge.style.display = 'none';
+        }
+
+        // Study tip — removed from Problem section; delivered in Chat section below
+        els.studyTip.style.display = 'none';
+
+        els.heroSubtitle.textContent = `${qLabel} · ${cartridge.question_type}`;
+
+        // Show thinking indicator
+        appendMessage('assistant', '⏳ Starting session...');
+
+        const intro = await fetchJson('/api/start', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cartridge_id: id, session_id: state.sessionId }),
+        });
+
+        // Remove thinking indicator
+        const thinking = els.chatLog.querySelector('.message.assistant:last-child');
+        if (thinking && thinking.textContent.includes('Starting session')) thinking.remove();
+
+        state.conceptStates = intro.concept_states || {};
+        renderConcepts();
+        updateProgress(intro.lit_count || 0, intro.total_concepts || 0);
+
+        // Deliver concept + formulas + study tip in the Chat section (not in Problem section)
+        if (cartridge.concept_tag || cartridge.study_tip || cartridge.formulas) {
+          let tipParts = [];
+          if (cartridge.concept_tag) tipParts.push(`📚 **Concept:** ${cartridge.concept_tag}`);
+          if (cartridge.formulas) tipParts.push(`📐 **Formulas:** ${cartridge.formulas}`);
+          if (cartridge.study_tip) tipParts.push(`💡 **Tip:** ${cartridge.study_tip}`);
+          appendMessage('tip', tipParts.join('\n\n'));
+        }
+
+        appendMessage('assistant', intro.response);
+        } catch (error) {
+          appendMessage('assistant', `Failed to load question: ${error.message}`);
+        }
+      }
+
+      async function sendMessage() {
+        const text = els.messageInput.value.trim();
+        if (!text || !state.currentId) return;
+
+        appendMessage('user', text);
+        els.messageInput.value = '';
+        els.sendBtn.disabled = true;
+        appendMessage('assistant', '⏳ Thinking...');
+
+        try {
+          const data = await fetchJson('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              cartridge_id: state.currentId,
+              session_id: state.sessionId,
+              message: text,
+            }),
+          });
+
+          state.conceptStates = data.concept_states || {};
+          renderConcepts();
+          updateProgress(data.lit_count || 0, data.total_concepts || 0);
+          els.statusMode.textContent = `Mode: ${data.mode === 'grok' ? state.providerLabel : 'Local fallback'}`;
+
+          // Remove thinking indicator
+          const thinking = els.chatLog.querySelector('.message.assistant:last-child');
+          if (thinking && thinking.textContent.includes('Thinking')) thinking.remove();
+
+          appendMessage('assistant', data.response);
+
+          // Celebration on full mastery + next question button
+          if (data.all_lit && !state.masteryShown) {
+            state.masteryShown = true;
+            appendMessage('tip', '🎉 **Congratulations!** You have mastered all concepts for this problem!');
+          }
+          // Show next-question button when session is truly complete (reflections done)
+          if (data.session_complete && !state.nextQuestionShown) {
+            state.nextQuestionShown = true;
+            showNextQuestionButton();
+          }
+        } catch (error) {
+          // Remove thinking indicator on error too
+          const thinking = els.chatLog.querySelector('.message.assistant:last-child');
+          if (thinking && thinking.textContent.includes('Thinking')) thinking.remove();
+          appendMessage('assistant', `Request failed: ${error.message}`);
+        } finally {
+          els.sendBtn.disabled = false;
+          els.messageInput.focus();
+        }
+      }
+
+      async function resetCurrent() {
+        if (!state.currentId) return;
+        state.sessionId = `session-${Date.now()}`;
+        await startQuestion(state.currentId);
+      }
+
+      els.sendBtn.addEventListener('click', sendMessage);
+      els.resetBtn.addEventListener('click', resetCurrent);
+      els.messageInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey) {
+          event.preventDefault();
+          sendMessage();
+        }
+      });
+
+      // Provider switch
+      els.providerSelect.addEventListener('change', async () => {
+        const provider = els.providerSelect.value;
+        try {
+          const result = await fetchJson('/api/provider', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ provider }),
+          });
+          state.providerLabel = provider === 'ollama' ? `Ollama (${result.model})` : `Grok (${result.model})`;
+          els.statusMode.textContent = `Mode: ${state.providerLabel}`;
+        } catch (err) {
+          els.statusMode.textContent = 'Mode: switch failed';
+        }
+      });
+
+      // Level tab switching
+      document.getElementById('level-tabs').addEventListener('click', async (e) => {
+        const tab = e.target.closest('.level-tab');
+        if (!tab || tab.dataset.level === state.currentLevel) return;
+        state.currentLevel = tab.dataset.level;
+        document.querySelectorAll('.level-tab').forEach(t => t.classList.toggle('active', t === tab));
+        await loadQuestions();
+      });
+
+      Promise.all([loadHealth(), loadQuestions()]).catch(error => {
+        appendMessage('assistant', `Startup failed: ${error.message}`);
+      });
+    </script>
+  </body>
+</html>

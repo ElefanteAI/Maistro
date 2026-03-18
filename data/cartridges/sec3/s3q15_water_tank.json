@@ -1,0 +1,161 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q15",
+  "question_type": "linear_relations",
+  "question_title": "The Water Tank (S3 Q15)",
+  "problem_text": "15. A water tank has a maximum capacity of 15 000 liters. The tank is presently full. It needs to be emptied and it is estimated that the tank will empty at a rate of 10 liters per hour.\n\nA worker records the amount of water in the tank six hours after the emptying process began.\n\nHow many more hours will it take for the tank to be empty?",
+  "strategy_overview": "Model the situation with a linear function y = 15000 − 10x. Find the water level at x = 6, then find how many more hours from that point until y = 0.",
+  "final_answer": "1494 hours",
+  "solution_path": [
+    "Step 1: Write the rule: y = 15 000 − 10x (where x is hours, y is liters remaining)",
+    "Step 2: Find water at x = 6: y = 15 000 − 10(6) = 15 000 − 60 = 14 940 liters",
+    "Step 3: Find remaining time from this point: set y = 0 with the remaining water",
+    "Step 4: 0 = 14 940 − 10t (where t is additional hours)",
+    "Step 5: 10t = 14 940",
+    "Step 6: t = 14 940 / 10 = 1494 hours"
+  ],
+  "global_config": {
+    "units": "hours",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: A full 15 000 L tank is draining at 10 L/hour. A worker checks after 6 hours.\n\n**The Goal**: How many MORE hours after the check until it's empty?\n\n**The Strategy**: Model with a linear function, find the water level at 6 hours, then solve for the remaining time.\n\nLet's start: What type of function models a constant rate of decrease?",
+    "novice_scaffold": {
+      "opening": "This is a classic rate problem. Let's build the equation together.",
+      "first_question": "**The tank starts at 15 000 L and loses 10 L every hour. What is the rule?**\nHint: y = (initial amount) − (rate)(time)",
+      "options": "What would a = rate of change and b = initial value be here?"
+    },
+    "engagement_response": {
+      "empathy": "Word problems can feel long, but this one is really just a straight line equation in disguise.",
+      "why_it_matters": "Modeling real situations with linear functions is exactly what engineers and scientists do. The tank is simple — but the method works for fuel, budgets, populations, anything with a constant rate.",
+      "choices": [
+        "**Skip** — let's move on",
+        "**Build the equation** — I'll help you set it up step by step",
+        "**Just the answer** — 1494 hours"
+      ]
+    },
+    "clarification_responses": {
+      "linear_function": "y = initial value − (rate × time). Here: y = 15 000 − 10x. The slope is −10 (decreasing) and the y-intercept is 15 000.",
+      "after_six_hours": "After 6 hours: y = 15 000 − 10(6) = 14 940 liters left. The question asks how many MORE hours from this point.",
+      "remaining_time": "From 14 940 liters, at 10 L/hour: time = 14 940 / 10 = 1494 hours."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 170\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"170\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"140\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"48\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">The Water Tank</text><text x=\"60\" y=\"82\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">Capacity:</text><text x=\"200\" y=\"82\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">15 000 L</text><text x=\"300\" y=\"82\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">(full)</text><text x=\"60\" y=\"112\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">Drain rate:</text><text x=\"200\" y=\"112\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">10 L/hour</text><text x=\"60\" y=\"142\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">Check at:</text><text x=\"200\" y=\"142\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">6 hours</text></svg>",
+    "description": "Water tank problem setup: 15000 L capacity, 10 L/hour drain rate, checked at 6 hours"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "1494",
+      "14 940",
+      "answer is 1494",
+      "1494 hours",
+      "y = 15000 - 10x",
+      "14940 ÷ 10",
+      "15000 - 60"
+    ]
+  },
+  "final_reflection": [
+    "What linear function models this situation?",
+    "Why did the question ask 'how many MORE hours' instead of total hours?",
+    "What would the total time be from start to empty?"
+  ],
+  "concept_order": [
+    "understands_situation",
+    "writes_linear_rule",
+    "finds_water_at_6h",
+    "solves_remaining_time",
+    "states_answer"
+  ],
+  "concepts": {
+    "understands_situation": {
+      "description": "identifies this as a linear function with initial value 15000 and rate −10",
+      "evidence_keywords": [
+        "linear",
+        "rate",
+        "constant",
+        "decrease",
+        "10 per hour"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "The tank starts full (15 000 L) and loses 10 L every hour. This is a linear relationship:\ny = initial − rate × time"
+    },
+    "writes_linear_rule": {
+      "description": "writes y = 15 000 − 10x",
+      "evidence_keywords": [
+        "y = 15000",
+        "15 000 − 10x",
+        "rule",
+        "equation"
+      ],
+      "depends_on": [
+        "understands_situation"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "y = 15 000 − 10x\n\nwhere x = hours elapsed and y = liters remaining",
+      "misconceptions": {
+        "wrong_rate": "The tank loses 10 liters per hour. That means the rule is y = 15000 − 10x, where x is time in hours. The rate is −10, not −15000."
+      }
+    },
+    "finds_water_at_6h": {
+      "description": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters",
+      "evidence_keywords": [
+        "14 940",
+        "14940",
+        "6 hours",
+        "60"
+      ],
+      "depends_on": [
+        "writes_linear_rule"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 14940,
+        "tolerance": 1,
+        "feedback_if_wrong": "y = 15 000 − 10(6) = 15 000 − 60 = 14 940 liters."
+      },
+      "formula_explanation": "y = 15 000 − 10(6)\n= 15 000 − 60\n= 14 940 liters remaining"
+    },
+    "solves_remaining_time": {
+      "description": "solves 0 = 14 940 − 10t → t = 1494 hours",
+      "evidence_keywords": [
+        "1494",
+        "14 940 / 10",
+        "remaining",
+        "more hours"
+      ],
+      "depends_on": [
+        "finds_water_at_6h"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 1494,
+        "tolerance": 1,
+        "feedback_if_wrong": "From 14 940 liters at 10 L/hour: t = 14 940 ÷ 10 = 1494 hours."
+      },
+      "formula_explanation": "From the 6-hour mark, 14 940 L remain.\n0 = 14 940 − 10t\n10t = 14 940\nt = 1494 hours",
+      "misconceptions": {
+        "total_not_remaining": "Be careful: the question asks how many MORE hours after the 6-hour mark, not the total time from the beginning. You need to solve 0 = 14940 − 10t, giving t = 1494 additional hours.",
+        "used_original_amount": "After 6 hours, there are only 14,940 liters left, not 15,000. Use 14,940 as your starting point for the remaining time calculation."
+      }
+    },
+    "states_answer": {
+      "description": "states the answer: 1494 more hours to empty",
+      "evidence_keywords": [
+        "1494 hours",
+        "answer"
+      ],
+      "depends_on": [
+        "solves_remaining_time"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Correct! It will take 1494 more hours to empty the tank. Clean linear modeling!",
+      "formula_explanation": "It will take another 1494 hours before the tank is empty."
+    }
+  },
+  "concept_tag": "Relations and functions — Linear modeling",
+  "study_tip": "Read carefully: 'how many MORE hours' means starting from the check point, not from the beginning. This is a common trap.",
+  "diagram_visible": false
+}

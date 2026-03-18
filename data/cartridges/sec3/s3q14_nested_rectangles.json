@@ -1,0 +1,154 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q14",
+  "question_type": "algebra",
+  "question_title": "Algebraic Areas — White Border (S3 Q14)",
+  "problem_text": "14. ALGEBRAIC AREAS\n\nA large rectangle ADGH is divided into regions. The following information is provided:\n\n• Segment AD (top) = 120x − 12\n• Segments AB and CD are identical (AB = CD)\n• Segments DF and FG are identical (DF = FG)\n• Segment BC = 60x + 8\n• Segment DH (right side) = 125x + 9\n• Segment DF = x\n• The small shaded rectangles (top corners) are congruent\n• The larger shaded rectangles (bottom corners) are congruent\n\nPoints on the top edge: A—B—C—D (left to right)\nPoints on the right edge: D—F—G—H (top to bottom)\n\nWhat is the algebraic expression that represents the area of the white border?",
+  "strategy_overview": "Find the dimensions of each region: AB = CD = (AD − BC)/2. Then compute areas of the large rectangle and each pair of shaded rectangles. Subtract shaded areas from total to get the white border.",
+  "final_answer": "7560x² + 1520x + 72",
+  "solution_path": [
+    "Step 1: Find AB = CD: (120x − 12 − (60x + 8))/2 = (60x − 20)/2 = 30x − 10",
+    "Step 2: Find GH: DH − DF − FG = (125x + 9) − x − x = 123x + 9",
+    "Step 3: Large rectangle area: AD × DH = (120x − 12)(125x + 9) = 15000x² − 420x − 108",
+    "Step 4: Area of one small shaded rectangle: CD × DF = (30x − 10)(x) = 30x² − 10x",
+    "Step 5: Area of one large shaded rectangle: CD × GH = (30x − 10)(123x + 9) = 3690x² − 960x − 90",
+    "Step 6: White border = Total − 2(small) − 2(large)",
+    "Step 7: = 15000x² − 420x − 108 − 2(30x² − 10x) − 2(3690x² − 960x − 90)",
+    "Step 8: = 15000x² − 420x − 108 − 60x² + 20x − 7380x² + 1920x + 180",
+    "Step 9: = 7560x² + 1520x + 72"
+  ],
+  "global_config": {
+    "units": "",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: A large rectangle divided into shaded and white regions with algebraic dimensions.\n\n**The Goal**: Find the algebraic expression for the white border area.\n\n**The Strategy**: Total area minus all shaded areas = white border.\n\nLet's start: The top edge AD = 120x − 12, and BC = 60x + 8. Since AB = CD, what do they each equal?",
+    "novice_scaffold": {
+      "opening": "Think of this as a big rectangle with shaded rectangles cut out of the corners. The white border is what's left.",
+      "first_question": "**The top edge has A—B—C—D with AD = 120x − 12 and BC = 60x + 8. AB = CD. What is AB?**\nHint: AB + BC + CD = AD, and AB = CD.",
+      "options": "2(AB) + BC = AD → 2(AB) = AD − BC → AB = (AD − BC)/2 = ?"
+    },
+    "engagement_response": {
+      "empathy": "This problem has a lot of moving parts — algebraic dimensions, multiple regions, and subtraction. But the strategy is simple: total minus shaded = white.",
+      "why_it_matters": "Breaking a complex shape into simpler rectangles and subtracting is a key technique in architecture, engineering, and design.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**Step by step** — find dimensions first, then areas",
+        "**Just the answer** — 7560x² + 1520x + 72"
+      ]
+    },
+    "clarification_responses": {
+      "finding_AB": "AD = AB + BC + CD and AB = CD, so: 2(AB) + BC = AD → AB = (AD − BC)/2 = (120x−12 − 60x−8)/2 = (60x−20)/2 = 30x−10",
+      "finding_GH": "DH = DF + FG + GH. Since DF = FG = x: GH = (125x+9) − x − x = 123x+9",
+      "expanding_products": "When multiplying, distribute carefully: (30x−10)(123x+9) = 3690x²+270x−1230x−90 = 3690x²−960x−90",
+      "subtracting_areas": "White = Total − 2(small shaded) − 2(large shaded). Be careful with signs when subtracting."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 480 360\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"360\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"40\" y=\"40\" width=\"400\" height=\"280\" fill=\"#e8e4dc\" stroke=\"#4a6741\" stroke-width=\"2\"/><rect x=\"40\" y=\"40\" width=\"100\" height=\"30\" fill=\"#8b7355\" fill-opacity=\"0.6\" stroke=\"#4a6741\" stroke-width=\"1.5\"/><rect x=\"340\" y=\"40\" width=\"100\" height=\"30\" fill=\"#8b7355\" fill-opacity=\"0.6\" stroke=\"#4a6741\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"100\" width=\"100\" height=\"220\" fill=\"#8b7355\" fill-opacity=\"0.6\" stroke=\"#4a6741\" stroke-width=\"1.5\"/><rect x=\"340\" y=\"100\" width=\"100\" height=\"220\" fill=\"#8b7355\" fill-opacity=\"0.6\" stroke=\"#4a6741\" stroke-width=\"1.5\"/><rect x=\"140\" y=\"40\" width=\"200\" height=\"280\" fill=\"#faf8f4\" stroke=\"#4a6741\" stroke-width=\"1\" stroke-dasharray=\"4,2\"/><rect x=\"40\" y=\"70\" width=\"100\" height=\"30\" fill=\"#faf8f4\" stroke=\"#4a6741\" stroke-width=\"1\" stroke-dasharray=\"4,2\"/><rect x=\"340\" y=\"70\" width=\"100\" height=\"30\" fill=\"#faf8f4\" stroke=\"#4a6741\" stroke-width=\"1\" stroke-dasharray=\"4,2\"/><text x=\"30\" y=\"36\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">A</text><text x=\"138\" y=\"36\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">B</text><text x=\"335\" y=\"36\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">C</text><text x=\"442\" y=\"36\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">D</text><text x=\"452\" y=\"76\" fill=\"#172121\" font-size=\"12\" font-family=\"'Georgia', serif\">F</text><text x=\"452\" y=\"106\" fill=\"#172121\" font-size=\"12\" font-family=\"'Georgia', serif\">G</text><text x=\"442\" y=\"330\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">H</text><text x=\"240\" y=\"28\" fill=\"#b64828\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">AD = 120x − 12</text><text x=\"240\" y=\"56\" fill=\"#1a6b62\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">BC = 60x + 8</text><text x=\"470\" y=\"190\" fill=\"#b64828\" font-size=\"11\" font-family=\"'Georgia', serif\" writing-mode=\"tb\">DH = 125x + 9</text><text x=\"454\" y=\"54\" fill=\"#1a6b62\" font-size=\"10\" font-family=\"'Georgia', serif\">x</text><text x=\"454\" y=\"88\" fill=\"#1a6b62\" font-size=\"10\" font-family=\"'Georgia', serif\">x</text><text x=\"80\" y=\"58\" fill=\"#fff\" font-size=\"9\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">sm</text><text x=\"400\" y=\"58\" fill=\"#fff\" font-size=\"9\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">sm</text><text x=\"80\" y=\"210\" fill=\"#fff\" font-size=\"9\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">lg</text><text x=\"400\" y=\"210\" fill=\"#fff\" font-size=\"9\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">lg</text><text x=\"240\" y=\"195\" fill=\"#4a6741\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">White Border</text></svg>",
+    "description": "Large rectangle ADGH with shaded corner rectangles (2 small top, 2 large bottom) and white border region"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "7560x²",
+      "1520x",
+      "7560",
+      "30x − 10",
+      "123x + 9"
+    ]
+  },
+  "final_reflection": [
+    "Why did we compute AB = CD by subtracting BC from AD and dividing by 2?",
+    "What would change if DF and FG were not equal?",
+    "If x = 1, what would the numerical white border area be?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_equal_segments",
+    "computes_total_area",
+    "computes_shaded_areas",
+    "computes_white_border"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands the layout: large rectangle with shaded rectangular regions, white border = total minus shaded",
+      "evidence_keywords": [
+        "total minus shaded",
+        "white border",
+        "subtract",
+        "large rectangle"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Strategy:\n1. Find all unknown segment lengths\n2. Compute the total rectangle area\n3. Compute areas of all 4 shaded rectangles\n4. White border = total − shaded"
+    },
+    "finds_equal_segments": {
+      "description": "finds AB = CD = 30x − 10, and GH = 123x + 9",
+      "evidence_keywords": [
+        "30x − 10",
+        "123x + 9",
+        "AB = CD",
+        "GH"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "AB = CD = (AD − BC)/2 = (120x−12 − 60x−8)/2 = (60x−20)/2 = 30x − 10\n\nGH = DH − DF − FG = (125x+9) − x − x = 123x + 9",
+      "misconceptions": {
+        "forgot_divide_by_2": "Since the inner rectangle is centered, the margin on EACH side is half the difference: (120x − 12 − (60x + 8))/2 = (60x − 20)/2 = 30x − 10. Don't forget to divide by 2."
+      }
+    },
+    "computes_total_area": {
+      "description": "computes large rectangle area = (120x−12)(125x+9) = 15000x² − 420x − 108",
+      "evidence_keywords": [
+        "15000x²",
+        "−420x",
+        "−108",
+        "total area"
+      ],
+      "depends_on": [
+        "finds_equal_segments"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "A_total = AD × DH\n= (120x − 12)(125x + 9)\n= 15000x² + 1080x − 1500x − 108\n= 15000x² − 420x − 108"
+    },
+    "computes_shaded_areas": {
+      "description": "computes: 2 small = 2(30x²−10x), 2 large = 2(3690x²−960x−90)",
+      "evidence_keywords": [
+        "30x² − 10x",
+        "3690x²",
+        "small shaded",
+        "large shaded"
+      ],
+      "depends_on": [
+        "finds_equal_segments"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Small shaded: (30x−10)(x) = 30x² − 10x → ×2 = 60x² − 20x\n\nLarge shaded: (30x−10)(123x+9)\n= 3690x² + 270x − 1230x − 90\n= 3690x² − 960x − 90 → ×2 = 7380x² − 1920x − 180",
+      "misconceptions": {
+        "missed_a_region": "There are 4 shaded rectangles total: 2 small ones (width × depth) and 2 large ones (width × adjusted height). Make sure you account for all four."
+      }
+    },
+    "computes_white_border": {
+      "description": "subtracts shaded from total: 7560x² + 1520x + 72",
+      "evidence_keywords": [
+        "7560x²",
+        "1520x",
+        "72",
+        "white border"
+      ],
+      "depends_on": [
+        "computes_total_area",
+        "computes_shaded_areas"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Nailed it! The white border area is 7560x² + 1520x + 72. You decomposed a complex figure, found all dimensions, and combined the algebra perfectly!",
+      "formula_explanation": "White = Total − 2(small) − 2(large)\n= (15000x²−420x−108) − (60x²−20x) − (7380x²−1920x−180)\n= 15000x²−60x²−7380x² + (−420x+20x+1920x) + (−108+180)\n= 7560x² + 1520x + 72"
+    }
+  },
+  "concept_tag": "Algebra & Geometry — Algebraic areas and polynomial operations",
+  "study_tip": "For complex area problems: decompose the figure into simple rectangles, compute each area separately, then add or subtract. Keep track of signs carefully when subtracting polynomials!",
+  "diagram_visible": true
+}

@@ -1,0 +1,188 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q20",
+  "question_type": "geometry",
+  "question_title": "Trapezoidal Park — Grass Cost (S3 Q20)",
+  "problem_text": "**20. TRAPEZOIDAL REGION OF A PARK**\n\nA trapezoidal region is shown below.\n\nThe shaded triangular region of the park represents an isosceles triangle.\n\nThe shaded region will be covered in grass.\n\nThe cost associated to the grassing of the shaded region can be determined using the following linear function.\n\n**How much will it cost to grass the shaded region of the park?**",
+  "strategy_overview": "Find the height of the trapezoid using Pythagorean theorem. Compute the trapezoid area, then the inner white triangle area. Subtract to get the shaded area. Find the cost function from the graph, then calculate the cost.",
+  "final_answer": "Approximately $21,665.60",
+  "solution_path": [
+    "Step 1: Find the height of the trapezoid — the non-parallel side (120) forms a right triangle with h and the horizontal overhang (80)",
+    "Step 2: h² = 120² − 80² = 14400 − 6400 = 8000 → h = √8000 ≈ 89.44 m",
+    "Step 3: Area of trapezoid: A = (80 + 120) × 89.44 / 2 = 200 × 89.44 / 2 = 8944 m²",
+    "Step 4: Area of white triangle: A = (80 × 89.44)/2 = 3577.6 m²",
+    "Step 5: Shaded area = 8944 − 3577.6 = 5366.4 m²",
+    "Step 6: Cost function — slope: a = (300 − 200)/(25 − 0) = 100/25 = 4",
+    "Step 7: Cost rule: y = 4x + 200",
+    "Step 8: Cost: y = 4(5366.4) + 200 = 21465.6 + 200 = $21,665.60"
+  ],
+  "global_config": {
+    "units": "$",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Today we are working on a problem that combines geometry and linear relations.\n\nTake a careful look at the diagram and the graph — all the measurements and data you need are shown in the figures.\n\nTo get started: what do you notice about the trapezoidal region in the diagram?",
+    "novice_scaffold": {
+      "opening": "This problem has several stages: find the height, compute areas, then find cost. Let's tackle each one.",
+      "first_question": "**The non-parallel side is 120 m, and the horizontal component is 80 m. What is the height of the trapezoid?**\nUse: h² + 80² = 120²",
+      "options": "h² = 14400 − 6400 = ?"
+    },
+    "engagement_response": {
+      "empathy": "This is a multi-step problem that draws on Pythagorean theorem, area formulas, AND linear functions — a true application challenge.",
+      "why_it_matters": "Landscape design, construction, and urban planning all involve computing irregular areas and associated costs.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**Step by step** — heights first, then areas, then cost",
+        "**Just the answer** — approximately $21,665.60"
+      ]
+    },
+    "clarification_responses": {
+      "finding_height": "The non-parallel side (120), the horizontal overhang (80), and the height form a right triangle: h² = 120² − 80² = 14400 − 6400 = 8000 → h ≈ 89.44 m",
+      "trapezoid_area": "A = (b₁ + b₂) × h / 2 = (80 + 120) × 89.44 / 2 = 8944 m²",
+      "shaded_area": "Shaded = Trapezoid − White triangle = 8944 − 3577.6 = 5366.4 m²",
+      "cost_function": "From the graph, two points: (0, 200) and (25, 300). Slope = (300−200)/(25−0) = 4. Rule: y = 4x + 200."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 480 560\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"560\" fill=\"#faf8f4\" rx=\"8\"/><path d=\"M 100,80 L 260,80 L 340,280 L 100,280 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"260,80 340,280 100,280\" fill=\"#b0b0b0\" fill-opacity=\"0.5\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"80\" x2=\"100\" y2=\"280\" stroke=\"#333\" stroke-width=\"1.5\"/><polyline points=\"100,95 115,95 115,80\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"172\" y1=\"172\" x2=\"188\" y2=\"188\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"220\" y1=\"270\" x2=\"220\" y2=\"290\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"180\" y=\"65\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#333\">80 m</text><text x=\"220\" y=\"315\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#333\">120 m</text><g transform=\"translate(0, 40)\"><line x1=\"80\" y1=\"460\" x2=\"420\" y2=\"460\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"460\" x2=\"100\" y2=\"320\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M 420 460 l -8 -5 m 8 5 l -8 5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M 100 320 l -5 8 m 5 -8 l 5 8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"435\" x2=\"360\" y2=\"370\" stroke=\"#1a6b62\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"430\" r=\"4\" fill=\"#1a6b62\"/><circle cx=\"260\" cy=\"393\" r=\"4\" fill=\"#1a6b62\"/><text x=\"90\" y=\"435\" text-anchor=\"end\" font-family=\"Arial\" font-size=\"13\" fill=\"#333\">(0, 200)</text><text x=\"270\" y=\"385\" font-family=\"Arial\" font-size=\"13\" fill=\"#333\">(25, 300)</text><text x=\"420\" y=\"480\" text-anchor=\"end\" font-family=\"Arial\" font-size=\"12\" font-style=\"italic\" fill=\"#333\">area (in m²)</text><text x=\"75\" y=\"320\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-style=\"italic\" fill=\"#333\">Cost (in $)</text></g></svg>",
+    "description": "Right trapezoid with shaded isosceles triangle on the right. Congruency marks connect the diagonal and the 120m bottom base. Below, a legible cost vs. area graph is labeled properly and displays non-overlapping coordinate points."
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "$21,665",
+      "21665",
+      "5366.4",
+      "89.44",
+      "y = 4x + 200",
+      "8944"
+    ]
+  },
+  "final_reflection": [
+    "Why was the non-parallel side used in a Pythagorean triangle to find the height?",
+    "What percentage of the trapezoid is the shaded region?",
+    "If the cost function had no fixed component (y = 4x, no +200), how much would the cost decrease?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_height",
+    "computes_trapezoid_area",
+    "computes_shaded_area",
+    "finds_cost_function",
+    "computes_final_cost"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands the multi-step strategy: height → areas → cost function → final cost",
+      "evidence_keywords": [
+        "height",
+        "trapezoid area",
+        "shaded",
+        "cost function",
+        "subtract"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Strategy:\n1. Find height h using Pythagorean theorem\n2. Compute trapezoid area\n3. Compute white triangle area\n4. Shaded = trapezoid − triangle\n5. Find cost function from graph\n6. Plug shaded area into cost function"
+    },
+    "finds_height": {
+      "description": "finds h = √(120² − 80²) = √8000 ≈ 89.44 m",
+      "evidence_keywords": [
+        "89.44",
+        "8000",
+        "height",
+        "Pythagorean"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 89.44,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "h² = 120² − 80² = 14400 − 6400 = 8000 → h = √8000 ≈ 89.44 m"
+      },
+      "formula_explanation": "The non-parallel side (120), the horizontal distance (80), and height h form a right triangle:\n\nh² + 80² = 120²\nh² = 14400 − 6400 = 8000\nh = √8000 ≈ 89.44 m",
+      "misconceptions": {
+        "wrong_pythagorean_setup": "The height of the trapezoid is found from the right triangle formed by the slanted side (120 m), the difference in bases (80 m), and the height. Use h = √(120² − 80²) = √8000 ≈ 89.44."
+      }
+    },
+    "computes_trapezoid_area": {
+      "description": "computes trapezoid area = (80 + 120) × 89.44 / 2 = 8944 m²",
+      "evidence_keywords": [
+        "8944",
+        "trapezoid area",
+        "(80+120)",
+        "200 × 89.44"
+      ],
+      "depends_on": [
+        "finds_height"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "A = (b₁ + b₂) × h / 2\n= (80 + 120) × 89.44 / 2\n= 200 × 89.44 / 2\n= 8944 m²"
+    },
+    "computes_shaded_area": {
+      "description": "computes shaded = trapezoid − white triangle = 8944 − 3577.6 = 5366.4 m²",
+      "evidence_keywords": [
+        "5366",
+        "3577",
+        "shaded area",
+        "subtract triangle"
+      ],
+      "depends_on": [
+        "computes_trapezoid_area"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 5366.4,
+        "tolerance": 5,
+        "feedback_if_wrong": "White triangle: A = (80 × 89.44)/2 = 3577.6 m²\nShaded: 8944 − 3577.6 = 5366.4 m²"
+      },
+      "formula_explanation": "White triangle area: A = (base × h)/2 = (80 × 89.44)/2 = 3577.6 m²\n\nShaded area = Trapezoid − Triangle\n= 8944 − 3577.6 = 5366.4 m²",
+      "misconceptions": {
+        "forgot_subtract_triangle": "The shaded area is the trapezoid MINUS the white triangle. Don't forget to subtract: 8944 − 3577.6 = 5366.4 m²."
+      }
+    },
+    "finds_cost_function": {
+      "description": "finds cost rule y = 4x + 200 from graph points (0, 200) and (25, 300)",
+      "evidence_keywords": [
+        "y = 4x + 200",
+        "slope 4",
+        "200",
+        "cost function"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "From the graph:\nPoints: (0, 200) and (25, 300)\n\nSlope: a = (300 − 200)/(25 − 0) = 100/25 = 4\ny-intercept: b = 200\n\nCost function: y = 4x + 200",
+      "misconceptions": {
+        "wrong_slope": "Read the graph carefully. The cost goes from $200 at 0 m² to $300 at 25 m². Slope = (300 − 200)/(25 − 0) = 4. So y = 4x + 200."
+      }
+    },
+    "computes_final_cost": {
+      "description": "computes y = 4(5366.4) + 200 = $21,665.60",
+      "evidence_keywords": [
+        "21665",
+        "21,665",
+        "$21",
+        "final cost"
+      ],
+      "depends_on": [
+        "computes_shaded_area",
+        "finds_cost_function"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "That's it! Approximately $21,665.60 to grass the shaded region. You combined Pythagorean theorem, area formulas, and a linear function — an impressive multi-step solution!",
+      "numeric_validation": {
+        "expected": 21665.6,
+        "tolerance": 10,
+        "feedback_if_wrong": "y = 4(5366.4) + 200 = 21465.6 + 200 = $21,665.60"
+      },
+      "formula_explanation": "y = 4x + 200\ny = 4(5366.4) + 200\ny = 21465.6 + 200\ny = $21,665.60"
+    }
+  },
+  "concept_tag": "Pythagorean Theorem and Linear Relations",
+  "study_tip": "Use c² = a² + b² to find missing sides, then a = (y₂ − y₁) / (x₂ − x₁) to find slope, and y = ax + b for the linear rule.",
+  "diagram_visible": true
+}

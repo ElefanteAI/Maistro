@@ -1,0 +1,156 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q12",
+  "question_type": "algebra",
+  "question_title": "Polynomial Simplification (S3 Q12)",
+  "problem_text": "12. Simplify the following algebraic expression:\n\n$$3(12x - 5)^{2} + 2x(5x - 1)^{2}$$\n\nThe expression simplifies to ___.",
+  "strategy_overview": "Expand each squared binomial separately, then distribute the coefficients (3 and 2x), and finally combine like terms.",
+  "final_answer": "50x³ + 412x² − 358x + 75",
+  "solution_path": [
+    "Step 1: Expand (12x − 5)² = 144x² − 120x + 25",
+    "Step 2: Multiply by 3: 3(144x² − 120x + 25) = 432x² − 360x + 75",
+    "Step 3: Expand (5x − 1)² = 25x² − 10x + 1",
+    "Step 4: Multiply by 2x: 2x(25x² − 10x + 1) = 50x³ − 20x² + 2x",
+    "Step 5: Add both results: 432x² − 360x + 75 + 50x³ − 20x² + 2x",
+    "Step 6: Combine like terms: 50x³ + (432 − 20)x² + (−360 + 2)x + 75",
+    "Step 7: Result: 50x³ + 412x² − 358x + 75"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Expression**: 3(12x − 5)² + 2x(5x − 1)²\n\n**The Goal**: Expand and simplify completely.\n\n**The Strategy**: Handle each term separately — expand the square, distribute the coefficient — then add.\n\nLet's start: What is (12x − 5)² expanded?",
+    "novice_scaffold": {
+      "opening": "This has two terms to expand. Let's do one at a time — no rush!",
+      "first_question": "**What pattern do you use to expand (12x − 5)²?**\nRemember: (a − b)² = a² − 2ab + b².",
+      "options": "Try it: a = 12x, b = 5. What is a²? What is 2ab? What is b²?"
+    },
+    "engagement_response": {
+      "empathy": "I hear you — large coefficients like 12 and 5 make the numbers bigger and messier.",
+      "why_it_matters": "This trains your ability to stay organized through multi-step algebra — exactly what application questions demand.",
+      "choices": [
+        "**Skip** — no worries",
+        "**First term only** — I'll expand 3(12x − 5)² and you try the second part",
+        "**Just the answer** — 50x³ + 412x² − 358x + 75"
+      ]
+    },
+    "clarification_responses": {
+      "square_binomial": "(a − b)² = a² − 2ab + b². With a = 12x and b = 5: (12x)² − 2(12x)(5) + 5² = 144x² − 120x + 25.",
+      "distribute_2x": "2x times a polynomial: multiply 2x by each term. 2x(25x²) = 50x³, 2x(−10x) = −20x², 2x(1) = 2x.",
+      "like_terms": "Like terms have the same exponent. Combine: 432x² + (−20x²) = 412x². And: −360x + 2x = −358x."
+    }
+  },
+  "diagram": {
+    "katex_html": "<div style=\"text-align:center; padding:20px; font-size:1.3em;\"><p style=\"margin-bottom:8px; color:#5a6660; font-size:0.75em; letter-spacing:0.1em; text-transform:uppercase;\">Simplify</p>$$\\large 3(12x - 5)^{2} + 2x(5x - 1)^{2}$$</div>",
+    "description": "Algebraic expression to simplify, rendered with KaTeX",
+    "svg_legacy": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"48\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Simplify:</text><text x=\"260\" y=\"82\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">3(12x − 5)²  +  2x(5x − 1)²</text></svg>"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "50x³ + 412x²",
+      "412x²",
+      "−358x",
+      "50x³",
+      "+ 75"
+    ]
+  },
+  "final_reflection": [
+    "Why did you expand each squared binomial BEFORE multiplying by the coefficient?",
+    "What degree is the final polynomial and why?",
+    "What coefficient did you get for x² and how?"
+  ],
+  "concept_order": [
+    "understands_strategy",
+    "expands_first_term",
+    "expands_second_term",
+    "combines_like_terms",
+    "writes_final_answer"
+  ],
+  "concepts": {
+    "understands_strategy": {
+      "description": "understands to expand each squared binomial, distribute coefficients, then combine",
+      "evidence_keywords": [
+        "expand",
+        "distribute",
+        "combine",
+        "two terms"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Two separate terms:\n1. 3(12x − 5)² → expand square, then multiply by 3\n2. 2x(5x − 1)² → expand square, then multiply by 2x\n\nThen add and collect like terms."
+    },
+    "expands_first_term": {
+      "description": "expands 3(12x − 5)² = 3(144x² − 120x + 25) = 432x² − 360x + 75",
+      "evidence_keywords": [
+        "144x²",
+        "120x",
+        "432x²",
+        "360x",
+        "75"
+      ],
+      "depends_on": [
+        "understands_strategy"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(12x − 5)² = 144x² − 120x + 25\n\nMultiply by 3:\n3(144x²) = 432x²\n3(−120x) = −360x\n3(25) = 75",
+      "misconceptions": {
+        "forgot_outer_coefficient": "Don't forget the 3 outside: it's 3(12x − 5)², not just (12x − 5)². Expand the square first, THEN multiply everything by 3."
+      }
+    },
+    "expands_second_term": {
+      "description": "expands 2x(5x − 1)² = 2x(25x² − 10x + 1) = 50x³ − 20x² + 2x",
+      "evidence_keywords": [
+        "25x²",
+        "10x",
+        "50x³",
+        "20x²",
+        "2x"
+      ],
+      "depends_on": [
+        "understands_strategy"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(5x − 1)² = 25x² − 10x + 1\n\nMultiply by 2x:\n2x(25x²) = 50x³\n2x(−10x) = −20x²\n2x(1) = 2x",
+      "misconceptions": {
+        "forgot_2x_coefficient": "This term is 2x(5x − 1)², not just (5x − 1)². After expanding the square, multiply every term by 2x, which raises the degree by 1."
+      }
+    },
+    "combines_like_terms": {
+      "description": "adds both results and combines: x³ → 50, x² → 432−20 = 412, x → −360+2 = −358, constant → 75",
+      "evidence_keywords": [
+        "412",
+        "−358",
+        "combine",
+        "add"
+      ],
+      "depends_on": [
+        "expands_first_term",
+        "expands_second_term"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "432x² − 360x + 75 + 50x³ − 20x² + 2x\n\nx³: 50\nx²: 432 − 20 = 412\nx: −360 + 2 = −358\nconstant: 75",
+      "misconceptions": {
+        "sign_error": "When combining like terms, watch the signs carefully. 432x² + (−20x²) = 412x², and −360x + 2x = −358x."
+      }
+    },
+    "writes_final_answer": {
+      "description": "writes final answer: 50x³ + 412x² − 358x + 75",
+      "evidence_keywords": [
+        "50x³",
+        "412x²",
+        "358x",
+        "75"
+      ],
+      "depends_on": [
+        "combines_like_terms"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Perfect! 50x³ + 412x² − 358x + 75. You handled two expansions and combined them cleanly!",
+      "formula_explanation": "Final simplified expression:\n50x³ + 412x² − 358x + 75"
+    }
+  },
+  "concept_tag": "Algebraic expressions — Polynomial expansion",
+  "study_tip": "When an expression has multiple squared binomials, expand each one fully BEFORE distributing the outer coefficient. This prevents sign errors.",
+  "diagram_visible": true
+}

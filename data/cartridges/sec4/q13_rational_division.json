@@ -1,0 +1,199 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q13",
+  "question_type": "algebra",
+  "question_title": "Rational Expression Division (Q13)",
+  "problem_text": "13. Simplify the following rational expression. The numerators and denominators are not equal to zero.\n\n(2x³ + 6x² − 18x − 54) / (4x² − 20x − 24) ÷ (x² − 9) / (8x² − 8x − 16)\n\nExpress your answer in the form p(x)/q(x) where p(x) and q(x) are polynomials.\n\nWhat is the denominator of the simplified expression?",
+  "strategy_overview": "To divide rational expressions: (1) Factor ALL numerators/denominators, (2) Convert division to multiplication by flipping the second fraction, (3) Cancel common factors, (4) Identify the remaining denominator.",
+  "final_answer": "(x − 6)",
+  "solution_path": [
+    "Step 1: Factor 2x³ + 6x² − 18x − 54 by grouping:",
+    "  = 2x²(x + 3) − 18(x + 3) = (x + 3)(2x² − 18) = 2(x + 3)(x² − 9) = 2(x + 3)(x − 3)(x + 3)",
+    "Step 2: Factor 4x² − 20x − 24 = 4(x² − 5x − 6) = 4(x − 6)(x + 1)",
+    "Step 3: Factor x² − 9 = (x − 3)(x + 3)",
+    "Step 4: Factor 8x² − 8x − 16 = 8(x² − x − 2) = 8(x + 1)(x − 2)",
+    "Step 5: Rewrite division as multiplication (flip the second fraction):",
+    "  [2(x+3)(x−3)(x+3)] / [4(x−6)(x+1)] × [8(x+1)(x−2)] / [(x−3)(x+3)]",
+    "Step 6: Cancel: (x−3), (x+3), (x+1), and simplify coefficients 2×8 / 4 = 4",
+    "Step 7: Result: 4(x+3)(x−2) / (x−6)",
+    "Step 8: Denominator is (x − 6)"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This is an advanced factoring problem.\n\n**The Expression**: A division of two rational expressions with cubic and quadratic polynomials.\n\n**Strategy**: Factor EVERYTHING, flip the division into multiplication, then cancel.\n\nThis requires four separate factoring operations. Let's start with the hardest one:\n\nCan you factor 2x³ + 6x² − 18x − 54? (Hint: try factoring by grouping.)",
+    "novice_scaffold": {
+      "opening": "I know — four expressions to factor plus grouping is a LOT. We'll go one at a time.",
+      "first_question": "**Look at 2x³ + 6x² − 18x − 54. Can you separate it into two groups: (2x³ + 6x²) and (−18x − 54)? What can you factor out of each group?**",
+      "options": "Try factoring the first group, then the second."
+    },
+    "engagement_response": {
+      "empathy": "This is definitely the hardest factoring problem on the exam. Multiple methods in one question.",
+      "why_it_matters": "Factoring by grouping is essential in higher math. It's the bridge between basic factoring and polynomial algebra.",
+      "choices": [
+        "**Skip** — this one is hard, totally fine",
+        "**One piece at a time** — I factor the first polynomial, you try the second",
+        "**Show me the answer** — denominator is (x − 6)"
+      ]
+    },
+    "clarification_responses": {
+      "factor_by_grouping": "Group: (2x³ + 6x²) + (−18x − 54). Factor each group: 2x²(x+3) − 18(x+3). Common factor: (x+3). Result: (x+3)(2x²−18). Then 2x²−18 = 2(x²−9) = 2(x−3)(x+3).",
+      "division_to_multiplication": "a/b ÷ c/d = a/b × d/c. Flip the second fraction, then multiply.",
+      "difference_of_squares": "x² − 9 = x² − 3² = (x−3)(x+3). Classic difference of squares.",
+      "gcd_extraction": "4x² − 20x − 24: GCF is 4. Factor out: 4(x² − 5x − 6) = 4(x−6)(x+1)."
+    }
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "x - 6",
+      "x minus 6",
+      "denominator is x-6",
+      "(x − 6)",
+      "answer is x-6"
+    ]
+  },
+  "final_reflection": [
+    "Which factoring method did you use for the cubic polynomial?",
+    "Why did we factor x² − 9 even though it's in the divisor (it gets flipped)?",
+    "Could 4(x+3)(x−2)/(x−6) be simplified further?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "factors_cubic_by_grouping",
+    "factors_first_denominator",
+    "factors_second_numerator",
+    "factors_second_denominator",
+    "converts_division",
+    "cancels_factors",
+    "identifies_denominator"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to factor everything, convert ÷ to ×, cancel, and find the denominator",
+      "evidence_keywords": [
+        "factor",
+        "divide",
+        "simplify",
+        "denominator",
+        "cancel"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "To simplify a division of rational expressions:\n1. Factor ALL polynomials\n2. Convert ÷ to × (flip the second fraction)\n3. Cancel common factors\n4. Report the simplified result"
+    },
+    "factors_cubic_by_grouping": {
+      "description": "factors 2x³ + 6x² − 18x − 54 = 2(x+3)(x−3)(x+3)",
+      "evidence_keywords": [
+        "grouping",
+        "2x²(x+3)",
+        "−18(x+3)",
+        "(x+3)",
+        "2(x+3)²(x−3)"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "2x³ + 6x² − 18x − 54\n= (2x³ + 6x²) + (−18x − 54)\n= 2x²(x+3) − 18(x+3)\n= (x+3)(2x² − 18)\n= 2(x+3)(x² − 9)\n= 2(x+3)(x−3)(x+3)",
+      "misconceptions": {
+        "forgot to factor 2x²−18": "After getting (x+3)(2x²−18), keep going! 2x²−18 = 2(x²−9) = 2(x−3)(x+3). Always factor completely."
+      }
+    },
+    "factors_first_denominator": {
+      "description": "factors 4x² − 20x − 24 = 4(x−6)(x+1)",
+      "evidence_keywords": [
+        "4(x−6)(x+1)",
+        "x−6",
+        "x+1",
+        "gcf of 4"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "4x² − 20x − 24\n= 4(x² − 5x − 6)\nFind two numbers: multiply to −6, add to −5 → −6 and 1\n= 4(x − 6)(x + 1)"
+    },
+    "factors_second_numerator": {
+      "description": "factors x² − 9 = (x−3)(x+3)",
+      "evidence_keywords": [
+        "x−3",
+        "x+3",
+        "difference of squares"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "x² − 9 = x² − 3² = (x−3)(x+3)"
+    },
+    "factors_second_denominator": {
+      "description": "factors 8x² − 8x − 16 = 8(x+1)(x−2)",
+      "evidence_keywords": [
+        "8(x+1)(x−2)",
+        "x+1",
+        "x−2",
+        "gcf of 8"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "8x² − 8x − 16\n= 8(x² − x − 2)\nFind two numbers: multiply to −2, add to −1 → −2 and 1\n= 8(x + 1)(x − 2)"
+    },
+    "converts_division": {
+      "description": "converts ÷ to × by flipping the second fraction",
+      "evidence_keywords": [
+        "flip",
+        "multiply",
+        "reciprocal",
+        "invert"
+      ],
+      "depends_on": [
+        "factors_cubic_by_grouping",
+        "factors_first_denominator",
+        "factors_second_numerator",
+        "factors_second_denominator"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "[2(x+3)(x−3)(x+3)] / [4(x−6)(x+1)] ÷ [(x−3)(x+3)] / [8(x+1)(x−2)]\n\n= [2(x+3)(x−3)(x+3)] / [4(x−6)(x+1)] × [8(x+1)(x−2)] / [(x−3)(x+3)]"
+    },
+    "cancels_factors": {
+      "description": "cancels (x−3), (x+3), (x+1) and simplifies coefficients",
+      "evidence_keywords": [
+        "cancel",
+        "simplify",
+        "4(x+3)(x−2)",
+        "x−6"
+      ],
+      "depends_on": [
+        "converts_division"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Cancel:\n• (x−3): numerator 1 ↔ numerator 2 → gone\n• (x+3): one from numerator 1 ↔ denominator 2 → gone, one remains\n• (x+1): denominator 1 ↔ numerator 2 → gone\n• Coefficients: (2 × 8) / 4 = 4\n\nResult: 4(x+3)(x−2) / (x−6)"
+    },
+    "identifies_denominator": {
+      "description": "identifies the denominator as (x − 6)",
+      "evidence_keywords": [
+        "x − 6",
+        "x-6",
+        "denominator"
+      ],
+      "depends_on": [
+        "cancels_factors"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Correct! The denominator is (x − 6). That was a monster factoring problem — you handled all four polynomials!",
+      "formula_explanation": "Simplified expression: 4(x+3)(x−2) / (x−6)\n\nDenominator: (x − 6)"
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 560 120\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"560\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/>\n<text x=\"110\" y=\"48\" fill=\"#b64828\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">2x³ + 6x² − 18x − 54</text>\n<line x1=\"8\" y1=\"62\" x2=\"215\" y2=\"62\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"110\" y=\"92\" fill=\"#1a6b62\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">4x² − 20x − 24</text>\n<text x=\"250\" y=\"68\" fill=\"#172121\" font-size=\"30\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">÷</text>\n<text x=\"420\" y=\"48\" fill=\"#b64828\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">x² − 9</text>\n<line x1=\"330\" y1=\"62\" x2=\"540\" y2=\"62\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"420\" y=\"92\" fill=\"#1a6b62\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">8x² − 8x − 16</text>\n</svg>",
+    "description": "Rational expression division"
+  },
+  "concept_tag": "Algebraic expressions — Factoring and rational expressions",
+  "study_tip": "Factor fully. Remember that division of fractions means multiplying by the reciprocal of the divisor.",
+  "diagram_visible": true
+}

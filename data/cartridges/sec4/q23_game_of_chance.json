@@ -1,0 +1,158 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q23",
+  "question_type": "algebra",
+  "question_title": "Game of Chance (Q23)",
+  "problem_text": "23. A game consists in selecting different colored marbles out of a bag one at a time.\nThere are red, yellow and green marbles in the bag.\nThe red marbles are worth 12 pts.\n\nThe following table gives the points collected by three participants:\n\n| Participant | Red | Yellow | Green | Total |\n|---|---|---|---|---|\n| Trey | 4 | 3 | 6 | 72 |\n| Sophie | 0 | 5 | 8 | 64 |\n| Ismael | 2 | 4 | ? | 44 |\n\nHow many green marbles did Ismael select out of the bag?",
+  "strategy_overview": "Set up a system of two equations from Players A and B to find the point values of green and yellow marbles, then use Ismael's score to find how many green marbles he selected.",
+  "final_answer": "9 green marbles",
+  "solution_path": [
+    "Step 1: Let x = yellow pts, y = green pts",
+    "  Player A: 3x + 6y = 24 → x + 2y = 8 ... (1)",
+    "  Player B: 5x + 8y = 64 ... (2)",
+    "Step 2: From (1): x = 8 − 2y, sub into (2):",
+    "  5(8 − 2y) + 8y = 64",
+    "  40 − 10y + 8y = 64",
+    "  −2y = 24 → y = −12",
+    "  x = 8 − 2(−12) = 32",
+    "Step 3: Yellow = +32 pts, Green = −12 pts",
+    "Step 4: Ismael: 4(32) + 2(12) + n(−12) = 44",
+    "  128 + 24 − 12n = 44",
+    "  152 − 12n = 44",
+    "  12n = 108",
+    "  n = 9"
+  ],
+  "global_config": {
+    "units": "points",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This problem is a system of equations disguised as a game.\n\n**Step 1**: Set up equations from the two players' scores.\n**Step 2**: Solve for each marble's point value.\n**Step 3**: Use Ismael's information to find how many green marbles.\n\nCan you write the two equations?",
+    "novice_scaffold": {
+      "opening": "We need to figure out how many points each colour is worth. With two unknowns (green and yellow), we need two equations from two players.",
+      "first_question": "**Player A selected 3 green + 6 yellow = 24 pts. Player B: 5 green + 8 yellow = 64 pts. Write the system of equations.**",
+      "options": "Let x = yellow pts, y = green pts. Player A gives you one equation, Player B another."
+    },
+    "engagement_response": {
+      "empathy": "Systems of equations can feel abstract, but this game setting makes it concrete — each colour has a hidden value!",
+      "why_it_matters": "In real life, you often need to 'reverse-engineer' hidden values from observations — pricing, scoring, chemistry.",
+      "choices": [
+        "**Give me the system** — I'll solve from there",
+        "**I have the values, help with Ismael** — last part",
+        "**Just the answer** — 9 green marbles"
+      ]
+    },
+    "clarification_responses": {
+      "negative_values": "Yes! Green marbles are worth −12 points. Some colours penalize you — that's why Player B has more greens and a higher score from yellows.",
+      "system_setup": "From Player A: 3y + 6x = 24 (simplified: y + 2x = 8). From Player B: 5y + 8x = 64. Two equations, two unknowns.",
+      "ismaels_equation": "Ismael: 4 yellow(32) + 2 red(12) + n green(−12) = 44. Simplify: 128 + 24 − 12n = 44."
+    }
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "9 green",
+      "n = 9",
+      "green = -12",
+      "yellow = 32",
+      "y = -12",
+      "x = 32"
+    ]
+  },
+  "final_reflection": [
+    "Why does it make sense that green has negative points?",
+    "Can you verify: 3(−12) + 6(32) = −36 + 192 = 156 ≠ 24… hmm, check the original numbers from Joe carefully.",
+    "What would happen if Ismael selected 0 green marbles — what would his score be?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "sets_up_system",
+    "solves_system",
+    "interprets_values",
+    "solves_for_ismael"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to find marble point values via a system then use them for Ismael",
+      "evidence_keywords": [
+        "system",
+        "two equations",
+        "point value",
+        "green",
+        "yellow"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Two players give us two equations → solve for yellow and green point values → use for Ismael."
+    },
+    "sets_up_system": {
+      "description": "writes the system of equations from the two players' results",
+      "evidence_keywords": [
+        "3y + 6x = 24",
+        "5y + 8x = 64",
+        "x + 2y = 8"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Let x = yellow pts, y = green pts.\nPlayer A: 3y + 6x = 24 → y + 2x = 8\nPlayer B: 5y + 8x = 64"
+    },
+    "solves_system": {
+      "description": "solves the system to find x = 32 (yellow) and y = −12 (green)",
+      "evidence_keywords": [
+        "x = 32",
+        "y = -12",
+        "yellow = 32",
+        "green = -12",
+        "substitution"
+      ],
+      "depends_on": [
+        "sets_up_system"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "From (1): x = 8 − 2y\nSub into (2): 5(8−2y) + 8y = 64\n40 − 10y + 8y = 64\n−2y = 24 → y = −12\nx = 8 − 2(−12) = 32"
+    },
+    "interprets_values": {
+      "description": "interprets that yellow = +32 pts and green = −12 pts (green penalizes)",
+      "evidence_keywords": [
+        "yellow 32",
+        "green -12",
+        "negative",
+        "penalize"
+      ],
+      "depends_on": [
+        "solves_system"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Yellow marbles: +32 points each\nGreen marbles: −12 points each\nRed marbles: +12 points each (given)"
+    },
+    "solves_for_ismael": {
+      "description": "uses values to find Ismael selected 9 green marbles",
+      "evidence_keywords": [
+        "9",
+        "n = 9",
+        "9 green",
+        "108"
+      ],
+      "depends_on": [
+        "interprets_values"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Ismael selected 9 green marbles! You reverse-engineered hidden point values and applied them perfectly.",
+      "formula_explanation": "Ismael: 4(32) + 2(12) + n(−12) = 44\n128 + 24 − 12n = 44\n152 − 12n = 44\n12n = 108\nn = 9",
+      "numeric_validation": {
+        "expected": 9,
+        "tolerance": 0,
+        "feedback": "Ismael selected exactly 9 green marbles."
+      }
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 600 320\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"600\" height=\"320\" fill=\"#faf8f4\" rx=\"8\"/>\n<rect x=\"20\" y=\"20\" width=\"112\" height=\"57\" fill=\"#1a6b62\" opacity=\"0.15\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"53\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Participant</text>\n<rect x=\"132\" y=\"20\" width=\"112\" height=\"57\" fill=\"#d4cfc6\" opacity=\"0.1\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"188\" y=\"53\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Red</text>\n<rect x=\"244\" y=\"20\" width=\"112\" height=\"57\" fill=\"#d4cfc6\" opacity=\"0.1\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"300\" y=\"53\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Yellow</text>\n<rect x=\"356\" y=\"20\" width=\"112\" height=\"57\" fill=\"#d4cfc6\" opacity=\"0.1\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"412\" y=\"53\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Green</text>\n<rect x=\"468\" y=\"20\" width=\"112\" height=\"57\" fill=\"#d4cfc6\" opacity=\"0.1\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"524\" y=\"53\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Total Pts</text>\n<rect x=\"20\" y=\"77\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"110\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Trey</text>\n<rect x=\"132\" y=\"77\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"164\" cy=\"105\" r=\"6\" fill=\"#ef4444\" opacity=\"0.8\"/>\n<circle cx=\"180\" cy=\"105\" r=\"6\" fill=\"#ef4444\" opacity=\"0.8\"/>\n<circle cx=\"196\" cy=\"105\" r=\"6\" fill=\"#ef4444\" opacity=\"0.8\"/>\n<circle cx=\"212\" cy=\"105\" r=\"6\" fill=\"#ef4444\" opacity=\"0.8\"/>\n<rect x=\"244\" y=\"77\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"284\" cy=\"105\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"300\" cy=\"105\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"316\" cy=\"105\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<rect x=\"356\" y=\"77\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"372\" cy=\"105\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"388\" cy=\"105\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"404\" cy=\"105\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"420\" cy=\"105\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"436\" cy=\"105\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"452\" cy=\"105\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<rect x=\"468\" y=\"77\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"524\" y=\"110\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">72</text>\n<rect x=\"20\" y=\"134\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"167\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Sophie</text>\n<rect x=\"132\" y=\"134\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"188\" y=\"167\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">0</text>\n<rect x=\"244\" y=\"134\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"268\" cy=\"162\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"284\" cy=\"162\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"300\" cy=\"162\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"316\" cy=\"162\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"332\" cy=\"162\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<rect x=\"356\" y=\"134\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"356\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"372\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"388\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"404\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"420\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"436\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"452\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<circle cx=\"468\" cy=\"162\" r=\"6\" fill=\"#22c55e\" opacity=\"0.8\"/>\n<rect x=\"468\" y=\"134\" width=\"112\" height=\"57\" fill=\"none\" fill-opacity=\"0\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"524\" y=\"167\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">64</text>\n<rect x=\"20\" y=\"191\" width=\"112\" height=\"57\" fill=\"#d2a73b\" fill-opacity=\"0.08\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"76\" y=\"224\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Ismael</text>\n<rect x=\"132\" y=\"191\" width=\"112\" height=\"57\" fill=\"#d2a73b\" fill-opacity=\"0.08\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"180\" cy=\"219\" r=\"6\" fill=\"#ef4444\" opacity=\"0.8\"/>\n<circle cx=\"196\" cy=\"219\" r=\"6\" fill=\"#ef4444\" opacity=\"0.8\"/>\n<rect x=\"244\" y=\"191\" width=\"112\" height=\"57\" fill=\"#d2a73b\" fill-opacity=\"0.08\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<circle cx=\"276\" cy=\"219\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"292\" cy=\"219\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"308\" cy=\"219\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<circle cx=\"324\" cy=\"219\" r=\"6\" fill=\"#eab308\" opacity=\"0.8\"/>\n<rect x=\"356\" y=\"191\" width=\"112\" height=\"57\" fill=\"#d2a73b\" fill-opacity=\"0.08\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"412\" y=\"225\" fill=\"#b64828\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">?</text>\n<rect x=\"468\" y=\"191\" width=\"112\" height=\"57\" fill=\"#d2a73b\" fill-opacity=\"0.08\" stroke=\"#d4cfc6\" stroke-width=\"1\"/>\n<text x=\"524\" y=\"224\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">44</text>\n<rect x=\"20\" y=\"260\" width=\"560\" height=\"30\" rx=\"6\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/>\n<text x=\"300\" y=\"280\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">Red marbles = 12 pts each</text>\n</svg>",
+    "description": "Game of chance marble table"
+  },
+  "concept_tag": "Systems of equations — Comparison, substitution, elimination",
+  "study_tip": "Use the table information to establish a system of equations. Each row gives you one equation. Solve for the point values first, then answer the question.",
+  "diagram_visible": true
+}

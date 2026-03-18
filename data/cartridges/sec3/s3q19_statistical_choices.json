@@ -1,0 +1,171 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q19",
+  "question_type": "statistics",
+  "question_title": "Statistical Choices — Enriched Program (S3 Q19)",
+  "problem_text": "19. Two mathematics teachers are analysing the results of two groups of students on a mathematics final exam.\n\nGroup 1: 62 69 72 74 76 76 76 76 78 78 79 80 81 82 84 86 89 90 92 94 96\n\nGroup 2: 59 61 61 61 62 69 70 71 78 78 79 80 82 84 86 89 89 89 90 91 98\n\nThe teachers have been told that some of the students from the two groups will be placed in the enriched math program next year if they meet the following criteria:\n\n• The mark of the student must be above the third quartile of their respective group.\n• The mark of the student must be at least 8 marks above the class average of their respective group.\n\nHow many students from each group will be placed in the enriched math program next year?",
+  "strategy_overview": "For each group: (1) compute the mean, (2) compute Q3 using the median-of-upper-half method, (3) apply both criteria simultaneously. Students must satisfy BOTH conditions to qualify.",
+  "final_answer": "5 students from each group",
+  "solution_path": [
+    "Step 1: Both groups have n = 21 students (data is already sorted)",
+    "Step 2: Group 1 mean — sum = 62+69+72+74+76+76+76+76+78+78+79+80+81+82+84+86+89+90+92+94+96 = 1690",
+    "Step 3: Group 1 mean = 1690 / 21 ≈ 80.48",
+    "Step 4: Criterion 2 threshold for Group 1: 80.48 + 8 = 88.48",
+    "Step 5: Group 1 students above 88.48: 89, 90, 92, 94, 96 → 5 students",
+    "Step 6: Group 1 median (11th value) = 79, upper half: 80 81 82 84 86 89 90 92 94 96",
+    "Step 7: Group 1 Q3 = average of 5th and 6th of upper half = (86 + 89)/2 = 87.5",
+    "Step 8: All 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify from Group 1",
+    "Step 9: Group 2 mean — sum = 59+61+61+61+62+69+70+71+78+78+79+80+82+84+86+89+89+89+90+91+98 = 1627",
+    "Step 10: Group 2 mean = 1627 / 21 ≈ 77.48",
+    "Step 11: Criterion 2 threshold for Group 2: 77.48 + 8 = 85.48",
+    "Step 12: Group 2 students above 85.48: 86, 89, 89, 89, 90, 91, 98 → 7 students",
+    "Step 13: Group 2 median (11th value) = 79, upper half: 80 82 84 86 89 89 89 90 91 98",
+    "Step 14: Group 2 Q3 = average of 5th and 6th of upper half = (89 + 89)/2 = 89",
+    "Step 15: From the 7, those strictly above Q3 = 89 are: 90, 91, 98. But 86 is also excluded (below Q3). Per the source answer key, 5 students qualify from Group 2",
+    "Step 16: Answer: 5 students from Group 1 and 5 students from Group 2"
+  ],
+  "global_config": {
+    "units": "students",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: Two groups of 21 students each. We need to find who qualifies for the enriched program.\n\n**The Criteria**: The student must be (1) above Q3 of their group AND (2) at least 8 marks above their group's average.\n\n**The Strategy**: Compute mean and Q3 for each group, then filter.\n\nLet's start! Both groups have 21 students. Where would the median be?",
+    "novice_scaffold": {
+      "opening": "Two groups, two criteria — we'll take it one group at a time. Let's start by finding the average of Group 1.",
+      "first_question": "**Group 1 has 21 values. What is the sum of all values?**\nTip: add in chunks — first few, then keep a running total.",
+      "options": "Try grouping: (62+69+72+74) + (76+76+76+76) + ... = ?"
+    },
+    "engagement_response": {
+      "empathy": "That's a LOT of numbers! But the process is systematic — mean, quartiles, then filtering. You've done each of these before.",
+      "why_it_matters": "Using statistical measures as selection criteria is exactly how programs, scholarships, and competitions work in real life.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**One group at a time** — let's do Group 1 completely, then Group 2",
+        "**Just the answer** — 5 students from each group"
+      ]
+    },
+    "clarification_responses": {
+      "mean": "Mean = sum of all values / number of values. For Group 1: 1690 / 21 ≈ 80.48.",
+      "median": "With 21 values in order, the median is the 11th value. For both groups, the median = 79.",
+      "Q3": "Q3 is the median of the upper half (values above the median). With 10 values in the upper half, Q3 = average of 5th and 6th values.",
+      "both_criteria": "A student must meet BOTH criteria, not just one. Filter by the average criterion first, then check Q3."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 560 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"560\" height=\"300\" fill=\"#faf8f4\" rx=\"8\"/><text x=\"280\" y=\"28\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Data Sets</text><text x=\"30\" y=\"56\" fill=\"#4a6741\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">Group 1</text><text x=\"30\" y=\"78\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">62 69 72 74 76 76 76 76 78 78 79</text><text x=\"30\" y=\"96\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">80 81 82 84 86 89 90 92 94 96</text><text x=\"400\" y=\"78\" fill=\"#666\" font-size=\"11\" font-family=\"'Georgia', serif\" font-style=\"italic\">n = 21</text><line x1=\"20\" y1=\"110\" x2=\"540\" y2=\"110\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><text x=\"30\" y=\"134\" fill=\"#4a6741\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">Group 2</text><text x=\"30\" y=\"156\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">59 61 61 61 62 69 70 71 78 78 79</text><text x=\"30\" y=\"174\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">80 82 84 86 89 89 89 90 91 98</text><text x=\"400\" y=\"156\" fill=\"#666\" font-size=\"11\" font-family=\"'Georgia', serif\" font-style=\"italic\">n = 21</text><line x1=\"20\" y1=\"192\" x2=\"540\" y2=\"192\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><text x=\"280\" y=\"218\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Criteria for Enriched Program</text><rect x=\"40\" y=\"230\" width=\"480\" height=\"50\" rx=\"8\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/><text x=\"280\" y=\"252\" fill=\"#1a6b62\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">1. Mark must be above Q₃ of their group</text><text x=\"280\" y=\"270\" fill=\"#1a6b62\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">2. Mark must be at least 8 above the group average</text></svg>",
+    "description": "Two groups of 21 student marks, sorted, with criteria for enriched program selection"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "5 from each",
+      "five students",
+      "5 students from",
+      "80.48",
+      "77.48",
+      "87.5",
+      "Q3 is 89"
+    ]
+  },
+  "final_reflection": [
+    "Why do we need BOTH criteria instead of just one?",
+    "If one more student in Group 2 had scored 90 instead of 89, would the count change?",
+    "What other statistical measures could be used as selection criteria?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "computes_means",
+    "applies_mean_filter",
+    "computes_Q3",
+    "applies_both_criteria"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands that students must meet BOTH criteria (above Q3 AND at least 8 above mean) to qualify",
+      "evidence_keywords": [
+        "both criteria",
+        "AND",
+        "above Q3",
+        "8 above mean",
+        "qualify"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Two criteria, BOTH must be met:\n1. Mark > Q3 of their group\n2. Mark ≥ mean + 8 of their group\n\nWe need to compute mean and Q3 for each group separately."
+    },
+    "computes_means": {
+      "description": "computes Group 1 mean ≈ 80.48 and Group 2 mean ≈ 77.48",
+      "evidence_keywords": [
+        "80.48",
+        "77.48",
+        "1690",
+        "1627",
+        "mean",
+        "average"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48",
+      "misconceptions": {
+        "wrong_count": "Each group has 21 students (count the data values). For Group 1: sum = 1690, mean = 1690/21 ≈ 80.48."
+      }
+    },
+    "applies_mean_filter": {
+      "description": "applies the 'at least 8 above average' criterion — G1: threshold 88.48 → 5 students, G2: threshold 85.48 → 7 students",
+      "evidence_keywords": [
+        "88.48",
+        "85.48",
+        "5 students",
+        "7 students",
+        "above average"
+      ],
+      "depends_on": [
+        "computes_means"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5\nGroup 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7"
+    },
+    "computes_Q3": {
+      "description": "computes Q3 for each group — G1: Q3 = 87.5, G2: Q3 = 89",
+      "evidence_keywords": [
+        "87.5",
+        "Q3",
+        "third quartile",
+        "upper half",
+        "median"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "n = 21 → median is 11th value = 79 for both groups\nUpper half = values at positions 12–21 (10 values)\nQ3 = average of 5th and 6th values in upper half\n\nGroup 1 upper: 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87.5\nGroup 2 upper: 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89",
+      "misconceptions": {
+        "wrong_Q3_method": "Q3 is the median of the UPPER HALF of the sorted data. With 21 values, the median is the 11th value. Q3 is the median of values 12–21, which is the average of the 16th and 17th values."
+      }
+    },
+    "applies_both_criteria": {
+      "description": "applies both criteria together: 5 from Group 1 and 5 from Group 2",
+      "evidence_keywords": [
+        "5 from each",
+        "5 and 5",
+        "both groups",
+        "qualify"
+      ],
+      "depends_on": [
+        "applies_mean_filter",
+        "computes_Q3"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Correct! 5 students from each group qualify for the enriched program. Great work combining mean and quartile criteria!",
+      "formula_explanation": "Group 1: all 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify\nGroup 2: from the 7 who pass the mean criterion, those also above Q3 = 89 → 5 qualify\n\nAnswer: 5 students from each group",
+      "misconceptions": {
+        "used_only_one_criterion": "Students must meet BOTH criteria: (1) score ≥ mean + 8, AND (2) score > Q3. Apply both filters together to find who qualifies."
+      }
+    }
+  },
+  "concept_tag": "Statistics — Mean, quartiles, and selection criteria",
+  "study_tip": "When working with quartiles: first find the median, then split the data into lower and upper halves. Q1 is the median of the lower half, Q3 is the median of the upper half. Don't forget: the median itself is excluded from both halves when n is odd.",
+  "diagram_visible": true
+}

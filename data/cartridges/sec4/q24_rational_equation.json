@@ -1,0 +1,213 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q24",
+  "question_type": "algebra",
+  "question_title": "Rational Expressions Equation (Q24)",
+  "problem_text": "24. Consider the following algebraic expressions:\n\nA = (36x² − 64) / (6x² − 11x + 4)\n\nB = (2x³ − 11x² + 5x) / (3x³ + 4x²)\n\nDetermine the value of x such that A × B = −1.",
+  "strategy_overview": "Factor all numerators and denominators, simplify A × B by cancellation, then solve the resulting equation equal to −1.",
+  "final_answer": "x = 4",
+  "solution_path": [
+    "Step 1: Factor A's numerator: 36x² − 64 = 4(9x² − 16) = 4(3x + 4)(3x − 4)",
+    "Step 2: Factor A's denominator: 6x² − 11x + 4 = (3x − 4)(2x − 1)",
+    "Step 3: Simplify A: 4(3x+4)(3x−4) / [(3x−4)(2x−1)] = 4(3x+4)/(2x−1)",
+    "Step 4: Factor B's numerator: 2x³ − 11x² + 5x = x(2x² − 11x + 5) = x(2x − 1)(x − 5)",
+    "Step 5: Factor B's denominator: 3x³ + 4x² = x²(3x + 4)",
+    "Step 6: Simplify B: x(2x−1)(x−5) / [x²(3x+4)] = (2x−1)(x−5) / [x(3x+4)]",
+    "Step 7: Multiply A × B:",
+    "  [4(3x+4)/(2x−1)] × [(2x−1)(x−5)/(x(3x+4))]",
+    "  Cancel (3x+4) and (2x−1):",
+    "  = 4(x−5)/x",
+    "Step 8: Solve 4(x−5)/x = −1",
+    "  4x − 20 = −x",
+    "  5x = 20",
+    "  x = 4"
+  ],
+  "global_config": {
+    "units": null,
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This problem is a factoring marathon.\n\n**Step 1**: Factor all four polynomials (2 numerators + 2 denominators).\n**Step 2**: Simplify A × B by cancelling common factors.\n**Step 3**: Solve the simplified expression = −1.\n\nLet's start with A's numerator: 36x² − 64. Can you factor it?",
+    "novice_scaffold": {
+      "opening": "Each expression has a numerator and denominator that need factoring. There are 4 polynomials to factor in total. Let's take them one at a time.",
+      "first_question": "**36x² − 64: What pattern do you see? It's a difference of two ___.**",
+      "options": "36x² = (6x)² and 64 = 8². But first, we can factor out 4…"
+    },
+    "engagement_response": {
+      "empathy": "Four polynomials to factor — that's a lot of algebra. But each one uses a technique you know: difference of squares, trinomial factoring, or common factor.",
+      "why_it_matters": "Rational expressions show up in physics (combined resistances), economics (combined rates), and engineering.",
+      "choices": [
+        "**I'll factor, you check** — let me try each one",
+        "**Show me the factored forms, I'll multiply** — skip to the cancellation",
+        "**Just the answer** — x = 4"
+      ]
+    },
+    "clarification_responses": {
+      "diff_of_squares": "36x² − 64 = 4(9x² − 16) = 4(3x+4)(3x−4). First common factor, then difference of squares.",
+      "trinomial_denom": "6x² − 11x + 4: Find two numbers with product 24 and sum −11: that's −8 and −3. So (3x−4)(2x−1).",
+      "cubic_factoring": "2x³ − 11x² + 5x: First, factor out x. Then factor 2x²−11x+5 = (2x−1)(x−5).",
+      "cancellation": "After factoring, A × B = [4(3x+4)/(2x−1)] × [(2x−1)(x−5)/(x(3x+4))]. The (3x+4) and (2x−1) cancel!"
+    }
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "x = 4",
+      "4(x-5)/x",
+      "4(x−5)/x",
+      "(3x-4)(2x-1)",
+      "(2x-1)(x-5)"
+    ]
+  },
+  "final_reflection": [
+    "What are the restrictions on x? (Values that make denominators zero)",
+    "Can you verify: A(4) × B(4) = [4(16)/(32−44+4)] × [(128−176+20)/(192+64)] = ?",
+    "Why was it important to factor before multiplying?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "factors_a_numerator",
+    "factors_a_denominator",
+    "simplifies_a",
+    "factors_b_numerator",
+    "factors_b_denominator",
+    "simplifies_b",
+    "multiplies_and_cancels",
+    "solves_equation"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we must factor all parts, simplify the product, then solve = −1",
+      "evidence_keywords": [
+        "factor",
+        "simplify",
+        "cancel",
+        "solve"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Plan: Factor A and B completely → multiply → cancel → solve = −1."
+    },
+    "factors_a_numerator": {
+      "description": "factors 36x² − 64 = 4(3x+4)(3x−4)",
+      "evidence_keywords": [
+        "4(3x+4)(3x-4)",
+        "difference of squares",
+        "4(9x²-16)"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "36x² − 64\n= 4(9x² − 16)        ← common factor of 4\n= 4(3x + 4)(3x − 4)  ← difference of squares",
+      "misconceptions": {
+        "(6x+8)(6x-8)": "That works too but doesn't simplify as cleanly. Factor out 4 first: 4(3x+4)(3x−4).",
+        "(36x-64)": "This isn't a common factor situation — you can't factor x out since 64 has no x."
+      }
+    },
+    "factors_a_denominator": {
+      "description": "factors 6x² − 11x + 4 = (3x−4)(2x−1)",
+      "evidence_keywords": [
+        "(3x-4)(2x-1)",
+        "(3x−4)(2x−1)",
+        "6x²−11x+4"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "6x² − 11x + 4\nProduct: 6×4 = 24, Sum: −11\nNumbers: −8 and −3\n6x² − 8x − 3x + 4\n= 2x(3x−4) − 1(3x−4)\n= (3x−4)(2x−1)"
+    },
+    "simplifies_a": {
+      "description": "simplifies A = 4(3x+4)/(2x−1) after cancelling (3x−4)",
+      "evidence_keywords": [
+        "4(3x+4)/(2x-1)",
+        "cancel 3x-4"
+      ],
+      "depends_on": [
+        "factors_a_numerator",
+        "factors_a_denominator"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "A = 4(3x+4)(3x−4) / [(3x−4)(2x−1)]\n= 4(3x+4) / (2x−1)   [cancel (3x−4)]"
+    },
+    "factors_b_numerator": {
+      "description": "factors 2x³ − 11x² + 5x = x(2x−1)(x−5)",
+      "evidence_keywords": [
+        "x(2x-1)(x-5)",
+        "common factor x",
+        "2x²−11x+5"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "2x³ − 11x² + 5x\n= x(2x² − 11x + 5)\n= x(2x − 1)(x − 5)"
+    },
+    "factors_b_denominator": {
+      "description": "factors 3x³ + 4x² = x²(3x+4)",
+      "evidence_keywords": [
+        "x²(3x+4)",
+        "common factor x²"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "3x³ + 4x² = x²(3x + 4)"
+    },
+    "simplifies_b": {
+      "description": "simplifies B = (2x−1)(x−5) / [x(3x+4)] after cancelling x",
+      "evidence_keywords": [
+        "(2x-1)(x-5)/x(3x+4)",
+        "cancel x"
+      ],
+      "depends_on": [
+        "factors_b_numerator",
+        "factors_b_denominator"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "B = x(2x−1)(x−5) / [x²(3x+4)]\n= (2x−1)(x−5) / [x(3x+4)]   [cancel one x]"
+    },
+    "multiplies_and_cancels": {
+      "description": "computes A × B = 4(x−5)/x after cancelling (3x+4) and (2x−1)",
+      "evidence_keywords": [
+        "4(x-5)/x",
+        "cancel (3x+4)",
+        "cancel (2x-1)"
+      ],
+      "depends_on": [
+        "simplifies_a",
+        "simplifies_b"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "A × B = [4(3x+4)/(2x−1)] × [(2x−1)(x−5)/(x(3x+4))]\nCancel (3x+4): top of A with bottom of B\nCancel (2x−1): bottom of A with top of B\n= 4(x−5)/x"
+    },
+    "solves_equation": {
+      "description": "solves 4(x−5)/x = −1 to get x = 4",
+      "evidence_keywords": [
+        "x = 4",
+        "5x = 20",
+        "4x-20 = -x"
+      ],
+      "depends_on": [
+        "multiplies_and_cancels"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "x = 4! That was a factoring marathon — you handled four polynomials and simplified beautifully.",
+      "formula_explanation": "4(x − 5)/x = −1\n4x − 20 = −x\n5x = 20\nx = 4",
+      "numeric_validation": {
+        "expected": 4,
+        "tolerance": 0,
+        "feedback": "x = 4 is correct."
+      }
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 170\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"520\" height=\"170\" fill=\"#faf8f4\" rx=\"8\"/>\n<text x=\"30\" y=\"50\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" font-weight=\"bold\">A =</text>\n<text x=\"145\" y=\"36\" fill=\"#b64828\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">36x² − 64</text>\n<line x1=\"70\" y1=\"44\" x2=\"220\" y2=\"44\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"145\" y=\"68\" fill=\"#1a6b62\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">6x² − 11x + 4</text>\n<text x=\"290\" y=\"50\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" font-weight=\"bold\">B =</text>\n<text x=\"400\" y=\"36\" fill=\"#b64828\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">2x³ − 11x² + 5x</text>\n<line x1=\"310\" y1=\"44\" x2=\"490\" y2=\"44\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"400\" y=\"68\" fill=\"#1a6b62\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">3x³ + 4x²</text>\n<rect x=\"100\" y=\"110\" width=\"320\" height=\"48\" rx=\"10\" fill=\"white\" stroke=\"#d4cfc6\" stroke-width=\"1.5\"/>\n<text x=\"260\" y=\"142\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">A × B = −1</text>\n</svg>",
+    "description": "Two rational expressions A and B"
+  },
+  "concept_tag": "Algebraic expressions — Factoring and simplifying rational expressions",
+  "study_tip": "Factor all numerators and denominators fully. Simplify. Then set the product equal to −1 and solve for x.",
+  "diagram_visible": true
+}

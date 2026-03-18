@@ -1,0 +1,176 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q01",
+  "question_type": "linear_relations",
+  "question_title": "Two Linear Equations (Q01)",
+  "problem_text": "1. The following two linear equations are given:\n\nl₁: x/r + y/s = 1\nl₂: -rx + sy - 1 = 0\n\nWhere r > 0 and s > 0.\n\nWhich of the following statements is true about the given lines?\n\nA) The lines are perpendicular.\nB) The lines are parallel and distinct.\nC) The lines are parallel and coincident.\nD) The lines are intersecting and non-perpendicular.",
+  "strategy_overview": "We need to determine the relative position of two lines. Strategy: (1) Isolate y in both equations to get slope-intercept form, (2) Compare slopes to determine if lines are parallel, perpendicular, or intersecting.",
+  "final_answer": "A",
+  "solution_path": [
+    "Step 1: Isolate y in l₁: x/r + y/s = 1 → y/s = 1 - x/r → y = s - (s/r)x",
+    "Step 2: Identify slope of l₁: m₁ = -s/r",
+    "Step 3: Isolate y in l₂: -rx + sy - 1 = 0 → sy = rx + 1 → y = (r/s)x + 1/s",
+    "Step 4: Identify slope of l₂: m₂ = r/s",
+    "Step 5: Check relationship: m₁ × m₂ = (-s/r)(r/s) = -1",
+    "Step 6: Since the product of slopes = -1, the lines are perpendicular"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Setup**: Two lines are given in different forms:\n• l₁: x/r + y/s = 1 (symmetric form)\n• l₂: -rx + sy - 1 = 0 (general form)\n\n**The Goal**: Determine the relationship between these two lines — are they parallel, perpendicular, or just intersecting?\n\n**The Strategy**: We need to find the SLOPE of each line, then compare them.\n\nLet's start: To find the slope, we need to rewrite each equation in which form?",
+    "novice_scaffold": {
+      "opening": "I get it — equations with letters like r and s instead of numbers can feel confusing. That's totally normal!",
+      "first_question": "**What form of a line lets you read the slope directly?**\nIs it y = mx + b? Or x/r + y/s = 1? Or ax + by + c = 0?",
+      "options": "Just answer that one thing. We'll build from there."
+    },
+    "engagement_response": {
+      "empathy": "I hear you — abstract algebra with r and s instead of real numbers can feel disconnected.",
+      "why_it_matters": "Here's the thing: when you master this, you can determine the relationship between ANY two lines without graphing. That's a massive shortcut on exams — no calculator, no graph paper, just pure logic.",
+      "choices": [
+        "**Skip and move on** — I won't hold it against you",
+        "**Try ONE more thing** — I'll show you the shortcut for checking perpendicularity",
+        "**Just the answer** — it's A (perpendicular), but you miss the method"
+      ]
+    },
+    "clarification_responses": {
+      "slope_intercept": "Slope-intercept form is y = mx + b, where m is the slope and b is the y-intercept. That's what we need to isolate in both equations.",
+      "perpendicular_rule": "Two lines are perpendicular when the product of their slopes equals -1. That is: m₁ × m₂ = -1, or equivalently, one slope is the negative reciprocal of the other.",
+      "parallel_rule": "Two lines are parallel when they have the same slope: m₁ = m₂. If they also have the same y-intercept, they're coincident (same line).",
+      "negative_reciprocal": "The negative reciprocal of a/b is -b/a. For example, the negative reciprocal of 3/4 is -4/3. The negative reciprocal of -s/r is r/s."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 480 300\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"480\" height=\"300\" fill=\"#faf8f4\" rx=\"8\"/>\n<rect x=\"30\" y=\"20\" width=\"420\" height=\"260\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/>\n<text x=\"60\" y=\"68\" fill=\"#b64828\" font-size=\"26\" font-family=\"'Georgia', serif\" font-style=\"italic\" font-weight=\"bold\">l</text>\n<text x=\"72\" y=\"74\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\">₁</text>\n<text x=\"90\" y=\"68\" fill=\"#172121\" font-size=\"26\" font-family=\"'Georgia', serif\">:</text>\n<text x=\"180\" y=\"55\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">x</text>\n<line x1=\"140\" y1=\"62\" x2=\"220\" y2=\"62\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"180\" y=\"84\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">r</text>\n<text x=\"240\" y=\"68\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\">+</text>\n<text x=\"310\" y=\"55\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">y</text>\n<line x1=\"270\" y1=\"62\" x2=\"350\" y2=\"62\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"310\" y=\"84\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">s</text>\n<text x=\"370\" y=\"68\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\">= 1</text>\n<text x=\"60\" y=\"168\" fill=\"#b64828\" font-size=\"26\" font-family=\"'Georgia', serif\" font-style=\"italic\" font-weight=\"bold\">l</text>\n<text x=\"72\" y=\"174\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\">₂</text>\n<text x=\"90\" y=\"168\" fill=\"#172121\" font-size=\"26\" font-family=\"'Georgia', serif\">:</text>\n<text x=\"130\" y=\"168\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\">−</text>\n<text x=\"155\" y=\"168\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" font-style=\"italic\">rx</text>\n<text x=\"200\" y=\"168\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\">+</text>\n<text x=\"230\" y=\"168\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" font-style=\"italic\">sy</text>\n<text x=\"270\" y=\"168\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\">− 1 = 0</text>\n<rect x=\"80\" y=\"215\" width=\"320\" height=\"42\" rx=\"8\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/>\n<text x=\"240\" y=\"243\" fill=\"#1a6b62\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">where r &gt; 0 and s &gt; 0</text>\n</svg>",
+    "description": "Two lines on a coordinate grid with right-angle marker"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is A",
+      "option A",
+      "perpendicular",
+      "product of slopes is -1",
+      "negative reciprocals"
+    ]
+  },
+  "final_reflection": [
+    "What form did you rewrite the equations in to find the slopes?",
+    "How do you check if two lines are perpendicular using slopes?",
+    "If m₁ = -s/r and m₂ = r/s, what is m₁ × m₂?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "isolates_y_line1",
+    "identifies_slope1",
+    "isolates_y_line2",
+    "identifies_slope2",
+    "checks_relationship",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to determine the relationship between two lines by comparing their slopes",
+      "evidence_keywords": [
+        "slope",
+        "compare",
+        "parallel",
+        "perpendicular",
+        "relationship"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "To determine how two lines relate to each other, we compare their slopes:\n• Same slopes → parallel\n• Slopes multiply to -1 → perpendicular\n• Different slopes that don't multiply to -1 → intersecting\n\nSo our first job is: find the slope of each line."
+    },
+    "isolates_y_line1": {
+      "description": "rewrites l₁ in slope-intercept form: y = s - (s/r)x",
+      "evidence_keywords": [
+        "y = s",
+        "s/r",
+        "isolate",
+        "rearrange l1"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Starting with l₁: x/r + y/s = 1\n\nMove x/r to the right:\ny/s = 1 - x/r\n\nMultiply both sides by s:\ny = s - (s/r)x\n\nRearranged: y = -(s/r)x + s\n\nNow we can read the slope!"
+    },
+    "identifies_slope1": {
+      "description": "identifies slope of l₁ as -s/r",
+      "evidence_keywords": [
+        "-s/r",
+        "slope is negative s over r",
+        "m1"
+      ],
+      "depends_on": [
+        "isolates_y_line1"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "In y = mx + b form, y = -(s/r)x + s\n\nThe coefficient of x is the slope:\nm₁ = -s/r"
+    },
+    "isolates_y_line2": {
+      "description": "rewrites l₂ in slope-intercept form: y = (r/s)x + 1/s",
+      "evidence_keywords": [
+        "y = r/s",
+        "r/s",
+        "isolate l2"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Starting with l₂: -rx + sy - 1 = 0\n\nMove -rx and -1 to the right:\nsy = rx + 1\n\nDivide both sides by s:\ny = (r/s)x + 1/s\n\nNow we can read this slope too!"
+    },
+    "identifies_slope2": {
+      "description": "identifies slope of l₂ as r/s",
+      "evidence_keywords": [
+        "r/s",
+        "slope is r over s",
+        "m2"
+      ],
+      "depends_on": [
+        "isolates_y_line2"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "In y = mx + b form, y = (r/s)x + 1/s\n\nThe coefficient of x is the slope:\nm₂ = r/s"
+    },
+    "checks_relationship": {
+      "description": "multiplies slopes: (-s/r)(r/s) = -1, confirming perpendicularity",
+      "evidence_keywords": [
+        "-1",
+        "multiply",
+        "product",
+        "negative reciprocal"
+      ],
+      "depends_on": [
+        "identifies_slope1",
+        "identifies_slope2"
+      ],
+      "state": "BLOCKED",
+      "misconceptions": {
+        "same slope": "Check again: m₁ = -s/r and m₂ = r/s. These are NOT the same — one has a negative sign. They're negative reciprocals!",
+        "not perpendicular": "Try multiplying the slopes: (-s/r) × (r/s). The r's cancel, the s's cancel, and the negative stays. What do you get?"
+      },
+      "formula_explanation": "Let's multiply the slopes:\n\nm₁ × m₂ = (-s/r) × (r/s)\n\nThe s in the numerator of the first cancels with s in the denominator of the second.\nThe r in the denominator of the first cancels with r in the numerator of the second.\n\n= -1\n\nSince the product of the slopes equals -1, the lines are perpendicular!"
+    },
+    "identifies_answer": {
+      "description": "selects answer A: the lines are perpendicular",
+      "evidence_keywords": [
+        "a",
+        "option a"
+      ],
+      "validation_pattern": "\\b[Aa]\\b",
+      "auto_celebrate": "Correct! The lines are perpendicular because the product of their slopes is -1. Great algebraic manipulation!",
+      "depends_on": [
+        "checks_relationship"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "If m₁ × m₂ = -1, the lines are perpendicular."
+    }
+  },
+  "concept_tag": "Relative position of lines",
+  "study_tip": "The slopes of perpendicular lines are negative reciprocals. The slopes of parallel lines are identical. Isolate 'y' and compare slopes. Distinct means different y-intercepts; coincident means identical y-intercepts.",
+  "diagram_visible": true
+}

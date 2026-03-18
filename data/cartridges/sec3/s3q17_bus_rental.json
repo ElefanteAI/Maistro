@@ -1,0 +1,182 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q17",
+  "question_type": "linear_relations",
+  "question_title": "Renting a School Bus (S3 Q17)",
+  "problem_text": "17. A group of friends is organizing an excursion. They need to rent a school bus.\n\nOption 1 — Travel Wit Us:\n  Km travelled:  5     8     11    14\n  Cost (\\$):      260   296   332   368\n\nOption 2 — Get There Quick:\n  People travelling:  2     3     4\n  Cost per person:    300   200   150\n\nThere are 25 people travelling and a total distance of 60 km will be covered.\n\nIf they choose option 1, the friends will split the total cost evenly.\n\nAccording to the information given, which option should the group of friends select? Explain.",
+  "strategy_overview": "Determine the mathematical model for each option: Option 1 is a linear function (y = 12x + 200), Option 2 is an inverse variation (y = 600/x). Compute the cost per person for 25 people at 60 km, then compare.",
+  "final_answer": "Option 2 ($24/person vs $36.80/person)",
+  "solution_path": [
+    "Step 1: Find the rule for Option 1 — compute slope: a = (296 − 260)/(8 − 5) = 36/3 = 12",
+    "Step 2: Find y-intercept: 296 = 12(8) + b → b = 296 − 96 = 200",
+    "Step 3: Rule for Option 1: y = 12x + 200",
+    "Step 4: Cost for 60 km: y = 12(60) + 200 = 720 + 200 = 920",
+    "Step 5: Cost per person (25 people): 920 / 25 = $36.80",
+    "Step 6: Find the rule for Option 2 — check if xy = constant: 2 × 300 = 600, 3 × 200 = 600, 4 × 150 = 600",
+    "Step 7: Rule for Option 2: y = 600/x (inverse variation)",
+    "Step 8: Cost per person for 25 people: y = 600/25 = $24",
+    "Step 9: Compare: $24 < $36.80 → Option 2 is cheaper"
+  ],
+  "global_config": {
+    "units": "$",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: Two bus rental options with different pricing models.\n\n**The Goal**: Find the cost per person for each option and pick the cheaper one.\n\n**The Strategy**: First, identify whether each option is linear or inverse. Then calculate.\n\nLet's start: Look at Option 1's table. As km goes up by 3, what happens to cost?",
+    "novice_scaffold": {
+      "opening": "Two companies, two different pricing models. We need to figure out what TYPE of function each one is.",
+      "first_question": "**In Option 1, cost goes from 260 to 296 when km goes from 5 to 8. What is the rate of change?**\nUse the slope formula: a = (y₂ − y₁)/(x₂ − x₁).",
+      "options": "Calculate: (296 − 260)/(8 − 5) = ?"
+    },
+    "engagement_response": {
+      "empathy": "Two different function types in one problem — that's a lot to juggle. But each one follows a familiar pattern.",
+      "why_it_matters": "Comparing options with different models (linear vs inverse) is exactly what you do when shopping, choosing a phone plan, or hiring a service. This is real math.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**One option at a time** — let's solve Option 1 first, then Option 2",
+        "**Just the answer** — Option 2 at $24/person vs $36.80/person"
+      ]
+    },
+    "clarification_responses": {
+      "linear_vs_inverse": "Linear: constant rate of change (slope). Inverse: the product x × y is constant (k). Check both patterns against the data.",
+      "slope": "Slope = change in y / change in x. For Option 1: (296 − 260)/(8 − 5) = 36/3 = 12.",
+      "inverse_variation": "If x × y = same number for all data points, it's inverse variation: y = k/x. For Option 2: 2×300 = 600, 3×200 = 600, 4×150 = 600.",
+      "cost_per_person": "For Option 1, the total cost is split among 25 people: $920/25 = $36.80 each."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 310\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"310\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"280\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"42\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Option 1: Travel Wit Us</text><text x=\"100\" y=\"68\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Km</text><text x=\"200\" y=\"68\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">5</text><text x=\"270\" y=\"68\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">8</text><text x=\"340\" y=\"68\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">11</text><text x=\"410\" y=\"68\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">14</text><text x=\"100\" y=\"92\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Cost ($)</text><text x=\"200\" y=\"92\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">260</text><text x=\"270\" y=\"92\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">296</text><text x=\"340\" y=\"92\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">332</text><text x=\"410\" y=\"92\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">368</text><line x1=\"40\" y1=\"110\" x2=\"480\" y2=\"110\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><text x=\"260\" y=\"138\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Option 2: Get There Quick</text><text x=\"130\" y=\"164\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">People</text><text x=\"250\" y=\"164\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">2</text><text x=\"330\" y=\"164\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">3</text><text x=\"410\" y=\"164\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">4</text><text x=\"130\" y=\"188\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">$/person</text><text x=\"250\" y=\"188\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">300</text><text x=\"330\" y=\"188\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">200</text><text x=\"410\" y=\"188\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">150</text><line x1=\"40\" y1=\"206\" x2=\"480\" y2=\"206\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><rect x=\"80\" y=\"220\" width=\"360\" height=\"60\" rx=\"8\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/><text x=\"260\" y=\"242\" fill=\"#1a6b62\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">25 people  •  60 km distance</text><text x=\"260\" y=\"264\" fill=\"#1a6b62\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">Which option is cheaper per person?</text></svg>",
+    "description": "Two bus rental options: Option 1 cost table by kilometers, Option 2 cost-per-person table by number of people"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "option 2",
+      "second option",
+      "$24",
+      "$36.80",
+      "920 divided by 25",
+      "600/25"
+    ]
+  },
+  "final_reflection": [
+    "How did you know Option 1 was linear and Option 2 was inverse?",
+    "What would happen if 50 people were travelling instead of 25?",
+    "At what number of km would Option 1 become cheaper than Option 2?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_option1_rule",
+    "computes_option1_cost",
+    "finds_option2_rule",
+    "computes_option2_cost",
+    "compares_and_concludes"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to find the cost per person for each option and compare",
+      "evidence_keywords": [
+        "compare",
+        "cost per person",
+        "cheaper",
+        "two options"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "We need to:\n1. Find the rule for each option\n2. Calculate the cost per person for 25 people / 60 km\n3. Compare and choose the cheaper option"
+    },
+    "finds_option1_rule": {
+      "description": "determines Option 1 is linear: y = 12x + 200",
+      "evidence_keywords": [
+        "y = 12x + 200",
+        "slope 12",
+        "b = 200",
+        "linear"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Slope: a = (296 − 260)/(8 − 5) = 36/3 = 12\n\nFind b: 296 = 12(8) + b → b = 200\n\nRule: y = 12x + 200",
+      "misconceptions": {
+        "wrong_function_type": "Option 1 shows a CONSTANT rate of change (the cost goes up by the same amount per km). That means it's a LINEAR function y = ax + b, not inverse variation."
+      }
+    },
+    "computes_option1_cost": {
+      "description": "computes total cost = $920, per person = $36.80",
+      "evidence_keywords": [
+        "920",
+        "36.80",
+        "60 km",
+        "25 people"
+      ],
+      "depends_on": [
+        "finds_option1_rule"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 36.8,
+        "tolerance": 0.1,
+        "feedback_if_wrong": "y = 12(60) + 200 = 920. Split among 25: $920/25 = $36.80 per person."
+      },
+      "formula_explanation": "Total cost: y = 12(60) + 200 = $920\n\nPer person: 920 / 25 = $36.80"
+    },
+    "finds_option2_rule": {
+      "description": "determines Option 2 is inverse variation: y = 600/x (since x × y = 600 for all data points)",
+      "evidence_keywords": [
+        "600/x",
+        "inverse",
+        "product is 600",
+        "600"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Check if x × y = constant:\n2 × 300 = 600 ✓\n3 × 200 = 600 ✓\n4 × 150 = 600 ✓\n\nYes! It's inverse variation: y = 600/x",
+      "misconceptions": {
+        "not_inverse": "Look at the pattern: 5 × 120 = 600, 10 × 60 = 600, 15 × 40 = 600. The product is always 600. That's INVERSE variation: y = 600/x."
+      }
+    },
+    "computes_option2_cost": {
+      "description": "computes cost per person = 600/25 = $24",
+      "evidence_keywords": [
+        "24",
+        "600/25",
+        "per person"
+      ],
+      "depends_on": [
+        "finds_option2_rule"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 24,
+        "tolerance": 0.1,
+        "feedback_if_wrong": "y = 600/25 = $24 per person."
+      },
+      "formula_explanation": "y = 600/25 = $24 per person"
+    },
+    "compares_and_concludes": {
+      "description": "compares $36.80 vs $24 and concludes Option 2 is cheaper",
+      "evidence_keywords": [
+        "option 2",
+        "cheaper",
+        "24 < 36.80",
+        "second option"
+      ],
+      "depends_on": [
+        "computes_option1_cost",
+        "computes_option2_cost"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Correct! Option 2 at $24/person is much cheaper than Option 1 at $36.80/person. Great comparison of linear and inverse functions!",
+      "formula_explanation": "Option 1: $36.80 per person\nOption 2: $24.00 per person\n\n$24 < $36.80 → Choose Option 2.",
+      "misconceptions": {
+        "compared_wrong_values": "Make sure you're comparing the cost PER PERSON, not the total cost. Option 1: $920 ÷ 25 = $36.80/person. Option 2: $600 ÷ 25 = $24/person."
+      }
+    }
+  },
+  "concept_tag": "Relations and functions — Linear and inverse variation",
+  "study_tip": "When given a table, always check BOTH patterns: constant rate of change (linear) and constant product (inverse). This tells you which model to use.",
+  "diagram_visible": true
+}

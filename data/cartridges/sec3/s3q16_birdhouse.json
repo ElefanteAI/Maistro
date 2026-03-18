@@ -1,0 +1,183 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q16",
+  "question_type": "geometry",
+  "question_title": "Birdhouse Painting — Surface Area (S3 Q16)",
+  "problem_text": "16. BIRDHOUSE PAINTING\n\nNick builds birdhouses and sells them. The birdhouse is made of a rectangular prism topped by a pyramid.\n\n• Base of the prism: 12 cm × 12 cm\n• Height of the prism: 26 cm\n• Height of the pyramid: 8 cm\n• Diameter of the circular opening: 4 cm\n\nNick has to paint the birdhouses before he sells them. He has 10 houses to paint.\n\nIf the cost for the paint is \\$25/m², how much will it cost to paint all ten houses?",
+  "strategy_overview": "Compute the paintable surface area of one birdhouse: prism base + 4 lateral faces + pyramid lateral area − circular opening. Convert cm² to m², multiply by 10 houses, then by the cost per m².",
+  "final_answer": "Approximately $40.49",
+  "solution_path": [
+    "Step 1: Prism base (bottom): 12 × 12 = 144 cm²",
+    "Step 2: Prism lateral area: 4 sides × (12 × 26) = 4 × 312 = 1248 cm²",
+    "Step 3: Total prism surface (bottom + lateral, top is covered by pyramid): 144 + 1248 = 1392 cm²",
+    "Step 4: Pyramid slant height — using Pythagorean theorem: s² = 8² + 6² = 64 + 36 = 100 → s = 10 cm (6 = half of base 12)",
+    "Step 5: Pyramid lateral area: (perimeter × slant height)/2 = (48 × 10)/2 = 240 cm²",
+    "Step 6: Circular opening area: π(2)² = 4π ≈ 12.57 cm²",
+    "Step 7: One birdhouse paintable area: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
+    "Step 8: Convert to m²: 1619.43 / 10000 ≈ 0.1619 m²",
+    "Step 9: Cost for 10 houses: 10 × 0.1619 × $25 ≈ $40.49"
+  ],
+  "global_config": {
+    "units": "$",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: A birdhouse made of a rectangular prism + a pyramid on top, with a circular opening.\n\n**The Goal**: Find the cost to paint 10 birdhouses at $25/m².\n\n**The Strategy**: Compute paintable surface area, convert to m², multiply by cost.\n\nLet's start: What surfaces need painting on the prism part?",
+    "novice_scaffold": {
+      "opening": "The birdhouse has three parts to think about: the box (prism), the roof (pyramid), and the hole (circle to subtract).",
+      "first_question": "**The prism has a 12×12 cm base and is 26 cm tall. What is the lateral area (the 4 side walls)?**\n4 rectangles, each 12 cm wide and 26 cm tall.",
+      "options": "Lateral = 4 × (12 × 26) = ?"
+    },
+    "engagement_response": {
+      "empathy": "This problem combines three different 3D shapes — prism, pyramid, and circle. It seems complex, but we're just computing areas and adding them up.",
+      "why_it_matters": "Surface area calculations are used in manufacturing, packaging, and any project that involves covering or painting objects.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**Shape by shape** — prism first, then pyramid, then subtract the circle",
+        "**Just the answer** — approximately $40.49"
+      ]
+    },
+    "clarification_responses": {
+      "prism_surface": "The prism has: 1 bottom face (12×12 = 144), 4 lateral faces (4×12×26 = 1248). The top face is covered by the pyramid, so we don't paint it.",
+      "slant_height": "The pyramid's slant height forms a right triangle: vertical height = 8, horizontal = half of base = 6. So s = √(8²+6²) = √100 = 10 cm.",
+      "pyramid_lateral": "Pyramid lateral area = (base perimeter × slant height)/2 = (4×12 × 10)/2 = 240 cm².",
+      "unit_conversion": "1 m = 100 cm, so 1 m² = 10000 cm². Divide cm² by 10000 to get m²."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 380 410\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"410\" fill=\"#faf8f4\" rx=\"8\"/><path d=\"M 100 350 L 220 350 L 220 150 L 100 150 Z\" fill=\"#F0EBE3\" stroke=\"black\" stroke-width=\"1\"/><path d=\"M 220 350 L 270 310 L 270 110 L 220 150 Z\" fill=\"#F0EBE3\" stroke=\"black\" stroke-width=\"1\"/><path d=\"M 100 150 L 220 150 L 185 50 Z\" fill=\"#F0EBE3\" stroke=\"black\" stroke-width=\"1\"/><path d=\"M 220 150 L 270 110 L 185 50 Z\" fill=\"#D3D1CB\" stroke=\"black\" stroke-width=\"1\"/><circle cx=\"160\" cy=\"250\" r=\"20\" fill=\"#faf8f4\" stroke=\"black\" stroke-width=\"1\"/><text x=\"160\" y=\"280\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"black\">ø 4 cm</text><line x1=\"290\" y1=\"150\" x2=\"290\" y2=\"350\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"150\" x2=\"294\" y2=\"150\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"350\" x2=\"294\" y2=\"350\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"300\" y=\"254\" font-family=\"sans-serif\" font-size=\"14\" fill=\"black\">26 cm</text><line x1=\"290\" y1=\"50\" x2=\"290\" y2=\"130\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"50\" x2=\"294\" y2=\"50\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"130\" x2=\"294\" y2=\"130\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"300\" y=\"94\" font-family=\"sans-serif\" font-size=\"14\" fill=\"black\">h = 8 cm</text><line x1=\"100\" y1=\"370\" x2=\"220\" y2=\"370\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"100\" y1=\"366\" x2=\"100\" y2=\"374\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"220\" y1=\"366\" x2=\"220\" y2=\"374\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"160\" y=\"389\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"black\">12 cm</text><line x1=\"230\" y1=\"360\" x2=\"280\" y2=\"320\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"228\" y1=\"357\" x2=\"232\" y2=\"363\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"278\" y1=\"317\" x2=\"282\" y2=\"323\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"260\" y=\"350\" font-family=\"sans-serif\" font-size=\"14\" fill=\"black\">12 cm</text></svg>",
+    "description": "3D isometric birdhouse: rectangular prism (12×12×26 cm) with depth face, topped by pyramid (h=8 cm), circular opening (ø 4 cm)"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "$40.49",
+      "40.49",
+      "1619",
+      "slant height 10",
+      "0.162 m²",
+      "240 cm²"
+    ]
+  },
+  "final_reflection": [
+    "Why do we not count the top face of the prism in the surface area?",
+    "How did the Pythagorean theorem help us find the pyramid's slant height?",
+    "What would happen to the cost if the base were 15×15 instead of 12×12?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "computes_prism_area",
+    "finds_slant_height",
+    "computes_pyramid_area",
+    "subtracts_opening",
+    "computes_total_cost"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands the birdhouse is a prism + pyramid, we need paintable area minus the opening, then convert and cost",
+      "evidence_keywords": [
+        "prism",
+        "pyramid",
+        "subtract circle",
+        "paint",
+        "surface area"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Paintable area = prism (bottom + 4 walls) + pyramid (lateral) − circle opening\n\nThen: convert cm² → m² → multiply by $25/m² → multiply by 10 houses"
+    },
+    "computes_prism_area": {
+      "description": "computes prism surface: bottom 144 + lateral 1248 = 1392 cm²",
+      "evidence_keywords": [
+        "1392",
+        "1248",
+        "144",
+        "lateral",
+        "prism"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Bottom face: 12 × 12 = 144 cm²\nLateral: 4 × (12 × 26) = 4 × 312 = 1248 cm²\n(Top face not counted — covered by pyramid)\n\nPrism total: 144 + 1248 = 1392 cm²"
+    },
+    "finds_slant_height": {
+      "description": "uses Pythagorean theorem: s = √(8² + 6²) = 10 cm",
+      "evidence_keywords": [
+        "slant height",
+        "10",
+        "100",
+        "8 and 6"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "The pyramid's slant height forms a right triangle:\n• Vertical leg = pyramid height = 8 cm\n• Horizontal leg = half of base = 12/2 = 6 cm\n\ns² = 8² + 6² = 64 + 36 = 100\ns = 10 cm",
+      "misconceptions": {
+        "used_wrong_dimensions": "The slant height uses the pyramid height (8 cm) and half the base (12/2 = 6 cm) in the Pythagorean theorem: s = √(8² + 6²) = √100 = 10 cm."
+      }
+    },
+    "computes_pyramid_area": {
+      "description": "computes pyramid lateral area: (48 × 10)/2 = 240 cm²",
+      "evidence_keywords": [
+        "240",
+        "pyramid",
+        "lateral area",
+        "48 × 10"
+      ],
+      "depends_on": [
+        "finds_slant_height"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Pyramid lateral area = (P × s)/2\nP = base perimeter = 4 × 12 = 48 cm\ns = 10 cm\n\nA = (48 × 10)/2 = 240 cm²"
+    },
+    "subtracts_opening": {
+      "description": "subtracts circular opening: π(2)² ≈ 12.57 cm²; total per house ≈ 1619.43 cm²",
+      "evidence_keywords": [
+        "12.57",
+        "12.56",
+        "1619",
+        "circle",
+        "opening"
+      ],
+      "depends_on": [
+        "computes_prism_area",
+        "computes_pyramid_area"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Circle area: A = πr² = π(2)² = 4π ≈ 12.57 cm²\n\nPaintable area per house: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
+      "misconceptions": {
+        "forgot_to_subtract": "The circular entrance hole is NOT painted. You need to subtract its area (π × 2² ≈ 12.57 cm²) from the total paintable surface."
+      }
+    },
+    "computes_total_cost": {
+      "description": "converts to m² and computes cost for 10 houses ≈ $40.49",
+      "evidence_keywords": [
+        "40.49",
+        "40.5",
+        "0.162",
+        "m²",
+        "10 houses",
+        "25"
+      ],
+      "depends_on": [
+        "subtracts_opening"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "That's right! About $40.49 to paint all 10 birdhouses. You handled a composite solid, unit conversion, and cost calculation — excellent!",
+      "numeric_validation": {
+        "expected": 40.49,
+        "tolerance": 1.0,
+        "feedback_if_wrong": "Per house: 1619.43 cm² = 0.161943 m²\n10 houses: 1.61943 m²\nCost: 1.61943 × $25 ≈ $40.49"
+      },
+      "formula_explanation": "Convert: 1619.43 cm² ÷ 10000 = 0.161943 m²\n10 houses: 10 × 0.161943 = 1.61943 m²\nCost: 1.61943 × $25 ≈ $40.49",
+      "misconceptions": {
+        "forgot_unit_conversion": "The paint cost is per m², but your area is in cm². Convert: divide by 10,000 (since 1 m² = 10,000 cm²) before multiplying by $25."
+      }
+    }
+  },
+  "concept_tag": "Geometry — Surface area of composite solids",
+  "study_tip": "For composite solids: compute each part separately, then combine. Remember to subtract shared faces (e.g., the top of the prism hidden by the pyramid's base) and any openings.",
+  "diagram_visible": true
+}

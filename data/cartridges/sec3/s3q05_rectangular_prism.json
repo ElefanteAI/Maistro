@@ -1,0 +1,147 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q05",
+  "question_type": "geometry",
+  "question_title": "Surface Area of a Rectangular Prism (S3 Q5)",
+  "problem_text": "5. The following rectangular prism is given:\n\n• Width: $2x$\n• Length: $(x + 2)$\n• Height: $(x + 1)$\n\nWhich of the following algebraic expressions corresponds to the surface area of the given prism?\n\nA) $10x^{2} + 10x + 4$\nB) $10x^{2} + 18x + 4$\nC) $10x^{2} + 4x + 18$\nD) $10x^{2} + 14x + 4$",
+  "strategy_overview": "Use the surface area formula for a rectangular prism: A = 2(base area) + (base perimeter) × height. The base is 2x by (x+2), height is (x+1). Expand and simplify.",
+  "final_answer": "B) 10x² + 18x + 4",
+  "solution_path": [
+    "Step 1: Surface area formula: A = 2·A_base + P_base × height",
+    "Step 2: Base area: A_base = 2x(x + 2) = 2x² + 4x",
+    "Step 3: Base perimeter: P_base = 2(2x) + 2(x + 2) = 4x + 2x + 4 = 6x + 4",
+    "Step 4: A = 2(2x² + 4x) + (6x + 4)(x + 1)",
+    "Step 5: A = 4x² + 8x + 6x² + 6x + 4x + 4",
+    "Step 6: A = 10x² + 18x + 4"
+  ],
+  "global_config": {
+    "units": "",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Shape**: A rectangular prism (box) with algebraic dimensions.\n\n**The Goal**: Find the algebraic expression for the total surface area.\n\n**The Strategy**: Use the formula A = 2(base area) + (perimeter of base) × height.\n\nLet's start: What is the area of the base rectangle (2x by (x+2))?",
+    "novice_scaffold": {
+      "opening": "A rectangular prism has 6 faces: 2 bases (top/bottom) and 4 lateral faces. The surface area formula handles all of them.",
+      "first_question": "**The base is a rectangle with width 2x and length (x + 2). What is the base area?**\nMultiply: 2x × (x + 2) = ?",
+      "options": "Distribute: 2x(x + 2) = 2x² + ?"
+    },
+    "engagement_response": {
+      "empathy": "Algebraic dimensions make this trickier than plain numbers, but the formula is exactly the same — just expand and simplify.",
+      "why_it_matters": "Surface area is essential for packaging, construction, and any problem involving how much material covers a 3D shape.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**Step by step** — base area, perimeter, then combine",
+        "**Just the answer** — B) 10x² + 18x + 4"
+      ]
+    },
+    "clarification_responses": {
+      "surface_area_formula": "For a rectangular prism: A_total = 2(base area) + (perimeter of base) × height\nThis accounts for 2 bases + 4 lateral faces.",
+      "base_area": "Base = 2x × (x + 2) = 2x² + 4x",
+      "perimeter": "Perimeter of base = 2(2x) + 2(x + 2) = 4x + 2x + 4 = 6x + 4",
+      "expanding": "Distribute (6x + 4)(x + 1) using FOIL: 6x² + 6x + 4x + 4 = 6x² + 10x + 4"
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 420 320\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"420\" height=\"320\" fill=\"#faf8f4\" rx=\"8\"/><polygon points=\"120,200 280,200 280,100 120,100\" fill=\"#e8e4dc\" stroke=\"#4a6741\" stroke-width=\"2\"/><polygon points=\"280,200 350,160 350,60 280,100\" fill=\"#d4cfc6\" stroke=\"#4a6741\" stroke-width=\"2\"/><polygon points=\"120,100 190,60 350,60 280,100\" fill=\"#cdc8be\" stroke=\"#4a6741\" stroke-width=\"2\"/><line x1=\"120\" y1=\"200\" x2=\"120\" y2=\"100\" stroke=\"#4a6741\" stroke-width=\"2\"/><text x=\"90\" y=\"158\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\" text-anchor=\"end\">x + 1</text><text x=\"200\" y=\"228\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\" text-anchor=\"middle\">x + 2</text><text x=\"330\" y=\"190\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">2x</text></svg>",
+    "description": "Rectangular prism with dimensions 2x (depth), (x+2) (width), and (x+1) (height)"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "10x² + 18x + 4",
+      "answer is B",
+      "option B",
+      "6x + 4",
+      "perimeter is 6x"
+    ]
+  },
+  "final_reflection": [
+    "Why does the formula use 2 times the base area plus the perimeter times the height?",
+    "What would change in the formula if we used a different face as the 'base'?",
+    "If x = 3, what would the numerical surface area be?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_base_area",
+    "finds_base_perimeter",
+    "computes_surface_area",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to find the total surface area of a rectangular prism with algebraic dimensions",
+      "evidence_keywords": [
+        "surface area",
+        "prism",
+        "six faces",
+        "formula",
+        "2 bases"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Surface area of a rectangular prism:\nA_total = 2(base area) + (base perimeter) × height\n\nDimensions: base = 2x by (x+2), height = (x+1)"
+    },
+    "finds_base_area": {
+      "description": "computes base area = 2x(x + 2) = 2x² + 4x",
+      "evidence_keywords": [
+        "2x² + 4x",
+        "base area",
+        "2x times x+2"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Base area = length × width\n= 2x × (x + 2)\n= 2x² + 4x"
+    },
+    "finds_base_perimeter": {
+      "description": "computes base perimeter = 2(2x) + 2(x+2) = 6x + 4",
+      "evidence_keywords": [
+        "6x + 4",
+        "perimeter",
+        "4x + 2x + 4"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Perimeter = 2(length) + 2(width)\n= 2(2x) + 2(x + 2)\n= 4x + 2x + 4\n= 6x + 4"
+    },
+    "computes_surface_area": {
+      "description": "puts it all together: 2(2x²+4x) + (6x+4)(x+1) = 10x² + 18x + 4",
+      "evidence_keywords": [
+        "10x²",
+        "18x",
+        "10x² + 18x + 4"
+      ],
+      "depends_on": [
+        "finds_base_area",
+        "finds_base_perimeter"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "A = 2(2x² + 4x) + (6x + 4)(x + 1)\n  = 4x² + 8x + 6x² + 6x + 4x + 4\n  = 10x² + 18x + 4"
+    },
+    "identifies_answer": {
+      "description": "matches 10x² + 18x + 4 to option B",
+      "evidence_keywords": [
+        "B",
+        "option B"
+      ],
+      "depends_on": [
+        "computes_surface_area"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Surface area = 2(2x² + 4x) + (6x + 4)(x + 1) = 4x² + 8x + 6x² + 10x + 4 = 10x² + 18x + 4. This matches option B.",
+      "auto_celebrate": "Correct — option B! 10x² + 18x + 4 is the total surface area. You nailed the base area, perimeter, and the expansion!",
+      "validation_pattern": "^[Bb]$",
+      "misconceptions": {
+        "A": "10x² + 10x + 4 — this underestimates the linear term. Check your expansion of (6x + 4)(x + 1).",
+        "C": "10x² + 4x + 18 — the constant and linear terms are swapped. Re-expand carefully.",
+        "D": "10x² + 14x + 4 — close, but missing some terms in the perimeter × height product."
+      }
+    }
+  },
+  "concept_tag": "Geometry — Surface area of solids",
+  "study_tip": "For rectangular prism surface area, always organize: (1) base area, (2) base perimeter, (3) plug into A = 2·base + perimeter·height. This avoids missing any of the 6 faces.",
+  "diagram_visible": true
+}

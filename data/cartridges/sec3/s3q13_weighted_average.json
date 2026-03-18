@@ -1,0 +1,162 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q13",
+  "question_type": "statistics",
+  "question_title": "Weighted Average (S3 Q13)",
+  "problem_text": "13. The following table gives the results of a student on four tests.\n\n  Test 1 (20%)    Test 2 (15%)    Test 3 (40%)    Test 4 (25%)\n       82              78              64              ?\n\nWhat grade did the student obtain for test 4 if his term average is 74?",
+  "strategy_overview": "Set up the weighted average equation: 0.20(82) + 0.15(78) + 0.40(64) + 0.25(x) = 74, then solve for x.",
+  "final_answer": "81.2",
+  "solution_path": [
+    "Step 1: Write the weighted average equation: 0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74",
+    "Step 2: Compute each weighted term: 0.20(82) = 16.4",
+    "Step 3: 0.15(78) = 11.7",
+    "Step 4: 0.40(64) = 25.6",
+    "Step 5: Sum the known terms: 16.4 + 11.7 + 25.6 = 53.7",
+    "Step 6: Solve: 53.7 + 0.25x = 74",
+    "Step 7: 0.25x = 74 − 53.7 = 20.3",
+    "Step 8: x = 20.3 / 0.25 = 81.2"
+  ],
+  "global_config": {
+    "units": "percent",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Setup**: Four tests with different weights (20%, 15%, 40%, 25%). The first three marks are known. The term average is 74.\n\n**The Goal**: Find the mark on test 4.\n\n**The Strategy**: Set up the weighted average equation and solve for the unknown.\n\nLet's start: What does 'weighted average' mean? How is it different from a regular average?",
+    "novice_scaffold": {
+      "opening": "Weighted averages are just regular averages where some marks count MORE than others.",
+      "first_question": "**If Test 1 is worth 20% and the mark is 82, what is its contribution to the average?**\nMultiply: 0.20 × 82 = ?",
+      "options": "Just do that one multiplication. We'll add the rest after."
+    },
+    "engagement_response": {
+      "empathy": "Weighted averages can feel confusing, especially when the weights are different for each test.",
+      "why_it_matters": "Your own school marks are calculated this way! Understanding weighted averages means you can figure out exactly what you need on your next test to hit your target grade.",
+      "choices": [
+        "**Skip** — we'll come back",
+        "**Guide me** — walk through it step by step",
+        "**Just the answer** — 81.2"
+      ]
+    },
+    "clarification_responses": {
+      "weighted_average": "In a weighted average, each value is multiplied by its weight (importance). The sum of all weights must equal 100% (or 1.0).",
+      "setting_up_equation": "Weighted average = w₁(mark₁) + w₂(mark₂) + w₃(mark₃) + w₄(mark₄). Set this equal to 74 and solve for the unknown mark.",
+      "decimal_weights": "20% = 0.20, 15% = 0.15, 40% = 0.40, 25% = 0.25. Multiply each mark by its decimal weight."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 180\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"180\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"150\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"70\" y=\"50\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Weight</text><text x=\"175\" y=\"50\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Test 1</text><text x=\"265\" y=\"50\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Test 2</text><text x=\"355\" y=\"50\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Test 3</text><text x=\"445\" y=\"50\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Test 4</text><line x1=\"40\" y1=\"60\" x2=\"480\" y2=\"60\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><text x=\"70\" y=\"85\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">%</text><text x=\"175\" y=\"85\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">20%</text><text x=\"265\" y=\"85\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">15%</text><text x=\"355\" y=\"85\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">40%</text><text x=\"445\" y=\"85\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">25%</text><text x=\"70\" y=\"115\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">Mark</text><text x=\"175\" y=\"115\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">82</text><text x=\"265\" y=\"115\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">78</text><text x=\"355\" y=\"115\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">64</text><text x=\"445\" y=\"115\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">?</text><rect x=\"100\" y=\"130\" width=\"340\" height=\"26\" rx=\"6\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/><text x=\"270\" y=\"148\" fill=\"#1a6b62\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Term average = 74</text></svg>",
+    "description": "Table of four test marks with weights, test 4 unknown, term average = 74"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "81.2",
+      "test 4 is 81",
+      "mark of 81.2",
+      "x = 81.2",
+      "20.3 / 0.25"
+    ]
+  },
+  "final_reflection": [
+    "What equation did you set up to solve this problem?",
+    "Why did you multiply each mark by a decimal instead of just averaging?",
+    "If the term average needed to be 80 instead of 74, what would the test 4 mark be?"
+  ],
+  "concept_order": [
+    "understands_weighted_average",
+    "sets_up_equation",
+    "computes_known_terms",
+    "solves_for_unknown",
+    "states_answer"
+  ],
+  "concepts": {
+    "understands_weighted_average": {
+      "description": "understands that a weighted average multiplies each value by its weight and sums",
+      "evidence_keywords": [
+        "weighted",
+        "weight",
+        "percentage",
+        "multiply",
+        "20%",
+        "15%",
+        "40%",
+        "25%"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "A weighted average is:\nw₁(mark₁) + w₂(mark₂) + w₃(mark₃) + w₄(mark₄)\n\nWhere w₁ + w₂ + w₃ + w₄ = 1\n\nIt gives more importance to marks with higher weights."
+    },
+    "sets_up_equation": {
+      "description": "writes the equation: 0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74",
+      "evidence_keywords": [
+        "equation",
+        "0.20",
+        "0.15",
+        "0.40",
+        "0.25x",
+        "= 74"
+      ],
+      "depends_on": [
+        "understands_weighted_average"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Plug in the known values with their weights:\n0.20(82) + 0.15(78) + 0.40(64) + 0.25(x) = 74\n\nThe unknown x is the test 4 mark.",
+      "misconceptions": {
+        "regular_average": "This is a WEIGHTED average, not a regular average. Each test has a different weight (20%, 15%, 40%, 25%). You can't just add all marks and divide by 4.",
+        "percent_as_integer": "The weights should be decimals: 20% = 0.20, not 20. If you use integers, your equation won't balance."
+      }
+    },
+    "computes_known_terms": {
+      "description": "computes 0.20(82) = 16.4, 0.15(78) = 11.7, 0.40(64) = 25.6, sum = 53.7",
+      "evidence_keywords": [
+        "16.4",
+        "11.7",
+        "25.6",
+        "53.7"
+      ],
+      "depends_on": [
+        "sets_up_equation"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7"
+    },
+    "solves_for_unknown": {
+      "description": "solves 53.7 + 0.25x = 74 → x = 81.2",
+      "evidence_keywords": [
+        "20.3",
+        "0.25",
+        "81.2",
+        "solve"
+      ],
+      "depends_on": [
+        "computes_known_terms"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 81.2,
+        "tolerance": 0.1,
+        "feedback_if_wrong": "53.7 + 0.25x = 74 → 0.25x = 20.3 → x = 20.3 ÷ 0.25 = 81.2."
+      },
+      "formula_explanation": "53.7 + 0.25x = 74\n0.25x = 74 − 53.7 = 20.3\nx = 20.3 ÷ 0.25 = 81.2",
+      "misconceptions": {
+        "division_error": "After isolating 0.25x = 20.3, divide both sides by 0.25. That's the same as multiplying by 4: 20.3 × 4 = 81.2."
+      }
+    },
+    "states_answer": {
+      "description": "states the student obtained 81.2 on test 4",
+      "evidence_keywords": [
+        "81.2",
+        "test 4",
+        "mark"
+      ],
+      "depends_on": [
+        "solves_for_unknown"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "Correct! The student obtained 81.2 on test 4. Great application of weighted averages!",
+      "formula_explanation": "The student obtained a mark of 81.2 on test 4."
+    }
+  },
+  "concept_tag": "Statistics — Weighted average",
+  "study_tip": "Weighted average problems always give you the weights and most marks. Set up the equation, compute what you know, and solve for the unknown — it's just algebra at the end.",
+  "diagram_visible": true
+}

@@ -1,0 +1,147 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q22",
+  "question_type": "algebra",
+  "question_title": "Perimeter From Area (Q22)",
+  "problem_text": "22. Rectangle ABCD has an area represented by 60x² + 71x + 21.\n\nRectangle EFGH is formed by subtracting 6 units from each dimension of ABCD.\n\nDetermine the algebraic expression for the perimeter of EFGH.",
+  "strategy_overview": "Factor the area expression to find ABCD's dimensions, subtract 6 from each, then compute the perimeter formula.",
+  "final_answer": "34x − 4",
+  "solution_path": [
+    "Step 1: Factor 60x² + 71x + 21",
+    "  Find two numbers: product = 60×21 = 1260, sum = 71",
+    "  Use quadratic formula on 60x² + 71x + 21 = 0:",
+    "  Δ = 71² − 4(60)(21) = 5041 − 5040 = 1",
+    "  x = (−71 ± 1)/120",
+    "  x₁ = −70/120 = −7/12, x₂ = −72/120 = −3/5",
+    "Step 2: Rewrite: 60(x + 7/12)(x + 3/5) = (12x + 7)(5x + 3)",
+    "Step 3: ABCD dimensions: (12x + 7) and (5x + 3)",
+    "Step 4: Subtract 6 from each:",
+    "  12x + 7 − 6 = 12x + 1",
+    "  5x + 3 − 6 = 5x − 3",
+    "Step 5: EFGH dimensions: (12x + 1) and (5x − 3)",
+    "Step 6: Perimeter = 2(12x + 1) + 2(5x − 3) = 24x + 2 + 10x − 6 = 34x − 4"
+  ],
+  "global_config": {
+    "units": "units",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This problem combines factoring with geometry.\n\n**Step 1**: Factor 60x² + 71x + 21 to find the rectangle's dimensions.\n**Step 2**: Subtract 6 from each dimension.\n**Step 3**: Calculate the perimeter.\n\nFirst: Can you factor 60x² + 71x + 21?",
+    "novice_scaffold": {
+      "opening": "60x² + 71x + 21 is tough to factor — the leading coefficient 60 is big. Let's use the quadratic formula as a factoring tool.",
+      "first_question": "**For 60x² + 71x + 21, calculate the discriminant: Δ = 71² − 4(60)(21). What do you get?**",
+      "options": "71² = 5041, 4(60)(21) = 5040. So Δ = ?"
+    },
+    "engagement_response": {
+      "empathy": "Factoring with a leading coefficient of 60 is tough — this is where the quadratic formula shines as a factoring tool.",
+      "why_it_matters": "In construction, you often need to modify dimensions and recalculate. This problem is exactly that workflow.",
+      "choices": [
+        "**Skip** — factoring 60x² is hard",
+        "**I'll show the factoring, you handle the rest** — perimeter is the easy part",
+        "**Just the answer** — 34x − 4"
+      ]
+    },
+    "clarification_responses": {
+      "quadratic_as_factoring": "If ax²+bx+c = 0 has roots r₁ and r₂, then ax²+bx+c = a(x−r₁)(x−r₂). Multiply through to get integer coefficients.",
+      "discriminant_1": "Δ = 1 means √Δ = 1. So x = (−71 ± 1)/120 gives nice fractions: −70/120 and −72/120.",
+      "subtract_6": "Just subtract 6 from the constant in each factor: (12x+7) → (12x+1), (5x+3) → (5x−3)."
+    }
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "34x − 4",
+      "34x - 4",
+      "perimeter is 34x",
+      "(12x+7)(5x+3)",
+      "12x+1 and 5x−3"
+    ]
+  },
+  "final_reflection": [
+    "Why was the discriminant being 1 so convenient?",
+    "Can you verify: (12x+7)(5x+3) = 60x²+36x+35x+21 = 60x²+71x+21?",
+    "What restrictions on x ensure 5x − 3 > 0?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "factors_quadratic",
+    "identifies_abcd_dimensions",
+    "subtracts_six",
+    "computes_perimeter"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we factor the area to find dimensions, modify them, then calculate perimeter",
+      "evidence_keywords": [
+        "factor",
+        "dimensions",
+        "subtract 6",
+        "perimeter"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Plan:\n1. Factor 60x² + 71x + 21 = (L)(W)\n2. New dimensions: (L−6) and (W−6)\n3. Perimeter = 2(L−6) + 2(W−6)"
+    },
+    "factors_quadratic": {
+      "description": "factors 60x² + 71x + 21 = (12x + 7)(5x + 3)",
+      "evidence_keywords": [
+        "(12x+7)(5x+3)",
+        "12x + 7",
+        "5x + 3",
+        "δ = 1"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "60x² + 71x + 21 = 0\nΔ = 5041 − 5040 = 1\nx = (−71 ± 1)/120 → x = −7/12 or −3/5\n\n60(x + 7/12)(x + 3/5)\n= [12(x + 7/12)][5(x + 3/5)]\n= (12x + 7)(5x + 3)"
+    },
+    "identifies_abcd_dimensions": {
+      "description": "identifies ABCD dimensions as (12x+7) and (5x+3)",
+      "evidence_keywords": [
+        "12x + 7",
+        "5x + 3",
+        "dimensions of abcd"
+      ],
+      "depends_on": [
+        "factors_quadratic"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "ABCD: L = 12x + 7, W = 5x + 3\nVerify: (12x+7)(5x+3) should expand to the given area expression."
+    },
+    "subtracts_six": {
+      "description": "computes EFGH dimensions: (12x+1) and (5x−3)",
+      "evidence_keywords": [
+        "12x + 1",
+        "5x − 3",
+        "subtract 6"
+      ],
+      "depends_on": [
+        "identifies_abcd_dimensions"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "12x + 7 − 6 = 12x + 1\n5x + 3 − 6 = 5x − 3"
+    },
+    "computes_perimeter": {
+      "description": "calculates perimeter = 2(12x+1) + 2(5x−3) = 34x − 4",
+      "evidence_keywords": [
+        "34x − 4",
+        "34x - 4",
+        "perimeter"
+      ],
+      "depends_on": [
+        "subtracts_six"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Perimeter of EFGH = 34x − 4! You factored a gnarly quadratic and turned it into a geometry problem.",
+      "formula_explanation": "P = 2(12x + 1) + 2(5x − 3)\n= 24x + 2 + 10x − 6\n= 34x − 4"
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 400 400\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"400\" height=\"400\" fill=\"#ffffff\" rx=\"8\"/>\n<rect x=\"50\" y=\"50\" width=\"300\" height=\"300\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<rect x=\"90\" y=\"90\" width=\"220\" height=\"220\" fill=\"#666666\" stroke=\"#111111\" stroke-width=\"2\"/>\n<circle cx=\"50\" cy=\"50\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"350\" cy=\"50\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"50\" cy=\"350\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"350\" cy=\"350\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"90\" cy=\"90\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"310\" cy=\"90\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"90\" cy=\"310\" r=\"4\" fill=\"#111111\"/>\n<circle cx=\"310\" cy=\"310\" r=\"4\" fill=\"#111111\"/>\n<text x=\"42\" y=\"44\" fill=\"#111111\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-weight=\"bold\">A</text>\n<text x=\"358\" y=\"44\" fill=\"#111111\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"start\" font-weight=\"bold\">D</text>\n<text x=\"42\" y=\"366\" fill=\"#111111\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-weight=\"bold\">B</text>\n<text x=\"358\" y=\"366\" fill=\"#111111\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"start\" font-weight=\"bold\">C</text>\n<text x=\"82\" y=\"84\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-weight=\"bold\">E</text>\n<text x=\"318\" y=\"84\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"start\" font-weight=\"bold\">H</text>\n<text x=\"82\" y=\"326\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-weight=\"bold\">F</text>\n<text x=\"318\" y=\"326\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"start\" font-weight=\"bold\">G</text>\n</svg>",
+    "description": "Nested rectangles ABCD/EFGH with −6 inset on each dimension"
+  },
+  "concept_tag": "Algebra — Factoring and algebraic operations",
+  "study_tip": "Factor the area expression first! Then work backwards to find the side lengths and compute the perimeter.",
+  "diagram_visible": true
+}

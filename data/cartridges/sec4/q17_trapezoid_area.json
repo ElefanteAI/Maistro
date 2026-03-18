@@ -1,0 +1,194 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q17",
+  "question_type": "geometry",
+  "question_title": "Area of a Trapezoid (Q17)",
+  "problem_text": "17. The composite figure contains two triangles above trapezoid BCED:\n- Triangle ABC is right-angled at B, with angle BAC = 55° and hypotenuse AC = 86 cm\n- Triangle ABD shares side AB, with angle ABD = 135° and side AD = 73 cm\n- In trapezoid BCED, BC ∥ DE and DE = 90 cm\n\nDetermine the area of trapezoid BCED. Round to the nearest hundredth.",
+  "strategy_overview": "Use right-triangle trig in triangle ABC to find BC and AB, then use the sine law in triangle ABD to find BD, use the offset between the two bases to find the trapezoid height, and finish with the trapezoid area formula.",
+  "final_answer": "≈ 1744.99 cm²",
+  "solution_path": [
+    "Step 1: In right triangle ABC, AC = 86 and angle BAC = 55°.",
+    "  sin(55°) = BC/86 → BC = 86 sin(55°) ≈ 70.45 cm",
+    "  cos(55°) = AB/86 → AB = 86 cos(55°) ≈ 49.33 cm",
+    "Step 2: In triangle ABD, side AD = 73 is opposite angle B = 135°.",
+    "  By the sine law: sin(D)/49.33 = sin(135°)/73",
+    "  sin(D) ≈ 0.4778, so D ≈ 28.54°",
+    "Step 3: Find angle A in triangle ABD.",
+    "  A = 180° − 135° − 28.54° ≈ 16.46°",
+    "Step 4: Use the sine law again to find BD.",
+    "  BD/sin(16.46°) = 73/sin(135°)",
+    "  BD ≈ 29.25 cm",
+    "Step 5: Find the trapezoid height using the horizontal offset.",
+    "  Offset = DE − BC = 90 − 70.45 = 19.55 cm",
+    "  h² = 29.25² − 19.55² ≈ 473.13",
+    "  h ≈ 21.75 cm",
+    "Step 6: Apply the trapezoid area formula.",
+    "  Area = (BC + DE) × h / 2",
+    "  Area = (70.45 + 90) × 21.75 / 2 ≈ 1744.99 cm²"
+  ],
+  "global_config": {
+    "units": "cm²",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome. Start with the right triangle ABC because it gives you BC directly. Once BC and AB are known, you can move to triangle ABD and then the trapezoid height.",
+    "novice_scaffold": {
+      "opening": "This has several steps, but each one uses a tool you already know: SOH-CAH-TOA, sine law, or Pythagorean theorem.",
+      "first_question": "**In right triangle ABC, angle BAC = 55° and AC = 86 cm. What is BC using sine?**",
+      "options": "Just multiply: BC = 86 × sin(55°)."
+    },
+    "engagement_response": {
+      "empathy": "I won't lie — this is one of the hardest problems on the exam. Multi-step geometry with trig is intense.",
+      "why_it_matters": "This is exactly what architects and engineers do: break complex shapes into triangles, calculate piece by piece.",
+      "choices": [
+        "**Skip** — no shame, this is worth the most marks",
+        "**Phase by phase** — I'll guide you through each triangle separately",
+        "**Just the answer** — ≈ 1744.99 cm²"
+      ]
+    },
+    "clarification_responses": {
+      "soh_cah_toa": "In triangle ABC, sin(55°) = BC/86 and cos(55°) = AB/86, so BC ≈ 70.45 cm and AB ≈ 49.33 cm.",
+      "sine_law": "a/sin(A) = b/sin(B). Use it when you know a side-angle pair.",
+      "trapezoid_area": "A = (b₁ + b₂) × h / 2, where b₁ and b₂ are the parallel sides and h is the perpendicular height."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"145 0 490 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"145\" y=\"0\" width=\"490\" height=\"470\" fill=\"#ffffff\"/>\n<path d=\"M320,220 L600,220 L600,430 L185,430 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"320\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"600\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"185\" y2=\"430\" stroke=\"#111111\" stroke-width=\"2\"/>\n<path d=\"M320,46 A20,20 0 0,0 337,37\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/>\n<text x=\"350\" y=\"60\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">55°</text>\n<rect x=\"320\" y=\"208\" width=\"12\" height=\"12\" fill=\"#111111\"/>\n<path d=\"M320,220 L320.0,192.0 A28,28 0 0,0 304.9,243.6 Z\" fill=\"#a8a8a8\" stroke=\"#111111\" stroke-width=\"1\"/>\n<text x=\"272\" y=\"224\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">135°</text>\n<text x=\"175\" y=\"215\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">73 cm</text>\n<text x=\"445\" y=\"95\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">86 cm</text>\n<text x=\"392\" y=\"455\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">90 cm</text>\n<text x=\"320\" y=\"12\" fill=\"#111111\" font-size=\"18\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">A</text>\n<text x=\"310\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">B</text>\n<text x=\"610\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">C</text>\n<text x=\"175\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">D</text>\n<text x=\"610\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">E</text>\n<circle cx=\"320\" cy=\"26\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"320\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"185\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n</svg>",
+    "description": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub with a filled right-angle marker for ABC and a 135° angle at ABD. AD = 73 cm, AC = 86 cm, and DE = 90 cm."
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "1744",
+      "1744.99",
+      "area is 1744",
+      "BC = 70.45",
+      "h = 21.75"
+    ]
+  },
+  "final_reflection": [
+    "Which trig method did you use for each step?",
+    "Why couldn't we find the height directly?",
+    "Could you solve this problem using a different approach?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_bc_and_ab",
+    "finds_angle_d",
+    "finds_bd",
+    "finds_height",
+    "computes_area"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to find the height and parallel sides to compute trapezoid area",
+      "evidence_keywords": [
+        "trapezoid",
+        "area",
+        "height",
+        "parallel sides",
+        "formula"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Trapezoid area = (b₁ + b₂) × h / 2\nWe need to find: the parallel sides and the height."
+    },
+    "finds_bc_and_ab": {
+      "description": "uses sine and cosine in right triangle ABC to find BC ≈ 70.45 cm and AB ≈ 49.33 cm",
+      "evidence_keywords": [
+        "70.5",
+        "49.3",
+        "sin 55",
+        "cos 55",
+        "86"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 70.45,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "BC = 86 × sin(55°) ≈ 70.45 cm."
+      },
+      "formula_explanation": "sin(55°) = BC/86 → BC ≈ 70.45\ncos(55°) = AB/86 → AB ≈ 49.33"
+    },
+    "finds_angle_d": {
+      "description": "uses the sine law in triangle ABD to find angle D ≈ 28.54°",
+      "evidence_keywords": [
+        "28.5",
+        "sin d",
+        "0.478",
+        "angle d"
+      ],
+      "depends_on": [
+        "finds_bc_and_ab"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "sin(D)/49.33 = sin(135°)/73\nsin(D) ≈ 0.4778\nD ≈ 28.54°"
+    },
+    "finds_bd": {
+      "description": "uses the sine law to find BD ≈ 29.25 cm",
+      "evidence_keywords": [
+        "29.3",
+        "bd",
+        "sin 16.5",
+        "sine law"
+      ],
+      "depends_on": [
+        "finds_angle_d"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 29.25,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "Angle A = 180 − 135 − 28.54 = 16.46°. Then BD/sin(16.46°) = 73/sin(135°), so BD ≈ 29.25 cm."
+      },
+      "formula_explanation": "A = 16.46°\nBD/sin(16.46°) = 73/sin(135°)\nBD ≈ 29.25 cm"
+    },
+    "finds_height": {
+      "description": "uses the base offset and BD to find the trapezoid height ≈ 21.75 cm",
+      "evidence_keywords": [
+        "21.9",
+        "height",
+        "h",
+        "19.5",
+        "478"
+      ],
+      "depends_on": [
+        "finds_bd"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 21.75,
+        "tolerance": 0.3,
+        "feedback_if_wrong": "Offset = 90 − 70.45 = 19.55. Then h² = 29.25² − 19.55², so h ≈ 21.75 cm."
+      },
+      "formula_explanation": "Offset = 90 − 70.45 = 19.55\nh² = 29.25² − 19.55²\nh ≈ 21.75 cm"
+    },
+    "computes_area": {
+      "description": "calculates the area of trapezoid BCED as ≈ 1744.99 cm²",
+      "evidence_keywords": [
+        "1744",
+        "1744.99",
+        "area"
+      ],
+      "depends_on": [
+        "finds_height",
+        "finds_bc_and_ab"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Excellent. You used right-triangle trig, the sine law, and the trapezoid formula to get ≈ 1744.99 cm².",
+      "numeric_validation": {
+        "expected": 1744.99,
+        "tolerance": 5,
+        "feedback_if_wrong": "Area = (70.45 + 90) × 21.75 / 2 ≈ 1744.99 cm²."
+      },
+      "formula_explanation": "Area = (BC + DE) × h / 2\n= (70.45 + 90) × 21.75 / 2\n≈ 1744.99 cm²"
+    }
+  },
+  "concept_tag": "Trigonometry — Ratios, sine law, cosine law",
+  "study_tip": "Identify which formula applies to each triangle formed within the trapezoid. Work from the information given toward what you need.",
+  "formulas": "SOH CAH TOA; a/sin A = b/sin B; a² = b² + c² − 2bc·cos A; Area = ½ab·sin C",
+  "diagram_visible": true
+}

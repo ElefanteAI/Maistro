@@ -1,0 +1,154 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q09",
+  "question_type": "trigonometry",
+  "question_title": "Right Triangle — Finding a Side (Q09)",
+  "problem_text": "9. The following diagram is provided.\n\nWhich of the following statements is true about the given diagram?\n\nA) m BC ≈ 8 cm\nB) m BD ≈ 3 cm\nC) m CD ≈ 3 cm\nD) m AD ≈ 7 cm",
+  "strategy_overview": "Evaluate each statement by computing the referenced segment length. Use trigonometric ratios in right triangle ABD (angle A = 31°, AB = 5 cm). tan(31°) = BD/AB gives BD ≈ 3 cm. Then verify the other options are false.",
+  "final_answer": "B",
+  "solution_path": [
+    "Step 1: In right triangle ABD with ∠A = 31° and AB = 5 cm, identify sides relative to the 31° angle",
+    "Step 2: BD is opposite, AB is adjacent → use tan(31°) = BD/AB",
+    "Step 3: BD = 5 × tan(31°) = 5 × 0.6009 ≈ 3 cm → Statement B is TRUE",
+    "Step 4: Check A: Use Pythagorean theorem or other ratios to find BC; mBC ≈ 8 cm does not hold",
+    "Step 5: Check C: Compute CD; mCD ≈ 3 cm does not hold",
+    "Step 6: Check D: AD = 5/cos(31°) ≈ 5.83 cm, not ≈ 7 cm → Statement D is false",
+    "Step 7: Only statement B is true"
+  ],
+  "global_config": {
+    "units": "cm",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here's a problem about a right triangle:\n\n**Given**: A diagram with right triangle ABD, where ∠A = 31° and AB = 5 cm.\n**Task**: Determine which measurement statement is TRUE.\n\n**Strategy**: We need to calculate segment lengths and check each option.\n\nFirst question: Which trigonometric ratio connects the sides we know about?",
+    "novice_scaffold": {
+      "opening": "Right triangle trig has three ratios: SOH-CAH-TOA. Let's figure out which one we need.",
+      "first_question": "**This question gives you four statements about different segments. Only ONE is true. Let's start by finding BD using trigonometry.\nRelative to the 31° angle: BD is the _______ side, and AB is the _______ side.**",
+      "options": "Hint: BD is across from the angle; AB is next to it."
+    },
+    "engagement_response": {
+      "empathy": "I get it — SOH-CAH-TOA can feel confusing at first. Which side is opposite? Which is adjacent?",
+      "why_it_matters": "Trig ratios let you find distances you can't measure directly. Surveyors, architects, and even video game developers use this daily.",
+      "choices": [
+        "**Skip** — we'll revisit trig later",
+        "**Walk me through it** — I'll check each statement one by one",
+        "**Just the answer** — B (m BD ≈ 3 cm)"
+      ]
+    },
+    "clarification_responses": {
+      "soh_cah_toa": "SOH: sin = Opposite/Hypotenuse\nCAH: cos = Adjacent/Hypotenuse\nTOA: tan = Opposite/Adjacent\n\nWe have opposite (BD) and adjacent (AB), so we use TOA (tangent).",
+      "opposite_adjacent": "Stand at the 31° angle. The side ACROSS from you is opposite (BD). The side NEXT to you (not the hypotenuse) is adjacent (AB).",
+      "calculator": "Make sure your calculator is in degree mode. Type: tan(31) or tan(31°). You should get ≈ 0.6009."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 310 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"310\" height=\"340\" fill=\"#faf8f4\" rx=\"8\"/>\n<line x1=\"40\" y1=\"45\" x2=\"240\" y2=\"45\" stroke=\"#172121\" stroke-width=\"2\"/>\n<line x1=\"240\" y1=\"45\" x2=\"240\" y2=\"310\" stroke=\"#172121\" stroke-width=\"2\"/>\n<line x1=\"40\" y1=\"45\" x2=\"240\" y2=\"310\" stroke=\"#172121\" stroke-width=\"2\"/>\n<line x1=\"40\" y1=\"45\" x2=\"240\" y2=\"165\" stroke=\"#172121\" stroke-width=\"2\"/>\n<rect x=\"228\" y=\"45\" width=\"12\" height=\"12\" fill=\"#172121\"/>\n<circle cx=\"240\" cy=\"165\" r=\"3\" fill=\"#172121\"/>\n<circle cx=\"40\" cy=\"45\" r=\"3\" fill=\"#172121\"/>\n<circle cx=\"240\" cy=\"45\" r=\"3\" fill=\"#172121\"/>\n<circle cx=\"240\" cy=\"310\" r=\"3\" fill=\"#172121\"/>\n<path d=\"M 80,45 A 40,40 0 0,1 74.3,65.6\" fill=\"none\" stroke=\"#172121\" stroke-width=\"1.5\"/>\n<text x=\"96\" y=\"66\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">31°</text>\n<text x=\"140\" y=\"33\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">5cm</text>\n<text x=\"110\" y=\"190\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">8.6cm</text>\n<text x=\"28\" y=\"38\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-weight=\"bold\">A</text>\n<text x=\"253\" y=\"38\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">B</text>\n<text x=\"253\" y=\"323\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">C</text>\n<text x=\"253\" y=\"170\" fill=\"#172121\" font-size=\"16\" font-family=\"'Georgia', serif\" font-weight=\"bold\">D</text>\n</svg>",
+    "description": "Right triangle ABC with right angle at B, point D on BC, angle BAD=31°, AB=5cm, AC=8.6cm"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is B",
+      "BD is 3",
+      "option B",
+      "m BD ≈ 3",
+      "statement B is true"
+    ]
+  },
+  "final_reflection": [
+    "Why did we use tangent instead of sine or cosine?",
+    "If the angle were larger (say 45°), would BD be longer or shorter?",
+    "What if we needed to find the hypotenuse AD instead — which ratio would we use?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "identifies_sides",
+    "selects_tangent_ratio",
+    "calculates_bd",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to evaluate four measurement statements about the diagram and find the one that is true",
+      "evidence_keywords": [
+        "which statement",
+        "true",
+        "check each",
+        "verify",
+        "diagram"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "We have a right triangle with angle A = 31° and AB = 5 cm. We need to find BD."
+    },
+    "identifies_sides": {
+      "description": "correctly labels BD as opposite and AB as adjacent relative to the 31° angle",
+      "evidence_keywords": [
+        "opposite",
+        "adjacent",
+        "bd opposite",
+        "ab adjacent"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Relative to 31° at vertex A:\n• BD is the OPPOSITE side (across from the angle)\n• AB is the ADJACENT side (next to the angle, not hypotenuse)\n• AD is the HYPOTENUSE",
+      "misconceptions": {
+        "BD is adjacent": "BD is OPPOSITE to the 31° angle (it's across from it). AB is adjacent (it's next to the angle).",
+        "AB is hypotenuse": "AB is adjacent (the side touching the 31° angle along the base). The hypotenuse is the longest side (AD), opposite the right angle."
+      }
+    },
+    "selects_tangent_ratio": {
+      "description": "chooses tangent because we have opposite and adjacent",
+      "evidence_keywords": [
+        "tangent",
+        "tan",
+        "toa",
+        "opposite over adjacent"
+      ],
+      "depends_on": [
+        "identifies_sides"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "We know adjacent (AB = 5) and want opposite (BD).\n\ntan(angle) = opposite / adjacent\ntan(31°) = BD / 5"
+    },
+    "calculates_bd": {
+      "description": "computes BD = 5 × tan(31°) ≈ 3 cm",
+      "evidence_keywords": [
+        "3",
+        "0.60",
+        "3.00",
+        "5 times tan"
+      ],
+      "depends_on": [
+        "selects_tangent_ratio"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 3,
+        "tolerance": 0.1,
+        "feedback_if_wrong": "BD = 5 × tan(31°) = 5 × 0.6009 ≈ 3.005 ≈ 3 cm. Make sure your calculator is in degrees!"
+      },
+      "formula_explanation": "BD = 5 × tan(31°)\ntan(31°) ≈ 0.6009\nBD = 5 × 0.6009 = 3.005 ≈ 3 cm"
+    },
+    "identifies_answer": {
+      "description": "selects answer B: m BD ≈ 3 cm",
+      "evidence_keywords": [
+        "b",
+        "option b",
+        "3 cm"
+      ],
+      "validation_pattern": "\\b[Bb]\\b",
+      "auto_celebrate": "Correct! m BD ≈ 3 cm is the true statement. You verified this using tan(31°) = BD/5, giving BD ≈ 3 cm.",
+      "depends_on": [
+        "calculates_bd"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Compare the computed BD value to the answer choices."
+    }
+  },
+  "concept_tag": "Trigonometry and trigonometric ratios (SOH CAH TOA)",
+  "study_tip": "Use past concepts to determine all missing sides and angles: Pythagorean theorem, adjacent angles, complementary angles, etc.",
+  "diagram_visible": true
+}

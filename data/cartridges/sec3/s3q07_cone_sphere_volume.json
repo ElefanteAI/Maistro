@@ -1,0 +1,170 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q07",
+  "question_type": "geometry",
+  "question_title": "Cone and Sphere Volume (S3 Q07)",
+  "problem_text": "7. A cone and a sphere have the same volume. The height of the cone is unknown.\n\nThe radius of the sphere is 5 cm and the radius of the cone is 2 cm.\n\nWhich of the following statements is true?\n\nA) The height of the cone is twice the radius of the sphere.\nB) The height of the cone is 6 times the radius of the sphere.\nC) The height of the cone is 8 times the radius of the sphere.\nD) The height of the cone is 25 times the radius of the sphere.",
+  "strategy_overview": "Set the volume formulas equal: (4/3)πr³ = (1/3)πR²h, where r = 5 (sphere) and R = 2 (cone). Solve for h, then compare h to the sphere's radius.",
+  "final_answer": "D",
+  "solution_path": [
+    "Step 1: Write the sphere volume: V = (4/3)π(5)³ = (4/3)π(125) = 500π/3",
+    "Step 2: Write the cone volume: V = (1/3)π(2)²h = (1/3)π(4)h = 4πh/3",
+    "Step 3: Set equal: 500π/3 = 4πh/3",
+    "Step 4: Multiply both sides by 3: 500π = 4πh",
+    "Step 5: Divide by 4π: h = 500/4 = 125",
+    "Step 6: Compare to sphere radius: h/r = 125/5 = 25",
+    "Step 7: The height of the cone is 25 times the radius of the sphere"
+  ],
+  "global_config": {
+    "units": "cm",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Setup**: A sphere (radius 5 cm) and a cone (radius 2 cm) have the SAME volume.\n\n**The Goal**: Find the cone's height and compare it to the sphere's radius.\n\n**The Strategy**: Set the two volume formulas equal and solve for h.\n\nLet's start: What is the formula for the volume of a sphere?",
+    "novice_scaffold": {
+      "opening": "Don't worry — you just need two formulas and then basic algebra.",
+      "first_question": "**What is the formula for the volume of a sphere?**\nIs it (4/3)πr³? Or 4πr²? Or (1/3)πr²h?",
+      "options": "Just pick the formula. We'll plug in the numbers."
+    },
+    "engagement_response": {
+      "empathy": "Volume formulas can blend together — sphere, cone, cylinder all look similar.",
+      "why_it_matters": "Setting two formulas equal is a technique you'll use in optimization, physics, and engineering. This problem trains that skill with shapes you know.",
+      "choices": [
+        "**Skip** — no worries",
+        "**Formula help** — I'll remind you of both formulas and we solve together",
+        "**Just the answer** — it's D (25 times), but the method matters"
+      ]
+    },
+    "clarification_responses": {
+      "sphere_volume": "Volume of a sphere = (4/3)πr³. With r = 5: V = (4/3)π(125) = 500π/3.",
+      "cone_volume": "Volume of a cone = (1/3)πr²h. With r = 2: V = (1/3)π(4)h = 4πh/3.",
+      "setting_equal": "If two shapes have the same volume, set their formulas equal: V_sphere = V_cone, then solve for the unknown (h).",
+      "simplifying_pi": "When both sides have π, you can divide both sides by π to cancel it out."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 520 220\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"220\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"190\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><circle cx=\"150\" cy=\"120\" r=\"55\" fill=\"none\" stroke=\"#b64828\" stroke-width=\"2\"/><line x1=\"150\" y1=\"120\" x2=\"205\" y2=\"120\" stroke=\"#172121\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"178\" y=\"114\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">r = 5</text><text x=\"150\" y=\"195\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Sphere</text><line x1=\"370\" y1=\"60\" x2=\"330\" y2=\"170\" stroke=\"#1a6b62\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"410\" y2=\"170\" stroke=\"#1a6b62\" stroke-width=\"2\"/><ellipse cx=\"370\" cy=\"170\" rx=\"40\" ry=\"12\" fill=\"none\" stroke=\"#1a6b62\" stroke-width=\"2\"/><line x1=\"370\" y1=\"60\" x2=\"370\" y2=\"170\" stroke=\"#172121\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"382\" y=\"120\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\">h = ?</text><line x1=\"370\" y1=\"170\" x2=\"410\" y2=\"170\" stroke=\"#172121\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><text x=\"390\" y=\"186\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">r = 2</text><text x=\"370\" y=\"205\" fill=\"#1a6b62\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Cone</text><text x=\"260\" y=\"120\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">=</text></svg>",
+    "description": "Sphere with radius 5 cm and cone with radius 2 cm and unknown height, with an equals sign between them indicating equal volumes"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is D",
+      "option D",
+      "25 times",
+      "h = 125",
+      "correct answer is D"
+    ]
+  },
+  "final_reflection": [
+    "What two formulas did you set equal?",
+    "Why could you cancel π from both sides?",
+    "If the cone's radius were 5 cm instead of 2 cm, what would h be?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "writes_sphere_volume",
+    "writes_cone_volume",
+    "solves_for_h",
+    "compares_to_radius",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we set the two volume formulas equal and solve for the cone's height",
+      "evidence_keywords": [
+        "equal volume",
+        "same volume",
+        "set equal",
+        "solve for h"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Both solids have the same volume.\n\nV_sphere = (4/3)πr³\nV_cone = (1/3)πR²h\n\nSet them equal and solve for h."
+    },
+    "writes_sphere_volume": {
+      "description": "computes V_sphere = (4/3)π(5)³ = 500π/3",
+      "evidence_keywords": [
+        "500π",
+        "4/3",
+        "125",
+        "5 cubed"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "V_sphere = (4/3)π(5)³\n= (4/3)π(125)\n= 500π/3"
+    },
+    "writes_cone_volume": {
+      "description": "writes V_cone = (1/3)π(2)²h = 4πh/3",
+      "evidence_keywords": [
+        "4πh",
+        "1/3",
+        "2 squared",
+        "4h"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "V_cone = (1/3)π(2)²h\n= (1/3)π(4)h\n= 4πh/3"
+    },
+    "solves_for_h": {
+      "description": "sets 500π/3 = 4πh/3 and solves to get h = 125",
+      "evidence_keywords": [
+        "125",
+        "500/4",
+        "cancel π",
+        "h ="
+      ],
+      "depends_on": [
+        "writes_sphere_volume",
+        "writes_cone_volume"
+      ],
+      "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 125,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "Set 500π/3 = 4πh/3. Cancel π and the 3's: 500 = 4h → h = 125 cm."
+      },
+      "formula_explanation": "500π/3 = 4πh/3\n\nMultiply both sides by 3: 500π = 4πh\n\nDivide by 4π: h = 500/4 = 125 cm"
+    },
+    "compares_to_radius": {
+      "description": "computes h/r = 125/5 = 25 — the height is 25 times the radius",
+      "evidence_keywords": [
+        "25 times",
+        "125 divided by 5",
+        "ratio"
+      ],
+      "depends_on": [
+        "solves_for_h"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "h = 125 cm, sphere radius = 5 cm\n\n125 ÷ 5 = 25\n\nThe height is 25 times the radius."
+    },
+    "identifies_answer": {
+      "description": "selects answer D: the height is 25 times the radius of the sphere",
+      "evidence_keywords": [
+        "d",
+        "option d",
+        "25 times"
+      ],
+      "validation_pattern": "\\b[Dd]\\b",
+      "auto_celebrate": "Correct! h = 125 cm = 25 × 5 cm. Nice volume work!",
+      "depends_on": [
+        "compares_to_radius"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "The cone's height (125 cm) is 25 times the sphere's radius (5 cm).",
+      "misconceptions": {
+        "A": "Twice the radius would be h = 10 cm — far too small. The sphere has a much bigger radius, so the cone needs enormous height to match.",
+        "B": "6 × 5 = 30 cm. That gives V_cone = (1/3)π(4)(30) = 40π, but V_sphere = 500π/3 ≈ 167π. Doesn't match.",
+        "C": "8 × 5 = 40 cm gives V_cone = (1/3)π(4)(40) ≈ 53.3π. Still far from 500π/3."
+      }
+    }
+  },
+  "concept_tag": "Geometry — Volume of solids",
+  "study_tip": "When two volumes are equal, set the formulas equal and cancel common factors (like π) early to simplify the algebra.",
+  "diagram_visible": true
+}

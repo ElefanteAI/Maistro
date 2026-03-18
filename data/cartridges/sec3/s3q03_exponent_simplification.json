@@ -1,0 +1,157 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q03",
+  "question_type": "algebra",
+  "question_title": "Exponent Simplification (S3 Q03)",
+  "problem_text": "3. In the following expression $a \\neq 0$, $b \\neq 0$ and $c \\neq 0$.\n\n$$\\sqrt{\\frac{a^{2}c^{4}}{b^{-6}}} \\div \\frac{(2ab^{8})^{4}}{c^{-2}}$$\n\nWhich of the following expressions is equivalent to the given expression?\n\nA) $16a^{3}b^{29}$\nB) $-\\frac{a^{3}b^{29}}{16}$\nC) $\\frac{16}{a^{3}b^{29}}$\nD) $\\frac{1}{16a^{3}b^{29}}$",
+  "strategy_overview": "Simplify in two stages: (1) Simplify the expression under the square root using exponent rules, then take the root. (2) Expand the power-of-4 term. (3) Convert division to multiplication by flip, and reduce using exponent laws.",
+  "final_answer": "D",
+  "solution_path": [
+    "Step 1: Simplify inside the square root: a²c⁴/b⁻⁶ = a²c⁴ × b⁶ = a²b⁶c⁴",
+    "Step 2: Take the square root: √(a²b⁶c⁴) = ab³c² (equivalently: ac²/b⁻³)",
+    "Step 3: Expand the numerator of the divisor: (2ab⁸)⁴ = 2⁴a⁴b³² = 16a⁴b³²",
+    "Step 4: The divisor is (2ab⁸)⁴ / c⁻² = 16a⁴b³² / c⁻². Dividing by this means multiplying by its reciprocal: c⁻² / (16a⁴b³²)",
+    "Step 5: Multiply: (ac²/b⁻³) × (c⁻²/16a⁴b³²) = ac²·c⁻² / (b⁻³ · 16a⁴b³²)",
+    "Step 6: Simplify: ac⁰ / (16a⁴b²⁹) = a / (16a⁴b²⁹) = 1/(16a³b²⁹)",
+    "Step 7: Answer: D) 1/(16a³b²⁹)"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Expression**: A gnarly mix of roots, negative exponents, and powers.\n\n**The Goal**: Simplify completely and match to one of the options.\n\n**The Strategy**: Break it into two parts — simplify the square root FIRST, then simplify the power-of-4 term, then divide.\n\nLet's start: What does b⁻⁶ in the denominator become when you move it?",
+    "novice_scaffold": {
+      "opening": "I know this looks intimidating with all those exponents. But we'll handle it one rule at a time.",
+      "first_question": "**If b⁻⁶ is in the DENOMINATOR, what happens when you move it to the numerator?**\nDoes it become b⁶? Or b⁻⁶? Or 1/b⁶?",
+      "options": "Just answer that one question. We'll build from there."
+    },
+    "engagement_response": {
+      "empathy": "Exponent rules piled on top of each other can feel overwhelming — totally normal.",
+      "why_it_matters": "Exponent laws are like a Swiss Army knife for algebra. Once you master them, every simplification follows the same small set of rules. No memorizing long procedures.",
+      "choices": [
+        "**Skip** — we'll come back when you're ready",
+        "**One rule at a time** — I'll walk through each exponent law as we use it",
+        "**Just the answer** — it's D, but you miss the technique"
+      ]
+    },
+    "clarification_responses": {
+      "negative_exponent": "A negative exponent means 'flip': a⁻ⁿ = 1/aⁿ. If it's in the denominator, it moves to the numerator: 1/a⁻ⁿ = aⁿ.",
+      "square_root_of_powers": "√(a²) = a, √(b⁶) = b³, √(c⁴) = c². In general, √(xⁿ) = x^(n/2).",
+      "power_of_product": "(abc)⁴ = a⁴b⁴c⁴. Raise EACH factor to the power.",
+      "quotient_rule": "When dividing same bases: aᵐ ÷ aⁿ = aᵐ⁻ⁿ."
+    }
+  },
+  "diagram": {
+    "katex_html": "<div style=\"text-align:center; padding:20px; font-size:1.3em;\"><p style=\"margin-bottom:8px; color:#5a6660; font-size:0.75em; letter-spacing:0.1em; text-transform:uppercase;\">Simplify &nbsp;($a \\neq 0, \\; b \\neq 0, \\; c \\neq 0$)</p>$$\\large \\sqrt{\\frac{a^{2}c^{4}}{b^{-6}}} \\div \\frac{(2ab^{8})^{4}}{c^{-2}}$$</div>",
+    "description": "Exponent expression with square root and power-of-4 division, rendered with KaTeX",
+    "svg_legacy": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Simplify (a ≠ 0, b ≠ 0, c ≠ 0)</text><text x=\"260\" y=\"82\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">√(a²c⁴ / b⁻⁶)  ÷  (2ab⁸ / c⁻²)⁴</text></svg>"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is D",
+      "option D",
+      "1/(16a³b²⁹)",
+      "correct answer is D",
+      "1 over 16"
+    ]
+  },
+  "final_reflection": [
+    "What exponent rule did you use to handle b⁻⁶ in the denominator?",
+    "How did you apply the square root to each factor?",
+    "Why is the final answer a fraction (not a whole expression)?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "simplifies_root",
+    "expands_power",
+    "performs_division",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to simplify a complex exponent expression by handling the root and the power separately, then dividing",
+      "evidence_keywords": [
+        "simplify",
+        "two parts",
+        "root",
+        "power",
+        "divide",
+        "exponent"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "The expression has two main parts:\n1. √(a²c⁴/b⁻⁶) — a square root\n2. (2ab⁸)⁴/c⁻² — the exponent 4 applies only to (2ab⁸)\n\nSimplify each, then divide."
+    },
+    "simplifies_root": {
+      "description": "simplifies √(a²c⁴/b⁻⁶) = √(a²b⁶c⁴) = ab³c²",
+      "evidence_keywords": [
+        "ab³c²",
+        "b⁶",
+        "move b",
+        "square root",
+        "half the exponent"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "First, handle the negative exponent in the denominator:\na²c⁴/b⁻⁶ = a²c⁴ × b⁶ = a²b⁶c⁴\n\nThen take the square root (halve each exponent):\n√(a²b⁶c⁴) = a¹b³c² = ab³c²"
+    },
+    "expands_power": {
+      "description": "expands (2ab⁸)⁴ = 16a⁴b³², keeping c⁻² in the denominator as-is",
+      "evidence_keywords": [
+        "16a⁴",
+        "b³²",
+        "power of 4",
+        "multiply exponents"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "The exponent 4 applies only to (2ab⁸):\n(2ab⁸)⁴ = 2⁴ × a⁴ × b³² = 16a⁴b³²\n\nThe c⁻² stays in the denominator, so the full divisor is 16a⁴b³² / c⁻²"
+    },
+    "performs_division": {
+      "description": "divides by multiplying by the reciprocal: (ac²/b⁻³) × (c⁻²/16a⁴b³²) = 1/(16a³b²⁹)",
+      "evidence_keywords": [
+        "divide",
+        "reciprocal",
+        "subtract exponents",
+        "a⁻³",
+        "b⁻²⁹",
+        "1/16",
+        "c⁰"
+      ],
+      "depends_on": [
+        "simplifies_root",
+        "expands_power"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "Dividing by (16a⁴b³²/c⁻²) = multiplying by (c⁻²/16a⁴b³²):\n\n(ac²/b⁻³) × (c⁻²/16a⁴b³²)\n= ac² · c⁻² / (b⁻³ · 16a⁴b³²)\n= ac⁰ / (16a⁴b²⁹)\n= 1/(16a³b²⁹)"
+    },
+    "identifies_answer": {
+      "description": "selects answer D: 1/(16a³b²⁹)",
+      "evidence_keywords": [
+        "d",
+        "option d",
+        "1/16"
+      ],
+      "validation_pattern": "\\b[Dd]\\b",
+      "auto_celebrate": "Correct! After simplifying the root and the power, dividing gives 1/(16a³b²⁹). Great exponent work!",
+      "depends_on": [
+        "performs_division"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "The simplified expression is 1/(16a³b²⁹), which matches option D.",
+      "misconceptions": {
+        "A": "Option A has everything in the numerator. Since we're dividing a smaller expression by a larger one, the result must be a fraction.",
+        "B": "Option B has a negative sign. All bases and exponents are positive — there's no source of a negative coefficient here.",
+        "C": "Option C has 16 in the numerator. The 16 comes from 2⁴ in the denominator term, so it stays in the denominator."
+      }
+    }
+  },
+  "concept_tag": "Algebra — Laws of exponents",
+  "study_tip": "When you see negative exponents, convert them first by flipping their position (numerator ↔ denominator). Then all exponents become positive and easier to handle.",
+  "diagram_visible": true
+}

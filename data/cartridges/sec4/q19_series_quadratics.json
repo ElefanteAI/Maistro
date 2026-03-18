@@ -1,0 +1,196 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q19",
+  "question_type": "algebra",
+  "question_title": "A Series of Quadratics (Q19)",
+  "problem_text": "19. A SERIES OF QUADRATICS\nThe following graph contains a series of three second-degree functions.\n\nThe following information is also provided:\n- The first second-degree function passes through the point (0, 2) and has a vertex of (1, 2.25).\n- The second quadratic function passes through point C and the points (6, 5) and (9, 5).\n- The third second-degree function passes through point F and has a vertex of (11.75, 3.6125).\n\nWhat is the value of the x-coordinate of point H?",
+  "strategy_overview": "Chain the three quadratics: (1) find the first function and locate point C, (2) build the second function using C and the points (6, 5) and (9, 5), then find point F, (3) build the third function using F and its vertex, then find point H.",
+  "final_answer": "x = 16",
+  "solution_path": [
+    "Phase 1 — First quadratic:",
+    "  f(x) = a(x−1)² + 2.25, passes through (0,2):",
+    "  2 = a(0−1)² + 2.25 → a = −0.25",
+    "  f(x) = −0.25(x−1)² + 2.25",
+    "  Zeros: 0 = −0.25(x−1)² + 2.25 → (x−1)² = 9 → x = 1±3",
+    "  Right zero: x = 4, so C = (4, 0)",
+    "",
+    "Phase 2 — Second quadratic:",
+    "  The points (6, 5) and (9, 5) are symmetric, so the vertex is at x = 7.5",
+    "  g(x) = a(x−7.5)² + k",
+    "  System: g(4) = 0 and g(6) = 5:",
+    "    0 = 12.25a + k  and  5 = 2.25a + k",
+    "  Subtract: −5 = 10a → a = −0.5, k = 6.125",
+    "  g(x) = −0.5(x−7.5)² + 6.125",
+    "  Find F where g(x) = 3 and x > 9:",
+    "    3 = −0.5(x−7.5)² + 6.125 → (x−7.5)² = 6.25 → x = 10",
+    "  F = (10, 3)",
+    "",
+    "Phase 3 — Third quadratic:",
+    "  Use the given vertex (11.75, 3.6125)",
+    "  h(x) = a(x−11.75)² + k, passes through F(10, 3):",
+    "    3 = a(10−11.75)² + k = 3.0625a + k",
+    "  Since the vertex is (11.75, 3.6125), we have k = 3.6125",
+    "    3 = 3.0625a + 3.6125 → a = −0.2",
+    "  h(x) = −0.2(x−11.75)² + 3.6125",
+    "  Right zero: 0 = −0.2(x−11.75)² + 3.6125 → (x−11.75)² = 18.0625",
+    "    x−11.75 = ±4.25 → x = 16 or x = 7.5",
+    "  Right zero H: x = 16"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This is a chain of three quadratic functions — each one connects to the next.\n\n**Strategy**: Find each function's rule, then use it to locate the starting point of the next function.\n\nLet's start with the first quadratic. Its vertex is (1, 2.25) and it passes through (0, 2). Can you write f(x) = a(x−1)² + 2.25 and find a?",
+    "novice_scaffold": {
+      "opening": "Think of this like a relay race — each function hands off to the next at a specific point.",
+      "first_question": "**f(x) = a(x−1)² + 2.25 passes through (0, 2). Substitute x = 0, y = 2: what is a?**",
+      "options": "2 = a(0−1)² + 2.25 → 2 = a + 2.25 → a = ?"
+    },
+    "engagement_response": {
+      "empathy": "Three linked functions is a lot — but each individual step is just 'find a, find zeros, move on.'",
+      "why_it_matters": "Chaining functions models real phenomena like roller coasters, projectile paths, and animation curves — each segment has its own equation.",
+      "choices": [
+        "**Skip** — three quadratics is a lot",
+        "**Phase by phase** — first function, then second, then third",
+        "**Just the answer** — H is at x = 16"
+      ]
+    },
+    "clarification_responses": {
+      "vertex_form": "f(x) = a(x−h)² + k where (h,k) is the vertex.",
+      "finding_zeros": "Set f(x) = 0, isolate (x−h)², take square root, add/subtract from h.",
+      "midpoint": "Vertex x = (x₁ + x₂)/2 for a quadratic with zeros at x₁ and x₂."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 840 400\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"840\" height=\"400\" fill=\"#faf8f4\" rx=\"8\"/>\n<defs>\n<marker id=\"arR\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#3a3a3a\"/></marker>\n</defs>\n<line x1=\"56\" y1=\"360\" x2=\"830\" y2=\"360\" stroke=\"#3a3a3a\" stroke-width=\"1.6\" marker-end=\"url(#arR)\"/>\n<line x1=\"70\" y1=\"376\" x2=\"70\" y2=\"28\" stroke=\"#3a3a3a\" stroke-width=\"1.6\"/>\n<path d=\"M 62,28 L 70,14 L 78,28 Z\" fill=\"#3a3a3a\"/>\n<text x=\"836\" y=\"378\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-style=\"italic\">x</text>\n<text x=\"62\" y=\"10\" fill=\"#172121\" font-size=\"14\" font-family=\"'Georgia', serif\" font-style=\"italic\">y</text>\n<path d=\"M70.0,265.7 L73.5,263.9 L77.0,262.2 L80.4,260.7 L83.9,259.4 L87.4,258.2 L90.9,257.1 L94.4,256.2 L97.9,255.5 L101.3,254.9 L104.8,254.4 L108.3,254.1 L111.8,253.9 L115.3,253.9 L118.8,254.1 L122.2,254.4 L125.7,254.9 L129.2,255.5 L132.7,256.2 L136.2,257.1 L139.6,258.2 L143.1,259.4 L146.6,260.7 L150.1,262.2 L153.6,263.9 L157.1,265.7 L160.5,267.7 L164.0,269.8 L167.5,272.1 L171.0,274.5 L174.5,277.0 L178.0,279.7 L181.4,282.6 L184.9,285.6 L188.4,288.8 L191.9,292.1 L195.4,295.6 L198.8,299.2 L202.3,303.0 L205.8,306.9 L209.3,311.0 L212.8,315.2 L216.3,319.6 L219.7,324.1 L223.2,328.8 L226.7,333.6 L230.2,338.6 L233.7,343.7 L237.2,349.0 L240.6,354.4 L244.1,360.0\" fill=\"none\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M244.1,360.0 L249.3,340.5 L254.6,321.8 L259.8,303.7 L265.0,286.2 L270.2,269.5 L275.5,253.4 L280.7,238.0 L285.9,223.3 L291.1,209.3 L296.4,195.9 L301.6,183.3 L306.8,171.3 L312.0,160.0 L317.2,149.3 L322.5,139.4 L327.7,130.1 L332.9,121.5 L338.1,113.6 L343.4,106.3 L348.6,99.8 L353.8,93.9 L359.0,88.7 L364.3,84.2 L369.5,80.3 L374.7,77.1 L379.9,74.8 L385.2,73.0 L390.4,71.8 L396.5,71.2 L402.6,71.8 L407.8,73.0 L413.1,74.8 L418.3,77.1 L423.5,80.0 L426.9,82.8 L432.2,87.1 L437.4,92.1 L442.6,97.7 L447.8,104.1 L453.1,111.1 L458.3,118.8 L463.5,127.2 L468.7,136.2 L474.0,145.9 L479.2,156.3 L484.4,167.4 L489.6,179.2 L494.8,191.6 L500.1,204.8 L505.3,218.6\" fill=\"none\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M505.3,218.6 L510.5,214.7 L515.7,211.2 L521.0,207.9 L526.2,204.9 L531.4,202.2 L536.6,199.7 L541.9,197.5 L547.1,195.6 L552.3,193.9 L557.5,192.5 L562.8,191.4 L568.0,190.6 L573.2,190.0 L578.4,189.7 L583.6,189.7 L588.9,190.0 L594.1,190.5 L599.3,191.3 L604.5,192.3 L609.8,193.7 L615.0,195.3 L620.2,197.2 L625.4,199.3 L630.7,201.7 L635.9,204.4 L641.1,207.4 L646.3,210.6 L651.6,214.1 L656.8,217.9 L662.0,222.0 L667.2,226.3 L672.4,230.9 L677.7,235.7 L682.9,240.9 L688.1,246.3 L693.3,252.0 L698.6,257.9 L703.8,264.1 L709.0,270.6 L714.2,277.4 L719.5,284.4 L724.7,291.8 L729.9,299.3 L735.1,307.2 L740.4,315.3 L745.6,323.7 L750.8,332.4 L756.0,341.3 L761.2,350.5 L766.5,360.0\" fill=\"none\" stroke=\"#3a3a3a\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<circle cx=\"70.0\" cy=\"265.7\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"58.0\" y=\"248.0\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"end\">A = (0, 2)</text>\n<circle cx=\"113.5\" cy=\"253.9\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"113.5\" y=\"239.0\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">B = (1, 2.25)</text>\n<circle cx=\"244.1\" cy=\"360.0\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"244.1\" y=\"376.0\" fill=\"#172121\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">C</text>\n<circle cx=\"331.2\" cy=\"124.3\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"327.2\" y=\"114.3\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"end\">D = (6, 5)</text>\n<circle cx=\"461.8\" cy=\"124.3\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"467.8\" y=\"114.3\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"start\">E = (9, 5)</text>\n<circle cx=\"505.3\" cy=\"218.6\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"513.3\" y=\"234.6\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"start\">(x, 3)</text>\n<circle cx=\"581.5\" cy=\"189.7\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"589.5\" y=\"183.7\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"start\">G=(11.75, 3.6125)</text>\n<circle cx=\"766.5\" cy=\"360.0\" r=\"3.5\" fill=\"#3a3a3a\"/>\n<text x=\"774.5\" y=\"354.0\" fill=\"#172121\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"start\">H(x, 0)</text>\n</svg>",
+    "description": "Graph of three chained second-degree function segments with labeled points A=(0,2), B=(1,2.25), C, D=(6,5), E=(9,5), F=(x,3), G=(11.75,3.6125), H(x,0) matching the source problem diagram."
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "x = 16",
+      "H is at 16",
+      "right zero is 16",
+      "point H(16"
+    ]
+  },
+  "final_reflection": [
+    "How did each function connect to the next?",
+    "Why did we reject x = 5 for point F?",
+    "Could you sketch all three parabolas showing how they chain together?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "finds_first_rule",
+    "finds_point_c",
+    "builds_second_function",
+    "finds_point_f",
+    "builds_third_function",
+    "finds_point_h"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands three quadratics chain together and we need the final zero",
+      "evidence_keywords": [
+        "three functions",
+        "chain",
+        "connected",
+        "right zero"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Three quadratics, each starting where the previous one ends. Find the x-coordinate of the rightmost zero."
+    },
+    "finds_first_rule": {
+      "description": "determines f(x) = −0.25(x−1)² + 2.25",
+      "evidence_keywords": [
+        "−0.25",
+        "a = −0.25",
+        "first function"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "f(x) = a(x−1)² + 2.25\nSubstitute (0, 2): 2 = a(1) + 2.25 → a = −0.25"
+    },
+    "finds_point_c": {
+      "description": "finds right zero C = (4, 0)",
+      "evidence_keywords": [
+        "c = (4, 0)",
+        "x = 4",
+        "(x−1)² = 9"
+      ],
+      "depends_on": [
+        "finds_first_rule"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "0 = −0.25(x−1)² + 2.25\n(x−1)² = 9\nx−1 = ±3\nx = 4 (right) or x = −2 (left)\nC = (4, 0)"
+    },
+    "builds_second_function": {
+      "description": "finds g(x) = −0.5(x−7.5)² + 6.125",
+      "evidence_keywords": [
+        "g(x)",
+        "−0.5",
+        "6.125",
+        "7.5"
+      ],
+      "depends_on": [
+        "finds_point_c"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Zeros at 6, 9 → vertex x = 7.5\nSystem: g(4)=0 and g(6)=5\n0 = 12.25a + k, 5 = 2.25a + k\nSubtract: −5 = 10a → a = −0.5, k = 6.125"
+    },
+    "finds_point_f": {
+      "description": "finds F = (10, 3) where g(x) = 3 past the zeros",
+      "evidence_keywords": [
+        "f = (10, 3)",
+        "x = 10",
+        "6.25"
+      ],
+      "depends_on": [
+        "builds_second_function"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Set g(x) = 3 and solve for x.\nIsolate (x − h)², take the square root, and choose the x-value that falls after the second zero (reject the one that falls before it)."
+    },
+    "builds_third_function": {
+      "description": "finds h(x) = −0.2(x−11.75)² + 3.6125",
+      "evidence_keywords": [
+        "h(x)",
+        "−0.2",
+        "11.75",
+        "3.6125"
+      ],
+      "depends_on": [
+        "finds_point_f"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Vertex x = midpoint of F and second zero's right endpoint\nh(x) = a(x−11.75)² + 3.6125\n3 = a(−1.75)² + 3.6125 → a = −0.2"
+    },
+    "finds_point_h": {
+      "description": "finds H at x = 16",
+      "evidence_keywords": [
+        "16",
+        "x = 16",
+        "h",
+        "right zero"
+      ],
+      "depends_on": [
+        "builds_third_function"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Incredible! H is at x = 16. You chained three quadratics, finding each handoff point. That's Advanced algebra!",
+      "numeric_validation": {
+        "expected": 16,
+        "tolerance": 0,
+        "feedback_if_wrong": "0 = −0.2(x−11.75)² + 3.6125 → (x−11.75)² = 18.0625 → x = 11.75 ± 4.25 → x = 16 (right zero)."
+      },
+      "formula_explanation": "0 = −0.2(x−11.75)² + 3.6125\n(x−11.75)² = 18.0625\nx = 11.75 ± 4.25\nH: x = 16"
+    }
+  },
+  "concept_tag": "Functions — The quadratic function",
+  "study_tip": "Use information from the first function to get information about the second, and so on! Each parabola shares an endpoint with the next.",
+  "diagram_visible": true
+}

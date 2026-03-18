@@ -1,0 +1,160 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "s3q18",
+  "question_type": "algebra",
+  "question_title": "Algebraic Expressions A − B + 2C (S3 Q18)",
+  "problem_text": "18. The algebraic expressions are given:\n\n$$A: 2(2x - 3)^{2} - 3x(4x^{2} - 1)$$\n\n$$B: (3x + 2)^{2} + 5(10x - 3)^{2}$$\n\n$$C: x(3 - 2x) - 2x^{2}(4 - x)$$\n\nWhat is the simplified result of the following operation $A - B + 2C$?",
+  "strategy_overview": "Expand each expression individually using distribution, squaring binomials, and simplifying. Then substitute into A − B + 2C and collect like terms by degree.",
+  "final_answer": "−8x³ − 521x² + 273x − 31",
+  "solution_path": [
+    "Step 1: Expand A — square the binomial: (2x − 3)² = 4x² − 12x + 9",
+    "Step 2: A = 2(4x² − 12x + 9) − 3x(4x² − 1) = 8x² − 24x + 18 − 12x³ + 3x",
+    "Step 3: A simplified: −12x³ + 8x² − 21x + 18",
+    "Step 4: Expand B — square both binomials: (3x + 2)² = 9x² + 12x + 4, (10x − 3)² = 100x² − 60x + 9",
+    "Step 5: B = 9x² + 12x + 4 + 5(100x² − 60x + 9) = 9x² + 12x + 4 + 500x² − 300x + 45",
+    "Step 6: B simplified: 509x² − 288x + 49",
+    "Step 7: Expand C — distribute: x(3 − 2x) = 3x − 2x², −2x²(4 − x) = −8x² + 2x³",
+    "Step 8: C simplified: 2x³ − 10x² + 3x",
+    "Step 9: Compute A − B + 2C = (−12x³ + 8x² − 21x + 18) − (509x² − 288x + 49) + 2(2x³ − 10x² + 3x)",
+    "Step 10: Distribute the negative and the 2: −12x³ + 8x² − 21x + 18 − 509x² + 288x − 49 + 4x³ − 20x² + 6x",
+    "Step 11: Group by degree: x³: −12 + 4 = −8 | x²: 8 − 509 − 20 = −521 | x: −21 + 288 + 6 = 273 | constant: 18 − 49 = −31",
+    "Step 12: Final answer: −8x³ − 521x² + 273x − 31"
+  ],
+  "global_config": {
+    "units": "",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: Three algebraic expressions A, B, and C.\n\n**The Goal**: Simplify A − B + 2C completely.\n\n**The Strategy**: Expand each expression one at a time, then combine them.\n\nLet's start with expression A. Can you expand (2x − 3)²?",
+    "novice_scaffold": {
+      "opening": "This problem has three expressions to expand separately, then combine. One step at a time!",
+      "first_question": "**Start with A: What is (2x − 3)²?**\nRemember: (a − b)² = a² − 2ab + b².",
+      "options": "(2x)² − 2(2x)(3) + (3)² = ?"
+    },
+    "engagement_response": {
+      "empathy": "Three expressions and then combining them — it looks like a lot, but each expansion follows the same pattern you already know.",
+      "why_it_matters": "Being able to expand and combine polynomial expressions fluently is the foundation for solving equations, analyzing functions, and working with algebraic models.",
+      "choices": [
+        "**Skip** — we'll move on",
+        "**Expression by expression** — let's expand A first, then B, then C",
+        "**Just the answer** — −8x³ − 521x² + 273x − 31"
+      ]
+    },
+    "clarification_responses": {
+      "squaring_binomial": "(a + b)² = a² + 2ab + b²\n(a − b)² = a² − 2ab + b²\nSquare the first, double product, square the last.",
+      "distribution": "a(b + c) = ab + ac\nDistribute the multiplier to every term inside the parentheses.",
+      "subtracting_polynomials": "When subtracting a polynomial, distribute the negative to EVERY term: −(509x² − 288x + 49) = −509x² + 288x − 49",
+      "collecting_terms": "Group terms by degree (x³ together, x² together, x together, constants together), then add the coefficients."
+    }
+  },
+  "diagram": {
+    "katex_html": "<div style=\"padding:20px; font-size:1.15em;\"><p style=\"margin-bottom:12px; color:#5a6660; font-size:0.75em; letter-spacing:0.1em; text-transform:uppercase;\">Expressions</p><div style=\"margin-bottom:10px;\">$$A: \\; 2(2x - 3)^{2} - 3x(4x^{2} - 1)$$</div><div style=\"margin-bottom:10px;\">$$B: \\; (3x + 2)^{2} + 5(10x - 3)^{2}$$</div><div style=\"margin-bottom:10px;\">$$C: \\; x(3 - 2x) - 2x^{2}(4 - x)$$</div><div style=\"margin-top:16px; padding-top:12px; border-top:1px solid rgba(23,33,33,0.12); text-align:center;\"><strong>Simplify</strong> &nbsp; $A - B + 2C$</div></div>",
+    "description": "Three algebraic expressions A, B, C with the task to simplify A − B + 2C, rendered with KaTeX",
+    "svg_legacy": "<svg viewBox=\"0 0 480 250\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"250\" fill=\"#faf8f4\" rx=\"8\"/><text x=\"240\" y=\"32\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Expressions</text><text x=\"50\" y=\"68\" fill=\"#4a6741\" font-size=\"17\" font-family=\"'Georgia', serif\" font-weight=\"bold\">A:</text><text x=\"80\" y=\"68\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\">2(2x − 3)² − 3x(4x² − 1)</text><text x=\"50\" y=\"110\" fill=\"#4a6741\" font-size=\"17\" font-family=\"'Georgia', serif\" font-weight=\"bold\">B:</text><text x=\"80\" y=\"110\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\">(3x + 2)² + 5(10x − 3)²</text><text x=\"50\" y=\"152\" fill=\"#4a6741\" font-size=\"17\" font-family=\"'Georgia', serif\" font-weight=\"bold\">C:</text><text x=\"80\" y=\"152\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\">x(3 − 2x) − 2x²(4 − x)</text><line x1=\"40\" y1=\"175\" x2=\"440\" y2=\"175\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><rect x=\"80\" y=\"188\" width=\"320\" height=\"44\" rx=\"8\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/><text x=\"240\" y=\"216\" fill=\"#1a6b62\" font-size=\"17\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Simplify  A − B + 2C</text></svg>"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "-8x³",
+      "-521x²",
+      "273x",
+      "−31",
+      "minus 521",
+      "negative 8 x cubed"
+    ]
+  },
+  "final_reflection": [
+    "What is the most common error when subtracting expression B?",
+    "Why is it important to expand each expression fully before combining?",
+    "If we computed A + B − 2C instead, how would the signs change?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "expands_A",
+    "expands_B",
+    "expands_C",
+    "combines_expression"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands that each expression must be expanded individually before combining into A − B + 2C",
+      "evidence_keywords": [
+        "expand each",
+        "simplify each",
+        "three expressions",
+        "A minus B plus 2C"
+      ],
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": "Strategy:\n1. Expand A by squaring (2x − 3) and distributing\n2. Expand B by squaring both binomials\n3. Expand C by distributing\n4. Combine: A − B + 2C"
+    },
+    "expands_A": {
+      "description": "correctly expands A to −12x³ + 8x² − 21x + 18",
+      "evidence_keywords": [
+        "-12x³",
+        "8x²",
+        "-21x",
+        "18",
+        "expand A"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(2x − 3)² = 4x² − 12x + 9\n\nA = 2(4x² − 12x + 9) − 3x(4x² − 1)\n  = 8x² − 24x + 18 − 12x³ + 3x\n  = −12x³ + 8x² − 21x + 18",
+      "misconceptions": {
+        "forgot_distribute_2": "For A = 2(2x − 3)² − 3x(4x² − 1), expand the square FIRST: (2x−3)² = 4x²−12x+9. THEN multiply by 2 to get 8x²−24x+18. Then handle the −3x(4x²−1) part."
+      }
+    },
+    "expands_B": {
+      "description": "correctly expands B to 509x² − 288x + 49",
+      "evidence_keywords": [
+        "509x²",
+        "-288x",
+        "49",
+        "expand B"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "(3x + 2)² = 9x² + 12x + 4\n(10x − 3)² = 100x² − 60x + 9\n\nB = 9x² + 12x + 4 + 5(100x² − 60x + 9)\n  = 9x² + 12x + 4 + 500x² − 300x + 45\n  = 509x² − 288x + 49"
+    },
+    "expands_C": {
+      "description": "correctly expands C to 2x³ − 10x² + 3x",
+      "evidence_keywords": [
+        "2x³",
+        "-10x²",
+        "3x",
+        "expand C"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": "C = x(3 − 2x) − 2x²(4 − x)\n  = 3x − 2x² − 8x² + 2x³\n  = 2x³ − 10x² + 3x"
+    },
+    "combines_expression": {
+      "description": "correctly computes A − B + 2C = −8x³ − 521x² + 273x − 31",
+      "evidence_keywords": [
+        "-8x³",
+        "-521x²",
+        "273x",
+        "-31"
+      ],
+      "depends_on": [
+        "expands_A",
+        "expands_B",
+        "expands_C"
+      ],
+      "state": "UNLIT",
+      "auto_celebrate": "That's the answer! −8x³ − 521x² + 273x − 31. You expanded three expressions, handled the subtraction of B correctly, and collected like terms flawlessly!",
+      "formula_explanation": "A − B + 2C:\n= (−12x³ + 8x² − 21x + 18) − (509x² − 288x + 49) + 2(2x³ − 10x² + 3x)\n\nDistribute: −12x³ + 8x² − 21x + 18 − 509x² + 288x − 49 + 4x³ − 20x² + 6x\n\nCollect: (−12+4)x³ + (8−509−20)x² + (−21+288+6)x + (18−49)\n= −8x³ − 521x² + 273x − 31",
+      "misconceptions": {
+        "negative_sign_on_B": "The expression is A − B + 2C. When you subtract B, EVERY term in B changes sign: −(509x² − 288x + 49) = −509x² + 288x − 49. This is the most common mistake!"
+      }
+    }
+  },
+  "concept_tag": "Algebra — Polynomial expansion and operations",
+  "study_tip": "When subtracting a polynomial, the #1 mistake is forgetting to distribute the negative sign to ALL terms. Write out −(509x² − 288x + 49) explicitly as −509x² + 288x − 49 before collecting.",
+  "diagram_visible": true
+}

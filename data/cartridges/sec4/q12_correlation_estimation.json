@@ -1,0 +1,180 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q12",
+  "question_type": "statistics",
+  "question_title": "Correlation Coefficient Estimation (Q12)",
+  "problem_text": "12. The following scatter plot is given.\n\nEstimate the linear correlation coefficient using the ellipse method.\n\nShow your work.",
+  "strategy_overview": "Use the ellipse estimation formula: r ≈ ±(1 − s/L), where s is the short axis and L is the long axis of the ellipse drawn around the scatter plot data. The sign matches the direction of correlation.",
+  "final_answer": "r ≈ −0.72",
+  "solution_path": [
+    "Step 1: Draw an ellipse around the scatter plot data",
+    "Step 2: Measure the short axis (s) of the ellipse: s ≈ 1.6",
+    "Step 3: Measure the long axis (L) of the ellipse: L ≈ 5.8",
+    "Step 4: Apply the formula: r ≈ ±(1 − s/L) = ±(1 − 1.6/5.8)",
+    "Step 5: r ≈ ±(1 − 0.276) = ±0.724",
+    "Step 6: The correlation is negative (downward trend), so r ≈ −0.72",
+    "Step 7: Compare the result to the answer choices."
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! We're going to estimate the correlation coefficient from a scatter plot.\n\n**Method**: The ellipse method! Draw an ellipse around your data, measure its axes, and plug into a formula.\n\n**Formula**: r ≈ ±(1 − s/L), where s = short axis, L = long axis.\n\nFirst: Look at the scatter plot. Does the trend go UPWARD or DOWNWARD?",
+    "novice_scaffold": {
+      "opening": "The ellipse method is an estimation technique — it gives you an approximate r-value without a calculator.",
+      "first_question": "**Step 1: Look at the scatter plot. As x increases, does y increase or decrease?**",
+      "options": "This tells us the SIGN of r (positive or negative)."
+    },
+    "engagement_response": {
+      "empathy": "Estimating correlation by hand feels weird — aren't calculators supposed to do this?",
+      "why_it_matters": "The ellipse method helps you develop intuition for what correlation looks like. In real life, being able to eyeball data strength and direction is a critical skill.",
+      "choices": [
+        "**Skip** — move to the next problem",
+        "**Step by step** — I'll walk you through measuring the ellipse",
+        "**Just the answer** — r ≈ −0.72"
+      ]
+    },
+    "clarification_responses": {
+      "ellipse_method": "Draw the tightest ellipse that contains all (or almost all) data points. Measure the short axis (s) and long axis (L). Then r ≈ ±(1 − s/L).",
+      "sign_of_r": "If the data trends downward (negative slope), r is negative. If upward, r is positive.",
+      "interpreting_r": "r = −0.72 means a moderately strong negative correlation. The closer |r| is to 1, the stronger the relationship."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 500 400\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"500\" height=\"400\" fill=\"#faf8f4\" rx=\"8\"/>\n<defs>\n<marker id=\"arR\" markerWidth=\"10\" markerHeight=\"8\" refX=\"9\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L10,4 L0,8 Z\" fill=\"#172121\"/></marker>\n</defs>\n<line x1=\"52\" y1=\"338\" x2=\"470\" y2=\"338\" stroke=\"#172121\" stroke-width=\"2\" marker-end=\"url(#arR)\"/>\n<line x1=\"70\" y1=\"356\" x2=\"70\" y2=\"40\" stroke=\"#172121\" stroke-width=\"2\"/>\n<path d=\"M 58,40 L 70,18 L 82,40 Z\" fill=\"#172121\"/>\n<text x=\"479\" y=\"356\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\" font-style=\"italic\">x</text>\n<text x=\"70\" y=\"14\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">y</text>\n<circle cx=\"93\" cy=\"90\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"100\" cy=\"112\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"114\" cy=\"98\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"121\" cy=\"128\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"137\" cy=\"118\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"147\" cy=\"143\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"159\" cy=\"132\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"174\" cy=\"162\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"183\" cy=\"145\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"198\" cy=\"176\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"211\" cy=\"168\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"223\" cy=\"201\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"241\" cy=\"186\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"249\" cy=\"217\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"266\" cy=\"203\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"277\" cy=\"231\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"294\" cy=\"219\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"307\" cy=\"248\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"324\" cy=\"238\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"339\" cy=\"267\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"430\" cy=\"88\" r=\"3.2\" fill=\"#172121\"/>\n</svg>",
+    "description": "Scatter plot with tilted ellipse for correlation estimation"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "−0.72",
+      "-0.72",
+      "negative 0.72",
+      "answer is -0.72",
+      "r is about -0.72"
+    ]
+  },
+  "final_reflection": [
+    "Why is r negative for this scatter plot?",
+    "What does the ratio s/L tell you about the strength of correlation?",
+    "If s were very small (thin ellipse), what would that mean about the correlation?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "identifies_direction",
+    "measures_short_axis",
+    "measures_long_axis",
+    "applies_formula",
+    "assigns_sign"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we use the ellipse method to estimate r",
+      "evidence_keywords": [
+        "correlation coefficient",
+        "ellipse method",
+        "estimate",
+        "r value"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "The ellipse method estimates the linear correlation coefficient r.\n\nFormula: r ≈ ±(1 − s/L)\n• s = short axis of the ellipse\n• L = long axis of the ellipse\n• Sign matches the direction of correlation"
+    },
+    "identifies_direction": {
+      "description": "determines the correlation is negative (downward trend)",
+      "evidence_keywords": [
+        "negative",
+        "downward",
+        "decreasing",
+        "negative slope"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "As x increases, y decreases → negative correlation → r will be negative."
+    },
+    "measures_short_axis": {
+      "description": "measures the short axis of the ellipse: s ≈ 1.6",
+      "evidence_keywords": [
+        "1.6",
+        "short axis",
+        "width",
+        "minor axis"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 1.6,
+        "tolerance": 0.3,
+        "feedback_if_wrong": "The short axis is the narrower dimension of the ellipse. It should be approximately 1.6 units."
+      },
+      "formula_explanation": "The short axis (s) is the width of the ellipse measured perpendicular to its long axis.\ns ≈ 1.6"
+    },
+    "measures_long_axis": {
+      "description": "measures the long axis of the ellipse: L ≈ 5.8",
+      "evidence_keywords": [
+        "5.8",
+        "long axis",
+        "length",
+        "major axis"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 5.8,
+        "tolerance": 0.3,
+        "feedback_if_wrong": "The long axis is the longer dimension of the ellipse, along the trend direction. It should be approximately 5.8 units."
+      },
+      "formula_explanation": "The long axis (L) is the length of the ellipse along the trend direction.\nL ≈ 5.8"
+    },
+    "applies_formula": {
+      "description": "calculates |r| ≈ 1 − 1.6/5.8 ≈ 0.724",
+      "evidence_keywords": [
+        "0.72",
+        "0.724",
+        "1 minus",
+        "0.276"
+      ],
+      "depends_on": [
+        "measures_short_axis",
+        "measures_long_axis"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 0.724,
+        "tolerance": 0.05,
+        "feedback_if_wrong": "1 − s/L = 1 − 1.6/5.8 = 1 − 0.276 ≈ 0.724"
+      },
+      "formula_explanation": "|r| ≈ 1 − s/L = 1 − 1.6/5.8 = 1 − 0.276 ≈ 0.724"
+    },
+    "assigns_sign": {
+      "description": "assigns negative sign to get r ≈ −0.72",
+      "evidence_keywords": [
+        "-0.72",
+        "negative",
+        "−0.72"
+      ],
+      "depends_on": [
+        "applies_formula",
+        "identifies_direction"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Correct! r ≈ −0.72, which is a moderately strong negative correlation. Nice work with the ellipse method!",
+      "numeric_validation": {
+        "expected": -0.72,
+        "tolerance": 0.05,
+        "feedback_if_wrong": "Since the trend is negative, r = −0.724 ≈ −0.72."
+      },
+      "formula_explanation": "The trend is negative, so r = −|r| = −0.724 ≈ −0.72"
+    }
+  },
+  "concept_tag": "Statistics — Correlation coefficient estimation",
+  "study_tip": "Exclude the outlier and construct the smallest rectangle around the remaining points, aligned with their 'flow.' Use the ellipse method: r ≈ ±(1 − short/long).",
+  "diagram_visible": true
+}

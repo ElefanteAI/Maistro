@@ -1,0 +1,421 @@
+// ── Student Simulator Engine ─────────────────────────────────
+// Plays as a student persona against the MAESTRO tutor API.
+// Uses the same LLM provider stack (Grok / Ollama) to generate
+// student responses shaped by persona system prompts.
+
+import 'dotenv/config';
+import OpenAI from 'openai';
+import { personas } from './personas.js';
+
+// ── LLM Client (mirrors server.js provider logic) ───────────
+const grok = new OpenAI({
+  apiKey: process.env.XAI_API_KEY,
+  baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1',
+});
+const GROK_MODEL = process.env.XAI_MODEL || 'grok-4-1-fast-reasoning';
+const HAS_GROK = Boolean(
+  process.env.XAI_API_KEY && !process.env.XAI_API_KEY.includes('placeholder')
+);
+
+const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen3.5:9b';
+const ollama = new OpenAI({
+  apiKey: 'ollama',
+  baseURL: `${OLLAMA_BASE}/v1`,
+});
+
+function getStudentLLM(provider) {
+  if (provider === 'ollama') return { client: ollama, model: OLLAMA_MODEL };
+  return { client: grok, model: GROK_MODEL };
+}
+
+// ── MAESTRO API Client ───────────────────────────────────────
+const MAESTRO_BASE = process.env.MAESTRO_URL || 'http://localhost:3001';
+
+async function maestroFetch(path, options = {}) {
+  const url = `${MAESTRO_BASE}${path}`;
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options,
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`MAESTRO ${path} ${res.status}: ${text}`);
+  }
+  return res.json();
+}
+
+async function maestroStart(cartridgeId, sessionId) {
+  return maestroFetch('/api/start', {
+    method: 'POST',
+    body: JSON.stringify({ cartridge_id: cartridgeId, session_id: sessionId }),
+  });
+}
+
+async function maestroChat(cartridgeId, message, sessionId) {
+  return maestroFetch('/api/chat', {
+    method: 'POST',
+    body: JSON.stringify({ cartridge_id: cartridgeId, message, session_id: sessionId }),
+  });
+}
+
+async function maestroCartridges(level) {
+  return maestroFetch(`/api/cartridges?level=${level}`);
+}
+
+async function maestroCartridge(id) {
+  return maestroFetch(`/api/cartridge/${encodeURIComponent(id)}`);
+}
+
+// ── Student Response Generator ───────────────────────────────
+
+function buildStudentSystemPrompt(persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts) {
+  const p = personas[persona];
+  const blockedConcepts = Object.entries(conceptStates)
+    .filter(([, s]) => s === 'BLOCKED')
+    .map(([id]) => id);
+  const litConcepts = Object.entries(conceptStates)
+    .filter(([, s]) => s === 'LIT')
+    .map(([id]) => id);
+
+  // Dynamic behavior modifiers based on turn number and persona traits
+  let phaseBehavior = '';
+  const ratio = litCount / totalConcepts;
+
+  if (turnNumber <= 2) {
+    phaseBehavior = `You just started this problem. React to the tutor's opening naturally.`;
+  } else if (ratio < 0.3) {
+    phaseBehavior = `You're in the early phase. You're still figuring out the problem.`;
+    if (turnNumber > p.traits.frustration_threshold) {
+      phaseBehavior += ` You're getting frustrated — this is taking a while.`;
+    }
+  } else if (ratio < 0.7) {
+    phaseBehavior = `You're making progress (${litCount}/${totalConcepts} concepts). Things are starting to click.`;
+    if (Math.random() < p.traits.curiosity) {
+      phaseBehavior += ` You feel a spark of interest — ask a deeper question or try something on your own.`;
+    }
+  } else {
+    phaseBehavior = `You're close to solving it (${litCount}/${totalConcepts}). You can feel the end. Push to finish.`;
+    if (Math.random() < 0.4) {
+      phaseBehavior += ` You might have a "wow" or "aha" moment here as things come together.`;
+    }
+  }
+
+  // Attention drift for low attention span
+  if (turnNumber > p.traits.attention_span && Math.random() > p.traits.effort_level) {
+    phaseBehavior += `\nYour attention is drifting. You might give a short/disengaged answer or ask to move on.`;
+  }
+
+  // Occasional careless error injection
+  let errorDirective = '';
+  if (Math.random() > p.traits.accuracy_base) {
+    errorDirective = `\n\n## THIS TURN: MAKE A REALISTIC MISTAKE
+Make a common student error this turn. Examples:
+- Confuse two similar concepts (mode vs median, range vs IQR)
+- Arithmetic slip (add wrong, forget a negative)
+- Apply the right idea to the wrong numbers
+- Skip a step and get the wrong result
+The mistake must be BELIEVABLE — something a real student would do.`;
+  }
+
+  return `${p.system_prompt}
+
+## CURRENT PROBLEM
+${cartridge.problem_text}
+
+## YOUR PROGRESS
+Turn: ${turnNumber}
+Concepts mastered: ${litCount}/${totalConcepts}
+${litConcepts.length ? `You've figured out: ${litConcepts.join(', ')}` : 'You haven\'t mastered anything yet.'}
+${blockedConcepts.length ? `The tutor is currently guiding you toward: ${blockedConcepts.join(', ')}` : ''}
+
+## PHASE
+${phaseBehavior}
+${errorDirective}
+
+## OUTPUT FORMAT
+Respond ONLY as Malik/Yasmine/Thomas would. 
+- No narration, no stage directions, no meta-commentary.
+- Just the student's actual words, as if typed in a chat window.
+- Keep it to 1–4 sentences max (adjust per your personality).`;
+}
+
+async function generateStudentResponse(persona, cartridge, conversationHistory, turnNumber, conceptStates, litCount, totalConcepts, provider) {
+  const systemPrompt = buildStudentSystemPrompt(
+    persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts
+  );
+
+  // Flip roles: in the student's LLM context, tutor messages are "user" input
+  // and student messages are "assistant" output (the student is the assistant here)
+  const flippedHistory = conversationHistory.map(msg => ({
+    role: msg.role === 'assistant' ? 'user' : 'assistant',
+    content: msg.content,
+  }));
+
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    ...flippedHistory,
+  ];
+
+  const { client, model } = getStudentLLM(provider);
+
+  const completion = await client.chat.completions.create({
+    model,
+    messages,
+    temperature: 0.8,  // Higher temperature for natural student variability
+    max_tokens: 200,   // Students don't write essays
+  });
+
+  let response = completion.choices[0]?.message?.content || 'idk';
+
+  // Strip any thinking tags from models that expose them
+  response = response.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
+
+  return response;
+}
+
+// ── Main Simulation Loop ─────────────────────────────────────
+
+export async function runSimulation({
+  personaId,
+  cartridgeId,
+  maxTurns = 30,
+  provider = 'xai',
+  verbose = true,
+  sessionId = null,
+}) {
+  const persona = personas[personaId];
+  if (!persona) throw new Error(`Unknown persona: ${personaId}`);
+
+  // Generate unique session to avoid collisions
+  sessionId = sessionId || `sim-${personaId}-${cartridgeId}-${Date.now()}`;
+
+  const log = [];
+  const logEntry = (role, content, meta = {}) => {
+    const entry = { turn: log.length, role, content, timestamp: new Date().toISOString(), ...meta };
+    log.push(entry);
+    return entry;
+  };
+
+  // ── Fetch cartridge metadata (safe subset — no answers)
+  const cartridge = await maestroCartridge(cartridgeId);
+
+  if (verbose) {
+    console.log('\n' + '═'.repeat(70));
+    console.log(`  STUDENT SIMULATION — ${persona.label}`);
+    console.log(`  Persona: ${persona.name} | Cartridge: ${cartridge.question_title}`);
+    console.log(`  Concepts: ${cartridge.concept_order.length} | Max turns: ${maxTurns}`);
+    console.log(`  Provider: ${provider} | Session: ${sessionId}`);
+    console.log('═'.repeat(70));
+  }
+
+  // ── Start the session
+  const startResult = await maestroStart(cartridgeId, sessionId);
+  logEntry('tutor', startResult.response, {
+    concept_states: startResult.concept_states,
+    lit_count: startResult.lit_count,
+    total_concepts: startResult.total_concepts,
+  });
+
+  if (verbose) {
+    console.log(`\n🎓 TUTOR: ${startResult.response}\n`);
+  }
+
+  // Track conversation for LLM context
+  const conversationHistory = [
+    { role: 'assistant', content: startResult.response },
+  ];
+
+  let conceptStates = startResult.concept_states;
+  let litCount = startResult.lit_count;
+  const totalConcepts = startResult.total_concepts;
+  let turnNumber = 1;
+  let allLit = false;
+  let staleTurns = 0;        // Turns with no concept advancement
+  const STALE_LIMIT = 6;     // End simulation if no progress for N turns
+
+  // ── Simulation loop
+  while (turnNumber <= maxTurns && !allLit) {
+    // Generate student response
+    const studentMsg = await generateStudentResponse(
+      personaId, cartridge, conversationHistory, turnNumber,
+      conceptStates, litCount, totalConcepts, provider
+    );
+
+    logEntry('student', studentMsg, {
+      persona: personaId,
+      turn: turnNumber,
+      lit_before: litCount,
+    });
+
+    if (verbose) {
+      const emoji = personaId === 'lazy' ? '😴' : personaId === 'challenger' ? '🔥' : '📝';
+      console.log(`${emoji} ${persona.name.toUpperCase()} [turn ${turnNumber}]: ${studentMsg}`);
+    }
+
+    // Send to MAESTRO tutor
+    const chatResult = await maestroChat(cartridgeId, studentMsg, sessionId);
+
+    // Track concept advancement
+    const prevLit = litCount;
+    conceptStates = chatResult.concept_states;
+    litCount = chatResult.lit_count;
+    allLit = chatResult.all_lit;
+
+    const conceptsAdvanced = litCount - prevLit;
+
+    logEntry('tutor', chatResult.response, {
+      concept_states: chatResult.concept_states,
+      lit_count: chatResult.lit_count,
+      concepts_advanced: conceptsAdvanced,
+      mode: chatResult.mode,
+      all_lit: chatResult.all_lit,
+    });
+
+    if (verbose) {
+      if (conceptsAdvanced > 0) {
+        console.log(`  💡 +${conceptsAdvanced} concept(s) lit! [${litCount}/${totalConcepts}]`);
+      }
+      console.log(`🎓 TUTOR: ${chatResult.response}\n`);
+    }
+
+    // Stale conversation detection
+    if (conceptsAdvanced > 0) {
+      staleTurns = 0;
+    } else {
+      staleTurns++;
+      if (staleTurns >= STALE_LIMIT) {
+        if (verbose) {
+          console.log(`  ⏹ No concept progress for ${STALE_LIMIT} turns — ending simulation.`);
+        }
+        break;
+      }
+    }
+
+    // Update conversation history for student LLM context
+    conversationHistory.push({ role: 'user', content: studentMsg });
+    conversationHistory.push({ role: 'assistant', content: chatResult.response });
+
+    // Keep conversation window manageable (last 20 messages)
+    if (conversationHistory.length > 20) {
+      conversationHistory.splice(0, conversationHistory.length - 20);
+    }
+
+    turnNumber++;
+  }
+
+  // ── Summary
+  const summary = {
+    persona: personaId,
+    persona_name: persona.name,
+    cartridge_id: cartridgeId,
+    cartridge_title: cartridge.question_title,
+    completed: allLit,
+    stale_exit: staleTurns >= STALE_LIMIT,
+    turns_used: turnNumber - 1,
+    max_turns: maxTurns,
+    final_lit: litCount,
+    total_concepts: totalConcepts,
+    completion_rate: Math.round((litCount / totalConcepts) * 100),
+    final_concept_states: conceptStates,
+    session_id: sessionId,
+    provider,
+  };
+
+  if (verbose) {
+    console.log('═'.repeat(70));
+    console.log(`  SIMULATION COMPLETE`);
+    console.log(`  ${allLit ? '✅ SOLVED' : '❌ DID NOT FINISH'} in ${turnNumber - 1} turns`);
+    console.log(`  Concepts: ${litCount}/${totalConcepts} (${summary.completion_rate}%)`);
+    console.log('═'.repeat(70));
+  }
+
+  return { summary, log };
+}
+
+// ── Concurrency Pool ─────────────────────────────────────────
+// Runs async tasks with a max concurrency limit.
+// Each task is a function that returns a Promise.
+
+async function runPool(tasks, concurrency) {
+  const results = new Array(tasks.length);
+  let nextIndex = 0;
+  let completed = 0;
+
+  async function worker() {
+    while (nextIndex < tasks.length) {
+      const idx = nextIndex++;
+      results[idx] = await tasks[idx]();
+      completed++;
+    }
+  }
+
+  const workers = Array.from(
+    { length: Math.min(concurrency, tasks.length) },
+    () => worker()
+  );
+  await Promise.allSettled(workers);
+  return results;
+}
+
+// ── Batch Runner ─────────────────────────────────────────────
+// Run all personas against a set of cartridges.
+// concurrency=1 → sequential (legacy behavior).
+// concurrency>1 → parallel across simulations, sequential within each.
+
+export async function runBatch({
+  cartridgeIds,
+  personaIds = ['lazy', 'challenger', 'normal'],
+  maxTurns = 30,
+  provider = 'xai',
+  verbose = false,
+  concurrency = 1,
+  onProgress = null,
+}) {
+  // Build list of all (persona, cartridge) pairs
+  const jobs = [];
+  for (const cartridgeId of cartridgeIds) {
+    for (const personaId of personaIds) {
+      jobs.push({ personaId, cartridgeId });
+    }
+  }
+
+  const total = jobs.length;
+  let done = 0;
+
+  // Wrap each job as an async task
+  const tasks = jobs.map(({ personaId, cartridgeId }) => async () => {
+    if (verbose) {
+      console.log(`\n>>> Starting: ${personaId} × ${cartridgeId}`);
+    }
+    try {
+      const result = await runSimulation({
+        personaId,
+        cartridgeId,
+        maxTurns,
+        provider,
+        verbose,
+      });
+      done++;
+      if (onProgress) onProgress(done, total, personaId, cartridgeId, result.summary);
+      return result;
+    } catch (err) {
+      done++;
+      const errResult = {
+        summary: {
+          persona: personaId,
+          cartridge_id: cartridgeId,
+          completed: false,
+          error: err.message,
+        },
+        log: [],
+      };
+      console.error(`ERROR: ${personaId} × ${cartridgeId}: ${err.message}`);
+      if (onProgress) onProgress(done, total, personaId, cartridgeId, errResult.summary);
+      return errResult;
+    }
+  });
+
+  const results = await runPool(tasks, concurrency);
+  return results;
+}

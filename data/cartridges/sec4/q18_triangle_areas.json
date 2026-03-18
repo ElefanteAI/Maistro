@@ -1,0 +1,274 @@
+{
+  "cartridge_version": "5.0",
+  "question_id": "q18",
+  "question_type": "geometry",
+  "question_title": "Comparing Triangle Areas (Q18)",
+  "problem_text": "18. The following diagram shows triangles JNP, VTS, VPS, and JPV formed within a quadrilateral.\n\nGiven measurements include angles and sides for each triangle. Determine which combined area is greater:\n- Area of JNP + Area of VTS, OR\n- Area of JPV + Area of VPS\n\nShow all your work.",
+  "strategy_overview": "Calculate each triangle area using A = (side₁)(side₂)sin(included angle)/2. Find JP using sine ratio, SV using metric relations, PV using cosine law, and angle VJP using sine law. Then compare the two combined areas.",
+  "final_answer": "Area(JPV + VPS) ≈ 2708.52 cm² > Area(JNP + VTS) ≈ 2499.14 cm²",
+  "solution_path": [
+    "Phase 1 — Triangle JNP:",
+    "  Step 1: Find JP: sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68.11 cm",
+    "  Step 2: Angle NPJ = 180 − 90 − 70 = 20°",
+    "  Step 3: Area JNP = (64)(68.11)sin(20°)/2 ≈ 745.44 cm²",
+    "",
+    "Phase 2 — Triangle VTS:",
+    "  Step 4: Angle VST = 180 − 90 − 60 = 30°. VS = 2×TV = 90 cm",
+    "  Step 5: Area VTS = (45)(90)sin(60°)/2 ≈ 1753.70 cm²",
+    "",
+    "  Combined: JNP + VTS ≈ 745.44 + 1753.70 = 2499.14 cm²",
+    "",
+    "Phase 3 — Triangle VPS:",
+    "  Step 6: Area VPS = (90)(70)sin(32°)/2 ≈ 1669.25 cm²",
+    "",
+    "Phase 4 — Triangle JPV:",
+    "  Step 7: PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314.59 → PV ≈ 48.11 cm",
+    "  Step 8: sin(VJP)/48.11 = sin(96°)/68.11 → VJP ≈ 44.63°",
+    "  Step 9: Angle JPV = 180 − 96 − 44.63 = 39.37°",
+    "  Step 10: Area JPV = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27 cm²",
+    "",
+    "  Combined: VPS + JPV ≈ 1669.25 + 1039.27 = 2708.52 cm²",
+    "",
+    "  2708.52 > 2499.14 → JPV + VPS is greater"
+  ],
+  "global_config": {
+    "units": "cm²",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! This is a complex comparison problem.\n\n**Goal**: Calculate areas of four triangles and compare two sums.\n\n**Strategy**: We'll tackle this in phases — one triangle at a time. Each uses the formula: Area = (side₁)(side₂)sin(angle)/2.\n\nLet's start with triangle JNP. Can you find JP using sin(70°) = 64/JP?",
+    "novice_scaffold": {
+      "opening": "This looks massive, but it's just four triangle area calculations, each using the same formula.",
+      "first_question": "**Triangle JNP: We know JN = 64 and angle J = 70°. The sine ratio gives us: sin(70°) = 64/JP. What is JP?**",
+      "options": "Divide: JP = 64 / sin(70°)."
+    },
+    "engagement_response": {
+      "empathy": "Four triangles, sine law, cosine law, areas — this is the hardest problem on the exam. But each piece is a tool you already know.",
+      "why_it_matters": "Comparing areas of complex shapes is exactly what architects and land surveyors do every day.",
+      "choices": [
+        "**Skip** — this is the boss fight, no shame",
+        "**One triangle at a time** — I'll walk you through each phase",
+        "**Just the comparison** — JPV + VPS is larger"
+      ]
+    },
+    "clarification_responses": {
+      "triangle_area_formula": "Area = (side₁)(side₂)sin(included angle)/2. Works for ANY triangle.",
+      "cosine_law": "PV² = SP² + VS² − 2(SP)(VS)cos(angle between them). Used when you know 2 sides and the included angle.",
+      "sine_law_for_angles": "sin(A)/a = sin(B)/b. Used to find unknown angles when you know a side-angle pair."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"50 60 560 440\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"50\" y=\"60\" width=\"560\" height=\"440\" fill=\"#ffffff\" rx=\"8\"/>\n<g>\n<path d=\"M100.0,220.0 L126.0,123.0 L391.0,195.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M100.0,220.0 L391.0,195.0 L255.0,338.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M255.0,338.0 L391.0,195.0 L575.0,255.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M255.0,338.0 L371.0,456.0 L575.0,255.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"100\" y1=\"220\" x2=\"126\" y2=\"123\" stroke=\"#111111\" stroke-width=\"1.8\"/><line x1=\"126\" y1=\"123\" x2=\"391\" y2=\"195\" stroke=\"#111111\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"220\" x2=\"391\" y2=\"195\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"100\" y1=\"220\" x2=\"255\" y2=\"338\" stroke=\"#111111\" stroke-width=\"1.8\"/><line x1=\"391\" y1=\"195\" x2=\"255\" y2=\"338\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"391\" y1=\"195\" x2=\"575\" y2=\"255\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"255\" y1=\"338\" x2=\"575\" y2=\"255\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"255\" y1=\"338\" x2=\"371\" y2=\"456\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"371\" y1=\"456\" x2=\"575\" y2=\"255\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"128.1\" y1=\"115.3\" x2=\"137.5\" y2=\"80.5\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"397.9\" y1=\"172.0\" x2=\"403.6\" y2=\"152.9\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"137.5\" y1=\"80.5\" x2=\"400.6\" y2=\"162.9\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"137.5\" y1=\"80.5\" x2=\"143.6\" y2=\"84.5\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"137.5\" y1=\"80.5\" x2=\"144.8\" y2=\"80.7\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"400.6\" y1=\"162.9\" x2=\"393.3\" y2=\"162.7\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"400.6\" y1=\"162.9\" x2=\"394.5\" y2=\"158.9\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"577.5\" y1=\"247.4\" x2=\"588.7\" y2=\"213.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"402.1\" y1=\"158.1\" x2=\"588.7\" y2=\"213.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"402.1\" y1=\"158.1\" x2=\"408.2\" y2=\"162.0\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"402.1\" y1=\"158.1\" x2=\"409.4\" y2=\"158.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"588.7\" y1=\"213.2\" x2=\"581.4\" y2=\"213.1\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"588.7\" y1=\"213.2\" x2=\"582.6\" y2=\"209.3\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"249.3\" y1=\"343.6\" x2=\"223.6\" y2=\"368.8\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"365.3\" y1=\"461.6\" x2=\"339.6\" y2=\"486.8\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"223.6\" y1=\"368.8\" x2=\"339.6\" y2=\"486.8\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"223.6\" y1=\"368.8\" x2=\"227.1\" y2=\"375.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"223.6\" y1=\"368.8\" x2=\"229.9\" y2=\"372.4\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"339.6\" y1=\"486.8\" x2=\"333.3\" y2=\"483.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"339.6\" y1=\"486.8\" x2=\"336.1\" y2=\"480.4\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<path d=\"M108.8,187.2 A34,34 0 0,1 133.9,217.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"120.0\" y=\"205.5\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">70°</text><polygon points=\"123.9,130.8 131.7,132.9 133.8,125.1 126.0,123.0\" fill=\"#111111\"/><path d=\"M227.9,317.4 A34,34 0 0,1 278.4,313.4\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"252.8\" y=\"310.1\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">96°</text><path d=\"M127.1,240.6 A34,34 0 0,0 133.9,217.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"124.0\" y=\"221.5\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">?</text><path d=\"M540.8,243.8 A36,36 0 0,0 540.2,264.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"549.7\" y=\"261.0\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">32°</text><polygon points=\"371.0,456.0 360.5,445.3 371.2,434.8 381.7,445.5\" fill=\"#111111\"/><path d=\"M276.0,359.4 A30,30 0 0,0 284.0,330.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"283.0\" y=\"337.8\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">60°</text><text x=\"272.9\" y=\"108.3\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" transform=\"rotate(17.4 272.9 108.3)\">64 cm</text><text x=\"499.1\" y=\"178.5\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" transform=\"rotate(16.5 499.1 178.5)\">70 cm</text><text x=\"283.0\" y=\"426.4\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" transform=\"rotate(45.5 283.0 426.4)\">45 cm</text><text x=\"74.7\" y=\"219.0\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">J</text><text x=\"107.8\" y=\"112.4\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">N</text><text x=\"412.2\" y=\"185.0\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"278.0\" y=\"325.0\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">V</text><text x=\"382.9\" y=\"472.0\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">T</text><text x=\"601.0\" y=\"259.1\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">S</text><text x=\"600\" y=\"452\" fill=\"#111111\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-style=\"italic\">not to scale</text>\n</g>\n</svg>",
+    "description": "Four triangles in quadrilateral with shared vertices"
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "2708",
+      "2499",
+      "JPV + VPS is greater",
+      "745.44",
+      "1753.70",
+      "1669.25",
+      "1039.27"
+    ]
+  },
+  "final_reflection": [
+    "Which formula was used most in this problem?",
+    "Why did we need the cosine law for PV?",
+    "Could you have predicted which sum would be larger without calculating?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "computes_jp",
+    "area_jnp",
+    "area_vts",
+    "sum_group_1",
+    "area_vps",
+    "finds_pv",
+    "finds_angle_vjp",
+    "area_jpv",
+    "sum_group_2",
+    "compares_areas"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need four triangle areas to compare two sums",
+      "evidence_keywords": [
+        "four triangles",
+        "compare areas",
+        "two groups",
+        "which is bigger"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Group 1: Area(JNP) + Area(VTS)\nGroup 2: Area(JPV) + Area(VPS)\nCompare to see which is larger."
+    },
+    "computes_jp": {
+      "description": "finds JP = 64/sin(70°) ≈ 68.11 cm",
+      "evidence_keywords": [
+        "68.11",
+        "jp",
+        "64/sin 70"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 68.11,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "JP = 64/sin(70°) = 64/0.9397 ≈ 68.11 cm"
+      },
+      "formula_explanation": "sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68.11 cm"
+    },
+    "area_jnp": {
+      "description": "calculates Area(JNP) ≈ 745.44 cm²",
+      "evidence_keywords": [
+        "745",
+        "jnp",
+        "area"
+      ],
+      "depends_on": [
+        "computes_jp"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 745.44,
+        "tolerance": 5,
+        "feedback_if_wrong": "Angle NPJ = 20°. A = (64)(68.11)sin(20°)/2 ≈ 745.44"
+      },
+      "formula_explanation": "Angle NPJ = 180 − 90 − 70 = 20°\nArea = (PN)(JP)sin(20°)/2 = (64)(68.11)(0.342)/2 ≈ 745.44 cm²"
+    },
+    "area_vts": {
+      "description": "calculates Area(VTS) ≈ 1753.70 cm²",
+      "evidence_keywords": [
+        "1753",
+        "vts",
+        "area"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 1753.7,
+        "tolerance": 5,
+        "feedback_if_wrong": "VS = 90, TV = 45. A = (45)(90)sin(60°)/2 ≈ 1753.70"
+      },
+      "formula_explanation": "VS = 2×TV = 90 cm (from 30-60-90 triangle)\nArea = (TV)(VS)sin(60°)/2 = (45)(90)(0.866)/2 ≈ 1753.70 cm²"
+    },
+    "sum_group_1": {
+      "description": "adds JNP + VTS ≈ 2499.14 cm²",
+      "evidence_keywords": [
+        "2499",
+        "group 1",
+        "jnp + vts"
+      ],
+      "depends_on": [
+        "area_jnp",
+        "area_vts"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "745.44 + 1753.70 = 2499.14 cm²"
+    },
+    "area_vps": {
+      "description": "calculates Area(VPS) ≈ 1669.25 cm²",
+      "evidence_keywords": [
+        "1669",
+        "vps",
+        "area"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 1669.25,
+        "tolerance": 5,
+        "feedback_if_wrong": "A = (90)(70)sin(32°)/2 ≈ 1669.25"
+      },
+      "formula_explanation": "Area = (VS)(SP)sin(32°)/2 = (90)(70)sin(32°)/2 ≈ 1669.25 cm²"
+    },
+    "finds_pv": {
+      "description": "uses cosine law to find PV ≈ 48.11 cm",
+      "evidence_keywords": [
+        "48.11",
+        "pv",
+        "cosine law",
+        "2314"
+      ],
+      "depends_on": [
+        "area_vps"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "PV² = SP² + VS² − 2(SP)(VS)cos(32°)\n= 70² + 90² − 2(70)(90)cos(32°)\n= 4900 + 8100 − 12600(0.848)\n≈ 2314.59\nPV ≈ 48.11 cm"
+    },
+    "finds_angle_vjp": {
+      "description": "uses sine law to find angle VJP ≈ 44.63°",
+      "evidence_keywords": [
+        "44.63",
+        "vjp",
+        "sine law"
+      ],
+      "depends_on": [
+        "finds_pv",
+        "computes_jp"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "sin(VJP)/PV = sin(96°)/JP\nsin(VJP)/48.11 = sin(96°)/68.11\nVJP = sin⁻¹(48.11 × sin(96°)/68.11) ≈ 44.63°"
+    },
+    "area_jpv": {
+      "description": "calculates Area(JPV) ≈ 1039.27 cm²",
+      "evidence_keywords": [
+        "1039",
+        "jpv",
+        "area"
+      ],
+      "depends_on": [
+        "finds_angle_vjp"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 1039.27,
+        "tolerance": 10,
+        "feedback_if_wrong": "Angle JPV = 180−96−44.63=39.37°. A = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27"
+      },
+      "formula_explanation": "Angle JPV = 180 − 96 − 44.63 = 39.37°\nArea = (JP)(PV)sin(39.37°)/2 = (68.11)(48.11)(0.634)/2 ≈ 1039.27 cm²"
+    },
+    "sum_group_2": {
+      "description": "adds VPS + JPV ≈ 2708.52 cm²",
+      "evidence_keywords": [
+        "2708",
+        "group 2",
+        "vps + jpv"
+      ],
+      "depends_on": [
+        "area_vps",
+        "area_jpv"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "1669.25 + 1039.27 = 2708.52 cm²"
+    },
+    "compares_areas": {
+      "description": "concludes JPV + VPS > JNP + VTS",
+      "evidence_keywords": [
+        "greater",
+        "larger",
+        "2708 > 2499",
+        "jpv + vps is bigger"
+      ],
+      "depends_on": [
+        "sum_group_1",
+        "sum_group_2"
+      ],
+      "state": "BLOCKED",
+      "auto_celebrate": "Nailed it! Area(JPV + VPS) ≈ 2708.52 cm² is greater than Area(JNP + VTS) ≈ 2499.14 cm². That was an epic multi-triangle problem!",
+      "formula_explanation": "2708.52 > 2499.14\n∴ The area of triangles JPV and VPS combined is greater."
+    }
+  },
+  "concept_tag": "Triangles — Trigonometry and areas",
+  "study_tip": "Highlight common sides between triangles and find those measures first (VS, VP, JP). Then find angle PJV. Use the trig area formula: Area = ½ab·sin C (the 'sandwich rule').",
+  "formulas": "SOH CAH TOA; a/sin A = b/sin B; Area = ½ab·sin C",
+  "diagram_visible": true
+}
