@@ -1,8 +1,9 @@
-# SKILL: MAESTRO V6 — Cartridge-Based Socratic Math Tutor (v3.0)
+# SKILL: MAESTRO V6 — Cartridge-Based Socratic Math Tutor (v3.1)
 
-**Purpose**: Full-stack pattern for building, diagramming, and running V5-schema cartridges with Grok.  
+**Purpose**: Full-stack pattern for building, diagramming, and running V6-schema cartridges with Grok.  
 **Validated on**: 47 Quebec CST problems — 20 Sec 3 (s3q01–s3q20) + 27 Sec 4 (q01–q27), all playable end-to-end.  
-**New in v3.0**: §15 Cartridge Anatomy (UI→JSON mapping), §16 Problem Text Fidelity, §17 Conversation Section Rules, lessons 35–43.
+**Schema**: V6.0 (see `docs/MAESTRO.md` for complete technical documentation).  
+**New in v3.1**: Concept Engine v2 (Unicode normalization, dual pipeline, boundary matching, session lifecycle), lessons 44–49.
 
 ---
 
@@ -41,13 +42,13 @@ Browser (SPA)              Express.js (server.js)         Grok (xAI API)
 
 ---
 
-## 3. Cartridge Schema (V5)
+## 3. Cartridge Schema (V6)
 
 Every cartridge JSON must contain:
 
 ```json
 {
-  "cartridge_version": "5.0",
+  "cartridge_version": "6.0",
   "question_id": "q01",
   "question_type": "linear_relations|geometry|trigonometry|statistics|algebra|probability",
   "question_title": "Human-readable title (Q01)",

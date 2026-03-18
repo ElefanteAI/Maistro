@@ -92,7 +92,7 @@ Every cartridge JSON follows this structure (verified against actual files):
 
 ```json
 {
-  "cartridge_version": "5.0",
+  "cartridge_version": "6.0",
   "question_id": "q01",
   "question_type": "linear_relations|geometry|trigonometry|statistics|algebra|composite|probability",
   "question_title": "Human-readable title (Q01)",

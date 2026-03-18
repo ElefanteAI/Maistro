@@ -128,25 +128,14 @@ MAESTRO_V6/
 │   ├── personas.js                    # 3 student archetypes (Malik, Yasmine, Thomas)
 │   └── run.js                         # CLI runner (single, batch, parallel)
 │
-├── docs/                              # Detailed documentation
-│   ├── architecture.md                # System design, providers, sessions
-│   ├── cartridge-schema.md            # V5.0 JSON schema reference
-│   ├── concept-engine.md              # State machine, dual eval, cascade logic
-│   ├── tutoring-design.md             # Socratic method, hints, misconceptions
-│   ├── api-reference.md               # REST API endpoints
-│   ├── frontend.md                    # SPA layout, audience separation
-│   ├── student-simulator.md           # Personas, simulation mechanics
-│   ├── content-authoring.md           # Source-first workflow, SVG protocol
-│   ├── cartridge-inventory.md         # All 47 cartridges with stats
-│   └── deployment.md                  # Setup, env vars, production guide
+├── docs/
+│   └── MAESTRO.md                     # Complete technical documentation (single file)
 │
 ├── Documentation/                     # Source reference materials
 │   ├── Sec 4 Math SO Solutions.md     # Sec 4 official solutions (markdown)
 │   └── Secondary3/                    # Sec 3 reference materials
 │
 ├── SKILL.md                           # Agent build rules and lessons learned
-├── MAESTRO.md                         # Legacy framework doc (see docs/)
-├── STATUS.md                          # Legacy status doc (see docs/)
 └── maestro_system_prompt.md           # Development agent system prompt
 ```
 
@@ -167,8 +156,8 @@ Source diagrams               ──→  SVG (HALT-INVENTORY-BUILD-VERIFY protoc
 Pedagogical analysis          ──→  misconceptions, hints, scaffolding
 ```
 
-→ Full schema reference: [docs/cartridge-schema.md](docs/cartridge-schema.md)  
-→ Complete inventory: [docs/cartridge-inventory.md](docs/cartridge-inventory.md)
+→ Full schema reference: [docs/MAESTRO.md §2](docs/MAESTRO.md#2-cartridge-schema-v60)  
+→ Complete inventory: [docs/MAESTRO.md §11](docs/MAESTRO.md#11-cartridge-inventory)
 
 ---
 
@@ -195,7 +184,7 @@ UNLIT ──(prerequisites LIT)──→ BLOCKED ──(student demonstrates)─
 
 Both pipelines are **additive** — either can light a concept, they never contradict. This ensures the system works offline (keywords only) while achieving semantic accuracy when the LLM is available.
 
-→ Full details: [docs/concept-engine.md](docs/concept-engine.md)
+→ Full details: [docs/MAESTRO.md §3](docs/MAESTRO.md#3-concept-engine)
 
 ---
 
@@ -229,7 +218,7 @@ Every surface is governed to prevent premature answer disclosure:
 | **Tutor opening** | Orientation + one question | Strategy steps, measurements, answer |
 | **API responses** | Concept descriptions only | Keywords, solutions, guardrails |
 
-→ Full details: [docs/tutoring-design.md](docs/tutoring-design.md)
+→ Full details: [docs/MAESTRO.md §4](docs/MAESTRO.md#4-socratic-tutoring)
 
 ---
 
@@ -245,7 +234,7 @@ Every surface is governed to prevent premature answer disclosure:
 | `/api/reset/:id` | POST | Delete a session |
 | `/api/provider` | GET/POST | Get or switch LLM provider |
 
-→ Full reference with examples: [docs/api-reference.md](docs/api-reference.md)
+→ Full reference with examples: [docs/MAESTRO.md §5](docs/MAESTRO.md#5-api-reference)
 
 ---
 
@@ -265,24 +254,15 @@ node student-engine/run.js -p all -q s3q07 --save              # All personas
 node student-engine/run.js --batch sec3 --save --quiet          # Full Sec 3 batch
 ```
 
-→ Full details: [docs/student-simulator.md](docs/student-simulator.md)
+→ Full details: [docs/MAESTRO.md §9](docs/MAESTRO.md#9-student-simulator)
 
 ---
 
-## Documentation Index
+## Documentation
 
-| Document | What It Covers |
-|----------|----------------|
-| [docs/architecture.md](docs/architecture.md) | System design, LLM providers, session management, data flow |
-| [docs/cartridge-schema.md](docs/cartridge-schema.md) | V5.0 JSON schema, field reference, concept graph rules |
-| [docs/concept-engine.md](docs/concept-engine.md) | State machine, dual evaluation pipeline, Unicode normalization, cascade logic, session lifecycle |
-| [docs/tutoring-design.md](docs/tutoring-design.md) | Socratic method, hint escalation, misconception handling, guardrails |
-| [docs/api-reference.md](docs/api-reference.md) | REST endpoints with request/response examples |
-| [docs/frontend.md](docs/frontend.md) | SPA layout, audience separation (student vs developer), design language |
-| [docs/student-simulator.md](docs/student-simulator.md) | Personas, simulation mechanics, CLI usage, KPIs |
-| [docs/content-authoring.md](docs/content-authoring.md) | Source-first workflow, MC fidelity, SVG protocol (HALT-INVENTORY-BUILD-VERIFY) |
-| [docs/cartridge-inventory.md](docs/cartridge-inventory.md) | All 47 cartridges with types, step counts, concept counts |
-| [docs/deployment.md](docs/deployment.md) | Environment setup, adding content, production security checklist |
+All technical documentation lives in a single file: **[docs/MAESTRO.md](docs/MAESTRO.md)**
+
+Architecture · Schema V6.0 · Concept Engine · Socratic Tutoring · API · Frontend · SVG Protocol · Content Rules · Simulator · Deployment · Full Inventory · Development Log
 
 ---
 
