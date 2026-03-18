@@ -692,6 +692,9 @@ app.post('/api/chat', async (req, res) => {
     // Then layer on LLM-as-Judge semantic evaluation (can light concepts keywords missed)
     if (judgments && Object.keys(judgments).length > 0) {
       advanceConceptsFromLLM(session, judgments);
+      // Re-scan keywords: LLM may have lit concepts that cascaded new ones
+      // which match the same student message (e.g. "D" lights both parent + child)
+      advanceConcepts(session, message);
     }
 
     return finalizeReply(reply, 'grok');
