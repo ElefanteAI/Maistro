@@ -1,9 +1,12 @@
-# SKILL: MAESTRO V6 — Cartridge-Based Socratic Math Tutor (v3.1)
+# SKILL: MAESTRO V6 — Cartridge-Based Socratic Math Tutor (v3.2)
 
 **Purpose**: Full-stack pattern for building, diagramming, and running V6-schema cartridges with Grok.  
+**Invoke when**: creating, editing, auditing, or debugging any cartridge JSON, diagram SVG, or tutor conversation flow.  
 **Validated on**: 47 Quebec CST problems — 20 Sec 3 (s3q01–s3q20) + 27 Sec 4 (q01–q27), all playable end-to-end.  
 **Schema**: V6.0 (see `docs/MAESTRO.md` for complete technical documentation).  
-**New in v3.1**: Concept Engine v2 (Unicode normalization, dual pipeline, boundary matching, session lifecycle), lessons 44–49.
+**New in v3.2**: Anti-overfitting protocol, Sec4 redundancy pass (6 cartridges), S3Q14 diagram rebuild, cascade re-scan fix, lessons 50–53.
+
+> **Token budget note**: This file is ~13K tokens. For detailed schema, API, and UI field mapping, see `docs/MAESTRO.md` (~8K tokens) — load it only when needed. This file focuses on **rules and procedures**.
 
 ---
 
@@ -466,26 +469,13 @@ Severity levels:
 
 **Gate policy**: Zero CRITICAL issues allowed. HIGH issues require manual source verification.
 
-### 12.7 Fix Case Studies
+### 12.7 Fix Case Studies (Summary)
 
-**Case: Q05 — Three fabricated distractors**
-- Correct answer C `(5x+4)/(3x+1)` matched source ✓
-- But A, B, D were completely fabricated expressions
-- Source distractors tested numerator/denominator INVERSION — a common factoring error
-- Fabricated distractors tested nothing meaningful
-- **Lesson**: Even if the correct answer is right, the WRONG answers carry pedagogical weight
+These cases motivated §12 rules. Details in commit history.
 
-**Case: Q09/Q10 — Question restructured from multi-statement to single-value**
-- Source: "Which of the following statements is true?" with 4 segment measurements
-- Cartridge: "What is the measure of segment X?" with 4 bare numbers
-- This converted a higher-order reasoning question (evaluate all options) into a computation question (find one value)
-- **Lesson**: Never change the question TYPE. "Which statement is true?" ≠ "What is the value of X?"
-
-**Case: Q04 — Endpoint hallucination**
-- Source intervals used endpoint x=2 (matching the graph domain)
-- Cartridge used endpoint x=3 (does not exist in graph or source)
-- Every downstream field (solution_path, concepts, guardrails) propagated the wrong endpoint
-- **Lesson**: One fabricated number in problem_text cascades into ALL supporting fields
+- **Q05**: Correct answer matched, but all 3 distractors were fabricated → wrong answers carry pedagogical weight (lesson #20–21)
+- **Q09/Q10**: Question restructured from "which statement is true?" to "what is the value?" → never change question TYPE (lesson #22)
+- **Q04**: One endpoint hallucinated (x=3 instead of x=2) → cascaded into all downstream fields (lesson #23)
 
 ---
 
@@ -604,171 +594,24 @@ Every single failure would have been caught by the protocol. The agent skipped a
 | Declaring "Done" without restart + curl | Server caches at startup |
 | Adding "helpful" annotations not in source | The diagram teaches by showing structure, not by annotating |
 
-### 13.6 Lesson #30-33 (Added v2.4)
-
-30. **HALT-INVENTORY-BUILD-VERIFY is mandatory for every SVG** — no exceptions. The protocol exists because knowing anti-patterns does not prevent them. Only a forced procedure prevents them. See §13.2.
-
-31. **The ABSENT list prevents hallucination** — most SVG errors are ADDITIONS (grid numbers, segment labels, formulas) not omissions. Explicitly listing what the source does NOT contain is the primary defense against the agent's tendency to "help" by adding information.
-
-32. **Line style properties must be OBSERVED, never ASSUMED** — solid/dashed, inside/outside, thick/thin are visual facts. The agent assumed A→B was dashed because A→D was dashed. Each element has its own properties. Write them down from observation.
-
-33. **Multimodal verification is the only real verification** — when the user provides a source image, the agent MUST visually compare the rendered output against it. Text-based audits (grep, regex, string matching) are supplementary tools, not primary validation. If you cannot see the output, you cannot verify it.
-
-34. **Diagrams must NEVER contain MC options or question stems** — the A/B/C/D option labels and the question text belong exclusively in the problem panel. The diagram shows ONLY structural visual information (formulas, geometry, reference material). Found in Q03 which had all 4 polynomial options + "Which polynomial is the square of a binomial?" embedded in the SVG.
-
 ---
 
-## 15. Cartridge Anatomy — UI Section → JSON Field Mapping
+## 15. Cartridge Anatomy & Source Materials
 
-Every UI section in MAESTRO is driven by specific JSON fields in the cartridge. This section documents the exact mapping so that any new agent understands what feeds what.
+> **Full field mapping**: `docs/MAESTRO.md` §2 (schema), §5 (API), §6 (frontend). Load that file when you need the complete UI→JSON mapping.
 
-### 15.1 Source Materials (Where Cartridge Content Comes From)
+### Source Documents (ONLY inputs — never LLM-generated)
 
-Every cartridge is built from **two source documents** (never LLM-generated):
+| Source | Sec 3 | Sec 4 | Feeds |
+|--------|-------|-------|-------|
+| **Exam Booklet** | `tmp/sec3_extract/booklet.md` | `tmp/doc_extract.txt` | `problem_text`, MC options, `concept_tag`, `study_tip`, `formulas` |
+| **Official Solutions** | `tmp/sec3_extract/solutions.md` | `Documentation/Sec 4 Math SO Solutions.md` | `solution_path`, `final_answer`, `formula_explanation`, `misconceptions` |
 
-1. **Exam Booklet** — Sec 3: `tmp/sec3_extract/booklet.md` or `Documentation/Secondary3/Sec 3 Math Booklet.docx`; Sec 4: `tmp/doc_extract.txt` or the .docx
-   - Contains: the problem text verbatim, the MC options, the data set, and any reference tables/formulas
-   - Also contains a **concept review section** before the questions — this is where `concept_tag`, `study_tip`, and formulas come from
+### Server-Side Only Fields (NEVER reach the browser)
 
-2. **Official Solutions** — Sec 3: `tmp/sec3_extract/solutions.md`; Sec 4: `Documentation/Sec 4 Math SO Solutions.md`
-   - Contains: step-by-step worked solutions, intermediate values, final answer
-   - This feeds: `solution_path`, `final_answer`, `formula_explanation` in each concept, `misconceptions`
+`strategy_overview`, `final_answer`, `solution_path`, `guardrails.leakage_patterns`, `final_reflection`, and per-concept: `evidence_keywords`, `formula_explanation`, `misconceptions`, `numeric_validation`, `auto_celebrate`.
 
-### 15.2 UI Section 1: DIAGRAM (Card 2 in main panel)
-
-**What the student sees**: An SVG figure — the visual reference material (data set, geometric figure, graph, etc.)
-
-**JSON fields**:
-```json
-{
-  "diagram": {
-    "type": "crafted_svg",
-    "svg": "<svg ...>...</svg>",
-    "description": "Alt text / accessibility description"
-  },
-  "diagram_visible": true
-}
-```
-
-**Rules**: Shows SETUP only — never computed values, formulas, solution steps, or answer hints. The diagram title in the UI displays `question_id` (e.g. "S3Q01"), never the `question_title`.
-
-**Rendering path**: `GET /api/cartridge/:id` → `diagram` field → `renderDiagram()` in index.html → `.diagram-stage`
-
-### 15.3 UI Section 2: PROBLEM (Card 3 in main panel)
-
-**What the student sees**: The verbatim exam question with a gold topic badge above it.
-
-**JSON fields**:
-```json
-{
-  "problem_text": "Full verbatim question text INCLUDING MC options A/B/C/D",
-  "concept_tag": "Statistics — Central tendency and dispersion"
-}
-```
-
-**Critical rules**:
-- `problem_text` is **VERBATIM** from the source exam booklet — no paraphrasing, no additions, no "helpful" rewording
-- **MC answer options (A/B/C/D) MUST be inside `problem_text`** — they are part of the question text, not stored separately
-- `concept_tag` renders as a gold uppercase badge above the "Prompt" heading
-- `study_tip` is NOT shown in the Problem section — it appears only in Conversation as a gold tip bubble
-
-**Rendering path**: 
-- `concept_tag` → `#topic-badge span` (gold pill, uppercased by CSS)
-- `problem_text` → `renderProblem()` → `.problem-copy` div (`white-space: pre-wrap`, 16px serif)
-
-### 15.4 UI Section 3: CONVERSATION (Card 4 — primary interaction surface)
-
-**What the student sees (in order)**:
-1. **Gold tip bubble(s)** — concept, formulas, study tip
-2. **Tutor's opening message** (intro_hook)
-3. **Back-and-forth Socratic dialogue**
-
-**JSON fields feeding each part**:
-
-#### a) Gold Tip Bubbles (rendered BEFORE the tutor's first message)
-```json
-{
-  "concept_tag": "Statistics — Central tendency and dispersion",
-  "study_tip": "Always verify ALL options in a 'which statement is true' question...",
-  "formulas": "Mean = Sum / Count; Median = middle value; Range = max − min"
-}
-```
-- `concept_tag` → "📚 **Concept:** ..."
-- `formulas` → "📐 **Formulas:** ..." (optional — not all cartridges have this)
-- `study_tip` → "💡 **Tip:** ..."
-
-**Source**: These come from the **concept review pages** in the source booklet (the tables of formulas and definitions that appear before the actual questions).
-
-#### b) Tutor Opening Message
-```json
-{
-  "conversation_anchors": {
-    "intro_hook": "Welcome! Today we are working on..."
-  }
-}
-```
-
-**Rules for intro_hook**:
-- MUST start with a greeting/salutation
-- Should orient the student to the topic without revealing strategy
-- Should ask ONE Socratic opening question
-- Must NEVER restate the problem, name the answer, or specify which formula to use
-- Must NEVER leak solution strategy (e.g. "Pythagorean theorem → areas → cost function" is a leak)
-
-#### c) Supporting conversation fields (used by tutor logic, not directly rendered)
-```json
-{
-  "novice_scaffold": { "opening": "...", "first_question": "...", "options": "..." },
-  "engagement_response": { "empathy": "...", "why_it_matters": "...", "choices": ["..."] },
-  "clarification_responses": { "topic_key": "Quick explanation..." }
-}
-```
-
-**Rendering path**:
-- concept_tag + study_tip + formulas → `appendMessage('tip', ...)` → gold bubble in chat
-- intro_hook → `POST /api/start` → response → `appendMessage('assistant', ...)` → teal bubble
-
-### 15.5 UI Section 4: CONCEPT ENGINE (Right sidebar — developer only)
-
-**JSON fields**:
-```json
-{
-  "concept_order": ["understands_goal", "checks_mode", ...],
-  "concepts": {
-    "understands_goal": {
-      "description": "understands we need to verify each statement..."
-    }
-  }
-}
-```
-
-**What the server STRIPS before sending to browser** (via `GET /api/cartridge/:id`):
-- `evidence_keywords` — would let students game keyword matching
-- `formula_explanation` — contains full solution math
-- `misconceptions` — contains answers to wrong paths
-- `numeric_validation` — contains expected computed values
-- `auto_celebrate` — contains the final answer
-
-**Only `description` is sent per concept.** Everything else stays server-side for LLM prompt construction.
-
-### 15.6 UI Section 5: QUESTION BANK (Left sidebar — developer only)
-
-**JSON fields**: `question_id`, `question_title`, `question_type`, plus computed `concept_order.length`.
-
-### 15.7 Server-Only Fields (Never Reach Browser)
-
-| Field | Purpose |
-|-------|---------|
-| `strategy_overview` | Brief solving approach — LLM context only |
-| `final_answer` | Correct answer — revealed only after ALL concepts LIT |
-| `solution_path` | Step-by-step worked solution — LLM context only |
-| `guardrails.leakage_patterns` | Phrases the LLM must never say |
-| `final_reflection` | Extension questions asked after completion |
-| Per-concept `evidence_keywords` | Keyword fallback evaluation |
-| Per-concept `formula_explanation` | Detailed math for hint escalation |
-| Per-concept `misconceptions` | Wrong-answer targeted corrections |
-| Per-concept `numeric_validation` | Expected values + tolerance |
-| Per-concept `auto_celebrate` | Celebration message on final concept |
+**Only `description` is sent per concept.** If a field can reach the UI, treat it as student-facing content.
 
 ---
 
@@ -895,6 +738,46 @@ The third choice ("Just the answer") appears in engagement recovery (for disenga
 
 49. **One reflection question at a time** — Dumping all 3 reflection questions in a single message overwhelms the student and discourages answering. The local fallback now delivers them sequentially, one per turn, and closes the session only after all are answered.
 
+50. **Intro_hooks must not restate data from diagram or problem_text** — 5 Sec4 hooks (Q02/Q10/Q12/Q16/Q18) restated r-values, measurements, formulas, or comparison goals already present in the diagram SVG or problem_text. The hook orients and asks a question; it does not summarize what's already visible.
+
+51. **Formula-identity diagrams are answer leaks** — Q03's diagram showed `(a+b)²` and `(a−b)²` expansion identities, which IS the solving method. If the diagram teaches the formula the student needs to apply, set `diagram: null`.
+
+52. **Text-card "diagrams" that display equations are never acceptable** — Q16 had a 536-byte SVG that was styled equation text, not a graph. Rebuild as an actual mathematical visualization or remove.
+
+53. **Diagram annotations that label what the student should discover are solving hints** — S3Q14 had "sm", "lg", "White Border" labels and algebraic expressions (AD=120x−12) baked in. The original exam shows clean geometry with vertex labels only; the student discovers relationships themselves.
+
+---
+
+## 19. Anti-Overfitting Protocol
+
+When fixing cartridge or engine issues discovered through testing (student simulator or manual), every fix must pass this filter:
+
+### Fix Classification
+
+| Type | Example | Overfitting? |
+|------|---------|:------------:|
+| **Engine bug** — affects all cartridges | Cascade re-scan, Unicode normalization | No |
+| **Consistent failure** — reproducible every run | S3Q19 keyword gap (Malik fails 100%) | No |
+| **Rule enforcement** — applying an existing §10/§12/§13 rule | Q03 formula diagram = answer leak | No |
+| **One-run accommodation** — adding keyword because one persona said it once | n/a | **Yes** |
+| **LLM coupling** — tweaking hints to match Grok's phrasing | n/a | **Yes** |
+| **Precision trade** — loosening matching globally for one cartridge | n/a | **Yes** |
+
+### Decision Rule
+
+Every fix must be exactly one of:
+- (a) A structural engine defect affecting all/most cartridges
+- (b) A keyword gap reproduced consistently across multiple runs
+- (c) An existing documented rule enforced against a specific violation
+
+If a fix doesn't fit (a), (b), or (c), it is likely overfitting. Do not apply it.
+
+### Safeguards
+
+- **3-persona testing**: A fix that helps Malik but breaks Yasmine is suspicious
+- **Source exam = ground truth**: Fixes are validated against source material, not simulator output
+- **Dual pipeline is additive**: A keyword-only fix doesn't weaken the LLM eval path
+
 ---
 
 ## 20. Concept Engine Architecture (v2)
@@ -939,3 +822,4 @@ LIT → (terminal)  (never reverts)
 - **v2.4** (Mar 15 2026): Added §13 Source-First SVG Generation Protocol (HALT-INVENTORY-BUILD-VERIFY). Born from Q25 (4 consecutive failures in 1 diagram) and Q21 (8 iterations). Converts post-mortem knowledge into mandatory procedure. Added Elefante directive enforcement. Lessons 30–34.
 - **v3.0** (Mar 18 2026): Added §15 Cartridge Anatomy (complete UI→JSON field mapping for all 5 UI sections), §16 Problem Text Fidelity (verbatim rules, what goes in vs. out, common hallucinations), §17 Conversation Section Rules (gold tip bubble sourcing, intro_hook rules, engagement answer-leak prevention), §18 Lessons 35–43. Fixed S3Q20 `problem_text` (3 hallucinations removed: diagram measurements in text, graph data points in text, paraphrased wording) and `intro_hook` (strategy leak + measurement leak removed). This update codifies the separation between what the student reads (Problem), what the student sees (Diagram), and what the student interacts with (Conversation).
 - **v3.1** (Mar 18 2026): Concept Engine v2 — fixed 3 systemic bugs discovered through Q10 analysis. (1) Unicode normalization: 157 keywords across 47 cartridges used Unicode superscripts that never matched ASCII student input; added `normalizeUnicode()` to both sides. (2) Dual-pipeline eval: keyword matching and LLM-as-Judge now run additively (both fire, union of evidence), not exclusively (one or the other). (3) Session lifecycle: sessions now have a defined end state with sequential reflection questions, `session_complete` API flag, and Next Question button. Added word-boundary matching for short keywords (70+ instances). Added §20 Concept Engine Architecture. Lessons 44–49.
+- **v3.2** (Mar 18 2026): Quality pass — cascade re-scan bug (second `advanceConcepts()` after LLM eval), S3Q19 keyword gap, Sec4 redundancy pass (Q02/Q03/Q10/Q12/Q16/Q18 — 5 intro_hooks trimmed, Q03 diagram nulled, Q16 diagram rebuilt as coordinate graph), S3Q14 diagram rebuilt (clean geometry, no solving-hint annotations). Added §19 Anti-Overfitting Protocol. Condensed §15 (moved field mapping to `docs/MAESTRO.md`). Lessons 50–53.
