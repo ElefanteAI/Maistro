@@ -658,6 +658,10 @@ Per turn: ~$0.002–0.005. Per session: ~$0.01–0.10. Full 47-question prep: ~$
 
 | Date | Change | Scope |
 |------|--------|-------|
+| **2026-03-18** | **S3Q14 diagram rebuild**: removed solving-hint annotations ("sm", "lg", "White Border", algebraic expressions) — clean vertex-label geometry matching original exam | `s3q14_nested_rectangles.json` |
+| **2026-03-18** | **Sec4 redundancy pass**: trimmed 5 intro_hooks restating problem data; Q03 diagram removed (was formula cheat-sheet); Q16 diagram rebuilt as proper coordinate graph (parabola + line) | `q02`, `q03`, `q10`, `q12`, `q16`, `q18` |
+| **2026-03-18** | **S3Q19 keyword gap**: added "5 students" to `applies_both_criteria.evidence_keywords` for lazy-persona coverage | `s3q19_statistical_choices.json` |
+| **2026-03-18** | **Cascade re-scan bug**: added second `advanceConcepts()` call after `advanceConceptsFromLLM()` so LLM-unlocked concepts trigger keyword cascade | `server.js` |
 | **2026-03-18** | **Concept Engine v2**: dual pipeline (keywords + LLM-as-Judge), additive evaluation | `server.js`, all 47 cartridges |
 | **2026-03-18** | **Unicode normalization**: `normalizeUnicode()` converts superscripts/subscripts to ASCII before keyword matching | `server.js` — 157 keywords affected |
 | **2026-03-18** | **Boundary-aware matching**: `keywordMatch()` with digit-boundary and word-boundary logic for short keywords | `server.js` — 70+ short keywords |
@@ -692,6 +696,20 @@ Per turn: ~$0.002–0.005. Per session: ~$0.01–0.10. Full 47-question prep: ~$
 | s3q05 | MEDIUM | Wrong intermediate in formula_explanation | Corrected to `2(2x² + 4x)` |
 | s3q01 | MEDIUM | Missing misconceptions for A, B, C | Added |
 | s3q06 | MEDIUM | Missing misconceptions for B, C, D | Added |
+
+#### Post-V6.0 Quality Fixes (2026-03-18)
+
+| Cartridge | Issue | Fix |
+|-----------|-------|-----|
+| `server.js` | LLM-as-Judge unlocking concepts did not trigger keyword cascade re-scan | Added second `advanceConcepts()` after `advanceConceptsFromLLM()` |
+| s3q19 | Lazy persona couldn't light `applies_both_criteria` — missing keyword | Added `"5 students"` to `evidence_keywords` |
+| q02 | intro_hook restated all 3 r-values already in problem_text table | Trimmed to strategic framing only |
+| q03 | diagram was formula cheat-sheet showing `(a+b)²` / `(a−b)²` identities | Set `diagram: null` — server generates text-fallback |
+| q10 | intro_hook restated AB=30, BD=24 already visible in diagram | Trimmed to "Look at the diagram carefully" |
+| q12 | intro_hook gave away `r ≈ ±(1 − s/L)` formula | Removed formula; kept "ellipse method" mention |
+| q16 | diagram was 536-byte text card showing equations — not a graph | Rebuilt as coordinate plane: parabola y=x²−5x+4, line y=x+4, two intersection points |
+| q18 | intro_hook restated comparison goal from problem_text | Trimmed to direct start |
+| s3q14 | diagram had "sm", "lg", "White Border" annotations + algebraic expressions baked in | Rebuilt: clean geometry with vertex labels only, matching original exam |
 
 #### Concept Engine v2 Fixes (2026-03-18)
 
@@ -761,6 +779,7 @@ Per turn: ~$0.002–0.005. Per session: ~$0.01–0.10. Full 47-question prep: ~$
 | v2.4 | Mar 15 2026 | HALT-INVENTORY-BUILD-VERIFY protocol (born from Q25 ×4 failures, Q21 ×8 iterations), lessons 30–34 |
 | v3.0 | Mar 18 2026 | Cartridge anatomy, problem text fidelity, conversation rules, S3Q20 fixed (3 hallucinations), lessons 35–43 |
 | v3.1 | Mar 18 2026 | **Schema V6.0** — Concept Engine v2 (Unicode normalization, dual pipeline, session lifecycle, boundary matching), lessons 44–49 |
+| v3.2 | Mar 18 2026 | **Quality pass** — cascade re-scan bug, S3Q19 keyword gap, 6 Sec4 redundancy fixes (Q02/Q03/Q10/Q12/Q16/Q18), S3Q14 diagram rebuild |
 
 ### Validation Status
 
