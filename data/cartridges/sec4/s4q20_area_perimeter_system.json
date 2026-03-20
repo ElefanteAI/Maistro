@@ -1,24 +1,24 @@
 {
-  "cartridge_version": "6.0",
-  "question_id": "q20",
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q20",
   "question_type": "algebra",
   "question_title": "Area and Perimeter System (Q20)",
   "problem_text": "20. A rectangle has dimensions L = (3y + 1) and W = 5x.\n\nThe area of the rectangle is 120 square units and the perimeter is 44 units.\n\nDetermine all possible numerical values for x and y.",
   "strategy_overview": "Set up two equations from area and perimeter: (3y+1)(5x) = 120 and 2(3y+1) + 2(5x) = 44. Solve the system by substitution, leading to a quadratic in x.",
-  "final_answer": "x = 2.4, y = 3  OR  x = 2, y \u2248 3.67",
+  "final_answer": "x = 2.4, y = 3  OR  x = 2, y ≈ 3.67",
   "solution_path": [
-    "Step 1: Area equation: (3y + 1)(5x) = 120 \u2192 15xy + 5x = 120",
-    "Step 2: Perimeter equation: 2(3y + 1) + 2(5x) = 44 \u2192 6y + 2 + 10x = 44 \u2192 10x + 6y = 42",
-    "Step 3: Isolate y from perimeter: y = 7 \u2212 (5/3)x",
+    "Step 1: Area equation: (3y + 1)(5x) = 120 → 15xy + 5x = 120",
+    "Step 2: Perimeter equation: 2(3y + 1) + 2(5x) = 44 → 6y + 2 + 10x = 44 → 10x + 6y = 42",
+    "Step 3: Isolate y from perimeter: y = 7 − (5/3)x",
     "Step 4: Substitute into area equation:",
-    "  15x(7 \u2212 (5/3)x) + 5x = 120",
-    "  105x \u2212 25x\u00b2 + 5x = 120",
-    "  \u221225x\u00b2 + 110x \u2212 120 = 0",
-    "Step 5: Divide by \u221225: x\u00b2 \u2212 4.4x + 4.8 = 0",
-    "Step 6: Quadratic formula: x = (4.4 \u00b1 \u221a(19.36 \u2212 19.2))/2 = (4.4 \u00b1 0.4)/2",
-    "Step 7: x\u2081 = 2.4, x\u2082 = 2",
-    "Step 8: If x = 2.4: y = 7 \u2212 (5/3)(2.4) = 7 \u2212 4 = 3",
-    "Step 9: If x = 2: y = 7 \u2212 (5/3)(2) = 7 \u2212 10/3 \u2248 3.67"
+    "  15x(7 − (5/3)x) + 5x = 120",
+    "  105x − 25x² + 5x = 120",
+    "  −25x² + 110x − 120 = 0",
+    "Step 5: Divide by −25: x² − 4.4x + 4.8 = 0",
+    "Step 6: Quadratic formula: x = (4.4 ± √(19.36 − 19.2))/2 = (4.4 ± 0.4)/2",
+    "Step 7: x₁ = 2.4, x₂ = 2",
+    "Step 8: If x = 2.4: y = 7 − (5/3)(2.4) = 7 − 4 = 3",
+    "Step 9: If x = 2: y = 7 − (5/3)(2) = 7 − 10/3 ≈ 3.67"
   ],
   "global_config": {
     "units": "units",
@@ -27,23 +27,23 @@
   "conversation_anchors": {
     "intro_hook": "Welcome! This is a system of equations problem disguised as a rectangle problem.\n\n**Given**: Rectangle with L = (3y+1) and W = 5x. Area = 120, Perimeter = 44.\n**Find**: All possible values of x and y.\n\n**Strategy**: Set up two equations (area and perimeter), then solve the system.\n\nFirst: Can you write the area equation using L and W?",
     "novice_scaffold": {
-      "opening": "Rectangles have two key formulas: Area = L \u00d7 W and Perimeter = 2L + 2W.",
-      "first_question": "**Area = L \u00d7 W = (3y+1)(5x) = 120. Perimeter = 2(3y+1) + 2(5x) = 44. Can you simplify the perimeter equation?**",
+      "opening": "Rectangles have two key formulas: Area = L × W and Perimeter = 2L + 2W.",
+      "first_question": "**Area = L × W = (3y+1)(5x) = 120. Perimeter = 2(3y+1) + 2(5x) = 44. Can you simplify the perimeter equation?**",
       "options": "Distribute and collect like terms."
     },
     "engagement_response": {
-      "empathy": "Setting up equations from geometry is a valuable skill \u2014 the algebra handles itself if the equations are right.",
+      "empathy": "Setting up equations from geometry is a valuable skill — the algebra handles itself if the equations are right.",
       "why_it_matters": "This type of problem appears in optimization, manufacturing (fitting pieces to constraints), and design.",
       "choices": [
-        "**Skip** \u2014 move to the next problem",
-        "**Guided** \u2014 I set up the equations, you solve",
-        "**Show me** \u2014 x=2.4,y=3 or x=2,y\u22483.67"
+        "**Skip** — move to the next problem",
+        "**Guided** — I set up the equations, you solve",
+        "Let's figure it out—what's the first thing you'd try?"
       ]
     },
     "clarification_responses": {
-      "substitution": "From the perimeter: y = 7 \u2212 (5/3)x. Plug this into the area equation to get one equation in x.",
-      "quadratic_formula": "x = (\u2212b \u00b1 \u221a(b\u00b2\u22124ac))/2a for ax\u00b2+bx+c=0.",
-      "two_solutions": "A quadratic can have two solutions \u2014 both might be valid. Check that both give positive dimensions."
+      "substitution": "From the perimeter: y = 7 − (5/3)x. Plug this into the area equation to get one equation in x.",
+      "quadratic_formula": "x = (−b ± √(b²−4ac))/2a for ax²+bx+c=0.",
+      "two_solutions": "A quadratic can have two solutions — both might be valid. Check that both give positive dimensions."
     }
   },
   "guardrails": {
@@ -81,10 +81,10 @@
       ],
       "depends_on": [],
       "state": "UNLIT",
-      "formula_explanation": "Two unknowns (x, y) need two equations:\n1. Area = L \u00d7 W = 120\n2. Perimeter = 2L + 2W = 44"
+      "formula_explanation": "Two unknowns (x, y) need two equations:\n1. Area = L × W = 120\n2. Perimeter = 2L + 2W = 44"
     },
     "writes_area_equation": {
-      "description": "writes (3y+1)(5x) = 120 \u2192 15xy + 5x = 120",
+      "description": "writes (3y+1)(5x) = 120 → 15xy + 5x = 120",
       "evidence_keywords": [
         "15xy + 5x",
         "(3y+1)(5x) = 120",
@@ -94,10 +94,10 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "A = L \u00d7 W = (3y+1)(5x) = 15xy + 5x = 120"
+      "formula_explanation": "A = L × W = (3y+1)(5x) = 15xy + 5x = 120"
     },
     "writes_perimeter_equation": {
-      "description": "writes 10x + 6y + 2 = 44 \u2192 10x + 6y = 42",
+      "description": "writes 10x + 6y + 2 = 44 → 10x + 6y = 42",
       "evidence_keywords": [
         "10x + 6y = 42",
         "perimeter",
@@ -110,22 +110,22 @@
       "formula_explanation": "P = 2(3y+1) + 2(5x) = 6y + 2 + 10x = 44\n10x + 6y = 42"
     },
     "isolates_y": {
-      "description": "gets y = 7 \u2212 (5/3)x from the perimeter equation",
+      "description": "gets y = 7 − (5/3)x from the perimeter equation",
       "evidence_keywords": [
-        "y = 7 \u2212 (5/3)x",
+        "y = 7 − (5/3)x",
         "isolate y",
-        "6y = 42 \u2212 10x"
+        "6y = 42 − 10x"
       ],
       "depends_on": [
         "writes_perimeter_equation"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "10x + 6y = 42\n6y = 42 \u2212 10x\ny = 7 \u2212 (5/3)x"
+      "formula_explanation": "10x + 6y = 42\n6y = 42 − 10x\ny = 7 − (5/3)x"
     },
     "substitutes_into_area": {
-      "description": "substitutes y into area equation to get \u221225x\u00b2 + 110x \u2212 120 = 0",
+      "description": "substitutes y into area equation to get −25x² + 110x − 120 = 0",
       "evidence_keywords": [
-        "\u221225x\u00b2",
+        "−25x²",
         "110x",
         "substitute",
         "one variable"
@@ -135,27 +135,27 @@
         "writes_area_equation"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "15x(7 \u2212 5x/3) + 5x = 120\n105x \u2212 25x\u00b2 + 5x = 120\n\u221225x\u00b2 + 110x \u2212 120 = 0\nDivide by \u221225: x\u00b2 \u2212 4.4x + 4.8 = 0"
+      "formula_explanation": "15x(7 − 5x/3) + 5x = 120\n105x − 25x² + 5x = 120\n−25x² + 110x − 120 = 0\nDivide by −25: x² − 4.4x + 4.8 = 0"
     },
     "solves_quadratic": {
       "description": "finds x = 2.4 and x = 2",
       "evidence_keywords": [
         "2.4",
         "x = 2",
-        "4.4 \u00b1 0.4",
+        "4.4 ± 0.4",
         "quadratic formula"
       ],
       "depends_on": [
         "substitutes_into_area"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "x = (4.4 \u00b1 \u221a(19.36 \u2212 19.2))/2 = (4.4 \u00b1 \u221a0.16)/2 = (4.4 \u00b1 0.4)/2\nx\u2081 = 4.8/2 = 2.4\nx\u2082 = 4.0/2 = 2"
+      "formula_explanation": "x = (4.4 ± √(19.36 − 19.2))/2 = (4.4 ± √0.16)/2 = (4.4 ± 0.4)/2\nx₁ = 4.8/2 = 2.4\nx₂ = 4.0/2 = 2"
     },
     "finds_y_values": {
-      "description": "substitutes back to find y = 3 (when x=2.4) and y \u2248 3.67 (when x=2)",
+      "description": "substitutes back to find y = 3 (when x=2.4) and y ≈ 3.67 (when x=2)",
       "evidence_keywords": [
         "y = 3",
-        "y \u2248 3.67",
+        "y ≈ 3.67",
         "3.7",
         "substitute back"
       ],
@@ -163,7 +163,7 @@
         "solves_quadratic"
       ],
       "state": "BLOCKED",
-      "auto_celebrate": "Both solutions found! (x=2.4, y=3) and (x=2, y\u22483.67). You set up a system from geometry and solved it with the quadratic formula!",
+      "auto_celebrate": "Both solutions found! (x=2.4, y=3) and (x=2, y≈3.67). You set up a system from geometry and solved it with the quadratic formula!",
       "formula_explanation": "Substitute each x-value back into the linear equation to find the corresponding y-value.\n\nVerify each solution pair by checking that both the area and perimeter equations are satisfied."
     }
   },

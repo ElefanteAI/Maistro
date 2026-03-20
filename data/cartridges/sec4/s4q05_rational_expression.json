@@ -1,0 +1,193 @@
+{
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q05",
+  "question_type": "algebra",
+  "question_title": "Rational Expression Simplification (Q05)",
+  "problem_text": "5. In the following algebraic expression, the numerators and denominators are not equal to zero.\n\n(25x² - 16) / (3x² + 16x + 5) × (x² + 7x + 10) / (5x² + 6x - 8)\n\nGiven that the numerators and denominators are not zero, which expression is equivalent?\n\nA) (3x − 1) / (5x + 4)\nB) (3x + 1) / (5x + 4)\nC) (5x + 4) / (3x + 1)\nD) (5x − 4) / (3x + 1)",
+  "strategy_overview": "We need to simplify a product of two rational expressions. Strategy: (1) Factor every numerator and denominator completely, (2) Cancel common factors, (3) Write the simplified result.",
+  "final_answer": "C",
+  "solution_path": [
+    "Step 1: Factor 25x² - 16 as difference of squares: (5x - 4)(5x + 4)",
+    "Step 2: Factor 3x² + 16x + 5 using product-sum: (x + 5)(3x + 1)",
+    "Step 3: Factor x² + 7x + 10 using product-sum: (x + 2)(x + 5)",
+    "Step 4: Factor 5x² + 6x - 8 using product-sum: (x + 2)(5x - 4)",
+    "Step 5: Rewrite: [(5x-4)(5x+4)] / [(x+5)(3x+1)] × [(x+2)(x+5)] / [(x+2)(5x-4)]",
+    "Step 6: Cancel (5x-4), (x+5), and (x+2)",
+    "Step 7: Result: (5x + 4)/(3x + 1)"
+  ],
+  "global_config": {
+    "units": "none",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Expression**: Two rational expressions multiplied together:\n(25x² - 16) / (3x² + 16x + 5) × (x² + 7x + 10) / (5x² + 6x - 8)\n\n**The Goal**: Simplify by factoring everything and cancelling common factors.\n\n**The Strategy**: Factor ALL four polynomials, then cancel what's common between numerators and denominators.\n\nLet's start: Looking at 25x² - 16, do you recognize a special factoring pattern?",
+    "novice_scaffold": {
+      "opening": "I get it — four polynomials to factor is a lot! But we'll take it one at a time.",
+      "first_question": "**Look at 25x² - 16. Both 25x² and 16 are perfect squares. What factoring method applies when you SUBTRACT two perfect squares?**",
+      "options": "Just name the method. We'll apply it together."
+    },
+    "engagement_response": {
+      "empathy": "I hear you — rational expressions with all that factoring feel like pure busywork.",
+      "why_it_matters": "Factoring is the single most useful algebra skill. It simplifies complex expressions into manageable pieces — like breaking a big problem into smaller ones. This exact technique appears in calculus, physics, and engineering.",
+      "choices": [
+        "**Skip and move on** — I won't hold it against you",
+        "**Try ONE more thing** — I'll help you factor just the first piece",
+        "Let's work through it together first—what part stands out to you?"
+      ]
+    },
+    "clarification_responses": {
+      "difference_of_squares": "a² - b² = (a - b)(a + b). So 25x² - 16 = (5x)² - 4² = (5x - 4)(5x + 4).",
+      "product_sum": "To factor ax² + bx + c, find two numbers that multiply to a×c and add to b. For x² + 7x + 10: two numbers that multiply to 10 and add to 7 are 2 and 5.",
+      "cancelling": "You can cancel a factor if it appears in BOTH a numerator AND a denominator. For example, (x+5)/(x+5) = 1.",
+      "restrictions": "We're told numerators and denominators aren't zero, so we don't need to find restrictions. Just factor and simplify."
+    }
+  },
+  "diagram": null,
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is C",
+      "option C",
+      "(5x+4)/(3x+1)",
+      "5x plus 4 over 3x plus 1",
+      "the answer simplifies to"
+    ]
+  },
+  "final_reflection": [
+    "Which factoring method did you use for 25x² - 16?",
+    "How did you factor 3x² + 16x + 5?",
+    "Which factors cancelled between numerator and denominator?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "factors_difference_of_squares",
+    "factors_first_denominator",
+    "factors_second_numerator",
+    "factors_second_denominator",
+    "cancels_common_factors",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to factor all four polynomials and cancel common factors",
+      "evidence_keywords": [
+        "factor",
+        "cancel",
+        "simplify",
+        "common factors"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "To simplify a product of rational expressions:\n1. Factor every numerator and denominator completely\n2. Cancel factors that appear in both a numerator AND a denominator\n3. Multiply what remains"
+    },
+    "factors_difference_of_squares": {
+      "description": "factors 25x² - 16 = (5x - 4)(5x + 4) using difference of squares",
+      "evidence_keywords": [
+        "5x - 4",
+        "5x + 4",
+        "difference of squares",
+        "(5x-4)(5x+4)"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "misconceptions": {
+        "(5x - 4)²": "That would give 25x² - 40x + 16, not 25x² - 16. There's no middle term here — it's a difference of squares: (5x-4)(5x+4).",
+        "(25x - 16)": "You can't just remove the squares! 25x² - 16 = (5x)² - 4² = (5x-4)(5x+4)."
+      },
+      "formula_explanation": "25x² - 16: both terms are perfect squares:\n• 25x² = (5x)²\n• 16 = 4²\n\nDifference of squares: a² - b² = (a-b)(a+b)\n→ (5x - 4)(5x + 4)"
+    },
+    "factors_first_denominator": {
+      "description": "factors 3x² + 16x + 5 = (x + 5)(3x + 1) using product-sum",
+      "evidence_keywords": [
+        "x + 5",
+        "3x + 1",
+        "(x+5)(3x+1)",
+        "x+5",
+        "3x+1",
+        "product-sum",
+        "factor the denominator"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "3x² + 16x + 5: find two numbers that multiply to 3×5 = 15 and add to 16.\n\nThose numbers are 15 and 1:\n3x² + 15x + x + 5 = 3x(x+5) + 1(x+5) = (x+5)(3x+1)"
+    },
+    "factors_second_numerator": {
+      "description": "factors x² + 7x + 10 = (x + 2)(x + 5) using product-sum",
+      "evidence_keywords": [
+        "x + 2",
+        "x + 5",
+        "(x+2)(x+5)",
+        "x+2",
+        "factor the numerator"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "x² + 7x + 10: find two numbers that multiply to 10 and add to 7.\n\nThose numbers are 2 and 5:\n(x + 2)(x + 5)"
+    },
+    "factors_second_denominator": {
+      "description": "factors 5x² + 6x - 8 = (x + 2)(5x - 4)",
+      "evidence_keywords": [
+        "x + 2",
+        "5x - 4",
+        "(x+2)(5x-4)",
+        "x+2",
+        "5x-4",
+        "(5x-4)(x+2)"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "5x² + 6x - 8: find two numbers that multiply to 5×(-8) = -40 and add to 6.\n\nThose numbers are 10 and -4:\n5x² + 10x - 4x - 8 = 5x(x+2) - 4(x+2) = (x+2)(5x-4)"
+    },
+    "cancels_common_factors": {
+      "description": "cancels (5x-4), (x+5), and (x+2) to get (5x+4)/(3x+1)",
+      "evidence_keywords": [
+        "cancel",
+        "simplify",
+        "5x + 4",
+        "3x + 1",
+        "5x+4",
+        "3x+1",
+        "remaining"
+      ],
+      "depends_on": [
+        "factors_difference_of_squares",
+        "factors_first_denominator",
+        "factors_second_numerator",
+        "factors_second_denominator"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Rewrite with all factors:\n\n[(5x-4)(5x+4)] / [(x+5)(3x+1)] × [(x+2)(x+5)] / [(x+2)(5x-4)]\n\nCancel common factors that appear in both a numerator and a denominator. Look for matching binomials across the multiplication."
+    },
+    "identifies_answer": {
+      "description": "selects answer C: (5x + 4)/(3x + 1)",
+      "evidence_keywords": [
+        "c",
+        "option c",
+        "answer is c",
+        "choice c"
+      ],
+      "validation_pattern": "\\b[Cc]\\b",
+      "auto_celebrate": "Correct! The simplified expression is (5x + 4)/(3x + 1). You factored all four polynomials and cancelled like a pro!",
+      "depends_on": [
+        "cancels_common_factors"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "After cancelling all common factors, compare the simplified expression to the answer choices.",
+      "misconceptions": {
+        "A": "A has (3x−1)/(5x+4) — this inverts the correct fraction AND changes a sign. The correct numerator is (5x+4), not (3x−1).",
+        "B": "B has (3x+1)/(5x+4) — this inverts the numerator and denominator of the correct answer. A common error when students flip the fraction.",
+        "D": "D has (5x−4)/(3x+1) — the denominator is right but the numerator sign is wrong. After cancellation, (5x+4) remains, not (5x−4)."
+      }
+    }
+  },
+  "concept_tag": "Algebraic expressions, factoring, and rational expressions",
+  "study_tip": "Factor the numerators and denominators of the rational expressions and simplify to the fullest.",
+  "diagram_visible": false
+}

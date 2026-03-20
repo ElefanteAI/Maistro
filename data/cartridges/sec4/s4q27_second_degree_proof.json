@@ -1,14 +1,11 @@
 {
-  "cartridge_version": "6.0",
-  "question_id": "q27",
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q27",
   "question_type": "algebra",
   "question_title": "Second-Degree Function Proof (Q27)",
   "problem_text": "27. The following second-degree function is given:\n\nf(x) = ax² + 2ax + a   (where a > 0)\n\nA student claims that if 'a' is replaced by (a + 1), the zeros of the function remain the same.\n\nIs the student right or wrong? Explain.",
-  "diagram": {
-    "type": "crafted_svg",
-    "svg": "<svg viewBox=\"0 0 520 130\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"520\" height=\"130\" fill=\"#faf8f4\" rx=\"8\"/>\n<rect x=\"30\" y=\"20\" width=\"460\" height=\"90\" fill=\"white\" fill-opacity=\"0.75\" stroke=\"#d4cfc6\" stroke-width=\"1.5\" rx=\"12\"/>\n<text x=\"260\" y=\"62\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">f(x) = ax² + 2ax + a</text>\n<text x=\"260\" y=\"92\" fill=\"#1a6b62\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">where a &gt; 0</text>\n</svg>",
-    "description": "Multiple parabolas with shared points"
-  },
+  "diagram": null,
+  "diagram_visible": false,
   "strategy_overview": "Factor f(x) to reveal that a is a common factor: f(x) = a(x+1)². The zeros depend only on (x+1)², not on a. Replacing a with (a+1) doesn't change the zeros.",
   "final_answer": "The student is right. The zeros remain x = −1 regardless of the value of a (as long as a ≠ 0).",
   "solution_path": [
@@ -50,7 +47,7 @@
       "choices": [
         "**I factored out a, now what?** — help me recognize x² + 2x + 1",
         "**I see it's a(x+1)² — help me write the proof** — structuring the argument",
-        "**Just the answer** — The student is right, zeros stay at x = −1"
+        "I get wanting the shortcut! But let's unpack it step by step—you'll remember it better."
       ]
     },
     "clarification_responses": {
@@ -147,7 +144,12 @@
         "(a+1)",
         "replace",
         "substitute",
-        "(a+1)(x+1)²"
+        "(a+1)(x+1)²",
+        "a+1",
+        "new function",
+        "modified",
+        "replace a with a+1",
+        "substituting"
       ],
       "depends_on": [
         "finds_zeros_original"
@@ -160,7 +162,12 @@
       "evidence_keywords": [
         "still x = -1",
         "same zero",
-        "(a+1) > 0"
+        "(a+1) > 0",
+        "x = -1",
+        "zeros stay",
+        "same zeros",
+        "don't change",
+        "still -1"
       ],
       "depends_on": [
         "replaces_a"
@@ -174,7 +181,10 @@
         "student is right",
         "correct",
         "zeros don't change",
-        "proven"
+        "proven",
+        "QED",
+        "therefore",
+        "zeros are the same"
       ],
       "depends_on": [
         "finds_zeros_modified"
@@ -185,6 +195,5 @@
     }
   },
   "concept_tag": "Quadratic function and its properties",
-  "study_tip": "Replace 'a' by a number. Use more than one example to test the claim. Look at what stays the same and what changes.",
-  "diagram_visible": true
+  "study_tip": "Replace 'a' by a number. Use more than one example to test the claim. Look at what stays the same and what changes."
 }

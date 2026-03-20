@@ -1,6 +1,6 @@
 {
-  "cartridge_version": "6.0",
-  "question_id": "q10",
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q10",
   "question_type": "geometry",
   "question_title": "Right Triangle — Finding a Leg (Q10)",
   "problem_text": "10. The following diagram is given.\n\nWhich of the following statements is true?\n\nA) m AD = 18 cm\nB) m AC = 13.5 cm\nC) m AC = 18 cm\nD) m CD = 22.5 cm",
@@ -21,9 +21,9 @@
   "conversation_anchors": {
     "intro_hook": "Welcome! Look at the diagram carefully.\n\n**Task**: Determine which measurement statement about the triangle is TRUE.\n\n**Strategy**: Use the Pythagorean theorem and metric relations to find missing sides, then check each option.\n\nFirst question: Which side is the hypotenuse?",
     "novice_scaffold": {
-      "opening": "The Pythagorean theorem is your best friend for right triangles!",
-      "first_question": "**The Pythagorean theorem says a² + b² = c², where c is the hypotenuse (longest side). Which side is c here?**",
-      "options": "Look at the numbers: 30 and 24. The biggest one is the hypotenuse."
+      "opening": "One application of the Pythagorean theorem solves this.",
+      "first_question": "**AB = 30 is the hypotenuse, BD = 24 is one leg. Write: AD² = 30² − 24². What is 30²?**",
+      "options": "Compute 30 × 30, then 24 × 24, then subtract."
     },
     "engagement_response": {
       "empathy": "I know — it seems too simple. But this is one of the most important formulas in all of math.",
@@ -31,7 +31,7 @@
       "choices": [
         "**Skip** — if you already know this one",
         "**Check each statement** — I'll compute, you verify",
-        "**Just the answer** — A (m AD = 18 cm)"
+        "Good question—try thinking about what information the problem gives us."
       ]
     },
     "clarification_responses": {
@@ -75,7 +75,21 @@
         "true",
         "find AD",
         "pythagorean",
-        "right triangle"
+        "right triangle",
+        "triangle",
+        "30",
+        "24",
+        "AD",
+        "longest",
+        "hypotenuse",
+        "sides",
+        "leg",
+        "statement",
+        "diagram",
+        "measure",
+        "AB",
+        "BD",
+        "cm"
       ],
       "depends_on": [],
       "state": "UNLIT",
@@ -87,12 +101,17 @@
         "hypotenuse",
         "ab = 30",
         "longest side",
-        "30 is the hypotenuse"
+        "30 is the hypotenuse",
+        "AB",
+        "longest",
+        "30",
+        "biggest",
+        "ab is",
+        "longest one",
+        "ab looks"
       ],
-      "depends_on": [
-        "understands_goal"
-      ],
-      "state": "BLOCKED",
+      "depends_on": [],
+      "state": "UNLIT",
       "formula_explanation": "The hypotenuse is the longest side — here, AB = 30.\nBD = 24 and AD are the two legs.",
       "misconceptions": {
         "BD is hypotenuse": "The hypotenuse is the longest side, opposite the right angle. 30 > 24, so AB = 30 is the hypotenuse."
@@ -103,23 +122,46 @@
       "evidence_keywords": [
         "ad² = ab² − bd²",
         "ad² = 30² − 24²",
-        "a² = c² − b²"
+        "a² = c² − b²",
+        "30 squared",
+        "24 squared",
+        "pythagorean",
+        "AD squared",
+        "ab squared minus bd squared",
+        "hypotenuse squared",
+        "30² − 24²",
+        "900 − 576",
+        "ad² + 24² = 30²",
+        "ad² + bd² = ab²",
+        "30^2",
+        "24^2",
+        "ad^2",
+        "squared minus",
+        "minus 576",
+        "minus 24"
       ],
       "depends_on": [
-        "identifies_hypotenuse"
+        "understands_goal"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "Pythagorean theorem: AD² + BD² = AB²\nSolving for AD²: AD² = AB² − BD²\nAD² = 30² − 24²"
+      "formula_explanation": "Pythagorean theorem on triangle ABD:\nAD² + BD² = AB²\nAD² + 24² = 30²\nAD² = 30² − 24²\nWrite this equation now."
     },
     "computes_squares": {
       "description": "calculates 900 − 576 = 324",
       "evidence_keywords": [
         "900",
         "576",
-        "324"
+        "324",
+        "900 - 576",
+        "subtract",
+        "900 minus 576",
+        "equals 324",
+        "900-576",
+        "= 324",
+        "is 324"
       ],
       "depends_on": [
-        "sets_up_equation"
+        "understands_goal"
       ],
       "state": "BLOCKED",
       "numeric_validation": {
@@ -127,17 +169,24 @@
         "tolerance": 0,
         "feedback_if_wrong": "30² = 900 and 24² = 576. 900 − 576 = 324."
       },
-      "formula_explanation": "30² = 900\n24² = 576\n900 − 576 = 324"
+      "formula_explanation": "30² = 900\n24² = 576\n900 − 576 = 324\nSo AD² = 324."
     },
     "finds_ad": {
       "description": "takes √324 = 18",
       "evidence_keywords": [
         "18",
         "√324",
-        "square root"
+        "square root",
+        "root of 324",
+        "sqrt(324)",
+        "sqrt 324",
+        "ad = 18",
+        "18 cm",
+        "sqrt=18",
+        "= 18"
       ],
       "depends_on": [
-        "computes_squares"
+        "understands_goal"
       ],
       "state": "BLOCKED",
       "numeric_validation": {
@@ -145,14 +194,22 @@
         "tolerance": 0,
         "feedback_if_wrong": "√324 = 18. Verify by squaring: 18 × 18 = 324."
       },
-      "formula_explanation": "AD = √(AC² − DC²)\nTake the square root of the difference to find the missing leg."
+      "formula_explanation": "AD² = 324\nAD = √324 = 18 cm\nVerify: 18 × 18 = 324 ✓"
     },
     "identifies_answer": {
       "description": "selects answer A: m AD = 18 cm",
       "evidence_keywords": [
         "a",
         "option a",
-        "18"
+        "statement a",
+        "answer a",
+        "18",
+        "ad = 18",
+        "ad is 18",
+        "thats it",
+        "that's it",
+        "choice a",
+        "m ad = 18"
       ],
       "validation_pattern": "\\b[Aa]\\b",
       "auto_celebrate": "Correct! m AD = 18 cm. Fun fact: 18-24-30 is the 3-4-5 triple multiplied by 6!",
@@ -160,7 +217,7 @@
         "finds_ad"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "Compare the computed AD value to the answer choices."
+      "formula_explanation": "AD = 18 cm. Check each option:\nA) m AD = 18 cm ← matches our result\nB) m AC = 13.5 cm ← AC = AD²/AB = 324/30 = 10.8, no\nC) m AC = 18 cm ← no\nD) m CD = 22.5 cm ← CD = BD²/AB = 576/30 = 19.2, no\nSelect A."
     }
   },
   "concept_tag": "Metric relations",

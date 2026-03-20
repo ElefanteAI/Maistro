@@ -66,6 +66,13 @@ function normalizeUnicode(text) {
   let out = text;
   for (const [u, a] of Object.entries(UNICODE_SUP)) out = out.replaceAll(u, a);
   for (const [u, a] of Object.entries(UNICODE_SUB)) out = out.replaceAll(u, a);
+  // Normalize common math symbols to ASCII equivalents
+  out = out.replaceAll('\u2212', '-');   // − (unicode minus) → - (ASCII hyphen)
+  out = out.replaceAll('\u2013', '-');   // – (en-dash) → -
+  out = out.replaceAll('\u2014', '-');   // — (em-dash) → -
+  out = out.replaceAll('\u2248', '≈');   // keep ≈ as-is (both sides use it)
+  out = out.replaceAll('\u00d7', '*');   // × → *
+  out = out.replaceAll('\u00f7', '/');   // ÷ → /
   return out;
 }
 
@@ -126,6 +133,9 @@ function buildTextDiagram(cart) {
 }
 
 function normalizeDiagram(cart) {
+  // Diagram explicitly disabled — no fallback needed
+  if (cart.diagram_visible === false) return null;
+
   if (cart.diagram?.svg || cart.diagram?.image_file || cart.diagram?.katex_html) {
     return cart.diagram;
   }

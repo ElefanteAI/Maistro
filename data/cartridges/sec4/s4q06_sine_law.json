@@ -1,0 +1,183 @@
+{
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q06",
+  "question_type": "trigonometry",
+  "question_title": "Triangle — Finding an Angle (Q06)",
+  "problem_text": "6. The following diagram is given:\n\nWhich of the following statements is true about the given triangle?\n\nA) m∠BAC ≈ 49°\nB) m∠BCA ≈ 49°\nC) m∠BAC ≈ 5°\nD) m̄AB ≈ 49 cm",
+  "strategy_overview": "Use the sine law to find angle A (= ∠BAC). The distractors test whether the student confuses ∠BAC with ∠BCA, or mistakes the angle for a side length.",
+  "final_answer": "A",
+  "solution_path": [
+    "Step 1: Identify the knowns: a = 120 (opposite ∠A), b = 128 (opposite ∠B), ∠B = 126°.",
+    "Step 2: Write the sine law: a/sin(A) = b/sin(B).",
+    "Step 3: Substitute: 120/sin(A) = 128/sin(126°).",
+    "Step 4: Isolate sin(A): sin(A) = 120 × sin(126°) / 128.",
+    "Step 5: Calculate: sin(126°) ≈ 0.8090, so sin(A) ≈ 120 × 0.8090 / 128 ≈ 0.7585.",
+    "Step 6: A = sin⁻¹(0.7585) ≈ 49°.",
+    "Step 7: Since A = ∠BAC ≈ 49°, option A is correct."
+  ],
+  "global_config": {
+    "units": "degrees",
+    "locale": "quebec"
+  },
+  "conversation_anchors": {
+    "intro_hook": "Welcome! Here's a triangle problem:\n\n**Given**: A triangle with side a = 120, side b = 128, and ∠B = 126°.\n**Find**: Which statement about this triangle is true.\n\n**Look at the options carefully** — some refer to ∠BAC, one to ∠BCA, and one to a side length. You'll need the sine law to figure out which is correct.\n\nFirst question: What is the sine law formula?",
+    "novice_scaffold": {
+      "opening": "No worries! The sine law is one of the most useful triangle tools.",
+      "first_question": "**The sine law says: a/sin(A) = b/sin(B). We know a = 120, b = 128, and ∠B = 126°. Which angle are we solving for?**",
+      "options": "Just name the unknown."
+    },
+    "engagement_response": {
+      "empathy": "I know trig can feel abstract — triangles, angles, ratios…",
+      "why_it_matters": "The sine law is used in surveying, navigation, architecture — anywhere you can't directly measure a distance but you CAN measure angles.",
+      "choices": [
+        "**Skip and move on** — no judgement",
+        "**Try plugging in** — I'll set up the equation, you just calculate",
+        "Good question—try thinking about what information the problem gives us."
+      ]
+    },
+    "clarification_responses": {
+      "sine_law": "The sine law: a/sin(A) = b/sin(B) = c/sin(C). It works for ANY triangle (not just right triangles).",
+      "when_to_use": "Use the sine law when you know: (1) a side and its opposite angle, AND (2) one other side or angle.",
+      "inverse_sine": "sin⁻¹ is the inverse sine function. If sin(A) = 0.7585, then A = sin⁻¹(0.7585) ≈ 49°. Use the sin⁻¹ button on your calculator.",
+      "ambiguous_case": "Since ∠B = 126° (obtuse), ∠A must be acute (angles sum to 180°). No ambiguous case here.",
+      "angle_names": "∠BAC is the angle at vertex A (between sides AB and AC). ∠BCA is the angle at vertex C (between sides BC and CA). They are DIFFERENT angles! Make sure you know which vertex you computed."
+    }
+  },
+  "diagram": {
+    "type": "crafted_svg",
+    "svg": "<svg viewBox=\"0 0 560 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"560\" height=\"340\" fill=\"#faf8f4\" rx=\"8\"/>\n<path d=\"M180,50 L50,290 L510,290 Z\" fill=\"#b64828\" fill-opacity=\"0.04\" stroke=\"#3a3a3a\" stroke-width=\"2\"/>\n<path d=\"M66.7,259.2 A35,35 0 0,1 85.0,290.0\" fill=\"none\" stroke=\"#b64828\" stroke-width=\"1.5\"/>\n<text x=\"100\" y=\"260\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">126°</text>\n\n\n<text x=\"280\" y=\"318\" fill=\"#172121\" font-size=\"17\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">120 cm</text>\n<text x=\"361\" y=\"156\" fill=\"#172121\" font-size=\"17\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">128 cm</text>\n<text x=\"180\" y=\"34\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">A</text>\n<text x=\"32\" y=\"298\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-weight=\"bold\">B</text>\n<text x=\"528\" y=\"298\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"start\" font-weight=\"bold\">C</text>\n<circle cx=\"180\" cy=\"50\" r=\"4\" fill=\"#3a3a3a\"/>\n<circle cx=\"50\" cy=\"290\" r=\"4\" fill=\"#3a3a3a\"/>\n<circle cx=\"510\" cy=\"290\" r=\"4\" fill=\"#3a3a3a\"/>\n</svg>",
+    "description": "Triangle ABC: B at lower-left (obtuse, 126°), A at upper-left, C at far right. Side BC = 120 cm (horizontal), Side AC = 128 cm (diagonal). ∠B = 126° arc in warm red, unknown ∠A arc in teal. No arc at C (≈5°, too small). Clean vertex dots and labels."
+  },
+  "guardrails": {
+    "leakage_patterns": [
+      "answer is A",
+      "option A",
+      "BAC is 49",
+      "angle A is 49",
+      "0.7585"
+    ]
+  },
+  "final_reflection": [
+    "Why is option B wrong? What IS m∠BCA approximately?",
+    "Why is option C wrong? Where does the ≈ 5° value come from?",
+    "Why did we use the sine law instead of the cosine law here?",
+    "Can you verify: do the angles A + B + C add up to approximately 180°?"
+  ],
+  "concept_order": [
+    "understands_goal",
+    "recalls_sine_law",
+    "substitutes_values",
+    "solves_for_sin_a",
+    "applies_inverse_sine",
+    "identifies_answer"
+  ],
+  "concepts": {
+    "understands_goal": {
+      "description": "understands we need to determine which statement about the triangle is true",
+      "evidence_keywords": [
+        "find angle",
+        "which statement",
+        "sine law",
+        "BAC",
+        "true"
+      ],
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Given: a = 120, b = 128, ∠B = 126°.\nThe options test different claims:\nA) ∠BAC ≈ 49° — is this true?\nB) ∠BCA ≈ 49° — is THIS true?\nC) ∠BAC ≈ 5° — how about this?\nD) AB ≈ 49 cm — or is it a side?\nWe need the sine law to check."
+    },
+    "recalls_sine_law": {
+      "description": "writes the sine law formula: a/sin(A) = b/sin(B)",
+      "evidence_keywords": [
+        "sine law",
+        "a/sina",
+        "b/sinb",
+        "a over sin a"
+      ],
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "Sine Law: a/sin(A) = b/sin(B) = c/sin(C)\n\nUse when you have a side-angle pair (a side and its OPPOSITE angle)."
+    },
+    "substitutes_values": {
+      "description": "substitutes a=120, b=128, B=126° into the sine law",
+      "evidence_keywords": [
+        "120",
+        "128",
+        "126",
+        "sin 126"
+      ],
+      "depends_on": [
+        "recalls_sine_law"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "120/sin(A) = 128/sin(126°)\n\nIsolate sin(A):\nsin(A) = 120 × sin(126°) / 128"
+    },
+    "solves_for_sin_a": {
+      "description": "calculates sin(A) ≈ 0.7585",
+      "evidence_keywords": [
+        "0.758",
+        "0.7585",
+        "0.809",
+        "97"
+      ],
+      "depends_on": [
+        "substitutes_values"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 0.7585,
+        "tolerance": 0.005,
+        "feedback_if_wrong": "Check: sin(126°) ≈ 0.8090. Then 120 × 0.8090 = 97.08, divided by 128 ≈ 0.7585."
+      },
+      "formula_explanation": "sin(A) = 120 × sin(126°) / 128\nsin(126°) ≈ 0.8090\n= 120 × 0.8090 / 128\n= 97.08 / 128\n≈ 0.7585"
+    },
+    "applies_inverse_sine": {
+      "description": "calculates A = sin⁻¹(0.7585) ≈ 49°, i.e. ∠BAC ≈ 49°",
+      "evidence_keywords": [
+        "49",
+        "sin inverse",
+        "arcsin",
+        "sin⁻¹",
+        "BAC"
+      ],
+      "depends_on": [
+        "solves_for_sin_a"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 49,
+        "tolerance": 1,
+        "feedback_if_wrong": "sin⁻¹(0.7585) ≈ 49.33° ≈ 49°. Make sure your calculator is in degree mode!"
+      },
+      "misconceptions": {
+        "BCA": "You found ≈ 49° but assigned it to ∠BCA (angle at C). That's option B, not A. The angle we computed is at vertex A, so it's ∠BAC. ∠BCA (angle at C) is actually ≈ 5°.",
+        "5": "≈ 5° is the angle at C (∠BCA), not at A. C = 180° − 126° − 49° ≈ 5°. The sine law gave us ∠BAC ≈ 49°, not 5°.",
+        "side": "49 cm would be a side length (option D). But we computed an ANGLE, not a side. ∠BAC ≈ 49°.",
+        "131": "That's 180° − 49° = 131°. But since ∠B is already 126°, having ∠A = 131° would exceed 180° total. ∠A must be 49°.",
+        "radian mode": "If you got a strange number like 0.86, your calculator is in radian mode. Switch to degrees!"
+      },
+      "formula_explanation": "A = sin⁻¹(0.7585)\nA ≈ 49.33°\nA ≈ 49°\n\nThis is the angle at vertex A, i.e. ∠BAC."
+    },
+    "identifies_answer": {
+      "description": "selects answer A: m∠BAC ≈ 49°",
+      "evidence_keywords": [
+        "a",
+        "option a",
+        "BAC",
+        "49"
+      ],
+      "validation_pattern": "\\b[Aa]\\b",
+      "auto_celebrate": "Correct! m∠BAC ≈ 49°. You applied the sine law perfectly and identified the right angle at the right vertex!",
+      "depends_on": [
+        "applies_inverse_sine"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": "∠BAC ≈ 49° matches option A.\n\nWhy the others are wrong:\nB) ∠BCA ≈ 49° — No, ∠BCA ≈ 5° (angle at C is tiny).\nC) ∠BAC ≈ 5° — No, 5° is ∠BCA, not ∠BAC.\nD) AB ≈ 49 cm — No, AB ≈ 12.9 cm (side c is very short)."
+    }
+  },
+  "concept_tag": "Trigonometry — Sine law, Hero's formula, trig area formula",
+  "study_tip": "Make sure calculator is in degree mode. Hero's formula requires all three sides. The trig area formula requires two sides and the angle between them.",
+  "formulas": "a/sin A = b/sin B = c/sin C; Area = ½ab·sin C; Hero: s = (a+b+c)/2, Area = √(s(s−a)(s−b)(s−c))",
+  "diagram_visible": true
+}

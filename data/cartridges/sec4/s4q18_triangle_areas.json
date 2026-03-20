@@ -1,35 +1,19 @@
 {
-  "cartridge_version": "6.0",
-  "question_id": "q18",
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q18",
   "question_type": "geometry",
   "question_title": "Comparing Triangle Areas (Q18)",
   "problem_text": "18. The following diagram shows triangles JNP, VTS, VPS, and JPV formed within a quadrilateral.\n\nGiven measurements include angles and sides for each triangle. Determine which combined area is greater:\n- Area of JNP + Area of VTS, OR\n- Area of JPV + Area of VPS\n\nShow all your work.",
   "strategy_overview": "Calculate each triangle area using A = (side₁)(side₂)sin(included angle)/2. Find JP using sine ratio, SV using metric relations, PV using cosine law, and angle VJP using sine law. Then compare the two combined areas.",
   "final_answer": "Area(JPV + VPS) ≈ 2708.52 cm² > Area(JNP + VTS) ≈ 2499.14 cm²",
   "solution_path": [
-    "Phase 1 — Triangle JNP:",
-    "  Step 1: Find JP: sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68.11 cm",
-    "  Step 2: Angle NPJ = 180 − 90 − 70 = 20°",
-    "  Step 3: Area JNP = (64)(68.11)sin(20°)/2 ≈ 745.44 cm²",
-    "",
-    "Phase 2 — Triangle VTS:",
-    "  Step 4: Angle VST = 180 − 90 − 60 = 30°. VS = 2×TV = 90 cm",
-    "  Step 5: Area VTS = (45)(90)sin(60°)/2 ≈ 1753.70 cm²",
-    "",
-    "  Combined: JNP + VTS ≈ 745.44 + 1753.70 = 2499.14 cm²",
-    "",
-    "Phase 3 — Triangle VPS:",
-    "  Step 6: Area VPS = (90)(70)sin(32°)/2 ≈ 1669.25 cm²",
-    "",
-    "Phase 4 — Triangle JPV:",
-    "  Step 7: PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314.59 → PV ≈ 48.11 cm",
-    "  Step 8: sin(VJP)/48.11 = sin(96°)/68.11 → VJP ≈ 44.63°",
-    "  Step 9: Angle JPV = 180 − 96 − 44.63 = 39.37°",
-    "  Step 10: Area JPV = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27 cm²",
-    "",
-    "  Combined: VPS + JPV ≈ 1669.25 + 1039.27 = 2708.52 cm²",
-    "",
-    "  2708.52 > 2499.14 → JPV + VPS is greater"
+    "Phase A — Area JNP: JP = 64/sin(70°) ≈ 68.11. Angle NPJ = 20°. Area = (64)(68.11)sin(20°)/2 ≈ 745.44 cm²",
+    "Phase B — Area VTS: VS = 90, TV = 45. Area = (45)(90)sin(60°)/2 ≈ 1753.70 cm²",
+    "Sum Group 1: 745.44 + 1753.70 = 2499.14 cm²",
+    "Phase C — Area VPS: Area = (90)(70)sin(32°)/2 ≈ 1669.25 cm²",
+    "Phase D — Area JPV: PV ≈ 48.11 (cosine law). VJP ≈ 44.63° (sine law). Area ≈ 1039.27 cm²",
+    "Sum Group 2: 1669.25 + 1039.27 = 2708.52 cm²",
+    "Compare: 2708.52 > 2499.14 → JPV + VPS is greater"
   ],
   "global_config": {
     "units": "cm²",
@@ -38,9 +22,9 @@
   "conversation_anchors": {
     "intro_hook": "Welcome! This is a multi-phase problem — we'll tackle it one triangle at a time.\n\n**Key Formula**: Area = (side₁)(side₂)sin(included angle) / 2\n\nLet's start with triangle JNP. Look at the diagram: can you find JP using sin(70°) = 64/JP?",
     "novice_scaffold": {
-      "opening": "This looks massive, but it's just four triangle area calculations, each using the same formula.",
-      "first_question": "**Triangle JNP: We know JN = 64 and angle J = 70°. The sine ratio gives us: sin(70°) = 64/JP. What is JP?**",
-      "options": "Divide: JP = 64 / sin(70°)."
+      "opening": "Each piece uses the same formula: Area = ½ × side₁ × side₂ × sin(angle).",
+      "first_question": "**Start with triangle JNP. sin(70°) = 64/JP → JP = 64 ÷ sin(70°). What do you get?**",
+      "options": "Use a calculator: 64 ÷ 0.9397 ≈ ?"
     },
     "engagement_response": {
       "empathy": "Four triangles, sine law, cosine law, areas — this is the hardest problem on the exam. But each piece is a tool you already know.",
@@ -48,7 +32,7 @@
       "choices": [
         "**Skip** — this is the boss fight, no shame",
         "**One triangle at a time** — I'll walk you through each phase",
-        "**Just the comparison** — JPV + VPS is larger"
+        "Good question—try thinking about what information the problem gives us."
       ]
     },
     "clarification_responses": {
@@ -79,192 +63,164 @@
     "Could you have predicted which sum would be larger without calculating?"
   ],
   "concept_order": [
-    "understands_goal",
-    "computes_jp",
-    "area_jnp",
-    "area_vts",
+    "area_JNP",
+    "area_VTS",
     "sum_group_1",
-    "area_vps",
-    "finds_pv",
-    "finds_angle_vjp",
-    "area_jpv",
-    "sum_group_2",
-    "compares_areas"
+    "area_VPS",
+    "area_JPV",
+    "compares_totals"
   ],
   "concepts": {
-    "understands_goal": {
-      "description": "understands we need four triangle areas to compare two sums",
+    "area_JNP": {
+      "description": "finds JP via sine ratio and computes Area(JNP) ≈ 745.44 cm²",
       "evidence_keywords": [
-        "four triangles",
+        "64 / sin",
+        "64/sin 70",
+        "68",
+        "68.11",
+        "745",
+        "area",
+        "area jnp",
+        "areas",
+        "bigger",
+        "compare",
         "compare areas",
+        "four triangles",
+        "jnp",
+        "jp",
+        "sin 70",
+        "sin(70)",
+        "sum",
+        "triangles",
         "two groups",
+        "which group",
         "which is bigger"
       ],
       "depends_on": [],
       "state": "UNLIT",
-      "formula_explanation": "Group 1: Area(JNP) + Area(VTS)\nGroup 2: Area(JPV) + Area(VPS)\nCompare to see which is larger."
-    },
-    "computes_jp": {
-      "description": "finds JP = 64/sin(70°) ≈ 68.11 cm",
-      "evidence_keywords": [
-        "68.11",
-        "jp",
-        "64/sin 70"
-      ],
-      "depends_on": [
-        "understands_goal"
-      ],
-      "state": "BLOCKED",
-      "numeric_validation": {
-        "expected": 68.11,
-        "tolerance": 0.5,
-        "feedback_if_wrong": "JP = 64/sin(70°) = 64/0.9397 ≈ 68.11 cm"
-      },
-      "formula_explanation": "sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68.11 cm"
-    },
-    "area_jnp": {
-      "description": "calculates Area(JNP) ≈ 745.44 cm²",
-      "evidence_keywords": [
-        "745",
-        "jnp",
-        "area"
-      ],
-      "depends_on": [
-        "computes_jp"
-      ],
-      "state": "BLOCKED",
+      "formula_explanation": "Goal: compare (JNP+VTS) vs (JPV+VPS).\nTriangle JNP: sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68.11 cm.\nAngle NPJ = 180−90−70 = 20°.\nArea = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
       "numeric_validation": {
         "expected": 745.44,
-        "tolerance": 5,
-        "feedback_if_wrong": "Angle NPJ = 20°. A = (64)(68.11)sin(20°)/2 ≈ 745.44"
-      },
-      "formula_explanation": "Angle NPJ = 180 − 90 − 70 = 20°\nArea = (PN)(JP)sin(20°)/2 = (64)(68.11)(0.342)/2 ≈ 745.44 cm²"
+        "tolerance": 10,
+        "feedback_if_wrong": "JP = 64/sin(70°) ≈ 68.11. Area = (64)(68.11)sin(20°)/2 ≈ 745.44"
+      }
     },
-    "area_vts": {
+    "area_VTS": {
       "description": "calculates Area(VTS) ≈ 1753.70 cm²",
       "evidence_keywords": [
         "1753",
-        "vts",
-        "area"
+        "1754",
+        "45",
+        "90",
+        "area",
+        "area vts",
+        "sin 60",
+        "sin(60)",
+        "vs = 90",
+        "vts"
       ],
-      "depends_on": [
-        "understands_goal"
-      ],
-      "state": "BLOCKED",
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Triangle VTS: angle VST = 180−90−60 = 30°. VS = 2×TV = 2×45 = 90 cm.\nArea = (45)(90)sin(60°)/2 ≈ 1753.70 cm².",
       "numeric_validation": {
         "expected": 1753.7,
-        "tolerance": 5,
-        "feedback_if_wrong": "VS = 90, TV = 45. A = (45)(90)sin(60°)/2 ≈ 1753.70"
-      },
-      "formula_explanation": "VS = 2×TV = 90 cm (from 30-60-90 triangle)\nArea = (TV)(VS)sin(60°)/2 = (45)(90)(0.866)/2 ≈ 1753.70 cm²"
+        "tolerance": 10,
+        "feedback_if_wrong": "VS = 2×45 = 90. Area = (45)(90)sin(60°)/2 ≈ 1753.70"
+      }
     },
     "sum_group_1": {
-      "description": "adds JNP + VTS ≈ 2499.14 cm²",
+      "description": "sums JNP + VTS ≈ 2499.14 cm²",
       "evidence_keywords": [
         "2499",
+        "745 + 1753",
+        "add",
+        "first group",
         "group 1",
         "jnp + vts"
       ],
       "depends_on": [
-        "area_jnp",
-        "area_vts"
+        "area_JNP",
+        "area_VTS"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "745.44 + 1753.70 = 2499.14 cm²"
+      "formula_explanation": "Group 1 total: 745.44 + 1753.70 = 2499.14 cm²."
     },
-    "area_vps": {
+    "area_VPS": {
       "description": "calculates Area(VPS) ≈ 1669.25 cm²",
       "evidence_keywords": [
         "1669",
-        "vps",
-        "area"
+        "70",
+        "90",
+        "area",
+        "area vps",
+        "sin 32",
+        "sin(32)",
+        "vps"
       ],
-      "depends_on": [
-        "understands_goal"
-      ],
-      "state": "BLOCKED",
+      "depends_on": [],
+      "state": "UNLIT",
+      "formula_explanation": "Triangle VPS: Area = (VS)(SP)sin(32°)/2 = (90)(70)sin(32°)/2 ≈ 1669.25 cm².",
       "numeric_validation": {
         "expected": 1669.25,
-        "tolerance": 5,
-        "feedback_if_wrong": "A = (90)(70)sin(32°)/2 ≈ 1669.25"
-      },
-      "formula_explanation": "Area = (VS)(SP)sin(32°)/2 = (90)(70)sin(32°)/2 ≈ 1669.25 cm²"
+        "tolerance": 10,
+        "feedback_if_wrong": "Area = (90)(70)sin(32°)/2 ≈ 1669.25"
+      }
     },
-    "finds_pv": {
-      "description": "uses cosine law to find PV ≈ 48.11 cm",
-      "evidence_keywords": [
-        "48.11",
-        "pv",
-        "cosine law",
-        "2314"
-      ],
-      "depends_on": [
-        "area_vps"
-      ],
-      "state": "BLOCKED",
-      "formula_explanation": "PV² = SP² + VS² − 2(SP)(VS)cos(32°)\n= 70² + 90² − 2(70)(90)cos(32°)\n= 4900 + 8100 − 12600(0.848)\n≈ 2314.59\nPV ≈ 48.11 cm"
-    },
-    "finds_angle_vjp": {
-      "description": "uses sine law to find angle VJP ≈ 44.63°",
-      "evidence_keywords": [
-        "44.63",
-        "vjp",
-        "sine law"
-      ],
-      "depends_on": [
-        "finds_pv",
-        "computes_jp"
-      ],
-      "state": "BLOCKED",
-      "formula_explanation": "sin(VJP)/PV = sin(96°)/JP\nsin(VJP)/48.11 = sin(96°)/68.11\nVJP = sin⁻¹(48.11 × sin(96°)/68.11) ≈ 44.63°"
-    },
-    "area_jpv": {
-      "description": "calculates Area(JPV) ≈ 1039.27 cm²",
+    "area_JPV": {
+      "description": "uses cosine law for PV, sine law for angle VJP, then computes Area(JPV) ≈ 1039.27 cm²",
       "evidence_keywords": [
         "1039",
+        "2314",
+        "39.37",
+        "44.63",
+        "48",
+        "48.11",
+        "area",
+        "area jpv",
+        "cosine law",
         "jpv",
-        "area"
+        "pv",
+        "sine law",
+        "vjp"
       ],
       "depends_on": [
-        "finds_angle_vjp"
+        "area_VPS",
+        "area_JNP"
       ],
       "state": "BLOCKED",
+      "formula_explanation": "Cosine law: PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314.59 → PV ≈ 48.11 cm.\nSine law: sin(VJP)/48.11 = sin(96°)/68.11 → VJP ≈ 44.63°.\nAngle JPV = 180−96−44.63 = 39.37°.\nArea = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27 cm².",
       "numeric_validation": {
         "expected": 1039.27,
-        "tolerance": 10,
-        "feedback_if_wrong": "Angle JPV = 180−96−44.63=39.37°. A = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27"
-      },
-      "formula_explanation": "Angle JPV = 180 − 96 − 44.63 = 39.37°\nArea = (JP)(PV)sin(39.37°)/2 = (68.11)(48.11)(0.634)/2 ≈ 1039.27 cm²"
+        "tolerance": 15,
+        "feedback_if_wrong": "PV ≈ 48.11. VJP ≈ 44.63°. Area = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27"
+      }
     },
-    "sum_group_2": {
-      "description": "adds VPS + JPV ≈ 2708.52 cm²",
+    "compares_totals": {
+      "description": "sums Group 2 and concludes JPV+VPS > JNP+VTS",
       "evidence_keywords": [
+        "2499",
         "2708",
+        "2708 > 2499",
+        "add vps",
+        "bigger",
+        "greater",
         "group 2",
+        "jpv + vps",
+        "jpv + vps is bigger",
+        "larger",
+        "more",
+        "second group",
+        "total of",
         "vps + jpv"
       ],
       "depends_on": [
-        "area_vps",
-        "area_jpv"
-      ],
-      "state": "BLOCKED",
-      "formula_explanation": "1669.25 + 1039.27 = 2708.52 cm²"
-    },
-    "compares_areas": {
-      "description": "concludes JPV + VPS > JNP + VTS",
-      "evidence_keywords": [
-        "greater",
-        "larger",
-        "2708 > 2499",
-        "jpv + vps is bigger"
-      ],
-      "depends_on": [
         "sum_group_1",
-        "sum_group_2"
+        "area_VPS",
+        "area_JPV"
       ],
       "state": "BLOCKED",
-      "auto_celebrate": "Nailed it! Area(JPV + VPS) ≈ 2708.52 cm² is greater than Area(JNP + VTS) ≈ 2499.14 cm². That was an epic multi-triangle problem!",
-      "formula_explanation": "2708.52 > 2499.14\n∴ The area of triangles JPV and VPS combined is greater."
+      "auto_celebrate": "Nailed it! Area(JPV + VPS) ≈ 2708.52 cm² > Area(JNP + VTS) ≈ 2499.14 cm². Epic multi-triangle solve!",
+      "formula_explanation": "Group 2: 1669.25 + 1039.27 = 2708.52 cm².\nCompare: 2708.52 > 2499.14.\n∴ JPV + VPS is greater."
     }
   },
   "concept_tag": "Triangles — Trigonometry and areas",

@@ -1,6 +1,6 @@
 {
-  "cartridge_version": "6.0",
-  "question_id": "q08",
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q08",
   "question_type": "statistics",
   "question_title": "Scatter Plot Correlation (Q08)",
   "problem_text": "8. The following contingency table shows the linear correlation between variables x and y of a statistical distribution.\n\nWhich of the following statements best describes the linear correlation between variables x and y of this distribution?\n\nA) The linear correlation is negative and weak.\nB) The linear correlation is negative and strong.\nC) The linear correlation is positive and weak.\nD) The linear correlation is positive and strong.",
@@ -20,9 +20,9 @@
   "conversation_anchors": {
     "intro_hook": "Welcome! Look at this scatter plot.\n\n**Your task**: Describe the linear correlation — is it positive or negative? Strong or weak?\n\n**Strategy**: First decide the DIRECTION (up or down), then the STRENGTH (tight or spread).\n\nFirst: As x gets bigger, does y generally go UP or DOWN?",
     "novice_scaffold": {
-      "opening": "Let's break this into two separate questions — direction and strength.",
-      "first_question": "**Look at the scatter plot. If you draw an imaginary line through the middle of the points, does it slope UPWARD (from left to right) or DOWNWARD?**",
-      "options": "Just say 'upward' or 'downward'."
+      "opening": "You've already figured out the two key properties — great work!",
+      "first_question": "**Now match your analysis to the answer choices. Read A, B, C, D — which letter says BOTH 'positive' AND 'weak'? Type just the letter.**",
+      "options": "A) negative + weak   B) negative + strong   C) positive + weak   D) positive + strong"
     },
     "engagement_response": {
       "empathy": "Scatter plots can be tricky — sometimes it's hard to see a pattern in a cloud of dots.",
@@ -30,7 +30,7 @@
       "choices": [
         "**Skip** — we'll come back to correlation later",
         "**Guided look** — I'll walk you through what to notice",
-        "**Just the answer** — C (weak and positive)"
+        "Let's figure it out—what's the first thing you'd try?"
       ]
     },
     "clarification_responses": {
@@ -120,7 +120,21 @@
       "evidence_keywords": [
         "c",
         "option c",
-        "weak positive"
+        "weak positive",
+        "answer is c",
+        "choice c",
+        "weak and positive",
+        "positive and weak",
+        "positive weak",
+        "answer c",
+        "letter c",
+        "pick c",
+        "select c",
+        "go with c",
+        "it's c",
+        "its c",
+        "must be c",
+        "that's c"
       ],
       "validation_pattern": "\\b[Cc]\\b",
       "auto_celebrate": "Correct! The scatter plot shows a weak positive correlation — the trend goes up, but the points are spread out. Good reading!",
@@ -129,7 +143,7 @@
         "assesses_strength"
       ],
       "state": "BLOCKED",
-      "formula_explanation": "Combine the direction and strength to describe the correlation."
+      "formula_explanation": "You've determined direction (positive) and strength (weak).\nNow read options A–D and select the ONE letter that says 'positive' AND 'weak'. Type just the letter."
     }
   },
   "concept_tag": "Statistics — Linear correlation",
