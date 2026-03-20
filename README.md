@@ -10,20 +10,36 @@ MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school student
 
 ## Quick Start
 
+### One-click install *(no technical knowledge needed)*
+
+**macOS / Linux** — open a terminal in the project folder:
 ```bash
-# 1. Clone and install
+git clone https://github.com/ElefanteAI/Maistro.git && cd Maistro
+bash install.sh      # installs Node.js, Ollama, the AI model, and writes .env
+bash start.sh        # starts the server and opens your browser
+```
+
+**Windows** — after cloning or downloading the ZIP:
+1. Double-click **`install.bat`** (run as Administrator if prompted)
+2. Double-click **`start.bat`** to launch
+
+The installer walks you through everything with clear prompts. It asks before overwriting any existing settings.
+
+---
+
+### Manual install *(developers)*
+
+```bash
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
 npm install
-
-# 2. Configure — add your API key (or use Ollama for free local inference)
-cp .env.example .env
-
-# 3. Run
-npm start          # → http://localhost:3001
+cp .env.example .env   # then edit .env with your API key or set DEFAULT_PROVIDER=ollama
+npm start              # → http://localhost:3001
 ```
 
-**Need a step-by-step walkthrough?** → [docs/installation.md](docs/installation.md)
+---
+
+**Full installation guide, debugging, and env reference** → [docs/installation.md](docs/installation.md)
 
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
