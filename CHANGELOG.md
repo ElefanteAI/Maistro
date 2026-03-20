@@ -32,6 +32,35 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Re-tested all 5 cartridges: 15/15 simulations pass at 100% (3 personas × 5 cartridges).
 
 ---
+## [6.3.0-sprint3] — 2026-03-20
+
+### Added — Installer & Launcher scripts
+
+| File | Platform | Purpose |
+|---|---|---|
+| `install.sh` | macOS / Linux | Full automatic installer |
+| `start.sh` | macOS / Linux | One-click launcher |
+| `install.bat` | Windows | Installer entry point |
+| `install.ps1` | Windows | Full automatic installer (PowerShell) |
+| `start.bat` | Windows | Launcher entry point |
+| `start.ps1` | Windows | One-click launcher (PowerShell) |
+
+**Installer flow (both platforms):**
+1. Checks / installs Node.js ≥ 18 (via Homebrew / NodeSource / winget / MSI)
+2. Runs `npm install`
+3. Checks / installs Ollama (via Homebrew / official script / winget / direct EXE)
+4. Starts Ollama service; pulls `qwen3.5:9b` model (~5 GB, with skip option)
+5. Prompts for xAI API key (masked input, stored in `.env`); defaults to `ollama` provider if skipped
+6. Writes `.env` with configured provider; idempotent (asks before overwriting)
+7. Offers to launch MAESTRO immediately after install
+
+**Launcher flow:**
+- Detects missing setup → redirects to installer
+- Starts Ollama service if not running
+- Kills any stale process on port 3001
+- Waits for server ready → opens browser automatically
+
+---
 ## [6.3.0-sprint2] — 2026-03-20
 
 ### Changed — UI (public/index.html only)

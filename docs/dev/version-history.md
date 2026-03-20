@@ -14,6 +14,48 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
+## Current Version: 6.3.0-sprint3 — March 2026
+
+---
+
+## V6.3.0-sprint3 — Installer & Launcher Scripts
+
+### What Changed
+
+Added fully automatic installer and launcher scripts for non-technical users. No prior technical knowledge required.
+
+| File | Platform | Purpose |
+|---|---|---|
+| `install.sh` | macOS / Linux | Full automatic installer |
+| `start.sh` | macOS / Linux | One-click launcher |
+| `install.bat` | Windows | Installer entry point (calls install.ps1) |
+| `install.ps1` | Windows | Full automatic installer (PowerShell) |
+| `start.bat` | Windows | Launcher entry point (calls start.ps1) |
+| `start.ps1` | Windows | One-click launcher (PowerShell) |
+
+### Installer Capabilities
+
+- **Node.js**: Auto-installs via Homebrew (macOS), NodeSource apt (Linux), winget or MSI (Windows). Skips if v18+ already present.
+- **npm dependencies**: Runs `npm install` silently.
+- **Ollama**: Auto-installs via Homebrew, official install script, or winget/EXE. Starts service and verifies it's responding.
+- **AI Model**: Downloads `qwen3.5:9b` (~5 GB) with user confirmation and skip option; warns about download size and time.
+- **xAI API key**: Prompted with step-by-step instructions to https://console.x.ai. Input is masked (no echo). If skipped, `.env` is configured with `DEFAULT_PROVIDER=ollama`.
+- **Idempotent**: Safe to re-run — skips already-installed components, asks before overwriting `.env`.
+
+### Launcher Capabilities
+
+- Detects missing `.env` → offers to run installer
+- Starts Ollama service if not running
+- Kills stale processes on configured port
+- Polls `/api/health` until server is ready
+- Opens system default browser automatically
+
+### No Backend Changes
+
+`server.js` and all cartridges unchanged.
+
+---
+
 ## Current Version: 6.3.0-sprint2 — March 2026
 
 ---
