@@ -60,6 +60,21 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Kills any stale process on port 3001
 - Waits for server ready → opens browser automatically
 
+**Validation (sprint3 test results):**
+| Test | Environment | Result |
+|---|---|---|
+| `bash -n install.sh` | macOS zsh | ✅ PASS — 0 syntax errors |
+| `bash -n start.sh` | macOS zsh | ✅ PASS — 0 syntax errors |
+| PS1 AST parse `install.ps1` | PowerShell 7.6.0 | ✅ PASS — 0 parse errors |
+| PS1 AST parse `start.ps1` | PowerShell 7.6.0 | ✅ PASS — 0 parse errors |
+| PS1 logic: `.env` UTF-8 no-BOM write | PowerShell 7.6.0 | ✅ PASS |
+| PS1 logic: SecureString masked input | PowerShell 7.6.0 | ✅ PASS |
+| Docker clean Ubuntu 24.04 — Node.js 20 install | `linux/amd64` | ✅ PASS |
+| Docker clean Ubuntu 24.04 — `npm install` | `linux/amd64` | ✅ PASS |
+| Docker clean Ubuntu 24.04 — `.env` creation | `linux/amd64` | ✅ PASS |
+| Docker clean Ubuntu 24.04 — 47 cartridges loaded | `linux/amd64` | ✅ PASS |
+| Docker clean Ubuntu 24.04 — frontend `MAESTRO` served | `linux/amd64` | ✅ PASS |
+
 ---
 ## [6.3.0-sprint2] — 2026-03-20
 
