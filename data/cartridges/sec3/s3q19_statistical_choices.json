@@ -114,7 +114,8 @@
         "feedback_if_wrong": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48"
       },
       "misconceptions": {
-        "wrong_count": "Each group has 21 students (count the data values). For Group 1: sum = 1690, mean = 1690/21 ≈ 80.48."
+        "wrong_count": "Each group has 21 students (count the data values). For Group 1: sum = 1690, mean = 1690/21 ≈ 80.48.",
+        "sum_error": "With 21 numbers, a small addition error is easy to make. Group 1 correct sum = 1690. Group 2 correct sum = 1627. If your sum is off, your mean threshold will be wrong and the wrong students will qualify."
       }
     },
     "applies_mean_filter": {
@@ -130,7 +131,11 @@
         "computes_means"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5\nGroup 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7"
+      "formula_explanation": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5\nGroup 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7",
+      "misconceptions": {
+        "wrong_threshold_calculation": "The criterion is AT LEAST 8 above the mean. Group 1 threshold = 80.48 + 8 = 88.48. Any student scoring 88.48 or BELOW does not qualify on this criterion — only those strictly above.",
+        "applied_one_threshold_to_both": "Each group has its OWN threshold. Group 1: 80.48 + 8 = 88.48. Group 2: 77.48 + 8 = 85.48. Don't apply Group 1's threshold to Group 2 — the means are different."
+      }
     },
     "computes_Q3": {
       "description": "computes Q3 for each group — G1: Q3 = 87.5, G2: Q3 = 89",
@@ -152,7 +157,8 @@
         "feedback_if_wrong": "Group 1 Q3 = (86+89)/2 = 87.5\nGroup 2 Q3 = (89+89)/2 = 89"
       },
       "misconceptions": {
-        "wrong_Q3_method": "Q3 is the median of the UPPER HALF of the sorted data. With 21 values, the median is the 11th value. Q3 is the median of values 12–21, which is the average of the 16th and 17th values."
+        "wrong_Q3_method": "Q3 is the median of the UPPER HALF of the sorted data. With 21 values, the median is the 11th value. Q3 is the median of values 12–21, which is the average of the 16th and 17th values.",
+        "included_median_in_upper_half": "When n is odd (21 values), the median (11th value = 79) is NOT included in either half. The upper half is positions 12 through 21 (10 values). Q3 is the average of the 5th and 6th of those 10 values."
       }
     },
     "applies_both_criteria": {
@@ -172,7 +178,8 @@
       "auto_celebrate": "Correct! 5 students from each group qualify for the enriched program. Great work combining mean and quartile criteria!",
       "formula_explanation": "Group 1: all 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify\nGroup 2: from the 7 who pass the mean criterion, those also above Q3 = 89 → 5 qualify\n\nAnswer: 5 students from each group",
       "misconceptions": {
-        "used_only_one_criterion": "Students must meet BOTH criteria: (1) score ≥ mean + 8, AND (2) score > Q3. Apply both filters together to find who qualifies."
+        "used_only_one_criterion": "Students must meet BOTH criteria: (1) score ≥ mean + 8, AND (2) score > Q3. Apply both filters together to find who qualifies.",
+        "wrong_final_count": "Group 2 starts with 7 students passing the mean criterion, but the Q3 filter (Q3 = 89) removes two more. Only 5 qualify from Group 2, same as Group 1. Double-check which Group 2 scores are strictly above Q3 = 89."
       }
     }
   },

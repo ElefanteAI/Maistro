@@ -114,7 +114,8 @@
       },
       "formula_explanation": "The non-parallel side (120), the horizontal distance (80), and height h form a right triangle:\n\nh² + 80² = 120²\nh² = 14400 − 6400 = 8000\nh = √8000 ≈ 89.44 m",
       "misconceptions": {
-        "wrong_pythagorean_setup": "The height of the trapezoid is found from the right triangle formed by the slanted side (120 m), the difference in bases (80 m), and the height. Use h = √(120² − 80²) = √8000 ≈ 89.44."
+        "wrong_pythagorean_setup": "The height of the trapezoid is found from the right triangle formed by the slanted side (120 m), the difference in bases (80 m), and the height. Use h = √(120² − 80²) = √8000 ≈ 89.44.",
+        "added_instead_of_subtracted": "The slanted side (120 m) is the HYPOTENUSE, so SUBTRACT the other leg squared: h² = 120² − 80² = 14400 − 6400 = 8000. Adding them (h² = 120² + 80²) would solve for the hypotenuse, not the height."
       }
     },
     "computes_trapezoid_area": {
@@ -129,7 +130,11 @@
         "finds_height"
       ],
       "state": "UNLIT",
-      "formula_explanation": "A = (b₁ + b₂) × h / 2\n= (80 + 120) × 89.44 / 2\n= 200 × 89.44 / 2\n= 8944 m²"
+      "formula_explanation": "A = (b₁ + b₂) × h / 2\n= (80 + 120) × 89.44 / 2\n= 200 × 89.44 / 2\n= 8944 m²",
+      "misconceptions": {
+        "forgot_halve": "Trapezoid area = (b₁ + b₂) × h / 2. Don't forget to divide by 2. (80 + 120) × 89.44 = 17888, then ÷ 2 = 8944 m².",
+        "used_only_one_base": "A trapezoid has TWO parallel bases: 80 m (top) and 120 m (bottom). The formula needs BOTH: (80 + 120) × h / 2. Using only one base gives the wrong area."
+      }
     },
     "computes_shaded_area": {
       "description": "computes shaded = trapezoid − white triangle = 8944 − 3577.6 = 5366.4 m²",
@@ -152,7 +157,8 @@
       },
       "formula_explanation": "White triangle area: A = (base × h)/2 = (80 × 89.44)/2 = 3577.6 m²\n\nShaded area = Trapezoid − Triangle\n= 8944 − 3577.6 = 5366.4 m²",
       "misconceptions": {
-        "forgot_subtract_triangle": "The shaded area is the trapezoid MINUS the white triangle. Don't forget to subtract: 8944 − 3577.6 = 5366.4 m²."
+        "forgot_subtract_triangle": "The shaded area is the trapezoid MINUS the white triangle. Don't forget to subtract: 8944 − 3577.6 = 5366.4 m².",
+        "used_full_trapezoid_as_shaded": "The SHADED region is only the right triangle portion, not the whole trapezoid. White triangle area = (80 × 89.44)/2 = 3577.6 m². Shaded = 8944 − 3577.6 = 5366.4 m²."
       }
     },
     "finds_cost_function": {
@@ -172,7 +178,8 @@
       "state": "UNLIT",
       "formula_explanation": "From the graph:\nPoints: (0, 200) and (25, 300)\n\nSlope: a = (300 − 200)/(25 − 0) = 100/25 = 4\ny-intercept: b = 200\n\nCost function: y = 4x + 200",
       "misconceptions": {
-        "wrong_slope": "Read the graph carefully. The cost goes from $200 at 0 m² to $300 at 25 m². Slope = (300 − 200)/(25 − 0) = 4. So y = 4x + 200."
+        "wrong_slope": "Read the graph carefully. The cost goes from $200 at 0 m² to $300 at 25 m². Slope = (300 − 200)/(25 − 0) = 4. So y = 4x + 200.",
+        "missed_y_intercept": "The y-intercept (b) is where the line crosses the y-axis at x = 0. The graph shows y = 200 when x = 0. So b = 200, giving y = 4x + 200."
       }
     },
     "computes_final_cost": {
@@ -194,7 +201,11 @@
         "tolerance": 10,
         "feedback_if_wrong": "y = 4(5366.4) + 200 = 21465.6 + 200 = $21,665.60"
       },
-      "formula_explanation": "y = 4x + 200\ny = 4(5366.4) + 200\ny = 21465.6 + 200\ny = $21,665.60"
+      "formula_explanation": "y = 4x + 200\ny = 4(5366.4) + 200\ny = 21465.6 + 200\ny = $21,665.60",
+      "misconceptions": {
+        "forgot_constant_200": "The cost function is y = 4x + 200. After computing 4 × 5366.4 = 21465.6, you must ADD the fixed cost of 200: $21465.6 + $200 = $21,665.60.",
+        "used_trapezoid_area_in_cost": "Plug the SHADED area (5366.4 m²) into the cost function, not the full trapezoid (8944 m²). You're only paying to grass the shaded triangular region."
+      }
     }
   },
   "concept_tag": "Pythagorean Theorem and Linear Relations",

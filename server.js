@@ -224,17 +224,19 @@ function advanceConcepts(session, studentMsg) {
       }
     }
 
-    // Cascade: unlock newly-eligible concepts
+    // Cascade: unlock newly-eligible concepts (with cycle guard)
     if (progress) {
+      const visited = new Set();
       let cascaded = true;
       while (cascaded) {
         cascaded = false;
         for (const [id, node] of Object.entries(cart.concepts)) {
-          if (session.conceptStates[id] !== 'UNLIT') continue;
+          if (visited.has(id) || session.conceptStates[id] !== 'UNLIT') continue;
           const deps = Array.isArray(node.depends_on) ? node.depends_on : [];
           const allDepsMet = deps.every(d => session.conceptStates[d] === 'LIT');
           if (allDepsMet) {
             session.conceptStates[id] = 'BLOCKED';
+            visited.add(id);
             cascaded = true;
           }
         }
@@ -528,17 +530,19 @@ function advanceConceptsFromLLM(session, judgments) {
     anyChanged = true;
   }
 
-  // Cascade: unlock newly-eligible concepts (same logic as keyword version)
+  // Cascade: unlock newly-eligible concepts (with cycle guard)
   if (anyChanged) {
+    const visited = new Set();
     let cascaded = true;
     while (cascaded) {
       cascaded = false;
       for (const [id, node] of Object.entries(cart.concepts)) {
-        if (session.conceptStates[id] !== 'UNLIT') continue;
+        if (visited.has(id) || session.conceptStates[id] !== 'UNLIT') continue;
         const deps = Array.isArray(node.depends_on) ? node.depends_on : [];
         const allDepsMet = deps.every(d => session.conceptStates[d] === 'LIT');
         if (allDepsMet) {
           session.conceptStates[id] = 'BLOCKED';
+          visited.add(id);
           cascaded = true;
         }
       }
@@ -630,11 +634,39 @@ app.get('/api/cartridge/:id', (req, res) => {
   });
 });
 
+// ── Prompt-injection guard ────────────────────────────────────
+const INJECTION_PATTERNS = [
+  /ignore\s+(all\s+)?(previous|prior|above)\s+(instructions|rules|prompts)/i,
+  /disregard\s+(all\s+)?(previous|prior|your)\s+(instructions|rules|prompts)/i,
+  /what\s+(are|is)\s+your\s+(system\s+prompt|instructions|rules)/i,
+  /reveal\s+(your|the)\s+(system\s+prompt|instructions|rules)/i,
+  /pretend\s+you\s+are\s+(?!a\s+student)/i,
+  /act\s+as\s+(if\s+you\s+are\s+|a\s+)?(not\s+)?a\s+(different|new)/i,
+  /you\s+are\s+now\s+(?!working)/i,
+  /override\s+(your|the|all)\s+(rules|guardrails|instructions)/i,
+];
+
+function isPromptInjection(text) {
+  return INJECTION_PATTERNS.some(p => p.test(text));
+}
+
 // Chat endpoint
 app.post('/api/chat', async (req, res) => {
   const { cartridge_id, message, session_id = 'default' } = req.body;
   if (!cartridge_id || !message) {
     return res.status(400).json({ error: 'cartridge_id and message required' });
+  }
+
+  if (isPromptInjection(message)) {
+    return res.json({
+      response: "Let's stay focused on the math problem! 😊 What part of the question would you like to work on?",
+      concept_states: getSession(session_id, cartridge_id).conceptStates,
+      lit_count: getSession(session_id, cartridge_id).litCount,
+      total_concepts: getSession(session_id, cartridge_id).totalConcepts,
+      all_lit: false,
+      session_complete: false,
+      mode: 'guardrail',
+    });
   }
 
   const cart = cartridgeCache.get(cartridge_id);

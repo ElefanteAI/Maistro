@@ -99,7 +99,9 @@
       "state": "UNLIT",
       "formula_explanation": "y = 15 000 − 10x\n\nwhere x = hours elapsed and y = liters remaining",
       "misconceptions": {
-        "wrong_rate": "The tank loses 10 liters per hour. That means the rule is y = 15000 − 10x, where x is time in hours. The rate is −10, not −15000."
+        "wrong_rate": "The tank loses 10 liters per hour. That means the rule is y = 15000 − 10x, where x is time in hours. The rate is −10, not −15000.",
+        "wrong_initial_value": "The tank starts FULL at 15 000 L, so the y-intercept is 15 000. Don't confuse the initial amount with the rate or the check time.",
+        "positive_slope": "The tank is EMPTYING, so the rate is negative: y = 15 000 − 10x. If you write y = 15 000 + 10x, the tank would be filling up instead."
       }
     },
     "finds_water_at_6h": {
@@ -119,7 +121,10 @@
         "tolerance": 1,
         "feedback_if_wrong": "y = 15 000 − 10(6) = 15 000 − 60 = 14 940 liters."
       },
-      "formula_explanation": "y = 15 000 − 10(6)\n= 15 000 − 60\n= 14 940 liters remaining"
+      "formula_explanation": "y = 15 000 − 10(6)\n= 15 000 − 60\n= 14 940 liters remaining",
+      "misconceptions": {
+        "substitution_error": "Substitute x = 6 carefully: 10 × 6 = 60, then 15 000 − 60 = 14 940. A wrong multiplication here throws off the remaining time calculation."
+      }
     },
     "solves_remaining_time": {
       "description": "solves 0 = 14 940 − 10t → t = 1494 hours",
@@ -141,7 +146,8 @@
       "formula_explanation": "From the 6-hour mark, 14 940 L remain.\n0 = 14 940 − 10t\n10t = 14 940\nt = 1494 hours",
       "misconceptions": {
         "total_not_remaining": "Be careful: the question asks how many MORE hours after the 6-hour mark, not the total time from the beginning. You need to solve 0 = 14940 − 10t, giving t = 1494 additional hours.",
-        "used_original_amount": "After 6 hours, there are only 14,940 liters left, not 15,000. Use 14,940 as your starting point for the remaining time calculation."
+        "used_original_amount": "After 6 hours, there are only 14,940 liters left, not 15,000. Use 14,940 as your starting point for the remaining time calculation.",
+        "division_error": "After setting up 10t = 14 940, divide by 10: t = 1494. Double-check the division — moving a decimal place is easy to slip on."
       }
     },
     "states_answer": {

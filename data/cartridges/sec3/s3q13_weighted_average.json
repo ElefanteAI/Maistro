@@ -102,7 +102,8 @@
       "formula_explanation": "Plug in the known values with their weights:\n0.20(82) + 0.15(78) + 0.40(64) + 0.25(x) = 74\n\nThe unknown x is the test 4 mark.",
       "misconceptions": {
         "regular_average": "This is a WEIGHTED average, not a regular average. Each test has a different weight (20%, 15%, 40%, 25%). You can't just add all marks and divide by 4.",
-        "percent_as_integer": "The weights should be decimals: 20% = 0.20, not 20. If you use integers, your equation won't balance."
+        "percent_as_integer": "The weights should be decimals: 20% = 0.20, not 20. If you use integers, your equation won't balance.",
+        "wrong_weight_assignment": "Make sure each weight matches the correct test: Test 1 → 20%, Test 2 → 15%, Test 3 → 40%, Test 4 → 25%. Swapping weights gives a wrong equation."
       }
     },
     "computes_known_terms": {
@@ -117,7 +118,11 @@
         "sets_up_equation"
       ],
       "state": "UNLIT",
-      "formula_explanation": "0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7"
+      "formula_explanation": "0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7",
+      "misconceptions": {
+        "arithmetic_error": "Double-check each multiplication: 0.20 × 82 = 16.4, 0.15 × 78 = 11.7, 0.40 × 64 = 25.6. A small error here cascades through the rest of the problem.",
+        "forgot_to_sum": "After computing each weighted term, you need to ADD them: 16.4 + 11.7 + 25.6 = 53.7. This total represents the known contribution to the average."
+      }
     },
     "solves_for_unknown": {
       "description": "solves 53.7 + 0.25x = 74 → x = 81.2",
@@ -138,7 +143,8 @@
       },
       "formula_explanation": "53.7 + 0.25x = 74\n0.25x = 74 − 53.7 = 20.3\nx = 20.3 ÷ 0.25 = 81.2",
       "misconceptions": {
-        "division_error": "After isolating 0.25x = 20.3, divide both sides by 0.25. That's the same as multiplying by 4: 20.3 × 4 = 81.2."
+        "division_error": "After isolating 0.25x = 20.3, divide both sides by 0.25. That's the same as multiplying by 4: 20.3 × 4 = 81.2.",
+        "subtract_wrong_direction": "You need 0.25x = 74 − 53.7 = 20.3, not 53.7 − 74. Subtract the known sum FROM the target average."
       }
     },
     "states_answer": {

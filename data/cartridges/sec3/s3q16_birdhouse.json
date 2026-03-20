@@ -99,7 +99,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Bottom face: 12 × 12 = 144 cm²\nLateral: 4 × (12 × 26) = 4 × 312 = 1248 cm²\n(Top face not counted — covered by pyramid)\n\nPrism total: 144 + 1248 = 1392 cm²"
+      "formula_explanation": "Bottom face: 12 × 12 = 144 cm²\nLateral: 4 × (12 × 26) = 4 × 312 = 1248 cm²\n(Top face not counted — covered by pyramid)\n\nPrism total: 144 + 1248 = 1392 cm²",
+      "misconceptions": {
+        "forgot_prism_top": "The TOP face of the prism is covered by the pyramid — do NOT include it in the paintable area. Only count the bottom (12×12 = 144 cm²) + 4 lateral walls (4×12×26 = 1248 cm²).",
+        "wrong_lateral_formula": "The prism has 4 rectangular side walls, each 12 cm wide × 26 cm tall. Lateral area = 4 × (12 × 26) = 1248 cm². Don't confuse width with height when setting up the multiplication."
+      }
     },
     "finds_slant_height": {
       "description": "uses Pythagorean theorem: s = √(8² + 6²) = 10 cm",
@@ -115,7 +119,8 @@
       "state": "UNLIT",
       "formula_explanation": "The pyramid's slant height forms a right triangle:\n• Vertical leg = pyramid height = 8 cm\n• Horizontal leg = half of base = 12/2 = 6 cm\n\ns² = 8² + 6² = 64 + 36 = 100\ns = 10 cm",
       "misconceptions": {
-        "used_wrong_dimensions": "The slant height uses the pyramid height (8 cm) and half the base (12/2 = 6 cm) in the Pythagorean theorem: s = √(8² + 6²) = √100 = 10 cm."
+        "used_wrong_dimensions": "The slant height uses the pyramid height (8 cm) and half the base (12/2 = 6 cm) in the Pythagorean theorem: s = √(8² + 6²) = √100 = 10 cm.",
+        "used_whole_base": "The slant height triangle uses HALF the base (12/2 = 6 cm), not the full 12 cm. The slant runs from the peak to the midpoint of a base edge, so the horizontal leg is 6, not 12."
       }
     },
     "computes_pyramid_area": {
@@ -130,7 +135,11 @@
         "finds_slant_height"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Pyramid lateral area = (P × s)/2\nP = base perimeter = 4 × 12 = 48 cm\ns = 10 cm\n\nA = (48 × 10)/2 = 240 cm²"
+      "formula_explanation": "Pyramid lateral area = (P × s)/2\nP = base perimeter = 4 × 12 = 48 cm\ns = 10 cm\n\nA = (48 × 10)/2 = 240 cm²",
+      "misconceptions": {
+        "forgot_divide_by_2": "Pyramid lateral area = (Perimeter × slant height)/2. Don't forget to divide by 2: (48 × 10)/2 = 240 cm², NOT 480 cm².",
+        "wrong_perimeter": "The pyramid's square base has 4 sides of 12 cm each. Perimeter = 4 × 12 = 48 cm. Use this in the formula A = (P × s)/2."
+      }
     },
     "subtracts_opening": {
       "description": "subtracts circular opening: π(2)² ≈ 12.57 cm²; total per house ≈ 1619.43 cm²",
@@ -148,7 +157,8 @@
       "state": "UNLIT",
       "formula_explanation": "Circle area: A = πr² = π(2)² = 4π ≈ 12.57 cm²\n\nPaintable area per house: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
       "misconceptions": {
-        "forgot_to_subtract": "The circular entrance hole is NOT painted. You need to subtract its area (π × 2² ≈ 12.57 cm²) from the total paintable surface."
+        "forgot_to_subtract": "The circular entrance hole is NOT painted. You need to subtract its area (π × 2² ≈ 12.57 cm²) from the total paintable surface.",
+        "used_diameter_not_radius": "The diameter of the opening is 4 cm, but the formula uses RADIUS. r = 4/2 = 2 cm. Area = π × 2² ≈ 12.57 cm², not π × 4² = 50.27 cm²."
       }
     },
     "computes_total_cost": {
@@ -173,7 +183,8 @@
       },
       "formula_explanation": "Convert: 1619.43 cm² ÷ 10000 = 0.161943 m²\n10 houses: 10 × 0.161943 = 1.61943 m²\nCost: 1.61943 × $25 ≈ $40.49",
       "misconceptions": {
-        "forgot_unit_conversion": "The paint cost is per m², but your area is in cm². Convert: divide by 10,000 (since 1 m² = 10,000 cm²) before multiplying by $25."
+        "forgot_unit_conversion": "The paint cost is per m², but your area is in cm². Convert: divide by 10,000 (since 1 m² = 10,000 cm²) before multiplying by $25.",
+        "multiplied_by_10_not_cost": "You need to multiply by 10 (number of houses) AND by $25/m² (paint cost). Both factors matter: 10 houses × 0.161943 m² × $25 = $40.49."
       }
     }
   },

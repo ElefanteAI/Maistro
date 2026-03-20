@@ -95,7 +95,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "a = (y₂ − y₁)/(x₂ − x₁) = (48 − 32)/(20 − 12) = 16/8 = 2"
+      "formula_explanation": "a = (y₂ − y₁)/(x₂ − x₁) = (48 − 32)/(20 − 12) = 16/8 = 2",
+      "misconceptions": {
+        "inverted_fraction": "The slope formula is (y₂ − y₁)/(x₂ − x₁), not (x₂ − x₁)/(y₂ − y₁). Inverting gives 8/16 = 0.5, which is wrong — the slope is 2.",
+        "subtracted_wrong_order": "Be consistent with subtraction order: (48 − 32)/(20 − 12) = 16/8 = 2. Mixing the order can flip the sign."
+      }
     },
     "finds_equation": {
       "description": "finds y = 2x + 8 (y-intercept b = 8)",
@@ -108,7 +112,11 @@
         "computes_slope"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Using point (12, 32):\n32 = 2(12) + b\n32 = 24 + b\nb = 8\n\nEquation: y = 2x + 8"
+      "formula_explanation": "Using point (12, 32):\n32 = 2(12) + b\n32 = 24 + b\nb = 8\n\nEquation: y = 2x + 8",
+      "misconceptions": {
+        "arithmetic_error_in_b": "Substitute carefully: 32 = 2(12) + b → 32 = 24 + b → b = 8. Check that 2 × 12 = 24.",
+        "confused_x_and_y_intercept": "The y-intercept is b = 8 (where the line crosses the y-axis at x = 0). The x-intercept is where y = 0: x = −4. Don't confuse them."
+      }
     },
     "checks_statements": {
       "description": "checks each option: A) slope≠0.5, B) x-int=−4≠8, C) y-int=8 TRUE, D) increasing not decreasing",
@@ -123,7 +131,11 @@
         "finds_equation"
       ],
       "state": "UNLIT",
-      "formula_explanation": "A) Slope = 2 ≠ 0.5 → FALSE\nB) x-intercept: 0 = 2x + 8 → x = −4 ≠ 8 → FALSE\nC) y-intercept = b = 8 → TRUE ✓\nD) Slope is positive → function increases → FALSE"
+      "formula_explanation": "A) Slope = 2 ≠ 0.5 → FALSE\nB) x-intercept: 0 = 2x + 8 → x = −4 ≠ 8 → FALSE\nC) y-intercept = b = 8 → TRUE ✓\nD) Slope is positive → function increases → FALSE",
+      "misconceptions": {
+        "wrong_x_intercept": "The x-intercept is where y = 0: 0 = 2x + 8 → x = −4, not 8. Option B confuses the y-intercept (8) with the x-intercept.",
+        "wrong_direction": "A positive slope (= 2) means the function INCREASES over its domain, not decreases. Option D is false."
+      }
     },
     "identifies_answer": {
       "description": "selects C as the correct answer",

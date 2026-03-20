@@ -4,22 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>MAESTRO V6 Tutor</title>
+    <title>MAESTRO • Math Socratique</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
     <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
       :root {
-        --bg: #f3efe6;
-        --paper: rgba(255, 250, 241, 0.88);
-        --ink: #172121;
-        --muted: #5a6660;
-        --line: rgba(23, 33, 33, 0.12);
-        --accent: #b64828;
-        --accent-2: #1a6b62;
-        --accent-3: #d2a73b;
-        --shadow: 0 18px 50px rgba(42, 32, 20, 0.14);
-        --radius: 24px;
+        --bg: #efe4d1;
+        --bg-deep: #e6d6be;
+        --paper: rgba(255, 251, 245, 0.86);
+        --paper-strong: rgba(255, 252, 247, 0.96);
+        --ink: #1f241f;
+        --muted: #667066;
+        --line: rgba(31, 36, 31, 0.11);
+        --line-strong: rgba(31, 36, 31, 0.18);
+        --accent: #b85a34;
+        --accent-2: #17685f;
+        --accent-3: #c79a2b;
+        --accent-4: #7f3321;
+        --shadow: 0 8px 32px rgba(67, 46, 25, 0.09);
+        --shadow-soft: 0 4px 14px rgba(67, 46, 25, 0.05);
+        --radius: 18px;
       }
 
       * {
@@ -28,63 +35,69 @@
 
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: "Manrope", sans-serif;
         color: var(--ink);
         background:
-          radial-gradient(circle at top left, rgba(182, 72, 40, 0.16), transparent 28%),
-          radial-gradient(circle at top right, rgba(26, 107, 98, 0.16), transparent 32%),
-          linear-gradient(180deg, #f9f4ea 0%, #efe6d6 100%);
+          radial-gradient(circle at top left, rgba(184, 90, 52, 0.22), transparent 26%),
+          radial-gradient(circle at top right, rgba(23, 104, 95, 0.18), transparent 28%),
+          radial-gradient(circle at 50% 100%, rgba(199, 154, 43, 0.12), transparent 30%),
+          linear-gradient(180deg, #f6eddf 0%, var(--bg) 56%, var(--bg-deep) 100%);
         min-height: 100vh;
+        overflow: hidden;
       }
 
       .shell {
-        width: min(1420px, calc(100vw - 32px));
-        margin: 22px auto;
+        width: 100%;
+        max-width: none;
+        height: 100vh;
+        margin: 0;
         display: grid;
-        grid-template-columns: 320px minmax(0, 1fr) 320px;
-        gap: 18px;
-        align-items: start;
+        grid-template-columns: clamp(180px, 16vw, 260px) minmax(0, 1fr) clamp(300px, 24vw, 420px);
+        gap: 0;
+        align-items: stretch;
       }
 
       .panel {
         background: var(--paper);
-        backdrop-filter: blur(10px);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
+        backdrop-filter: none;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       .sidebar,
       .tracker {
-        padding: 18px;
-        position: sticky;
-        top: 18px;
-        max-height: calc(100vh - 44px);
-        overflow: auto;
+        padding: 0;
+        position: relative;
+        min-height: 0;
+        height: 100%;
+      }
+
+      .sidebar {
+        overflow: hidden;
+        z-index: 5;
+        background: rgba(255, 251, 245, 0.98);
+        border-right: 1px solid rgba(31, 36, 31, 0.09);
+        padding: 14px;
+      }
+
+      .tracker {
+        overflow: hidden;
+        padding: 20px 18px;
+        border-left: 1px solid rgba(31, 36, 31, 0.09);
+        background: rgba(255, 251, 245, 0.98);
       }
 
       .main {
-        padding: 18px;
+        padding: 10px 12px;
         display: grid;
-        gap: 16px;
+        gap: 10px;
+        min-height: 0;
+        grid-template-rows: auto minmax(0, 1fr);
+        background: transparent;
       }
 
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 11px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .eyebrow::before {
-        content: "";
-        width: 26px;
-        height: 1px;
-        background: currentColor;
-      }
+      /* eyebrow labels removed — Uncodixify: no uppercase label patterns */
 
       h1,
       h2,
@@ -94,161 +107,304 @@
       }
 
       h1 {
-        font-size: clamp(30px, 4vw, 54px);
-        line-height: 0.95;
-        margin-top: 10px;
+        font-family: "Fraunces", serif;
+        font-size: clamp(16px, 1.4vw, 22px);
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-top: 4px;
       }
 
       h2 {
-        font-size: 20px;
-        margin-bottom: 8px;
+        font-family: "Fraunces", serif;
+        font-size: 16px;
+        margin-bottom: 4px;
+        font-weight: 600;
       }
 
       p.subtle,
       .subtle {
         color: var(--muted);
-        line-height: 1.45;
+        line-height: 1.5;
       }
 
       .status-chip {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 8px 12px;
-        border-radius: 999px;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 4px;
         border: 1px solid var(--line);
-        font-size: 12px;
-        background: rgba(255, 255, 255, 0.55);
+        font-size: 10px;
+        font-weight: 600;
+        background: rgba(255, 255, 255, 0.62);
       }
 
-      .question-list {
-        margin-top: 18px;
+      .sidebar {
         display: grid;
+        grid-template-rows: auto auto auto auto minmax(0, 1fr);
         gap: 10px;
+        align-content: start;
       }
 
-      .level-header {
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+      .question-select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.6);
+        font-family: inherit;
+        font-size: 12px;
+        color: var(--ink);
+        cursor: pointer;
+        appearance: auto;
+      }
+
+      .question-select:focus {
+        outline: 2px solid rgba(23, 104, 95, 0.3);
+        outline-offset: -1px;
+      }
+
+      .question-nav {
+        display: flex;
+        gap: 6px;
+      }
+
+      .question-nav button {
+        flex: 1;
+        padding: 6px 0;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.5);
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 600;
         color: var(--muted);
-        padding: 14px 0 4px;
-        border-top: 1px solid var(--line);
-        margin-top: 6px;
-        display: none;
+        cursor: pointer;
+        transition: color 0.15s, border-color 0.15s;
       }
 
-      .level-header:first-child {
-        border-top: none;
-        padding-top: 0;
-        margin-top: 0;
+      .question-nav button:hover:not(:disabled) {
+        color: var(--ink);
+        border-color: rgba(23, 104, 95, 0.3);
+      }
+
+      .question-nav button:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+
+      .sidebar-count {
+        font-size: 11px;
+        color: var(--muted);
       }
 
       .level-tabs {
         display: flex;
-        gap: 6px;
-        margin-top: 10px;
+        gap: 0;
+        border-bottom: 1px solid var(--line);
       }
 
       .level-tab {
         flex: 1;
-        padding: 8px 0;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: rgba(255,255,255,0.45);
+        padding: 6px 0;
+        border: none;
+        border-bottom: 2px solid transparent;
+        background: transparent;
         color: var(--muted);
         font-family: inherit;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
+        font-size: 11px;
+        font-weight: 600;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: color 0.15s, border-color 0.15s;
         text-align: center;
       }
 
       .level-tab:hover {
-        background: rgba(182,72,40,0.08);
-        border-color: rgba(182,72,40,0.25);
-      }
-
-      .level-tab.active {
-        background: var(--accent);
-        color: #fff;
-        border-color: var(--accent);
-      }
-
-      .question-btn {
-        width: 100%;
-        text-align: left;
-        border: 1px solid transparent;
-        background: rgba(255, 255, 255, 0.58);
-        padding: 12px 14px;
-        border-radius: 18px;
-        cursor: pointer;
-        transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
         color: var(--ink);
       }
 
-      .question-btn:hover,
-      .question-btn.active {
-        transform: translateY(-1px);
-        border-color: rgba(182, 72, 40, 0.35);
-        background: rgba(255, 248, 241, 0.95);
+      .level-tab.active {
+        color: var(--accent-2);
+        border-bottom-color: var(--accent-2);
       }
 
-      .question-btn strong {
-        display: block;
-        font-size: 15px;
-        margin-bottom: 4px;
-      }
+      /* question-btn styles removed — using native <select> now */
 
-      .hero {
-        padding: 22px 24px;
+      .session-bar {
+        padding: 10px 16px;
         display: flex;
         justify-content: space-between;
-        gap: 16px;
-        align-items: end;
-        overflow: hidden;
-        position: relative;
+        gap: 8px;
+        align-items: center;
+        background: rgba(255, 252, 248, 0.94);
+        border: 1px solid rgba(31, 36, 31, 0.06);
+        border-radius: 4px;
       }
 
-      .hero::after {
-        content: "";
-        position: absolute;
-        inset: auto -40px -70px auto;
-        width: 220px;
-        height: 220px;
-        background: radial-gradient(circle, rgba(210, 167, 59, 0.28), transparent 70%);
-        pointer-events: none;
-      }
-
-      .hero-copy {
+      .session-primary {
+        min-width: 0;
         display: grid;
-        gap: 12px;
-        max-width: 760px;
+        gap: 4px;
       }
 
-      .hero-metrics {
+      .session-primary h1 {
+        font-size: clamp(14px, 1.3vw, 20px);
+      }
+
+      .session-meta {
+        color: var(--muted);
+        line-height: 1.4;
+        font-size: 11px;
+      }
+
+      .session-controls {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
+        gap: 6px;
         justify-content: flex-end;
+        align-items: center;
+      }
+
+      .workspace-grid {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 10px;
+      }
+
+      .workspace-stack {
+        min-height: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 10px;
       }
 
       .diagram-card,
       .chat-card,
       .problem-card {
-        padding: 18px;
+        padding: 14px 16px;
+        min-height: 0;
+        font-size: 13px;
+        border: 1px solid rgba(31, 36, 31, 0.05);
+        border-radius: 6px;
+        box-shadow: none;
+      }
+
+      .diagram-card,
+      .problem-card,
+      .chat-card {
+        background: rgba(255, 252, 248, 0.92);
       }
 
       .diagram-stage {
-        margin-top: 14px;
-        border-radius: 18px;
-        border: 1px dashed rgba(23, 33, 33, 0.14);
-        background: linear-gradient(180deg, rgba(255,255,255,0.58), rgba(245,239,228,0.82));
-        padding: 14px;
-        overflow: hidden;
+        margin-top: 8px;
+        border-radius: 6px;
+        border: 1px solid rgba(23, 36, 31, 0.06);
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.92), rgba(250,246,238,0.98));
+        padding: 10px;
+        overflow: auto;
+        min-height: 80px;
+      }
+
+      .diagram-card {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        max-height: 40vh;
+      }
+
+      .problem-card {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      #problem-copy {
+        min-height: 0;
+        overflow: auto;
+        padding-right: 4px;
+      }
+
+      .problem-body {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-size: 1.06rem;
+        line-height: 1.72;
+        color: #2c2c2c;
+        word-break: break-word;
+        overflow-wrap: break-word;
+        white-space: pre-wrap;
+        max-width: 100%;
+      }
+
+      .problem-options {
+        margin-top: 10px;
+        display: grid;
+        gap: 6px;
+      }
+
+      .option-card {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+        padding: 10px 14px;
+        border: 1px solid rgba(184, 90, 52, 0.1);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.65);
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+        font-family: inherit;
+      }
+
+      .option-card:hover,
+      .option-card:focus-visible {
+        border-color: rgba(184, 90, 52, 0.28);
+        box-shadow: 0 1px 4px rgba(67, 46, 25, 0.06);
+      }
+
+      .option-card.active {
+        border-color: rgba(23, 104, 95, 0.42);
+        background: rgba(230, 245, 242, 0.92);
+        box-shadow: none;
+      }
+
+      .option-card-letter {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(184, 90, 52, 0.08);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .option-card.active .option-card-letter {
+        background: rgba(23, 104, 95, 0.14);
+        color: var(--accent-2);
+      }
+
+      .option-card-copy {
+        min-width: 0;
+        color: #30312f;
+        line-height: 1.5;
+        font-size: 0.88rem;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+
+      .option-card-copy strong {
+        display: none;
+      }
+
+      .option-card-copy .katex-display {
+        margin: 10px 0;
       }
 
       .diagram-stage > div {
@@ -258,88 +414,100 @@
       .diagram-stage svg {
         width: 100%;
         height: auto;
+        max-height: 100%;
         display: block;
-        border-radius: 14px;
+        border-radius: 10px;
       }
 
       .diagram-stage img {
         max-width: 100%;
-        max-height: 420px;
+        max-height: 360px;
         display: block;
-        border-radius: 14px;
+        border-radius: 10px;
       }
 
       /* Problem card — all visual styles are forced inline by renderProblem() */
       .problem-card .katex-display {
-        margin: 24px 0;
-        font-size: 1.4em;
+        margin: 12px 0;
+        font-size: 1.2em;
       }
 
       /* chat-log, message, typing styles are below in the Chat Polish section */
 
       .composer {
-        margin-top: 16px;
+        margin-top: 8px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 10px;
+        gap: 6px;
+        align-items: stretch;
       }
 
       textarea {
         width: 100%;
-        min-height: 76px;
+        min-height: 56px;
         resize: vertical;
-        border-radius: 18px;
-        border: 1px solid rgba(23, 33, 33, 0.16);
-        padding: 14px 16px;
+        border-radius: 8px;
+        border: 1px solid rgba(23, 33, 33, 0.12);
+        padding: 10px 14px;
         font: inherit;
-        background: rgba(255, 255, 255, 0.75);
+        font-size: 13px;
+        line-height: 1.45;
+        background: rgba(255, 255, 255, 0.76);
         color: var(--ink);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
       }
 
       button.action {
         border: none;
-        border-radius: 18px;
-        padding: 0 18px;
+        border-radius: 8px;
+        padding: 0 14px;
         font: inherit;
+        font-size: 13px;
         cursor: pointer;
-        min-height: 52px;
+        min-height: 38px;
+        font-weight: 700;
         color: #fff8f1;
-        background: linear-gradient(135deg, var(--accent), #8f3117);
-        box-shadow: 0 12px 24px rgba(182, 72, 40, 0.24);
+        background: linear-gradient(135deg, var(--accent), var(--accent-4));
+        box-shadow: 0 2px 6px rgba(184, 90, 52, 0.18);
       }
 
       button.secondary {
         background: linear-gradient(135deg, var(--accent-2), #114742);
-        box-shadow: 0 12px 24px rgba(26, 107, 98, 0.24);
+        box-shadow: 0 2px 6px rgba(26, 107, 98, 0.2);
       }
 
       .concept-list {
-        margin-top: 18px;
+        margin-top: 12px;
         display: grid;
-        gap: 10px;
+        gap: 8px;
+        min-height: 0;
+        overflow: auto;
+        padding-right: 4px;
       }
 
       .concept {
-        padding: 12px 14px;
-        border-radius: 18px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.58);
-        transition: all 0.4s ease, transform 0.3s ease;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(31, 36, 31, 0.08);
+        background: rgba(255, 255, 255, 0.62);
+        transition: all 0.2s ease;
         position: relative;
       }
 
       .concept .concept-label {
         display: flex;
         align-items: center;
-        gap: 8px;
-        margin-bottom: 4px;
-        font-size: 13px;
+        gap: 6px;
+        margin-bottom: 2px;
+        font-size: 11px;
         font-weight: 600;
-        line-height: 1.35;
+        line-height: 1.3;
       }
       .concept .concept-name {
         flex: 1;
         min-width: 0;
+        word-break: break-word;
+        overflow-wrap: break-word;
       }
       .concept .concept-status {
         font-size: 10px;
@@ -365,13 +533,13 @@
       }
 
       .concept .concept-icon {
-        width: 22px;
-        height: 22px;
+        width: 18px;
+        height: 18px;
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 11px;
+        font-size: 9px;
         flex-shrink: 0;
         transition: all 0.3s ease;
       }
@@ -389,8 +557,8 @@
       /* BLOCKED → Current Focus */
       .concept.blocked {
         opacity: 1;
-        border-color: rgba(26, 107, 98, 0.5);
-        background: rgba(26, 107, 98, 0.08);
+        border-color: rgba(23, 104, 95, 0.45);
+        background: rgba(23, 104, 95, 0.1);
       }
       .concept.blocked .concept-icon {
         background: var(--accent-2);
@@ -400,7 +568,7 @@
       /* LIT → Mastered */
       .concept.lit {
         opacity: 1;
-        border-color: rgba(210, 167, 59, 0.55);
+        border-color: rgba(199, 154, 43, 0.5);
         background: rgba(210, 167, 59, 0.12);
       }
       .concept.lit .concept-icon {
@@ -417,67 +585,42 @@
         100% { transform: scale(1); }
       }
 
-      .legend {
-        margin-top: 12px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .legend span {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 10px;
-        border-radius: 999px;
-        border: 1px solid var(--line);
-        font-size: 12px;
-      }
-
-      .swatch {
-        width: 10px;
-        height: 10px;
-        border-radius: 999px;
-      }
+      /* legend/swatch styles removed — Uncodixify: no ornamental legends */
 
       /* ── View Toggle ── */
       .view-toggle {
         display: flex;
         align-items: center;
         gap: 0;
-        border-radius: 999px;
-        background: rgba(210, 167, 59, 0.10);
-        border: 1px solid rgba(210, 167, 59, 0.30);
-        padding: 3px;
-        cursor: pointer;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--line);
+        padding: 2px;
       }
       .view-toggle-option {
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 11px;
+        padding: 5px 12px;
+        border-radius: 4px;
+        font-size: 10px;
         font-family: inherit;
         font-weight: 600;
         border: none;
         background: none;
         color: var(--muted);
         cursor: pointer;
-        transition: all 0.25s ease;
+        transition: all 0.15s ease;
         white-space: nowrap;
-        position: relative;
-        z-index: 1;
       }
       .view-toggle-option.active {
-        background: var(--accent-3);
-        color: #fff;
-        box-shadow: 0 2px 8px rgba(210, 167, 59, 0.28);
+        background: var(--paper-strong);
+        color: var(--accent-2);
       }
 
       /* ── KPI Dashboard (Tutor View only) ── */
       .kpi-panel {
         display: none;
         margin-top: 14px;
-        padding: 14px;
-        border-radius: 16px;
+        padding: 12px;
+        border-radius: 8px;
         background: rgba(210, 167, 59, 0.06);
         border: 1px solid rgba(210, 167, 59, 0.18);
       }
@@ -490,7 +633,7 @@
       .kpi-stat {
         text-align: center;
         padding: 10px 6px;
-        border-radius: 12px;
+        border-radius: 6px;
         background: rgba(255,255,255,0.6);
         border: 1px solid var(--line);
       }
@@ -512,7 +655,7 @@
         font-size: 9px;
         margin-top: 4px;
         padding: 2px 8px;
-        border-radius: 999px;
+        border-radius: 4px;
         display: inline-block;
       }
       .kpi-stat .kpi-tag.tag-good { background: rgba(26,107,98,0.12); color: var(--accent-2); }
@@ -567,69 +710,74 @@
         display: flex;
         align-items: center;
         gap: 0;
-        border-radius: 999px;
-        background: rgba(23, 33, 33, 0.07);
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
         border: 1px solid var(--line);
-        padding: 3px;
-        position: relative;
-        cursor: pointer;
+        padding: 2px;
       }
       .engine-toggle-option {
-        padding: 6px 14px;
-        border-radius: 999px;
-        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: 4px;
+        font-size: 10px;
         font-family: inherit;
         font-weight: 600;
         border: none;
         background: none;
         color: var(--muted);
         cursor: pointer;
-        transition: all 0.25s ease;
+        transition: all 0.15s ease;
         white-space: nowrap;
-        position: relative;
-        z-index: 1;
       }
       .engine-toggle-option.active {
-        background: var(--ink);
-        color: #fff;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+        background: var(--paper-strong);
+        color: var(--accent-4);
       }
 
       /* ── Chat Polish ── */
       .chat-log {
         display: grid;
         gap: 12px;
-        max-height: 480px;
+        min-height: 0;
         overflow: auto;
         padding-right: 4px;
       }
 
+      .chat-card {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        font-size: 13px;
+      }
+
       .message {
-        padding: 14px 16px;
-        border-radius: 18px;
+        padding: 11px 14px;
+        border-radius: 10px;
         line-height: 1.55;
-        max-width: 88%;
+        font-size: 13px;
+        max-width: 92%;
+        word-break: break-word;
+        overflow-wrap: break-word;
       }
 
       .message.user {
-        background: rgba(23, 33, 33, 0.06);
-        border: 1px solid rgba(23, 33, 33, 0.10);
+        background: linear-gradient(135deg, rgba(23,104,95,0.9), rgba(18,81,74,0.98));
+        color: #f7f3ea;
+        border: 1px solid rgba(23, 104, 95, 0.2);
         margin-left: auto;
-        border-bottom-right-radius: 6px;
+        border-bottom-right-radius: 3px;
       }
 
       .message.assistant {
         background: #faf8f4;
-        border: 1px solid rgba(182, 72, 40, 0.12);
+        border: 1px solid rgba(184, 90, 52, 0.12);
         border-left: 3px solid var(--accent);
         margin-right: auto;
-        border-bottom-left-radius: 6px;
+        border-bottom-left-radius: 3px;
       }
 
       .message.tip {
-        background: rgba(210, 167, 59, 0.1);
-        border: 1px solid rgba(210, 167, 59, 0.25);
-        font-size: 14px;
+        background: rgba(210, 167, 59, 0.08);
+        border: 1px solid rgba(210, 167, 59, 0.2);
+        font-size: 12.5px;
         max-width: 100%;
       }
 
@@ -638,12 +786,12 @@
         display: flex;
         align-items: center;
         gap: 5px;
-        padding: 14px 20px;
-        border-radius: 18px;
+        padding: 10px 14px;
+        border-radius: 10px;
         background: #faf8f4;
-        border: 1px solid rgba(182, 72, 40, 0.12);
+        border: 1px solid rgba(184, 90, 52, 0.12);
         border-left: 3px solid var(--accent);
-        border-bottom-left-radius: 6px;
+        border-bottom-left-radius: 4px;
         max-width: 80px;
         margin-right: auto;
       }
@@ -663,19 +811,85 @@
       }
 
       .muted-note {
-        font-size: 12px;
+        display: none;
+      }
+
+      .tracker {
+        display: grid;
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .focus-card {
+        padding: 14px 16px;
+        border-radius: 6px;
+        border: 1px solid rgba(23, 104, 95, 0.12);
+        background: rgba(23, 104, 95, 0.04);
+      }
+
+      .focus-chip {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--accent-2);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .focus-card h3 {
+        margin-top: 12px;
+        margin-bottom: 8px;
+        font-family: "Fraunces", serif;
+        font-size: 16px;
+        line-height: 1.25;
+      }
+
+      .focus-card p {
         color: var(--muted);
-        margin-top: 10px;
+        line-height: 1.65;
+        font-size: 13px;
+        word-break: break-word;
+        overflow-wrap: break-word;
+      }
+
+      .tracker-section-title {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        font-weight: 800;
       }
 
       @media (max-width: 1180px) {
+        body {
+          overflow: auto;
+        }
+
         .shell {
+          height: auto;
           grid-template-columns: 1fr;
+          gap: 0;
+          padding: 12px;
         }
 
         .sidebar,
         .tracker {
-          position: static;
+          height: auto;
+          overflow: visible;
+          border-right: none;
+          border-left: none;
+          border-bottom: 1px solid rgba(31, 36, 31, 0.09);
+          border-radius: 6px;
+        }
+
+        .workspace-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .workspace-stack {
+          grid-template-rows: auto auto;
+        }
+
+        .diagram-card {
           max-height: none;
         }
       }
@@ -686,7 +900,7 @@
           margin: 10px auto 18px;
         }
 
-        .hero {
+        .session-bar {
           flex-direction: column;
           align-items: start;
         }
@@ -718,53 +932,95 @@
       /* ── Dark Mode ── */
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #121418;
-          --paper: rgba(28, 32, 40, 0.92);
-          --ink: #e2ddd4;
-          --muted: #9a958c;
-          --line: rgba(255, 255, 255, 0.1);
+          --bg: #16161a;
+          --bg-deep: #0f1215;
+          --paper: rgba(27, 31, 37, 0.92);
+          --paper-strong: rgba(31, 36, 43, 0.96);
+          --ink: #ece4d7;
+          --muted: #a39b91;
+          --line: rgba(255, 255, 255, 0.09);
+          --line-strong: rgba(255, 255, 255, 0.14);
           --shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
         }
         body {
           background:
-            radial-gradient(circle at top left, rgba(182, 72, 40, 0.1), transparent 28%),
-            radial-gradient(circle at top right, rgba(26, 107, 98, 0.1), transparent 32%),
-            linear-gradient(180deg, #161a22 0%, #0e1014 100%);
+            radial-gradient(circle at top left, rgba(184, 90, 52, 0.14), transparent 28%),
+            radial-gradient(circle at top right, rgba(23, 104, 95, 0.12), transparent 32%),
+            linear-gradient(180deg, #171b22 0%, #101318 100%);
         }
         textarea {
           background: rgba(28, 32, 40, 0.8);
           border-color: var(--line);
           color: var(--ink);
         }
-        .question-btn {
+        .question-select {
           background: rgba(28, 32, 40, 0.6);
           color: var(--ink);
+          border-color: var(--line);
         }
-        .question-btn:hover,
-        .question-btn.active {
-          background: rgba(55, 45, 35, 0.9);
+        .question-nav button {
+          background: rgba(28, 32, 40, 0.5);
+          color: var(--muted);
+          border-color: var(--line);
+        }
+        .question-nav button:hover:not(:disabled) {
+          color: var(--ink);
         }
         .status-chip {
           background: rgba(28, 32, 40, 0.6);
         }
         .engine-toggle {
-          background: rgba(255, 255, 255, 0.06);
+          background: rgba(255, 255, 255, 0.08);
         }
         .engine-toggle-option.active {
           background: var(--ink);
           color: #121418;
         }
+        .view-toggle {
+          background: rgba(255,255,255,0.08);
+          border-color: rgba(255,255,255,0.1);
+        }
+        .view-toggle-option {
+          color: rgba(236,228,215,0.82);
+        }
+        .view-toggle-option.active {
+          background: var(--ink);
+          color: #15191d;
+        }
         .message.user {
-          background: rgba(255, 255, 255, 0.06);
-          border-color: rgba(255, 255, 255, 0.08);
+          background: linear-gradient(135deg, rgba(23,104,95,0.82), rgba(18,81,74,0.96));
+          border-color: rgba(23,104,95,0.18);
         }
         .message.assistant {
           background: rgba(28, 32, 40, 0.8);
-          border-color: rgba(182, 72, 40, 0.18);
+          border-color: rgba(184, 90, 52, 0.18);
         }
         .message.tip {
           background: rgba(210, 167, 59, 0.08);
           border-color: rgba(210, 167, 59, 0.18);
+        }
+        .problem-body {
+          color: var(--ink);
+        }
+        .option-card {
+          background: linear-gradient(180deg, rgba(40, 45, 51, 0.92), rgba(31, 35, 42, 0.98));
+          border-color: rgba(255, 255, 255, 0.08);
+          box-shadow: none;
+        }
+        .option-card:hover,
+        .option-card:focus-visible {
+          border-color: rgba(184, 90, 52, 0.34);
+          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+        }
+        .option-card.active {
+          border-color: rgba(93, 217, 196, 0.34);
+          background: linear-gradient(180deg, rgba(22, 63, 58, 0.96), rgba(24, 42, 40, 0.98));
+        }
+        .option-card-copy {
+          color: var(--ink);
+        }
+        .option-card-copy strong {
+          color: var(--muted);
         }
         .typing-indicator {
           background: rgba(28, 32, 40, 0.8);
@@ -780,15 +1036,14 @@
           background: rgba(210, 167, 59, 0.15);
         }
         .level-tab {
-          background: rgba(28, 32, 40, 0.5);
           color: var(--muted);
         }
         .level-tab:hover {
-          background: rgba(182, 72, 40, 0.12);
+          color: var(--ink);
         }
         .level-tab.active {
-          background: var(--accent);
-          color: #fff;
+          color: #5dd9c4;
+          border-bottom-color: #5dd9c4;
         }
         .diagram-stage {
           background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,244,236,0.96));
@@ -805,8 +1060,8 @@
           background: rgba(28, 32, 40, 0.5);
         }
         .view-toggle {
-          background: rgba(210, 167, 59, 0.08);
-          border-color: rgba(210, 167, 59, 0.22);
+          background: rgba(255,255,255,0.08);
+          border-color: rgba(255,255,255,0.1);
         }
         /* Premium badge — dark mode */
         #problem-badge {
@@ -835,6 +1090,24 @@
         .concept.unlit .concept-status { background: rgba(255,255,255,0.06); }
         .concept.blocked .concept-status { background: rgba(26,107,98,0.2); color: #5dd9c4; }
         .concept.lit .concept-status { background: rgba(210,167,59,0.2); color: #e8c55a; }
+        /* structural dividers in dark mode */
+        .sidebar {
+          background: rgba(22, 26, 32, 0.98);
+          border-right-color: rgba(255, 255, 255, 0.07);
+        }
+        .tracker {
+          background: rgba(22, 26, 32, 0.98);
+          border-left-color: rgba(255, 255, 255, 0.07);
+        }
+        .session-bar,
+        .diagram-card,
+        .chat-card,
+        .problem-card {
+          background: rgba(27, 31, 37, 0.92);
+          border-color: rgba(255, 255, 255, 0.07);
+        }
+        .typing-indicator {
+          background: rgba(28, 32, 40, 0.9);
         }
       }
     </style>
@@ -842,80 +1115,72 @@
   <body>
     <div class="shell">
       <aside class="panel sidebar">
-        <div class="eyebrow">Question Bank</div>
-        <h2 id="sidebar-count">Loading…</h2>
-        <p class="subtle">Select a level, then pick a problem.</p>
         <div class="level-tabs" id="level-tabs">
-          <button class="level-tab active" data-level="sec3">Secondary 3</button>
-          <button class="level-tab" data-level="sec4">Secondary 4</button>
+          <button class="level-tab active" data-level="sec3">Sec 3</button>
+          <button class="level-tab" data-level="sec4">Sec 4</button>
         </div>
-        <div class="legend">
-          <span><i class="swatch" style="background:#b64828"></i>Active</span>
-          <span><i class="swatch" style="background:#1a6b62"></i>Loaded</span>
+        <select id="question-select" class="question-select"></select>
+        <div class="question-nav">
+          <button id="prev-q" disabled>← Prev</button>
+          <button id="next-q" disabled>Next →</button>
         </div>
-        <div id="question-list" class="question-list"></div>
+        <span id="sidebar-count" class="sidebar-count">Loading…</span>
       </aside>
 
       <main class="main">
-        <section class="panel hero">
-          <div class="hero-copy">
-            <div class="eyebrow">MAESTRO</div>
-            <h1>Playable Socratic tutor for Quebec secondary math.</h1>
-            <p id="hero-subtitle" class="subtle">Choose a cartridge to begin. Diagrams, prompts, and concept tracking update live.</p>
+        <section class="panel session-bar">
+          <div class="session-primary">
+            <h1 id="session-title">Choose a question to begin</h1>
+            <p id="session-meta" class="session-meta"></p>
           </div>
-          <div class="hero-metrics">
+          <div class="session-controls">
+            <div class="engine-toggle" id="engine-toggle">
+              <button class="engine-toggle-option active" data-provider="xai">☁️ Cloud</button>
+              <button class="engine-toggle-option" data-provider="ollama">🔋 Local</button>
+            </div>
             <div class="view-toggle" id="view-toggle">
               <button class="view-toggle-option active" data-view="student">🎓 Student</button>
-              <button class="view-toggle-option" data-view="tutor">🔬 Tutor</button>
+              <button class="view-toggle-option" data-view="tutor">📊 Tutor</button>
             </div>
-            <div class="engine-toggle" id="engine-toggle">
-              <button class="engine-toggle-option active" data-provider="xai">☁️ Online (Fast)</button>
-              <button class="engine-toggle-option" data-provider="ollama">🔋 Offline (No Internet)</button>
-            </div>
-            <span id="status-mode" class="status-chip">Mode: checking</span>
-            <span id="status-health" class="status-chip">Server: checking</span>
+            <span id="status-mode" class="status-chip">Engine: checking</span>
+            <span id="status-health" class="status-chip">Library: checking</span>
             <span id="status-progress" class="status-chip">Progress: 0 / 0</span>
           </div>
         </section>
 
-        <section class="panel diagram-card" id="diagram-card">
-          <div class="eyebrow">Diagram</div>
-          <h2 id="diagram-title">No question selected</h2>
-          <p id="diagram-caption" class="subtle">The visual asset for the current problem appears here.</p>
-          <div id="diagram-stage" class="diagram-stage">
-            <p class="subtle">Load a cartridge to view its SVG or extracted image.</p>
-          </div>
-        </section>
+        <div class="workspace-grid">
+          <div class="workspace-stack">
+            <section class="panel diagram-card" id="diagram-card">
+              <h2 id="diagram-title">Diagram</h2>
+              <div id="diagram-stage" class="diagram-stage"></div>
+            </section>
 
-        <section class="panel problem-card" id="problem-card">
-          <div id="problem-badge" style="display:none;"></div>
-          <div id="problem-copy"></div>
-        </section>
-
-        <section class="panel chat-card">
-          <div class="eyebrow">Conversation</div>
-          <h2>Tutor chat</h2>
-          <div id="chat-log" class="chat-log"></div>
-          <div class="composer">
-            <textarea id="message-input" placeholder="Type your next student response here..."></textarea>
-            <button id="send-btn" class="action">Send</button>
-            <button id="reset-btn" class="action secondary">Restart</button>
+            <section class="panel problem-card" id="problem-card">
+              <div id="problem-badge" style="display:none;"></div>
+              <div id="problem-copy"></div>
+            </section>
           </div>
-          <div class="muted-note">If no real xAI key is configured yet, the app uses a local Socratic fallback so you can still test flows.</div>
-        </section>
+
+          <section class="panel chat-card">
+            <div id="chat-log" class="chat-log"></div>
+            <div class="composer">
+              <textarea id="message-input" placeholder="Type the student's next thought here..."></textarea>
+              <button id="send-btn" class="action">Send</button>
+              <button id="reset-btn" class="action secondary">New Session</button>
+            </div>
+          </section>
+        </div>
       </main>
 
       <aside class="panel tracker">
-        <div class="eyebrow">MAESTRO Brain</div>
-        <h2>Skill Path</h2>
-        <p class="subtle">Master each concept to progress. Your brain lights up as you go.</p>
-        <div class="legend">
-          <span><i class="swatch" style="background:#b7b5af"></i>Upcoming</span>
-          <span><i class="swatch" style="background:#1a6b62"></i>Current Focus</span>
-          <span><i class="swatch" style="background:#d2a73b"></i>Mastered</span>
+        <div class="focus-card">
+          <div id="focus-chip" class="focus-chip">Start here</div>
+          <h3 id="focus-title">Load a question</h3>
+          <p id="focus-copy">Select a question from the sidebar to begin.</p>
         </div>
+        <div id="concept-list" class="concept-list"></div>
         <div class="kpi-panel" id="kpi-panel">
-          <div style="font-family:Georgia,'Times New Roman',serif; font-size:14px; color:var(--accent-3); font-weight:700; margin-bottom:12px;">How is this student doing?</div>
+          <h3 style="font-size:13px; margin-bottom:10px;">Session analytics</h3>
           <div class="kpi-grid">
             <div class="kpi-stat gold" style="grid-column:1/3;">
               <div class="mastery-ring" id="mastery-ring">
@@ -937,7 +1202,6 @@
             </div>
           </div>
         </div>
-        <div id="concept-list" class="concept-list"></div>
       </aside>
     </div>
 
@@ -958,22 +1222,86 @@
       };
 
       const els = {
-        questionList: document.getElementById('question-list'),
-        heroSubtitle: document.getElementById('hero-subtitle'),
+        shell: document.querySelector('.shell'),
+        sidebar: document.querySelector('.sidebar'),
+        questionSelect: document.getElementById('question-select'),
+        prevQ: document.getElementById('prev-q'),
+        nextQ: document.getElementById('next-q'),
+        sidebarCount: document.getElementById('sidebar-count'),
+        sessionTitle: document.getElementById('session-title'),
+        sessionMeta: document.getElementById('session-meta'),
         statusMode: document.getElementById('status-mode'),
         statusHealth: document.getElementById('status-health'),
         statusProgress: document.getElementById('status-progress'),
         diagramCard: document.getElementById('diagram-card'),
-        diagramTitle: document.getElementById('diagram-title'),
-        diagramCaption: document.getElementById('diagram-caption'),
         diagramStage: document.getElementById('diagram-stage'),
         chatLog: document.getElementById('chat-log'),
         messageInput: document.getElementById('message-input'),
         sendBtn: document.getElementById('send-btn'),
         resetBtn: document.getElementById('reset-btn'),
+        focusChip: document.getElementById('focus-chip'),
+        focusTitle: document.getElementById('focus-title'),
+        focusCopy: document.getElementById('focus-copy'),
         conceptList: document.getElementById('concept-list'),
         engineToggle: document.getElementById('engine-toggle'),
       };
+
+      function setSidebarOpen(open) {
+        // Sidebar is permanently visible at 272px — no toggle needed
+      }
+
+      function friendlyConceptText(text) {
+        if (!text) return 'We will turn the active concept into plain-language guidance here.';
+        let cleaned = String(text).trim().replace(/^[a-z]/, c => c.toUpperCase());
+        cleaned = cleaned.replace(/^Understands\s+/i, 'Notice ');
+        cleaned = cleaned.replace(/^Finds\s+/i, 'Try to find ');
+        cleaned = cleaned.replace(/^Computes\s+/i, 'Work out ');
+        cleaned = cleaned.replace(/^Identifies\s+/i, 'Identify ');
+        cleaned = cleaned.replace(/^Applies\s+/i, 'Use ');
+        cleaned = cleaned.replace(/^Writes\s+/i, 'Write ');
+        cleaned = cleaned.replace(/^Checks\s+/i, 'Check ');
+        cleaned = cleaned.replace(/^Compares\s+/i, 'Compare ');
+        cleaned = cleaned.replace(/^Solves\s+/i, 'Solve ');
+        cleaned = cleaned.replace(/^Combines\s+/i, 'Combine ');
+        cleaned = cleaned.replace(/^Sets\s+up\s+/i, 'Set up ');
+        if (!/[.!?]$/.test(cleaned)) cleaned += '.';
+        return cleaned;
+      }
+
+      function updateFocusPanel() {
+        if (!state.currentCartridge) {
+          els.focusChip.textContent = 'Start here';
+          els.focusTitle.textContent = 'Load a question';
+          els.focusCopy.textContent = 'Once a cartridge is open, this panel will translate the active concept into plain student-friendly guidance.';
+          return;
+        }
+
+        const order = state.currentCartridge.concept_order || [];
+        const concepts = state.currentCartridge.concepts || {};
+        const blocked = order.filter(id => state.conceptStates[id] === 'BLOCKED');
+        const unlit = order.filter(id => state.conceptStates[id] === 'UNLIT');
+        const lit = order.filter(id => state.conceptStates[id] === 'LIT');
+
+        if (blocked.length) {
+          const active = concepts[blocked[0]];
+          els.focusChip.textContent = blocked.length > 1 ? 'Useful now' : 'Current focus';
+          els.focusTitle.textContent = blocked.length > 1 ? 'A few approaches are open' : 'A helpful next step';
+          els.focusCopy.textContent = `${friendlyConceptText(active?.description)} You do not need to copy exact wording; the goal is to show the idea in your own reasoning.`;
+          return;
+        }
+
+        if (unlit.length) {
+          const next = concepts[unlit[0]];
+          els.focusChip.textContent = 'Keep going';
+          els.focusTitle.textContent = 'The next idea is nearby';
+          els.focusCopy.textContent = `${friendlyConceptText(next?.description)} You have already cleared ${lit.length} part${lit.length === 1 ? '' : 's'}, so keep building from what is already working.`;
+          return;
+        }
+
+        els.focusChip.textContent = 'Complete';
+        els.focusTitle.textContent = 'You have the full picture';
+        els.focusCopy.textContent = 'Every concept for this problem is now lit. The student can reflect, explain the reasoning cleanly, or move to the next question.';
+      }
 
       function escapeHtml(text) {
         return text
@@ -982,6 +1310,58 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#039;');
+      }
+
+      function formatProblemHtml(text) {
+        return escapeHtml(text)
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\n/g, '<br>');
+      }
+
+      function decodeHtmlEntities(text) {
+        const textarea = document.createElement('textarea');
+        textarea.innerHTML = text;
+        return textarea.value;
+      }
+
+      function extractMultipleChoice(problemText) {
+        const text = String(problemText || '');
+        const matches = [...text.matchAll(/(?:^|\n)([A-D])\)\s+([^\n]+)/g)];
+        if (matches.length < 3) {
+          return { stem: text, choices: [] };
+        }
+
+        const ordered = matches.map(match => ({
+          letter: match[1],
+          text: match[2].trim(),
+          index: match.index,
+        }));
+        const letters = ordered.map(choice => choice.letter).join('');
+        if (!/^ABC/.test(letters)) {
+          return { stem: text, choices: [] };
+        }
+
+        return {
+          stem: text.slice(0, ordered[0].index).trimEnd(),
+          choices: ordered.map(({ letter, text: choiceText }) => ({ letter, text: choiceText })),
+        };
+      }
+
+      async function queueChoice(letter, choiceText) {
+        if (els.sendBtn.disabled || !state.currentId) return;
+
+        state.selectedChoiceLetter = letter;
+        if (state.currentCartridge) {
+          renderProblem(state.currentCartridge);
+        }
+
+        const decodedChoiceText = decodeHtmlEntities(choiceText || '');
+        const submission = decodedChoiceText
+          ? `I think the answer is ${letter}: ${decodedChoiceText}`
+          : `I think the answer is ${letter}.`;
+
+        els.messageInput.value = submission;
+        await sendMessage();
       }
 
       function renderMath(el) {
@@ -1045,35 +1425,37 @@
 
         // ── Problem text: Georgia, generous line-height, zero clipping ──
         const text = cartridge.problem_text || '';
-        const escaped = escapeHtml(text);
-        copy.innerHTML = escaped
-          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-          .replace(/\n/g, '<br>');
+        const parsed = extractMultipleChoice(text);
+        const choicesHtml = parsed.choices.length
+          ? `<div class="problem-options">${parsed.choices.map(choice => `
+              <button
+                type="button"
+                class="option-card${state.selectedChoiceLetter === choice.letter ? ' active' : ''}"
+                data-choice-letter="${choice.letter}"
+                data-choice-text="${escapeHtml(choice.text)}"
+              >
+                <span class="option-card-letter">${choice.letter}</span>
+                <span class="option-card-copy"><strong>Choice ${choice.letter}</strong>${formatProblemHtml(choice.text)}</span>
+              </button>`).join('')}</div>`
+          : '';
+        copy.innerHTML = `<div class="problem-body">${formatProblemHtml(parsed.stem || text)}</div>${choicesHtml}`;
         copy.style.cssText = `
-          font-family: Georgia, 'Times New Roman', serif;
-          font-size: 1.12rem;
-          line-height: 1.82;
-          color: #2c2c2c;
-          word-break: break-word;
-          overflow-wrap: break-word;
-          white-space: pre-wrap;
           max-width: 100%;
           padding: 0;
         `;
+        copy.querySelectorAll('.option-card').forEach(button => {
+          button.addEventListener('click', () => queueChoice(button.dataset.choiceLetter, button.dataset.choiceText));
+        });
         renderMath(copy);
       }
 
       function renderDiagram(diagram, neutralLabel) {
-        els.diagramTitle.textContent = neutralLabel || 'Diagram';
         els.diagramStage.innerHTML = '';
 
         if (!diagram) {
-          els.diagramCaption.textContent = 'This question is text-only.';
           els.diagramStage.innerHTML = '<p class="subtle">Focus on the problem text.</p>';
           return;
         }
-
-        els.diagramCaption.textContent = 'Visual representation for the current problem.';
 
         if (diagram.svg) {
           const wrap = document.createElement('div');
@@ -1123,7 +1505,7 @@
           const statusClass = status.toLowerCase();
 
           const iconMap = { unlit: '○', blocked: '◉', lit: '✓' };
-          const labelMap = { unlit: 'Upcoming', blocked: 'Current Focus', lit: 'Mastered' };
+          const labelMap = { unlit: 'Later if needed', blocked: 'Useful now', lit: 'Already shown' };
 
           let card;
           if (needsRebuild) {
@@ -1156,6 +1538,7 @@
 
         // Store for next diff
         state._prevConceptStates = { ...state.conceptStates };
+        updateFocusPanel();
       }
 
       function updateProgress(lit, total) {
@@ -1188,40 +1571,32 @@
       async function loadHealth() {
         try {
           const health = await fetchJson('/api/health');
-          els.statusHealth.textContent = `Server: ${health.cartridges_loaded} cartridges`;
+          els.statusHealth.textContent = `Library: ${health.cartridges_loaded} ready`;
           const provLabel = health.provider === 'ollama' ? `Ollama (${health.model})` : `Grok (${health.model})`;
-          els.statusMode.textContent = `Mode: ${health.llm_available ? provLabel : 'Local fallback'}`;
+          els.statusMode.textContent = `Engine: ${health.llm_available ? provLabel : 'Local fallback'}`;
           els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
             b.classList.toggle('active', b.dataset.provider === health.provider);
           });
         } catch (error) {
-          els.statusHealth.textContent = 'Server: unavailable';
-          els.statusMode.textContent = 'Mode: unavailable';
+          els.statusHealth.textContent = 'Library: unavailable';
+          els.statusMode.textContent = 'Engine: unavailable';
         }
       }
 
       async function loadQuestions() {
         const questions = await fetchJson(`/api/cartridges?level=${state.currentLevel}`);
-        els.questionList.innerHTML = '';
+        els.questionSelect.innerHTML = '';
         state.questionIds = [];
-
-        const LEVEL_LABELS = { sec3: 'Secondary 3', sec4: 'Secondary 4', sec5: 'Secondary 5' };
-
-        // Update sidebar count
-        document.getElementById('sidebar-count').textContent = `${questions.length} cartridges`;
 
         questions.forEach(question => {
             state.questionIds.push(question.id);
-            const button = document.createElement('button');
-            button.className = 'question-btn';
-            button.dataset.qid = question.id;
-            button.innerHTML = `
-              <strong>${escapeHtml(question.id.toUpperCase())} · ${escapeHtml(question.title)}</strong>
-              <span class="subtle">${escapeHtml(question.type)} · ${question.concepts} concepts</span>
-            `;
-            button.addEventListener('click', () => startQuestion(question.id));
-            els.questionList.appendChild(button);
+            const option = document.createElement('option');
+            option.value = question.id;
+            option.textContent = `${question.id.toUpperCase()} · ${question.title}`;
+            els.questionSelect.appendChild(option);
         });
+
+        els.sidebarCount.textContent = `${questions.length} questions`;
 
         if (questions.length) {
           await startQuestion(questions[0].id);
@@ -1229,9 +1604,14 @@
       }
 
       function setActiveQuestion(id) {
-        [...document.querySelectorAll('.question-btn')].forEach(button => {
-          button.classList.toggle('active', button.dataset.qid === id);
-        });
+        els.questionSelect.value = id;
+        updateNavButtons();
+      }
+
+      function updateNavButtons() {
+        const idx = state.questionIds.indexOf(state.currentId);
+        els.prevQ.disabled = idx <= 0;
+        els.nextQ.disabled = idx < 0 || idx >= state.questionIds.length - 1;
       }
 
       // Guard: each startQuestion gets a unique token; stale calls abort silently
@@ -1240,6 +1620,7 @@
       async function startQuestion(id) {
         const myToken = ++_activeRequestToken;
         state.currentId = id;
+        state.selectedChoiceLetter = null;
         state.masteryShown = false;
         state.nextQuestionShown = false;
         state._prevConceptStates = {};
@@ -1262,6 +1643,7 @@
         renderProblem(cartridge);
 
         const qLabel = (cartridge.question_id || id).toUpperCase();
+        els.sessionTitle.textContent = cartridge.question_title || qLabel;
 
         // Diagram visibility
         if (cartridge.diagram_visible === false) {
@@ -1271,7 +1653,7 @@
           renderDiagram(cartridge.diagram, qLabel);
         }
 
-        els.heroSubtitle.textContent = `${qLabel} · ${cartridge.question_type}`;
+        els.sessionMeta.textContent = `${qLabel} · ${cartridge.question_type} · ${cartridge.concept_tag || 'Socratic tutoring session'}`;
 
         // Show thinking indicator
         showTypingIndicator();
@@ -1334,7 +1716,12 @@
           renderConcepts();
           updateProgress(newLit, data.total_concepts || 0);
           updateKPIs();
-          els.statusMode.textContent = `Mode: ${data.mode === 'grok' ? state.providerLabel : 'Local fallback'}`;
+          const modeLabel = data.mode === 'grok' || data.mode === 'ollama'
+            ? state.providerLabel
+            : data.mode === 'guardrail'
+              ? 'Guardrail'
+              : 'Local fallback';
+          els.statusMode.textContent = `Engine: ${modeLabel}`;
 
           hideTypingIndicator();
 
@@ -1456,11 +1843,13 @@
             body: JSON.stringify({ provider }),
           });
           state.providerLabel = provider === 'ollama' ? `Ollama (${result.model})` : `Grok (${result.model})`;
-          els.statusMode.textContent = `Mode: ${state.providerLabel}`;
+          els.statusMode.textContent = `Engine: ${state.providerLabel}`;
         } catch (err) {
-          els.statusMode.textContent = 'Mode: switch failed';
+          els.statusMode.textContent = 'Engine: switch failed';
         }
       });
+
+      // Sidebar is permanently visible — no resize handler needed
 
       // Level tab switching
       document.getElementById('level-tabs').addEventListener('click', async (e) => {
@@ -1469,6 +1858,21 @@
         state.currentLevel = tab.dataset.level;
         document.querySelectorAll('.level-tab').forEach(t => t.classList.toggle('active', t === tab));
         await loadQuestions();
+      });
+
+      // Question selector
+      els.questionSelect.addEventListener('change', () => {
+        startQuestion(els.questionSelect.value);
+      });
+
+      // Prev / Next navigation
+      els.prevQ.addEventListener('click', () => {
+        const idx = state.questionIds.indexOf(state.currentId);
+        if (idx > 0) startQuestion(state.questionIds[idx - 1]);
+      });
+      els.nextQ.addEventListener('click', () => {
+        const idx = state.questionIds.indexOf(state.currentId);
+        if (idx >= 0 && idx < state.questionIds.length - 1) startQuestion(state.questionIds[idx + 1]);
       });
 
       Promise.all([loadHealth(), loadQuestions()]).catch(error => {

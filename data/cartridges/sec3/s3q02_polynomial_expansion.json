@@ -83,7 +83,10 @@
       ],
       "depends_on": [],
       "state": "BLOCKED",
-      "formula_explanation": "(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials"
+      "formula_explanation": "(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials",
+      "misconceptions": {
+        "difference_of_squares": "(a − b)² is NOT a² − b². That's the difference of squares pattern (a − b)(a + b). The square of a binomial is a² − 2ab + b² — always three terms."
+      }
     },
     "expands_first_square": {
       "description": "expands (4x − 1)² = 16x² − 8x + 1",
@@ -97,7 +100,11 @@
         "understands_strategy"
       ],
       "state": "UNLIT",
-      "formula_explanation": "(4x − 1)² = (4x)² − 2(4x)(1) + 1²\n= 16x² − 8x + 1"
+      "formula_explanation": "(4x − 1)² = (4x)² − 2(4x)(1) + 1²\n= 16x² − 8x + 1",
+      "misconceptions": {
+        "middle_term_wrong": "The middle term uses the double product: 2 × (4x) × (1) = 8x. It's −8x, not −4x. The source shows −4x − 4x = −8x from FOIL.",
+        "first_term_wrong": "(4x)² = 16x², not 4x². You must square both the coefficient and the variable."
+      }
     },
     "expands_second_square": {
       "description": "expands (3x − 2)² = 9x² − 12x + 4",
@@ -111,7 +118,11 @@
         "understands_strategy"
       ],
       "state": "UNLIT",
-      "formula_explanation": "(3x − 2)² = (3x)² − 2(3x)(2) + 2²\n= 9x² − 12x + 4"
+      "formula_explanation": "(3x − 2)² = (3x)² − 2(3x)(2) + 2²\n= 9x² − 12x + 4",
+      "misconceptions": {
+        "middle_term_wrong": "The middle term is 2 × (3x) × (2) = 12x. It's −12x, not −6x. The source shows −6x − 6x = −12x from FOIL.",
+        "last_term_wrong": "(−2)² = +4, not −4. Squaring a negative gives a positive result."
+      }
     },
     "multiplies_trinomials": {
       "description": "distributes every term of the first trinomial across the second, producing 9 individual terms",
@@ -128,7 +139,11 @@
         "expands_second_square"
       ],
       "state": "UNLIT",
-      "formula_explanation": "(16x² − 8x + 1)(9x² − 12x + 4)\n\n16x² × each: 144x⁴ − 192x³ + 64x²\n−8x × each: −72x³ + 96x² − 32x\n1 × each: 9x² − 12x + 4\n\nThat's 9 terms total."
+      "formula_explanation": "(16x² − 8x + 1)(9x² − 12x + 4)\n\n16x² × each: 144x⁴ − 192x³ + 64x²\n−8x × each: −72x³ + 96x² − 32x\n1 × each: 9x² − 12x + 4\n\nThat's 9 terms total.",
+      "misconceptions": {
+        "sign_lost_in_distribution": "When distributing −8x, every product flips sign: −8x × 9x² = −72x³, −8x × (−12x) = +96x² (negative times negative = positive), −8x × 4 = −32x.",
+        "missing_terms": "You must multiply EVERY term in the first trinomial by EVERY term in the second. That's 3 × 3 = 9 individual products before combining."
+      }
     },
     "collects_like_terms": {
       "description": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4",
@@ -144,7 +159,11 @@
         "multiplies_trinomials"
       ],
       "state": "UNLIT",
-      "formula_explanation": "x⁴: 144\nx³: −192 − 72 = −264\nx²: 64 + 96 + 9 = 169\nx: −32 − 12 = −44\nconstant: 4\n\nResult: 144x⁴ − 264x³ + 169x² − 44x + 4"
+      "formula_explanation": "x⁴: 144\nx³: −192 − 72 = −264\nx²: 64 + 96 + 9 = 169\nx: −32 − 12 = −44\nconstant: 4\n\nResult: 144x⁴ − 264x³ + 169x² − 44x + 4",
+      "misconceptions": {
+        "x3_sign_error": "The x³ terms are −192x³ and −72x³. Both are negative: −192 + (−72) = −264. If you got +264, check your signs from the distribution step.",
+        "x2_sign_error": "All three x² contributions are positive: 64 + 96 + 9 = 169. If you got −169, re-check: −8x × (−12x) gives +96x², not −96x²."
+      }
     },
     "identifies_answer": {
       "description": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4",

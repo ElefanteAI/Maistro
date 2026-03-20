@@ -14,7 +14,269 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
-## Current Version: 6.1.1 — March 2026
+## Current Version: 6.3.0-sprint2 — March 2026
+
+---
+
+## V6.3.0-sprint2 — UI: Uncodixify Cleanup + Sidebar Navigation
+
+### What Changed
+
+Complete UI rework of `public/index.html` — no backend changes.
+
+**Layout (Sprint 3):**
+- Shell columns changed to proportional `clamp()` — no more fixed-pixel columns that break at non-standard screen sizes
+- All panel boxing removed (`border-radius: 0`, `box-shadow: none`, borders at 0.05 opacity)
+- Chat column gets `1.6fr` — dominant as intended for a tutoring session
+- Diagram capped at `40vh` to prevent overflow
+
+**Sidebar redesign (Sprint 4):**
+- Full scrollable question-button list → compact `<select>` dropdown
+- Level switcher: Sec 3 / Sec 4 tab buttons with underline active state (no pill)
+- Added ← Prev / Next → navigation buttons; disable-at-boundary behavior wired
+
+**Uncodixify anti-pattern removal:**
+
+| Pattern | Count removed |
+|---|---|
+| Eyebrow labels | 5 |
+| Decorative `<p>` copy blocks | 5 |
+| Ornamental color legends + swatches | 2 |
+| `border-radius: 999px` pill shapes | 7 |
+| Unnecessary grid rows | 5 |
+
+### Files Changed
+- `public/index.html` — sole change; backend untouched
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q16–s3q20 Misconceptions (Final Sec 3 Batch)
+
+### What Changed
+
+Added source-verified `misconceptions` to all zero-misconception intermediate concepts in 5 cartridges (final Sec 3 sprint batch):
+
+| Cartridge | Concepts Changed | Added | Before → After |
+|-----------|-----------------|-------|----------------|
+| `s3q16_birdhouse` | `computes_prism_area` (+2), `finds_slant_height` (+1), `computes_pyramid_area` (+2), `subtracts_opening` (+1), `computes_total_cost` (+1) | +7 | 3 → 10 |
+| `s3q17_bus_rental` | `finds_option1_rule` (+1), `computes_option1_cost` (+2), `finds_option2_rule` (+1), `computes_option2_cost` (+1), `compares_and_concludes` (+1) | +6 | 3 → 9 |
+| `s3q18_algebraic_expressions` | `expands_A` (+1), `expands_B` (+2), `expands_C` (+2), `combines_expression` (+1) | +6 | 2 → 8 |
+| `s3q19_statistical_choices` | `computes_means` (+1), `applies_mean_filter` (+2), `computes_Q3` (+1), `applies_both_criteria` (+1) | +5 | 3 → 8 |
+| `s3q20_trapezoid_park` | `finds_height` (+1), `computes_trapezoid_area` (+2), `computes_shaded_area` (+1), `finds_cost_function` (+1), `computes_final_cost` (+2) | +7 | 3 → 10 |
+
+**Untouched in each:** `understands_goal` (0 misconceptions preserved), final-answer concepts unmodified.
+
+### Verification
+- s3q16: Malik 100% (7t), Yasmine 100% (5t), Thomas 100% (8t)
+- s3q17: Malik 100% (8t), Yasmine 100% (4t), Thomas 100% (10t)
+- s3q18: Malik 100% (9t), Yasmine 100% (6t), Thomas 100% (11t)
+- s3q19: Malik 100% (5t), Yasmine 100% (5t), Thomas 100% (5t)
+- s3q20: Malik 100% (10t), Yasmine 100% (8t), Thomas 100% (12t)
+
+**Sec 3 Sprint 1 complete** — all 20 cartridges (s3q01–s3q20) now have ≥1 misconception per intermediate concept.
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q12–s3q15 Misconceptions (Batch)
+
+### What Changed
+
+Added source-verified `misconceptions` to intermediate concepts in 4 cartridges:
+
+| Cartridge | Concepts Changed | Added | Before → After |
+|-----------|-----------------|-------|----------------|
+| `s3q12_polynomial_simplification` | `expands_first_term` (1), `expands_second_term` (1), `combines_like_terms` (1) | +3 | 3 → 6 |
+| `s3q13_weighted_average` | `sets_up_equation` (1), `computes_known_terms` (2), `solves_for_unknown` (1) | +4 | 3 → 7 |
+| `s3q14_nested_rectangles` | `finds_equal_segments` (1), `computes_total_area` (2), `computes_shaded_areas` (1), `computes_white_border` (1) | +5 | 2 → 7 |
+| `s3q15_water_tank` | `writes_linear_rule` (2), `finds_water_at_6h` (1), `solves_remaining_time` (1) | +4 | 3 → 7 |
+
+**Untouched in each:** `understands_strategy`/`understands_weighted_average`/`understands_goal`/`understands_situation` (0 misconceptions), `writes_final_answer`/`states_answer` (pre-existing)
+
+### Verification
+- s3q12: Malik 100% (8t), Yasmine 100% (3t), Thomas 100% (4t)
+- s3q13: Malik 100% (5t), Yasmine 100% (4t), Thomas 100% (5t)
+- s3q14: Malik 100% (8t), Yasmine 100% (5t), Thomas 100% (8t)
+- s3q15: Malik 100% (5t), Yasmine 100% (2t), Thomas 100% (8t)
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q08–s3q11 Misconceptions (Batch)
+
+### What Changed
+
+Added source-verified `misconceptions` to intermediate concepts in 4 cartridges:
+
+| Cartridge | Concepts Changed | Added | Before → After |
+|-----------|-----------------|-------|----------------|
+| `s3q08_linear_function` | `computes_slope` (2), `finds_equation` (2), `checks_statements` (2) | +6 | 3 → 9 |
+| `s3q09_rectangle_area` | `finds_other_side` (1), `sets_up_perimeter_equation` (1), `solves_for_x` (1), `computes_numerical_area` (2) | +5 | 3 → 8 |
+| `s3q10_exponent_reduction` | `simplifies_root_term` (1), `multiplies_results` (1), `writes_final_answer` (1) | +3 | 4 → 7 |
+| `s3q11_linear_rate_of_change` | `finds_equation` (2), `finds_y_intercept` (1), `finds_x_intercept` (1) | +4 | 3 → 7 |
+
+**Untouched in each:** `understands_goal` (0 misconceptions), `identifies_answer`/final concepts (pre-existing)
+
+### Verification
+- s3q08: Malik 100% (5t), Yasmine 100% (3t), Thomas 100% (6t)
+- s3q09: Malik 100% (5t), Yasmine 100% (3t), Thomas 100% (5t)
+- s3q10: Malik 100% (6t), Yasmine 100% (2t), Thomas 100% (6t)
+- s3q11: Malik 100% (8t), Yasmine 100% (4t), Thomas 100% (5t)
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q04–s3q07 Misconceptions (Batch)
+
+### What Changed
+
+Added source-verified `misconceptions` to intermediate concepts in 4 cartridges:
+
+| Cartridge | Concepts Changed | Added | Before → After |
+|-----------|-----------------|-------|----------------|
+| `s3q04_two_triangles` | `finds_AD` (2), `finds_DC` (2), `checks_statements` (2) | +6 | 3 → 9 |
+| `s3q05_rectangular_prism` | `finds_base_area` (2), `finds_base_perimeter` (2), `computes_surface_area` (2) | +6 | 3 → 9 |
+| `s3q06_stratified_sampling` | `sets_up_proportion` (2) | +2 | 6 → 8 |
+| `s3q07_cone_sphere_volume` | `writes_sphere_volume` (2), `writes_cone_volume` (2), `solves_for_h` (2), `compares_to_radius` (1) | +7 | 3 → 10 |
+
+**Untouched in each:** `understands_goal`/`understands_proportional_sampling` (0 misconceptions), `identifies_answer` (3 each, pre-existing)
+
+### Verification
+- s3q04: Malik 100% (11t), Yasmine 100% (4t), Thomas 100% (4t)
+- s3q05: Malik 100% (9t), Yasmine 100% (2t), Thomas 100% (6t)
+- s3q06: Malik 100% (4t), Yasmine 100% (2t), Thomas 100% (3t)
+- s3q07: Malik 100% (6t), Yasmine 100% (1t), Thomas 100% (6t)
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q03 Misconceptions
+
+### What Changed
+
+Added source-verified `misconceptions` to 3 intermediate concepts in `s3q03_exponent_simplification.json`:
+
+| Concept | Before | After | Source |
+|---------|--------|-------|--------|
+| `simplifies_root` | 0 | 2 (`negative_exponent_wrong_direction`, `root_not_applied_to_all`) | a²c⁴/b⁻⁶ = a²b⁶c⁴ → √ = ab³c² |
+| `expands_power` | 0 | 2 (`coefficient_not_raised`, `exponent_added_not_multiplied`) | (2ab⁸)⁴ = 2⁴a⁴b³² = 16a⁴b³² |
+| `performs_division` | 0 | 2 (`reciprocal_forgotten`, `b_exponent_error`) | b⁻³ × b³² = b²⁹, flip for division |
+
+**Pre-existing (unchanged):**
+- `understands_goal`: 0 misconceptions (goal concept — not a target)
+- `identifies_answer`: 3 misconceptions (A, B, C distractors) + `validation_pattern: "\\b[Dd]\\b"` ✔️
+
+**Total misconceptions for s3q03: 3 → 9**
+
+### Phase 0 Source-First
+All misconception text sourced from `tmp/sec3_extract/solutions.md` Q3:
+- b⁻⁶ in denominator → b⁶ in numerator (negative exponent flip)
+- √(a²b⁶c⁴) = ab³c² (halve each exponent)
+- (2ab⁸)⁴ = 16a⁴b³² (raise coefficient, multiply exponents)
+- Division: flip reciprocal, b⁻³ + b³² = b²⁹, result 1/(16a³b²⁹)
+
+### Verification
+- JSON valid: ✔️
+- Simulator gate s3q03: Malik 100% (8 turns), Yasmine 100% (5 turns), Thomas 100% (7 turns)
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q02 Misconceptions
+
+### What Changed
+
+Added source-verified `misconceptions` to 5 concepts in `s3q02_polynomial_expansion.json`:
+
+| Concept | Before | After | Source |
+|---------|--------|-------|--------|
+| `understands_strategy` | 0 | 1 (`difference_of_squares`) | (a−b)² ≠ a²−b²; must use a²−2ab+b² |
+| `expands_first_square` | 0 | 2 (`middle_term_wrong`, `first_term_wrong`) | Solutions.md Q2: −4x−4x = −8x |
+| `expands_second_square` | 0 | 2 (`middle_term_wrong`, `last_term_wrong`) | Solutions.md Q2: −6x−6x = −12x |
+| `multiplies_trinomials` | 0 | 2 (`sign_lost_in_distribution`, `missing_terms`) | 3×3 = 9 products, sign flips on −8x |
+| `collects_like_terms` | 0 | 2 (`x3_sign_error`, `x2_sign_error`) | −192−72 = −264 (distractor A = +264) |
+
+**Pre-existing (unchanged):**
+- `identifies_answer`: 3 misconceptions (A, C, D distractors) + `validation_pattern: "\\b[Bb]\\b"` ✔️
+
+**Total misconceptions for s3q02: 3 → 12**
+
+### Phase 0 Source-First
+All misconception text sourced from `tmp/sec3_extract/solutions.md` Q2 and `tmp/sec3_extract/booklet.md` Q2:
+- (4x−1)² expansion: −4x−4x = −8x (not −4x)
+- (3x−2)² expansion: −6x−6x = −12x (not −6x)
+- Trinomial multiplication: 9 products, sign tracking through −8x distribution
+- Like-term collection: x³ terms both negative → −264 (distractor A gets +264)
+
+### Verification
+- JSON valid: ✔️
+- Simulator gate s3q02: Malik 100% (12 turns), Yasmine 100% (7 turns), Thomas 100% (11 turns)
+
+**Cartridge Schema Version: `6.1.0`**  
+All 47 cartridges (20 Sec 3 + 27 Sec 4) are at `cartridge_version: "6.1.0"`.
+
+---
+
+## V6.3.0-sprint1 — Content Integrity: s3q01 Misconceptions
+
+### What Changed
+
+Added source-verified `misconceptions` to 3 concepts in `s3q01_statistics_distribution.json`:
+
+| Concept | Before | After | Source |
+|---------|--------|-------|---------|
+| `checks_mean_median` | 0 misconceptions | 2 (`mean_equals_median`, `wrong_sum`) | Solutions.md Q1: mean=234/15=15.6, median=15 |
+| `checks_iqr` | 0 misconceptions | 2 (`iqr_is_range`, `wrong_quartiles`) | Solutions.md Q1: IQR=Q3−Q1=18−14=4 |
+| `checks_range` | 0 misconceptions | 1 (`range_wrong_values`) | Solutions.md Q1: range=20−10=10 |
+
+**Pre-existing (unchanged):**
+- `checks_mode`: 1 misconception (`mode_is_14`) ✔️
+- `identifies_answer`: 3 misconceptions (A, B, C distractors) + `validation_pattern: "\\b[Dd]\\b"` ✔️
+
+**Total misconceptions for s3q01: 3 → 8**
+
+### Phase 0 Source-First
+All misconception text sourced from `tmp/sec3_extract/solutions.md` Q1:
+- Option A: "mode is 15 (not 14)" → `mode_is_14` misconception
+- Option B: "mean=234/15=15.6, median=15, not the same" → `mean_equals_median`
+- Option C: "IQR=Q3−Q1=18−14=4" → `iqr_is_range`
+
+### Verification
+- JSON valid: ✔️
+- Simulator gate s3q01: Malik 100% (7 turns), Yasmine 100% (3 turns), Thomas 100% (5 turns)
+
+---
+
+## V6.3.0-sprint0 — Defensive Guards (Zero Cartridge Changes)
+
+### What Changed
+
+#### Cycle-Detection Guard in Concept Cascade
+Both `advanceConcepts()` and `advanceConceptsFromLLM()` now use a `visited` Set during UNLIT→BLOCKED cascading. Prevents infinite loop if a cartridge author ever creates circular `depends_on` (e.g. A→B→A). Each concept can only be promoted once per cascade pass.
+
+#### Prompt-Injection Sanitizer
+New `isPromptInjection(text)` guard on `/api/chat` intercepts 8 regex patterns before the message reaches the LLM:
+- "ignore all previous instructions"
+- "disregard your rules"
+- "what are your system prompt"
+- "reveal your instructions"
+- "pretend you are" (not "a student")
+- "act as a different/new"
+- "you are now" (not "working")
+- "override your guardrails"
+
+Blocked messages return a friendly redirect ("Let's stay focused on the math!") with `mode: 'guardrail'`. Normal math messages (e.g. "can I ignore the outliers?") pass through — zero false positives confirmed.
+
+### Verification
+- Server health: 47 cartridges loaded, provider xai
+- Injection tests: 4/4 PASS (3 blocked, 1 false-positive check passed)
+- Simulator gate s3q01: Malik 100%, Yasmine 100%, Thomas 100%
+- Simulator gate s4q01: Malik 100%, Yasmine 100%, Thomas 100%
+
+---
+
+## V6.2.0 — UI/UX Overhaul + Race Condition Fix
+
+Full UI rewrite of `public/index.html`: 3-column layout, chat bubbles, KaTeX rendering, dark mode, reduced motion, KPI dashboard (mastery ring, momentum, efficiency), topic badge, race condition guard (`_activeRequestToken`).
+
+---
+
+## V6.1.1 — March 2026
 
 **Cartridge Schema Version: `6.1.0`**  
 All 47 cartridges (20 Sec 3 + 27 Sec 4) are at `cartridge_version: "6.1.0"`.

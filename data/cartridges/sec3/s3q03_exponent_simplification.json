@@ -97,7 +97,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "First, handle the negative exponent in the denominator:\na²c⁴/b⁻⁶ = a²c⁴ × b⁶ = a²b⁶c⁴\n\nThen take the square root (halve each exponent):\n√(a²b⁶c⁴) = a¹b³c² = ab³c²"
+      "formula_explanation": "First, handle the negative exponent in the denominator:\na²c⁴/b⁻⁶ = a²c⁴ × b⁶ = a²b⁶c⁴\n\nThen take the square root (halve each exponent):\n√(a²b⁶c⁴) = a¹b³c² = ab³c²",
+      "misconceptions": {
+        "negative_exponent_wrong_direction": "b⁻⁶ is in the DENOMINATOR, so it moves to the numerator as b⁶ (flip the sign). A common error is leaving it as b⁻⁶ or writing 1/b⁶ in the numerator. The source step is: a²c⁴/b⁻⁶ = a²c⁴ × b⁶.",
+        "root_not_applied_to_all": "The square root applies to EVERY factor: √(a²b⁶c⁴) = a¹b³c². You must halve each exponent — not just one. If you only halved 'a' you'd get ab⁶c⁴, which is wrong."
+      }
     },
     "expands_power": {
       "description": "expands (2ab⁸)⁴ = 16a⁴b³², keeping c⁻² in the denominator as-is",
@@ -118,7 +122,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "The exponent 4 applies only to (2ab⁸):\n(2ab⁸)⁴ = 2⁴ × a⁴ × b³² = 16a⁴b³²\n\nThe c⁻² stays in the denominator, so the full divisor is 16a⁴b³² / c⁻²"
+      "formula_explanation": "The exponent 4 applies only to (2ab⁸):\n(2ab⁸)⁴ = 2⁴ × a⁴ × b³² = 16a⁴b³²\n\nThe c⁻² stays in the denominator, so the full divisor is 16a⁴b³² / c⁻²",
+      "misconceptions": {
+        "coefficient_not_raised": "The 2 inside the bracket ALSO gets raised to the 4th power: 2⁴ = 16. A common error is writing 2a⁴b³² instead of 16a⁴b³². Every factor inside the bracket gets the exponent.",
+        "exponent_added_not_multiplied": "Power of a power means MULTIPLY exponents: (b⁸)⁴ = b³² (8 × 4 = 32), not b¹² (8 + 4). Adding exponents is for multiplying same bases, not for raising a power to a power."
+      }
     },
     "performs_division": {
       "description": "divides by multiplying by the reciprocal: (ac²/b⁻³) × (c⁻²/16a⁴b³²) = 1/(16a³b²⁹)",
@@ -141,7 +149,11 @@
         "expands_power"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Dividing by (16a⁴b³²/c⁻²) = multiplying by (c⁻²/16a⁴b³²):\n\n(ac²/b⁻³) × (c⁻²/16a⁴b³²)\n= ac² · c⁻² / (b⁻³ · 16a⁴b³²)\n= ac⁰ / (16a⁴b²⁹)\n= 1/(16a³b²⁹)"
+      "formula_explanation": "Dividing by (16a⁴b³²/c⁻²) = multiplying by (c⁻²/16a⁴b³²):\n\n(ac²/b⁻³) × (c⁻²/16a⁴b³²)\n= ac² · c⁻² / (b⁻³ · 16a⁴b³²)\n= ac⁰ / (16a⁴b²⁹)\n= 1/(16a³b²⁹)",
+      "misconceptions": {
+        "reciprocal_forgotten": "Dividing by a fraction means multiplying by its reciprocal. If you forget to flip, you get 16a³b²⁹ in the numerator (option A) instead of 1/(16a³b²⁹). The source step is: ÷ (16a⁴b³²/c⁻²) becomes × (c⁻²/16a⁴b³²).",
+        "b_exponent_error": "In the denominator, b⁻³ × b³² = b²⁹ (add exponents: −3 + 32 = 29). A common error is getting b³⁵ (3 + 32) by dropping the negative sign on the b⁻³ exponent."
+      }
     },
     "identifies_answer": {
       "description": "selects answer D: 1/(16a³b²⁹)",

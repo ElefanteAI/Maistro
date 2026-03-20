@@ -120,7 +120,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Mean = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15.6\n\nMedian = 8th value (middle of 15 values) = 15\n\n15.6 ≠ 15 → Statement B is false."
+      "formula_explanation": "Mean = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15.6\n\nMedian = 8th value (middle of 15 values) = 15\n\n15.6 ≠ 15 → Statement B is false.",
+      "misconceptions": {
+        "mean_equals_median": "The mean is 234 ÷ 15 = 15.6, but the median (8th value in order) is 15. They look close but are not equal.",
+        "wrong_sum": "Double-check your addition: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, not 225 or 240."
+      }
     },
     "checks_iqr": {
       "description": "finds Q1 = 14, Q3 = 18, IQR = 4, not 10 — statement C is false",
@@ -137,7 +141,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false."
+      "formula_explanation": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false.",
+      "misconceptions": {
+        "iqr_is_range": "You may be confusing IQR with range. IQR = Q3 − Q1 = 18 − 14 = 4. The range (max − min) is 10 — that's a different measure.",
+        "wrong_quartiles": "Make sure you split the 15 values correctly: the lower half is the first 7 values, the upper half is the last 7. Q1 is the median of the lower half (14), Q3 is the median of the upper half (18)."
+      }
     },
     "checks_range": {
       "description": "computes range = 20 − 10 = 10 — statement D is true",
@@ -152,7 +160,10 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Range = maximum − minimum = 20 − 10 = 10\n\nStatement D says the range is 10. That's TRUE!"
+      "formula_explanation": "Range = maximum − minimum = 20 − 10 = 10\n\nStatement D says the range is 10. That's TRUE!",
+      "misconceptions": {
+        "range_wrong_values": "The range uses the maximum and minimum of the full data set: 20 − 10 = 10. Make sure you're using the actual extreme values, not Q1 and Q3."
+      }
     },
     "identifies_answer": {
       "description": "selects answer D: The range is 10",

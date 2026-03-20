@@ -106,7 +106,8 @@
       "state": "UNLIT",
       "formula_explanation": "Slope: a = (296 − 260)/(8 − 5) = 36/3 = 12\n\nFind b: 296 = 12(8) + b → b = 200\n\nRule: y = 12x + 200",
       "misconceptions": {
-        "wrong_function_type": "Option 1 shows a CONSTANT rate of change (the cost goes up by the same amount per km). That means it's a LINEAR function y = ax + b, not inverse variation."
+        "wrong_function_type": "Option 1 shows a CONSTANT rate of change (the cost goes up by the same amount per km). That means it's a LINEAR function y = ax + b, not inverse variation.",
+        "wrong_yintercept": "After finding slope = 12, substitute a known table point to find b: 260 = 12(5) + b → b = 260 − 60 = 200. Confirm with another point: 296 = 12(8) + 200 ✓."
       }
     },
     "computes_option1_cost": {
@@ -126,7 +127,11 @@
         "tolerance": 0.1,
         "feedback_if_wrong": "y = 12(60) + 200 = 920. Split among 25: $920/25 = $36.80 per person."
       },
-      "formula_explanation": "Total cost: y = 12(60) + 200 = $920\n\nPer person: 920 / 25 = $36.80"
+      "formula_explanation": "Total cost: y = 12(60) + 200 = $920\n\nPer person: 920 / 25 = $36.80",
+      "misconceptions": {
+        "forgot_to_divide": "The $920 is the TOTAL bus cost, not the cost per person. Divide by the 25 people travelling: $920 ÷ 25 = $36.80 per person.",
+        "used_table_km_not_60": "Use 60 km (the actual trip distance) in the rule y = 12x + 200, not the small table values (5, 8, 11, 14 km). The table was only used to find the rule."
+      }
     },
     "finds_option2_rule": {
       "description": "determines Option 2 is inverse variation: y = 600/x (since x × y = 600 for all data points)",
@@ -145,7 +150,8 @@
       "state": "UNLIT",
       "formula_explanation": "Check if x × y = constant:\n2 × 300 = 600 ✓\n3 × 200 = 600 ✓\n4 × 150 = 600 ✓\n\nYes! It's inverse variation: y = 600/x",
       "misconceptions": {
-        "not_inverse": "Look at the pattern: 5 × 120 = 600, 10 × 60 = 600, 15 × 40 = 600. The product is always 600. That's INVERSE variation: y = 600/x."
+        "not_inverse": "Look at the pattern: 5 × 120 = 600, 10 × 60 = 600, 15 × 40 = 600. The product is always 600. That's INVERSE variation: y = 600/x.",
+        "applied_linear_to_option2": "Option 2 is NOT linear — the cost per person decreases as more people join. Check the product: 2×300 = 3×200 = 4×150 = 600. It's inverse variation y = 600/x."
       }
     },
     "computes_option2_cost": {
@@ -164,7 +170,10 @@
         "tolerance": 0.1,
         "feedback_if_wrong": "y = 600/25 = $24 per person."
       },
-      "formula_explanation": "y = 600/25 = $24 per person"
+      "formula_explanation": "y = 600/25 = $24 per person",
+      "misconceptions": {
+        "applied_option1_rule": "Option 2 has its OWN cost rule: y = 600/x, not y = 12x + 200. Use the inverse variation formula here: 600 ÷ 25 people = $24."
+      }
     },
     "compares_and_concludes": {
       "description": "compares $36.80 vs $24 and concludes Option 2 is cheaper",
@@ -185,7 +194,8 @@
       "auto_celebrate": "Correct! Option 2 at $24/person is much cheaper than Option 1 at $36.80/person. Great comparison of linear and inverse functions!",
       "formula_explanation": "Option 1: $36.80 per person\nOption 2: $24.00 per person\n\n$24 < $36.80 → Choose Option 2.",
       "misconceptions": {
-        "compared_wrong_values": "Make sure you're comparing the cost PER PERSON, not the total cost. Option 1: $920 ÷ 25 = $36.80/person. Option 2: $600 ÷ 25 = $24/person."
+        "compared_wrong_values": "Make sure you're comparing the cost PER PERSON, not the total cost. Option 1: $920 ÷ 25 = $36.80/person. Option 2: $600 ÷ 25 = $24/person.",
+        "chose_option1": "$24 < $36.80 — Option 2 is the cheaper choice. Confirm by reading both values out loud before concluding. The lower cost per person is always the better deal."
       }
     }
   },

@@ -100,7 +100,11 @@
         "tolerance": 0.1,
         "feedback_if_wrong": "60² = AD² + 48² → 3600 = AD² + 2304 → AD² = 1296 → AD = √1296 = 36 cm"
       },
-      "formula_explanation": "60² = AD² + 48²\n3600 = AD² + 2304\nAD² = 3600 − 2304 = 1296\nAD = √1296 = 36 cm"
+      "formula_explanation": "60² = AD² + 48²\n3600 = AD² + 2304\nAD² = 3600 − 2304 = 1296\nAD = √1296 = 36 cm",
+      "misconceptions": {
+        "subtracted_wrong_way": "AD² = 60² − 48², not 60² + 48². The hypotenuse is AB = 60, so: 3600 − 2304 = 1296. Adding gives 5904, which is wrong.",
+        "wrong_hypotenuse": "In △ABD, the hypotenuse is AB = 60 (the longest side, opposite the right angle at D). BD = 48 is a leg, not the hypotenuse."
+      }
     },
     "finds_DC": {
       "description": "applies Pythagorean theorem: DC = √(80² − 48²) = √4096 = 64 cm",
@@ -119,7 +123,11 @@
         "tolerance": 0.1,
         "feedback_if_wrong": "80² = DC² + 48² → 6400 = DC² + 2304 → DC² = 4096 → DC = √4096 = 64 cm"
       },
-      "formula_explanation": "80² = DC² + 48²\n6400 = DC² + 2304\nDC² = 6400 − 2304 = 4096\nDC = √4096 = 64 cm"
+      "formula_explanation": "80² = DC² + 48²\n6400 = DC² + 2304\nDC² = 6400 − 2304 = 4096\nDC = √4096 = 64 cm",
+      "misconceptions": {
+        "confused_with_60": "DC = 64, not 60 (option B's trap). 80² − 48² = 6400 − 2304 = 4096, and √4096 = 64.",
+        "square_root_error": "DC² = 4096. The square root is 64, not 62 or 68. Check: 64 × 64 = 4096."
+      }
     },
     "checks_statements": {
       "description": "verifies each option: A) AD=36 TRUE, B) CD≠60, C) P(ABD)=144≠172, D) P(BDC)=192≠164",
@@ -136,7 +144,11 @@
         "finds_DC"
       ],
       "state": "UNLIT",
-      "formula_explanation": "A) AD = 36 → TRUE ✓\nB) CD = 64 ≠ 60 → FALSE\nC) P(ABD) = 60+48+36 = 144 ≠ 172 → FALSE\nD) P(BDC) = 80+48+64 = 192 ≠ 164 → FALSE"
+      "formula_explanation": "A) AD = 36 → TRUE ✓\nB) CD = 64 ≠ 60 → FALSE\nC) P(ABD) = 60+48+36 = 144 ≠ 172 → FALSE\nD) P(BDC) = 80+48+64 = 192 ≠ 164 → FALSE",
+      "misconceptions": {
+        "perimeter_wrong_sides": "Perimeter = sum of ALL THREE sides. △ABD has sides 60, 48, and 36 → 144, not 172. △BDC has sides 80, 48, and 64 → 192, not 164.",
+        "cd_equals_60": "CD = 64, not 60. Option B is a trap — 60 is the hypotenuse of the OTHER triangle (AB). Don't mix up the triangles."
+      }
     },
     "identifies_answer": {
       "description": "selects A as the correct answer",

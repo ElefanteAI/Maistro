@@ -99,7 +99,8 @@
       "state": "UNLIT",
       "formula_explanation": "(2x − 3)² = 4x² − 12x + 9\n\nA = 2(4x² − 12x + 9) − 3x(4x² − 1)\n  = 8x² − 24x + 18 − 12x³ + 3x\n  = −12x³ + 8x² − 21x + 18",
       "misconceptions": {
-        "forgot_distribute_2": "For A = 2(2x − 3)² − 3x(4x² − 1), expand the square FIRST: (2x−3)² = 4x²−12x+9. THEN multiply by 2 to get 8x²−24x+18. Then handle the −3x(4x²−1) part."
+        "forgot_distribute_2": "For A = 2(2x − 3)² − 3x(4x² − 1), expand the square FIRST: (2x−3)² = 4x²−12x+9. THEN multiply by 2 to get 8x²−24x+18. Then handle the −3x(4x²−1) part.",
+        "sign_error_distributing_negative": "−3x(4x² − 1): distribute carefully. −3x × 4x² = −12x³ and −3x × (−1) = +3x. The second product becomes POSITIVE."
       }
     },
     "expands_B": {
@@ -114,7 +115,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "(3x + 2)² = 9x² + 12x + 4\n(10x − 3)² = 100x² − 60x + 9\n\nB = 9x² + 12x + 4 + 5(100x² − 60x + 9)\n  = 9x² + 12x + 4 + 500x² − 300x + 45\n  = 509x² − 288x + 49"
+      "formula_explanation": "(3x + 2)² = 9x² + 12x + 4\n(10x − 3)² = 100x² − 60x + 9\n\nB = 9x² + 12x + 4 + 5(100x² − 60x + 9)\n  = 9x² + 12x + 4 + 500x² − 300x + 45\n  = 509x² − 288x + 49",
+      "misconceptions": {
+        "forgot_middle_term_B": "(3x + 2)² = 9x² + 12x + 4, NOT 9x² + 4. Use (a + b)² = a² + 2ab + b²: the middle term 2(3x)(2) = 12x must be included.",
+        "forgot_multiply_5": "B has a factor of 5 in front of the second square: B = (3x+2)² + 5(10x−3)². Multiply every term of (100x²−60x+9) by 5: 500x²−300x+45."
+      }
     },
     "expands_C": {
       "description": "correctly expands C to 2x³ − 10x² + 3x",
@@ -128,7 +133,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "C = x(3 − 2x) − 2x²(4 − x)\n  = 3x − 2x² − 8x² + 2x³\n  = 2x³ − 10x² + 3x"
+      "formula_explanation": "C = x(3 − 2x) − 2x²(4 − x)\n  = 3x − 2x² − 8x² + 2x³\n  = 2x³ − 10x² + 3x",
+      "misconceptions": {
+        "sign_error_in_C": "−2x²(4 − x): distribute carefully. −2x² × 4 = −8x² and −2x² × (−x) = +2x³. The second product is POSITIVE — two negatives make a positive.",
+        "forgot_combine_x_squared_C": "C = 3x − 2x² − 8x² + 2x³. Combine the x² terms: −2x² − 8x² = −10x². The final answer is 2x³ − 10x² + 3x."
+      }
     },
     "combines_expression": {
       "description": "correctly computes A − B + 2C = −8x³ − 521x² + 273x − 31",
@@ -147,7 +156,8 @@
       "auto_celebrate": "That's the answer! −8x³ − 521x² + 273x − 31. You expanded three expressions, handled the subtraction of B correctly, and collected like terms flawlessly!",
       "formula_explanation": "A − B + 2C:\n= (−12x³ + 8x² − 21x + 18) − (509x² − 288x + 49) + 2(2x³ − 10x² + 3x)\n\nDistribute: −12x³ + 8x² − 21x + 18 − 509x² + 288x − 49 + 4x³ − 20x² + 6x\n\nCollect: (−12+4)x³ + (8−509−20)x² + (−21+288+6)x + (18−49)\n= −8x³ − 521x² + 273x − 31",
       "misconceptions": {
-        "negative_sign_on_B": "The expression is A − B + 2C. When you subtract B, EVERY term in B changes sign: −(509x² − 288x + 49) = −509x² + 288x − 49. This is the most common mistake!"
+        "negative_sign_on_B": "The expression is A − B + 2C. When you subtract B, EVERY term in B changes sign: −(509x² − 288x + 49) = −509x² + 288x − 49. This is the most common mistake!",
+        "forgot_multiply_2C": "The operation is +2C, not +C. Multiply ALL of C by 2: 2(2x³ − 10x² + 3x) = 4x³ − 20x² + 6x. Using C without the factor of 2 gives the wrong x³ and x² coefficients."
       }
     }
   },

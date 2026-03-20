@@ -92,7 +92,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Base area = length × width\n= 2x × (x + 2)\n= 2x² + 4x"
+      "formula_explanation": "Base area = length × width\n= 2x × (x + 2)\n= 2x² + 4x",
+      "misconceptions": {
+        "forgot_to_distribute": "2x × (x + 2) = 2x² + 4x, not 2x² + 2. You must distribute: 2x × x = 2x² and 2x × 2 = 4x.",
+        "area_vs_perimeter": "This step asks for AREA (multiply length × width), not perimeter (add all sides). The base area is 2x(x + 2), not 2(2x) + 2(x + 2)."
+      }
     },
     "finds_base_perimeter": {
       "description": "computes base perimeter = 2(2x) + 2(x+2) = 6x + 4",
@@ -105,7 +109,11 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Perimeter = 2(length) + 2(width)\n= 2(2x) + 2(x + 2)\n= 4x + 2x + 4\n= 6x + 4"
+      "formula_explanation": "Perimeter = 2(length) + 2(width)\n= 2(2x) + 2(x + 2)\n= 4x + 2x + 4\n= 6x + 4",
+      "misconceptions": {
+        "forgot_to_double": "Perimeter needs TWO of each side: 2(2x) + 2(x + 2), not just 2x + (x + 2) = 3x + 2. A rectangle has 4 sides.",
+        "distribute_error": "2(x + 2) = 2x + 4, not 2x + 2. Don't forget to distribute the 2 to BOTH terms inside the bracket."
+      }
     },
     "computes_surface_area": {
       "description": "puts it all together: 2(2x²+4x) + (6x+4)(x+1) = 10x² + 18x + 4",
@@ -119,7 +127,11 @@
         "finds_base_perimeter"
       ],
       "state": "UNLIT",
-      "formula_explanation": "A = 2(2x² + 4x) + (6x + 4)(x + 1)\n  = 4x² + 8x + 6x² + 6x + 4x + 4\n  = 10x² + 18x + 4"
+      "formula_explanation": "A = 2(2x² + 4x) + (6x + 4)(x + 1)\n  = 4x² + 8x + 6x² + 6x + 4x + 4\n  = 10x² + 18x + 4",
+      "misconceptions": {
+        "expansion_missing_terms": "(6x + 4)(x + 1) has FOUR products: 6x² + 6x + 4x + 4 = 6x² + 10x + 4. If you only get 3 terms, you missed a cross term.",
+        "forgot_2_times_base": "The formula is 2 × base area + perimeter × height. The 2 in front doubles the base area: 2(2x² + 4x) = 4x² + 8x, not just 2x² + 4x."
+      }
     },
     "identifies_answer": {
       "description": "matches 10x² + 18x + 4 to option B",

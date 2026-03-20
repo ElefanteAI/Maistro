@@ -108,7 +108,8 @@
       "state": "UNLIT",
       "formula_explanation": "AB = CD = (AD − BC)/2 = (120x−12 − 60x−8)/2 = (60x−20)/2 = 30x − 10\n\nGH = DH − DF − FG = (125x+9) − x − x = 123x + 9",
       "misconceptions": {
-        "forgot_divide_by_2": "Since the inner rectangle is centered, the margin on EACH side is half the difference: (120x − 12 − (60x + 8))/2 = (60x − 20)/2 = 30x − 10. Don't forget to divide by 2."
+        "forgot_divide_by_2": "Since the inner rectangle is centered, the margin on EACH side is half the difference: (120x − 12 − (60x + 8))/2 = (60x − 20)/2 = 30x − 10. Don't forget to divide by 2.",
+        "wrong_subtraction_GH": "For GH, subtract BOTH DF and FG from DH: GH = (125x + 9) − x − x = 123x + 9. There are two segments (DF and FG) to remove, not just one."
       }
     },
     "computes_total_area": {
@@ -123,7 +124,11 @@
         "finds_equal_segments"
       ],
       "state": "UNLIT",
-      "formula_explanation": "A_total = AD × DH\n= (120x − 12)(125x + 9)\n= 15000x² + 1080x − 1500x − 108\n= 15000x² − 420x − 108"
+      "formula_explanation": "A_total = AD × DH\n= (120x − 12)(125x + 9)\n= 15000x² + 1080x − 1500x − 108\n= 15000x² − 420x − 108",
+      "misconceptions": {
+        "expansion_error": "When expanding (120x − 12)(125x + 9), distribute every term: 120x·125x + 120x·9 + (−12)·125x + (−12)·9 = 15000x² + 1080x − 1500x − 108. Watch the signs on each product.",
+        "wrong_dimensions": "The total area uses the OUTER dimensions: AD × DH = (120x − 12)(125x + 9). Don't use inner dimensions like BC for the total rectangle."
+      }
     },
     "computes_shaded_areas": {
       "description": "computes: 2 small = 2(30x²−10x), 2 large = 2(3690x²−960x−90)",
@@ -143,7 +148,8 @@
       "state": "UNLIT",
       "formula_explanation": "Small shaded: (30x−10)(x) = 30x² − 10x → ×2 = 60x² − 20x\n\nLarge shaded: (30x−10)(123x+9)\n= 3690x² + 270x − 1230x − 90\n= 3690x² − 960x − 90 → ×2 = 7380x² − 1920x − 180",
       "misconceptions": {
-        "missed_a_region": "There are 4 shaded rectangles total: 2 small ones (width × depth) and 2 large ones (width × adjusted height). Make sure you account for all four."
+        "missed_a_region": "There are 4 shaded rectangles total: 2 small ones (width × depth) and 2 large ones (width × adjusted height). Make sure you account for all four.",
+        "forgot_to_double": "You computed the area of ONE small and ONE large shaded rectangle — but there are 2 of each. Multiply each area by 2 before subtracting from the total."
       }
     },
     "computes_white_border": {
@@ -160,7 +166,10 @@
       ],
       "state": "UNLIT",
       "auto_celebrate": "Nailed it! The white border area is 7560x² + 1520x + 72. You decomposed a complex figure, found all dimensions, and combined the algebra perfectly!",
-      "formula_explanation": "White = Total − 2(small) − 2(large)\n= (15000x²−420x−108) − (60x²−20x) − (7380x²−1920x−180)\n= 15000x²−60x²−7380x² + (−420x+20x+1920x) + (−108+180)\n= 7560x² + 1520x + 72"
+      "formula_explanation": "White = Total − 2(small) − 2(large)\n= (15000x²−420x−108) − (60x²−20x) − (7380x²−1920x−180)\n= 15000x²−60x²−7380x² + (−420x+20x+1920x) + (−108+180)\n= 7560x² + 1520x + 72",
+      "misconceptions": {
+        "sign_error_subtracting": "When subtracting 2(3690x² − 960x − 90) = 7380x² − 1920x − 180, distribute the negative sign: you get −7380x² + 1920x + 180. Every sign flips."
+      }
     }
   },
   "concept_tag": "Algebra & Geometry — Algebraic areas and polynomial operations",

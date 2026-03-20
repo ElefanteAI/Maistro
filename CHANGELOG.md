@@ -32,7 +32,84 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Re-tested all 5 cartridges: 15/15 simulations pass at 100% (3 personas × 5 cartridges).
 
 ---
+## [6.3.0-sprint2] — 2026-03-20
 
+### Changed — UI (public/index.html only)
+
+**Sprint 3 — Anti-box layout rework:**
+- Shell columns changed to proportional `clamp()` values — `clamp(180px, 16vw, 260px) minmax(0, 1fr) clamp(300px, 24vw, 420px)` — screen-size independent at any viewport
+- All panel `border-radius: 0`, `box-shadow: none` — eliminated card-in-card boxing
+- Chat column ratio raised to `1.6fr` (dominant); diagram capped at `max-height: 40vh`
+- Padding tightened: main `10px 12px`, cards `14px 16px`, session-bar `10px 16px`
+
+**Sprint 4 — Uncodixify cleanup:**
+- Sidebar redesigned: full scrollable question list replaced with native `<select>` dropdown + Sec 3/Sec 4 tab switcher + question count
+- Added **← Prev / Next →** navigation buttons in sidebar — disabled at list boundaries, auto-update on any navigation method
+- Removed all eyebrow labels (`Question Browser`, `MAESTRO Session`, `Diagram`, `Conversation`, `Problem Guide`)
+- Removed all decorative copy (sidebar hint, session-bar description, tracker explanation, xAI fallback note, chat muted-note)
+- Removed ornamental legends + color swatches (sidebar, tracker)
+- De-pilled all toggles: view-toggle, engine-toggle, status-chips, focus-chip, KPI tags — `border-radius: 999px` → `4–6px`
+- Level tabs redesigned from gradient pill to simple underline active indicator
+- `diagram-card` header rows reduced from 4 to 2 (removed eyebrow + caption rows)
+- `chat-card` grid rows reduced from 5 to 2
+
+### Fixed
+- `renderDiagram()` no longer references removed `diagramTitle`/`diagramCaption` DOM elements
+- `setActiveQuestion()` updated to sync `<select>` value instead of toggling `.active` on buttons
+
+---
+
+## [6.3.0-sprint1] — 2026-03-20
+
+### Changed
+- **s3q16–s3q20 misconceptions (final Sec 3 batch)**: Added 31 source-verified misconceptions across 5 cartridges — **completes Sec 3 Sprint 1**:
+  - `s3q16`: +7 across `computes_prism_area` (2), `finds_slant_height` (+1→2), `computes_pyramid_area` (2), `subtracts_opening` (+1→2), `computes_total_cost` (+1→2). Total: 3 → 10.
+  - `s3q17`: +6 across `finds_option1_rule` (+1→2), `computes_option1_cost` (2), `finds_option2_rule` (+1→2), `computes_option2_cost` (1), `compares_and_concludes` (+1→2). Total: 3 → 9.
+  - `s3q18`: +6 across `expands_A` (+1→2), `expands_B` (2), `expands_C` (2), `combines_expression` (+1→2). Total: 2 → 8.
+  - `s3q19`: +5 across `computes_means` (+1→2), `applies_mean_filter` (2), `computes_Q3` (+1→2), `applies_both_criteria` (+1→2). Total: 3 → 8.
+  - `s3q20`: +7 across `finds_height` (+1→2), `computes_trapezoid_area` (2), `computes_shaded_area` (+1→2), `finds_cost_function` (+1→2), `computes_final_cost` (2). Total: 3 → 10.
+- **s3q12–s3q15 misconceptions (batch)**: Added 16 source-verified misconceptions across 4 cartridges:
+  - `s3q12`: +3 across `expands_first_term` (1), `expands_second_term` (1), `combines_like_terms` (1). Total: 3 → 6.
+  - `s3q13`: +4 across `sets_up_equation` (1), `computes_known_terms` (2), `solves_for_unknown` (1). Total: 3 → 7.
+  - `s3q14`: +5 across `finds_equal_segments` (1), `computes_total_area` (2), `computes_shaded_areas` (1), `computes_white_border` (1). Total: 2 → 7.
+  - `s3q15`: +4 across `writes_linear_rule` (2), `finds_water_at_6h` (1), `solves_remaining_time` (1). Total: 3 → 7.
+- **s3q08–s3q11 misconceptions (batch)**: Added 18 source-verified misconceptions across 4 cartridges:
+  - `s3q08`: +6 across `computes_slope` (2), `finds_equation` (2), `checks_statements` (2). Total: 3 → 9.
+  - `s3q09`: +5 across `finds_other_side` (1), `sets_up_perimeter_equation` (1), `solves_for_x` (1), `computes_numerical_area` (2). Total: 3 → 8.
+  - `s3q10`: +3 across `simplifies_root_term` (1), `multiplies_results` (1), `writes_final_answer` (1). Total: 4 → 7.
+  - `s3q11`: +4 across `finds_equation` (2), `finds_y_intercept` (1), `finds_x_intercept` (1). Total: 3 → 7.
+- **s3q04–s3q07 misconceptions (batch)**: Added 21 source-verified misconceptions across 4 cartridges:
+  - `s3q04`: +6 across `finds_AD` (2), `finds_DC` (2), `checks_statements` (2). Total: 3 → 9.
+  - `s3q05`: +6 across `finds_base_area` (2), `finds_base_perimeter` (2), `computes_surface_area` (2). Total: 3 → 9.
+  - `s3q06`: +2 on `sets_up_proportion` (2). Total: 6 → 8.
+  - `s3q07`: +7 across `writes_sphere_volume` (2), `writes_cone_volume` (2), `solves_for_h` (2), `compares_to_radius` (1). Total: 3 → 10.
+- **s3q03 misconceptions**: Added 6 source-verified misconceptions across 3 concepts (`simplifies_root`: 2, `expands_power`: 2, `performs_division`: 2). Total misconceptions for s3q03: 3 → 9. All sourced from solutions.md Q3.
+- **s3q02 misconceptions**: Added 9 source-verified misconceptions across 5 concepts (`understands_strategy`: 1, `expands_first_square`: 2, `expands_second_square`: 2, `multiplies_trinomials`: 2, `collects_like_terms`: 2). Total misconceptions for s3q02: 3 → 12. All sourced from solutions.md Q2.
+- **s3q01 misconceptions**: Added 5 source-verified misconceptions across 3 concepts (`checks_mean_median`: 2, `checks_iqr`: 2, `checks_range`: 1). Total misconceptions for s3q01: 3 → 8. All sourced from `tmp/sec3_extract/solutions.md`.
+
+### Verified
+- Simulator gate: s3q16 (3/3 × 100%) — Malik 7t, Yasmine 5t, Thomas 8t
+- Simulator gate: s3q17 (3/3 × 100%) — Malik 8t, Yasmine 4t, Thomas 10t
+- Simulator gate: s3q18 (3/3 × 100%) — Malik 9t, Yasmine 6t, Thomas 11t
+- Simulator gate: s3q19 (3/3 × 100%) — Malik 5t, Yasmine 5t, Thomas 5t
+- Simulator gate: s3q20 (3/3 × 100%) — Malik 10t, Yasmine 8t, Thomas 12t
+- **Sec 3 Sprint 1 complete** — all 20 cartridges (s3q01–s3q20) verified
+- Simulator gate: s3q02 (3/3 × 100%) — Malik 12t, Yasmine 7t, Thomas 11t
+- Simulator gate: s3q01 (3/3 × 100%)
+
+---
+
+## [6.3.0-sprint0] — 2026-03-20
+
+### Added
+- **Cycle-detection guard**: `visited` Set in both cascade loops (`advanceConcepts` + `advanceConceptsFromLLM`) prevents infinite loop from circular `depends_on`.
+- **Prompt-injection sanitizer**: 8-pattern regex guard on `/api/chat` blocks jailbreak attempts before LLM. Returns `mode: 'guardrail'` with friendly redirect. Zero false positives on legitimate math input.
+
+### Verified
+- Simulator gate: s3q01 (3/3 × 100%) + s4q01 (3/3 × 100%)
+- Injection test: 4/4 PASS
+
+---
 ## [6.1.0]
 
 ### Added
