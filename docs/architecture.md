@@ -1,0 +1,176 @@
+# How MAESTRO Works
+
+MAESTRO is a **Socratic math tutor**. It never gives students the answer — it guides them to discover it through targeted questions. This document explains the key mechanisms that make that work.
+
+---
+
+## The Socratic Method
+
+Every tutoring session follows this flow:
+
+```
+Introduction  →  Guided Exploration  →  All Concepts Mastered  →  Reflection  →  Complete
+```
+
+1. **Introduction** — The tutor introduces the problem and asks one opening question. It never names the solving strategy ("today we'll use the Pythagorean theorem") — that would collapse the problem before the student has thought about it.
+
+2. **Guided Exploration** — The tutor asks questions that build understanding step by step. When a student is stuck, the tutor escalates progressively:
+   - **Level 1** — gentle redirect with a focus question
+   - **Level 2** — simplified scaffold: the simplest possible version of the problem
+   - **Level 3** — direct walkthrough of the formula or method
+
+3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, and asks reflection questions.
+
+4. **Complete** — The student can move to the next question.
+
+---
+
+## The Concept Tracker
+
+Every problem has a **concept graph** — a dependency chain of ideas the student must understand. The tracker on the right side of the screen reflects this live.
+
+| State | Icon | What it means |
+|---|---|---|
+| **Unlit** | ⬜ | Prerequisites not yet met — not addressed |
+| **Blocked** | 🔶 | Active frontier — tutor is guiding here |
+| **Lit** | ✅ | Student demonstrated understanding |
+
+When a concept lights up, its dependents immediately become active — one clear, well-reasoned student message can cascade through several concepts at once.
+
+---
+
+## The Dual Evaluation System
+
+MAESTRO uses two independent mechanisms to detect understanding. **Both run on every message. Either one can advance a concept.**
+
+### 1. Keyword Matching *(always on)*
+
+The server checks the student's message against a curated list of evidence keywords for each active concept. This works fully offline with no AI required. Key behaviors:
+
+- Numbers use digit-boundary matching — "16" won't accidentally match inside "160"
+- Short words (≤2 characters) use word-boundary matching
+- Unicode superscripts (x², x³) are normalized before matching
+
+### 2. LLM-as-Judge *(when AI is available)*
+
+The AI evaluates the student's reasoning semantically and appends a hidden judgment block to its tutoring response. The server parses this judgment, uses it to advance concepts, and strips the block before the student sees anything.
+
+**Rules baked into the AI's evaluation:**
+
+- A question ("is it inverse?") is NOT evidence — the student is asking, not asserting
+- Repeating the tutor's words without adding reasoning does NOT count
+- Paraphrasing counts — exact keyword matches are not required
+- Partial reasoning with the right direction counts
+
+---
+
+## The Guardrails
+
+MAESTRO enforces strict **anti-leakage** rules across every surface:
+
+| Surface | Shows | Never shows |
+|---|---|---|
+| **Diagram** | Setup geometry, source data only | Computed values, formulas, answer hints |
+| **Problem text** | Verbatim source question | Tips, coaching, extra context |
+| **Tutor opening** | Topic orientation + one question | Solving strategy, measurements, answer |
+| **API responses** | Concept descriptions | Keywords, solutions, guardrails, answers |
+
+The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly.
+
+---
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                      BROWSER  (SPA)                             │
+│  ┌────────────┐  ┌─────────────────────┐  ┌─────────────────┐  │
+│  │  Question   │  │    Main Panel       │  │ Concept Tracker  │  │
+│  │  Picker     │  │  Diagram (SVG)      │  │                  │  │
+│  │  Sec 3 (20) │  │  Problem Text       │  │  ⬜ UNLIT        │  │
+│  │  Sec 4 (27) │  │  Chat (Socratic)    │  │  🔶 BLOCKED      │  │
+│  └────────────┘  └─────────────────────┘  │  ✅ LIT           │  │
+│                                            └─────────────────┘  │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │ REST API (JSON)
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                    EXPRESS SERVER  (server.js)                   │
+│                                                                  │
+│  Cartridge Loader ─── Auto-discovers data/cartridges/{level}/   │
+│  Session Store ────── In-memory Map (ephemeral, no DB)          │
+│  Concept Engine ───── DAG: UNLIT → BLOCKED → LIT               │
+│  Dual Evaluator ───── Keywords (always) + LLM-as-Judge          │
+│  System Prompt ────── Rebuilt per-turn with live concept states  │
+│  Guardrails ─────── Anti-leakage pattern injection              │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │ OpenAI-compatible API
+                          ▼
+┌─────────────────────────────────────────────────────────────────┐
+│  LLM: xAI Grok (cloud) or Ollama (local)                       │
+│  Circuit breaker: auto-disables Grok after 3 failures           │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Key Design Decisions
+
+| Decision | Rationale |
+|---|---|
+| **Single HTML file, no build step** | Opens in any browser — no Node.js or build tools needed for the frontend |
+| **In-memory sessions** | No database; student data never persists (privacy by design) |
+| **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
+| **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
+| **Dual LLM provider** | Cloud for quality, local for offline/free testing |
+| **Additive evaluation** | Keywords + LLM judge never contradict; either lighting a concept is always a win |
+
+---
+
+## Sessions
+
+Sessions are **ephemeral** — they live in server memory and are lost when the server restarts. There is no database. This is intentional: no student data is ever stored permanently.
+
+- Each session is keyed by `sessionId + cartridgeId`
+- Conversation history is capped at 30 messages (sliding window)
+- Restarting a question resets the session instantly
+
+---
+
+## The Circuit Breaker
+
+If the xAI API fails 3 consecutive times, MAESTRO automatically disables Grok and switches to a local response engine (keyword-based hints, misconception matching, 3-level escalation). The badge in the UI shows `local-fallback` when this happens.
+
+To re-enable Grok: switch provider via the UI dropdown or `POST /api/provider`. Switching back to xAI resets the failure counter.
+
+---
+
+## Frontend
+
+A single `public/index.html` file. No framework, no build step. Math equations are rendered by KaTeX (loaded from CDN).
+
+**Three-column layout:**
+
+```
+320px              1fr                  320px
+Question Bank  |  Main Panel       |  Concept Tracker
+               |  Diagram          |
+               |  Problem Text     |
+               |  Chat             |
+```
+
+Collapses to a single column below 1180px width, full-width stacked below 760px.
+
+**Visual design**: Warm paper background (`#f3efe6`), frosted-glass panels, Georgia serif font. Primary red `#b64828`, teal `#1a6b62`, gold `#d2a73b`.
+
+**Developer vs. student elements:**
+
+| Element | Audience | Notes |
+|---|---|---|
+| Diagram, Problem text, Chat | Student | Core tutoring experience |
+| Progress chip ("3 / 6 concepts") | Both | Visible during tutoring |
+| Question picker, Level tabs | Developer | For navigating all 47 questions |
+| Provider selector, Mode chip | Developer | Infrastructure diagnostics |
+| Concept tracker (right sidebar) | Developer | Full DAG view — students seeing this could game the system |
+
+In a student-facing deployment, the left sidebar, right sidebar, and provider controls should be hidden.

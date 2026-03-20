@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.0",
+  "cartridge_version": "6.1.0",
   "question_id": "s3q12",
   "question_type": "algebra",
   "question_title": "Polynomial Simplification (S3 Q12)",
@@ -32,7 +32,7 @@
       "choices": [
         "**Skip** — no worries",
         "**First term only** — I'll expand 3(12x − 5)² and you try the second part",
-        "**Just the answer** — 50x³ + 412x² − 358x + 75"
+        "**Just the answer** — but the technique is worth learning"
       ]
     },
     "clarification_responses": {
@@ -41,11 +41,8 @@
       "like_terms": "Like terms have the same exponent. Combine: 432x² + (−20x²) = 412x². And: −360x + 2x = −358x."
     }
   },
-  "diagram": {
-    "katex_html": "<div style=\"text-align:center; padding:20px; font-size:1.3em;\"><p style=\"margin-bottom:8px; color:#5a6660; font-size:0.75em; letter-spacing:0.1em; text-transform:uppercase;\">Simplify</p>$$\\large 3(12x - 5)^{2} + 2x(5x - 1)^{2}$$</div>",
-    "description": "Algebraic expression to simplify, rendered with KaTeX",
-    "svg_legacy": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"48\" fill=\"#b64828\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Simplify:</text><text x=\"260\" y=\"82\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">3(12x − 5)²  +  2x(5x − 1)²</text></svg>"
-  },
+  "diagram": null,
+  "diagram_visible": false,
   "guardrails": {
     "leakage_patterns": [
       "50x³ + 412x²",
@@ -122,7 +119,7 @@
         "412",
         "−358",
         "combine",
-        "add"
+        "add like terms"
       ],
       "depends_on": [
         "expands_first_term",
@@ -151,6 +148,5 @@
     }
   },
   "concept_tag": "Algebraic expressions — Polynomial expansion",
-  "study_tip": "When an expression has multiple squared binomials, expand each one fully BEFORE distributing the outer coefficient. This prevents sign errors.",
-  "diagram_visible": true
+  "study_tip": "When an expression has multiple squared binomials, expand each one fully BEFORE distributing the outer coefficient. This prevents sign errors."
 }

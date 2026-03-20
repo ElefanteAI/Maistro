@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.0",
+  "cartridge_version": "6.1.0",
   "question_id": "s3q19",
   "question_type": "statistics",
   "question_title": "Statistical Choices — Enriched Program (S3 Q19)",
@@ -41,7 +41,7 @@
       "choices": [
         "**Skip** — we'll move on",
         "**One group at a time** — let's do Group 1 completely, then Group 2",
-        "**Just the answer** — 5 students from each group"
+        "**Just the answer** — but understanding the method matters more"
       ]
     },
     "clarification_responses": {
@@ -84,7 +84,7 @@
       "description": "understands that students must meet BOTH criteria (above Q3 AND at least 8 above mean) to qualify",
       "evidence_keywords": [
         "both criteria",
-        "AND",
+        "both conditions",
         "above Q3",
         "8 above mean",
         "qualify"
@@ -108,6 +108,11 @@
       ],
       "state": "UNLIT",
       "formula_explanation": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48",
+      "numeric_validation": {
+        "expected": 80.48,
+        "tolerance": 0.1,
+        "feedback_if_wrong": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48"
+      },
       "misconceptions": {
         "wrong_count": "Each group has 21 students (count the data values). For Group 1: sum = 1690, mean = 1690/21 ≈ 80.48."
       }
@@ -141,6 +146,11 @@
       ],
       "state": "UNLIT",
       "formula_explanation": "n = 21 → median is 11th value = 79 for both groups\nUpper half = values at positions 12–21 (10 values)\nQ3 = average of 5th and 6th values in upper half\n\nGroup 1 upper: 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87.5\nGroup 2 upper: 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89",
+      "numeric_validation": {
+        "expected": 87.5,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "Group 1 Q3 = (86+89)/2 = 87.5\nGroup 2 Q3 = (89+89)/2 = 89"
+      },
       "misconceptions": {
         "wrong_Q3_method": "Q3 is the median of the UPPER HALF of the sorted data. With 21 values, the median is the 11th value. Q3 is the median of values 12–21, which is the average of the 16th and 17th values."
       }

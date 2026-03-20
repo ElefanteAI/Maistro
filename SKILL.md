@@ -1,12 +1,12 @@
-# SKILL: MAESTRO V6 — Cartridge-Based Socratic Math Tutor (v3.2)
+# SKILL: MAESTRO 6.1.0 — Cartridge-Based Socratic Math Tutor
 
 **Purpose**: Full-stack pattern for building, diagramming, and running V6-schema cartridges with Grok.  
 **Invoke when**: creating, editing, auditing, or debugging any cartridge JSON, diagram SVG, or tutor conversation flow.  
 **Validated on**: 47 Quebec CST problems — 20 Sec 3 (s3q01–s3q20) + 27 Sec 4 (q01–q27), all playable end-to-end.  
-**Schema**: V6.0 (see `docs/MAESTRO.md` for complete technical documentation).  
-**New in v3.2**: Anti-overfitting protocol, Sec4 redundancy pass (6 cartridges), S3Q14 diagram rebuild, cascade re-scan fix, lessons 50–53.
+**Schema**: V6.1.0 (see `docs/` for user documentation, `docs/dev/` for version history and agent prompt).  
+**New in 6.1.0**: `diagram_visible` field, formula-mode UI, unified X.Y.Z versioning across all files, CHANGELOG.md, install.sh, documentation revamp (5 user docs + docs/dev/), §22 Development Etiquette.
 
-> **Token budget note**: This file is ~13K tokens. For detailed schema, API, and UI field mapping, see `docs/MAESTRO.md` (~8K tokens) — load it only when needed. This file focuses on **rules and procedures**.
+> **Token budget note**: This file is ~13K tokens. For detailed schema, API, and UI field mapping, see `docs/architecture.md`, `docs/cartridges.md`, and `docs/api.md` — load them only when needed. This file focuses on **rules and procedures**.
 
 ---
 
@@ -28,7 +28,7 @@ Browser (SPA)              Express.js (server.js)         Grok (xAI API)
 | `server.js` | Express backend — cartridge loader (auto-discovers level subdirs), Grok chat, concept engine, session store |
 | `public/index.html` | Frontend SPA — 3-column layout, diagram pane, chat, concept tracker (groups questions by level) |
 | `data/cartridges/sec3/*.json` | 20 Sec 3 cartridge JSONs (s3q01–s3q20) |
-| `data/cartridges/sec4/*.json` | 27 Sec 4 cartridge JSONs (q01–q27) |
+| `data/cartridges/sec4/*.json` | 27 Sec 4 cartridge JSONs (s4q01–s4q27) |
 | `data/diagrams/{sec3,sec4}/` | Extracted SVGs from cartridges (synced, 2 naming styles each) |
 | `data/images/` | Extracted PNGs/JPEGs from source .docx (Sec 4 questions) |
 
@@ -45,16 +45,16 @@ Browser (SPA)              Express.js (server.js)         Grok (xAI API)
 
 ---
 
-## 3. Cartridge Schema (V6)
+## 3. Cartridge Schema (V6.1.0)
 
 Every cartridge JSON must contain:
 
 ```json
 {
-  "cartridge_version": "6.0",
-  "question_id": "q01",
+  "cartridge_version": "6.1.0",
+  "question_id": "s4q01",
   "question_type": "linear_relations|geometry|trigonometry|statistics|algebra|probability",
-  "question_title": "Human-readable title (Q01)",
+  "question_title": "Human-readable title (S4Q01)",
   "problem_text": "Full problem statement with formatting",
   "strategy_overview": "Brief description of the solving approach",
   "final_answer": "The correct answer (hidden from student until all concepts LIT)",
@@ -823,3 +823,63 @@ LIT → (terminal)  (never reverts)
 - **v3.0** (Mar 18 2026): Added §15 Cartridge Anatomy (complete UI→JSON field mapping for all 5 UI sections), §16 Problem Text Fidelity (verbatim rules, what goes in vs. out, common hallucinations), §17 Conversation Section Rules (gold tip bubble sourcing, intro_hook rules, engagement answer-leak prevention), §18 Lessons 35–43. Fixed S3Q20 `problem_text` (3 hallucinations removed: diagram measurements in text, graph data points in text, paraphrased wording) and `intro_hook` (strategy leak + measurement leak removed). This update codifies the separation between what the student reads (Problem), what the student sees (Diagram), and what the student interacts with (Conversation).
 - **v3.1** (Mar 18 2026): Concept Engine v2 — fixed 3 systemic bugs discovered through Q10 analysis. (1) Unicode normalization: 157 keywords across 47 cartridges used Unicode superscripts that never matched ASCII student input; added `normalizeUnicode()` to both sides. (2) Dual-pipeline eval: keyword matching and LLM-as-Judge now run additively (both fire, union of evidence), not exclusively (one or the other). (3) Session lifecycle: sessions now have a defined end state with sequential reflection questions, `session_complete` API flag, and Next Question button. Added word-boundary matching for short keywords (70+ instances). Added §20 Concept Engine Architecture. Lessons 44–49.
 - **v3.2** (Mar 18 2026): Quality pass — cascade re-scan bug (second `advanceConcepts()` after LLM eval), S3Q19 keyword gap, Sec4 redundancy pass (Q02/Q03/Q10/Q12/Q16/Q18 — 5 intro_hooks trimmed, Q03 diagram nulled, Q16 diagram rebuilt as coordinate graph), S3Q14 diagram rebuilt (clean geometry, no solving-hint annotations). Added §19 Anti-Overfitting Protocol. Condensed §15 (moved field mapping to `docs/MAESTRO.md`). Lessons 50–53.
+- **v3.3** (Mar 19 2026): Documentation revamp — monolithic `docs/MAESTRO.md` split into 5 user-facing docs (`installation.md`, `cartridges.md`, `architecture.md`, `api.md`, `student-simulator.md`) and `docs/dev/` subfolder (`version-history.md`, `agent-prompt.md`). Root `STATUS.md` and `maestro_system_prompt.md` deleted. Added §22 Development Etiquette.
+
+---
+
+## 22. Development Etiquette
+
+This section governs how ALL changes to MAESTRO must be made — code, content, or documentation. Violating these rules creates technical debt that compounds across a 47-cartridge system.
+
+### 22.1 Documentation: Solid, Not Redundant
+
+**One source of truth per topic. Enforce it.**
+
+| Rule | What this means in practice |
+|---|---|
+| **No duplicate content** | If a fact lives in `docs/cartridges.md`, it does not also live in `README.md`, `SKILL.md`, or a cartridge comment. Update one place, not three. |
+| **No stale references** | Every file path, section link, and version number in documentation must reflect the current state. If a file is renamed or deleted, ALL references to it must be updated in the same change. |
+| **Docs live in `docs/`** | User-facing documentation belongs in `docs/`. Developer internals belong in `docs/dev/`. No `.md` files at the root except `README.md` and `SKILL.md`. |
+| **`SKILL.md` owns rules** | Procedures, protocols, and lessons learned belong here. They do not get duplicated in inline code comments or README sections. |
+| **`README.md` owns orientation** | The README is the entry point, not an encyclopedia. It explains what MAESTRO is and links to details. Detailed content belongs in `docs/`. |
+
+### 22.2 Documentation: Updated and Relevant
+
+**A doc that's wrong is worse than no doc.**
+
+- When you change a cartridge schema field: update `docs/cartridges.md` and `docs/dev/agent-prompt.md`.
+- When you change an API endpoint: update `docs/api.md`.
+- When you fix a systemic bug or add a protocol: add a lesson to this file (`SKILL.md`) and a changelog entry to `docs/dev/version-history.md`.
+- When you change the file structure: update the repository tree in `README.md`.
+- **Never** close a task without checking whether any documentation refers to the thing you changed.
+
+### 22.3 Documentation: Efficient and Clear
+
+**Every sentence must earn its place.**
+
+- Write for the reader's first encounter — assume they've never seen the codebase.
+- Use tables for comparisons, code blocks for examples, bullets for lists of distinct items.
+- Don't re-explain something already covered in another doc — link to it instead.
+- No filler phrases: "as mentioned above", "it is important to note", "please be aware".
+- Section headers must describe what's in the section, not how important it is.
+- If a section has grown past its original purpose, split it — don't append.
+
+### 22.4 Code Changes: Minimal and Intentional
+
+**Change the minimum needed to achieve the goal.**
+
+- No refactoring adjacent code while fixing an unrelated bug.
+- No adding comments to code you didn't change.
+- No expanding error handling for scenarios that don't exist yet.
+- No creating helper functions for something used exactly once.
+- If a fix requires touching 5+ files, question whether the abstraction is right before proceeding.
+
+### 22.5 Change Discipline
+
+**Each change must be complete, verified, and recorded.**
+
+1. **Complete**: the change works end-to-end (file → server → API → browser) — not just in the source file.
+2. **Verified**: the live system reflects the change. Don't trust file content alone — restart and check.
+3. **Recorded**: if the change reveals a new rule or fixes a repeating pattern, add it to `SKILL.md §9` (Lessons Learned) and `docs/dev/version-history.md`.
+
+A change that is done but undocumented is one incident away from being repeated.

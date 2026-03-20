@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <title>MAESTRO V6 Tutor</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
@@ -27,7 +28,7 @@
 
       body {
         margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         color: var(--ink);
         background:
           radial-gradient(circle at top left, rgba(182, 72, 40, 0.16), transparent 28%),
@@ -268,36 +269,10 @@
         border-radius: 14px;
       }
 
-      .problem-copy {
-        white-space: pre-wrap;
-        line-height: 1.6;
-        font-size: 16px;
-      }
-
-      /* Formula-mode: enhanced math display when diagram is hidden */
-      .problem-card.formula-mode .problem-copy {
-        font-size: 17px;
-        line-height: 1.75;
-      }
-      .problem-card.formula-mode .problem-copy .katex-display {
-        margin: 20px 0;
-        font-size: 1.35em;
-      }
-      .problem-card.formula-mode .formula-badge {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 999px;
-        background: rgba(182, 72, 40, 0.10);
-        border: 1px solid rgba(182, 72, 40, 0.22);
-        font-size: 11px;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--accent);
-        font-weight: 700;
-        margin-bottom: 10px;
-      }
-      .problem-card:not(.formula-mode) .formula-badge {
-        display: none;
+      /* Problem card — all visual styles are forced inline by renderProblem() */
+      .problem-card .katex-display {
+        margin: 24px 0;
+        font-size: 1.4em;
       }
 
       /* chat-log, message, typing styles are below in the Chat Polish section */
@@ -358,8 +333,35 @@
         align-items: center;
         gap: 8px;
         margin-bottom: 4px;
-        font-size: 14px;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .concept .concept-name {
+        flex: 1;
+        min-width: 0;
+      }
+      .concept .concept-status {
+        font-size: 10px;
         font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+      .concept.unlit .concept-status {
+        background: rgba(0,0,0,0.05);
+        color: var(--muted);
+      }
+      .concept.blocked .concept-status {
+        background: rgba(26,107,98,0.12);
+        color: var(--accent-2);
+      }
+      .concept.lit .concept-status {
+        background: rgba(210,167,59,0.15);
+        color: #8a6d1b;
       }
 
       .concept .concept-icon {
@@ -374,11 +376,6 @@
         transition: all 0.3s ease;
       }
 
-      .concept .concept-desc {
-        font-size: 13px;
-        line-height: 1.45;
-      }
-
       /* UNLIT → Upcoming */
       .concept.unlit {
         opacity: 0.4;
@@ -388,25 +385,16 @@
         background: #b7b5af;
         color: #fff;
       }
-      .concept.unlit .concept-desc {
-        filter: blur(1.5px);
-      }
 
       /* BLOCKED → Current Focus */
       .concept.blocked {
         opacity: 1;
         border-color: rgba(26, 107, 98, 0.5);
         background: rgba(26, 107, 98, 0.08);
-        animation: concept-glow 2.2s ease-in-out infinite;
       }
       .concept.blocked .concept-icon {
         background: var(--accent-2);
         color: #fff;
-      }
-
-      @keyframes concept-glow {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(26, 107, 98, 0); }
-        50% { box-shadow: 0 0 14px 3px rgba(26, 107, 98, 0.22); }
       }
 
       /* LIT → Mastered */
@@ -451,6 +439,128 @@
         height: 10px;
         border-radius: 999px;
       }
+
+      /* ── View Toggle ── */
+      .view-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border-radius: 999px;
+        background: rgba(210, 167, 59, 0.10);
+        border: 1px solid rgba(210, 167, 59, 0.30);
+        padding: 3px;
+        cursor: pointer;
+      }
+      .view-toggle-option {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-family: inherit;
+        font-weight: 600;
+        border: none;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+        position: relative;
+        z-index: 1;
+      }
+      .view-toggle-option.active {
+        background: var(--accent-3);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(210, 167, 59, 0.28);
+      }
+
+      /* ── KPI Dashboard (Tutor View only) ── */
+      .kpi-panel {
+        display: none;
+        margin-top: 14px;
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(210, 167, 59, 0.06);
+        border: 1px solid rgba(210, 167, 59, 0.18);
+      }
+      body.tutor-view .kpi-panel { display: block; }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .kpi-stat {
+        text-align: center;
+        padding: 10px 6px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.6);
+        border: 1px solid var(--line);
+      }
+      .kpi-stat .kpi-value {
+        font-size: 22px;
+        font-weight: 800;
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .kpi-stat .kpi-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        line-height: 1.3;
+      }
+      .kpi-stat .kpi-tag {
+        font-size: 9px;
+        margin-top: 4px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+      .kpi-stat .kpi-tag.tag-good { background: rgba(26,107,98,0.12); color: var(--accent-2); }
+      .kpi-stat .kpi-tag.tag-warn { background: rgba(182,72,40,0.12); color: var(--accent); }
+      .kpi-stat .kpi-tag.tag-gold { background: rgba(210,167,59,0.15); color: #8a6d1b; }
+      .kpi-stat.warn .kpi-value { color: var(--accent); }
+      .kpi-stat.good .kpi-value { color: var(--accent-2); }
+      .kpi-stat.gold .kpi-value { color: var(--accent-3); }
+
+      /* Mastery ring */
+      .mastery-ring {
+        width: 56px; height: 56px;
+        margin: 0 auto 4px;
+        position: relative;
+      }
+      .mastery-ring svg {
+        width: 56px; height: 56px;
+        transform: rotate(-90deg);
+      }
+      .mastery-ring .ring-bg {
+        fill: none; stroke: var(--line); stroke-width: 5;
+      }
+      .mastery-ring .ring-fill {
+        fill: none; stroke: var(--accent-3); stroke-width: 5;
+        stroke-linecap: round;
+        transition: stroke-dashoffset 0.6s ease;
+      }
+      .mastery-ring .ring-text {
+        position: absolute; inset: 0;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 13px; font-weight: 800;
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--accent-3);
+      }
+
+      /* ── Concept cards: Student vs Tutor view ── */
+      .concept .concept-id {
+        font-size: 9px;
+        color: var(--muted);
+        opacity: 0.45;
+        margin-top: 3px;
+        padding: 2px 8px;
+        background: rgba(0,0,0,0.04);
+        border-radius: 6px;
+        display: none;
+        width: fit-content;
+      }
+      body.tutor-view .concept .concept-id { display: block; }
 
       /* ── Engine Toggle ── */
       .engine-toggle {
@@ -585,6 +695,148 @@
           grid-template-columns: 1fr;
         }
       }
+
+      /* ── Focus States ── */
+      :focus-visible {
+        outline: 2px solid var(--accent-2);
+        outline-offset: 2px;
+      }
+      button:focus-visible,
+      textarea:focus-visible {
+        box-shadow: 0 0 0 4px rgba(26, 107, 98, 0.18);
+      }
+
+      /* ── Reduced Motion ── */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ── Dark Mode ── */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121418;
+          --paper: rgba(28, 32, 40, 0.92);
+          --ink: #e2ddd4;
+          --muted: #9a958c;
+          --line: rgba(255, 255, 255, 0.1);
+          --shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+        }
+        body {
+          background:
+            radial-gradient(circle at top left, rgba(182, 72, 40, 0.1), transparent 28%),
+            radial-gradient(circle at top right, rgba(26, 107, 98, 0.1), transparent 32%),
+            linear-gradient(180deg, #161a22 0%, #0e1014 100%);
+        }
+        textarea {
+          background: rgba(28, 32, 40, 0.8);
+          border-color: var(--line);
+          color: var(--ink);
+        }
+        .question-btn {
+          background: rgba(28, 32, 40, 0.6);
+          color: var(--ink);
+        }
+        .question-btn:hover,
+        .question-btn.active {
+          background: rgba(55, 45, 35, 0.9);
+        }
+        .status-chip {
+          background: rgba(28, 32, 40, 0.6);
+        }
+        .engine-toggle {
+          background: rgba(255, 255, 255, 0.06);
+        }
+        .engine-toggle-option.active {
+          background: var(--ink);
+          color: #121418;
+        }
+        .message.user {
+          background: rgba(255, 255, 255, 0.06);
+          border-color: rgba(255, 255, 255, 0.08);
+        }
+        .message.assistant {
+          background: rgba(28, 32, 40, 0.8);
+          border-color: rgba(182, 72, 40, 0.18);
+        }
+        .message.tip {
+          background: rgba(210, 167, 59, 0.08);
+          border-color: rgba(210, 167, 59, 0.18);
+        }
+        .typing-indicator {
+          background: rgba(28, 32, 40, 0.8);
+          border-color: rgba(182, 72, 40, 0.18);
+        }
+        .concept {
+          background: rgba(28, 32, 40, 0.6);
+        }
+        .concept.blocked {
+          background: rgba(26, 107, 98, 0.15);
+        }
+        .concept.lit {
+          background: rgba(210, 167, 59, 0.15);
+        }
+        .level-tab {
+          background: rgba(28, 32, 40, 0.5);
+          color: var(--muted);
+        }
+        .level-tab:hover {
+          background: rgba(182, 72, 40, 0.12);
+        }
+        .level-tab.active {
+          background: var(--accent);
+          color: #fff;
+        }
+        .diagram-stage {
+          background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,244,236,0.96));
+          border-color: var(--line);
+        }
+        .diagram-stage .subtle {
+          color: #5a6660;
+        }
+        .kpi-panel {
+          background: rgba(210, 167, 59, 0.04);
+          border-color: rgba(210, 167, 59, 0.15);
+        }
+        .kpi-stat {
+          background: rgba(28, 32, 40, 0.5);
+        }
+        .view-toggle {
+          background: rgba(210, 167, 59, 0.08);
+          border-color: rgba(210, 167, 59, 0.22);
+        }
+        /* Premium badge — dark mode */
+        #problem-badge {
+          background: rgba(26, 107, 98, 0.18) !important;
+          color: #5dd9c4 !important;
+        }
+        #problem-copy {
+          color: var(--ink) !important;
+        }
+        .mastery-ring .ring-text {
+          color: #e8c55a !important;
+        }
+        .kpi-tag.tag-good {
+          background: rgba(26,107,98,0.2) !important;
+          color: #5dd9c4 !important;
+        }
+        .kpi-tag.tag-warn {
+          background: rgba(182,72,40,0.2) !important;
+          color: #e8845a !important;
+        }
+        .kpi-tag.tag-gold {
+          background: rgba(210,167,59,0.2) !important;
+          color: #e8c55a !important;
+        }
+        .concept .concept-name { color: var(--ink); }
+        .concept.unlit .concept-status { background: rgba(255,255,255,0.06); }
+        .concept.blocked .concept-status { background: rgba(26,107,98,0.2); color: #5dd9c4; }
+        .concept.lit .concept-status { background: rgba(210,167,59,0.2); color: #e8c55a; }
+        }
+      }
     </style>
   </head>
   <body>
@@ -612,9 +864,13 @@
             <p id="hero-subtitle" class="subtle">Choose a cartridge to begin. Diagrams, prompts, and concept tracking update live.</p>
           </div>
           <div class="hero-metrics">
+            <div class="view-toggle" id="view-toggle">
+              <button class="view-toggle-option active" data-view="student">🎓 Student</button>
+              <button class="view-toggle-option" data-view="tutor">🔬 Tutor</button>
+            </div>
             <div class="engine-toggle" id="engine-toggle">
-              <button class="engine-toggle-option active" data-provider="xai">☁️ Cloud Engine</button>
-              <button class="engine-toggle-option" data-provider="ollama">🔋 Local Engine</button>
+              <button class="engine-toggle-option active" data-provider="xai">☁️ Online (Fast)</button>
+              <button class="engine-toggle-option" data-provider="ollama">🔋 Offline (No Internet)</button>
             </div>
             <span id="status-mode" class="status-chip">Mode: checking</span>
             <span id="status-health" class="status-chip">Server: checking</span>
@@ -632,17 +888,8 @@
         </section>
 
         <section class="panel problem-card" id="problem-card">
-          <div class="eyebrow">Problem</div>
-          <div class="formula-badge" id="formula-badge"></div>
-          <div id="topic-badge" style="display:none; margin-bottom:10px;">
-            <span style="display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(210,167,59,0.18); border:1px solid rgba(210,167,59,0.35); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8a6d1b; font-weight:700;"></span>
-          </div>
-          <h2>Prompt</h2>
-          <div id="problem-copy" class="problem-copy subtle">Waiting for a cartridge.</div>
-          <div id="study-tip" style="display:none; margin-top:14px; padding:12px 16px; border-radius:14px; background:rgba(26,107,98,0.08); border:1px solid rgba(26,107,98,0.18); font-size:14px; line-height:1.55;">
-            <strong style="color:var(--accent-2); font-size:12px; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:6px;">💡 Study Tip</strong>
-            <span id="study-tip-text"></span>
-          </div>
+          <div id="problem-badge" style="display:none;"></div>
+          <div id="problem-copy"></div>
         </section>
 
         <section class="panel chat-card">
@@ -667,6 +914,29 @@
           <span><i class="swatch" style="background:#1a6b62"></i>Current Focus</span>
           <span><i class="swatch" style="background:#d2a73b"></i>Mastered</span>
         </div>
+        <div class="kpi-panel" id="kpi-panel">
+          <div style="font-family:Georgia,'Times New Roman',serif; font-size:14px; color:var(--accent-3); font-weight:700; margin-bottom:12px;">How is this student doing?</div>
+          <div class="kpi-grid">
+            <div class="kpi-stat gold" style="grid-column:1/3;">
+              <div class="mastery-ring" id="mastery-ring">
+                <svg viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="22"/><circle class="ring-fill" id="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23"/></svg>
+                <div class="ring-text" id="ring-text">0%</div>
+              </div>
+              <div class="kpi-label">Mastery Progress</div>
+              <div class="kpi-tag tag-gold" id="kpi-mastery-tag">Not started</div>
+            </div>
+            <div class="kpi-stat good">
+              <div class="kpi-value" id="kpi-turns">0</div>
+              <div class="kpi-label">Conversation</div>
+              <div class="kpi-tag tag-good" id="kpi-turns-tag">Turns</div>
+            </div>
+            <div class="kpi-stat" id="kpi-momentum-box">
+              <div class="kpi-value" id="kpi-momentum">—</div>
+              <div class="kpi-label">Momentum</div>
+              <div class="kpi-tag" id="kpi-momentum-tag">Awaiting input</div>
+            </div>
+          </div>
+        </div>
         <div id="concept-list" class="concept-list"></div>
       </aside>
     </div>
@@ -679,7 +949,12 @@
         conceptStates: {},
         providerLabel: 'checking',
         currentLevel: 'sec3',
-        questionIds: [],   // ordered list of question IDs for next-question nav
+        questionIds: [],
+        tutorView: false,
+        sessionTurns: 0,
+        staleTurns: 0,
+        conceptsLitThisSession: 0,
+        lastLitCount: 0,
       };
 
       const els = {
@@ -692,10 +967,6 @@
         diagramTitle: document.getElementById('diagram-title'),
         diagramCaption: document.getElementById('diagram-caption'),
         diagramStage: document.getElementById('diagram-stage'),
-        problemCopy: document.getElementById('problem-copy'),
-        topicBadge: document.getElementById('topic-badge'),
-        studyTip: document.getElementById('study-tip'),
-        studyTipText: document.getElementById('study-tip-text'),
         chatLog: document.getElementById('chat-log'),
         messageInput: document.getElementById('message-input'),
         sendBtn: document.getElementById('send-btn'),
@@ -742,16 +1013,54 @@
         els.chatLog.scrollTop = els.chatLog.scrollHeight;
       }
 
-      function renderProblem(copy) {
-        if (!copy) {
-          els.problemCopy.textContent = 'No problem loaded.';
-          return;
+      // === CX-FIRST PROBLEM RENDER — single authoritative function ===
+      function renderProblem(cartridge) {
+        const badge = document.getElementById('problem-badge');
+        const copy  = document.getElementById('problem-copy');
+        if (!cartridge || !copy) return;
+
+        // ── Badge: calm teal pill ──
+        const label = (cartridge.concept_tag || cartridge.problem_title || cartridge.title || '')
+          .replace(/— NO DIAGRAM/gi, '').replace(/- NO DIAGRAM/gi, '').trim();
+        if (label && badge) {
+          badge.textContent = label;
+          badge.style.cssText = `
+            display: inline-block;
+            padding: 8px 18px;
+            margin-bottom: 1.4rem;
+            border-radius: 999px;
+            background: rgba(26,107,98,0.07);
+            color: #1a6b62;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            box-shadow: none;
+            border: none;
+          `;
+        } else if (badge) {
+          badge.style.display = 'none';
         }
-        const escaped = escapeHtml(copy);
-        els.problemCopy.innerHTML = escaped
+
+        // ── Problem text: Georgia, generous line-height, zero clipping ──
+        const text = cartridge.problem_text || '';
+        const escaped = escapeHtml(text);
+        copy.innerHTML = escaped
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
           .replace(/\n/g, '<br>');
-        renderMath(els.problemCopy);
+        copy.style.cssText = `
+          font-family: Georgia, 'Times New Roman', serif;
+          font-size: 1.12rem;
+          line-height: 1.82;
+          color: #2c2c2c;
+          word-break: break-word;
+          overflow-wrap: break-word;
+          white-space: pre-wrap;
+          max-width: 100%;
+          padding: 0;
+        `;
+        renderMath(copy);
       }
 
       function renderDiagram(diagram, neutralLabel) {
@@ -759,8 +1068,8 @@
         els.diagramStage.innerHTML = '';
 
         if (!diagram) {
-          els.diagramCaption.textContent = 'No diagram payload was provided for this cartridge.';
-          els.diagramStage.innerHTML = '<p class="subtle">No diagram available.</p>';
+          els.diagramCaption.textContent = 'This question is text-only.';
+          els.diagramStage.innerHTML = '<p class="subtle">Focus on the problem text.</p>';
           return;
         }
 
@@ -824,14 +1133,18 @@
             card = existingCards[i];
           }
 
+          const stepNum = i + 1;
+          // Clean concept name: use description, else humanize the key
+          const cleanName = concept?.description
+            || id.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
           card.className = `concept ${statusClass}`;
           card.innerHTML = `
             <div class="concept-label">
               <span class="concept-icon">${iconMap[statusClass]}</span>
-              ${escapeHtml(concept?.description || id)}
+              <span class="concept-name">${escapeHtml(cleanName)}</span>
+              <span class="concept-status">${labelMap[statusClass]}</span>
             </div>
-            <div class="concept-desc">${escapeHtml(id)}</div>
-            <div class="muted-note">${labelMap[statusClass]}</div>
+            <div class="concept-id">${escapeHtml(id)}</div>
           `;
 
           // Trigger pop animation when transitioning to LIT
@@ -921,47 +1234,42 @@
         });
       }
 
+      // Guard: each startQuestion gets a unique token; stale calls abort silently
+      let _activeRequestToken = 0;
+
       async function startQuestion(id) {
+        const myToken = ++_activeRequestToken;
         state.currentId = id;
         state.masteryShown = false;
         state.nextQuestionShown = false;
         state._prevConceptStates = {};
         state.sessionId = `session-${Date.now()}`;
+        state.sessionTurns = 0;
+        state.staleTurns = 0;
+        state.conceptsLitThisSession = 0;
+        state.lastLitCount = 0;
         setActiveQuestion(id);
         els.chatLog.innerHTML = '';
+        hideTypingIndicator();
 
         try {
         const cartridge = await fetchJson(`/api/cartridge/${id}`);
+        if (myToken !== _activeRequestToken) return; // user clicked another question
+
         state.currentCartridge = cartridge;
-        renderProblem(cartridge.problem_text);
+
+        // Single authoritative render — badge + problem text + inline styles
+        renderProblem(cartridge);
 
         const qLabel = (cartridge.question_id || id).toUpperCase();
 
-        // Diagram visibility — use neutral label (question ID), never the answer-spoiling title
-        const problemCard = document.getElementById('problem-card');
-        const formulaBadge = document.getElementById('formula-badge');
+        // Diagram visibility
         if (cartridge.diagram_visible === false) {
           els.diagramCard.style.display = 'none';
-          problemCard.classList.add('formula-mode');
-          const topic = cartridge.concept_tag || 'Formula';
-          formulaBadge.textContent = topic + ' \u00b7 No Diagram';
         } else {
           els.diagramCard.style.display = '';
-          problemCard.classList.remove('formula-mode');
-          formulaBadge.textContent = '';
           renderDiagram(cartridge.diagram, qLabel);
         }
-
-        // Topic badge (concept_tag)
-        if (cartridge.concept_tag) {
-          els.topicBadge.style.display = '';
-          els.topicBadge.querySelector('span').textContent = cartridge.concept_tag;
-        } else {
-          els.topicBadge.style.display = 'none';
-        }
-
-        // Study tip — removed from Problem section; delivered in Chat section below
-        els.studyTip.style.display = 'none';
 
         els.heroSubtitle.textContent = `${qLabel} · ${cartridge.question_type}`;
 
@@ -974,11 +1282,13 @@
           body: JSON.stringify({ cartridge_id: id, session_id: state.sessionId }),
         });
 
+        if (myToken !== _activeRequestToken) return; // user clicked another question
         hideTypingIndicator();
 
         state.conceptStates = intro.concept_states || {};
         renderConcepts();
         updateProgress(intro.lit_count || 0, intro.total_concepts || 0);
+        updateKPIs();
 
         // Deliver concept + formulas + study tip in the Chat section (not in Problem section)
         if (cartridge.concept_tag || cartridge.study_tip || cartridge.formulas) {
@@ -991,6 +1301,7 @@
 
         appendMessage('assistant', intro.response);
         } catch (error) {
+          if (myToken !== _activeRequestToken) return;
           appendMessage('assistant', `Failed to load question: ${error.message}`);
         }
       }
@@ -1016,8 +1327,13 @@
           });
 
           state.conceptStates = data.concept_states || {};
+          state.sessionTurns++;
+          const newLit = data.lit_count || 0;
+          if (newLit === state.lastLitCount) state.staleTurns++;
+          state.lastLitCount = newLit;
           renderConcepts();
-          updateProgress(data.lit_count || 0, data.total_concepts || 0);
+          updateProgress(newLit, data.total_concepts || 0);
+          updateKPIs();
           els.statusMode.textContent = `Mode: ${data.mode === 'grok' ? state.providerLabel : 'Local fallback'}`;
 
           hideTypingIndicator();
@@ -1072,6 +1388,59 @@
         const dots = document.getElementById('typing-dots');
         if (dots) dots.remove();
       }
+
+      // View toggle (Student / Tutor)
+      function updateKPIs() {
+        const total = state.currentCartridge?.concept_order?.length || 0;
+        const litCount = Object.values(state.conceptStates).filter(s => s === 'LIT').length;
+        const pct = total > 0 ? Math.round((litCount / total) * 100) : 0;
+
+        // Mastery ring
+        const circumference = 2 * Math.PI * 22; // r=22
+        const offset = circumference - (pct / 100) * circumference;
+        document.getElementById('ring-fill').style.strokeDashoffset = offset;
+        document.getElementById('ring-text').textContent = `${pct}%`;
+        const masteryTag = document.getElementById('kpi-mastery-tag');
+        if (litCount === 0) { masteryTag.textContent = 'Not started'; masteryTag.className = 'kpi-tag'; }
+        else if (litCount >= total) { masteryTag.textContent = 'All concepts mastered!'; masteryTag.className = 'kpi-tag tag-gold'; }
+        else { masteryTag.textContent = `${litCount} of ${total} concepts`; masteryTag.className = 'kpi-tag tag-good'; }
+
+        // Turns + efficiency tag
+        document.getElementById('kpi-turns').textContent = state.sessionTurns;
+        const turnsTag = document.getElementById('kpi-turns-tag');
+        if (state.sessionTurns === 0) { turnsTag.textContent = 'Turns'; turnsTag.className = 'kpi-tag tag-good'; }
+        else if (litCount > 0 && state.sessionTurns / litCount <= 3) { turnsTag.textContent = 'Efficient'; turnsTag.className = 'kpi-tag tag-good'; }
+        else if (litCount > 0) { turnsTag.textContent = 'Needs polish'; turnsTag.className = 'kpi-tag tag-warn'; }
+        else { turnsTag.textContent = 'Warming up'; turnsTag.className = 'kpi-tag'; }
+
+        // Momentum (inverse of stale)
+        const stalePct = state.sessionTurns > 0 ? Math.round((state.staleTurns / state.sessionTurns) * 100) : 0;
+        const momentumBox = document.getElementById('kpi-momentum-box');
+        const momentumTag = document.getElementById('kpi-momentum-tag');
+        if (state.sessionTurns === 0) {
+          document.getElementById('kpi-momentum').textContent = '—';
+          momentumBox.className = 'kpi-stat';
+          momentumTag.textContent = 'Awaiting input'; momentumTag.className = 'kpi-tag';
+        } else if (stalePct <= 30) {
+          document.getElementById('kpi-momentum').textContent = 'Flowing';
+          momentumBox.className = 'kpi-stat good';
+          momentumTag.textContent = 'Great pace'; momentumTag.className = 'kpi-tag tag-good';
+        } else {
+          document.getElementById('kpi-momentum').textContent = 'Stalling';
+          momentumBox.className = 'kpi-stat warn';
+          momentumTag.textContent = `${stalePct}% idle turns`; momentumTag.className = 'kpi-tag tag-warn';
+        }
+      }
+
+      document.getElementById('view-toggle').addEventListener('click', (e) => {
+        const btn = e.target.closest('.view-toggle-option');
+        if (!btn || btn.classList.contains('active')) return;
+        document.querySelectorAll('.view-toggle-option').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.tutorView = btn.dataset.view === 'tutor';
+        document.body.classList.toggle('tutor-view', state.tutorView);
+        updateKPIs();
+      });
 
       // Provider switch (pill toggle)
       els.engineToggle.addEventListener('click', async (e) => {

@@ -2,56 +2,46 @@
 
 **Math Assistive Engine for Socratic Tutoring and Reasoning Orchestration**
 
-MAESTRO is a Socratic math tutoring system for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students to discover solutions through questioning (never giving answers directly), and tracks conceptual understanding via a live dependency graph.
+MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges** · **280 concepts** · **467 solution steps** · **Sec 3 + Sec 4 CST**
+**47 cartridges · 280 concepts · 467 solution steps · Sec 3 + Sec 4 CST**
 
 ---
 
 ## Quick Start
 
 ```bash
-# 1. Clone
+# 1. Clone and install
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
-
-# 2. Install (4 dependencies: express, cors, dotenv, openai)
 npm install
 
-# 3. Configure
+# 2. Configure — add your API key (or use Ollama for free local inference)
 cp .env.example .env
-# Edit .env — add your xAI API key (or use Ollama for free local inference)
 
-# 4. Run
+# 3. Run
 npm start          # → http://localhost:3001
-npm run dev        # → same, with hot reload (--watch)
 ```
 
-### LLM Providers
+**Need a step-by-step walkthrough?** → [docs/installation.md](docs/installation.md)
 
 | Provider | Model | Setup | Cost |
-|----------|-------|-------|------|
-| **xAI Grok** (primary) | `grok-4-1-fast-reasoning` | Set `XAI_API_KEY` in `.env` | ~$0.002–0.005/turn |
-| **Ollama** (fallback) | `qwen3.5:9b` (configurable) | Install [Ollama](https://ollama.com), pull model | Free |
+|---|---|---|---|
+| **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Set `XAI_API_KEY` in `.env` | ~$0.002–0.005/turn |
+| **Ollama** (free, offline) | `qwen3.5:9b` | Install Ollama, run `ollama pull qwen3.5:9b` | Free |
 
-Switch providers at runtime via the UI dropdown or `POST /api/provider`.
+Switch providers at runtime via the UI dropdown — no restart needed.
 
 ---
 
 ## What It Does
 
-1. **Presents** exam-quality math problems with SVG diagrams traced from real exam booklets
-2. **Guides** students through the Socratic method — asking questions, never giving answers
-3. **Tracks** conceptual mastery via a dependency graph (UNLIT → BLOCKED → LIT)
-4. **Adapts** to student behavior — escalating hints for stuck students, correcting misconceptions, re-engaging disengaged students
-5. **Prevents** answer leakage at every surface — diagrams, titles, tutor messages, API responses
+- **Presents** real exam problems with SVG diagrams traced from official Quebec CST booklets
+- **Guides** students through the Socratic method — asking questions, never giving answers directly → [How it works](docs/architecture.md)
+- **Tracks** conceptual mastery via a live dependency graph (⬜ Unlit → 🔶 Blocked → ✅ Lit) → [Concept engine](docs/architecture.md#the-concept-tracker)
+- **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
 
-### What It Does NOT Do
-
-- Not a calculator or homework solver
-- Does not grade student work
-- Does not store student data (sessions are ephemeral, in-memory)
-- Does not generate new problems — all content is hand-crafted from real exam materials
+**What it does NOT do**: calculate answers, grade work, store student data, or generate new problems. All 47 questions are hand-crafted from real exam materials.
 
 ---
 
@@ -76,8 +66,7 @@ Switch providers at runtime via the UI dropdown or `POST /api/provider`.
 │  Cartridge Loader ─── Auto-discovers data/cartridges/{level}/   │
 │  Session Store ────── In-memory Map (ephemeral, no DB)          │
 │  Concept Engine ───── DAG: UNLIT → BLOCKED → LIT               │
-│  Dual Evaluator ───── Keywords (always) + LLM-as-Judge (when   │
-│                        available) — additive, never exclusive   │
+│  Dual Evaluator ───── Keywords (always) + LLM-as-Judge          │
 │  System Prompt ────── Rebuilt per-turn with live concept states  │
 │  Guardrails ─────── Anti-leakage pattern injection              │
 └─────────────────────────┬───────────────────────────────────────┘
@@ -89,15 +78,26 @@ Switch providers at runtime via the UI dropdown or `POST /api/provider`.
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### Key Design Decisions
+→ Full architecture details: [docs/architecture.md](docs/architecture.md)
 
-| Decision | Rationale |
-|----------|-----------|
-| Single HTML file, no build step | Zero-friction deployment — any static host works |
-| In-memory sessions | No database needed; privacy by design |
-| Cartridge JSON = single source of truth | Content, diagrams, solutions, pedagogy in one auditable file |
-| Auto-discover level directories | Adding `sec5/` is just dropping JSON files in a new folder |
-| Dual LLM provider | Cloud for quality, local for offline/free development |
+---
+
+## Key Concepts
+
+### Cartridges
+Each of the 47 questions is a self-contained JSON file — problem, diagram, solution, concept graph, hints, and guardrails all in one place. Adding a new question is just dropping a file and restarting.
+
+→ [docs/cartridges.md](docs/cartridges.md) — full question bank, concept graph explained, diagram types
+
+### Concept Engine
+Every problem models understanding as a dependency graph. The tutor can't ask about costs until the student understands the rules. Concepts unlock sequentially. Understanding is detected by keyword matching (always on) and LLM-as-Judge (additive — both can fire, neither can veto).
+
+→ [docs/architecture.md#the-concept-tracker](docs/architecture.md#the-concept-tracker)
+
+### Dual LLM Provider
+xAI Grok for production quality. Ollama (`qwen3.5:9b`) for free local development. Both use the same OpenAI-compatible API. Switchable at runtime. Circuit breaker auto-disables cloud if it fails.
+
+→ [docs/installation.md](docs/installation.md)
 | Dual evaluation (keywords + LLM-as-Judge) | Deterministic fallback + semantic understanding |
 
 ---
@@ -115,7 +115,7 @@ MAESTRO_V6/
 ├── data/
 │   ├── cartridges/                    # JSON cartridges — SOLE SOURCE OF TRUTH
 │   │   ├── sec3/                      # 20 Sec 3 cartridges (s3q01–s3q20)
-│   │   └── sec4/                      # 27 Sec 4 cartridges (q01–q27)
+│   │   └── sec4/                      # 27 Sec 4 cartridges (s4q01–s4q27)
 │   ├── diagrams/                      # SVG exports (synced FROM cartridges)
 │   │   ├── sec3/                      # 40 SVGs (20 × 2 naming styles)
 │   │   └── sec4/                      # 54 SVGs (27 × 2 naming styles)
@@ -128,154 +128,50 @@ MAESTRO_V6/
 │   ├── personas.js                    # 3 student archetypes (Malik, Yasmine, Thomas)
 │   └── run.js                         # CLI runner (single, batch, parallel)
 │
-├── docs/
-│   └── MAESTRO.md                     # Complete technical documentation (single file)
+├── docs/                              # Documentation (user-facing)
+│   ├── installation.md               # Setup guide (Node.js, API keys, Ollama)
+│   ├── cartridges.md                 # The question bank and cartridge format
+│   ├── architecture.md               # How MAESTRO works
+│   ├── api.md                        # API reference (7 endpoints)
+│   ├── student-simulator.md          # Automated testing with student personas
+│   └── dev/                          # Developer resources
+│       ├── README.md                 # Dev folder index
+│       ├── version-history.md        # Full changelog and fix history
+│       └── agent-prompt.md           # AI development agent system prompt
 │
 ├── Documentation/                     # Source reference materials
-│   ├── Sec 4 Math SO Solutions.md     # Sec 4 official solutions (markdown)
+│   ├── Sec 4 Math SO Solutions.md    # Sec 4 official solutions
 │   └── Secondary3/                    # Sec 3 reference materials
 │
-├── SKILL.md                           # Agent build rules and lessons learned
-└── maestro_system_prompt.md           # Development agent system prompt
+└── SKILL.md                           # Agent build rules (required at root for Copilot)
 ```
-
----
-
-## Cartridge System
-
-A **cartridge** is a self-contained JSON file encoding everything needed to tutor one exam question: the problem, the solution, the concept dependency graph, the SVG diagram, pedagogical anchors, misconception handlers, and anti-leakage guardrails.
-
-**47 cartridges total**: 20 Secondary 3 + 27 Secondary 4
-
-Each cartridge is hand-crafted from real Quebec CST exam materials — never auto-generated. The source workflow is:
-
-```
-Exam booklet (verbatim text)  ──→  problem_text
-Official solutions            ──→  solution_path, final_answer, concepts
-Source diagrams               ──→  SVG (HALT-INVENTORY-BUILD-VERIFY protocol)
-Pedagogical analysis          ──→  misconceptions, hints, scaffolding
-```
-
-→ Full schema reference: [docs/MAESTRO.md §2](docs/MAESTRO.md#2-cartridge-schema-v60)  
-→ Complete inventory: [docs/MAESTRO.md §11](docs/MAESTRO.md#11-cartridge-inventory)
-
----
-
-## Concept Engine
-
-The concept engine is MAESTRO's core pedagogical mechanism. It models each problem as a **directed acyclic graph (DAG)** of concepts the student must demonstrate understanding of.
-
-### States
-
-```
-UNLIT ──(prerequisites LIT)──→ BLOCKED ──(student demonstrates)──→ LIT
-```
-
-- **UNLIT**: Dependencies not met — hidden from active guidance
-- **BLOCKED**: Active frontier — the tutor focuses questions here
-- **LIT**: Student demonstrated understanding — unlocks downstream concepts
-
-### Dual Evaluation Pipeline
-
-| Pipeline | When | How |
-|----------|------|-----|
-| **Keywords** (deterministic) | Always runs | Boundary-aware matching with Unicode normalization |
-| **LLM-as-Judge** (semantic) | When LLM available | LLM appends structured `concept_eval` block, parsed by server |
-
-Both pipelines are **additive** — either can light a concept, they never contradict. This ensures the system works offline (keywords only) while achieving semantic accuracy when the LLM is available.
-
-→ Full details: [docs/MAESTRO.md §3](docs/MAESTRO.md#3-concept-engine)
-
----
-
-## Socratic Tutoring
-
-MAESTRO implements strict Socratic tutoring — the tutor **never gives answers directly**, always guiding discovery through questions.
-
-### Session Flow
-
-```
-INTRO HOOK → GUIDED EXPLORATION (loop) → ALL CONCEPTS LIT → REFLECTION → SESSION COMPLETE
-```
-
-### Adaptive Behavior
-
-| Student State | Response |
-|---------------|----------|
-| **Stuck** ("idk", "help") | 3-level hint escalation: redirect → scaffold → walkthrough |
-| **Misconception** | Targeted correction from cartridge misconception handlers |
-| **Disengaged** ("boring", "skip") | Empathy + real-world connection + choices |
-| **Making progress** | Encouragement + next guiding question |
-
-### Anti-Leakage
-
-Every surface is governed to prevent premature answer disclosure:
-
-| Surface | Shows | Never Shows |
-|---------|-------|-------------|
-| **Diagram** | Setup geometry/data only | Computed values, formulas, answer hints |
-| **Problem text** | Verbatim exam question | Tips, coaching, extra info |
-| **Tutor opening** | Orientation + one question | Strategy steps, measurements, answer |
-| **API responses** | Concept descriptions only | Keywords, solutions, guardrails |
-
-→ Full details: [docs/MAESTRO.md §4](docs/MAESTRO.md#4-socratic-tutoring)
-
----
-
-## API
-
-| Endpoint | Method | Purpose |
-|----------|--------|---------|
-| `/api/health` | GET | Server status, cartridge count, provider info |
-| `/api/cartridges` | GET | List cartridges (optional `?level=sec3\|sec4` filter) |
-| `/api/cartridge/:id` | GET | Safe subset of one cartridge (no solutions/answers) |
-| `/api/start` | POST | Start tutoring session |
-| `/api/chat` | POST | Send student message, receive Socratic response |
-| `/api/reset/:id` | POST | Delete a session |
-| `/api/provider` | GET/POST | Get or switch LLM provider |
-
-→ Full reference with examples: [docs/MAESTRO.md §5](docs/MAESTRO.md#5-api-reference)
-
----
-
-## Student Simulation Engine
-
-Automated testing with three LLM-driven student personas:
-
-| Persona | Name | Behavior |
-|---------|------|----------|
-| **Lazy** | Malik | Disengaged, terse, "idk" — tests scaffolding |
-| **Challenger** | Yasmine | Smart, oppositional, alternative approaches — tests depth |
-| **Normal** | Thomas | Cooperative, unsure, honest mistakes — tests standard flow |
-
-```bash
-node student-engine/run.js -p normal -q s3q17 -t 20 --save    # Single run
-node student-engine/run.js -p all -q s3q07 --save              # All personas
-node student-engine/run.js --batch sec3 --save --quiet          # Full Sec 3 batch
-```
-
-→ Full details: [docs/MAESTRO.md §9](docs/MAESTRO.md#9-student-simulator)
-
----
-
-## Documentation
-
-All technical documentation lives in a single file: **[docs/MAESTRO.md](docs/MAESTRO.md)**
-
-Architecture · Schema V6.0 · Concept Engine · Socratic Tutoring · API · Frontend · SVG Protocol · Content Rules · Simulator · Deployment · Full Inventory · Development Log
 
 ---
 
 ## Tech Stack
 
 | Component | Technology |
-|-----------|-----------|
+|---|---|
 | **Backend** | Node.js / Express (ESM) |
 | **Frontend** | Vanilla HTML/CSS/JS — single file, zero build tools |
 | **LLM** | xAI Grok (cloud) / Ollama (local) via OpenAI-compatible API |
 | **Math rendering** | KaTeX (CDN) |
-| **Data format** | JSON cartridges (self-contained, no database) |
+| **Data format** | JSON cartridges — self-contained, no database |
 | **Dependencies** | 4 npm packages: `express`, `cors`, `dotenv`, `openai` |
+
+---
+
+## Documentation
+
+| File | Description |
+|---|---|
+| [docs/installation.md](docs/installation.md) | Step-by-step setup — Node.js, API key, Ollama local inference |
+| [docs/cartridges.md](docs/cartridges.md) | What cartridges are, the full 47-question bank, concept graph |
+| [docs/architecture.md](docs/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
+| [docs/api.md](docs/api.md) | All 7 REST endpoints with typed request/response examples |
+| [docs/student-simulator.md](docs/student-simulator.md) | Automated testing with 3 student personas |
+| [docs/dev/version-history.md](docs/dev/version-history.md) | V6.0.0 and V6.1.0 changelogs, fix tables |
+| [docs/dev/agent-prompt.md](docs/dev/agent-prompt.md) | AI development agent system prompt |
 
 ---
 

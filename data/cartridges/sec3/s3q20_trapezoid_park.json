@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.0",
+  "cartridge_version": "6.1.0",
   "question_id": "s3q20",
   "question_type": "geometry",
   "question_title": "Trapezoidal Park — Grass Cost (S3 Q20)",
@@ -33,7 +33,7 @@
       "choices": [
         "**Skip** — we'll move on",
         "**Step by step** — heights first, then areas, then cost",
-        "**Just the answer** — approximately $21,665.60"
+        "**Just the answer** — but the technique is worth learning"
       ]
     },
     "clarification_responses": {
@@ -52,6 +52,7 @@
     "leakage_patterns": [
       "$21,665",
       "21665",
+      "21665.60",
       "5366.4",
       "89.44",
       "y = 4x + 200",
@@ -76,10 +77,16 @@
       "description": "understands the multi-step strategy: height → areas → cost function → final cost",
       "evidence_keywords": [
         "height",
+        "find h",
         "trapezoid area",
+        "area of trapezoid",
         "shaded",
         "cost function",
-        "subtract"
+        "subtract",
+        "minus",
+        "Pythagorean",
+        "triangle area",
+        "steps"
       ],
       "depends_on": [],
       "state": "BLOCKED",
@@ -90,8 +97,11 @@
       "evidence_keywords": [
         "89.44",
         "8000",
+        "sqrt 8000",
         "height",
-        "Pythagorean"
+        "Pythagorean",
+        "right triangle",
+        "hypotenuse"
       ],
       "depends_on": [
         "understands_goal"
@@ -127,7 +137,9 @@
         "5366",
         "3577",
         "shaded area",
-        "subtract triangle"
+        "subtract triangle",
+        "minus triangle",
+        "trapezoid minus"
       ],
       "depends_on": [
         "computes_trapezoid_area"
@@ -149,7 +161,10 @@
         "y = 4x + 200",
         "slope 4",
         "200",
-        "cost function"
+        "cost function",
+        "cost rule",
+        "cost per m",
+        "from the graph"
       ],
       "depends_on": [
         "understands_goal"
