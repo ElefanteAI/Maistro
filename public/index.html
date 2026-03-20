@@ -274,35 +274,33 @@
         font-size: 16px;
       }
 
-      .chat-log {
-        display: grid;
-        gap: 12px;
-        max-height: 480px;
-        overflow: auto;
-        padding-right: 4px;
+      /* Formula-mode: enhanced math display when diagram is hidden */
+      .problem-card.formula-mode .problem-copy {
+        font-size: 17px;
+        line-height: 1.75;
+      }
+      .problem-card.formula-mode .problem-copy .katex-display {
+        margin: 20px 0;
+        font-size: 1.35em;
+      }
+      .problem-card.formula-mode .formula-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(182, 72, 40, 0.10);
+        border: 1px solid rgba(182, 72, 40, 0.22);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .problem-card:not(.formula-mode) .formula-badge {
+        display: none;
       }
 
-      .message {
-        padding: 14px 16px;
-        border-radius: 18px;
-        line-height: 1.55;
-      }
-
-      .message.user {
-        background: rgba(182, 72, 40, 0.12);
-        border: 1px solid rgba(182, 72, 40, 0.18);
-      }
-
-      .message.assistant {
-        background: rgba(26, 107, 98, 0.11);
-        border: 1px solid rgba(26, 107, 98, 0.17);
-      }
-
-      .message.tip {
-        background: rgba(210, 167, 59, 0.1);
-        border: 1px solid rgba(210, 167, 59, 0.25);
-        font-size: 14px;
-      }
+      /* chat-log, message, typing styles are below in the Chat Polish section */
 
       .composer {
         margin-top: 16px;
@@ -351,26 +349,84 @@
         border-radius: 18px;
         border: 1px solid var(--line);
         background: rgba(255, 255, 255, 0.58);
+        transition: all 0.4s ease, transform 0.3s ease;
+        position: relative;
       }
 
-      .concept strong {
-        display: block;
+      .concept .concept-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
         margin-bottom: 4px;
         font-size: 14px;
+        font-weight: 700;
       }
 
+      .concept .concept-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+      }
+
+      .concept .concept-desc {
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      /* UNLIT → Upcoming */
       .concept.unlit {
-        opacity: 0.72;
+        opacity: 0.4;
+        filter: grayscale(0.6);
+      }
+      .concept.unlit .concept-icon {
+        background: #b7b5af;
+        color: #fff;
+      }
+      .concept.unlit .concept-desc {
+        filter: blur(1.5px);
       }
 
+      /* BLOCKED → Current Focus */
       .concept.blocked {
-        border-color: rgba(210, 167, 59, 0.5);
+        opacity: 1;
+        border-color: rgba(26, 107, 98, 0.5);
+        background: rgba(26, 107, 98, 0.08);
+        animation: concept-glow 2.2s ease-in-out infinite;
+      }
+      .concept.blocked .concept-icon {
+        background: var(--accent-2);
+        color: #fff;
+      }
+
+      @keyframes concept-glow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(26, 107, 98, 0); }
+        50% { box-shadow: 0 0 14px 3px rgba(26, 107, 98, 0.22); }
+      }
+
+      /* LIT → Mastered */
+      .concept.lit {
+        opacity: 1;
+        border-color: rgba(210, 167, 59, 0.55);
         background: rgba(210, 167, 59, 0.12);
       }
+      .concept.lit .concept-icon {
+        background: var(--accent-3);
+        color: #fff;
+      }
+      .concept.lit.just-mastered {
+        animation: concept-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
 
-      .concept.lit {
-        border-color: rgba(26, 107, 98, 0.35);
-        background: rgba(26, 107, 98, 0.14);
+      @keyframes concept-pop {
+        0% { transform: scale(1); }
+        40% { transform: scale(1.06); }
+        100% { transform: scale(1); }
       }
 
       .legend {
@@ -394,6 +450,106 @@
         width: 10px;
         height: 10px;
         border-radius: 999px;
+      }
+
+      /* ── Engine Toggle ── */
+      .engine-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border-radius: 999px;
+        background: rgba(23, 33, 33, 0.07);
+        border: 1px solid var(--line);
+        padding: 3px;
+        position: relative;
+        cursor: pointer;
+      }
+      .engine-toggle-option {
+        padding: 6px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-family: inherit;
+        font-weight: 600;
+        border: none;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+        position: relative;
+        z-index: 1;
+      }
+      .engine-toggle-option.active {
+        background: var(--ink);
+        color: #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      }
+
+      /* ── Chat Polish ── */
+      .chat-log {
+        display: grid;
+        gap: 12px;
+        max-height: 480px;
+        overflow: auto;
+        padding-right: 4px;
+      }
+
+      .message {
+        padding: 14px 16px;
+        border-radius: 18px;
+        line-height: 1.55;
+        max-width: 88%;
+      }
+
+      .message.user {
+        background: rgba(23, 33, 33, 0.06);
+        border: 1px solid rgba(23, 33, 33, 0.10);
+        margin-left: auto;
+        border-bottom-right-radius: 6px;
+      }
+
+      .message.assistant {
+        background: #faf8f4;
+        border: 1px solid rgba(182, 72, 40, 0.12);
+        border-left: 3px solid var(--accent);
+        margin-right: auto;
+        border-bottom-left-radius: 6px;
+      }
+
+      .message.tip {
+        background: rgba(210, 167, 59, 0.1);
+        border: 1px solid rgba(210, 167, 59, 0.25);
+        font-size: 14px;
+        max-width: 100%;
+      }
+
+      /* ── Typing Indicator ── */
+      .typing-indicator {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        padding: 14px 20px;
+        border-radius: 18px;
+        background: #faf8f4;
+        border: 1px solid rgba(182, 72, 40, 0.12);
+        border-left: 3px solid var(--accent);
+        border-bottom-left-radius: 6px;
+        max-width: 80px;
+        margin-right: auto;
+      }
+      .typing-indicator .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted);
+        animation: typing-bounce 1.4s ease-in-out infinite;
+      }
+      .typing-indicator .dot:nth-child(2) { animation-delay: 0.16s; }
+      .typing-indicator .dot:nth-child(3) { animation-delay: 0.32s; }
+
+      @keyframes typing-bounce {
+        0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+        30% { transform: translateY(-6px); opacity: 1; }
       }
 
       .muted-note {
@@ -456,10 +612,10 @@
             <p id="hero-subtitle" class="subtle">Choose a cartridge to begin. Diagrams, prompts, and concept tracking update live.</p>
           </div>
           <div class="hero-metrics">
-            <select id="provider-select" class="status-chip" style="cursor:pointer; background:#1a2332; color:#c5c3bd; border:1px solid rgba(255,255,255,.12); border-radius:12px; padding:5px 10px; font-size:12px; font-family:inherit;">
-              <option value="xai">xAI Grok</option>
-              <option value="ollama">Ollama local</option>
-            </select>
+            <div class="engine-toggle" id="engine-toggle">
+              <button class="engine-toggle-option active" data-provider="xai">☁️ Cloud Engine</button>
+              <button class="engine-toggle-option" data-provider="ollama">🔋 Local Engine</button>
+            </div>
             <span id="status-mode" class="status-chip">Mode: checking</span>
             <span id="status-health" class="status-chip">Server: checking</span>
             <span id="status-progress" class="status-chip">Progress: 0 / 0</span>
@@ -475,8 +631,9 @@
           </div>
         </section>
 
-        <section class="panel problem-card">
+        <section class="panel problem-card" id="problem-card">
           <div class="eyebrow">Problem</div>
+          <div class="formula-badge" id="formula-badge"></div>
           <div id="topic-badge" style="display:none; margin-bottom:10px;">
             <span style="display:inline-block; padding:5px 14px; border-radius:999px; background:rgba(210,167,59,0.18); border:1px solid rgba(210,167,59,0.35); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:#8a6d1b; font-weight:700;"></span>
           </div>
@@ -502,13 +659,13 @@
       </main>
 
       <aside class="panel tracker">
-        <div class="eyebrow">Concept Engine</div>
-        <h2>Live mastery map</h2>
-        <p class="subtle">Each node shifts from UNLIT to BLOCKED to LIT as the student demonstrates understanding.</p>
+        <div class="eyebrow">MAESTRO Brain</div>
+        <h2>Skill Path</h2>
+        <p class="subtle">Master each concept to progress. Your brain lights up as you go.</p>
         <div class="legend">
-          <span><i class="swatch" style="background:#b7b5af"></i>UNLIT</span>
-          <span><i class="swatch" style="background:#d2a73b"></i>BLOCKED</span>
-          <span><i class="swatch" style="background:#1a6b62"></i>LIT</span>
+          <span><i class="swatch" style="background:#b7b5af"></i>Upcoming</span>
+          <span><i class="swatch" style="background:#1a6b62"></i>Current Focus</span>
+          <span><i class="swatch" style="background:#d2a73b"></i>Mastered</span>
         </div>
         <div id="concept-list" class="concept-list"></div>
       </aside>
@@ -544,7 +701,7 @@
         sendBtn: document.getElementById('send-btn'),
         resetBtn: document.getElementById('reset-btn'),
         conceptList: document.getElementById('concept-list'),
-        providerSelect: document.getElementById('provider-select'),
+        engineToggle: document.getElementById('engine-toggle'),
       };
 
       function escapeHtml(text) {
@@ -637,22 +794,55 @@
       }
 
       function renderConcepts() {
-        els.conceptList.innerHTML = '';
         const order = state.currentCartridge?.concept_order || [];
         const concepts = state.currentCartridge?.concepts || {};
+        const prevStates = state._prevConceptStates || {};
 
-        for (const id of order) {
+        // Build new cards if structure changed; otherwise update in-place
+        const existingCards = els.conceptList.querySelectorAll('.concept');
+        const needsRebuild = existingCards.length !== order.length;
+
+        if (needsRebuild) {
+          els.conceptList.innerHTML = '';
+        }
+
+        for (let i = 0; i < order.length; i++) {
+          const id = order[i];
           const concept = concepts[id];
           const status = state.conceptStates[id] || 'UNLIT';
-          const card = document.createElement('div');
-          card.className = `concept ${status.toLowerCase()}`;
+          const prevStatus = prevStates[id] || 'UNLIT';
+          const statusClass = status.toLowerCase();
+
+          const iconMap = { unlit: '○', blocked: '◉', lit: '✓' };
+          const labelMap = { unlit: 'Upcoming', blocked: 'Current Focus', lit: 'Mastered' };
+
+          let card;
+          if (needsRebuild) {
+            card = document.createElement('div');
+            els.conceptList.appendChild(card);
+          } else {
+            card = existingCards[i];
+          }
+
+          card.className = `concept ${statusClass}`;
           card.innerHTML = `
-            <strong>${escapeHtml(id)}</strong>
-            <div>${escapeHtml(concept?.description || id)}</div>
-            <div class="muted-note">State: ${status}</div>
+            <div class="concept-label">
+              <span class="concept-icon">${iconMap[statusClass]}</span>
+              ${escapeHtml(concept?.description || id)}
+            </div>
+            <div class="concept-desc">${escapeHtml(id)}</div>
+            <div class="muted-note">${labelMap[statusClass]}</div>
           `;
-          els.conceptList.appendChild(card);
+
+          // Trigger pop animation when transitioning to LIT
+          if (status === 'LIT' && prevStatus !== 'LIT') {
+            card.classList.add('just-mastered');
+            card.addEventListener('animationend', () => card.classList.remove('just-mastered'), { once: true });
+          }
         }
+
+        // Store for next diff
+        state._prevConceptStates = { ...state.conceptStates };
       }
 
       function updateProgress(lit, total) {
@@ -688,7 +878,9 @@
           els.statusHealth.textContent = `Server: ${health.cartridges_loaded} cartridges`;
           const provLabel = health.provider === 'ollama' ? `Ollama (${health.model})` : `Grok (${health.model})`;
           els.statusMode.textContent = `Mode: ${health.llm_available ? provLabel : 'Local fallback'}`;
-          els.providerSelect.value = health.provider;
+          els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
+            b.classList.toggle('active', b.dataset.provider === health.provider);
+          });
         } catch (error) {
           els.statusHealth.textContent = 'Server: unavailable';
           els.statusMode.textContent = 'Mode: unavailable';
@@ -733,6 +925,7 @@
         state.currentId = id;
         state.masteryShown = false;
         state.nextQuestionShown = false;
+        state._prevConceptStates = {};
         state.sessionId = `session-${Date.now()}`;
         setActiveQuestion(id);
         els.chatLog.innerHTML = '';
@@ -745,10 +938,17 @@
         const qLabel = (cartridge.question_id || id).toUpperCase();
 
         // Diagram visibility — use neutral label (question ID), never the answer-spoiling title
+        const problemCard = document.getElementById('problem-card');
+        const formulaBadge = document.getElementById('formula-badge');
         if (cartridge.diagram_visible === false) {
           els.diagramCard.style.display = 'none';
+          problemCard.classList.add('formula-mode');
+          const topic = cartridge.concept_tag || 'Formula';
+          formulaBadge.textContent = topic + ' \u00b7 No Diagram';
         } else {
           els.diagramCard.style.display = '';
+          problemCard.classList.remove('formula-mode');
+          formulaBadge.textContent = '';
           renderDiagram(cartridge.diagram, qLabel);
         }
 
@@ -766,7 +966,7 @@
         els.heroSubtitle.textContent = `${qLabel} · ${cartridge.question_type}`;
 
         // Show thinking indicator
-        appendMessage('assistant', '⏳ Starting session...');
+        showTypingIndicator();
 
         const intro = await fetchJson('/api/start', {
           method: 'POST',
@@ -774,9 +974,7 @@
           body: JSON.stringify({ cartridge_id: id, session_id: state.sessionId }),
         });
 
-        // Remove thinking indicator
-        const thinking = els.chatLog.querySelector('.message.assistant:last-child');
-        if (thinking && thinking.textContent.includes('Starting session')) thinking.remove();
+        hideTypingIndicator();
 
         state.conceptStates = intro.concept_states || {};
         renderConcepts();
@@ -804,7 +1002,7 @@
         appendMessage('user', text);
         els.messageInput.value = '';
         els.sendBtn.disabled = true;
-        appendMessage('assistant', '⏳ Thinking...');
+        showTypingIndicator();
 
         try {
           const data = await fetchJson('/api/chat', {
@@ -822,9 +1020,7 @@
           updateProgress(data.lit_count || 0, data.total_concepts || 0);
           els.statusMode.textContent = `Mode: ${data.mode === 'grok' ? state.providerLabel : 'Local fallback'}`;
 
-          // Remove thinking indicator
-          const thinking = els.chatLog.querySelector('.message.assistant:last-child');
-          if (thinking && thinking.textContent.includes('Thinking')) thinking.remove();
+          hideTypingIndicator();
 
           appendMessage('assistant', data.response);
 
@@ -839,9 +1035,7 @@
             showNextQuestionButton();
           }
         } catch (error) {
-          // Remove thinking indicator on error too
-          const thinking = els.chatLog.querySelector('.message.assistant:last-child');
-          if (thinking && thinking.textContent.includes('Thinking')) thinking.remove();
+          hideTypingIndicator();
           appendMessage('assistant', `Request failed: ${error.message}`);
         } finally {
           els.sendBtn.disabled = false;
@@ -864,9 +1058,28 @@
         }
       });
 
-      // Provider switch
-      els.providerSelect.addEventListener('change', async () => {
-        const provider = els.providerSelect.value;
+      // Typing indicator helpers
+      function showTypingIndicator() {
+        hideTypingIndicator();
+        const indicator = document.createElement('div');
+        indicator.className = 'typing-indicator';
+        indicator.id = 'typing-dots';
+        indicator.innerHTML = '<span class="dot"></span><span class="dot"></span><span class="dot"></span>';
+        els.chatLog.appendChild(indicator);
+        els.chatLog.scrollTop = els.chatLog.scrollHeight;
+      }
+      function hideTypingIndicator() {
+        const dots = document.getElementById('typing-dots');
+        if (dots) dots.remove();
+      }
+
+      // Provider switch (pill toggle)
+      els.engineToggle.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.engine-toggle-option');
+        if (!btn || btn.classList.contains('active')) return;
+        const provider = btn.dataset.provider;
+        els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         try {
           const result = await fetchJson('/api/provider', {
             method: 'POST',
