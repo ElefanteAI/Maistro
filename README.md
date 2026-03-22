@@ -21,7 +21,10 @@ bash start.sh        # starts the server and opens your browser
 
 **Windows** — after cloning or downloading the ZIP:
 1. Double-click **`install.bat`** (run as Administrator if prompted)
-2. Double-click **`start.bat`** to launch
+2. When asked, paste your **xAI API key** → the rest installs automatically
+3. Double-click **`start.bat`** to launch at any time
+
+> **Disk space**: The installer downloads ~8 GB total (Ollama ~1.6 GB + AI model ~6.6 GB). The model download is skippable if you are using xAI Grok (cloud) only.
 
 The installer walks you through everything with clear prompts. It asks before overwriting any existing settings.
 
@@ -43,8 +46,8 @@ npm start              # → http://localhost:3001
 
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
-| **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Set `XAI_API_KEY` in `.env` | ~$0.002–0.005/turn |
-| **Ollama** (free, offline) | `qwen3.5:9b` | Install Ollama, run `ollama pull qwen3.5:9b` | Free |
+| **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Paste key at installer Step 1 — automatic | ~$0.002–0.005/turn |
+| **Ollama** (free, offline) | `qwen3.5:9b` | Installer downloads it automatically (~6.6 GB) | Free |
 
 Switch providers at runtime via the UI dropdown — no restart needed.
 

@@ -37,11 +37,11 @@ bash install.sh
 The installer will walk you through 5 steps with clear prompts:
 
 ```
-Step 1/5  Node.js
-Step 2/5  npm dependencies
-Step 3/5  Ollama
-Step 4/5  AI model  (qwen3.5:9b — about 6 GB, one-time download, skippable)
-Step 5/5  API key   (optional — press Enter to use Ollama offline instead)
+Step 1/5  xAI API key  (collected first — rest of install is fully automatic)
+Step 2/5  Node.js
+Step 3/5  npm dependencies
+Step 4/5  Ollama
+Step 5/5  AI model  (qwen3.5:9b — ~6.6 GB, one-time download, skippable)
 ```
 
 When it finishes, type `Y` to launch MAESTRO immediately, or run it yourself later:
@@ -69,13 +69,15 @@ When the installer finishes, double-click **`start.bat`** to launch MAESTRO at a
 
 | Step | Action |
 |---|---|
-| 1 | Checks if Node.js ≥ 18 is installed. Installs it if not (via Homebrew on macOS, NodeSource on Linux, winget on Windows) |
-| 2 | Runs `npm install` to fetch the 4 project dependencies |
-| 3 | Checks if Ollama is installed. Installs and starts it if not |
-| 4 | Asks whether to download the `qwen3.5:9b` model (~6 GB). You can skip this if you only want to use xAI Grok |
-| 5 | Asks for your xAI API key (masked input — not visible as you type). If you skip, the installer configures Ollama as the default provider |
+| 1 | **Asks for your xAI API key** (masked — characters hidden as you type). Writes `.env` immediately so the rest of the install is fully automatic. Press Enter to skip and use Ollama only. |
+| 2 | Checks if Node.js ≥ 18 is installed. Installs it if not (via Homebrew on macOS, NodeSource on Linux, winget on Windows) |
+| 3 | Runs `npm install` to fetch the 4 project dependencies |
+| 4 | Checks if Ollama is installed. Installs and starts it if not (~1.6 GB download) |
+| 5 | Asks whether to download the `qwen3.5:9b` model (~6.6 GB). Shows available disk space. You can skip this if you only want to use xAI Grok |
 
 The installer writes a `.env` file with your settings. **It will ask before overwriting an existing `.env`.** Running the installer again is safe.
+
+> **Disk space**: The full install (Ollama + model) downloads ~8 GB total. Make sure you have at least 8 GB free. The model download is skippable if you are using xAI Grok (cloud) exclusively.
 
 ---
 
@@ -231,7 +233,7 @@ Check in this order:
    ```
    If the file is missing, run `cp .env.example .env` and fill in your key or set `DEFAULT_PROVIDER=ollama`.
 
-2. **xAI key problems** — the key must start with `xai-`. Make sure there are no extra spaces or quotes around it in `.env`.
+2. **xAI key problems** — the key must start with `xai-` and must be on a **single line** in `.env` (no line breaks inside the key). Make sure there are no extra spaces or quotes around it.
 
 3. **Ollama not running** — verify:
    ```bash

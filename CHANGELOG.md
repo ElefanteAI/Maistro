@@ -13,6 +13,38 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ---
 
+## [6.3.1] — 2026-03-22
+
+### Changed — Installer flow redesign
+
+**API key collected first (Step 1)**
+- Both `install.ps1` and `install.sh` now ask for the xAI API key as **Step 1**, before any software is downloaded or installed
+- `.env` is written immediately after key entry — the remaining 4 steps run fully automatically with no further prompts
+- Key validation: warns if the key does not start with `xai-` instead of silently accepting bad input
+- Key confirmation echoes the first 12 characters + `…` so the user can verify the paste was correct
+- Old "Step 5 — Configuration" section removed from both scripts
+
+**Disk-space warning added (Step 5 / model download)**
+- Pre-download block shows exact sizes: Ollama runtime ~1.6 GB, model ~5.4 GB, total ~7 GB
+- Live free-space check printed before the download prompt:
+  - Windows: reads `Get-PSDrive C` free bytes, warns if < 6 GB
+  - macOS/Linux: parses `df -k`, warns if < 6 GB
+- Banner updated to show per-component sizes
+
+**Step numbering updated** (1→2 Node.js, 2→3 npm, 3→4 Ollama, 4→5 model)
+
+### Added — Ollama + model
+- Ollama v0.18.1 installed
+- `qwen3.5:9b` model pulled (6.6 GB, sha256-verified)
+- Both providers confirmed operational: `llm_available: true` for xAI Grok and Ollama
+
+### Fixed
+- `docs/installation.md`: step table updated to match new installer order
+- `docs/installation.md`: added note that xAI key must be on a single line in `.env` (no embedded line breaks)
+- `docs/installation.md`: disk-space requirement documented under What the installer does
+
+---
+
 ## [6.1.1]
 
 ### Fixed
