@@ -1,86 +1,159 @@
 ---
-description: "Clone, install, and bootstrap a GitHub project on Windows PowerShell with visible progress, interactive prompt handling, and bootstrap error recovery"
-name: "Windows Install Bootstrap"
-argument-hint: "GitHub repo URL, local target path, and any install preference such as cloud key or local mode"
+description: "First-time MAESTRO install on a clean Windows machine. Deterministic step-by-step — no prior context needed. Works with basic LLMs."
+name: "MAESTRO Fresh Install"
+argument-hint: "Optional: xAI API key for cloud mode. Omit for local Ollama."
 agent: "agent"
-model: "GPT-5 (copilot)"
+model: "copilot"
 ---
 
-Complete a Windows PowerShell clone -> install -> bootstrap workflow end to end.
+# MAESTRO — Clean Windows Install (v2)
 
-Primary objective:
-- Finish the install using the project's documented install path first.
-- Keep the user continuously informed about what is happening, what is done, what is running now, and what remains.
-- Never trap the user behind a hidden or inaccessible interactive terminal state.
+You are installing MAESTRO on a Windows machine that may have nothing pre-installed.
+Follow these steps **exactly in order**. Do not skip. Do not improvise.
+After each step, report status before moving to the next.
 
-Non-negotiable operating rules:
-- Read the repository's installation instructions before running install commands.
-- Prefer the project's vendor-provided installer or launcher over manual package commands when the repo documents a one-click install path.
-- Before every long-running or interactive command, tell the user exactly what is about to run, why, and what they should expect to see.
-- After every major milestone, report a compact status table or bullet list with `done`, `in progress`, or `blocked`.
-- If a command becomes interactive, surface the exact prompt text to the user and explain the expected input.
-- If the user cannot see the terminal, do not leave the workflow suspended without explanation. Summarize the current state, the last visible output, the exact prompt if known, and the safest next action.
-- Do not restart successful steps unnecessarily. Resume from the latest verified good state.
+## STEP 0 — Refresh PATH
 
-Required workflow:
-1. Confirm the target repository and target folder.
-2. Read the README and platform-specific install script or installer entrypoint.
-3. Build a short execution plan with these checkpoints:
-   - Clone
-   - Prerequisite detection
-   - Runtime installation
-   - Dependency installation
-   - Environment configuration
-   - Bootstrap validation
-   - Launch verification
-4. Execute one checkpoint at a time.
-5. After each checkpoint, explicitly state:
-   - current status
-   - evidence of success or failure
-   - next step
-6. At the end, provide a final install summary and any remaining manual actions.
+Every new terminal starts with a stale PATH. Fix it first.
 
-Windows PowerShell rules:
-- Prefer a visible foreground terminal for interactive installers.
-- If an installer asks for user input, warn the user before launching it and tell them the exact prompt they will see.
-- Refresh PATH after installing Git, Node.js, Python, or Ollama in the current shell before verifying availability.
-- If PowerShell blocks `npm.ps1`, either use `npm.cmd` or set `CurrentUser` execution policy to `RemoteSigned`, then explain why.
-- If `python` resolves to the Microsoft Store alias instead of a real interpreter, detect that explicitly and install or locate Python before proceeding.
-- If `git` is not in PATH, search common Windows install paths before concluding it is unavailable.
+```powershell
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+```
 
-Known bootstrap failure patterns to detect and recover from:
-- `git` not recognized:
-  Use the full path to `git.exe` if present, then continue.
-- `python` not found or Store alias message:
-  Install Python 3.8+ and refresh PATH before rerunning the documented installer.
-- `npm` blocked by execution policy:
-  Fix execution policy or use `npm.cmd`, then continue without redoing earlier completed steps.
-- Installer waiting for an API key or mode selection:
-  Tell the user the exact prompt, what pressing Enter does, and whether local mode triggers a large model download.
-- PATH not refreshed after runtime install:
-  Rehydrate the current shell environment, then re-check versions.
+Run this again after installing any tool (Git, Python, Node.js, Ollama).
 
-Behavior for one-click installers:
-- If the repo says to run `install.bat`, `install.ps1`, or another official installer on Windows, use that route first.
-- Only fall back to manual installation if the official path fails or is blocked.
-- When falling back, explain why the official installer could not be used and how the fallback maps to the documented steps.
+## STEP 1 — Check Git
 
-Progress output format:
-- `Clone: done | in progress | blocked`
-- `Prerequisites: done | in progress | blocked`
-- `Dependencies: done | in progress | blocked`
-- `Configuration: done | in progress | blocked`
-- `Bootstrap: done | in progress | blocked`
-- `Launch: done | in progress | blocked`
+```powershell
+git --version
+```
 
-Quality bar:
-- Be explicit about state transitions.
-- Be precise about any required user action.
-- Do not say only "it is waiting". Always say what step is waiting, on what prompt, and how to continue.
-- Treat loss of terminal visibility as a workflow failure that must be corrected in the user-facing explanation.
+- If **found** → continue.
+- If **not found** → run: `winget install --id Git.Git --silent --accept-source-agreements --accept-package-agreements`
+- Then refresh PATH (Step 0) and verify again.
 
-When the workflow finishes, include:
-- what was completed successfully
-- what was skipped and why
-- any remaining credentials or manual configuration required
-- the exact launch command or launcher file for future runs
+## STEP 2 — Clone the repo
+
+```powershell
+Set-Location "$env:USERPROFILE\Documents"
+git clone https://github.com/ElefanteAI/Maistro.git
+Set-Location Maistro
+```
+
+- If the folder already exists, skip the clone: `Set-Location "$env:USERPROFILE\Documents\Maistro"`
+- Verify: `Test-Path install.bat` must return `True`.
+
+## STEP 3 — Check Python
+
+```powershell
+python --version
+```
+
+- If **Python 3.8+** → continue.
+- If **Microsoft Store alias** or **not found** → the installer handles this. Continue to Step 4.
+- Do NOT install Python manually. `install.bat` has 3 fallback strategies for Python.
+
+## STEP 4 — Ask the user ONE question
+
+Ask exactly this:
+
+> **Do you have an xAI API key?**
+> - If yes: paste it. I will set `MAESTRO_PROVIDER=xai` and `MAESTRO_XAI_API_KEY=<key>`.
+> - If no: press Enter. Local Ollama mode will be used (downloads ~8 GB).
+
+Set environment variables based on the answer:
+
+**Cloud (xAI):**
+```powershell
+$env:MAESTRO_PROVIDER = "xai"
+$env:MAESTRO_XAI_API_KEY = "<paste-key-here>"
+```
+
+**Local (Ollama):**
+```powershell
+$env:MAESTRO_PROVIDER = "ollama"
+```
+
+## STEP 5 — Run the installer
+
+```powershell
+cmd /c install.bat
+```
+
+This is the one-click installer. It will:
+1. Request Administrator privileges (UAC prompt — user clicks Yes)
+2. Find or install Python
+3. Run `install.py` which handles: Node.js → npm deps → Ollama → AI model → .env → launch
+
+**CRITICAL**: The UAC prompt opens a NEW elevated window. You lose control of that window.
+Tell the user: *"A new Administrator window opened. Watch it. It will run the full install automatically."*
+
+### If UAC blocks or the elevated window closes immediately
+
+Fall back to running install.py directly (requires Python in PATH):
+
+```powershell
+$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+python -u install.py
+```
+
+## STEP 6 — Verify success
+
+Check these 4 things:
+
+```powershell
+Test-Path .env                           # must be True
+Get-Content .maestro-install-summary.txt # all phases should say "done"
+Get-Content .maestro-install-status.txt  # should show Launch phase
+node --version                           # must return v18+
+```
+
+If any fail, read `.maestro-install.log` for the root cause.
+
+## STEP 7 — Verify the server
+
+```powershell
+Invoke-WebRequest -Uri http://localhost:3001 -UseBasicParsing -TimeoutSec 5
+```
+
+- **StatusCode 200** → MAESTRO is running. Done.
+- **Connection refused** → server didn't start. Run: `node server.js` and check errors.
+
+## STEP 8 — Report final status
+
+Print this table:
+
+| Step | Status |
+|------|--------|
+| Git | done / skipped |
+| Clone | done / existed |
+| Python | found / installed by installer |
+| Installer | passed / failed at step N |
+| .env | created / missing |
+| Server | running on :3001 / not running |
+| Provider | xai / ollama |
+
+## Recovery rules
+
+These are the ONLY failure patterns you should handle:
+
+| Symptom | Root cause | Fix |
+|---------|-----------|-----|
+| `git` not recognized | Not installed | `winget install --id Git.Git --silent` then refresh PATH |
+| `python` not recognized | Not installed | Let `install.bat` handle it — it has 3 strategies |
+| `npm` blocked by execution policy | PS policy | Use `npm.cmd` instead of `npm` |
+| Node.js installed but `node` not found | Stale PATH | Refresh PATH (Step 0) |
+| Ollama installed but `ollama` not found | Stale PATH | Refresh PATH (Step 0) |
+| Installer says "admin required" | Not elevated | Right-click `install.bat` → Run as administrator |
+| UAC window closes immediately | Elevation failed | Run `python -u install.py` directly |
+| Model download hangs | Network or disk | Check disk space (need 8 GB free) and internet |
+
+## Rules for YOU (the LLM)
+
+1. **Do not run commands you cannot see the output of.** If a command opens a new window, tell the user to watch that window.
+2. **Do not skip steps.** Execute in order.
+3. **Do not install Node.js, Ollama, or npm manually.** The installer (`install.py`) handles all of this with proper PATH refresh and verification.
+4. **Refresh PATH (Step 0) after every tool installation.** This is the #1 cause of "not found" errors on Windows.
+5. **If something fails, read the log file first:** `.maestro-install.log`. Do not guess.
+6. **Report status after every step.** Use: `done`, `in progress`, `blocked (reason)`.
+7. **Future launches** do not need the installer. Just: `start.bat` or `python start.py`.
