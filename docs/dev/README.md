@@ -8,13 +8,13 @@ This folder contains materials for developers building and maintaining MAESTRO. 
 
 | File | Description |
 |---|---|
-| [version-history.md](version-history.md) | Full changelog: V6.0 and V6.1, fix tables, development log |
+| [version-history.md](version-history.md) | Version history, platform/runtime cleanup log, development milestones |
 | [agent-prompt.md](agent-prompt.md) | System prompt for the MAESTRO V6 AI development agent |
 
 ---
 
 ## Build Rules & Cartridge Schema
 
-The canonical development rules, cartridge authoring protocol, SVG standards, and lessons learned are in **[SKILL.md](../../SKILL.md)** at the project root.
+The canonical development rules, cartridge authoring protocol, SVG standards, and lessons learned are in **[.github/skills/maestro-v6/SKILL.md](../../.github/skills/maestro-v6/SKILL.md)**.
 
-That file must remain at the root — VS Code Copilot discovers it by filesystem location and uses it to guide development sessions.
+That file lives in the standard Copilot skill location so it validates cleanly and remains discoverable by tooling.

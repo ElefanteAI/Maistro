@@ -13,6 +13,29 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ---
 
+## [6.3.2] — 2026-03-29
+
+### Changed — Shared Install And Launcher Consolidation
+
+- Added **`install.py`** as the single shared install engine for Windows, macOS, and Linux
+- **`install.bat`** is now a thin Python bootstrap that runs `install.py`
+- **`install.sh`** is now a thin Python bootstrap that runs `install.py`
+- Added **`start.py`** as the single shared launcher engine for Windows, macOS, and Linux
+- **`start.bat`** is now a thin Python bootstrap that runs `start.py`
+- **`start.sh`** is now a thin Python bootstrap that runs `start.py`
+- **`install.py`** now launches `start.py` directly after setup
+- Removed **`install.ps1`** (superseded by the shared Python flow)
+- Removed **`start.ps1`** (superseded by the shared Python flow)
+
+### Changed — Root Skill Cleanup
+
+- Merged **`SKILL2.md`** into the canonical skill at **`.github/skills/maestro-v6/SKILL.md`** and rewrote the rules around the current repo truth
+- Removed the invalid root **`SKILL.md`** in favor of the proper Copilot skill location under **`.github/skills/maestro-v6/`**
+- Updated install, launch, and versioning docs to reference the shared launcher gate and canonical skill path
+- Bumped project metadata to **`6.3.2`**
+
+---
+
 ## [6.3.1] — 2026-03-22
 
 ### Changed — Installer flow redesign

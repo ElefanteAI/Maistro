@@ -54,7 +54,7 @@ Both are wired through the `openai` npm package with different `baseURL` values.
 | `student-engine/simulator.js` | Automated student simulation engine | 379 |
 | `student-engine/personas.js` | 3 persona definitions — Malik/lazy, Yasmine/challenger, Thomas/normal | 287 |
 | `student-engine/run.js` | CLI runner — single, multi-persona, batch, result saving | 269 |
-| `SKILL.md` | Build rules, cartridge schema, 34+ lessons learned, HALT-INVENTORY-BUILD-VERIFY SVG protocol | 629 |
+| `.github/skills/maestro-v6/SKILL.md` | Canonical build rules, source-first audit protocol, and shared install/start gate rules | Canonical |
 
 ### 1.4 Running
 

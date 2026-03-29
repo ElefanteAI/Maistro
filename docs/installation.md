@@ -14,7 +14,7 @@ This guide covers three ways to install MAESTRO:
 
 ## Automatic Installer *(Recommended)*
 
-The installer handles everything: Node.js, npm dependencies, Ollama, the AI model, and your API key. You only need to answer a few prompts.
+The installer handles everything: Python bootstrap, Node.js, npm dependencies, Ollama, the local AI model, and your `.env` configuration. It asks exactly one question: your xAI API key. Press Enter to skip cloud mode and use local Ollama instead.
 
 ### Prerequisites
 
@@ -34,21 +34,23 @@ bash install.sh
 
 > **Tip — macOS shortcut**: right-click the project folder in Finder → *Open Terminal Here*, then paste the command above.
 
-The installer will walk you through 5 steps with clear prompts:
+The installer first asks once for your xAI API key, then runs one shared Python engine on every platform. The numbered flow is the same everywhere:
 
 ```
-Step 1/5  xAI API key  (collected first — rest of install is fully automatic)
-Step 2/5  Node.js
-Step 3/5  npm dependencies
-Step 4/5  Ollama
-Step 5/5  AI model  (qwen3.5:9b — ~6.6 GB, one-time download, skippable)
+Step 1/5  Node.js
+Step 2/5  npm dependencies
+Step 3/5  Ollama          (skipped automatically if you provide an xAI key)
+Step 4/5  AI model        (qwen3.5:9b — automatic in local mode)
+Step 5/5  Configuration   (.env is written automatically)
 ```
 
-When it finishes, type `Y` to launch MAESTRO immediately, or run it yourself later:
+When it finishes, MAESTRO launches automatically. To relaunch later, run:
 
 ```bash
 bash start.sh
 ```
+
+Both platform wrappers call the same shared launcher engine: `start.py`.
 
 ---
 
@@ -57,7 +59,7 @@ bash start.sh
 1. In File Explorer, open the project folder
 2. Double-click **`install.bat`**
 3. If Windows asks *"Do you want to allow this app to make changes?"* — click **Yes**
-4. Follow the prompts in the terminal window that opens
+4. Answer the single API-key question in the terminal window that opens
 
 When the installer finishes, double-click **`start.bat`** to launch MAESTRO at any time.
 
@@ -69,13 +71,15 @@ When the installer finishes, double-click **`start.bat`** to launch MAESTRO at a
 
 | Step | Action |
 |---|---|
-| 1 | **Asks for your xAI API key** (masked — characters hidden as you type). Writes `.env` immediately so the rest of the install is fully automatic. Press Enter to skip and use Ollama only. |
-| 2 | Checks if Node.js ≥ 18 is installed. Installs it if not (via Homebrew on macOS, NodeSource on Linux, winget on Windows) |
-| 3 | Runs `npm install` to fetch the 4 project dependencies |
-| 4 | Checks if Ollama is installed. Installs and starts it if not (~1.6 GB download) |
-| 5 | Asks whether to download the `qwen3.5:9b` model (~6.6 GB). Shows available disk space. You can skip this if you only want to use xAI Grok |
+| Before Step 1 | Asks once for your xAI API key. Press Enter to skip cloud mode and use local Ollama instead. |
+| 0 | Boots Python 3.8+ first, then runs the same `install.py` engine on Windows, macOS, and Linux |
+| 1 | Checks if Node.js ≥ 18 is installed. Installs it if not |
+| 2 | Runs `npm install` to fetch the project dependencies |
+| 3 | If you chose local mode, installs and starts Ollama |
+| 4 | If you chose local mode, downloads `qwen3.5:9b` automatically |
+| 5 | Writes `.env` with either `DEFAULT_PROVIDER=xai` or `DEFAULT_PROVIDER=ollama` |
 
-The installer writes a `.env` file with your settings. **It will ask before overwriting an existing `.env`.** Running the installer again is safe.
+The installer overwrites `.env` deterministically from your single answer. Running the installer again is safe.
 
 > **Disk space**: The full install (Ollama + model) downloads ~8 GB total. Make sure you have at least 8 GB free. The model download is skippable if you are using xAI Grok (cloud) exclusively.
 
@@ -297,11 +301,19 @@ Then re-run `bash install.sh`.
 
 **Windows: script opens and closes instantly**
 
-The script must be run from an elevated (Administrator) PowerShell or Command Prompt — not double-clicked from File Explorer on all Windows configurations. Right-click `install.bat` → **Run as Administrator**.
+Run the `.bat` file from Command Prompt so you can see the error output:
 
-**Windows: "running scripts is disabled on this system"**
+```bat
+install.bat
+```
 
-PowerShell's execution policy is blocking the script. The `.bat` files set `-ExecutionPolicy Bypass` automatically, so use those entry points rather than running the `.ps1` files directly.
+or:
+
+```bat
+start.bat
+```
+
+The Windows launchers no longer depend on PowerShell; both files bootstrap Python directly.
 
 ---
 

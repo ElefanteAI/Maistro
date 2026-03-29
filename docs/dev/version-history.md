@@ -14,7 +14,33 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
-## Current Version: 6.3.0-sprint3 — March 2026
+## Current Version: 6.3.2 — March 2026
+
+---
+
+## V6.3.2 — Shared Install/Launch Gates + Root Skill Merge
+
+### What Changed
+
+MAESTRO now has one shared installer and one shared launcher implementation across all desktop platforms.
+
+| File | Platform | Purpose |
+|---|---|---|
+| `install.py` | Windows / macOS / Linux | Shared installer engine |
+| `install.bat` | Windows | Thin installer bootstrap |
+| `install.sh` | macOS / Linux | Thin installer bootstrap |
+| `start.py` | Windows / macOS / Linux | Shared launcher engine |
+| `start.bat` | Windows | Thin launcher bootstrap |
+| `start.sh` | macOS / Linux | Thin launcher bootstrap |
+
+### Cleanup
+
+- Removed `install.ps1`
+- Removed `start.ps1`
+- Merged `SKILL2.md` into `.github/skills/maestro-v6/SKILL.md`
+- Removed the invalid root `SKILL.md`
+- Updated root and installation docs to point to the shared install/launch gates and canonical skill path
+- Aligned project metadata to `6.3.2`
 
 ---
 
@@ -56,7 +82,7 @@ Added fully automatic installer and launcher scripts for non-technical users. No
 
 ---
 
-## Current Version: 6.3.0-sprint2 — March 2026
+## V6.3.0-sprint2 — March 2026
 
 ---
 

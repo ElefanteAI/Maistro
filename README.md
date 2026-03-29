@@ -20,13 +20,15 @@ bash start.sh        # starts the server and opens your browser
 ```
 
 **Windows** — after cloning or downloading the ZIP:
-1. Double-click **`install.bat`** (run as Administrator if prompted)
-2. When asked, paste your **xAI API key** → the rest installs automatically
-3. Double-click **`start.bat`** to launch at any time
+1. Double-click **`install.bat`** — it installs Python if needed, then runs the shared cross-platform installer
+2. Paste your **xAI API key**, or press Enter to use local Ollama instead
+3. Double-click **`start.bat`** anytime to launch
 
-> **Disk space**: The installer downloads ~8 GB total (Ollama ~1.6 GB + AI model ~6.6 GB). The model download is skippable if you are using xAI Grok (cloud) only.
+> **Disk space**: The installer downloads about 8 GB total in local mode (Ollama runtime + AI model). The model download is skipped automatically if you provide an xAI key and stay in cloud mode.
 
-The installer walks you through everything with clear prompts. It asks before overwriting any existing settings.
+The installer uses one shared cross-platform engine. The only question it asks is for your xAI API key; press Enter to use local Ollama instead. Everything else is automatic.
+
+The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
 
 ---
 
@@ -117,52 +119,49 @@ Every problem models understanding as a dependency graph. The tutor can't ask ab
 xAI Grok for production quality. Ollama (`qwen3.5:9b`) for free local development. Both use the same OpenAI-compatible API. Switchable at runtime. Circuit breaker auto-disables cloud if it fails.
 
 → [docs/installation.md](docs/installation.md)
-| Dual evaluation (keywords + LLM-as-Judge) | Deterministic fallback + semantic understanding |
 
 ---
 
 ## Repository Structure
 
 ```
-MAESTRO_V6/
+MAESTRO/
 ├── server.js                          # Express backend (all tutoring logic)
 ├── public/
 │   └── index.html                     # Frontend SPA (3-column layout)
 ├── package.json                       # ESM, 4 dependencies
 ├── .env.example                       # Environment variable template
 │
+├── install.bat                        # Windows installer (thin Python bootstrap)
+├── install.sh                         # macOS/Linux installer (thin Python bootstrap)
+├── install.py                         # Shared install engine (Windows / macOS / Linux)
+├── start.bat                          # Windows launcher (thin Python bootstrap)
+├── start.sh                           # macOS/Linux launcher (thin Python bootstrap)
+├── start.py                           # Shared launch engine (Windows / macOS / Linux)
+│
 ├── data/
 │   ├── cartridges/                    # JSON cartridges — SOLE SOURCE OF TRUTH
 │   │   ├── sec3/                      # 20 Sec 3 cartridges (s3q01–s3q20)
 │   │   └── sec4/                      # 27 Sec 4 cartridges (s4q01–s4q27)
-│   ├── diagrams/                      # SVG exports (synced FROM cartridges)
-│   │   ├── sec3/                      # 40 SVGs (20 × 2 naming styles)
-│   │   └── sec4/                      # 54 SVGs (27 × 2 naming styles)
+│   ├── diagrams/                      # SVG reference exports (synced from cartridges)
 │   └── images/                        # Source exam images (PNG/JPEG/GIF/WDP)
-│       ├── sec3/Raw/                  # 20 reference PNGs
-│       └── sec4/                      # 37 images extracted from .docx
 │
 ├── student-engine/                    # Automated student simulation
 │   ├── simulator.js                   # LLM-driven student simulation engine
 │   ├── personas.js                    # 3 student archetypes (Malik, Yasmine, Thomas)
 │   └── run.js                         # CLI runner (single, batch, parallel)
 │
-├── docs/                              # Documentation (user-facing)
-│   ├── installation.md               # Setup guide (Node.js, API keys, Ollama)
-│   ├── cartridges.md                 # The question bank and cartridge format
+├── docs/                              # Documentation
+│   ├── installation.md               # Setup guide
+│   ├── cartridges.md                 # Question bank & cartridge format
 │   ├── architecture.md               # How MAESTRO works
 │   ├── api.md                        # API reference (7 endpoints)
-│   ├── student-simulator.md          # Automated testing with student personas
+│   ├── student-simulator.md          # Automated testing with personas
 │   └── dev/                          # Developer resources
-│       ├── README.md                 # Dev folder index
-│       ├── version-history.md        # Full changelog and fix history
-│       └── agent-prompt.md           # AI development agent system prompt
 │
-├── Documentation/                     # Source reference materials
-│   ├── Sec 4 Math SO Solutions.md    # Sec 4 official solutions
-│   └── Secondary3/                    # Sec 3 reference materials
+├── Documentation/                     # Source reference materials (exam PDFs/DOCX)
 │
-└── SKILL.md                           # Agent build rules (required at root for Copilot)
+└── .github/skills/maestro-v6/SKILL.md # Agent build rules (Copilot skill)
 ```
 
 ---
@@ -189,7 +188,7 @@ MAESTRO_V6/
 | [docs/architecture.md](docs/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
 | [docs/api.md](docs/api.md) | All 7 REST endpoints with typed request/response examples |
 | [docs/student-simulator.md](docs/student-simulator.md) | Automated testing with 3 student personas |
-| [docs/dev/version-history.md](docs/dev/version-history.md) | V6.0.0 and V6.1.0 changelogs, fix tables |
+| [docs/dev/version-history.md](docs/dev/version-history.md) | Version history, platform cleanup log, and major fix summaries |
 | [docs/dev/agent-prompt.md](docs/dev/agent-prompt.md) | AI development agent system prompt |
 
 ---

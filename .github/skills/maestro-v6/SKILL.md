@@ -1,0 +1,305 @@
+---
+name: maestro-v6
+description: 'Use when creating, editing, auditing, or debugging MAESTRO cartridges, diagrams, launchers, installer scripts, or repo docs. Covers source-first verification, leakage prevention, simulator gates, SVG verification, and shared install/start gate rules.'
+---
+
+# MAESTRO Source-First Engineering
+
+Purpose: canonical rules for editing MAESTRO.
+
+This file owns rules and protocols. `README.md` owns orientation. `docs/` owns detailed reference material.
+
+## 1. Current Repo Truth
+
+- System version: `6.3.2`
+- Cartridge schema still in production: `6.1.0`
+- Question bank: 47 cartridges total
+- Sec 3 IDs: `s3q01` to `s3q20`
+- Sec 4 IDs: `s4q01` to `s4q27`
+- Shared installer gate: `install.py`
+- Thin installer shims: `install.bat`, `install.sh`
+- Shared launcher gate: `start.py`
+- Thin launcher shims: `start.bat`, `start.sh`
+- Sole source of truth for tutoring content: `data/cartridges/**/*.json`
+- Derived SVG exports and synced assets are downstream, never upstream
+
+If any other file contradicts the list above, update the stale file in the same change.
+
+## 2. Operating Stance
+
+You are the production gatekeeper.
+
+- Never work from memory when the source file or source document can be checked.
+- Never declare a cartridge clean because it "looks plausible".
+- One `CRITICAL` failure blocks release.
+- If a value cannot be verified from source or from exact math you executed, treat it as `CRITICAL` and stop.
+- Prefer the smallest change that fixes the root cause.
+- If a file is superseded, remove the old one in the same change.
+
+Severity scale:
+
+| Severity | Meaning |
+|---|---|
+| `CRITICAL` | Wrong answer, source mismatch, answer leakage, broken installer/launcher path |
+| `HIGH` | Simulator failure, weak concept graph, stale docs after a behavioral change |
+| `MEDIUM` | Clarity or maintainability issue without user-facing breakage |
+| `CLEAN` | Source-verified and test-verified |
+
+## 3. Ownership Rules
+
+| Surface | Canonical owner |
+|---|---|
+| Project overview and quick start | `README.md` |
+| Installation and troubleshooting details | `docs/installation.md` |
+| System behavior and architecture | `docs/architecture.md` |
+| API details | `docs/api.md` |
+| Cartridge format reference | `docs/cartridges.md` |
+| Development rules and lessons learned | `.github/skills/maestro-v6/SKILL.md` |
+| Change log | `CHANGELOG.md` and `docs/dev/version-history.md` |
+
+Rules:
+
+- Do not duplicate protocol text across multiple docs.
+- Do not keep stale references to deleted entry points.
+- When file structure changes, update the repository tree in `README.md`.
+- When a systemic rule changes, update this skill and the version history in the same change.
+
+## 4. Mandatory Audit Order
+
+Run cartridge work in this order.
+
+### Phase 0 — Source Gate
+
+Before editing a cartridge, locate the exact source question and the exact source solution.
+
+Verify against source:
+- `question_id`
+- `problem_text`
+- all MC options, if present
+- diagram labels and givens
+- `final_answer`
+
+If any of these do not match source, stop and mark the issue `CRITICAL`.
+
+### Phase 1 — Content Integrity
+
+Rules:
+- `problem_text` is a faithful transcript of the source prompt.
+- MC options are copied verbatim from source.
+- Never restructure a source question into a different question type.
+- `final_answer` must match the source key exactly.
+- Long or multi-phase Sec 4 problems should carry `numeric_validation` for computed intermediate values.
+
+Forbidden:
+- paraphrased question stems
+- fabricated distractors
+- moving diagram information into `problem_text`
+- changing "Which statement is true?" into "What is the value of X?"
+
+### Phase 2 — Student-Facing Leakage Scan
+
+Scan every student-visible surface:
+- `problem_text`
+- `conversation_anchors.intro_hook`
+- `conversation_anchors.novice_scaffold.first_question`
+- `conversation_anchors.engagement_response.choices`
+- `diagram.svg` or source image wiring
+- any labels rendered by the frontend
+
+Hard rules:
+- `engagement_response.choices[2]` must never contain the answer, an option letter, or a solved value.
+- `intro_hook` must not reveal the method, the measurements, or the result.
+- `problem_text` must not include computed values or diagram-only data.
+- SVGs must not show derived quantities, solving hints, or answer-bearing coordinates.
+- `guardrails.leakage_patterns` must cover direct spoilers.
+
+### Phase 3 — Concept Graph Audit
+
+Rules:
+- `depends_on` must form a strict DAG.
+- `understands_goal` starts the graph.
+- final-answer concepts belong at the end of the graph.
+- Concepts must be granular enough that one statement does not light half the problem.
+- Short keywords need boundary-safe matching.
+- Each concept should have multiple robust evidence phrases, not one brittle substring.
+
+Questions to ask:
+- Could a lazy "idk" light anything?
+- Could one vague sentence light too many concepts?
+- Is any concept covering multiple problem phases that should be split?
+
+### Phase 4 — Diagram Audit
+
+If the question has a diagram, apply the SVG protocol in Section 5.
+
+### Phase 5 — Simulator Gate
+
+Do not mark a substantial tutoring change complete until the simulator passes.
+
+Required command:
+
+```bash
+node student-engine/run.js -p all -q <id> --save --quiet
+```
+
+Acceptance target:
+- completion rate at least `85%`
+- turns no more than about `2x` concept count
+- stale turns no more than `30%`
+
+If the simulator fails, tighten the concept graph or keyword coverage before declaring the cartridge clean.
+
+## 5. SVG Protocol — HALT, INVENTORY, BUILD, VERIFY
+
+MAESTRO's main SVG failure mode is hallucinating visuals from problem text instead of reconstructing the actual source image.
+
+### HALT
+
+Do not draw anything until the source visual has been inspected.
+
+### INVENTORY
+
+Write an explicit inventory first.
+
+Minimum inventory:
+- points and vertex labels
+- line segments and whether each is solid or dashed
+- angle markers and whether they are inside or outside the angle
+- text labels not attached to vertices
+- axes, ticks, or grids if present
+- a list of what is explicitly absent
+
+The "absent" list matters because most MAESTRO SVG bugs are extra annotations, not missing ones.
+
+### BUILD
+
+Generate the SVG from the inventory, not from the prose of the problem.
+
+Rules:
+- preserve topology
+- preserve line styles
+- preserve relative placement
+- compute geometry when needed; do not eyeball it
+- do not add formulas, method labels, segment names, grid numbers, or solved values unless the source visibly includes them
+
+### VERIFY
+
+Verification is bidirectional.
+
+Pass A — completeness:
+- every inventory item must exist in the SVG
+
+Pass B — purity:
+- every visible SVG element must map back to an inventory item
+
+Pass C — property checks:
+- solid vs dashed matches
+- labels are exact
+- right-angle markers and arcs sit in the correct place
+- no answer leakage through coordinates, lengths, slopes, or intersections
+
+Pass D — live check:
+- restart the server if needed
+- hit the served API or open the app
+- verify the live asset, not just the source file on disk
+
+Banned verification patterns:
+- string matching alone
+- "looks right" claims without source comparison
+- declaring success before the served output is checked
+
+## 6. Hard Content Rules
+
+### Problem text
+
+- `problem_text` is source-faithful text only.
+- Diagram measurements stay in the diagram, not the prose.
+- MC options must appear exactly as they do in source.
+
+### Tutor openings
+
+- The opening message orients the student and asks one question.
+- It must not restate the whole problem.
+- It must not list the solving plan.
+- It must not reveal numbers the student is supposed to read from the figure.
+
+### Engagement recovery
+
+- Re-engagement copy may motivate.
+- It may not reveal the result.
+- "Just the answer" must remain generic.
+
+### Diagrams
+
+- Diagrams show givens and structure.
+- Diagrams do not show solutions.
+- If a formula-only question has no real visual, prefer no diagram over a fake one.
+
+### Multiple-choice fidelity
+
+- Copy source options.
+- Preserve option order unless the source itself is reordered.
+- Preserve interval notation, brackets, fractions, units, and wording exactly.
+
+## 7. Concept Engine Rules
+
+The concept engine is additive.
+
+- Deterministic keyword checks always run.
+- LLM semantic evaluation layers on top when available.
+- A concept that is already `LIT` never reverts.
+
+Keyword rules:
+- Use multiple evidence phrases per concept.
+- Normalize formatting differences where the engine supports it.
+- Avoid tiny ambiguous keywords unless matching is boundary-safe.
+
+Graph rules:
+- No cycles.
+- No dependency on future concepts.
+- No giant bottleneck concept that hides multiple distinct understandings.
+
+Session rules:
+- Tutoring must end cleanly after mastery and reflection.
+- Avoid endless post-mastery conversation loops.
+
+## 8. Install and Launch Cleanliness
+
+MAESTRO should have one installer engine and one launcher engine.
+
+Current rule:
+- `install.py` is the only installer implementation.
+- `start.py` is the only launcher implementation.
+- `.bat` and `.sh` files are thin bootstraps only.
+
+If you introduce a new entry point:
+- it must be a thin shim, not a second implementation
+- it must not drift from the shared Python engine
+- if it replaces an older file, delete the older file immediately
+
+The same cleanliness rule applies to skills and docs: one canonical rules file, not parallel versions.
+
+## 9. Completion Checklist
+
+Before closing work, verify all of the following.
+
+### Code and behavior
+
+- the edited path works end to end
+- no superseded files remain in place
+- the runtime path is still singular and understandable
+
+### Documentation
+
+- `README.md` reflects file structure and entry points
+- `docs/installation.md` reflects the current install and start flow
+- `CHANGELOG.md` reflects the change
+- `docs/dev/version-history.md` reflects the change if it is systemic
+
+### Rule capture
+
+If the fix revealed a repeating failure pattern:
+- add the rule here
+- keep the wording short, direct, and reusable
+
+Do not let hard-won rules live only in commit history.

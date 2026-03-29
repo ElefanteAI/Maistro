@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+import webbrowser
+from pathlib import Path
+from typing import Dict, List, Optional, Set
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+ENV_PATH = SCRIPT_DIR / ".env"
+VERSION = "6.3.2"
+DEFAULT_PORT = 3001
+
+IS_WINDOWS = os.name == "nt"
+IS_MAC = sys.platform == "darwin"
+
+
+def clear_screen() -> None:
+    if sys.stdout.isatty():
+        os.system("cls" if IS_WINDOWS else "clear")
+
+
+def banner() -> None:
+    clear_screen()
+    print()
+    print(f"  MAESTRO  ·  Shared Launcher  ·  v{VERSION}")
+    print()
+
+
+def info(message: str) -> None:
+    print(f"  -  {message}")
+
+
+def ok(message: str) -> None:
+    print(f"  OK  {message}")
+
+
+def warn(message: str) -> None:
+    print(f"  !  {message}")
+
+
+def ask_yes_no(prompt: str, default: bool = True) -> bool:
+    suffix = "[Y/n]" if default else "[y/N]"
+    reply = input(f"  {prompt} {suffix}  ").strip().lower()
+    if not reply:
+        return default
+    return reply in {"y", "yes"}
+
+
+def command_exists(name: str) -> bool:
+    return shutil.which(name) is not None
+
+
+def http_ok(url: str, timeout: int = 3) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout):
+            return True
+    except Exception:
+        return False
+
+
+def load_env() -> Dict[str, str]:
+    values: Dict[str, str] = {}
+    if not ENV_PATH.exists():
+        return values
+
+    for raw_line in ENV_PATH.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip()
+    return values
+
+
+def parse_port(raw_value: Optional[str]) -> int:
+    if not raw_value:
+        return DEFAULT_PORT
+    try:
+        port = int(raw_value)
+    except ValueError:
+        return DEFAULT_PORT
+    return port if 1 <= port <= 65535 else DEFAULT_PORT
+
+
+def run_installer() -> int:
+    info("Launching the shared installer...")
+    return subprocess.run([sys.executable, "install.py"], cwd=str(SCRIPT_DIR)).returncode
+
+
+def ensure_setup() -> Optional[int]:
+    if ENV_PATH.exists():
+        return None
+
+    warn("Setup has not been run yet.")
+    if ask_yes_no("Run the installer now?", default=True):
+        return run_installer()
+
+    warn("Please run install.bat or bash install.sh first.")
+    return 1
+
+
+def ensure_node() -> Optional[int]:
+    if command_exists("node"):
+        return None
+
+    warn("Node.js is not installed.")
+    if ask_yes_no("Run the installer now?", default=True):
+        return run_installer()
+
+    warn("Please run install.bat or bash install.sh first.")
+    return 1
+
+
+def ensure_ollama(provider: str) -> Optional[int]:
+    if not command_exists("ollama"):
+        if provider == "ollama":
+            warn("Local mode is configured, but Ollama is not installed.")
+            if ask_yes_no("Run the installer now?", default=True):
+                return run_installer()
+            warn("MAESTRO cannot use the local provider until Ollama is installed.")
+            return 1
+        return None
+
+    if http_ok("http://127.0.0.1:11434/api/version", timeout=2):
+        ok("Ollama service is running")
+        return None
+
+    info("Starting Ollama service...")
+    popen_kwargs: Dict[str, int] = {}
+    if IS_WINDOWS:
+        popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+    try:
+        if IS_MAC:
+            subprocess.run(
+                ["open", "-a", "Ollama"],
+                check=False,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        subprocess.Popen(
+            ["ollama", "serve"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            **popen_kwargs,
+        )
+    except Exception:
+        pass
+
+    for _ in range(20):
+        time.sleep(1)
+        if http_ok("http://127.0.0.1:11434/api/version", timeout=2):
+            ok("Ollama service started")
+            return None
+
+    if provider == "ollama":
+        warn("Ollama did not respond yet. Local mode may not work until it finishes starting.")
+    else:
+        warn("Ollama did not respond yet. This is fine if you are using xAI.")
+    return None
+
+
+def find_listening_pids(port: int) -> List[int]:
+    if IS_WINDOWS:
+        result = subprocess.run(
+            ["netstat", "-ano", "-p", "tcp"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+        )
+        pids: Set[int] = set()
+        for line in result.stdout.splitlines():
+            fields = line.split()
+            if len(fields) < 5 or fields[0] != "TCP":
+                continue
+            local_address = fields[1]
+            state = fields[3].upper()
+            pid_text = fields[4]
+            if state != "LISTENING" or not local_address.endswith(f":{port}"):
+                continue
+            if pid_text.isdigit():
+                pids.add(int(pid_text))
+        return sorted(pids)
+
+    if not command_exists("lsof"):
+        return []
+
+    result = subprocess.run(
+        ["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN", "-t"],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+    )
+    pids = []
+    for line in result.stdout.splitlines():
+        text = line.strip()
+        if text.isdigit():
+            pids.append(int(text))
+    return sorted(set(pids))
+
+
+def stop_existing_server(port: int) -> None:
+    current_pid = os.getpid()
+    pids = [pid for pid in find_listening_pids(port) if pid != current_pid]
+    if not pids:
+        return
+
+    info(f"Stopping previous server on port {port}...")
+    for pid in pids:
+        try:
+            if IS_WINDOWS:
+                subprocess.run(
+                    ["taskkill", "/PID", str(pid), "/F"],
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    check=False,
+                )
+            else:
+                os.kill(pid, 9)
+        except Exception:
+            continue
+    time.sleep(1)
+
+
+def wait_for_server(port: int, timeout_seconds: int = 15) -> bool:
+    url = f"http://127.0.0.1:{port}/api/health"
+    for _ in range(timeout_seconds):
+        time.sleep(1)
+        if http_ok(url, timeout=2):
+            return True
+    return False
+
+
+def open_browser(url: str) -> None:
+    try:
+        webbrowser.open(url)
+    except Exception:
+        warn(f"Could not open the browser automatically. Open {url} yourself.")
+
+
+def start_server(port: int) -> int:
+    info("Starting MAESTRO server...")
+    try:
+        process = subprocess.Popen(["node", "server.js"], cwd=str(SCRIPT_DIR))
+    except OSError as exc:
+        warn(f"Could not start Node.js: {exc}")
+        return 1
+
+    url = f"http://127.0.0.1:{port}"
+    if wait_for_server(port):
+        open_browser(url)
+        print()
+        ok(f"MAESTRO is running at {url}")
+        print("  Your browser should open automatically.")
+        print("  Keep this window open while using MAESTRO.")
+        print("  Press Ctrl+C to stop the server.")
+    else:
+        warn(f"The server took too long to answer on {url}.")
+        warn("Open the URL manually and check the server output below if needed.")
+
+    print()
+    try:
+        return process.wait()
+    except KeyboardInterrupt:
+        print()
+        warn("Stopping MAESTRO...")
+        try:
+            process.terminate()
+            return process.wait(timeout=10)
+        except Exception:
+            process.kill()
+            return 0
+
+
+def main() -> int:
+    banner()
+
+    setup_result = ensure_setup()
+    if setup_result is not None:
+        return setup_result
+
+    env_values = load_env()
+    provider = env_values.get("DEFAULT_PROVIDER", "xai").strip().lower() or "xai"
+    if provider not in {"xai", "ollama"}:
+        provider = "xai"
+    port = parse_port(env_values.get("PORT"))
+
+    ok(f"Configured provider: {provider}")
+
+    node_result = ensure_node()
+    if node_result is not None:
+        return node_result
+
+    ollama_result = ensure_ollama(provider)
+    if ollama_result is not None:
+        return ollama_result
+
+    stop_existing_server(port)
+    print()
+    return start_server(port)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
