@@ -20,9 +20,13 @@ bash start.sh        # starts the server and opens your browser
 ```
 
 **Windows** — after cloning or downloading the ZIP:
-1. Double-click **`install.bat`** — it installs Python if needed, then runs the shared cross-platform installer
+1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
 2. Paste your **xAI API key**, or press Enter to use local Ollama instead
 3. Double-click **`start.bat`** anytime to launch
+
+First-time Windows walkthrough: [docs/windows-first-run.md](docs/windows-first-run.md)
+
+Pristine Windows validation runbook: [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md)
 
 > **Disk space**: The installer downloads about 8 GB total in local mode (Ollama runtime + AI model). The model download is skipped automatically if you provide an xAI key and stay in cloud mode.
 
@@ -45,6 +49,10 @@ npm start              # → http://localhost:3001
 ---
 
 **Full installation guide, debugging, and env reference** → [docs/installation.md](docs/installation.md)
+
+**Windows first-run guide** → [docs/windows-first-run.md](docs/windows-first-run.md)
+
+**Pristine Windows validation runbook** → [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md)
 
 | Provider | Model | Setup | Cost |
 |---|---|---|---|

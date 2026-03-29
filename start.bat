@@ -8,6 +8,14 @@ setlocal
 title MAESTRO Launcher
 cd /d "%~dp0"
 
+echo.
+echo   MAESTRO launcher is starting...
+echo   If setup is incomplete, the launcher may route you back into the installer.
+echo   Installer status is written to .maestro-install-status.txt in this folder.
+echo   Launch status is written to .maestro-launch-status.txt in this folder.
+echo   Launch log is written to .maestro-launch.log in this folder.
+echo.
+
 call :findPython
 if defined PYTHON_CMD goto :run
 
@@ -55,11 +63,14 @@ exit /b 1
 echo   Found Python: %PYTHON_CMD%
 echo.
 
-%PYTHON_CMD% "%~dp0start.py"
+%PYTHON_CMD% -u "%~dp0start.py"
 
 if errorlevel 1 (
 	echo.
 	echo   MAESTRO did not exit cleanly. Check the messages above.
+	echo   Current installer status: .maestro-install-status.txt
+	echo   Current launch status: .maestro-launch-status.txt
+	echo   Current launch log: .maestro-launch.log
 	echo.
 	pause
 )

@@ -13,6 +13,30 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ---
 
+## [6.3.3] — 2026-03-29
+
+### Fixed — Installer reliability on fresh Windows
+
+- **Provider selection**: `MAESTRO_PROVIDER=xai` without a key now prompts interactively instead of crashing. Allows xAI setup without pre-setting `MAESTRO_XAI_API_KEY`.
+- **Stale PATH detection**: `refresh_windows_path()` called at installer start so tools already on disk (but missing from the current shell PATH) are found immediately.
+- **Post-winget PATH refresh**: Both `ensure_node()` and `ensure_ollama()` refresh PATH unconditionally after winget, regardless of winget exit code. Fixes false "not installed" on systems where winget returns non-zero for "already at latest version".
+- **ARM64 MSI fallback**: Node.js MSI download now detects `platform.machine()` and uses the ARM64 URL on ARM devices instead of hardcoding x64.
+
+### Added — Windows documentation
+
+- **`docs/windows-first-run.md`**: Step-by-step first-time install guide for newbie Windows users.
+- **`docs/windows-pristine-validation.md`**: Runbook for validating the installer on a truly fresh Windows VM.
+- **`.gitignore`**: Added installer runtime status files (`.maestro-install-status*.txt`, `.maestro-install-summary.txt`, `.maestro-launch-status.txt`).
+
+### Changed — Installer hardening
+
+- **`install.bat`**: UAC self-elevation via `fltmc` check + `Start-Process -Verb RunAs`.
+- **`install.py`**: Admin guard via `ctypes.windll.shell32.IsUserAnAdmin()`. Environment snapshot logging. Phase tracking with persistent status/summary/log files. Unicode-safe output (ASCII fallback when terminal cannot render Rich symbols).
+- **`start.py`**: Launch status/log tracking. Environment snapshot. Traceback capture.
+- **`start.bat`**: References launch status/log files.
+
+---
+
 ## [6.3.2] — 2026-03-29
 
 ### Changed — Shared Install And Launcher Consolidation

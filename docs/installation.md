@@ -1,391 +1,488 @@
 # Installation Guide
 
-**47 cartridges · Sec 3 + Sec 4 CST · Works on macOS, Linux, and Windows**
+MAESTRO supports two installation paths:
 
-This guide covers three ways to install MAESTRO:
-
-| Method | Best for | Time |
+| Method | Best for | Result |
 |---|---|---|
-| [**Automatic Installer**](#automatic-installer-recommended) | Everyone — no technical knowledge needed | ~10 min |
-| [**Manual (Developer)**](#manual-installation-developers) | Developers who already have Node.js | ~3 min |
-| [**Troubleshooting**](#troubleshooting) | Something went wrong | — |
+| One-click installer | Most users | Installs prerequisites, dependencies, configuration, and launches the app |
+| Manual installation | Developers | Installs the app with direct control over each step |
 
----
+This guide matches the actual repository scripts:
 
-## Automatic Installer *(Recommended)*
+- `install.bat` and `install.sh` are the official installer entrypoints
+- both call the shared cross-platform installer in `install.py`
+- `start.bat` and `start.sh` are the official launch entrypoints
+- both call the shared launcher in `start.py`
 
-The installer handles everything: Python bootstrap, Node.js, npm dependencies, Ollama, the local AI model, and your `.env` configuration. It asks exactly one question: your xAI API key. Press Enter to skip cloud mode and use local Ollama instead.
+## Before You Start
 
-### Prerequisites
+Choose your AI provider:
 
-- **Download the project** — either `git clone` or download the ZIP from the GitHub repository page and unzip it
-- **macOS / Linux**: nothing else required
-- **Windows**: right-click the `.bat` file and choose *Run as Administrator* (needed to install software)
+| Provider | Best for | Internet required | Extra download | What you need |
+|---|---|---|---|---|
+| xAI Grok | Best quality, fastest setup | Yes | No large model download | An xAI API key |
+| Ollama | Free local mode | No, after install | Yes, about 6.6 GB for the model | Enough disk space |
 
----
+Important notes:
 
-### macOS / Linux
+- Local Ollama mode downloads the Ollama runtime plus the `qwen3.5:9b` model.
+- Plan for about 8 GB of free disk space if you choose local mode.
+- The installer asks exactly one question: your xAI API key. If you press Enter with no key, it switches to local Ollama mode automatically.
+- On Windows, the installer runs with Administrator privileges and will request UAC approval if needed.
 
-Open a terminal in the project folder and run:
+## One-Click Install
+
+This is the recommended path.
+
+### What the installer does
+
+The one-click installer runs these checkpoints in order:
+
+| Checkpoint | What happens |
+|---|---|
+| Python bootstrap | Windows launcher finds or installs Python 3.8+ if needed |
+| Step 1 | Installs or verifies Node.js 18+ |
+| Step 2 | Runs `npm install` |
+| Step 3 | Installs Ollama if you chose local mode |
+| Step 4 | Downloads `qwen3.5:9b` if you chose local mode |
+| Step 5 | Writes `.env` automatically |
+| Launch | Starts MAESTRO using the shared launcher |
+
+### Windows
+
+If this is your first time on Windows, start here:
+
+- [docs/windows-first-run.md](docs/windows-first-run.md)
+- [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md)
+
+#### Recommended workflow
+
+1. Clone the repository or download the ZIP.
+2. Open the project folder in File Explorer.
+3. Double-click `install.bat`.
+4. When Windows shows the User Account Control prompt, click `Yes`.
+5. Wait for the terminal window titled `MAESTRO Installer`.
+6. When prompted, either:
+   - paste your xAI API key and press Enter, or
+   - press Enter with no input to use local Ollama mode
+7. Let the installer finish.
+8. For future launches, double-click `start.bat`.
+
+During install, the current phase is also written to `.maestro-install-status.txt` in the project root.
+The full checkpoint list is written to `.maestro-install-summary.txt`.
+The readable installer transcript is written to `.maestro-install.log` and includes an environment snapshot plus step-by-step events.
+The launcher also writes `.maestro-launch-status.txt` and `.maestro-launch.log`, including launch environment and startup events.
+
+#### What you should see
+
+The Windows installer is interactive and visible. You should see:
+
+1. Python detection or Python installation if missing
+2. A prompt that looks like this:
+
+```text
+x.ai API Key (press Enter for local Ollama + qwen3.5:9b):
+```
+
+3. A numbered install sequence similar to this:
+
+```text
+Step 1/5  Node.js
+Step 2/5  Project dependencies
+Step 3/5  Ollama
+Step 4/5  AI model (qwen3.5:9b)
+Step 5/5  Configuration
+```
+
+4. A final launch message indicating MAESTRO is starting
+
+#### Windows status checklist
+
+Use this if you need to understand progress while the installer is running:
+
+| Area | Meaning |
+|---|---|
+| Clone | Repository is present locally |
+| Prerequisites | Python and Node.js are installed and visible in the current shell |
+| Dependencies | `npm install` completed |
+| Configuration | `.env` was written |
+| Bootstrap | Ollama and model setup completed if local mode was selected |
+| Launch | The server started and the browser opened |
+
+#### Windows visibility and safety notes
+
+- If the terminal opens and closes too fast, do not guess. Run `install.bat` from Command Prompt so the output stays visible.
+- If the installer is waiting for input, the only expected prompt is the xAI key prompt shown above.
+- If you cannot see the terminal window, the install is not safely recoverable by guesswork. Re-open the installer in a visible terminal rather than assuming it is complete.
+- If you choose local mode by pressing Enter, expect a larger download and a longer wait during the model step.
+- If you lose the installer window, check `.maestro-install-status.txt` for the last recorded phase.
+- If Windows asks for Administrator permission, approve the UAC prompt so the installer can add missing prerequisites safely.
+
+#### If you prefer Command Prompt or PowerShell
+
+From the project root:
+
+```bat
+install.bat
+```
+
+That is still the official installer path on Windows.
+
+For the safest first run, right-click `install.bat` and choose `Run as administrator`.
+
+#### Optional non-interactive override
+
+If you are launching the installer from another tool and need to avoid the provider prompt, you can preselect the mode with environment variables:
+
+```powershell
+$env:MAESTRO_PROVIDER = 'ollama'
+install.bat
+```
+
+or:
+
+```powershell
+$env:MAESTRO_XAI_API_KEY = 'xai-your-key-here'
+install.bat
+```
+
+`MAESTRO_PROVIDER=xai` is not valid by itself and must be paired with `MAESTRO_XAI_API_KEY`.
+
+### macOS and Linux
+
+From the project root:
 
 ```bash
 bash install.sh
 ```
 
-> **Tip — macOS shortcut**: right-click the project folder in Finder → *Open Terminal Here*, then paste the command above.
+You will be asked the same one question about the xAI API key. After that, the installer completes the same shared five-step flow used on Windows.
 
-The installer first asks once for your xAI API key, then runs one shared Python engine on every platform. The numbered flow is the same everywhere:
-
-```
-Step 1/5  Node.js
-Step 2/5  npm dependencies
-Step 3/5  Ollama          (skipped automatically if you provide an xAI key)
-Step 4/5  AI model        (qwen3.5:9b — automatic in local mode)
-Step 5/5  Configuration   (.env is written automatically)
-```
-
-When it finishes, MAESTRO launches automatically. To relaunch later, run:
+For future launches:
 
 ```bash
 bash start.sh
 ```
 
-Both platform wrappers call the same shared launcher engine: `start.py`.
+## Manual Installation
 
----
+Use this path only if you intentionally want to bypass the one-click installer.
 
-### Windows
-
-1. In File Explorer, open the project folder
-2. Double-click **`install.bat`**
-3. If Windows asks *"Do you want to allow this app to make changes?"* — click **Yes**
-4. Answer the single API-key question in the terminal window that opens
-
-When the installer finishes, double-click **`start.bat`** to launch MAESTRO at any time.
-
-> **Windows Defender SmartScreen**: If you see a blue warning screen saying *"Windows protected your PC"*, click **More info** → **Run anyway**. This is normal for scripts that aren't code-signed.
-
----
-
-### What the installer does
-
-| Step | Action |
-|---|---|
-| Before Step 1 | Asks once for your xAI API key. Press Enter to skip cloud mode and use local Ollama instead. |
-| 0 | Boots Python 3.8+ first, then runs the same `install.py` engine on Windows, macOS, and Linux |
-| 1 | Checks if Node.js ≥ 18 is installed. Installs it if not |
-| 2 | Runs `npm install` to fetch the project dependencies |
-| 3 | If you chose local mode, installs and starts Ollama |
-| 4 | If you chose local mode, downloads `qwen3.5:9b` automatically |
-| 5 | Writes `.env` with either `DEFAULT_PROVIDER=xai` or `DEFAULT_PROVIDER=ollama` |
-
-The installer overwrites `.env` deterministically from your single answer. Running the installer again is safe.
-
-> **Disk space**: The full install (Ollama + model) downloads ~8 GB total. Make sure you have at least 8 GB free. The model download is skippable if you are using xAI Grok (cloud) exclusively.
-
----
-
-## Manual Installation *(Developers)*
-
-Use this path if you already have Node.js installed and are comfortable with a terminal.
-
-### 1. Clone or download
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
 ```
 
-### 2. Install dependencies
+### 2. Install Node.js
+
+MAESTRO requires Node.js 18 or newer.
+
+Verify your version:
+
+```bash
+node --version
+```
+
+### 3. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Create your `.env` file
+On Windows PowerShell, if `npm` is blocked by execution policy, use one of these fixes:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+or:
+
+```powershell
+npm.cmd install
+```
+
+### 4. Create `.env`
+
+Copy the template:
 
 ```bash
 cp .env.example .env
 ```
 
-Then open `.env` and configure your AI provider. Pick one:
+On Windows Command Prompt:
 
----
+```bat
+copy .env.example .env
+```
 
-#### Option A — xAI Grok *(cloud, best quality)*
+On Windows PowerShell:
 
-1. Get an API key from [console.x.ai](https://console.x.ai)
-2. Edit `.env`:
+```powershell
+Copy-Item .env.example .env
+```
+
+### 5. Configure your provider
+
+#### Option A: xAI Grok
+
+Edit `.env` so it contains at least:
 
 ```dotenv
 XAI_API_KEY=xai-your-key-here
 DEFAULT_PROVIDER=xai
 ```
 
-**Cost**: roughly $0.01–$0.10 per tutoring session. Testing all 47 questions end-to-end typically costs $0.80–$2.00 total.
+The default model and base URL already match the app defaults:
 
----
+```dotenv
+XAI_MODEL=grok-4-1-fast-reasoning
+XAI_BASE_URL=https://api.x.ai/v1
+```
 
-#### Option B — Ollama *(local, free, works offline)*
+#### Option B: Ollama
 
-1. Download and install Ollama from [ollama.com](https://ollama.com)
-2. Pull the model (one time, ~6 GB):
+Install Ollama from `https://ollama.com`, then pull the local model:
 
 ```bash
 ollama pull qwen3.5:9b
 ```
 
-3. Edit `.env`:
+Edit `.env` so it contains at least:
 
 ```dotenv
 DEFAULT_PROVIDER=ollama
 OLLAMA_MODEL=qwen3.5:9b
+OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
----
-
-### 4. Start the server
+### 6. Start the app
 
 ```bash
 npm start
 ```
 
-Expected output:
+Expected server startup output includes:
 
-```
-MAESTRO V6 running on port 3001
-Loaded 47 cartridges (20 sec3, 27 sec4)
-Provider: xai / grok-4-1-fast-reasoning
-```
-
-Open **http://localhost:3001** in your browser.
-
----
-
-## Using MAESTRO for the First Time
-
-When the app opens you'll see three columns:
-
-| Column | What's here |
-|---|---|
-| **Left** | Question picker — Sec 3 / Sec 4 tabs, 47 questions total, prev/next navigation |
-| **Center** | The tutoring area — diagram, problem text, conversation |
-| **Right** | Concept tracker — what the student has understood so far |
-
-**To start a session:**
-
-1. Select a question from the left panel
-2. MAESTRO opens the problem and asks the student an opening question
-3. Type a response in the chat box and press **Send**
-4. Nodes in the right panel turn green as understanding is demonstrated
-
-**Switching AI provider**: Use the dropdown at the top of the screen to switch between xAI Grok and Ollama at runtime — no restart needed.
-
----
-
-## Troubleshooting
-
-### Server won't start
-
-**"Port 3001 is already in use"**
-
-Another process is holding the port. Kill it:
-
-```bash
-# macOS / Linux
-lsof -ti :3001 | xargs kill -9
-
-# Windows (PowerShell)
-Get-NetTCPConnection -LocalPort 3001 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```text
+Loaded 47 cartridges total
+MAESTRO running on http://localhost:3001
 ```
 
-Then run `npm start` again (or `bash start.sh` / `start.bat`).
+Then open:
 
----
-
-**Server exits silently / immediately (exit code 137)**
-
-This is an out-of-memory kill on macOS. Another Node.js process is likely already running. Kill all Node processes and retry:
-
-```bash
-pkill -f node
-npm start
+```text
+http://localhost:3001
 ```
 
----
+## Verifying a Successful Install
 
-**"Cannot find module" / "require is not defined"**
+### Browser check
 
-The `node_modules` folder is missing. Run:
+After launch, you should see:
 
-```bash
-npm install
-```
+- a left column with Sec 3 and Sec 4 questions
+- a center tutoring panel with problem text and chat
+- a right concept tracker panel
 
----
+### Health endpoint check
 
-### AI not responding
-
-**"LLM unavailable" banner in the UI**
-
-Check in this order:
-
-1. **Is `.env` present?**
-   ```bash
-   cat .env          # macOS / Linux
-   type .env         # Windows
-   ```
-   If the file is missing, run `cp .env.example .env` and fill in your key or set `DEFAULT_PROVIDER=ollama`.
-
-2. **xAI key problems** — the key must start with `xai-` and must be on a **single line** in `.env` (no line breaks inside the key). Make sure there are no extra spaces or quotes around it.
-
-3. **Ollama not running** — verify:
-   ```bash
-   curl http://localhost:11434           # should return "Ollama is running"
-   ollama list                           # should show qwen3.5:9b
-   ```
-   If Ollama isn't running: `ollama serve`
-   If the model isn't downloaded: `ollama pull qwen3.5:9b`
-
-4. **Circuit breaker** — after 3 consecutive API failures MAESTRO automatically disables the failing provider. Use the UI dropdown to switch providers, then switch back to reset it.
-
----
-
-**Tutor gives the same generic hint every turn**
-
-The circuit breaker has triggered and MAESTRO is running in keyword-only mode. Switch the provider in the UI dropdown once to reset it.
-
----
-
-### Cartridges not loading
-
-**Terminal says "Error loading cartridge" with a filename**
-
-There is a JSON syntax error in that file. To identify it:
-
-```bash
-node -e "require('./data/cartridges/sec3/s3qXX_name.json')"
-# Replace s3qXX_name.json with the filename shown in the error
-```
-
-The error message will show the exact line and column of the problem.
-
----
-
-### Blank diagram panel
-
-This is intentional for formula-type questions (e.g., algebraic identities). These questions have no geometric diagram — the equation is displayed in the problem text, and the diagram panel is deliberately empty.
-
----
-
-### Installer-specific issues
-
-**macOS: "bash: permission denied"**
-
-The script file lost its execute permission. Fix it:
-
-```bash
-chmod +x install.sh start.sh
-bash install.sh
-```
-
-**macOS: "zsh: command not found: brew"** (during Node.js install)
-
-Homebrew is not installed. The installer will use the NodeSource apt/dnf method as a fallback on Linux. On macOS without Homebrew, install Homebrew first:
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-Then re-run `bash install.sh`.
-
-**Windows: script opens and closes instantly**
-
-Run the `.bat` file from Command Prompt so you can see the error output:
-
-```bat
-install.bat
-```
-
-or:
-
-```bat
-start.bat
-```
-
-The Windows launchers no longer depend on PowerShell; both files bootstrap Python directly.
-
----
-
-### Checking the health endpoint
-
-At any time you can verify MAESTRO is running correctly:
+You can verify server health directly:
 
 ```bash
 curl http://localhost:3001/api/health
 ```
 
-Expected response:
+Expected fields include:
 
 ```json
 {
-  "status": "ok",
+  "ok": true,
   "cartridges_loaded": 47,
-  "providers": { "xai": true, "ollama": true }
+  "provider": "xai"
 }
 ```
 
-If `cartridges_loaded` is less than 47, check the server terminal output for JSON parse errors.
+If you are using Ollama, `provider` may be `ollama` instead.
 
----
+## Troubleshooting
+
+### `git` is not recognized on Windows
+
+Git is not on `PATH`.
+
+Try one of these:
+
+- install Git for Windows
+- reopen the terminal after installation
+- use the full path if Git is already installed, commonly:
+
+```text
+C:\Program Files\Git\cmd\git.exe
+```
+
+### `python` opens the Microsoft Store or says Python was not found
+
+That means the Windows Store alias was found instead of a real interpreter.
+
+Fix:
+
+1. Install Python 3.8 or newer
+2. Reopen the terminal or refresh `PATH`
+3. Re-run `install.bat`
+
+The official Windows installer already attempts to install Python automatically before launching `install.py`.
+
+### `npm.ps1` cannot be loaded because running scripts is disabled
+
+This is a PowerShell execution policy issue.
+
+Fix it with either:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+or use:
+
+```powershell
+npm.cmd install
+```
+
+### The installer is waiting and I do not know why
+
+In normal operation, the installer asks only one direct question:
+
+```text
+x.ai API Key (press Enter for local Ollama + qwen3.5:9b):
+```
+
+If you see a pause around this point, it is waiting for your answer.
+
+- paste your xAI key for cloud mode
+- press Enter for local mode
+
+### The terminal is not visible
+
+If you cannot see the installer terminal, do not assume the install completed.
+
+Use a visible shell from the project root:
+
+```bat
+install.bat
+```
+
+That preserves the official workflow while keeping the prompt visible.
+
+### `.env` is missing
+
+The launcher may prompt you to run the installer again if `.env` does not exist.
+
+Fix:
+
+- rerun `install.bat` or `bash install.sh`, or
+- create `.env` manually from `.env.example`
+
+### Ollama is configured but does not respond
+
+Check whether the service is running:
+
+```bash
+curl http://127.0.0.1:11434/api/version
+```
+
+If needed, start it manually:
+
+```bash
+ollama serve
+```
+
+Then ensure the model exists:
+
+```bash
+ollama list
+ollama pull qwen3.5:9b
+```
+
+### Port 3001 is already in use
+
+On Windows PowerShell:
+
+```powershell
+Get-NetTCPConnection -LocalPort 3001 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+```
+
+On macOS or Linux:
+
+```bash
+lsof -ti :3001 | xargs kill -9
+```
+
+Then relaunch MAESTRO.
+
+### Cartridges fail to load
+
+If the server reports a cartridge JSON error, validate the named file directly:
+
+```bash
+node -e "require('./data/cartridges/sec3/s3qXX_name.json')"
+```
+
+Replace the filename with the one shown in the server output.
 
 ## Environment Variables Reference
 
-All variables live in `.env` at the project root. The installer writes this file for you. Only set what you need.
+All configuration lives in `.env` at the repository root.
 
-| Variable | Default | Required | Description |
-|---|---|:---:|---|
-| `XAI_API_KEY` | — | If using xAI | Your xAI Grok API key (`xai-…`) |
-| `XAI_MODEL` | `grok-4-1-fast-reasoning` | No | Grok model name |
+| Variable | Default | Required | Purpose |
+|---|---|---|---|
+| `XAI_API_KEY` | `placeholder` when written by installer | Only for xAI mode | xAI API key |
+| `XAI_MODEL` | `grok-4-1-fast-reasoning` | No | xAI model name |
 | `XAI_BASE_URL` | `https://api.x.ai/v1` | No | xAI API base URL |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
-| `OLLAMA_MODEL` | `qwen3.5:9b` | No | Ollama model to use |
-| `DEFAULT_PROVIDER` | `xai` | No | Active provider on startup: `xai` or `ollama` |
-| `PORT` | `3001` | No | HTTP port for the MAESTRO server |
+| `OLLAMA_MODEL` | `qwen3.5:9b` | No | Local model name |
+| `DEFAULT_PROVIDER` | `xai` or `ollama` | Yes | Active provider |
+| `PORT` | `3001` | No | Server port |
 
-**Minimal `.env` for xAI Grok:**
+Minimal xAI configuration:
+
 ```dotenv
 XAI_API_KEY=xai-your-key-here
 DEFAULT_PROVIDER=xai
 ```
 
-**Minimal `.env` for Ollama (no API key needed):**
+Minimal Ollama configuration:
+
 ```dotenv
 DEFAULT_PROVIDER=ollama
 ```
 
----
+## Launching Later
 
-## Development Mode
+Use the platform launcher instead of rebuilding the environment:
 
-To restart the server automatically whenever you edit `server.js` or any cartridge file:
+- Windows: `start.bat`
+- macOS and Linux: `bash start.sh`
 
-```bash
-npm run dev
-```
+The launcher checks for `.env`, checks for Node.js, and can reroute you back into the installer if setup is incomplete.
 
----
+## Recommended Path Summary
 
-## Production Deployment
+If you want the shortest reliable route:
 
-If you plan to expose MAESTRO on the internet:
+### Windows
 
-| Concern | Action |
-|---|---|
-| HTTPS | Put nginx or Caddy in front with TLS — never serve HTTP publicly |
-| Rate limiting | Add `express-rate-limit` — 10 req/min per IP is generous |
-| CORS | Restrict `Access-Control-Allow-Origin` to your domain |
-| Authentication | None built-in — add a reverse-proxy auth layer if exposing publicly |
-| Uptime | Use PM2 or systemd so the server restarts if it crashes |
+1. Clone or unzip the repo
+2. Run `install.bat`
+3. Paste xAI key or press Enter for local mode
+4. Wait for the five installer steps to complete
+5. Use `start.bat` for future launches
 
-MAESTRO stores **no student data** — sessions are in-memory and lost on restart. There is nothing to protect from a data-persistence standpoint.
+### macOS and Linux
+
+1. Clone the repo
+2. Run `bash install.sh`
+3. Paste xAI key or press Enter for local mode
+4. Wait for the five installer steps to complete
+5. Use `bash start.sh` for future launches

@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import time
+import traceback
 import urllib.request
 import webbrowser
 from pathlib import Path
@@ -13,11 +14,43 @@ from typing import Dict, List, Optional, Set
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 ENV_PATH = SCRIPT_DIR / ".env"
+LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
+LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
 VERSION = "6.3.2"
 DEFAULT_PORT = 3001
 
 IS_WINDOWS = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
+
+
+def append_log(message: str) -> None:
+    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    with LAUNCH_LOG_PATH.open("a", encoding="utf-8") as handle:
+        handle.write(f"[{timestamp}] {message}\n")
+
+
+def log_environment_snapshot() -> None:
+    append_log("=== Launch Environment Snapshot ===")
+    append_log(f"version={VERSION}")
+    append_log(f"script_dir={SCRIPT_DIR}")
+    append_log(f"python_executable={sys.executable}")
+    append_log(f"python_version={sys.version.splitlines()[0]}")
+    append_log(f"platform={sys.platform}")
+    append_log(f"is_windows={IS_WINDOWS}")
+    append_log(f"is_mac={IS_MAC}")
+    append_log(f"cwd={os.getcwd()}")
+
+
+def write_launch_status(phase: str, state: str, details: str = "") -> None:
+    lines = [
+        f"timestamp={time.strftime('%Y-%m-%d %H:%M:%S')}",
+        f"phase={phase}",
+        f"state={state}",
+    ]
+    if details:
+        lines.append(f"details={details}")
+    LAUNCH_STATUS_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    append_log(f"STATUS {phase}: {state}{f' - {details}' if details else ''}")
 
 
 def clear_screen() -> None:
@@ -29,19 +62,25 @@ def banner() -> None:
     clear_screen()
     print()
     print(f"  MAESTRO  ·  Shared Launcher  ·  v{VERSION}")
+    print(f"  Launch status: {LAUNCH_STATUS_PATH}")
+    print(f"  Launch log: {LAUNCH_LOG_PATH}")
     print()
+    append_log("Launcher banner shown")
 
 
 def info(message: str) -> None:
     print(f"  -  {message}")
+    append_log(f"INFO {message}")
 
 
 def ok(message: str) -> None:
     print(f"  OK  {message}")
+    append_log(f"OK {message}")
 
 
 def warn(message: str) -> None:
     print(f"  !  {message}")
+    append_log(f"WARN {message}")
 
 
 def ask_yes_no(prompt: str, default: bool = True) -> bool:
@@ -90,6 +129,7 @@ def parse_port(raw_value: Optional[str]) -> int:
 
 def run_installer() -> int:
     info("Launching the shared installer...")
+    write_launch_status("installer handoff", "in-progress", "launching install.py")
     return subprocess.run([sys.executable, "install.py"], cwd=str(SCRIPT_DIR)).returncode
 
 
@@ -102,6 +142,7 @@ def ensure_setup() -> Optional[int]:
         return run_installer()
 
     warn("Please run install.bat or bash install.sh first.")
+    write_launch_status("setup", "blocked", ".env missing")
     return 1
 
 
@@ -114,6 +155,7 @@ def ensure_node() -> Optional[int]:
         return run_installer()
 
     warn("Please run install.bat or bash install.sh first.")
+    write_launch_status("node", "blocked", "node missing")
     return 1
 
 
@@ -124,6 +166,7 @@ def ensure_ollama(provider: str) -> Optional[int]:
             if ask_yes_no("Run the installer now?", default=True):
                 return run_installer()
             warn("MAESTRO cannot use the local provider until Ollama is installed.")
+            write_launch_status("ollama", "blocked", "local provider configured but Ollama missing")
             return 1
         return None
 
@@ -248,10 +291,12 @@ def open_browser(url: str) -> None:
 
 def start_server(port: int) -> int:
     info("Starting MAESTRO server...")
+    write_launch_status("server", "in-progress", f"starting on port {port}")
     try:
         process = subprocess.Popen(["node", "server.js"], cwd=str(SCRIPT_DIR))
     except OSError as exc:
         warn(f"Could not start Node.js: {exc}")
+        write_launch_status("server", "blocked", str(exc))
         return 1
 
     url = f"http://127.0.0.1:{port}"
@@ -259,12 +304,14 @@ def start_server(port: int) -> int:
         open_browser(url)
         print()
         ok(f"MAESTRO is running at {url}")
+        write_launch_status("server", "running", url)
         print("  Your browser should open automatically.")
         print("  Keep this window open while using MAESTRO.")
         print("  Press Ctrl+C to stop the server.")
     else:
         warn(f"The server took too long to answer on {url}.")
         warn("Open the URL manually and check the server output below if needed.")
+        write_launch_status("server", "blocked", f"timeout waiting for {url}")
 
     print()
     try:
@@ -272,6 +319,7 @@ def start_server(port: int) -> int:
     except KeyboardInterrupt:
         print()
         warn("Stopping MAESTRO...")
+        write_launch_status("server", "stopping", "keyboard interrupt")
         try:
             process.terminate()
             return process.wait(timeout=10)
@@ -281,6 +329,9 @@ def start_server(port: int) -> int:
 
 
 def main() -> int:
+    LAUNCH_LOG_PATH.write_text("", encoding="utf-8")
+    log_environment_snapshot()
+    write_launch_status("launcher", "in-progress", "starting launcher")
     banner()
 
     setup_result = ensure_setup()
@@ -294,6 +345,7 @@ def main() -> int:
     port = parse_port(env_values.get("PORT"))
 
     ok(f"Configured provider: {provider}")
+    write_launch_status("launcher", "in-progress", f"provider={provider}")
 
     node_result = ensure_node()
     if node_result is not None:
@@ -309,4 +361,15 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except KeyboardInterrupt:
+        append_log("Cancelled by user via KeyboardInterrupt")
+        write_launch_status("launcher", "stopped", "keyboard interrupt")
+        raise
+    except Exception as exc:
+        append_log(f"UNHANDLED EXCEPTION {type(exc).__name__}: {exc}")
+        for line in traceback.format_exc().splitlines():
+            append_log(f"TRACE {line}")
+        write_launch_status("launcher", "blocked", f"unhandled exception: {type(exc).__name__}")
+        raise
