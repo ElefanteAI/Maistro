@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { readdir, readFile, stat } from 'fs/promises';
+import { readdir, readFile, writeFile, stat } from 'fs/promises';
 import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import OpenAI from 'openai';
@@ -25,12 +25,12 @@ app.use('/diagrams', express.static(join(__dirname, 'data', 'diagrams'), { etag:
 
 // ── LLM Providers ────────────────────────────────────────────
 // Provider: xAI (Grok)
-const grok = new OpenAI({
+let grok = new OpenAI({
   apiKey: process.env.XAI_API_KEY,
   baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1',
 });
 const GROK_MODEL = process.env.XAI_MODEL || 'grok-4-1-fast-reasoning';
-const HAS_REAL_GROK_KEY = Boolean(
+let HAS_REAL_GROK_KEY = Boolean(
   process.env.XAI_API_KEY && !process.env.XAI_API_KEY.includes('placeholder')
 );
 
@@ -586,6 +586,38 @@ app.post('/api/provider', (req, res) => {
   if (provider === 'xai') { grokDisabled = false; grokFailCount = 0; }
   console.log(`Provider switched to: ${provider}`);
   res.json({ active: activeProvider, model: provider === 'ollama' ? OLLAMA_MODEL : GROK_MODEL });
+});
+
+// Update xAI API key at runtime + persist to .env
+app.post('/api/settings/apikey', async (req, res) => {
+  const { key } = req.body;
+  // Validate: must be a proper xAI key (xai- prefix, alphanumeric, safe length)
+  if (!key || typeof key !== 'string' || !/^xai-[A-Za-z0-9]{10,300}$/.test(key)) {
+    return res.status(400).json({ error: 'Invalid key format. Expected xai-<alphanumeric>.' });
+  }
+  // Update runtime state
+  process.env.XAI_API_KEY = key;
+  grok = new OpenAI({ apiKey: key, baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1' });
+  HAS_REAL_GROK_KEY = true;
+  grokDisabled = false;
+  grokFailCount = 0;
+  activeProvider = 'xai';
+  // Persist to .env
+  try {
+    const envPath = join(__dirname, '.env');
+    let envContent = await readFile(envPath, 'utf-8');
+    if (/^XAI_API_KEY=/m.test(envContent)) {
+      envContent = envContent.replace(/^XAI_API_KEY=.*$/m, `XAI_API_KEY=${key}`);
+    } else {
+      envContent += `\nXAI_API_KEY=${key}\n`;
+    }
+    envContent = envContent.replace(/^DEFAULT_PROVIDER=.*$/m, 'DEFAULT_PROVIDER=xai');
+    await writeFile(envPath, envContent, 'utf-8');
+    console.log('API key updated and persisted to .env');
+  } catch (err) {
+    console.warn('Could not persist API key to .env:', err.message);
+  }
+  res.json({ ok: true, provider: 'xai', model: GROK_MODEL });
 });
 
 // List all cartridges (optionally filter by ?level=sec3)

@@ -1110,6 +1110,100 @@
           background: rgba(28, 32, 40, 0.9);
         }
       }
+      /* ── API key modal ──────────────────────────────────────── */
+      .apikey-modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(31, 36, 31, 0.52);
+        z-index: 9000;
+        align-items: center;
+        justify-content: center;
+      }
+      .apikey-modal-backdrop.open {
+        display: flex;
+      }
+      .apikey-modal {
+        background: var(--paper-strong);
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px 32px;
+        width: min(440px, 92vw);
+        display: grid;
+        gap: 16px;
+      }
+      .apikey-modal h2 {
+        font-size: 18px;
+        margin: 0;
+      }
+      .apikey-modal p {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 0;
+      }
+      .apikey-modal input {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        font-family: monospace;
+        font-size: 12px;
+        background: rgba(255,255,255,0.8);
+        color: var(--ink);
+        outline: none;
+        box-sizing: border-box;
+      }
+      .apikey-modal input:focus {
+        border-color: var(--accent-2);
+        box-shadow: 0 0 0 2px rgba(23,104,95,0.15);
+      }
+      .apikey-modal-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+      }
+      .apikey-modal-error {
+        font-size: 11px;
+        color: var(--accent);
+        min-height: 14px;
+        margin: -8px 0;
+      }
+      .apikey-btn-save {
+        padding: 9px 20px;
+        background: var(--accent-2);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .apikey-btn-save:hover { opacity: 0.88; }
+      .apikey-btn-local {
+        padding: 9px 16px;
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line-strong);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .apikey-btn-local:hover { color: var(--ink); }
+      .session-key-btn {
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: rgba(255,255,255,0.62);
+        font-size: 14px;
+        cursor: pointer;
+        line-height: 1;
+        color: var(--muted);
+        transition: color 0.15s;
+      }
+      .session-key-btn:hover { color: var(--accent); }
     </style>
   </head>
   <body>
@@ -1142,6 +1236,7 @@
               <button class="view-toggle-option active" data-view="student">🎓 Student</button>
               <button class="view-toggle-option" data-view="tutor">📊 Tutor</button>
             </div>
+            <button id="api-key-btn" class="session-key-btn" title="Set xAI API key">🔑</button>
             <span id="status-mode" class="status-chip">Engine: checking</span>
             <span id="status-health" class="status-chip">Library: checking</span>
             <span id="status-progress" class="status-chip">Progress: 0 / 0</span>
@@ -1204,6 +1299,20 @@
         </div>
       </aside>
     </div>
+
+  <!-- API key modal -->
+  <div class="apikey-modal-backdrop" id="apikey-modal-backdrop" role="dialog" aria-modal="true" aria-label="xAI API key">
+    <div class="apikey-modal">
+      <h2>☁️ xAI API Key</h2>
+      <p>Enter your key to use Cloud (Grok) mode. Leave blank and choose Local to use Ollama instead.<br>Get a key at <strong>console.x.ai</strong></p>
+      <input type="password" id="apikey-input" placeholder="xai-…" autocomplete="off" spellcheck="false" />
+      <div class="apikey-modal-error" id="apikey-error"></div>
+      <div class="apikey-modal-actions">
+        <button class="apikey-btn-local" id="apikey-btn-local">🔋 Use Local</button>
+        <button class="apikey-btn-save" id="apikey-btn-save">Save &amp; Use Cloud</button>
+      </div>
+    </div>
+  </div>
 
     <script>
       const state = {
@@ -1577,9 +1686,11 @@
           els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
             b.classList.toggle('active', b.dataset.provider === health.provider);
           });
+          return health;
         } catch (error) {
           els.statusHealth.textContent = 'Library: unavailable';
           els.statusMode.textContent = 'Engine: unavailable';
+          return null;
         }
       }
 
@@ -1875,9 +1986,88 @@
         if (idx >= 0 && idx < state.questionIds.length - 1) startQuestion(state.questionIds[idx + 1]);
       });
 
-      Promise.all([loadHealth(), loadQuestions()]).catch(error => {
-        appendMessage('assistant', `Startup failed: ${error.message}`);
+      // ── API key modal ───────────────────────────────────────────
+      const apikeyBackdrop = document.getElementById('apikey-modal-backdrop');
+      const apikeyInput    = document.getElementById('apikey-input');
+      const apikeyError    = document.getElementById('apikey-error');
+
+      function openApikeyModal() {
+        apikeyError.textContent = '';
+        apikeyInput.value = '';
+        apikeyBackdrop.classList.add('open');
+        setTimeout(() => apikeyInput.focus(), 60);
+      }
+
+      function closeApikeyModal() {
+        apikeyBackdrop.classList.remove('open');
+      }
+
+      document.getElementById('api-key-btn').addEventListener('click', openApikeyModal);
+
+      document.getElementById('apikey-btn-save').addEventListener('click', async () => {
+        const key = apikeyInput.value.trim();
+        if (!/^xai-[A-Za-z0-9]{10,300}$/.test(key)) {
+          apikeyError.textContent = 'Key must start with xai- followed by alphanumeric characters.';
+          return;
+        }
+        apikeyError.textContent = '';
+        document.getElementById('apikey-btn-save').disabled = true;
+        try {
+          const result = await fetchJson('/api/settings/apikey', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ key }),
+          });
+          closeApikeyModal();
+          // Sync UI to xai provider
+          els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
+            b.classList.toggle('active', b.dataset.provider === 'xai');
+          });
+          state.providerLabel = `Grok (${result.model})`;
+          els.statusMode.textContent = `Engine: ${state.providerLabel}`;
+        } catch (err) {
+          apikeyError.textContent = err.message || 'Failed to save key.';
+        } finally {
+          document.getElementById('apikey-btn-save').disabled = false;
+        }
       });
+
+      document.getElementById('apikey-btn-local').addEventListener('click', async () => {
+        closeApikeyModal();
+        try {
+          const result = await fetchJson('/api/provider', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ provider: 'ollama' }),
+          });
+          els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
+            b.classList.toggle('active', b.dataset.provider === 'ollama');
+          });
+          state.providerLabel = `Ollama (${result.model})`;
+          els.statusMode.textContent = `Engine: ${state.providerLabel}`;
+        } catch { /* ignore */ }
+      });
+
+      // Close on backdrop click
+      apikeyBackdrop.addEventListener('click', (e) => {
+        if (e.target === apikeyBackdrop) closeApikeyModal();
+      });
+
+      // ── Startup ─────────────────────────────────────────────────
+      async function init() {
+        try {
+          const health = await loadHealth();
+          // Auto-show key modal on first load if cloud key is missing
+          if (health && !health.grok_configured) {
+            openApikeyModal();
+          }
+        } catch { /* health errors already handled in loadHealth */ }
+        loadQuestions().catch(error => {
+          appendMessage('assistant', `Startup failed: ${error.message}`);
+        });
+      }
+
+      init();
     </script>
   </body>
 </html>

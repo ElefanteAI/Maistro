@@ -13,6 +13,22 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ---
 
+## [6.4.0] — 2026-03-29
+
+### Added — In-UI API key management
+
+- **`🔑` button** permanently visible in the session bar. Opens the key modal at any time without leaving the app.
+- **API key modal** (`index.html`): password input, "Save & Use Cloud" and "Use Local" buttons. Auto-opens on first load when `grok_configured: false` (missing or placeholder key).
+- **`POST /api/settings/apikey`** (`server.js`): accepts `{ key }`, validates format (`xai-` prefix + ≥10 alphanumeric chars), updates the live OpenAI client at runtime (no restart required), persists `XAI_API_KEY` and `DEFAULT_PROVIDER=xai` to `.env`, resets the circuit breaker, and returns `{ ok, provider, model }`. Returns 400 on invalid input.
+- **`loadHealth()` now returns** the health object so the startup routine can decide whether to auto-open the modal.
+- **Backdrop-click to close** the modal for standard UX.
+
+### Fixed
+
+- Modal `<div>` placed **before** `<script>` tag so `getElementById` resolves at script execution time. Placing it after the script caused `null.addEventListener` → full-page crash with no content visible.
+
+---
+
 ## [6.3.3] — 2026-03-29
 
 ### Fixed — Installer reliability on fresh Windows
