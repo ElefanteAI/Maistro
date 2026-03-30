@@ -15,22 +15,25 @@ MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school student
 **macOS / Linux** — open a terminal in the project folder:
 ```bash
 git clone https://github.com/ElefanteAI/Maistro.git && cd Maistro
-bash install.sh      # installs Node.js, Ollama, the AI model, and writes .env
-bash start.sh        # starts the server and opens your browser
+bash install.sh      # installs prerequisites, writes or repairs .env, and launches MAESTRO
 ```
+
+The installer launches MAESTRO automatically on first run.
+Use `bash start.sh` for later launches.
 
 **Windows** — after cloning or downloading the ZIP:
 1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
-2. Paste your **xAI API key**, or press Enter to use local Ollama instead
-3. Double-click **`start.bat`** anytime to launch
+2. Wait for the installer to finish and open your browser
+3. Use the in-app key modal if you want xAI cloud mode
+4. Double-click **`start.bat`** anytime to launch again
 
 First-time Windows walkthrough: [docs/windows-first-run.md](docs/windows-first-run.md)
 
 Pristine Windows validation runbook: [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md)
 
-> **Disk space**: The installer downloads about 8 GB total in local mode (Ollama runtime + AI model). The model download is skipped automatically if you provide an xAI key and stay in cloud mode.
+> **Disk space**: Local mode uses about 8 GB total for Ollama plus the default model. The browser can open before the model finishes downloading, so local tutoring may become ready a little later on first run.
 
-The installer uses one shared cross-platform engine. The only question it asks is for your xAI API key; press Enter to use local Ollama instead. Everything else is automatic.
+The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY` or `MAESTRO_PROVIDER=ollama` if you set them before install.
 
 The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
 
@@ -42,7 +45,7 @@ The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
 npm install
-cp .env.example .env   # then edit .env with your API key or set DEFAULT_PROVIDER=ollama
+cp .env.example .env   # then edit .env for xAI or local mode
 npm start              # → http://localhost:3001
 ```
 
@@ -56,8 +59,8 @@ npm start              # → http://localhost:3001
 
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
-| **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Paste key at installer Step 1 — automatic | ~$0.002–0.005/turn |
-| **Ollama** (free, offline) | `qwen3.5:9b` | Installer downloads it automatically (~6.6 GB) | Free |
+| **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | ~$0.002–0.005/turn |
+| **Ollama** (free, offline) | `qwen3.5:9b` | Installer sets local mode automatically and downloads the model if needed | Free |
 
 Switch providers at runtime via the UI dropdown — no restart needed.
 

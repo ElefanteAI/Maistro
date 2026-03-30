@@ -16,8 +16,9 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ENV_PATH = SCRIPT_DIR / ".env"
 LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
 LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
-VERSION = "6.3.2"
+VERSION = "6.5.1"
 DEFAULT_PORT = 3001
+DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
 
 IS_WINDOWS = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
@@ -117,6 +118,11 @@ def load_env() -> Dict[str, str]:
     return values
 
 
+def has_real_xai_key(value: str) -> bool:
+    key = value.strip()
+    return bool(key and key.lower() != "placeholder")
+
+
 def parse_port(raw_value: Optional[str]) -> int:
     if not raw_value:
         return DEFAULT_PORT
@@ -207,6 +213,44 @@ def ensure_ollama(provider: str) -> Optional[int]:
     else:
         warn("Ollama did not respond yet. This is fine if you are using xAI.")
     return None
+
+
+def ollama_model_exists(model_name: str) -> bool:
+    if not command_exists("ollama"):
+        return False
+    result = subprocess.run(
+        ["ollama", "show", model_name],
+        cwd=str(SCRIPT_DIR),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    return result.returncode == 0
+
+
+def ensure_local_model(provider: str, model_name: str) -> None:
+    if provider != "ollama":
+        return
+
+    if ollama_model_exists(model_name):
+        ok(f"Local model is ready: {model_name}")
+        return
+
+    warn(f"Local model '{model_name}' is not ready yet.")
+    try:
+        popen_kwargs: Dict[str, int] = {}
+        if IS_WINDOWS:
+            popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.Popen(
+            ["ollama", "pull", model_name],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            **popen_kwargs,
+        )
+        info(f"Started background download for {model_name}.")
+    except Exception as exc:
+        warn(f"Could not start background download for {model_name}: {exc}")
+    warn("MAESTRO will open, but local tutoring will not work until the model finishes downloading.")
 
 
 def find_listening_pids(port: int) -> List[int]:
@@ -341,7 +385,8 @@ def main() -> int:
     env_values = load_env()
     provider = env_values.get("DEFAULT_PROVIDER", "xai").strip().lower() or "xai"
     if provider not in {"xai", "ollama"}:
-        provider = "xai"
+        provider = "xai" if has_real_xai_key(env_values.get("XAI_API_KEY", "")) else "ollama"
+    model_name = env_values.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL).strip() or DEFAULT_OLLAMA_MODEL
     port = parse_port(env_values.get("PORT"))
 
     ok(f"Configured provider: {provider}")
@@ -354,6 +399,8 @@ def main() -> int:
     ollama_result = ensure_ollama(provider)
     if ollama_result is not None:
         return ollama_result
+
+    ensure_local_model(provider, model_name)
 
     stop_existing_server(port)
     print()

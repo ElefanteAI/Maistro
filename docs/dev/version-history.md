@@ -14,7 +14,30 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
-## Current Version: 6.3.2 — March 2026
+## Current Version: 6.5.1 — March 2026
+
+---
+
+## V6.5.1 — Installer Hardening + Documentation Sync
+
+### What Changed
+
+The install and launch path is now tighter and safer to rerun.
+
+| Area | Change |
+|---|---|
+| `install.py` bootstrap | Rich is optional; plain console fallback avoids macOS Homebrew Python `pip` failures before Step 1 |
+| `.env` handling | Installer preserves existing provider, xAI key, model/base URLs, and port on rerun |
+| Ollama model handling | Installer and launcher use the configured `OLLAMA_MODEL` instead of a hardcoded value |
+| Launch status | Install summary marks launch as handed off to `start.py` instead of staying in `in-progress` forever |
+| `start.py` | Launcher warns when local model readiness is incomplete and starts a background pull if needed |
+| Docs | README, install guide, and Windows guides now match the actual no-prompt first-run flow |
+
+### Cleanup
+
+- Aligned project metadata to `6.5.1`
+- Updated `.env.example` to match the installer defaults
+- Removed stale documentation that still described the old terminal prompt flow
 
 ---
 

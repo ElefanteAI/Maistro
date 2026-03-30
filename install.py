@@ -19,14 +19,59 @@ ENV_PATH = SCRIPT_DIR / ".env"
 STATUS_PATH = SCRIPT_DIR / ".maestro-install-status.txt"
 SUMMARY_PATH = SCRIPT_DIR / ".maestro-install-summary.txt"
 LOG_PATH = SCRIPT_DIR / ".maestro-install.log"
-VERSION = "6.5.0"
+VERSION = "6.5.1"
 PORT = 3001
-OLLAMA_MODEL = "qwen3.5:9b"
+DEFAULT_XAI_MODEL = "grok-4-1-fast-reasoning"
+DEFAULT_XAI_BASE_URL = "https://api.x.ai/v1"
+DEFAULT_OLLAMA_BASE_URL = "http://127.0.0.1:11434"
+DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
 MIN_PYTHON = (3, 8)
 
 IS_WINDOWS = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
 IS_LINUX = sys.platform.startswith("linux")
+
+
+def _strip_markup(text: str) -> str:
+    result: list[str] = []
+    in_tag = False
+    for char in text:
+        if char == "[":
+            in_tag = True
+            continue
+        if char == "]" and in_tag:
+            in_tag = False
+            continue
+        if not in_tag:
+            result.append(char)
+    return "".join(result)
+
+
+def load_env_values(path: Path = ENV_PATH) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.exists():
+        return values
+
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        values[key.strip()] = value.strip()
+    return values
+
+
+def has_real_xai_key(value: str) -> bool:
+    key = value.strip()
+    return bool(key and key.lower() != "placeholder")
+
+
+def normalize_port_value(raw_value: str) -> str:
+    try:
+        port = int(raw_value)
+    except (TypeError, ValueError):
+        return str(PORT)
+    return str(port) if 1 <= port <= 65535 else str(PORT)
 
 
 def _ensure_pip() -> None:
@@ -46,36 +91,102 @@ def _ensure_pip() -> None:
         )
 
 
-def _ensure_rich() -> None:
+def _install_rich() -> bool:
+    # Homebrew Python on macOS can reject global pip mutations.
+    # Try a user-scoped install first and fall back without blocking install.
     try:
-        import rich  # noqa: F401
-        return
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "--user", "rich", "--quiet"],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        return True
     except Exception:
-        pass
-
-    _ensure_pip()
-    subprocess.run(
-        [sys.executable, "-m", "pip", "install", "--upgrade", "pip"],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    subprocess.run(
-        [sys.executable, "-m", "pip", "install", "rich", "--quiet"],
-        check=True,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
+        return False
 
 
-_ensure_rich()
+class _PlainStatus:
+    def __enter__(self) -> "_PlainStatus":
+        return self
 
-from rich.console import Console
-from rich.panel import Panel
-from rich.text import Text
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        return False
+
+
+class _PlainPanel:
+    def __init__(self, renderable, **_: object) -> None:
+        self.renderable = renderable
+
+
+class _PlainText:
+    @staticmethod
+    def from_markup(text: str) -> str:
+        return _strip_markup(text)
+
+
+class _PlainConsole:
+    def __init__(self) -> None:
+        self.file = sys.stdout
+
+    def clear(self) -> None:
+        if getattr(self.file, "isatty", lambda: False)():
+            os.system("cls" if IS_WINDOWS else "clear")
+
+    def print(self, *objects, **_: object) -> None:
+        parts = []
+        for obj in objects:
+            if isinstance(obj, _PlainPanel):
+                obj = obj.renderable
+            text = _strip_markup(str(obj))
+            if text:
+                parts.append(text)
+        print(" ".join(parts), file=self.file)
+
+    def status(self, *_: object, **__: object) -> _PlainStatus:
+        return _PlainStatus()
+
+    def input(self, prompt: str = "") -> str:
+        return input(_strip_markup(prompt))
+
+
+def _load_console_types():
+    try:
+        from rich.console import Console as RichConsole
+        from rich.panel import Panel as RichPanel
+        from rich.text import Text as RichText
+
+        return RichConsole, RichPanel, RichText
+    except Exception:
+        _ensure_pip()
+        if _install_rich():
+            try:
+                from rich.console import Console as RichConsole
+                from rich.panel import Panel as RichPanel
+                from rich.text import Text as RichText
+
+                return RichConsole, RichPanel, RichText
+            except Exception:
+                pass
+        return _PlainConsole, _PlainPanel, _PlainText
+
+
+Console, Panel, Text = _load_console_types()
+
 
 console = Console()
 INTERACTIVE_OUTPUT = bool(getattr(console.file, "isatty", lambda: False)())
+
+
+def _ensure_rich() -> None:
+    if Console is _PlainConsole:
+        return
+
+    _ensure_pip()
+    _install_rich()
+
+
+_ensure_rich()
 
 
 def _supports_text(text: str) -> bool:
@@ -96,7 +207,7 @@ PHASE_ORDER = [
     "Node.js",
     "Project dependencies",
     "Ollama",
-    f"AI model ({OLLAMA_MODEL})",
+    "AI model",
     "Configuration",
     "Launch",
 ]
@@ -246,59 +357,38 @@ def provider_from_environment() -> tuple[Optional[str], str]:
     return None, ""
 
 
-def choose_provider() -> tuple[str, str]:
+def resolve_install_config() -> tuple[dict[str, str], str]:
+    existing = load_env_values()
+    api_key = existing.get("XAI_API_KEY", "").strip()
+    provider = existing.get("DEFAULT_PROVIDER", "").strip().lower()
+    if provider not in {"xai", "ollama"}:
+        provider = "xai" if has_real_xai_key(api_key) else "ollama"
+
     env_api_key, env_provider = provider_from_environment()
+    source = "default local mode"
 
-    # Fully resolved from environment (key present, or ollama chosen)
-    if env_api_key is not None:
-        if env_provider == "xai":
-            ok("Provider selected from environment: xAI Grok")
-            set_phase_state("Provider selection", "done", "xai from environment")
-            return env_api_key, "xai"
-        ok("Provider selected from environment: local Ollama")
-        set_phase_state("Provider selection", "done", "ollama from environment")
-        return "", "ollama"
+    if env_api_key:
+        api_key = env_api_key
+        provider = "xai"
+        source = "environment override"
+    elif env_provider == "ollama":
+        provider = "ollama"
+        source = "environment override"
+    elif existing:
+        if provider == "xai" and not has_real_xai_key(api_key):
+            provider = "ollama"
+        source = "existing .env"
 
-    # Need interactive input (either no env var, or xai requested without key)
-    if not sys.stdin.isatty():
-        if env_provider == "xai":
-            fail(
-                "MAESTRO_PROVIDER=xai requires MAESTRO_XAI_API_KEY in non-interactive mode.",
-                "Set MAESTRO_XAI_API_KEY to a real xAI key, or run install.bat in a visible terminal.",
-            )
-        fail(
-            "Installer requires a visible terminal for the provider question.",
-            "Re-run install.bat in a visible terminal, or set MAESTRO_PROVIDER=ollama, or set MAESTRO_XAI_API_KEY before launching the installer.",
-        )
-
-    if env_provider == "xai":
-        info("MAESTRO_PROVIDER=xai set — please provide your API key.")
-
-    console.print(
-        Panel(
-            Text.from_markup(
-                "[bold white]One question only[/bold white]\n"
-                "Paste your xAI key for cloud mode, or press Enter for local Ollama.\n"
-                f"Local mode downloads about 8 GB total including the {OLLAMA_MODEL} model."
-            ),
-            border_style="yellow",
-            padding=(1, 2),
-        )
-    )
-    console.print()
-    api_key = console.input(
-        "  [bold yellow]x.ai API Key[/bold yellow] (press Enter for local Ollama + qwen3.5:9b): "
-    ).strip()
-
-    if env_provider == "xai" and not api_key:
-        fail(
-            "xAI provider was requested but no API key was entered.",
-            "Provide a valid x.ai API key, or set MAESTRO_PROVIDER=ollama for local mode.",
-        )
-
-    provider = "xai" if api_key else "ollama"
-    set_phase_state("Provider selection", "done", provider)
-    return api_key, provider
+    config = {
+        "XAI_API_KEY": api_key if has_real_xai_key(api_key) else "placeholder",
+        "XAI_MODEL": existing.get("XAI_MODEL", "").strip() or DEFAULT_XAI_MODEL,
+        "XAI_BASE_URL": existing.get("XAI_BASE_URL", "").strip() or DEFAULT_XAI_BASE_URL,
+        "OLLAMA_BASE_URL": existing.get("OLLAMA_BASE_URL", "").strip() or DEFAULT_OLLAMA_BASE_URL,
+        "OLLAMA_MODEL": existing.get("OLLAMA_MODEL", "").strip() or DEFAULT_OLLAMA_MODEL,
+        "DEFAULT_PROVIDER": provider,
+        "PORT": normalize_port_value(existing.get("PORT", "").strip()),
+    }
+    return config, source
 
 
 def command_exists(name: str) -> bool:
@@ -665,12 +755,12 @@ def ensure_ollama(provider: str) -> None:
         fail("Ollama installation failed.")
 
 
-def ensure_model(provider: str) -> None:
-    step(4, 5, f"AI model ({OLLAMA_MODEL})")
+def ensure_model(provider: str, model_name: str) -> None:
+    step(4, 5, "AI model")
     if provider == "xai":
         ok("Cloud mode selected — local model skipped")
-        write_status(f"AI model ({OLLAMA_MODEL})", "done", "skipped in cloud mode")
-        set_phase_state(f"AI model ({OLLAMA_MODEL})", "done", "skipped in cloud mode")
+        write_status("AI model", "done", "skipped in cloud mode")
+        set_phase_state("AI model", "done", "skipped in cloud mode")
         return
 
     if not command_exists("ollama"):
@@ -680,18 +770,18 @@ def ensure_model(provider: str) -> None:
         fail("Ollama did not start, so the local model cannot be downloaded.")
 
     existing = subprocess.run(
-        ["ollama", "show", OLLAMA_MODEL],
+        ["ollama", "show", model_name],
         cwd=str(SCRIPT_DIR),
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
     if existing.returncode == 0:
-        ok(f"Model '{OLLAMA_MODEL}' is already installed")
-        write_status(f"AI model ({OLLAMA_MODEL})", "done", "already installed")
-        set_phase_state(f"AI model ({OLLAMA_MODEL})", "done", "already installed")
+        ok(f"Model '{model_name}' is already installed")
+        write_status("AI model", "done", f"{model_name} already installed")
+        set_phase_state("AI model", "done", f"{model_name} already installed")
         return
 
-    info(f"Starting background download of {OLLAMA_MODEL} — server will not wait.")
+    info(f"Starting background download of {model_name} — server will not wait.")
     try:
         popen_kwargs: dict = {
             "stdout": subprocess.DEVNULL,
@@ -699,15 +789,15 @@ def ensure_model(provider: str) -> None:
         }
         if IS_WINDOWS:
             popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        subprocess.Popen(["ollama", "pull", OLLAMA_MODEL], **popen_kwargs)
-        ok(f"'{OLLAMA_MODEL}' downloading in background — available shortly after server starts")
+        subprocess.Popen(["ollama", "pull", model_name], **popen_kwargs)
+        ok(f"'{model_name}' downloading in background — available shortly after server starts")
     except Exception as exc:
-        warn(f"Could not start model download: {exc}. Run `ollama pull {OLLAMA_MODEL}` manually.")
-    write_status(f"AI model ({OLLAMA_MODEL})", "done", "downloading in background")
-    set_phase_state(f"AI model ({OLLAMA_MODEL})", "done", "downloading in background")
+        warn(f"Could not start model download: {exc}. Run `ollama pull {model_name}` manually.")
+    write_status("AI model", "done", f"{model_name} downloading in background")
+    set_phase_state("AI model", "done", f"{model_name} downloading in background")
 
 
-def write_env(api_key: str, provider: str) -> None:
+def write_env(config: dict[str, str]) -> None:
     step(5, 5, "Configuration")
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     env_text = f"""# ─────────────────────────────────────────
@@ -717,33 +807,33 @@ def write_env(api_key: str, provider: str) -> None:
 
 # ── xAI / Grok  (cloud AI)
 #    Get your key at: https://console.x.ai
-XAI_API_KEY={api_key or 'placeholder'}
-XAI_MODEL=grok-4-1-fast-reasoning
-XAI_BASE_URL=https://api.x.ai/v1
+XAI_API_KEY={config['XAI_API_KEY']}
+XAI_MODEL={config['XAI_MODEL']}
+XAI_BASE_URL={config['XAI_BASE_URL']}
 
 # ── Ollama  (local AI — no internet needed)
-OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL={OLLAMA_MODEL}
+OLLAMA_BASE_URL={config['OLLAMA_BASE_URL']}
+OLLAMA_MODEL={config['OLLAMA_MODEL']}
 
 # ── Active AI provider: 'xai' or 'ollama'
-DEFAULT_PROVIDER={provider}
+DEFAULT_PROVIDER={config['DEFAULT_PROVIDER']}
 
 # ── Server port
-PORT={PORT}
+PORT={config['PORT']}
 """
     ENV_PATH.write_text(env_text, encoding="utf-8")
     ok(".env written")
-    if provider == "xai":
+    if config["DEFAULT_PROVIDER"] == "xai":
         ok("Provider set to xAI Grok")
     else:
         ok("Provider set to local Ollama")
-    write_status("Configuration", "done", f"provider={provider}")
-    set_phase_state("Configuration", "done", f"provider={provider}")
+    write_status("Configuration", "done", f"provider={config['DEFAULT_PROVIDER']}")
+    set_phase_state("Configuration", "done", f"provider={config['DEFAULT_PROVIDER']}")
 
 
 def launch_maestro() -> None:
-    write_status("Launch", "in-progress", "starting MAESTRO")
-    set_phase_state("Launch", "in-progress", "starting MAESTRO")
+    write_status("Launch", "done", "handed off to start.py")
+    set_phase_state("Launch", "done", "handed off to start.py")
     console.print()
     if not INTERACTIVE_OUTPUT:
         console.print(f"  {OK_MARK}  MAESTRO is installed and launching now")
@@ -788,23 +878,26 @@ def main() -> None:
     write_status("install", "in-progress", "starting installer")
     banner()
     console.print()
-    # Provider is configured in the UI after install — no terminal question.
-    # Still honour env vars so CI / automation can pre-set the provider.
-    env_api_key, env_provider = provider_from_environment()
-    if env_api_key is not None and env_provider:
-        api_key, provider = env_api_key, env_provider
-        ok(f"Provider from environment: {provider}")
+
+    if os.environ.get("MAESTRO_PROVIDER", "").strip().lower() == "xai" and not os.environ.get("MAESTRO_XAI_API_KEY", "").strip():
+        warn("Ignoring MAESTRO_PROVIDER=xai because MAESTRO_XAI_API_KEY is missing.")
+
+    config, config_source = resolve_install_config()
+    provider = config["DEFAULT_PROVIDER"]
+    if config_source == "environment override":
+        ok(f"Installer config: {provider} from environment")
+    elif config_source == "existing .env":
+        ok(f"Installer config: preserving existing {provider} configuration")
     else:
-        api_key, provider = "", "ollama"
         ok("Provider: local Ollama (change to xAI in the UI after install)")
-    set_phase_state("Provider selection", "done", f"{provider} (auto)")
+    set_phase_state("Provider selection", "done", f"{provider} ({config_source})")
     console.print()
 
     ensure_node()
     ensure_dependencies()
     ensure_ollama(provider)
-    ensure_model(provider)
-    write_env(api_key, provider)
+    ensure_model(provider, config["OLLAMA_MODEL"])
+    write_env(config)
     write_status("install", "done", f"provider={provider}")
     launch_maestro()
 

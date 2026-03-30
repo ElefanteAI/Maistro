@@ -1,107 +1,92 @@
 # Windows First-Run Guide
 
-This guide is for a brand-new Windows user who wants the simplest possible MAESTRO install.
+This guide is for a new Windows user who wants the simplest possible MAESTRO install.
 
 ## What you do
 
-1. Download the MAESTRO folder or clone it from GitHub.
+1. Download or clone the MAESTRO folder.
 2. Open the MAESTRO folder in File Explorer.
 3. Double-click `install.bat`.
 4. When Windows shows the User Account Control prompt, click `Yes`.
 5. Keep the installer window open.
-6. When asked for an xAI key:
-   - paste your key and press Enter for cloud mode, or
-   - press Enter with nothing typed for free local mode
-7. Wait until MAESTRO launches in your browser.
+6. Wait for the five install steps to finish.
+7. Let MAESTRO open in your browser.
+8. If you want xAI cloud mode, use the in-app key modal after launch.
 
 That is the full first-run process.
 
 ## Why Administrator access is required
 
-On Windows, the one-click installer may need to install system software and repair missing prerequisites.
-
-That includes:
+On Windows, the installer may need to install or repair:
 
 - Python
 - Node.js
 - Ollama
-- PATH updates required for those tools to work immediately
+- PATH updates needed for those tools to work immediately
 
 For that reason, the installer must run with Administrator privileges.
-If you start it normally, MAESTRO will request elevation and Windows will show a UAC prompt.
 
 ## What MAESTRO installs for you
 
-On Windows, the one-click installer can install or configure:
+The one-click installer can install or configure:
 
 - Python 3.8+
 - Node.js 18+
 - npm dependencies
-- Ollama, if you choose local mode
-- the local model `qwen3.5:9b`, if you choose local mode
+- Ollama for local mode
+- the local model `qwen3.5:9b` if it is missing
 - the project `.env` configuration
 
 ## What you will see on screen
 
-The installer window stays open and shows a numbered process:
+The installer window shows five numbered steps:
 
-1. Provider selection
-2. Node.js
-3. Project dependencies
-4. Ollama
-5. AI model
-6. Configuration
-7. Launch
+1. Node.js
+2. Project dependencies
+3. Ollama
+4. AI model
+5. Configuration
 
-If you choose local mode, the AI model step can take the longest.
+If the local model is missing, the browser can still open first.
+In that case the launcher warns that local tutoring is not ready until the model finishes downloading.
 
 ## Files that show progress
 
-The installer writes these files in the MAESTRO folder while it runs:
+The installer writes these files in the MAESTRO folder:
 
 - `.maestro-install-status.txt`
-  - current phase only
 - `.maestro-install-summary.txt`
-  - all checkpoints with `pending`, `in-progress`, or `done`
 - `.maestro-install.log`
-  - readable installer transcript with environment snapshot and step-by-step events
 - `.maestro-launch-status.txt`
-  - launcher and server state
 - `.maestro-launch.log`
-  - launcher transcript with environment snapshot and startup events
 
-If the terminal disappears or you close it by mistake, these files tell you exactly what happened.
+If the window disappears or closes, these files are the source of truth.
 
 ## What counts as success
 
-You know the install succeeded when:
+The install succeeded when:
 
 - the browser opens to `http://localhost:3001`
 - the launcher says MAESTRO is running
 - `.env` exists in the project root
-- `.maestro-install-summary.txt` shows all install checkpoints completed
+- `.maestro-install-summary.txt` shows the installer phases completed
+- `.maestro-launch-status.txt` shows `state=running`
 
 ## If something goes wrong
 
-Open these files first:
+Read these files first:
 
 1. `.maestro-install-summary.txt`
 2. `.maestro-install.log`
 3. `.maestro-launch-status.txt`
 4. `.maestro-launch.log`
 
-These files are the source of truth for support and debugging.
+For a clean validation on a fresh Windows machine or VM, use [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md).
 
-For release validation on a truly new Windows machine or VM, use:
-
-- [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md)
-
-If the installer does not continue past the UAC step, close it and try again by right-clicking `install.bat` and choosing `Run as administrator`.
+If the installer does not continue past UAC, close it and try again by right-clicking `install.bat` and choosing `Run as administrator`.
 
 ## Future launches
 
-After the first install, launch MAESTRO by double-clicking:
+After the first install, launch MAESTRO by double-clicking `start.bat`.
 
-- `start.bat`
-
-You do not need to run the installer again unless you want to change or repair the setup.
+You only need the installer again if you want to repair or rebuild the setup.

@@ -13,6 +13,24 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ---
 
+## [6.5.1] — 2026-03-30
+
+### Fixed — Installer and launcher reliability
+
+- **Bootstrap no longer depends on mutating system `pip`.** `install.py` now treats Rich as optional and falls back to plain console output if the optional install fails. This fixes macOS Homebrew Python environments that reject global `pip` upgrades before Step 1.
+- **Reruns preserve working configuration.** `install.py` now merges existing `.env` values instead of clobbering them. Existing provider choice, xAI key, model/base URLs, and custom port survive reinstall runs unless a valid environment override is supplied.
+- **Model handling is config-driven.** Installer and launcher now use the configured `OLLAMA_MODEL` value rather than assuming only one hardcoded model in code paths.
+- **Launch handoff is explicit.** The install summary now marks `Launch` as handed off to `start.py` instead of leaving the install summary stuck in `in-progress` while the server runs.
+- **Launcher warns when local model readiness is incomplete.** `start.py` now checks whether the configured local model exists and starts a background `ollama pull` if needed, with a clear warning that local tutoring is not ready until the model finishes downloading.
+
+### Changed — Documentation and metadata sync
+
+- **README, installation guide, and Windows install guides** now describe the actual no-terminal-prompt flow: first run defaults to local Ollama, launches automatically, and switches to xAI through the UI or a pre-set environment variable.
+- **`.env.example`** now matches the installer defaults: `XAI_API_KEY=placeholder` and `DEFAULT_PROVIDER=ollama`.
+- **Project metadata** aligned to `6.5.1` across installer, launcher, package metadata, and version history.
+
+---
+
 ## [6.5.0] — 2026-03-29
 
 ### Changed — True non-blocking one-click install
