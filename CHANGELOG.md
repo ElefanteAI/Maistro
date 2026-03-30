@@ -13,6 +13,20 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ---
 
+## [6.5.0] — 2026-03-29
+
+### Changed — True non-blocking one-click install
+
+- **Provider selection removed from terminal.** `install.py` no longer prompts the user for an xAI key or provider choice. `.env` is written with `DEFAULT_PROVIDER=ollama` and `XAI_API_KEY=placeholder` by default. The UI modal handles key entry after install.
+- **`ollama pull` is now non-blocking.** Model download is launched with `subprocess.Popen` (detached, `CREATE_NO_WINDOW` on Windows). The installer proceeds to `write_env` and `launch_maestro` immediately — server is live while the model downloads in the background.
+- **Env-var override preserved.** Setting `MAESTRO_XAI_API_KEY` + `MAESTRO_PROVIDER=xai` before running the installer still works for CI/automation flows.
+
+### Result
+
+`cmd /c install.bat` now completes in minutes (Node + npm + Ollama binary only). Server starts. Browser opens. UI modal fires: "Enter your API key to begin". No terminal questions. No blocked wait for an 8 GB model download.
+
+---
+
 ## [6.4.0] — 2026-03-29
 
 ### Added — In-UI API key management

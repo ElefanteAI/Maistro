@@ -19,7 +19,7 @@ ENV_PATH = SCRIPT_DIR / ".env"
 STATUS_PATH = SCRIPT_DIR / ".maestro-install-status.txt"
 SUMMARY_PATH = SCRIPT_DIR / ".maestro-install-summary.txt"
 LOG_PATH = SCRIPT_DIR / ".maestro-install.log"
-VERSION = "6.3.3"
+VERSION = "6.5.0"
 PORT = 3001
 OLLAMA_MODEL = "qwen3.5:9b"
 MIN_PYTHON = (3, 8)
@@ -691,12 +691,20 @@ def ensure_model(provider: str) -> None:
         set_phase_state(f"AI model ({OLLAMA_MODEL})", "done", "already installed")
         return
 
-    info(f"Pulling local model {OLLAMA_MODEL}. This can take several minutes.")
-    if not run_live(["ollama", "pull", OLLAMA_MODEL], f"Downloading {OLLAMA_MODEL}"):
-        fail("Model download failed.", f"Run `ollama pull {OLLAMA_MODEL}` manually after fixing Ollama.")
-    ok("Local model downloaded")
-    write_status(f"AI model ({OLLAMA_MODEL})", "done", "downloaded")
-    set_phase_state(f"AI model ({OLLAMA_MODEL})", "done", "downloaded")
+    info(f"Starting background download of {OLLAMA_MODEL} — server will not wait.")
+    try:
+        popen_kwargs: dict = {
+            "stdout": subprocess.DEVNULL,
+            "stderr": subprocess.DEVNULL,
+        }
+        if IS_WINDOWS:
+            popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        subprocess.Popen(["ollama", "pull", OLLAMA_MODEL], **popen_kwargs)
+        ok(f"'{OLLAMA_MODEL}' downloading in background — available shortly after server starts")
+    except Exception as exc:
+        warn(f"Could not start model download: {exc}. Run `ollama pull {OLLAMA_MODEL}` manually.")
+    write_status(f"AI model ({OLLAMA_MODEL})", "done", "downloading in background")
+    set_phase_state(f"AI model ({OLLAMA_MODEL})", "done", "downloading in background")
 
 
 def write_env(api_key: str, provider: str) -> None:
@@ -780,12 +788,17 @@ def main() -> None:
     write_status("install", "in-progress", "starting installer")
     banner()
     console.print()
-    api_key, provider = choose_provider()
-    console.print()
-    if provider == "xai":
-        ok("Cloud mode selected")
+    # Provider is configured in the UI after install — no terminal question.
+    # Still honour env vars so CI / automation can pre-set the provider.
+    env_api_key, env_provider = provider_from_environment()
+    if env_api_key is not None and env_provider:
+        api_key, provider = env_api_key, env_provider
+        ok(f"Provider from environment: {provider}")
     else:
-        ok("Local mode selected")
+        api_key, provider = "", "ollama"
+        ok("Provider: local Ollama (change to xAI in the UI after install)")
+    set_phase_state("Provider selection", "done", f"{provider} (auto)")
+    console.print()
 
     ensure_node()
     ensure_dependencies()
