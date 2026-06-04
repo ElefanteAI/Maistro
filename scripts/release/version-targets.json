@@ -1,0 +1,58 @@
+{
+  "$schema_note": "Declarative version-propagation manifest for the github-release-versioning skill. The 'source' file is the canonical version. Every other entry is propagated by bump_version.js. Patterns are JS regex strings; the first capture group is replaced with the new version.",
+  "source": {
+    "path": "package.json",
+    "field": "version",
+    "format": "json"
+  },
+  "targets": [
+    {
+      "path": "package.json",
+      "format": "json",
+      "field": "version",
+      "required": true
+    },
+    {
+      "path": "package-lock.json",
+      "format": "json",
+      "fields": ["version", "packages.\"\".version"],
+      "required": true
+    },
+    {
+      "path": "install.py",
+      "format": "regex",
+      "pattern": "^VERSION = \"([0-9]+\\.[0-9]+\\.[0-9]+)\"$",
+      "flags": "m",
+      "required": true
+    },
+    {
+      "path": "start.py",
+      "format": "regex",
+      "pattern": "^VERSION = \"([0-9]+\\.[0-9]+\\.[0-9]+)\"$",
+      "flags": "m",
+      "required": true
+    },
+    {
+      "path": "package.json",
+      "format": "regex",
+      "pattern": "\"description\": \"MAESTRO V([0-9]+\\.[0-9]+\\.[0-9]+) Socratic math tutor",
+      "flags": "",
+      "required": true
+    }
+  ],
+  "optional_targets": [
+    {
+      "id": "cartridges",
+      "description": "Per-cartridge cartridge_version field (47 files). Bumped only on schema changes. Requires --include-cartridges.",
+      "glob": "data/cartridges/sec*/s*q*.json",
+      "format": "json",
+      "field": "cartridge_version"
+    }
+  ],
+  "changelog": {
+    "path": "CHANGELOG.md",
+    "heading_regex": "^## \\[([0-9]+\\.[0-9]+\\.[0-9]+)\\] [-—] (\\d{4}-\\d{2}-\\d{2})$",
+    "canonical_separator": "—",
+    "note": "Existing entries use em-dash '—' between version and date. Both '-' and '—' are accepted; new entries use '—' for consistency with history."
+  }
+}

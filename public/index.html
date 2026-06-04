@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr-CA">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
-    <title>MAESTRO • Math Socratique</title>
+    <title>MAESTRO</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
@@ -44,6 +44,10 @@
           linear-gradient(180deg, #f6eddf 0%, var(--bg) 56%, var(--bg-deep) 100%);
         min-height: 100vh;
         overflow: hidden;
+      }
+
+      body.i18n-pending .shell {
+        visibility: hidden;
       }
 
       .shell {
@@ -733,6 +737,34 @@
         color: var(--accent-4);
       }
 
+      .locale-toggle {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--line);
+        padding: 2px;
+      }
+      .locale-toggle-option {
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-family: inherit;
+        font-weight: 700;
+        border: none;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+        letter-spacing: 0.04em;
+      }
+      .locale-toggle-option.active {
+        background: var(--paper-strong);
+        color: var(--accent-4);
+      }
+
       /* ── Chat Polish ── */
       .chat-log {
         display: grid;
@@ -1142,7 +1174,8 @@
         color: var(--muted);
         margin: 0;
       }
-      .apikey-modal input {
+      .apikey-modal input,
+      .apikey-modal select {
         width: 100%;
         padding: 10px 12px;
         border: 1px solid var(--line-strong);
@@ -1154,7 +1187,12 @@
         outline: none;
         box-sizing: border-box;
       }
-      .apikey-modal input:focus {
+      .apikey-modal select {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      .apikey-modal input:focus,
+      .apikey-modal select:focus {
         border-color: var(--accent-2);
         box-shadow: 0 0 0 2px rgba(23,104,95,0.15);
       }
@@ -1206,47 +1244,49 @@
       .session-key-btn:hover { color: var(--accent); }
     </style>
   </head>
-  <body>
+  <body class="i18n-pending">
     <div class="shell">
       <aside class="panel sidebar">
         <div class="level-tabs" id="level-tabs">
-          <button class="level-tab active" data-level="sec3">Sec 3</button>
-          <button class="level-tab" data-level="sec4">Sec 4</button>
+          <button class="level-tab active" data-level="sec3"></button>
+          <button class="level-tab" data-level="sec4"></button>
         </div>
         <select id="question-select" class="question-select"></select>
         <div class="question-nav">
-          <button id="prev-q" disabled>← Prev</button>
-          <button id="next-q" disabled>Next →</button>
+          <button id="prev-q" disabled></button>
+          <button id="next-q" disabled></button>
         </div>
-        <span id="sidebar-count" class="sidebar-count">Loading…</span>
+        <span id="sidebar-count" class="sidebar-count"></span>
       </aside>
 
       <main class="main">
         <section class="panel session-bar">
           <div class="session-primary">
-            <h1 id="session-title">Choose a question to begin</h1>
+            <h1 id="session-title"></h1>
             <p id="session-meta" class="session-meta"></p>
           </div>
           <div class="session-controls">
             <div class="engine-toggle" id="engine-toggle">
-              <button class="engine-toggle-option active" data-provider="xai">☁️ Cloud</button>
-              <button class="engine-toggle-option" data-provider="ollama">🔋 Local</button>
             </div>
             <div class="view-toggle" id="view-toggle">
-              <button class="view-toggle-option active" data-view="student">🎓 Student</button>
-              <button class="view-toggle-option" data-view="tutor">📊 Tutor</button>
+              <button class="view-toggle-option active" data-view="student"></button>
+              <button class="view-toggle-option" data-view="tutor"></button>
             </div>
-            <button id="api-key-btn" class="session-key-btn" title="Set xAI API key">🔑</button>
-            <span id="status-mode" class="status-chip">Engine: checking</span>
-            <span id="status-health" class="status-chip">Library: checking</span>
-            <span id="status-progress" class="status-chip">Progress: 0 / 0</span>
+            <button id="api-key-btn" class="session-key-btn"></button>
+            <div class="locale-toggle" id="locale-toggle" role="group">
+              <button class="locale-toggle-option" data-locale="en">EN</button>
+              <button class="locale-toggle-option active" data-locale="fr">FR</button>
+            </div>
+            <span id="status-mode" class="status-chip"></span>
+            <span id="status-health" class="status-chip"></span>
+            <span id="status-progress" class="status-chip"></span>
           </div>
         </section>
 
         <div class="workspace-grid">
           <div class="workspace-stack">
             <section class="panel diagram-card" id="diagram-card">
-              <h2 id="diagram-title">Diagram</h2>
+              <h2 id="diagram-title"></h2>
               <div id="diagram-stage" class="diagram-stage"></div>
             </section>
 
@@ -1259,9 +1299,9 @@
           <section class="panel chat-card">
             <div id="chat-log" class="chat-log"></div>
             <div class="composer">
-              <textarea id="message-input" placeholder="Type the student's next thought here..."></textarea>
-              <button id="send-btn" class="action">Send</button>
-              <button id="reset-btn" class="action secondary">New Session</button>
+              <textarea id="message-input"></textarea>
+              <button id="send-btn" class="action"></button>
+              <button id="reset-btn" class="action secondary"></button>
             </div>
           </section>
         </div>
@@ -1269,31 +1309,31 @@
 
       <aside class="panel tracker">
         <div class="focus-card">
-          <div id="focus-chip" class="focus-chip">Start here</div>
-          <h3 id="focus-title">Load a question</h3>
-          <p id="focus-copy">Select a question from the sidebar to begin.</p>
+          <div id="focus-chip" class="focus-chip"></div>
+          <h3 id="focus-title"></h3>
+          <p id="focus-copy"></p>
         </div>
         <div id="concept-list" class="concept-list"></div>
         <div class="kpi-panel" id="kpi-panel">
-          <h3 style="font-size:13px; margin-bottom:10px;">Session analytics</h3>
+          <h3 id="kpi-title" style="font-size:13px; margin-bottom:10px;"></h3>
           <div class="kpi-grid">
             <div class="kpi-stat gold" style="grid-column:1/3;">
               <div class="mastery-ring" id="mastery-ring">
                 <svg viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="22"/><circle class="ring-fill" id="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23"/></svg>
                 <div class="ring-text" id="ring-text">0%</div>
               </div>
-              <div class="kpi-label">Mastery Progress</div>
-              <div class="kpi-tag tag-gold" id="kpi-mastery-tag">Not started</div>
+              <div class="kpi-label" id="kpi-mastery-label"></div>
+              <div class="kpi-tag tag-gold" id="kpi-mastery-tag"></div>
             </div>
             <div class="kpi-stat good">
               <div class="kpi-value" id="kpi-turns">0</div>
-              <div class="kpi-label">Conversation</div>
-              <div class="kpi-tag tag-good" id="kpi-turns-tag">Turns</div>
+              <div class="kpi-label" id="kpi-turns-label"></div>
+              <div class="kpi-tag tag-good" id="kpi-turns-tag"></div>
             </div>
             <div class="kpi-stat" id="kpi-momentum-box">
               <div class="kpi-value" id="kpi-momentum">—</div>
-              <div class="kpi-label">Momentum</div>
-              <div class="kpi-tag" id="kpi-momentum-tag">Awaiting input</div>
+              <div class="kpi-label" id="kpi-momentum-label"></div>
+              <div class="kpi-tag" id="kpi-momentum-tag"></div>
             </div>
           </div>
         </div>
@@ -1301,15 +1341,16 @@
     </div>
 
   <!-- API key modal -->
-  <div class="apikey-modal-backdrop" id="apikey-modal-backdrop" role="dialog" aria-modal="true" aria-label="xAI API key">
+  <div class="apikey-modal-backdrop" id="apikey-modal-backdrop" role="dialog" aria-modal="true">
     <div class="apikey-modal">
-      <h2>☁️ xAI API Key</h2>
-      <p>Enter your key to use Cloud (Grok) mode. Leave blank and choose Local to use Ollama instead.<br>Get a key at <strong>console.x.ai</strong></p>
-      <input type="password" id="apikey-input" placeholder="xai-…" autocomplete="off" spellcheck="false" />
+      <h2 id="apikey-title"></h2>
+      <p id="apikey-body"></p>
+      <select id="apikey-provider" class="apikey-provider"></select>
+      <input type="password" id="apikey-input" placeholder="" autocomplete="off" spellcheck="false" />
       <div class="apikey-modal-error" id="apikey-error"></div>
       <div class="apikey-modal-actions">
-        <button class="apikey-btn-local" id="apikey-btn-local">🔋 Use Local</button>
-        <button class="apikey-btn-save" id="apikey-btn-save">Save &amp; Use Cloud</button>
+        <button class="apikey-btn-local" id="apikey-btn-local"></button>
+        <button class="apikey-btn-save" id="apikey-btn-save"></button>
       </div>
     </div>
   </div>
@@ -1321,6 +1362,8 @@
         currentCartridge: null,
         conceptStates: {},
         providerLabel: 'checking',
+        activeProvider: 'xai',
+        providerOptions: [],
         currentLevel: 'sec3',
         questionIds: [],
         tutorView: false,
@@ -1328,6 +1371,13 @@
         staleTurns: 0,
         conceptsLitThisSession: 0,
         lastLitCount: 0,
+        locale: (function () {
+          const stored = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale'));
+          const userSet = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale.user_set') === 'true');
+          if (userSet && (stored === 'en' || stored === 'fr')) return stored;
+          return 'fr';
+        })(),
+        catalog: null,
       };
 
       const els = {
@@ -1353,6 +1403,7 @@
         focusCopy: document.getElementById('focus-copy'),
         conceptList: document.getElementById('concept-list'),
         engineToggle: document.getElementById('engine-toggle'),
+        apiKeyProvider: document.getElementById('apikey-provider'),
       };
 
       function setSidebarOpen(open) {
@@ -1360,7 +1411,7 @@
       }
 
       function friendlyConceptText(text) {
-        if (!text) return 'We will turn the active concept into plain-language guidance here.';
+        if (!text) return t('tracker.focus_default');
         let cleaned = String(text).trim().replace(/^[a-z]/, c => c.toUpperCase());
         cleaned = cleaned.replace(/^Understands\s+/i, 'Notice ');
         cleaned = cleaned.replace(/^Finds\s+/i, 'Try to find ');
@@ -1379,9 +1430,9 @@
 
       function updateFocusPanel() {
         if (!state.currentCartridge) {
-          els.focusChip.textContent = 'Start here';
-          els.focusTitle.textContent = 'Load a question';
-          els.focusCopy.textContent = 'Once a cartridge is open, this panel will translate the active concept into plain student-friendly guidance.';
+          els.focusChip.textContent = t('tracker.focus_start_chip');
+          els.focusTitle.textContent = t('tracker.focus_start_title');
+          els.focusCopy.textContent = t('tracker.focus_default');
           return;
         }
 
@@ -1393,23 +1444,27 @@
 
         if (blocked.length) {
           const active = concepts[blocked[0]];
-          els.focusChip.textContent = blocked.length > 1 ? 'Useful now' : 'Current focus';
-          els.focusTitle.textContent = blocked.length > 1 ? 'A few approaches are open' : 'A helpful next step';
-          els.focusCopy.textContent = `${friendlyConceptText(active?.description)} You do not need to copy exact wording; the goal is to show the idea in your own reasoning.`;
+          els.focusChip.textContent = blocked.length > 1 ? t('tracker.focus_blocked_chip_many') : t('tracker.focus_blocked_chip_one');
+          els.focusTitle.textContent = blocked.length > 1 ? t('tracker.focus_blocked_title_many') : t('tracker.focus_blocked_title_one');
+          els.focusCopy.textContent = t('tracker.focus_blocked_copy', { concept: friendlyConceptText(active?.description) });
           return;
         }
 
         if (unlit.length) {
           const next = concepts[unlit[0]];
-          els.focusChip.textContent = 'Keep going';
-          els.focusTitle.textContent = 'The next idea is nearby';
-          els.focusCopy.textContent = `${friendlyConceptText(next?.description)} You have already cleared ${lit.length} part${lit.length === 1 ? '' : 's'}, so keep building from what is already working.`;
+          els.focusChip.textContent = t('tracker.focus_unlit_chip');
+          els.focusTitle.textContent = t('tracker.focus_unlit_title');
+          els.focusCopy.textContent = t('tracker.focus_unlit_copy', {
+            concept: friendlyConceptText(next?.description),
+            count: lit.length,
+            part_word: lit.length === 1 ? t('tracker.part_singular') : t('tracker.part_plural'),
+          });
           return;
         }
 
-        els.focusChip.textContent = 'Complete';
-        els.focusTitle.textContent = 'You have the full picture';
-        els.focusCopy.textContent = 'Every concept for this problem is now lit. The student can reflect, explain the reasoning cleanly, or move to the next question.';
+        els.focusChip.textContent = t('tracker.focus_complete_chip');
+        els.focusTitle.textContent = t('tracker.focus_complete_title');
+        els.focusCopy.textContent = t('tracker.focus_complete_copy');
       }
 
       function escapeHtml(text) {
@@ -1466,8 +1521,8 @@
 
         const decodedChoiceText = decodeHtmlEntities(choiceText || '');
         const submission = decodedChoiceText
-          ? `I think the answer is ${letter}: ${decodedChoiceText}`
-          : `I think the answer is ${letter}.`;
+          ? t('main_panel.choice_submission', { letter, text: decodedChoiceText })
+          : t('main_panel.choice_submission_letter', { letter });
 
         els.messageInput.value = submission;
         await sendMessage();
@@ -1544,7 +1599,7 @@
                 data-choice-text="${escapeHtml(choice.text)}"
               >
                 <span class="option-card-letter">${choice.letter}</span>
-                <span class="option-card-copy"><strong>Choice ${choice.letter}</strong>${formatProblemHtml(choice.text)}</span>
+                <span class="option-card-copy"><strong>${escapeHtml(t('main_panel.choice_label', { letter: choice.letter }))}</strong>${formatProblemHtml(choice.text)}</span>
               </button>`).join('')}</div>`
           : '';
         copy.innerHTML = `<div class="problem-body">${formatProblemHtml(parsed.stem || text)}</div>${choicesHtml}`;
@@ -1562,7 +1617,7 @@
         els.diagramStage.innerHTML = '';
 
         if (!diagram) {
-          els.diagramStage.innerHTML = '<p class="subtle">Focus on the problem text.</p>';
+          els.diagramStage.innerHTML = `<p class="subtle">${escapeHtml(t('main_panel.diagram_focus_text'))}</p>`;
           return;
         }
 
@@ -1585,12 +1640,12 @@
         if (diagram.image_file) {
           const img = document.createElement('img');
           img.src = `/images/${diagram.image_file}`;
-          img.alt = diagram.description || neutralLabel || 'Problem diagram';
+          img.alt = diagram.description || neutralLabel || t('main_panel.diagram_alt_fallback');
           els.diagramStage.appendChild(img);
           return;
         }
 
-        els.diagramStage.innerHTML = '<p class="subtle">Diagram payload exists but contains no renderable asset.</p>';
+        els.diagramStage.innerHTML = `<p class="subtle">${escapeHtml(t('main_panel.diagram_unrenderable'))}</p>`;
       }
 
       function renderConcepts() {
@@ -1614,7 +1669,11 @@
           const statusClass = status.toLowerCase();
 
           const iconMap = { unlit: '○', blocked: '◉', lit: '✓' };
-          const labelMap = { unlit: 'Later if needed', blocked: 'Useful now', lit: 'Already shown' };
+          const labelMap = {
+            unlit: t('tracker.state_unlit'),
+            blocked: t('tracker.state_blocked'),
+            lit: t('tracker.state_lit'),
+          };
 
           let card;
           if (needsRebuild) {
@@ -1651,7 +1710,7 @@
       }
 
       function updateProgress(lit, total) {
-        els.statusProgress.textContent = `Progress: ${lit} / ${total}`;
+        els.statusProgress.textContent = t('session_bar.status_progress', { lit, total });
       }
 
       function showNextQuestionButton() {
@@ -1660,16 +1719,36 @@
         const node = document.createElement('div');
         node.className = 'message tip';
         if (nextId) {
-          node.innerHTML = `<button onclick="startQuestion('${nextId}')" style="margin-top:8px; padding:10px 24px; background:#1a6b62; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:1em; font-weight:600;">Next Question ➜</button>`;
+          node.innerHTML = `<button onclick="startQuestion('${nextId}')" style="margin-top:8px; padding:10px 24px; background:#1a6b62; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:1em; font-weight:600;">${escapeHtml(t('session_complete.next_button'))}</button>`;
         } else {
-          node.innerHTML = `<strong>🏁 You've completed all questions in this section!</strong>`;
+          node.innerHTML = `<strong>${escapeHtml(t('session_complete.finished_section'))}</strong>`;
         }
         els.chatLog.appendChild(node);
         els.chatLog.scrollTop = els.chatLog.scrollHeight;
       }
 
       async function fetchJson(url, options) {
-        const response = await fetch(url, options);
+        // Inject locale into outgoing requests so the server returns localized content.
+        const opts = options ? { ...options } : {};
+        const headers = new Headers(opts.headers || {});
+        headers.set('Accept-Language', state.locale);
+        opts.headers = headers;
+        // For GETs, append ?locale=… if the URL doesn't already carry one.
+        let finalUrl = url;
+        if ((!opts.method || opts.method.toUpperCase() === 'GET') && !/[?&]locale=/.test(url)) {
+          finalUrl = url + (url.includes('?') ? '&' : '?') + 'locale=' + encodeURIComponent(state.locale);
+        }
+        // For POSTs with JSON body, splice locale into the JSON.
+        if (opts.method && opts.method.toUpperCase() !== 'GET' && opts.body && typeof opts.body === 'string') {
+          try {
+            const parsed = JSON.parse(opts.body);
+            if (parsed && typeof parsed === 'object' && !('locale' in parsed)) {
+              parsed.locale = state.locale;
+              opts.body = JSON.stringify(parsed);
+            }
+          } catch { /* leave body untouched */ }
+        }
+        const response = await fetch(finalUrl, opts);
         const data = await response.json();
         if (!response.ok) {
           throw new Error(data.detail || data.error || 'Request failed');
@@ -1677,19 +1756,196 @@
         return data;
       }
 
+      // Catalog lookup with dotted-path keys: t('sidebar.prev')
+      function t(key, vars) {
+        const cat = state.catalog || {};
+        const parts = key.split('.');
+        let ref = cat;
+        for (const p of parts) {
+          if (ref == null) return key;
+          ref = ref[p];
+        }
+        if (typeof ref !== 'string') return key;
+        if (vars) {
+          return ref.replace(/\{(\w+)\}/g, (_, k) => (k in vars ? String(vars[k]) : `{${k}}`));
+        }
+        return ref;
+      }
+
+      function providerConfig(provider) {
+        return state.providerOptions.find(p => p.id === provider) || null;
+      }
+
+      function providerName(provider) {
+        const config = providerConfig(provider);
+        if (!config) return provider;
+        if (config.name_key) {
+          const localized = t(config.name_key);
+          if (localized !== config.name_key) return localized;
+        }
+        return config.name || provider;
+      }
+
+      function providerShortName(provider) {
+        const config = providerConfig(provider);
+        if (!config) return provider;
+        if (config.short_key) {
+          const localized = t(config.short_key);
+          if (localized !== config.short_key) return localized;
+        }
+        return config.short_label || providerName(provider);
+      }
+
+      function providerDisplayLabel(provider, model) {
+        const name = providerName(provider);
+        return model ? `${name} (${model})` : name;
+      }
+
+      function setProviderToggleActive(provider) {
+        els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
+          b.classList.toggle('active', b.dataset.provider === provider);
+        });
+      }
+
+      function setProviderStatus(provider, model, available = true) {
+        state.activeProvider = provider;
+        state.providerLabel = providerDisplayLabel(provider, model);
+        els.statusMode.textContent = `${t('session_bar.provider_label')}: ${available ? state.providerLabel : t('session_bar.provider_local_fallback')}`;
+        setProviderToggleActive(provider);
+      }
+
+      function updateApiKeyModalProvider(provider) {
+        const cloudProviders = state.providerOptions.filter(p => p.key_required);
+        const selected = cloudProviders.some(p => p.id === provider)
+          ? provider
+          : (cloudProviders[0]?.id || '');
+        if (els.apiKeyProvider) els.apiKeyProvider.value = selected;
+        const config = providerConfig(selected);
+        const placeholder = config?.key_placeholder || t('session_bar.api_key_modal_input_placeholder');
+        const input = document.getElementById('apikey-input');
+        if (input) input.setAttribute('placeholder', placeholder);
+      }
+
+      function keyLooksValid(provider, key) {
+        return typeof key === 'string' && key.length >= 10 && key.length <= 500 && !/\s/.test(key);
+      }
+
+      function renderProviderControls(providers = state.providerOptions) {
+        state.providerOptions = providers;
+        if (els.engineToggle) {
+          els.engineToggle.innerHTML = '';
+          providers.forEach(provider => {
+            const button = document.createElement('button');
+            button.className = 'engine-toggle-option';
+            button.dataset.provider = provider.id;
+            button.textContent = `${provider.icon || ''} ${providerShortName(provider.id)}`.trim();
+            button.classList.toggle('active', provider.id === state.activeProvider);
+            els.engineToggle.appendChild(button);
+          });
+        }
+        if (els.apiKeyProvider) {
+          const selected = els.apiKeyProvider.value || state.activeProvider;
+          els.apiKeyProvider.innerHTML = '';
+          providers.filter(provider => provider.key_required).forEach(provider => {
+            const option = document.createElement('option');
+            option.value = provider.id;
+            option.textContent = providerName(provider.id);
+            els.apiKeyProvider.appendChild(option);
+          });
+          updateApiKeyModalProvider(selected);
+        }
+      }
+
+      async function loadProviders() {
+        const result = await fetchJson('/api/provider');
+        state.activeProvider = result.active;
+        state.providerOptions = result.providers || [];
+        renderProviderControls(state.providerOptions);
+        const active = providerConfig(result.active);
+        if (active) setProviderStatus(result.active, active.model, active.available);
+        return result;
+      }
+
+      async function loadLocaleCatalog(locale) {
+        try {
+          state.catalog = await fetchJson(`/api/locale/${locale}`);
+          document.documentElement.lang = locale;
+          applyLocaleToStaticChrome();
+        } catch (e) {
+          console.warn('locale catalog load failed', e);
+        }
+      }
+
+      function applyLocaleToStaticChrome() {
+        // Buttons / placeholders that exist before any cartridge loads.
+        const set = (sel, val) => { const el = document.querySelector(sel); if (el && val) el.textContent = val; };
+        const setAttr = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
+        const appTitle = t('app.title');
+        const appSubtitle = t('app.subtitle');
+        document.title = appTitle && appSubtitle ? `${appTitle} · ${appSubtitle}` : 'MAESTRO';
+        if (!state.currentCartridge) set('#session-title', t('session_bar.choose_question'));
+        set('[data-level="sec3"]', t('sidebar.level_sec3'));
+        set('[data-level="sec4"]', t('sidebar.level_sec4'));
+        set('#prev-q', t('sidebar.prev'));
+        set('#next-q', t('sidebar.next'));
+        renderProviderControls();
+        set('[data-view="student"]', `🎓 ${t('session_bar.view_student')}`);
+        set('[data-view="tutor"]', `📊 ${t('session_bar.view_tutor')}`);
+        set('#api-key-btn', '🔑');
+        setAttr('#api-key-btn', 'title', t('session_bar.api_key_button'));
+        setAttr('#locale-toggle', 'aria-label', t('locale_toggle.label'));
+        set('#diagram-title', t('main_panel.diagram_title'));
+        setAttr('#message-input', 'placeholder', t('main_panel.chat_placeholder'));
+        const sendBtn = document.getElementById('send-btn');
+        if (sendBtn) sendBtn.textContent = t('main_panel.chat_send');
+        set('#reset-btn', t('main_panel.chat_reset'));
+        set('#status-mode', t('session_bar.status_engine_checking'));
+        set('#status-health', t('session_bar.status_library_checking'));
+        if (!state.currentCartridge) set('#status-progress', t('session_bar.status_progress', { lit: 0, total: 0 }));
+        if (!state.questionIds.length) set('#sidebar-count', t('sidebar.loading'));
+        set('#kpi-title', t('tracker.analytics_title'));
+        set('#kpi-mastery-label', t('kpi.mastery_progress'));
+        set('#kpi-turns-label', t('kpi.conversation'));
+        set('#kpi-momentum-label', t('kpi.momentum'));
+        set('#apikey-title', t('session_bar.api_key_modal_title'));
+        set('#apikey-body', t('session_bar.api_key_modal_body'));
+        setAttr('#apikey-modal-backdrop', 'aria-label', t('session_bar.api_key_modal_title'));
+        updateApiKeyModalProvider(els.apiKeyProvider?.value || state.activeProvider);
+        set('#apikey-btn-local', t('session_bar.api_key_modal_local'));
+        set('#apikey-btn-save', t('session_bar.api_key_modal_save'));
+        updateFocusPanel();
+        updateKPIs();
+        // Locale toggle reflection
+        document.querySelectorAll('.locale-toggle-option').forEach(b => {
+          b.classList.toggle('active', b.dataset.locale === state.locale);
+        });
+        document.body.classList.remove('i18n-pending');
+      }
+
+      async function setLocale(next) {
+        if (next !== 'en' && next !== 'fr') return;
+        if (next === state.locale) return;
+        state.locale = next;
+        try {
+          localStorage.setItem('maestro.locale', next);
+          localStorage.setItem('maestro.locale.user_set', 'true');
+        } catch {}
+        await loadLocaleCatalog(next);
+        // Re-fetch the active cartridge in the new locale, restarting the session.
+        if (state.currentId) {
+          await startQuestion(state.currentId);
+        }
+      }
+
       async function loadHealth() {
         try {
           const health = await fetchJson('/api/health');
-          els.statusHealth.textContent = `Library: ${health.cartridges_loaded} ready`;
-          const provLabel = health.provider === 'ollama' ? `Ollama (${health.model})` : `Grok (${health.model})`;
-          els.statusMode.textContent = `Engine: ${health.llm_available ? provLabel : 'Local fallback'}`;
-          els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
-            b.classList.toggle('active', b.dataset.provider === health.provider);
-          });
+          els.statusHealth.textContent = t('session_bar.status_library_ready', { count: health.cartridges_loaded });
+          setProviderStatus(health.provider, health.model, health.llm_available);
           return health;
         } catch (error) {
-          els.statusHealth.textContent = 'Library: unavailable';
-          els.statusMode.textContent = 'Engine: unavailable';
+          els.statusHealth.textContent = t('session_bar.status_library_unavailable');
+          els.statusMode.textContent = t('session_bar.status_engine_unavailable');
           return null;
         }
       }
@@ -1707,7 +1963,7 @@
             els.questionSelect.appendChild(option);
         });
 
-        els.sidebarCount.textContent = `${questions.length} questions`;
+        els.sidebarCount.textContent = t('sidebar.question_count', { count: questions.length });
 
         if (questions.length) {
           await startQuestion(questions[0].id);
@@ -1764,7 +2020,10 @@
           renderDiagram(cartridge.diagram, qLabel);
         }
 
-        els.sessionMeta.textContent = `${qLabel} · ${cartridge.question_type} · ${cartridge.concept_tag || 'Socratic tutoring session'}`;
+        const fallbackNotice = cartridge.meta?.locale_fallback
+          ? ` · ${t('main_panel.locale_fallback_notice')}`
+          : '';
+        els.sessionMeta.textContent = `${qLabel} · ${cartridge.question_type} · ${cartridge.concept_tag || t('main_panel.session_meta_fallback')}${fallbackNotice}`;
 
         // Show thinking indicator
         showTypingIndicator();
@@ -1786,16 +2045,20 @@
         // Deliver concept + formulas + study tip in the Chat section (not in Problem section)
         if (cartridge.concept_tag || cartridge.study_tip || cartridge.formulas) {
           let tipParts = [];
-          if (cartridge.concept_tag) tipParts.push(`📚 **Concept:** ${cartridge.concept_tag}`);
-          if (cartridge.formulas) tipParts.push(`📐 **Formulas:** ${cartridge.formulas}`);
-          if (cartridge.study_tip) tipParts.push(`💡 **Tip:** ${cartridge.study_tip}`);
+          if (cartridge.concept_tag) tipParts.push(`📚 **${t('main_panel.tip_concept')}:** ${cartridge.concept_tag}`);
+          if (cartridge.formulas) tipParts.push(`📐 **${t('main_panel.tip_formulas')}:** ${cartridge.formulas}`);
+          if (cartridge.study_tip) tipParts.push(`💡 **${t('main_panel.tip_study')}:** ${cartridge.study_tip}`);
           appendMessage('tip', tipParts.join('\n\n'));
+        }
+
+        if (cartridge.meta?.locale_fallback || intro.meta?.locale_fallback) {
+          appendMessage('tip', `⚠️ **${t('main_panel.locale_fallback_title')}** ${t('main_panel.locale_fallback_body')}`);
         }
 
         appendMessage('assistant', intro.response);
         } catch (error) {
           if (myToken !== _activeRequestToken) return;
-          appendMessage('assistant', `Failed to load question: ${error.message}`);
+          appendMessage('assistant', t('errors.load_failed_with_reason', { reason: error.message }));
         }
       }
 
@@ -1827,12 +2090,12 @@
           renderConcepts();
           updateProgress(newLit, data.total_concepts || 0);
           updateKPIs();
-          const modeLabel = data.mode === 'grok' || data.mode === 'ollama'
+          const modeLabel = data.mode === state.activeProvider
             ? state.providerLabel
             : data.mode === 'guardrail'
-              ? 'Guardrail'
-              : 'Local fallback';
-          els.statusMode.textContent = `Engine: ${modeLabel}`;
+              ? t('session_bar.provider_guardrail')
+              : t('session_bar.provider_local_fallback');
+          els.statusMode.textContent = `${t('session_bar.provider_label')}: ${modeLabel}`;
 
           hideTypingIndicator();
 
@@ -1841,7 +2104,7 @@
           // Celebration on full mastery + next question button
           if (data.all_lit && !state.masteryShown) {
             state.masteryShown = true;
-            appendMessage('tip', '🎉 **Congratulations!** You have mastered all concepts for this problem!');
+            appendMessage('tip', `🎉 **${t('session_complete.mastery_tip')}**`);
           }
           // Show next-question button when session is truly complete (reflections done)
           if (data.session_complete && !state.nextQuestionShown) {
@@ -1850,7 +2113,7 @@
           }
         } catch (error) {
           hideTypingIndicator();
-          appendMessage('assistant', `Request failed: ${error.message}`);
+          appendMessage('assistant', t('errors.request_failed_with_reason', { reason: error.message }));
         } finally {
           els.sendBtn.disabled = false;
           els.messageInput.focus();
@@ -1899,17 +2162,17 @@
         document.getElementById('ring-fill').style.strokeDashoffset = offset;
         document.getElementById('ring-text').textContent = `${pct}%`;
         const masteryTag = document.getElementById('kpi-mastery-tag');
-        if (litCount === 0) { masteryTag.textContent = 'Not started'; masteryTag.className = 'kpi-tag'; }
-        else if (litCount >= total) { masteryTag.textContent = 'All concepts mastered!'; masteryTag.className = 'kpi-tag tag-gold'; }
-        else { masteryTag.textContent = `${litCount} of ${total} concepts`; masteryTag.className = 'kpi-tag tag-good'; }
+        if (litCount === 0) { masteryTag.textContent = t('kpi.not_started'); masteryTag.className = 'kpi-tag'; }
+        else if (litCount >= total) { masteryTag.textContent = t('kpi.all_mastered'); masteryTag.className = 'kpi-tag tag-gold'; }
+        else { masteryTag.textContent = t('kpi.concepts_count', { lit: litCount, total }); masteryTag.className = 'kpi-tag tag-good'; }
 
         // Turns + efficiency tag
         document.getElementById('kpi-turns').textContent = state.sessionTurns;
         const turnsTag = document.getElementById('kpi-turns-tag');
-        if (state.sessionTurns === 0) { turnsTag.textContent = 'Turns'; turnsTag.className = 'kpi-tag tag-good'; }
-        else if (litCount > 0 && state.sessionTurns / litCount <= 3) { turnsTag.textContent = 'Efficient'; turnsTag.className = 'kpi-tag tag-good'; }
-        else if (litCount > 0) { turnsTag.textContent = 'Needs polish'; turnsTag.className = 'kpi-tag tag-warn'; }
-        else { turnsTag.textContent = 'Warming up'; turnsTag.className = 'kpi-tag'; }
+        if (state.sessionTurns === 0) { turnsTag.textContent = t('kpi.turns'); turnsTag.className = 'kpi-tag tag-good'; }
+        else if (litCount > 0 && state.sessionTurns / litCount <= 3) { turnsTag.textContent = t('kpi.efficient'); turnsTag.className = 'kpi-tag tag-good'; }
+        else if (litCount > 0) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag tag-warn'; }
+        else { turnsTag.textContent = t('kpi.warming_up'); turnsTag.className = 'kpi-tag'; }
 
         // Momentum (inverse of stale)
         const stalePct = state.sessionTurns > 0 ? Math.round((state.staleTurns / state.sessionTurns) * 100) : 0;
@@ -1918,15 +2181,15 @@
         if (state.sessionTurns === 0) {
           document.getElementById('kpi-momentum').textContent = '—';
           momentumBox.className = 'kpi-stat';
-          momentumTag.textContent = 'Awaiting input'; momentumTag.className = 'kpi-tag';
+          momentumTag.textContent = t('kpi.awaiting_input'); momentumTag.className = 'kpi-tag';
         } else if (stalePct <= 30) {
-          document.getElementById('kpi-momentum').textContent = 'Flowing';
+          document.getElementById('kpi-momentum').textContent = t('kpi.flowing');
           momentumBox.className = 'kpi-stat good';
-          momentumTag.textContent = 'Great pace'; momentumTag.className = 'kpi-tag tag-good';
+          momentumTag.textContent = t('kpi.great_pace'); momentumTag.className = 'kpi-tag tag-good';
         } else {
-          document.getElementById('kpi-momentum').textContent = 'Stalling';
+          document.getElementById('kpi-momentum').textContent = t('kpi.stalling');
           momentumBox.className = 'kpi-stat warn';
-          momentumTag.textContent = `${stalePct}% idle turns`; momentumTag.className = 'kpi-tag tag-warn';
+          momentumTag.textContent = t('kpi.idle_turns', { percent: stalePct }); momentumTag.className = 'kpi-tag tag-warn';
         }
       }
 
@@ -1953,10 +2216,10 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ provider }),
           });
-          state.providerLabel = provider === 'ollama' ? `Ollama (${result.model})` : `Grok (${result.model})`;
-          els.statusMode.textContent = `Engine: ${state.providerLabel}`;
+          setProviderStatus(provider, result.model, result.configured);
+          if (result.cloud && !result.configured) openApikeyModal(provider);
         } catch (err) {
-          els.statusMode.textContent = 'Engine: switch failed';
+          els.statusMode.textContent = t('session_bar.status_engine_switch_failed');
         }
       });
 
@@ -1970,6 +2233,16 @@
         document.querySelectorAll('.level-tab').forEach(t => t.classList.toggle('active', t === tab));
         await loadQuestions();
       });
+
+      // Locale toggle
+      const localeToggle = document.getElementById('locale-toggle');
+      if (localeToggle) {
+        localeToggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('.locale-toggle-option');
+          if (!btn) return;
+          setLocale(btn.dataset.locale);
+        });
+      }
 
       // Question selector
       els.questionSelect.addEventListener('change', () => {
@@ -1988,12 +2261,14 @@
 
       // ── API key modal ───────────────────────────────────────────
       const apikeyBackdrop = document.getElementById('apikey-modal-backdrop');
+      const apikeyProvider = document.getElementById('apikey-provider');
       const apikeyInput    = document.getElementById('apikey-input');
       const apikeyError    = document.getElementById('apikey-error');
 
-      function openApikeyModal() {
+      function openApikeyModal(provider = state.activeProvider) {
         apikeyError.textContent = '';
         apikeyInput.value = '';
+        updateApiKeyModalProvider(provider);
         apikeyBackdrop.classList.add('open');
         setTimeout(() => apikeyInput.focus(), 60);
       }
@@ -2002,29 +2277,30 @@
         apikeyBackdrop.classList.remove('open');
       }
 
-      document.getElementById('api-key-btn').addEventListener('click', openApikeyModal);
+      document.getElementById('api-key-btn').addEventListener('click', () => openApikeyModal());
+      apikeyProvider.addEventListener('change', () => {
+        apikeyError.textContent = '';
+        apikeyInput.value = '';
+        updateApiKeyModalProvider(apikeyProvider.value);
+      });
 
       document.getElementById('apikey-btn-save').addEventListener('click', async () => {
-        const key = apikeyInput.value.trim();
-        if (!/^xai-[A-Za-z0-9]{10,300}$/.test(key)) {
-          apikeyError.textContent = 'Key must start with xai- followed by alphanumeric characters.';
-          return;
-        }
+	        const provider = apikeyProvider.value;
+	        const key = apikeyInput.value.trim();
+	        if (!keyLooksValid(provider, key)) {
+	          apikeyError.textContent = t('session_bar.api_key_modal_invalid_generic');
+	          return;
+	        }
         apikeyError.textContent = '';
         document.getElementById('apikey-btn-save').disabled = true;
         try {
           const result = await fetchJson('/api/settings/apikey', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ key }),
+            body: JSON.stringify({ provider, key }),
           });
           closeApikeyModal();
-          // Sync UI to xai provider
-          els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
-            b.classList.toggle('active', b.dataset.provider === 'xai');
-          });
-          state.providerLabel = `Grok (${result.model})`;
-          els.statusMode.textContent = `Engine: ${state.providerLabel}`;
+          setProviderStatus(result.provider, result.model, true);
         } catch (err) {
           apikeyError.textContent = err.message || 'Failed to save key.';
         } finally {
@@ -2040,11 +2316,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ provider: 'ollama' }),
           });
-          els.engineToggle.querySelectorAll('.engine-toggle-option').forEach(b => {
-            b.classList.toggle('active', b.dataset.provider === 'ollama');
-          });
-          state.providerLabel = `Ollama (${result.model})`;
-          els.statusMode.textContent = `Engine: ${state.providerLabel}`;
+          setProviderStatus('ollama', result.model, true);
         } catch { /* ignore */ }
       });
 
@@ -2055,15 +2327,18 @@
 
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
+        // Load locale catalog FIRST so static chrome strings are correct.
+        await loadLocaleCatalog(state.locale);
         try {
+          await loadProviders();
           const health = await loadHealth();
           // Auto-show key modal on first load if cloud key is missing
-          if (health && !health.grok_configured) {
-            openApikeyModal();
+          if (health && health.provider !== 'ollama' && !health.cloud_configured) {
+            openApikeyModal(health.provider);
           }
         } catch { /* health errors already handled in loadHealth */ }
         loadQuestions().catch(error => {
-          appendMessage('assistant', `Startup failed: ${error.message}`);
+          appendMessage('assistant', t('errors.startup_failed_with_reason', { reason: error.message }));
         });
       }
 

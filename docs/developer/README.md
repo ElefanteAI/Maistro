@@ -9,7 +9,7 @@ This folder contains materials for developers building and maintaining MAESTRO. 
 | File | Description |
 |---|---|
 | [version-history.md](version-history.md) | Version history, platform/runtime cleanup log, development milestones |
-| [agent-prompt.md](agent-prompt.md) | System prompt for the MAESTRO V6 AI development agent |
+| [../agent/agent-prompt.md](../agent/agent-prompt.md) | System prompt for the MAESTRO V6 AI development agent |
 
 ---
 

@@ -25,8 +25,10 @@ Important facts:
 Provider selection rules:
 
 - Set `MAESTRO_XAI_API_KEY` before install to force xAI cloud mode.
+- Set `MAESTRO_DEEPSEEK_API_KEY` before install to force DeepSeek cloud mode.
+- Set `MAESTRO_OPENROUTER_API_KEY` before install to force OpenRouter cloud mode.
 - Set `MAESTRO_PROVIDER=ollama` before install to force local mode.
-- `MAESTRO_PROVIDER=xai` by itself is ignored.
+- `MAESTRO_PROVIDER=xai`, `deepseek`, or `openrouter` by itself is ignored unless that provider already has a real key in `.env`.
 - If you do nothing, MAESTRO starts in local mode on a new install.
 - If you already have a valid `.env`, rerunning the installer preserves the current provider, key, model, base URLs, and port.
 
@@ -65,8 +67,8 @@ The server runtime state then lives in `.maestro-launch-status.txt`.
 
 If this is your first time on Windows, start here:
 
-- [docs/windows-first-run.md](docs/windows-first-run.md)
-- [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md)
+- [docs/user/windows-first-run.md](../user/windows-first-run.md)
+- [docs/debug/windows-pristine-validation.md](../debug/windows-pristine-validation.md)
 
 Recommended workflow:
 
@@ -76,7 +78,7 @@ Recommended workflow:
 4. Approve the UAC prompt.
 5. Wait for the five install steps to complete.
 6. Let the launcher open MAESTRO in your browser.
-7. If you want xAI, add the key in the in-app key modal after launch, or preset `MAESTRO_XAI_API_KEY` before install.
+7. If you want a cloud provider, add the provider key in the in-app key modal after launch, or preset the matching `MAESTRO_*_API_KEY` before install.
 8. Use `start.bat` for later launches.
 
 What you should see:
@@ -119,6 +121,16 @@ bash install.sh
 ```
 
 ```bash
+export MAESTRO_DEEPSEEK_API_KEY=your-deepseek-key
+bash install.sh
+```
+
+```bash
+export MAESTRO_OPENROUTER_API_KEY=your-openrouter-key
+bash install.sh
+```
+
+```bash
 export MAESTRO_PROVIDER=ollama
 bash install.sh
 ```
@@ -127,6 +139,16 @@ Windows PowerShell:
 
 ```powershell
 $env:MAESTRO_XAI_API_KEY = 'xai-your-key-here'
+install.bat
+```
+
+```powershell
+$env:MAESTRO_DEEPSEEK_API_KEY = 'your-deepseek-key'
+install.bat
+```
+
+```powershell
+$env:MAESTRO_OPENROUTER_API_KEY = 'your-openrouter-key'
 install.bat
 ```
 
@@ -185,7 +207,25 @@ XAI_API_KEY=xai-your-key-here
 DEFAULT_PROVIDER=xai
 ```
 
-Option B: Ollama
+Option B: DeepSeek
+
+```dotenv
+DEEPSEEK_API_KEY=your-deepseek-key
+DEEPSEEK_MODEL=deepseek-v4-flash
+DEEPSEEK_REASONING_EFFORT=off
+DEEPSEEK_THINKING=disabled
+DEFAULT_PROVIDER=deepseek
+```
+
+Option C: OpenRouter
+
+```dotenv
+OPENROUTER_API_KEY=your-openrouter-key
+OPENROUTER_MODEL=deepseek/deepseek-v4-flash
+DEFAULT_PROVIDER=openrouter
+```
+
+Option D: Ollama
 
 ```bash
 ollama pull qwen3.5:9b
@@ -234,7 +274,7 @@ Expected fields include:
 }
 ```
 
-If you are using xAI, `provider` is `xai` instead.
+If you are using a cloud provider, `provider` is `xai`, `deepseek`, or `openrouter` instead.
 
 Local model check:
 
@@ -319,6 +359,16 @@ All configuration lives in `.env` at the repository root.
 | `XAI_API_KEY` | `placeholder` | Only for xAI mode | xAI API key |
 | `XAI_MODEL` | `grok-4-1-fast-reasoning` | No | xAI model name |
 | `XAI_BASE_URL` | `https://api.x.ai/v1` | No | xAI API base URL |
+| `DEEPSEEK_API_KEY` | `placeholder` | Only for DeepSeek mode | DeepSeek API key |
+| `DEEPSEEK_MODEL` | `deepseek-v4-flash` | No | DeepSeek model name |
+| `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | No | DeepSeek OpenAI-compatible API base URL |
+| `DEEPSEEK_REASONING_EFFORT` | `off` | No | DeepSeek thinking effort |
+| `DEEPSEEK_THINKING` | `disabled` | No | DeepSeek thinking toggle |
+| `OPENROUTER_API_KEY` | `placeholder` | Only for OpenRouter mode | OpenRouter API key |
+| `OPENROUTER_MODEL` | `deepseek/deepseek-v4-flash` | No | OpenRouter model slug |
+| `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | No | OpenRouter OpenAI-compatible API base URL |
+| `OPENROUTER_HTTP_REFERER` | empty | No | Optional OpenRouter ranking header |
+| `OPENROUTER_TITLE` | `MAESTRO` | No | Optional OpenRouter ranking title |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
 | `OLLAMA_MODEL` | `qwen3.5:9b` | No | Local model name |
 | `DEFAULT_PROVIDER` | `ollama` on new installs | Yes | Active provider |
@@ -329,6 +379,20 @@ Minimal xAI configuration:
 ```dotenv
 XAI_API_KEY=xai-your-key-here
 DEFAULT_PROVIDER=xai
+```
+
+Minimal DeepSeek configuration:
+
+```dotenv
+DEEPSEEK_API_KEY=your-deepseek-key
+DEFAULT_PROVIDER=deepseek
+```
+
+Minimal OpenRouter configuration:
+
+```dotenv
+OPENROUTER_API_KEY=your-openrouter-key
+DEFAULT_PROVIDER=openrouter
 ```
 
 Minimal Ollama configuration:

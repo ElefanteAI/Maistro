@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import json
 import shutil
 import subprocess
 import sys
@@ -16,9 +17,31 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ENV_PATH = SCRIPT_DIR / ".env"
 LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
 LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
+PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
+PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
+PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
 VERSION = "6.5.1"
 DEFAULT_PORT = 3001
-DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
+DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
+VALID_PROVIDERS = set(PROVIDERS)
+CLOUD_PROVIDER_ENV_KEYS = {
+    provider_id: provider["env"]["api_key"]
+    for provider_id, provider in PROVIDERS.items()
+    if provider.get("kind") == "cloud"
+}
+LOCAL_PROVIDER_ID = next(
+    (
+        provider_id
+        for provider_id, provider in PROVIDERS.items()
+        if provider.get("kind") == "local"
+    ),
+    PROVIDER_CATALOG.get("default_provider", "ollama"),
+)
+DEFAULT_PROVIDER_ID = (
+    PROVIDER_CATALOG.get("default_provider")
+    if PROVIDER_CATALOG.get("default_provider") in PROVIDERS
+    else LOCAL_PROVIDER_ID
+)
 
 IS_WINDOWS = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
@@ -118,9 +141,13 @@ def load_env() -> Dict[str, str]:
     return values
 
 
-def has_real_xai_key(value: str) -> bool:
+def has_real_key(value: str) -> bool:
     key = value.strip()
     return bool(key and key.lower() != "placeholder")
+
+
+def is_cloud_provider(provider: str) -> bool:
+    return provider in CLOUD_PROVIDER_ENV_KEYS
 
 
 def parse_port(raw_value: Optional[str]) -> int:
@@ -167,7 +194,7 @@ def ensure_node() -> Optional[int]:
 
 def ensure_ollama(provider: str) -> Optional[int]:
     if not command_exists("ollama"):
-        if provider == "ollama":
+        if provider == LOCAL_PROVIDER_ID:
             warn("Local mode is configured, but Ollama is not installed.")
             if ask_yes_no("Run the installer now?", default=True):
                 return run_installer()
@@ -208,10 +235,10 @@ def ensure_ollama(provider: str) -> Optional[int]:
             ok("Ollama service started")
             return None
 
-    if provider == "ollama":
+    if provider == LOCAL_PROVIDER_ID:
         warn("Ollama did not respond yet. Local mode may not work until it finishes starting.")
     else:
-        warn("Ollama did not respond yet. This is fine if you are using xAI.")
+        warn("Ollama did not respond yet. This is fine if you are using cloud mode.")
     return None
 
 
@@ -229,7 +256,7 @@ def ollama_model_exists(model_name: str) -> bool:
 
 
 def ensure_local_model(provider: str, model_name: str) -> None:
-    if provider != "ollama":
+    if provider != LOCAL_PROVIDER_ID:
         return
 
     if ollama_model_exists(model_name):
@@ -383,9 +410,17 @@ def main() -> int:
         return setup_result
 
     env_values = load_env()
-    provider = env_values.get("DEFAULT_PROVIDER", "xai").strip().lower() or "xai"
-    if provider not in {"xai", "ollama"}:
-        provider = "xai" if has_real_xai_key(env_values.get("XAI_API_KEY", "")) else "ollama"
+    provider = env_values.get("DEFAULT_PROVIDER", DEFAULT_PROVIDER_ID).strip().lower() or DEFAULT_PROVIDER_ID
+    if provider not in VALID_PROVIDERS:
+        provider = next(
+            (
+                p for p, key_name in CLOUD_PROVIDER_ENV_KEYS.items()
+                if has_real_key(env_values.get(key_name, ""))
+            ),
+            LOCAL_PROVIDER_ID,
+        )
+    elif is_cloud_provider(provider) and not has_real_key(env_values.get(CLOUD_PROVIDER_ENV_KEYS[provider], "")):
+        provider = LOCAL_PROVIDER_ID
     model_name = env_values.get("OLLAMA_MODEL", DEFAULT_OLLAMA_MODEL).strip() or DEFAULT_OLLAMA_MODEL
     port = parse_port(env_values.get("PORT"))
 

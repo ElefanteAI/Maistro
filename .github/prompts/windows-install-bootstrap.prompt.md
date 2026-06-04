@@ -1,7 +1,7 @@
 ---
 description: "First-time MAESTRO install on a clean Windows machine. Deterministic step-by-step — no prior context needed. Works with basic LLMs."
 name: "MAESTRO Fresh Install"
-argument-hint: "Optional: xAI API key for cloud mode. Omit for local Ollama."
+argument-hint: "Optional: xAI, DeepSeek, or OpenRouter API key for cloud mode. Omit for local Ollama."
 agent: "agent"
 model: "copilot"
 ---
@@ -53,23 +53,29 @@ python --version
 - If **Microsoft Store alias** or **not found** → the installer handles this. Continue to Step 4.
 - Do NOT install Python manually. `install.bat` has 3 fallback strategies for Python.
 
-## STEP 4 — Ask the user ONE question
+## STEP 4 — Optional provider override
 
-Ask exactly this:
+Do not ask for an API key in the terminal. New installs default to local Ollama.
 
-> **Do you have an xAI API key?**
-> - If yes: paste it. I will set `MAESTRO_PROVIDER=xai` and `MAESTRO_XAI_API_KEY=<key>`.
-> - If no: press Enter. Local Ollama mode will be used (downloads ~8 GB).
+Only set these variables if the user already provided a key in the prompt argument or environment. Pick the matching provider/key pair:
 
-Set environment variables based on the answer:
-
-**Cloud (xAI):**
 ```powershell
 $env:MAESTRO_PROVIDER = "xai"
 $env:MAESTRO_XAI_API_KEY = "<paste-key-here>"
 ```
 
-**Local (Ollama):**
+```powershell
+$env:MAESTRO_PROVIDER = "deepseek"
+$env:MAESTRO_DEEPSEEK_API_KEY = "<paste-key-here>"
+```
+
+```powershell
+$env:MAESTRO_PROVIDER = "openrouter"
+$env:MAESTRO_OPENROUTER_API_KEY = "<paste-key-here>"
+```
+
+Otherwise leave provider variables unset, or force local mode only when explicitly requested:
+
 ```powershell
 $env:MAESTRO_PROVIDER = "ollama"
 ```

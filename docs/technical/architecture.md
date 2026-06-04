@@ -107,8 +107,8 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  LLM: xAI Grok (cloud) or Ollama (local)                       │
-│  Circuit breaker: auto-disables Grok after 3 failures           │
+│  LLM: xAI / DeepSeek / OpenRouter (cloud) or Ollama (local)     │
+│  Circuit breaker: auto-disables failing cloud providers         │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -122,7 +122,7 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 | **In-memory sessions** | No database; student data never persists (privacy by design) |
 | **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
-| **Dual LLM provider** | Cloud for quality, local for offline/free testing |
+| **Multi-provider LLM runtime** | Cloud providers for quality/cost routing, local for offline/free testing |
 | **Additive evaluation** | Keywords + LLM judge never contradict; either lighting a concept is always a win |
 
 ---
@@ -139,9 +139,9 @@ Sessions are **ephemeral** — they live in server memory and are lost when the 
 
 ## The Circuit Breaker
 
-If the xAI API fails 3 consecutive times, MAESTRO automatically disables Grok and switches to a local response engine (keyword-based hints, misconception matching, 3-level escalation). The badge in the UI shows `local-fallback` when this happens.
+If a cloud provider fails 3 consecutive times, MAESTRO automatically disables that provider and switches to a local response engine (keyword-based hints, misconception matching, 3-level escalation). The badge in the UI shows `local-fallback` when this happens.
 
-To re-enable Grok: switch provider via the UI dropdown or `POST /api/provider`. Switching back to xAI resets the failure counter.
+To re-enable a cloud provider: switch provider via the UI dropdown or `POST /api/provider`. Switching back to that provider resets its failure counter.
 
 ---
 

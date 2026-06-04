@@ -82,7 +82,7 @@ Each cartridge has one of three diagram configurations:
 | Type | When used | What you see |
 |---|---|---|
 | **Crafted SVG** | Geometry, charts, data tables | Inline vector diagram traced from the source exam |
-| **Source image** | Complex figures (15 Sec 4 questions) | PNG extracted directly from the official exam booklet |
+| **Source image** | Complex figures that are not practical to trace | PNG extracted directly from the official exam booklet |
 | **Formula mode** | Algebra-only questions (13 total) | No diagram panel — enhanced formula rendering instead |
 
 MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagram would add nothing — the problem is a pure algebraic expression. These questions display the formula at a larger size with generous spacing.
@@ -137,7 +137,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s4q15 | Slope Perpendicular | Geometry | Short | 6 |
 | s4q16 | Semi-Linear System | Composite | Short | 7 |
 | s4q17 | Trapezoid Area | Geometry | Long | 6 |
-| s4q18 | Comparing Triangle Areas | Geometry | Long | 11 |
+| s4q18 | Comparing Triangle Areas | Geometry | Long | 6 |
 | s4q19 | Series of Quadratics | Algebra | Long | 7 |
 | s4q20 | Area + Perimeter System | Algebra | Long | 7 |
 | s4q21 | Equivalent Figures | Algebra | Long | 7 |
@@ -153,14 +153,14 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | Metric | Value |
 |---|---|
 | Total cartridges | 47 |
-| Total concepts | 280 |
-| Average concepts per question | 6.0 |
-| Min / Max concepts | 4 / 11 (s4q02–s4q08 / s4q18) |
-| Total solution steps | 467 |
-| Average solution steps | 9.9 |
+| Total concepts | 275 |
+| Average concepts per question | 5.9 |
+| Min / Max concepts | 4 / 10 (s3q06, s4q02, s4q03, s4q04, s4q08 / s4q26) |
+| Total solution steps | 450 |
+| Average solution steps | 9.6 |
 | Formula-mode questions | 13 (5 Sec 3, 8 Sec 4) |
-| Questions with SVG diagrams | 21 |
-| Questions with source images | 13 |
+| Questions with SVG diagrams | 34 |
+| Questions with source images | 1 |
 
 ---
 

@@ -1,0 +1,117 @@
+{
+  "$schema": 1,
+  "default_provider": "ollama",
+  "cloud_failure_threshold": 3,
+  "providers": [
+    {
+      "id": "xai",
+      "kind": "cloud",
+      "label": "xAI Grok",
+      "short_label": "xAI",
+      "icon": "☁️",
+      "env": {
+        "api_key": "XAI_API_KEY",
+        "model": "XAI_MODEL",
+        "base_url": "XAI_BASE_URL"
+      },
+      "defaults": {
+        "model": "grok-4-1-fast-reasoning",
+        "base_url": "https://api.x.ai/v1"
+      },
+      "key": {
+        "hint": "xai-<alphanumeric>",
+        "placeholder": "xai-...",
+        "pattern": "^xai-[A-Za-z0-9]{10,300}$"
+      },
+      "ui": {
+        "name_key": "session_bar.provider_xai_name",
+        "short_key": "session_bar.provider_xai_short"
+      }
+    },
+    {
+      "id": "deepseek",
+      "kind": "cloud",
+      "label": "DeepSeek",
+      "short_label": "DeepSeek",
+      "icon": "◆",
+      "env": {
+        "api_key": "DEEPSEEK_API_KEY",
+        "model": "DEEPSEEK_MODEL",
+        "base_url": "DEEPSEEK_BASE_URL"
+      },
+      "defaults": {
+        "model": "deepseek-v4-flash",
+        "base_url": "https://api.deepseek.com"
+      },
+      "key": {
+        "hint": "DeepSeek API key",
+        "placeholder": "DeepSeek API key"
+      },
+      "request": {
+        "reasoning_effort_env": "DEEPSEEK_REASONING_EFFORT",
+        "reasoning_effort_default": "off",
+        "thinking_env": "DEEPSEEK_THINKING",
+        "thinking_default": "disabled",
+        "omit_temperature_when_thinking": true
+      },
+      "ui": {
+        "name_key": "session_bar.provider_deepseek_name",
+        "short_key": "session_bar.provider_deepseek_short"
+      }
+    },
+    {
+      "id": "openrouter",
+      "kind": "cloud",
+      "label": "OpenRouter",
+      "short_label": "Router",
+      "icon": "◇",
+      "env": {
+        "api_key": "OPENROUTER_API_KEY",
+        "model": "OPENROUTER_MODEL",
+        "base_url": "OPENROUTER_BASE_URL"
+      },
+      "defaults": {
+        "model": "deepseek/deepseek-v4-flash",
+        "base_url": "https://openrouter.ai/api/v1"
+      },
+      "key": {
+        "hint": "OpenRouter API key",
+        "placeholder": "OpenRouter API key"
+      },
+      "headers": [
+        {
+          "name": "HTTP-Referer",
+          "env": ["OPENROUTER_HTTP_REFERER", "OPENROUTER_SITE_URL"]
+        },
+        {
+          "name": "X-OpenRouter-Title",
+          "env": ["OPENROUTER_TITLE"],
+          "default": "MAESTRO"
+        }
+      ],
+      "ui": {
+        "name_key": "session_bar.provider_openrouter_name",
+        "short_key": "session_bar.provider_openrouter_short"
+      }
+    },
+    {
+      "id": "ollama",
+      "kind": "local",
+      "label": "Ollama",
+      "short_label": "Local",
+      "icon": "🔋",
+      "env": {
+        "model": "OLLAMA_MODEL",
+        "base_url": "OLLAMA_BASE_URL"
+      },
+      "defaults": {
+        "model": "qwen3.5:9b",
+        "base_url": "http://127.0.0.1:11434"
+      },
+      "ui": {
+        "name_key": "session_bar.provider_ollama_name",
+        "short_key": "session_bar.provider_ollama_short"
+      }
+    }
+  ]
+}

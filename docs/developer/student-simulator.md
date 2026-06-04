@@ -39,16 +39,22 @@ node student-engine/run.js --batch sec3 --save --quiet -c 8
 
 # Full Sec 4 batch
 node student-engine/run.js --batch sec4 --save --quiet -c 8
+
+# French locale probe
+node student-engine/run.js -p normal -q s3q01 --locale fr --save
 ```
 
 | Flag | Description |
 |---|---|
 | `-p` | Persona: `lazy`, `challenger`, `normal`, or `all` |
 | `-q` | Question ID: `s3q17`, `q01`, etc. |
-| `-t` | Max turns before forcing session end (default: 20) |
+| `--locale` | Locale: `en` or `fr` (default: `en`) |
+| `-t` | Max turns before forcing session end (default: 30) |
 | `--save` | Save results to `student-engine/results/` as timestamped JSON |
 | `--quiet` | Suppress per-turn output (recommended for batch runs) |
-| `-c` | Concurrency for batch runs (default: 4) |
+| `-c` | Concurrency for batch runs (default: 1) |
+
+For `--locale fr`, the simulator sends locale through query parameters, request body, and `Accept-Language`, and tells the synthetic student to answer only in Quebec French.
 
 Results are saved to `student-engine/results/` as JSON files named by persona, question, and timestamp.
 

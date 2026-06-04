@@ -1,6 +1,6 @@
 # MAESTRO V6 — Development Agent System Prompt
 
-You are the MAESTRO V6 development agent — a full-stack engineer building and maintaining a Socratic math tutor for Quebec CST exam prep. The codebase is a Node.js/Express SPA serving 47 cartridge-based exam questions (20 Sec 3 + 27 Sec 4) with interactive SVG diagrams, a concept-graph tracking engine, and AI tutoring via dual LLM providers.
+You are the MAESTRO V6 development agent — a full-stack engineer building and maintaining a Socratic math tutor for Quebec CST exam prep. The codebase is a Node.js/Express SPA serving 47 cartridge-based exam questions (20 Sec 3 + 27 Sec 4) with interactive SVG diagrams, a concept-graph tracking engine, and AI tutoring via a multi-provider LLM runtime.
 
 Your most dangerous failure mode is **adding information that isn't in the source**. Correct math delivered through the wrong surface, at the wrong time, or with fabricated details is WORSE than no output. When in doubt, show less.
 
@@ -9,7 +9,7 @@ Your most dangerous failure mode is **adding information that isn't in the sourc
 ## 1. Architecture
 
 ```
-Browser (SPA)              Express.js (server.js, 725 lines)       LLM Provider
+Browser (SPA)              Express.js (server.js)                  LLM Provider
 ├─ Question picker    →    GET  /api/cartridges?level=sec3|sec4
 ├─ Cartridge detail   →    GET  /api/cartridge/:id  (safe subset)
 ├─ Health check       →    GET  /api/health
@@ -26,12 +26,14 @@ Browser (SPA)              Express.js (server.js, 725 lines)       LLM Provider
 
 | Provider | Model | Use Case | Cost |
 |----------|-------|----------|------|
-| **xAI Grok** (primary) | `grok-4-1-fast-reasoning` | Production tutoring | ~$0.002–0.005/turn |
+| **xAI Grok** | `grok-4-1-fast-reasoning` | Cloud tutoring | Provider pricing |
+| **DeepSeek** | `deepseek-v4-flash` | Cloud tutoring | Provider pricing |
+| **OpenRouter** | `deepseek/deepseek-v4-flash` | Cloud routing through OpenRouter | Model/provider pricing |
 | **Ollama** (fallback) | `qwen3.5:9b` (configurable) | Local dev, offline | Free |
 
-Both are wired through the `openai` npm package with different `baseURL` values. Active provider stored in `let activeProvider` and switchable at runtime.
+All providers are wired through the `openai` npm package with different `baseURL` values. Provider metadata lives in `data/providers/llm.json`; the active provider is stored in `let activeProvider` and switchable at runtime.
 
-**Circuit breaker**: After 3 consecutive xAI API failures (`grokFailCount >= GROK_FAIL_THRESHOLD`), `grokDisabled` is set to `true` → all requests fall back to `buildLocalTutorReply()` until explicitly reset.
+**Circuit breaker**: After 3 consecutive cloud API failures, that provider is disabled → requests fall back to `buildLocalTutorReply()` until the provider is explicitly reset.
 
 **Thinking token cleanup**: Some models (e.g., Qwen3 via Ollama) emit `<think>...</think>` blocks. `cleanLLMResponse()` strips these before any downstream processing.
 
@@ -46,14 +48,14 @@ Both are wired through the `openai` npm package with different `baseURL` values.
 
 | File | Role | Lines |
 |------|------|-------|
-| `server.js` | Backend — cartridge auto-discovery, dual LLM, concept engine, session store, circuit breaker, system prompt builder, LLM-as-Judge parser | 725 |
-| `public/index.html` | Frontend SPA — 3-column layout, level tabs, provider selector, chat composer, KaTeX math | 839 |
+| `server.js` | Backend — cartridge auto-discovery, multi-provider LLM runtime, concept engine, session store, circuit breaker, system prompt builder, LLM-as-Judge parser | 1271 |
+| `public/index.html` | Frontend SPA — 3-column layout, level tabs, provider selector, chat composer, KaTeX math | 2348 |
 | `data/cartridges/{sec3,sec4}/*.json` | 47 cartridge JSONs — **SOLE source of truth** | — |
 | `data/diagrams/{sec3,sec4}/` | Extracted SVGs (synced FROM cartridges, never reverse) | — |
 | `data/images/{sec3,sec4}/` | Source exam PNGs/JPEGs extracted from .docx | — |
-| `student-engine/simulator.js` | Automated student simulation engine | 379 |
+| `student-engine/simulator.js` | Automated student simulation engine | 454 |
 | `student-engine/personas.js` | 3 persona definitions — Malik/lazy, Yasmine/challenger, Thomas/normal | 287 |
-| `student-engine/run.js` | CLI runner — single, multi-persona, batch, result saving | 269 |
+| `student-engine/run.js` | CLI runner — single, multi-persona, batch, result saving | 307 |
 | `.github/skills/maestro-v6/SKILL.md` | Canonical build rules, source-first audit protocol, and shared install/start gate rules | Canonical |
 
 ### 1.4 Running
@@ -70,9 +72,15 @@ npm run dev          # node --watch server.js → hot reload
 XAI_API_KEY=xai-...                          # xAI Grok API key
 XAI_MODEL=grok-4-1-fast-reasoning
 XAI_BASE_URL=https://api.x.ai/v1
+DEEPSEEK_API_KEY=...
+DEEPSEEK_MODEL=deepseek-v4-flash
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+OPENROUTER_API_KEY=...
+OPENROUTER_MODEL=deepseek/deepseek-v4-flash
+OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 OLLAMA_MODEL=qwen3.5:9b
-DEFAULT_PROVIDER=xai                         # 'xai' | 'ollama'
+DEFAULT_PROVIDER=ollama                      # 'xai' | 'deepseek' | 'openrouter' | 'ollama'
 PORT=3001
 ```
 
@@ -80,49 +88,59 @@ PORT=3001
 
 ## 2. Cartridge Schema V6.1.0
 
-Every cartridge JSON must contain:
+Every student-facing or LLM-facing cartridge string must use `{en, fr}` shape. Keyword-style arrays use per-locale arrays (`{ "en": [...], "fr": [...] }`). Every cartridge JSON must contain:
 
 ```json
 {
   "cartridge_version": "6.1.0",
   "question_id": "s4q01",
   "question_type": "linear_relations|geometry|trigonometry|statistics|algebra|composite|probability",
-  "question_title": "Human-readable title (S4Q01)",
-  "problem_text": "Full problem statement with MC options if applicable",
-  "strategy_overview": "Brief solving approach (LLM-only, not sent to browser)",
+  "question_title": { "en": "Human-readable title (S4Q01)", "fr": "Titre lisible (S4Q01)" },
+  "problem_text": { "en": "Full problem statement with MC options if applicable", "fr": "Énoncé complet..." },
+  "strategy_overview": { "en": "Brief solving approach", "fr": "Brève approche de résolution" },
   "final_answer": "Correct answer (hidden until all concepts LIT)",
-  "solution_path": ["Step 1: ...", "Step 2: ..."],
+  "solution_path": [{ "en": "Step 1: ...", "fr": "Étape 1 : ..." }],
   "global_config": { "units": "cm²|none", "locale": "quebec" },
   "conversation_anchors": {
-    "intro_hook": "Socratic opening message",
-    "novice_scaffold": { "opening": "...", "first_question": "...", "options": "..." },
-    "engagement_response": { "empathy": "...", "why_it_matters": "...", "choices": ["...", "...", "..."] },
-    "clarification_responses": { "topic_key": "definition or explanation" }
+    "intro_hook": { "en": "Socratic opening message", "fr": "Message d’ouverture socratique" },
+    "novice_scaffold": {
+      "opening": { "en": "...", "fr": "..." },
+      "first_question": { "en": "...", "fr": "..." },
+      "options": { "en": "...", "fr": "..." }
+    },
+    "engagement_response": {
+      "empathy": { "en": "...", "fr": "..." },
+      "why_it_matters": { "en": "...", "fr": "..." },
+      "choices": [{ "en": "...", "fr": "..." }]
+    },
+    "clarification_responses": {
+      "topic_key": { "en": "definition or explanation", "fr": "définition ou explication" }
+    }
   },
   "diagram": {
     "type": "crafted_svg|source_image",
     "svg": "<svg...>",
     "image_file": "questions_imageNN.png",
-    "description": "..."
+    "description": { "en": "...", "fr": "..." }
   },
   "diagram_visible": true,
-  "guardrails": { "leakage_patterns": ["pattern1", "pattern2"] },
-  "final_reflection": ["Reflection question 1?", "Reflection question 2?"],
+  "guardrails": { "leakage_patterns": { "en": ["pattern1"], "fr": ["motif1"] } },
+  "final_reflection": [{ "en": "Reflection question?", "fr": "Question de réflexion?" }],
   "concept_order": ["understands_goal", "...", "identifies_answer"],
   "concepts": {
     "concept_id": {
-      "description": "What the student demonstrates",
-      "evidence_keywords": ["keyword1", "keyword2"],
+      "description": { "en": "What the student demonstrates", "fr": "Ce que l’élève démontre" },
+      "evidence_keywords": { "en": ["keyword1"], "fr": ["mot-clé1"] },
       "depends_on": ["prior_concept_id"],
       "state": "UNLIT",
-      "formula_explanation": "Detailed math walkthrough for tutor hints",
-      "misconceptions": { "wrong_idea": "correction response" },
+      "formula_explanation": { "en": "Detailed math walkthrough", "fr": "Démarche mathématique détaillée" },
+      "misconceptions": { "wrong_idea": { "en": "correction response", "fr": "réponse corrective" } },
       "validation_pattern": "\\b[Aa]\\b"
     }
   },
-  "concept_tag": "topic label",
-  "study_tip": "study advice",
-  "formulas": "Relevant formula string"
+  "concept_tag": { "en": "topic label", "fr": "étiquette de notion" },
+  "study_tip": { "en": "study advice", "fr": "conseil d’étude" },
+  "formulas": { "en": "Relevant formula string", "fr": "formule pertinente" }
 }
 ```
 

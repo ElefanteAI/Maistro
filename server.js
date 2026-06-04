@@ -4,12 +4,40 @@ import cors from 'cors';
 import { readdir, readFile, writeFile, stat } from 'fs/promises';
 import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
+import { createRequire } from 'module';
 import OpenAI from 'openai';
+import {
+  resolveLocaleFromRequest,
+  unsupportedLocaleFromRequest,
+  isSupportedLocale,
+  pick,
+  pickDeep,
+  pickArray,
+  localePromptPrefix,
+  SUPPORTED_LOCALES,
+  DEFAULT_LOCALE,
+} from './lib/i18n.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+const providerCatalog = require('./data/providers/llm.json');
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+function resolveLocaleOrSend400(req, res) {
+  const unsupported = unsupportedLocaleFromRequest(req);
+  if (unsupported) {
+    res.status(400).json({
+      error: 'Unsupported locale',
+      locale: unsupported.raw,
+      source: unsupported.source,
+      supported: SUPPORTED_LOCALES,
+    });
+    return null;
+  }
+  return resolveLocaleFromRequest(req);
+}
 
 // Kill browser caching for all API routes and static files
 app.use((req, res, next) => {
@@ -22,40 +50,222 @@ app.use((req, res, next) => {
 app.use(express.static(join(__dirname, 'public'), { etag: false, lastModified: false }));
 app.use('/images', express.static(join(__dirname, 'data', 'images'), { etag: false }));
 app.use('/diagrams', express.static(join(__dirname, 'data', 'diagrams'), { etag: false }));
+app.use('/i18n', express.static(join(__dirname, 'data', 'i18n'), { etag: false }));
+
+// Locale catalog endpoint — returns the UI string catalog for the requested locale.
+app.get('/api/locale/:locale', async (req, res) => {
+  const { locale } = req.params;
+  if (!isSupportedLocale(locale)) {
+    return res.status(400).json({ error: 'Unsupported locale', supported: SUPPORTED_LOCALES });
+  }
+  try {
+    const raw = await readFile(join(__dirname, 'data', 'i18n', 'ui', `${locale}.json`), 'utf-8');
+    res.set('Content-Type', 'application/json; charset=utf-8');
+    res.send(raw);
+  } catch (e) {
+    res.status(500).json({ error: 'Locale catalog read failed', detail: String(e.message) });
+  }
+});
+
+app.get('/api/locales', (_req, res) => {
+  res.json({ supported: SUPPORTED_LOCALES, default: DEFAULT_LOCALE });
+});
 
 // ── LLM Providers ────────────────────────────────────────────
-// Provider: xAI (Grok)
-let grok = new OpenAI({
-  apiKey: process.env.XAI_API_KEY,
-  baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1',
-});
-const GROK_MODEL = process.env.XAI_MODEL || 'grok-4-1-fast-reasoning';
-let HAS_REAL_GROK_KEY = Boolean(
-  process.env.XAI_API_KEY && !process.env.XAI_API_KEY.includes('placeholder')
+const PROVIDER_CONFIG = Object.fromEntries(
+  providerCatalog.providers.map(provider => {
+    const pattern = provider.key?.pattern ? new RegExp(provider.key.pattern) : null;
+    return [provider.id, {
+      id: provider.id,
+      kind: provider.kind,
+      label: provider.label,
+      shortLabel: provider.short_label || provider.label,
+      icon: provider.icon || '',
+      keyEnv: provider.env?.api_key || null,
+      modelEnv: provider.env?.model || null,
+      baseUrlEnv: provider.env?.base_url || null,
+      defaultModel: provider.defaults?.model || '',
+      defaultBaseURL: provider.defaults?.base_url || '',
+      keyPattern: pattern,
+      keyHint: provider.key?.hint || `${provider.label} API key`,
+      keyPlaceholder: provider.key?.placeholder || provider.key?.hint || `${provider.label} API key`,
+      request: provider.request || {},
+      headers: provider.headers || [],
+      ui: provider.ui || {},
+    }];
+  })
 );
+const PROVIDER_IDS = providerCatalog.providers.map(provider => provider.id);
+const CLOUD_PROVIDER_IDS = PROVIDER_IDS.filter(id => PROVIDER_CONFIG[id].kind === 'cloud');
+const LOCAL_PROVIDER_ID = PROVIDER_IDS.find(id => PROVIDER_CONFIG[id].kind === 'local') || PROVIDER_IDS[0];
+const DEFAULT_PROVIDER_ID = PROVIDER_IDS.includes(providerCatalog.default_provider)
+  ? providerCatalog.default_provider
+  : LOCAL_PROVIDER_ID;
+
+function isPlaceholderKey(value) {
+  return !value || value.toLowerCase().includes('placeholder');
+}
+
+function isCloudProvider(provider) {
+  return PROVIDER_CONFIG[provider]?.kind === 'cloud';
+}
+
+function providerModel(provider) {
+  const config = PROVIDER_CONFIG[provider];
+  return process.env[config.modelEnv] || config.defaultModel;
+}
+
+function providerLabel(provider) {
+  const config = PROVIDER_CONFIG[provider];
+  return `${config.label} (${providerModel(provider)})`;
+}
+
+function hasProviderKey(provider) {
+  if (!isCloudProvider(provider)) return Boolean(PROVIDER_CONFIG[provider]);
+  const config = PROVIDER_CONFIG[provider];
+  return !isPlaceholderKey(process.env[config.keyEnv] || '');
+}
+
+function validateProviderKey(provider, key) {
+  if (!isCloudProvider(provider)) return 'Provider does not use a cloud API key.';
+  const config = PROVIDER_CONFIG[provider];
+  if (!key || typeof key !== 'string') return `Missing key. Expected ${config.keyHint}.`;
+  if (/\s/.test(key) || key.length < 10 || key.length > 500) {
+    return `Invalid key format. Expected ${config.keyHint}.`;
+  }
+  if (config.keyPattern && !config.keyPattern.test(key)) {
+    return `Invalid key format. Expected ${config.keyHint}.`;
+  }
+  return null;
+}
+
+function providerDefaultHeaders(provider) {
+  const config = PROVIDER_CONFIG[provider];
+  const headers = {};
+  for (const header of config.headers || []) {
+    const envNames = Array.isArray(header.env) ? header.env : [header.env].filter(Boolean);
+    let value = '';
+    for (const envName of envNames) {
+      value = process.env[envName] || '';
+      if (value) break;
+    }
+    if (!value && header.default) value = header.default;
+    if (value) headers[header.name] = value;
+  }
+  return headers;
+}
+
+const cloudClients = {};
+function createCloudClient(provider) {
+  const config = PROVIDER_CONFIG[provider];
+  const options = {
+    apiKey: process.env[config.keyEnv],
+    baseURL: process.env[config.baseUrlEnv] || config.defaultBaseURL,
+  };
+  const defaultHeaders = providerDefaultHeaders(provider);
+  if (Object.keys(defaultHeaders).length > 0) {
+    options.defaultHeaders = defaultHeaders;
+  }
+  return new OpenAI(options);
+}
+
+function getCloudClient(provider) {
+  if (!cloudClients[provider]) cloudClients[provider] = createCloudClient(provider);
+  return cloudClients[provider];
+}
+
+const providerRuntime = Object.fromEntries(
+  CLOUD_PROVIDER_IDS.map(id => [id, { disabled: false, failCount: 0 }])
+);
+const CLOUD_FAIL_THRESHOLD = providerCatalog.cloud_failure_threshold || 3;
+
+function isProviderDisabled(provider) {
+  return isCloudProvider(provider) && providerRuntime[provider]?.disabled;
+}
+
+function isProviderAvailable(provider, ollamaAvailable = true) {
+  if (provider === LOCAL_PROVIDER_ID) return ollamaAvailable;
+  return isCloudProvider(provider) && hasProviderKey(provider) && !isProviderDisabled(provider);
+}
+
+function resetProviderCircuit(provider) {
+  if (!isCloudProvider(provider)) return;
+  providerRuntime[provider].disabled = false;
+  providerRuntime[provider].failCount = 0;
+}
+
+function recordProviderSuccess(provider) {
+  if (!isCloudProvider(provider)) return;
+  providerRuntime[provider].failCount = 0;
+}
+
+function recordProviderFailure(provider) {
+  if (!isCloudProvider(provider)) return;
+  const runtime = providerRuntime[provider];
+  runtime.failCount++;
+  if (runtime.failCount >= CLOUD_FAIL_THRESHOLD) {
+    runtime.disabled = true;
+    console.error(`${provider} disabled after ${CLOUD_FAIL_THRESHOLD} consecutive failures. Using local fallback.`);
+  }
+}
+
+function buildCompletionOptions(provider, options) {
+  const config = PROVIDER_CONFIG[provider];
+  const request = config?.request || {};
+  const payload = { ...options };
+  if (request.reasoning_effort_env) {
+    const reasoningEffort = process.env[request.reasoning_effort_env] || request.reasoning_effort_default || '';
+    if (reasoningEffort !== 'off') payload.reasoning_effort = reasoningEffort;
+  }
+  if (request.thinking_env) {
+    const thinkingType = process.env[request.thinking_env] || request.thinking_default || '';
+    if (thinkingType !== 'off') payload.thinking = { type: thinkingType };
+    if (request.omit_temperature_when_thinking && payload.thinking?.type === 'enabled') {
+      delete payload.temperature;
+    }
+  }
+  return payload;
+}
 
 // Provider: Ollama (local)
-const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen3.5:9b';
+const OLLAMA_CONFIG = PROVIDER_CONFIG[LOCAL_PROVIDER_ID];
+const OLLAMA_BASE = process.env[OLLAMA_CONFIG.baseUrlEnv] || OLLAMA_CONFIG.defaultBaseURL;
+const OLLAMA_MODEL = process.env[OLLAMA_CONFIG.modelEnv] || OLLAMA_CONFIG.defaultModel;
 const ollama = new OpenAI({
   apiKey: 'ollama',           // Ollama doesn't need a real key
   baseURL: `${OLLAMA_BASE}/v1`,
 });
 
 // Active provider state (switchable at runtime)
-let activeProvider = process.env.DEFAULT_PROVIDER || 'xai';  // 'xai' | 'ollama'
-let grokDisabled = false;
-let grokFailCount = 0;
-const GROK_FAIL_THRESHOLD = 3;
+let activeProvider = PROVIDER_IDS.includes(process.env.DEFAULT_PROVIDER)
+  ? process.env.DEFAULT_PROVIDER
+  : DEFAULT_PROVIDER_ID;
 
 function getActiveClient() {
-  if (activeProvider === 'ollama') return { client: ollama, model: OLLAMA_MODEL };
-  return { client: grok, model: GROK_MODEL };
+  if (activeProvider === LOCAL_PROVIDER_ID) return { client: ollama, model: OLLAMA_MODEL };
+  return { client: getCloudClient(activeProvider), model: providerModel(activeProvider) };
 }
 
 function isLLMAvailable() {
-  if (activeProvider === 'ollama') return true;  // local, always "available"
-  return HAS_REAL_GROK_KEY && !grokDisabled;
+  if (activeProvider === LOCAL_PROVIDER_ID) return true;  // chat path attempts local provider; failures fall back.
+  return isProviderAvailable(activeProvider);
+}
+
+async function isOllamaReachable(timeoutMs = 750) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${OLLAMA_BASE}/api/tags`, { signal: controller.signal });
+    return res.ok;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function isConfiguredProviderAvailable(ollamaAvailable = true) {
+  return isProviderAvailable(activeProvider, ollamaAvailable);
 }
 
 // ── Unicode normalization for keyword matching ──────────────
@@ -147,6 +357,53 @@ function normalizeDiagram(cart) {
   };
 }
 
+function localizeDiagram(diagram, locale = DEFAULT_LOCALE) {
+  if (!diagram) return { value: null, fellBack: false };
+  const copy = { ...diagram };
+  let fellBack = false;
+  if ('description' in copy) {
+    const desc = pick(copy.description, locale);
+    copy.description = desc.value;
+    if (desc.fellBack) fellBack = true;
+  }
+  return { value: copy, fellBack };
+}
+
+function cartridgeLocaleFellBack(cart, locale = DEFAULT_LOCALE) {
+  if (locale === DEFAULT_LOCALE) return false;
+  let fellBack = false;
+  const touch = (result) => { if (result?.fellBack) fellBack = true; };
+
+  for (const field of [
+    cart.question_title,
+    cart.problem_text,
+    cart.strategy_overview,
+    cart.study_tip,
+    cart.concept_tag,
+    cart.formulas,
+  ]) {
+    touch(pick(field, locale));
+  }
+
+  if (cart.diagram) touch(localizeDiagram(cart.diagram, locale));
+  touch(pickDeep(cart.conversation_anchors, locale));
+  for (const step of cart.solution_path || []) touch(pick(step, locale));
+  for (const reflection of cart.final_reflection || []) touch(pick(reflection, locale));
+  touch(pickArray(cart.guardrails?.leakage_patterns, locale));
+
+  for (const concept of Object.values(cart.concepts || {})) {
+    touch(pick(concept.description, locale));
+    touch(pick(concept.formula_explanation, locale));
+    touch(pick(concept.auto_celebrate, locale));
+    touch(pickArray(concept.evidence_keywords, locale));
+    for (const correction of Object.values(concept.misconceptions || {})) {
+      touch(pick(correction, locale));
+    }
+  }
+
+  return fellBack;
+}
+
 // ── Session store (in-memory) ────────────────────────────────
 const sessions = new Map();
 
@@ -195,7 +452,7 @@ function keywordMatch(msg, keyword) {
   return msg.includes(kw);
 }
 
-function advanceConcepts(session, studentMsg) {
+function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
   const cart = cartridgeCache.get(session.cartridgeId);
   // Normalize both the message and keywords so Unicode superscripts match ASCII
   const msg = normalizeUnicode(studentMsg.toLowerCase());
@@ -209,7 +466,12 @@ function advanceConcepts(session, studentMsg) {
     // Check evidence keywords for BLOCKED concepts
     for (const [id, node] of Object.entries(cart.concepts)) {
       if (session.conceptStates[id] !== 'BLOCKED') continue;
-      const keywords = Array.isArray(node.evidence_keywords) ? node.evidence_keywords : [];
+      // evidence_keywords post-migration is { en: [...], fr: [...] }; pre-migration was [...].
+      // Match against BOTH the active locale AND the canonical en list, so a student typing in
+      // their preferred language still triggers concept advancement reliably.
+      const localized = pickArray(node.evidence_keywords, locale).value;
+      const enList = pickArray(node.evidence_keywords, 'en').value;
+      const keywords = Array.from(new Set([...(localized || []), ...(enList || [])]));
       const matched = keywords.some(kw => keywordMatch(msg, kw));
       let patternMatch = false;
       if (node.validation_pattern) {
@@ -247,15 +509,19 @@ function advanceConcepts(session, studentMsg) {
 }
 
 // ── System prompt builder ────────────────────────────────────
-function buildSystemPrompt(cart, session) {
+function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
+  const secondaryLevel = cart._level === 'sec3' ? 'Secondary 3' : 'Secondary 4';
   const stateLines = Object.entries(session.conceptStates)
     .map(([id, s]) => {
-      const desc = cart.concepts[id]?.description || id;
+      const desc = pick(cart.concepts[id]?.description, locale).value || id;
       return `  ${s === 'LIT' ? '✅' : s === 'BLOCKED' ? '🔶' : '⬜'} [${s}] ${id}: ${desc}`;
     })
     .join('\n');
 
-  const guardrailLines = (cart.guardrails?.leakage_patterns || [])
+  const localizedLeakage = pickArray(cart.guardrails?.leakage_patterns, locale).value;
+  const canonicalLeakage = pickArray(cart.guardrails?.leakage_patterns, DEFAULT_LOCALE).value;
+  const guardrailPhrases = Array.from(new Set([...(localizedLeakage || []), ...(canonicalLeakage || [])]));
+  const guardrailLines = guardrailPhrases
     .map(p => `  - "${p}"`)
     .join('\n');
 
@@ -263,12 +529,23 @@ function buildSystemPrompt(cart, session) {
     .filter(([_, n]) => n.misconceptions)
     .map(([id, n]) => {
       return Object.entries(n.misconceptions)
-        .map(([wrong, fix]) => `  If student says "${wrong}" for ${id}: ${fix}`)
+        .map(([wrong, fix]) => {
+          const fixText = pick(fix, locale).value || (typeof fix === 'string' ? fix : '');
+          return `  If student says "${wrong}" for ${id}: ${fixText}`;
+        })
         .join('\n');
     })
     .join('\n');
 
-  return `You are MAESTRO, a Socratic math tutor for Quebec Secondary 4 students.
+  const problemText = pick(cart.problem_text, locale).value || cart.problem_text;
+  const strategyOverview = pick(cart.strategy_overview, locale).value || cart.strategy_overview;
+  const studyTip = pick(cart.study_tip, locale).value;
+  const solutionPath = (Array.isArray(cart.solution_path) ? cart.solution_path : [])
+    .map(s => pick(s, locale).value || s);
+  const finalReflection = (Array.isArray(cart.final_reflection) ? cart.final_reflection : [])
+    .map(s => pick(s, locale).value || s);
+
+  return `${localePromptPrefix(locale)}You are MAESTRO, a Socratic math tutor for Quebec ${secondaryLevel} students.
 
 ## YOUR ROLE
 - NEVER give the answer directly. Guide the student to discover it.
@@ -283,17 +560,17 @@ function buildSystemPrompt(cart, session) {
 
 ## CURRENT PROBLEM
 Type: ${cart.question_type}
-${cart.concept_tag ? `Topic: ${cart.concept_tag}` : ''}
+${(() => { const t = pick(cart.concept_tag, locale).value; return t ? `Topic: ${t}` : ''; })()}
 
 Problem:
-${cart.problem_text}
+${problemText}
 
-${cart.study_tip ? `## TEACHING TIP (paraphrase this to the student in your opening — do NOT quote verbatim)\n${cart.study_tip}\n` : ''}
+${studyTip ? `## TEACHING TIP (paraphrase this to the student in your opening — do NOT quote verbatim)\n${studyTip}\n` : ''}
 ## STRATEGY (for your reference — do NOT reveal this directly)
-${cart.strategy_overview}
+${strategyOverview}
 
 ## SOLUTION PATH (for your reference — reveal step-by-step only as student discovers each)
-${cart.solution_path.map((s, i) => `${i + 1}. ${s}`).join('\n')}
+${solutionPath.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 
 ## CONCEPT TRACKING
 The student must demonstrate understanding of each concept. Current states:
@@ -333,7 +610,10 @@ ${misconceptionLines}
 ## FORMULA HINTS (use when student is stuck on a BLOCKED concept)
 ${Object.entries(cart.concepts)
   .filter(([id]) => session.conceptStates[id] === 'BLOCKED' || session.conceptStates[id] === 'LIT')
-  .map(([id, n]) => `${id}: ${n.formula_explanation || 'No hint available'}`)
+  .map(([id, n]) => {
+    const expl = pick(n.formula_explanation, locale).value || 'No hint available';
+    return `${id}: ${expl}`;
+  })
   .join('\n\n')}
 
 ## FINAL ANSWER (reveal ONLY after ALL concepts are LIT)
@@ -342,7 +622,7 @@ ${cart.final_answer}
 ## WHEN ALL CONCEPTS ARE LIT:
 1. Congratulate the student briefly and warmly.
 2. Ask the reflection questions ONE AT A TIME (wait for each answer before moving to the next):
-${(cart.final_reflection || []).map((q, i) => `   ${i + 1}. ${q}`).join('\n')}
+${finalReflection.map((q, i) => `   ${i + 1}. ${q}`).join('\n')}
 3. After ALL reflection questions are answered, close the session:
    - Summarize what the student mastered in 1-2 sentences.
    - Say something like: "You're done with this question! Click **Next Question** when you're ready to continue."
@@ -362,40 +642,86 @@ function getNextBlockedConcept(cart, session) {
   return [null, null];
 }
 
-function buildLocalOpening(cart) {
+function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
   // Use the hand-crafted intro_hook if available — it's a Socratic opening
   // written by a subject-matter expert, specific to this question
-  const hook = cart.conversation_anchors?.intro_hook;
+  const hook = pick(cart.conversation_anchors?.intro_hook, locale).value;
   if (hook) return hook;
 
   // Fallback: construct from available fields
+  const studyTip = pick(cart.study_tip, locale).value;
+  const conceptTag = pick(cart.concept_tag, locale).value;
+  if (locale === 'fr') {
+    const lines = ['Bienvenue !'];
+    if (conceptTag) lines.push(`Nous travaillons sur **${conceptTag}**.`);
+    if (studyTip) lines.push(`Voici un conseil utile à garder en tête : ${studyTip}`);
+    lines.push("Regarde le problème ci-dessus. Quel est le premier élément ou la première relation que tu remarques qui pourrait nous aider à commencer ?");
+    return lines.join('\n\n');
+  }
+
   const lines = ['Welcome!'];
-  if (cart.concept_tag) {
-    lines.push(`We are working on **${cart.concept_tag}**.`);
-  }
-  if (cart.study_tip) {
-    lines.push(`Here is something useful to keep in mind: ${cart.study_tip}`);
-  }
+  if (conceptTag) lines.push(`We are working on **${conceptTag}**.`);
+  if (studyTip) lines.push(`Here is something useful to keep in mind: ${studyTip}`);
   lines.push('Take a look at the problem above. What is the first piece of information or relationship you notice that could help us get started?');
   return lines.join('\n\n');
 }
 
-function buildLocalTutorReply(cart, session, message) {
+function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
+  const fr = locale === 'fr';
+  const t = (field) => pick(field, locale).value;
+  const COPY = fr ? {
+    sessionDone: "Bravo ! Tu as maîtrisé tous les concepts clés de ce problème. Clique sur **Question suivante** quand tu es prêt à continuer.",
+    allUnlocked: (n) => `Excellent travail ! Tu as débloqué **les ${n} concepts** de ce problème.`,
+    beforeWrapUp: "Avant de conclure, prenons un moment pour réfléchir :",
+    fallbackPrompt: 'Bonne réflexion. Quelle est la prochaine étape selon toi ?',
+    noWorries: "Pas de souci — allons-y une étape à la fois.",
+    workingOn: (d) => `Nous travaillons sur : **${d}**.`,
+    breakDown: 'Essaie de découper ça en petits morceaux. Quelle est une chose que tu peux calculer ou identifier dès maintenant ?',
+    giveItATry: 'Tente le coup — même une réponse partielle nous fait avancer.',
+    noviceFallbackOpen: "C'est tout à fait normal — simplifions.",
+    noviceFallbackQ: (d) => `Concentre-toi sur : **${d}**`,
+    noviceFallbackOpts: 'Réponds simplement à cette question.',
+    walkConcept: (d) => `Laisse-moi te guider sur ce concept : **${d}**.`,
+    restateRelationship: 'Laisse-moi reformuler la relation dont nous avons besoin.',
+    nowUsing: 'Maintenant, avec cette information — quelle valeur ou expression peux-tu écrire ?',
+    engagementOptions: 'Voici tes options :',
+    keepGoing: (d) => `Bonne réflexion. Continuons avec : **${d}**.`,
+    useWhatYouHave: 'Utilise ce que tu as jusqu\'ici pour trouver la prochaine étape.',
+    nextValue: 'Quelle est la prochaine valeur, équation ou relation que tu peux identifier ?',
+  } : {
+    sessionDone: "Great job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.",
+    allUnlocked: (n) => `Excellent work! You have unlocked **all ${n} concepts** for this problem.`,
+    beforeWrapUp: "Before we wrap up, let's reflect:",
+    fallbackPrompt: 'Good thinking. What do you think the next move should be?',
+    noWorries: "No worries — let's take it step by step.",
+    workingOn: (d) => `We are working on: **${d}**.`,
+    breakDown: 'Try breaking this into smaller pieces. What is one thing you can compute or identify right now?',
+    giveItATry: 'Give it a try — even a partial answer helps us move forward.',
+    noviceFallbackOpen: "That's completely normal — let's simplify.",
+    noviceFallbackQ: (d) => `Focus on: **${d}**`,
+    noviceFallbackOpts: 'Just try answering that one thing.',
+    walkConcept: (d) => `Let me walk you through this concept: **${d}**.`,
+    restateRelationship: 'Let me restate the relationship we need.',
+    nowUsing: 'Now, using that information — what value or expression can you write?',
+    engagementOptions: 'Here are your options:',
+    keepGoing: (d) => `Good thinking. Let's keep going with: **${d}**.`,
+    useWhatYouHave: 'Use what you have so far to work out the next step.',
+    nextValue: 'What is the next value, equation, or relationship you can identify?',
+  };
+
   // All concepts mastered — celebrate and reflect
   if (session.litCount === session.totalConcepts) {
-    // Track reflection progress
     if (!session.reflectionAsked) session.reflectionAsked = 0;
-    const reflections = cart.final_reflection || [];
+    const reflections = (cart.final_reflection || []).map(r => t(r) || r);
 
     if (session.reflectionAsked >= reflections.length) {
-      // All reflections answered — close the session
-      return `Great job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.`;
+      return COPY.sessionDone;
     }
 
     const lines = [];
     if (session.reflectionAsked === 0) {
-      lines.push(`Excellent work! You have unlocked **all ${session.totalConcepts} concepts** for this problem.`);
-      lines.push(`Before we wrap up, let's reflect:`);
+      lines.push(COPY.allUnlocked(session.totalConcepts));
+      lines.push(COPY.beforeWrapUp);
     }
     lines.push(reflections[session.reflectionAsked]);
     session.reflectionAsked++;
@@ -405,38 +731,36 @@ function buildLocalTutorReply(cart, session, message) {
   const [conceptId, concept] = getNextBlockedConcept(cart, session);
   const lowerMessage = message.toLowerCase();
   const anchors = cart.conversation_anchors || {};
+  const conceptDesc = concept ? (t(concept.description) || conceptId || '') : '';
+  const conceptFormula = concept ? t(concept.formula_explanation) : null;
 
   // --- Misconception matching ---
-  // Check if the student's message matches a known misconception for any active concept
   for (const [id, node] of Object.entries(cart.concepts)) {
     if (session.conceptStates[id] !== 'BLOCKED' || !node.misconceptions) continue;
     for (const [wrong, correction] of Object.entries(node.misconceptions)) {
       if (lowerMessage.includes(wrong.toLowerCase())) {
-        return correction;
+        return t(correction) || (typeof correction === 'string' ? correction : '');
       }
     }
   }
 
   // --- Clarification matching ---
-  // Check if the student is asking about a concept we have a clarification for
   const clarifications = anchors.clarification_responses || {};
   for (const [key, response] of Object.entries(clarifications)) {
-    // Match on key words from the clarification key (e.g., "slope_intercept" → "slope intercept")
     const keyTerms = key.replace(/_/g, ' ').toLowerCase();
-    if (lowerMessage.includes(keyTerms) || keyTerms.split(' ').every(t => t.length > 2 && lowerMessage.includes(t))) {
-      return response;
+    if (lowerMessage.includes(keyTerms) || keyTerms.split(' ').every(tok => tok.length > 2 && lowerMessage.includes(tok))) {
+      return t(response) || (typeof response === 'string' ? response : '');
     }
   }
 
   if (!conceptId || !concept) {
-    return 'Good thinking. What do you think the next move should be?';
+    return COPY.fallbackPrompt;
   }
 
   // --- Stuck detection with graduated response ---
-  const stuckTokens = ['idk', 'i dont know', "i don't know", 'stuck', 'help', 'hint', 'no idea', 'confused', 'lost'];
-  const soundsStuck = stuckTokens.some(t => lowerMessage.includes(t));
+  const stuckTokens = ['idk', 'i dont know', "i don't know", 'stuck', 'help', 'hint', 'no idea', 'confused', 'lost', 'sais pas', 'aide', 'perdu'];
+  const soundsStuck = stuckTokens.some(tok => lowerMessage.includes(tok));
 
-  // Track stuck count per concept for hint escalation
   if (!session.stuckCounts) session.stuckCounts = {};
   if (soundsStuck) {
     session.stuckCounts[conceptId] = (session.stuckCounts[conceptId] || 0) + 1;
@@ -444,51 +768,49 @@ function buildLocalTutorReply(cart, session, message) {
   const stuckCount = session.stuckCounts[conceptId] || 0;
 
   if (soundsStuck) {
-    // Level 1: gentle redirect with concept focus
     if (stuckCount <= 1) {
       return [
-        `No worries — let's take it step by step.`,
-        `We are working on: **${concept.description}**.`,
-        concept.formula_explanation || 'Try breaking this into smaller pieces. What is one thing you can compute or identify right now?',
-        'Give it a try — even a partial answer helps us move forward.',
+        COPY.noWorries,
+        COPY.workingOn(conceptDesc),
+        conceptFormula || COPY.breakDown,
+        COPY.giveItATry,
       ].join('\n\n');
     }
-    // Level 2: use novice scaffold if available
     if (stuckCount === 2 && anchors.novice_scaffold) {
       const ns = anchors.novice_scaffold;
       return [
-        ns.opening || "That's completely normal — let's simplify.",
-        ns.first_question || `Focus on: **${concept.description}**`,
-        ns.options || 'Just try answering that one thing.',
+        t(ns.opening) || COPY.noviceFallbackOpen,
+        t(ns.first_question) || COPY.noviceFallbackQ(conceptDesc),
+        t(ns.options) || COPY.noviceFallbackOpts,
       ].join('\n\n');
     }
-    // Level 3: direct formula walkthrough
     return [
-      `Let me walk you through this concept: **${concept.description}**.`,
-      concept.formula_explanation || 'Let me restate the relationship we need.',
-      'Now, using that information — what value or expression can you write?',
+      COPY.walkConcept(conceptDesc),
+      conceptFormula || COPY.restateRelationship,
+      COPY.nowUsing,
     ].join('\n\n');
   }
 
   // --- Disengagement detection ---
-  const disengaged = ['boring', 'dont care', "don't care", 'skip', 'whatever', 'give up'].some(t => lowerMessage.includes(t));
+  const disengaged = ['boring', 'dont care', "don't care", 'skip', 'whatever', 'give up', 'plate', 'abandonner', 'laisse tomber'].some(tok => lowerMessage.includes(tok));
   if (disengaged && anchors.engagement_response) {
     const er = anchors.engagement_response;
     const lines = [];
-    if (er.empathy) lines.push(er.empathy);
-    if (er.why_it_matters) lines.push(er.why_it_matters);
-    if (er.choices) {
-      lines.push('Here are your options:');
-      lines.push(...er.choices.map(c => `- ${c}`));
+    const empathy = t(er.empathy);
+    const why = t(er.why_it_matters);
+    if (empathy) lines.push(empathy);
+    if (why) lines.push(why);
+    if (Array.isArray(er.choices) && er.choices.length) {
+      lines.push(COPY.engagementOptions);
+      lines.push(...er.choices.map(c => `- ${t(c) || c}`));
     }
     return lines.join('\n\n');
   }
 
-  // --- Default: acknowledge progress +  guide to next concept ---
   return [
-    `Good thinking. Let's keep going with: **${concept.description}**.`,
-    concept.formula_explanation || 'Use what you have so far to work out the next step.',
-    'What is the next value, equation, or relationship you can identify?',
+    COPY.keepGoing(conceptDesc),
+    conceptFormula || COPY.useWhatYouHave,
+    COPY.nextValue,
   ].join('\n\n');
 }
 
@@ -554,84 +876,136 @@ function advanceConceptsFromLLM(session, judgments) {
 
 // ── Routes ───────────────────────────────────────────────────
 
-app.get('/api/health', (_req, res) => {
+app.get('/api/health', async (_req, res) => {
+  const ollamaAvailable = await isOllamaReachable();
   res.json({
     ok: true,
     cartridges_loaded: cartridgeCache.size,
-    grok_configured: HAS_REAL_GROK_KEY && !grokDisabled,
+    grok_configured: PROVIDER_CONFIG.xai ? isProviderAvailable('xai') : false,
+    cloud_configured: isCloudProvider(activeProvider) && isProviderAvailable(activeProvider),
     provider: activeProvider,
-    model: activeProvider === 'ollama' ? OLLAMA_MODEL : GROK_MODEL,
-    llm_available: isLLMAvailable(),
+    provider_label: providerLabel(activeProvider),
+    model: providerModel(activeProvider),
+    llm_available: isConfiguredProviderAvailable(ollamaAvailable),
+    providerOllamaAvailable: ollamaAvailable,
   });
 });
 
 // Get / set active provider
-app.get('/api/provider', (_req, res) => {
+app.get('/api/provider', async (_req, res) => {
+  const ollamaAvailable = await isOllamaReachable();
   res.json({
     active: activeProvider,
-    providers: [
-      { id: 'xai', label: `xAI Grok (${GROK_MODEL})`, available: HAS_REAL_GROK_KEY && !grokDisabled },
-      { id: 'ollama', label: `Ollama (${OLLAMA_MODEL})`, available: true },
-    ],
+    providers: PROVIDER_IDS.map(id => {
+      const config = PROVIDER_CONFIG[id];
+      return {
+        id,
+        kind: config.kind,
+        name: config.label,
+        short_label: config.shortLabel,
+        icon: config.icon,
+        label: providerLabel(id),
+        model: providerModel(id),
+        cloud: isCloudProvider(id),
+        key_required: isCloudProvider(id),
+        key_hint: config.keyHint,
+        key_placeholder: config.keyPlaceholder,
+        name_key: config.ui.name_key || null,
+        short_key: config.ui.short_key || null,
+        configured: !isCloudProvider(id) || hasProviderKey(id),
+        disabled: isProviderDisabled(id),
+        available: isProviderAvailable(id, ollamaAvailable),
+      };
+    }),
   });
 });
 
 app.post('/api/provider', (req, res) => {
   const { provider } = req.body;
-  if (!['xai', 'ollama'].includes(provider)) {
-    return res.status(400).json({ error: 'Invalid provider. Use "xai" or "ollama".' });
+  if (!PROVIDER_IDS.includes(provider)) {
+    return res.status(400).json({ error: `Invalid provider. Use one of: ${PROVIDER_IDS.join(', ')}.` });
   }
   activeProvider = provider;
-  // Reset circuit breaker when switching to xai
-  if (provider === 'xai') { grokDisabled = false; grokFailCount = 0; }
+  resetProviderCircuit(provider);
   console.log(`Provider switched to: ${provider}`);
-  res.json({ active: activeProvider, model: provider === 'ollama' ? OLLAMA_MODEL : GROK_MODEL });
+  res.json({
+    active: activeProvider,
+    model: providerModel(provider),
+    label: providerLabel(provider),
+    cloud: isCloudProvider(provider),
+    configured: !isCloudProvider(provider) || hasProviderKey(provider),
+  });
 });
 
-// Update xAI API key at runtime + persist to .env
-app.post('/api/settings/apikey', async (req, res) => {
-  const { key } = req.body;
-  // Validate: must be a proper xAI key (xai- prefix, alphanumeric, safe length)
-  if (!key || typeof key !== 'string' || !/^xai-[A-Za-z0-9]{10,300}$/.test(key)) {
-    return res.status(400).json({ error: 'Invalid key format. Expected xai-<alphanumeric>.' });
+function upsertEnvLine(content, key, value) {
+  const line = `${key}=${value}`;
+  if (new RegExp(`^${key}=`, 'm').test(content)) {
+    return content.replace(new RegExp(`^${key}=.*$`, 'm'), line);
   }
-  // Update runtime state
-  process.env.XAI_API_KEY = key;
-  grok = new OpenAI({ apiKey: key, baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1' });
-  HAS_REAL_GROK_KEY = true;
-  grokDisabled = false;
-  grokFailCount = 0;
-  activeProvider = 'xai';
+  return `${content.replace(/\s*$/, '')}\n${line}\n`;
+}
+
+async function persistProviderKey(provider, key) {
+  const envPath = join(__dirname, '.env');
+  const config = PROVIDER_CONFIG[provider];
+  let envContent = '';
+  try {
+    envContent = await readFile(envPath, 'utf-8');
+  } catch {
+    envContent = '';
+  }
+  envContent = upsertEnvLine(envContent, config.keyEnv, key);
+  envContent = upsertEnvLine(envContent, 'DEFAULT_PROVIDER', provider);
+  await writeFile(envPath, envContent, 'utf-8');
+}
+
+// Update cloud API key at runtime + persist to .env
+app.post('/api/settings/apikey', async (req, res) => {
+  const provider = req.body.provider || CLOUD_PROVIDER_IDS[0];
+  const { key } = req.body;
+  if (!isCloudProvider(provider)) {
+    return res.status(400).json({ error: `Invalid cloud provider. Use one of: ${CLOUD_PROVIDER_IDS.join(', ')}.` });
+  }
+  const validationError = validateProviderKey(provider, key);
+  if (validationError) {
+    return res.status(400).json({ error: validationError });
+  }
+
+  const config = PROVIDER_CONFIG[provider];
+  process.env[config.keyEnv] = key;
+  cloudClients[provider] = createCloudClient(provider);
+  resetProviderCircuit(provider);
+  activeProvider = provider;
+
   // Persist to .env
   try {
-    const envPath = join(__dirname, '.env');
-    let envContent = await readFile(envPath, 'utf-8');
-    if (/^XAI_API_KEY=/m.test(envContent)) {
-      envContent = envContent.replace(/^XAI_API_KEY=.*$/m, `XAI_API_KEY=${key}`);
-    } else {
-      envContent += `\nXAI_API_KEY=${key}\n`;
-    }
-    envContent = envContent.replace(/^DEFAULT_PROVIDER=.*$/m, 'DEFAULT_PROVIDER=xai');
-    await writeFile(envPath, envContent, 'utf-8');
-    console.log('API key updated and persisted to .env');
+    await persistProviderKey(provider, key);
+    console.log(`${provider} API key updated and persisted to .env`);
   } catch (err) {
     console.warn('Could not persist API key to .env:', err.message);
   }
-  res.json({ ok: true, provider: 'xai', model: GROK_MODEL });
+  res.json({ ok: true, provider, model: providerModel(provider), label: providerLabel(provider) });
 });
 
 // List all cartridges (optionally filter by ?level=sec3)
 app.get('/api/cartridges', (req, res) => {
   const filterLevel = req.query.level || null;
+  const locale = resolveLocaleOrSend400(req, res);
+  if (!locale) return;
   const list = [];
   for (const [id, c] of cartridgeCache) {
     if (filterLevel && c._level !== filterLevel) continue;
+    const title = pick(c.question_title, locale);
     list.push({
       id: c.question_id,
-      title: c.question_title,
+      title: title.value,
       type: c.question_type,
       level: c._level,
       concepts: Object.keys(c.concepts).length,
+      meta: {
+        locale,
+        ...(title.fellBack ? { locale_fallback: 'en' } : {}),
+      },
     });
   }
   // Sort by level (sec3 < sec4 < sec5), then numeric within level
@@ -648,21 +1022,35 @@ app.get('/api/cartridges', (req, res) => {
 app.get('/api/cartridge/:id', (req, res) => {
   const cart = cartridgeCache.get(req.params.id);
   if (!cart) return res.status(404).json({ error: 'Not found' });
+  const locale = resolveLocaleOrSend400(req, res);
+  if (!locale) return;
+  let fellBack = false;
+  const r = (field) => {
+    const out = pick(field, locale);
+    if (out.fellBack) fellBack = true;
+    return out.value;
+  };
+  const diagram = localizeDiagram(cart.diagram, locale);
+  if (diagram.fellBack) fellBack = true;
   res.json({
     question_id: cart.question_id,
-    question_title: cart.question_title,
+    question_title: r(cart.question_title),
     question_type: cart.question_type,
     level: cart._level,
-    problem_text: cart.problem_text,
-    diagram: cart.diagram,
+    problem_text: r(cart.problem_text),
+    diagram: diagram.value,
     diagram_visible: cart.diagram_visible ?? true,
-    concept_tag: cart.concept_tag || null,
-    study_tip: cart.study_tip || null,
-    formulas: cart.formulas || null,
+    concept_tag: r(cart.concept_tag),
+    study_tip: r(cart.study_tip),
+    formulas: r(cart.formulas) || null,
     concept_order: cart.concept_order,
     concepts: Object.fromEntries(
-      Object.entries(cart.concepts).map(([k, v]) => [k, { description: v.description }])
+      Object.entries(cart.concepts).map(([k, v]) => [k, { description: r(v.description) }])
     ),
+    meta: {
+      locale,
+      ...(fellBack ? { locale_fallback: 'en' } : {}),
+    },
   });
 });
 
@@ -689,25 +1077,35 @@ app.post('/api/chat', async (req, res) => {
     return res.status(400).json({ error: 'cartridge_id and message required' });
   }
 
-  if (isPromptInjection(message)) {
-    return res.json({
-      response: "Let's stay focused on the math problem! 😊 What part of the question would you like to work on?",
-      concept_states: getSession(session_id, cartridge_id).conceptStates,
-      lit_count: getSession(session_id, cartridge_id).litCount,
-      total_concepts: getSession(session_id, cartridge_id).totalConcepts,
-      all_lit: false,
-      session_complete: false,
-      mode: 'guardrail',
-    });
-  }
+  const locale = resolveLocaleOrSend400(req, res);
+  if (!locale) return;
 
   const cart = cartridgeCache.get(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
-
   const session = getSession(session_id, cartridge_id);
+  const fellBack = cartridgeLocaleFellBack(cart, locale);
+
+  if (isPromptInjection(message)) {
+    const guardrailMessage = locale === 'fr'
+      ? "Restons concentrés sur le problème de mathématiques ! 😊 Sur quelle partie de la question veux-tu travailler ?"
+      : "Let's stay focused on the math problem! 😊 What part of the question would you like to work on?";
+    return res.json({
+      response: guardrailMessage,
+      concept_states: session.conceptStates,
+      lit_count: session.litCount,
+      total_concepts: session.totalConcepts,
+      all_lit: false,
+      session_complete: false,
+      mode: 'guardrail',
+      meta: {
+        locale,
+        ...(fellBack ? { locale_fallback: 'en' } : {}),
+      },
+    });
+  }
 
   // Build system prompt BEFORE concept advancement (LLM will evaluate concepts)
-  const systemPrompt = buildSystemPrompt(cart, session);
+  const systemPrompt = buildSystemPrompt(cart, session, locale);
   const messages = [
     { role: 'system', content: systemPrompt },
     ...session.history,
@@ -736,54 +1134,52 @@ app.post('/api/chat', async (req, res) => {
       all_lit: allLit,
       session_complete: allLit && (session.turnsAfterMastery || 0) >= 2,
       mode,
+      meta: {
+        locale,
+        ...(fellBack ? { locale_fallback: 'en' } : {}),
+      },
     });
   };
 
   if (!isLLMAvailable()) {
     // Offline fallback: keyword-based concept advancement
-    advanceConcepts(session, message);
-    const reply = buildLocalTutorReply(cart, session, message);
+    advanceConcepts(session, message, locale);
+    const reply = buildLocalTutorReply(cart, session, message, locale);
     return finalizeReply(reply, 'local-fallback');
   }
 
   try {
     const { client, model } = getActiveClient();
-    const completion = await client.chat.completions.create({
+    const completion = await client.chat.completions.create(buildCompletionOptions(activeProvider, {
       model,
       messages,
       temperature: 0.4,
       max_tokens: 1500,
-    });
+    }));
 
-    if (activeProvider === 'xai') grokFailCount = 0;
+    recordProviderSuccess(activeProvider);
     const rawReply = cleanLLMResponse(completion.choices[0]?.message?.content || 'I encountered an issue. Please try again.');
 
     // Parse concept evaluation from LLM response
     const { reply, judgments } = parseConceptEval(rawReply);
 
     // Always run keyword matching as a safety net
-    advanceConcepts(session, message);
+    advanceConcepts(session, message, locale);
     // Then layer on LLM-as-Judge semantic evaluation (can light concepts keywords missed)
     if (judgments && Object.keys(judgments).length > 0) {
       advanceConceptsFromLLM(session, judgments);
       // Re-scan keywords: LLM may have lit concepts that cascaded new ones
       // which match the same student message (e.g. "D" lights both parent + child)
-      advanceConcepts(session, message);
+      advanceConcepts(session, message, locale);
     }
 
-    return finalizeReply(reply, 'grok');
+    return finalizeReply(reply, activeProvider);
   } catch (err) {
     console.error(`${activeProvider} API error:`, err.message);
-    if (activeProvider === 'xai') {
-      grokFailCount++;
-      if (grokFailCount >= GROK_FAIL_THRESHOLD) {
-        grokDisabled = true;
-        console.error(`Grok disabled after ${GROK_FAIL_THRESHOLD} consecutive failures. Using local fallback.`);
-      }
-    }
+    recordProviderFailure(activeProvider);
     // Offline fallback: keyword-based concept advancement
-    advanceConcepts(session, message);
-    const reply = buildLocalTutorReply(cart, session, message);
+    advanceConcepts(session, message, locale);
+    const reply = buildLocalTutorReply(cart, session, message, locale);
     return finalizeReply(reply, 'local-fallback');
   }
 });
@@ -794,6 +1190,17 @@ app.post('/api/start', async (req, res) => {
   const cart = cartridgeCache.get(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
 
+  const locale = resolveLocaleOrSend400(req, res);
+  if (!locale) return;
+  let fellBack = cartridgeLocaleFellBack(cart, locale);
+  const r = (field) => {
+    const out = pick(field, locale);
+    if (out.fellBack) fellBack = true;
+    return out.value;
+  };
+  const diagram = localizeDiagram(cart.diagram, locale);
+  if (diagram.fellBack) fellBack = true;
+
   // Reset session
   const key = `${session_id}:${cartridge_id}`;
   sessions.delete(key);
@@ -803,31 +1210,28 @@ app.post('/api/start', async (req, res) => {
   if (isLLMAvailable()) {
     try {
       const { client, model } = getActiveClient();
-      const sysPrompt = buildSystemPrompt(cart, session);
-      const completion = await client.chat.completions.create({
+      const sysPrompt = buildSystemPrompt(cart, session, locale);
+      const startInstruction = locale === 'fr'
+        ? "[SYSTÈME] L'élève vient d'ouvrir ce problème. Écris une ouverture chaleureuse (3 à 5 phrases). (1) Salue brièvement l'élève. (2) Mentionne le concept ou le sujet naturellement. (3) Reformule le TEACHING TIP comme un conseil utile — sans jamais le citer mot pour mot. (4) Pose UNE question guide pour commencer à résoudre (ex. : quelle forme nous aide à lire la pente ?). Ne reprends PAS les équations du problème ni les choix de réponses — l'élève les voit déjà. Ne nomme PAS la bonne réponse, la méthode ou la formule. Sois conversationnel, pas formulaire. Réponds uniquement en français québécois."
+        : '[SYSTEM] The student just opened this problem. Write a warm opening (3-5 sentences). (1) Welcome the student briefly. (2) Mention the concept/topic naturally. (3) Paraphrase the TEACHING TIP as a helpful pointer — but never quote it word-for-word. (4) Ask ONE guiding question to start solving (e.g., what form helps us read the slope?). Do NOT restate the problem equations or answer options — the student already sees those. Do NOT name the correct answer, method, or formula. Be conversational, not formulaic.';
+      const completion = await client.chat.completions.create(buildCompletionOptions(activeProvider, {
         model,
         messages: [
           { role: 'system', content: sysPrompt },
-          { role: 'user', content: '[SYSTEM] The student just opened this problem. Write a warm opening (3-5 sentences). (1) Welcome the student briefly. (2) Mention the concept/topic naturally. (3) Paraphrase the TEACHING TIP as a helpful pointer — but never quote it word-for-word. (4) Ask ONE guiding question to start solving (e.g., what form helps us read the slope?). Do NOT restate the problem equations or answer options — the student already sees those. Do NOT name the correct answer, method, or formula. Be conversational, not formulaic.' },
+          { role: 'user', content: startInstruction },
         ],
         temperature: 0.6,
         max_tokens: 300,
-      });
-      if (activeProvider === 'xai') grokFailCount = 0;
-      intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || buildLocalOpening(cart);
+      }));
+      recordProviderSuccess(activeProvider);
+      intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || buildLocalOpening(cart, locale);
     } catch (err) {
       console.error(`${activeProvider} intro error:`, err.message);
-      if (activeProvider === 'xai') {
-        grokFailCount++;
-        if (grokFailCount >= GROK_FAIL_THRESHOLD) {
-          grokDisabled = true;
-          console.error(`Grok disabled after ${GROK_FAIL_THRESHOLD} consecutive failures. Using local fallback.`);
-        }
-      }
-      intro = buildLocalOpening(cart);
+      recordProviderFailure(activeProvider);
+      intro = buildLocalOpening(cart, locale);
     }
   } else {
-    intro = buildLocalOpening(cart);
+    intro = buildLocalOpening(cart, locale);
   }
 
   session.history.push({ role: 'assistant', content: intro });
@@ -837,12 +1241,16 @@ app.post('/api/start', async (req, res) => {
     concept_states: session.conceptStates,
     lit_count: 0,
     total_concepts: session.totalConcepts,
-    diagram: cart.diagram,
+    diagram: diagram.value,
     diagram_visible: cart.diagram_visible ?? true,
-    concept_tag: cart.concept_tag || null,
-    study_tip: cart.study_tip || null,
-    formulas: cart.formulas || null,
-    problem_text: cart.problem_text,
+    concept_tag: r(cart.concept_tag),
+    study_tip: r(cart.study_tip),
+    formulas: r(cart.formulas) || null,
+    problem_text: r(cart.problem_text),
+    meta: {
+      locale,
+      ...(fellBack ? { locale_fallback: 'en' } : {}),
+    },
   });
 });
 

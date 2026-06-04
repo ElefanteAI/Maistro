@@ -18,6 +18,28 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
+## Unreleased — Locale Contract + Audit Gate Cleanup
+
+### What Changed
+
+| Area | Change |
+|---|---|
+| Provider runtime | Cloud providers now include xAI, DeepSeek, and OpenRouter, plus local Ollama; keys persist to provider-specific `.env` variables |
+| Provider defaults | Direct DeepSeek uses `deepseek-v4-flash` with thinking disabled; OpenRouter defaults to `deepseek/deepseek-v4-flash` |
+| Locale runtime | `/api/chat` validates cartridge IDs before prompt-injection guard handling and returns fallback metadata on chat/start responses |
+| i18n audit gate | `formulas`, concept `misconceptions`, and concept `auto_celebrate` are now audited with the rest of the student-facing cartridge fields |
+| French draft content | All 47 cartridges now pass strict i18n shape audit; `fr_complete:false` remains until human review |
+| UI audit gate | `scripts/i18n/audit_ui.js` blocks visible hardcoded UI copy in `public/index.html` |
+| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language` |
+| Docs | README and cartridge reference now match source counts: 47 cartridges, 275 concepts, 450 solution steps |
+
+### Cleanup
+
+- Windows bootstrap instructions no longer describe a terminal API-key prompt.
+- Agent rules now require new student-facing or LLM-facing cartridge fields to be added to both i18n helper wiring and audit enforcement.
+
+---
+
 ## V6.5.1 — Installer Hardening + Documentation Sync
 
 ### What Changed
@@ -27,7 +49,7 @@ The install and launch path is now tighter and safer to rerun.
 | Area | Change |
 |---|---|
 | `install.py` bootstrap | Rich is optional; plain console fallback avoids macOS Homebrew Python `pip` failures before Step 1 |
-| `.env` handling | Installer preserves existing provider, xAI key, model/base URLs, and port on rerun |
+| `.env` handling | Installer preserves existing provider, provider-specific cloud keys, model/base URLs, and port on rerun |
 | Ollama model handling | Installer and launcher use the configured `OLLAMA_MODEL` instead of a hardcoded value |
 | Launch status | Install summary marks launch as handed off to `start.py` instead of staying in `in-progress` forever |
 | `start.py` | Launcher warns when local model readiness is incomplete and starts a background pull if needed |

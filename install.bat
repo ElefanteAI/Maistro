@@ -16,8 +16,8 @@ echo.
 echo   MAESTRO one-click install is starting...
 echo   This installer runs with Administrator privileges on Windows.
 echo   This window should remain visible for the full install.
-echo   You will be asked exactly one question: your xAI API key.
-echo   Press Enter with no input to use local Ollama instead.
+echo   No terminal API-key prompt is used.
+echo   New installs default to local Ollama; add an xAI key later in the app.
 echo   Install status is written to .maestro-install-status.txt in this folder.
 echo   Install summary is written to .maestro-install-summary.txt in this folder.
 echo   Installer log is written to .maestro-install.log in this folder.

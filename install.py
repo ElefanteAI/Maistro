@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import json
 import os
 import platform
 import shutil
@@ -19,12 +20,25 @@ ENV_PATH = SCRIPT_DIR / ".env"
 STATUS_PATH = SCRIPT_DIR / ".maestro-install-status.txt"
 SUMMARY_PATH = SCRIPT_DIR / ".maestro-install-summary.txt"
 LOG_PATH = SCRIPT_DIR / ".maestro-install.log"
+PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
+PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
+PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
 VERSION = "6.5.1"
 PORT = 3001
-DEFAULT_XAI_MODEL = "grok-4-1-fast-reasoning"
-DEFAULT_XAI_BASE_URL = "https://api.x.ai/v1"
-DEFAULT_OLLAMA_BASE_URL = "http://127.0.0.1:11434"
-DEFAULT_OLLAMA_MODEL = "qwen3.5:9b"
+VALID_PROVIDERS = set(PROVIDERS)
+CLOUD_PROVIDER_ENV_KEYS = {
+    provider_id: provider["env"]["api_key"]
+    for provider_id, provider in PROVIDERS.items()
+    if provider.get("kind") == "cloud"
+}
+LOCAL_PROVIDER_ID = next(
+    (
+        provider_id
+        for provider_id, provider in PROVIDERS.items()
+        if provider.get("kind") == "local"
+    ),
+    PROVIDER_CATALOG.get("default_provider", "ollama"),
+)
 MIN_PYTHON = (3, 8)
 
 IS_WINDOWS = os.name == "nt"
@@ -61,7 +75,7 @@ def load_env_values(path: Path = ENV_PATH) -> dict[str, str]:
     return values
 
 
-def has_real_xai_key(value: str) -> bool:
+def has_real_key(value: str) -> bool:
     key = value.strip()
     return bool(key and key.lower() != "placeholder")
 
@@ -235,7 +249,8 @@ def log_environment_snapshot() -> None:
     append_log(f"cwd={os.getcwd()}")
     append_log(f"admin={is_windows_admin() if IS_WINDOWS else True}")
     append_log(f"env_MAESTRO_PROVIDER={os.environ.get('MAESTRO_PROVIDER', '')}")
-    append_log(f"env_MAESTRO_XAI_API_KEY_present={bool(os.environ.get('MAESTRO_XAI_API_KEY'))}")
+    for provider, key_env in CLOUD_PROVIDER_ENV_KEYS.items():
+        append_log(f"env_MAESTRO_{key_env}_present={bool(os.environ.get(f'MAESTRO_{key_env}'))}")
 
 
 def write_summary() -> None:
@@ -340,54 +355,86 @@ def npm_command() -> list[str]:
     return ["npm.cmd"] if IS_WINDOWS else ["npm"]
 
 
-def provider_from_environment() -> tuple[Optional[str], str]:
-    api_key = os.environ.get("MAESTRO_XAI_API_KEY", "").strip()
+def is_cloud_provider(provider: str) -> bool:
+    return provider in CLOUD_PROVIDER_ENV_KEYS
+
+
+def provider_from_environment() -> tuple[dict[str, str], str]:
+    api_keys = {
+        provider: os.environ.get(f"MAESTRO_{key_env}", "").strip()
+        for provider, key_env in CLOUD_PROVIDER_ENV_KEYS.items()
+    }
     provider_hint = os.environ.get("MAESTRO_PROVIDER", "").strip().lower()
 
-    if api_key:
-        return api_key, "xai"
+    for provider, api_key in api_keys.items():
+        if api_key:
+            return {provider: api_key}, provider
 
-    if provider_hint == "xai":
-        # Key missing — signal that we need to prompt for it
-        return None, "xai"
+    if provider_hint in VALID_PROVIDERS:
+        return {}, provider_hint
 
-    if provider_hint == "ollama":
-        return "", "ollama"
-
-    return None, ""
+    return {}, ""
 
 
 def resolve_install_config() -> tuple[dict[str, str], str]:
     existing = load_env_values()
-    api_key = existing.get("XAI_API_KEY", "").strip()
+    api_keys = {
+        provider: existing.get(key_env, "").strip()
+        for provider, key_env in CLOUD_PROVIDER_ENV_KEYS.items()
+    }
     provider = existing.get("DEFAULT_PROVIDER", "").strip().lower()
-    if provider not in {"xai", "ollama"}:
-        provider = "xai" if has_real_xai_key(api_key) else "ollama"
+    if provider not in VALID_PROVIDERS:
+        provider = next((p for p, key in api_keys.items() if has_real_key(key)), LOCAL_PROVIDER_ID)
 
-    env_api_key, env_provider = provider_from_environment()
+    env_api_keys, env_provider = provider_from_environment()
     source = "default local mode"
 
-    if env_api_key:
-        api_key = env_api_key
-        provider = "xai"
+    if env_api_keys:
+        api_keys.update(env_api_keys)
+        provider = env_provider
         source = "environment override"
-    elif env_provider == "ollama":
-        provider = "ollama"
-        source = "environment override"
+    elif env_provider:
+        if is_cloud_provider(env_provider) and not has_real_key(api_keys[env_provider]):
+            provider = LOCAL_PROVIDER_ID
+            source = "default local mode"
+        else:
+            provider = env_provider
+            source = "environment override"
     elif existing:
-        if provider == "xai" and not has_real_xai_key(api_key):
-            provider = "ollama"
+        if is_cloud_provider(provider) and not has_real_key(api_keys[provider]):
+            provider = LOCAL_PROVIDER_ID
         source = "existing .env"
 
-    config = {
-        "XAI_API_KEY": api_key if has_real_xai_key(api_key) else "placeholder",
-        "XAI_MODEL": existing.get("XAI_MODEL", "").strip() or DEFAULT_XAI_MODEL,
-        "XAI_BASE_URL": existing.get("XAI_BASE_URL", "").strip() or DEFAULT_XAI_BASE_URL,
-        "OLLAMA_BASE_URL": existing.get("OLLAMA_BASE_URL", "").strip() or DEFAULT_OLLAMA_BASE_URL,
-        "OLLAMA_MODEL": existing.get("OLLAMA_MODEL", "").strip() or DEFAULT_OLLAMA_MODEL,
-        "DEFAULT_PROVIDER": provider,
-        "PORT": normalize_port_value(existing.get("PORT", "").strip()),
-    }
+    config: dict[str, str] = {}
+    for provider_id, provider_def in PROVIDERS.items():
+        env = provider_def.get("env", {})
+        defaults = provider_def.get("defaults", {})
+        api_key_env = env.get("api_key")
+        if api_key_env:
+            key = api_keys.get(provider_id, "")
+            config[api_key_env] = key if has_real_key(key) else "placeholder"
+        model_env = env.get("model")
+        if model_env:
+            config[model_env] = existing.get(model_env, "").strip() or defaults.get("model", "")
+        base_url_env = env.get("base_url")
+        if base_url_env:
+            config[base_url_env] = existing.get(base_url_env, "").strip() or defaults.get("base_url", "")
+        request = provider_def.get("request", {})
+        for request_key, env_name in request.items():
+            if not request_key.endswith("_env") or not isinstance(env_name, str):
+                continue
+            default_key = request_key.removesuffix("_env") + "_default"
+            config[env_name] = existing.get(env_name, "").strip() or str(request.get(default_key, ""))
+        for header in provider_def.get("headers", []):
+            env_names = header.get("env", [])
+            if isinstance(env_names, str):
+                env_names = [env_names]
+            if not env_names:
+                continue
+            env_name = env_names[0]
+            config[env_name] = existing.get(env_name, "").strip() or str(header.get("default", ""))
+    config["DEFAULT_PROVIDER"] = provider
+    config["PORT"] = normalize_port_value(existing.get("PORT", "").strip())
     return config, source
 
 
@@ -657,7 +704,7 @@ def ensure_ollama_running() -> bool:
 
 def ensure_ollama(provider: str) -> None:
     step(3, 5, "Ollama")
-    if provider == "xai":
+    if is_cloud_provider(provider):
         ok("Cloud mode selected — local AI runtime skipped")
         write_status("Ollama", "done", "skipped in cloud mode")
         set_phase_state("Ollama", "done", "skipped in cloud mode")
@@ -757,7 +804,7 @@ def ensure_ollama(provider: str) -> None:
 
 def ensure_model(provider: str, model_name: str) -> None:
     step(4, 5, "AI model")
-    if provider == "xai":
+    if is_cloud_provider(provider):
         ok("Cloud mode selected — local model skipped")
         write_status("AI model", "done", "skipped in cloud mode")
         set_phase_state("AI model", "done", "skipped in cloud mode")
@@ -800,33 +847,48 @@ def ensure_model(provider: str, model_name: str) -> None:
 def write_env(config: dict[str, str]) -> None:
     step(5, 5, "Configuration")
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    env_text = f"""# ─────────────────────────────────────────
-#  MAESTRO  ·  Configuration
-#  Generated by install.py on {timestamp}
-# ─────────────────────────────────────────
+    sections = [
+        "# ─────────────────────────────────────────",
+        "#  MAESTRO  ·  Configuration",
+        f"#  Generated by install.py on {timestamp}",
+        "# ─────────────────────────────────────────",
+        "",
+    ]
+    for provider_id, provider_def in PROVIDERS.items():
+        kind = "cloud AI" if provider_def.get("kind") == "cloud" else "local AI"
+        if provider_id == "ollama":
+            kind += " — no internet needed"
+        sections.append(f"# ── {provider_def.get('label', provider_id)}  ({kind})")
+        env = provider_def.get("env", {})
+        for field in ("api_key", "model", "base_url"):
+            env_name = env.get(field)
+            if env_name:
+                sections.append(f"{env_name}={config.get(env_name, '')}")
+        request = provider_def.get("request", {})
+        for request_key, env_name in request.items():
+            if request_key.endswith("_env") and isinstance(env_name, str):
+                sections.append(f"{env_name}={config.get(env_name, '')}")
+        for header in provider_def.get("headers", []):
+            env_names = header.get("env", [])
+            if isinstance(env_names, str):
+                env_names = [env_names]
+            if env_names:
+                sections.append(f"{env_names[0]}={config.get(env_names[0], '')}")
+        sections.append("")
 
-# ── xAI / Grok  (cloud AI)
-#    Get your key at: https://console.x.ai
-XAI_API_KEY={config['XAI_API_KEY']}
-XAI_MODEL={config['XAI_MODEL']}
-XAI_BASE_URL={config['XAI_BASE_URL']}
-
-# ── Ollama  (local AI — no internet needed)
-OLLAMA_BASE_URL={config['OLLAMA_BASE_URL']}
-OLLAMA_MODEL={config['OLLAMA_MODEL']}
-
-# ── Active AI provider: 'xai' or 'ollama'
-DEFAULT_PROVIDER={config['DEFAULT_PROVIDER']}
-
-# ── Server port
-PORT={config['PORT']}
-"""
+    sections.extend([
+        f"# ── Active AI provider: {', '.join(PROVIDERS)}",
+        f"DEFAULT_PROVIDER={config['DEFAULT_PROVIDER']}",
+        "",
+        "# ── Server port",
+        f"PORT={config['PORT']}",
+        "",
+    ])
+    env_text = "\n".join(sections)
     ENV_PATH.write_text(env_text, encoding="utf-8")
     ok(".env written")
-    if config["DEFAULT_PROVIDER"] == "xai":
-        ok("Provider set to xAI Grok")
-    else:
-        ok("Provider set to local Ollama")
+    provider_name = PROVIDERS.get(config["DEFAULT_PROVIDER"], {}).get("label", config["DEFAULT_PROVIDER"])
+    ok(f"Provider set to {provider_name}")
     write_status("Configuration", "done", f"provider={config['DEFAULT_PROVIDER']}")
     set_phase_state("Configuration", "done", f"provider={config['DEFAULT_PROVIDER']}")
 
@@ -879,8 +941,11 @@ def main() -> None:
     banner()
     console.print()
 
-    if os.environ.get("MAESTRO_PROVIDER", "").strip().lower() == "xai" and not os.environ.get("MAESTRO_XAI_API_KEY", "").strip():
-        warn("Ignoring MAESTRO_PROVIDER=xai because MAESTRO_XAI_API_KEY is missing.")
+    provider_hint = os.environ.get("MAESTRO_PROVIDER", "").strip().lower()
+    provider_key = CLOUD_PROVIDER_ENV_KEYS.get(provider_hint)
+    provider_key_env = f"MAESTRO_{provider_key}" if provider_key else None
+    if provider_key_env and not os.environ.get(provider_key_env, "").strip():
+        warn(f"Ignoring MAESTRO_PROVIDER={provider_hint} because {provider_key_env} is missing.")
 
     config, config_source = resolve_install_config()
     provider = config["DEFAULT_PROVIDER"]
@@ -889,7 +954,7 @@ def main() -> None:
     elif config_source == "existing .env":
         ok(f"Installer config: preserving existing {provider} configuration")
     else:
-        ok("Provider: local Ollama (change to xAI in the UI after install)")
+        ok("Provider: local Ollama (change to a cloud provider in the UI after install)")
     set_phase_state("Provider selection", "done", f"{provider} ({config_source})")
     console.print()
 

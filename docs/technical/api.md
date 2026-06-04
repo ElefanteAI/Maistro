@@ -4,6 +4,37 @@ Base URL: `http://localhost:3001`
 
 All responses include `Cache-Control: no-store, no-cache, must-revalidate`.
 
+Provider metadata is driven by `data/providers/llm.json`. Add OpenAI-compatible providers there first, then expose any provider-specific environment variables in `.env.example` and installer docs.
+
+---
+
+## Locale contract
+
+Content endpoints accept locale from, in priority order:
+
+1. `?locale=en|fr`
+2. JSON body field `"locale": "en" | "fr"`
+3. `Accept-Language` header (`en-US` resolves to `en`, `fr-CA` resolves to `fr`)
+
+Supported locales are `en` and `fr`; default is `en`. An explicit unsupported locale returns `400`:
+
+```json
+{
+  "error": "Unsupported locale",
+  "locale": "es",
+  "source": "query",
+  "supported": ["en", "fr"]
+}
+```
+
+During the bilingual rollout, missing French cartridge leaves fall back to English and the response or item includes:
+
+```json
+{ "meta": { "locale": "fr", "locale_fallback": "en" } }
+```
+
+No fallback metadata means the returned localized fields were available in the requested locale.
+
 ---
 
 ## GET /api/health
@@ -15,9 +46,48 @@ Server status check.
 {
   "ok": true,
   "cartridges_loaded": 47,
+  "grok_configured": true,
+  "cloud_configured": true,
   "provider": "xai",
+  "provider_label": "xAI Grok (grok-4-1-fast-reasoning)",
   "model": "grok-4-1-fast-reasoning",
-  "llm_available": true
+  "llm_available": true,
+  "providerOllamaAvailable": false
+}
+```
+
+---
+
+## GET /api/locales
+
+List supported UI/content locales.
+
+**Response**
+```json
+{
+  "supported": ["en", "fr"],
+  "default": "en"
+}
+```
+
+---
+
+## GET /api/locale/:locale
+
+Return the UI string catalog for one locale. Invalid locale returns `400`.
+
+**Example:** `GET /api/locale/fr`
+
+**Response**
+```json
+{
+  "$meta": {
+    "locale": "fr",
+    "language": "Français (Québec)"
+  },
+  "app": {
+    "title": "MAESTRO"
+  }
 }
 ```
 
@@ -25,7 +95,7 @@ Server status check.
 
 ## GET /api/cartridges
 
-List all cartridges. Optional query param: `?level=sec3|sec4`
+List all cartridges. Optional query params: `?level=sec3|sec4&locale=fr`
 
 **Response** — array, sorted by level then numeric ID:
 ```json
@@ -35,7 +105,8 @@ List all cartridges. Optional query param: `?level=sec3|sec4`
     "title": "Renting a School Bus (S3 Q17)",
     "type": "linear_relations",
     "level": "sec3",
-    "concepts": 6
+    "concepts": 6,
+    "meta": { "locale": "en" }
   }
 ]
 ```
@@ -49,7 +120,7 @@ Returns a **safe subset** of one cartridge. Solution data is stripped before res
 **Fields never sent to the browser:**
 `evidence_keywords`, `formula_explanation`, `misconceptions`, `solution_path`, `final_answer`, `guardrails`, `strategy_overview`
 
-**Example:** `GET /api/cartridge/s3q17`
+**Example:** `GET /api/cartridge/s3q17?locale=fr`
 
 **Response**
 ```json
@@ -71,12 +142,13 @@ Returns a **safe subset** of one cartridge. Solution data is stripped before res
   "concept_order": ["understands_goal", "finds_option1_rule", "identifies_option1_cost", "finds_option2_rule", "identifies_option2_cost", "compares_and_concludes"],
   "concepts": {
     "understands_goal": {
-      "description": "understands we need to find cost per person and compare",
-      "depends_on": [],
-      "state": "UNLIT"
+      "description": "understands we need to find cost per person and compare"
     }
   },
-  "global_config": { "units": "$", "locale": "quebec" }
+  "meta": {
+    "locale": "fr",
+    "locale_fallback": "en"
+  }
 }
 ```
 
@@ -92,7 +164,8 @@ Start a tutoring session. Resets any existing session for this `cartridge_id + s
 ```json
 {
   "cartridge_id": "s3q17",
-  "session_id": "session-1710765432100"
+  "session_id": "session-1710765432100",
+  "locale": "fr"
 }
 ```
 
@@ -111,7 +184,11 @@ Start a tutoring session. Resets any existing session for this `cartridge_id + s
   "lit_count": 0,
   "total_concepts": 6,
   "diagram": { "type": "crafted_svg", "svg": "<svg...>" },
-  "problem_text": "..."
+  "problem_text": "...",
+  "meta": {
+    "locale": "fr",
+    "locale_fallback": "en"
+  }
 }
 ```
 
@@ -126,7 +203,8 @@ Send a student message and receive a Socratic tutoring response.
 {
   "cartridge_id": "s3q17",
   "message": "I think the slope is 12 dollars per person for the first option",
-  "session_id": "session-1710765432100"
+  "session_id": "session-1710765432100",
+  "locale": "en"
 }
 ```
 
@@ -146,7 +224,8 @@ Send a student message and receive a Socratic tutoring response.
   "total_concepts": 6,
   "all_lit": false,
   "session_complete": false,
-  "mode": "grok"
+  "mode": "xai",
+  "meta": { "locale": "en" }
 }
 ```
 
@@ -154,9 +233,12 @@ Send a student message and receive a Socratic tutoring response.
 
 | Value | Meaning |
 |---|---|
-| `grok` | xAI Grok answered |
+| `xai` | xAI Grok answered |
+| `deepseek` | DeepSeek answered |
+| `openrouter` | OpenRouter answered |
 | `ollama` | Local Ollama model answered |
 | `local-fallback` | No LLM available — keyword-based local response |
+| `guardrail` | Prompt-injection guard blocked the student message |
 
 **When `all_lit: true`:**
 The response includes a celebration message. The server begins delivering `final_reflection` questions one at a time.
@@ -186,10 +268,51 @@ Get the current AI provider status.
 **Response**
 ```json
 {
-  "provider": "xai",
-  "model": "grok-4-1-fast-reasoning",
-  "available": true,
-  "grok_disabled": false
+  "active": "xai",
+  "providers": [
+    {
+      "id": "xai",
+      "kind": "cloud",
+      "name": "xAI Grok",
+      "short_label": "xAI",
+      "icon": "☁️",
+      "label": "xAI Grok (grok-4-1-fast-reasoning)",
+      "model": "grok-4-1-fast-reasoning",
+      "cloud": true,
+      "key_required": true,
+      "key_hint": "xai-<alphanumeric>",
+      "key_placeholder": "xai-...",
+      "configured": true,
+      "available": true
+    },
+    {
+      "id": "deepseek",
+      "label": "DeepSeek (deepseek-v4-flash)",
+      "model": "deepseek-v4-flash",
+      "cloud": true,
+      "key_required": true,
+      "configured": false,
+      "available": false
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter (deepseek/deepseek-v4-flash)",
+      "model": "deepseek/deepseek-v4-flash",
+      "cloud": true,
+      "key_required": true,
+      "configured": false,
+      "available": false
+    },
+    {
+      "id": "ollama",
+      "label": "Ollama (qwen3.5:9b)",
+      "model": "qwen3.5:9b",
+      "cloud": false,
+      "key_required": false,
+      "configured": true,
+      "available": true
+    }
+  ]
 }
 ```
 
@@ -204,15 +327,38 @@ Switch the active AI provider at runtime. No restart needed.
 { "provider": "ollama" }
 ```
 
-Valid values: `"xai"` | `"ollama"`
+Valid values: `"xai"` | `"deepseek"` | `"openrouter"` | `"ollama"`
 
-Switching to `"xai"` also resets the circuit breaker (`grok_disabled → false`).
+Switching to a cloud provider resets that provider's circuit breaker.
+
+**Response**
+```json
+{
+  "active": "ollama",
+  "model": "qwen3.5:9b",
+  "label": "Ollama (qwen3.5:9b)",
+  "cloud": false,
+  "configured": true
+}
+```
+
+---
+
+## POST /api/settings/apikey
+
+Set a cloud provider API key at runtime and persist it to `.env`. xAI keys must match `xai-<alphanumeric>`; DeepSeek and OpenRouter keys must be 10-500 characters with no spaces.
+
+**Request**
+```json
+{ "provider": "deepseek", "key": "..." }
+```
 
 **Response**
 ```json
 {
   "ok": true,
-  "provider": "ollama",
-  "model": "qwen3.5:9b"
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "label": "DeepSeek (deepseek-v4-flash)"
 }
 ```

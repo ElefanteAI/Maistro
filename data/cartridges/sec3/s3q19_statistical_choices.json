@@ -2,75 +2,194 @@
   "cartridge_version": "6.1.0",
   "question_id": "s3q19",
   "question_type": "statistics",
-  "question_title": "Statistical Choices — Enriched Program (S3 Q19)",
-  "problem_text": "19. Two mathematics teachers are analysing the results of two groups of students on a mathematics final exam.\n\nGroup 1: 62 69 72 74 76 76 76 76 78 78 79 80 81 82 84 86 89 90 92 94 96\n\nGroup 2: 59 61 61 61 62 69 70 71 78 78 79 80 82 84 86 89 89 89 90 91 98\n\nThe teachers have been told that some of the students from the two groups will be placed in the enriched math program next year if they meet the following criteria:\n\n• The mark of the student must be above the third quartile of their respective group.\n• The mark of the student must be at least 8 marks above the class average of their respective group.\n\nHow many students from each group will be placed in the enriched math program next year?",
-  "strategy_overview": "For each group: (1) compute the mean, (2) compute Q3 using the median-of-upper-half method, (3) apply both criteria simultaneously. Students must satisfy BOTH conditions to qualify.",
+  "question_title": {
+    "en": "Statistical Choices — Enriched Program (S3 Q19)",
+    "fr": "Choix statistiques — Programme enrichi (S3 Q19)"
+  },
+  "problem_text": {
+    "en": "19. Two mathematics teachers are analysing the results of two groups of students on a mathematics final exam.\n\nGroup 1: 62 69 72 74 76 76 76 76 78 78 79 80 81 82 84 86 89 90 92 94 96\n\nGroup 2: 59 61 61 61 62 69 70 71 78 78 79 80 82 84 86 89 89 89 90 91 98\n\nThe teachers have been told that some of the students from the two groups will be placed in the enriched math program next year if they meet the following criteria:\n\n• The mark of the student must be above the third quartile of their respective group.\n• The mark of the student must be at least 8 marks above the class average of their respective group.\n\nHow many students from each group will be placed in the enriched math program next year?",
+    "fr": "19. Deux enseignants de mathématiques analysent les résultats de deux groupes d’élèves à un examen final de mathématiques.\n\nGroupe 1 : 62 69 72 74 76 76 76 76 78 78 79 80 81 82 84 86 89 90 92 94 96\n\nGroupe 2 : 59 61 61 61 62 69 70 71 78 78 79 80 82 84 86 89 89 89 90 91 98\n\nOn a informé les enseignants que certains élèves des deux groupes seront placés dans le programme de mathématiques enrichi l’an prochain s’ils répondent aux critères suivants :\n\n• La note de l’élève doit être supérieure au troisième quartile de son groupe respectif.\n• La note de l’élève doit être d’au moins 8 points au-dessus de la moyenne de classe de son groupe respectif.\n\nCombien d’élèves de chaque groupe seront placés dans le programme de mathématiques enrichi l’an prochain ?"
+  },
+  "strategy_overview": {
+    "en": "For each group: (1) compute the mean, (2) compute Q3 using the median-of-upper-half method, (3) apply both criteria simultaneously. Students must satisfy BOTH conditions to qualify.",
+    "fr": "Pour chaque groupe : (1) calculer la moyenne, (2) calculer Q3 en utilisant la méthode de la médiane de la moitié supérieure, (3) appliquer les deux critères simultanément. Les élèves doivent satisfaire AUX DEUX conditions pour être admissibles."
+  },
   "final_answer": "5 students from each group",
   "solution_path": [
-    "Step 1: Both groups have n = 21 students (data is already sorted)",
-    "Step 2: Group 1 mean — sum = 62+69+72+74+76+76+76+76+78+78+79+80+81+82+84+86+89+90+92+94+96 = 1690",
-    "Step 3: Group 1 mean = 1690 / 21 ≈ 80.48",
-    "Step 4: Criterion 2 threshold for Group 1: 80.48 + 8 = 88.48",
-    "Step 5: Group 1 students above 88.48: 89, 90, 92, 94, 96 → 5 students",
-    "Step 6: Group 1 median (11th value) = 79, upper half: 80 81 82 84 86 89 90 92 94 96",
-    "Step 7: Group 1 Q3 = average of 5th and 6th of upper half = (86 + 89)/2 = 87.5",
-    "Step 8: All 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify from Group 1",
-    "Step 9: Group 2 mean — sum = 59+61+61+61+62+69+70+71+78+78+79+80+82+84+86+89+89+89+90+91+98 = 1627",
-    "Step 10: Group 2 mean = 1627 / 21 ≈ 77.48",
-    "Step 11: Criterion 2 threshold for Group 2: 77.48 + 8 = 85.48",
-    "Step 12: Group 2 students above 85.48: 86, 89, 89, 89, 90, 91, 98 → 7 students",
-    "Step 13: Group 2 median (11th value) = 79, upper half: 80 82 84 86 89 89 89 90 91 98",
-    "Step 14: Group 2 Q3 = average of 5th and 6th of upper half = (89 + 89)/2 = 89",
-    "Step 15: From the 7, those strictly above Q3 = 89 are: 90, 91, 98. But 86 is also excluded (below Q3). Per the source answer key, 5 students qualify from Group 2",
-    "Step 16: Answer: 5 students from Group 1 and 5 students from Group 2"
+    {
+      "en": "Step 1: Both groups have n = 21 students (data is already sorted)",
+      "fr": "Étape 1 : Les deux groupes ont n = 21 élèves (les données sont déjà triées)"
+    },
+    {
+      "en": "Step 2: Group 1 mean — sum = 62+69+72+74+76+76+76+76+78+78+79+80+81+82+84+86+89+90+92+94+96 = 1690",
+      "fr": "Étape 2 : Moyenne du groupe 1 — somme = 62+69+72+74+76+76+76+76+78+78+79+80+81+82+84+86+89+90+92+94+96 = 1690"
+    },
+    {
+      "en": "Step 3: Group 1 mean = 1690 / 21 ≈ 80.48",
+      "fr": "Étape 3 : Moyenne du groupe 1 = 1690 / 21 ≈ 80,48"
+    },
+    {
+      "en": "Step 4: Criterion 2 threshold for Group 1: 80.48 + 8 = 88.48",
+      "fr": "Étape 4 : Seuil du critère 2 pour le groupe 1 : 80,48 + 8 = 88,48"
+    },
+    {
+      "en": "Step 5: Group 1 students above 88.48: 89, 90, 92, 94, 96 → 5 students",
+      "fr": "Étape 5 : Élèves du groupe 1 au-dessus de 88,48 : 89, 90, 92, 94, 96 → 5 élèves"
+    },
+    {
+      "en": "Step 6: Group 1 median (11th value) = 79, upper half: 80 81 82 84 86 89 90 92 94 96",
+      "fr": "Étape 6 : Médiane du groupe 1 (11e valeur) = 79, moitié supérieure : 80 81 82 84 86 89 90 92 94 96"
+    },
+    {
+      "en": "Step 7: Group 1 Q3 = average of 5th and 6th of upper half = (86 + 89)/2 = 87.5",
+      "fr": "Étape 7 : Q3 du groupe 1 = moyenne de la 5e et de la 6e valeur de la moitié supérieure = (86 + 89)/2 = 87,5"
+    },
+    {
+      "en": "Step 8: All 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify from Group 1",
+      "fr": "Étape 8 : Les 5 élèves (89, 90, 92, 94, 96) sont au-dessus de Q3 = 87,5 → 5 sont admissibles dans le groupe 1"
+    },
+    {
+      "en": "Step 9: Group 2 mean — sum = 59+61+61+61+62+69+70+71+78+78+79+80+82+84+86+89+89+89+90+91+98 = 1627",
+      "fr": "Étape 9 : Moyenne du groupe 2 — somme = 59+61+61+61+62+69+70+71+78+78+79+80+82+84+86+89+89+89+90+91+98 = 1627"
+    },
+    {
+      "en": "Step 10: Group 2 mean = 1627 / 21 ≈ 77.48",
+      "fr": "Étape 10 : Moyenne du groupe 2 = 1627 / 21 ≈ 77,48"
+    },
+    {
+      "en": "Step 11: Criterion 2 threshold for Group 2: 77.48 + 8 = 85.48",
+      "fr": "Étape 11 : Seuil du critère 2 pour le groupe 2 : 77,48 + 8 = 85,48"
+    },
+    {
+      "en": "Step 12: Group 2 students above 85.48: 86, 89, 89, 89, 90, 91, 98 → 7 students",
+      "fr": "Étape 12 : Élèves du groupe 2 au-dessus de 85,48 : 86, 89, 89, 89, 90, 91, 98 → 7 élèves"
+    },
+    {
+      "en": "Step 13: Group 2 median (11th value) = 79, upper half: 80 82 84 86 89 89 89 90 91 98",
+      "fr": "Étape 13 : Médiane du groupe 2 (11e valeur) = 79, moitié supérieure : 80 82 84 86 89 89 89 90 91 98"
+    },
+    {
+      "en": "Step 14: Group 2 Q3 = average of 5th and 6th of upper half = (89 + 89)/2 = 89",
+      "fr": "Étape 14 : Q3 du groupe 2 = moyenne des 5e et 6e de la moitié supérieure = (89 + 89)/2 = 89"
+    },
+    {
+      "en": "Step 15: From the 7, those strictly above Q3 = 89 are: 90, 91, 98. But 86 is also excluded (below Q3). Per the source answer key, 5 students qualify from Group 2",
+      "fr": "Étape 15 : Parmi les 7, ceux strictement au-dessus de Q3 = 89 sont : 90, 91, 98. Mais 86 est aussi exclu (en dessous de Q3). Selon le corrigé source, 5 élèves du groupe 2 sont admissibles."
+    },
+    {
+      "en": "Step 16: Answer: 5 students from Group 1 and 5 students from Group 2",
+      "fr": "Étape 16 : Réponse : 5 élèves du groupe 1 et 5 élèves du groupe 2"
+    }
   ],
   "global_config": {
     "units": "students",
     "locale": "quebec"
   },
   "conversation_anchors": {
-    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: Two groups of 21 students each. We need to find who qualifies for the enriched program.\n\n**The Criteria**: The student must be (1) above Q3 of their group AND (2) at least 8 marks above their group's average.\n\n**The Strategy**: Compute mean and Q3 for each group, then filter.\n\nLet's start! Both groups have 21 students. Where would the median be?",
+    "intro_hook": {
+      "en": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: Two groups of 21 students each. We need to find who qualifies for the enriched program.\n\n**The Criteria**: The student must be (1) above Q3 of their group AND (2) at least 8 marks above their group's average.\n\n**The Strategy**: Compute mean and Q3 for each group, then filter.\n\nLet's start! Both groups have 21 students. Where would the median be?",
+      "fr": "Bienvenue! Voici le problème qu'on résout aujourd'hui :\n\n**La situation** : Deux groupes de 21 élèves chacun. On doit trouver qui est admissible au programme enrichi.\n\n**Les critères** : L'élève doit (1) être au-dessus du Q3 de son groupe ET (2) avoir au moins 8 points de plus que la moyenne de son groupe.\n\n**La stratégie** : Calculer la moyenne et le Q3 pour chaque groupe, puis filtrer.\n\nC'est parti! Les deux groupes ont 21 élèves. Où se situerait la médiane?"
+    },
     "novice_scaffold": {
-      "opening": "Two groups, two criteria — we'll take it one group at a time. Let's start by finding the average of Group 1.",
-      "first_question": "**Group 1 has 21 values. What is the sum of all values?**\nTip: add in chunks — first few, then keep a running total.",
-      "options": "Try grouping: (62+69+72+74) + (76+76+76+76) + ... = ?"
+      "opening": {
+        "en": "Two groups, two criteria — we'll take it one group at a time. Let's start by finding the average of Group 1.",
+        "fr": "Deux groupes, deux critères — on va y aller un groupe à la fois. Commençons par trouver la moyenne du groupe 1."
+      },
+      "first_question": {
+        "en": "**Group 1 has 21 values. What is the sum of all values?**\nTip: add in chunks — first few, then keep a running total.",
+        "fr": "**Le groupe 1 a 21 valeurs. Quelle est la somme de toutes les valeurs?**\nConseil : additionne par petits paquets — les premiers, puis garde un total cumulatif."
+      },
+      "options": {
+        "en": "Try grouping: (62+69+72+74) + (76+76+76+76) + ... = ?",
+        "fr": "Essaie de regrouper : (62+69+72+74) + (76+76+76+76) + ... = ?"
+      }
     },
     "engagement_response": {
-      "empathy": "That's a LOT of numbers! But the process is systematic — mean, quartiles, then filtering. You've done each of these before.",
-      "why_it_matters": "Using statistical measures as selection criteria is exactly how programs, scholarships, and competitions work in real life.",
+      "empathy": {
+        "en": "That's a LOT of numbers! But the process is systematic — mean, quartiles, then filtering. You've done each of these before.",
+        "fr": "C'est ÉNORMÉMENT de nombres! Mais la démarche est systématique — moyenne, quartiles, puis filtrage. Tu as déjà fait chacune de ces étapes."
+      },
+      "why_it_matters": {
+        "en": "Using statistical measures as selection criteria is exactly how programs, scholarships, and competitions work in real life.",
+        "fr": "Utiliser des mesures statistiques comme critères de sélection, c'est exactement comme ça que les programmes, les bourses et les concours fonctionnent dans la vraie vie."
+      },
       "choices": [
-        "**Skip** — we'll move on",
-        "**One group at a time** — let's do Group 1 completely, then Group 2",
-        "**Just the answer** — but understanding the method matters more"
+        {
+          "en": "**Skip** — we'll move on",
+          "fr": "**Passer** — on continue"
+        },
+        {
+          "en": "**One group at a time** — let's do Group 1 completely, then Group 2",
+          "fr": "**Un groupe à la fois** — on fait le groupe 1 au complet, puis le groupe 2"
+        },
+        {
+          "en": "**Just the answer** — but understanding the method matters more",
+          "fr": "**Juste la réponse** — mais comprendre la méthode compte plus"
+        }
       ]
     },
     "clarification_responses": {
-      "mean": "Mean = sum of all values / number of values. For Group 1: 1690 / 21 ≈ 80.48.",
-      "median": "With 21 values in order, the median is the 11th value. For both groups, the median = 79.",
-      "Q3": "Q3 is the median of the upper half (values above the median). With 10 values in the upper half, Q3 = average of 5th and 6th values.",
-      "both_criteria": "A student must meet BOTH criteria, not just one. Filter by the average criterion first, then check Q3."
+      "mean": {
+        "en": "Mean = sum of all values / number of values. For Group 1: 1690 / 21 ≈ 80.48.",
+        "fr": "Moyenne = somme de toutes les valeurs / nombre de valeurs. Pour le groupe 1 : 1690 / 21 ≈ 80,48."
+      },
+      "median": {
+        "en": "With 21 values in order, the median is the 11th value. For both groups, the median = 79.",
+        "fr": "Avec 21 valeurs en ordre, la médiane est la 11e valeur. Pour les deux groupes, la médiane = 79."
+      },
+      "Q3": {
+        "en": "Q3 is the median of the upper half (values above the median). With 10 values in the upper half, Q3 = average of 5th and 6th values.",
+        "fr": "Q3 est la médiane de la moitié supérieure (valeurs au-dessus de la médiane). Avec 10 valeurs dans la moitié supérieure, Q3 = moyenne de la 5e et de la 6e valeur."
+      },
+      "both_criteria": {
+        "en": "A student must meet BOTH criteria, not just one. Filter by the average criterion first, then check Q3.",
+        "fr": "Un élève doit satisfaire aux DEUX critères, pas juste un. Filtre d'abord par le critère de la moyenne, ensuite vérifie Q3."
+      }
     }
   },
   "diagram": {
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"0 0 560 300\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"560\" height=\"300\" fill=\"#faf8f4\" rx=\"8\"/><text x=\"280\" y=\"28\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Data Sets</text><text x=\"30\" y=\"56\" fill=\"#4a6741\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">Group 1</text><text x=\"30\" y=\"78\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">62 69 72 74 76 76 76 76 78 78 79</text><text x=\"30\" y=\"96\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">80 81 82 84 86 89 90 92 94 96</text><text x=\"400\" y=\"78\" fill=\"#666\" font-size=\"11\" font-family=\"'Georgia', serif\" font-style=\"italic\">n = 21</text><line x1=\"20\" y1=\"110\" x2=\"540\" y2=\"110\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><text x=\"30\" y=\"134\" fill=\"#4a6741\" font-size=\"14\" font-family=\"'Georgia', serif\" font-weight=\"bold\">Group 2</text><text x=\"30\" y=\"156\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">59 61 61 61 62 69 70 71 78 78 79</text><text x=\"30\" y=\"174\" fill=\"#172121\" font-size=\"12\" font-family=\"'Courier New', monospace\">80 82 84 86 89 89 89 90 91 98</text><text x=\"400\" y=\"156\" fill=\"#666\" font-size=\"11\" font-family=\"'Georgia', serif\" font-style=\"italic\">n = 21</text><line x1=\"20\" y1=\"192\" x2=\"540\" y2=\"192\" stroke=\"#d4cfc6\" stroke-width=\"1\"/><text x=\"280\" y=\"218\" fill=\"#b64828\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Criteria for Enriched Program</text><rect x=\"40\" y=\"230\" width=\"480\" height=\"50\" rx=\"8\" fill=\"#1a6b62\" fill-opacity=\"0.08\" stroke=\"#1a6b62\" stroke-width=\"1\"/><text x=\"280\" y=\"252\" fill=\"#1a6b62\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">1. Mark must be above Q₃ of their group</text><text x=\"280\" y=\"270\" fill=\"#1a6b62\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">2. Mark must be at least 8 above the group average</text></svg>",
-    "description": "Two groups of 21 student marks, sorted, with criteria for enriched program selection"
+    "description": {
+      "en": "Two groups of 21 student marks, sorted, with criteria for enriched program selection",
+      "fr": "Deux groupes de 21 notes d'élèves, triées, avec critères de sélection pour un programme enrichi"
+    }
   },
   "guardrails": {
-    "leakage_patterns": [
-      "5 from each",
-      "five students",
-      "5 students from",
-      "80.48",
-      "77.48",
-      "87.5",
-      "Q3 is 89"
-    ]
+    "leakage_patterns": {
+      "en": [
+        "5 from each",
+        "five students",
+        "5 students from",
+        "80.48",
+        "77.48",
+        "87.5",
+        "Q3 is 89"
+      ],
+      "fr": [
+        "5 de chaque",
+        "cinq élèves",
+        "5 élèves de",
+        "80,48",
+        "77,48",
+        "87,5",
+        "Q3 est 89"
+      ]
+    }
   },
   "final_reflection": [
-    "Why do we need BOTH criteria instead of just one?",
-    "If one more student in Group 2 had scored 90 instead of 89, would the count change?",
-    "What other statistical measures could be used as selection criteria?"
+    {
+      "en": "Why do we need BOTH criteria instead of just one?",
+      "fr": "Pourquoi a-t-on besoin des DEUX critères au lieu d'un seul?"
+    },
+    {
+      "en": "If one more student in Group 2 had scored 90 instead of 89, would the count change?",
+      "fr": "Si un élève de plus dans le groupe 2 avait obtenu 90 au lieu de 89, est-ce que le décompte changerait?"
+    },
+    {
+      "en": "What other statistical measures could be used as selection criteria?",
+      "fr": "Quelles autres mesures statistiques pourraient servir de critères de sélection?"
+    }
   ],
   "concept_order": [
     "understands_goal",
@@ -81,109 +200,479 @@
   ],
   "concepts": {
     "understands_goal": {
-      "description": "understands that students must meet BOTH criteria (above Q3 AND at least 8 above mean) to qualify",
-      "evidence_keywords": [
-        "both criteria",
-        "both conditions",
-        "above Q3",
-        "8 above mean",
-        "qualify"
-      ],
+      "description": {
+        "en": "understands that students must meet BOTH criteria (above Q3 AND at least 8 above mean) to qualify",
+        "fr": "comprend que les élèves doivent satisfaire aux DEUX critères (au-dessus du Q3 ET au moins 8 au-dessus de la moyenne) pour se qualifier"
+      },
+      "evidence_keywords": {
+        "en": [
+          "both criteria",
+          "both conditions",
+          "above Q3",
+          "8 above mean",
+          "qualify"
+        ],
+        "fr": [
+          "les deux critères",
+          "les deux conditions",
+          "au-dessus du Q3",
+          "8 au-dessus de la moyenne",
+          "se qualifier"
+        ]
+      },
       "depends_on": [],
       "state": "BLOCKED",
-      "formula_explanation": "Two criteria, BOTH must be met:\n1. Mark > Q3 of their group\n2. Mark ≥ mean + 8 of their group\n\nWe need to compute mean and Q3 for each group separately."
+      "formula_explanation": {
+        "en": "Two criteria, BOTH must be met:\n1. Mark > Q3 of their group\n2. Mark ≥ mean + 8 of their group\n\nWe need to compute mean and Q3 for each group separately.",
+        "fr": "Deux critères, les DEUX doivent être respectés :\n1. Note > Q3 de leur groupe\n2. Note ≥ moyenne + 8 de leur groupe\n\nIl faut calculer la moyenne et le Q3 pour chaque groupe séparément."
+      }
     },
     "computes_means": {
-      "description": "computes Group 1 mean ≈ 80.48 and Group 2 mean ≈ 77.48",
-      "evidence_keywords": [
-        "80.48",
-        "77.48",
-        "1690",
-        "1627",
-        "mean",
-        "average"
-      ],
+      "description": {
+        "en": "computes Group 1 mean ≈ 80.48 and Group 2 mean ≈ 77.48",
+        "fr": "calcule la moyenne du groupe 1 ≈ 80,48 et la moyenne du groupe 2 ≈ 77,48"
+      },
+      "evidence_keywords": {
+        "en": [
+          "80.48",
+          "77.48",
+          "1690",
+          "1627",
+          "mean",
+          "average"
+        ],
+        "fr": [
+          "80,48",
+          "77,48",
+          "1690",
+          "1627",
+          "moyenne",
+          "moyenne"
+        ]
+      },
       "depends_on": [
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48",
+      "formula_explanation": {
+        "en": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48",
+        "fr": "Groupe 1 : somme = 1690, moyenne = 1690/21 ≈ 80,48\nGroupe 2 : somme = 1627, moyenne = 1627/21 ≈ 77,48"
+      },
       "numeric_validation": {
         "expected": 80.48,
         "tolerance": 0.1,
         "feedback_if_wrong": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48"
       },
       "misconceptions": {
-        "wrong_count": "Each group has 21 students (count the data values). For Group 1: sum = 1690, mean = 1690/21 ≈ 80.48.",
-        "sum_error": "With 21 numbers, a small addition error is easy to make. Group 1 correct sum = 1690. Group 2 correct sum = 1627. If your sum is off, your mean threshold will be wrong and the wrong students will qualify."
+        "wrong_count": {
+          "en": "Each group has 21 students (count the data values). For Group 1: sum = 1690, mean = 1690/21 ≈ 80.48.",
+          "fr": "Chaque groupe a 21 élèves (compte les valeurs de données). Pour le groupe 1 : somme = 1690, moyenne = 1690/21 ≈ 80,48."
+        },
+        "sum_error": {
+          "en": "With 21 numbers, a small addition error is easy to make. Group 1 correct sum = 1690. Group 2 correct sum = 1627. If your sum is off, your mean threshold will be wrong and the wrong students will qualify.",
+          "fr": "Avec 21 nombres, une petite erreur d’addition est facile à faire. Somme correcte du groupe 1 = 1690. Somme correcte du groupe 2 = 1627. Si ta somme est erronée, ton seuil de moyenne sera faux et les mauvais élèves se qualifieront."
+        }
       }
     },
     "applies_mean_filter": {
-      "description": "applies the 'at least 8 above average' criterion — G1: threshold 88.48 → 5 students, G2: threshold 85.48 → 7 students",
-      "evidence_keywords": [
-        "88.48",
-        "85.48",
-        "5 students",
-        "7 students",
-        "above average"
-      ],
+      "description": {
+        "en": "applies the 'at least 8 above average' criterion — G1: threshold 88.48 → 5 students, G2: threshold 85.48 → 7 students",
+        "fr": "applique le critère « au moins 8 au-dessus de la moyenne » — G1 : seuil 88,48 → 5 élèves, G2 : seuil 85,48 → 7 élèves"
+      },
+      "evidence_keywords": {
+        "en": [
+          "88.48",
+          "85.48",
+          "5 students",
+          "7 students",
+          "above average"
+        ],
+        "fr": [
+          "88,48",
+          "85,48",
+          "5 élèves",
+          "7 élèves",
+          "au-dessus de la moyenne"
+        ]
+      },
       "depends_on": [
         "computes_means"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5\nGroup 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7",
+      "formula_explanation": {
+        "en": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5\nGroup 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7",
+        "fr": "Groupe 1 : moyenne + 8 = 88,48 → élèves au-dessus : 89, 90, 92, 94, 96 → 5\nGroupe 2 : moyenne + 8 = 85,48 → élèves au-dessus : 86, 89, 89, 89, 90, 91, 98 → 7"
+      },
       "misconceptions": {
-        "wrong_threshold_calculation": "The criterion is AT LEAST 8 above the mean. Group 1 threshold = 80.48 + 8 = 88.48. Any student scoring 88.48 or BELOW does not qualify on this criterion — only those strictly above.",
-        "applied_one_threshold_to_both": "Each group has its OWN threshold. Group 1: 80.48 + 8 = 88.48. Group 2: 77.48 + 8 = 85.48. Don't apply Group 1's threshold to Group 2 — the means are different."
+        "wrong_threshold_calculation": {
+          "en": "The criterion is AT LEAST 8 above the mean. Group 1 threshold = 80.48 + 8 = 88.48. Any student scoring 88.48 or BELOW does not qualify on this criterion — only those strictly above.",
+          "fr": "Le critère est AU MOINS 8 au-dessus de la moyenne. Seuil du groupe 1 = 80,48 + 8 = 88,48. Tout élève ayant 88,48 ou MOINS ne se qualifie pas selon ce critère — seuls ceux strictement au-dessus se qualifient."
+        },
+        "applied_one_threshold_to_both": {
+          "en": "Each group has its OWN threshold. Group 1: 80.48 + 8 = 88.48. Group 2: 77.48 + 8 = 85.48. Don't apply Group 1's threshold to Group 2 — the means are different.",
+          "fr": "Chaque groupe a son PROPRE seuil. Groupe 1 : 80,48 + 8 = 88,48. Groupe 2 : 77,48 + 8 = 85,48. N’applique pas le seuil du groupe 1 au groupe 2 — les moyennes sont différentes."
+        }
       }
     },
     "computes_Q3": {
-      "description": "computes Q3 for each group — G1: Q3 = 87.5, G2: Q3 = 89",
-      "evidence_keywords": [
-        "87.5",
-        "Q3",
-        "third quartile",
-        "upper half",
-        "median"
-      ],
+      "description": {
+        "en": "computes Q3 for each group — G1: Q3 = 87.5, G2: Q3 = 89",
+        "fr": "calcule le Q3 pour chaque groupe — G1 : Q3 = 87,5, G2 : Q3 = 89"
+      },
+      "evidence_keywords": {
+        "en": [
+          "87.5",
+          "Q3",
+          "third quartile",
+          "upper half",
+          "median"
+        ],
+        "fr": [
+          "87,5",
+          "Q3",
+          "troisième quartile",
+          "moitié supérieure",
+          "médiane"
+        ]
+      },
       "depends_on": [
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "n = 21 → median is 11th value = 79 for both groups\nUpper half = values at positions 12–21 (10 values)\nQ3 = average of 5th and 6th values in upper half\n\nGroup 1 upper: 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87.5\nGroup 2 upper: 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89",
+      "formula_explanation": {
+        "en": "n = 21 → median is 11th value = 79 for both groups\nUpper half = values at positions 12–21 (10 values)\nQ3 = average of 5th and 6th values in upper half\n\nGroup 1 upper: 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87.5\nGroup 2 upper: 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89",
+        "fr": "n = 21 → la médiane est la 11e valeur = 79 pour les deux groupes\nMoitié supérieure = valeurs aux positions 12 à 21 (10 valeurs)\nQ3 = moyenne des 5e et 6e valeurs de la moitié supérieure\n\nGroupe 1 moitié sup. : 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87,5\nGroupe 2 moitié sup. : 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89"
+      },
       "numeric_validation": {
         "expected": 87.5,
         "tolerance": 0.5,
         "feedback_if_wrong": "Group 1 Q3 = (86+89)/2 = 87.5\nGroup 2 Q3 = (89+89)/2 = 89"
       },
       "misconceptions": {
-        "wrong_Q3_method": "Q3 is the median of the UPPER HALF of the sorted data. With 21 values, the median is the 11th value. Q3 is the median of values 12–21, which is the average of the 16th and 17th values.",
-        "included_median_in_upper_half": "When n is odd (21 values), the median (11th value = 79) is NOT included in either half. The upper half is positions 12 through 21 (10 values). Q3 is the average of the 5th and 6th of those 10 values."
+        "wrong_Q3_method": {
+          "en": "Q3 is the median of the UPPER HALF of the sorted data. With 21 values, the median is the 11th value. Q3 is the median of values 12–21, which is the average of the 16th and 17th values.",
+          "fr": "Le Q3 est la médiane de la MOITIÉ SUPÉRIEURE des données triées. Avec 21 valeurs, la médiane est la 11e valeur. Le Q3 est la médiane des valeurs 12 à 21, soit la moyenne des 16e et 17e valeurs."
+        },
+        "included_median_in_upper_half": {
+          "en": "When n is odd (21 values), the median (11th value = 79) is NOT included in either half. The upper half is positions 12 through 21 (10 values). Q3 is the average of the 5th and 6th of those 10 values.",
+          "fr": "Quand n est impair (21 valeurs), la médiane (11e valeur = 79) n’est PAS incluse dans l’une ou l’autre moitié. La moitié supérieure comprend les positions 12 à 21 (10 valeurs). Le Q3 est la moyenne des 5e et 6e de ces 10 valeurs."
+        }
       }
     },
     "applies_both_criteria": {
-      "description": "applies both criteria together: 5 from Group 1 and 5 from Group 2",
-      "evidence_keywords": [
-        "5 from each",
-        "5 and 5",
-        "both groups",
-        "qualify",
-        "5 students"
-      ],
+      "description": {
+        "en": "applies both criteria together: 5 from Group 1 and 5 from Group 2",
+        "fr": "applique les deux critères ensemble : 5 du groupe 1 et 5 du groupe 2"
+      },
+      "evidence_keywords": {
+        "en": [
+          "5 from each",
+          "5 and 5",
+          "both groups",
+          "qualify",
+          "5 students"
+        ],
+        "fr": [
+          "5 de chaque",
+          "5 et 5",
+          "les deux groupes",
+          "se qualifient",
+          "5 élèves"
+        ]
+      },
       "depends_on": [
         "applies_mean_filter",
         "computes_Q3"
       ],
       "state": "UNLIT",
-      "auto_celebrate": "Correct! 5 students from each group qualify for the enriched program. Great work combining mean and quartile criteria!",
-      "formula_explanation": "Group 1: all 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify\nGroup 2: from the 7 who pass the mean criterion, those also above Q3 = 89 → 5 qualify\n\nAnswer: 5 students from each group",
+      "auto_celebrate": {
+        "en": "Correct! 5 students from each group qualify for the enriched program. Great work combining mean and quartile criteria!",
+        "fr": "Correct! 5 élèves de chaque groupe se qualifient pour le programme enrichi. Excellent travail en combinant les critères de moyenne et de quartile!"
+      },
+      "formula_explanation": {
+        "en": "Group 1: all 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify\nGroup 2: from the 7 who pass the mean criterion, those also above Q3 = 89 → 5 qualify\n\nAnswer: 5 students from each group",
+        "fr": "Groupe 1 : les 5 élèves (89, 90, 92, 94, 96) sont au-dessus de Q3 = 87,5 → 5 se qualifient\nGroupe 2 : parmi les 7 qui satisfont le critère de la moyenne, ceux aussi au-dessus de Q3 = 89 → 5 se qualifient\n\nRéponse : 5 élèves de chaque groupe"
+      },
       "misconceptions": {
-        "used_only_one_criterion": "Students must meet BOTH criteria: (1) score ≥ mean + 8, AND (2) score > Q3. Apply both filters together to find who qualifies.",
-        "wrong_final_count": "Group 2 starts with 7 students passing the mean criterion, but the Q3 filter (Q3 = 89) removes two more. Only 5 qualify from Group 2, same as Group 1. Double-check which Group 2 scores are strictly above Q3 = 89."
+        "used_only_one_criterion": {
+          "en": "Students must meet BOTH criteria: (1) score ≥ mean + 8, AND (2) score > Q3. Apply both filters together to find who qualifies.",
+          "fr": "L’élève doit satisfaire les DEUX critères : (1) note ≥ moyenne + 8, ET (2) note > Q3. Applique les deux filtres ensemble pour déterminer qui est admissible."
+        },
+        "wrong_final_count": {
+          "en": "Group 2 starts with 7 students passing the mean criterion, but the Q3 filter (Q3 = 89) removes two more. Only 5 qualify from Group 2, same as Group 1. Double-check which Group 2 scores are strictly above Q3 = 89.",
+          "fr": "Le groupe 2 commence avec 7 élèves qui satisfont le critère de la moyenne, mais le filtre Q3 (Q3 = 89) en élimine deux de plus. Seulement 5 élèves du groupe 2 sont admissibles, soit le même nombre que le groupe 1. Vérifie quelles notes du groupe 2 sont strictement supérieures à Q3 = 89."
+        }
       }
     }
   },
-  "concept_tag": "Statistics — Mean, quartiles, and selection criteria",
-  "study_tip": "When working with quartiles: first find the median, then split the data into lower and upper halves. Q1 is the median of the lower half, Q3 is the median of the upper half. Don't forget: the median itself is excluded from both halves when n is odd.",
-  "diagram_visible": true
+  "concept_tag": {
+    "en": "Statistics — Mean, quartiles, and selection criteria",
+    "fr": "Statistique — Moyenne, quartiles et critères de sélection"
+  },
+  "study_tip": {
+    "en": "When working with quartiles: first find the median, then split the data into lower and upper halves. Q1 is the median of the lower half, Q3 is the median of the upper half. Don't forget: the median itself is excluded from both halves when n is odd.",
+    "fr": "Lorsque tu travailles avec des quartiles : trouve d'abord la médiane, puis sépare les données en deux moitiés, inférieure et supérieure. Q1 est la médiane de la moitié inférieure, Q3 est la médiane de la moitié supérieure. N'oublie pas : la médiane elle-même est exclue des deux moitiés quand n est impair."
+  },
+  "diagram_visible": true,
+  "i18n": {
+    "supported_locales": [
+      "en",
+      "fr"
+    ],
+    "fr_complete": false,
+    "translation_provenance": {
+      "question_title": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "problem_text": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "strategy_overview": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "study_tip": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concept_tag": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[3]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[4]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[5]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[6]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[7]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[8]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[9]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[10]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[11]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[12]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[13]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[14]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[15]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.intro_hook": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.opening": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.first_question": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.options": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.empathy": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.why_it_matters": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.mean": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.median": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.Q3": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.both_criteria": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "diagram.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_means.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_means.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_means.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_means.misconceptions.wrong_count": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_means.misconceptions.sum_error": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_mean_filter.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_mean_filter.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_mean_filter.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_mean_filter.misconceptions.wrong_threshold_calculation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_mean_filter.misconceptions.applied_one_threshold_to_both": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_Q3.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_Q3.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_Q3.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_Q3.misconceptions.wrong_Q3_method": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_Q3.misconceptions.included_median_in_upper_half": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_both_criteria.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_both_criteria.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_both_criteria.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_both_criteria.auto_celebrate": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_both_criteria.misconceptions.used_only_one_criterion": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_both_criteria.misconceptions.wrong_final_count": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "guardrails.leakage_patterns": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      }
+    }
+  }
 }

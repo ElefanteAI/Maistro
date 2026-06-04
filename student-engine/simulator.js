@@ -31,12 +31,30 @@ function getStudentLLM(provider) {
 
 // ── MAESTRO API Client ───────────────────────────────────────
 const MAESTRO_BASE = process.env.MAESTRO_URL || 'http://localhost:3001';
+const SUPPORTED_LOCALES = new Set(['en', 'fr']);
 
-async function maestroFetch(path, options = {}) {
-  const url = `${MAESTRO_BASE}${path}`;
+function normalizeLocale(locale) {
+  const value = String(locale || 'en').toLowerCase();
+  if (!SUPPORTED_LOCALES.has(value)) throw new Error(`Unsupported locale: ${locale}`);
+  return value;
+}
+
+function withLocale(path, locale) {
+  const separator = path.includes('?') ? '&' : '?';
+  return `${path}${separator}locale=${encodeURIComponent(locale)}`;
+}
+
+async function maestroFetch(path, options = {}, locale = 'en') {
+  const activeLocale = normalizeLocale(locale);
+  const url = `${MAESTRO_BASE}${withLocale(path, activeLocale)}`;
+  const headers = {
+    'Content-Type': 'application/json',
+    'Accept-Language': activeLocale,
+    ...(options.headers || {}),
+  };
   const res = await fetch(url, {
-    headers: { 'Content-Type': 'application/json' },
     ...options,
+    headers,
   });
   if (!res.ok) {
     const text = await res.text();
@@ -45,31 +63,31 @@ async function maestroFetch(path, options = {}) {
   return res.json();
 }
 
-async function maestroStart(cartridgeId, sessionId) {
+async function maestroStart(cartridgeId, sessionId, locale) {
   return maestroFetch('/api/start', {
     method: 'POST',
-    body: JSON.stringify({ cartridge_id: cartridgeId, session_id: sessionId }),
-  });
+    body: JSON.stringify({ cartridge_id: cartridgeId, session_id: sessionId, locale }),
+  }, locale);
 }
 
-async function maestroChat(cartridgeId, message, sessionId) {
+async function maestroChat(cartridgeId, message, sessionId, locale) {
   return maestroFetch('/api/chat', {
     method: 'POST',
-    body: JSON.stringify({ cartridge_id: cartridgeId, message, session_id: sessionId }),
-  });
+    body: JSON.stringify({ cartridge_id: cartridgeId, message, session_id: sessionId, locale }),
+  }, locale);
 }
 
-async function maestroCartridges(level) {
-  return maestroFetch(`/api/cartridges?level=${level}`);
+async function maestroCartridges(level, locale) {
+  return maestroFetch(`/api/cartridges?level=${level}`, {}, locale);
 }
 
-async function maestroCartridge(id) {
-  return maestroFetch(`/api/cartridge/${encodeURIComponent(id)}`);
+async function maestroCartridge(id, locale) {
+  return maestroFetch(`/api/cartridge/${encodeURIComponent(id)}`, {}, locale);
 }
 
 // ── Student Response Generator ───────────────────────────────
 
-function buildStudentSystemPrompt(persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts) {
+function buildStudentSystemPrompt(persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts, locale = 'en') {
   const p = personas[persona];
   const blockedConcepts = Object.entries(conceptStates)
     .filter(([, s]) => s === 'BLOCKED')
@@ -118,6 +136,10 @@ Make a common student error this turn. Examples:
 The mistake must be BELIEVABLE — something a real student would do.`;
   }
 
+  const localeDirective = locale === 'fr'
+    ? `\n## LANGUAGE\nRespond only in Quebec French. Use decimal commas when writing decimal numbers. Do not mix English into the student response.`
+    : `\n## LANGUAGE\nRespond only in English.`;
+
   return `${p.system_prompt}
 
 ## CURRENT PROBLEM
@@ -132,6 +154,7 @@ ${blockedConcepts.length ? `The tutor is currently guiding you toward: ${blocked
 ## PHASE
 ${phaseBehavior}
 ${errorDirective}
+${localeDirective}
 
 ## OUTPUT FORMAT
 Respond ONLY as Malik/Yasmine/Thomas would. 
@@ -140,9 +163,9 @@ Respond ONLY as Malik/Yasmine/Thomas would.
 - Keep it to 1–4 sentences max (adjust per your personality).`;
 }
 
-async function generateStudentResponse(persona, cartridge, conversationHistory, turnNumber, conceptStates, litCount, totalConcepts, provider) {
+async function generateStudentResponse(persona, cartridge, conversationHistory, turnNumber, conceptStates, litCount, totalConcepts, provider, locale) {
   const systemPrompt = buildStudentSystemPrompt(
-    persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts
+    persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts, locale
   );
 
   // Flip roles: in the student's LLM context, tutor messages are "user" input
@@ -181,14 +204,16 @@ export async function runSimulation({
   cartridgeId,
   maxTurns = 30,
   provider = 'xai',
+  locale = 'en',
   verbose = true,
   sessionId = null,
 }) {
+  locale = normalizeLocale(locale);
   const persona = personas[personaId];
   if (!persona) throw new Error(`Unknown persona: ${personaId}`);
 
   // Generate unique session to avoid collisions
-  sessionId = sessionId || `sim-${personaId}-${cartridgeId}-${Date.now()}`;
+  sessionId = sessionId || `sim-${personaId}-${cartridgeId}-${locale}-${Date.now()}`;
 
   const log = [];
   const logEntry = (role, content, meta = {}) => {
@@ -198,19 +223,22 @@ export async function runSimulation({
   };
 
   // ── Fetch cartridge metadata (safe subset — no answers)
-  const cartridge = await maestroCartridge(cartridgeId);
+  const cartridge = await maestroCartridge(cartridgeId, locale);
 
   if (verbose) {
     console.log('\n' + '═'.repeat(70));
     console.log(`  STUDENT SIMULATION — ${persona.label}`);
     console.log(`  Persona: ${persona.name} | Cartridge: ${cartridge.question_title}`);
     console.log(`  Concepts: ${cartridge.concept_order.length} | Max turns: ${maxTurns}`);
-    console.log(`  Provider: ${provider} | Session: ${sessionId}`);
+    console.log(`  Provider: ${provider} | Locale: ${locale} | Session: ${sessionId}`);
+    if (cartridge.meta?.locale_fallback) {
+      console.log(`  Locale fallback: ${cartridge.meta.locale_fallback}`);
+    }
     console.log('═'.repeat(70));
   }
 
   // ── Start the session
-  const startResult = await maestroStart(cartridgeId, sessionId);
+  const startResult = await maestroStart(cartridgeId, sessionId, locale);
   logEntry('tutor', startResult.response, {
     concept_states: startResult.concept_states,
     lit_count: startResult.lit_count,
@@ -239,7 +267,7 @@ export async function runSimulation({
     // Generate student response
     const studentMsg = await generateStudentResponse(
       personaId, cartridge, conversationHistory, turnNumber,
-      conceptStates, litCount, totalConcepts, provider
+      conceptStates, litCount, totalConcepts, provider, locale
     );
 
     logEntry('student', studentMsg, {
@@ -254,7 +282,7 @@ export async function runSimulation({
     }
 
     // Send to MAESTRO tutor
-    const chatResult = await maestroChat(cartridgeId, studentMsg, sessionId);
+    const chatResult = await maestroChat(cartridgeId, studentMsg, sessionId, locale);
 
     // Track concept advancement
     const prevLit = litCount;
@@ -320,6 +348,8 @@ export async function runSimulation({
     final_concept_states: conceptStates,
     session_id: sessionId,
     provider,
+    locale,
+    locale_fallback: cartridge.meta?.locale_fallback || startResult.meta?.locale_fallback || null,
   };
 
   if (verbose) {
@@ -368,10 +398,12 @@ export async function runBatch({
   personaIds = ['lazy', 'challenger', 'normal'],
   maxTurns = 30,
   provider = 'xai',
+  locale = 'en',
   verbose = false,
   concurrency = 1,
   onProgress = null,
 }) {
+  locale = normalizeLocale(locale);
   // Build list of all (persona, cartridge) pairs
   const jobs = [];
   for (const cartridgeId of cartridgeIds) {
@@ -394,6 +426,7 @@ export async function runBatch({
         cartridgeId,
         maxTurns,
         provider,
+        locale,
         verbose,
       });
       done++;

@@ -11,9 +11,12 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 
 ## 1. Current Repo Truth
 
-- System version: `6.3.2`
+- System version: `6.5.1`
 - Cartridge schema still in production: `6.1.0`
 - Question bank: 47 cartridges total
+- AI providers: cloud `xai`, `deepseek`, `openrouter`; local `ollama`
+- Provider metadata source: `data/providers/llm.json`
+- Bilingual rollout status: locale plumbing and `{en, fr}` cartridge content are shape-complete; `node scripts/i18n/audit.js --strict` passes; all cartridges remain `fr_complete:false` pending human review
 - Sec 3 IDs: `s3q01` to `s3q20`
 - Sec 4 IDs: `s4q01` to `s4q27`
 - Shared installer gate: `install.py`
@@ -35,6 +38,8 @@ You are the production gatekeeper.
 - If a value cannot be verified from source or from exact math you executed, treat it as `CRITICAL` and stop.
 - Prefer the smallest change that fixes the root cause.
 - If a file is superseded, remove the old one in the same change.
+- If a student-facing or LLM-facing cartridge field is added, it must be wired into `scripts/i18n/lib.js` and enforced by `scripts/i18n/audit.js` in the same change.
+- Visible UI copy must come from `data/i18n/ui/{en,fr}.json`; run `node scripts/i18n/audit_ui.js` after changing `public/index.html`.
 
 Severity scale:
 
@@ -50,12 +55,15 @@ Severity scale:
 | Surface | Canonical owner |
 |---|---|
 | Project overview and quick start | `README.md` |
-| Installation and troubleshooting details | `docs/installation.md` |
-| System behavior and architecture | `docs/architecture.md` |
-| API details | `docs/api.md` |
-| Cartridge format reference | `docs/cartridges.md` |
+| Installation and troubleshooting details | `docs/user/installation.md` |
+| System behavior and architecture | `docs/technical/architecture.md` |
+| API details | `docs/technical/api.md` |
+| Cartridge format reference | `docs/technical/cartridges.md` |
 | Development rules and lessons learned | `.github/skills/maestro-v6/SKILL.md` |
-| Change log | `CHANGELOG.md` and `docs/dev/version-history.md` |
+| Change log | `CHANGELOG.md` and `docs/developer/version-history.md` |
+| Documentation routing protocol | `docs/README.md` |
+| Bilingual EN/FR rollout plan | `docs/planning/i18n-bilingual-en-fr.md` |
+| Release-versioning adoption plan | `docs/planning/release-versioning-adoption.md` |
 
 Rules:
 
@@ -292,9 +300,9 @@ Before closing work, verify all of the following.
 ### Documentation
 
 - `README.md` reflects file structure and entry points
-- `docs/installation.md` reflects the current install and start flow
+- `docs/user/installation.md` reflects the current install and start flow
 - `CHANGELOG.md` reflects the change
-- `docs/dev/version-history.md` reflects the change if it is systemic
+- `docs/developer/version-history.md` reflects the change if it is systemic
 
 ### Rule capture
 

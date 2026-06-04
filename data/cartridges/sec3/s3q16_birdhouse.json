@@ -2,67 +2,164 @@
   "cartridge_version": "6.1.0",
   "question_id": "s3q16",
   "question_type": "geometry",
-  "question_title": "Birdhouse Painting — Surface Area (S3 Q16)",
-  "problem_text": "16. BIRDHOUSE PAINTING\n\nNick builds birdhouses and sells them. The birdhouse is made of a rectangular prism topped by a pyramid.\n\n• Base of the prism: 12 cm × 12 cm\n• Height of the prism: 26 cm\n• Height of the pyramid: 8 cm\n• Diameter of the circular opening: 4 cm\n\nNick has to paint the birdhouses before he sells them. He has 10 houses to paint.\n\nIf the cost for the paint is \\$25/m², how much will it cost to paint all ten houses?",
-  "strategy_overview": "Compute the paintable surface area of one birdhouse: prism base + 4 lateral faces + pyramid lateral area − circular opening. Convert cm² to m², multiply by 10 houses, then by the cost per m².",
+  "question_title": {
+    "en": "Birdhouse Painting — Surface Area (S3 Q16)",
+    "fr": "Peinture de nichoir — Aire de la surface (S3 Q16)"
+  },
+  "problem_text": {
+    "en": "16. BIRDHOUSE PAINTING\n\nNick builds birdhouses and sells them. The birdhouse is made of a rectangular prism topped by a pyramid.\n\n• Base of the prism: 12 cm × 12 cm\n• Height of the prism: 26 cm\n• Height of the pyramid: 8 cm\n• Diameter of the circular opening: 4 cm\n\nNick has to paint the birdhouses before he sells them. He has 10 houses to paint.\n\nIf the cost for the paint is \\$25/m², how much will it cost to paint all ten houses?",
+    "fr": "16. PEINTURE DE NICHOIR\n\nNick construit des nichoirs et les vend. Le nichoir est fait d'un prisme rectangulaire surmonté d'une pyramide.\n\n• Base du prisme : 12 cm × 12 cm\n• Hauteur du prisme : 26 cm\n• Hauteur de la pyramide : 8 cm\n• Diamètre de l'ouverture circulaire : 4 cm\n\nNick doit peindre les nichoirs avant de les vendre. Il a 10 nichoirs à peindre.\n\nSi le coût de la peinture est de 25\\$/m², combien en coûtera-t-il pour peindre les dix nichoirs?"
+  },
+  "strategy_overview": {
+    "en": "Compute the paintable surface area of one birdhouse: prism base + 4 lateral faces + pyramid lateral area − circular opening. Convert cm² to m², multiply by 10 houses, then by the cost per m².",
+    "fr": "Calculer l'aire de la surface à peindre d'un nichoir : base du prisme + 4 faces latérales + aire latérale de la pyramide − ouverture circulaire. Convertir de cm² en m², multiplier par 10 nichoirs, puis par le coût au m²."
+  },
   "final_answer": "Approximately $40.49",
   "solution_path": [
-    "Step 1: Prism base (bottom): 12 × 12 = 144 cm²",
-    "Step 2: Prism lateral area: 4 sides × (12 × 26) = 4 × 312 = 1248 cm²",
-    "Step 3: Total prism surface (bottom + lateral, top is covered by pyramid): 144 + 1248 = 1392 cm²",
-    "Step 4: Pyramid slant height — using Pythagorean theorem: s² = 8² + 6² = 64 + 36 = 100 → s = 10 cm (6 = half of base 12)",
-    "Step 5: Pyramid lateral area: (perimeter × slant height)/2 = (48 × 10)/2 = 240 cm²",
-    "Step 6: Circular opening area: π(2)² = 4π ≈ 12.57 cm²",
-    "Step 7: One birdhouse paintable area: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
-    "Step 8: Convert to m²: 1619.43 / 10000 ≈ 0.1619 m²",
-    "Step 9: Cost for 10 houses: 10 × 0.1619 × $25 ≈ $40.49"
+    {
+      "en": "Step 1: Prism base (bottom): 12 × 12 = 144 cm²",
+      "fr": "Étape 1 : Base du prisme (dessous) : 12 × 12 = 144 cm²"
+    },
+    {
+      "en": "Step 2: Prism lateral area: 4 sides × (12 × 26) = 4 × 312 = 1248 cm²",
+      "fr": "Étape 2 : Aire latérale du prisme : 4 faces × (12 × 26) = 4 × 312 = 1248 cm²"
+    },
+    {
+      "en": "Step 3: Total prism surface (bottom + lateral, top is covered by pyramid): 144 + 1248 = 1392 cm²",
+      "fr": "Étape 3 : Aire totale du prisme (dessous + faces latérales, le dessus est couvert par la pyramide) : 144 + 1248 = 1392 cm²"
+    },
+    {
+      "en": "Step 4: Pyramid slant height — using Pythagorean theorem: s² = 8² + 6² = 64 + 36 = 100 → s = 10 cm (6 = half of base 12)",
+      "fr": "Étape 4 : Apothème de la pyramide — avec le théorème de Pythagore : a² = 8² + 6² = 64 + 36 = 100 → a = 10 cm (6 = moitié de la base de 12)"
+    },
+    {
+      "en": "Step 5: Pyramid lateral area: (perimeter × slant height)/2 = (48 × 10)/2 = 240 cm²",
+      "fr": "Étape 5 : Aire latérale de la pyramide : (périmètre × apothème)/2 = (48 × 10)/2 = 240 cm²"
+    },
+    {
+      "en": "Step 6: Circular opening area: π(2)² = 4π ≈ 12.57 cm²",
+      "fr": "Étape 6 : Aire de l'ouverture circulaire : π(2)² = 4π ≈ 12,57 cm²"
+    },
+    {
+      "en": "Step 7: One birdhouse paintable area: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
+      "fr": "Étape 7 : Aire à peindre d'un nichoir : 1392 + 240 − 12,57 ≈ 1619,43 cm²"
+    },
+    {
+      "en": "Step 8: Convert to m²: 1619.43 / 10000 ≈ 0.1619 m²",
+      "fr": "Étape 8 : Convertir en m² : 1619,43 / 10000 ≈ 0,1619 m²"
+    },
+    {
+      "en": "Step 9: Cost for 10 houses: 10 × 0.1619 × $25 ≈ $40.49",
+      "fr": "Étape 9 : Coût pour 10 nichoirs : 10 × 0,1619 × 25\\$ ≈ 40,49\\$"
+    }
   ],
   "global_config": {
     "units": "$",
     "locale": "quebec"
   },
   "conversation_anchors": {
-    "intro_hook": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: A birdhouse made of a rectangular prism + a pyramid on top, with a circular opening.\n\n**The Goal**: Find the cost to paint 10 birdhouses at $25/m².\n\n**The Strategy**: Compute paintable surface area, convert to m², multiply by cost.\n\nLet's start: What surfaces need painting on the prism part?",
+    "intro_hook": {
+      "en": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: A birdhouse made of a rectangular prism + a pyramid on top, with a circular opening.\n\n**The Goal**: Find the cost to paint 10 birdhouses at $25/m².\n\n**The Strategy**: Compute paintable surface area, convert to m², multiply by cost.\n\nLet's start: What surfaces need painting on the prism part?",
+      "fr": "Bienvenue! Voici le problème qu'on résout aujourd'hui:\n\n**La situation** : Un nichoir formé d'un prisme rectangulaire surmonté d'une pyramide, avec une ouverture circulaire.\n\n**Le but** : Trouver le coût pour peindre 10 nichoirs à 25 $/m².\n\n**La stratégie** : Calculer l'aire de la surface à peindre, convertir en m², multiplier par le coût.\n\nCommençons : Quelles surfaces doit-on peindre sur la partie du prisme?"
+    },
     "novice_scaffold": {
-      "opening": "The birdhouse has three parts to think about: the box (prism), the roof (pyramid), and the hole (circle to subtract).",
-      "first_question": "**The prism has a 12×12 cm base and is 26 cm tall. What is the lateral area (the 4 side walls)?**\n4 rectangles, each 12 cm wide and 26 cm tall.",
-      "options": "Lateral = 4 × (12 × 26) = ?"
+      "opening": {
+        "en": "The birdhouse has three parts to think about: the box (prism), the roof (pyramid), and the hole (circle to subtract).",
+        "fr": "Le nichoir comporte trois parties à considérer : la boîte (prisme), le toit (pyramide) et le trou (cercle à soustraire)."
+      },
+      "first_question": {
+        "en": "**The prism has a 12×12 cm base and is 26 cm tall. What is the lateral area (the 4 side walls)?**\n4 rectangles, each 12 cm wide and 26 cm tall.",
+        "fr": "**Le prisme a une base de 12×12 cm et une hauteur de 26 cm. Quelle est l'aire latérale (les 4 parois latérales)?**\n4 rectangles, chacun de 12 cm de largeur et 26 cm de hauteur."
+      },
+      "options": {
+        "en": "Lateral = 4 × (12 × 26) = ?",
+        "fr": "Latérale = 4 × (12 × 26) = ?"
+      }
     },
     "engagement_response": {
-      "empathy": "This problem combines three different 3D shapes — prism, pyramid, and circle. It seems complex, but we're just computing areas and adding them up.",
-      "why_it_matters": "Surface area calculations are used in manufacturing, packaging, and any project that involves covering or painting objects.",
+      "empathy": {
+        "en": "This problem combines three different 3D shapes — prism, pyramid, and circle. It seems complex, but we're just computing areas and adding them up.",
+        "fr": "Ce problème combine trois formes en 3D différentes — prisme, pyramide et cercle. Ça semble complexe, mais on ne fait que calculer des aires et les additionner."
+      },
+      "why_it_matters": {
+        "en": "Surface area calculations are used in manufacturing, packaging, and any project that involves covering or painting objects.",
+        "fr": "Les calculs d'aire de surface servent en fabrication, en emballage et dans tout projet qui consiste à couvrir ou à peindre des objets."
+      },
       "choices": [
-        "**Skip** — we'll move on",
-        "**Shape by shape** — prism first, then pyramid, then subtract the circle",
-        "**Just the answer** — but the technique is worth learning"
+        {
+          "en": "**Skip** — we'll move on",
+          "fr": "**Passer** — on passe à la suite"
+        },
+        {
+          "en": "**Shape by shape** — prism first, then pyramid, then subtract the circle",
+          "fr": "**Forme par forme** — d'abord le prisme, ensuite la pyramide, puis soustraire le cercle"
+        },
+        {
+          "en": "**Just the answer** — but the technique is worth learning",
+          "fr": "**Juste la réponse** — mais la technique vaut la peine d'être apprise"
+        }
       ]
     },
     "clarification_responses": {
-      "prism_surface": "The prism has: 1 bottom face (12×12 = 144), 4 lateral faces (4×12×26 = 1248). The top face is covered by the pyramid, so we don't paint it.",
-      "slant_height": "The pyramid's slant height forms a right triangle: vertical height = 8, horizontal = half of base = 6. So s = √(8²+6²) = √100 = 10 cm.",
-      "pyramid_lateral": "Pyramid lateral area = (base perimeter × slant height)/2 = (4×12 × 10)/2 = 240 cm².",
-      "unit_conversion": "1 m = 100 cm, so 1 m² = 10000 cm². Divide cm² by 10000 to get m²."
+      "prism_surface": {
+        "en": "The prism has: 1 bottom face (12×12 = 144), 4 lateral faces (4×12×26 = 1248). The top face is covered by the pyramid, so we don't paint it.",
+        "fr": "Le prisme a : 1 face inférieure (12×12 = 144), 4 faces latérales (4×12×26 = 1248). La face supérieure est couverte par la pyramide, alors on ne la peint pas."
+      },
+      "slant_height": {
+        "en": "The pyramid's slant height forms a right triangle: vertical height = 8, horizontal = half of base = 6. So s = √(8²+6²) = √100 = 10 cm.",
+        "fr": "L'apothème de la pyramide forme un triangle rectangle : hauteur verticale = 8, horizontale = la moitié de la base = 6. Alors s = √(8²+6²) = √100 = 10 cm."
+      },
+      "pyramid_lateral": {
+        "en": "Pyramid lateral area = (base perimeter × slant height)/2 = (4×12 × 10)/2 = 240 cm².",
+        "fr": "Aire latérale de la pyramide = (périmètre de la base × apothème)/2 = (4×12 × 10)/2 = 240 cm²."
+      },
+      "unit_conversion": {
+        "en": "1 m = 100 cm, so 1 m² = 10000 cm². Divide cm² by 10000 to get m².",
+        "fr": "1 m = 100 cm, donc 1 m² = 10000 cm². Divise les cm² par 10000 pour obtenir des m²."
+      }
     }
   },
   "diagram": {
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"0 0 380 410\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"380\" height=\"410\" fill=\"#faf8f4\" rx=\"8\"/><path d=\"M 100 350 L 220 350 L 220 150 L 100 150 Z\" fill=\"#F0EBE3\" stroke=\"black\" stroke-width=\"1\"/><path d=\"M 220 350 L 270 310 L 270 110 L 220 150 Z\" fill=\"#F0EBE3\" stroke=\"black\" stroke-width=\"1\"/><path d=\"M 100 150 L 220 150 L 185 50 Z\" fill=\"#F0EBE3\" stroke=\"black\" stroke-width=\"1\"/><path d=\"M 220 150 L 270 110 L 185 50 Z\" fill=\"#D3D1CB\" stroke=\"black\" stroke-width=\"1\"/><circle cx=\"160\" cy=\"250\" r=\"20\" fill=\"#faf8f4\" stroke=\"black\" stroke-width=\"1\"/><text x=\"160\" y=\"280\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"black\">ø 4 cm</text><line x1=\"290\" y1=\"150\" x2=\"290\" y2=\"350\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"150\" x2=\"294\" y2=\"150\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"350\" x2=\"294\" y2=\"350\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"300\" y=\"254\" font-family=\"sans-serif\" font-size=\"14\" fill=\"black\">26 cm</text><line x1=\"290\" y1=\"50\" x2=\"290\" y2=\"130\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"50\" x2=\"294\" y2=\"50\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"286\" y1=\"130\" x2=\"294\" y2=\"130\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"300\" y=\"94\" font-family=\"sans-serif\" font-size=\"14\" fill=\"black\">h = 8 cm</text><line x1=\"100\" y1=\"370\" x2=\"220\" y2=\"370\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"100\" y1=\"366\" x2=\"100\" y2=\"374\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"220\" y1=\"366\" x2=\"220\" y2=\"374\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"160\" y=\"389\" font-family=\"sans-serif\" font-size=\"14\" text-anchor=\"middle\" fill=\"black\">12 cm</text><line x1=\"230\" y1=\"360\" x2=\"280\" y2=\"320\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"228\" y1=\"357\" x2=\"232\" y2=\"363\" stroke=\"black\" stroke-width=\"0.8\"/><line x1=\"278\" y1=\"317\" x2=\"282\" y2=\"323\" stroke=\"black\" stroke-width=\"0.8\"/><text x=\"260\" y=\"350\" font-family=\"sans-serif\" font-size=\"14\" fill=\"black\">12 cm</text></svg>",
-    "description": "3D isometric birdhouse: rectangular prism (12×12×26 cm) with depth face, topped by pyramid (h=8 cm), circular opening (ø 4 cm)"
+    "description": {
+      "en": "3D isometric birdhouse: rectangular prism (12×12×26 cm) with depth face, topped by pyramid (h=8 cm), circular opening (ø 4 cm)",
+      "fr": "Vue isométrique 3D d’un nichoir : prisme rectangulaire (12 × 12 × 26 cm) montrant une face en profondeur, surmonté d’une pyramide (h = 8 cm), ouverture circulaire (ø 4 cm)"
+    }
   },
   "guardrails": {
-    "leakage_patterns": [
-      "$40.49",
-      "40.49",
-      "1619",
-      "slant height 10",
-      "0.162 m²",
-      "240 cm²"
-    ]
+    "leakage_patterns": {
+      "en": [
+        "$40.49",
+        "40.49",
+        "1619",
+        "slant height 10",
+        "0.162 m²",
+        "240 cm²"
+      ],
+      "fr": [
+        "40,49 $",
+        "40,49",
+        "1619",
+        "hauteur oblique 10",
+        "0,162 m²",
+        "240 cm²"
+      ]
+    }
   },
   "final_reflection": [
-    "Why do we not count the top face of the prism in the surface area?",
-    "How did the Pythagorean theorem help us find the pyramid's slant height?",
-    "What would happen to the cost if the base were 15×15 instead of 12×12?"
+    {
+      "en": "Why do we not count the top face of the prism in the surface area?",
+      "fr": "Pourquoi ne compte-t-on pas la face supérieure du prisme dans l'aire de la surface?"
+    },
+    {
+      "en": "How did the Pythagorean theorem help us find the pyramid's slant height?",
+      "fr": "Comment le théorème de Pythagore nous a-t-il aidés à trouver l'apothème de la pyramide?"
+    },
+    {
+      "en": "What would happen to the cost if the base were 15×15 instead of 12×12?",
+      "fr": "Qu'arriverait-il au coût si la base était de 15×15 au lieu de 12×12?"
+    }
   ],
   "concept_order": [
     "understands_goal",
@@ -74,121 +171,502 @@
   ],
   "concepts": {
     "understands_goal": {
-      "description": "understands the birdhouse is a prism + pyramid, we need paintable area minus the opening, then convert and cost",
-      "evidence_keywords": [
-        "prism",
-        "pyramid",
-        "subtract circle",
-        "paint",
-        "surface area"
-      ],
+      "description": {
+        "en": "understands the birdhouse is a prism + pyramid, we need paintable area minus the opening, then convert and cost",
+        "fr": "comprend que le nichoir est un prisme + une pyramide, qu’il faut l’aire à peindre moins l’ouverture, puis convertir et calculer le coût"
+      },
+      "evidence_keywords": {
+        "en": [
+          "prism",
+          "pyramid",
+          "subtract circle",
+          "paint",
+          "surface area"
+        ],
+        "fr": [
+          "prisme",
+          "pyramide",
+          "soustraire le cercle",
+          "peindre",
+          "aire de la surface"
+        ]
+      },
       "depends_on": [],
       "state": "BLOCKED",
-      "formula_explanation": "Paintable area = prism (bottom + 4 walls) + pyramid (lateral) − circle opening\n\nThen: convert cm² → m² → multiply by $25/m² → multiply by 10 houses"
+      "formula_explanation": {
+        "en": "Paintable area = prism (bottom + 4 walls) + pyramid (lateral) − circle opening\n\nThen: convert cm² → m² → multiply by $25/m² → multiply by 10 houses",
+        "fr": "Aire à peindre = prisme (fond + 4 murs) + pyramide (aire latérale) − ouverture circulaire\n\nEnsuite : convertir cm² → m² → multiplier par 25 $/m² → multiplier par 10 nichoirs"
+      }
     },
     "computes_prism_area": {
-      "description": "computes prism surface: bottom 144 + lateral 1248 = 1392 cm²",
-      "evidence_keywords": [
-        "1392",
-        "1248",
-        "144",
-        "lateral",
-        "prism"
-      ],
+      "description": {
+        "en": "computes prism surface: bottom 144 + lateral 1248 = 1392 cm²",
+        "fr": "calcule l’aire du prisme : fond 144 + aire latérale 1248 = 1392 cm²"
+      },
+      "evidence_keywords": {
+        "en": [
+          "1392",
+          "1248",
+          "144",
+          "lateral",
+          "prism"
+        ],
+        "fr": [
+          "1392",
+          "1248",
+          "144",
+          "latérale",
+          "prisme"
+        ]
+      },
       "depends_on": [
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Bottom face: 12 × 12 = 144 cm²\nLateral: 4 × (12 × 26) = 4 × 312 = 1248 cm²\n(Top face not counted — covered by pyramid)\n\nPrism total: 144 + 1248 = 1392 cm²",
+      "formula_explanation": {
+        "en": "Bottom face: 12 × 12 = 144 cm²\nLateral: 4 × (12 × 26) = 4 × 312 = 1248 cm²\n(Top face not counted — covered by pyramid)\n\nPrism total: 144 + 1248 = 1392 cm²",
+        "fr": "Face du fond : 12 × 12 = 144 cm²\nAire latérale : 4 × (12 × 26) = 4 × 312 = 1248 cm²\n(La face du dessus n’est pas comptée — elle est recouverte par la pyramide)\n\nTotal du prisme : 144 + 1248 = 1392 cm²"
+      },
       "misconceptions": {
-        "forgot_prism_top": "The TOP face of the prism is covered by the pyramid — do NOT include it in the paintable area. Only count the bottom (12×12 = 144 cm²) + 4 lateral walls (4×12×26 = 1248 cm²).",
-        "wrong_lateral_formula": "The prism has 4 rectangular side walls, each 12 cm wide × 26 cm tall. Lateral area = 4 × (12 × 26) = 1248 cm². Don't confuse width with height when setting up the multiplication."
+        "forgot_prism_top": {
+          "en": "The TOP face of the prism is covered by the pyramid — do NOT include it in the paintable area. Only count the bottom (12×12 = 144 cm²) + 4 lateral walls (4×12×26 = 1248 cm²).",
+          "fr": "La face du DESSUS du prisme est recouverte par la pyramide — il ne FAUT PAS l’inclure dans l’aire à peindre. On compte seulement le fond (12 × 12 = 144 cm²) + les 4 murs latéraux (4 × 12 × 26 = 1248 cm²)."
+        },
+        "wrong_lateral_formula": {
+          "en": "The prism has 4 rectangular side walls, each 12 cm wide × 26 cm tall. Lateral area = 4 × (12 × 26) = 1248 cm². Don't confuse width with height when setting up the multiplication.",
+          "fr": "Le prisme a 4 murs rectangulaires latéraux, chacun de 12 cm de large × 26 cm de haut. Aire latérale = 4 × (12 × 26) = 1248 cm². Il ne faut pas confondre la largeur avec la hauteur dans la multiplication."
+        }
       }
     },
     "finds_slant_height": {
-      "description": "uses Pythagorean theorem: s = √(8² + 6²) = 10 cm",
-      "evidence_keywords": [
-        "slant height",
-        "10",
-        "100",
-        "8 and 6"
-      ],
+      "description": {
+        "en": "uses Pythagorean theorem: s = √(8² + 6²) = 10 cm",
+        "fr": "utilise le théorème de Pythagore : a = √(8² + 6²) = 10 cm"
+      },
+      "evidence_keywords": {
+        "en": [
+          "slant height",
+          "10",
+          "100",
+          "8 and 6"
+        ],
+        "fr": [
+          "apothème",
+          "10",
+          "100",
+          "8 et 6"
+        ]
+      },
       "depends_on": [
         "understands_goal"
       ],
       "state": "UNLIT",
-      "formula_explanation": "The pyramid's slant height forms a right triangle:\n• Vertical leg = pyramid height = 8 cm\n• Horizontal leg = half of base = 12/2 = 6 cm\n\ns² = 8² + 6² = 64 + 36 = 100\ns = 10 cm",
+      "formula_explanation": {
+        "en": "The pyramid's slant height forms a right triangle:\n• Vertical leg = pyramid height = 8 cm\n• Horizontal leg = half of base = 12/2 = 6 cm\n\ns² = 8² + 6² = 64 + 36 = 100\ns = 10 cm",
+        "fr": "L’apothème de la pyramide forme un triangle rectangle :\n• Cathète verticale = hauteur de la pyramide = 8 cm\n• Cathète horizontale = moitié de la base = 12/2 = 6 cm\n\na² = 8² + 6² = 64 + 36 = 100\na = 10 cm"
+      },
       "misconceptions": {
-        "used_wrong_dimensions": "The slant height uses the pyramid height (8 cm) and half the base (12/2 = 6 cm) in the Pythagorean theorem: s = √(8² + 6²) = √100 = 10 cm.",
-        "used_whole_base": "The slant height triangle uses HALF the base (12/2 = 6 cm), not the full 12 cm. The slant runs from the peak to the midpoint of a base edge, so the horizontal leg is 6, not 12."
+        "used_wrong_dimensions": {
+          "en": "The slant height uses the pyramid height (8 cm) and half the base (12/2 = 6 cm) in the Pythagorean theorem: s = √(8² + 6²) = √100 = 10 cm.",
+          "fr": "L’apothème utilise la hauteur de la pyramide (8 cm) et la moitié de la base (12/2 = 6 cm) dans le théorème de Pythagore : a = √(8² + 6²) = √100 = 10 cm."
+        },
+        "used_whole_base": {
+          "en": "The slant height triangle uses HALF the base (12/2 = 6 cm), not the full 12 cm. The slant runs from the peak to the midpoint of a base edge, so the horizontal leg is 6, not 12.",
+          "fr": "Le triangle de l’apothème utilise la MOITIÉ de la base (12/2 = 6 cm), pas le 12 cm au complet. L’apothème descend du sommet jusqu’au milieu d’un côté de la base, donc la cathète horizontale est 6, pas 12."
+        }
       }
     },
     "computes_pyramid_area": {
-      "description": "computes pyramid lateral area: (48 × 10)/2 = 240 cm²",
-      "evidence_keywords": [
-        "240",
-        "pyramid",
-        "lateral area",
-        "48 × 10"
-      ],
+      "description": {
+        "en": "computes pyramid lateral area: (48 × 10)/2 = 240 cm²",
+        "fr": "calcule l'aire latérale de la pyramide : (48 × 10)/2 = 240 cm²"
+      },
+      "evidence_keywords": {
+        "en": [
+          "240",
+          "pyramid",
+          "lateral area",
+          "48 × 10"
+        ],
+        "fr": [
+          "240",
+          "pyramide",
+          "aire latérale",
+          "48 × 10"
+        ]
+      },
       "depends_on": [
         "finds_slant_height"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Pyramid lateral area = (P × s)/2\nP = base perimeter = 4 × 12 = 48 cm\ns = 10 cm\n\nA = (48 × 10)/2 = 240 cm²",
+      "formula_explanation": {
+        "en": "Pyramid lateral area = (P × s)/2\nP = base perimeter = 4 × 12 = 48 cm\ns = 10 cm\n\nA = (48 × 10)/2 = 240 cm²",
+        "fr": "Aire latérale de la pyramide = (P × s)/2\nP = périmètre de la base = 4 × 12 = 48 cm\ns = 10 cm\n\nA = (48 × 10)/2 = 240 cm²"
+      },
       "misconceptions": {
-        "forgot_divide_by_2": "Pyramid lateral area = (Perimeter × slant height)/2. Don't forget to divide by 2: (48 × 10)/2 = 240 cm², NOT 480 cm².",
-        "wrong_perimeter": "The pyramid's square base has 4 sides of 12 cm each. Perimeter = 4 × 12 = 48 cm. Use this in the formula A = (P × s)/2."
+        "forgot_divide_by_2": {
+          "en": "Pyramid lateral area = (Perimeter × slant height)/2. Don't forget to divide by 2: (48 × 10)/2 = 240 cm², NOT 480 cm².",
+          "fr": "Aire latérale de la pyramide = (Périmètre × apothème)/2. N'oublie pas de diviser par 2 : (48 × 10)/2 = 240 cm², PAS 480 cm²."
+        },
+        "wrong_perimeter": {
+          "en": "The pyramid's square base has 4 sides of 12 cm each. Perimeter = 4 × 12 = 48 cm. Use this in the formula A = (P × s)/2.",
+          "fr": "La base carrée de la pyramide a 4 côtés de 12 cm chacun. Périmètre = 4 × 12 = 48 cm. Utilise cette valeur dans la formule A = (P × s)/2."
+        }
       }
     },
     "subtracts_opening": {
-      "description": "subtracts circular opening: π(2)² ≈ 12.57 cm²; total per house ≈ 1619.43 cm²",
-      "evidence_keywords": [
-        "12.57",
-        "12.56",
-        "1619",
-        "circle",
-        "opening"
-      ],
+      "description": {
+        "en": "subtracts circular opening: π(2)² ≈ 12.57 cm²; total per house ≈ 1619.43 cm²",
+        "fr": "soustrait l'ouverture circulaire : π(2)² ≈ 12,57 cm²; total par cabane ≈ 1619,43 cm²"
+      },
+      "evidence_keywords": {
+        "en": [
+          "12.57",
+          "12.56",
+          "1619",
+          "circle",
+          "opening"
+        ],
+        "fr": [
+          "12,57",
+          "12,56",
+          "1619",
+          "cercle",
+          "ouverture"
+        ]
+      },
       "depends_on": [
         "computes_prism_area",
         "computes_pyramid_area"
       ],
       "state": "UNLIT",
-      "formula_explanation": "Circle area: A = πr² = π(2)² = 4π ≈ 12.57 cm²\n\nPaintable area per house: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
+      "formula_explanation": {
+        "en": "Circle area: A = πr² = π(2)² = 4π ≈ 12.57 cm²\n\nPaintable area per house: 1392 + 240 − 12.57 ≈ 1619.43 cm²",
+        "fr": "Aire du cercle : A = πr² = π(2)² = 4π ≈ 12,57 cm²\n\nAire à peindre par cabane : 1392 + 240 − 12,57 ≈ 1619,43 cm²"
+      },
       "misconceptions": {
-        "forgot_to_subtract": "The circular entrance hole is NOT painted. You need to subtract its area (π × 2² ≈ 12.57 cm²) from the total paintable surface.",
-        "used_diameter_not_radius": "The diameter of the opening is 4 cm, but the formula uses RADIUS. r = 4/2 = 2 cm. Area = π × 2² ≈ 12.57 cm², not π × 4² = 50.27 cm²."
+        "forgot_to_subtract": {
+          "en": "The circular entrance hole is NOT painted. You need to subtract its area (π × 2² ≈ 12.57 cm²) from the total paintable surface.",
+          "fr": "Le trou d'entrée circulaire n'est PAS peint. Tu dois soustraire son aire (π × 2² ≈ 12,57 cm²) de la surface totale à peindre."
+        },
+        "used_diameter_not_radius": {
+          "en": "The diameter of the opening is 4 cm, but the formula uses RADIUS. r = 4/2 = 2 cm. Area = π × 2² ≈ 12.57 cm², not π × 4² = 50.27 cm².",
+          "fr": "Le diamètre de l'ouverture est 4 cm, mais la formule utilise le RAYON. r = 4/2 = 2 cm. Aire = π × 2² ≈ 12,57 cm², pas π × 4² = 50,27 cm²."
+        }
       }
     },
     "computes_total_cost": {
-      "description": "converts to m² and computes cost for 10 houses ≈ $40.49",
-      "evidence_keywords": [
-        "40.49",
-        "40.5",
-        "0.162",
-        "m²",
-        "10 houses",
-        "25"
-      ],
+      "description": {
+        "en": "converts to m² and computes cost for 10 houses ≈ $40.49",
+        "fr": "convertit en m² et calcule le coût pour 10 cabanes ≈ 40,49 $"
+      },
+      "evidence_keywords": {
+        "en": [
+          "40.49",
+          "40.5",
+          "0.162",
+          "m²",
+          "10 houses",
+          "25"
+        ],
+        "fr": [
+          "40,49",
+          "40,5",
+          "0,162",
+          "m²",
+          "10 cabanes",
+          "25"
+        ]
+      },
       "depends_on": [
         "subtracts_opening"
       ],
       "state": "UNLIT",
-      "auto_celebrate": "That's right! About $40.49 to paint all 10 birdhouses. You handled a composite solid, unit conversion, and cost calculation — excellent!",
+      "auto_celebrate": {
+        "en": "That's right! About $40.49 to paint all 10 birdhouses. You handled a composite solid, unit conversion, and cost calculation — excellent!",
+        "fr": "Exact! Environ 40,49 $ pour peindre les 10 cabanes d'oiseaux. Tu as travaillé avec un solide composite, une conversion d'unités et un calcul de coût — excellent!"
+      },
       "numeric_validation": {
         "expected": 40.49,
-        "tolerance": 1.0,
+        "tolerance": 1,
         "feedback_if_wrong": "Per house: 1619.43 cm² = 0.161943 m²\n10 houses: 1.61943 m²\nCost: 1.61943 × $25 ≈ $40.49"
       },
-      "formula_explanation": "Convert: 1619.43 cm² ÷ 10000 = 0.161943 m²\n10 houses: 10 × 0.161943 = 1.61943 m²\nCost: 1.61943 × $25 ≈ $40.49",
+      "formula_explanation": {
+        "en": "Convert: 1619.43 cm² ÷ 10000 = 0.161943 m²\n10 houses: 10 × 0.161943 = 1.61943 m²\nCost: 1.61943 × $25 ≈ $40.49",
+        "fr": "Conversion : 1619,43 cm² ÷ 10000 = 0,161943 m²\n10 cabanes : 10 × 0,161943 = 1,61943 m²\nCoût : 1,61943 × 25 $ ≈ 40,49 $"
+      },
       "misconceptions": {
-        "forgot_unit_conversion": "The paint cost is per m², but your area is in cm². Convert: divide by 10,000 (since 1 m² = 10,000 cm²) before multiplying by $25.",
-        "multiplied_by_10_not_cost": "You need to multiply by 10 (number of houses) AND by $25/m² (paint cost). Both factors matter: 10 houses × 0.161943 m² × $25 = $40.49."
+        "forgot_unit_conversion": {
+          "en": "The paint cost is per m², but your area is in cm². Convert: divide by 10,000 (since 1 m² = 10,000 cm²) before multiplying by $25.",
+          "fr": "Le coût de la peinture est par m², mais ton aire est en cm². Conversion : divise par 10 000 (car 1 m² = 10 000 cm²) avant de multiplier par 25 $."
+        },
+        "multiplied_by_10_not_cost": {
+          "en": "You need to multiply by 10 (number of houses) AND by $25/m² (paint cost). Both factors matter: 10 houses × 0.161943 m² × $25 = $40.49.",
+          "fr": "Tu dois multiplier par 10 (nombre de cabanes) ET par 25 $/m² (coût de la peinture). Les deux facteurs comptent : 10 cabanes × 0,161943 m² × 25 $ = 40,49 $."
+        }
       }
     }
   },
-  "concept_tag": "Geometry — Surface area of composite solids",
-  "study_tip": "For composite solids: compute each part separately, then combine. Remember to subtract shared faces (e.g., the top of the prism hidden by the pyramid's base) and any openings.",
-  "diagram_visible": true
+  "concept_tag": {
+    "en": "Geometry — Surface area of composite solids",
+    "fr": "Géométrie — Aire de la surface de solides composés"
+  },
+  "study_tip": {
+    "en": "For composite solids: compute each part separately, then combine. Remember to subtract shared faces (e.g., the top of the prism hidden by the pyramid's base) and any openings.",
+    "fr": "Pour les solides composés : calcule chaque partie séparément, puis combine. N'oublie pas de soustraire les faces partagées (ex. : le dessus du prisme caché par la base de la pyramide) et toutes les ouvertures."
+  },
+  "diagram_visible": true,
+  "i18n": {
+    "supported_locales": [
+      "en",
+      "fr"
+    ],
+    "fr_complete": false,
+    "translation_provenance": {
+      "question_title": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "problem_text": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "strategy_overview": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "study_tip": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concept_tag": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[3]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[4]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[5]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[6]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[7]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[8]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.intro_hook": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.opening": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.first_question": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.options": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.empathy": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.why_it_matters": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.prism_surface": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.slant_height": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.pyramid_lateral": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.unit_conversion": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "diagram.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_prism_area.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_prism_area.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_prism_area.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_prism_area.misconceptions.forgot_prism_top": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_prism_area.misconceptions.wrong_lateral_formula": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.finds_slant_height.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.finds_slant_height.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.finds_slant_height.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.finds_slant_height.misconceptions.used_wrong_dimensions": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.finds_slant_height.misconceptions.used_whole_base": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_pyramid_area.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_pyramid_area.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_pyramid_area.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_pyramid_area.misconceptions.forgot_divide_by_2": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_pyramid_area.misconceptions.wrong_perimeter": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.subtracts_opening.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.subtracts_opening.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.subtracts_opening.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.subtracts_opening.misconceptions.forgot_to_subtract": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.subtracts_opening.misconceptions.used_diameter_not_radius": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_total_cost.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_total_cost.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_total_cost.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_total_cost.auto_celebrate": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_total_cost.misconceptions.forgot_unit_conversion": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.computes_total_cost.misconceptions.multiplied_by_10_not_cost": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "guardrails.leakage_patterns": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      }
+    }
+  }
 }

@@ -11,7 +11,7 @@ This guide is for a new Windows user who wants the simplest possible MAESTRO ins
 5. Keep the installer window open.
 6. Wait for the five install steps to finish.
 7. Let MAESTRO open in your browser.
-8. If you want xAI cloud mode, use the in-app key modal after launch.
+8. If you want cloud mode, use the in-app provider/key modal after launch.
 
 That is the full first-run process.
 
@@ -81,7 +81,7 @@ Read these files first:
 3. `.maestro-launch-status.txt`
 4. `.maestro-launch.log`
 
-For a clean validation on a fresh Windows machine or VM, use [docs/windows-pristine-validation.md](docs/windows-pristine-validation.md).
+For a clean validation on a fresh Windows machine or VM, use [docs/debug/windows-pristine-validation.md](../debug/windows-pristine-validation.md).
 
 If the installer does not continue past UAC, close it and try again by right-clicking `install.bat` and choosing `Run as administrator`.
 

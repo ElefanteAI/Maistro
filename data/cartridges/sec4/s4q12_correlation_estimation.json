@@ -2,62 +2,146 @@
   "cartridge_version": "6.1.0",
   "question_id": "s4q12",
   "question_type": "statistics",
-  "question_title": "Correlation Coefficient Estimation (Q12)",
-  "problem_text": "12. The following scatter plot is given.\n\nEstimate the linear correlation coefficient using the ellipse method.\n\nShow your work.",
-  "strategy_overview": "Use the ellipse estimation formula: r ≈ ±(1 − s/L), where s is the short axis and L is the long axis of the ellipse drawn around the scatter plot data. The sign matches the direction of correlation.",
+  "question_title": {
+    "en": "Correlation Coefficient Estimation (Q12)",
+    "fr": "Estimation du coefficient de corrélation (Q12)"
+  },
+  "problem_text": {
+    "en": "12. The following scatter plot is given.\n\nEstimate the linear correlation coefficient using the ellipse method.\n\nShow your work.",
+    "fr": "12. Le diagramme de dispersion suivant est donné.\n\nEstime le coefficient de corrélation linéaire en utilisant la méthode de l’ellipse.\n\nMontre ta démarche."
+  },
+  "strategy_overview": {
+    "en": "Use the ellipse estimation formula: r ≈ ±(1 − s/L), where s is the short axis and L is the long axis of the ellipse drawn around the scatter plot data. The sign matches the direction of correlation.",
+    "fr": "Utilise la formule d’estimation par l’ellipse : r ≈ ±(1 − s/L), où s est le petit axe et L est le grand axe de l’ellipse tracée autour des données du diagramme de dispersion. Le signe correspond à la direction de la corrélation."
+  },
   "final_answer": "r ≈ −0.75",
   "solution_path": [
-    "Step 1: Draw an ellipse around the data (exclude the outlier at far right)",
-    "Step 2: Measure the long axis (L) of the ellipse: L ≈ 4.8",
-    "Step 3: Measure the short axis (s) of the ellipse: s ≈ 1.2",
-    "Step 4: Apply the formula: r ≈ ±(1 − s/L) = ±(1 − 1.2/4.8)",
-    "Step 5: r ≈ ±(1 − 0.25) = ±0.75",
-    "Step 6: The correlation is negative (downward trend), so r ≈ −0.75"
+    {
+      "en": "Step 1: Draw an ellipse around the data (exclude the outlier at far right)",
+      "fr": "Étape 1 : Trace une ellipse autour des données (exclus la donnée aberrante à l’extrême droite)"
+    },
+    {
+      "en": "Step 2: Measure the long axis (L) of the ellipse: L ≈ 4.8",
+      "fr": "Étape 2 : Mesure le grand axe (L) de l’ellipse : L ≈ 4,8"
+    },
+    {
+      "en": "Step 3: Measure the short axis (s) of the ellipse: s ≈ 1.2",
+      "fr": "Étape 3 : Mesure le petit axe (s) de l’ellipse : s ≈ 1,2"
+    },
+    {
+      "en": "Step 4: Apply the formula: r ≈ ±(1 − s/L) = ±(1 − 1.2/4.8)",
+      "fr": "Étape 4 : Applique la formule : r ≈ ±(1 − s/L) = ±(1 − 1,2/4,8)"
+    },
+    {
+      "en": "Step 5: r ≈ ±(1 − 0.25) = ±0.75",
+      "fr": "Étape 5 : r ≈ ±(1 − 0,25) = ±0,75"
+    },
+    {
+      "en": "Step 6: The correlation is negative (downward trend), so r ≈ −0.75",
+      "fr": "Étape 6 : La corrélation est négative (tendance à la baisse), donc r ≈ −0,75"
+    }
   ],
   "global_config": {
     "units": "none",
     "locale": "quebec"
   },
   "conversation_anchors": {
-    "intro_hook": "Welcome! We need to estimate the correlation coefficient from this data.\n\n**Method**: The ellipse method — draw an ellipse around the data, and use the ratio of its axes.\n\nFirst: Look at the scatter plot. Does the trend go UPWARD or DOWNWARD?",
+    "intro_hook": {
+      "en": "Welcome! We need to estimate the correlation coefficient from this data.\n\n**Method**: The ellipse method — draw an ellipse around the data, and use the ratio of its axes.\n\nFirst: Look at the scatter plot. Does the trend go UPWARD or DOWNWARD?",
+      "fr": "Bienvenue! Nous devons estimer le coefficient de corrélation à partir de ces données.\n\n**Méthode** : La méthode de l’ellipse — trace une ellipse autour des données et utilise le rapport de ses axes.\n\nD’abord : Observe le diagramme de dispersion. La tendance est-elle à la HAUSSE ou à la BAISSE?"
+    },
     "novice_scaffold": {
-      "opening": "The ellipse method needs two measurements, but since you can't use a physical ruler on your screen, I'll provide them.",
-      "first_question": "**The ellipse around the data has long axis L ≈ 4.8 and short axis s ≈ 1.2. The formula is r ≈ ±(1 − s/L). What is 1.2 ÷ 4.8?**",
-      "options": "Calculate that fraction, then subtract from 1."
+      "opening": {
+        "en": "The ellipse method needs two measurements, but since you can't use a physical ruler on your screen, I'll provide them.",
+        "fr": "La méthode de l'ellipse nécessite deux mesures, mais comme tu ne peux pas utiliser de règle physique sur ton écran, je vais te les fournir."
+      },
+      "first_question": {
+        "en": "**The ellipse around the data has long axis L ≈ 4.8 and short axis s ≈ 1.2. The formula is r ≈ ±(1 − s/L). What is 1.2 ÷ 4.8?**",
+        "fr": "**L'ellipse autour des données a un grand axe L ≈ 4,8 et un petit axe s ≈ 1,2. La formule est r ≈ ±(1 − s/L). Que vaut 1,2 ÷ 4,8?**"
+      },
+      "options": {
+        "en": "Calculate that fraction, then subtract from 1.",
+        "fr": "Calcule cette fraction, puis soustrais de 1."
+      }
     },
     "engagement_response": {
-      "empathy": "Estimating correlation by hand feels weird — aren't calculators supposed to do this?",
-      "why_it_matters": "The ellipse method helps you develop intuition for what correlation looks like. In real life, being able to eyeball data strength and direction is a critical skill.",
+      "empathy": {
+        "en": "Estimating correlation by hand feels weird — aren't calculators supposed to do this?",
+        "fr": "Estimer une corrélation à la main, c'est bizarre — les calculatrices ne sont-elles pas censées faire ça?"
+      },
+      "why_it_matters": {
+        "en": "The ellipse method helps you develop intuition for what correlation looks like. In real life, being able to eyeball data strength and direction is a critical skill.",
+        "fr": "La méthode de l'ellipse t'aide à développer ton intuition de ce à quoi ressemble une corrélation. Dans la vraie vie, être capable d'évaluer à l'œil la force et la direction de données est une compétence essentielle."
+      },
       "choices": [
-        "**Skip** — move to the next problem",
-        "**Step by step** — I'll walk you through measuring the ellipse",
-        "Let's figure it out—what's the first thing you'd try?"
+        {
+          "en": "**Skip** — move to the next problem",
+          "fr": "**Passer** — passer au prochain problème"
+        },
+        {
+          "en": "**Step by step** — I'll walk you through measuring the ellipse",
+          "fr": "**Pas à pas** — je vais te guider pour mesurer l'ellipse"
+        },
+        {
+          "en": "Let's figure it out—what's the first thing you'd try?",
+          "fr": "Essayons de comprendre — quelle serait la première chose que tu tenterais?"
+        }
       ]
     },
     "clarification_responses": {
-      "ellipse_method": "Draw the tightest ellipse that contains all (or almost all) data points. Measure the short axis (s) and long axis (L). Then r ≈ ±(1 − s/L).",
-      "sign_of_r": "If the data trends downward (negative slope), r is negative. If upward, r is positive.",
-      "interpreting_r": "r = −0.72 means a moderately strong negative correlation. The closer |r| is to 1, the stronger the relationship."
+      "ellipse_method": {
+        "en": "Draw the tightest ellipse that contains all (or almost all) data points. Measure the short axis (s) and long axis (L). Then r ≈ ±(1 − s/L).",
+        "fr": "Dessine l'ellipse la plus serrée qui contient tous (ou presque tous) les points de données. Mesure le petit axe (s) et le grand axe (L). Ensuite, r ≈ ±(1 − s/L)."
+      },
+      "sign_of_r": {
+        "en": "If the data trends downward (negative slope), r is negative. If upward, r is positive.",
+        "fr": "Si les données tendent vers le bas (pente négative), r est négatif. Si vers le haut, r est positif."
+      },
+      "interpreting_r": {
+        "en": "r = −0.72 means a moderately strong negative correlation. The closer |r| is to 1, the stronger the relationship.",
+        "fr": "r = −0,72 signifie une corrélation négative modérément forte. Plus |r| est proche de 1, plus la relation est forte."
+      }
     }
   },
   "diagram": {
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"0 0 500 400\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"500\" height=\"400\" fill=\"#faf8f4\" rx=\"8\"/>\n<defs>\n<marker id=\"arR\" markerWidth=\"10\" markerHeight=\"8\" refX=\"9\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L10,4 L0,8 Z\" fill=\"#172121\"/></marker>\n</defs>\n<line x1=\"52\" y1=\"338\" x2=\"470\" y2=\"338\" stroke=\"#172121\" stroke-width=\"2\" marker-end=\"url(#arR)\"/>\n<line x1=\"70\" y1=\"356\" x2=\"70\" y2=\"40\" stroke=\"#172121\" stroke-width=\"2\"/>\n<path d=\"M 58,40 L 70,18 L 82,40 Z\" fill=\"#172121\"/>\n<text x=\"479\" y=\"356\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\" font-style=\"italic\">x</text>\n<text x=\"70\" y=\"14\" fill=\"#172121\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">y</text>\n<circle cx=\"93\" cy=\"90\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"100\" cy=\"112\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"114\" cy=\"98\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"121\" cy=\"128\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"137\" cy=\"118\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"147\" cy=\"143\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"159\" cy=\"132\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"174\" cy=\"162\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"183\" cy=\"145\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"198\" cy=\"176\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"211\" cy=\"168\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"223\" cy=\"201\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"241\" cy=\"186\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"249\" cy=\"217\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"266\" cy=\"203\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"277\" cy=\"231\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"294\" cy=\"219\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"307\" cy=\"248\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"324\" cy=\"238\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"339\" cy=\"267\" r=\"3.2\" fill=\"#172121\"/>\n<circle cx=\"430\" cy=\"88\" r=\"3.2\" fill=\"#172121\"/>\n</svg>",
-    "description": "Scatter plot with tilted ellipse for correlation estimation"
+    "description": {
+      "en": "Scatter plot with tilted ellipse for correlation estimation",
+      "fr": "Nuage de points avec ellipse inclinée pour l'estimation de la corrélation"
+    }
   },
   "guardrails": {
-    "leakage_patterns": [
-      "−0.75",
-      "-0.75",
-      "negative 0.75",
-      "answer is -0.75",
-      "r is about -0.75"
-    ]
+    "leakage_patterns": {
+      "en": [
+        "−0.75",
+        "-0.75",
+        "negative 0.75",
+        "answer is -0.75",
+        "r is about -0.75"
+      ],
+      "fr": [
+        "−0,75",
+        "-0,75",
+        "négatif 0,75",
+        "la réponse est -0,75",
+        "r est environ -0,75"
+      ]
+    }
   },
   "final_reflection": [
-    "Why is r negative for this scatter plot?",
-    "What does the ratio s/L tell you about the strength of correlation?",
-    "If s were very small (thin ellipse), what would that mean about the correlation?"
+    {
+      "en": "Why is r negative for this scatter plot?",
+      "fr": "Pourquoi r est-il négatif pour ce diagramme de dispersion?"
+    },
+    {
+      "en": "What does the ratio s/L tell you about the strength of correlation?",
+      "fr": "Que t’indique le rapport s/L sur la force de la corrélation?"
+    },
+    {
+      "en": "If s were very small (thin ellipse), what would that mean about the correlation?",
+      "fr": "Si s était très petit (ellipse mince), qu’est-ce que cela signifierait pour la corrélation?"
+    }
   ],
   "concept_order": [
     "understands_goal",
@@ -69,68 +153,138 @@
   ],
   "concepts": {
     "understands_goal": {
-      "description": "understands we use the ellipse method to estimate r",
-      "evidence_keywords": [
-        "correlation coefficient",
-        "ellipse method",
-        "estimate",
-        "r value",
-        "correlation",
-        "ellipse",
-        "scatter",
-        "oval",
-        "r",
-        "plot",
-        "data",
-        "points",
-        "trend",
-        "pattern"
-      ],
+      "description": {
+        "en": "understands we use the ellipse method to estimate r",
+        "fr": "comprend que l'on utilise la méthode de l'ellipse pour estimer r"
+      },
+      "evidence_keywords": {
+        "en": [
+          "correlation coefficient",
+          "ellipse method",
+          "estimate",
+          "r value",
+          "correlation",
+          "ellipse",
+          "scatter",
+          "oval",
+          "r",
+          "plot",
+          "data",
+          "points",
+          "trend",
+          "pattern"
+        ],
+        "fr": [
+          "coefficient de corrélation",
+          "méthode de l'ellipse",
+          "estimer",
+          "valeur r",
+          "corrélation",
+          "ellipse",
+          "nuage de points",
+          "ovale",
+          "r",
+          "graphique",
+          "données",
+          "points",
+          "tendance",
+          "patron"
+        ]
+      },
       "depends_on": [],
       "state": "UNLIT",
-      "formula_explanation": "The ellipse method estimates the linear correlation coefficient r.\n\nFormula: r ≈ ±(1 − s/L)\n• s = short axis of the ellipse\n• L = long axis of the ellipse\n• Sign matches the direction of correlation"
+      "formula_explanation": {
+        "en": "The ellipse method estimates the linear correlation coefficient r.\n\nFormula: r ≈ ±(1 − s/L)\n• s = short axis of the ellipse\n• L = long axis of the ellipse\n• Sign matches the direction of correlation",
+        "fr": "La méthode de l'ellipse estime le coefficient de corrélation linéaire r.\n\nFormule : r ≈ ±(1 − s/L)\n• s = petit axe de l'ellipse\n• L = grand axe de l'ellipse\n• Le signe correspond à la direction de la corrélation"
+      }
     },
     "identifies_direction": {
-      "description": "determines the correlation is negative (downward trend)",
-      "evidence_keywords": [
-        "negative",
-        "downward",
-        "decreasing",
-        "negative slope",
-        "down",
-        "falls",
-        "drops",
-        "inverse",
-        "negative correlation",
-        "going down",
-        "lower",
-        "goes lower",
-        "heading down",
-        "decreases",
-        "drifts lower",
-        "downhill"
-      ],
+      "description": {
+        "en": "determines the correlation is negative (downward trend)",
+        "fr": "détermine que la corrélation est négative (tendance à la baisse)"
+      },
+      "evidence_keywords": {
+        "en": [
+          "negative",
+          "downward",
+          "decreasing",
+          "negative slope",
+          "down",
+          "falls",
+          "drops",
+          "inverse",
+          "negative correlation",
+          "going down",
+          "lower",
+          "goes lower",
+          "heading down",
+          "decreases",
+          "drifts lower",
+          "downhill"
+        ],
+        "fr": [
+          "négative",
+          "vers le bas",
+          "décroissante",
+          "pente négative",
+          "bas",
+          "tombe",
+          "chute",
+          "inverse",
+          "corrélation négative",
+          "descend",
+          "plus bas",
+          "baisse",
+          "en baisse",
+          "diminue",
+          "dérive vers le bas",
+          "descente"
+        ]
+      },
       "depends_on": [],
       "state": "UNLIT",
-      "formula_explanation": "As x increases, y decreases → negative correlation → r will be negative."
+      "formula_explanation": {
+        "en": "As x increases, y decreases → negative correlation → r will be negative.",
+        "fr": "Quand x augmente, y diminue → corrélation négative → r sera négatif."
+      }
     },
     "measures_short_axis": {
-      "description": "measures the short axis of the ellipse: s ≈ 1.6",
-      "evidence_keywords": [
-        "1.2",
-        "short axis",
-        "width",
-        "minor axis",
-        "short",
-        "narrow",
-        "thin",
-        "width of ellipse",
-        "s = 1.2",
-        "s is 1.2",
-        "short like",
-        "narrow part",
-        "skinny"
-      ],
+      "description": {
+        "en": "measures the short axis of the ellipse: s ≈ 1.6",
+        "fr": "mesure l'axe court de l'ellipse : s ≈ 1,6"
+      },
+      "evidence_keywords": {
+        "en": [
+          "1.2",
+          "short axis",
+          "width",
+          "minor axis",
+          "short",
+          "narrow",
+          "thin",
+          "width of ellipse",
+          "s = 1.2",
+          "s is 1.2",
+          "short like",
+          "narrow part",
+          "skinny"
+        ],
+        "fr": [
+          "1,2",
+          "axe court",
+          "largeur",
+          "axe mineur",
+          "court",
+          "étroit",
+          "mince",
+          "largeur de l'ellipse",
+          "s = 1,2",
+          "s est 1,2",
+          "court comme",
+          "partie étroite",
+          "mince"
+        ]
+      },
       "depends_on": [],
       "state": "UNLIT",
       "numeric_validation": {
@@ -138,24 +292,46 @@
         "tolerance": 0.3,
         "feedback_if_wrong": "The short axis measures approximately 1.2 units."
       },
-      "formula_explanation": "Since you can't physically measure the screen, here are the measurements:\nThe short axis (s) — perpendicular to the trend — is approximately 1.2 units.\ns ≈ 1.2"
+      "formula_explanation": {
+        "en": "Since you can't physically measure the screen, here are the measurements:\nThe short axis (s) — perpendicular to the trend — is approximately 1.2 units.\ns ≈ 1.2",
+        "fr": "Puisqu'il est impossible de mesurer physiquement l'écran, voici les mesures :\nL'axe court (s) — perpendiculaire à la tendance — est d'environ 1,2 unités.\ns ≈ 1,2"
+      }
     },
     "measures_long_axis": {
-      "description": "measures the long axis of the ellipse: L ≈ 5.8",
-      "evidence_keywords": [
-        "4.8",
-        "long axis",
-        "length",
-        "major axis",
-        "long",
-        "tall",
-        "length of ellipse",
-        "L = 4.8",
-        "L is 4.8",
-        "long like",
-        "longest part",
-        "stretch"
-      ],
+      "description": {
+        "en": "measures the long axis of the ellipse: L ≈ 5.8",
+        "fr": "mesure l'axe long de l'ellipse : L ≈ 5,8"
+      },
+      "evidence_keywords": {
+        "en": [
+          "4.8",
+          "long axis",
+          "length",
+          "major axis",
+          "long",
+          "tall",
+          "length of ellipse",
+          "L = 4.8",
+          "L is 4.8",
+          "long like",
+          "longest part",
+          "stretch"
+        ],
+        "fr": [
+          "4,8",
+          "axe long",
+          "longueur",
+          "axe majeur",
+          "long",
+          "grand",
+          "longueur de l'ellipse",
+          "L = 4,8",
+          "L est 4,8",
+          "long comme",
+          "partie la plus longue",
+          "étirement"
+        ]
+      },
       "depends_on": [],
       "state": "UNLIT",
       "numeric_validation": {
@@ -163,25 +339,48 @@
         "tolerance": 0.3,
         "feedback_if_wrong": "The long axis measures approximately 4.8 units."
       },
-      "formula_explanation": "Since you can't physically measure the screen, here are the measurements:\nThe long axis (L) — along the trend direction — is approximately 4.8 units.\nL ≈ 4.8"
+      "formula_explanation": {
+        "en": "Since you can't physically measure the screen, here are the measurements:\nThe long axis (L) — along the trend direction — is approximately 4.8 units.\nL ≈ 4.8",
+        "fr": "Puisqu'il est impossible de mesurer physiquement l'écran, voici les mesures :\nL'axe long (L) — dans la direction de la tendance — est d'environ 4,8 unités.\nL ≈ 4,8"
+      }
     },
     "applies_formula": {
-      "description": "calculates |r| ≈ 1 − 1.6/5.8 ≈ 0.724",
-      "evidence_keywords": [
-        "0.75",
-        "1 minus",
-        "0.25",
-        "1 minus s over L",
-        "ratio",
-        "s/L",
-        "1 - s/L",
-        "1 - 0.25",
-        "1.2/4.8",
-        "1.2 divided by 4.8",
-        "0.7",
-        "1 - 0.3",
-        "0.3"
-      ],
+      "description": {
+        "en": "calculates |r| ≈ 1 − 1.6/5.8 ≈ 0.724",
+        "fr": "calcule |r| ≈ 1 − 1,6/5,8 ≈ 0,724"
+      },
+      "evidence_keywords": {
+        "en": [
+          "0.75",
+          "1 minus",
+          "0.25",
+          "1 minus s over L",
+          "ratio",
+          "s/L",
+          "1 - s/L",
+          "1 - 0.25",
+          "1.2/4.8",
+          "1.2 divided by 4.8",
+          "0.7",
+          "1 - 0.3",
+          "0.3"
+        ],
+        "fr": [
+          "0,75",
+          "1 moins",
+          "0,25",
+          "1 moins s sur L",
+          "rapport",
+          "s/L",
+          "1 - s/L",
+          "1 - 0,25",
+          "1,2/4,8",
+          "1,2 divisé par 4,8",
+          "0,7",
+          "1 - 0,3",
+          "0,3"
+        ]
+      },
       "depends_on": [
         "understands_goal"
       ],
@@ -191,38 +390,269 @@
         "tolerance": 0.1,
         "feedback_if_wrong": "1 - s/L = 1 - 1.2/4.8 = 1 - 0.25 = 0.75"
       },
-      "formula_explanation": "|r| ≈ 1 − s/L = 1 − 1.2/4.8 = 1 − 0.25 = 0.75"
+      "formula_explanation": {
+        "en": "|r| ≈ 1 − s/L = 1 − 1.2/4.8 = 1 − 0.25 = 0.75",
+        "fr": "|r| ≈ 1 − s/L = 1 − 1,2/4,8 = 1 − 0,25 = 0,75"
+      }
     },
     "assigns_sign": {
-      "description": "assigns negative sign to get r ≈ −0.72",
-      "evidence_keywords": [
-        "-0.75",
-        "negative",
-        "−0.75",
-        "minus",
-        "negative r",
-        "r is negative",
-        "r = -0.75",
-        "negative 0.75",
-        "minus 0.75",
-        "-0.7",
-        "−0.7",
-        "negative 0.7"
-      ],
+      "description": {
+        "en": "assigns negative sign to get r ≈ −0.72",
+        "fr": "attribue le signe négatif pour obtenir r ≈ −0,72"
+      },
+      "evidence_keywords": {
+        "en": [
+          "-0.75",
+          "negative",
+          "−0.75",
+          "minus",
+          "negative r",
+          "r is negative",
+          "r = -0.75",
+          "negative 0.75",
+          "minus 0.75",
+          "-0.7",
+          "−0.7",
+          "negative 0.7"
+        ],
+        "fr": [
+          "-0,75",
+          "négatif",
+          "−0,75",
+          "moins",
+          "r négatif",
+          "r est négatif",
+          "r = -0,75",
+          "négatif 0,75",
+          "moins 0,75",
+          "-0,7",
+          "−0,7",
+          "négatif 0,7"
+        ]
+      },
       "depends_on": [
         "understands_goal"
       ],
       "state": "BLOCKED",
-      "auto_celebrate": "Correct! r ≈ −0.75, a moderately strong negative correlation. Nice work with the ellipse method!",
+      "auto_celebrate": {
+        "en": "Correct! r ≈ −0.75, a moderately strong negative correlation. Nice work with the ellipse method!",
+        "fr": "Correct! r ≈ −0,75, une corrélation négative modérément forte. Beau travail avec la méthode de l'ellipse!"
+      },
       "numeric_validation": {
         "expected": -0.75,
         "tolerance": 0.1,
         "feedback_if_wrong": "The trend is negative, so r = -0.75."
       },
-      "formula_explanation": "The trend is negative, so r = −|r| = −0.75"
+      "formula_explanation": {
+        "en": "The trend is negative, so r = −|r| = −0.75",
+        "fr": "La tendance est négative, donc r = −|r| = −0,75"
+      }
     }
   },
-  "concept_tag": "Statistics — Correlation coefficient estimation",
-  "study_tip": "Exclude the outlier and construct the smallest rectangle around the remaining points, aligned with their 'flow.' Use the ellipse method: r ≈ ±(1 − short/long).",
-  "diagram_visible": true
+  "concept_tag": {
+    "en": "Statistics — Correlation coefficient estimation",
+    "fr": "Statistique — Estimation du coefficient de corrélation"
+  },
+  "study_tip": {
+    "en": "Exclude the outlier and construct the smallest rectangle around the remaining points, aligned with their 'flow.' Use the ellipse method: r ≈ ±(1 − short/long).",
+    "fr": "Exclus la donnée aberrante et construis le plus petit rectangle possible autour des points restants, en l’alignant sur leur « flux ». Utilise la méthode de l’ellipse : r ≈ ±(1 − petit axe/grand axe)."
+  },
+  "diagram_visible": true,
+  "i18n": {
+    "supported_locales": [
+      "en",
+      "fr"
+    ],
+    "fr_complete": false,
+    "translation_provenance": {
+      "question_title": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "problem_text": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "strategy_overview": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "study_tip": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concept_tag": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[3]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[4]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "solution_path[5]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "final_reflection[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.intro_hook": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.opening": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.first_question": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.novice_scaffold.options": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.empathy": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.why_it_matters": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[0]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[1]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.engagement_response.choices[2]": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.ellipse_method": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.sign_of_r": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "conversation_anchors.clarification_responses.interpreting_r": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "diagram.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.understands_goal.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.identifies_direction.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.identifies_direction.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.identifies_direction.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.measures_short_axis.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.measures_short_axis.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.measures_short_axis.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.measures_long_axis.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.measures_long_axis.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.measures_long_axis.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_formula.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_formula.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.applies_formula.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.assigns_sign.evidence_keywords": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.assigns_sign.description": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.assigns_sign.formula_explanation": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "concepts.assigns_sign.auto_celebrate": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      },
+      "guardrails.leakage_patterns": {
+        "source": "llm:deepseek:deepseek-v4-pro",
+        "reviewed": false
+      }
+    }
+  }
 }
