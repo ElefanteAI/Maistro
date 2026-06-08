@@ -18,6 +18,13 @@ Proof-first: a failure or verifier points here as the next step. Also browse-fir
 | [macos-install-audit-2026-03-30.md](macos-install-audit-2026-03-30.md) | Frozen audit (paths predate the docs restructure; do not rewrite) |
 | [s4q07-source-conflict-2026-06-04.md](s4q07-source-conflict-2026-06-04.md) | Cartridge source/math conflict for strict quadratic inequality endpoints |
 | [s3q01-simulator-feedback-2026-06-08.md](s3q01-simulator-feedback-2026-06-08.md) | Simulator-discovered leakage and concept-detection feedback for S3Q01 |
+| [s3q02-simulator-feedback-2026-06-08.md](s3q02-simulator-feedback-2026-06-08.md) | Simulator-discovered ASCII exponent evidence gap for S3Q02 trinomial multiplication |
+| [s3q12-simulator-feedback-2026-06-08.md](s3q12-simulator-feedback-2026-06-08.md) | Simulator-discovered opening evidence gap and over-broad keyword for S3Q12 |
+| [s3q15-simulator-feedback-2026-06-08.md](s3q15-simulator-feedback-2026-06-08.md) | Simulator-discovered linear-rule opening evidence gap and over-broad final triggers for S3Q15 |
+| [s3q17-simulator-feedback-2026-06-08.md](s3q17-simulator-feedback-2026-06-08.md) | Simulator-discovered opening evidence gap and over-broad progress triggers for S3Q17 |
+| [s3q18-simulator-feedback-2026-06-08.md](s3q18-simulator-feedback-2026-06-08.md) | Simulator-discovered opening concept mismatch for S3Q18 algebra work |
+| [s3q19-source-conflict-2026-06-08.md](s3q19-source-conflict-2026-06-08.md) | Cartridge source/math conflict discovered by Sec 3 English simulator runs |
+| [s3q20-simulator-feedback-2026-06-08.md](s3q20-simulator-feedback-2026-06-08.md) | Simulator-discovered source-diagram wording and exact-radical evidence gaps for S3Q20 |
 
 ## Adding a debug entry
 

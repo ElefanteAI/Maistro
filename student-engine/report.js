@@ -1,0 +1,385 @@
+#!/usr/bin/env node
+// Student Engine Report Extractor
+// Converts saved simulator JSON into a question-level learning report.
+
+import { readFile } from 'fs/promises';
+
+function parseArgs() {
+  const args = process.argv.slice(2);
+  const parsed = {
+    file: null,
+    format: 'markdown',
+    help: false,
+  };
+
+  for (let i = 0; i < args.length; i++) {
+    switch (args[i]) {
+      case '--json':
+        parsed.format = 'json';
+        break;
+      case '--markdown':
+      case '--md':
+        parsed.format = 'markdown';
+        break;
+      case '--help':
+      case '-h':
+        parsed.help = true;
+        break;
+      default:
+        if (!parsed.file) parsed.file = args[i];
+        break;
+    }
+  }
+  return parsed;
+}
+
+function printHelp() {
+  console.log(`
+MAESTRO Student Simulation Report
+
+USAGE:
+  node student-engine/report.js <saved-report.json> [--markdown|--json]
+
+EXAMPLES:
+  node student-engine/report.js student-engine/results/sim_batch_sec3_en_2026-06-08T20-16-36.json
+  node student-engine/report.js student-engine/results/sim_batch_sec3_en_2026-06-08T20-16-36.json --json
+`);
+}
+
+function compact(text, limit = 180) {
+  const value = String(text || '').replace(/\s+/g, ' ').trim();
+  return value.length > limit ? `${value.slice(0, limit - 3)}...` : value;
+}
+
+function pct(numerator, denominator) {
+  if (!denominator) return 0;
+  return Number((numerator / denominator).toFixed(3));
+}
+
+function increment(map, key, by = 1) {
+  map[key] = (map[key] || 0) + by;
+}
+
+function getLastByRole(log, role) {
+  return [...(log || [])].reverse().find(entry => entry.role === role)?.content || '';
+}
+
+function blockedConcepts(summary) {
+  return Object.entries(summary.final_concept_states || {})
+    .filter(([, state]) => state === 'BLOCKED')
+    .map(([id]) => id);
+}
+
+function unlitConcepts(summary) {
+  return Object.entries(summary.final_concept_states || {})
+    .filter(([, state]) => state === 'UNLIT')
+    .map(([id]) => id);
+}
+
+function summarizeRun(run) {
+  const summary = run.summary || {};
+  const evaluation = run.evaluation || {};
+  const metrics = evaluation.metrics || {};
+  const findings = evaluation.findings || [];
+  const categories = [...new Set(findings.map(f => f.category))];
+
+  const runSummary = {
+    persona: summary.persona || 'unknown',
+    completed: Boolean(summary.completed),
+    stale_exit: Boolean(summary.stale_exit),
+    turns_used: Number(summary.turns_used || 0),
+    max_turns: Number(summary.max_turns || 0),
+    final_lit: Number(summary.final_lit || 0),
+    total_concepts: Number(summary.total_concepts || 0),
+    verdict: evaluation.verdict || 'none',
+    overall_score: evaluation.overall_score || null,
+    stale_turn_ratio: Number(metrics.stale_turn_ratio || 0),
+    max_stale_streak: Number(metrics.max_stale_streak || 0),
+    concepts_per_turn: Number(metrics.concepts_per_turn || 0),
+    leakage_hits: Number(metrics.leakage_hits || 0),
+    finding_categories: categories,
+    blocked: blockedConcepts(summary),
+    unlit: unlitConcepts(summary),
+    last_student: compact(getLastByRole(run.log, 'student')),
+    last_tutor: compact(getLastByRole(run.log, 'tutor'), 220),
+    findings: findings.map(f => ({
+      severity: f.severity,
+      category: f.category,
+      message: f.message,
+    })),
+  };
+  runSummary.learning = runLearning(runSummary);
+  return runSummary;
+}
+
+function runLearning(run) {
+  if (run.final_lit === 0 && run.total_concepts > 0) {
+    return 'Zero concept progress: first concept evidence, validation, or scaffold is not accepting real student work.';
+  }
+  if (!run.completed && run.blocked.length) {
+    return `Stopped before mastery at ${run.blocked[0]}; inspect evidence and scaffold for that concept.`;
+  }
+  if (!run.completed) {
+    return 'Incomplete run without a clear blocked concept; inspect transcript and runtime state.';
+  }
+  if (run.stale_turn_ratio > 0.3) {
+    return 'Completed, but with high no-progress turns; tutor is not advancing concepts efficiently.';
+  }
+  if (run.concepts_per_turn < 0.4) {
+    return 'Completed, but concept progress per turn is below target.';
+  }
+  return 'Completed within deterministic KPI watch range.';
+}
+
+function questionPriority(question) {
+  if (question.completed === 0) return 'critical';
+  if (question.fail > 1 || question.zero_concept_runs > 0) return 'high';
+  if (question.fail > 0 || question.avg_stale_turn_ratio > 0.3) return 'medium';
+  return 'watch';
+}
+
+function likelyRootCause(question) {
+  if (question.zero_concept_runs > 0) {
+    return 'Opening concept/evidence mismatch: at least one student did meaningful work, but no concepts lit.';
+  }
+  if (question.fail > 1) {
+    return 'Concept bottleneck: multiple personas stall before completion.';
+  }
+  if (question.avg_stale_turn_ratio > 0.3) {
+    return 'Tutor progress inefficiency: students complete, but many turns do not advance concepts.';
+  }
+  return 'No immediate root-cause signal from deterministic report.';
+}
+
+function statusLabel(run) {
+  if (run.completed) return 'complete';
+  if (run.stale_exit) return 'stale-exit';
+  return 'incomplete';
+}
+
+function conceptList(run) {
+  if (run.blocked.length) return run.blocked.join(', ');
+  if (run.unlit.length) return run.unlit.join(', ');
+  return '-';
+}
+
+function recommendedAction(question) {
+  if (question.zero_concept_runs > 0) {
+    return 'Inspect the first BLOCKED concept, evidence keywords, validation patterns, and novice scaffold.';
+  }
+  if (question.fail > 0) {
+    return 'Inspect failed persona transcripts and add missing evidence pathways or shorter scaffolds.';
+  }
+  if (question.avg_stale_turn_ratio > 0.3) {
+    return 'Review no-progress turns; tighten tutor prompt or concept granularity.';
+  }
+  return 'Keep as baseline evidence; no urgent action.';
+}
+
+function buildReport(savedReport) {
+  const runs = savedReport.full_logs || [];
+  const overall = {
+    generated: savedReport.generated || null,
+    label: savedReport.label || null,
+    total_runs: runs.length,
+    completed: 0,
+    concepts_lit: 0,
+    concepts_total: 0,
+    total_turns: 0,
+    leakage_hits: 0,
+    runtime_errors: 0,
+    verdicts: {},
+    finding_categories: {},
+  };
+
+  const byPersona = new Map();
+  const byQuestion = new Map();
+
+  for (const run of runs) {
+    const summary = run.summary || {};
+    const evaluation = run.evaluation || {};
+    const metrics = evaluation.metrics || {};
+    const qid = summary.cartridge_id || 'unknown';
+    const persona = summary.persona || 'unknown';
+    const runSummary = summarizeRun(run);
+
+    overall.completed += summary.completed ? 1 : 0;
+    overall.concepts_lit += Number(summary.final_lit || 0);
+    overall.concepts_total += Number(summary.total_concepts || 0);
+    overall.total_turns += Number(summary.turns_used || 0);
+    overall.leakage_hits += Number(metrics.leakage_hits || 0);
+    overall.runtime_errors += summary.error ? 1 : 0;
+    increment(overall.verdicts, evaluation.verdict || 'none');
+    for (const finding of evaluation.findings || []) {
+      increment(overall.finding_categories, finding.category || 'unknown');
+    }
+
+    if (!byPersona.has(persona)) {
+      byPersona.set(persona, {
+        persona,
+        total: 0,
+        completed: 0,
+        fail: 0,
+        review: 0,
+        pass: 0,
+        concepts_lit: 0,
+        concepts_total: 0,
+      });
+    }
+    const p = byPersona.get(persona);
+    p.total++;
+    p.completed += summary.completed ? 1 : 0;
+    p[evaluation.verdict || 'none'] = (p[evaluation.verdict || 'none'] || 0) + 1;
+    p.concepts_lit += Number(summary.final_lit || 0);
+    p.concepts_total += Number(summary.total_concepts || 0);
+
+    if (!byQuestion.has(qid)) {
+      byQuestion.set(qid, {
+        cartridge_id: qid,
+        title: summary.cartridge_title || qid,
+        total: 0,
+        completed: 0,
+        fail: 0,
+        review: 0,
+        pass: 0,
+        concepts_lit: 0,
+        concepts_total: 0,
+        leakage_hits: 0,
+        stale_turn_ratio_sum: 0,
+        max_stale_streak: 0,
+        zero_concept_runs: 0,
+        failed_runs: [],
+        review_runs: [],
+        runs: [],
+      });
+    }
+    const q = byQuestion.get(qid);
+    q.total++;
+    q.completed += summary.completed ? 1 : 0;
+    q[evaluation.verdict || 'none'] = (q[evaluation.verdict || 'none'] || 0) + 1;
+    q.concepts_lit += Number(summary.final_lit || 0);
+    q.concepts_total += Number(summary.total_concepts || 0);
+    q.leakage_hits += Number(metrics.leakage_hits || 0);
+    q.stale_turn_ratio_sum += Number(metrics.stale_turn_ratio || 0);
+    q.max_stale_streak = Math.max(q.max_stale_streak, Number(metrics.max_stale_streak || 0));
+    q.zero_concept_runs += Number(summary.final_lit || 0) === 0 ? 1 : 0;
+    q.runs.push(runSummary);
+    if (!summary.completed || evaluation.verdict === 'fail') q.failed_runs.push(runSummary);
+    else if (evaluation.verdict === 'review') q.review_runs.push(runSummary);
+  }
+
+  overall.completion_rate = pct(overall.completed, overall.total_runs);
+  overall.concept_mastery_rate = pct(overall.concepts_lit, overall.concepts_total);
+
+  const personas = [...byPersona.values()].map(p => ({
+    ...p,
+    completion_rate: pct(p.completed, p.total),
+    concept_mastery_rate: pct(p.concepts_lit, p.concepts_total),
+  }));
+
+  const questions = [...byQuestion.values()]
+    .map(q => {
+      const avg = q.total ? Number((q.stale_turn_ratio_sum / q.total).toFixed(3)) : 0;
+      const question = {
+        ...q,
+        avg_stale_turn_ratio: avg,
+      };
+      question.priority = questionPriority(question);
+      question.likely_root_cause = likelyRootCause(question);
+      question.recommended_action = recommendedAction(question);
+      delete question.stale_turn_ratio_sum;
+      return question;
+    })
+    .sort((a, b) => a.cartridge_id.localeCompare(b.cartridge_id));
+
+  return { overall, personas, questions };
+}
+
+function renderMarkdown(report, sourceFile) {
+  const lines = [];
+  lines.push('# Student Simulation Learning Report');
+  lines.push('');
+  lines.push(`Source: \`${sourceFile}\``);
+  lines.push(`Generated: ${report.overall.generated || 'unknown'}`);
+  lines.push(`Label: ${report.overall.label || 'unknown'}`);
+  lines.push('');
+  lines.push('## Overall');
+  lines.push('');
+  lines.push(`- Runs: ${report.overall.total_runs}`);
+  lines.push(`- Completed: ${report.overall.completed}/${report.overall.total_runs} (${Math.round(report.overall.completion_rate * 100)}%)`);
+  lines.push(`- Concepts lit: ${report.overall.concepts_lit}/${report.overall.concepts_total} (${Math.round(report.overall.concept_mastery_rate * 100)}%)`);
+  lines.push(`- Leakage hits: ${report.overall.leakage_hits}`);
+  lines.push(`- Runtime errors: ${report.overall.runtime_errors}`);
+  lines.push(`- Verdicts: ${Object.entries(report.overall.verdicts).map(([k, v]) => `${k}=${v}`).join(', ')}`);
+  lines.push(`- Finding categories: ${Object.entries(report.overall.finding_categories).map(([k, v]) => `${k}=${v}`).join(', ') || 'none'}`);
+  lines.push('');
+  lines.push('## By Persona');
+  lines.push('');
+  lines.push('| Persona | Completed | Concept Mastery | Verdicts |');
+  lines.push('|---|---:|---:|---|');
+  for (const p of report.personas) {
+    const verdicts = ['pass', 'review', 'fail']
+      .map(v => `${v}:${p[v] || 0}`)
+      .join(', ');
+    lines.push(`| ${p.persona} | ${p.completed}/${p.total} | ${p.concepts_lit}/${p.concepts_total} | ${verdicts} |`);
+  }
+  lines.push('');
+  lines.push('## By Question');
+  lines.push('');
+  lines.push('| Question | Priority | Completed | Concepts | Verdicts | Avg Stale | Main Learning |');
+  lines.push('|---|---|---:|---:|---|---:|---|');
+  for (const q of report.questions) {
+    const verdicts = `pass:${q.pass || 0}, review:${q.review || 0}, fail:${q.fail || 0}`;
+    lines.push(`| ${q.cartridge_id} | ${q.priority} | ${q.completed}/${q.total} | ${q.concepts_lit}/${q.concepts_total} | ${verdicts} | ${q.avg_stale_turn_ratio} | ${q.likely_root_cause} |`);
+  }
+  lines.push('');
+  lines.push('## Bug Candidates');
+  lines.push('');
+  for (const q of report.questions.filter(q => q.priority !== 'watch')) {
+    lines.push(`### ${q.cartridge_id} - ${q.priority}`);
+    lines.push('');
+    lines.push(`- Result: ${q.completed}/${q.total} completed; concepts ${q.concepts_lit}/${q.concepts_total}; leakage ${q.leakage_hits}`);
+    lines.push(`- Likely root cause: ${q.likely_root_cause}`);
+    lines.push(`- Recommended action: ${q.recommended_action}`);
+    for (const run of q.failed_runs) {
+      lines.push(`- Failed run: ${run.persona}, concepts ${run.final_lit}/${run.total_concepts}, stale ${run.stale_turn_ratio}, blocked: ${run.blocked.join(', ') || '-'}`);
+      lines.push(`  - Last student: ${run.last_student || '-'}`);
+      lines.push(`  - Last tutor: ${run.last_tutor || '-'}`);
+    }
+    lines.push('');
+  }
+
+  lines.push('## Interaction Details');
+  lines.push('');
+  for (const q of report.questions) {
+    lines.push(`### ${q.cartridge_id} - ${q.priority}`);
+    lines.push('');
+    lines.push('| Persona | Outcome | Concepts | Turns | Stale | Blocked / Unlit | Learning |');
+    lines.push('|---|---|---:|---:|---:|---|---|');
+    for (const run of q.runs) {
+      lines.push(`| ${run.persona} | ${statusLabel(run)} / ${run.verdict} | ${run.final_lit}/${run.total_concepts} | ${run.turns_used}/${run.max_turns} | ${run.stale_turn_ratio} | ${conceptList(run)} | ${run.learning} |`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+async function main() {
+  const args = parseArgs();
+  if (args.help || !args.file) {
+    printHelp();
+    process.exit(args.help ? 0 : 1);
+  }
+  const saved = JSON.parse(await readFile(args.file, 'utf8'));
+  const report = buildReport(saved);
+  if (args.format === 'json') {
+    console.log(JSON.stringify(report, null, 2));
+  } else {
+    console.log(renderMarkdown(report, args.file));
+  }
+}
+
+main().catch(err => {
+  console.error(`Report failed: ${err.message}`);
+  process.exit(1);
+});

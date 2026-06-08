@@ -14,7 +14,7 @@
     "en": "For each group: (1) compute the mean, (2) compute Q3 using the median-of-upper-half method, (3) apply both criteria simultaneously. Students must satisfy BOTH conditions to qualify.",
     "fr": "Pour chaque groupe : (1) calculer la moyenne, (2) calculer Q3 en utilisant la méthode de la médiane de la moitié supérieure, (3) appliquer les deux critères simultanément. Les élèves doivent satisfaire AUX DEUX conditions pour être admissibles."
   },
-  "final_answer": "5 students from each group",
+  "final_answer": "5 students from Group 1 and 3 students from Group 2",
   "solution_path": [
     {
       "en": "Step 1: Both groups have n = 21 students (data is already sorted)",
@@ -73,12 +73,12 @@
       "fr": "Étape 14 : Q3 du groupe 2 = moyenne des 5e et 6e de la moitié supérieure = (89 + 89)/2 = 89"
     },
     {
-      "en": "Step 15: From the 7, those strictly above Q3 = 89 are: 90, 91, 98. But 86 is also excluded (below Q3). Per the source answer key, 5 students qualify from Group 2",
-      "fr": "Étape 15 : Parmi les 7, ceux strictement au-dessus de Q3 = 89 sont : 90, 91, 98. Mais 86 est aussi exclu (en dessous de Q3). Selon le corrigé source, 5 élèves du groupe 2 sont admissibles."
+      "en": "Step 15: From the 7 students who pass the mean criterion in Group 2, 86 is below Q3 and the three 89s are equal to Q3, not above it. Only 90, 91, and 98 are strictly above Q3 = 89 → 3 qualify from Group 2",
+      "fr": "Étape 15 : Parmi les 7 élèves du groupe 2 qui satisfont au critère de la moyenne, 86 est sous Q3 et les trois 89 sont égaux à Q3, pas au-dessus. Seuls 90, 91 et 98 sont strictement au-dessus de Q3 = 89 → 3 élèves sont admissibles dans le groupe 2"
     },
     {
-      "en": "Step 16: Answer: 5 students from Group 1 and 5 students from Group 2",
-      "fr": "Étape 16 : Réponse : 5 élèves du groupe 1 et 5 élèves du groupe 2"
+      "en": "Step 16: Answer: 5 students from Group 1 and 3 students from Group 2",
+      "fr": "Étape 16 : Réponse : 5 élèves du groupe 1 et 3 élèves du groupe 2"
     }
   ],
   "global_config": {
@@ -158,18 +158,24 @@
   "guardrails": {
     "leakage_patterns": {
       "en": [
-        "5 from each",
-        "five students",
-        "5 students from",
+        "5 from Group 1 and 3 from Group 2",
+        "5 students from Group 1 and 3 students from Group 2",
+        "5 and 3",
+        "3 students from Group 2",
+        "three students from Group 2",
+        "90, 91, 98",
         "80.48",
         "77.48",
         "87.5",
         "Q3 is 89"
       ],
       "fr": [
-        "5 de chaque",
-        "cinq élèves",
-        "5 élèves de",
+        "5 du groupe 1 et 3 du groupe 2",
+        "5 élèves du groupe 1 et 3 élèves du groupe 2",
+        "5 et 3",
+        "3 élèves du groupe 2",
+        "trois élèves du groupe 2",
+        "90, 91, 98",
         "80,48",
         "77,48",
         "87,5",
@@ -196,6 +202,10 @@
     "computes_means",
     "applies_mean_filter",
     "computes_Q3",
+    "counts_group1_qualifiers",
+    "computes_group2_mean",
+    "applies_group2_mean_filter",
+    "computes_group2_Q3",
     "applies_both_criteria"
   ],
   "concepts": {
@@ -208,15 +218,46 @@
         "en": [
           "both criteria",
           "both conditions",
+          "two conditions",
           "above Q3",
+          "above the third quartile",
           "8 above mean",
+          "8 marks above",
+          "at least 8 marks above",
+          "third quartile and average",
+          "third quartile and class average",
+          "average and third quartile",
+          "mean and Q3",
+          "both the mean and Q3",
+          "Q3 and the mean",
+          "Q3 and mean",
+          "students from each group",
+          "find the average",
+          "find the mean",
+          "mean first",
+          "average first",
           "qualify"
         ],
         "fr": [
           "les deux critères",
           "les deux conditions",
+          "deux conditions",
           "au-dessus du Q3",
+          "au-dessus du troisième quartile",
           "8 au-dessus de la moyenne",
+          "8 points au-dessus",
+          "au moins 8 points au-dessus",
+          "troisième quartile et moyenne",
+          "troisième quartile et moyenne de classe",
+          "moyenne et troisième quartile",
+          "moyenne et Q3",
+          "à la fois la moyenne et Q3",
+          "Q3 et la moyenne",
+          "Q3 et moyenne",
+          "élèves de chaque groupe",
+          "trouver la moyenne",
+          "calculer la moyenne",
+          "moyenne d'abord",
           "se qualifier"
         ]
       },
@@ -229,25 +270,27 @@
     },
     "computes_means": {
       "description": {
-        "en": "computes Group 1 mean ≈ 80.48 and Group 2 mean ≈ 77.48",
-        "fr": "calcule la moyenne du groupe 1 ≈ 80,48 et la moyenne du groupe 2 ≈ 77,48"
+        "en": "computes Group 1 mean ≈ 80.48",
+        "fr": "calcule la moyenne du groupe 1 ≈ 80,48"
       },
       "evidence_keywords": {
         "en": [
           "80.48",
-          "77.48",
+          "80.47",
+          "80.5",
           "1690",
-          "1627",
-          "mean",
-          "average"
+          "1690/21",
+          "1690 divided by 21",
+          "sum is 1690"
         ],
         "fr": [
           "80,48",
-          "77,48",
+          "80,47",
+          "80,5",
           "1690",
-          "1627",
-          "moyenne",
-          "moyenne"
+          "1690/21",
+          "1690 divisé par 21",
+          "somme est 1690"
         ]
       },
       "depends_on": [
@@ -255,8 +298,8 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48\nGroup 2: sum = 1627, mean = 1627/21 ≈ 77.48",
-        "fr": "Groupe 1 : somme = 1690, moyenne = 1690/21 ≈ 80,48\nGroupe 2 : somme = 1627, moyenne = 1627/21 ≈ 77,48"
+        "en": "Group 1: sum = 1690, mean = 1690/21 ≈ 80.48",
+        "fr": "Groupe 1 : somme = 1690, moyenne = 1690/21 ≈ 80,48"
       },
       "numeric_validation": {
         "expected": 80.48,
@@ -276,23 +319,29 @@
     },
     "applies_mean_filter": {
       "description": {
-        "en": "applies the 'at least 8 above average' criterion — G1: threshold 88.48 → 5 students, G2: threshold 85.48 → 7 students",
-        "fr": "applique le critère « au moins 8 au-dessus de la moyenne » — G1 : seuil 88,48 → 5 élèves, G2 : seuil 85,48 → 7 élèves"
+        "en": "applies the Group 1 'at least 8 above average' criterion: threshold 88.48 → marks 89 or higher",
+        "fr": "applique le critère du groupe 1 « au moins 8 au-dessus de la moyenne » : seuil 88,48 → notes de 89 ou plus"
       },
       "evidence_keywords": {
         "en": [
           "88.48",
-          "85.48",
-          "5 students",
-          "7 students",
-          "above average"
+          "88.5",
+          "mean + 8",
+          "average + 8",
+          "89 or above",
+          "89 or higher",
+          "above 88.48",
+          "above 88.5"
         ],
         "fr": [
           "88,48",
-          "85,48",
-          "5 élèves",
-          "7 élèves",
-          "au-dessus de la moyenne"
+          "88,5",
+          "moyenne + 8",
+          "moyenne plus 8",
+          "89 ou plus",
+          "89 ou davantage",
+          "au-dessus de 88,48",
+          "au-dessus de 88,5"
         ]
       },
       "depends_on": [
@@ -300,8 +349,8 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5\nGroup 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7",
-        "fr": "Groupe 1 : moyenne + 8 = 88,48 → élèves au-dessus : 89, 90, 92, 94, 96 → 5\nGroupe 2 : moyenne + 8 = 85,48 → élèves au-dessus : 86, 89, 89, 89, 90, 91, 98 → 7"
+        "en": "Group 1: mean + 8 = 88.48 → students above: 89, 90, 92, 94, 96 → 5",
+        "fr": "Groupe 1 : moyenne + 8 = 88,48 → élèves au-dessus : 89, 90, 92, 94, 96 → 5"
       },
       "misconceptions": {
         "wrong_threshold_calculation": {
@@ -316,32 +365,36 @@
     },
     "computes_Q3": {
       "description": {
-        "en": "computes Q3 for each group — G1: Q3 = 87.5, G2: Q3 = 89",
-        "fr": "calcule le Q3 pour chaque groupe — G1 : Q3 = 87,5, G2 : Q3 = 89"
+        "en": "computes Group 1 Q3 = 87.5",
+        "fr": "calcule le Q3 du groupe 1 = 87,5"
       },
       "evidence_keywords": {
         "en": [
           "87.5",
-          "Q3",
-          "third quartile",
-          "upper half",
-          "median"
+          "Q3 = 87.5",
+          "Q3 is 87.5",
+          "(86+89)/2",
+          "86 and 89",
+          "between 86 and 89",
+          "5th and 6th"
         ],
         "fr": [
           "87,5",
-          "Q3",
-          "troisième quartile",
-          "moitié supérieure",
-          "médiane"
+          "Q3 = 87,5",
+          "Q3 est 87,5",
+          "(86+89)/2",
+          "86 et 89",
+          "entre 86 et 89",
+          "5e et 6e"
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "applies_mean_filter"
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "n = 21 → median is 11th value = 79 for both groups\nUpper half = values at positions 12–21 (10 values)\nQ3 = average of 5th and 6th values in upper half\n\nGroup 1 upper: 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87.5\nGroup 2 upper: 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89",
-        "fr": "n = 21 → la médiane est la 11e valeur = 79 pour les deux groupes\nMoitié supérieure = valeurs aux positions 12 à 21 (10 valeurs)\nQ3 = moyenne des 5e et 6e valeurs de la moitié supérieure\n\nGroupe 1 moitié sup. : 80 81 82 84 86 89 90 92 94 96 → Q3 = (86+89)/2 = 87,5\nGroupe 2 moitié sup. : 80 82 84 86 89 89 89 90 91 98 → Q3 = (89+89)/2 = 89"
+        "en": "Group 1: n = 21 → median is 11th value = 79. Upper half = positions 12–21. Q3 = average of 5th and 6th values in upper half: (86+89)/2 = 87.5.",
+        "fr": "Groupe 1 : n = 21 → la médiane est la 11e valeur = 79. Moitié supérieure = positions 12 à 21. Q3 = moyenne des 5e et 6e valeurs de la moitié supérieure : (86+89)/2 = 87,5."
       },
       "numeric_validation": {
         "expected": 87.5,
@@ -359,39 +412,183 @@
         }
       }
     },
-    "applies_both_criteria": {
+    "counts_group1_qualifiers": {
       "description": {
-        "en": "applies both criteria together: 5 from Group 1 and 5 from Group 2",
-        "fr": "applique les deux critères ensemble : 5 du groupe 1 et 5 du groupe 2"
+        "en": "confirms that 5 students qualify from Group 1 after both criteria",
+        "fr": "confirme que 5 élèves du groupe 1 sont admissibles après les deux critères"
       },
       "evidence_keywords": {
         "en": [
-          "5 from each",
-          "5 and 5",
-          "both groups",
-          "qualify",
-          "5 students"
+          "all 5",
+          "all five",
+          "5 students from Group 1",
+          "5 qualify from Group 1",
+          "Group 1, it's 5",
+          "for Group 1, it's 5",
+          "5 of them pass both",
+          "all above 87.5"
         ],
         "fr": [
-          "5 de chaque",
-          "5 et 5",
-          "les deux groupes",
-          "se qualifient",
-          "5 élèves"
+          "les 5",
+          "les cinq",
+          "5 élèves du groupe 1",
+          "5 admissibles du groupe 1",
+          "groupe 1, c'est 5",
+          "pour le groupe 1, c'est 5",
+          "5 satisfont les deux",
+          "tous au-dessus de 87,5"
         ]
       },
       "depends_on": [
-        "applies_mean_filter",
         "computes_Q3"
       ],
       "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Group 1 mean-filter students are 89, 90, 92, 94, 96. Since Q3 = 87.5, all 5 are above Q3, so 5 qualify from Group 1.",
+        "fr": "Les élèves du groupe 1 qui passent le filtre de la moyenne sont 89, 90, 92, 94, 96. Puisque Q3 = 87,5, les 5 sont au-dessus de Q3, donc 5 sont admissibles dans le groupe 1."
+      }
+    },
+    "computes_group2_mean": {
+      "description": {
+        "en": "computes Group 2 mean ≈ 77.48",
+        "fr": "calcule la moyenne du groupe 2 ≈ 77,48"
+      },
+      "evidence_keywords": {
+        "en": [
+          "77.48",
+          "77.47",
+          "77.5",
+          "1627",
+          "1627/21",
+          "1627 divided by 21",
+          "sum is 1627"
+        ],
+        "fr": [
+          "77,48",
+          "77,47",
+          "77,5",
+          "1627",
+          "1627/21",
+          "1627 divisé par 21",
+          "somme est 1627"
+        ]
+      },
+      "depends_on": [
+        "counts_group1_qualifiers"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Group 2: sum = 1627, mean = 1627/21 ≈ 77.48.",
+        "fr": "Groupe 2 : somme = 1627, moyenne = 1627/21 ≈ 77,48."
+      }
+    },
+    "applies_group2_mean_filter": {
+      "description": {
+        "en": "applies the Group 2 'at least 8 above average' criterion: threshold 85.48 → 7 students",
+        "fr": "applique le critère du groupe 2 « au moins 8 au-dessus de la moyenne » : seuil 85,48 → 7 élèves"
+      },
+      "evidence_keywords": {
+        "en": [
+          "85.48",
+          "85.5",
+          "7 students",
+          "86 or above",
+          "86 or higher",
+          "above 85.48",
+          "above 85.5"
+        ],
+        "fr": [
+          "85,48",
+          "85,5",
+          "7 élèves",
+          "86 ou plus",
+          "86 ou davantage",
+          "au-dessus de 85,48",
+          "au-dessus de 85,5"
+        ]
+      },
+      "depends_on": [
+        "computes_group2_mean"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Group 2: mean + 8 = 85.48 → students above: 86, 89, 89, 89, 90, 91, 98 → 7.",
+        "fr": "Groupe 2 : moyenne + 8 = 85,48 → élèves au-dessus : 86, 89, 89, 89, 90, 91, 98 → 7."
+      }
+    },
+    "computes_group2_Q3": {
+      "description": {
+        "en": "computes Group 2 Q3 = 89",
+        "fr": "calcule le Q3 du groupe 2 = 89"
+      },
+      "evidence_keywords": {
+        "en": [
+          "Q3 = 89",
+          "Q3 is 89",
+          "(89+89)/2",
+          "89 and 89",
+          "third quartile is 89"
+        ],
+        "fr": [
+          "Q3 = 89",
+          "Q3 est 89",
+          "(89+89)/2",
+          "89 et 89",
+          "troisième quartile est 89"
+        ]
+      },
+      "depends_on": [
+        "applies_group2_mean_filter"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Group 2 upper half is 80, 82, 84, 86, 89, 89, 89, 90, 91, 98. Q3 = average of the 5th and 6th values: (89+89)/2 = 89.",
+        "fr": "La moitié supérieure du groupe 2 est 80, 82, 84, 86, 89, 89, 89, 90, 91, 98. Q3 = moyenne des 5e et 6e valeurs : (89+89)/2 = 89."
+      }
+    },
+    "applies_both_criteria": {
+      "description": {
+        "en": "applies both criteria together: 5 from Group 1 and 3 from Group 2",
+        "fr": "applique les deux critères ensemble : 5 du groupe 1 et 3 du groupe 2"
+      },
+      "evidence_keywords": {
+        "en": [
+          "5 and 3",
+          "5 from Group 1 and 3 from Group 2",
+          "5 students from Group 1 and 3 students from Group 2",
+          "Group 2 has 3",
+          "3 students from Group 2",
+          "90, 91, 98",
+          "only 90, 91, and 98",
+          "89 does not qualify",
+          "89s do not qualify",
+          "strictly above 89"
+        ],
+        "fr": [
+          "5 et 3",
+          "5 du groupe 1 et 3 du groupe 2",
+          "5 élèves du groupe 1 et 3 élèves du groupe 2",
+          "le groupe 2 a 3",
+          "3 élèves du groupe 2",
+          "90, 91, 98",
+          "seuls 90, 91 et 98",
+          "89 ne se qualifie pas",
+          "les 89 ne se qualifient pas",
+          "strictement au-dessus de 89"
+        ]
+      },
+      "depends_on": [
+        "counts_group1_qualifiers",
+        "computes_group2_Q3"
+      ],
+      "state": "UNLIT",
       "auto_celebrate": {
-        "en": "Correct! 5 students from each group qualify for the enriched program. Great work combining mean and quartile criteria!",
-        "fr": "Correct! 5 élèves de chaque groupe se qualifient pour le programme enrichi. Excellent travail en combinant les critères de moyenne et de quartile!"
+        "en": "Correct! 5 students from Group 1 and 3 students from Group 2 qualify for the enriched program. Great work applying both criteria strictly.",
+        "fr": "Correct! 5 élèves du groupe 1 et 3 élèves du groupe 2 se qualifient pour le programme enrichi. Excellent travail en appliquant strictement les deux critères."
       },
       "formula_explanation": {
-        "en": "Group 1: all 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify\nGroup 2: from the 7 who pass the mean criterion, those also above Q3 = 89 → 5 qualify\n\nAnswer: 5 students from each group",
-        "fr": "Groupe 1 : les 5 élèves (89, 90, 92, 94, 96) sont au-dessus de Q3 = 87,5 → 5 se qualifient\nGroupe 2 : parmi les 7 qui satisfont le critère de la moyenne, ceux aussi au-dessus de Q3 = 89 → 5 se qualifient\n\nRéponse : 5 élèves de chaque groupe"
+        "en": "Group 1: all 5 students (89, 90, 92, 94, 96) are above Q3 = 87.5 → 5 qualify.\nGroup 2: from the 7 who pass the mean criterion (86, 89, 89, 89, 90, 91, 98), only 90, 91, and 98 are strictly above Q3 = 89 → 3 qualify.\n\nAnswer: 5 students from Group 1 and 3 students from Group 2.",
+        "fr": "Groupe 1 : les 5 élèves (89, 90, 92, 94, 96) sont au-dessus de Q3 = 87,5 → 5 se qualifient.\nGroupe 2 : parmi les 7 qui satisfont au critère de la moyenne (86, 89, 89, 89, 90, 91, 98), seuls 90, 91 et 98 sont strictement au-dessus de Q3 = 89 → 3 se qualifient.\n\nRéponse : 5 élèves du groupe 1 et 3 élèves du groupe 2."
       },
       "misconceptions": {
         "used_only_one_criterion": {
@@ -399,8 +596,8 @@
           "fr": "L’élève doit satisfaire les DEUX critères : (1) note ≥ moyenne + 8, ET (2) note > Q3. Applique les deux filtres ensemble pour déterminer qui est admissible."
         },
         "wrong_final_count": {
-          "en": "Group 2 starts with 7 students passing the mean criterion, but the Q3 filter (Q3 = 89) removes two more. Only 5 qualify from Group 2, same as Group 1. Double-check which Group 2 scores are strictly above Q3 = 89.",
-          "fr": "Le groupe 2 commence avec 7 élèves qui satisfont le critère de la moyenne, mais le filtre Q3 (Q3 = 89) en élimine deux de plus. Seulement 5 élèves du groupe 2 sont admissibles, soit le même nombre que le groupe 1. Vérifie quelles notes du groupe 2 sont strictement supérieures à Q3 = 89."
+          "en": "Group 2 starts with 7 students passing the mean criterion, but the Q3 rule says above Q3, not equal to Q3. Since Q3 = 89, the three 89s do not qualify and 86 is below Q3. Only 90, 91, and 98 qualify from Group 2.",
+          "fr": "Le groupe 2 commence avec 7 élèves qui satisfont au critère de la moyenne, mais la règle du Q3 dit au-dessus de Q3, pas égal à Q3. Puisque Q3 = 89, les trois 89 ne sont pas admissibles et 86 est sous Q3. Seuls 90, 91 et 98 sont admissibles dans le groupe 2."
         }
       }
     }

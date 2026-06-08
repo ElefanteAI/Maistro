@@ -11,7 +11,7 @@ import { personas } from './personas.js';
 export const STUDENT_PROVIDERS = ['xai', 'deepseek', 'ollama'];
 
 const grok = new OpenAI({
-  apiKey: process.env.XAI_API_KEY,
+  apiKey: process.env.XAI_API_KEY || 'missing',
   baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1',
 });
 const GROK_MODEL = process.env.XAI_MODEL || 'grok-4-1-fast-reasoning';
@@ -22,7 +22,7 @@ const HAS_GROK = Boolean(
 const DEEPSEEK_ALLOWED_MODEL = 'deepseek-v4-flash';
 const FORBIDDEN_DEEPSEEK_MODEL_RE = /(pro|reasoner|r1|thinking)/i;
 const deepseek = new OpenAI({
-  apiKey: process.env.DEEPSEEK_API_KEY,
+  apiKey: process.env.DEEPSEEK_API_KEY || 'missing',
   baseURL: process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com',
 });
 
@@ -43,8 +43,14 @@ function getDeepSeekModel() {
 
 function getStudentLLM(provider) {
   if (provider === 'ollama') return { client: ollama, model: OLLAMA_MODEL };
-  if (provider === 'deepseek') return { client: deepseek, model: getDeepSeekModel() };
-  if (provider === 'xai') return { client: grok, model: GROK_MODEL };
+  if (provider === 'deepseek') {
+    if (!process.env.DEEPSEEK_API_KEY) throw new Error('DEEPSEEK_API_KEY is required for DeepSeek student simulation.');
+    return { client: deepseek, model: getDeepSeekModel() };
+  }
+  if (provider === 'xai') {
+    if (!HAS_GROK) throw new Error('XAI_API_KEY is required for xAI student simulation.');
+    return { client: grok, model: GROK_MODEL };
+  }
   throw new Error(`Unsupported student provider: ${provider}. Use ${STUDENT_PROVIDERS.join(', ')}.`);
 }
 

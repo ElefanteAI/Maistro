@@ -29,7 +29,7 @@ As of 2026-06-08, the four-role system is partially implemented through the exis
 | Student Agent | Implemented for three personas: Malik, Yasmine, Thomas | `student-engine/personas.js`, `student-engine/simulator.js` |
 | MAESTRO Tutor Agent | Implemented as the real MAESTRO runtime, not a separate tutor | `server.js`, `/api/start`, `/api/chat`, cartridges |
 | Orchestrator / Optimizer Agent | Partially implemented: single runs, all-persona runs, batch runs, locale, provider, max turns, concurrency | `student-engine/run.js`, `runBatch()` |
-| Learning / Insights / Report Agent | Partially implemented: deterministic survey, metrics, findings, recommendations, saved JSON evidence | `student-engine/evaluator.js` |
+| Learning / Insights / Report Agent | Partially implemented: deterministic survey plus saved-report aggregation into question-level learning reports | `student-engine/evaluator.js`, `student-engine/report.js` |
 
 Current proven capabilities:
 
@@ -40,8 +40,16 @@ Current proven capabilities:
 - survey runs automatically after simulations
 - survey records verdict, score, metrics, findings, and recommended actions
 - saved reports contain compact summaries and full logs
+- saved reports can be converted into per-question priorities, root-cause signals, bug candidates, and persona interaction matrices
 - pre-mastery leakage can be detected from cartridge guardrail patterns
 - S3Q01 has a committed DeepSeek-backed all-persona proof summary with all personas completing 6/6 concepts and 0 leakage hits: [../debug/s3q01-simulator-feedback-2026-06-08.md](../debug/s3q01-simulator-feedback-2026-06-08.md)
+- The Sec 3 English batch workflow produced a concrete backfeed case: S3Q19. The simulator surfaced a source-solution conflict, the cartridge was corrected to Group 1 = 5 and Group 2 = 3, and the conflict is documented in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
+- The same workflow produced a second backfeed case: S3Q18. The simulator surfaced an opening concept mismatch, the first concept now accepts source-valid first-step algebra, and the proof is documented in [../debug/s3q18-simulator-feedback-2026-06-08.md](../debug/s3q18-simulator-feedback-2026-06-08.md).
+- The same workflow produced a third backfeed case: S3Q02. The simulator surfaced an ASCII exponent evidence gap in trinomial multiplication, and the proof is documented in [../debug/s3q02-simulator-feedback-2026-06-08.md](../debug/s3q02-simulator-feedback-2026-06-08.md).
+- The same workflow produced a fourth backfeed case: S3Q12. The simulator surfaced an opening evidence gap and an over-broad short keyword, and the proof is documented in [../debug/s3q12-simulator-feedback-2026-06-08.md](../debug/s3q12-simulator-feedback-2026-06-08.md).
+- The same workflow produced a fifth backfeed case: S3Q15. The simulator surfaced a linear-rule opening evidence gap plus over-broad final triggers, and the proof is documented in [../debug/s3q15-simulator-feedback-2026-06-08.md](../debug/s3q15-simulator-feedback-2026-06-08.md).
+- The same workflow produced a sixth backfeed case: S3Q17. The simulator surfaced a missing opening evidence pathway plus over-broad progress triggers, and the proof is documented in [../debug/s3q17-simulator-feedback-2026-06-08.md](../debug/s3q17-simulator-feedback-2026-06-08.md).
+- The same workflow produced a seventh backfeed case: S3Q20. The simulator surfaced source-diagram wording risk and exact-radical evidence gaps, and the proof is documented in [../debug/s3q20-simulator-feedback-2026-06-08.md](../debug/s3q20-simulator-feedback-2026-06-08.md).
 
 Current non-capabilities:
 
@@ -56,6 +64,20 @@ Current non-capabilities:
 Current release blocker unrelated to the simulator implementation:
 
 - `node scripts/i18n/audit.js --release` fails until French human review marks cartridges complete.
+
+Current active focus:
+
+- Resume the Sec 3 English all-question simulation pass.
+- Treat S3Q19 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- Treat S3Q18 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- Treat S3Q02 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- Treat S3Q12 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- Treat S3Q15 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- Treat S3Q17 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- Treat S3Q20 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
+- The original `critical` and `high` items from the saved Sec 3 English batch have targeted post-fix proofs. Remaining work is either medium-priority tutoring efficiency or a fresh full Sec 3 English rerun for current baseline proof.
+- Use the existing saved Sec 3 English batch report first to identify the next likely `high` item, then spend on a full rerun only when it answers a necessary proof question.
+- Keep token/API spend controlled: use saved reports and local deterministic checks before paid reruns.
 
 ## Authority
 
@@ -189,6 +211,7 @@ Purpose: convert evidence into useful project learning.
 Current implementation:
 
 - `student-engine/evaluator.js`
+- `student-engine/report.js`
 - saved reports in `student-engine/results/`
 - future bug reports in `docs/debug/` when findings are important enough
 
@@ -207,6 +230,9 @@ Outputs:
 - metrics
 - findings
 - recommended actions
+- question priority
+- likely root cause
+- per-persona interaction details
 - bug/report candidate
 - before/after proof requirement
 
@@ -287,14 +313,15 @@ Bug reports should include:
 ### Spec
 
 1. Define report-to-bug schema for simulator findings.
-2. Define baseline summary schema for cartridge/persona/provider matrices.
-3. Define acceptance thresholds per release type: single cartridge, provider/runtime change, full release.
-4. Define local fallback acceptance once Ollama is available.
+2. Define bug-file drafting schema for promoted report findings.
+3. Define baseline summary schema for cartridge/persona/provider matrices.
+4. Define acceptance thresholds per release type: single cartridge, provider/runtime change, full release.
+5. Define local fallback acceptance once Ollama is available.
 
 ### Design
 
 1. Keep `student-engine/` as the canonical implementation.
-2. Add a report-to-bug extraction command that reads saved JSON reports and drafts structured findings.
+2. Extend the learning report into optional `docs/debug/` bug-file drafting after the bug schema is stable.
 3. Add a baseline comparison command that compares current runs to the last accepted baseline.
 4. Add run-matrix presets:
    - focused cartridge: all personas, one cartridge
@@ -306,26 +333,33 @@ Bug reports should include:
 ### Task
 
 1. Preserve the current S3Q01 proof summary in `docs/debug/`.
-2. Add report-to-bug extraction after saved report schema is stable.
-3. Run a focused baseline on representative Sec 3 and Sec 4 cartridges.
-4. Resolve S4Q07 source conflict before including it in a release-quality baseline.
-5. Install/prove Ollama before claiming local fallback readiness.
-6. Run French KPI tests only after human review updates `fr_complete:true`.
+2. Use `student-engine/report.js` after every saved batch before deciding what to fix.
+3. Add report-to-bug extraction after saved report schema is stable.
+4. Use the existing saved Sec 3 English batch report to identify the next likely `critical` or `high` learning-report item.
+5. Rerun the full Sec 3 English batch only after the next root-cause target is clear, or when release proof requires fresh evidence.
+6. Run a focused baseline on representative Sec 3 and Sec 4 cartridges.
+7. Resolve S4Q07 source conflict before including it in a release-quality baseline.
+8. Install/prove Ollama before claiming local fallback readiness.
+9. Run French KPI tests only after human review updates `fr_complete:true`.
 
 ## What Comes Next
 
 Nearest useful work:
 
-1. Build `student-engine/report-bugs.js` or equivalent to convert saved survey findings into structured bug candidates.
-2. Add `student-engine/baseline/` or another intentional baseline location only after the schema is agreed.
-3. Run focused test matrix:
+1. Decide whether to spend on a fresh full Sec 3 English batch after the targeted fixes.
+2. If not running the full batch yet, inspect the remaining medium-priority items one by one from the saved Sec 3 English learning report.
+3. Convert any meaningful finding into a tracked `docs/debug/` issue when it requires a source or behavior change.
+4. Rerun the targeted question after each fix.
+5. Add `student-engine/report-bugs.js` or equivalent only if manual bug promotion becomes repetitive.
+6. Add `student-engine/baseline/` or another intentional baseline location only after the schema is agreed.
+7. Run focused test matrix:
    - `s3q01` statistics
    - one geometry SVG cartridge
    - one formula-mode cartridge
    - one Sec 4 long-response cartridge
-4. Document every `fail` and meaningful `review` finding.
-5. Fix only root causes with source-first patches.
-6. Rerun the same scenarios and keep before/after evidence.
+8. Document every `fail` and meaningful `review` finding.
+9. Fix only root causes with source-first patches.
+10. Rerun the same scenarios and keep before/after evidence.
 
 Later work:
 

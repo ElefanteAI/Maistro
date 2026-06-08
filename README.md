@@ -4,7 +4,7 @@
 
 MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges · 275 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
+**47 cartridges · 279 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
 
 ---
 

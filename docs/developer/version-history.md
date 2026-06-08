@@ -29,12 +29,12 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | Provider guardrails | DeepSeek Pro/thinking/reasoner model overrides are blocked; runtime normalizes to Flash and translation tooling fails fast before any API call |
 | Locale runtime | `/api/chat` validates cartridge IDs before prompt-injection guard handling and returns fallback metadata on chat/start responses |
 | Tutor guardrails | Visible tutor text receives pre-mastery leakage redaction for configured leakage phrases and obvious final-answer option references |
-| Cartridge behavior | S3Q01 range/final-answer evidence no longer lights from `range` inside "interquartile range" |
+| Cartridge behavior | S3Q01 range/final-answer evidence no longer lights from `range` inside "interquartile range"; S3Q02 trinomial evidence accepts typed exponent notation; S3Q12 opening evidence accepts first-term starts and removes an over-broad `2x` trigger; S3Q15 opening evidence accepts natural water-tank linear-rule starts and removes broad final triggers; S3Q17 opening evidence accepts source-valid bus-rental observations while broad progress triggers are tightened; S3Q18 opening evidence accepts source-valid first-step algebra; S3Q19 now tracks Group 1 and Group 2 statistics work separately and its final answer follows exact source-question math: 5 from Group 1, 3 from Group 2; S3Q20 tutor-facing geometry now follows the source diagram and accepts exact radical solution forms |
 | i18n audit gate | `formulas`, concept `misconceptions`, and concept `auto_celebrate` are now audited with the rest of the student-facing cartridge fields |
 | French draft content | All 47 cartridges now pass strict i18n shape audit; `fr_complete:false` remains until human review |
 | UI audit gate | `scripts/i18n/audit_ui.js` blocks visible hardcoded UI copy in `public/index.html` |
-| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; saved runs include deterministic survey evaluations with metric-aligned findings |
-| Docs | README and cartridge reference now match source counts: 47 cartridges, 275 concepts, 447 solution steps |
+| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; saved runs include deterministic survey evaluations with metric-aligned findings; `student-engine/report.js` converts saved batches into question-level learning reports; missing unused provider keys no longer block selected-provider runs |
+| Docs | README and cartridge reference now match source counts: 47 cartridges, 279 concepts, 447 solution steps; cartridge audit docs now route agents to original `Documentation/` booklet and solution files |
 
 ### Cleanup
 

@@ -31,6 +31,7 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | Validate the installer on a fresh Windows VM | [debug/windows-pristine-validation.md](debug/windows-pristine-validation.md) |
 | Understand the Socratic engine and concept tracker | [technical/architecture.md](technical/architecture.md) |
 | See the cartridge schema and the 47-question bank | [technical/cartridges.md](technical/cartridges.md) |
+| Find the original exam/source documents for cartridge audits | [technical/cartridges.md#source-document-reference](technical/cartridges.md#source-document-reference) |
 | Use the REST API | [technical/api.md](technical/api.md) |
 | Run automated student simulations | [developer/student-simulator.md](developer/student-simulator.md) |
 | See the development version history | [developer/version-history.md](developer/version-history.md) |

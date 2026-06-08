@@ -26,6 +26,15 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - **Prompt-injection guard no longer masks invalid cartridge IDs.** `/api/chat` now validates the requested cartridge before guardrail handling, so invalid IDs return `404` instead of crashing through a null session.
 - **Tutor responses now get pre-mastery leakage redaction.** Before all concepts are lit, visible tutor text is sanitized against cartridge leakage phrases and obvious final-answer option references as a deterministic backstop beyond prompt instructions.
 - **S3Q01 range detection is stricter.** The range and final-answer concepts no longer light from the word `range` inside "interquartile range"; they require max/min or answer-choice evidence.
+- **S3Q19 now tracks both statistics groups separately.** Its concept graph was expanded from 5 to 9 concepts so Group 2 mean, mean-filter, Q3, and final synthesis work count as real progress instead of stale turns.
+- **S3Q19 final answer now follows exact math.** The cartridge answer, solution path, final concept, guardrails, and misconception feedback now use 5 students from Group 1 and 3 students from Group 2 because the source question says above Q3, not equal to Q3.
+- **S3Q19 post-fix simulator proof passed.** English/all-persona rerun completed 3/3 students, 27/27 concepts, and 0 leakage hits; remaining S3Q19 item is tutoring efficiency, not correctness.
+- **S3Q18 opening evidence now accepts real first-step algebra.** The first concept now lights from source-valid starts such as squaring `(2x - 3)`, FOIL, and `4x^2 - 12x + 9`; English/all-persona rerun completed 3/3 students, 15/15 concepts, and 0 leakage hits.
+- **S3Q02 trinomial evidence now accepts typed exponent notation.** The `multiplies_trinomials` concept now recognizes ASCII forms such as `144x^4`, `-192x^3`, row products, and `1 times everything`; English/all-persona rerun completed 3/3 students, 18/18 concepts, and 0 leakage hits.
+- **S3Q12 opening and second-term evidence were tightened.** The first concept now accepts source-valid first-term starts, while the broad `2x` trigger was replaced with specific second-term evidence; English/all-persona rerun completed 3/3 students, 15/15 concepts, and 0 leakage hits.
+- **S3Q15 linear-rule evidence now accepts natural modeling starts.** The first concept now lights from source-valid starts such as `15000 - 10`, `y = 15000 - 10x`, and `water left`; broad remaining-time and final-answer triggers were tightened; English/all-persona rerun completed 3/3 students, 15/15 concepts, and 0 leakage hits.
+- **S3Q17 bus-rental evidence now avoids premature progress.** The first concept accepts source-valid first observations, while broad triggers such as `linear`, `60 km`, `25 people`, bare `600`, and `per person` were tightened; English/all-persona rerun completed 3/3 students, 18/18 concepts, and 0 leakage hits.
+- **S3Q20 diagram wording and exact-form evidence were corrected.** The tutor-facing path now uses the source diagram's 120 m marked diagonal and 80 m horizontal leg, rejects 40 m/20 m height routes, and accepts exact radical forms such as `4000√5`, `2400√5`, and `9600√5 + 200`; English/all-persona rerun completed 3/3 students, 18/18 concepts, and 0 leakage hits.
 - **API docs now describe the implemented locale and provider surfaces.** `docs/technical/api.md` covers `/api/locales`, `/api/locale/:locale`, locale request priority, fallback metadata, and current provider response shapes.
 - **Hermes translation tooling now supports one-call cartridge batches.** `scripts/i18n/translate.js --batch` reduces provider calls for pilot translation and strips Hermes session metadata from machine output.
 - **The i18n audit gate now covers more student-facing fields.** `formulas` and concept `misconceptions` are checked by `scripts/i18n/audit.js`, closing a release-gate blind spot.
@@ -36,8 +45,15 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - **The student simulator can use DeepSeek Flash students.** `student-engine/run.js --provider deepseek` now drives synthetic student personas through `deepseek-v4-flash` with thinking disabled and rejects DeepSeek Pro/thinking/reasoner overrides.
 - **The student simulator now adds an automatic survey.** Each run receives deterministic `evaluation` scores for accuracy, effectiveness, factuality, source faithfulness, helpfulness, logic, teacher quality, and localization, with findings and recommended actions attached to saved JSON reports.
 - **Simulator survey findings now match survey metrics.** Stale-turn, concepts-per-turn, teacher-streak, and Socratic-ratio findings read the stored snake_case metrics correctly.
+- **Simulator providers now initialize lazily.** Missing unused provider keys no longer crash a run before the selected student provider is used.
+- **Saved simulator batches can now produce learning reports.** `student-engine/report.js` converts saved JSON into overall KPIs, persona summaries, per-question priorities, likely root causes, bug candidates, and every persona/question interaction outcome.
 - **Student simulation agent boundaries are now planned.** `docs/planning/student-simulation-agent-system.md` defines Student, MAESTRO Tutor, Orchestrator, and Learning agents, documents current status and next work, and explicitly binds the MAESTRO Tutor Agent to the real MAESTRO server/API and cartridge constraints.
-- **Repository status docs now match source measurements.** Cartridge counts are 47 cartridges, 275 concepts, and 447 solution steps.
+- **Original source document paths are now explicit.** The live agent skill, cartridge reference, and agent prompt route cartridge audits to the upstream `Documentation/` booklet and solution files before any source-sensitive edit.
+- **Repository status docs now match source measurements.** Cartridge counts are 47 cartridges, 279 concepts, and 447 solution steps.
+
+### Known source-solution conflict
+
+- **S3Q19 official solution key remains inconsistent.** The official solution key says 5 students qualify from Group 2, but the listed data and stated "above Q3" criterion give 3 students (90, 91, 98). The cartridge deliberately follows the source question wording and exact math. Changing the rule to "above or equal to Q3" would give 6 Group 2 students, not 5.
 
 ### Known blocker
 

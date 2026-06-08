@@ -11,14 +11,14 @@
     "fr": "**20. RÉGION TRAPÉZOÏDALE D’UN PARC**\n\nUne région trapézoïdale est illustrée ci-dessous.\n\nLa région triangulaire ombrée du parc représente un triangle isocèle.\n\nLa région ombrée sera recouverte de gazon.\n\nLe coût associé au gazonnage de la région ombrée peut être déterminé à l’aide de la fonction linéaire suivante.\n\n**Combien coûtera le gazonnage de la région ombrée du parc?**"
   },
   "strategy_overview": {
-    "en": "Find the height of the trapezoid using Pythagorean theorem. Compute the trapezoid area, then the inner white triangle area. Subtract to get the shaded area. Find the cost function from the graph, then calculate the cost.",
-    "fr": "Trouve la hauteur du trapèze à l’aide du théorème de Pythagore. Calcule l’aire du trapèze, puis l’aire du triangle blanc intérieur. Soustrais pour obtenir l’aire ombrée. Détermine la fonction de coût à partir du graphique, puis calcule le coût."
+    "en": "Use the marked congruent sides to see that the shaded triangle has two 120 m sides: the bottom base and the interior diagonal. Find the trapezoid height from the right white triangle with hypotenuse 120 m and horizontal leg 80 m. Do not use 120 − 80 = 40 m or half of that value for the height triangle; the source diagram shows the white triangle's horizontal leg is the 80 m top side. Then compute the trapezoid area, subtract the white triangle area to get the shaded triangular area, find the cost function from the graph, and calculate the cost.",
+    "fr": "Utilise les marques de congruence pour voir que le triangle ombré a deux côtés de 120 m : la base inférieure et la diagonale intérieure. Trouve la hauteur du trapèze à partir du triangle blanc rectangle dont l'hypoténuse mesure 120 m et la cathète horizontale mesure 80 m. N'utilise pas 120 − 80 = 40 m ni la moitié de cette valeur pour le triangle de hauteur; le diagramme source montre que la cathète horizontale du triangle blanc est le côté supérieur de 80 m. Calcule ensuite l'aire du trapèze, soustrais l'aire du triangle blanc pour obtenir l'aire du triangle ombré, trouve la fonction de coût à partir du graphique, puis calcule le coût."
   },
   "final_answer": "Approximately $21,665.60",
   "solution_path": [
     {
-      "en": "Step 1: Find the height of the trapezoid — the non-parallel side (120) forms a right triangle with h and the horizontal overhang (80)",
-      "fr": "Étape 1 : Trouve la hauteur du trapèze — le côté non parallèle (120) forme un triangle rectangle avec h et le surplomb horizontal (80)"
+      "en": "Step 1: Find the height of the trapezoid — the marked interior diagonal is congruent to the 120 m bottom base, so the white right triangle has hypotenuse 120 m, horizontal leg 80 m, and vertical leg h. The horizontal leg is the labeled 80 m top side, not 120 − 80.",
+      "fr": "Étape 1 : Trouve la hauteur du trapèze — la diagonale intérieure marquée est congruente à la base inférieure de 120 m; le triangle blanc rectangle a donc une hypoténuse de 120 m, une cathète horizontale de 80 m et une cathète verticale h. La cathète horizontale est le côté supérieur étiqueté 80 m, et non 120 − 80."
     },
     {
       "en": "Step 2: h² = 120² − 80² = 14400 − 6400 = 8000 → h = √8000 ≈ 89.44 m",
@@ -64,8 +64,8 @@
         "fr": "Ce problème comporte plusieurs étapes : trouver la hauteur, calculer les aires, puis déterminer le coût. Attaquons‑les une à une."
       },
       "first_question": {
-        "en": "**The non-parallel side is 120 m, and the horizontal component is 80 m. What is the height of the trapezoid?**\nUse: h² + 80² = 120²",
-        "fr": "**Le côté non parallèle mesure 120 m et la composante horizontale est de 80 m. Quelle est la hauteur du trapèze?**\nUtilise : h² + 80² = 120²"
+        "en": "**The marked interior diagonal is 120 m, and the top horizontal side of the white right triangle is 80 m. What is the height of the trapezoid?**\nUse: h² + 80² = 120²",
+        "fr": "**La diagonale intérieure marquée mesure 120 m, et le côté horizontal supérieur du triangle blanc rectangle mesure 80 m. Quelle est la hauteur du trapèze?**\nUtilise : h² + 80² = 120²"
       },
       "options": {
         "en": "h² = 14400 − 6400 = ?",
@@ -98,8 +98,8 @@
     },
     "clarification_responses": {
       "finding_height": {
-        "en": "The non-parallel side (120), the horizontal overhang (80), and the height form a right triangle: h² = 120² − 80² = 14400 − 6400 = 8000 → h ≈ 89.44 m",
-        "fr": "Le côté non parallèle (120), le surplomb horizontal (80) et la hauteur forment un triangle rectangle : h² = 120² − 80² = 14 400 − 6 400 = 8 000 → h ≈ 89,44 m"
+        "en": "The marked interior diagonal (120), the top horizontal side of the white triangle (80), and the height form a right triangle: h² = 120² − 80² = 14400 − 6400 = 8000 → h ≈ 89.44 m. The 80 m is directly labeled in the source diagram; do not replace it with 40 m or 20 m.",
+        "fr": "La diagonale intérieure marquée (120), le côté horizontal supérieur du triangle blanc (80) et la hauteur forment un triangle rectangle : h² = 120² − 80² = 14 400 − 6 400 = 8 000 → h ≈ 89,44 m. Le 80 m est indiqué directement dans le diagramme source; ne le remplace pas par 40 m ou 20 m."
       },
       "trapezoid_area": {
         "en": "A = (b₁ + b₂) × h / 2 = (80 + 120) × 89.44 / 2 = 8944 m²",
@@ -110,8 +110,8 @@
         "fr": "Ombrée = Trapèze − Triangle blanc = 8 944 − 3 577,6 = 5 366,4 m²"
       },
       "cost_function": {
-        "en": "From the graph, two points: (0, 200) and (25, 300). Slope = (300−200)/(25−0) = 4. Rule: y = 4x + 200.",
-        "fr": "À partir du graphique, deux points : (0, 200) et (25, 300). Pente = (300‑200)/(25‑0) = 4. Règle : y = 4x + 200."
+        "en": "The source graph labels two visible points: (0, 200) and (25, 300). If the student cannot read the graph, give these points directly; they are givens, not the final answer. Then guide slope = (300−200)/(25−0) = 4 and rule y = 4x + 200.",
+        "fr": "Le graphique source étiquette deux points visibles : (0, 200) et (25, 300). Si l'élève ne peut pas lire le graphique, donne ces points directement; ce sont des données, pas la réponse finale. Guide ensuite la pente = (300−200)/(25−0) = 4 et la règle y = 4x + 200."
       }
     }
   },
@@ -119,8 +119,8 @@
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"0 0 480 560\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"480\" height=\"560\" fill=\"#faf8f4\" rx=\"8\"/><path d=\"M 100,80 L 260,80 L 340,280 L 100,280 Z\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/><polygon points=\"260,80 340,280 100,280\" fill=\"#b0b0b0\" fill-opacity=\"0.5\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"80\" x2=\"100\" y2=\"280\" stroke=\"#333\" stroke-width=\"1.5\"/><polyline points=\"100,95 115,95 115,80\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"172\" y1=\"172\" x2=\"188\" y2=\"188\" stroke=\"#333\" stroke-width=\"3\"/><line x1=\"220\" y1=\"270\" x2=\"220\" y2=\"290\" stroke=\"#333\" stroke-width=\"3\"/><text x=\"180\" y=\"65\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#333\">80 m</text><text x=\"220\" y=\"315\" text-anchor=\"middle\" font-family=\"Georgia, serif\" font-size=\"16\" font-weight=\"bold\" fill=\"#333\">120 m</text><g transform=\"translate(0, 40)\"><line x1=\"80\" y1=\"460\" x2=\"420\" y2=\"460\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"460\" x2=\"100\" y2=\"320\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M 420 460 l -8 -5 m 8 5 l -8 5\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><path d=\"M 100 320 l -5 8 m 5 -8 l 5 8\" fill=\"none\" stroke=\"#333\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"435\" x2=\"360\" y2=\"370\" stroke=\"#1a6b62\" stroke-width=\"2.5\"/><circle cx=\"100\" cy=\"430\" r=\"4\" fill=\"#1a6b62\"/><circle cx=\"260\" cy=\"393\" r=\"4\" fill=\"#1a6b62\"/><text x=\"90\" y=\"435\" text-anchor=\"end\" font-family=\"Arial\" font-size=\"13\" fill=\"#333\">(0, 200)</text><text x=\"270\" y=\"385\" font-family=\"Arial\" font-size=\"13\" fill=\"#333\">(25, 300)</text><text x=\"420\" y=\"480\" text-anchor=\"end\" font-family=\"Arial\" font-size=\"12\" font-style=\"italic\" fill=\"#333\">area (in m²)</text><text x=\"75\" y=\"320\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-style=\"italic\" fill=\"#333\">Cost (in $)</text></g></svg>",
     "description": {
-      "en": "Right trapezoid with shaded isosceles triangle on the right. Congruency marks connect the diagonal and the 120m bottom base. Below, a legible cost vs. area graph is labeled properly and displays non-overlapping coordinate points.",
-      "fr": "Trapèze rectangle avec triangle isocèle ombré sur la droite. Des marques de congruence relient la diagonale et la base inférieure de 120 m. En dessous, un graphique lisible du coût en fonction de l’aire est correctement étiqueté et affiche des points de coordonnées non superposés."
+      "en": "Right trapezoid with a shaded isosceles triangle. Congruency marks show the interior diagonal and the 120 m bottom base are equal. The white right triangle uses the 80 m top side and the marked 120 m diagonal to find the height. Below, the cost-vs-area graph shows points (0, 200) and (25, 300).",
+      "fr": "Trapèze rectangle avec un triangle isocèle ombré. Les marques de congruence indiquent que la diagonale intérieure et la base inférieure de 120 m sont égales. Le triangle blanc rectangle utilise le côté supérieur de 80 m et la diagonale marquée de 120 m pour trouver la hauteur. En dessous, le graphique du coût en fonction de l'aire montre les points (0, 200) et (25, 300)."
     }
   },
   "guardrails": {
@@ -177,28 +177,41 @@
         "en": [
           "height",
           "find h",
+          "find the height",
+          "height of the trapezoid",
           "trapezoid area",
           "area of trapezoid",
+          "area of the trapezoid",
+          "find the area",
           "shaded",
           "cost function",
           "subtract",
           "minus",
           "Pythagorean",
           "triangle area",
-          "steps"
+          "steps",
+          "white triangle",
+          "diagonal",
+          "marked side"
         ],
         "fr": [
           "hauteur",
           "trouver h",
+          "trouver la hauteur",
+          "hauteur du trapèze",
           "aire du trapèze",
           "aire d'un trapèze",
+          "trouver l'aire",
           "ombrée",
           "fonction de coût",
           "soustraire",
           "moins",
           "Pythagore",
           "aire du triangle",
-          "étapes"
+          "étapes",
+          "triangle blanc",
+          "diagonale",
+          "côté marqué"
         ]
       },
       "depends_on": [],
@@ -218,19 +231,22 @@
           "89.44",
           "8000",
           "sqrt 8000",
-          "height",
-          "Pythagorean",
-          "right triangle",
-          "hypotenuse"
+          "√8000",
+          "120^2 - 80^2",
+          "120 squared minus 80 squared",
+          "14400 - 6400",
+          "h^2 = 8000",
+          "h = sqrt"
         ],
         "fr": [
           "89,44",
           "8000",
           "√8000",
-          "hauteur",
-          "Pythagore",
-          "triangle rectangle",
-          "hypoténuse"
+          "120^2 - 80^2",
+          "120 au carré moins 80 au carré",
+          "14 400 - 6 400",
+          "h^2 = 8000",
+          "h = racine"
         ]
       },
       "depends_on": [
@@ -243,17 +259,33 @@
         "feedback_if_wrong": "h² = 120² − 80² = 14400 − 6400 = 8000 → h = √8000 ≈ 89.44 m"
       },
       "formula_explanation": {
-        "en": "The non-parallel side (120), the horizontal distance (80), and height h form a right triangle:\n\nh² + 80² = 120²\nh² = 14400 − 6400 = 8000\nh = √8000 ≈ 89.44 m",
-        "fr": "Le côté non parallèle (120), la distance horizontale (80) et la hauteur h forment un triangle rectangle :\n\nh² + 80² = 120²\nh² = 14400 − 6400 = 8000\nh = √8000 ≈ 89,44 m"
+        "en": "The marked interior diagonal (120), the top horizontal side of the white triangle (80), and height h form a right triangle. The horizontal leg is the labeled 80 m side, not 40 m or 20 m.\n\nh² + 80² = 120²\nh² = 14400 − 6400 = 8000\nh = √8000 ≈ 89.44 m",
+        "fr": "La diagonale intérieure marquée (120), le côté horizontal supérieur du triangle blanc (80) et la hauteur h forment un triangle rectangle. La cathète horizontale est le côté étiqueté 80 m, pas 40 m ni 20 m.\n\nh² + 80² = 120²\nh² = 14 400 − 6 400 = 8 000\nh = √8000 ≈ 89,44 m"
       },
       "misconceptions": {
+        "40 m": {
+          "en": "Careful: 40 m is the difference between 120 m and 80 m, but it is not the horizontal leg used for the white right triangle in the source diagram. The horizontal leg is the labeled 80 m top side, so use h² + 80² = 120².",
+          "fr": "Attention : 40 m est la différence entre 120 m et 80 m, mais ce n'est pas la cathète horizontale utilisée pour le triangle blanc rectangle dans le diagramme source. La cathète horizontale est le côté supérieur étiqueté 80 m; utilise donc h² + 80² = 120²."
+        },
+        "20 m": {
+          "en": "Do not split the 40 m difference in half. The source says the shaded triangle is isosceles, not that the trapezoid is symmetric. The white right triangle uses the labeled 80 m side.",
+          "fr": "Ne divise pas la différence de 40 m en deux. La source dit que le triangle ombré est isocèle, pas que le trapèze est symétrique. Le triangle blanc rectangle utilise le côté étiqueté 80 m."
+        },
+        "12800": {
+          "en": "The 12800 setup comes from using 40 m as the horizontal leg. In the source diagram, the white triangle's horizontal leg is 80 m, so h² = 120² − 80² = 8000.",
+          "fr": "Le résultat 12800 vient de l'utilisation de 40 m comme cathète horizontale. Dans le diagramme source, la cathète horizontale du triangle blanc est 80 m; donc h² = 120² − 80² = 8000."
+        },
+        "14000": {
+          "en": "The 14000 setup comes from using 20 m as the horizontal leg. The diagram does not split the base difference; it labels the white triangle's horizontal leg as 80 m.",
+          "fr": "Le résultat 14000 vient de l'utilisation de 20 m comme cathète horizontale. Le diagramme ne divise pas la différence des bases; il étiquette la cathète horizontale du triangle blanc comme 80 m."
+        },
         "wrong_pythagorean_setup": {
-          "en": "The height of the trapezoid is found from the right triangle formed by the slanted side (120 m), the difference in bases (80 m), and the height. Use h = √(120² − 80²) = √8000 ≈ 89.44.",
-          "fr": "La hauteur du trapèze est trouvée à partir du triangle rectangle formé par le côté incliné (120 m), la différence des bases (80 m) et la hauteur. Utiliser h = √(120² − 80²) = √8000 ≈ 89,44."
+          "en": "The height of the trapezoid is found from the white right triangle formed by the marked interior diagonal (120 m), the top horizontal side (80 m), and the height. Use h = √(120² − 80²) = √8000 ≈ 89.44.",
+          "fr": "La hauteur du trapèze est trouvée à partir du triangle blanc rectangle formé par la diagonale intérieure marquée (120 m), le côté horizontal supérieur (80 m) et la hauteur. Utilise h = √(120² − 80²) = √8000 ≈ 89,44."
         },
         "added_instead_of_subtracted": {
-          "en": "The slanted side (120 m) is the HYPOTENUSE, so SUBTRACT the other leg squared: h² = 120² − 80² = 14400 − 6400 = 8000. Adding them (h² = 120² + 80²) would solve for the hypotenuse, not the height.",
-          "fr": "Le côté incliné (120 m) est l'HYPOTÉNUSE, donc on SOUSTRAIT le carré de l'autre cathète : h² = 120² − 80² = 14400 − 6400 = 8000. Les additionner (h² = 120² + 80²) donnerait l'hypoténuse, pas la hauteur."
+          "en": "The marked diagonal (120 m) is the HYPOTENUSE of the white right triangle, so SUBTRACT the other leg squared: h² = 120² − 80² = 14400 − 6400 = 8000. Adding them (h² = 120² + 80²) would solve for the hypotenuse, not the height.",
+          "fr": "La diagonale marquée (120 m) est l'HYPOTÉNUSE du triangle blanc rectangle, donc on SOUSTRAIT le carré de l'autre cathète : h² = 120² − 80² = 14 400 − 6 400 = 8 000. Les additionner (h² = 120² + 80²) donnerait l'hypoténuse, pas la hauteur."
         }
       }
     },
@@ -265,15 +297,38 @@
       "evidence_keywords": {
         "en": [
           "8944",
-          "trapezoid area",
           "(80+120)",
-          "200 × 89.44"
+          "(80 + 120)",
+          "200 × 89.44",
+          "200 x 89.44",
+          "200 times 89.44",
+          "200 times 89.4",
+          "17888 / 2",
+          "17888 divided by 2",
+          "8940",
+          "4000√5",
+          "4000 sqrt 5",
+          "4000 square root 5",
+          "100√8000",
+          "100 * sqrt(8000)",
+          "100 times sqrt(8000)"
         ],
         "fr": [
           "8944",
-          "aire du trapèze",
           "(80+120)",
-          "200 × 89,44"
+          "(80 + 120)",
+          "200 × 89,44",
+          "200 x 89,44",
+          "200 fois 89,44",
+          "200 fois 89,4",
+          "17888 / 2",
+          "17888 divisé par 2",
+          "8940",
+          "4000√5",
+          "4000 racine 5",
+          "100√8000",
+          "100 * sqrt(8000)",
+          "100 fois racine de 8000"
         ]
       },
       "depends_on": [
@@ -303,19 +358,53 @@
       "evidence_keywords": {
         "en": [
           "5366",
+          "5366.4",
           "3577",
-          "shaded area",
-          "subtract triangle",
-          "minus triangle",
-          "trapezoid minus"
+          "3577.6",
+          "8944 - 3577",
+          "8944 minus 3577",
+          "120 × 89.44",
+          "120 x 89.44",
+          "120 times 89.44",
+          "120 times 89.4",
+          "shaded area is 5366",
+          "5364",
+          "40√8000",
+          "40 sqrt 8000",
+          "40 times sqrt(8000)",
+          "40 times square root of 8000",
+          "white triangle is 40",
+          "2400√5",
+          "2400 sqrt 5",
+          "2400 square root 5",
+          "60√8000",
+          "60 * sqrt(8000)",
+          "60 times sqrt(8000)",
+          "60 times 89.44"
         ],
         "fr": [
           "5366",
+          "5366,4",
           "3577",
-          "aire ombrée",
-          "soustraire le triangle",
-          "moins le triangle",
-          "trapèze moins"
+          "3577,6",
+          "8944 - 3577",
+          "8944 moins 3577",
+          "120 × 89,44",
+          "120 x 89,44",
+          "120 fois 89,44",
+          "120 fois 89,4",
+          "aire ombrée est 5366",
+          "5364",
+          "40√8000",
+          "40 racine 8000",
+          "40 fois racine de 8000",
+          "triangle blanc est 40",
+          "2400√5",
+          "2400 racine 5",
+          "60√8000",
+          "60 * sqrt(8000)",
+          "60 fois racine de 8000",
+          "60 fois 89,44"
         ]
       },
       "depends_on": [
@@ -351,20 +440,30 @@
         "en": [
           "y = 4x + 200",
           "slope 4",
-          "200",
-          "cost function",
+          "slope is 4",
+          "100/25",
+          "100 / 25",
+          "300 - 200",
+          "300 minus 200",
+          "(300 - 200)/(25 - 0)",
+          "b = 200",
+          "intercept is 200",
           "cost rule",
-          "cost per m",
-          "from the graph"
+          "cost rule is y = 4x + 200"
         ],
         "fr": [
           "y = 4x + 200",
           "pente 4",
-          "200",
-          "fonction coût",
+          "pente est 4",
+          "100/25",
+          "100 / 25",
+          "300 - 200",
+          "300 moins 200",
+          "(300 - 200)/(25 - 0)",
+          "b = 200",
+          "ordonnée est 200",
           "règle du coût",
-          "coût par m²",
-          "du graphique"
+          "règle du coût est y = 4x + 200"
         ]
       },
       "depends_on": [
@@ -372,8 +471,8 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "From the graph:\nPoints: (0, 200) and (25, 300)\n\nSlope: a = (300 − 200)/(25 − 0) = 100/25 = 4\ny-intercept: b = 200\n\nCost function: y = 4x + 200",
-        "fr": "D'après le graphique :\nPoints : (0, 200) et (25, 300)\n\nPente : a = (300 − 200)/(25 − 0) = 100/25 = 4\nOrdonnée à l'origine : b = 200\n\nFonction coût : y = 4x + 200"
+        "en": "The graph visibly labels two points. If the student cannot read them, state them directly: (0, 200) and (25, 300). These are source-given graph values, not the final answer.\n\nSlope: a = (300 − 200)/(25 − 0) = 100/25 = 4\ny-intercept: b = 200\n\nCost function: y = 4x + 200",
+        "fr": "Le graphique étiquette visiblement deux points. Si l'élève ne peut pas les lire, énonce-les directement : (0, 200) et (25, 300). Ce sont des valeurs données par le graphique source, pas la réponse finale.\n\nPente : a = (300 − 200)/(25 − 0) = 100/25 = 4\nOrdonnée à l'origine : b = 200\n\nFonction coût : y = 4x + 200"
       },
       "misconceptions": {
         "wrong_slope": {
@@ -395,14 +494,31 @@
         "en": [
           "21665",
           "21,665",
-          "$21",
-          "final cost"
+          "21665.60",
+          "21665.6",
+          "21,665.60",
+          "4(5366.4)",
+          "4 × 5366.4",
+          "4 x 5366.4",
+          "21465.6 + 200",
+          "9600√5 + 200",
+          "9600 sqrt 5 + 200",
+          "9600 square root 5 + 200",
+          "4(2400√5)"
         ],
         "fr": [
           "21665",
           "21 665",
-          "21 $",
-          "coût final"
+          "21665,60",
+          "21665,6",
+          "21 665,60",
+          "4(5366,4)",
+          "4 × 5366,4",
+          "4 x 5366,4",
+          "21465,6 + 200",
+          "9600√5 + 200",
+          "9600 racine 5 + 200",
+          "4(2400√5)"
         ]
       },
       "depends_on": [
@@ -460,7 +576,7 @@
         "reviewed": false
       },
       "strategy_overview": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "study_tip": {
@@ -472,7 +588,7 @@
         "reviewed": false
       },
       "solution_path[0]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "solution_path[1]": {
@@ -524,7 +640,7 @@
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.first_question": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.options": {
@@ -552,7 +668,7 @@
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.finding_height": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.trapezoid_area": {
@@ -564,15 +680,15 @@
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.cost_function": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "diagram.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
@@ -584,7 +700,7 @@
         "reviewed": false
       },
       "concepts.finds_height.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.finds_height.description": {
@@ -592,19 +708,35 @@
         "reviewed": false
       },
       "concepts.finds_height.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.finds_height.misconceptions.40 m": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.finds_height.misconceptions.20 m": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.finds_height.misconceptions.12800": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.finds_height.misconceptions.14000": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.finds_height.misconceptions.wrong_pythagorean_setup": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.finds_height.misconceptions.added_instead_of_subtracted": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.computes_trapezoid_area.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.computes_trapezoid_area.description": {
@@ -624,7 +756,7 @@
         "reviewed": false
       },
       "concepts.computes_shaded_area.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.computes_shaded_area.description": {
@@ -644,7 +776,7 @@
         "reviewed": false
       },
       "concepts.finds_cost_function.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.finds_cost_function.description": {
@@ -652,7 +784,7 @@
         "reviewed": false
       },
       "concepts.finds_cost_function.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.finds_cost_function.misconceptions.wrong_slope": {
@@ -664,7 +796,7 @@
         "reviewed": false
       },
       "concepts.computes_final_cost.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.computes_final_cost.description": {

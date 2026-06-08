@@ -20,6 +20,11 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - Bilingual rollout status: locale plumbing and `{en, fr}` cartridge content are shape-complete; `node scripts/i18n/audit.js --strict` passes; all cartridges remain `fr_complete:false` pending human review
 - Sec 3 IDs: `s3q01` to `s3q20`
 - Sec 4 IDs: `s4q01` to `s4q27`
+- Original source documents live under `Documentation/` and must be checked before cartridge edits:
+  - Sec 3 booklet: `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx`
+  - Sec 3 solutions: `Documentation/Secondary3/Sec 3 Math Solutions.docx`
+  - Sec 4 booklet: `Documentation/Secondary4/Sec 4 Math SO.docx`
+  - Sec 4 solutions: `Documentation/Secondary4/Sec 4 Math SO Solutions.docx` / `.md`
 - Shared installer gate: `install.py`
 - Thin installer shims: `install.bat`, `install.sh`
 - Shared launcher gate: `start.py`
@@ -81,6 +86,8 @@ Run cartridge work in this order.
 
 Before editing a cartridge, locate the exact source question and the exact source solution.
 
+Use the original source documents listed in Section 1. Do not infer source text, diagrams, choices, or answer keys from the cartridge alone, old notes, simulator output, or memory.
+
 Verify against source:
 - `question_id`
 - `problem_text`
@@ -89,6 +96,8 @@ Verify against source:
 - `final_answer`
 
 If any of these do not match source, stop and mark the issue `CRITICAL`.
+
+If the source question, source solution, and exact math disagree, document the conflict in `docs/debug/` and do not tune evidence keywords, simulator prompts, or final-answer validation to hide the conflict.
 
 ### Phase 1 — Content Integrity
 

@@ -326,7 +326,7 @@ node student-engine/run.js --batch sec3 --save --quiet -c 8
 
 | Source | Sec 3 | Sec 4 | Feeds |
 |---|---|---|---|
-| **Exam Booklet** | `Documentation/Secondary3/Sec 3 Math Booklet.docx` | `Documentation/Secondary4/Sec 4 Math SO.docx` | `problem_text`, MC options, `concept_tag`, `study_tip`, `formulas` |
-| **Official Solutions** | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.md` | `solution_path`, `final_answer`, `formula_explanation`, `misconceptions` |
+| **Exam Booklet** | `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx` | `Documentation/Secondary4/Sec 4 Math SO.docx` | `problem_text`, MC options, `concept_tag`, `study_tip`, `formulas` |
+| **Official Solutions** | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.docx` / `.md` | `solution_path`, `final_answer`, `formula_explanation`, `misconceptions` |
 
 **MC Fidelity Rules**: All four options verbatim from source. Never generate, paraphrase, or "improve" distractors. Preserve bracket notation (`[-2, ½]` ≠ `]-2, ½[`). Preserve fraction order. Never restructure question type.

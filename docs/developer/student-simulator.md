@@ -35,12 +35,26 @@ Implemented now:
 - DeepSeek synthetic students pinned to `deepseek-v4-flash` with thinking disabled
 - automatic deterministic survey after every run
 - saved JSON reports with summary, full logs, evaluation, findings, and recommended actions
+- question-level learning reports from saved JSON via `student-engine/report.js`
 
 Latest committed proof summary:
 
 - [../debug/s3q01-simulator-feedback-2026-06-08.md](../debug/s3q01-simulator-feedback-2026-06-08.md)
 - scenario: S3Q01, English, all three personas, DeepSeek synthetic students, MAESTRO running on DeepSeek Flash
 - result: all personas completed 6/6 concepts; leakage hits were 0
+
+Active Sec 3 English audit pass:
+
+- Goal: run all Sec 3 English questions through all three personas, convert the saved batch into a learning report, and fix only documented root causes.
+- First backfeed case: S3Q19. The simulator exposed a source-solution conflict. The cartridge now follows the source question wording and exact math: Group 1 = 5, Group 2 = 3. Details live in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
+- Post-fix S3Q19 proof: passed on English/all personas with DeepSeek synthetic students; all three completed 9/9 concepts with 0 leakage hits.
+- Second backfeed case: S3Q18. The simulator exposed an opening concept mismatch where real algebra did not unlock the graph. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q18-simulator-feedback-2026-06-08.md](../debug/s3q18-simulator-feedback-2026-06-08.md).
+- Third backfeed case: S3Q02. The simulator exposed an ASCII exponent evidence gap during trinomial multiplication. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q02-simulator-feedback-2026-06-08.md](../debug/s3q02-simulator-feedback-2026-06-08.md).
+- Fourth backfeed case: S3Q12. The simulator exposed an opening evidence gap and an over-broad `2x` keyword. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q12-simulator-feedback-2026-06-08.md](../debug/s3q12-simulator-feedback-2026-06-08.md).
+- Fifth backfeed case: S3Q15. The simulator exposed a linear-rule opening evidence gap and two over-broad triggers. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q15-simulator-feedback-2026-06-08.md](../debug/s3q15-simulator-feedback-2026-06-08.md).
+- Sixth backfeed case: S3Q17. The simulator exposed an opening evidence gap and over-broad progress triggers. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q17-simulator-feedback-2026-06-08.md](../debug/s3q17-simulator-feedback-2026-06-08.md).
+- Seventh backfeed case: S3Q20. The simulator exposed source-diagram wording risk and exact-radical evidence gaps. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q20-simulator-feedback-2026-06-08.md](../debug/s3q20-simulator-feedback-2026-06-08.md).
+- Next cost-disciplined step: run a fresh full Sec 3 English batch only when a current all-question proof is worth the API cost; otherwise inspect medium-priority items from the saved batch one by one.
 
 Not implemented yet:
 
@@ -78,6 +92,12 @@ node student-engine/run.js -p normal -q s3q01 --locale fr --save
 
 # DeepSeek Flash synthetic student against the configured MAESTRO server
 node student-engine/run.js -p challenger -q s3q05 --provider deepseek
+
+# Convert a saved Sec 3 batch into a learning report
+node student-engine/report.js student-engine/results/<saved-report>.json --markdown
+
+# Machine-readable learning report
+node student-engine/report.js student-engine/results/<saved-report>.json --json
 ```
 
 | Flag | Description |
@@ -126,6 +146,51 @@ Each run receives an `evaluation` block with:
 The survey uses the run log plus raw cartridge guardrails after the simulation finishes. That lets it check answer-leakage patterns without exposing answers to the simulated student.
 
 Limit: the deterministic survey cannot prove every math sentence is factually true. It flags evidence and risk. Use failed/review findings to guide code or cartridge corrections, then rerun the simulator.
+
+---
+
+## Learning Report
+
+After saving a batch, run `student-engine/report.js` on the saved JSON. This is the Learning / Insights / Report Agent surface for the current framework.
+
+The report does not rerun students. It reads saved evidence and produces:
+
+- overall completion, concept mastery, leakage, runtime, verdict, and finding totals
+- persona comparison for Malik, Yasmine, and Thomas
+- per-question priority: `critical`, `high`, `medium`, or `watch`
+- likely root cause per question
+- bug candidates with last student/tutor excerpts for failed runs
+- interaction details for every persona on every question
+
+Priority meaning:
+
+| Priority | Meaning | Required response |
+|---|---|---|
+| `critical` | No persona completed the question | Create a tracked fix plan before claiming release readiness |
+| `high` | Multiple failures or at least one zero-concept run | Inspect first blocked concept, evidence keywords, validation, and scaffold |
+| `medium` | Single failure or high stale-turn ratio | Improve concept progress efficiency or missing evidence pathway |
+| `watch` | No immediate deterministic failure signal | Keep as baseline evidence |
+
+For a Sec 3 English batch, the intended loop is:
+
+1. Run `node student-engine/run.js --batch sec3 --locale en --save --quiet`.
+2. Run `node student-engine/report.js <saved-json> --markdown`.
+3. Fix `critical` and `high` questions first.
+4. Rerun the same Sec 3 English matrix.
+5. Document before/after proof for every source change that affects tutoring behavior.
+
+Current discipline for this pass:
+
+- Do not tune prompts or evidence to make a wrong source answer pass.
+- If the source question and source solution disagree, document the conflict in `docs/debug/` before changing cartridge behavior.
+- A cartridge is not release-proven until the same failed scenario is rerun after the fix.
+- S3Q19 is the model source-conflict case: the learning was a source-solution defect, not a student or tutor defect; post-fix all-persona proof passed, but stale-turn efficiency remains a watch item.
+- S3Q18 is the model opening-concept case: the tutor accepted the work, but the graph did not advance because first-concept evidence was too meta.
+- S3Q02 is the model typed-notation case: students typed valid ASCII exponent notation, while the cartridge mostly recognized Unicode math notation.
+- S3Q12 is the model anti-overfit evidence case: fixing missing evidence also required removing the broad `2x` trigger.
+- S3Q15 is the model linear-relation case: fixing missing opening evidence also required removing broad remaining-time and final-answer triggers.
+- S3Q17 is the model dual-signal case: one failed persona exposed missing opening evidence, while passing personas exposed broad progress triggers.
+- S3Q20 is the model source-diagram case: source image wording and exact radical evidence both mattered.
 
 ---
 

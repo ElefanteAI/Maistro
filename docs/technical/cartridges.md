@@ -11,6 +11,19 @@ Cartridges live in `data/cartridges/sec3/` and `data/cartridges/sec4/`.
 
 ---
 
+## Source Document Reference
+
+`data/cartridges/**/*.json` is the runtime tutoring source of truth. The upstream exam/source evidence used to verify or repair a cartridge lives here:
+
+| Source | Secondary 3 | Secondary 4 | Used for |
+|---|---|---|---|
+| Exam booklet | `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx` | `Documentation/Secondary4/Sec 4 Math SO.docx` | Problem text, MC options, diagrams, given values, tips |
+| Official solutions | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.docx` / `.md` | Final answer, solution path, formula explanations, known source conflicts |
+
+Before editing any cartridge, check the exact source question and exact source solution. If the source and exact math disagree, record the conflict in `docs/debug/` before changing tutoring behavior.
+
+---
+
 ## What a Cartridge Contains
 
 ### The Problem
@@ -113,7 +126,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s3q16 | Birdhouse Painting | Geometry | Long | 6 |
 | s3q17 | Renting a School Bus | Linear Relations | Long | 6 |
 | s3q18 | Algebraic Expressions A−B+2C | Algebra | Long | 5 |
-| s3q19 | Statistical Choices | Statistics | Long | 5 |
+| s3q19 | Statistical Choices | Statistics | Long | 9 |
 | s3q20 | Trapezoidal Park — Grass Cost | Geometry | Long | 6 |
 
 ### Secondary 4 — 27 Questions
@@ -153,7 +166,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | Metric | Value |
 |---|---|
 | Total cartridges | 47 |
-| Total concepts | 275 |
+| Total concepts | 279 |
 | Average concepts per question | 5.9 |
 | Min / Max concepts | 4 / 10 (s3q06, s4q02, s4q03, s4q04, s4q08 / s4q26) |
 | Total solution steps | 447 |
