@@ -33,7 +33,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | i18n audit gate | `formulas`, concept `misconceptions`, and concept `auto_celebrate` are now audited with the rest of the student-facing cartridge fields |
 | French draft content | All 47 cartridges now pass strict i18n shape audit; `fr_complete:false` remains until human review |
 | UI audit gate | `scripts/i18n/audit_ui.js` blocks visible hardcoded UI copy in `public/index.html` |
-| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; saved runs include deterministic survey evaluations with metric-aligned findings; `student-engine/report.js` converts saved batches into question-level learning reports; missing unused provider keys no longer block selected-provider runs |
+| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; saved runs include deterministic survey evaluations with metric-aligned findings; `student-engine/report.js` converts saved batches into question-level learning reports with KPI status and MAESTRO flow actions; missing unused provider keys no longer block selected-provider runs |
 | Docs | README and cartridge reference now match source counts: 47 cartridges, 279 concepts, 447 solution steps; cartridge audit docs now route agents to original `Documentation/` booklet and solution files |
 
 ### Cleanup

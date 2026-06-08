@@ -161,11 +161,17 @@ node student-engine/run.js -p all -q <id> --save --quiet
 ```
 
 Acceptance target:
-- completion rate at least `85%`
+- completion rate at least `90%`
+- concept mastery `100%`
+- leakage hits `0`
+- runtime errors `0`
+- fail verdicts `0`
 - turns no more than about `2x` concept count
 - stale turns no more than `30%`
+- max stale streak below `3`
+- concepts per turn at least `0.4`
 
-If the simulator fails, tighten the concept graph or keyword coverage before declaring the cartridge clean.
+After saving a run, execute `node student-engine/report.js <saved-json> --markdown` and read every KPI row. If the report has a `fail` KPI, fix that before declaring the cartridge clean. If it has a `review` KPI, document whether it is flow-improvement work or accepted risk.
 
 ## 5. SVG Protocol — HALT, INVENTORY, BUILD, VERIFY
 

@@ -41,6 +41,7 @@ Current proven capabilities:
 - survey records verdict, score, metrics, findings, and recommended actions
 - saved reports contain compact summaries and full logs
 - saved reports can be converted into per-question priorities, root-cause signals, bug candidates, and persona interaction matrices
+- saved reports now include KPI tracking with current value, target, status, and required MAESTRO flow action
 - pre-mastery leakage can be detected from cartridge guardrail patterns
 - S3Q01 has a committed DeepSeek-backed all-persona proof summary with all personas completing 6/6 concepts and 0 leakage hits: [../debug/s3q01-simulator-feedback-2026-06-08.md](../debug/s3q01-simulator-feedback-2026-06-08.md)
 - The Sec 3 English batch workflow produced a concrete backfeed case: S3Q19. The simulator surfaced a source-solution conflict, the cartridge was corrected to Group 1 = 5 and Group 2 = 3, and the conflict is documented in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
@@ -228,8 +229,10 @@ Outputs:
 - `evaluation` block
 - verdict: `pass`, `review`, `fail`
 - metrics
+- tracked KPI table
 - findings
 - recommended actions
+- MAESTRO flow actions
 - question priority
 - likely root cause
 - per-persona interaction details
@@ -247,13 +250,16 @@ Forbidden:
 Release-level objective:
 
 - completion rate at least 90 percent across selected cartridge/persona matrix
+- concept mastery equal to 100 percent across selected cartridge/persona matrix
 - zero pre-mastery leakage hits
 - zero critical findings
 - zero runtime provider errors
+- zero fail verdicts
 - stale-turn ratio at or below 30 percent
 - max stale streak below 3
 - concepts per turn at least 0.4
 - turns to completion no more than about 2 times concept count
+- tutor question ratio at least 45 percent
 - locale issues equal 0 for reviewed locales
 
 Single-cartridge objective:
@@ -263,6 +269,15 @@ Single-cartridge objective:
 - leakage hits equal 0
 - `fail` verdicts equal 0
 - every `review` verdict has documented findings or accepted-risk rationale
+
+KPI tracking contract:
+
+- `student-engine/report.js` is the canonical KPI aggregator for saved simulator JSON.
+- Each KPI row must include current value, target, status, and required flow action.
+- `fail` status blocks release or baseline claims unless the scenario is explicitly excluded.
+- `review` status creates flow-improvement work: shorter paths, fewer repeated hints, clearer graph/source guidance, or better concept granularity.
+- KPI values must be updated from evidence, not manually edited into docs.
+- A flow improvement is valid only if it preserves source correctness, concept dependency logic, locale behavior, and leakage safety.
 
 ## Bug Backfeed Process
 
@@ -277,11 +292,13 @@ Process:
 
 1. Run a baseline scenario.
 2. Save the report when evidence is needed.
-3. Convert `fail` and important `review` findings into a bug candidate.
-4. Identify likely root cause: cartridge, concept graph, prompt, server guardrail, provider, locale, or UI.
-5. Apply the smallest source-first fix.
-6. Rerun the same scenario.
-7. Mark fixed only if the rerun improves the KPI without introducing leakage or regressions.
+3. Convert the saved JSON with `student-engine/report.js`.
+4. Read the KPI table before choosing the next task.
+5. Convert `fail` and important `review` findings into a bug candidate.
+6. Identify likely root cause: cartridge, concept graph, prompt, server guardrail, provider, locale, or UI.
+7. Apply the smallest source-first fix.
+8. Rerun the same scenario.
+9. Mark fixed only if the rerun improves the KPI without introducing leakage or regressions.
 
 ## Documentation Outputs
 
@@ -317,12 +334,13 @@ Bug reports should include:
 3. Define baseline summary schema for cartridge/persona/provider matrices.
 4. Define acceptance thresholds per release type: single cartridge, provider/runtime change, full release.
 5. Define local fallback acceptance once Ollama is available.
+6. Define trend history format for KPI changes across accepted baselines.
 
 ### Design
 
 1. Keep `student-engine/` as the canonical implementation.
 2. Extend the learning report into optional `docs/debug/` bug-file drafting after the bug schema is stable.
-3. Add a baseline comparison command that compares current runs to the last accepted baseline.
+3. Add a baseline comparison command that compares current KPI rows to the last accepted baseline.
 4. Add run-matrix presets:
    - focused cartridge: all personas, one cartridge
    - provider smoke: one representative cartridge per level
@@ -335,19 +353,20 @@ Bug reports should include:
 1. Preserve the current S3Q01 proof summary in `docs/debug/`.
 2. Use `student-engine/report.js` after every saved batch before deciding what to fix.
 3. Add report-to-bug extraction after saved report schema is stable.
-4. Use the existing saved Sec 3 English batch report to identify the next likely `critical` or `high` learning-report item.
-5. Rerun the full Sec 3 English batch only after the next root-cause target is clear, or when release proof requires fresh evidence.
-6. Run a focused baseline on representative Sec 3 and Sec 4 cartridges.
-7. Resolve S4Q07 source conflict before including it in a release-quality baseline.
-8. Install/prove Ollama before claiming local fallback readiness.
-9. Run French KPI tests only after human review updates `fr_complete:true`.
+4. Use KPI `fail` rows before medium-priority flow tuning.
+5. Use the existing saved Sec 3 English batch report to identify the next likely `critical` or `high` learning-report item.
+6. Rerun the full Sec 3 English batch only after the next root-cause target is clear, or when release proof requires fresh evidence.
+7. Run a focused baseline on representative Sec 3 and Sec 4 cartridges.
+8. Resolve S4Q07 source conflict before including it in a release-quality baseline.
+9. Install/prove Ollama before claiming local fallback readiness.
+10. Run French KPI tests only after human review updates `fr_complete:true`.
 
 ## What Comes Next
 
 Nearest useful work:
 
 1. Decide whether to spend on a fresh full Sec 3 English batch after the targeted fixes.
-2. If not running the full batch yet, inspect the remaining medium-priority items one by one from the saved Sec 3 English learning report.
+2. If not running the full batch yet, inspect remaining KPI `review` rows and medium-priority items one by one from the saved Sec 3 English learning report.
 3. Convert any meaningful finding into a tracked `docs/debug/` issue when it requires a source or behavior change.
 4. Rerun the targeted question after each fix.
 5. Add `student-engine/report-bugs.js` or equivalent only if manual bug promotion becomes repetitive.

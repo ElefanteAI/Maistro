@@ -36,6 +36,7 @@ Implemented now:
 - automatic deterministic survey after every run
 - saved JSON reports with summary, full logs, evaluation, findings, and recommended actions
 - question-level learning reports from saved JSON via `student-engine/report.js`
+- report-level KPI tracking with required MAESTRO flow actions
 
 Latest committed proof summary:
 
@@ -122,15 +123,29 @@ Results are saved to `student-engine/results/` as JSON files named by persona, q
 
 ## Quality KPIs
 
-After running simulations, evaluate these metrics. The automatic survey computes these from the log and attaches them to each run.
+After running simulations, evaluate these metrics. The automatic survey computes run-level metrics from the log and attaches them to each run. `student-engine/report.js` aggregates them into a report-level KPI table every time.
 
 | KPI | Target | What a failure suggests |
 |---|---|---|
-| **Completion Rate** | ≥ 85% | Students gave up or the tutor got stuck in a loop |
+| **Completion Rate** | ≥ 90% | Students gave up or the tutor got stuck in a loop |
+| **Concept Mastery** | 100% | At least one concept stayed blocked or unlit |
+| **Pre-Mastery Leakage** | 0 | Tutor exposed answer-bearing content too early |
+| **Runtime Errors** | 0 | Provider/server failure invalidates quality conclusions |
+| **Fail Verdicts** | 0 | At least one run needs tracked correction |
 | **Turns to Completion** | ≤ 2× concept count | Tutoring is inefficient — too many questions per concept |
 | **Concepts per Turn** | ≥ 0.4 | Progress is too slow — keywords may be too strict |
 | **Stale Turn Ratio** | ≤ 30% | Too many turns with no concept advancement |
-| **Hint Escalation Depth** | ≤ 1.5 | Scaffolding triggers too often — concepts may be too large |
+| **Max Stale Streak** | < 3 | The tutor stayed too long on an unproductive path |
+| **Tutor Question Ratio** | ≥ 45% | Tutor may be explaining too much instead of guiding |
+| **Locale Issues** | 0 | Locale fallback or language drift invalidates locale proof |
+
+KPI rule:
+
+- Every saved batch or focused proof must be converted with `student-engine/report.js`.
+- Every KPI row must be read as current state, target, status, and required flow action.
+- `fail` KPI status blocks release claims.
+- `review` KPI status does not always block a targeted fix, but it must become either a documented improvement item or an accepted risk.
+- MAESTRO flow improvement means reducing stalled turns, repeated hints, graph-reading loops, and concept bottlenecks without weakening source correctness or leakage guardrails.
 
 ## Automatic Survey
 
@@ -156,6 +171,8 @@ After saving a batch, run `student-engine/report.js` on the saved JSON. This is 
 The report does not rerun students. It reads saved evidence and produces:
 
 - overall completion, concept mastery, leakage, runtime, verdict, and finding totals
+- KPI tracking with current value, target, status, and required flow action
+- MAESTRO flow actions derived from KPI failures
 - persona comparison for Malik, Yasmine, and Thomas
 - per-question priority: `critical`, `high`, `medium`, or `watch`
 - likely root cause per question
@@ -184,6 +201,8 @@ Current discipline for this pass:
 - Do not tune prompts or evidence to make a wrong source answer pass.
 - If the source question and source solution disagree, document the conflict in `docs/debug/` before changing cartridge behavior.
 - A cartridge is not release-proven until the same failed scenario is rerun after the fix.
+- A batch is not release-proven until all KPI `fail` statuses are resolved or explicitly excluded with rationale.
+- Every `review` KPI must be carried forward as flow improvement work unless the owning debug/planning doc accepts it as current risk.
 - S3Q19 is the model source-conflict case: the learning was a source-solution defect, not a student or tutor defect; post-fix all-persona proof passed, but stale-turn efficiency remains a watch item.
 - S3Q18 is the model opening-concept case: the tutor accepted the work, but the graph did not advance because first-concept evidence was too meta.
 - S3Q02 is the model typed-notation case: students typed valid ASCII exponent notation, while the cartridge mostly recognized Unicode math notation.

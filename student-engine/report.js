@@ -60,6 +60,147 @@ function increment(map, key, by = 1) {
   map[key] = (map[key] || 0) + by;
 }
 
+const KPI_DEFINITIONS = [
+  {
+    id: 'completion_rate',
+    label: 'Completion Rate',
+    target: '>= 90%',
+    direction: 'atLeast',
+    threshold: 0.9,
+    format: 'percent',
+    severity: 'fail',
+    action: 'Fix incomplete persona/question runs before claiming a baseline.',
+  },
+  {
+    id: 'concept_mastery_rate',
+    label: 'Concept Mastery',
+    target: '= 100%',
+    direction: 'atLeast',
+    threshold: 1,
+    format: 'percent',
+    severity: 'fail',
+    action: 'Inspect blocked and unlit concepts; improve evidence, scaffolds, or flow.',
+  },
+  {
+    id: 'leakage_hits',
+    label: 'Pre-Mastery Leakage',
+    target: '= 0',
+    direction: 'equals',
+    threshold: 0,
+    format: 'integer',
+    severity: 'fail',
+    action: 'Stop release work; tighten guardrails or redaction before further tuning.',
+  },
+  {
+    id: 'runtime_errors',
+    label: 'Runtime Errors',
+    target: '= 0',
+    direction: 'equals',
+    threshold: 0,
+    format: 'integer',
+    severity: 'fail',
+    action: 'Fix provider/server/runtime stability before interpreting tutoring quality.',
+  },
+  {
+    id: 'fail_verdicts',
+    label: 'Fail Verdicts',
+    target: '= 0',
+    direction: 'equals',
+    threshold: 0,
+    format: 'integer',
+    severity: 'fail',
+    action: 'Convert each fail into a tracked bug or targeted fix with rerun proof.',
+  },
+  {
+    id: 'avg_stale_turn_ratio',
+    label: 'Avg Stale Turn Ratio',
+    target: '<= 30%',
+    direction: 'atMost',
+    threshold: 0.3,
+    format: 'percent',
+    severity: 'review',
+    action: 'Improve MAESTRO flow: reduce no-progress replies and advance the blocked concept faster.',
+  },
+  {
+    id: 'max_stale_streak',
+    label: 'Max Stale Streak',
+    target: '< 3',
+    direction: 'atMost',
+    threshold: 2,
+    format: 'integer',
+    severity: 'review',
+    action: 'Add stronger recovery prompts or misconception handling for stalled concepts.',
+  },
+  {
+    id: 'concepts_per_turn',
+    label: 'Concepts Per Turn',
+    target: '>= 0.40',
+    direction: 'atLeast',
+    threshold: 0.4,
+    format: 'decimal',
+    severity: 'review',
+    action: 'Tighten concept granularity and evidence so valid student work advances promptly.',
+  },
+  {
+    id: 'turns_per_concept',
+    label: 'Turns Per Concept',
+    target: '<= 2.00',
+    direction: 'atMost',
+    threshold: 2,
+    format: 'decimal',
+    severity: 'review',
+    action: 'Shorten tutoring path; avoid repeated graph/source-reading loops and repeated hints.',
+  },
+  {
+    id: 'tutor_question_ratio',
+    label: 'Tutor Question Ratio',
+    target: '>= 45%',
+    direction: 'atLeast',
+    threshold: 0.45,
+    format: 'percent',
+    severity: 'review',
+    action: 'Review tutor replies for over-explaining instead of asking the next useful question.',
+  },
+  {
+    id: 'locale_issues',
+    label: 'Locale Issues',
+    target: '= 0',
+    direction: 'equals',
+    threshold: 0,
+    format: 'integer',
+    severity: 'fail',
+    action: 'Fix locale fallback or language drift before treating the locale run as valid.',
+  },
+];
+
+function targetMet(definition, value) {
+  if (definition.direction === 'atLeast') return value >= definition.threshold;
+  if (definition.direction === 'atMost') return value <= definition.threshold;
+  return value === definition.threshold;
+}
+
+function formatKpiValue(value, format) {
+  if (format === 'percent') return `${Math.round(value * 100)}%`;
+  if (format === 'integer') return `${Math.round(value)}`;
+  return Number(value || 0).toFixed(2);
+}
+
+function buildKpis(overall) {
+  return KPI_DEFINITIONS.map(definition => {
+    const value = Number(overall[definition.id] || 0);
+    const pass = targetMet(definition, value);
+    return {
+      id: definition.id,
+      label: definition.label,
+      value,
+      display_value: formatKpiValue(value, definition.format),
+      target: definition.target,
+      status: pass ? 'pass' : definition.severity,
+      action: pass ? 'Track trend; no immediate correction required.' : definition.action,
+    };
+  });
+}
+
 function getLastByRole(log, role) {
   return [...(log || [])].reverse().find(entry => entry.role === role)?.content || '';
 }
@@ -185,9 +326,15 @@ function buildReport(savedReport) {
     completed: 0,
     concepts_lit: 0,
     concepts_total: 0,
+    concepts_advanced: 0,
     total_turns: 0,
     leakage_hits: 0,
     runtime_errors: 0,
+    fail_verdicts: 0,
+    stale_turn_ratio_sum: 0,
+    max_stale_streak: 0,
+    tutor_question_ratio_sum: 0,
+    locale_issues: 0,
     verdicts: {},
     finding_categories: {},
   };
@@ -206,10 +353,16 @@ function buildReport(savedReport) {
     overall.completed += summary.completed ? 1 : 0;
     overall.concepts_lit += Number(summary.final_lit || 0);
     overall.concepts_total += Number(summary.total_concepts || 0);
+    overall.concepts_advanced += Number(metrics.concepts_advanced || 0);
     overall.total_turns += Number(summary.turns_used || 0);
     overall.leakage_hits += Number(metrics.leakage_hits || 0);
     overall.runtime_errors += summary.error ? 1 : 0;
+    overall.stale_turn_ratio_sum += Number(metrics.stale_turn_ratio || 0);
+    overall.max_stale_streak = Math.max(overall.max_stale_streak, Number(metrics.max_stale_streak || 0));
+    overall.tutor_question_ratio_sum += Number(metrics.tutor_question_ratio || 0);
+    overall.locale_issues += metrics.locale_issue ? 1 : 0;
     increment(overall.verdicts, evaluation.verdict || 'none');
+    overall.fail_verdicts = overall.verdicts.fail || 0;
     for (const finding of evaluation.findings || []) {
       increment(overall.finding_categories, finding.category || 'unknown');
     }
@@ -270,6 +423,14 @@ function buildReport(savedReport) {
 
   overall.completion_rate = pct(overall.completed, overall.total_runs);
   overall.concept_mastery_rate = pct(overall.concepts_lit, overall.concepts_total);
+  overall.avg_stale_turn_ratio = overall.total_runs ? Number((overall.stale_turn_ratio_sum / overall.total_runs).toFixed(3)) : 0;
+  overall.concepts_per_turn = overall.total_turns ? Number((overall.concepts_advanced / overall.total_turns).toFixed(3)) : 0;
+  overall.turns_per_concept = overall.concepts_total ? Number((overall.total_turns / overall.concepts_total).toFixed(3)) : 0;
+  overall.tutor_question_ratio = overall.total_runs ? Number((overall.tutor_question_ratio_sum / overall.total_runs).toFixed(3)) : 0;
+  overall.fail_verdicts = overall.verdicts.fail || 0;
+  delete overall.stale_turn_ratio_sum;
+  delete overall.tutor_question_ratio_sum;
+  overall.kpis = buildKpis(overall);
 
   const personas = [...byPersona.values()].map(p => ({
     ...p,
@@ -312,6 +473,25 @@ function renderMarkdown(report, sourceFile) {
   lines.push(`- Runtime errors: ${report.overall.runtime_errors}`);
   lines.push(`- Verdicts: ${Object.entries(report.overall.verdicts).map(([k, v]) => `${k}=${v}`).join(', ')}`);
   lines.push(`- Finding categories: ${Object.entries(report.overall.finding_categories).map(([k, v]) => `${k}=${v}`).join(', ') || 'none'}`);
+  lines.push('');
+  lines.push('## KPI Tracking');
+  lines.push('');
+  lines.push('| KPI | Current | Target | Status | Required Flow Action |');
+  lines.push('|---|---:|---:|---|---|');
+  for (const kpi of report.overall.kpis) {
+    lines.push(`| ${kpi.label} | ${kpi.display_value} | ${kpi.target} | ${kpi.status} | ${kpi.action} |`);
+  }
+  lines.push('');
+  const activeActions = report.overall.kpis.filter(kpi => kpi.status !== 'pass');
+  lines.push('## MAESTRO Flow Actions');
+  lines.push('');
+  if (activeActions.length === 0) {
+    lines.push('- All KPI targets passed for this report. Keep the run as baseline evidence.');
+  } else {
+    for (const kpi of activeActions) {
+      lines.push(`- ${kpi.label}: ${kpi.action}`);
+    }
+  }
   lines.push('');
   lines.push('## By Persona');
   lines.push('');
