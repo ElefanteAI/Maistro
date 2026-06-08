@@ -9,6 +9,8 @@ This folder contains materials for developers building and maintaining MAESTRO. 
 | File | Description |
 |---|---|
 | [version-history.md](version-history.md) | Version history, platform/runtime cleanup log, development milestones |
+| [student-simulator.md](student-simulator.md) | Automated student simulation runner, personas, and validation workflow |
+| [local-worktree-audit-2026-06-08.md](local-worktree-audit-2026-06-08.md) | Audit of current local worktree drift and `tmp/Maistro` candidates |
 | [../agent/agent-prompt.md](../agent/agent-prompt.md) | System prompt for the MAESTRO V6 AI development agent |
 
 ---

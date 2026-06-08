@@ -18,11 +18,14 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ### Changed — Bilingual rollout contract alignment
 
 - **Cloud provider choice expanded.** MAESTRO now supports xAI, DeepSeek, and OpenRouter as cloud providers, with provider-specific API keys, models, base URLs, runtime switching, and `.env` persistence.
-- **Provider metadata is now catalog-driven.** `data/providers/llm.json` drives provider IDs, labels, key env vars, model/base URL defaults, OpenRouter headers, and DeepSeek thinking parameters so OpenAI-compatible providers can be added without rewriting the UI.
+- **Provider metadata is now catalog-driven.** `data/providers/llm.json` drives provider IDs, labels, key env vars, model/base URL defaults, OpenRouter headers, and DeepSeek request defaults so OpenAI-compatible providers can be added without rewriting the UI.
 - **DeepSeek defaults now use Flash.** Direct DeepSeek defaults to `deepseek-v4-flash` with thinking disabled; OpenRouter defaults to `deepseek/deepseek-v4-flash`.
+- **DeepSeek Pro/thinking models are now blocked.** Direct DeepSeek runtime normalizes forbidden Pro/thinking/reasoner model overrides back to `deepseek-v4-flash`, and translation tooling fails fast before any API call if such a model is selected.
 - **Locale requests now reject unsupported explicit locales.** Content endpoints use one resolver path and return `400` with the supported locale list instead of silently falling back when `locale` is invalid.
 - **Locale fallback metadata is more consistent.** Cartridge list, cartridge detail, start, and chat responses now carry `meta.locale`; content responses include `meta.locale_fallback: "en"` when French content falls back during rollout.
 - **Prompt-injection guard no longer masks invalid cartridge IDs.** `/api/chat` now validates the requested cartridge before guardrail handling, so invalid IDs return `404` instead of crashing through a null session.
+- **Tutor responses now get pre-mastery leakage redaction.** Before all concepts are lit, visible tutor text is sanitized against cartridge leakage phrases and obvious final-answer option references as a deterministic backstop beyond prompt instructions.
+- **S3Q01 range detection is stricter.** The range and final-answer concepts no longer light from the word `range` inside "interquartile range"; they require max/min or answer-choice evidence.
 - **API docs now describe the implemented locale and provider surfaces.** `docs/technical/api.md` covers `/api/locales`, `/api/locale/:locale`, locale request priority, fallback metadata, and current provider response shapes.
 - **Hermes translation tooling now supports one-call cartridge batches.** `scripts/i18n/translate.js --batch` reduces provider calls for pilot translation and strips Hermes session metadata from machine output.
 - **The i18n audit gate now covers more student-facing fields.** `formulas` and concept `misconceptions` are checked by `scripts/i18n/audit.js`, closing a release-gate blind spot.
@@ -30,7 +33,11 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - **Empty locale arrays now fail the i18n gate.** Guardrail and concept evidence arrays must contain translated entries; `fr: []` no longer counts as complete French shape.
 - **UI chrome now has a hardcoded-text gate.** `scripts/i18n/audit_ui.js` fails when visible UI copy is embedded in `public/index.html` instead of coming from `data/i18n/ui/{en,fr}.json`.
 - **The student simulator can run locale probes.** `student-engine/run.js --locale fr` sends locale through query/body/header and instructs the synthetic student to answer in Quebec French.
-- **Repository status docs now match source measurements.** Cartridge counts are 47 cartridges, 275 concepts, and 450 solution steps.
+- **The student simulator can use DeepSeek Flash students.** `student-engine/run.js --provider deepseek` now drives synthetic student personas through `deepseek-v4-flash` with thinking disabled and rejects DeepSeek Pro/thinking/reasoner overrides.
+- **The student simulator now adds an automatic survey.** Each run receives deterministic `evaluation` scores for accuracy, effectiveness, factuality, source faithfulness, helpfulness, logic, teacher quality, and localization, with findings and recommended actions attached to saved JSON reports.
+- **Simulator survey findings now match survey metrics.** Stale-turn, concepts-per-turn, teacher-streak, and Socratic-ratio findings read the stored snake_case metrics correctly.
+- **Student simulation agent boundaries are now planned.** `docs/planning/student-simulation-agent-system.md` defines Student, MAESTRO Tutor, Orchestrator, and Learning agents, documents current status and next work, and explicitly binds the MAESTRO Tutor Agent to the real MAESTRO server/API and cartridge constraints.
+- **Repository status docs now match source measurements.** Cartridge counts are 47 cartridges, 275 concepts, and 447 solution steps.
 
 ### Known blocker
 

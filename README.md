@@ -4,7 +4,7 @@
 
 MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges · 275 concepts · 450 solution steps · Sec 3 + Sec 4 CST**
+**47 cartridges · 275 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
 
 ---
 
@@ -24,7 +24,7 @@ Use `bash start.sh` for later launches.
 **Windows** — after cloning or downloading the ZIP:
 1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
 2. Wait for the installer to finish and open your browser
-3. Use the in-app key modal if you want xAI cloud mode
+3. Use the in-app key modal if you want a cloud provider
 4. Double-click **`start.bat`** anytime to launch again
 
 First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windows-first-run.md)
@@ -62,7 +62,7 @@ npm start              # → http://localhost:3001
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
 | **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | ~$0.002–0.005/turn |
-| **DeepSeek** | `deepseek-v4-flash` | Add key in the UI after first launch, or set `MAESTRO_DEEPSEEK_API_KEY` before install | Provider pricing |
+| **DeepSeek** | `deepseek-v4-flash` only | Add key in the UI after first launch, or set `MAESTRO_DEEPSEEK_API_KEY` before install | Provider pricing |
 | **OpenRouter** | `deepseek/deepseek-v4-flash` | Add key in the UI after first launch, or set `MAESTRO_OPENROUTER_API_KEY` before install | Model/provider pricing |
 | **Ollama** (free, offline) | `qwen3.5:9b` | Installer sets local mode automatically and downloads the model if needed | Free |
 
@@ -110,8 +110,8 @@ Provider metadata is centralized in `data/providers/llm.json`, so OpenAI-compati
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  LLM: xAI Grok (cloud) or Ollama (local)                       │
-│  Circuit breaker: auto-disables Grok after 3 failures           │
+│  LLM: xAI / DeepSeek / OpenRouter (cloud) or Ollama (local)     │
+│  Circuit breaker: auto-disables failing cloud providers         │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -189,7 +189,7 @@ MAESTRO/
 |---|---|
 | **Backend** | Node.js / Express (ESM) |
 | **Frontend** | Vanilla HTML/CSS/JS — single file, zero build tools |
-| **LLM** | xAI Grok (cloud) / Ollama (local) via OpenAI-compatible API |
+| **LLM** | xAI, DeepSeek, OpenRouter, or Ollama via OpenAI-compatible API |
 | **Math rendering** | KaTeX (CDN) |
 | **Data format** | JSON cartridges — self-contained, no database |
 | **Dependencies** | 4 npm packages: `express`, `cors`, `dotenv`, `openai` |
@@ -201,10 +201,10 @@ MAESTRO/
 | File | Description |
 |---|---|
 | [docs/README.md](docs/README.md) | Documentation map — audience × lifecycle routing |
-| [docs/user/installation.md](docs/user/installation.md) | Step-by-step setup — Node.js, API key, Ollama local inference |
+| [docs/user/installation.md](docs/user/installation.md) | Step-by-step setup — Node.js, cloud provider keys, Ollama local inference |
 | [docs/technical/cartridges.md](docs/technical/cartridges.md) | What cartridges are, the full 47-question bank, concept graph |
 | [docs/technical/architecture.md](docs/technical/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
-| [docs/technical/api.md](docs/technical/api.md) | All 7 REST endpoints with typed request/response examples |
+| [docs/technical/api.md](docs/technical/api.md) | All 11 REST endpoints with typed request/response examples |
 | [docs/developer/student-simulator.md](docs/developer/student-simulator.md) | Automated testing with 3 student personas |
 | [docs/developer/version-history.md](docs/developer/version-history.md) | Version history, platform cleanup log, and major fix summaries |
 | [docs/agent/agent-prompt.md](docs/agent/agent-prompt.md) | AI development agent system prompt |

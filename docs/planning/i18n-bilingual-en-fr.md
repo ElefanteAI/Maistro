@@ -1,6 +1,6 @@
 # Bilingual EN/FR Rollout (PRD)
 
-> **Status**: Phase 2 — shape-complete French draft, human review pending. Authority: this PRD is the adoption record; the skill at `~/.hermes/skills/elefante/bilingual-i18n/SKILL.md` is the authoritative process.
+> **Status**: Phase 2 — shape-complete French draft, human review pending; factual audit corrections applied 2026-06-08. Authority: this PRD is the adoption record; the skill at `~/.hermes/skills/elefante/bilingual-i18n/SKILL.md` is the authoritative process.
 >
 > **Audience**: maintainer, content author, Quebec-French reviewer.
 >
@@ -8,7 +8,7 @@
 >
 > **Verification path**: `scripts/i18n/audit.js --strict` must exit 0; simulator gate must show ≥95% locale-correct turns under `fr` sessions.
 
-## Execution state — 2026-06-04
+## Execution state — 2026-06-08
 
 This is the durable tracking surface for the French rollout. Do not create a parallel rollout tracker unless `docs/README.md` is first updated to route there.
 
@@ -25,7 +25,7 @@ Current baseline:
 - All French cartridge content remains draft quality until human review sets provenance entries to `reviewed:true`.
 - Locale plumbing is implemented in `lib/i18n.js`, `server.js`, and `public/index.html`.
 - UI chrome copy is catalog-driven and enforced by `node scripts/i18n/audit_ui.js`.
-- `scripts/i18n/translate.js --batch` can fill missing French leaves via Hermes or configured OpenAI-compatible cloud providers (`xai`, `deepseek`, `openrouter`).
+- `scripts/i18n/translate.js --batch` can fill missing French leaves via Hermes or configured OpenAI-compatible cloud providers (`xai`, `deepseek`, `openrouter`). Direct DeepSeek is hard-gated to `deepseek-v4-flash` with thinking disabled.
 
 Active blocker:
 
@@ -79,15 +79,21 @@ Affected leaves (per cartridge):
 - `question_title`
 - `problem_text`
 - `strategy_overview`
+- `study_tip`
+- `concept_tag`
+- `formulas`
+- `final_answer_explanation`
 - `solution_path[]` (each step)
 - `conversation_anchors.intro_hook`
 - `conversation_anchors.novice_scaffold.opening` / `.first_question` / `.options`
 - `conversation_anchors.engagement_response.empathy` / `.why_it_matters` / `.choices[]`
 - `conversation_anchors.clarification_responses.*`
 - `concepts.*.description`
-- `concepts.*.misconceptions[].text` (and any nested explanatory text)
+- `concepts.*.formula_explanation`
+- `concepts.*.auto_celebrate`
+- `concepts.*.misconceptions.{key}` dictionary values
 - `final_reflection[]`
-- `diagram.description` (only the description; `diagram.svg` itself stays as one string but text inside the SVG must also be translated — see SVG note below)
+- `diagram.description` (only the description; `diagram.svg` itself stays as one string — see SVG note below)
 
 Stays bare:
 
@@ -107,16 +113,11 @@ Stays bare:
 }
 ```
 
-Same for `guardrails.leakage_patterns` and `guardrails.validation_patterns` and any keyword-style arrays.
+Same for `concepts.*.evidence_keywords`, `guardrails.leakage_patterns`, and `guardrails.validation_patterns`.
 
 ### SVG diagram text
 
-Diagrams contain `<text>` nodes with English labels. Two options:
-
-- **A** — keep one SVG, translate the labels at render time via JS (`renderDiagram` substitutes locale-aware text).
-- **B** — provide `diagram.svg.en` and `diagram.svg.fr` as two full SVGs.
-
-**Decision**: A for crafted text-only diagrams (statistical distribution, formula displays); B for source-image traces or geometry diagrams where labels are baked into the layout. The cartridge declares `diagram.localization_strategy: "render-time" | "dual-svg"`.
+Current implementation localizes `diagram.description`. Embedded `diagram.svg` markup remains a single string, so visible `<text>` labels inside SVGs are a content/visual review item rather than a separate schema field. If future work introduces dual SVGs or render-time label substitution, update `docs/technical/cartridges.md`, the audit scripts, and this PRD in the same change.
 
 ## Cartridge metadata addition
 
@@ -161,7 +162,7 @@ The existing field is `"locale": "quebec"` (vague). Repurpose to `global_config.
 
 - `audit.js` runs on PR. Failing audit blocks merge.
 - Release tags require `audit.js --release` (every cartridge `fr_complete: true`).
-- Cartridge schema bump (`cartridge_version` → `7.0.0`) ships with the i18n migration because it is a breaking schema change.
+- `cartridge_version` remains `6.1.0` across the current bilingual draft. Do not bump cartridges for app-only releases; use `--include-cartridges` only when a new cartridge schema change ships.
 
 ## Phasing
 
@@ -171,7 +172,7 @@ The existing field is `"locale": "quebec"` (vague). Repurpose to `global_config.
 | 2 | UI string catalog filled (en + fr) via human translation |
 | 3 | Cartridge translation pass — automated via `translate.js`, then human review batch by batch |
 | 4 | Simulator gate run with French personas (Malik/Yasmine/Thomas) — gate at ≥95% locale correctness |
-| 5 | Release `v7.0.0` with `fr_complete: true` across all 47 cartridges |
+| 5 | Release the bilingual milestone through the SemVer process once `fr_complete: true` across all 47 cartridges |
 
 ## Non-goals (this phase)
 

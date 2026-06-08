@@ -76,6 +76,7 @@ Translation runs through `scripts/i18n/translate.js` with Hermes or a configured
 ## Don't re-derive
 
 - New resolver / locale prompt prefix / `pick()` helper → read `lib/i18n.js` first.
+- DeepSeek direct provider → use `deepseek-v4-flash` only, with thinking disabled. Never use DeepSeek Pro/thinking/reasoner models for translation or runtime.
 - New versioning script → add a target to `scripts/release/version-targets.json` instead.
 - Rewriting CHANGELOG paths to fix the docs restructure → don't. Add an explanatory note in the new doc.
 - New top-level `docs/<area>.md` file → first see if `docs/README.md` already routes the question elsewhere.

@@ -1,6 +1,6 @@
 # Release-Versioning Adoption Plan
 
-> **Status**: Phase 1 in progress (scripts and CI being added). Authority: this PRD is the adoption record; the skill at `~/.hermes/skills/elefante/github-release-versioning/SKILL.md` is the authoritative process.
+> **Status**: Adopted — scripts and CI are present; factual audit corrections applied 2026-06-08. Authority: this PRD is the adoption record; the skill at `~/.hermes/skills/elefante/github-release-versioning/SKILL.md` is the authoritative process.
 >
 > **Audience**: release manager, maintainer, CI author.
 >
@@ -10,7 +10,7 @@
 
 ## Question this PRD answers
 
-How does MAESTRO enforce solid, scalable, consistent, logical, auditable releases now that the repo has multiple version-bearing files (`package.json`, `install.py`, `start.py`, 47 cartridges, README headline)?
+How does MAESTRO enforce solid, scalable, consistent, logical, auditable releases now that the repo has multiple version-bearing files (`package.json`, `package-lock.json`, `install.py`, `start.py`, package metadata, and 47 optional cartridge version fields)?
 
 ## Decision
 
@@ -22,9 +22,9 @@ Adopt the `github-release-versioning` skill verbatim. Concretely:
    - `package-lock.json` (`version` and `packages.""`)
    - `install.py` (`MAESTRO_VERSION` constant)
    - `start.py` (`MAESTRO_VERSION` constant)
-   - `README.md` (no version string in normal headings — but the title-banner mention is a target)
+   - `package.json` description banner
    - **Per-cartridge** `cartridge_version` field — bumped en masse when a cartridge schema change ships, **not** for app-only releases. The script exposes `--include-cartridges` (off by default).
-3. **Release gate**: `CHANGELOG.md` must contain `## [X.Y.Z] — YYYY-MM-DD` before tagging. The current changelog uses em-dash `—`; the regex must accept both `-` and `—` for backward compatibility but the skill's canonical form (`-`) is what new entries use.
+3. **Release gate**: `CHANGELOG.md` must contain `## [X.Y.Z] — YYYY-MM-DD` before tagging. The current changelog uses em-dash `—`; the regex accepts both `-` and `—` for backward compatibility, but new entries use `—`.
 4. **Release order** (fixed):
    ```
    stage → advise_version → write CHANGELOG entry → advise_version --check X.Y.Z
@@ -46,13 +46,13 @@ All three are Node ESM modules so they run with the same toolchain as the app (n
 
 ## CHANGELOG dialect
 
-The existing CHANGELOG uses em-dash `—` instead of hyphen `-` between version and date. New entries use the skill-canonical hyphen. The parser accepts both. The CI gate does not retroactively rewrite entries — the changelog is an immutable historical record.
+The existing CHANGELOG uses em-dash `—` between version and date. New entries use `—` to match the active repo rule. The parser accepts both `—` and `-` for backward compatibility. The CI gate does not retroactively rewrite entries — the changelog is an immutable historical record.
 
 ## Migration state
 
 - The CHANGELOG already exists and is well-maintained.
-- No release scripts yet — being added in this phase.
-- `cartridge_version` is currently `"6.1.0"` on all 47 cartridges; `package.json` is `6.5.1`. The cartridge version reflects schema, not app build. **Do not retroactively bump cartridges.** The next schema change (i18n) will be the natural occasion to bump cartridge_version to a value tied to a real app release.
+- Release scripts exist under `scripts/release/`; release and version-check workflows exist under `.github/workflows/`.
+- `cartridge_version` is currently `"6.1.0"` on all 47 cartridges; `package.json` is `6.5.1`. The cartridge version reflects schema, not app build. **Do not retroactively bump cartridges.** The next cartridge bump requires a real schema change and `--include-cartridges`.
 
 ## Non-goals
 

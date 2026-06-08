@@ -1,0 +1,218 @@
+# Runtime Resilience And UI V2
+
+> **Status**: draft
+>
+> **Audience**: maintainer, release manager, AI coding agent
+>
+> **Loading model**: browse-first
+>
+> **Verification path**: API health probes, targeted student simulator runs, and desktop/mobile browser checks
+
+## Question this PRD answers
+
+How should the useful ideas found in `tmp/Maistro` become one clean core project without copying experiments wholesale or creating parallel source truth?
+
+## Decision
+
+Future work follows **Spec > Design > Task**. No implementation from `tmp/Maistro` is copied directly into the core project unless its spec is accepted, its design is scoped, and its task verification passes.
+
+## Authority
+
+This document is planning authority for future intent only. Shipped behavior remains in `docs/technical/`, current development rules remain in `.github/skills/maestro-v6/SKILL.md`, and current workspace triage remains in `docs/developer/local-worktree-audit-2026-06-08.md`.
+
+## Current Status
+
+Already in the root project:
+
+- Multi-provider runtime: xAI, DeepSeek, OpenRouter, Ollama.
+- Direct DeepSeek is pinned to `deepseek-v4-flash` with thinking disabled.
+- Cloud providers have a failure counter and can fall back to the keyword-based local tutor path.
+- Ollama exists as a selectable local provider.
+- S4Q07 source conflict is documented in `docs/debug/s4q07-source-conflict-2026-06-04.md`.
+- Current UI patch has representative desktop/mobile coverage.
+
+Not yet in the root project:
+
+- Cloud-to-Ollama automatic failover.
+- Compact math keyword matching from `tmp/Maistro/server.js`.
+- Local fallback progress acknowledgement from `tmp/Maistro/server.js`.
+- V2 one-screen UI implementation.
+
+Blocked:
+
+- S4Q07 cartridge correction requires a source-content decision before changing answer semantics.
+
+## Non-goals
+
+- Do not copy `tmp/Maistro/public/index.html` wholesale.
+- Do not copy the S4Q07 cartridge patch while it both preserves answer `B` and teaches that `B` conflicts with the strict inequality.
+- Do not add UI labels unless the verified UI feature uses them.
+- Do not treat simulator result files from `tmp/Maistro` as proof; they failed before behavior was tested.
+- Do not bump version or release from planning work.
+
+## Idea 1: Cloud Failure To Ollama
+
+### Spec
+
+When the active online LLM provider fails, MAESTRO should try a verified local Ollama model before dropping to keyword-only `local-fallback`.
+
+Required behavior:
+
+- Health reporting must distinguish configured cloud provider, reachable Ollama service, ready Ollama model, and keyword fallback.
+- A local LLM fallback is considered ready only when Ollama is reachable and the configured model is available.
+- If cloud fails and Ollama is ready, the tutor should continue through Ollama.
+- If both cloud and Ollama fail, the tutor should use keyword-based `local-fallback`.
+- The user-facing response must remain Socratic and localized.
+- No provider key or secret may be printed in logs or docs.
+
+### Design
+
+Preferred fallback chain:
+
+1. Active cloud provider.
+2. Record cloud failure and apply the circuit breaker.
+3. Try Ollama using `OLLAMA_BASE_URL` and `OLLAMA_MODEL`.
+4. If Ollama succeeds, return a mode that clearly identifies local LLM fallback.
+5. If Ollama fails, return keyword-based `local-fallback`.
+
+Installer/launcher future accommodation:
+
+- If cloud mode is configured, still verify that Ollama can run as the emergency local path.
+- Ensure the expected model is present, for example `ollama show qwen3.5:9b`.
+- If missing, pull it with `ollama pull qwen3.5:9b` or report a clear setup warning.
+- Health checks must not report local LLM readiness when Ollama is unreachable.
+
+### Tasks
+
+1. Add health fields for Ollama service readiness and model readiness.
+2. Add a tiny non-secret Ollama readiness probe.
+3. Add cloud-failure path: cloud -> Ollama -> keyword fallback.
+4. Add API smoke tests for invalid cloud key with Ollama running.
+5. Add API smoke tests for invalid cloud key with Ollama unavailable.
+6. Run simulator on at least one Sec 3 algebra cartridge and one Sec 4 cartridge in fallback conditions.
+7. Update `docs/technical/api.md` and `docs/technical/architecture.md` only after behavior ships.
+
+## Idea 2: Compact Math Matching
+
+### Spec
+
+Math evidence should match when the student writes an equivalent expression with different spacing or common symbols.
+
+Examples that should be considered equivalent for keyword matching:
+
+```text
+2x² + 3x - 2 > 0
+2x²+3x-2>0
+2x^2 + 3x - 2 > 0
+```
+
+Required behavior:
+
+- Apply compact matching only to math-like keywords.
+- Keep current boundary protections for short keywords.
+- Do not make ordinary language keywords looser.
+- Do not light dependent concepts before their prerequisites are met.
+
+### Design
+
+Add a helper that normalizes math-like text by:
+
+- lowercasing
+- normalizing unicode math signs
+- removing whitespace and braces
+- comparing only when the keyword contains math symbols, digits, or operators
+
+Use the helper inside `keywordMatch()` and misconception-key matching, not as a global text rewrite.
+
+### Tasks
+
+1. Extract the compact matching idea from `tmp/Maistro/server.js`.
+2. Add focused unit or script checks for true positives and false positives.
+3. Run `node scripts/i18n/audit.js --strict`.
+4. Run simulator proof on algebra-heavy cartridges.
+5. Inspect any concept that lights earlier than before.
+
+## Idea 3: Local Fallback Progress Acknowledgement
+
+### Spec
+
+When keyword-based fallback lights a concept, the tutor should acknowledge progress and point to the next blocked concept instead of replying as if the student is still stuck.
+
+Required behavior:
+
+- Use `{en, fr}` student-facing copy or existing localized helpers.
+- Only acknowledge progress when `advanceConcepts()` actually changed state.
+- Keep final reflection and completion behavior unchanged.
+- Preserve stuck/disengagement escalation when no progress is made.
+
+### Design
+
+Current `advanceConcepts()` already returns whether a concept changed. Pass that result into `buildLocalTutorReply()`.
+
+If progress happened:
+
+1. Confirm the reasoning moved forward.
+2. Name the next focus using the localized concept description.
+3. Offer the next formula/explanation when available.
+4. Ask for the next value, equation, or relationship.
+
+### Tasks
+
+1. Add localized progress acknowledgement copy.
+2. Pass `progressed` from `/api/chat` fallback paths into the local reply builder.
+3. Verify one no-progress stuck path still escalates normally.
+4. Verify one progress path does not produce generic stuck copy.
+5. Run targeted simulator proof in local fallback mode.
+
+## Idea 4: V2 One-Screen UI
+
+### Spec
+
+The V2 UI direction is a denser one-screen tutoring workspace, not a marketing page and not a wholesale copy of the `tmp/Maistro` patch.
+
+Goals:
+
+- Keep problem, visual context, chat, and concept progress visible with less scrolling.
+- Improve multiple-choice scanning.
+- Keep tutor work area readable on desktop and mobile.
+- Preserve EN/fr UI strings through `data/i18n/ui/{en,fr}.json`.
+- Preserve math rendering, currency dollars, formula-mode cleanup, locale switching, and chat behavior already verified in the current UI.
+
+### Design
+
+Use the `tmp/Maistro` mockup only as design input. Rebuild in the root project in small slices:
+
+1. Layout density.
+2. Multiple-choice option cards.
+3. Progress/focus presentation.
+4. Mobile adaptation.
+
+Static step labels such as `Understand`, `Work`, and `Conclude` are not accepted unless they map to real tutoring state or are clearly decorative and localized.
+
+### Tasks
+
+1. Decide whether V2 is a product direction or only a design artifact.
+2. If kept as a design artifact, fix the mockup spelling from `MAISTRO` to `MAESTRO` before adding it.
+3. If implemented, start from the current tested `public/index.html`, not the tmp patch.
+4. Add only the UI i18n keys required by the implemented slice.
+5. Run `node scripts/i18n/audit_ui.js`.
+6. Browser-test desktop and mobile.
+7. Re-run representative cartridges: S3Q01, S3Q02, S3Q03, S3Q17, S4Q17, S4Q27.
+
+## Acceptance
+
+This plan is ready to implement when:
+
+- Each idea has one accepted spec.
+- Each implementation branch touches only its own scope.
+- Ollama readiness is treated as a real runtime dependency for online-failure accommodation.
+- Simulator proof exists for runtime behavior changes.
+- Browser proof exists for UI behavior changes.
+- Documentation moves to `docs/technical/` only after behavior ships.
+
+## Residual Risk
+
+- Compact math matching can create false positives if applied too broadly.
+- Ollama model availability varies by machine and must be verified, not assumed.
+- V2 UI can regress math rendering or mobile layout if implemented as a large override.
+- S4Q07 remains unresolved until the source answer or inequality is corrected.

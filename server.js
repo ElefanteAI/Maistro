@@ -101,6 +101,9 @@ const LOCAL_PROVIDER_ID = PROVIDER_IDS.find(id => PROVIDER_CONFIG[id].kind === '
 const DEFAULT_PROVIDER_ID = PROVIDER_IDS.includes(providerCatalog.default_provider)
   ? providerCatalog.default_provider
   : LOCAL_PROVIDER_ID;
+const DEEPSEEK_ALLOWED_MODEL = 'deepseek-v4-flash';
+const FORBIDDEN_DEEPSEEK_MODEL_RE = /\b(pro|reasoner|reasoning|thinking|r1)\b/i;
+const warnedForbiddenProviderModels = new Set();
 
 function isPlaceholderKey(value) {
   return !value || value.toLowerCase().includes('placeholder');
@@ -112,7 +115,18 @@ function isCloudProvider(provider) {
 
 function providerModel(provider) {
   const config = PROVIDER_CONFIG[provider];
-  return process.env[config.modelEnv] || config.defaultModel;
+  const model = process.env[config.modelEnv] || config.defaultModel;
+  if (provider === 'deepseek' && (model !== DEEPSEEK_ALLOWED_MODEL || FORBIDDEN_DEEPSEEK_MODEL_RE.test(model))) {
+    const warningKey = `${provider}:${model}`;
+    if (!warnedForbiddenProviderModels.has(warningKey)) {
+      warnedForbiddenProviderModels.add(warningKey);
+      console.warn(
+        `Ignoring forbidden DeepSeek model "${model}". MAESTRO uses ${DEEPSEEK_ALLOWED_MODEL} only; never use DeepSeek Pro/thinking models.`
+      );
+    }
+    return DEEPSEEK_ALLOWED_MODEL;
+  }
+  return model;
 }
 
 function providerLabel(provider) {
@@ -213,11 +227,13 @@ function buildCompletionOptions(provider, options) {
   const config = PROVIDER_CONFIG[provider];
   const request = config?.request || {};
   const payload = { ...options };
-  if (request.reasoning_effort_env) {
+  if (request.reasoning_effort_env && provider !== 'deepseek') {
     const reasoningEffort = process.env[request.reasoning_effort_env] || request.reasoning_effort_default || '';
     if (reasoningEffort !== 'off') payload.reasoning_effort = reasoningEffort;
   }
-  if (request.thinking_env) {
+  if (provider === 'deepseek') {
+    payload.thinking = { type: 'disabled' };
+  } else if (request.thinking_env) {
     const thinkingType = process.env[request.thinking_env] || request.thinking_default || '';
     if (thinkingType !== 'off') payload.thinking = { type: thinkingType };
     if (request.omit_temperature_when_thinking && payload.thinking?.type === 'enabled') {
@@ -294,6 +310,45 @@ function cleanLLMResponse(text) {
 // Strip concept_eval blocks from text (for non-chat responses like /api/start)
 function stripConceptEval(text) {
   return text.replace(/\n*```concept_eval\n[\s\S]*?```\s*/g, '').trim();
+}
+
+function escapeRegExp(text) {
+  return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildPreMasteryLeakagePhrases(cart, locale = DEFAULT_LOCALE) {
+  const localized = pickArray(cart.guardrails?.leakage_patterns, locale).value;
+  const canonical = pickArray(cart.guardrails?.leakage_patterns, DEFAULT_LOCALE).value;
+  const phrases = [...(localized || []), ...(canonical || [])];
+  const answer = String(cart.final_answer || '').trim();
+  if (/^[A-Za-z]$/.test(answer)) {
+    phrases.push(`option ${answer}`, `choice ${answer}`, `statement ${answer}`);
+    phrases.push(`answer is ${answer}`, `answer ${answer}`, `correct answer is ${answer}`);
+    phrases.push(`${answer} is correct`, `${answer} is true`, `only ${answer}`, `letter ${answer}`);
+    phrases.push(`réponse ${answer}`, `la réponse est ${answer}`, `bonne réponse est ${answer}`);
+    phrases.push(`${answer} est correct`, `${answer} est correcte`, `${answer} est vrai`, `${answer} est vraie`, `seulement ${answer}`);
+  }
+  return Array.from(new Set(phrases.map(p => String(p || '').trim()).filter(p => p.length >= 2)))
+    .sort((a, b) => b.length - a.length);
+}
+
+function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE) {
+  if (!reply || !cart || !session || session.litCount >= session.totalConcepts) return reply;
+  let redacted = reply;
+  const quotedReplacement = locale === 'fr' ? '"cet énoncé"' : '"that statement"';
+  const inlineReplacement = locale === 'fr' ? 'ce résultat' : 'that result';
+
+  for (const phrase of buildPreMasteryLeakagePhrases(cart, locale)) {
+    const escaped = escapeRegExp(phrase);
+    redacted = redacted.replace(new RegExp(`"[^"]*${escaped}[^"]*"`, 'gi'), quotedReplacement);
+    redacted = redacted.replace(new RegExp(`“[^”]*${escaped}[^”]*”`, 'gi'), quotedReplacement);
+    redacted = redacted.replace(
+      new RegExp(`\\b(?:statement|option|choice)\\s+[A-Za-z]\\s*[:\\-]?\\s*[^.?!\\n]*${escaped}[^.?!\\n]*`, 'gi'),
+      locale === 'fr' ? 'cet énoncé' : 'that statement'
+    );
+    redacted = redacted.replace(new RegExp(escaped, 'gi'), inlineReplacement);
+  }
+  return redacted;
 }
 
 // ── Cartridge cache ──────────────────────────────────────────
@@ -557,6 +612,7 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
 - NEVER restate the problem text or answer options — the student already sees them in the UI.
 - NEVER announce or assume the correct answer in your wording (e.g., do NOT say "these lines are perpendicular" when that is one of the answer choices).
 - NEVER tell the student which formula, law, or theorem to use. Guide them to identify it themselves.
+- If a final-answer or answer-choice concept is still BLOCKED or UNLIT, do NOT begin final reflection. Ask the student to state the answer choice in their own words; do not infer or name it for them.
 
 ## CURRENT PROBLEM
 Type: ${cart.question_type}
@@ -1113,21 +1169,22 @@ app.post('/api/chat', async (req, res) => {
   ];
 
   const finalizeReply = (reply, mode) => {
+    const allLit = session.litCount === session.totalConcepts;
+    const visibleReply = redactPreMasteryLeakage(reply, cart, session, locale);
     session.history.push({ role: 'user', content: message });
-    session.history.push({ role: 'assistant', content: reply });
+    session.history.push({ role: 'assistant', content: visibleReply });
 
     if (session.history.length > 30) {
       session.history = session.history.slice(-30);
     }
 
-    const allLit = session.litCount === session.totalConcepts;
     // Track how many turns have passed since all concepts were lit
     if (allLit) {
       session.turnsAfterMastery = (session.turnsAfterMastery || 0) + 1;
     }
 
     return res.json({
-      response: reply,
+      response: visibleReply,
       concept_states: session.conceptStates,
       lit_count: session.litCount,
       total_concepts: session.totalConcepts,
@@ -1234,6 +1291,7 @@ app.post('/api/start', async (req, res) => {
     intro = buildLocalOpening(cart, locale);
   }
 
+  intro = redactPreMasteryLeakage(intro, cart, session, locale);
   session.history.push({ role: 'assistant', content: intro });
 
   res.json({

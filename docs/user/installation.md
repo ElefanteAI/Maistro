@@ -212,10 +212,10 @@ Option B: DeepSeek
 ```dotenv
 DEEPSEEK_API_KEY=your-deepseek-key
 DEEPSEEK_MODEL=deepseek-v4-flash
-DEEPSEEK_REASONING_EFFORT=off
-DEEPSEEK_THINKING=disabled
 DEFAULT_PROVIDER=deepseek
 ```
+
+Direct DeepSeek mode is pinned to `deepseek-v4-flash`; Pro, thinking, reasoner, and reasoning overrides are not used.
 
 Option C: OpenRouter
 
@@ -360,10 +360,8 @@ All configuration lives in `.env` at the repository root.
 | `XAI_MODEL` | `grok-4-1-fast-reasoning` | No | xAI model name |
 | `XAI_BASE_URL` | `https://api.x.ai/v1` | No | xAI API base URL |
 | `DEEPSEEK_API_KEY` | `placeholder` | Only for DeepSeek mode | DeepSeek API key |
-| `DEEPSEEK_MODEL` | `deepseek-v4-flash` | No | DeepSeek model name |
+| `DEEPSEEK_MODEL` | `deepseek-v4-flash` | No | Direct DeepSeek model name; only `deepseek-v4-flash` is allowed |
 | `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | No | DeepSeek OpenAI-compatible API base URL |
-| `DEEPSEEK_REASONING_EFFORT` | `off` | No | DeepSeek thinking effort |
-| `DEEPSEEK_THINKING` | `disabled` | No | DeepSeek thinking toggle |
 | `OPENROUTER_API_KEY` | `placeholder` | Only for OpenRouter mode | OpenRouter API key |
 | `OPENROUTER_MODEL` | `deepseek/deepseek-v4-flash` | No | OpenRouter model slug |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | No | OpenRouter OpenAI-compatible API base URL |

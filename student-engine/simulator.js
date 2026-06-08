@@ -1,6 +1,6 @@
 // ── Student Simulator Engine ─────────────────────────────────
 // Plays as a student persona against the MAESTRO tutor API.
-// Uses the same LLM provider stack (Grok / Ollama) to generate
+// Uses the same LLM provider stack (Grok / DeepSeek / Ollama) to generate
 // student responses shaped by persona system prompts.
 
 import 'dotenv/config';
@@ -8,6 +8,8 @@ import OpenAI from 'openai';
 import { personas } from './personas.js';
 
 // ── LLM Client (mirrors server.js provider logic) ───────────
+export const STUDENT_PROVIDERS = ['xai', 'deepseek', 'ollama'];
+
 const grok = new OpenAI({
   apiKey: process.env.XAI_API_KEY,
   baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1',
@@ -17,6 +19,13 @@ const HAS_GROK = Boolean(
   process.env.XAI_API_KEY && !process.env.XAI_API_KEY.includes('placeholder')
 );
 
+const DEEPSEEK_ALLOWED_MODEL = 'deepseek-v4-flash';
+const FORBIDDEN_DEEPSEEK_MODEL_RE = /(pro|reasoner|r1|thinking)/i;
+const deepseek = new OpenAI({
+  apiKey: process.env.DEEPSEEK_API_KEY,
+  baseURL: process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com',
+});
+
 const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen3.5:9b';
 const ollama = new OpenAI({
@@ -24,9 +33,29 @@ const ollama = new OpenAI({
   baseURL: `${OLLAMA_BASE}/v1`,
 });
 
+function getDeepSeekModel() {
+  const model = process.env.DEEPSEEK_MODEL || DEEPSEEK_ALLOWED_MODEL;
+  if (model !== DEEPSEEK_ALLOWED_MODEL || FORBIDDEN_DEEPSEEK_MODEL_RE.test(model)) {
+    throw new Error(`DeepSeek student simulation only supports ${DEEPSEEK_ALLOWED_MODEL}; never use DeepSeek Pro/thinking/reasoner models.`);
+  }
+  return model;
+}
+
 function getStudentLLM(provider) {
   if (provider === 'ollama') return { client: ollama, model: OLLAMA_MODEL };
-  return { client: grok, model: GROK_MODEL };
+  if (provider === 'deepseek') return { client: deepseek, model: getDeepSeekModel() };
+  if (provider === 'xai') return { client: grok, model: GROK_MODEL };
+  throw new Error(`Unsupported student provider: ${provider}. Use ${STUDENT_PROVIDERS.join(', ')}.`);
+}
+
+function buildStudentCompletionOptions(provider, options) {
+  if (provider === 'deepseek') {
+    return {
+      ...options,
+      thinking: { type: 'disabled' },
+    };
+  }
+  return options;
 }
 
 // ── MAESTRO API Client ───────────────────────────────────────
@@ -182,12 +211,12 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
 
   const { client, model } = getStudentLLM(provider);
 
-  const completion = await client.chat.completions.create({
+  const completion = await client.chat.completions.create(buildStudentCompletionOptions(provider, {
     model,
     messages,
     temperature: 0.8,  // Higher temperature for natural student variability
     max_tokens: 200,   // Students don't write essays
-  });
+  }));
 
   let response = completion.choices[0]?.message?.content || 'idk';
 

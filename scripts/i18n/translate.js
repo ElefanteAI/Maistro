@@ -52,6 +52,17 @@ const cloudProviderIds = new Set(
     .map(provider => provider.id)
 );
 const openAiClients = new Map();
+const DEEPSEEK_ALLOWED_MODEL = 'deepseek-v4-flash';
+const FORBIDDEN_DEEPSEEK_MODEL_RE = /\b(pro|reasoner|reasoning|thinking|r1)\b/i;
+
+function assertAllowedDeepSeekModel(provider, model) {
+  if (provider !== 'deepseek') return;
+  if (model !== DEEPSEEK_ALLOWED_MODEL || FORBIDDEN_DEEPSEEK_MODEL_RE.test(model)) {
+    throw new Error(
+      `Forbidden DeepSeek model "${model}". MAESTRO translation uses ${DEEPSEEK_ALLOWED_MODEL} only; never use DeepSeek Pro/thinking models.`
+    );
+  }
+}
 
 function cleanHermesOutput(stdout) {
   return stdout
@@ -218,6 +229,7 @@ function providerLabel(provider) {
   const def = providerDefs[provider];
   if (!def) return provider;
   const model = process.env[def.env?.model] || def.defaults?.model || provider;
+  assertAllowedDeepSeekModel(provider, model);
   return `llm:${provider}:${model}`;
 }
 
@@ -241,12 +253,13 @@ function getOpenAiCompatibleProvider(provider) {
   if (!def || def.kind !== 'cloud') {
     throw new Error(`Provider ${provider} is not a configured cloud provider.`);
   }
+  const model = process.env[def.env?.model] || def.defaults?.model;
+  assertAllowedDeepSeekModel(provider, model);
   const apiKeyEnv = def.env?.api_key;
   const apiKey = process.env[apiKeyEnv] || '';
   if (!apiKey || apiKey.toLowerCase() === 'placeholder') {
     throw new Error(`${apiKeyEnv} is missing or placeholder.`);
   }
-  const model = process.env[def.env?.model] || def.defaults?.model;
   const baseURL = process.env[def.env?.base_url] || def.defaults?.base_url;
   if (!openAiClients.has(provider)) {
     const options = { apiKey, baseURL };
@@ -310,9 +323,13 @@ async function openAiBatchTranslate(provider, items, context = {}) {
     temperature: 0.1,
     max_tokens: maxTokens,
   };
-  if (def.request?.thinking_env) {
-    payload.thinking = { type: process.env.TRANSLATE_THINKING || 'disabled' };
+  if (provider === 'deepseek') {
+    payload.thinking = { type: 'disabled' };
     delete payload.temperature;
+  } else if (def.request?.thinking_env) {
+    const thinkingType = process.env[def.request.thinking_env] || def.request.thinking_default || '';
+    if (thinkingType !== 'off') payload.thinking = { type: thinkingType };
+    if (payload.thinking?.type === 'enabled') delete payload.temperature;
   }
   const completion = await client.chat.completions.create(
     payload,

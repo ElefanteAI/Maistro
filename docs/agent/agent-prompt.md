@@ -46,17 +46,17 @@ All providers are wired through the `openai` npm package with different `baseURL
 
 ### 1.3 Key Files
 
-| File | Role | Lines |
-|------|------|-------|
-| `server.js` | Backend — cartridge auto-discovery, multi-provider LLM runtime, concept engine, session store, circuit breaker, system prompt builder, LLM-as-Judge parser | 1271 |
-| `public/index.html` | Frontend SPA — 3-column layout, level tabs, provider selector, chat composer, KaTeX math | 2348 |
-| `data/cartridges/{sec3,sec4}/*.json` | 47 cartridge JSONs — **SOLE source of truth** | — |
-| `data/diagrams/{sec3,sec4}/` | Extracted SVGs (synced FROM cartridges, never reverse) | — |
-| `data/images/{sec3,sec4}/` | Source exam PNGs/JPEGs extracted from .docx | — |
-| `student-engine/simulator.js` | Automated student simulation engine | 454 |
-| `student-engine/personas.js` | 3 persona definitions — Malik/lazy, Yasmine/challenger, Thomas/normal | 287 |
-| `student-engine/run.js` | CLI runner — single, multi-persona, batch, result saving | 307 |
-| `.github/skills/maestro-v6/SKILL.md` | Canonical build rules, source-first audit protocol, and shared install/start gate rules | Canonical |
+| File | Role |
+|------|------|
+| `server.js` | Backend — cartridge auto-discovery, multi-provider LLM runtime, concept engine, session store, circuit breaker, system prompt builder, LLM-as-Judge parser |
+| `public/index.html` | Frontend SPA — 3-column layout, level tabs, provider selector, chat composer, KaTeX math |
+| `data/cartridges/{sec3,sec4}/*.json` | 47 cartridge JSONs — **SOLE source of truth** |
+| `data/diagrams/{sec3,sec4}/` | Extracted SVGs (synced FROM cartridges, never reverse) |
+| `data/images/{sec3,sec4}/` | Source exam PNGs/JPEGs extracted from .docx |
+| `student-engine/simulator.js` | Automated student simulation engine |
+| `student-engine/personas.js` | 3 persona definitions — Malik/lazy, Yasmine/challenger, Thomas/normal |
+| `student-engine/run.js` | CLI runner — single, multi-persona, batch, result saving |
+| `.github/skills/maestro-v6/SKILL.md` | Canonical build rules, source-first audit protocol, and shared install/start gate rules |
 
 ### 1.4 Running
 
@@ -316,6 +316,8 @@ node student-engine/run.js --batch sec3 --save --quiet -c 8
 
 **KPIs**: Completion ≥85%, Turns/Completion ≤2×concepts, Concepts/Turn ≥0.4, Stale ratio ≤30%.
 
+**Automatic survey**: each saved run includes deterministic `evaluation` scores for accuracy, effectiveness, factuality, source faithfulness, helpfulness, logic, teacher quality, and localization, plus findings and recommended actions.
+
 **Red flags**: Always-LIT concepts (too-easy keywords), Never-LIT concepts (missing pathways), bottleneck concepts (≥2 personas stuck ≥3 turns).
 
 ---
@@ -324,7 +326,7 @@ node student-engine/run.js --batch sec3 --save --quiet -c 8
 
 | Source | Sec 3 | Sec 4 | Feeds |
 |---|---|---|---|
-| **Exam Booklet** | `tmp/sec3_extract/booklet.md` | `tmp/doc_extract.txt` | `problem_text`, MC options, `concept_tag`, `study_tip`, `formulas` |
-| **Official Solutions** | `tmp/sec3_extract/solutions.md` | `Documentation/Sec 4 Math SO Solutions.md` | `solution_path`, `final_answer`, `formula_explanation`, `misconceptions` |
+| **Exam Booklet** | `Documentation/Secondary3/Sec 3 Math Booklet.docx` | `Documentation/Secondary4/Sec 4 Math SO.docx` | `problem_text`, MC options, `concept_tag`, `study_tip`, `formulas` |
+| **Official Solutions** | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.md` | `solution_path`, `final_answer`, `formula_explanation`, `misconceptions` |
 
 **MC Fidelity Rules**: All four options verbatim from source. Never generate, paraphrase, or "improve" distractors. Preserve bracket notation (`[-2, ½]` ≠ `]-2, ½[`). Preserve fraction order. Never restructure question type.

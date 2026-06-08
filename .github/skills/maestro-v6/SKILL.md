@@ -16,6 +16,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - Question bank: 47 cartridges total
 - AI providers: cloud `xai`, `deepseek`, `openrouter`; local `ollama`
 - Provider metadata source: `data/providers/llm.json`
+- DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
 - Bilingual rollout status: locale plumbing and `{en, fr}` cartridge content are shape-complete; `node scripts/i18n/audit.js --strict` passes; all cartridges remain `fr_complete:false` pending human review
 - Sec 3 IDs: `s3q01` to `s3q20`
 - Sec 4 IDs: `s4q01` to `s4q27`

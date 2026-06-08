@@ -17,6 +17,10 @@ Browse-first (humans planning or onboarding). Not loaded by agents at runtime.
 | [documentation-strategy.md](documentation-strategy.md) | Adopted strategy for the audience × lifecycle docs split |
 | [release-versioning-adoption.md](release-versioning-adoption.md) | Adoption of the `github-release-versioning` skill (scripts, CI, immutability) |
 | [i18n-bilingual-en-fr.md](i18n-bilingual-en-fr.md) | Bilingual EN/FR rollout — schema, server, UI, tooling, phasing |
+| [runtime-resilience-ui-v2.md](runtime-resilience-ui-v2.md) | Future runtime fallback and V2 UI ideas using Spec > Design > Task |
+| [student-simulation-agent-system.md](student-simulation-agent-system.md) | Future four-agent simulation, orchestration, and learning loop |
+| [fr-review-report-2026-06-07.md](fr-review-report-2026-06-07.md) | Human-review briefing for draft French cartridge translations |
+| [survey-fr-reviewer-2026-06-07.md](survey-fr-reviewer-2026-06-07.md) | Quebec-French reviewer questionnaire for cartridge translation review |
 
 ## Adding a planning doc
 

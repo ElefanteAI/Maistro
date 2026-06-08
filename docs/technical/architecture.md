@@ -75,7 +75,7 @@ MAESTRO enforces strict **anti-leakage** rules across every surface:
 | **Tutor opening** | Topic orientation + one question | Solving strategy, measurements, answer |
 | **API responses** | Concept descriptions | Keywords, solutions, guardrails, answers |
 
-The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly.
+The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly. Before all concepts are mastered, the server also redacts configured leakage phrases and obvious final-answer option references from visible tutor text as a deterministic safety net.
 
 ---
 

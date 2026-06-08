@@ -27,7 +27,7 @@ Implements the `bilingual-i18n` skill. See [docs/planning/i18n-bilingual-en-fr.m
 
 - `--provider hermes` — calls `hermes chat -q ... --skills bilingual-i18n -Q`. Uses whatever Hermes is configured with.
 - `--provider xai` — OpenAI-compatible call through xAI. Requires `XAI_API_KEY`.
-- `--provider deepseek` — OpenAI-compatible call through DeepSeek. Requires `DEEPSEEK_API_KEY`; defaults to `deepseek-v4-flash` with thinking disabled.
+- `--provider deepseek` — OpenAI-compatible call through DeepSeek. Requires `DEEPSEEK_API_KEY`; hard-gated to `deepseek-v4-flash` with thinking disabled. Never use DeepSeek Pro/thinking/reasoner models for translation.
 - `--provider openrouter` — OpenAI-compatible call through OpenRouter. Requires `OPENROUTER_API_KEY`; defaults to `deepseek/deepseek-v4-flash`.
 
 ## CI

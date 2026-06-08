@@ -156,11 +156,11 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | Total concepts | 275 |
 | Average concepts per question | 5.9 |
 | Min / Max concepts | 4 / 10 (s3q06, s4q02, s4q03, s4q04, s4q08 / s4q26) |
-| Total solution steps | 450 |
-| Average solution steps | 9.6 |
+| Total solution steps | 447 |
+| Average solution steps | 9.5 |
 | Formula-mode questions | 13 (5 Sec 3, 8 Sec 4) |
 | Questions with SVG diagrams | 34 |
-| Questions with source images | 1 |
+| Questions with source images | 0 |
 
 ---
 

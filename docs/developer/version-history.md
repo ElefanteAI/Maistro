@@ -26,12 +26,15 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 |---|---|
 | Provider runtime | Cloud providers now include xAI, DeepSeek, and OpenRouter, plus local Ollama; keys persist to provider-specific `.env` variables |
 | Provider defaults | Direct DeepSeek uses `deepseek-v4-flash` with thinking disabled; OpenRouter defaults to `deepseek/deepseek-v4-flash` |
+| Provider guardrails | DeepSeek Pro/thinking/reasoner model overrides are blocked; runtime normalizes to Flash and translation tooling fails fast before any API call |
 | Locale runtime | `/api/chat` validates cartridge IDs before prompt-injection guard handling and returns fallback metadata on chat/start responses |
+| Tutor guardrails | Visible tutor text receives pre-mastery leakage redaction for configured leakage phrases and obvious final-answer option references |
+| Cartridge behavior | S3Q01 range/final-answer evidence no longer lights from `range` inside "interquartile range" |
 | i18n audit gate | `formulas`, concept `misconceptions`, and concept `auto_celebrate` are now audited with the rest of the student-facing cartridge fields |
 | French draft content | All 47 cartridges now pass strict i18n shape audit; `fr_complete:false` remains until human review |
 | UI audit gate | `scripts/i18n/audit_ui.js` blocks visible hardcoded UI copy in `public/index.html` |
-| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language` |
-| Docs | README and cartridge reference now match source counts: 47 cartridges, 275 concepts, 450 solution steps |
+| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; saved runs include deterministic survey evaluations with metric-aligned findings |
+| Docs | README and cartridge reference now match source counts: 47 cartridges, 275 concepts, 447 solution steps |
 
 ### Cleanup
 

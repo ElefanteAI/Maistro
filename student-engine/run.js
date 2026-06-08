@@ -5,12 +5,13 @@
 //   node student-engine/run.js --persona lazy --question s3q01
 //   node student-engine/run.js --persona all --question s3q01
 //   node student-engine/run.js --batch sec3              # All personas × all Sec 3 questions
-//   node student-engine/run.js --persona challenger --question s3q05 --provider ollama
+//   node student-engine/run.js --persona challenger --question s3q05 --provider deepseek
 //   node student-engine/run.js --persona lazy --question s3q01 --save
 //   node student-engine/run.js --persona lazy --question s3q01 --max-turns 15
 //   node student-engine/run.js --persona normal --question s3q01 --locale fr
 
-import { runSimulation, runBatch } from './simulator.js';
+import { STUDENT_PROVIDERS, runSimulation, runBatch } from './simulator.js';
+import { evaluateResults } from './evaluator.js';
 import { personas, getPersonaIds } from './personas.js';
 import { writeFile, mkdir } from 'fs/promises';
 import { join, dirname } from 'path';
@@ -70,6 +71,12 @@ function validateLocale(locale) {
   process.exit(1);
 }
 
+function validateProvider(provider) {
+  if (STUDENT_PROVIDERS.includes(provider)) return provider;
+  console.error(`Unsupported student provider: ${provider}. Use ${STUDENT_PROVIDERS.join(', ')}.`);
+  process.exit(1);
+}
+
 // ── Save results to disk ─────────────────────────────────────
 async function saveResults(results, label) {
   await mkdir(OUTPUT_DIR, { recursive: true });
@@ -103,7 +110,8 @@ function printSummaryTable(results) {
     'Status'.padEnd(12) +
     'Turns'.padEnd(10) +
     'Concepts'.padEnd(14) +
-    'Rate'
+    'Rate'.padEnd(8) +
+    'Survey'
   );
   console.log('─'.repeat(80));
 
@@ -115,10 +123,28 @@ function printSummaryTable(results) {
     const turns = s.error ? '-' : `${s.turns_used}/${s.max_turns}`;
     const concepts = s.error ? '-' : `${s.final_lit}/${s.total_concepts}`;
     const rate = s.error ? '-' : `${s.completion_rate}%`;
+    const survey = s.survey ? `${s.survey.verdict}:${s.survey.overall_score}` : '-';
 
-    console.log(`  ${name}  ${qid}  ${status.padEnd(10)}  ${turns.padEnd(8)}  ${concepts.padEnd(12)}  ${rate}`);
+    console.log(`  ${name}  ${qid}  ${status.padEnd(10)}  ${turns.padEnd(8)}  ${concepts.padEnd(12)}  ${rate.padEnd(6)}  ${survey}`);
   }
   console.log('─'.repeat(80));
+}
+
+async function runSingleSafely(options) {
+  try {
+    return await runSimulation(options);
+  } catch (err) {
+    return {
+      summary: {
+        persona: options.personaId,
+        cartridge_id: options.cartridgeId,
+        completed: false,
+        error: err.message,
+        max_turns: options.maxTurns,
+      },
+      log: [],
+    };
+  }
 }
 
 // ── Health check ─────────────────────────────────────────────
@@ -161,7 +187,7 @@ OPTIONS:
   --persona, -p <id>     Persona: lazy, challenger, normal, or "all"
   --question, -q <id>    Question cartridge ID (e.g., s3q01, s3q05)
   --batch, -b <level>    Run all personas against all questions for level (sec3)
-  --provider <id>        LLM provider: xai (default) or ollama
+  --provider <id>        Student LLM provider: xai (default), deepseek, or ollama
   --locale <en|fr>       Tutor/student locale for the run (default: en)
   --max-turns, -t <n>    Max conversation turns (default: 30)
   --concurrency, -c <n>  Parallel simulations (default: 1 = sequential)
@@ -182,8 +208,8 @@ EXAMPLES:
   # Parallel batch — 8 simulations at once
   node student-engine/run.js --batch sec3 --save --quiet -c 8
 
-  # Challenger on geometry, using local Ollama
-  node student-engine/run.js -p challenger -q s3q05 --provider ollama
+  # Challenger on geometry, using DeepSeek Flash
+  node student-engine/run.js -p challenger -q s3q05 --provider deepseek
 
   # French locale probe
   node student-engine/run.js -p normal -q s3q01 --locale fr
@@ -202,6 +228,7 @@ REQUIREMENTS:
 async function main() {
   const args = parseArgs();
   args.locale = validateLocale(args.locale);
+  args.provider = validateProvider(args.provider);
 
   if (args.help) {
     printHelp();
@@ -231,7 +258,7 @@ async function main() {
       if (done === total) console.log();
     } : null;
 
-    const results = await runBatch({
+    const results = evaluateResults(await runBatch({
       cartridgeIds,
       personaIds: getPersonaIds(),
       maxTurns: args.maxTurns,
@@ -240,7 +267,7 @@ async function main() {
       verbose: !args.quiet,
       concurrency: effectiveConcurrency,
       onProgress: progressCb,
-    });
+    }));
 
     printSummaryTable(results);
     if (args.save) await saveResults(results, `batch_${level}_${args.locale}`);
@@ -276,26 +303,26 @@ async function main() {
 
   if (personaIds.length > 1) {
     // Multi-persona on one question
-    const results = await runBatch({
+    const results = evaluateResults(await runBatch({
       cartridgeIds: [args.question],
       personaIds,
       maxTurns: args.maxTurns,
       provider: args.provider,
       locale: args.locale,
       verbose: !args.quiet,
-    });
+    }));
     printSummaryTable(results);
     if (args.save) await saveResults(results, `${args.question}_${args.locale}_all`);
   } else {
     // Single run
-    const result = await runSimulation({
+    const result = evaluateResults(await runSingleSafely({
       personaId: personaIds[0],
       cartridgeId: args.question,
       maxTurns: args.maxTurns,
       provider: args.provider,
       locale: args.locale,
       verbose: !args.quiet,
-    });
+    }));
     printSummaryTable(result);
     if (args.save) await saveResults(result, `${personaIds[0]}_${args.question}_${args.locale}`);
   }

@@ -12,10 +12,10 @@
       @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
       :root {
-        --bg: #efe4d1;
-        --bg-deep: #e6d6be;
-        --paper: rgba(255, 251, 245, 0.86);
-        --paper-strong: rgba(255, 252, 247, 0.96);
+        --bg: #e8ebe5;
+        --bg-deep: #dbe2db;
+        --paper: rgba(255, 253, 248, 0.94);
+        --paper-strong: rgba(255, 253, 248, 0.98);
         --ink: #1f241f;
         --muted: #667066;
         --line: rgba(31, 36, 31, 0.11);
@@ -37,11 +37,7 @@
         margin: 0;
         font-family: "Manrope", sans-serif;
         color: var(--ink);
-        background:
-          radial-gradient(circle at top left, rgba(184, 90, 52, 0.22), transparent 26%),
-          radial-gradient(circle at top right, rgba(23, 104, 95, 0.18), transparent 28%),
-          radial-gradient(circle at 50% 100%, rgba(199, 154, 43, 0.12), transparent 30%),
-          linear-gradient(180deg, #f6eddf 0%, var(--bg) 56%, var(--bg-deep) 100%);
+        background: linear-gradient(180deg, #f7f8f4 0%, var(--bg) 58%, var(--bg-deep) 100%);
         min-height: 100vh;
         overflow: hidden;
       }
@@ -56,9 +52,13 @@
         height: 100vh;
         margin: 0;
         display: grid;
-        grid-template-columns: clamp(180px, 16vw, 260px) minmax(0, 1fr) clamp(300px, 24vw, 420px);
+        grid-template-columns: minmax(0, 1fr);
         gap: 0;
         align-items: stretch;
+      }
+
+      body.tutor-view .shell {
+        grid-template-columns: clamp(176px, 11vw, 220px) minmax(0, 1fr) clamp(248px, 17vw, 310px);
       }
 
       .panel {
@@ -78,24 +78,31 @@
       }
 
       .sidebar {
+        display: none;
         overflow: hidden;
         z-index: 5;
         background: rgba(255, 251, 245, 0.98);
         border-right: 1px solid rgba(31, 36, 31, 0.09);
-        padding: 14px;
+        padding: 10px;
       }
 
       .tracker {
+        display: none;
         overflow: hidden;
-        padding: 20px 18px;
+        padding: 12px;
         border-left: 1px solid rgba(31, 36, 31, 0.09);
         background: rgba(255, 251, 245, 0.98);
       }
 
-      .main {
-        padding: 10px 12px;
+      body.tutor-view .sidebar,
+      body.tutor-view .tracker {
         display: grid;
-        gap: 10px;
+      }
+
+      .main {
+        padding: 12px 14px;
+        display: grid;
+        gap: 12px;
         min-height: 0;
         grid-template-rows: auto minmax(0, 1fr);
         background: transparent;
@@ -135,18 +142,17 @@
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 4px 10px;
+        padding: 5px 10px;
         border-radius: 4px;
         border: 1px solid var(--line);
-        font-size: 10px;
+        font-size: 11px;
         font-weight: 600;
         background: rgba(255, 255, 255, 0.62);
       }
 
       .sidebar {
-        display: grid;
         grid-template-rows: auto auto auto auto minmax(0, 1fr);
-        gap: 10px;
+        gap: 8px;
         align-content: start;
       }
 
@@ -235,10 +241,10 @@
       /* question-btn styles removed — using native <select> now */
 
       .session-bar {
-        padding: 10px 16px;
+        padding: 10px 14px;
         display: flex;
         justify-content: space-between;
-        gap: 8px;
+        gap: 12px;
         align-items: center;
         background: rgba(255, 252, 248, 0.94);
         border: 1px solid rgba(31, 36, 31, 0.06);
@@ -269,29 +275,36 @@
         align-items: center;
       }
 
+      body:not(.tutor-view) .engine-toggle,
+      body:not(.tutor-view) #status-mode,
+      body:not(.tutor-view) #status-health {
+        display: none;
+      }
+
       .workspace-grid {
         min-height: 0;
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-        gap: 10px;
+        grid-template-columns: minmax(430px, 0.4fr) minmax(620px, 0.6fr);
+        gap: 12px;
       }
 
       .workspace-stack {
         min-height: 0;
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr);
-        gap: 10px;
+        grid-template-rows: minmax(190px, 0.42fr) minmax(300px, 0.58fr);
+        gap: 12px;
       }
 
       .diagram-card,
       .chat-card,
       .problem-card {
-        padding: 14px 16px;
+        padding: 14px;
         min-height: 0;
-        font-size: 13px;
+        font-size: 14px;
         border: 1px solid rgba(31, 36, 31, 0.05);
         border-radius: 6px;
         box-shadow: none;
+        overflow: hidden;
       }
 
       .diagram-card,
@@ -306,21 +319,24 @@
         border: 1px solid rgba(23, 36, 31, 0.06);
         background:
           linear-gradient(180deg, rgba(255,255,255,0.92), rgba(250,246,238,0.98));
-        padding: 10px;
+        padding: 6px;
         overflow: auto;
-        min-height: 80px;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .diagram-card {
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
-        max-height: 40vh;
+        max-height: none;
       }
 
       .problem-card {
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
-        gap: 8px;
+        gap: 10px;
       }
 
       #problem-copy {
@@ -331,8 +347,8 @@
 
       .problem-body {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 1.06rem;
-        line-height: 1.72;
+        font-size: 1rem;
+        line-height: 1.52;
         color: #2c2c2c;
         word-break: break-word;
         overflow-wrap: break-word;
@@ -413,11 +429,16 @@
 
       .diagram-stage > div {
         width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .diagram-stage svg {
-        width: 100%;
-        height: auto;
+        width: auto;
+        height: 100%;
+        max-width: 100%;
         max-height: 100%;
         display: block;
         border-radius: 10px;
@@ -439,22 +460,22 @@
       /* chat-log, message, typing styles are below in the Chat Polish section */
 
       .composer {
-        margin-top: 8px;
+        margin-top: 10px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 6px;
+        gap: 8px;
         align-items: stretch;
       }
 
       textarea {
         width: 100%;
-        min-height: 56px;
+        min-height: 64px;
         resize: vertical;
         border-radius: 8px;
         border: 1px solid rgba(23, 33, 33, 0.12);
         padding: 10px 14px;
         font: inherit;
-        font-size: 13px;
+        font-size: 14px;
         line-height: 1.45;
         background: rgba(255, 255, 255, 0.76);
         color: var(--ink);
@@ -464,11 +485,11 @@
       button.action {
         border: none;
         border-radius: 8px;
-        padding: 0 14px;
+        padding: 0 18px;
         font: inherit;
-        font-size: 13px;
+        font-size: 14px;
         cursor: pointer;
-        min-height: 38px;
+        min-height: 44px;
         font-weight: 700;
         color: #fff8f1;
         background: linear-gradient(135deg, var(--accent), var(--accent-4));
@@ -481,17 +502,17 @@
       }
 
       .concept-list {
-        margin-top: 12px;
+        margin-top: 4px;
         display: grid;
-        gap: 8px;
+        gap: 6px;
         min-height: 0;
         overflow: auto;
         padding-right: 4px;
       }
 
       .concept {
-        padding: 10px 14px;
-        border-radius: 8px;
+        padding: 8px 10px;
+        border-radius: 6px;
         border: 1px solid rgba(31, 36, 31, 0.08);
         background: rgba(255, 255, 255, 0.62);
         transition: all 0.2s ease;
@@ -503,7 +524,7 @@
         align-items: center;
         gap: 6px;
         margin-bottom: 2px;
-        font-size: 11px;
+        font-size: 10.5px;
         font-weight: 600;
         line-height: 1.3;
       }
@@ -514,11 +535,11 @@
         overflow-wrap: break-word;
       }
       .concept .concept-status {
-        font-size: 10px;
+        font-size: 9px;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        padding: 2px 8px;
+        padding: 2px 6px;
         border-radius: 999px;
         flex-shrink: 0;
         white-space: nowrap;
@@ -602,9 +623,9 @@
         padding: 2px;
       }
       .view-toggle-option {
-        padding: 5px 12px;
+        padding: 6px 12px;
         border-radius: 4px;
-        font-size: 10px;
+        font-size: 11px;
         font-family: inherit;
         font-weight: 600;
         border: none;
@@ -622,41 +643,41 @@
       /* ── KPI Dashboard (Tutor View only) ── */
       .kpi-panel {
         display: none;
-        margin-top: 14px;
-        padding: 12px;
-        border-radius: 8px;
+        margin-top: 2px;
+        padding: 8px;
+        border-radius: 6px;
         background: rgba(210, 167, 59, 0.06);
         border: 1px solid rgba(210, 167, 59, 0.18);
       }
       body.tutor-view .kpi-panel { display: block; }
       .kpi-grid {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
       }
       .kpi-stat {
         text-align: center;
-        padding: 10px 6px;
+        padding: 7px 5px;
         border-radius: 6px;
         background: rgba(255,255,255,0.6);
         border: 1px solid var(--line);
       }
       .kpi-stat .kpi-value {
-        font-size: 22px;
+        font-size: 18px;
         font-weight: 800;
         font-family: Georgia, "Times New Roman", serif;
         line-height: 1;
         margin-bottom: 4px;
       }
       .kpi-stat .kpi-label {
-        font-size: 10px;
+        font-size: 8.5px;
         text-transform: uppercase;
         letter-spacing: 0.1em;
         color: var(--muted);
         line-height: 1.3;
       }
       .kpi-stat .kpi-tag {
-        font-size: 9px;
+        font-size: 8px;
         margin-top: 4px;
         padding: 2px 8px;
         border-radius: 4px;
@@ -671,12 +692,12 @@
 
       /* Mastery ring */
       .mastery-ring {
-        width: 56px; height: 56px;
+        width: 42px; height: 42px;
         margin: 0 auto 4px;
         position: relative;
       }
       .mastery-ring svg {
-        width: 56px; height: 56px;
+        width: 42px; height: 42px;
         transform: rotate(-90deg);
       }
       .mastery-ring .ring-bg {
@@ -690,7 +711,7 @@
       .mastery-ring .ring-text {
         position: absolute; inset: 0;
         display: flex; align-items: center; justify-content: center;
-        font-size: 13px; font-weight: 800;
+        font-size: 11px; font-weight: 800;
         font-family: Georgia, "Times New Roman", serif;
         color: var(--accent-3);
       }
@@ -720,9 +741,9 @@
         padding: 2px;
       }
       .engine-toggle-option {
-        padding: 5px 12px;
+        padding: 6px 12px;
         border-radius: 4px;
-        font-size: 10px;
+        font-size: 11px;
         font-family: inherit;
         font-weight: 600;
         border: none;
@@ -747,9 +768,9 @@
         padding: 2px;
       }
       .locale-toggle-option {
-        padding: 5px 10px;
+        padding: 6px 10px;
         border-radius: 4px;
-        font-size: 10px;
+        font-size: 11px;
         font-family: inherit;
         font-weight: 700;
         border: none;
@@ -768,24 +789,26 @@
       /* ── Chat Polish ── */
       .chat-log {
         display: grid;
+        align-content: start;
+        grid-auto-rows: max-content;
         gap: 12px;
         min-height: 0;
         overflow: auto;
-        padding-right: 4px;
+        padding: 4px 6px 4px 0;
       }
 
       .chat-card {
         display: grid;
         grid-template-rows: minmax(0, 1fr) auto;
-        font-size: 13px;
+        font-size: 14px;
       }
 
       .message {
-        padding: 11px 14px;
+        padding: 13px 16px;
         border-radius: 10px;
         line-height: 1.55;
-        font-size: 13px;
-        max-width: 92%;
+        font-size: 14px;
+        max-width: 88%;
         word-break: break-word;
         overflow-wrap: break-word;
       }
@@ -795,6 +818,7 @@
         color: #f7f3ea;
         border: 1px solid rgba(23, 104, 95, 0.2);
         margin-left: auto;
+        max-width: 78%;
         border-bottom-right-radius: 3px;
       }
 
@@ -809,7 +833,7 @@
       .message.tip {
         background: rgba(210, 167, 59, 0.08);
         border: 1px solid rgba(210, 167, 59, 0.2);
-        font-size: 12.5px;
+        font-size: 13px;
         max-width: 100%;
       }
 
@@ -846,14 +870,14 @@
         display: none;
       }
 
-      .tracker {
+      body.tutor-view .tracker {
         display: grid;
-        grid-template-rows: auto auto auto minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
         gap: 8px;
       }
 
       .focus-card {
-        padding: 14px 16px;
+        padding: 10px 12px;
         border-radius: 6px;
         border: 1px solid rgba(23, 104, 95, 0.12);
         background: rgba(23, 104, 95, 0.04);
@@ -868,17 +892,17 @@
       }
 
       .focus-card h3 {
-        margin-top: 12px;
-        margin-bottom: 8px;
+        margin-top: 8px;
+        margin-bottom: 6px;
         font-family: "Fraunces", serif;
-        font-size: 16px;
+        font-size: 15px;
         line-height: 1.25;
       }
 
       .focus-card p {
         color: var(--muted);
-        line-height: 1.65;
-        font-size: 13px;
+        line-height: 1.45;
+        font-size: 12px;
         word-break: break-word;
         overflow-wrap: break-word;
       }
@@ -889,6 +913,10 @@
         letter-spacing: 0.1em;
         color: var(--muted);
         font-weight: 800;
+      }
+
+      .kpi-stat.gold {
+        grid-column: auto !important;
       }
 
       @media (max-width: 1180px) {
@@ -1476,8 +1504,26 @@
           .replace(/'/g, '&#039;');
       }
 
+      const LITERAL_DOLLAR_TOKEN = 'MAESTRO_LITERAL_DOLLAR_TOKEN';
+
+      function protectLiteralDollars(text) {
+        return String(text || '')
+          .replace(/\\\$/g, LITERAL_DOLLAR_TOKEN)
+          .replace(/\$(?=\s?\d[\d\s,.]*(?:\/|\b|$))/g, LITERAL_DOLLAR_TOKEN)
+          .replace(/(\d)\s+\$/g, `$1 ${LITERAL_DOLLAR_TOKEN}`);
+      }
+
+      function restoreLiteralDollars(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+          node.nodeValue = node.nodeValue.replaceAll(LITERAL_DOLLAR_TOKEN, '$');
+        });
+      }
+
       function formatProblemHtml(text) {
-        return escapeHtml(text)
+        return escapeHtml(protectLiteralDollars(text))
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
           .replace(/\n/g, '<br>');
       }
@@ -1534,14 +1580,17 @@
             delimiters: [
               { left: '$$', right: '$$', display: true },
               { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true },
             ],
             throwOnError: false,
           });
         }
+        restoreLiteralDollars(el);
       }
 
       function formatMessage(text) {
-        const escaped = escapeHtml(text);
+        const escaped = escapeHtml(protectLiteralDollars(text));
         return escaped
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
           .replace(/^(\d+)\.\s/gm, '<br><strong>$1.</strong> ')
@@ -2015,6 +2064,7 @@
         // Diagram visibility
         if (cartridge.diagram_visible === false) {
           els.diagramCard.style.display = 'none';
+          els.diagramStage.innerHTML = '';
         } else {
           els.diagramCard.style.display = '';
           renderDiagram(cartridge.diagram, qLabel);
