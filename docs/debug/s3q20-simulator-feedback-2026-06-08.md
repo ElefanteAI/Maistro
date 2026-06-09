@@ -76,6 +76,16 @@ Post-fix simulator proof:
 - runtime errors: `0`
 - verdicts: `review=3`
 
+2026-06-09 follow-up proof:
+
+- reason: lazy/challenger paths exposed two flow bugs after the geometry fix: clarification routing could return trapezoid-area help while shaded-area was active, and leakage redaction hid intermediate geometry values needed for correction.
+- `server.js` now ranks clarification matches by active concept.
+- S3Q20 leakage patterns now guard final cost only, not intermediate teaching values such as height, trapezoid area, shaded area, or cost function.
+- saved report: `student-engine/results/sim_s3q20_en_all_2026-06-09T01-03-16.json`
+- completion: `3/3`
+- concepts: `18/18`
+- verdicts: `pass=1`, `review=2`
+
 ## Reusable Lesson
 
 For diagram-heavy cartridges, source image wording matters as much as final math. If the tutor-facing text names the wrong side, the LLM can validate a coherent but source-wrong geometry path. Evidence must also accept exact forms, not only decimals.

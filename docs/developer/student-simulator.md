@@ -47,6 +47,16 @@ Latest committed proof summary:
 Active Sec 3 English audit pass:
 
 - Goal: run all Sec 3 English questions through all three personas, convert the saved batch into a learning report, and fix only documented root causes.
+- Current full-batch baseline: `student-engine/results/sim_batch_sec3_en_2026-06-09T01-27-56.json`.
+- Current KPI result: `58/60` completed (`97%`), `316/327` concepts lit (`97%`), `0` leakage hits, `0` runtime errors, `2` fail verdicts.
+- Post-batch targeted fixes closed the two remaining fail verdicts:
+  - S3Q15 proof: `student-engine/results/sim_s3q15_en_all_2026-06-09T01-32-08.json` — `3/3`, `15/15`, all pass.
+  - S3Q19 proof: `student-engine/results/sim_s3q19_en_all_2026-06-09T01-30-53.json` — `3/3`, `27/27`, all concepts complete.
+- Additional 2026-06-09 targeted proofs:
+  - S3Q08: `student-engine/results/sim_s3q08_en_all_2026-06-09T01-14-58.json` — `3/3`, `15/15`.
+  - S3Q14: `student-engine/results/sim_s3q14_en_all_2026-06-09T01-19-28.json` — `3/3`, `15/15`.
+  - S3Q20: `student-engine/results/sim_s3q20_en_all_2026-06-09T01-03-16.json` — `3/3`, `18/18`.
+- Current learning entry: [../debug/sec3-english-simulator-feedback-2026-06-09.md](../debug/sec3-english-simulator-feedback-2026-06-09.md).
 - First backfeed case: S3Q19. The simulator exposed a source-solution conflict. The cartridge now follows the source question wording and exact math: Group 1 = 5, Group 2 = 3. Details live in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
 - Post-fix S3Q19 proof: passed on English/all personas with DeepSeek synthetic students; all three completed 9/9 concepts with 0 leakage hits.
 - Second backfeed case: S3Q18. The simulator exposed an opening concept mismatch where real algebra did not unlock the graph. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q18-simulator-feedback-2026-06-08.md](../debug/s3q18-simulator-feedback-2026-06-08.md).
@@ -55,7 +65,7 @@ Active Sec 3 English audit pass:
 - Fifth backfeed case: S3Q15. The simulator exposed a linear-rule opening evidence gap and two over-broad triggers. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q15-simulator-feedback-2026-06-08.md](../debug/s3q15-simulator-feedback-2026-06-08.md).
 - Sixth backfeed case: S3Q17. The simulator exposed an opening evidence gap and over-broad progress triggers. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q17-simulator-feedback-2026-06-08.md](../debug/s3q17-simulator-feedback-2026-06-08.md).
 - Seventh backfeed case: S3Q20. The simulator exposed source-diagram wording risk and exact-radical evidence gaps. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q20-simulator-feedback-2026-06-08.md](../debug/s3q20-simulator-feedback-2026-06-08.md).
-- Next cost-disciplined step: run a fresh full Sec 3 English batch only when a current all-question proof is worth the API cost; otherwise inspect medium-priority items from the saved batch one by one.
+- Next cost-disciplined step: run another full Sec 3 English batch only when a release proof is required; otherwise use the targeted green reports above as proof for the already observed failure classes.
 
 Not implemented yet:
 

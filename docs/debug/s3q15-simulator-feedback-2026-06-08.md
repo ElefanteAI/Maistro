@@ -90,6 +90,15 @@ Post-fix simulator proof:
 - runtime errors: `0`
 - verdicts: `pass=1`, `review=2`
 
+2026-06-09 follow-up proof:
+
+- reason: lazy students jumped straight to `14940 left`, `14940 divided by 10`, or slope/intercept wording without writing `y = 15000 - 10x`.
+- added equivalent evidence for `a = -10`, `b = 15000`, word-form subtraction, and word-form division.
+- saved report: `student-engine/results/sim_s3q15_en_all_2026-06-09T01-32-08.json`
+- completion: `3/3`
+- concepts: `15/15`
+- verdicts: `pass=3`
+
 ## Reusable Lesson
 
 For linear-relation word problems, the opening concept should accept the first valid model statement, not just context vocabulary. When adding missing evidence, remove broad final-answer or number-only triggers in the same pass.

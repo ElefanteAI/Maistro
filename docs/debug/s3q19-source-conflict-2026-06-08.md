@@ -93,3 +93,12 @@ Post-fix proof:
 - runtime errors: `0`
 - verdicts: `review=3`
 - remaining watch item: high stale-turn ratio; correctness is fixed, but S3Q19 can still be made more efficient.
+
+2026-06-09 follow-up proof:
+
+- reason: lazy students asked to move from Group 1 mean filtering to Q3 using equivalent phrases such as `89 or more` and `passes the first check`.
+- added equivalent Group 1 mean-filter evidence without changing the strict Q3 rule or final answer.
+- saved report: `student-engine/results/sim_s3q19_en_all_2026-06-09T01-30-53.json`
+- completion: `3/3`
+- concepts: `27/27`
+- verdicts: `pass=2`, `review=1`

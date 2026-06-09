@@ -299,6 +299,11 @@ function normalizeUnicode(text) {
   out = out.replaceAll('\u2248', '≈');   // keep ≈ as-is (both sides use it)
   out = out.replaceAll('\u00d7', '*');   // × → *
   out = out.replaceAll('\u00f7', '/');   // ÷ → /
+  out = out.replaceAll('\u03c0', 'pi');  // π → pi
+  out = out.replaceAll('\u03a0', 'pi');  // Π → pi
+  out = out.replace(/\^\{([+-]?\d+)\}/g, '$1'); // b^{32} → b32
+  out = out.replace(/\^([+-]?\d+)/g, '$1'); // r^3 → r3, matching superscript normalization
+  out = out.replace(/[\u00a0\u202f\u2007\u2009]/g, ' '); // nonbreaking/thin thousands spaces
   return out;
 }
 
@@ -503,6 +508,12 @@ function keywordMatch(msg, keyword) {
       }
       return new RegExp(`\\b${escaped}\\b`).test(msg);
     } catch { return msg.includes(kw); }
+  }
+  const mathLike = /[\d=+\-*/^()]/.test(kw);
+  if (mathLike) {
+    const compactMsg = msg.replace(/\s+/g, '');
+    const compactKw = kw.replace(/\s+/g, '');
+    if (compactKw.length > 2 && compactMsg.includes(compactKw)) return true;
   }
   return msg.includes(kw);
 }
@@ -802,11 +813,27 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
 
   // --- Clarification matching ---
   const clarifications = anchors.clarification_responses || {};
+  const conceptTopic = `${conceptId || ''} ${conceptDesc || ''}`.toLowerCase();
+  const clarificationMatches = [];
   for (const [key, response] of Object.entries(clarifications)) {
     const keyTerms = key.replace(/_/g, ' ').toLowerCase();
-    if (lowerMessage.includes(keyTerms) || keyTerms.split(' ').every(tok => tok.length > 2 && lowerMessage.includes(tok))) {
-      return t(response) || (typeof response === 'string' ? response : '');
+    const messageMentionsTopic = lowerMessage.includes(keyTerms)
+      || keyTerms.split(' ').every(tok => tok.length > 2 && lowerMessage.includes(tok));
+    const activeConceptMatchesTopic = conceptTopic.includes(keyTerms)
+      || keyTerms.split(' ').every(tok => tok.length > 2 && conceptTopic.includes(tok));
+    if (messageMentionsTopic && activeConceptMatchesTopic) {
+      const conceptKey = String(conceptId || '').toLowerCase();
+      let score = keyTerms.length / 100;
+      if (conceptKey.includes(key.toLowerCase())) score += 10;
+      if (conceptTopic.includes(keyTerms)) score += 2;
+      if (lowerMessage.includes(keyTerms)) score += 2;
+      clarificationMatches.push({ score, response });
     }
+  }
+  if (clarificationMatches.length) {
+    clarificationMatches.sort((a, b) => b.score - a.score);
+    const response = clarificationMatches[0].response;
+    return t(response) || (typeof response === 'string' ? response : '');
   }
 
   if (!conceptId || !concept) {
