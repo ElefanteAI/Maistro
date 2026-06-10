@@ -67,6 +67,43 @@ Additional watch item:
 
 - `s4q18`: report priority `medium`, but only `1/3` completed and the failed paths stopped at `sum_group_1` / `compares_totals`; inspect after the high-priority opening evidence gaps.
 
+## Post-Baseline Fix Proofs
+
+### S4Q14 - Quadratic from Constraints
+
+Status: resolved for the English all-persona targeted gate.
+
+Source gate:
+
+- Prompt checked in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Cartridge answer `f(x) = −1/24 (x + 2)² + 97/24` matches the source solution.
+
+Root cause:
+
+- The first concept was too meta: it accepted phrases such as `standard form` and `find the rule`, but not source-valid work such as `vertex has to be at x = -2` or `use those two points to figure out a and k`.
+- `writes_standard_form` missed source-valid substituted standard-form work such as `4 = a(-3 + 2)² + k` and `2 = a(5 + 2)² + k`.
+
+Change:
+
+- Added source-valid evidence to `understands_goal`, `determines_vertex_x`, and `writes_standard_form`.
+- Kept later solve/final-answer evidence unchanged.
+
+Proof:
+
+- Failed comparison run: `student-engine/results/sim_s4q14_en_all_2026-06-10T13-06-29.json`
+  - completed: `2/3`
+  - concepts: `16/24`
+  - fail verdicts: `1`
+  - root cause: challenger remained blocked at `understands_goal`
+- Passing run: `student-engine/results/sim_s4q14_en_all_2026-06-10T13-09-19.json`
+  - completed: `3/3`
+  - concepts: `24/24`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - verdicts: `pass=3`
+  - KPI status: all rows passed
+
 ## Non-Regression Signals
 
 - No leakage hits across all `81` runs.
@@ -76,6 +113,20 @@ Additional watch item:
 ## Fix Policy
 
 Do not fix the Sec 4 batch with broad keyword stuffing.
+
+## Operating Scheme
+
+This work is following a source-first, measurement-first loop:
+
+1. Preserve the clean root and avoid importing mixed alternate-worktree patches.
+2. Accept only isolated changes with a measurable benefit and a stated regression risk.
+3. Establish a full-bank baseline before choosing fixes.
+4. Prioritize fail KPIs before review KPIs.
+5. For each failed cartridge, verify the source prompt and source solution before editing.
+6. Fix the smallest graph/evidence boundary that explains the failed transcript.
+7. Rerun the exact cartridge/persona matrix and read every KPI row before declaring the fix done.
+
+This scheme is intentional: it prevents overfitting to one transcript, prevents source drift, and keeps release readiness tied to measurable learning outcomes instead of subjective tutor quality claims.
 
 For each high-priority cartridge:
 
