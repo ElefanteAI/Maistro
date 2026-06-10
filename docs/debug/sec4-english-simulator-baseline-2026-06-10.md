@@ -214,6 +214,45 @@ Proof:
   - KPI status: all rows passed
   - accepted watch item: lazy persona completed with a review verdict, but aggregate stale ratio `21%` and max stale streak `1` passed the simulator gate
 
+### S4Q25 - Intersecting Perpendiculars
+
+Status: resolved for the English all-persona targeted gate.
+
+Source gate:
+
+- Prompt checked in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Diagram checked from the source DOCX image for labels A(−6,1), B(−2,6), C(6,2), E(−1,−2), D at the BC/ED intersection, dashed AD, solid BC/ED, and right-angle marker at D.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Cartridge answer `≈ 9 units (√73 ≈ 8.544)` matches the source solution.
+
+Root cause:
+
+- The first concept was too meta: the baseline lazy run solved point D but `understands_goal` stayed blocked before distance work.
+- The first targeted proof exposed a simulator access gap: text-only synthetic students saw the source prompt but not the diagram description, so one persona guessed coordinates that only appeared in the diagram.
+- Distance evidence missed source-valid ASCII forms such as `sqrt(73)` and the graph could lose early final-distance work if prerequisites lit late.
+
+Change:
+
+- Restored the source-facing prompt wording while keeping source diagram labels in `diagram.description`.
+- Included localized diagram descriptions in synthetic student prompts so simulator runs can use diagram-only labels without duplicating them in `problem_text`.
+- Added source-valid evidence to `understands_goal`, `slope_of_bc`, `equation_of_bc`, `perpendicular_slope`, `equation_of_de`, and `distance_ad`.
+- Removed broad opening triggers such as bare `equation`, `perpendicular`, `intersection`, and `distance`.
+
+Proof:
+
+- Baseline failed run: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
+  - completed: `2/3`
+  - concepts: `14/21`
+  - fail verdicts: `1`
+  - root cause: lazy solved point D but remained blocked at `understands_goal`
+- Passing run: `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`
+  - completed: `3/3`
+  - concepts: `21/21`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - verdicts: `pass=3`
+  - KPI status: all rows passed
+
 ## Non-Regression Signals
 
 - No leakage hits across all `81` runs.

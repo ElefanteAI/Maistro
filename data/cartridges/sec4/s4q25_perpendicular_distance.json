@@ -7,15 +7,15 @@
     "fr": "Points et droites — Distance (Q25)"
   },
   "problem_text": {
-    "en": "25. The following diagram shows a Cartesian plane with points A(−6, 1), B(−2, 6), and C(6, 2).\n\nThe following information is also provided:\n• Segment BC and segment ED are perpendicular.\n• Point D is the intersection of segments BC and ED.\n• Segment ED passes through the point (−1, −2).\n\nWhat is the length of segment AD, to the nearest unit?",
-    "fr": "25. Le diagramme suivant montre un plan cartésien avec les points A(−6, 1), B(−2, 6) et C(6, 2).\n\nOn fournit aussi les renseignements suivants :\n• Le segment BC et le segment ED sont perpendiculaires.\n• Le point D est l'intersection des segments BC et ED.\n• Le segment ED passe par le point (−1, −2).\n\nQuelle est la longueur du segment AD, à l'unité près?"
+    "en": "25. INTERSECTING PERPENDICULARS\n\nThe following diagram is given:\n\nThe following information is also provided:\n• Segment BC and ED are perpendicular.\n• Point D is the point of intersection of segments BC and ED.\n• Segment ED passes through the point (−1, −2).\n\nWhat is the length of segment AD to the nearest unit?",
+    "fr": "25. PERPENDICULAIRES SÉCANTES\n\nLe diagramme suivant est donné :\n\nOn fournit aussi les renseignements suivants :\n• Les segments BC et ED sont perpendiculaires.\n• Le point D est le point d'intersection des segments BC et ED.\n• Le segment ED passe par le point (−1, −2).\n\nQuelle est la longueur du segment AD à l'unité près?"
   },
   "diagram": {
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"0 0 720 480\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"720\" height=\"480\" fill=\"#faf8f4\" rx=\"8\"/>\n\n<defs>\n    <marker id=\"arrowX\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"3\" orient=\"auto\">\n        <path d=\"M0,0 L8,3 L0,6\" fill=\"none\" stroke=\"#666666\" stroke-width=\"1.5\"/>\n    </marker>\n    <marker id=\"arrowY\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"3\" orient=\"auto\">\n        <path d=\"M0,0 L8,3 L0,6\" fill=\"none\" stroke=\"#666666\" stroke-width=\"1.5\"/>\n    </marker>\n</defs>\n\n<!-- Axes -->\n<line x1=\"40\" y1=\"300\" x2=\"680\" y2=\"300\" stroke=\"#666666\" stroke-width=\"1.5\" marker-end=\"url(#arrowX)\"/>\n<line x1=\"360\" y1=\"460\" x2=\"360\" y2=\"40\" stroke=\"#666666\" stroke-width=\"1.5\" marker-end=\"url(#arrowY)\"/>\n\n<!-- Axis Labels -->\n<text x=\"670\" y=\"325\" fill=\"#666666\" font-size=\"14\" font-family=\"'Arial', sans-serif\" font-style=\"italic\">x</text>\n<text x=\"345\" y=\"45\" fill=\"#666666\" font-size=\"14\" font-family=\"'Arial', sans-serif\" font-style=\"italic\">y</text>\n\n<!-- Right Angle Marker at D (inside angle BDE) -->\n<!-- D=(440,140), unitDB=(-0.894,-0.447), unitDE=(-0.447,0.894), s=12 -->\n<polygon points=\"440,140 429.3,134.6 423.9,145.3 434.6,150.7\" fill=\"#cccccc\" stroke=\"#3a3a3a\" stroke-width=\"1\"/>\n\n<!-- Solid segment A to B -->\n<line x1=\"120\" y1=\"260\" x2=\"280\" y2=\"60\" stroke=\"#3a3a3a\" stroke-width=\"1.5\"/>\n\n<!-- Dashed segment A to D -->\n<line x1=\"120\" y1=\"260\" x2=\"440\" y2=\"140\" stroke=\"#3a3a3a\" stroke-width=\"1.5\" stroke-dasharray=\"6,4\"/>\n\n<!-- Solid segment BC -->\n<line x1=\"280\" y1=\"60\" x2=\"600\" y2=\"220\" stroke=\"#b64828\" stroke-width=\"2\"/>\n\n<!-- Solid segment ED -->\n<line x1=\"320\" y1=\"380\" x2=\"440\" y2=\"140\" stroke=\"#1a6b62\" stroke-width=\"2\"/>\n\n<!-- Vertices -->\n<circle cx=\"120\" cy=\"260\" r=\"4\" fill=\"#3a3a3a\"/>\n<circle cx=\"280\" cy=\"60\" r=\"4\" fill=\"#b64828\"/>\n<circle cx=\"600\" cy=\"220\" r=\"4\" fill=\"#b64828\"/>\n<circle cx=\"440\" cy=\"140\" r=\"4\" fill=\"#3a3a3a\"/>\n<circle cx=\"320\" cy=\"380\" r=\"4\" fill=\"#1a6b62\"/>\n\n<!-- Vertex Labels -->\n<text x=\"100\" y=\"280\" fill=\"#3a3a3a\" font-size=\"13\" font-family=\"'Arial', sans-serif\" text-anchor=\"end\">A = (-6, 1)</text>\n<text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"13\" font-family=\"'Arial', sans-serif\" text-anchor=\"end\">B = (-2, 6)</text>\n<text x=\"610\" y=\"224\" fill=\"#b64828\" font-size=\"13\" font-family=\"'Arial', sans-serif\" text-anchor=\"start\">C = (6, 2)</text>\n<text x=\"320\" y=\"400\" fill=\"#1a6b62\" font-size=\"13\" font-family=\"'Arial', sans-serif\" text-anchor=\"middle\">E = (-1, -2)</text>\n<text x=\"448\" y=\"135\" fill=\"#3a3a3a\" font-size=\"13\" font-family=\"'Arial', sans-serif\" text-anchor=\"start\">D</text>\n\n</svg>",
     "description": {
-      "en": "Coordinate plane with perpendicular lines BC and ED",
-      "fr": "Plan cartésien avec les droites perpendiculaires BC et ED"
+      "en": "Coordinate plane with A = (−6, 1), B = (−2, 6), C = (6, 2), E = (−1, −2), and D at the intersection of BC and ED. Segment AD is dashed, segments BC and ED are solid, and a right-angle marker at D shows BC ⟂ ED.",
+      "fr": "Plan cartésien avec A = (−6, 1), B = (−2, 6), C = (6, 2), E = (−1, −2), et D à l'intersection de BC et ED. Le segment AD est pointillé, les segments BC et ED sont pleins, et un symbole d'angle droit en D montre que BC ⟂ ED."
     }
   },
   "strategy_overview": {
@@ -198,16 +198,44 @@
       },
       "evidence_keywords": {
         "en": [
-          "equation",
-          "perpendicular",
-          "intersection",
-          "distance"
+          "slope formula",
+          "slope-intercept",
+          "slope intercept",
+          "y = mx + b",
+          "y=mx+b",
+          "find the slope",
+          "calculate the slope",
+          "slope of bc",
+          "bc slope",
+          "rise over run",
+          "y2 - y1 over x2 - x1",
+          "y2-y1 over x2-x1",
+          "(y2 - y1)/(x2 - x1)",
+          "(y₂ − y₁)/(x₂ − x₁)",
+          "find bc equation",
+          "equation of bc",
+          "line bc",
+          "segment bc"
         ],
         "fr": [
-          "équation",
-          "perpendiculaire",
-          "intersection",
-          "distance"
+          "formule de pente",
+          "forme pente-ordonnée",
+          "forme pente ordonnée",
+          "y = mx + b",
+          "y=mx+b",
+          "trouver la pente",
+          "calculer la pente",
+          "pente de bc",
+          "pente bc",
+          "variation de y sur variation de x",
+          "y2 - y1 sur x2 - x1",
+          "y2-y1 sur x2-x1",
+          "(y2 - y1)/(x2 - x1)",
+          "(y₂ − y₁)/(x₂ − x₁)",
+          "trouver l'équation de bc",
+          "équation de bc",
+          "droite bc",
+          "segment bc"
         ]
       },
       "depends_on": [],
@@ -227,13 +255,37 @@
           "-1/2",
           "−1/2",
           "(2-6)/(6-(-2))",
-          "-4/8"
+          "(2 - 6)/(6 - (-2))",
+          "(6-2)/(-2-6)",
+          "(6 - 2)/(-2 - 6)",
+          "-4/8",
+          "-0.5",
+          "−0.5",
+          "4/-8",
+          "4 / -8",
+          "negative one half",
+          "slope is -1/2",
+          "slope is −1/2",
+          "bc has slope -1/2",
+          "bc has slope −1/2"
         ],
         "fr": [
           "-1/2",
           "−1/2",
           "(2-6)/(6-(-2))",
-          "-4/8"
+          "(2 - 6)/(6 - (-2))",
+          "(6-2)/(-2-6)",
+          "(6 - 2)/(-2 - 6)",
+          "-4/8",
+          "-0,5",
+          "−0,5",
+          "4/-8",
+          "4 / -8",
+          "moins un demi",
+          "pente est -1/2",
+          "pente est −1/2",
+          "bc a une pente de -1/2",
+          "bc a une pente de −1/2"
         ]
       },
       "depends_on": [
@@ -263,13 +315,47 @@
       "evidence_keywords": {
         "en": [
           "y = -x/2 + 5",
+          "y = −x/2 + 5",
+          "y = -1/2 x + 5",
+          "y = −1/2 x + 5",
+          "y = (-1/2)x + 5",
+          "y = (−1/2)x + 5",
+          "y = -1/2x + 5",
+          "y = −1/2x + 5",
+          "y = -½x + 5",
+          "y = −½x + 5",
           "y = -0.5x + 5",
-          "b = 5"
+          "y = −0.5x + 5",
+          "b = 5",
+          "6 = (-1/2)(-2) + b",
+          "6 = (−1/2)(−2) + b",
+          "2 = -1/2(6) + b",
+          "2 = −1/2(6) + b",
+          "line bc is y = -1/2",
+          "bc: y = -1/2",
+          "bc is y = -1/2"
         ],
         "fr": [
           "y = -x/2 + 5",
+          "y = −x/2 + 5",
+          "y = -1/2 x + 5",
+          "y = −1/2 x + 5",
+          "y = (-1/2)x + 5",
+          "y = (−1/2)x + 5",
+          "y = -1/2x + 5",
+          "y = −1/2x + 5",
+          "y = -½x + 5",
+          "y = −½x + 5",
           "y = -0,5x + 5",
-          "b = 5"
+          "y = −0,5x + 5",
+          "b = 5",
+          "6 = (-1/2)(-2) + b",
+          "6 = (−1/2)(−2) + b",
+          "2 = -1/2(6) + b",
+          "2 = −1/2(6) + b",
+          "droite bc est y = -1/2",
+          "bc : y = -1/2",
+          "bc est y = -1/2"
         ]
       },
       "depends_on": [
@@ -289,13 +375,29 @@
       "evidence_keywords": {
         "en": [
           "slope 2",
+          "slope is 2",
+          "slope of ed is 2",
+          "perpendicular slope is 2",
+          "positive 2",
           "negative reciprocal",
-          "perpendicular"
+          "reciprocal of -1/2",
+          "reciprocal of −1/2",
+          "flip",
+          "flipped",
+          "opposite"
         ],
         "fr": [
           "pente 2",
+          "pente est 2",
+          "pente de ed est 2",
+          "pente perpendiculaire est 2",
+          "positif 2",
           "réciproque négative",
-          "perpendiculaire"
+          "réciproque de -1/2",
+          "réciproque de −1/2",
+          "inverser",
+          "inversé",
+          "opposé"
         ]
       },
       "depends_on": [
@@ -315,13 +417,29 @@
       "evidence_keywords": {
         "en": [
           "y = 2x",
+          "y = 2x + b",
           "b = 0",
-          "passes through (-1,-2)"
+          "-2 = 2(-1) + b",
+          "−2 = 2(−1) + b",
+          "-2 = -2 + b",
+          "−2 = −2 + b",
+          "de is y = 2x",
+          "ed is y = 2x",
+          "plug in (-1, -2)",
+          "substitute (-1, -2)"
         ],
         "fr": [
           "y = 2x",
+          "y = 2x + b",
           "b = 0",
-          "passe par (-1,-2)"
+          "-2 = 2(-1) + b",
+          "−2 = 2(−1) + b",
+          "-2 = -2 + b",
+          "−2 = −2 + b",
+          "de est y = 2x",
+          "ed est y = 2x",
+          "remplacer (-1, -2)",
+          "substituer (-1, -2)"
         ]
       },
       "depends_on": [
@@ -372,14 +490,26 @@
       "evidence_keywords": {
         "en": [
           "√73",
+          "sqrt(73)",
+          "square root of 73",
           "8.54",
+          "8.544",
           "9 units",
+          "9 to the nearest unit",
+          "rounds to 9",
+          "ad is about 9",
           "64 + 9"
         ],
         "fr": [
           "√73",
+          "sqrt(73)",
+          "racine carrée de 73",
           "8,54",
+          "8,544",
           "9 unités",
+          "9 à l'unité près",
+          "arrondi à 9",
+          "ad vaut environ 9",
           "64 + 9"
         ]
       },
@@ -423,7 +553,7 @@
         "reviewed": false
       },
       "problem_text": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "strategy_overview": {
@@ -559,11 +689,11 @@
         "reviewed": false
       },
       "diagram.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
@@ -575,7 +705,7 @@
         "reviewed": false
       },
       "concepts.slope_of_bc.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.slope_of_bc.description": {
@@ -595,7 +725,7 @@
         "reviewed": false
       },
       "concepts.equation_of_bc.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.equation_of_bc.description": {
@@ -607,7 +737,7 @@
         "reviewed": false
       },
       "concepts.perpendicular_slope.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.perpendicular_slope.description": {
@@ -619,7 +749,7 @@
         "reviewed": false
       },
       "concepts.equation_of_de.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.equation_of_de.description": {
@@ -643,7 +773,7 @@
         "reviewed": false
       },
       "concepts.distance_ad.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.distance_ad.description": {

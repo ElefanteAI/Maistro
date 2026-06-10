@@ -122,8 +122,20 @@ async function maestroCartridge(id, locale) {
 
 // ── Student Response Generator ───────────────────────────────
 
+function diagramDescriptionForPrompt(cartridge) {
+  const description = cartridge?.diagram?.description;
+  if (typeof description === 'string') {
+    return description.trim();
+  }
+  if (description && typeof description === 'object') {
+    return String(description.en || description.fr || '').trim();
+  }
+  return '';
+}
+
 function buildStudentSystemPrompt(persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts, locale = 'en') {
   const p = personas[persona];
+  const diagramDescription = diagramDescriptionForPrompt(cartridge);
   const blockedConcepts = Object.entries(conceptStates)
     .filter(([, s]) => s === 'BLOCKED')
     .map(([id]) => id);
@@ -179,6 +191,7 @@ The mistake must be BELIEVABLE — something a real student would do.`;
 
 ## CURRENT PROBLEM
 ${cartridge.problem_text}
+${diagramDescription ? `\n## DIAGRAM DESCRIPTION\n${diagramDescription}` : ''}
 
 ## YOUR PROGRESS
 Turn: ${turnNumber}
