@@ -39,14 +39,14 @@ Already in the root project:
 - Direct DeepSeek is pinned to `deepseek-v4-flash` with thinking disabled.
 - Cloud providers have a failure counter and can fall back to the keyword-based local tutor path.
 - Ollama exists as a selectable local provider.
+- Compact math keyword matching and math-like misconception keys are handled through `lib/matching.js`.
+- Keyword fallback acknowledges actual concept progress before pointing to the next blocked concept.
 - S4Q07 source conflict is documented in `docs/debug/s4q07-source-conflict-2026-06-04.md`.
 - Current UI patch has representative desktop/mobile coverage.
 
 Not yet in the root project:
 
 - Cloud-to-Ollama automatic failover.
-- Compact math keyword matching from `tmp/Maistro/server.js`.
-- Local fallback progress acknowledgement from `tmp/Maistro/server.js`.
 - V2 one-screen UI implementation.
 
 Blocked:
@@ -163,6 +163,15 @@ Use the helper inside `keywordMatch()` and misconception-key matching, not as a 
 4. Run simulator proof on algebra-heavy cartridges.
 5. Inspect any concept that lights earlier than before.
 
+### Implementation Learning - 2026-06-10
+
+- The useful unit of work was not the alternate `server.js` patch as a blob; it was the matcher rule plus an explicit false-positive gate.
+- Moving matching into `lib/matching.js` made the behavior probeable without starting the server.
+- Acceptance needed three proof layers: deterministic matcher cases, direct API concept-state probes, and targeted simulator reports.
+- Direct API probes were necessary because simulator provider credentials are an external dependency and can fail before tutor behavior is exercised.
+- Temporary simulator keys must remain process-only secrets; saved simulator JSON remains ignored runtime evidence, not source.
+- Review verdicts with all KPI rows passing are efficiency watch items, not correctness blockers.
+
 ## Idea 3: Local Fallback Progress Acknowledgement
 
 ### Spec
@@ -194,6 +203,15 @@ If progress happened:
 3. Verify one no-progress stuck path still escalates normally.
 4. Verify one progress path does not produce generic stuck copy.
 5. Run targeted simulator proof in local fallback mode.
+
+### Implementation Learning - 2026-06-10
+
+- Health metadata alone does not prove keyword fallback mode; a configured cloud provider can be syntactically available while live auth still fails.
+- The deterministic proof should force fallback by switching the running server to an unconfigured cloud provider, assert `mode: local-fallback`, then restore the original provider.
+- A progress proof must assert both state and copy: concepts light, the response contains the localized progress acknowledgement, and it does not use stuck/generic fallback copy.
+- A no-progress proof must assert the opposite: no concept lights and stuck escalation still appears.
+- Locale is part of the behavior, not decoration; the progress path was verified in both English and French.
+- Targeted simulator proof completed S3Q02 and S3Q18 under forced keyword fallback with 100% completion, 100% concept mastery, 0 leakage hits, and 0 runtime errors. S3Q18 retained an efficiency review on max stale streak, which is a flow-improvement watch item, not a correctness blocker.
 
 ## Idea 4: V2 One-Screen UI
 
