@@ -683,9 +683,20 @@ function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
   return lines.join('\n\n');
 }
 
-function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
+function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, options = {}) {
   const fr = locale === 'fr';
+  const progressed = Boolean(options.progressed);
   const t = (field) => pick(field, locale).value;
+  const progressCopy = {
+    progressMade: {
+      en: 'Yes, that moves the reasoning forward.',
+      fr: "Oui, ça fait avancer le raisonnement.",
+    },
+    nextFocusLabel: {
+      en: 'Next focus',
+      fr: 'Prochaine étape',
+    },
+  };
   const COPY = fr ? {
     sessionDone: "Bravo ! Tu as maîtrisé tous les concepts clés de ce problème. Clique sur **Question suivante** quand tu es prêt à continuer.",
     allUnlocked: (n) => `Excellent travail ! Tu as débloqué **les ${n} concepts** de ce problème.`,
@@ -703,6 +714,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
     nowUsing: 'Maintenant, avec cette information — quelle valeur ou expression peux-tu écrire ?',
     engagementOptions: 'Voici tes options :',
     keepGoing: (d) => `Bonne réflexion. Continuons avec : **${d}**.`,
+    progressMade: t(progressCopy.progressMade),
+    nextFocus: (d) => `${t(progressCopy.nextFocusLabel)} : **${d}**.`,
     useWhatYouHave: 'Utilise ce que tu as jusqu\'ici pour trouver la prochaine étape.',
     nextValue: 'Quelle est la prochaine valeur, équation ou relation que tu peux identifier ?',
   } : {
@@ -722,6 +735,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
     nowUsing: 'Now, using that information — what value or expression can you write?',
     engagementOptions: 'Here are your options:',
     keepGoing: (d) => `Good thinking. Let's keep going with: **${d}**.`,
+    progressMade: t(progressCopy.progressMade),
+    nextFocus: (d) => `${t(progressCopy.nextFocusLabel)}: **${d}**.`,
     useWhatYouHave: 'Use what you have so far to work out the next step.',
     nextValue: 'What is the next value, equation, or relationship you can identify?',
   };
@@ -788,6 +803,15 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
 
   if (!conceptId || !concept) {
     return COPY.fallbackPrompt;
+  }
+
+  if (progressed) {
+    return [
+      COPY.progressMade,
+      COPY.nextFocus(conceptDesc),
+      conceptFormula || COPY.useWhatYouHave,
+      COPY.nextValue,
+    ].join('\n\n');
   }
 
   // --- Stuck detection with graduated response ---
@@ -1177,8 +1201,8 @@ app.post('/api/chat', async (req, res) => {
 
   if (!isLLMAvailable()) {
     // Offline fallback: keyword-based concept advancement
-    advanceConcepts(session, message, locale);
-    const reply = buildLocalTutorReply(cart, session, message, locale);
+    const progressed = advanceConcepts(session, message, locale);
+    const reply = buildLocalTutorReply(cart, session, message, locale, { progressed });
     return finalizeReply(reply, 'local-fallback');
   }
 
@@ -1212,8 +1236,8 @@ app.post('/api/chat', async (req, res) => {
     console.error(`${activeProvider} API error:`, err.message);
     recordProviderFailure(activeProvider);
     // Offline fallback: keyword-based concept advancement
-    advanceConcepts(session, message, locale);
-    const reply = buildLocalTutorReply(cart, session, message, locale);
+    const progressed = advanceConcepts(session, message, locale);
+    const reply = buildLocalTutorReply(cart, session, message, locale, { progressed });
     return finalizeReply(reply, 'local-fallback');
   }
 });
