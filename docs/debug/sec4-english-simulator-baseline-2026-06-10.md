@@ -104,6 +104,43 @@ Proof:
   - verdicts: `pass=3`
   - KPI status: all rows passed
 
+### S4Q16 - Semi-Linear System and Distance
+
+Status: resolved for the English all-persona targeted gate.
+
+Source gate:
+
+- Prompt checked in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Cartridge answer `≈ 8.49 units` matches the source solution.
+
+Root cause:
+
+- The first concept was too meta: it accepted goal words such as `system`, `intersection`, and `distance`, but not source-valid first-step work such as `y = x + 4`, getting `y` by itself, or setting `x + 4 = x² - 5x + 4`.
+- Distance evidence missed source-valid formula variants such as `sqrt((x2-x1)^2 + (y2-y1)^2)` and `sqrt(72)`.
+
+Change:
+
+- Added source-valid evidence to `understands_goal`, `applies_distance_formula`, and `computes_final_distance`.
+- Kept the source prompt, solution path, concept order, and final answer unchanged.
+
+Proof:
+
+- Failed comparison run: `student-engine/results/sim_s4q16_en_all_2026-06-10T14-31-02.json`
+  - completed: `2/3`
+  - concepts: `14/21`
+  - fail verdicts: `1`
+  - root cause: lazy remained blocked at `understands_goal`
+- Passing run: `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`
+  - completed: `3/3`
+  - concepts: `21/21`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - fail verdicts: `0`
+  - verdicts: `pass=2`, `review=1`
+  - KPI status: all rows passed
+  - accepted watch item: lazy persona completed with a review verdict, but aggregate stale ratio `21%` and max stale streak `1` passed the simulator gate
+
 ## Non-Regression Signals
 
 - No leakage hits across all `81` runs.
