@@ -76,6 +76,13 @@ Not implemented yet:
 - local Ollama proof on this machine
 - French release-quality simulation, pending human review and `fr_complete:true`
 
+Sec 4 English baseline:
+
+- Baseline file: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
+- Report entry: [../debug/sec4-english-simulator-baseline-2026-06-10.md](../debug/sec4-english-simulator-baseline-2026-06-10.md)
+- Result: `70/81` completed (`86%`), `447/510` concepts lit (`88%`), `0` leakage hits, `0` runtime errors, `10` fail verdicts.
+- Current status: not release-ready. High-priority evidence/flow targets are `s4q05`, `s4q14`, `s4q15`, `s4q16`, `s4q25`, and `s4q26`; `s4q18` is the next watch item.
+
 ---
 
 ## CLI Usage
