@@ -140,6 +140,43 @@ Proof:
   - verdicts: `pass=3`
   - KPI status: all rows passed
 
+### S4Q15 - Slope Perpendicular
+
+Status: resolved for the English all-persona targeted gate.
+
+Source gate:
+
+- Prompt checked in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Cartridge answer `A) slope = −1/4; B) y = 4x − 48` matches the source solution.
+
+Root cause:
+
+- The first concept was too narrow for source-valid algebra starts such as rewriting in `y = mx + b` form, moving `x/20`, `y/5 = -x/20 + 1`, or clearing denominators to `x + 4y = 20`.
+- `isolates_y` previously accepted broad setup words such as `isolate y`, which could pre-light the concept before the student actually reached a usable `y = ...` form.
+- Later concepts had broad triggers such as bare `slope`, bare `4`, and bare `(10, −8)`, which could create noisy progress when dependencies eventually unlocked.
+
+Change:
+
+- Corrected the source-facing Part B prompt wording and the equation diagram description.
+- Added source-valid equivalent algebra evidence for both direct isolation and clearing-denominator routes.
+- Tightened later evidence so concepts light from demonstrated work: slope `−1/4`, perpendicular-slope reasoning, point substitution/function-form setup, and final equation.
+
+Proof:
+
+- Baseline failed run: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
+  - completed: `2/3`
+  - concepts: `12/18`
+  - fail verdicts: `1`
+  - root cause: lazy remained blocked at `understands_goal`
+- Passing run: `student-engine/results/sim_s4q15_en_all_2026-06-10T15-42-29.json`
+  - completed: `3/3`
+  - concepts: `18/18`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - verdicts: `pass=3`
+  - KPI status: all rows passed
+
 ### S4Q16 - Semi-Linear System and Distance
 
 Status: resolved for the English all-persona targeted gate.
