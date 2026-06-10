@@ -253,6 +253,46 @@ Proof:
   - verdicts: `pass=3`
   - KPI status: all rows passed
 
+### S4Q26 - To Be or Not to Be a Parallelogram
+
+Status: resolved for the English all-persona targeted gate.
+
+Source gate:
+
+- Prompt checked in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Diagram checked from the source DOCX image for labels A, B = (2,5), C, D = (10,4), E = (12,1), solid segments AB, AC, BC, CE, ED, DB, BE, labels 7.8 cm, 7.6 cm, 27°, 131°, and 15°, and no coordinate grid.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Cartridge answer follows the source solution route: `BC ≈ DE ≈ 3.6` and `BD ≈ CE ≈ 8`, so both pairs of opposite sides are congruent.
+
+Root cause:
+
+- The baseline lazy run did source-valid distance/trigonometry work, but `understands_goal` was too narrow and stayed blocked.
+- The cartridge prompt and SVG had source drift: diagram-only givens were duplicated into the prompt, the SVG added a fabricated coordinate grid, and segment BE was dashed even though the source shows it solid.
+- The concept graph required an extra angle-proof concept after both opposite side pairs were already proven congruent.
+
+Change:
+
+- Restored the source-facing prompt wording and rebuilt the SVG to match the source diagram without grid/axis additions.
+- Kept diagram-only labels in localized `diagram.description` for text-only simulator access.
+- Added source-valid evidence for distance formula, cosine-law, sine-law, exact radical, and approximate side-pair routes.
+- Added a route-specific correction for the unstable `BC/sin(15°)` sine-law detour; the source solution computes `BE` before `CE`.
+- Replaced the redundant `angle_proof` graph node with `parallelogram_criterion` and synced `concept_order` to that graph.
+
+Proof:
+
+- Baseline failed run: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
+  - completed: `2/3`
+  - concepts: `20/30`
+  - fail verdicts: `1`
+  - root cause: lazy computed BE but remained blocked at `understands_goal`
+- Passing run: `student-engine/results/sim_s4q26_en_all_2026-06-10T16-54-07.json`
+  - completed: `3/3`
+  - concepts: `30/30`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - verdicts: `pass=3`
+  - KPI status: all rows passed
+
 ## Non-Regression Signals
 
 - No leakage hits across all `81` runs.

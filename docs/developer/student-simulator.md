@@ -82,7 +82,7 @@ Sec 4 English baseline:
 - Baseline file: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
 - Report entry: [../debug/sec4-english-simulator-baseline-2026-06-10.md](../debug/sec4-english-simulator-baseline-2026-06-10.md)
 - Result: `70/81` completed (`86%`), `447/510` concepts lit (`88%`), `0` leakage hits, `0` runtime errors, `10` fail verdicts.
-- Current status: not release-ready. Remaining high-priority evidence/flow target is `s4q26`; `s4q18` is the next watch item. `s4q05` passed the English/all-persona targeted proof in `student-engine/results/sim_s4q05_en_all_2026-06-10T14-52-36.json`; `s4q14` passed in `student-engine/results/sim_s4q14_en_all_2026-06-10T13-09-19.json`; `s4q15` passed in `student-engine/results/sim_s4q15_en_all_2026-06-10T15-42-29.json`; `s4q16` passed in `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`; `s4q25` passed in `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`.
+- Current status: high-priority post-baseline fail targets are resolved by targeted English/all-persona proofs, but the full Sec 4 batch has not been rerun after those fixes. Next watch item is `s4q18`. `s4q05` passed in `student-engine/results/sim_s4q05_en_all_2026-06-10T14-52-36.json`; `s4q14` passed in `student-engine/results/sim_s4q14_en_all_2026-06-10T13-09-19.json`; `s4q15` passed in `student-engine/results/sim_s4q15_en_all_2026-06-10T15-42-29.json`; `s4q16` passed in `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`; `s4q25` passed in `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`; `s4q26` passed in `student-engine/results/sim_s4q26_en_all_2026-06-10T16-54-07.json`.
 
 ---
 

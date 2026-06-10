@@ -158,7 +158,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s4q23 | Game of Chance | Algebra | Long | 5 |
 | s4q24 | Rational Equation | Algebra | Long | 9 |
 | s4q25 | Points + Lines Distance | Linear Relations | Long | 7 |
-| s4q26 | Quadrilateral Properties | Geometry | Long | 10 |
+| s4q26 | To Be or Not to Be a Parallelogram | Geometry | Long | 10 |
 | s4q27 | Second-Degree Proof | Algebra | Long | 7 |
 
 ### Content Stats
