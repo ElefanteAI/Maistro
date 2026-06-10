@@ -16,6 +16,17 @@ How should the useful ideas found in `tmp/Maistro` become one clean core project
 
 Future work follows **Spec > Design > Task**. No implementation from `tmp/Maistro` is copied directly into the core project unless its spec is accepted, its design is scoped, and its task verification passes.
 
+An add-on is accepted only when it has all of:
+
+1. an isolated diff with one purpose;
+2. a stated measurable benefit;
+3. a stated regression risk;
+4. a verification path chosen before implementation;
+5. passing verification after implementation;
+6. no unrelated files or stale documentation bundled with it.
+
+Anything that fails one of those gates is not positive work yet. It is either modified, deferred, or discarded.
+
 ## Authority
 
 This document is planning authority for future intent only. Shipped behavior remains in `docs/technical/`, current development rules remain in `.github/skills/maestro-v6/SKILL.md`, and current workspace triage remains in `docs/developer/local-worktree-audit-2026-06-08.md`.
@@ -42,6 +53,25 @@ Blocked:
 
 - S4Q07 cartridge correction requires a source-content decision before changing answer semantics.
 
+## Add-on Intake Classification
+
+The current root state is treated as good. New work must improve it measurably and must not add process or code noise.
+
+| Candidate | Classification | Required action |
+|---|---|---|
+| Compact math keyword matching for spacing, braces, `<=`, `>=`, `≤`, and `≥` | Accept for extraction | Implement as a narrow `server.js` patch with true-positive and false-positive checks, then simulator proof on algebra-heavy cartridges. |
+| Misconception matching through `keywordMatch()` | Accept with compact matching | Verify that misconception keys match math variants without loosening ordinary language matching. |
+| Local fallback progress acknowledgement | Accept after modification | Add localized copy, pass the `advanceConcepts()` result into fallback reply building, and prove both progress and no-progress paths. |
+| Cloud-to-Ollama fallback before keyword fallback | Accept as separate runtime resilience work | Implement only after explicit Ollama readiness probes exist and health responses distinguish cloud, Ollama service, Ollama model, and keyword fallback. |
+| V2 one-screen workspace direction | Keep as design direction | Rebuild from the current tested UI in small slices; do not copy the alternate live patch. |
+| Compact multiple-choice layout | Accept as a UI slice if proven | Test long multiple-choice cartridges on desktop and mobile before accepting. |
+| Static `Understand / Work / Conclude` step strip | Modify or discard | Keep only if it maps to real tutoring state or is clearly decorative and localized. |
+| UI i18n labels for the step strip | Conditional | Add only if the verified UI feature uses them. |
+| V2 mockup artifact | Conditional | Track only if design review needs it; fix `MAISTRO` to `MAESTRO` first. |
+| S4Q07 cartridge patch that teaches the conflict while accepting answer `B` | Discard as production code | Keep the source-conflict debug evidence, but do not change cartridge behavior until a source authority decision is made. |
+| Reconciliation docs from an alternate worktree | Do not import as-is | Use existing docs only; update this plan or the existing developer audit if a reusable protocol is adopted. |
+| Runtime artifacts, result logs with failed provider setup, `.env`, `node_modules`, `.DS_Store` | Discard | They are not evidence of tutor quality or source truth. |
+
 ## Non-goals
 
 - Do not copy `tmp/Maistro/public/index.html` wholesale.
@@ -49,6 +79,7 @@ Blocked:
 - Do not add UI labels unless the verified UI feature uses them.
 - Do not treat simulator result files from `tmp/Maistro` as proof; they failed before behavior was tested.
 - Do not bump version or release from planning work.
+- Do not create parallel planning or reconciliation docs when this file or the existing local-worktree audit already owns the question.
 
 ## Idea 1: Cloud Failure To Ollama
 
@@ -198,6 +229,17 @@ Static step labels such as `Understand`, `Work`, and `Conclude` are not accepted
 5. Run `node scripts/i18n/audit_ui.js`.
 6. Browser-test desktop and mobile.
 7. Re-run representative cartridges: S3Q01, S3Q02, S3Q03, S3Q17, S4Q17, S4Q27.
+
+## Implementation Order
+
+1. Keep the root worktree clean before starting.
+2. Create one branch or worktree per candidate.
+3. Implement compact math matching and misconception matching first because they target a known simulator root cause.
+4. Add local fallback progress acknowledgement second, after the matching checks exist.
+5. Run a Sec 4 simulator baseline before any broad Sec 4 cartridge edits.
+6. Resolve S4Q07 through a source authority decision before changing its cartridge.
+7. Treat V2 UI as design work only until one narrow UI slice has browser proof.
+8. Update technical docs only after behavior ships.
 
 ## Acceptance
 
