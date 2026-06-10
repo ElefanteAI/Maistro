@@ -17,6 +17,7 @@ import {
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
+import { normalizeUnicode, keywordMatch } from './lib/matching.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -284,29 +285,6 @@ function isConfiguredProviderAvailable(ollamaAvailable = true) {
   return isProviderAvailable(activeProvider, ollamaAvailable);
 }
 
-// ── Unicode normalization for keyword matching ──────────────
-// Students type ASCII ("4a8b6c-2") but cartridge keywords use Unicode ("4a⁸b⁶c⁻²")
-const UNICODE_SUP = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-','⁺':'+' };
-const UNICODE_SUB = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','₋':'-','₊':'+' };
-function normalizeUnicode(text) {
-  let out = text;
-  for (const [u, a] of Object.entries(UNICODE_SUP)) out = out.replaceAll(u, a);
-  for (const [u, a] of Object.entries(UNICODE_SUB)) out = out.replaceAll(u, a);
-  // Normalize common math symbols to ASCII equivalents
-  out = out.replaceAll('\u2212', '-');   // − (unicode minus) → - (ASCII hyphen)
-  out = out.replaceAll('\u2013', '-');   // – (en-dash) → -
-  out = out.replaceAll('\u2014', '-');   // — (em-dash) → -
-  out = out.replaceAll('\u2248', '≈');   // keep ≈ as-is (both sides use it)
-  out = out.replaceAll('\u00d7', '*');   // × → *
-  out = out.replaceAll('\u00f7', '/');   // ÷ → /
-  out = out.replaceAll('\u03c0', 'pi');  // π → pi
-  out = out.replaceAll('\u03a0', 'pi');  // Π → pi
-  out = out.replace(/\^\{([+-]?\d+)\}/g, '$1'); // b^{32} → b32
-  out = out.replace(/\^([+-]?\d+)/g, '$1'); // r^3 → r3, matching superscript normalization
-  out = out.replace(/[\u00a0\u202f\u2007\u2009]/g, ' '); // nonbreaking/thin thousands spaces
-  return out;
-}
-
 // Strip thinking tokens (e.g. Qwen3's <think>...</think> blocks)
 function cleanLLMResponse(text) {
   return text.replace(/<think>[\s\S]*?<\/think>\s*/g, '').trim();
@@ -489,34 +467,6 @@ function getSession(sessionId, cartridgeId) {
 }
 
 // ── Concept engine ───────────────────────────────────────────
-
-// Smart keyword match: for very short keywords (≤2 chars), use boundary-aware matching
-// to prevent false positives (e.g. keyword "a" matching inside "was").
-// - Pure numeric shorts ("16", "49"): require digit boundary (not adjacent to other digits)
-//   so "16" matches in "16a10b7" but NOT in "160"
-// - Negative numbers ("-1", "-2"): require not preceded by digit, not followed by digit
-// - Alphabetic/mixed shorts ("a", "bd", "m1"): require word boundary
-function keywordMatch(msg, keyword) {
-  const kw = normalizeUnicode(String(keyword).toLowerCase());
-  if (kw.length === 0) return false;
-  if (kw.length <= 2) {
-    const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    try {
-      if (/^-?\d+$/.test(kw)) {
-        // Numeric (possibly negative): not preceded/followed by another digit
-        return new RegExp(`(?<!\\d)${escaped}(?!\\d)`).test(msg);
-      }
-      return new RegExp(`\\b${escaped}\\b`).test(msg);
-    } catch { return msg.includes(kw); }
-  }
-  const mathLike = /[\d=+\-*/^()]/.test(kw);
-  if (mathLike) {
-    const compactMsg = msg.replace(/\s+/g, '');
-    const compactKw = kw.replace(/\s+/g, '');
-    if (compactKw.length > 2 && compactMsg.includes(compactKw)) return true;
-  }
-  return msg.includes(kw);
-}
 
 function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
   const cart = cartridgeCache.get(session.cartridgeId);
@@ -805,7 +755,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE) {
   for (const [id, node] of Object.entries(cart.concepts)) {
     if (session.conceptStates[id] !== 'BLOCKED' || !node.misconceptions) continue;
     for (const [wrong, correction] of Object.entries(node.misconceptions)) {
-      if (lowerMessage.includes(wrong.toLowerCase())) {
+      if (keywordMatch(lowerMessage, wrong)) {
         return t(correction) || (typeof correction === 'string' ? correction : '');
       }
     }
