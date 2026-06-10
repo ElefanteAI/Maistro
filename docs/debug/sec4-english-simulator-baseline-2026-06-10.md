@@ -69,6 +69,42 @@ Additional watch item:
 
 ## Post-Baseline Fix Proofs
 
+### S4Q05 - Rational Expression
+
+Status: resolved for the English all-persona targeted gate.
+
+Source gate:
+
+- Prompt checked in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Cartridge answer `C` matches the source solution.
+
+Root cause:
+
+- The first concept was too meta: it accepted general words such as `factor`, `cancel`, and `simplify`, but not the source-valid opening observation `difference of squares`.
+- Several factor concepts used single shared factors such as `5x - 4`, `x + 5`, and `x + 2`, which could pre-light the wrong factor concept before the student factored the matching polynomial.
+
+Change:
+
+- Added source-valid opening evidence to `understands_goal`.
+- Tightened factor evidence to full source-valid factorizations for each polynomial.
+- Kept the source prompt, solution path, concept order, and final answer unchanged.
+
+Proof:
+
+- Baseline failed run: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
+  - completed: `2/3`
+  - concepts: `14/21`
+  - fail verdicts: `1`
+  - root cause: lazy remained blocked at `understands_goal`
+- Passing run: `student-engine/results/sim_s4q05_en_all_2026-06-10T14-52-36.json`
+  - completed: `3/3`
+  - concepts: `21/21`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - verdicts: `pass=3`
+  - KPI status: all rows passed
+
 ### S4Q14 - Quadratic from Constraints
 
 Status: resolved for the English all-persona targeted gate.
