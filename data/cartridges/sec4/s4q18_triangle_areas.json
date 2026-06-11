@@ -7,8 +7,8 @@
     "fr": "Comparaison des aires de triangles (Q18)"
   },
   "problem_text": {
-    "en": "18. The following diagram shows triangles JNP, VTS, VPS, and JPV formed within a quadrilateral.\n\nGiven measurements include angles and sides for each triangle. Determine which combined area is greater:\n- Area of JNP + Area of VTS, OR\n- Area of JPV + Area of VPS\n\nShow all your work.",
-    "fr": "18. Le diagramme suivant montre les triangles JNP, VTS, VPS et JPV formés à l'intérieur d'un quadrilatère.\n\nLes mesures données comprennent des angles et des côtés pour chaque triangle. Détermine quelle somme d'aires est la plus grande :\n- Aire de JNP + aire de VTS, OU\n- Aire de JPV + aire de VPS\n\nMontre tout ton travail."
+    "en": "18.\nThe triangles JNP, JPV, VPS and VTS are represented below.\n\nWhich sum of the area of triangles is greater between JNP and VTS or JPV and VPS ?",
+    "fr": "18.\nLes triangles JNP, JPV, VPS et VTS sont représentés ci-dessous.\n\nQuelle somme des aires des triangles est la plus grande entre JNP et VTS ou JPV et VPS ?"
   },
   "strategy_overview": {
     "en": "Calculate each triangle area using A = (side₁)(side₂)sin(included angle)/2. Find JP using sine ratio, SV using metric relations, PV using cosine law, and angle VJP using sine law. Then compare the two combined areas.",
@@ -33,8 +33,8 @@
       "fr": "Phase C — Aire de VPS : Aire = (90)(70)sin(32°)/2 ≈ 1 669,25 cm²"
     },
     {
-      "en": "Phase D — Area JPV: PV ≈ 48.11 (cosine law). VJP ≈ 44.63° (sine law). Area ≈ 1039.27 cm²",
-      "fr": "Phase D — Aire de JPV : PV ≈ 48,11 (loi des cosinus). VJP ≈ 44,63° (loi des sinus). Aire ≈ 1 039,27 cm²"
+      "en": "Phase D — Area JPV: PV ≈ 48.11 (cosine law). The 96° angle is at V (angle JVP), opposite side JP; it is not the included angle between JP and PV. Use sine law to find VJP ≈ 44.63°, then JPV ≈ 39.37°. Area ≈ 1039.27 cm²",
+      "fr": "Phase D — Aire de JPV : PV ≈ 48,11 (loi des cosinus). L'angle de 96° est en V (angle JVP), opposé au côté JP; ce n'est pas l'angle compris entre JP et PV. Utilise la loi des sinus pour trouver VJP ≈ 44,63°, puis JPV ≈ 39,37°. Aire ≈ 1 039,27 cm²"
     },
     {
       "en": "Sum Group 2: 1669.25 + 1039.27 = 2708.52 cm²",
@@ -51,21 +51,21 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Welcome! This is a multi-phase problem — we'll tackle it one triangle at a time.\n\n**Key Formula**: Area = (side₁)(side₂)sin(included angle) / 2\n\nLet's start with triangle JNP. Look at the diagram: can you find JP using sin(70°) = 64/JP?",
-      "fr": "Bienvenue! C’est un problème à plusieurs phases — on va l’aborder un triangle à la fois.\n\n**Formule clé** : Aire = (côté₁)(côté₂)sin(angle compris) / 2\n\nCommençons par le triangle JNP. Regarde le diagramme : peux-tu trouver JP en utilisant sin(70°) = 64/JP?"
+      "en": "Welcome! This problem asks us to compare two sums of triangle areas. Which triangle from the diagram looks like the clearest place to start, and what information does it give you?",
+      "fr": "Bienvenue ! Ce problème demande de comparer deux sommes d’aires de triangles. Quel triangle du diagramme semble être le point de départ le plus clair, et quelles informations donne-t-il ?"
     },
     "novice_scaffold": {
       "opening": {
-        "en": "Each piece uses the same formula: Area = ½ × side₁ × side₂ × sin(angle).",
-        "fr": "Chaque morceau utilise la même formule : Aire = ½ × côté₁ × côté₂ × sin(angle)."
+        "en": "Work one triangle at a time. Start by finding a missing side in triangle JNP, then use that side to get its area.",
+        "fr": "Travaille un triangle à la fois. Commence par trouver un côté manquant dans le triangle JNP, puis utilise ce côté pour obtenir son aire."
       },
       "first_question": {
-        "en": "**Start with triangle JNP. sin(70°) = 64/JP → JP = 64 ÷ sin(70°). What do you get?**",
-        "fr": "**Commence par le triangle JNP. sin(70°) = 64/JP → JP = 64 ÷ sin(70°). Qu’obtiens-tu?**"
+        "en": "**In triangle JNP, which side is opposite the 70° angle, and which side is the hypotenuse?**",
+        "fr": "**Dans le triangle JNP, quel côté est opposé à l’angle de 70°, et quel côté est l’hypoténuse ?**"
       },
       "options": {
-        "en": "Use a calculator: 64 ÷ 0.9397 ≈ ?",
-        "fr": "Utilise une calculatrice : 64 ÷ 0,9397 ≈ ?"
+        "en": "Use the right angle at N to identify the hypotenuse first.",
+        "fr": "Utilise l’angle droit en N pour identifier d’abord l’hypoténuse."
       }
     },
     "engagement_response": {
@@ -109,10 +109,10 @@
   },
   "diagram": {
     "type": "crafted_svg",
-    "svg": "<svg viewBox=\"50 60 560 440\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"50\" y=\"60\" width=\"560\" height=\"440\" fill=\"#ffffff\" rx=\"8\"/>\n<g>\n<path d=\"M100.0,220.0 L126.0,123.0 L391.0,195.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M100.0,220.0 L391.0,195.0 L255.0,338.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M255.0,338.0 L391.0,195.0 L575.0,255.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><path d=\"M255.0,338.0 L371.0,456.0 L575.0,255.0 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"100\" y1=\"220\" x2=\"126\" y2=\"123\" stroke=\"#111111\" stroke-width=\"1.8\"/><line x1=\"126\" y1=\"123\" x2=\"391\" y2=\"195\" stroke=\"#111111\" stroke-width=\"1.8\"/><line x1=\"100\" y1=\"220\" x2=\"391\" y2=\"195\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"100\" y1=\"220\" x2=\"255\" y2=\"338\" stroke=\"#111111\" stroke-width=\"1.8\"/><line x1=\"391\" y1=\"195\" x2=\"255\" y2=\"338\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"391\" y1=\"195\" x2=\"575\" y2=\"255\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"255\" y1=\"338\" x2=\"575\" y2=\"255\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"255\" y1=\"338\" x2=\"371\" y2=\"456\" stroke=\"#111111\" stroke-width=\"2\"/><line x1=\"371\" y1=\"456\" x2=\"575\" y2=\"255\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"128.1\" y1=\"115.3\" x2=\"137.5\" y2=\"80.5\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"397.9\" y1=\"172.0\" x2=\"403.6\" y2=\"152.9\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"137.5\" y1=\"80.5\" x2=\"400.6\" y2=\"162.9\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"137.5\" y1=\"80.5\" x2=\"143.6\" y2=\"84.5\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"137.5\" y1=\"80.5\" x2=\"144.8\" y2=\"80.7\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"400.6\" y1=\"162.9\" x2=\"393.3\" y2=\"162.7\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"400.6\" y1=\"162.9\" x2=\"394.5\" y2=\"158.9\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"577.5\" y1=\"247.4\" x2=\"588.7\" y2=\"213.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"402.1\" y1=\"158.1\" x2=\"588.7\" y2=\"213.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"402.1\" y1=\"158.1\" x2=\"408.2\" y2=\"162.0\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"402.1\" y1=\"158.1\" x2=\"409.4\" y2=\"158.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"588.7\" y1=\"213.2\" x2=\"581.4\" y2=\"213.1\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"588.7\" y1=\"213.2\" x2=\"582.6\" y2=\"209.3\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"249.3\" y1=\"343.6\" x2=\"223.6\" y2=\"368.8\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"365.3\" y1=\"461.6\" x2=\"339.6\" y2=\"486.8\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"223.6\" y1=\"368.8\" x2=\"339.6\" y2=\"486.8\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"223.6\" y1=\"368.8\" x2=\"227.1\" y2=\"375.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"223.6\" y1=\"368.8\" x2=\"229.9\" y2=\"372.4\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"339.6\" y1=\"486.8\" x2=\"333.3\" y2=\"483.2\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<line x1=\"339.6\" y1=\"486.8\" x2=\"336.1\" y2=\"480.4\" stroke=\"#111111\" stroke-width=\"0.9\"/>\n<path d=\"M108.8,187.2 A34,34 0 0,1 133.9,217.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"120.0\" y=\"205.5\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">70°</text><polygon points=\"123.9,130.8 131.7,132.9 133.8,125.1 126.0,123.0\" fill=\"#111111\"/><path d=\"M227.9,317.4 A34,34 0 0,1 278.4,313.4\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"252.8\" y=\"310.1\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">96°</text><path d=\"M127.1,240.6 A34,34 0 0,0 133.9,217.1\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"124.0\" y=\"221.5\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">?</text><path d=\"M540.8,243.8 A36,36 0 0,0 540.2,264.0\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"549.7\" y=\"261.0\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">32°</text><polygon points=\"371.0,456.0 360.5,445.3 371.2,434.8 381.7,445.5\" fill=\"#111111\"/><path d=\"M276.0,359.4 A30,30 0 0,0 284.0,330.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/><text x=\"283.0\" y=\"337.8\" fill=\"#111111\" font-size=\"12\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">60°</text><text x=\"272.9\" y=\"108.3\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" transform=\"rotate(17.4 272.9 108.3)\">64 cm</text><text x=\"499.1\" y=\"178.5\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" transform=\"rotate(16.5 499.1 178.5)\">70 cm</text><text x=\"283.0\" y=\"426.4\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" transform=\"rotate(45.5 283.0 426.4)\">45 cm</text><text x=\"74.7\" y=\"219.0\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">J</text><text x=\"107.8\" y=\"112.4\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">N</text><text x=\"412.2\" y=\"185.0\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">P</text><text x=\"278.0\" y=\"325.0\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">V</text><text x=\"382.9\" y=\"472.0\" fill=\"#111111\" font-size=\"14\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">T</text><text x=\"601.0\" y=\"259.1\" fill=\"#111111\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">S</text><text x=\"600\" y=\"452\" fill=\"#111111\" font-size=\"11\" font-family=\"'Georgia', serif\" text-anchor=\"end\" font-style=\"italic\">not to scale</text>\n</g>\n</svg>",
+    "svg": "<svg viewBox=\"0 0 650 430\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"650\" height=\"430\" fill=\"#ffffff\"/>\n<defs><marker id=\"arrow\" markerWidth=\"8\" markerHeight=\"8\" refX=\"4\" refY=\"4\" orient=\"auto\"><path d=\"M0,4 L8,0 M0,4 L8,8\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1\"/></marker></defs>\n<g fill=\"none\" stroke=\"#111111\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"70\" y1=\"170\" x2=\"96\" y2=\"58\"/>\n  <line x1=\"96\" y1=\"58\" x2=\"390\" y2=\"128\"/>\n  <line x1=\"70\" y1=\"170\" x2=\"390\" y2=\"128\"/>\n  <line x1=\"70\" y1=\"170\" x2=\"252\" y2=\"282\"/>\n  <line x1=\"252\" y1=\"282\" x2=\"390\" y2=\"128\"/>\n  <line x1=\"390\" y1=\"128\" x2=\"590\" y2=\"205\"/>\n  <line x1=\"252\" y1=\"282\" x2=\"590\" y2=\"205\"/>\n  <line x1=\"252\" y1=\"282\" x2=\"362\" y2=\"386\"/>\n  <line x1=\"362\" y1=\"386\" x2=\"590\" y2=\"205\"/>\n</g>\n<g fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\">\n  <line x1=\"95\" y1=\"35\" x2=\"391\" y2=\"105\" marker-start=\"url(#arrow)\" marker-end=\"url(#arrow)\"/>\n  <line x1=\"398\" y1=\"103\" x2=\"599\" y2=\"180\" marker-start=\"url(#arrow)\" marker-end=\"url(#arrow)\"/>\n  <line x1=\"220\" y1=\"303\" x2=\"330\" y2=\"407\" marker-start=\"url(#arrow)\" marker-end=\"url(#arrow)\"/>\n  <line x1=\"94\" y1=\"58\" x2=\"86\" y2=\"92\"/>\n  <line x1=\"390\" y1=\"128\" x2=\"398\" y2=\"103\"/>\n  <line x1=\"590\" y1=\"205\" x2=\"599\" y2=\"180\"/>\n  <line x1=\"252\" y1=\"282\" x2=\"220\" y2=\"303\"/>\n  <line x1=\"362\" y1=\"386\" x2=\"330\" y2=\"407\"/>\n  <path d=\"M79 132 A40 40 0 0 1 110 165\"/>\n  <path d=\"M103 174 A40 40 0 0 1 86 204\"/>\n  <path d=\"M225 265 A42 42 0 0 1 283 252\"/>\n  <path d=\"M278 302 A42 42 0 0 0 290 265\"/>\n  <path d=\"M552 191 A42 42 0 0 0 554 215\"/>\n</g>\n<g fill=\"#111111\">\n  <polygon points=\"96,58 113,62 109,79 92,75\"/>\n  <polygon points=\"362,386 347,371 362,356 377,371\"/>\n</g>\n<g fill=\"#111111\" font-family=\"Arial, sans-serif\" font-size=\"18\">\n  <text x=\"40\" y=\"176\" font-size=\"22\" font-weight=\"bold\">J</text>\n  <text x=\"64\" y=\"55\" font-size=\"22\" font-weight=\"bold\">N</text>\n  <text x=\"405\" y=\"124\" font-size=\"22\" font-weight=\"bold\">P</text>\n  <text x=\"226\" y=\"304\" font-size=\"22\" font-weight=\"bold\">V</text>\n  <text x=\"373\" y=\"411\" font-size=\"22\" font-weight=\"bold\">T</text>\n  <text x=\"604\" y=\"211\" font-size=\"22\" font-weight=\"bold\">S</text>\n  <text x=\"96\" y=\"151\">70°</text>\n  <text x=\"86\" y=\"188\">?</text>\n  <text x=\"238\" y=\"257\">96°</text>\n  <text x=\"302\" y=\"304\">60°</text>\n  <text x=\"552\" y=\"208\">32°</text>\n  <text x=\"240\" y=\"54\" transform=\"rotate(13 240 54)\">64 cm</text>\n  <text x=\"484\" y=\"132\" transform=\"rotate(21 484 132)\">70 cm</text>\n  <text x=\"242\" y=\"365\" transform=\"rotate(43 242 365)\">45 cm</text>\n</g>\n</svg>",
     "description": {
-      "en": "Four triangles in quadrilateral with shared vertices",
-      "fr": "Quatre triangles dans un quadrilatère avec des sommets partagés"
+      "en": "Diagram of four connected triangles JNP, JPV, VPS, and VTS. Segment NP is 64 cm, segment PS is 70 cm, and segment VT is 45 cm. Right-angle markers appear at N and T. Angles shown are 70° at J in triangle JNP, an unknown angle at J between JP and JV, 96° at V in triangle JPV, 60° at V in triangle VTS between VS and VT, and 32° at S in triangle VPS between SV and SP. All segments are solid and no grid or axes are shown.",
+      "fr": "Diagramme de quatre triangles reliés : JNP, JPV, VPS et VTS. Le segment NP mesure 64 cm, le segment PS mesure 70 cm et le segment VT mesure 45 cm. Des marques d’angle droit apparaissent en N et en T. Les angles indiqués sont 70° en J dans le triangle JNP, un angle inconnu en J entre JP et JV, 96° en V dans le triangle JPV, 60° en V dans le triangle VTS entre VS et VT, et 32° en S dans le triangle VPS entre SV et SP. Tous les segments sont pleins et aucune grille ni axe n’est montré."
     }
   },
   "guardrails": {
@@ -152,77 +152,168 @@
     }
   ],
   "concept_order": [
+    "sets_up_jnp_sine_ratio",
     "area_JNP",
     "area_VTS",
     "sum_group_1",
     "area_VPS",
+    "sets_up_jpv_path",
     "area_JPV",
     "compares_totals"
   ],
   "concepts": {
-    "area_JNP": {
+    "sets_up_jnp_sine_ratio": {
       "description": {
-        "en": "finds JP via sine ratio and computes Area(JNP) ≈ 745.44 cm²",
-        "fr": "trouve JP à l'aide du rapport sinus et calcule Aire(JNP) ≈ 745,44 cm²"
+        "en": "sets up JP from triangle JNP using sine: sin(70°) = 64/JP, so JP ≈ 68.11 cm",
+        "fr": "établit JP dans le triangle JNP avec le sinus : sin(70°) = 64/JP, donc JP ≈ 68,11 cm"
       },
       "evidence_keywords": {
         "en": [
-          "64 / sin",
-          "64/sin 70",
-          "68",
+          "sin70 = 64/jp",
+          "sin(70) = 64/jp",
+          "sin 70 = 64 / jp",
+          "64/jp",
+          "64 / jp",
+          "64/sin70",
+          "64 / sin70",
+          "64/sin(70",
+          "64 / sin(70",
+          "jp = 68",
+          "jp ≈ 68",
+          "jp = 68.11",
+          "jp ≈ 68.11",
           "68.11",
-          "745",
-          "area",
-          "area jnp",
-          "areas",
-          "bigger",
-          "compare",
-          "compare areas",
-          "four triangles",
-          "jnp",
-          "jp",
-          "sin 70",
-          "sin(70)",
-          "sum",
-          "triangles",
-          "two groups",
-          "which group",
-          "which is bigger"
+          "np is opposite",
+          "64 is opposite",
+          "jp is the hypotenuse",
+          "opposite over hypotenuse"
         ],
         "fr": [
-          "64 / sin",
-          "64/sin 70",
-          "68",
+          "sin70 = 64/jp",
+          "sin(70) = 64/jp",
+          "sin 70 = 64 / jp",
+          "64/jp",
+          "64 / jp",
+          "64/sin70",
+          "64 / sin70",
+          "64/sin(70",
+          "64 / sin(70",
+          "jp = 68",
+          "jp ≈ 68",
+          "jp = 68,11",
+          "jp ≈ 68,11",
           "68,11",
-          "745",
-          "aire",
-          "aire jnp",
-          "aires",
-          "plus grande",
-          "comparer",
-          "comparer les aires",
-          "quatre triangles",
-          "jnp",
-          "jp",
-          "sin 70",
-          "sin(70)",
-          "somme",
-          "triangles",
-          "deux groupes",
-          "quel groupe",
-          "lequel est plus grand"
+          "np est opposé",
+          "64 est opposé",
+          "jp est l'hypoténuse",
+          "opposé sur hypoténuse"
         ]
       },
       "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": {
+        "en": "In triangle JNP, N is a right angle, so JP is the hypotenuse. The 64 cm side NP is opposite the 70° angle, so sin(70°) = 64/JP and JP = 64/sin(70°) ≈ 68.11 cm.",
+        "fr": "Dans le triangle JNP, N est un angle droit, donc JP est l'hypoténuse. Le côté NP de 64 cm est opposé à l'angle de 70°, donc sin(70°) = 64/JP et JP = 64/sin(70°) ≈ 68,11 cm."
+      },
+      "numeric_validation": {
+        "expected": 68.11,
+        "tolerance": 2,
+        "feedback_if_wrong": "NP = 64 is opposite 70°, and JP is the hypotenuse, so sin(70°) = 64/JP and JP ≈ 68.11."
+      },
+      "misconceptions": {
+        "64/cos": {
+          "en": "Cosine does not fit the 64 cm side here. In triangle JNP, NP = 64 cm is opposite the 70° angle and JP is the hypotenuse, so use sin(70°) = 64/JP.",
+          "fr": "Le cosinus ne correspond pas au côté de 64 cm ici. Dans le triangle JNP, NP = 64 cm est opposé à l'angle de 70° et JP est l'hypoténuse, donc utilise sin(70°) = 64/JP."
+        },
+        "64 / cos": {
+          "en": "Cosine does not fit the 64 cm side here. In triangle JNP, NP = 64 cm is opposite the 70° angle and JP is the hypotenuse, so use sin(70°) = 64/JP.",
+          "fr": "Le cosinus ne correspond pas au côté de 64 cm ici. Dans le triangle JNP, NP = 64 cm est opposé à l'angle de 70° et JP est l'hypoténuse, donc utilise sin(70°) = 64/JP."
+        },
+        "cos70": {
+          "en": "Check the side names before choosing the ratio: 64 cm is opposite the 70° angle, not adjacent. Use sine: sin(70°) = 64/JP.",
+          "fr": "Vérifie les noms des côtés avant de choisir le rapport : 64 cm est opposé à l'angle de 70°, pas adjacent. Utilise le sinus : sin(70°) = 64/JP."
+        },
+        "cos(70": {
+          "en": "Check the side names before choosing the ratio: 64 cm is opposite the 70° angle, not adjacent. Use sine: sin(70°) = 64/JP.",
+          "fr": "Vérifie les noms des côtés avant de choisir le rapport : 64 cm est opposé à l'angle de 70°, pas adjacent. Utilise le sinus : sin(70°) = 64/JP."
+        },
+        "187": {
+          "en": "A length near 187 cm comes from dividing by cos(70°), but 64 cm is opposite the 70° angle. Use JP = 64/sin(70°) ≈ 68.11 cm.",
+          "fr": "Une longueur près de 187 cm vient d'une division par cos(70°), mais 64 cm est opposé à l'angle de 70°. Utilise JP = 64/sin(70°) ≈ 68,11 cm."
+        }
+      }
+    },
+    "area_JNP": {
+      "description": {
+        "en": "computes Area(JNP) ≈ 745.44 cm² using JP and angle NPJ = 20°",
+        "fr": "calcule Aire(JNP) ≈ 745,44 cm² avec JP et l'angle NPJ = 20°"
+      },
+      "evidence_keywords": {
+        "en": [
+          "64 * 68.11",
+          "64 × 68.11",
+          "64 times 68.11",
+          "64)(68.11",
+          "32 * 68.11",
+          "32 times 68.11",
+          "32 * 68.1",
+          "32 times 68.1",
+          "2179.2",
+          "2179.52",
+          "0.5 * 64 * 68",
+          "1/2 * 64 * 68",
+          "64*68.11*sin(20",
+          "(64)(68.11)sin(20",
+          "745",
+          "745.3",
+          "745.4",
+          "745.41",
+          "745.44"
+        ],
+        "fr": [
+          "64 * 68,11",
+          "64 × 68,11",
+          "64 fois 68,11",
+          "64)(68,11",
+          "32 * 68,11",
+          "32 fois 68,11",
+          "32 * 68,1",
+          "32 fois 68,1",
+          "2179,2",
+          "2179,52",
+          "0,5 * 64 * 68",
+          "1/2 * 64 * 68",
+          "64*68,11*sin(20",
+          "(64)(68,11)sin(20",
+          "745",
+          "745,3",
+          "745,4",
+          "745,41",
+          "745,44"
+        ]
+      },
+      "depends_on": [
+        "sets_up_jnp_sine_ratio"
+      ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "Goal: compare (JNP+VTS) vs (JPV+VPS).\nTriangle JNP: sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68.11 cm.\nAngle NPJ = 180−90−70 = 20°.\nArea = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
-        "fr": "Objectif : comparer (JNP+VTS) et (JPV+VPS).\nTriangle JNP : sin(70°) = 64/JP → JP = 64/sin(70°) ≈ 68,11 cm.\nAngle NPJ = 180−90−70 = 20°.\nAire = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
+        "en": "Angle NPJ = 180−90−70 = 20°.\nArea(JNP) = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
+        "fr": "Angle NPJ = 180−90−70 = 20°.\nAire(JNP) = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
       },
       "numeric_validation": {
         "expected": 745.44,
         "tolerance": 10,
         "feedback_if_wrong": "JP = 64/sin(70°) ≈ 68.11. Area = (64)(68.11)sin(20°)/2 ≈ 745.44"
+      },
+      "misconceptions": {
+        "64 * 187": {
+          "en": "That area uses the wrong JP length. Recheck triangle JNP first: JP = 64/sin(70°) ≈ 68.11, then use (64)(68.11)sin(20°)/2.",
+          "fr": "Cette aire utilise une mauvaise longueur pour JP. Revérifie d'abord le triangle JNP : JP = 64/sin(70°) ≈ 68,11, puis utilise (64)(68,11)sin(20°)/2."
+        },
+        "5623": {
+          "en": "That result comes from the wrong JP length. With JP ≈ 68.11 and angle NPJ = 20°, Area(JNP) is about 745.44 cm².",
+          "fr": "Ce résultat vient d'une mauvaise longueur pour JP. Avec JP ≈ 68,11 et l'angle NPJ = 20°, Aire(JNP) vaut environ 745,44 cm²."
+        }
       }
     },
     "area_VTS": {
@@ -234,38 +325,78 @@
         "en": [
           "1753",
           "1754",
-          "45",
-          "90",
-          "area",
-          "area vts",
-          "sin 60",
-          "sin(60)",
-          "vs = 90",
-          "vts"
+          "1753.70",
+          "1753.7",
+          "45 * 90",
+          "45 × 90",
+          "45 times 90",
+          "45)(90",
+          "2025 * 0.866",
+          "2025 × 0.866",
+          "2025 times 0.866",
+          "22.5 * 90",
+          "22.5 times 90",
+          "1753.65",
+          "1753.6",
+          "area vts"
         ],
         "fr": [
           "1753",
           "1754",
-          "45",
-          "90",
-          "aire",
-          "aire vts",
-          "sin 60",
-          "sin(60)",
-          "vs = 90",
-          "vts"
+          "1753,70",
+          "1753,7",
+          "45 * 90",
+          "45 × 90",
+          "45 fois 90",
+          "45)(90",
+          "2025 * 0,866",
+          "2025 × 0,866",
+          "2025 fois 0,866",
+          "22,5 * 90",
+          "22,5 fois 90",
+          "1753,65",
+          "1753,6",
+          "aire vts"
         ]
       },
-      "depends_on": [],
+      "depends_on": [
+        "area_JNP"
+      ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "Triangle VTS: angle VST = 180−90−60 = 30°. VS = 2×TV = 2×45 = 90 cm.\nArea = (45)(90)sin(60°)/2 ≈ 1753.70 cm².",
-        "fr": "Triangle VTS : angle VST = 180−90−60 = 30°. VS = 2×TV = 2×45 = 90 cm.\nAire = (45)(90)sin(60°)/2 ≈ 1753,70 cm²."
+        "en": "Triangle VTS: the 60° angle is at V, between VT and VS. Since T is a right angle, angle VST = 180−90−60 = 30°. TV = 45 cm is opposite 30°, so VS = 2×TV = 90 cm.\nArea = (45)(90)sin(60°)/2 ≈ 1753.70 cm².",
+        "fr": "Triangle VTS : l'angle de 60° est en V, entre VT et VS. Comme T est un angle droit, l'angle VST = 180−90−60 = 30°. TV = 45 cm est opposé à 30°, donc VS = 2×TV = 90 cm.\nAire = (45)(90)sin(60°)/2 ≈ 1753,70 cm²."
       },
       "numeric_validation": {
         "expected": 1753.7,
         "tolerance": 10,
         "feedback_if_wrong": "VS = 2×45 = 90. Area = (45)(90)sin(60°)/2 ≈ 1753.70"
+      },
+      "misconceptions": {
+        "45/sin(60": {
+          "en": "That treats the 60° angle as if it were at S. In the source diagram, 60° is at V in triangle VTS, so angle S is 30° and TV = 45 is opposite 30°. Therefore VS = 90.",
+          "fr": "Cela traite l'angle de 60° comme s'il était en S. Dans le diagramme source, le 60° est en V dans le triangle VTS, donc l'angle S vaut 30° et TV = 45 est opposé à 30°. Donc VS = 90."
+        },
+        "45 / sin(60": {
+          "en": "That treats the 60° angle as if it were at S. In the source diagram, 60° is at V in triangle VTS, so angle S is 30° and TV = 45 is opposite 30°. Therefore VS = 90.",
+          "fr": "Cela traite l'angle de 60° comme s'il était en S. Dans le diagramme source, le 60° est en V dans le triangle VTS, donc l'angle S vaut 30° et TV = 45 est opposé à 30°. Donc VS = 90."
+        },
+        "51.96": {
+          "en": "VS ≈ 51.96 comes from placing the 60° angle at S. The source diagram places 60° at V, so TV = 45 is opposite the 30° angle and VS = 90.",
+          "fr": "VS ≈ 51,96 vient du placement de l'angle de 60° en S. Le diagramme source place 60° en V, donc TV = 45 est opposé à l'angle de 30° et VS = 90."
+        },
+        "584": {
+          "en": "That area uses VS ≈ 51.96 from the wrong angle placement. Use the source placement: 60° at V, VS = 90, so Area(VTS) ≈ 1753.70 cm².",
+          "fr": "Cette aire utilise VS ≈ 51,96 à partir d'un mauvais placement d'angle. Utilise le placement de la source : 60° en V, VS = 90, donc Aire(VTS) ≈ 1 753,70 cm²."
+        },
+        "angle at s is 60": {
+          "en": "Check the source diagram orientation: in triangle VTS, the 60° angle is at V. The angle at S is 30°.",
+          "fr": "Vérifie l'orientation du diagramme source : dans le triangle VTS, l'angle de 60° est en V. L'angle en S est 30°."
+        },
+        "vst = 60": {
+          "en": "Angle VST has vertex S, and it is 30° here. The source's 60° angle is at V, between VS and VT.",
+          "fr": "L'angle VST a son sommet en S, et il vaut 30° ici. L'angle de 60° de la source est en V, entre VS et VT."
+        }
       }
     },
     "sum_group_1": {
@@ -276,19 +407,29 @@
       "evidence_keywords": {
         "en": [
           "2499",
+          "2499.14",
+          "2499.1",
           "745 + 1753",
-          "add",
-          "first group",
-          "group 1",
-          "jnp + vts"
+          "745 + 1754",
+          "745.44 + 1753.70",
+          "745.4 + 1753.7",
+          "jnp + vts",
+          "jnp and vts",
+          "group 1 area",
+          "first group area"
         ],
         "fr": [
           "2499",
+          "2499,14",
+          "2499,1",
           "745 + 1753",
-          "additionner",
-          "premier groupe",
-          "groupe 1",
-          "jnp + vts"
+          "745 + 1754",
+          "745,44 + 1753,70",
+          "745,4 + 1753,7",
+          "jnp + vts",
+          "jnp et vts",
+          "aire du groupe 1",
+          "aire du premier groupe"
         ]
       },
       "depends_on": [
@@ -309,26 +450,39 @@
       "evidence_keywords": {
         "en": [
           "1669",
-          "70",
-          "90",
-          "area",
+          "1669.25",
+          "1669.2",
+          "1669.5",
+          "90 * 70",
+          "90 × 70",
+          "90 times 70",
+          "3150",
+          "3150 * 0.529",
+          "3150 × 0.529",
           "area vps",
           "sin 32",
-          "sin(32)",
-          "vps"
+          "sin(32)"
         ],
         "fr": [
           "1669",
-          "70",
-          "90",
-          "aire",
+          "1669,25",
+          "1669,2",
+          "1669,5",
+          "90 * 70",
+          "90 × 70",
+          "90 fois 70",
+          "3150",
+          "3150 * 0,529",
+          "3150 × 0,529",
           "aire vps",
           "sin 32",
-          "sin(32)",
-          "vps"
+          "sin(32)"
         ]
       },
-      "depends_on": [],
+      "depends_on": [
+        "area_JNP",
+        "area_VTS"
+      ],
       "state": "UNLIT",
       "formula_explanation": {
         "en": "Triangle VPS: Area = (VS)(SP)sin(32°)/2 = (90)(70)sin(32°)/2 ≈ 1669.25 cm².",
@@ -340,41 +494,69 @@
         "feedback_if_wrong": "Area = (90)(70)sin(32°)/2 ≈ 1669.25"
       }
     },
-    "area_JPV": {
+    "sets_up_jpv_path": {
       "description": {
-        "en": "uses cosine law for PV, sine law for angle VJP, then computes Area(JPV) ≈ 1039.27 cm²",
-        "fr": "utilise la loi des cosinus pour PV, la loi des sinus pour l'angle VJP, puis calcule Aire(JPV) ≈ 1039,27 cm²"
+        "en": "finds the route for triangle JPV using PV from cosine law and angle VJP from sine law",
+        "fr": "trouve la démarche pour le triangle JPV avec PV par la loi des cosinus et l'angle VJP par la loi des sinus"
       },
       "evidence_keywords": {
         "en": [
-          "1039",
-          "2314",
-          "39.37",
-          "44.63",
-          "48",
+          "pv = 48.1",
+          "pv ≈ 48.1",
+          "pv is 48.1",
           "48.11",
-          "area",
-          "area jpv",
-          "cosine law",
-          "jpv",
-          "pv",
-          "sine law",
-          "vjp"
+          "2314.59",
+          "2315.2",
+          "sqrt of 2315",
+          "square root of 2315",
+          "68.11 over sin96",
+          "68.11 / sin96",
+          "48.11 over sin(angle vjp)",
+          "sin(angle vjp)",
+          "angle vjp",
+          "angle vjp = 44.6",
+          "angle vjp is 44.6",
+          "vjp = 44.6",
+          "vjp ≈ 44.6",
+          "angle vjp = 44.63",
+          "vjp = 44.63",
+          "sin(angle j)",
+          "sin angle j",
+          "angle j is 44",
+          "angle j is about 44",
+          "angle at j is 44",
+          "angle j is 44.7",
+          "angle jpv = 39.3",
+          "jpv = 39.3"
         ],
         "fr": [
-          "1039",
-          "2314",
-          "39,37",
-          "44,63",
-          "48",
+          "pv = 48,1",
+          "pv ≈ 48,1",
+          "pv est 48,1",
           "48,11",
-          "aire",
-          "aire jpv",
-          "loi des cosinus",
-          "jpv",
-          "pv",
-          "loi des sinus",
-          "vjp"
+          "2314,59",
+          "2315,2",
+          "racine de 2315",
+          "racine carrée de 2315",
+          "68,11 sur sin96",
+          "68,11 / sin96",
+          "48,11 sur sin(angle vjp)",
+          "sin(angle vjp)",
+          "angle vjp",
+          "angle vjp = 44,6",
+          "angle vjp est 44,6",
+          "vjp = 44,6",
+          "vjp ≈ 44,6",
+          "angle vjp = 44,63",
+          "vjp = 44,63",
+          "sin(angle j)",
+          "sin angle j",
+          "angle j est 44",
+          "angle j est environ 44",
+          "angle en j est 44",
+          "angle j est 44,7",
+          "angle jpv = 39,3",
+          "jpv = 39,3"
         ]
       },
       "depends_on": [
@@ -383,13 +565,157 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "Cosine law: PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314.59 → PV ≈ 48.11 cm.\nSine law: sin(VJP)/48.11 = sin(96°)/68.11 → VJP ≈ 44.63°.\nAngle JPV = 180−96−44.63 = 39.37°.\nArea = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27 cm².",
-        "fr": "Loi des cosinus : PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314,59 → PV ≈ 48,11 cm.\nLoi des sinus : sin(VJP)/48,11 = sin(96°)/68,11 → VJP ≈ 44,63°.\nAngle JPV = 180−96−44,63 = 39,37°.\nAire = (68,11)(48,11)sin(39,37°)/2 ≈ 1039,27 cm²."
+        "en": "To finish triangle JPV, first find PV with the cosine law in triangle VPS: PV ≈ 48.11 cm. Then use sine law in triangle JPV: sin(VJP)/48.11 = sin(96°)/68.11, so VJP ≈ 44.63°.",
+        "fr": "Pour terminer le triangle JPV, trouve d'abord PV avec la loi des cosinus dans le triangle VPS : PV ≈ 48,11 cm. Ensuite, utilise la loi des sinus dans le triangle JPV : sin(VJP)/48,11 = sin(96°)/68,11, donc VJP ≈ 44,63°."
+      },
+      "misconceptions": {
+        "cos32 is 0.5299": {
+          "en": "0.5299 is sin(32°), not cos(32°). For PV, use cos(32°) ≈ 0.848, so PV ≈ 48.11 cm.",
+          "fr": "0,5299 est sin(32°), pas cos(32°). Pour PV, utilise cos(32°) ≈ 0,848, donc PV ≈ 48,11 cm."
+        },
+        "cos32 ≈ 0.5299": {
+          "en": "0.5299 is sin(32°), not cos(32°). For PV, use cos(32°) ≈ 0.848, so PV ≈ 48.11 cm.",
+          "fr": "0,5299 est sin(32°), pas cos(32°). Pour PV, utilise cos(32°) ≈ 0,848, donc PV ≈ 48,11 cm."
+        },
+        "79.52": {
+          "en": "PV ≈ 79.52 comes from using sin(32°) instead of cos(32°). Recalculate with cos(32°) ≈ 0.848 to get PV ≈ 48.11 cm.",
+          "fr": "PV ≈ 79,52 vient de l'utilisation de sin(32°) au lieu de cos(32°). Recalcule avec cos(32°) ≈ 0,848 pour obtenir PV ≈ 48,11 cm."
+        },
+        "96° is at J": {
+          "en": "The source route uses the 96° angle in triangle JPV with JP opposite it. Keep the source orientation and find angle JPV ≈ 39.37°.",
+          "fr": "La démarche source utilise l'angle de 96° dans le triangle JPV avec JP en face. Garde l'orientation de la source et trouve l'angle JPV ≈ 39,37°."
+        },
+        "96 is at J": {
+          "en": "The source route uses the 96° angle in triangle JPV with JP opposite it. Keep the source orientation and find angle JPV ≈ 39.37°.",
+          "fr": "La démarche source utilise l'angle de 96° dans le triangle JPV avec JP en face. Garde l'orientation de la source et trouve l'angle JPV ≈ 39,37°."
+        },
+        "angle jpv is sin inverse": {
+          "en": "That inverse-sine result is angle VJP at J, not angle JPV at P. Then angle JPV = 180 − 96 − 44.6 ≈ 39.4°.",
+          "fr": "Ce résultat d'arc sinus est l'angle VJP en J, pas l'angle JPV en P. Donc angle JPV = 180 − 96 − 44,6 ≈ 39,4°."
+        },
+        "jpv is sin inverse": {
+          "en": "That inverse-sine result is angle VJP at J, not angle JPV at P. Then angle JPV = 180 − 96 − 44.6 ≈ 39.4°.",
+          "fr": "Ce résultat d'arc sinus est l'angle VJP en J, pas l'angle JPV en P. Donc angle JPV = 180 − 96 − 44,6 ≈ 39,4°."
+        },
+        "angle jpv is 44.6": {
+          "en": "44.6° is angle VJP at J, not angle JPV at P. Use angle JPV = 180 − 96 − 44.6 ≈ 39.4°.",
+          "fr": "44,6° est l'angle VJP en J, pas l'angle JPV en P. Utilise angle JPV = 180 − 96 − 44,6 ≈ 39,4°."
+        },
+        "jpv = 44.6": {
+          "en": "44.6° is angle VJP at J, not angle JPV at P. Use angle JPV = 180 − 96 − 44.6 ≈ 39.4°.",
+          "fr": "44,6° est l'angle VJP en J, pas l'angle JPV en P. Utilise angle JPV = 180 − 96 − 44,6 ≈ 39,4°."
+        },
+        "jpv ≈ 44.6": {
+          "en": "44.6° is angle VJP at J, not angle JPV at P. Use angle JPV = 180 − 96 − 44.6 ≈ 39.4°.",
+          "fr": "44,6° est l'angle VJP en J, pas l'angle JPV en P. Utilise angle JPV = 180 − 96 − 44,6 ≈ 39,4°."
+        }
+      }
+    },
+    "area_JPV": {
+      "description": {
+        "en": "uses cosine law for PV, sine law for angle VJP, then computes Area(JPV) ≈ 1039.27 cm²",
+        "fr": "utilise la loi des cosinus pour PV, la loi des sinus pour l'angle VJP, puis calcule Aire(JPV) ≈ 1039,27 cm²"
+      },
+      "evidence_keywords": {
+        "en": [
+          "1039",
+          "1039.27",
+          "1040",
+          "1040.25",
+          "1040.6",
+          "1041",
+          "1036.9",
+          "1037",
+          "1638.2",
+          "39.37",
+          "39.4",
+          "angle jpv = 39",
+          "jpv = 39.37",
+          "sin(39.3",
+          "sin(39",
+          "sin 39"
+        ],
+        "fr": [
+          "1039",
+          "1039,27",
+          "1040",
+          "1040,25",
+          "1040,6",
+          "1041",
+          "1036,9",
+          "1037",
+          "1638,2",
+          "39,37",
+          "39,4",
+          "angle jpv = 39",
+          "jpv = 39,37",
+          "sin(39,3",
+          "sin(39",
+          "sin 39"
+        ]
+      },
+      "depends_on": [
+        "sets_up_jpv_path"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": {
+        "en": "Cosine law: PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314.59 → PV ≈ 48.11 cm.\nThe 96° angle is at V (angle JVP), opposite side JP, so it is not the included angle between JP and PV.\nSine law: sin(VJP)/48.11 = sin(96°)/68.11 → VJP ≈ 44.63°.\nAngle JPV = 180−96−44.63 = 39.37°.\nArea = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27 cm².",
+        "fr": "Loi des cosinus : PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314,59 → PV ≈ 48,11 cm.\nL'angle de 96° est en V (angle JVP), opposé au côté JP; ce n'est donc pas l'angle compris entre JP et PV.\nLoi des sinus : sin(VJP)/48,11 = sin(96°)/68,11 → VJP ≈ 44,63°.\nAngle JPV = 180−96−44,63 = 39,37°.\nAire = (68,11)(48,11)sin(39,37°)/2 ≈ 1039,27 cm²."
       },
       "numeric_validation": {
         "expected": 1039.27,
         "tolerance": 15,
         "feedback_if_wrong": "PV ≈ 48.11. VJP ≈ 44.63°. Area = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27"
+      },
+      "misconceptions": {
+        "vp is 70": {
+          "en": "The 70 cm label is PS, not VP. For triangle JPV, first find PV from triangle VPS using VS = 90, PS = 70, and the included 32° angle.",
+          "fr": "L'étiquette 70 cm correspond à PS, pas à VP. Pour le triangle JPV, trouve d'abord PV dans le triangle VPS avec VS = 90, PS = 70 et l'angle compris de 32°."
+        },
+        "vp = 70": {
+          "en": "The 70 cm label is PS, not VP. For triangle JPV, first find PV from triangle VPS using VS = 90, PS = 70, and the included 32° angle.",
+          "fr": "L'étiquette 70 cm correspond à PS, pas à VP. Pour le triangle JPV, trouve d'abord PV dans le triangle VPS avec VS = 90, PS = 70 et l'angle compris de 32°."
+        },
+        "ambiguous case": {
+          "en": "The ambiguous sine-law case is not needed for PV. Use the cosine law in triangle VPS first: PV² = 70² + 90² − 2(70)(90)cos(32°).",
+          "fr": "Le cas ambigu de la loi des sinus n'est pas nécessaire pour PV. Utilise d'abord la loi des cosinus dans le triangle VPS : PV² = 70² + 90² − 2(70)(90)cos(32°)."
+        },
+        "82.5": {
+          "en": "That angle comes from treating VP as 70 cm. The source gives PS = 70 cm, so compute PV with the cosine law before using triangle JPV.",
+          "fr": "Cet angle vient du fait de traiter VP comme 70 cm. La source donne PS = 70 cm, donc calcule PV avec la loi des cosinus avant d'utiliser le triangle JPV."
+        },
+        "97.5": {
+          "en": "That angle comes from treating VP as 70 cm. The source gives PS = 70 cm, so compute PV with the cosine law before using triangle JPV.",
+          "fr": "Cet angle vient du fait de traiter VP comme 70 cm. La source donne PS = 70 cm, donc calcule PV avec la loi des cosinus avant d'utiliser le triangle JPV."
+        },
+        "sin(96": {
+          "en": "The 96° angle is at V, but the sides JP and PV meet at P. To use JP and PV in the area formula, first find angle JPV ≈ 39.37°.",
+          "fr": "L'angle de 96° est en V, mais les côtés JP et PV se rencontrent en P. Pour utiliser JP et PV dans la formule d'aire, trouve d'abord l'angle JPV ≈ 39,37°."
+        },
+        "sin 96": {
+          "en": "The 96° angle is at V, but the sides JP and PV meet at P. To use JP and PV in the area formula, first find angle JPV ≈ 39.37°.",
+          "fr": "L'angle de 96° est en V, mais les côtés JP et PV se rencontrent en P. Pour utiliser JP et PV dans la formule d'aire, trouve d'abord l'angle JPV ≈ 39,37°."
+        },
+        "sin96": {
+          "en": "The 96° angle is at V, but the sides JP and PV meet at P. To use JP and PV in the area formula, first find angle JPV ≈ 39.37°.",
+          "fr": "L'angle de 96° est en V, mais les côtés JP et PV se rencontrent en P. Pour utiliser JP et PV dans la formule d'aire, trouve d'abord l'angle JPV ≈ 39,37°."
+        },
+        "1629": {
+          "en": "That area uses sin(96°) with sides JP and PV. Since JP and PV meet at P, the included angle is JPV ≈ 39.37°, giving Area(JPV) ≈ 1039.27 cm².",
+          "fr": "Cette aire utilise sin(96°) avec les côtés JP et PV. Comme JP et PV se rencontrent en P, l'angle compris est JPV ≈ 39,37°, ce qui donne Aire(JPV) ≈ 1 039,27 cm²."
+        },
+        "sin(110": {
+          "en": "The 110° angle is not supported by the source diagram. Use the 96° angle at V with the sine law to find angle JPV ≈ 39.37°.",
+          "fr": "L'angle de 110° n'est pas appuyé par le diagramme source. Utilise l'angle de 96° en V avec la loi des sinus pour trouver l'angle JPV ≈ 39,37°."
+        },
+        "110": {
+          "en": "The 110° angle is not supported by the source diagram. Use the 96° angle at V with the sine law to find angle JPV ≈ 39.37°.",
+          "fr": "L'angle de 110° n'est pas appuyé par le diagramme source. Utilise l'angle de 96° en V avec la loi des sinus pour trouver l'angle JPV ≈ 39,37°."
+        },
+        "included angle at v": {
+          "en": "JP and PV meet at P, so the included angle for those two sides is at P, not at V. First find angle JPV ≈ 39.37°.",
+          "fr": "JP et PV se rencontrent en P, donc l'angle compris pour ces deux côtés est en P, pas en V. Trouve d'abord l'angle JPV ≈ 39,37°."
+        }
       }
     },
     "compares_totals": {
@@ -399,36 +725,48 @@
       },
       "evidence_keywords": {
         "en": [
-          "2499",
           "2708",
+          "2708.52",
+          "2708.5",
           "2708 > 2499",
-          "add vps",
-          "bigger",
-          "greater",
-          "group 2",
+          "1669 + 1039",
+          "1669.25 + 1039.27",
+          "2709.6",
+          "2709.85",
+          "2710",
+          "vps + jpv",
           "jpv + vps",
+          "jpv plus vps",
+          "sum of jpv and vps",
           "jpv + vps is bigger",
-          "larger",
-          "more",
-          "second group",
-          "total of",
-          "vps + jpv"
+          "jpv + vps is greater",
+          "area of jpv and vps is greater",
+          "second group is greater",
+          "group 2 is bigger",
+          "group 2 is greater",
+          "vps + jpv is greater"
         ],
         "fr": [
-          "2499",
           "2708",
+          "2708,52",
+          "2708,5",
           "2708 > 2499",
-          "additionner vps",
-          "plus grand",
-          "plus élevé",
-          "groupe 2",
+          "1669 + 1039",
+          "1669,25 + 1039,27",
+          "2709,6",
+          "2709,85",
+          "2710",
+          "vps + jpv",
           "jpv + vps",
+          "jpv plus vps",
+          "somme de jpv et vps",
           "jpv + vps est plus grand",
-          "plus gros",
-          "plus",
-          "deuxième groupe",
-          "total de",
-          "vps + jpv"
+          "jpv + vps est plus grande",
+          "aire de jpv et vps est plus grande",
+          "deuxième groupe est plus grand",
+          "groupe 2 est plus gros",
+          "groupe 2 est plus grand",
+          "vps + jpv est plus grand"
         ]
       },
       "depends_on": [
@@ -472,7 +810,7 @@
         "reviewed": false
       },
       "problem_text": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "strategy_overview": {
@@ -508,7 +846,7 @@
         "reviewed": false
       },
       "solution_path[4]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "solution_path[5]": {
@@ -532,19 +870,19 @@
         "reviewed": false
       },
       "conversation_anchors.intro_hook": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.opening": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.first_question": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.options": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.engagement_response.empathy": {
@@ -580,23 +918,63 @@
         "reviewed": false
       },
       "diagram.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.evidence_keywords": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.description": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.formula_explanation": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.misconceptions.64/cos": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.misconceptions.64 / cos": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.misconceptions.cos70": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.misconceptions.cos(70": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.sets_up_jnp_sine_ratio.misconceptions.187": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.area_JNP.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.area_JNP.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.area_JNP.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JNP.misconceptions.64 * 187": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JNP.misconceptions.5623": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.area_VTS.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.area_VTS.description": {
@@ -604,11 +982,35 @@
         "reviewed": false
       },
       "concepts.area_VTS.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_VTS.misconceptions.45/sin(60": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_VTS.misconceptions.45 / sin(60": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_VTS.misconceptions.51.96": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_VTS.misconceptions.584": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_VTS.misconceptions.angle at s is 60": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_VTS.misconceptions.vst = 60": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.sum_group_1.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.sum_group_1.description": {
@@ -620,7 +1022,7 @@
         "reviewed": false
       },
       "concepts.area_VPS.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.area_VPS.description": {
@@ -631,8 +1033,60 @@
         "source": "llm:deepseek:deepseek-v4-pro",
         "reviewed": false
       },
+      "concepts.sets_up_jpv_path.evidence_keywords": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.description": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.formula_explanation": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.cos32 is 0.5299": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.cos32 ≈ 0.5299": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.79.52": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.96° is at J": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.96 is at J": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.angle jpv is sin inverse": {
+        "source": "manual:source-gated-enhanced-audit-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.jpv is sin inverse": {
+        "source": "manual:source-gated-enhanced-audit-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.angle jpv is 44.6": {
+        "source": "manual:source-gated-enhanced-audit-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.jpv = 44.6": {
+        "source": "manual:source-gated-enhanced-audit-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.sets_up_jpv_path.misconceptions.jpv ≈ 44.6": {
+        "source": "manual:source-gated-enhanced-audit-fix:2026-06-11",
+        "reviewed": false
+      },
       "concepts.area_JPV.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.area_JPV.description": {
@@ -640,11 +1094,59 @@
         "reviewed": false
       },
       "concepts.area_JPV.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.vp is 70": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.vp = 70": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.ambiguous case": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.82.5": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.97.5": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.sin(96": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.sin 96": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.sin96": {
+        "source": "manual:source-gated-enhanced-audit-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.1629": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.sin(110": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.110": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.area_JPV.misconceptions.included angle at v": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.compares_totals.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.compares_totals.description": {

@@ -11,8 +11,8 @@
     "fr": "23. Un jeu consiste à tirer une à la fois des billes de différentes couleurs dans un sac.\nIl y a des billes rouges, jaunes et vertes dans le sac.\nLes billes rouges valent 12 points.\n\nLe tableau ci-dessous donne les points accumulés par trois participants :\n\n| Participant | Rouges | Jaunes | Vertes | Total |\n|---|---|---|---|---|\n| Trey | 4 | 3 | 6 | 72 |\n| Sophie | 0 | 5 | 8 | 64 |\n| Ismael | 2 | 4 | ? | 44 |\n\nCombien de billes vertes Ismael a-t-il tirées du sac?"
   },
   "strategy_overview": {
-    "en": "Set up a system of two equations from Players A and B to find the point values of green and yellow marbles, then use Ismael's score to find how many green marbles he selected.",
-    "fr": "Établis un système de deux équations à partir des joueurs A et B pour trouver la valeur en points des billes vertes et jaunes, puis utilise le score d'Ismael pour trouver le nombre de billes vertes qu'il a choisies."
+    "en": "Set up a system of two equations from Trey and Sophie to find the point values of yellow and green marbles, then use Ismael's score to find how many green marbles he selected.",
+    "fr": "Établis un système de deux équations à partir de Trey et Sophie pour trouver la valeur en points des billes jaunes et vertes, puis utilise le score d'Ismael pour trouver le nombre de billes vertes qu'il a tirées."
   },
   "final_answer": "9 green marbles",
   "solution_path": [
@@ -88,8 +88,8 @@
         "fr": "Nous devons déterminer combien de points vaut chaque couleur. Avec deux inconnues (vert et jaune), nous avons besoin de deux équations provenant de deux joueurs."
       },
       "first_question": {
-        "en": "**Player A selected 3 green + 6 yellow = 24 pts. Player B: 5 green + 8 yellow = 64 pts. Write the system of equations.**",
-        "fr": "**Le joueur A a sélectionné 3 vertes + 6 jaunes = 24 pts. Le joueur B : 5 vertes + 8 jaunes = 64 pts. Écrivez le système d'équations.**"
+        "en": "**After subtracting Trey's red points, Trey gives 3 yellow + 6 green = 24 pts. Sophie gives 5 yellow + 8 green = 64 pts. Write that system.**",
+        "fr": "**Après avoir soustrait les points rouges de Trey, Trey donne 3 jaunes + 6 vertes = 24 pts. Sophie donne 5 jaunes + 8 vertes = 64 pts. Écris ce système.**"
       },
       "options": {
         "en": "Let x = yellow pts, y = green pts. Player A gives you one equation, Player B another.",
@@ -126,8 +126,8 @@
         "fr": "Oui! Les billes vertes valent −12 points. Certaines couleurs te pénalisent; c'est pourquoi le joueur B a plus de vertes et un meilleur score grâce aux jaunes."
       },
       "system_setup": {
-        "en": "From Player A: 3y + 6x = 24 (simplified: y + 2x = 8). From Player B: 5y + 8x = 64. Two equations, two unknowns.",
-        "fr": "Du joueur A : 3y + 6x = 24 (simplifié : y + 2x = 8). Du joueur B : 5y + 8x = 64. Deux équations, deux inconnues."
+        "en": "With x = yellow points and y = green points: Trey gives 3x + 6y = 24, simplified to x + 2y = 8. Sophie gives 5x + 8y = 64.",
+        "fr": "Avec x = points jaunes et y = points verts : Trey donne 3x + 6y = 24, simplifié en x + 2y = 8. Sophie donne 5x + 8y = 64."
       },
       "ismaels_equation": {
         "en": "Ismael: 4 yellow(32) + 2 red(12) + n green(−12) = 44. Simplify: 128 + 24 − 12n = 44.",
@@ -140,18 +140,20 @@
       "en": [
         "9 green",
         "n = 9",
-        "green = -12",
-        "yellow = 32",
-        "y = -12",
-        "x = 32"
+        "9 green marbles",
+        "selected 9",
+        "picked 9",
+        "Ismael selected 9",
+        "answer is 9"
       ],
       "fr": [
         "9 vertes",
         "n = 9",
-        "vert = -12",
-        "jaune = 32",
-        "y = -12",
-        "x = 32"
+        "9 billes vertes",
+        "a sélectionné 9",
+        "a tiré 9",
+        "Ismael a sélectionné 9",
+        "la réponse est 9"
       ]
     }
   },
@@ -161,8 +163,8 @@
       "fr": "Pourquoi est-il logique que le vert ait des points négatifs?"
     },
     {
-      "en": "Can you verify: 3(−12) + 6(32) = −36 + 192 = 156 ≠ 24… hmm, check the original numbers from Joe carefully.",
-      "fr": "Pouvez-vous vérifier : 3(−12) + 6(32) = −36 + 192 = 156 ≠ 24… hmm, vérifiez soigneusement les nombres initiaux de Joe."
+      "en": "Can you verify Trey's row: 4(12) + 3(32) + 6(−12) = 72?",
+      "fr": "Peux-tu vérifier la rangée de Trey : 4(12) + 3(32) + 6(−12) = 72?"
     },
     {
       "en": "What would happen if Ismael selected 0 green marbles — what would his score be?",
@@ -179,23 +181,69 @@
   "concepts": {
     "understands_goal": {
       "description": {
-        "en": "understands we need to find marble point values via a system then use them for Ismael",
-        "fr": "comprend qu'il faut trouver les valeurs des billes avec un système, puis les utiliser pour Ismael"
+        "en": "starts from complete participant rows to build equations for yellow and green point values before using Ismael",
+        "fr": "part des rangées complètes des participants pour construire des équations des valeurs des billes jaunes et vertes avant d'utiliser Ismael"
       },
       "evidence_keywords": {
         "en": [
           "system",
           "two equations",
-          "point value",
-          "green",
-          "yellow"
+          "5y + 8g = 64",
+          "48 + 3y + 6g = 72",
+          "3y + 6g = 24",
+          "y + 2g = 8",
+          "y = 8 - 2g",
+          "5(8 - 2g) + 8g = 64",
+          "40 - 2g = 64",
+          "g = -12",
+          "point values",
+          "points for yellow and green",
+          "yellow and green marbles",
+          "call yellow marbles",
+          "yellow marbles y",
+          "green marbles g",
+          "yellow marbles y and green marbles g",
+          "Trey and Sophie",
+          "Trey's row",
+          "Sophie's row",
+          "Trey's row gives",
+          "Sophie's gives",
+          "Trey’s row",
+          "Sophie’s row",
+          "Trey’s row gives",
+          "Sophie’s gives",
+          "two participants",
+          "each row gives",
+          "complete rows",
+          "use Ismael"
         ],
         "fr": [
           "système",
           "deux équations",
-          "valeur en points",
-          "verte",
-          "jaune"
+          "5y + 8g = 64",
+          "48 + 3y + 6g = 72",
+          "3y + 6g = 24",
+          "y + 2g = 8",
+          "y = 8 - 2g",
+          "5(8 - 2g) + 8g = 64",
+          "40 - 2g = 64",
+          "g = -12",
+          "valeurs en points",
+          "points des jaunes et des vertes",
+          "billes jaunes et vertes",
+          "appeler les billes jaunes",
+          "billes jaunes y",
+          "billes vertes g",
+          "billes jaunes y et billes vertes g",
+          "Trey et Sophie",
+          "rangée de Trey",
+          "rangée de Sophie",
+          "la rangée de Trey donne",
+          "la rangée de Sophie donne",
+          "deux participants",
+          "chaque rangée donne",
+          "rangées complètes",
+          "utiliser Ismael"
         ]
       },
       "depends_on": [],
@@ -214,12 +262,34 @@
         "en": [
           "3y + 6x = 24",
           "5y + 8x = 64",
-          "x + 2y = 8"
+          "x + 2y = 8",
+          "4 red + 3 yellow + 6 green = 72",
+          "5 yellow + 8 green = 64",
+          "48 + 3x + 6y = 72",
+          "3x + 6y = 24",
+          "5x + 8y = 64",
+          "48 + 3y + 6g = 72",
+          "48 + 3y + 6g",
+          "3y + 6g = 24",
+          "5y + 8g = 64",
+          "y + 2g = 8",
+          "4 times 12"
         ],
         "fr": [
           "3y + 6x = 24",
           "5y + 8x = 64",
-          "x + 2y = 8"
+          "x + 2y = 8",
+          "4 rouges + 3 jaunes + 6 vertes = 72",
+          "5 jaunes + 8 vertes = 64",
+          "48 + 3x + 6y = 72",
+          "3x + 6y = 24",
+          "5x + 8y = 64",
+          "48 + 3y + 6g = 72",
+          "48 + 3y + 6g",
+          "3y + 6g = 24",
+          "5y + 8g = 64",
+          "y + 2g = 8",
+          "4 fois 12"
         ]
       },
       "depends_on": [
@@ -227,8 +297,8 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "Let x = yellow pts, y = green pts.\nPlayer A: 3y + 6x = 24 → y + 2x = 8\nPlayer B: 5y + 8x = 64",
-        "fr": "Soit x = pts jaunes, y = pts verts.\nJoueur A : 3y + 6x = 24 → y + 2x = 8\nJoueur B : 5y + 8x = 64"
+        "en": "Let x = yellow pts, y = green pts.\nTrey: 3x + 6y = 24 → x + 2y = 8\nSophie: 5x + 8y = 64",
+        "fr": "Soit x = points jaunes, y = points verts.\nTrey : 3x + 6y = 24 → x + 2y = 8\nSophie : 5x + 8y = 64"
       }
     },
     "solves_system": {
@@ -240,16 +310,52 @@
         "en": [
           "x = 32",
           "y = -12",
+          "g = -12",
+          "y = 32",
           "yellow = 32",
+          "yellow is 32",
           "green = -12",
-          "substitution"
+          "green is -12",
+          "40 - 10g + 8g = 64",
+          "40 − 10g + 8g = 64",
+          "-10g + 8g",
+          "−10g + 8g",
+          "-2g = 24",
+          "−2g = 24",
+          "40 - 2g = 64",
+          "40 − 2g = 64",
+          "40 - 10y + 8y = 64",
+          "40 − 10y + 8y = 64",
+          "-10y + 8y",
+          "−10y + 8y",
+          "-2y = 24",
+          "−2y = 24",
+          "8 - 2(-12) = 32"
         ],
         "fr": [
           "x = 32",
           "y = -12",
+          "g = -12",
+          "y = 32",
           "jaune = 32",
+          "jaune est 32",
           "vert = -12",
-          "substitution"
+          "vert est -12",
+          "40 - 10g + 8g = 64",
+          "40 − 10g + 8g = 64",
+          "-10g + 8g",
+          "−10g + 8g",
+          "-2g = 24",
+          "−2g = 24",
+          "40 - 2g = 64",
+          "40 − 2g = 64",
+          "40 - 10y + 8y = 64",
+          "40 − 10y + 8y = 64",
+          "-10y + 8y",
+          "−10y + 8y",
+          "-2y = 24",
+          "−2y = 24",
+          "8 - 2(-12) = 32"
         ]
       },
       "depends_on": [
@@ -270,13 +376,56 @@
         "en": [
           "yellow 32",
           "green -12",
-          "negative",
+          "g = -12",
+          "y = 32",
+          "n(-12)",
+          "n(−12)",
+          "-12n",
+          "−12n",
+          "2(12) + 4(32) + n(-12) = 44",
+          "2(12) + 4(32) + n(−12) = 44",
+          "24 + 128 - 12n = 44",
+          "152 - 12n = 44",
+          "green is -12",
+          "green marbles are worth -12",
+          "green marbles actually lose",
+          "green marbles are actually worth negative points",
+          "green marbles must be subtracting",
+          "worth negative points",
+          "negative points",
+          "subtracting points",
+          "taking points away",
+          "penalty",
+          "penalties",
+          "costs you",
+          "lose points",
           "penalize"
         ],
         "fr": [
           "jaune 32",
           "vert -12",
-          "négatif",
+          "g = -12",
+          "y = 32",
+          "n(-12)",
+          "n(−12)",
+          "-12n",
+          "−12n",
+          "2(12) + 4(32) + n(-12) = 44",
+          "2(12) + 4(32) + n(−12) = 44",
+          "24 + 128 - 12n = 44",
+          "152 - 12n = 44",
+          "vert est -12",
+          "les billes vertes valent -12",
+          "les billes vertes font perdre",
+          "les billes vertes valent des points négatifs",
+          "les billes vertes doivent soustraire",
+          "points négatifs",
+          "soustraire des points",
+          "enlever des points",
+          "pénalité",
+          "pénalités",
+          "te coûte",
+          "perdre des points",
           "pénaliser"
         ]
       },
@@ -296,16 +445,30 @@
       },
       "evidence_keywords": {
         "en": [
-          "9",
           "n = 9",
           "9 green",
-          "108"
+          "9 green marbles",
+          "selected 9",
+          "picked 9",
+          "he got 9",
+          "152 - 12n = 44",
+          "152 − 12n = 44",
+          "12n = 108",
+          "-12n = -108",
+          "−12n = −108"
         ],
         "fr": [
-          "9",
           "n = 9",
           "9 vertes",
-          "108"
+          "9 billes vertes",
+          "a sélectionné 9",
+          "a tiré 9",
+          "il a obtenu 9",
+          "152 - 12n = 44",
+          "152 − 12n = 44",
+          "12n = 108",
+          "-12n = -108",
+          "−12n = −108"
         ]
       },
       "depends_on": [
@@ -360,7 +523,7 @@
         "reviewed": false
       },
       "strategy_overview": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "study_tip": {
@@ -432,7 +595,7 @@
         "reviewed": false
       },
       "final_reflection[1]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "final_reflection[2]": {
@@ -448,7 +611,7 @@
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.first_question": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.options": {
@@ -480,7 +643,7 @@
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.system_setup": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.ismaels_equation": {
@@ -492,11 +655,11 @@
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-full-batch-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-full-batch-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.understands_goal.formula_explanation": {
@@ -504,7 +667,7 @@
         "reviewed": false
       },
       "concepts.sets_up_system.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.sets_up_system.description": {
@@ -512,11 +675,11 @@
         "reviewed": false
       },
       "concepts.sets_up_system.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.solves_system.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.solves_system.description": {
@@ -528,7 +691,7 @@
         "reviewed": false
       },
       "concepts.interprets_values.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-full-batch-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.interprets_values.description": {
@@ -540,7 +703,7 @@
         "reviewed": false
       },
       "concepts.solves_for_ismael.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.solves_for_ismael.description": {
@@ -556,7 +719,7 @@
         "reviewed": false
       },
       "guardrails.leakage_patterns": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       }
     }

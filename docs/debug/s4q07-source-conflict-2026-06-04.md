@@ -61,7 +61,15 @@ Expected:
 
 ## Current Status
 
-`CRITICAL`, unresolved.
+`CRITICAL`, unresolved source-content blocker.
+
+2026-06-10 decision: S4Q07 is excluded from simulator cleanup until the source is corrected. The latest source re-check still shows strict `> 1` with source answer `B`, and the endpoint check still rejects the closed endpoints in `B`.
+
+Current simulator evidence:
+
+- Batch: `student-engine/results/sim_batch_sec4_en_2026-06-10T17-57-02.json`
+- Result: `1/3` students completed, `8/18` concept instances lit, `2` fail verdicts
+- Action: do not tune evidence, prompts, or answer validation to make this cartridge pass while the displayed inequality and official answer remain inconsistent
 
 Do not silently change the answer key or the source transcript. Resolution requires an explicit source correction decision:
 

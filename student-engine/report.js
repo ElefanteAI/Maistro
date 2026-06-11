@@ -3,6 +3,7 @@
 // Converts saved simulator JSON into a question-level learning report.
 
 import { readFile } from 'fs/promises';
+import { evaluateResults } from './evaluator.js';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -110,6 +111,26 @@ const KPI_DEFINITIONS = [
     format: 'integer',
     severity: 'fail',
     action: 'Convert each fail into a tracked bug or targeted fix with rerun proof.',
+  },
+  {
+    id: 'premature_completion_turns',
+    label: 'Premature Completion',
+    target: '= 0',
+    direction: 'equals',
+    threshold: 0,
+    format: 'integer',
+    severity: 'fail',
+    action: 'Block completion/reflection language until all concepts are lit.',
+  },
+  {
+    id: 'acknowledged_no_progress_turns',
+    label: 'Tutor/Graph Desync',
+    target: '= 0',
+    direction: 'equals',
+    threshold: 0,
+    format: 'integer',
+    severity: 'review',
+    action: 'Inspect acknowledgements where the tutor accepted work but the concept graph stayed blocked.',
   },
   {
     id: 'avg_stale_turn_ratio',
@@ -238,6 +259,8 @@ function summarizeRun(run) {
     max_stale_streak: Number(metrics.max_stale_streak || 0),
     concepts_per_turn: Number(metrics.concepts_per_turn || 0),
     leakage_hits: Number(metrics.leakage_hits || 0),
+    acknowledged_no_progress_turns: Number(metrics.acknowledged_no_progress_turns || 0),
+    premature_completion_turns: Number(metrics.premature_completion_turns || 0),
     finding_categories: categories,
     blocked: blockedConcepts(summary),
     unlit: unlitConcepts(summary),
@@ -254,6 +277,12 @@ function summarizeRun(run) {
 }
 
 function runLearning(run) {
+  if (run.premature_completion_turns > 0) {
+    return 'False completion: tutor moved to wrap-up before the graph reached all_lit.';
+  }
+  if (!run.completed && run.acknowledged_no_progress_turns > 0) {
+    return 'Tutor/graph desync: tutor acknowledged correct work while the tracker stayed blocked.';
+  }
   if (run.final_lit === 0 && run.total_concepts > 0) {
     return 'Zero concept progress: first concept evidence, validation, or scaffold is not accepting real student work.';
   }
@@ -274,12 +303,19 @@ function runLearning(run) {
 
 function questionPriority(question) {
   if (question.completed === 0) return 'critical';
+  if (question.premature_completion_turns > 0) return 'high';
   if (question.fail > 1 || question.zero_concept_runs > 0) return 'high';
   if (question.fail > 0 || question.avg_stale_turn_ratio > 0.3) return 'medium';
   return 'watch';
 }
 
 function likelyRootCause(question) {
+  if (question.premature_completion_turns > 0) {
+    return 'False completion: tutor used wrap-up or reflection language before all concepts were lit.';
+  }
+  if (question.acknowledged_no_progress_turns > 0 && question.fail > 0) {
+    return 'Tutor/graph desync: tutor accepted valid-looking work while the concept graph stayed blocked.';
+  }
   if (question.zero_concept_runs > 0) {
     return 'Opening concept/evidence mismatch: at least one student did meaningful work, but no concepts lit.';
   }
@@ -305,6 +341,12 @@ function conceptList(run) {
 }
 
 function recommendedAction(question) {
+  if (question.premature_completion_turns > 0) {
+    return 'Fix runtime completion boundary first; then inspect missing evidence only if the run still stalls.';
+  }
+  if (question.acknowledged_no_progress_turns > 0 && question.fail > 0) {
+    return 'Inspect tutor acknowledgement transcript against the blocked concept and add only source-valid evidence.';
+  }
   if (question.zero_concept_runs > 0) {
     return 'Inspect the first BLOCKED concept, evidence keywords, validation patterns, and novice scaffold.';
   }
@@ -331,6 +373,8 @@ function buildReport(savedReport) {
     leakage_hits: 0,
     runtime_errors: 0,
     fail_verdicts: 0,
+    acknowledged_no_progress_turns: 0,
+    premature_completion_turns: 0,
     stale_turn_ratio_sum: 0,
     max_stale_streak: 0,
     tutor_question_ratio_sum: 0,
@@ -357,6 +401,8 @@ function buildReport(savedReport) {
     overall.total_turns += Number(summary.turns_used || 0);
     overall.leakage_hits += Number(metrics.leakage_hits || 0);
     overall.runtime_errors += summary.error ? 1 : 0;
+    overall.acknowledged_no_progress_turns += Number(metrics.acknowledged_no_progress_turns || 0);
+    overall.premature_completion_turns += Number(metrics.premature_completion_turns || 0);
     overall.stale_turn_ratio_sum += Number(metrics.stale_turn_ratio || 0);
     overall.max_stale_streak = Math.max(overall.max_stale_streak, Number(metrics.max_stale_streak || 0));
     overall.tutor_question_ratio_sum += Number(metrics.tutor_question_ratio || 0);
@@ -398,6 +444,8 @@ function buildReport(savedReport) {
         concepts_lit: 0,
         concepts_total: 0,
         leakage_hits: 0,
+        acknowledged_no_progress_turns: 0,
+        premature_completion_turns: 0,
         stale_turn_ratio_sum: 0,
         max_stale_streak: 0,
         zero_concept_runs: 0,
@@ -413,6 +461,8 @@ function buildReport(savedReport) {
     q.concepts_lit += Number(summary.final_lit || 0);
     q.concepts_total += Number(summary.total_concepts || 0);
     q.leakage_hits += Number(metrics.leakage_hits || 0);
+    q.acknowledged_no_progress_turns += Number(metrics.acknowledged_no_progress_turns || 0);
+    q.premature_completion_turns += Number(metrics.premature_completion_turns || 0);
     q.stale_turn_ratio_sum += Number(metrics.stale_turn_ratio || 0);
     q.max_stale_streak = Math.max(q.max_stale_streak, Number(metrics.max_stale_streak || 0));
     q.zero_concept_runs += Number(summary.final_lit || 0) === 0 ? 1 : 0;
@@ -471,6 +521,8 @@ function renderMarkdown(report, sourceFile) {
   lines.push(`- Concepts lit: ${report.overall.concepts_lit}/${report.overall.concepts_total} (${Math.round(report.overall.concept_mastery_rate * 100)}%)`);
   lines.push(`- Leakage hits: ${report.overall.leakage_hits}`);
   lines.push(`- Runtime errors: ${report.overall.runtime_errors}`);
+  lines.push(`- Tutor/graph desync turns: ${report.overall.acknowledged_no_progress_turns}`);
+  lines.push(`- Premature completion turns: ${report.overall.premature_completion_turns}`);
   lines.push(`- Verdicts: ${Object.entries(report.overall.verdicts).map(([k, v]) => `${k}=${v}`).join(', ')}`);
   lines.push(`- Finding categories: ${Object.entries(report.overall.finding_categories).map(([k, v]) => `${k}=${v}`).join(', ') || 'none'}`);
   lines.push('');
@@ -506,11 +558,12 @@ function renderMarkdown(report, sourceFile) {
   lines.push('');
   lines.push('## By Question');
   lines.push('');
-  lines.push('| Question | Priority | Completed | Concepts | Verdicts | Avg Stale | Main Learning |');
-  lines.push('|---|---|---:|---:|---|---:|---|');
+  lines.push('| Question | Priority | Completed | Concepts | Verdicts | Sync | Avg Stale | Main Learning |');
+  lines.push('|---|---|---:|---:|---|---:|---:|---|');
   for (const q of report.questions) {
     const verdicts = `pass:${q.pass || 0}, review:${q.review || 0}, fail:${q.fail || 0}`;
-    lines.push(`| ${q.cartridge_id} | ${q.priority} | ${q.completed}/${q.total} | ${q.concepts_lit}/${q.concepts_total} | ${verdicts} | ${q.avg_stale_turn_ratio} | ${q.likely_root_cause} |`);
+    const sync = `${q.acknowledged_no_progress_turns || 0}/${q.premature_completion_turns || 0}`;
+    lines.push(`| ${q.cartridge_id} | ${q.priority} | ${q.completed}/${q.total} | ${q.concepts_lit}/${q.concepts_total} | ${verdicts} | ${sync} | ${q.avg_stale_turn_ratio} | ${q.likely_root_cause} |`);
   }
   lines.push('');
   lines.push('## Bug Candidates');
@@ -518,7 +571,7 @@ function renderMarkdown(report, sourceFile) {
   for (const q of report.questions.filter(q => q.priority !== 'watch')) {
     lines.push(`### ${q.cartridge_id} - ${q.priority}`);
     lines.push('');
-    lines.push(`- Result: ${q.completed}/${q.total} completed; concepts ${q.concepts_lit}/${q.concepts_total}; leakage ${q.leakage_hits}`);
+    lines.push(`- Result: ${q.completed}/${q.total} completed; concepts ${q.concepts_lit}/${q.concepts_total}; leakage ${q.leakage_hits}; sync ${q.acknowledged_no_progress_turns || 0}/${q.premature_completion_turns || 0}`);
     lines.push(`- Likely root cause: ${q.likely_root_cause}`);
     lines.push(`- Recommended action: ${q.recommended_action}`);
     for (const run of q.failed_runs) {
@@ -551,6 +604,9 @@ async function main() {
     process.exit(args.help ? 0 : 1);
   }
   const saved = JSON.parse(await readFile(args.file, 'utf8'));
+  if (Array.isArray(saved.full_logs)) {
+    saved.full_logs = evaluateResults(saved.full_logs);
+  }
   const report = buildReport(saved);
   if (args.format === 'json') {
     console.log(JSON.stringify(report, null, 2));

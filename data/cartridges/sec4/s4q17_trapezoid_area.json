@@ -7,8 +7,8 @@
     "fr": "Aire d’un trapèze (Q17)"
   },
   "problem_text": {
-    "en": "17. The composite figure contains two triangles above trapezoid BCED:\n- Triangle ABC is right-angled at B, with angle BAC = 55° and hypotenuse AC = 86 cm\n- Triangle ABD shares side AB, with angle ABD = 135° and side AD = 73 cm\n- In trapezoid BCED, BC ∥ DE and DE = 90 cm\n\nDetermine the area of trapezoid BCED. Round to the nearest hundredth.",
-    "fr": "17. La figure composite contient deux triangles au-dessus du trapèze BCED :\n- Le triangle ABC est rectangle en B, avec un angle BAC = 55° et une hypoténuse AC = 86 cm\n- Le triangle ABD partage le côté AB, avec un angle ABD = 135° et un côté AD = 73 cm\n- Dans le trapèze BCED, BC ∥ DE et DE = 90 cm\n\nDétermine l’aire du trapèze BCED. Arrondis au centième près."
+    "en": "17. THE AREA OF THE TRAPEZOID\nThe following diagram is given:\n\nWhat is the area of trapezoid BCED?",
+    "fr": "17. L'AIRE DU TRAPÈZE\nLe diagramme suivant est donné :\n\nQuelle est l'aire du trapèze BCED?"
   },
   "strategy_overview": {
     "en": "Use right-triangle trig in triangle ABC to find BC and AB, then use the sine law in triangle ABD to find BD, use the offset between the two bases to find the trapezoid height, and finish with the trapezoid area formula.",
@@ -95,8 +95,8 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Welcome. Start with the right triangle ABC because it gives you BC directly. Once BC and AB are known, you can move to triangle ABD and then the trapezoid height.",
-      "fr": "Bienvenue. Commence par le triangle rectangle ABC parce qu'il te donne BC directement. Une fois que BC et AB sont connus, tu peux passer au triangle ABD, puis à la hauteur du trapèze."
+      "en": "Welcome. Start with right triangle ABC: angle ABC = 90°, AC is the hypotenuse, and angle BAC = 55°. Once BC and AB are known, you can move to triangle ABD and then the trapezoid height.",
+      "fr": "Bienvenue. Commence par le triangle rectangle ABC : l'angle ABC = 90°, AC est l'hypoténuse et l'angle BAC = 55°. Une fois que BC et AB sont connus, tu peux passer au triangle ABD, puis à la hauteur du trapèze."
     },
     "novice_scaffold": {
       "opening": {
@@ -104,12 +104,12 @@
         "fr": "Ce problème comporte plusieurs étapes, mais chacune utilise un outil que tu connais déjà : SOH-CAH-TOA, la loi des sinus ou le théorème de Pythagore."
       },
       "first_question": {
-        "en": "**In right triangle ABC, angle BAC = 55° and AC = 86 cm. What is BC using sine?**",
-        "fr": "**Dans le triangle rectangle ABC, l'angle BAC = 55° et AC = 86 cm. Quelle est la mesure de BC à l'aide du sinus?**"
+        "en": "**In right triangle ABC, angle ABC = 90°, angle BAC = 55°, and AC = 86 cm is the hypotenuse. What is BC using sine?**",
+        "fr": "**Dans le triangle rectangle ABC, l'angle ABC = 90°, l'angle BAC = 55° et AC = 86 cm est l'hypoténuse. Quelle est la mesure de BC à l'aide du sinus?**"
       },
       "options": {
-        "en": "Just multiply: BC = 86 × sin(55°).",
-        "fr": "Il suffit de multiplier : BC = 86 × sin(55°)."
+        "en": "Use the hypotenuse: BC = 86 × sin(55°) and AB = 86 × cos(55°).",
+        "fr": "Utilise l'hypoténuse : BC = 86 × sin(55°) et AB = 86 × cos(55°)."
       }
     },
     "engagement_response": {
@@ -138,8 +138,8 @@
     },
     "clarification_responses": {
       "soh_cah_toa": {
-        "en": "In triangle ABC, sin(55°) = BC/86 and cos(55°) = AB/86, so BC ≈ 70.45 cm and AB ≈ 49.33 cm.",
-        "fr": "Dans le triangle ABC, sin(55°) = BC/86 et cos(55°) = AB/86, donc BC ≈ 70,45 cm et AB ≈ 49,33 cm."
+        "en": "In triangle ABC, the right angle is at B, so AC = 86 is the hypotenuse. That gives sin(55°) = BC/86 and cos(55°) = AB/86, so BC ≈ 70.45 cm and AB ≈ 49.33 cm.",
+        "fr": "Dans le triangle ABC, l'angle droit est en B, donc AC = 86 est l'hypoténuse. Cela donne sin(55°) = BC/86 et cos(55°) = AB/86, donc BC ≈ 70,45 cm et AB ≈ 49,33 cm."
       },
       "sine_law": {
         "en": "a/sin(A) = b/sin(B). Use it when you know a side-angle pair.",
@@ -155,8 +155,8 @@
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"145 0 490 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"145\" y=\"0\" width=\"490\" height=\"470\" fill=\"#ffffff\"/>\n<path d=\"M320,220 L600,220 L600,430 L185,430 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"320\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"600\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"185\" y2=\"430\" stroke=\"#111111\" stroke-width=\"2\"/>\n<path d=\"M320,46 A20,20 0 0,0 337,37\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/>\n<text x=\"350\" y=\"60\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">55°</text>\n<rect x=\"320\" y=\"208\" width=\"12\" height=\"12\" fill=\"#111111\"/>\n<path d=\"M320,220 L320.0,192.0 A28,28 0 0,0 304.9,243.6 Z\" fill=\"#a8a8a8\" stroke=\"#111111\" stroke-width=\"1\"/>\n<text x=\"272\" y=\"224\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">135°</text>\n<text x=\"175\" y=\"215\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">73 cm</text>\n<text x=\"445\" y=\"95\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">86 cm</text>\n<text x=\"392\" y=\"455\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">90 cm</text>\n<text x=\"320\" y=\"12\" fill=\"#111111\" font-size=\"18\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">A</text>\n<text x=\"310\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">B</text>\n<text x=\"610\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">C</text>\n<text x=\"175\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">D</text>\n<text x=\"610\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">E</text>\n<circle cx=\"320\" cy=\"26\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"320\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"185\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n</svg>",
     "description": {
-      "en": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub with a filled right-angle marker for ABC and a 135° angle at ABD. AD = 73 cm, AC = 86 cm, and DE = 90 cm.",
-      "fr": "Figure composée avec un triangle rectangle ABC en haut à droite, un triangle obtus ABD en haut à gauche et un trapèze BCED en dessous. B est le nœud central avec un marqueur d'angle droit rempli pour ABC et un angle de 135° en ABD. AD = 73 cm, AC = 86 cm et DE = 90 cm."
+      "en": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub; angle ABC = 90° at B, AC = 86 cm is the hypotenuse, angle BAC = 55°, and angle ABD = 135°. AD = 73 cm and DE = 90 cm.",
+      "fr": "Figure composée avec un triangle rectangle ABC en haut à droite, un triangle obtus ABD en haut à gauche et un trapèze BCED en dessous. B est le nœud central; l'angle ABC = 90° en B, AC = 86 cm est l'hypoténuse, l'angle BAC = 55° et l'angle ABD = 135°. AD = 73 cm et DE = 90 cm."
     }
   },
   "guardrails": {
@@ -194,6 +194,7 @@
   "concept_order": [
     "understands_goal",
     "finds_bc_and_ab",
+    "finds_ab",
     "finds_angle_d",
     "finds_bd",
     "finds_height",
@@ -208,17 +209,45 @@
       "evidence_keywords": {
         "en": [
           "trapezoid",
-          "area",
           "height",
           "parallel sides",
-          "formula"
+          "formula",
+          "SOH CAH TOA",
+          "sin55 = BC/86",
+          "sin 55 = BC/86",
+          "cos55 = AB/86",
+          "cos 55 = AB/86",
+          "opposite/hypotenuse",
+          "adjacent/hypotenuse",
+          "right triangle ABC",
+          "triangle ABC",
+          "triangle ABC is a right triangle",
+          "angle B is 90",
+          "angle ABC is 90",
+          "sin or cos",
+          "sine or cosine",
+          "right angle"
         ],
         "fr": [
           "trapèze",
-          "aire",
           "hauteur",
           "côtés parallèles",
-          "formule"
+          "formule",
+          "SOH CAH TOA",
+          "sin55 = BC/86",
+          "sin 55 = BC/86",
+          "cos55 = AB/86",
+          "cos 55 = AB/86",
+          "opposé/hypoténuse",
+          "adjacent/hypoténuse",
+          "triangle rectangle ABC",
+          "triangle ABC",
+          "le triangle ABC est rectangle",
+          "l'angle B est 90",
+          "l'angle ABC est 90",
+          "sin ou cos",
+          "sinus ou cosinus",
+          "angle droit"
         ]
       },
       "depends_on": [],
@@ -230,37 +259,124 @@
     },
     "finds_bc_and_ab": {
       "description": {
-        "en": "uses sine and cosine in right triangle ABC to find BC ≈ 70.45 cm and AB ≈ 49.33 cm",
-        "fr": "utilise le sinus et le cosinus dans le triangle rectangle ABC pour trouver BC ≈ 70,45 cm et AB ≈ 49,33 cm"
+        "en": "uses sine in right triangle ABC to find BC ≈ 70.45 cm",
+        "fr": "utilise le sinus dans le triangle rectangle ABC pour trouver BC ≈ 70,45 cm"
       },
       "evidence_keywords": {
         "en": [
+          "70.43",
+          "70.4",
+          "70.45",
           "70.5",
-          "49.3",
-          "sin 55",
-          "cos 55",
-          "86"
+          "BC = 86 sin55",
+          "BC = 86 sin(55",
+          "BC = 86 times sin",
+          "86 sin55",
+          "86 × sin(55",
+          "86 times sin(55",
+          "sin55 = BC/86",
+          "sin 55 = BC/86"
         ],
         "fr": [
+          "70,43",
+          "70,4",
+          "70,45",
           "70,5",
-          "49,3",
-          "sin 55",
-          "cos 55",
-          "86"
+          "BC = 86 sin55",
+          "BC = 86 sin(55",
+          "BC = 86 fois sin",
+          "86 sin55",
+          "86 × sin(55",
+          "86 fois sin(55",
+          "sin55 = BC/86",
+          "sin 55 = BC/86"
         ]
       },
       "depends_on": [
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "misconceptions": {
+        "right angle at C": {
+          "en": "Check the diagram labels: the right angle is at B, so AC is the hypotenuse. Use BC = 86 sin(55°) and AB = 86 cos(55°).",
+          "fr": "Vérifie les étiquettes du diagramme : l'angle droit est en B, donc AC est l'hypoténuse. Utilise BC = 86 sin(55°) et AB = 86 cos(55°)."
+        },
+        "AB = 86 / cos55": {
+          "en": "That would make AC an adjacent leg. Here AC = 86 is the hypotenuse, so AB = 86 cos(55°).",
+          "fr": "Cela ferait de AC un côté adjacent. Ici, AC = 86 est l'hypoténuse, donc AB = 86 cos(55°)."
+        },
+        "BC = 86 tan55": {
+          "en": "Tangent would use an adjacent leg. Since AC is the hypotenuse, use sine: BC = 86 sin(55°).",
+          "fr": "La tangente utiliserait un côté adjacent. Comme AC est l'hypoténuse, utilise le sinus : BC = 86 sin(55°)."
+        },
+        "122.82": {
+          "en": "122.82 comes from treating 86 as an adjacent side. In the source diagram, 86 is the hypotenuse, so BC is about 70.45.",
+          "fr": "122,82 vient du fait de traiter 86 comme un côté adjacent. Dans le diagramme source, 86 est l'hypoténuse, donc BC vaut environ 70,45."
+        },
+        "149.93": {
+          "en": "149.93 comes from treating 86 as an adjacent side. In the source diagram, 86 is the hypotenuse, so AB is about 49.33.",
+          "fr": "149,93 vient du fait de traiter 86 comme un côté adjacent. Dans le diagramme source, 86 est l'hypoténuse, donc AB vaut environ 49,33."
+        }
+      },
       "numeric_validation": {
         "expected": 70.45,
         "tolerance": 0.5,
         "feedback_if_wrong": "BC = 86 × sin(55°) ≈ 70.45 cm."
       },
       "formula_explanation": {
-        "en": "sin(55°) = BC/86 → BC ≈ 70.45\ncos(55°) = AB/86 → AB ≈ 49.33",
-        "fr": "sin(55°) = BC/86 → BC ≈ 70,45\ncos(55°) = AB/86 → AB ≈ 49,33"
+        "en": "sin(55°) = BC/86 → BC ≈ 70.45",
+        "fr": "sin(55°) = BC/86 → BC ≈ 70,45"
+      }
+    },
+    "finds_ab": {
+      "description": {
+        "en": "uses cosine in right triangle ABC to find AB ≈ 49.33 cm",
+        "fr": "utilise le cosinus dans le triangle rectangle ABC pour trouver AB ≈ 49,33 cm"
+      },
+      "evidence_keywords": {
+        "en": [
+          "49.33",
+          "49.36",
+          "49.3",
+          "49.4",
+          "AB = 86 cos55",
+          "AB = 86 cos(55",
+          "AB = 86 times cos",
+          "86 cos55",
+          "86 × cos(55",
+          "86 times cos(55",
+          "cos(55°) = AB/86",
+          "cos55 = AB/86",
+          "cos 55 = AB/86"
+        ],
+        "fr": [
+          "49,33",
+          "49,36",
+          "49,3",
+          "49,4",
+          "AB = 86 cos55",
+          "AB = 86 cos(55",
+          "AB = 86 fois cos",
+          "86 cos55",
+          "86 × cos(55",
+          "86 fois cos(55",
+          "cos(55°) = AB/86",
+          "cos55 = AB/86",
+          "cos 55 = AB/86"
+        ]
+      },
+      "depends_on": [
+        "finds_bc_and_ab"
+      ],
+      "state": "BLOCKED",
+      "numeric_validation": {
+        "expected": 49.33,
+        "tolerance": 0.5,
+        "feedback_if_wrong": "AB = 86 × cos(55°) ≈ 49.33 cm."
+      },
+      "formula_explanation": {
+        "en": "cos(55°) = AB/86 → AB ≈ 49.33",
+        "fr": "cos(55°) = AB/86 → AB ≈ 49,33"
       }
     },
     "finds_angle_d": {
@@ -271,19 +387,27 @@
       "evidence_keywords": {
         "en": [
           "28.5",
+          "28.55",
           "sin d",
+          "sinD",
           "0.478",
-          "angle d"
+          "angle d",
+          "73 / sin135",
+          "49.36 / sinD"
         ],
         "fr": [
           "28,5",
+          "28,55",
           "sin d",
+          "sinD",
           "0,478",
-          "angle d"
+          "angle d",
+          "73 / sin135",
+          "49,36 / sinD"
         ]
       },
       "depends_on": [
-        "finds_bc_and_ab"
+        "finds_ab"
       ],
       "state": "BLOCKED",
       "formula_explanation": {
@@ -298,16 +422,28 @@
       },
       "evidence_keywords": {
         "en": [
+          "29.22",
+          "29.25",
+          "29.27",
           "29.3",
           "bd",
           "sin 16.5",
-          "sine law"
+          "sin 16.46",
+          "sine law",
+          "BD / sin",
+          "73 * sin"
         ],
         "fr": [
+          "29,22",
+          "29,25",
+          "29,27",
           "29,3",
           "bd",
           "sin 16,5",
-          "loi des sinus"
+          "sin 16,46",
+          "loi des sinus",
+          "BD / sin",
+          "73 * sin"
         ]
       },
       "depends_on": [
@@ -331,18 +467,32 @@
       },
       "evidence_keywords": {
         "en": [
+          "21.75",
+          "21.78",
           "21.9",
           "height",
-          "h",
           "19.5",
-          "478"
+          "19.55",
+          "473",
+          "474",
+          "478",
+          "BD² -",
+          "BD^2 -",
+          "pythagorean theorem"
         ],
         "fr": [
+          "21,75",
+          "21,78",
           "21,9",
           "hauteur",
-          "h",
           "19,5",
-          "478"
+          "19,55",
+          "473",
+          "474",
+          "478",
+          "BD² -",
+          "BD^2 -",
+          "théorème de Pythagore"
         ]
       },
       "depends_on": [
@@ -367,13 +517,36 @@
       "evidence_keywords": {
         "en": [
           "1744",
+          "1744.89",
+          "1744.9",
           "1744.99",
-          "area"
+          "1745",
+          "1747",
+          "1747.3",
+          "1747.30",
+          "1749",
+          "0.5 * (70.45 + 90)",
+          "(70.45 + 90) * 21.75",
+          "160.45 * 21.75",
+          "80.225 * 21.78",
+          "80.225 times 21.75"
         ],
         "fr": [
           "1744",
+          "1744,89",
+          "1744,9",
           "1744,99",
-          "aire"
+          "1745",
+          "1747",
+          "1747,3",
+          "1747,30",
+          "1749",
+          "1 749",
+          "0,5 * (70,45 + 90)",
+          "(70,45 + 90) * 21,75",
+          "160,45 * 21,75",
+          "80,225 * 21,78",
+          "80,225 fois 21,75"
         ]
       },
       "depends_on": [
@@ -421,7 +594,7 @@
         "reviewed": false
       },
       "problem_text": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "strategy_overview": {
@@ -525,7 +698,7 @@
         "reviewed": false
       },
       "conversation_anchors.intro_hook": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.opening": {
@@ -533,11 +706,11 @@
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.first_question": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.options": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "conversation_anchors.engagement_response.empathy": {
@@ -561,7 +734,7 @@
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.soh_cah_toa": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "conversation_anchors.clarification_responses.sine_law": {
@@ -573,11 +746,11 @@
         "reviewed": false
       },
       "diagram.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
@@ -589,19 +762,51 @@
         "reviewed": false
       },
       "concepts.finds_bc_and_ab.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.finds_bc_and_ab.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.finds_bc_and_ab.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_bc_and_ab.misconceptions.right angle at C": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_bc_and_ab.misconceptions.AB = 86 / cos55": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_bc_and_ab.misconceptions.BC = 86 tan55": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_bc_and_ab.misconceptions.122.82": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_bc_and_ab.misconceptions.149.93": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_ab.evidence_keywords": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_ab.description": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.finds_ab.formula_explanation": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.finds_angle_d.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.finds_angle_d.description": {
@@ -613,7 +818,7 @@
         "reviewed": false
       },
       "concepts.finds_bd.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.finds_bd.description": {
@@ -625,7 +830,7 @@
         "reviewed": false
       },
       "concepts.finds_height.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.finds_height.description": {
@@ -637,7 +842,7 @@
         "reviewed": false
       },
       "concepts.computes_area.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.computes_area.description": {

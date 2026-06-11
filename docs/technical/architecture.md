@@ -51,6 +51,10 @@ The server checks the student's message against a curated list of evidence keywo
 - Short words (≤2 characters) use word-boundary matching
 - Unicode superscripts (x², x³) are normalized before matching
 
+### Misconception Matching *(deterministic before cloud)*
+
+If the student's message matches a known misconception for a currently blocked concept, the server returns the cartridge's correction before calling the cloud LLM. This keeps known wrong routes deterministic across providers. The same misconception matching is also used by the local fallback response path.
+
 ### 2. LLM-as-Judge *(when AI is available)*
 
 The AI evaluates the student's reasoning semantically and appends a hidden judgment block to its tutoring response. The server parses this judgment, uses it to advance concepts, and strips the block before the student sees anything.

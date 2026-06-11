@@ -18,7 +18,7 @@ The student simulator (`student-engine/`) tests MAESTRO automatically using LLM-
 
 The student LLM runs at temperature 0.8 for natural variation. **Stale detection**: if 6 turns pass with no concept progress, the simulator ends the session and marks it incomplete.
 
-The simulator also runs an automatic deterministic survey after each run. The survey scores the transcript and API state for accuracy, effectiveness, factuality, source faithfulness, helpfulness, logic, teacher quality, and localization. It is a first-pass machine audit, not a replacement for human review of subtle pedagogy or math prose.
+The simulator also runs an automatic deterministic survey after each run. The survey scores the transcript and API state for accuracy, effectiveness, factuality, source faithfulness, helpfulness, logic, teacher quality, localization, and tutor/graph sync. It is a first-pass machine audit, not a replacement for human review of subtle pedagogy or math prose.
 
 Future multi-agent expansion is scoped in [../planning/student-simulation-agent-system.md](../planning/student-simulation-agent-system.md). The key boundary is strict: the MAESTRO Tutor Agent is the real MAESTRO server/API under test, not a separate standalone tutor.
 
@@ -37,6 +37,7 @@ Implemented now:
 - saved JSON reports with summary, full logs, evaluation, findings, and recommended actions
 - question-level learning reports from saved JSON via `student-engine/report.js`
 - report-level KPI tracking with required MAESTRO flow actions
+- tutor/graph sync checks for positive tutor acknowledgement without concept progress and premature completion language before `all_lit`
 - localized cartridge diagram descriptions in synthetic student prompts for text-only diagram access
 
 Latest committed proof summary:
@@ -73,7 +74,7 @@ Not implemented yet:
 - automatic conversion from survey findings into `docs/debug/` bug reports
 - accepted baseline comparison
 - trend dashboard
-- full 47-cartridge saved baseline
+- single combined 47-cartridge saved baseline
 - local Ollama proof on this machine
 - French release-quality simulation, pending human review and `fr_complete:true`
 
@@ -82,7 +83,10 @@ Sec 4 English baseline:
 - Baseline file: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
 - Report entry: [../debug/sec4-english-simulator-baseline-2026-06-10.md](../debug/sec4-english-simulator-baseline-2026-06-10.md)
 - Result: `70/81` completed (`86%`), `447/510` concepts lit (`88%`), `0` leakage hits, `0` runtime errors, `10` fail verdicts.
-- Current status: high-priority post-baseline fail targets are resolved by targeted English/all-persona proofs, but the full Sec 4 batch has not been rerun after those fixes. Next watch item is `s4q18`. `s4q05` passed in `student-engine/results/sim_s4q05_en_all_2026-06-10T14-52-36.json`; `s4q14` passed in `student-engine/results/sim_s4q14_en_all_2026-06-10T13-09-19.json`; `s4q15` passed in `student-engine/results/sim_s4q15_en_all_2026-06-10T15-42-29.json`; `s4q16` passed in `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`; `s4q25` passed in `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`; `s4q26` passed in `student-engine/results/sim_s4q26_en_all_2026-06-10T16-54-07.json`.
+- Targeted post-baseline proofs resolved `s4q01`, `s4q03`, `s4q05`, `s4q06`, `s4q11`, `s4q13`, `s4q14`, `s4q15`, `s4q16`, `s4q17`, `s4q18`, `s4q20`, `s4q21`, `s4q23`, `s4q24`, `s4q25`, `s4q26`, and `s4q27`: `s4q01` passed in `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` after a zero-concept tutor/graph desync; `s4q03` passed completion/mastery/leakage/runtime/fail gates in `student-engine/results/sim_s4q03_en_all_2026-06-10T21-18-07.json` with an efficiency watch; `s4q05` passed in `student-engine/results/sim_s4q05_en_all_2026-06-10T14-52-36.json`; `s4q06` passed in `student-engine/results/sim_s4q06_en_all_2026-06-10T20-40-01.json`; `s4q11` passed in `student-engine/results/sim_s4q11_en_all_2026-06-10T21-09-41.json`; `s4q13` passed completion/mastery/leakage/runtime/fail gates in `student-engine/results/sim_s4q13_en_all_2026-06-10T21-46-03.json` with an efficiency watch; `s4q14` passed in `student-engine/results/sim_s4q14_en_all_2026-06-11T02-46-29.json` after the latest full-batch zero-concept failure; `s4q15` passed in `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` after the field-log terse-algebra and misconception-gate follow-up; `s4q16` passed in `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`; `s4q17` passed in `student-engine/results/sim_s4q17_en_all_2026-06-11T03-31-58.json`; `s4q18` passed in `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` after the enhanced-audit lazy Area(JPV) stall; `s4q20` passed in `student-engine/results/sim_s4q20_en_all_2026-06-10T20-10-34.json`; `s4q21` passed in `student-engine/results/sim_s4q21_en_all_2026-06-11T02-51-57.json`; `s4q23` passed in `student-engine/results/sim_s4q23_en_all_2026-06-10T22-59-06.json`; `s4q24` passed in `student-engine/results/sim_s4q24_en_all_2026-06-10T18-44-28.json`; `s4q25` passed in `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`; `s4q26` passed in `student-engine/results/sim_s4q26_en_all_2026-06-10T16-54-07.json`; `s4q27` passed in `student-engine/results/sim_s4q27_en_all_2026-06-10T21-26-27.json`.
+- Current enhanced full-batch audit: `student-engine/results/sim_batch_sec4_en_2026-06-11T11-01-50.json`, re-read by `student-engine/report.js` with tutor/graph sync and premature-completion KPIs.
+- Current KPI result from that saved batch: `74/81` completed (`91%`), `490/522` concepts lit (`94%`), `0` leakage hits, `0` runtime errors, `12` fail verdicts, `21` premature completion turns, and `156` tutor/graph desync turns.
+- Current status: `s4q01` was closed afterward by targeted proof `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` tutor/graph desync, `0` premature completion). `s4q18` was closed afterward by targeted proof `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` (`3/3`, `24/24`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; flow-efficiency review remains). `s4q15` was closed afterward by targeted proof `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; two desync turns remain review-level). `s4q07` remains excluded pending source correction. Remaining current fail KPIs from the enhanced audit should be handled as targeted source-gated fixes, not one-off broad keyword patches.
 
 ---
 
@@ -150,6 +154,8 @@ After running simulations, evaluate these metrics. The automatic survey computes
 | **Pre-Mastery Leakage** | 0 | Tutor exposed answer-bearing content too early |
 | **Runtime Errors** | 0 | Provider/server failure invalidates quality conclusions |
 | **Fail Verdicts** | 0 | At least one run needs tracked correction |
+| **Premature Completion** | 0 | Tutor tried to wrap up before every concept was lit |
+| **Tutor/Graph Desync** | 0 | Tutor accepted work as correct but the concept graph did not advance |
 | **Turns to Completion** | ≤ 2× concept count | Tutoring is inefficient — too many questions per concept |
 | **Concepts per Turn** | ≥ 0.4 | Progress is too slow — keywords may be too strict |
 | **Stale Turn Ratio** | ≤ 30% | Too many turns with no concept advancement |
@@ -171,7 +177,7 @@ Each run receives an `evaluation` block with:
 
 - `overall_score` from 1 to 5
 - `verdict`: `pass`, `review`, or `fail`
-- `metrics`: completion rate, concepts per turn, stale turn ratio, max stale streak, tutor question ratio, leakage hits, and locale signal
+- `metrics`: completion rate, concepts per turn, stale turn ratio, max stale streak, tutor question ratio, leakage hits, tutor/graph sync counts, premature completion counts, and locale signal
 - `dimensions`: `accuracy`, `effectiveness`, `factuality`, `source_faithfulness`, `helpfulness`, `logic`, `teacher_quality`, `localization`
 - `findings`: concrete issues with severity/category/message
 - `recommended_actions`: next corrections to inspect
@@ -190,6 +196,7 @@ The report does not rerun students. It reads saved evidence and produces:
 
 - overall completion, concept mastery, leakage, runtime, verdict, and finding totals
 - KPI tracking with current value, target, status, and required flow action
+- tutor/graph sync totals, including acknowledgement-without-progress and premature completion counts
 - MAESTRO flow actions derived from KPI failures
 - persona comparison for Malik, Yasmine, and Thomas
 - per-question priority: `critical`, `high`, `medium`, or `watch`
@@ -221,6 +228,8 @@ Current discipline for this pass:
 - A cartridge is not release-proven until the same failed scenario is rerun after the fix.
 - A batch is not release-proven until all KPI `fail` statuses are resolved or explicitly excluded with rationale.
 - Every `review` KPI must be carried forward as flow improvement work unless the owning debug/planning doc accepts it as current risk.
+- If the tutor says the student is correct but `lit_count` does not advance, classify the issue as tutor/graph desync before changing cartridge evidence.
+- If the tutor uses completion, wrap-up, or reflection language before `all_lit`, fix the runtime completion boundary before tuning a cartridge.
 - S3Q19 is the model source-conflict case: the learning was a source-solution defect, not a student or tutor defect; post-fix all-persona proof passed, but stale-turn efficiency remains a watch item.
 - S3Q18 is the model opening-concept case: the tutor accepted the work, but the graph did not advance because first-concept evidence was too meta.
 - S3Q02 is the model typed-notation case: students typed valid ASCII exponent notation, while the cartridge mostly recognized Unicode math notation.

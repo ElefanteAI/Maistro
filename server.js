@@ -17,7 +17,7 @@ import {
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
-import { normalizeUnicode, keywordMatch } from './lib/matching.js';
+import { normalizeUnicode, keywordMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -295,10 +295,6 @@ function stripConceptEval(text) {
   return text.replace(/\n*```concept_eval\n[\s\S]*?```\s*/g, '').trim();
 }
 
-function escapeRegExp(text) {
-  return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
 function buildPreMasteryLeakagePhrases(cart, locale = DEFAULT_LOCALE) {
   const localized = pickArray(cart.guardrails?.leakage_patterns, locale).value;
   const canonical = pickArray(cart.guardrails?.leakage_patterns, DEFAULT_LOCALE).value;
@@ -322,21 +318,55 @@ function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE) 
   const inlineReplacement = locale === 'fr' ? 'ce résultat' : 'that result';
 
   for (const phrase of buildPreMasteryLeakagePhrases(cart, locale)) {
-    const escaped = escapeRegExp(phrase);
-    redacted = redacted.replace(new RegExp(`"[^"]*${escaped}[^"]*"`, 'gi'), quotedReplacement);
-    redacted = redacted.replace(new RegExp(`“[^”]*${escaped}[^”]*”`, 'gi'), quotedReplacement);
+    const source = leakagePhraseSource(phrase);
+    const phraseRegex = leakagePhraseRegExp(phrase, 'gi');
+    if (!source || !phraseRegex) continue;
+    redacted = redacted.replace(new RegExp(`"[^"]*${source}[^"]*"`, 'gi'), quotedReplacement);
+    redacted = redacted.replace(new RegExp(`“[^”]*${source}[^”]*”`, 'gi'), quotedReplacement);
     redacted = redacted.replace(
-      new RegExp(`\\b(?:statement|option|choice)\\s+[A-Za-z]\\s*[:\\-]?\\s*[^.?!\\n]*${escaped}[^.?!\\n]*`, 'gi'),
+      new RegExp(`\\b(?:statement|option|choice)\\s+[A-Za-z]\\s*[:\\-]?\\s*[^.?!\\n]*${source}[^.?!\\n]*`, 'gi'),
       locale === 'fr' ? 'cet énoncé' : 'that statement'
     );
-    redacted = redacted.replace(new RegExp(escaped, 'gi'), inlineReplacement);
+    redacted = redacted.replace(phraseRegex, inlineReplacement);
   }
   return redacted;
 }
 
 // ── Cartridge cache ──────────────────────────────────────────
 const CARTRIDGES_ROOT = join(__dirname, 'data', 'cartridges');
+const DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES = ['s4q07'];
 const cartridgeCache = new Map();
+
+function parseExcludedCartridgeIds(value) {
+  if (value === undefined) return new Set(DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES);
+  const normalized = String(value).trim();
+  if (!normalized || normalized.toLowerCase() === 'none') return new Set();
+  return new Set(
+    normalized
+      .split(/[,\s]+/)
+      .map(id => id.trim().toLowerCase())
+      .filter(Boolean)
+  );
+}
+
+const productionExcludedCartridgeIds = parseExcludedCartridgeIds(process.env.MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES);
+
+function isProductionExcludedCartridge(id) {
+  return productionExcludedCartridgeIds.has(String(id || '').toLowerCase());
+}
+
+function getProductionCartridge(id) {
+  if (isProductionExcludedCartridge(id)) return null;
+  return cartridgeCache.get(id) || null;
+}
+
+function productionCartridgeCount() {
+  let count = 0;
+  for (const id of cartridgeCache.keys()) {
+    if (!isProductionExcludedCartridge(id)) count++;
+  }
+  return count;
+}
 
 async function loadCartridges() {
   const levels = await readdir(CARTRIDGES_ROOT);
@@ -355,6 +385,9 @@ async function loadCartridges() {
     console.log(`  ${level}: ${files.filter(f => f.endsWith('.json')).length} cartridges`);
   }
   console.log(`Loaded ${cartridgeCache.size} cartridges total`);
+  if (productionExcludedCartridgeIds.size) {
+    console.log(`Production excluded cartridges: ${[...productionExcludedCartridgeIds].join(', ')}`);
+  }
 }
 
 function escapeSvgText(text) {
@@ -659,6 +692,21 @@ function getNextBlockedConcept(cart, session) {
   return [null, null];
 }
 
+function findBlockedMisconceptionReply(cart, session, message, locale = DEFAULT_LOCALE) {
+  const lowerMessage = String(message || '').toLowerCase();
+  const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
+  for (const id of conceptIds) {
+    const node = cart.concepts?.[id];
+    if (session.conceptStates[id] !== 'BLOCKED' || !node?.misconceptions) continue;
+    for (const [wrong, correction] of Object.entries(node.misconceptions)) {
+      if (keywordMatch(lowerMessage, wrong)) {
+        return pick(correction, locale).value || (typeof correction === 'string' ? correction : '');
+      }
+    }
+  }
+  return null;
+}
+
 function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
   // Use the hand-crafted intro_hook if available — it's a Socratic opening
   // written by a subject-matter expert, specific to this question
@@ -767,14 +815,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const conceptFormula = concept ? t(concept.formula_explanation) : null;
 
   // --- Misconception matching ---
-  for (const [id, node] of Object.entries(cart.concepts)) {
-    if (session.conceptStates[id] !== 'BLOCKED' || !node.misconceptions) continue;
-    for (const [wrong, correction] of Object.entries(node.misconceptions)) {
-      if (keywordMatch(lowerMessage, wrong)) {
-        return t(correction) || (typeof correction === 'string' ? correction : '');
-      }
-    }
-  }
+  const misconceptionReply = findBlockedMisconceptionReply(cart, session, message, locale);
+  if (misconceptionReply) return misconceptionReply;
 
   // --- Clarification matching ---
   const clarifications = anchors.clarification_responses || {};
@@ -871,6 +913,56 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   ].join('\n\n');
 }
 
+const PREMATURE_COMPLETION_PATTERNS = [
+  /\ball concepts (are |have been )?(lit|mastered|unlocked)\b/i,
+  /\b(session|question) (is )?(complete|completed|done|over)\b/i,
+  /\byou'?re (all set|done with this question)\b/i,
+  /\bclick (?:\*\*)?next question/i,
+  /\bfinal reflection\b/i,
+  /\breflection questions?\b/i,
+  /\bbefore we wrap up\b/i,
+  /\bto wrap up\b/i,
+  /\bhave a great rest\b/i,
+  /\bclos(e|es|ed|ing) (out|the session)\b/i,
+];
+
+const PREMATURE_COMPLETION_REDIRECT = {
+  en: {
+    notDone: 'We are not done yet.',
+    nextFocus: (description) => `Let's finish the current step: **${description}**.`,
+    genericFocus: "Let's finish the current step.",
+    question: 'What can you write next?',
+  },
+  fr: {
+    notDone: "On n'a pas encore terminé.",
+    nextFocus: (description) => `Terminons l'étape en cours : **${description}**.`,
+    genericFocus: "Terminons l'étape en cours.",
+    question: 'Que peux-tu écrire ensuite ?',
+  },
+};
+
+function hasPrematureCompletionSignal(reply) {
+  const text = normalizeUnicode(reply || '');
+  return PREMATURE_COMPLETION_PATTERNS.some(pattern => pattern.test(text));
+}
+
+function buildPrematureCompletionRedirect(cart, session, locale = DEFAULT_LOCALE) {
+  const copy = PREMATURE_COMPLETION_REDIRECT[locale] || PREMATURE_COMPLETION_REDIRECT.en;
+  const [conceptId, concept] = getNextBlockedConcept(cart, session);
+  const description = concept ? pick(concept.description, locale).value || conceptId : '';
+  return [
+    copy.notDone,
+    description ? copy.nextFocus(description) : copy.genericFocus,
+    copy.question,
+  ].join('\n\n');
+}
+
+function enforcePreMasteryCompletionBoundary(reply, cart, session, locale = DEFAULT_LOCALE) {
+  if (session.litCount === session.totalConcepts) return reply;
+  if (!hasPrematureCompletionSignal(reply)) return reply;
+  return buildPrematureCompletionRedirect(cart, session, locale);
+}
+
 // ── LLM Concept Evaluation Parser ─────────────────────────────
 function parseConceptEval(rawReply) {
   // Extract the concept_eval fenced block from LLM response
@@ -937,7 +1029,9 @@ app.get('/api/health', async (_req, res) => {
   const ollamaAvailable = await isOllamaReachable();
   res.json({
     ok: true,
-    cartridges_loaded: cartridgeCache.size,
+    cartridges_loaded: productionCartridgeCount(),
+    cartridges_total: cartridgeCache.size,
+    cartridges_excluded: [...productionExcludedCartridgeIds],
     grok_configured: PROVIDER_CONFIG.xai ? isProviderAvailable('xai') : false,
     cloud_configured: isCloudProvider(activeProvider) && isProviderAvailable(activeProvider),
     provider: activeProvider,
@@ -1051,6 +1145,7 @@ app.get('/api/cartridges', (req, res) => {
   if (!locale) return;
   const list = [];
   for (const [id, c] of cartridgeCache) {
+    if (isProductionExcludedCartridge(id)) continue;
     if (filterLevel && c._level !== filterLevel) continue;
     const title = pick(c.question_title, locale);
     list.push({
@@ -1077,7 +1172,7 @@ app.get('/api/cartridges', (req, res) => {
 
 // Get single cartridge (safe subset for the browser — no solution leak)
 app.get('/api/cartridge/:id', (req, res) => {
-  const cart = cartridgeCache.get(req.params.id);
+  const cart = getProductionCartridge(req.params.id);
   if (!cart) return res.status(404).json({ error: 'Not found' });
   const locale = resolveLocaleOrSend400(req, res);
   if (!locale) return;
@@ -1137,7 +1232,7 @@ app.post('/api/chat', async (req, res) => {
   const locale = resolveLocaleOrSend400(req, res);
   if (!locale) return;
 
-  const cart = cartridgeCache.get(cartridge_id);
+  const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
   const session = getSession(session_id, cartridge_id);
   const fellBack = cartridgeLocaleFellBack(cart, locale);
@@ -1171,7 +1266,8 @@ app.post('/api/chat', async (req, res) => {
 
   const finalizeReply = (reply, mode) => {
     const allLit = session.litCount === session.totalConcepts;
-    const visibleReply = redactPreMasteryLeakage(reply, cart, session, locale);
+    const boundedReply = allLit ? reply : enforcePreMasteryCompletionBoundary(reply, cart, session, locale);
+    const visibleReply = redactPreMasteryLeakage(boundedReply, cart, session, locale);
     session.history.push({ role: 'user', content: message });
     session.history.push({ role: 'assistant', content: visibleReply });
 
@@ -1198,6 +1294,11 @@ app.post('/api/chat', async (req, res) => {
       },
     });
   };
+
+  const misconceptionReply = findBlockedMisconceptionReply(cart, session, message, locale);
+  if (misconceptionReply) {
+    return finalizeReply(misconceptionReply, 'misconception');
+  }
 
   if (!isLLMAvailable()) {
     // Offline fallback: keyword-based concept advancement
@@ -1245,7 +1346,7 @@ app.post('/api/chat', async (req, res) => {
 // Start a new session (sends intro_hook)
 app.post('/api/start', async (req, res) => {
   const { cartridge_id, session_id = 'default' } = req.body;
-  const cart = cartridgeCache.get(cartridge_id);
+  const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
 
   const locale = resolveLocaleOrSend400(req, res);

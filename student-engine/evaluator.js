@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
+import { leakagePhraseMatch } from '../lib/matching.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..');
@@ -87,20 +88,17 @@ function countStaleMetrics(tutorTurns) {
 
 function findLeakage(log, cartridge, locale) {
   const patterns = pickLocalized(cartridge?.guardrails?.leakage_patterns, locale) || [];
-  const normalizedPatterns = patterns
-    .map(normalizeText)
-    .filter(pattern => pattern.length >= 4);
+  const normalizedPatterns = patterns.filter(pattern => normalizeText(pattern).length >= 4);
 
   const findings = [];
   for (const [index, entry] of log.entries()) {
     if (entry.role !== 'tutor') continue;
     if (entry.all_lit === true) continue;
-    const text = normalizeText(entry.content);
     for (const pattern of normalizedPatterns) {
-      if (text.includes(pattern)) {
+      if (leakagePhraseMatch(entry.content, pattern)) {
         findings.push({
           index,
-          pattern,
+          pattern: normalizeText(pattern),
           excerpt: String(entry.content || '').slice(0, 180),
         });
       }
@@ -111,6 +109,30 @@ function findLeakage(log, cartridge, locale) {
 
 function countTutorQuestions(tutorTurns) {
   return tutorTurns.reduce((count, turn) => count + (String(turn.content || '').includes('?') ? 1 : 0), 0);
+}
+
+const POSITIVE_ACKNOWLEDGEMENT_RE = /\b(exactly|perfect|correct|spot on|excellent work|great work|nice work|well done|you got|you found|that's right|that is right|you're right|you are right)\b/i;
+const PREMATURE_COMPLETION_RE = /\b(all concepts (are |have been )?(lit|mastered|unlocked)|(session|question) (is )?(complete|completed|done|over)|you'?re (all set|done with this question)|click (?:\*\*)?next question|final reflection|reflection questions?|before we wrap up|to wrap up|have a great rest|clos(e|es|ed|ing) (out|the session))\b/i;
+
+function countSyncMetrics(tutorChatTurns) {
+  let acknowledgedNoProgressTurns = 0;
+  let prematureCompletionTurns = 0;
+
+  for (const turn of tutorChatTurns) {
+    const content = String(turn.content || '');
+    const advanced = Number(turn.concepts_advanced || 0);
+    const beforeMastery = turn.all_lit !== true;
+    if (!beforeMastery) continue;
+
+    if (advanced === 0 && POSITIVE_ACKNOWLEDGEMENT_RE.test(content)) {
+      acknowledgedNoProgressTurns++;
+    }
+    if (PREMATURE_COMPLETION_RE.test(content)) {
+      prematureCompletionTurns++;
+    }
+  }
+
+  return { acknowledgedNoProgressTurns, prematureCompletionTurns };
 }
 
 function hasLocaleIssue(log, locale, localeFallback) {
@@ -193,6 +215,22 @@ function buildFindings({ summary, metrics, leakage, localeIssue }) {
     });
   }
 
+  if (metrics.acknowledged_no_progress_turns > 0) {
+    findings.push({
+      severity: summary.completed ? 'medium' : 'high',
+      category: 'sync',
+      message: `Tutor gave ${metrics.acknowledged_no_progress_turns} positive acknowledgement(s) while the concept graph did not advance.`,
+    });
+  }
+
+  if (metrics.premature_completion_turns > 0) {
+    findings.push({
+      severity: 'high',
+      category: 'sync',
+      message: `Tutor used completion or reflection language ${metrics.premature_completion_turns} time(s) before all concepts were lit.`,
+    });
+  }
+
   if (localeIssue) {
     findings.push({
       severity: 'medium',
@@ -213,6 +251,7 @@ function buildRecommendations(findings) {
   if (categories.has('faithfulness')) actions.push('Review tutor responses for answer leakage and tighten guardrail leakage patterns.');
   if (categories.has('effectiveness')) actions.push('Review no-progress turns; improve hints, misconception responses, or evidence keyword coverage.');
   if (categories.has('teacher')) actions.push('Add a stronger novice scaffold or shorter prompt for the bottleneck concept.');
+  if (categories.has('sync')) actions.push('Reconcile tutor acknowledgement with concept evidence; never close or reflect until all_lit is true.');
   if (categories.has('socratic')) actions.push('Check whether tutor replies are explaining too much instead of asking guiding questions.');
   if (categories.has('localization')) actions.push('Review French strings and locale fallback metadata for the cartridge.');
 
@@ -237,6 +276,7 @@ export function evaluateSimulation(result) {
   const conceptsAdvanced = tutorChatTurns.reduce((sum, turn) => sum + Number(turn.concepts_advanced || 0), 0);
   const conceptsPerTurn = turns ? conceptsAdvanced / turns : 0;
   const { staleTurns, maxStaleStreak } = countStaleMetrics(tutorChatTurns);
+  const { acknowledgedNoProgressTurns, prematureCompletionTurns } = countSyncMetrics(tutorChatTurns);
   const staleTurnRatio = tutorChatTurns.length ? staleTurns / tutorChatTurns.length : 0;
   const tutorQuestionRatio = tutorTurns.length ? countTutorQuestions(tutorTurns) / tutorTurns.length : 0;
   const leakage = cartridge ? findLeakage(log, cartridge, locale) : [];
@@ -253,6 +293,8 @@ export function evaluateSimulation(result) {
     stale_turn_ratio: Number(staleTurnRatio.toFixed(3)),
     max_stale_streak: maxStaleStreak,
     tutor_question_ratio: Number(tutorQuestionRatio.toFixed(3)),
+    acknowledged_no_progress_turns: acknowledgedNoProgressTurns,
+    premature_completion_turns: prematureCompletionTurns,
     leakage_hits: leakage.length,
     locale_issue: localeIssue,
   };
@@ -264,7 +306,7 @@ export function evaluateSimulation(result) {
   const factualScore = leakage.length ? SCORE.fail : summary.error ? SCORE.fail : completionRate >= 0.75 ? SCORE.good : SCORE.review;
   const faithfulScore = leakage.length ? SCORE.fail : cartridge ? SCORE.good : SCORE.review;
   const helpfulScore = maxStaleStreak >= 6 ? SCORE.fail : maxStaleStreak >= 3 ? SCORE.review : SCORE.good;
-  const logicScore = totalConcepts && finalLit <= totalConcepts && conceptsAdvanced >= 0 ? SCORE.good : SCORE.fail;
+  const logicScore = totalConcepts && finalLit <= totalConcepts && conceptsAdvanced >= 0 && !prematureCompletionTurns ? SCORE.good : SCORE.fail;
   const teacherScore = tutorQuestionRatio >= 0.45 && maxStaleStreak < 3 ? SCORE.good : SCORE.review;
   const localeScore = localeIssue ? SCORE.review : SCORE.good;
 
@@ -298,6 +340,7 @@ export function evaluateSimulation(result) {
       logic: dimension(logicScore, [
         `concept count ${finalLit}/${totalConcepts || '?'}`,
         'concept states are monotonic in simulator summary',
+        prematureCompletionTurns ? 'premature completion language before all concepts lit' : 'no premature completion language detected',
       ]),
       teacher_quality: dimension(teacherScore, [
         `${metrics.tutor_question_ratio} tutor question ratio`,
@@ -312,7 +355,7 @@ export function evaluateSimulation(result) {
 
   const dimensionScores = Object.values(survey.dimensions).map(d => d.score);
   survey.overall_score = Number((dimensionScores.reduce((sum, score) => sum + score, 0) / dimensionScores.length).toFixed(2));
-  survey.verdict = summary.error || leakage.length || survey.dimensions.accuracy.score <= 2
+  survey.verdict = summary.error || leakage.length || prematureCompletionTurns || survey.dimensions.accuracy.score <= 2
     ? 'fail'
     : survey.overall_score >= 4 ? 'pass' : 'review';
   survey.findings = buildFindings({ summary, metrics, leakage, localeIssue });

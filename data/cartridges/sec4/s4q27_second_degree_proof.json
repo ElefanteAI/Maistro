@@ -128,8 +128,8 @@
         "fr": "Les questions de démonstration peuvent sembler intimidantes, mais celle-ci donne une réponse vraiment élégante une fois que tu vois la factorisation."
       },
       "why_it_matters": {
-        "en": "Understanding how parameters affect functions is core to math and science — 'a' is like a volume knob, it changes the amplitude but not where the function hits zero.",
-        "fr": "Comprendre comment les paramètres influencent les fonctions est au cœur des maths et des sciences. Le paramètre « a » agit un peu comme un bouton de volume : il change l’amplitude, mais pas l’endroit où la fonction atteint zéro."
+        "en": "This matters because multiplying a function can change its shape, but it may not change where the graph crosses the x-axis.",
+        "fr": "C'est important parce que multiplier une fonction peut changer sa forme, mais cela ne change pas nécessairement l'endroit où le graphique coupe l'axe des x."
       },
       "choices": [
         {
@@ -137,8 +137,8 @@
           "fr": "**J’ai factorisé le a, et maintenant?** — aide-moi à reconnaître x² + 2x + 1"
         },
         {
-          "en": "**I see it's a(x+1)² — help me write the proof** — structuring the argument",
-          "fr": "**Je vois que c’est a(x+1)² — aide-moi à rédiger la démonstration** — structurer l’argumentation"
+          "en": "**I found the factorization — help me write the proof**",
+          "fr": "**J'ai trouvé la factorisation — aide-moi à rédiger la démonstration**"
         },
         {
           "en": "I get wanting the shortcut! But let's unpack it step by step—you'll remember it better.",
@@ -169,19 +169,31 @@
     "leakage_patterns": {
       "en": [
         "student is right",
+        "student was right",
+        "the student is right",
+        "the student was right",
         "x = -1",
         "x = −1",
-        "a(x+1)²",
-        "a factors out",
-        "zeros remain"
+        "zeros remain",
+        "zeros are the same",
+        "same zeros",
+        "same zero",
+        "zeros don't change",
+        "claim is correct"
       ],
       "fr": [
         "l’élève a raison",
+        "l'élève a raison",
+        "l’élève avait raison",
+        "l'élève avait raison",
         "x = -1",
         "x = −1",
-        "a(x+1)²",
-        "a se factorise",
-        "les zéros restent"
+        "les zéros restent",
+        "les zéros sont les mêmes",
+        "mêmes zéros",
+        "même zéro",
+        "les zéros ne changent pas",
+        "l'affirmation est correcte"
       ]
     }
   },
@@ -217,15 +229,55 @@
       "evidence_keywords": {
         "en": [
           "zeros",
+          "zero is",
+          "zero at",
+          "set it to zero",
+          "find the zero",
+          "find zeros",
+          "all three terms have",
+          "all terms have",
+          "all have a",
+          "all have an a",
+          "all have an 'a'",
+          "a times something",
+          "a times (x² + 2x + 1)",
+          "a times (x^2 + 2x + 1)",
+          "common factor",
+          "factor a out",
+          "factor out a",
+          "factor out an a",
+          "factor it out",
           "replace a",
+          "check if they change",
           "prove",
-          "same zeros"
+          "same zeros",
+          "same zero",
+          "student might be right"
         ],
         "fr": [
           "zéros",
+          "zéro est",
+          "zéro à",
+          "poser égal à zéro",
+          "trouver le zéro",
+          "trouver les zéros",
+          "les trois termes ont",
+          "tous les termes ont",
+          "ils ont tous a",
+          "ils ont tous un a",
+          "a fois quelque chose",
+          "a fois (x² + 2x + 1)",
+          "a fois (x^2 + 2x + 1)",
+          "facteur commun",
+          "sortir a",
+          "factoriser a",
+          "le factoriser",
           "remplace a",
+          "vérifier s'ils changent",
           "démontrer",
-          "mêmes zéros"
+          "mêmes zéros",
+          "même zéro",
+          "l'élève pourrait avoir raison"
         ]
       },
       "depends_on": [],
@@ -243,13 +295,47 @@
       "evidence_keywords": {
         "en": [
           "a(x² + 2x + 1)",
+          "a(x+1)²",
+          "a(x + 1)²",
           "common factor a",
-          "factor out"
+          "factor out",
+          "factor out a",
+          "factor a out",
+          "factor out an a",
+          "factor it out",
+          "factored it out",
+          "all have a",
+          "all have an a",
+          "all have an 'a'",
+          "all three terms have a",
+          "all three terms have an a",
+          "all three terms have an 'a'",
+          "they all have a",
+          "they all have an a",
+          "they all have an 'a'",
+          "a appears in every term",
+          "a times something",
+          "a times (x² + 2x + 1)",
+          "a times (x^2 + 2x + 1)",
+          "a times (x+1)²",
+          "constant times (x+1)²"
         ],
         "fr": [
           "a(x² + 2x + 1)",
+          "a(x+1)²",
+          "a(x + 1)²",
           "facteur commun a",
-          "factoriser"
+          "factoriser",
+          "factoriser a",
+          "le factoriser",
+          "ils ont tous un a",
+          "les trois termes ont un a",
+          "a apparaît dans chaque terme",
+          "a fois quelque chose",
+          "a fois (x² + 2x + 1)",
+          "a fois (x^2 + 2x + 1)",
+          "a fois (x+1)²",
+          "constante fois (x+1)²"
         ]
       },
       "depends_on": [
@@ -269,11 +355,15 @@
       "evidence_keywords": {
         "en": [
           "(x+1)²",
+          "(x+1)(x+1)",
+          "(x + 1)(x + 1)",
           "perfect square",
           "x² + 2x + 1"
         ],
         "fr": [
           "(x+1)²",
+          "(x+1)(x+1)",
+          "(x + 1)(x + 1)",
           "carré parfait",
           "x² + 2x + 1"
         ]
@@ -336,10 +426,13 @@
           "replace",
           "substitute",
           "(a+1)(x+1)²",
+          "(a+1)(x² + 2x + 1)",
+          "(a+1)x² + 2(a+1)x + (a+1)",
           "a+1",
           "new function",
           "modified",
           "replace a with a+1",
+          "a changes to a+1",
           "substituting"
         ],
         "fr": [
@@ -347,10 +440,13 @@
           "remplacer",
           "substituer",
           "(a+1)(x+1)²",
+          "(a+1)(x² + 2x + 1)",
+          "(a+1)x² + 2(a+1)x + (a+1)",
           "a+1",
           "nouvelle fonction",
           "modifiée",
           "remplacer a par a+1",
+          "a devient a+1",
           "en substituant"
         ]
       },
@@ -373,21 +469,38 @@
           "still x = -1",
           "same zero",
           "(a+1) > 0",
+          "a+1 is also positive",
+          "(a+1) ≠ 0",
+          "(a+1) isnt zero",
+          "(a+1) isn't zero",
+          "divide it out",
+          "same zero x = -1",
+          "same zero x=-1",
           "x = -1",
+          "x=-1",
           "zeros stay",
           "same zeros",
           "don't change",
-          "still -1"
+          "still -1",
+          "still from (x+1)²"
         ],
         "fr": [
           "toujours x = -1",
           "même zéro",
           "(a+1) > 0",
+          "a+1 est aussi positif",
+          "(a+1) ≠ 0",
+          "(a+1) n'est pas zéro",
+          "le diviser",
+          "même zéro x = -1",
+          "même zéro x=-1",
           "x = -1",
+          "x=-1",
           "les zéros restent",
           "mêmes zéros",
           "ne changent pas",
-          "toujours -1"
+          "toujours -1",
+          "vient encore de (x+1)²"
         ]
       },
       "depends_on": [
@@ -407,6 +520,12 @@
       "evidence_keywords": {
         "en": [
           "student is right",
+          "student was right",
+          "the student was right",
+          "student is definitely right",
+          "student was definitely right",
+          "student's claim is correct",
+          "claim is correct",
           "correct",
           "zeros don't change",
           "proven",
@@ -416,6 +535,8 @@
         ],
         "fr": [
           "l’élève a raison",
+          "l'élève avait raison",
+          "l'affirmation est correcte",
           "correct",
           "les zéros ne changent pas",
           "prouvé",
@@ -443,8 +564,8 @@
     "fr": "Fonction quadratique et ses propriétés"
   },
   "study_tip": {
-    "en": "Replace 'a' by a number. Use more than one example to test the claim. Look at what stays the same and what changes.",
-    "fr": "Remplace « a » par un nombre. Utilise plus d’un exemple pour tester l’affirmation. Regarde ce qui reste pareil et ce qui change."
+    "en": "Do not rely on testing numbers for a proof. Look for the common factor in ax² + 2ax + a, then compare the symbolic zero equation before and after replacing a by (a+1).",
+    "fr": "Ne te fie pas seulement à des essais numériques pour une preuve. Cherche le facteur commun dans ax² + 2ax + a, puis compare symboliquement l'équation des zéros avant et après le remplacement de a par (a+1)."
   },
   "i18n": {
     "supported_locales": [
@@ -466,7 +587,7 @@
         "reviewed": false
       },
       "study_tip": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concept_tag": {
@@ -618,7 +739,7 @@
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
@@ -630,7 +751,7 @@
         "reviewed": false
       },
       "concepts.factors_out_a.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.factors_out_a.description": {
@@ -642,7 +763,7 @@
         "reviewed": false
       },
       "concepts.recognizes_perfect_square.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.recognizes_perfect_square.description": {
@@ -674,7 +795,7 @@
         "reviewed": false
       },
       "concepts.replaces_a.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.replaces_a.description": {
@@ -686,7 +807,7 @@
         "reviewed": false
       },
       "concepts.finds_zeros_modified.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.finds_zeros_modified.description": {
@@ -698,7 +819,7 @@
         "reviewed": false
       },
       "concepts.concludes_proof.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.concludes_proof.description": {

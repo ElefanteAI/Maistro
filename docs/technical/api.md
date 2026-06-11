@@ -45,7 +45,9 @@ Server status check.
 ```json
 {
   "ok": true,
-  "cartridges_loaded": 47,
+  "cartridges_loaded": 46,
+  "cartridges_total": 47,
+  "cartridges_excluded": ["s4q07"],
   "grok_configured": true,
   "cloud_configured": true,
   "provider": "xai",
@@ -97,6 +99,8 @@ Return the UI string catalog for one locale. Invalid locale returns `400`.
 
 List all cartridges. Optional query params: `?level=sec3|sec4&locale=fr`
 
+Production-excluded cartridges are omitted from this list. Current default exclusion: `s4q07`, pending source correction for its strict-inequality/closed-endpoint answer conflict. To deliberately test a source correction before inclusion, start the server with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES=none`.
+
 **Response** — array, sorted by level then numeric ID:
 ```json
 [
@@ -116,6 +120,8 @@ List all cartridges. Optional query params: `?level=sec3|sec4&locale=fr`
 ## GET /api/cartridge/:id
 
 Returns a **safe subset** of one cartridge. Solution data is stripped before responding.
+
+Production-excluded cartridges return `404`.
 
 **Fields never sent to the browser:**
 `evidence_keywords`, `formula_explanation`, `misconceptions`, `solution_path`, `final_answer`, `guardrails`, `strategy_overview`
@@ -160,6 +166,8 @@ Returns a **safe subset** of one cartridge. Solution data is stripped before res
 
 Start a tutoring session. Resets any existing session for this `cartridge_id + session_id` pair and delivers the tutor's opening message.
 
+Production-excluded cartridges return `404`.
+
 **Request**
 ```json
 {
@@ -197,6 +205,8 @@ Start a tutoring session. Resets any existing session for this `cartridge_id + s
 ## POST /api/chat
 
 Send a student message and receive a Socratic tutoring response.
+
+Production-excluded cartridges return `404`.
 
 **Request**
 ```json

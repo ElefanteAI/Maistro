@@ -9,6 +9,8 @@ A **cartridge** is a JSON file that contains everything MAESTRO needs to tutor o
 
 Cartridges live in `data/cartridges/sec3/` and `data/cartridges/sec4/`.
 
+Production availability is runtime-filtered. `s4q07` is excluded by default through `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES=s4q07` because the source prompt uses a strict inequality while the official option uses closed endpoints. The cartridge remains in the source bank for correction and proof, but production APIs omit it unless the server is started with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES=none`.
+
 ---
 
 ## Source Document Reference
@@ -150,7 +152,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s4q15 | Slope Perpendicular | Geometry | Short | 6 |
 | s4q16 | Semi-Linear System | Composite | Short | 7 |
 | s4q17 | Trapezoid Area | Geometry | Long | 6 |
-| s4q18 | Comparing Triangle Areas | Geometry | Long | 6 |
+| s4q18 | Comparing Triangle Areas | Geometry | Long | 7 |
 | s4q19 | Series of Quadratics | Algebra | Long | 7 |
 | s4q20 | Area + Perimeter System | Algebra | Long | 7 |
 | s4q21 | Equivalent Figures | Algebra | Long | 7 |
@@ -166,8 +168,9 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | Metric | Value |
 |---|---|
 | Total cartridges | 47 |
-| Total concepts | 279 |
-| Average concepts per question | 5.9 |
+| Production-visible cartridges | 46 by default (`s4q07` excluded pending source correction) |
+| Total concepts | 280 |
+| Average concepts per question | 6.0 |
 | Min / Max concepts | 4 / 10 (s3q06, s4q02, s4q03, s4q04, s4q08 / s4q26) |
 | Total solution steps | 447 |
 | Average solution steps | 9.5 |

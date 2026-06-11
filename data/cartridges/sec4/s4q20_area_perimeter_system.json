@@ -7,8 +7,8 @@
     "fr": "Système aire et périmètre (Q20)"
   },
   "problem_text": {
-    "en": "20. A rectangle has dimensions L = (3y + 1) and W = 5x.\n\nThe area of the rectangle is 120 square units and the perimeter is 44 units.\n\nDetermine all possible numerical values for x and y.",
-    "fr": "20. Un rectangle a pour dimensions L = (3y + 1) et l = 5x.\n\nL'aire du rectangle est de 120 unités carrées et le périmètre est de 44 unités.\n\nDétermine toutes les valeurs numériques possibles de x et y."
+    "en": "20. A LITTLE BIT OF ALBEGRA\nIn the following diagram\n\nThe following information is also provided:\n- The area of the figure is 120m².\n- The perimeter of the figure is 44m.\n\nWhat are the possible numerical values of x and y?",
+    "fr": "20. UN PEU D'ALGÈBRE\nDans le diagramme suivant\n\nLes renseignements suivants sont aussi fournis :\n- L'aire de la figure est de 120 m².\n- Le périmètre de la figure est de 44 m.\n\nQuelles sont les valeurs numériques possibles de x et y?"
   },
   "strategy_overview": {
     "en": "Set up two equations from area and perimeter: (3y+1)(5x) = 120 and 2(3y+1) + 2(5x) = 44. Solve the system by substitution, leading to a quadratic in x.",
@@ -71,21 +71,21 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Welcome! This is a system of equations problem disguised as a rectangle problem.\n\n**Given**: Rectangle with L = (3y+1) and W = 5x. Area = 120, Perimeter = 44.\n**Find**: All possible values of x and y.\n\n**Strategy**: Set up two equations (area and perimeter), then solve the system.\n\nFirst: Can you write the area equation using L and W?",
-      "fr": "Bienvenue! Voici un problème de système d’équations déguisé en problème de rectangle.\n\n**Donné** : Rectangle avec L = (3y+1) et l = 5x. Aire = 120, Périmètre = 44.\n**Trouve** : Toutes les valeurs possibles de x et y.\n\n**Stratégie** : Pose deux équations (aire et périmètre), puis résous le système.\n\nD’abord : Peux-tu écrire l’équation de l’aire en utilisant L et l?"
+      "en": "Welcome! Start by reading the labeled figure and the two measurements given with it.\n\nWhat information from the diagram can you use with the area and perimeter statements?",
+      "fr": "Bienvenue! Commence par lire la figure étiquetée et les deux mesures données avec elle.\n\nQuelle information du diagramme peux-tu utiliser avec les énoncés d'aire et de périmètre?"
     },
     "novice_scaffold": {
       "opening": {
-        "en": "Rectangles have two key formulas: Area = L × W and Perimeter = 2L + 2W.",
-        "fr": "Les rectangles ont deux formules clés : Aire = L × l et Périmètre = 2L + 2l."
+        "en": "Use the labels on the figure to identify the full horizontal and vertical dimensions before writing equations.",
+        "fr": "Utilise les étiquettes de la figure pour déterminer les dimensions horizontale et verticale complètes avant d'écrire les équations."
       },
       "first_question": {
-        "en": "**Area = L × W = (3y+1)(5x) = 120. Perimeter = 2(3y+1) + 2(5x) = 44. Can you simplify the perimeter equation?**",
-        "fr": "**Aire = L × l = (3y+1)(5x) = 120. Périmètre = 2(3y+1) + 2(5x) = 44. Peux-tu simplifier l’équation du périmètre?**"
+        "en": "**What expressions from the diagram represent the figure's full length and full width?**",
+        "fr": "**Quelles expressions du diagramme représentent la longueur complète et la largeur complète de la figure?**"
       },
       "options": {
-        "en": "Distribute and collect like terms.",
-        "fr": "Développe et regroupe les termes semblables."
+        "en": "Add aligned labels, then connect those dimensions to area and perimeter.",
+        "fr": "Additionne les étiquettes alignées, puis relie ces dimensions à l'aire et au périmètre."
       }
     },
     "engagement_response": {
@@ -130,18 +130,22 @@
   "guardrails": {
     "leakage_patterns": {
       "en": [
-        "x = 2.4",
-        "y = 3",
-        "x = 2",
-        "y = 3.67",
-        "both solutions"
+        "x = 2.4, y = 3",
+        "x=2.4, y=3",
+        "x = 2, y = 3.67",
+        "x = 2, y = 11/3",
+        "x=2, y=11/3",
+        "possible numerical values for x and y are 2.4 and 3 and 2 and 3.7",
+        "both solution pairs"
       ],
       "fr": [
-        "x = 2,4",
-        "y = 3",
-        "x = 2",
-        "y = 3,67",
-        "les deux solutions"
+        "x = 2,4, y = 3",
+        "x=2,4, y=3",
+        "x = 2, y = 3,67",
+        "x = 2, y = 11/3",
+        "x=2, y=11/3",
+        "valeurs numériques possibles de x et y sont 2,4 et 3 et 2 et 3,7",
+        "les deux couples solutions"
       ]
     }
   },
@@ -176,22 +180,84 @@
       },
       "evidence_keywords": {
         "en": [
-          "area",
-          "perimeter",
-          "system",
+          "length times width",
+          "l times w",
+          "area is length times width",
+          "area and perimeter",
+          "dimensions are 3y+1 by 5x",
+          "dimensions are 3y + 1 by 5x",
+          "area = 5x(3y+1)",
+          "area = 5x(3y + 1)",
+          "5x times 3y+1",
+          "5x times 3y + 1",
+          "(3y+1)(5x)",
+          "(3y + 1)(5x)",
+          "(3y+1)(5x) = 120",
+          "(3y + 1)(5x) = 120",
+          "(3y+1)(5x) equals 120",
+          "(3y + 1)(5x) equals 120",
+          "(5x)(3y+1) = 120",
+          "(5x)(3y + 1) = 120",
+          "(5x)(3y+1) equals 120",
+          "(5x)(3y + 1) equals 120",
+          "5x(3y+1) = 120",
+          "5x(3y + 1) = 120",
+          "5x(3y+1) equals 120",
+          "5x(3y + 1) equals 120",
+          "15xy + 5x = 120",
+          "15xy + 5x equals 120",
+          "perimeter is 2",
           "two equations",
-          "x and y"
+          "two unknowns"
         ],
         "fr": [
-          "aire",
-          "périmètre",
-          "système",
+          "longueur fois largeur",
+          "l fois w",
+          "l'aire est longueur fois largeur",
+          "aire et périmètre",
+          "dimensions sont 3y+1 par 5x",
+          "dimensions sont 3y + 1 par 5x",
+          "aire = 5x(3y+1)",
+          "aire = 5x(3y + 1)",
+          "5x fois 3y+1",
+          "5x fois 3y + 1",
+          "(3y+1)(5x)",
+          "(3y + 1)(5x)",
+          "(3y+1)(5x) = 120",
+          "(3y + 1)(5x) = 120",
+          "(3y+1)(5x) égale 120",
+          "(3y + 1)(5x) égale 120",
+          "(5x)(3y+1) = 120",
+          "(5x)(3y + 1) = 120",
+          "(5x)(3y+1) égale 120",
+          "(5x)(3y + 1) égale 120",
+          "5x(3y+1) = 120",
+          "5x(3y + 1) = 120",
+          "5x(3y+1) égale 120",
+          "5x(3y + 1) égale 120",
+          "15xy + 5x = 120",
+          "15xy + 5x égale 120",
+          "le périmètre est 2",
           "deux équations",
-          "x et y"
+          "deux inconnues"
         ]
       },
       "depends_on": [],
       "state": "UNLIT",
+      "misconceptions": {
+        "3x": {
+          "en": "Careful: the three written x labels are not the whole height. The matching tick marks show two more vertical sections congruent to x, so the full vertical dimension is 5x.",
+          "fr": "Attention : les trois étiquettes x écrites ne représentent pas toute la hauteur. Les marques d'égalité indiquent deux autres sections verticales congruentes à x, donc la dimension verticale complète est 5x."
+        },
+        "(3x)(3y+1)": {
+          "en": "That treats the height as only 3x. Use the tick marks too: the full vertical dimension is 5x, so the area setup uses (3y+1)(5x).",
+          "fr": "Cela traite la hauteur comme seulement 3x. Utilise aussi les marques d'égalité : la dimension verticale complète est 5x, donc l'aire se pose avec (3y+1)(5x)."
+        },
+        "x + y = 7": {
+          "en": "That perimeter equation comes from using 3x as the height. The source diagram's tick marks give a full height of 5x, so the perimeter equation simplifies to 10x + 6y = 42.",
+          "fr": "Cette équation de périmètre vient de l'utilisation de 3x comme hauteur. Les marques d'égalité du diagramme source donnent une hauteur complète de 5x, donc l'équation du périmètre se simplifie à 10x + 6y = 42."
+        }
+      },
       "formula_explanation": {
         "en": "Two unknowns (x, y) need two equations:\n1. Area = L × W = 120\n2. Perimeter = 2L + 2W = 44",
         "fr": "Deux inconnues (x, y) nécessitent deux équations :\n1. Aire = L × l = 120\n2. Périmètre = 2L + 2l = 44"
@@ -204,14 +270,42 @@
       },
       "evidence_keywords": {
         "en": [
-          "15xy + 5x",
+          "15xy + 5x = 120",
+          "(3y+1)(5x)",
+          "(3y + 1)(5x)",
           "(3y+1)(5x) = 120",
-          "area equation"
+          "(3y + 1)(5x) = 120",
+          "(5x)(3y+1)",
+          "(5x)(3y + 1)",
+          "(5x)(3y+1) = 120",
+          "(5x)(3y + 1) = 120",
+          "(5x)(3y+1) equals 120",
+          "(5x)(3y + 1) equals 120",
+          "5x(3y+1) = 120",
+          "5x(3y + 1) = 120",
+          "5x(3y+1) equals 120",
+          "5x(3y + 1) equals 120",
+          "5x times (3y+1)",
+          "5x times (3y + 1)"
         ],
         "fr": [
-          "15xy + 5x",
+          "15xy + 5x = 120",
+          "(3y+1)(5x)",
+          "(3y + 1)(5x)",
           "(3y+1)(5x) = 120",
-          "équation d'aire"
+          "(3y + 1)(5x) = 120",
+          "(5x)(3y+1)",
+          "(5x)(3y + 1)",
+          "(5x)(3y+1) = 120",
+          "(5x)(3y + 1) = 120",
+          "(5x)(3y+1) égale 120",
+          "(5x)(3y + 1) égale 120",
+          "5x(3y+1) = 120",
+          "5x(3y + 1) = 120",
+          "5x(3y+1) égale 120",
+          "5x(3y + 1) égale 120",
+          "5x fois (3y+1)",
+          "5x fois (3y + 1)"
         ]
       },
       "depends_on": [
@@ -230,14 +324,40 @@
       },
       "evidence_keywords": {
         "en": [
+          "2(3y+1) + 2(5x) = 44",
+          "2(3y + 1) + 2(5x) = 44",
+          "2(5x) + 2(3y+1) = 44",
+          "2(5x) + 2(3y + 1) = 44",
+          "2(5x + 3y+1) = 44",
+          "2(5x + 3y + 1) = 44",
+          "2(3y+1 + 5x) = 44",
+          "6y + 2 + 10x = 44",
+          "10x + 6y + 2 = 44",
+          "10x + 6y + 2 equals 44",
           "10x + 6y = 42",
-          "perimeter",
-          "6y + 10x"
+          "10x + 6y equals 42",
+          "6y + 10x = 42",
+          "6y + 10x equals 42",
+          "3y + 5x = 21",
+          "5x + 3y = 21"
         ],
         "fr": [
+          "2(3y+1) + 2(5x) = 44",
+          "2(3y + 1) + 2(5x) = 44",
+          "2(5x) + 2(3y+1) = 44",
+          "2(5x) + 2(3y + 1) = 44",
+          "2(5x + 3y+1) = 44",
+          "2(5x + 3y + 1) = 44",
+          "2(3y+1 + 5x) = 44",
+          "6y + 2 + 10x = 44",
+          "10x + 6y + 2 = 44",
+          "10x + 6y + 2 égale 44",
           "10x + 6y = 42",
-          "périmètre",
-          "6y + 10x"
+          "10x + 6y égale 42",
+          "6y + 10x = 42",
+          "6y + 10x égale 42",
+          "3y + 5x = 21",
+          "5x + 3y = 21"
         ]
       },
       "depends_on": [
@@ -247,23 +367,65 @@
       "formula_explanation": {
         "en": "P = 2(3y+1) + 2(5x) = 6y + 2 + 10x = 44\n10x + 6y = 42",
         "fr": "P = 2(3y+1) + 2(5x) = 6y + 2 + 10x = 44\n10x + 6y = 42"
+      },
+      "misconceptions": {
+        "4x + 3y = 21": {
+          "en": "That counts internal partition lines as if they were part of the perimeter. The source figure is one full outer rectangle divided inside; use only the outer boundary: 2(5x) + 2(3y+1) = 44, so 10x + 6y = 42.",
+          "fr": "Cela compte des lignes de séparation internes comme si elles faisaient partie du périmètre. La figure source est un rectangle extérieur complet divisé à l'intérieur; utilise seulement le contour extérieur : 2(5x) + 2(3y+1) = 44, donc 10x + 6y = 42."
+        },
+        "8x + 6y = 42": {
+          "en": "That includes internal partition edges. For this source figure, the perimeter is the outer rectangle only: 2(5x) + 2(3y+1) = 44, which simplifies to 10x + 6y = 42.",
+          "fr": "Cela inclut des arêtes internes. Pour cette figure source, le périmètre est seulement celui du rectangle extérieur : 2(5x) + 2(3y+1) = 44, ce qui se simplifie à 10x + 6y = 42."
+        },
+        "indentation": {
+          "en": "Treat the interior lines as partitions of one rectangle, not as cutout edges. The perimeter uses only the outer boundary: 2(5x) + 2(3y+1) = 44.",
+          "fr": "Traite les lignes intérieures comme des séparations d'un seul rectangle, pas comme des bords d'encoche. Le périmètre utilise seulement le contour extérieur : 2(5x) + 2(3y+1) = 44."
+        },
+        "cutouts": {
+          "en": "The source solution treats this as one full outer rectangle partitioned inside, not as missing cutout area. Use outer dimensions 5x and 3y+1 for both area and perimeter.",
+          "fr": "La solution source traite cela comme un rectangle extérieur complet divisé à l'intérieur, pas comme une aire avec des découpes manquantes. Utilise les dimensions extérieures 5x et 3y+1 pour l'aire et le périmètre."
+        }
       }
     },
     "isolates_y": {
       "description": {
-        "en": "gets y = 7 − (5/3)x from the perimeter equation",
-        "fr": "obtient y = 7 − (5/3)x à partir de l'équation du périmètre"
+        "en": "isolates one variable from the perimeter equation",
+        "fr": "isole une variable à partir de l'équation du périmètre"
       },
       "evidence_keywords": {
         "en": [
           "y = 7 − (5/3)x",
-          "isolate y",
-          "6y = 42 − 10x"
+          "y = 7 - (5/3)x",
+          "6y = 42 − 10x",
+          "6y = 42 - 10x",
+          "y = (42 - 10x)/6",
+          "y = (42 - 10x) / 6",
+          "3y = 21 - 5x",
+          "y = (21 - 5x)/3",
+          "y = (21 - 5x) / 3",
+          "10x = 42 - 6y",
+          "5x = 21 - 3y",
+          "x = (42 - 6y)/10",
+          "x = (42 - 6y) / 10",
+          "x = (21 - 3y)/5",
+          "x = (21 - 3y) / 5"
         ],
         "fr": [
           "y = 7 − (5/3)x",
-          "isoler y",
-          "6y = 42 − 10x"
+          "y = 7 - (5/3)x",
+          "6y = 42 − 10x",
+          "6y = 42 - 10x",
+          "y = (42 - 10x)/6",
+          "y = (42 - 10x) / 6",
+          "3y = 21 - 5x",
+          "y = (21 - 5x)/3",
+          "y = (21 - 5x) / 3",
+          "10x = 42 - 6y",
+          "5x = 21 - 3y",
+          "x = (42 - 6y)/10",
+          "x = (42 - 6y) / 10",
+          "x = (21 - 3y)/5",
+          "x = (21 - 3y) / 5"
         ]
       },
       "depends_on": [
@@ -271,27 +433,61 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "10x + 6y = 42\n6y = 42 − 10x\ny = 7 − (5/3)x",
-        "fr": "10x + 6y = 42\n6y = 42 − 10x\ny = 7 − (5/3)x"
+        "en": "10x + 6y = 42\nEither isolate y: y = 7 − (5/3)x\nor isolate x: x = (21 − 3y)/5.",
+        "fr": "10x + 6y = 42\nOn peut isoler y : y = 7 − (5/3)x\nou isoler x : x = (21 − 3y)/5."
       }
     },
     "substitutes_into_area": {
       "description": {
-        "en": "substitutes y into area equation to get −25x² + 110x − 120 = 0",
-        "fr": "substitue y dans l’équation de l’aire pour obtenir −25x² + 110x − 120 = 0"
+        "en": "substitutes the isolated variable into the area equation to get a quadratic",
+        "fr": "substitue la variable isolée dans l’équation de l’aire pour obtenir une équation quadratique"
       },
       "evidence_keywords": {
         "en": [
-          "−25x²",
-          "110x",
-          "substitute",
-          "one variable"
+          "(22 - 5x)(5x) = 120",
+          "5x * (22 - 5x) = 120",
+          "5x times (3(7 - 5/3 x) + 1) = 120",
+          "5x times (22 - 5x)",
+          "15x(7 - 5/3 x) + 5x = 120",
+          "15x(7 − 5x/3) + 5x = 120",
+          "110x - 25x^2 = 120",
+          "105x - 25x^2 + 5x = 120",
+          "105x − 25x² + 5x = 120",
+          "-25x^2 + 110x - 120 = 0",
+          "−25x² + 110x − 120 = 0",
+          "25x^2 - 110x + 120 = 0",
+          "-5x^2 + 22x - 24 = 0",
+          "5x^2 - 22x + 24 = 0",
+          "(3y+1)(21-3y) = 120",
+          "(3y + 1)(21 - 3y) = 120",
+          "(21 - 3y)(3y + 1) = 120",
+          "63y + 21 - 9y^2 - 3y = 120",
+          "60y + 21 - 9y^2 = 120",
+          "-9y^2 + 60y - 99 = 0",
+          "9y^2 - 60y + 99 = 0"
         ],
         "fr": [
-          "−25x²",
-          "110x",
-          "substituer",
-          "une variable"
+          "(22 - 5x)(5x) = 120",
+          "5x * (22 - 5x) = 120",
+          "5x fois (3(7 - 5/3 x) + 1) = 120",
+          "5x fois (22 - 5x)",
+          "15x(7 - 5/3 x) + 5x = 120",
+          "15x(7 − 5x/3) + 5x = 120",
+          "110x - 25x^2 = 120",
+          "105x - 25x^2 + 5x = 120",
+          "105x − 25x² + 5x = 120",
+          "-25x^2 + 110x - 120 = 0",
+          "−25x² + 110x − 120 = 0",
+          "25x^2 - 110x + 120 = 0",
+          "-5x^2 + 22x - 24 = 0",
+          "5x^2 - 22x + 24 = 0",
+          "(3y+1)(21-3y) = 120",
+          "(3y + 1)(21 - 3y) = 120",
+          "(21 - 3y)(3y + 1) = 120",
+          "63y + 21 - 9y^2 - 3y = 120",
+          "60y + 21 - 9y^2 = 120",
+          "-9y^2 + 60y - 99 = 0",
+          "9y^2 - 60y + 99 = 0"
         ]
       },
       "depends_on": [
@@ -300,8 +496,8 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "15x(7 − 5x/3) + 5x = 120\n105x − 25x² + 5x = 120\n−25x² + 110x − 120 = 0\nDivide by −25: x² − 4.4x + 4.8 = 0",
-        "fr": "15x(7 − 5x/3) + 5x = 120\n105x − 25x² + 5x = 120\n−25x² + 110x − 120 = 0\nDiviser par −25 : x² − 4,4x + 4,8 = 0"
+        "en": "Using y = 7 − (5/3)x gives −25x² + 110x − 120 = 0.\nUsing x = (21 − 3y)/5 gives 9y² − 60y + 99 = 0.",
+        "fr": "Avec y = 7 − (5/3)x, on obtient −25x² + 110x − 120 = 0.\nAvec x = (21 − 3y)/5, on obtient 9y² − 60y + 99 = 0."
       }
     },
     "solves_quadratic": {
@@ -311,16 +507,38 @@
       },
       "evidence_keywords": {
         "en": [
-          "2.4",
+          "x = 2.4",
           "x = 2",
+          "x = 12/5",
+          "x = 24/10",
+          "x = 20/10",
+          "x could be 2.4 or 2",
+          "(5x - 12)(x - 2)",
+          "discriminant is 4",
+          "22 ± 2",
           "4.4 ± 0.4",
-          "quadratic formula"
+          "(3y - 11)(y - 3)",
+          "3y^2 - 20y + 33 = 0",
+          "60 ± 6",
+          "y = 11/3",
+          "y = 3"
         ],
         "fr": [
-          "2,4",
+          "x = 2,4",
           "x = 2",
+          "x = 12/5",
+          "x = 24/10",
+          "x = 20/10",
+          "x pourrait être 2,4 ou 2",
+          "(5x - 12)(x - 2)",
+          "discriminant est 4",
+          "22 ± 2",
           "4,4 ± 0,4",
-          "formule quadratique"
+          "(3y - 11)(y - 3)",
+          "3y^2 - 20y + 33 = 0",
+          "60 ± 6",
+          "y = 11/3",
+          "y = 3"
         ]
       },
       "depends_on": [
@@ -334,21 +552,57 @@
     },
     "finds_y_values": {
       "description": {
-        "en": "substitutes back to find y = 3 (when x=2.4) and y ≈ 3.67 (when x=2)",
-        "fr": "substitue en retour pour trouver y = 3 (quand x=2,4) et y ≈ 3,67 (quand x=2)"
+        "en": "substitutes back to complete both solution pairs",
+        "fr": "substitue en retour pour compléter les deux couples solutions"
       },
       "evidence_keywords": {
         "en": [
-          "y = 3",
-          "y ≈ 3.67",
-          "3.7",
-          "substitute back"
+          "(x=2, y=11/3)",
+          "(x = 2, y = 11/3)",
+          "(x=2, y≈3.67)",
+          "(x = 2, y ≈ 3.67)",
+          "x=2 and y=11/3",
+          "x = 2 and y = 11/3",
+          "x=2 and y is 11/3",
+          "x = 2 and y is 11/3",
+          "y=11/3 and x=2",
+          "y = 11/3 and x = 2",
+          "for y=3, x = 2.4",
+          "for y = 3, x = 2.4",
+          "for y=11/3, x = 2",
+          "for y = 11/3, x = 2",
+          "for y=3, x = 4.2 - 0.6(3)",
+          "for y=11/3, x = 4.2 - 0.6(11/3)",
+          "4.2 - 2.2 = 2.0",
+          "x is 2.4 or 2.0",
+          "(x=2.4, y=3) and (x=2, y=11/3)",
+          "(x=2, y=11/3) and (x=2.4, y=3)",
+          "(2, 11/3) and (12/5, 3)",
+          "(12/5, 3) and (2, 11/3)"
         ],
         "fr": [
-          "y = 3",
-          "y ≈ 3,67",
-          "3,7",
-          "substituer en retour"
+          "(x=2, y=11/3)",
+          "(x = 2, y = 11/3)",
+          "(x=2, y≈3,67)",
+          "(x = 2, y ≈ 3,67)",
+          "x=2 et y=11/3",
+          "x = 2 et y = 11/3",
+          "x=2 et y est 11/3",
+          "x = 2 et y est 11/3",
+          "y=11/3 et x=2",
+          "y = 11/3 et x = 2",
+          "pour y=3, x = 2,4",
+          "pour y = 3, x = 2,4",
+          "pour y=11/3, x = 2",
+          "pour y = 11/3, x = 2",
+          "pour y=3, x = 4,2 - 0,6(3)",
+          "pour y=11/3, x = 4,2 - 0,6(11/3)",
+          "4,2 - 2,2 = 2,0",
+          "x est 2,4 ou 2,0",
+          "(x=2,4, y=3) et (x=2, y=11/3)",
+          "(x=2, y=11/3) et (x=2,4, y=3)",
+          "(2, 11/3) et (12/5, 3)",
+          "(12/5, 3) et (2, 11/3)"
         ]
       },
       "depends_on": [
@@ -370,8 +624,8 @@
     "svg": "<svg viewBox=\"-30 -25 310 270\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"0\" y=\"160\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"0\" y=\"80\" width=\"60\" height=\"60\" fill=\"white\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"170\" y=\"0\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"170\" y=\"160\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"190\" y=\"80\" width=\"60\" height=\"60\" fill=\"white\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"80\" y1=\"0\" x2=\"170\" y2=\"0\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"80\" y1=\"220\" x2=\"170\" y2=\"220\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"-7\" y1=\"75\" x2=\"7\" y2=\"65\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"-7\" y1=\"155\" x2=\"7\" y2=\"145\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"73\" y1=\"7\" x2=\"87\" y2=\"-7\" stroke=\"black\" stroke-width=\"1\"/>\n<g font-family=\"sans-serif\" font-size=\"14px\" font-weight=\"normal\" font-style=\"normal\" fill=\"black\">\n<text x=\"40\" y=\"-12\" text-anchor=\"middle\">y</text>\n<text x=\"125\" y=\"-12\" text-anchor=\"middle\">y+1</text>\n<text x=\"210\" y=\"-12\" text-anchor=\"middle\">y</text>\n<text x=\"-18\" y=\"35\" text-anchor=\"end\">x</text>\n<text x=\"-18\" y=\"115\" text-anchor=\"end\">x</text>\n<text x=\"-18\" y=\"195\" text-anchor=\"end\">x</text>\n</g>\n</svg>",
     "image_file": "sec4/questions_image28.png",
     "description": {
-      "en": "Stepped composite diagram traced from the Q20 source image: four shaded corner rectangles, side middle white rectangles, and a central white vertical section with top labels y, y+1, y and three x labels on the left side.",
-      "fr": "Diagramme composite étagé tracé d'après l'image source du Q20 : quatre rectangles d'angle ombrés, des rectangles blancs centraux sur les côtés et une section verticale centrale blanche avec les étiquettes du haut y, y+1, y et trois étiquettes x sur le côté gauche."
+      "en": "Q20 source diagram: one full outer rectangle partitioned by internal lines into shaded and white rectangular regions; the interior lines are subdivisions, not cutout edges. The top is split into y, y+1, y, so the full horizontal dimension is 3y+1. The left side shows three x labels plus two matching tick-marked vertical sections congruent to x, so the full vertical dimension used by the source solution is 5x. Perimeter uses only the outer rectangle boundary.",
+      "fr": "Diagramme source du Q20 : un rectangle extérieur complet divisé par des lignes internes en régions rectangulaires ombrées et blanches; les lignes intérieures sont des subdivisions, pas des bords de découpe. Le haut est divisé en y, y+1, y, donc la dimension horizontale complète est 3y+1. Le côté gauche montre trois étiquettes x plus deux sections verticales marquées comme congruentes à x, donc la dimension verticale complète utilisée par la solution source est 5x. Le périmètre utilise seulement le contour du rectangle extérieur."
     }
   },
   "concept_tag": {
@@ -395,7 +649,7 @@
         "reviewed": false
       },
       "problem_text": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "strategy_overview": {
@@ -471,19 +725,19 @@
         "reviewed": false
       },
       "conversation_anchors.intro_hook": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.opening": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.first_question": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.options": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "conversation_anchors.engagement_response.empathy": {
@@ -519,11 +773,11 @@
         "reviewed": false
       },
       "diagram.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
@@ -534,8 +788,12 @@
         "source": "llm:deepseek:deepseek-v4-pro",
         "reviewed": false
       },
+      "concepts.understands_goal.misconceptions": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
       "concepts.writes_area_equation.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.writes_area_equation.description": {
@@ -547,7 +805,7 @@
         "reviewed": false
       },
       "concepts.writes_perimeter_equation.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.writes_perimeter_equation.description": {
@@ -558,8 +816,12 @@
         "source": "llm:deepseek:deepseek-v4-pro",
         "reviewed": false
       },
+      "concepts.writes_perimeter_equation.misconceptions": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
       "concepts.isolates_y.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.isolates_y.description": {
@@ -571,7 +833,7 @@
         "reviewed": false
       },
       "concepts.substitutes_into_area.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.substitutes_into_area.description": {
@@ -583,7 +845,7 @@
         "reviewed": false
       },
       "concepts.solves_quadratic.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.solves_quadratic.description": {
@@ -595,7 +857,7 @@
         "reviewed": false
       },
       "concepts.finds_y_values.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.finds_y_values.description": {
@@ -611,7 +873,7 @@
         "reviewed": false
       },
       "guardrails.leakage_patterns": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       }
     }

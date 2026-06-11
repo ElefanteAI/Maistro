@@ -163,6 +163,7 @@
     "understands_goal",
     "writes_area_equation_a",
     "simplifies_perimeter_b",
+    "substitutes_into_area",
     "substitutes_and_solves",
     "rejects_negative",
     "finds_b_area",
@@ -271,15 +272,51 @@
         "fr": "2(x−y) + 2(x+5) = 98\n4x − 2y + 10 = 98\n4x − 2y = 88\ny = 2x − 44"
       }
     },
-    "substitutes_and_solves": {
+    "substitutes_into_area": {
       "description": {
-        "en": "substitutes y into A's equation, factors to get (x−30)(x+13) = 0",
-        "fr": "substitue y dans l'équation de A, factorise pour obtenir (x−30)(x+13) = 0"
+        "en": "substitutes y = 2x − 44 into A's area equation and expands",
+        "fr": "substitue y = 2x − 44 dans l'équation d'aire de A et développe"
       },
       "evidence_keywords": {
         "en": [
+          "(2x-42)(x+4)=612",
+          "(2x - 42)(x + 4) = 612",
+          "2x^2 + 8x - 42x - 168 = 612",
+          "2x^2 - 34x - 168 = 612",
+          "2x squared minus 34x minus 168 equals 612",
+          "2x - 42"
+        ],
+        "fr": [
+          "(2x-42)(x+4)=612",
+          "(2x - 42)(x + 4) = 612",
+          "2x^2 + 8x - 42x - 168 = 612",
+          "2x^2 - 34x - 168 = 612",
+          "2x carré moins 34x moins 168 égale 612",
+          "2x - 42"
+        ]
+      },
+      "depends_on": [
+        "writes_area_equation_a",
+        "simplifies_perimeter_b"
+      ],
+      "state": "BLOCKED",
+      "formula_explanation": {
+        "en": "Substitute y = 2x − 44 into (y+2)(x+4) = 612:\n(2x − 44 + 2)(x+4) = 612\n(2x − 42)(x+4) = 612\n2x² − 34x − 168 = 612",
+        "fr": "Substitue y = 2x − 44 dans (y+2)(x+4) = 612 :\n(2x − 44 + 2)(x+4) = 612\n(2x − 42)(x+4) = 612\n2x² − 34x − 168 = 612"
+      }
+    },
+    "substitutes_and_solves": {
+      "description": {
+        "en": "sets the quadratic equal to zero and factors to get (x−30)(x+13) = 0",
+        "fr": "met la quadratique égale à zéro et factorise pour obtenir (x−30)(x+13) = 0"
+      },
+      "evidence_keywords": {
+        "en": [
+          "2x² − 34x − 780 = 0",
           "x² − 17x − 390",
+          "2x^2 - 34x - 780 = 0",
           "(x−30)(x+13)",
+          "(x - 30)(x + 13)",
           "x = 30",
           "x^2 - 17x - 390",
           "(x-30)(x+13)",
@@ -287,8 +324,11 @@
           "factor"
         ],
         "fr": [
+          "2x² − 34x − 780 = 0",
           "x² − 17x − 390",
+          "2x^2 - 34x - 780 = 0",
           "(x−30)(x+13)",
+          "(x - 30)(x + 13)",
           "x = 30",
           "x^2 - 17x - 390",
           "(x-30)(x+13)",
@@ -297,8 +337,7 @@
         ]
       },
       "depends_on": [
-        "writes_area_equation_a",
-        "simplifies_perimeter_b"
+        "substitutes_into_area"
       ],
       "state": "BLOCKED",
       "formula_explanation": {
@@ -609,12 +648,24 @@
         "source": "llm:deepseek:deepseek-v4-pro",
         "reviewed": false
       },
+      "concepts.substitutes_into_area.evidence_keywords": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.substitutes_into_area.description": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
+      "concepts.substitutes_into_area.formula_explanation": {
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "reviewed": false
+      },
       "concepts.substitutes_and_solves.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.substitutes_and_solves.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
         "reviewed": false
       },
       "concepts.substitutes_and_solves.formula_explanation": {

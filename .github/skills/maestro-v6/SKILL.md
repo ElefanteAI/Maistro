@@ -130,6 +130,7 @@ Hard rules:
 - `problem_text` must not include computed values or diagram-only data.
 - SVGs must not show derived quantities, solving hints, or answer-bearing coordinates.
 - `guardrails.leakage_patterns` must cover direct spoilers.
+- If the final answer is also a required intermediate factor or expression, guard only final-answer contexts (for example "answer is ..." or "final denominator is ..."), not the bare intermediate.
 
 ### Phase 3 — Concept Graph Audit
 
@@ -139,7 +140,10 @@ Rules:
 - final-answer concepts belong at the end of the graph.
 - Concepts must be granular enough that one statement does not light half the problem.
 - Short keywords need boundary-safe matching.
+- Single factors or short math fragments are only valid evidence when boundary-safe and not reused by another step; prefer full source-valid factored forms.
 - Each concept should have multiple robust evidence phrases, not one brittle substring.
+- Known misconception keys are deterministic gates for blocked concepts. If a cloud tutor accepts a matched wrong route, fix the misconception routing or key before adding prompt prose.
+- Misconception keys must be phrase-specific wrong assertions. Do not use bare values or fragments if correct reasoning can mention them as givens, intermediates, or rejected alternatives.
 
 Questions to ask:
 - Could a lazy "idk" light anything?
@@ -166,12 +170,23 @@ Acceptance target:
 - leakage hits `0`
 - runtime errors `0`
 - fail verdicts `0`
+- premature completion turns `0`
 - turns no more than about `2x` concept count
 - stale turns no more than `30%`
 - max stale streak below `3`
 - concepts per turn at least `0.4`
 
 After saving a run, execute `node student-engine/report.js <saved-json> --markdown` and read every KPI row. If the report has a `fail` KPI, fix that before declaring the cartridge clean. If it has a `review` KPI, document whether it is flow-improvement work or accepted risk.
+
+### Phase 6 — Documentation Closeout
+
+Before pausing, switching targets, or declaring an iteration done:
+
+- Update the existing owner document; do not create a new doc unless `docs/README.md` has no owner for the question.
+- Record the active saved report used for prioritization.
+- Record source gate evidence, failed transcript signal, root cause, narrow change, proof file, hard-gate result, review risks, assumptions, and next resume point.
+- Keep older proof files historical. Add a follow-up entry when a newer enhanced audit exposes a narrower failure.
+- If a systemic rule changed, update this skill and `docs/developer/version-history.md` in the same change.
 
 ## 5. SVG Protocol — HALT, INVENTORY, BUILD, VERIFY
 
@@ -285,6 +300,8 @@ Graph rules:
 
 Session rules:
 - Tutoring must end cleanly after mastery and reflection.
+- Completion or reflection language is allowed only when `all_lit` is true.
+- If the tutor accepts work as correct but `lit_count` does not advance, classify it as tutor/graph desync before editing evidence.
 - Avoid endless post-mastery conversation loops.
 
 ## 8. Install and Launch Cleanliness

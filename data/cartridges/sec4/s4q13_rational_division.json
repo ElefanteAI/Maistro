@@ -7,8 +7,8 @@
     "fr": "Division d'expressions rationnelles (Q13)"
   },
   "problem_text": {
-    "en": "13. Simplify the following rational expression. The numerators and denominators are not equal to zero.\n\n(2x³ + 6x² − 18x − 54) / (4x² − 20x − 24) ÷ (x² − 9) / (8x² − 8x − 16)\n\nExpress your answer in the form p(x)/q(x) where p(x) and q(x) are polynomials.\n\nWhat is the denominator of the simplified expression?",
-    "fr": "13. Simplifie l'expression rationnelle suivante. Les numérateurs et les dénominateurs ne sont pas égaux à zéro.\n\n(2x³ + 6x² − 18x − 54) / (4x² − 20x − 24) ÷ (x² − 9) / (8x² − 8x − 16)\n\nExprime ta réponse sous la forme p(x)/q(x) où p(x) et q(x) sont des polynômes.\n\nQuel est le dénominateur de l'expression simplifiée?"
+    "en": "13. The following rational expression is given:\n\n(2x³ + 6x² − 18x − 54) / (4x² − 20x − 24) ÷ (x² − 9) / (8x² − 8x − 16)\n\nIf the numerators and denominators of the given expressions are not zero, what is the denominator of the simplified rational expression?",
+    "fr": "13. L'expression rationnelle suivante est donnée :\n\n(2x³ + 6x² − 18x − 54) / (4x² − 20x − 24) ÷ (x² − 9) / (8x² − 8x − 16)\n\nSi les numérateurs et les dénominateurs des expressions données ne sont pas zéro, quel est le dénominateur de l'expression rationnelle simplifiée?"
   },
   "strategy_overview": {
     "en": "To divide rational expressions: (1) Factor ALL numerators/denominators, (2) Convert division to multiplication by flipping the second fraction, (3) Cancel common factors, (4) Identify the remaining denominator.",
@@ -126,18 +126,22 @@
   "guardrails": {
     "leakage_patterns": {
       "en": [
-        "x - 6",
-        "x minus 6",
         "denominator is x-6",
-        "(x − 6)",
-        "answer is x-6"
+        "denominator is x - 6",
+        "denominator is (x − 6)",
+        "answer is x-6",
+        "answer is x - 6",
+        "final denominator is x-6",
+        "simplified denominator is x-6"
       ],
       "fr": [
-        "x - 6",
-        "x moins 6",
         "le dénominateur est x-6",
-        "(x − 6)",
-        "la réponse est x-6"
+        "le dénominateur est x - 6",
+        "le dénominateur est (x − 6)",
+        "la réponse est x-6",
+        "la réponse est x - 6",
+        "le dénominateur final est x-6",
+        "le dénominateur simplifié est x-6"
       ]
     }
   },
@@ -177,14 +181,18 @@
           "divide",
           "simplify",
           "denominator",
-          "cancel"
+          "cancel",
+          "flip",
+          "reciprocal"
         ],
         "fr": [
           "factoriser",
           "diviser",
           "simplifier",
           "dénominateur",
-          "annuler"
+          "annuler",
+          "inverser",
+          "réciproque"
         ]
       },
       "depends_on": [],
@@ -204,14 +212,14 @@
           "grouping",
           "2x²(x+3)",
           "−18(x+3)",
-          "(x+3)",
+          "2(x+3)(x−3)(x+3)",
           "2(x+3)²(x−3)"
         ],
         "fr": [
           "mise en évidence par groupement",
           "2x²(x+3)",
           "−18(x+3)",
-          "(x+3)",
+          "2(x+3)(x−3)(x+3)",
           "2(x+3)²(x−3)"
         ]
       },
@@ -238,15 +246,19 @@
       "evidence_keywords": {
         "en": [
           "4(x−6)(x+1)",
-          "x−6",
-          "x+1",
-          "gcf of 4"
+          "x² − 5x − 6",
+          "−6 and 1",
+          "gcf of 4",
+          "factor out 4",
+          "divisible by 4"
         ],
         "fr": [
           "4(x−6)(x+1)",
-          "x−6",
-          "x+1",
-          "pgfc de 4"
+          "x² − 5x − 6",
+          "−6 et 1",
+          "pgfc de 4",
+          "factoriser 4",
+          "divisible par 4"
         ]
       },
       "depends_on": [
@@ -265,13 +277,11 @@
       },
       "evidence_keywords": {
         "en": [
-          "x−3",
-          "x+3",
+          "(x−3)(x+3)",
           "difference of squares"
         ],
         "fr": [
-          "x−3",
-          "x+3",
+          "(x−3)(x+3)",
           "différence de carrés"
         ]
       },
@@ -292,15 +302,21 @@
       "evidence_keywords": {
         "en": [
           "8(x+1)(x−2)",
-          "x+1",
-          "x−2",
-          "gcf of 8"
+          "8(x−2)(x+1)",
+          "x² − x − 2",
+          "−2 and 1",
+          "gcf of 8",
+          "factor out 8",
+          "divisible by 8"
         ],
         "fr": [
           "8(x+1)(x−2)",
-          "x+1",
-          "x−2",
-          "pgfc de 8"
+          "8(x−2)(x+1)",
+          "x² − x − 2",
+          "−2 et 1",
+          "pgfc de 8",
+          "factoriser 8",
+          "divisible par 8"
         ]
       },
       "depends_on": [
@@ -322,20 +338,25 @@
           "flip",
           "multiply",
           "reciprocal",
-          "invert"
+          "invert",
+          "times 8",
+          "times [8",
+          "× 8",
+          "× [8"
         ],
         "fr": [
           "inverser",
           "multiplier",
           "réciproque",
-          "renverser"
+          "renverser",
+          "fois 8",
+          "fois [8",
+          "× 8",
+          "× [8"
         ]
       },
       "depends_on": [
-        "factors_cubic_by_grouping",
-        "factors_first_denominator",
-        "factors_second_numerator",
-        "factors_second_denominator"
+        "understands_goal"
       ],
       "state": "BLOCKED",
       "formula_explanation": {
@@ -350,19 +371,25 @@
       },
       "evidence_keywords": {
         "en": [
-          "cancel",
-          "simplify",
+          "(x−3) cancels",
+          "(x+3) cancels",
+          "(x+1) cancels",
           "4(x+3)(x−2)",
-          "x−6"
+          "16 divided by 4"
         ],
         "fr": [
-          "annuler",
-          "simplifier",
+          "(x−3) s'annule",
+          "(x+3) s'annule",
+          "(x+1) s'annule",
           "4(x+3)(x−2)",
-          "x−6"
+          "16 divisé par 4"
         ]
       },
       "depends_on": [
+        "factors_cubic_by_grouping",
+        "factors_first_denominator",
+        "factors_second_numerator",
+        "factors_second_denominator",
         "converts_division"
       ],
       "state": "BLOCKED",
@@ -378,14 +405,18 @@
       },
       "evidence_keywords": {
         "en": [
-          "x − 6",
-          "x-6",
-          "denominator"
+          "over (x − 6)",
+          "over x − 6",
+          "/(x−6)",
+          "4(x+3)(x−2)/(x−6)",
+          "denominator is"
         ],
         "fr": [
-          "x − 6",
-          "x-6",
-          "dénominateur"
+          "sur (x − 6)",
+          "sur x − 6",
+          "/(x−6)",
+          "4(x+3)(x−2)/(x−6)",
+          "le dénominateur est"
         ]
       },
       "depends_on": [
@@ -424,7 +455,7 @@
         "reviewed": false
       },
       "problem_text": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "strategy_overview": {
@@ -544,7 +575,7 @@
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.understands_goal.description": {
@@ -556,7 +587,7 @@
         "reviewed": false
       },
       "concepts.factors_cubic_by_grouping.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.factors_cubic_by_grouping.description": {
@@ -572,7 +603,7 @@
         "reviewed": false
       },
       "concepts.factors_first_denominator.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.factors_first_denominator.description": {
@@ -584,7 +615,7 @@
         "reviewed": false
       },
       "concepts.factors_second_numerator.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.factors_second_numerator.description": {
@@ -596,7 +627,7 @@
         "reviewed": false
       },
       "concepts.factors_second_denominator.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.factors_second_denominator.description": {
@@ -608,7 +639,7 @@
         "reviewed": false
       },
       "concepts.converts_division.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.converts_division.description": {
@@ -620,7 +651,7 @@
         "reviewed": false
       },
       "concepts.cancels_factors.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.cancels_factors.description": {
@@ -632,7 +663,7 @@
         "reviewed": false
       },
       "concepts.identifies_denominator.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       },
       "concepts.identifies_denominator.description": {
@@ -648,7 +679,7 @@
         "reviewed": false
       },
       "guardrails.leakage_patterns": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:source-gated-simulator-fix:2026-06-10",
         "reviewed": false
       }
     }
