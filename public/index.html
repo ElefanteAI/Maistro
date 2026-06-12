@@ -1397,6 +1397,7 @@
         tutorView: false,
         sessionTurns: 0,
         staleTurns: 0,
+        sessionAnalytics: null,
         conceptsLitThisSession: 0,
         lastLitCount: 0,
         locale: (function () {
@@ -1954,7 +1955,7 @@
         if (!state.questionIds.length) set('#sidebar-count', t('sidebar.loading'));
         set('#kpi-title', t('tracker.analytics_title'));
         set('#kpi-mastery-label', t('kpi.mastery_progress'));
-        set('#kpi-turns-label', t('kpi.conversation'));
+        set('#kpi-turns-label', t('kpi.turns'));
         set('#kpi-momentum-label', t('kpi.momentum'));
         set('#apikey-title', t('session_bar.api_key_modal_title'));
         set('#apikey-body', t('session_bar.api_key_modal_body'));
@@ -2043,6 +2044,7 @@
         state.sessionId = `session-${Date.now()}`;
         state.sessionTurns = 0;
         state.staleTurns = 0;
+        state.sessionAnalytics = null;
         state.conceptsLitThisSession = 0;
         state.lastLitCount = 0;
         setActiveQuestion(id);
@@ -2088,6 +2090,7 @@
         hideTypingIndicator();
 
         state.conceptStates = intro.concept_states || {};
+        state.sessionAnalytics = intro.analytics || null;
         renderConcepts();
         updateProgress(intro.lit_count || 0, intro.total_concepts || 0);
         updateKPIs();
@@ -2133,9 +2136,12 @@
           });
 
           state.conceptStates = data.concept_states || {};
-          state.sessionTurns++;
+          state.sessionAnalytics = data.analytics || null;
           const newLit = data.lit_count || 0;
-          if (newLit === state.lastLitCount) state.staleTurns++;
+          if (!state.sessionAnalytics) {
+            state.sessionTurns++;
+            if (newLit === state.lastLitCount) state.staleTurns++;
+          }
           state.lastLitCount = newLit;
           renderConcepts();
           updateProgress(newLit, data.total_concepts || 0);
@@ -2202,9 +2208,17 @@
 
       // View toggle (Student / Tutor)
       function updateKPIs() {
-        const total = state.currentCartridge?.concept_order?.length || 0;
-        const litCount = Object.values(state.conceptStates).filter(s => s === 'LIT').length;
-        const pct = total > 0 ? Math.round((litCount / total) * 100) : 0;
+        const analytics = state.sessionAnalytics;
+        const total = analytics?.mastery?.total ?? (state.currentCartridge?.concept_order?.length || 0);
+        const litCount = analytics?.mastery?.lit ?? Object.values(state.conceptStates).filter(s => s === 'LIT').length;
+        const pct = analytics?.mastery?.percent ?? (total > 0 ? Math.round((litCount / total) * 100) : 0);
+        const turnCount = analytics?.turns?.student ?? state.sessionTurns;
+        const turnsPerConcept = analytics?.turns?.turns_per_lit_concept;
+        const idleRatio = analytics?.turns?.idle_ratio ?? (turnCount > 0 ? state.staleTurns / turnCount : 0);
+        const idlePct = Math.round(idleRatio * 100);
+        const idleStreak = analytics?.turns?.current_idle_streak ?? 0;
+        const lastDelta = analytics?.mastery?.last_concept_delta ?? 0;
+        const hasTurnsPerConcept = Number.isFinite(turnsPerConcept);
 
         // Mastery ring
         const circumference = 2 * Math.PI * 22; // r=22
@@ -2216,30 +2230,37 @@
         else if (litCount >= total) { masteryTag.textContent = t('kpi.all_mastered'); masteryTag.className = 'kpi-tag tag-gold'; }
         else { masteryTag.textContent = t('kpi.concepts_count', { lit: litCount, total }); masteryTag.className = 'kpi-tag tag-good'; }
 
-        // Turns + efficiency tag
-        document.getElementById('kpi-turns').textContent = state.sessionTurns;
+        // Server-tracked turns + efficiency tag
+        document.getElementById('kpi-turns').textContent = turnCount;
         const turnsTag = document.getElementById('kpi-turns-tag');
-        if (state.sessionTurns === 0) { turnsTag.textContent = t('kpi.turns'); turnsTag.className = 'kpi-tag tag-good'; }
-        else if (litCount > 0 && state.sessionTurns / litCount <= 3) { turnsTag.textContent = t('kpi.efficient'); turnsTag.className = 'kpi-tag tag-good'; }
+        if (turnCount === 0) { turnsTag.textContent = t('kpi.turns'); turnsTag.className = 'kpi-tag tag-good'; }
+        else if (hasTurnsPerConcept && turnsPerConcept <= 2) { turnsTag.textContent = t('kpi.efficient'); turnsTag.className = 'kpi-tag tag-good'; }
+        else if (hasTurnsPerConcept && turnsPerConcept <= 3) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag'; }
         else if (litCount > 0) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag tag-warn'; }
         else { turnsTag.textContent = t('kpi.warming_up'); turnsTag.className = 'kpi-tag'; }
 
-        // Momentum (inverse of stale)
-        const stalePct = state.sessionTurns > 0 ? Math.round((state.staleTurns / state.sessionTurns) * 100) : 0;
+        // Momentum from server-tracked progress, not local browser guesses.
         const momentumBox = document.getElementById('kpi-momentum-box');
         const momentumTag = document.getElementById('kpi-momentum-tag');
-        if (state.sessionTurns === 0) {
+        if (turnCount === 0) {
           document.getElementById('kpi-momentum').textContent = '—';
           momentumBox.className = 'kpi-stat';
           momentumTag.textContent = t('kpi.awaiting_input'); momentumTag.className = 'kpi-tag';
-        } else if (stalePct <= 30) {
-          document.getElementById('kpi-momentum').textContent = t('kpi.flowing');
+        } else if (lastDelta > 0) {
+          document.getElementById('kpi-momentum').textContent = `+${lastDelta}`;
           momentumBox.className = 'kpi-stat good';
-          momentumTag.textContent = t('kpi.great_pace'); momentumTag.className = 'kpi-tag tag-good';
+          momentumTag.textContent = t('kpi.last_gain', { count: lastDelta }); momentumTag.className = 'kpi-tag tag-good';
+        } else if (idlePct <= 30 && idleStreak <= 1) {
+          document.getElementById('kpi-momentum').textContent = '0';
+          momentumBox.className = 'kpi-stat';
+          momentumTag.textContent = t('kpi.no_new_concepts'); momentumTag.className = 'kpi-tag';
         } else {
-          document.getElementById('kpi-momentum').textContent = t('kpi.stalling');
+          document.getElementById('kpi-momentum').textContent = '0';
           momentumBox.className = 'kpi-stat warn';
-          momentumTag.textContent = t('kpi.idle_turns', { percent: stalePct }); momentumTag.className = 'kpi-tag tag-warn';
+          momentumTag.textContent = idleStreak > 1
+            ? t('kpi.idle_streak', { count: idleStreak })
+            : t('kpi.idle_turns', { percent: idlePct });
+          momentumTag.className = 'kpi-tag tag-warn';
         }
       }
 

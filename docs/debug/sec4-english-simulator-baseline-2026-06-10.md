@@ -112,9 +112,87 @@ Proof:
   - KPI review rows: average stale-turn ratio `39%`, max stale streak `3`
   - accepted watch item: source correctness, concept completion, and leakage are fixed; remaining work is tutoring efficiency
 
+#### Field Log Follow-Up - S4Q03
+
+Reference:
+
+- Manual field log from the live tutor showed the student selecting `B`, then proving it with `(x-5)(x-5)`.
+- The tutor accepted the work but kept asking for more, including a formal `2√(1 × 25)` coefficient test, then the completion guard exposed the blocked concept description.
+
+Root cause:
+
+- The graph treated the official coefficient test as mandatory and did not accept the equally source-valid factorization/expansion route as enough evidence.
+- The cloud response was generated from the pre-advancement concept state, so a student message that completed all concepts could still receive one stale follow-up question.
+- A/C/D misconception keys used bare option letters, which is broader than the current phrase-specific misconception rule.
+
+Change:
+
+- Added source-valid factorization/expansion evidence such as `(x-5)(x-5)`, `(x-5)2`, `-5x - 5x`, and equivalent binomial-square phrasing to the S4Q03 graph.
+- Changed the formal-test concept description and formula hints to accept either the pattern route or the coefficient route.
+- Narrowed A/C/D misconceptions to phrase-specific wrong answers such as `answer is A`, `option C`, and `choice D`.
+- Updated `/api/chat` so when a cloud turn newly lights all concepts, MAESTRO returns the local mastery/reflection response instead of the stale cloud reply generated from the old blocked state.
+
+Proof:
+
+- Live API replay: after `I think the answer is B: x² − 10x + 25` and `(x-5)(x-5)`, S4Q03 returns `4/4`, `all_lit:true`, and the reflection prompt.
+- Passing targeted run: `student-engine/results/sim_s4q03_en_all_2026-06-12T00-11-19.json`
+  - completed: `3/3`
+  - concepts: `12/12`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - premature completion turns: `0`
+  - fail verdicts: `0`
+  - verdicts: `pass=1`, `review=2`
+  - KPI pass rows: completion rate, concept mastery, pre-mastery leakage, runtime errors, fail verdicts, premature completion, average stale-turn ratio, concepts per turn, turns per concept, tutor question ratio, locale issues
+  - KPI review rows: tutor/graph desync `3`, max stale streak `3`
+
+### S4Q04 - Interval of Increase
+
+Status: resolved for the English all-persona targeted hard gate after the field-log repeated-question failure.
+
+Source gate:
+
+- Prompt located in `Documentation/Secondary4/Sec 4 Math SO.docx`.
+- Solution checked in `Documentation/Secondary4/Sec 4 Math SO Solutions.md`: `**4. ANSWER: D**`.
+- Cartridge answer `D` matches the source solution.
+
+Field-log signal:
+
+- A real student selected `D`, gave `[-1, 2]`, described the curve as decreasing before `-1` and increasing from `-1` to `2`, then was repeatedly asked to restate the same graph-reading idea.
+- Live replay before the fix showed the graph stuck at `0/4`, then `1/4`, then `2/4` despite the tutor acknowledging correct work.
+
+Root cause:
+
+- The engine discarded valid downstream evidence when a prerequisite concept was still locked, so early `D` / `[-1, 2]` evidence had to be repeated later.
+- The LLM judge evaluated only currently blocked concepts, so it could acknowledge correct downstream work without storing it.
+- The API required extra reflection turns after `all_lit`, making a completed simple MCQ feel unfinished.
+- S4Q04 had a redundant `reads_graph` process gate even though identifying the correct interval is the graph-reading evidence for this source MCQ.
+
+Change:
+
+- The concept engine now keeps downstream evidence pending and applies it once dependencies unlock.
+- LLM judging now evaluates blocked and unlit concepts while the server still enforces dependencies.
+- Ordinary-language matching now accepts bounded common inflections such as `increases` for `increasing` and `goes up` for `going up`.
+- `all_lit` now sets `session_complete:true` immediately.
+- S4Q04 concept graph was reduced from four concepts to three by removing the redundant `reads_graph` gate.
+
+Proof:
+
+- Live API replay: `I think the answer is D: The function increases over [-1, 2].` returns `3/3`, `all_lit:true`, and `session_complete:true` in one turn.
+- Passing targeted run: `student-engine/results/sim_s4q04_en_all_2026-06-12T00-37-17.json`
+  - completed: `3/3`
+  - concepts: `9/9`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - premature completion turns: `0`
+  - fail verdicts: `0`
+  - verdicts: `review=3`
+  - KPI pass rows: completion rate, concept mastery, pre-mastery leakage, runtime errors, fail verdicts, premature completion, max stale streak, concepts per turn, turns per concept, tutor question ratio, locale issues
+  - KPI review rows: tutor/graph desync `4`, average stale-turn ratio `41%`
+
 ### S4Q05 - Rational Expression
 
-Status: resolved for the English all-persona targeted gate, including the later full-batch intercept-route failure.
+Status: resolved for the English all-persona targeted gate, with the later field-log cancellation-gate follow-up documented below.
 
 Source gate:
 
@@ -147,6 +225,26 @@ Proof:
   - runtime errors: `0`
   - verdicts: `pass=3`
   - KPI status: all rows passed
+
+Field-log follow-up:
+
+- Field signal: a real student first gave a wrong/incomplete answer, then the correct source answer `C: (5x + 4)/(3x + 1)`, then factored all four polynomials.
+- Source check: `Documentation/Secondary4/Sec 4 Math SO Solutions.md` confirms the simplified expression is `(5x + 4)/(3x + 1)` and `ANSWER: C`.
+- Control failure: replaying only the four factorization messages lit `cancels_common_factors`, even though the student had not named any cancellation or final remaining expression.
+- Root cause: `cancels_common_factors` had broad evidence (`simplify`, `5x + 4`, `3x + 1`, `remaining`) and the LLM judge could over-credit synthesis from factor-only work.
+- Change: cancellation evidence now requires explicit cancelled factors or the full simplified expression; the LLM judge cannot light `cancels_common_factors` without that deterministic evidence. `understands_goal` also accepts the first source-valid factorization so the graph does not stay at zero during real work.
+- Targeted controls:
+  - Factor-only replay now stops at `5/7`, with `cancels_common_factors` still blocked.
+  - The pasted field-log flow completes `7/7` because the source-correct final expression was already supplied before the final factorization.
+  - Explicit cancellation followed by `C` completes `7/7`.
+- Latest proof: `student-engine/results/sim_s4q05_en_all_2026-06-12T01-01-58.json`
+  - completed: `3/3`
+  - concepts: `21/21`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - premature completion turns: `0`
+  - fail verdicts: `0`
+  - review risks: tutor/graph desync `5`, max stale streak `3`
 
 ### S4Q13 - Rational Expression Division
 

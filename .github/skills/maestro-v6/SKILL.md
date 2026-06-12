@@ -77,6 +77,7 @@ Rules:
 - Do not keep stale references to deleted entry points.
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
+- Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics, but must not invent learning-health metrics from browser-local counters.
 
 ## 4. Mandatory Audit Order
 
@@ -139,11 +140,14 @@ Rules:
 - `understands_goal` starts the graph.
 - final-answer concepts belong at the end of the graph.
 - Concepts must be granular enough that one statement does not light half the problem.
+- Do not add process-only concepts that force a student to restate work already proven by the source-valid answer path.
+- If a student gives source-valid downstream work before a prerequisite unlocks, the engine should retain that evidence and apply it once dependencies are met; do not make the student repeat the same work.
 - Short keywords need boundary-safe matching.
 - Single factors or short math fragments are only valid evidence when boundary-safe and not reused by another step; prefer full source-valid factored forms.
 - Each concept should have multiple robust evidence phrases, not one brittle substring.
 - Known misconception keys are deterministic gates for blocked concepts. If a cloud tutor accepts a matched wrong route, fix the misconception routing or key before adding prompt prose.
 - Misconception keys must be phrase-specific wrong assertions. Do not use bare values or fragments if correct reasoning can mention them as givens, intermediates, or rejected alternatives.
+- For cancellation or simplification synthesis concepts, factorization-only work is not enough. Require explicit cancelled factors or the resulting simplified expression before crediting the synthesis.
 
 Questions to ask:
 - Could a lazy "idk" light anything?

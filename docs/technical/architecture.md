@@ -19,7 +19,7 @@ Introduction  →  Guided Exploration  →  All Concepts Mastered  →  Reflecti
    - **Level 2** — simplified scaffold: the simplest possible version of the problem
    - **Level 3** — direct walkthrough of the formula or method
 
-3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, and asks reflection questions.
+3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, marks the session complete, and invites the student to move on. If a cloud LLM reply was drafted from the old blocked state but the student's latest message lights every concept, the server replaces that stale reply with the deterministic completion response.
 
 4. **Complete** — The student can move to the next question.
 
@@ -35,7 +35,7 @@ Every problem has a **concept graph** — a dependency chain of ideas the studen
 | **Blocked** | 🔶 | Active frontier — tutor is guiding here |
 | **Lit** | ✅ | Student demonstrated understanding |
 
-When a concept lights up, its dependents immediately become active — one clear, well-reasoned student message can cascade through several concepts at once.
+When a concept lights up, its dependents immediately become active. If a student demonstrates a downstream concept before its prerequisite is lit, the server keeps that evidence pending and applies it as soon as the prerequisite unlocks, so one clear, well-reasoned student message can cascade through several concepts without asking the student to repeat work.
 
 ---
 
@@ -50,6 +50,7 @@ The server checks the student's message against a curated list of evidence keywo
 - Numbers use digit-boundary matching — "16" won't accidentally match inside "160"
 - Short words (≤2 characters) use word-boundary matching
 - Unicode superscripts (x², x³) are normalized before matching
+- Ordinary-language `-ing` evidence accepts bounded common inflections, such as `increases` for `increasing`, without matching inside longer words
 
 ### Misconception Matching *(deterministic before cloud)*
 
@@ -65,6 +66,7 @@ The AI evaluates the student's reasoning semantically and appends a hidden judgm
 - Repeating the tutor's words without adding reasoning does NOT count
 - Paraphrasing counts — exact keyword matches are not required
 - Partial reasoning with the right direction counts
+- Imperfect Secondary-student wording counts when the core idea is correct; the tutor should tighten language in the visible reply instead of blocking progress
 
 ---
 
@@ -127,7 +129,7 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 | **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
 | **Multi-provider LLM runtime** | Cloud providers for quality/cost routing, local for offline/free testing |
-| **Additive evaluation** | Keywords + LLM judge never contradict; either lighting a concept is always a win |
+| **Guarded additive evaluation** | Keywords and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
 
 ---
 
@@ -138,6 +140,11 @@ Sessions are **ephemeral** — they live in server memory and are lost when the 
 - Each session is keyed by `sessionId + cartridgeId`
 - Conversation history is capped at 30 messages (sliding window)
 - Restarting a question resets the session instantly
+- Session analytics are server-owned counters returned from `/api/start` and `/api/chat`; the browser renders them but does not derive learning health from local UI counters.
+
+### Session Analytics
+
+The analytics object tracks only counters: turns, productive turns, idle turns/streaks, mode counts, current active concept, pending downstream evidence count, and completion turn. It does not store student text and is reset with the in-memory session.
 
 ---
 

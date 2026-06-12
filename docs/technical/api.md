@@ -37,6 +37,47 @@ No fallback metadata means the returned localized fields were available in the r
 
 ---
 
+## Session analytics contract
+
+`POST /api/start` and `POST /api/chat` return a server-owned `analytics` object. The browser should render this object instead of deriving session health from local UI counters.
+
+The analytics object is in-memory only, tied to `session_id + cartridge_id`, and is reset by `/api/start` or `/api/reset/:id`. It stores counters, not student text.
+
+```json
+{
+  "analytics": {
+    "started_at": "2026-06-12T01:23:45.000Z",
+    "elapsed_seconds": 18,
+    "mastery": {
+      "lit": 2,
+      "total": 6,
+      "percent": 33,
+      "completed": false,
+      "completion_turn": null,
+      "active_concept_id": "finds_option1_rule",
+      "active_concept_description": "finds the rule for option 1",
+      "pending_evidence_count": 0,
+      "last_concept_delta": 1
+    },
+    "turns": {
+      "student": 3,
+      "productive": 2,
+      "idle": 1,
+      "idle_ratio": 0.333,
+      "current_idle_streak": 0,
+      "max_idle_streak": 1,
+      "turns_per_lit_concept": 1.5
+    },
+    "modes": {
+      "current": "deepseek",
+      "counts": { "deepseek": 3 }
+    }
+  }
+}
+```
+
+---
+
 ## GET /api/health
 
 Server status check.
@@ -193,6 +234,10 @@ Production-excluded cartridges return `404`.
   "total_concepts": 6,
   "diagram": { "type": "crafted_svg", "svg": "<svg...>" },
   "problem_text": "...",
+  "analytics": {
+    "mastery": { "lit": 0, "total": 6, "percent": 0 },
+    "turns": { "student": 0, "productive": 0, "idle": 0 }
+  },
   "meta": {
     "locale": "fr",
     "locale_fallback": "en"
@@ -235,6 +280,10 @@ Production-excluded cartridges return `404`.
   "all_lit": false,
   "session_complete": false,
   "mode": "xai",
+  "analytics": {
+    "mastery": { "lit": 2, "total": 6, "percent": 33, "last_concept_delta": 2 },
+    "turns": { "student": 1, "productive": 1, "idle": 0, "idle_ratio": 0 }
+  },
   "meta": { "locale": "en" }
 }
 ```
@@ -251,7 +300,7 @@ Production-excluded cartridges return `404`.
 | `guardrail` | Prompt-injection guard blocked the student message |
 
 **When `all_lit: true`:**
-The response includes a celebration message. The server begins delivering `final_reflection` questions one at a time.
+The response includes a celebration/completion message and `session_complete:true`. Reflection is optional, not a required extra turn.
 
 **When `session_complete: true`:**
 The session is finished. The "Next Question" button appears in the UI.

@@ -141,7 +141,6 @@
   ],
   "concept_order": [
     "understands_increasing",
-    "reads_graph",
     "identifies_interval",
     "identifies_answer"
   ],
@@ -172,34 +171,6 @@
         "fr": "Une fonction f est croissante sur un intervalle si :\nPour tout x₁ < x₂ dans l'intervalle, f(x₁) < f(x₂).\n\nSimplement : quand tu marches vers la droite le long de l'axe des x, la courbe MONTE."
       }
     },
-    "reads_graph": {
-      "description": {
-        "en": "reads the graph to identify where the curve goes upward",
-        "fr": "lit le graphique pour repérer où la courbe monte"
-      },
-      "evidence_keywords": {
-        "en": [
-          "graph",
-          "curve",
-          "upward",
-          "turning point"
-        ],
-        "fr": [
-          "graphique",
-          "courbe",
-          "vers le haut",
-          "point tournant"
-        ]
-      },
-      "depends_on": [
-        "understands_increasing"
-      ],
-      "state": "BLOCKED",
-      "formula_explanation": {
-        "en": "Look at the graph carefully:\n• Where does the curve START going up?\n• Where does it STOP going up (and start going down, or level off)?\n\nThose two x-values define your interval of increase.",
-        "fr": "Observe bien le graphique :\n• Où la courbe COMMENCE-t-elle à monter?\n• Où ARRÊTE-t-elle de monter (et commence à descendre ou à plafonner)?\n\nCes deux valeurs en x définissent ton intervalle de croissance."
-      }
-    },
     "identifies_interval": {
       "description": {
         "en": "identifies the interval of increase as [-1, 2]",
@@ -220,7 +191,7 @@
         ]
       },
       "depends_on": [
-        "reads_graph"
+        "understands_increasing"
       ],
       "state": "BLOCKED",
       "misconceptions": {
@@ -401,18 +372,6 @@
         "reviewed": false
       },
       "concepts.understands_increasing.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
-        "reviewed": false
-      },
-      "concepts.reads_graph.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
-        "reviewed": false
-      },
-      "concepts.reads_graph.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
-        "reviewed": false
-      },
-      "concepts.reads_graph.formula_explanation": {
         "source": "llm:deepseek:deepseek-v4-pro",
         "reviewed": false
       },

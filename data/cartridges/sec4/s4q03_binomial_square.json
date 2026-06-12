@@ -158,7 +158,17 @@
           "a² plus or minus 2ab plus b²",
           "first and last terms are squares",
           "middle is double",
-          "pattern"
+          "pattern",
+          "same binomial twice",
+          "two identical binomials",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
+          "(x - 5)^2",
+          "(x-5)^2",
+          "(x - 5)²",
+          "(x-5)²",
+          "(x - 5)2",
+          "(x-5)2"
         ],
         "fr": [
           "carré parfait",
@@ -168,7 +178,17 @@
           "a² plus ou moins 2ab plus b²",
           "premier et dernier termes sont des carrés",
           "terme du milieu est le double",
-          "motif"
+          "motif",
+          "même binôme deux fois",
+          "deux binômes identiques",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
+          "(x - 5)^2",
+          "(x-5)^2",
+          "(x - 5)²",
+          "(x-5)²",
+          "(x - 5)2",
+          "(x-5)2"
         ]
       },
       "depends_on": [],
@@ -180,8 +200,8 @@
     },
     "knows_test_condition": {
       "description": {
-        "en": "knows the test: middle coefficient must equal 2√(first coeff × last coeff)",
-        "fr": "connait le test : le coefficient du milieu doit être égal à 2√(premier coeff × dernier coeff)"
+        "en": "shows why the middle term and positive last term fit a binomial square",
+        "fr": "montre pourquoi le terme du milieu et le terme constant positif correspondent à un binôme au carré"
       },
       "evidence_keywords": {
         "en": [
@@ -195,7 +215,21 @@
           "positive constant",
           "condition",
           "test",
-          "b² = 4ac"
+          "b² = 4ac",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
+          "(x - 5)^2",
+          "(x-5)^2",
+          "(x - 5)²",
+          "(x-5)²",
+          "(x - 5)2",
+          "(x-5)2",
+          "same binomial twice",
+          "two identical binomials",
+          "last term is +25",
+          "middle term is -10x",
+          "-5x - 5x",
+          "-5x and -5x"
         ],
         "fr": [
           "2 fois",
@@ -208,7 +242,21 @@
           "constante positive",
           "condition",
           "test",
-          "b² = 4ac"
+          "b² = 4ac",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
+          "(x - 5)^2",
+          "(x-5)^2",
+          "(x - 5)²",
+          "(x-5)²",
+          "(x - 5)2",
+          "(x-5)2",
+          "même binôme deux fois",
+          "deux binômes identiques",
+          "dernier terme est +25",
+          "terme du milieu est -10x",
+          "-5x - 5x",
+          "-5x et -5x"
         ]
       },
       "depends_on": [
@@ -216,14 +264,14 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "For ax² + bx + c to be a perfect square:\n\n|b| must equal 2√(a·c)\n\nOr equivalently: b² = 4ac (discriminant = 0)\n\nLet's test each option with this condition.",
-        "fr": "Pour que ax² + bx + c soit un carré parfait :\n\n|b| doit être égal à 2√(a·c)\n\nOu de façon équivalente : b² = 4ac (discriminant = 0)\n\nTestons chaque option avec cette condition."
+        "en": "You can prove the choice two ways:\n\nPattern route: x² - 10x + 25 = (x - 5)(x - 5).\nCoefficient route: |middle term| = 10 and 2√(1·25) = 10.",
+        "fr": "Tu peux prouver le choix de deux façons :\n\nMéthode du motif : x² - 10x + 25 = (x - 5)(x - 5).\nMéthode des coefficients : |terme du milieu| = 10 et 2√(1·25) = 10."
       }
     },
     "tests_options": {
       "description": {
-        "en": "tests each option: A) 6 = 2√9, B) 10 = 2√25, C) 3 ≠ 2√9 = 6, D) 8 ≠ 2√4 = 4",
-        "fr": "teste chaque option : A) 6 = 2√9, B) 10 = 2√25, C) 3 ≠ 2√9 = 6, D) 8 ≠ 2√4 = 4"
+        "en": "checks the options or verifies B by expanding/factoring (x - 5)²",
+        "fr": "vérifie les choix ou confirme B en développant/factorisant (x - 5)²"
       },
       "evidence_keywords": {
         "en": [
@@ -239,7 +287,22 @@
           "negative last term",
           "two terms",
           "2 times 3",
-          "doesn't work"
+          "doesn't work",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
+          "(x - 5)^2",
+          "(x-5)^2",
+          "(x - 5)²",
+          "(x-5)²",
+          "(x - 5)2",
+          "(x-5)2",
+          "x times x",
+          "-5 times -5",
+          "-5x - 5x",
+          "-5x and -5x",
+          "matches option b",
+          "b matches",
+          "b works"
         ],
         "fr": [
           "test",
@@ -254,7 +317,22 @@
           "dernier terme négatif",
           "deux termes",
           "2 fois 3",
-          "ne fonctionne pas"
+          "ne fonctionne pas",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
+          "(x - 5)^2",
+          "(x-5)^2",
+          "(x - 5)²",
+          "(x-5)²",
+          "(x - 5)2",
+          "(x-5)2",
+          "x fois x",
+          "-5 fois -5",
+          "-5x - 5x",
+          "-5x et -5x",
+          "correspond au choix b",
+          "b correspond",
+          "b fonctionne"
         ]
       },
       "depends_on": [
@@ -262,22 +340,46 @@
       ],
       "state": "BLOCKED",
       "misconceptions": {
-        "A": {
+        "answer is A": {
           "en": "For A: x² − 10x − 25, the last term is −25 (negative). A perfect square trinomial always has a positive last term (since b² > 0). This fails immediately.",
           "fr": "Pour A : x² − 10x − 25, le dernier terme est −25 (négatif). Un trinôme carré parfait a toujours un dernier terme positif (puisque b² > 0). Cela échoue immédiatement."
         },
-        "C": {
+        "option A": {
+          "en": "For A: x² − 10x − 25, the last term is −25 (negative). A perfect square trinomial always has a positive last term (since b² > 0). This fails immediately.",
+          "fr": "Pour A : x² − 10x − 25, le dernier terme est −25 (négatif). Un trinôme carré parfait a toujours un dernier terme positif (puisque b² > 0). Cela échoue immédiatement."
+        },
+        "choice A": {
+          "en": "For A: x² − 10x − 25, the last term is −25 (negative). A perfect square trinomial always has a positive last term (since b² > 0). This fails immediately.",
+          "fr": "Pour A : x² − 10x − 25, le dernier terme est −25 (négatif). Un trinôme carré parfait a toujours un dernier terme positif (puisque b² > 0). Cela échoue immédiatement."
+        },
+        "answer is C": {
           "en": "For C: x² + 10x − 25, the last term is −25 (negative). Same reason as A — a perfect square cannot have a negative constant term.",
           "fr": "Pour C : x² + 10x − 25, le dernier terme est −25 (négatif). Même raison que A — un carré parfait ne peut pas avoir un terme constant négatif."
         },
-        "D": {
+        "option C": {
+          "en": "For C: x² + 10x − 25, the last term is −25 (negative). Same reason as A — a perfect square cannot have a negative constant term.",
+          "fr": "Pour C : x² + 10x − 25, le dernier terme est −25 (négatif). Même raison que A — un carré parfait ne peut pas avoir un terme constant négatif."
+        },
+        "choice C": {
+          "en": "For C: x² + 10x − 25, the last term is −25 (negative). Same reason as A — a perfect square cannot have a negative constant term.",
+          "fr": "Pour C : x² + 10x − 25, le dernier terme est −25 (négatif). Même raison que A — un carré parfait ne peut pas avoir un terme constant négatif."
+        },
+        "answer is D": {
+          "en": "For D: x² − 25, this is a binomial (two terms), not a trinomial. The square of a binomial always produces three terms.",
+          "fr": "Pour D : x² − 25, c'est un binôme (deux termes), pas un trinôme. Le carré d'un binôme donne toujours trois termes."
+        },
+        "option D": {
+          "en": "For D: x² − 25, this is a binomial (two terms), not a trinomial. The square of a binomial always produces three terms.",
+          "fr": "Pour D : x² − 25, c'est un binôme (deux termes), pas un trinôme. Le carré d'un binôme donne toujours trois termes."
+        },
+        "choice D": {
           "en": "For D: x² − 25, this is a binomial (two terms), not a trinomial. The square of a binomial always produces three terms.",
           "fr": "Pour D : x² − 25, c'est un binôme (deux termes), pas un trinôme. Le carré d'un binôme donne toujours trois termes."
         }
       },
       "formula_explanation": {
-        "en": "Testing each option:\n\nFor a trinomial a² + bx + c, check whether 2√(a² × c) equals |b|.\nIf yes, it factors as a perfect square. If not, it does not.",
-        "fr": "Test de chaque option :\n\nPour un trinôme a² + bx + c, vérifier si 2√(a² × c) égale |b|.\nSi oui, il se factorise en un carré parfait. Sinon, ce n'est pas le cas."
+        "en": "B is verified if it expands from the same binomial twice:\n\n(x - 5)(x - 5) = x² - 5x - 5x + 25 = x² - 10x + 25.\n\nA and C fail because the constant is negative. D is only two terms, not a trinomial.",
+        "fr": "B est vérifié s'il se développe à partir du même binôme deux fois :\n\n(x - 5)(x - 5) = x² - 5x - 5x + 25 = x² - 10x + 25.\n\nA et C échouent parce que la constante est négative. D a seulement deux termes, ce n'est pas un trinôme."
       }
     },
     "identifies_answer": {
@@ -291,8 +393,16 @@
           "b is definitely",
           "option b",
           "gotta be b",
+          "answer is B",
+          "answer is b",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
           "(x - 5)²",
           "(x - 5)^2",
+          "(x-5)²",
+          "(x-5)^2",
+          "(x - 5)2",
+          "(x-5)2",
           "x² - 10x + 25",
           "x^2 - 10x + 25"
         ],
@@ -301,8 +411,16 @@
           "b est définitivement",
           "option b",
           "ça doit être b",
+          "réponse est B",
+          "réponse est b",
+          "(x - 5)(x - 5)",
+          "(x-5)(x-5)",
           "(x - 5)²",
           "(x - 5)^2",
+          "(x-5)²",
+          "(x-5)^2",
+          "(x - 5)2",
+          "(x-5)2",
           "x² - 10x + 25",
           "x^2 - 10x + 25"
         ]
@@ -317,8 +435,8 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "To verify a perfect square trinomial a² ± 2ab + b²:\n• Take √(first term) and √(last term)\n• Check that 2 × √(first) × √(last) equals the middle term coefficient.",
-        "fr": "Pour vérifier un trinôme carré parfait a² ± 2ab + b² :\n• Prendre √(premier terme) et √(dernier terme)\n• Vérifier que 2 × √(premier) × √(dernier) égale le coefficient du terme du milieu."
+        "en": "The answer is B because x² - 10x + 25 = (x - 5)(x - 5) = (x - 5)².",
+        "fr": "La réponse est B parce que x² - 10x + 25 = (x - 5)(x - 5) = (x - 5)²."
       }
     }
   },
@@ -442,7 +560,7 @@
         "reviewed": false
       },
       "concepts.understands_perfect_square.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.understands_perfect_square.description": {
@@ -454,43 +572,67 @@
         "reviewed": false
       },
       "concepts.knows_test_condition.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.knows_test_condition.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.knows_test_condition.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.tests_options.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.tests_options.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.tests_options.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
-      "concepts.tests_options.misconceptions.A": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+      "concepts.tests_options.misconceptions.answer is A": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
-      "concepts.tests_options.misconceptions.C": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+      "concepts.tests_options.misconceptions.option A": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
-      "concepts.tests_options.misconceptions.D": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+      "concepts.tests_options.misconceptions.choice A": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.tests_options.misconceptions.answer is C": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.tests_options.misconceptions.option C": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.tests_options.misconceptions.choice C": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.tests_options.misconceptions.answer is D": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.tests_options.misconceptions.option D": {
+        "source": "codex:source-verified",
+        "reviewed": false
+      },
+      "concepts.tests_options.misconceptions.choice D": {
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.identifies_answer.evidence_keywords": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.identifies_answer.description": {
@@ -498,7 +640,7 @@
         "reviewed": false
       },
       "concepts.identifies_answer.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "codex:source-verified",
         "reviewed": false
       },
       "concepts.identifies_answer.auto_celebrate": {
