@@ -315,11 +315,26 @@ Simulator results are JSON files in `student-engine/results/`. Each file contain
 
 - `generated`
 - `label`
-- `matrix` — selected persona IDs, cartridge IDs, trial count, providers, locales, and total runs
-- `runs` — compact summaries, including each run's `survey` verdict/score
+- `matrix` — selected persona IDs, cartridge IDs, trial count, providers, locales, total runs, and aggregate token usage
+- `runs` — compact summaries, including each run's `survey` verdict/score and tutor/student token totals
 - `full_logs` — complete run objects, each with:
   - `summary`
   - `log`
   - `evaluation`
 
-Each `log` alternates tutor and student entries. Tutor entries include `concept_states`, `lit_count`, `concepts_advanced`, `mode`, and `all_lit` when available.
+Each `log` alternates tutor and student entries. Tutor entries include `concept_states`, `lit_count`, `concepts_advanced`, `mode`, `all_lit`, and tutor `usage` when a provider call occurred. Student entries include synthetic-student `usage`.
+
+Usage fields are normalized across providers:
+
+- `calls`
+- `prompt_tokens`
+- `completion_tokens`
+- `total_tokens`
+- `cached_tokens`
+- `cache_miss_tokens`
+- `reasoning_tokens`
+- `by_provider`
+- `by_model`
+- `by_source`
+
+Provider-specific raw usage is preserved on each per-turn `usage.raw` object for development cost audits.

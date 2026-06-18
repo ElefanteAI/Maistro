@@ -76,6 +76,30 @@ The analytics object is in-memory only, tied to `session_id + cartridge_id`, and
 }
 ```
 
+## Token usage contract
+
+`POST /api/start` and `POST /api/chat` also return `usage` for the tutor LLM call when a provider call was made. Deterministic replies such as guardrails, misconception responses, local fallback, or local openings return `"usage": null`.
+
+Saved simulator runs preserve this object on each tutor log entry, add synthetic-student usage on each student log entry, and aggregate totals in each run summary plus the saved batch matrix.
+
+```json
+{
+  "usage": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "source": "maestro_tutor_chat",
+    "calls": 1,
+    "prompt_tokens": 4821,
+    "completion_tokens": 176,
+    "total_tokens": 4997,
+    "cached_tokens": 0,
+    "cache_miss_tokens": 4821,
+    "reasoning_tokens": 0,
+    "raw": {}
+  }
+}
+```
+
 ---
 
 ## GET /api/health
@@ -238,6 +262,19 @@ Production-excluded cartridges return `404`.
     "mastery": { "lit": 0, "total": 6, "percent": 0 },
     "turns": { "student": 0, "productive": 0, "idle": 0 }
   },
+  "usage": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "source": "maestro_tutor_start",
+    "calls": 1,
+    "prompt_tokens": 4210,
+    "completion_tokens": 95,
+    "total_tokens": 4305,
+    "cached_tokens": 0,
+    "cache_miss_tokens": 4210,
+    "reasoning_tokens": 0,
+    "raw": {}
+  },
   "meta": {
     "locale": "fr",
     "locale_fallback": "en"
@@ -284,6 +321,19 @@ Production-excluded cartridges return `404`.
     "mastery": { "lit": 2, "total": 6, "percent": 33, "last_concept_delta": 2 },
     "turns": { "student": 1, "productive": 1, "idle": 0, "idle_ratio": 0 }
   },
+  "usage": {
+    "provider": "xai",
+    "model": "grok-4.20-0309-non-reasoning",
+    "source": "maestro_tutor_chat",
+    "calls": 1,
+    "prompt_tokens": 5088,
+    "completion_tokens": 211,
+    "total_tokens": 5299,
+    "cached_tokens": 0,
+    "cache_miss_tokens": 5088,
+    "reasoning_tokens": 0,
+    "raw": {}
+  },
   "meta": { "locale": "en" }
 }
 ```
@@ -294,6 +344,7 @@ Production-excluded cartridges return `404`.
 |---|---|
 | `xai` | xAI Grok answered |
 | `deepseek` | DeepSeek answered |
+| `openai` | OpenAI answered |
 | `openrouter` | OpenRouter answered |
 | `ollama` | Local Ollama model answered |
 | `local-fallback` | No LLM available — keyword-based local response |

@@ -18,6 +18,7 @@ import {
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
 import { normalizeUnicode, keywordMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
+import { normalizeTokenUsage } from './lib/usage.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -1389,6 +1390,7 @@ app.post('/api/chat', async (req, res) => {
         ...(fellBack ? { locale_fallback: 'en' } : {}),
       },
       analytics: buildSessionAnalytics(session, cart, locale),
+      usage: options.usage || null,
     });
   };
 
@@ -1427,6 +1429,11 @@ app.post('/api/chat', async (req, res) => {
       temperature: 0.4,
       max_tokens: 1500,
     }));
+    const usage = normalizeTokenUsage(completion.usage, {
+      provider: activeProvider,
+      model,
+      source: 'maestro_tutor_chat',
+    });
 
     recordProviderSuccess(activeProvider);
     const rawReply = cleanLLMResponse(completion.choices[0]?.message?.content || 'I encountered an issue. Please try again.');
@@ -1444,7 +1451,7 @@ app.post('/api/chat', async (req, res) => {
       advanceConcepts(session, message, locale);
     }
 
-    return finalizeReply(reply, activeProvider);
+    return finalizeReply(reply, activeProvider, { usage });
   } catch (err) {
     console.error(`${activeProvider} API error:`, err.message);
     recordProviderFailure(activeProvider);
@@ -1478,6 +1485,7 @@ app.post('/api/start', async (req, res) => {
   const session = getSession(session_id, cartridge_id);
 
   let intro;
+  let usage = null;
   if (isLLMAvailable()) {
     try {
       const { client, model } = getActiveClient();
@@ -1494,12 +1502,18 @@ app.post('/api/start', async (req, res) => {
         temperature: 0.6,
         max_tokens: 300,
       }));
+      usage = normalizeTokenUsage(completion.usage, {
+        provider: activeProvider,
+        model,
+        source: 'maestro_tutor_start',
+      });
       recordProviderSuccess(activeProvider);
       intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || buildLocalOpening(cart, locale);
     } catch (err) {
       console.error(`${activeProvider} intro error:`, err.message);
       recordProviderFailure(activeProvider);
       intro = buildLocalOpening(cart, locale);
+      usage = null;
     }
   } else {
     intro = buildLocalOpening(cart, locale);
@@ -1524,6 +1538,7 @@ app.post('/api/start', async (req, res) => {
       ...(fellBack ? { locale_fallback: 'en' } : {}),
     },
     analytics: buildSessionAnalytics(session, cart, locale),
+    usage,
   });
 });
 

@@ -78,6 +78,7 @@ Rules:
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
 - Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics, but must not invent learning-health metrics from browser-local counters.
+- Saved simulator evidence must preserve tutor and synthetic-student token usage so batch cost analysis is based on provider `usage`, not transcript estimates.
 
 ## 4. Mandatory Audit Order
 

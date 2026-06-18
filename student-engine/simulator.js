@@ -6,6 +6,7 @@
 import 'dotenv/config';
 import OpenAI from 'openai';
 import { personas } from './personas.js';
+import { normalizeTokenUsage, summarizeTokenUsage } from '../lib/usage.js';
 
 // ── LLM Client ──────────────────────────────────────────────
 // Synthetic students must stay on capable cloud/dev models. Ollama/local
@@ -252,11 +253,16 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
   }));
 
   let response = completion.choices[0]?.message?.content || 'idk';
+  const usage = normalizeTokenUsage(completion.usage, {
+    provider,
+    model,
+    source: 'synthetic_student',
+  });
 
   // Strip any thinking tags from models that expose them
   response = response.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
 
-  return response;
+  return { response, usage };
 }
 
 // ── Main Simulation Loop ─────────────────────────────────────
@@ -311,6 +317,7 @@ export async function runSimulation({
     concept_states: startResult.concept_states,
     lit_count: startResult.lit_count,
     total_concepts: startResult.total_concepts,
+    usage: startResult.usage || null,
   });
 
   if (verbose) {
@@ -333,15 +340,17 @@ export async function runSimulation({
   // ── Simulation loop
   while (turnNumber <= maxTurns && !allLit) {
     // Generate student response
-    const studentMsg = await generateStudentResponse(
+    const studentResult = await generateStudentResponse(
       personaId, cartridge, conversationHistory, turnNumber,
       conceptStates, litCount, totalConcepts, provider, locale
     );
+    const studentMsg = studentResult.response;
 
     logEntry('student', studentMsg, {
       persona: personaId,
       turn: turnNumber,
       lit_before: litCount,
+      usage: studentResult.usage || null,
     });
 
     if (verbose) {
@@ -366,6 +375,7 @@ export async function runSimulation({
       concepts_advanced: conceptsAdvanced,
       mode: chatResult.mode,
       all_lit: chatResult.all_lit,
+      usage: chatResult.usage || null,
     });
 
     if (verbose) {
@@ -420,6 +430,11 @@ export async function runSimulation({
     provider,
     locale,
     locale_fallback: cartridge.meta?.locale_fallback || startResult.meta?.locale_fallback || null,
+    usage: {
+      tutor: summarizeTokenUsage(log.filter(entry => entry.role === 'tutor').map(entry => entry.usage)),
+      student: summarizeTokenUsage(log.filter(entry => entry.role === 'student').map(entry => entry.usage)),
+      total: summarizeTokenUsage(log.map(entry => entry.usage)),
+    },
   };
 
   if (verbose) {

@@ -4,6 +4,7 @@
 
 import { readFile } from 'fs/promises';
 import { evaluateResults } from './evaluator.js';
+import { addTokenUsage, createTokenUsageTotals } from '../lib/usage.js';
 
 function parseArgs() {
   const args = process.argv.slice(2);
@@ -59,6 +60,10 @@ function pct(numerator, denominator) {
 
 function increment(map, key, by = 1) {
   map[key] = (map[key] || 0) + by;
+}
+
+function formatTokens(value) {
+  return Number(value || 0).toLocaleString('en-US');
 }
 
 const KPI_DEFINITIONS = [
@@ -264,6 +269,7 @@ function summarizeRun(run) {
     acknowledged_no_progress_turns: Number(metrics.acknowledged_no_progress_turns || 0),
     premature_completion_turns: Number(metrics.premature_completion_turns || 0),
     finding_categories: categories,
+    usage: summary.usage || null,
     blocked: blockedConcepts(summary),
     unlit: unlitConcepts(summary),
     last_student: compact(getLastByRole(run.log, 'student')),
@@ -382,6 +388,11 @@ function buildReport(savedReport) {
     max_stale_streak: 0,
     tutor_question_ratio_sum: 0,
     locale_issues: 0,
+    usage: {
+      tutor: createTokenUsageTotals(),
+      student: createTokenUsageTotals(),
+      total: createTokenUsageTotals(),
+    },
     verdicts: {},
     finding_categories: {},
   };
@@ -410,6 +421,9 @@ function buildReport(savedReport) {
     overall.max_stale_streak = Math.max(overall.max_stale_streak, Number(metrics.max_stale_streak || 0));
     overall.tutor_question_ratio_sum += Number(metrics.tutor_question_ratio || 0);
     overall.locale_issues += metrics.locale_issue ? 1 : 0;
+    addTokenUsage(overall.usage.tutor, summary.usage?.tutor);
+    addTokenUsage(overall.usage.student, summary.usage?.student);
+    addTokenUsage(overall.usage.total, summary.usage?.total);
     increment(overall.verdicts, evaluation.verdict || 'none');
     overall.fail_verdicts = overall.verdicts.fail || 0;
     for (const finding of evaluation.findings || []) {
@@ -426,6 +440,11 @@ function buildReport(savedReport) {
         pass: 0,
         concepts_lit: 0,
         concepts_total: 0,
+        usage: {
+          tutor: createTokenUsageTotals(),
+          student: createTokenUsageTotals(),
+          total: createTokenUsageTotals(),
+        },
       });
     }
     const p = byPersona.get(persona);
@@ -434,6 +453,9 @@ function buildReport(savedReport) {
     p[evaluation.verdict || 'none'] = (p[evaluation.verdict || 'none'] || 0) + 1;
     p.concepts_lit += Number(summary.final_lit || 0);
     p.concepts_total += Number(summary.total_concepts || 0);
+    addTokenUsage(p.usage.tutor, summary.usage?.tutor);
+    addTokenUsage(p.usage.student, summary.usage?.student);
+    addTokenUsage(p.usage.total, summary.usage?.total);
 
     if (!byQuestion.has(qid)) {
       byQuestion.set(qid, {
@@ -455,6 +477,11 @@ function buildReport(savedReport) {
         failed_runs: [],
         review_runs: [],
         runs: [],
+        usage: {
+          tutor: createTokenUsageTotals(),
+          student: createTokenUsageTotals(),
+          total: createTokenUsageTotals(),
+        },
       });
     }
     const q = byQuestion.get(qid);
@@ -469,6 +496,9 @@ function buildReport(savedReport) {
     q.stale_turn_ratio_sum += Number(metrics.stale_turn_ratio || 0);
     q.max_stale_streak = Math.max(q.max_stale_streak, Number(metrics.max_stale_streak || 0));
     q.zero_concept_runs += Number(summary.final_lit || 0) === 0 ? 1 : 0;
+    addTokenUsage(q.usage.tutor, summary.usage?.tutor);
+    addTokenUsage(q.usage.student, summary.usage?.student);
+    addTokenUsage(q.usage.total, summary.usage?.total);
     q.runs.push(runSummary);
     if (!summary.completed || evaluation.verdict === 'fail') q.failed_runs.push(runSummary);
     else if (evaluation.verdict === 'review') q.review_runs.push(runSummary);
@@ -531,6 +561,14 @@ function renderMarkdown(report, sourceFile) {
   lines.push(`- Premature completion turns: ${report.overall.premature_completion_turns}`);
   lines.push(`- Verdicts: ${Object.entries(report.overall.verdicts).map(([k, v]) => `${k}=${v}`).join(', ')}`);
   lines.push(`- Finding categories: ${Object.entries(report.overall.finding_categories).map(([k, v]) => `${k}=${v}`).join(', ') || 'none'}`);
+  if (report.overall.usage?.total?.calls) {
+    const tutor = report.overall.usage.tutor;
+    const student = report.overall.usage.student;
+    const total = report.overall.usage.total;
+    lines.push(`- Token usage: total ${formatTokens(total.total_tokens)} tokens across ${formatTokens(total.calls)} calls`);
+    lines.push(`  - Tutor: ${formatTokens(tutor.prompt_tokens)} input, ${formatTokens(tutor.completion_tokens)} output tokens across ${formatTokens(tutor.calls)} calls`);
+    lines.push(`  - Student: ${formatTokens(student.prompt_tokens)} input, ${formatTokens(student.completion_tokens)} output tokens across ${formatTokens(student.calls)} calls`);
+  }
   lines.push('');
   lines.push('## KPI Tracking');
   lines.push('');
@@ -553,23 +591,23 @@ function renderMarkdown(report, sourceFile) {
   lines.push('');
   lines.push('## By Persona');
   lines.push('');
-  lines.push('| Persona | Completed | Concept Mastery | Verdicts |');
-  lines.push('|---|---:|---:|---|');
+  lines.push('| Persona | Completed | Concept Mastery | Tokens | Verdicts |');
+  lines.push('|---|---:|---:|---:|---|');
   for (const p of report.personas) {
     const verdicts = ['pass', 'review', 'fail']
       .map(v => `${v}:${p[v] || 0}`)
       .join(', ');
-    lines.push(`| ${p.persona} | ${p.completed}/${p.total} | ${p.concepts_lit}/${p.concepts_total} | ${verdicts} |`);
+    lines.push(`| ${p.persona} | ${p.completed}/${p.total} | ${p.concepts_lit}/${p.concepts_total} | ${formatTokens(p.usage?.total?.total_tokens)} | ${verdicts} |`);
   }
   lines.push('');
   lines.push('## By Question');
   lines.push('');
-  lines.push('| Question | Priority | Completed | Concepts | Verdicts | Sync | Avg Stale | Main Learning |');
-  lines.push('|---|---|---:|---:|---|---:|---:|---|');
+  lines.push('| Question | Priority | Completed | Concepts | Tokens | Verdicts | Sync | Avg Stale | Main Learning |');
+  lines.push('|---|---|---:|---:|---:|---|---:|---:|---|');
   for (const q of report.questions) {
     const verdicts = `pass:${q.pass || 0}, review:${q.review || 0}, fail:${q.fail || 0}`;
     const sync = `${q.acknowledged_no_progress_turns || 0}/${q.premature_completion_turns || 0}`;
-    lines.push(`| ${q.cartridge_id} | ${q.priority} | ${q.completed}/${q.total} | ${q.concepts_lit}/${q.concepts_total} | ${verdicts} | ${sync} | ${q.avg_stale_turn_ratio} | ${q.likely_root_cause} |`);
+    lines.push(`| ${q.cartridge_id} | ${q.priority} | ${q.completed}/${q.total} | ${q.concepts_lit}/${q.concepts_total} | ${formatTokens(q.usage?.total?.total_tokens)} | ${verdicts} | ${sync} | ${q.avg_stale_turn_ratio} | ${q.likely_root_cause} |`);
   }
   lines.push('');
   lines.push('## Bug Candidates');
@@ -593,10 +631,10 @@ function renderMarkdown(report, sourceFile) {
   for (const q of report.questions) {
     lines.push(`### ${q.cartridge_id} - ${q.priority}`);
     lines.push('');
-    lines.push('| Persona | Trial | Outcome | Concepts | Turns | Stale | Blocked / Unlit | Learning |');
-    lines.push('|---|---:|---|---:|---:|---:|---|---|');
+    lines.push('| Persona | Trial | Outcome | Concepts | Turns | Tokens | Stale | Blocked / Unlit | Learning |');
+    lines.push('|---|---:|---|---:|---:|---:|---:|---|---|');
     for (const run of q.runs) {
-      lines.push(`| ${run.persona} | ${run.trial}/${run.trial_count} | ${statusLabel(run)} / ${run.verdict} | ${run.final_lit}/${run.total_concepts} | ${run.turns_used}/${run.max_turns} | ${run.stale_turn_ratio} | ${conceptList(run)} | ${run.learning} |`);
+      lines.push(`| ${run.persona} | ${run.trial}/${run.trial_count} | ${statusLabel(run)} / ${run.verdict} | ${run.final_lit}/${run.total_concepts} | ${run.turns_used}/${run.max_turns} | ${formatTokens(run.usage?.total?.total_tokens)} | ${run.stale_turn_ratio} | ${conceptList(run)} | ${run.learning} |`);
     }
     lines.push('');
   }

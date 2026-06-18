@@ -14,6 +14,7 @@
 import { STUDENT_PROVIDERS, runSimulation, runBatch } from './simulator.js';
 import { evaluateResults } from './evaluator.js';
 import { personas, getPersonaIds, PERSONA_GROUPS } from './personas.js';
+import { summarizeTokenUsage } from '../lib/usage.js';
 import { writeFile, mkdir } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -136,6 +137,11 @@ function reportMatrix(summaries) {
     total_runs: summaries.length,
     providers: unique(summaries.map(s => s.provider)),
     locales: unique(summaries.map(s => s.locale)),
+    usage: {
+      tutor: summarizeTokenUsage(summaries.map(s => s.usage?.tutor)),
+      student: summarizeTokenUsage(summaries.map(s => s.usage?.student)),
+      total: summarizeTokenUsage(summaries.map(s => s.usage?.total)),
+    },
   };
 }
 

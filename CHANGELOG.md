@@ -21,6 +21,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - **S4Q07 is no longer excluded by default.** The default production exclusion list is empty, so production APIs expose all 47 cartridges unless `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES` is set explicitly.
 - **Local-first provider contract is now explicit.** Ollama now defaults to `gemma4:e4b-mlx`, and the installer blocks until Ollama and the configured local model are installed and available instead of opening MAESTRO while the model downloads in the background. OpenAI is now a first-class provider with `gpt-5.4-nano-2026-03-17`; xAI now defaults to `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`; DeepSeek Flash remains configured for development proof runs while local-model quality is benchmarked.
 - **Synthetic student personas are cloud/dev only.** `student-engine` now rejects Ollama as a student provider; local models are used only as the MAESTRO tutor runtime under test.
+- **Token usage is now saved for development testing.** `/api/start` and `/api/chat` return normalized provider usage when a tutor LLM call occurs, simulator logs preserve tutor and synthetic-student usage per turn, saved summaries aggregate tutor/student/total usage, and `student-engine/report.js` surfaces token totals for cost analysis.
 
 ---
 
