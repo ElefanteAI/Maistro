@@ -45,9 +45,11 @@ The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
 npm install
-cp .env.example .env   # then edit .env for cloud or local mode
-npm start              # → http://localhost:3001
+cp .env.example .env   # then edit .env if you want a cloud provider
+bash start.sh          # verifies local Ollama/model readiness, then opens http://localhost:3001
 ```
+
+For direct Node development, `npm start` is still available, but it assumes the configured provider is already ready. In local mode, that means Ollama is running and `gemma4:e4b-mlx` is installed.
 
 ---
 
@@ -64,11 +66,11 @@ npm start              # → http://localhost:3001
 | **Ollama** (recommended local default) | `gemma4:e4b-mlx` | Installer installs/starts Ollama and blocks until the model is available | Free |
 | **DeepSeek** (development proof) | `deepseek-v4-flash` only | Add key in the UI after first launch, or set `MAESTRO_DEEPSEEK_API_KEY` before install | Provider pricing |
 | **OpenAI** (developer option) | `gpt-5.4-nano-2026-03-17` | Add key in the UI after first launch, or set `MAESTRO_OPENAI_API_KEY` before install | Provider pricing |
-| **xAI Grok** (developer option) | `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | Provider pricing |
+| **xAI Grok** (developer option) | `grok-4.20-0309-non-reasoning`; `.env.example` sets `XAI_REASONING_EFFORT=none` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | Provider pricing |
 | **OpenRouter** (legacy/optional router) | `deepseek/deepseek-v4-flash` | Set `MAESTRO_OPENROUTER_API_KEY` before install or in `.env` | Model/provider pricing |
 
 Switch providers at runtime via the UI dropdown — no restart needed.
-Provider metadata is centralized in `data/providers/llm.json`, so OpenAI-compatible providers can be added without rewriting the UI.
+Provider defaults and UI metadata are centralized in `data/providers/llm.json`. Adding a provider still requires the matching `.env.example`, installer, i18n, documentation, and validation updates.
 
 ---
 
@@ -111,7 +113,8 @@ Provider metadata is centralized in `data/providers/llm.json`, so OpenAI-compati
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  LLM: xAI / DeepSeek / OpenRouter (cloud) or Ollama (local)     │
+│  LLM: xAI / DeepSeek / OpenAI / OpenRouter (cloud) or Ollama    │
+│       (local)                                                    │
 │  Circuit breaker: auto-disables failing cloud providers         │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -190,7 +193,7 @@ MAESTRO/
 |---|---|
 | **Backend** | Node.js / Express (ESM) |
 | **Frontend** | Vanilla HTML/CSS/JS — single file, zero build tools |
-| **LLM** | xAI, DeepSeek, OpenRouter, or Ollama via OpenAI-compatible API |
+| **LLM** | xAI, DeepSeek, OpenAI, OpenRouter, or Ollama via OpenAI-compatible API |
 | **Math rendering** | KaTeX (CDN) |
 | **Data format** | JSON cartridges — self-contained, no database |
 | **Dependencies** | 4 npm packages: `express`, `cors`, `dotenv`, `openai` |
