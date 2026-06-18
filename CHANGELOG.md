@@ -15,8 +15,15 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+---
+
+## [6.6.0] — 2026-06-18
+
 ### Changed — Bilingual rollout contract alignment
 
+- **Student simulator persona coverage expanded.** The simulator now keeps `-p all` / `-p core` as the canonical release gate while adding opt-in `expanded`, `failure`, `stress`, custom comma-separated persona lists, and repeated `--trials` matrices for targeted robustness testing.
+- **Sec 3 French diagnostic flow is targeted and documented.** Core and non-core French persona diagnostics reached 180/180 completions and 1152/1152 concepts with no hard failures, while `fr_complete:false` still blocks release-quality French claims until human review.
+- **Sec 3 French flow-efficiency fixes landed for s3q09, s3q12, and s3q19.** The fixes remove broad false-positive evidence, split coarse multi-step concepts where the tutor naturally asks intermediate work, and document targeted proof artifacts without rerunning the whole batch unnecessarily.
 - **Cloud provider choice expanded.** MAESTRO now supports xAI, DeepSeek, and OpenRouter as cloud providers, with provider-specific API keys, models, base URLs, runtime switching, and `.env` persistence.
 - **Provider metadata is now catalog-driven.** `data/providers/llm.json` drives provider IDs, labels, key env vars, model/base URL defaults, OpenRouter headers, and DeepSeek request defaults so OpenAI-compatible providers can be added without rewriting the UI.
 - **DeepSeek defaults now use Flash.** Direct DeepSeek defaults to `deepseek-v4-flash` with thinking disabled; OpenRouter defaults to `deepseek/deepseek-v4-flash`.
@@ -86,7 +93,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - **Learning reports now track KPI status and flow actions.** `student-engine/report.js` emits current value, target, pass/review/fail status, and required MAESTRO flow action for completion, mastery, leakage, runtime, fail verdicts, stale turns, concepts per turn, turns per concept, tutor question ratio, and locale issues.
 - **Student simulation agent boundaries are now planned.** `docs/planning/student-simulation-agent-system.md` defines Student, MAESTRO Tutor, Orchestrator, and Learning agents, documents current status and next work, and explicitly binds the MAESTRO Tutor Agent to the real MAESTRO server/API and cartridge constraints.
 - **Original source document paths are now explicit.** The live agent skill, cartridge reference, and agent prompt route cartridge audits to the upstream `Documentation/` booklet and solution files before any source-sensitive edit.
-- **Repository status docs now match source measurements.** Cartridge counts are 47 cartridges, 280 concepts, and 447 solution steps.
+- **Repository status docs now match source measurements.** Cartridge counts are 47 cartridges, 307 concepts, and 447 solution steps.
 
 ### Known source-solution conflict
 

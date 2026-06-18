@@ -4,7 +4,7 @@
 
 MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges · 279 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
+**47 cartridges · 307 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
 
 ---
 
@@ -164,8 +164,8 @@ MAESTRO/
 │
 ├── student-engine/                    # Automated student simulation
 │   ├── simulator.js                   # LLM-driven student simulation engine
-│   ├── personas.js                    # 3 student archetypes (Malik, Yasmine, Thomas)
-│   └── run.js                         # CLI runner (single, batch, parallel)
+│   ├── personas.js                    # Core + extended + failure-mode student archetypes
+│   └── run.js                         # CLI runner (single, batch, parallel, trials)
 │
 ├── docs/                              # Documentation (audience × lifecycle split)
 │   ├── README.md                     # Documentation map / routing index
@@ -205,7 +205,7 @@ MAESTRO/
 | [docs/technical/cartridges.md](docs/technical/cartridges.md) | What cartridges are, the full 47-question bank, concept graph |
 | [docs/technical/architecture.md](docs/technical/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
 | [docs/technical/api.md](docs/technical/api.md) | All 11 REST endpoints with typed request/response examples |
-| [docs/developer/student-simulator.md](docs/developer/student-simulator.md) | Automated testing with 3 student personas |
+| [docs/developer/student-simulator.md](docs/developer/student-simulator.md) | Automated testing with core, extended, failure-mode, and repeated-trial matrices |
 | [docs/developer/version-history.md](docs/developer/version-history.md) | Version history, platform cleanup log, and major fix summaries |
 | [docs/agent/agent-prompt.md](docs/agent/agent-prompt.md) | AI development agent system prompt |
 | [docs/planning/](docs/planning/) | PRDs, in-flight design (i18n, release governance, doc strategy) |

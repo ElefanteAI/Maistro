@@ -163,7 +163,9 @@
     "understands_goal",
     "finds_equal_segments",
     "computes_total_area",
-    "computes_shaded_areas",
+    "computes_small_shaded_areas",
+    "computes_large_shaded_areas",
+    "sets_up_white_border",
     "computes_white_border"
   ],
   "concepts": {
@@ -317,49 +319,30 @@
         }
       }
     },
-    "computes_shaded_areas": {
+    "computes_small_shaded_areas": {
       "description": {
-        "en": "computes: 2 small = 2(30x²−10x), 2 large = 2(3690x²−960x−90)",
-        "fr": "calcule : 2 petits = 2(30x²−10x), 2 grands = 2(3690x²−960x−90)"
+        "en": "computes the two small shaded rectangles: 2(30x²−10x) = 60x²−20x",
+        "fr": "calcule les deux petits rectangles ombrés : 2(30x²−10x) = 60x²−20x"
       },
       "evidence_keywords": {
         "en": [
           "30x² − 10x",
           "30x^2",
-          "3690x²",
-          "3690x^2",
-          "7380x²",
-          "7380x^2",
-          "1920x",
           "60x² − 20x",
           "60x^2 - 20x",
-          "7440x² − 1940x − 180",
-          "7440x^2 - 1940x - 180",
           "2(30x - 10)(x)",
-          "2(30x - 10)(123x + 9)",
-          "(30x - 10)(123x + 9)",
-          "top shaded = 60x",
-          "bottom shaded = 7380x",
-          "total shaded"
+          "two small shaded",
+          "top shaded = 60x"
         ],
         "fr": [
           "30x² − 10x",
           "30x^2",
-          "3690x²",
-          "3690x^2",
-          "7380x²",
-          "7380x^2",
-          "1920x",
           "60x² − 20x",
           "60x^2 - 20x",
-          "7440x² − 1940x − 180",
-          "7440x^2 - 1940x - 180",
           "2(30x - 10)(x)",
-          "2(30x - 10)(123x + 9)",
-          "(30x - 10)(123x + 9)",
-          "ombragé du haut = 60x",
-          "ombragé du bas = 7380x",
-          "total ombragé"
+          "deux petits ombrés",
+          "deux petits rectangles ombrés",
+          "ombragé du haut = 60x"
         ]
       },
       "depends_on": [
@@ -367,18 +350,149 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "Small shaded: (30x−10)(x) = 30x² − 10x → ×2 = 60x² − 20x\n\nLarge shaded: (30x−10)(123x+9)\n= 3690x² + 270x − 1230x − 90\n= 3690x² − 960x − 90 → ×2 = 7380x² − 1920x − 180",
-        "fr": "Petite région ombrée : (30x−10)(x) = 30x² − 10x → ×2 = 60x² − 20x\n\nGrande région ombrée : (30x−10)(123x+9)\n= 3690x² + 270x − 1230x − 90\n= 3690x² − 960x − 90 → ×2 = 7380x² − 1920x − 180"
+        "en": "Small shaded: (30x−10)(x) = 30x² − 10x, and there are two small shaded rectangles, so 2(30x² − 10x) = 60x² − 20x.",
+        "fr": "Petit ombré : (30x−10)(x) = 30x² − 10x, et il y a deux petits rectangles ombrés, donc 2(30x² − 10x) = 60x² − 20x."
+      },
+      "misconceptions": {
+        "forgot_to_double": {
+          "en": "You found one small shaded rectangle. There are two congruent small shaded rectangles, so double it before subtracting.",
+          "fr": "Tu as trouvé un petit rectangle ombré. Il y a deux petits rectangles ombrés congrus, donc double-le avant de soustraire."
+        }
+      }
+    },
+    "computes_large_shaded_areas": {
+      "description": {
+        "en": "computes the two large shaded rectangles using height GH: 2(3690x²−960x−90)",
+        "fr": "calcule les deux grands rectangles ombrés avec la hauteur GH : 2(3690x²−960x−90)"
+      },
+      "evidence_keywords": {
+        "en": [
+          "(30x - 10)(123x + 9)",
+          "2(30x - 10)(123x + 9)",
+          "3690x² − 960x − 90",
+          "3690x^2 - 960x - 90",
+          "7380x² − 1920x − 180",
+          "7380x^2 - 1920x - 180",
+          "3690x²",
+          "3690x^2",
+          "7380x²",
+          "7380x^2",
+          "1920x",
+          "height GH",
+          "bottom shaded = 7380x",
+          "large shaded rectangles"
+        ],
+        "fr": [
+          "(30x - 10)(123x + 9)",
+          "2(30x - 10)(123x + 9)",
+          "3690x² − 960x − 90",
+          "3690x^2 - 960x - 90",
+          "7380x² − 1920x − 180",
+          "7380x^2 - 1920x - 180",
+          "3690x²",
+          "3690x^2",
+          "7380x²",
+          "7380x^2",
+          "1920x",
+          "hauteur GH",
+          "ombragé du bas = 7380x",
+          "grands rectangles ombrés"
+        ]
+      },
+      "depends_on": [
+        "computes_small_shaded_areas"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Large shaded: use height GH, not FH. One large shaded rectangle is (30x−10)(123x+9) = 3690x² − 960x − 90, so the two large shaded rectangles total 7380x² − 1920x − 180.",
+        "fr": "Grand ombré : utilise la hauteur GH, pas FH. Un grand rectangle ombré vaut (30x−10)(123x+9) = 3690x² − 960x − 90, donc les deux grands rectangles ombrés totalisent 7380x² − 1920x − 180."
       },
       "misconceptions": {
         "missed_a_region": {
-          "en": "There are 4 shaded rectangles total: 2 small ones (width × depth) and 2 large ones (width × adjusted height). Make sure you account for all four.",
-          "fr": "Il y a 4 rectangles ombrés au total : 2 petits (largeur × profondeur) et 2 grands (largeur × hauteur ajustée). Assure-toi de tous les prendre en compte."
+          "en": "There are 4 shaded rectangles total: 2 small ones and 2 large ones. The border setup must account for both pairs.",
+          "fr": "Il y a 4 rectangles ombrés au total : 2 petits et 2 grands. Le calcul de la bordure doit tenir compte des deux paires."
         },
         "forgot_to_double": {
-          "en": "You computed the area of ONE small and ONE large shaded rectangle — but there are 2 of each. Multiply each area by 2 before subtracting from the total.",
-          "fr": "Tu as calculé l'aire d'UN seul petit et d'UN seul grand rectangle ombré — mais il y en a 2 de chaque. Multiplie chaque aire par 2 avant de soustraire du total."
+          "en": "You computed one large shaded rectangle, but there are two congruent large shaded rectangles. Double it before subtracting from the total.",
+          "fr": "Tu as calculé un grand rectangle ombré, mais il y a deux grands rectangles ombrés congrus. Double-le avant de soustraire du total."
+        },
+        "124x + 9": {
+          "en": "Careful: the bottom shaded rectangles use height GH, not FH. Since GH = DH − DF − FG = (125x + 9) − x − x = 123x + 9, one large shaded rectangle is (30x − 10)(123x + 9).",
+          "fr": "Attention : les grands rectangles ombrés du bas utilisent la hauteur GH, pas FH. Comme GH = DH − DF − FG = (125x + 9) − x − x = 123x + 9, un grand rectangle ombré est (30x − 10)(123x + 9)."
+        },
+        "3720x": {
+          "en": "That comes from using 124x + 9 as the shaded height. The bottom shaded height is GH = 123x + 9, so one large shaded rectangle is 3690x² − 960x − 90.",
+          "fr": "Cela vient de l'utilisation de 124x + 9 comme hauteur ombrée. La hauteur ombrée du bas est GH = 123x + 9, donc un grand rectangle ombré vaut 3690x² − 960x − 90."
+        },
+        "7440x": {
+          "en": "That total uses the height 124x + 9. Use GH = 123x + 9 for the bottom shaded rectangles, so the two large shaded rectangles total 7380x² − 1920x − 180.",
+          "fr": "Ce total utilise la hauteur 124x + 9. Utilise GH = 123x + 9 pour les rectangles ombrés du bas, donc les deux grands rectangles ombrés totalisent 7380x² − 1920x − 180."
         }
+      }
+    },
+    "sets_up_white_border": {
+      "description": {
+        "en": "sets up the white border as total area minus the two small shaded rectangles minus the two large shaded rectangles",
+        "fr": "établit que la bordure blanche est l'aire totale moins les deux petits rectangles ombrés moins les deux grands rectangles ombrés"
+      },
+      "evidence_keywords": {
+        "en": [
+          "subtract the shaded areas from the total",
+          "subtract shaded areas from total",
+          "subtract the shaded from the total",
+          "total area minus the shaded areas",
+          "total minus shaded",
+          "total area minus shaded",
+          "white border = total",
+          "white border area =",
+          "white area =",
+          "total - shaded",
+          "total − shaded",
+          "total minus the two small",
+          "minus the two large",
+          "total − 2(small) − 2(large)",
+          "total - 2(small) - 2(large)",
+          "15000x² - 420x - 108 minus (60x² - 20x) minus (7380x² - 1920x - 180)",
+          "15000x^2 - 420x - 108 minus (60x^2 - 20x) minus (7380x^2 - 1920x - 180)",
+          "15000x² - 420x - 108 - (60x² - 20x) - (7380x² - 1920x - 180)",
+          "15000x^2 - 420x - 108 - (60x^2 - 20x) - (7380x^2 - 1920x - 180)",
+          "15000x^2-420x-108-(60x^2-20x)-(7380x^2-1920x-180)",
+          "15000x² - 420x - 108 - 60x² + 20x - 7380x² + 1920x + 180",
+          "15000x^2 - 420x - 108 - 60x^2 + 20x - 7380x^2 + 1920x + 180"
+        ],
+        "fr": [
+          "soustraire les aires ombrées du total",
+          "soustraire les régions ombrées du total",
+          "aire totale moins les aires ombrées",
+          "total moins ombré",
+          "aire totale moins ombré",
+          "bordure blanche = total",
+          "aire de la bordure blanche =",
+          "aire blanche =",
+          "total - ombré",
+          "total − ombré",
+          "total moins les deux petits",
+          "moins les deux grands",
+          "total − 2(petits) − 2(grands)",
+          "total - 2(petits) - 2(grands)",
+          "15000x² - 420x - 108 moins (60x² - 20x) moins (7380x² - 1920x - 180)",
+          "15000x^2 - 420x - 108 moins (60x^2 - 20x) moins (7380x^2 - 1920x - 180)",
+          "15000x² - 420x - 108 - (60x² - 20x) - (7380x² - 1920x - 180)",
+          "15000x^2 - 420x - 108 - (60x^2 - 20x) - (7380x^2 - 1920x - 180)",
+          "15000x^2-420x-108-(60x^2-20x)-(7380x^2-1920x-180)",
+          "15000x² - 420x - 108 - 60x² + 20x - 7380x² + 1920x + 180",
+          "15000x^2 - 420x - 108 - 60x^2 + 20x - 7380x^2 + 1920x + 180"
+        ]
+      },
+      "depends_on": [
+        "computes_total_area",
+        "computes_small_shaded_areas",
+        "computes_large_shaded_areas"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "White border = total area − 2(small shaded rectangle) − 2(large shaded rectangle).",
+        "fr": "Bordure blanche = aire totale − 2(petit rectangle ombré) − 2(grand rectangle ombré)."
       }
     },
     "computes_white_border": {
@@ -388,21 +502,20 @@
       },
       "evidence_keywords": {
         "en": [
-          "7560x²",
-          "1520x",
-          "72",
-          "white border"
+          "7560x² + 1520x + 72",
+          "7560x^2 + 1520x + 72",
+          "7560x²+1520x+72",
+          "7560x^2+1520x+72"
         ],
         "fr": [
-          "7560x²",
-          "1520x",
-          "72",
-          "bordure blanche"
+          "7560x² + 1520x + 72",
+          "7560x^2 + 1520x + 72",
+          "7560x²+1520x+72",
+          "7560x^2+1520x+72"
         ]
       },
       "depends_on": [
-        "computes_total_area",
-        "computes_shaded_areas"
+        "sets_up_white_border"
       ],
       "state": "UNLIT",
       "auto_celebrate": {

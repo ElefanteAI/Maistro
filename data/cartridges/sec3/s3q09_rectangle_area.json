@@ -153,7 +153,9 @@
     "understands_goal",
     "finds_other_side",
     "sets_up_perimeter_equation",
+    "simplifies_perimeter_equation",
     "solves_for_x",
+    "sets_up_area_substitution",
     "computes_numerical_area"
   ],
   "concepts": {
@@ -221,15 +223,19 @@
       "evidence_keywords": {
         "en": [
           "4x + 9",
-          "divide",
-          "20x²/5x",
-          "other side"
+          "4x+9",
+          "(20x² + 45x) / 5x = 4x + 9",
+          "(20x^2 + 45x) / 5x = 4x + 9",
+          "(20x² + 45x) ÷ 5x = 4x + 9",
+          "(20x^2 + 45x) ÷ 5x = 4x + 9"
         ],
         "fr": [
           "4x + 9",
-          "diviser",
-          "20x²/5x",
-          "autre côté"
+          "4x+9",
+          "(20x² + 45x) / 5x = 4x + 9",
+          "(20x^2 + 45x) / 5x = 4x + 9",
+          "(20x² + 45x) ÷ 5x = 4x + 9",
+          "(20x^2 + 45x) ÷ 5x = 4x + 9"
         ]
       },
       "depends_on": [
@@ -258,22 +264,42 @@
       },
       "evidence_keywords": {
         "en": [
-          "perimeter",
           "2(4x + 9)",
-          "18x + 18 = 50",
-          "50 = 18x + 18",
-          "18x = 32",
-          "2(5x) + 2(4x+9)",
-          "2(5x) + 2(4x + 9)"
+          "2(4x+9)",
+          "2(4x + 9) + 2(5x) = 50",
+          "2(4x+9)+2(5x)=50",
+          "2(5x) + 2(4x + 9) = 50",
+          "2(5x) + 2(4x+9) = 50",
+          "2(5x)+2(4x+9)=50",
+          "2(5x + 4x + 9) = 50",
+          "2(5x+4x+9)=50",
+          "2(4x + 9 + 5x) = 50",
+          "2(4x+9+5x)=50",
+          "2(9x + 9) = 50",
+          "2(9x+9)=50",
+          "5x + (4x + 9) + 5x + (4x + 9) = 50",
+          "5x+(4x+9)+5x+(4x+9)=50",
+          "2 times (5x + 4x + 9) = 50",
+          "2 times (9x + 9) = 50"
         ],
         "fr": [
-          "périmètre",
           "2(4x + 9)",
-          "18x + 18 = 50",
-          "50 = 18x + 18",
-          "18x = 32",
-          "2(5x) + 2(4x+9)",
-          "2(5x) + 2(4x + 9)"
+          "2(4x+9)",
+          "2(4x + 9) + 2(5x) = 50",
+          "2(4x+9)+2(5x)=50",
+          "2(5x) + 2(4x + 9) = 50",
+          "2(5x) + 2(4x+9) = 50",
+          "2(5x)+2(4x+9)=50",
+          "2(5x + 4x + 9) = 50",
+          "2(5x+4x+9)=50",
+          "2(4x + 9 + 5x) = 50",
+          "2(4x+9+5x)=50",
+          "2(9x + 9) = 50",
+          "2(9x+9)=50",
+          "5x + (4x + 9) + 5x + (4x + 9) = 50",
+          "5x+(4x+9)+5x+(4x+9)=50",
+          "2 fois (5x + 4x + 9) = 50",
+          "2 fois (9x + 9) = 50"
         ]
       },
       "depends_on": [
@@ -281,14 +307,50 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "P = 2(length) + 2(width)\n50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18",
-        "fr": "P = 2(base) + 2(hauteur)\n50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18"
+        "en": "P = 2(length) + 2(width)\n50 = 2(4x + 9) + 2(5x)",
+        "fr": "P = 2(base) + 2(hauteur)\n50 = 2(4x + 9) + 2(5x)"
       },
       "misconceptions": {
         "forgot_multiply_by_2": {
           "en": "Remember, perimeter of a rectangle is 2 × length + 2 × width, not just length + width. Each side appears twice.",
           "fr": "Rappelle-toi, le périmètre d'un rectangle est 2 × base + 2 × hauteur, pas juste base + hauteur. Chaque côté apparaît deux fois."
-        },
+        }
+      }
+    },
+    "simplifies_perimeter_equation": {
+      "description": {
+        "en": "expands and combines the perimeter equation to get 18x + 18 = 50",
+        "fr": "développe et réduit l'équation du périmètre pour obtenir 18x + 18 = 50"
+      },
+      "evidence_keywords": {
+        "en": [
+          "10x + 8x + 18 = 50",
+          "10x+8x+18=50",
+          "8x + 18 + 10x = 50",
+          "8x+18+10x=50",
+          "18x + 18 = 50",
+          "50 = 18x + 18",
+          "18x+18=50"
+        ],
+        "fr": [
+          "10x + 8x + 18 = 50",
+          "10x+8x+18=50",
+          "8x + 18 + 10x = 50",
+          "8x+18+10x=50",
+          "18x + 18 = 50",
+          "50 = 18x + 18",
+          "18x+18=50"
+        ]
+      },
+      "depends_on": [
+        "sets_up_perimeter_equation"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18",
+        "fr": "50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18"
+      },
+      "misconceptions": {
         "missed_distribute": {
           "en": "When distributing: 2(4x + 9) = 8x + 18, not 8x + 9. Multiply 2 by both terms inside the parentheses.",
           "fr": "Lors de la distributivité : 2(4x + 9) = 8x + 18, pas 8x + 9. Multiplie 2 par les deux termes à l'intérieur des parenthèses."
@@ -304,18 +366,29 @@
         "en": [
           "16/9",
           "1.78",
+          "1.777",
           "18x = 32",
-          "x ="
+          "18x=32",
+          "x = 32/18",
+          "x=32/18",
+          "x = 16/9",
+          "x=16/9"
         ],
         "fr": [
           "16/9",
           "1,78",
+          "1.78",
+          "1,777",
           "18x = 32",
-          "x ="
+          "18x=32",
+          "x = 32/18",
+          "x=32/18",
+          "x = 16/9",
+          "x=16/9"
         ]
       },
       "depends_on": [
-        "sets_up_perimeter_equation"
+        "simplifies_perimeter_equation"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -333,6 +406,41 @@
         }
       }
     },
+    "sets_up_area_substitution": {
+      "description": {
+        "en": "substitutes x = 16/9 into the area expression",
+        "fr": "substitue x = 16/9 dans l'expression de l'aire"
+      },
+      "evidence_keywords": {
+        "en": [
+          "20(16/9)^2 + 45(16/9)",
+          "20(16/9)² + 45(16/9)",
+          "20 times (16/9)^2 + 45 times (16/9)",
+          "20(256/81) + 45(16/9)",
+          "20(256/81) + 80",
+          "5120/81 + 80",
+          "5120/81 + 6480/81"
+        ],
+        "fr": [
+          "20(16/9)^2 + 45(16/9)",
+          "20(16/9)² + 45(16/9)",
+          "20 fois (16/9)^2 + 45 fois (16/9)",
+          "20 fois (16/9)² + 45 fois (16/9)",
+          "20(256/81) + 45(16/9)",
+          "20(256/81) + 80",
+          "5120/81 + 80",
+          "5120/81 + 6480/81"
+        ]
+      },
+      "depends_on": [
+        "solves_for_x"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Area = 20(16/9)² + 45(16/9)\n= 20(256/81) + 720/9\n= 5120/81 + 80",
+        "fr": "Aire = 20(16/9)² + 45(16/9)\n= 20(256/81) + 720/9\n= 5120/81 + 80"
+      }
+    },
     "computes_numerical_area": {
       "description": {
         "en": "substitutes x = 16/9 to get area ≈ 143.21 cm²",
@@ -342,18 +450,18 @@
         "en": [
           "143.21",
           "143.2",
-          "11600/81",
-          "numerical area"
+          "11600/81"
         ],
         "fr": [
           "143,21",
           "143,2",
-          "11600/81",
-          "aire numérique"
+          "143.21",
+          "143.2",
+          "11600/81"
         ]
       },
       "depends_on": [
-        "solves_for_x"
+        "sets_up_area_substitution"
       ],
       "state": "UNLIT",
       "auto_celebrate": {

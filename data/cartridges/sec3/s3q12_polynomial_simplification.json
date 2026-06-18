@@ -143,7 +143,9 @@
   ],
   "concept_order": [
     "understands_strategy",
+    "expands_first_square",
     "expands_first_term",
+    "expands_second_square",
     "expands_second_term",
     "combines_like_terms",
     "writes_final_answer"
@@ -195,25 +197,31 @@
         "fr": "Deux termes distincts :\n1. 3(12x − 5)² → développe le carré, puis multiplie par 3\n2. 2x(5x − 1)² → développe le carré, puis multiplie par 2x\n\nEnsuite, additionne et regroupe les termes semblables."
       }
     },
-    "expands_first_term": {
+    "expands_first_square": {
       "description": {
-        "en": "expands 3(12x − 5)² = 3(144x² − 120x + 25) = 432x² − 360x + 75",
-        "fr": "développe 3(12x − 5)² = 3(144x² − 120x + 25) = 432x² − 360x + 75"
+        "en": "expands the square (12x − 5)² = 144x² − 120x + 25",
+        "fr": "développe le carré (12x − 5)² = 144x² − 120x + 25"
       },
       "evidence_keywords": {
         "en": [
           "144x²",
+          "144x^2",
           "120x",
-          "432x²",
-          "360x",
-          "75"
+          "144x^2 - 120x + 25",
+          "-2(12x)(5)",
+          "-2 times 12x times 5",
+          "a^2 - 2ab + b^2",
+          "(a - b)^2"
         ],
         "fr": [
           "144x²",
+          "144x^2",
           "120x",
-          "432x²",
-          "360x",
-          "75"
+          "144x^2 - 120x + 25",
+          "-2(12x)(5)",
+          "-2 fois 12x fois 5",
+          "a^2 - 2ab + b^2",
+          "(a - b)^2"
         ]
       },
       "depends_on": [
@@ -221,49 +229,82 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "(12x − 5)² = 144x² − 120x + 25\n\nMultiply by 3:\n3(144x²) = 432x²\n3(−120x) = −360x\n3(25) = 75",
-        "fr": "(12x − 5)² = 144x² − 120x + 25\n\nMultiplier par 3 :\n3(144x²) = 432x²\n3(−120x) = −360x\n3(25) = 75"
+        "en": "(12x − 5)² = (12x)² − 2(12x)(5) + 5² = 144x² − 120x + 25.\n\nNext, multiply that trinomial by 3.",
+        "fr": "(12x − 5)² = (12x)² − 2(12x)(5) + 5² = 144x² − 120x + 25.\n\nEnsuite, multiplie ce trinôme par 3."
       },
       "misconceptions": {
-        "forgot_outer_coefficient": {
-          "en": "Don't forget the 3 outside: it's 3(12x − 5)², not just (12x − 5)². Expand the square first, THEN multiply everything by 3.",
-          "fr": "N'oublie pas le 3 à l'extérieur : c'est 3(12x − 5)², pas juste (12x − 5)². Développe le carré en premier, ENSUITE multiplie tout par 3."
-        },
         "missing_middle_term": {
           "en": "(12x − 5)² ≠ 144x² + 25. You need the middle term: (a − b)² = a² − 2ab + b² = 144x² − 120x + 25. The −2ab term is essential.",
           "fr": "(12x − 5)² ≠ 144x² + 25. Tu as besoin du terme du milieu : (a − b)² = a² − 2ab + b² = 144x² − 120x + 25. Le terme −2ab est essentiel."
         }
       }
     },
-    "expands_second_term": {
+    "expands_first_term": {
       "description": {
-        "en": "expands 2x(5x − 1)² = 2x(25x² − 10x + 1) = 50x³ − 20x² + 2x",
-        "fr": "développe 2x(5x − 1)² = 2x(25x² − 10x + 1) = 50x³ − 20x² + 2x"
+        "en": "multiplies the first square by 3: 3(144x² − 120x + 25) = 432x² − 360x + 75",
+        "fr": "multiplie le premier carré par 3 : 3(144x² − 120x + 25) = 432x² − 360x + 75"
+      },
+      "evidence_keywords": {
+        "en": [
+          "432x^2 - 360x + 75",
+          "432x²",
+          "360x",
+          "3(144x^2 - 120x + 25)",
+          "3 times 144x",
+          "3 times -120x",
+          "3 times 25",
+          "multiply by 3"
+        ],
+        "fr": [
+          "432x^2 - 360x + 75",
+          "432x²",
+          "360x",
+          "3(144x^2 - 120x + 25)",
+          "3 fois 144x",
+          "3 fois -120x",
+          "3 fois 25",
+          "multiplier par 3",
+          "multiplie par 3"
+        ]
+      },
+      "depends_on": [
+        "expands_first_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Multiply the expanded square by 3:\n3(144x²) = 432x²\n3(−120x) = −360x\n3(25) = 75",
+        "fr": "Multiplie le carré développé par 3 :\n3(144x²) = 432x²\n3(−120x) = −360x\n3(25) = 75"
+      },
+      "misconceptions": {
+        "forgot_outer_coefficient": {
+          "en": "Don't forget the 3 outside: it's 3(12x − 5)², not just (12x − 5)². Expand the square first, THEN multiply everything by 3.",
+          "fr": "N'oublie pas le 3 à l'extérieur : c'est 3(12x − 5)², pas juste (12x − 5)². Développe le carré en premier, ENSUITE multiplie tout par 3."
+        }
+      }
+    },
+    "expands_second_square": {
+      "description": {
+        "en": "expands the square (5x − 1)² = 25x² − 10x + 1",
+        "fr": "développe le carré (5x − 1)² = 25x² − 10x + 1"
       },
       "evidence_keywords": {
         "en": [
           "25x²",
           "25x^2",
           "10x",
-          "50x³",
-          "50x^3",
-          "20x²",
-          "20x^2",
           "25x^2 - 10x + 1",
-          "50x^3 - 20x^2 + 2x",
-          "2x times 25x^2"
+          "-2(5x)(1)",
+          "-2 times 5x times 1",
+          "(5x - 1)^2"
         ],
         "fr": [
           "25x²",
           "25x^2",
           "10x",
-          "50x³",
-          "50x^3",
-          "20x²",
-          "20x^2",
           "25x^2 - 10x + 1",
-          "50x^3 - 20x^2 + 2x",
-          "2x fois 25x^2"
+          "-2(5x)(1)",
+          "-2 fois 5x fois 1",
+          "(5x - 1)^2"
         ]
       },
       "depends_on": [
@@ -271,8 +312,45 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "(5x − 1)² = 25x² − 10x + 1\n\nMultiply by 2x:\n2x(25x²) = 50x³\n2x(−10x) = −20x²\n2x(1) = 2x",
-        "fr": "(5x − 1)² = 25x² − 10x + 1\n\nMultiplier par 2x :\n2x(25x²) = 50x³\n2x(−10x) = −20x²\n2x(1) = 2x"
+        "en": "(5x − 1)² = (5x)² − 2(5x)(1) + 1² = 25x² − 10x + 1.\n\nNext, multiply that trinomial by 2x.",
+        "fr": "(5x − 1)² = (5x)² − 2(5x)(1) + 1² = 25x² − 10x + 1.\n\nEnsuite, multiplie ce trinôme par 2x."
+      }
+    },
+    "expands_second_term": {
+      "description": {
+        "en": "multiplies the second square by 2x: 2x(25x² − 10x + 1) = 50x³ − 20x² + 2x",
+        "fr": "multiplie le deuxième carré par 2x : 2x(25x² − 10x + 1) = 50x³ − 20x² + 2x"
+      },
+      "evidence_keywords": {
+        "en": [
+          "50x³",
+          "50x^3",
+          "20x²",
+          "20x^2",
+          "50x^3 - 20x^2 + 2x",
+          "2x times 25x^2",
+          "2x times -10x",
+          "multiply by 2x"
+        ],
+        "fr": [
+          "50x³",
+          "50x^3",
+          "20x²",
+          "20x^2",
+          "50x^3 - 20x^2 + 2x",
+          "2x fois 25x^2",
+          "2x fois -10x",
+          "multiplier par 2x",
+          "multiplie par 2x"
+        ]
+      },
+      "depends_on": [
+        "expands_second_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Multiply the expanded square by 2x:\n2x(25x²) = 50x³\n2x(−10x) = −20x²\n2x(1) = 2x",
+        "fr": "Multiplie le carré développé par 2x :\n2x(25x²) = 50x³\n2x(−10x) = −20x²\n2x(1) = 2x"
       },
       "misconceptions": {
         "forgot_2x_coefficient": {
@@ -293,13 +371,27 @@
       "evidence_keywords": {
         "en": [
           "412",
+          "412x²",
+          "412x^2",
           "−358",
+          "-358x",
+          "358x",
+          "432 - 20",
+          "432 minus 20",
+          "-360 + 2",
           "combine",
           "add like terms"
         ],
         "fr": [
           "412",
+          "412x²",
+          "412x^2",
           "−358",
+          "-358x",
+          "358x",
+          "432 - 20",
+          "432 moins 20",
+          "-360 + 2",
           "combiner",
           "additionner les termes semblables"
         ]
@@ -331,16 +423,18 @@
       },
       "evidence_keywords": {
         "en": [
-          "50x³",
-          "412x²",
-          "358x",
-          "75"
+          "50x³ + 412x² − 358x + 75",
+          "50x^3 + 412x^2 - 358x + 75",
+          "50x3 + 412x2 - 358x + 75",
+          "final is 50x",
+          "answer is 50x"
         ],
         "fr": [
-          "50x³",
-          "412x²",
-          "358x",
-          "75"
+          "50x³ + 412x² − 358x + 75",
+          "50x^3 + 412x^2 - 358x + 75",
+          "50x3 + 412x2 - 358x + 75",
+          "finale est 50x",
+          "réponse est 50x"
         ]
       },
       "depends_on": [

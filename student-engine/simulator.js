@@ -205,7 +205,7 @@ ${errorDirective}
 ${localeDirective}
 
 ## OUTPUT FORMAT
-Respond ONLY as Malik/Yasmine/Thomas would. 
+Respond ONLY as ${p.name} would.
 - No narration, no stage directions, no meta-commentary.
 - Just the student's actual words, as if typed in a chat window.
 - Keep it to 1–4 sentences max (adjust per your personality).`;
@@ -255,13 +255,16 @@ export async function runSimulation({
   locale = 'en',
   verbose = true,
   sessionId = null,
+  trial = 1,
+  trialCount = 1,
 }) {
   locale = normalizeLocale(locale);
   const persona = personas[personaId];
   if (!persona) throw new Error(`Unknown persona: ${personaId}`);
 
   // Generate unique session to avoid collisions
-  sessionId = sessionId || `sim-${personaId}-${cartridgeId}-${locale}-${Date.now()}`;
+  const nonce = Math.random().toString(36).slice(2, 8);
+  sessionId = sessionId || `sim-${personaId}-${cartridgeId}-${locale}-t${trial}-${Date.now()}-${nonce}`;
 
   const log = [];
   const logEntry = (role, content, meta = {}) => {
@@ -279,6 +282,9 @@ export async function runSimulation({
     console.log(`  Persona: ${persona.name} | Cartridge: ${cartridge.question_title}`);
     console.log(`  Concepts: ${cartridge.concept_order.length} | Max turns: ${maxTurns}`);
     console.log(`  Provider: ${provider} | Locale: ${locale} | Session: ${sessionId}`);
+    if (trialCount > 1) {
+      console.log(`  Trial: ${trial}/${trialCount}`);
+    }
     if (cartridge.meta?.locale_fallback) {
       console.log(`  Locale fallback: ${cartridge.meta.locale_fallback}`);
     }
@@ -325,7 +331,7 @@ export async function runSimulation({
     });
 
     if (verbose) {
-      const emoji = personaId === 'lazy' ? '😴' : personaId === 'challenger' ? '🔥' : '📝';
+      const emoji = persona.emoji || '📝';
       console.log(`${emoji} ${persona.name.toUpperCase()} [turn ${turnNumber}]: ${studentMsg}`);
     }
 
@@ -386,6 +392,8 @@ export async function runSimulation({
     persona_name: persona.name,
     cartridge_id: cartridgeId,
     cartridge_title: cartridge.question_title,
+    trial,
+    trial_count: trialCount,
     completed: allLit,
     stale_exit: staleTurns >= STALE_LIMIT,
     turns_used: turnNumber - 1,
@@ -444,6 +452,7 @@ async function runPool(tasks, concurrency) {
 export async function runBatch({
   cartridgeIds,
   personaIds = ['lazy', 'challenger', 'normal'],
+  trials = 1,
   maxTurns = 30,
   provider = 'xai',
   locale = 'en',
@@ -452,11 +461,14 @@ export async function runBatch({
   onProgress = null,
 }) {
   locale = normalizeLocale(locale);
-  // Build list of all (persona, cartridge) pairs
+  const trialCount = Math.max(1, Number(trials) || 1);
+  // Build list of all (trial, persona, cartridge) combinations.
   const jobs = [];
-  for (const cartridgeId of cartridgeIds) {
-    for (const personaId of personaIds) {
-      jobs.push({ personaId, cartridgeId });
+  for (let trial = 1; trial <= trialCount; trial++) {
+    for (const cartridgeId of cartridgeIds) {
+      for (const personaId of personaIds) {
+        jobs.push({ personaId, cartridgeId, trial });
+      }
     }
   }
 
@@ -464,9 +476,10 @@ export async function runBatch({
   let done = 0;
 
   // Wrap each job as an async task
-  const tasks = jobs.map(({ personaId, cartridgeId }) => async () => {
+  const tasks = jobs.map(({ personaId, cartridgeId, trial }) => async () => {
     if (verbose) {
-      console.log(`\n>>> Starting: ${personaId} × ${cartridgeId}`);
+      const trialLabel = trialCount > 1 ? ` trial ${trial}/${trialCount}` : '';
+      console.log(`\n>>> Starting: ${personaId} × ${cartridgeId}${trialLabel}`);
     }
     try {
       const result = await runSimulation({
@@ -476,9 +489,11 @@ export async function runBatch({
         provider,
         locale,
         verbose,
+        trial,
+        trialCount,
       });
       done++;
-      if (onProgress) onProgress(done, total, personaId, cartridgeId, result.summary);
+      if (onProgress) onProgress(done, total, personaId, cartridgeId, result.summary, trial);
       return result;
     } catch (err) {
       done++;
@@ -486,13 +501,18 @@ export async function runBatch({
         summary: {
           persona: personaId,
           cartridge_id: cartridgeId,
+          trial,
+          trial_count: trialCount,
           completed: false,
           error: err.message,
+          max_turns: maxTurns,
+          provider,
+          locale,
         },
         log: [],
       };
       console.error(`ERROR: ${personaId} × ${cartridgeId}: ${err.message}`);
-      if (onProgress) onProgress(done, total, personaId, cartridgeId, errResult.summary);
+      if (onProgress) onProgress(done, total, personaId, cartridgeId, errResult.summary, trial);
       return errResult;
     }
   });

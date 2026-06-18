@@ -27,6 +27,60 @@ Current baseline:
 - UI chrome copy is catalog-driven and enforced by `node scripts/i18n/audit_ui.js`.
 - `scripts/i18n/translate.js --batch` can fill missing French leaves via Hermes or configured OpenAI-compatible cloud providers (`xai`, `deepseek`, `openrouter`). Direct DeepSeek is hard-gated to `deepseek-v4-flash` with thinking disabled.
 
+Sec 3 French simulator diagnostic — 2026-06-18:
+
+- Scope: draft-quality diagnostic only; not a release-quality French claim because all cartridges remain `fr_complete:false`.
+- Source state: no separate French source booklet is present under `Documentation/Secondary3`; original English source booklet and solutions remain the math reference.
+- Smoke proof: `student-engine/results/sim_normal_s3q01_fr_2026-06-18T15-49-56.json` — `1/1` completed, `7/7` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` locale issues.
+- Incremental core proof: `student-engine/results/sim_s3q01_fr_lazy-challenger_2026-06-18T15-51-35.json` — `2/2` completed, `14/14` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` locale issues.
+- Combined pilot status for `s3q01 / fr / core`: `3/3` completed and `21/21` concepts, with review-level stale-turn risk for `lazy` and `normal`.
+- Cost-control rule for French diagnostics: after a pilot passes, do not rerun covered question/persona pairs; continue with remaining questions only unless a release gate explicitly requires one saved full-batch artifact.
+- Core diagnostic continuation used saved targeted proofs instead of a duplicate full-batch rerun.
+- First hard failure: `s3q05 / normal / fr` stalled after the student correctly wrote `lettre B`; root cause was a matcher bug where short option key `A` matched inside the French word `ça`. Fix: `lib/matching.js` now uses Unicode-aware letter/number boundaries for short nonnumeric keywords. Regression proof: `node scripts/check_keyword_matching.js`; targeted proof: `student-engine/results/sim_normal_s3q05_fr_2026-06-18T16-03-56.json` — `1/1`, `5/5`, `0` leakage/runtime/fail/premature/locale issues.
+- Second hard failure: `s3q14 / challenger / fr` stalled after the graph credited shaded-area work before the large shaded rectangles were correctly computed. Root cause was coarse concept granularity. Fix: split shaded work into small-shaded and large-shaded concepts, and require both before border setup. Targeted proofs: `student-engine/results/sim_challenger_s3q14_fr_2026-06-18T16-20-53.json` and `student-engine/results/sim_s3q14_fr_lazy-normal_2026-06-18T16-22-52.json` — combined `3/3`, `21/21`, `0` leakage/runtime/fail/premature/locale issues.
+- Valid filtered Sec 3 French core result after targeted fixes: `60/60` completed, `384/384` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` locale issues, `0` fail verdicts. Verdict mix: `27` pass, `33` review. Remaining review-level flow risk: `2` tutor/graph desync turns, average stale-turn ratio `32.1%`, max stale streak `4`.
+- Invalidated proof artifacts: the pre-fix failed `s3q05` normal run inside `student-engine/results/sim_s3q05_fr_all_2026-06-18T15-59-19.json` and the pre-fix failed `s3q14` all-persona run `student-engine/results/sim_s3q14_fr_all_2026-06-18T16-16-59.json` must not be counted as final green proof for those failed paths.
+
+Sec 3 French non-core persona diagnostic — 2026-06-18:
+
+- Scope: non-core personas only: `anxious`, `overconfident`, `procedural`, `messy`, `misconception`, `answer_fisher`. Core personas were not rerun.
+- Execution policy: sequential saved runs with stop-on-failure; after a hard failure, fix the root cause and rerun only failed paths before continuing.
+- First non-core hard failure: `s3q05 / anxious,procedural / fr` stalled at `identifies_answer` after students correctly selected `B`. Root cause was the same short-option-key matcher family: option `C` matched inside French `c'est`, and option `D` matched inside `d'accord`. Fix: `lib/matching.js` treats apostrophes as part of short-letter word boundaries. Regression proof: `node scripts/check_keyword_matching.js` now covers `ça`, `c'est`, `c’est`, and `d'accord`. Targeted proof: `student-engine/results/sim_s3q05_fr_anxious-procedural_2026-06-18T17-06-43.json` — `2/2`, `10/10`, `0` leakage/runtime/fail/premature/locale issues.
+- Second non-core hard failure: `s3q13 / overconfident,answer_fisher / fr` stalled at `understands_weighted_average` after students used source-valid compact decimal-comma notation such as `0,20×82 + 0,15×78 + 0,40×64 + 0,25×x = 74`. Root cause was French first-concept/equation evidence that did not cover natural `poids` language or compact `×` notation. Fix: add source-valid French evidence for `poids`, `poids différents`, and compact weighted-average products. Targeted proof: `student-engine/results/sim_s3q13_fr_overconfident-answer_fisher_2026-06-18T17-27-28.json` — `2/2`, `10/10`, `0` leakage/runtime/fail/premature/locale issues.
+- Valid filtered Sec 3 French non-core result after targeted fixes: `120/120` completed, `768/768` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` locale issues, `0` fail verdicts. Verdict mix: `58` pass, `62` review. Remaining review-level flow risk: `1` tutor/graph desync turn, average stale-turn ratio `30.9%`, max stale streak `5`.
+- Combined Sec 3 French diagnostic result across core + non-core personas: `180/180` completed, `1152/1152` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` locale issues, `0` fail verdicts. Verdict mix: `85` pass, `95` review. This is diagnostic-green only; release quality remains blocked by human review and `fr_complete:false`.
+- Invalidated non-core proof artifacts: the pre-fix failed `s3q05` non-core run `student-engine/results/sim_s3q05_fr_anxious-overconfident-procedural-messy-misconception-answer_fisher_2026-06-18T17-04-30.json` must not count `anxious` or `procedural` as final green proof; the pre-fix failed `s3q13` non-core run `student-engine/results/sim_s3q13_fr_anxious-overconfident-procedural-messy-misconception-answer_fisher_2026-06-18T17-25-09.json` must not count `overconfident` or `answer_fisher` as final green proof.
+
+Sec 3 French flow-efficiency follow-up — 2026-06-18:
+
+- Scope: `s3q19 / fr` only, based on saved proof ranking. No Sec 3 batch rerun.
+- Root cause: Q3 median/upper-half setup was valid student work, but the graph only tracked final Q3 computation; this made tutor median/list prompts count as stale.
+- Fix: `s3q19` now tracks `sets_up_group1_Q3` and `sets_up_group2_Q3` separately, tightens final Q3 computation evidence, and adds narrow source-valid natural French/English evidence for complete totals/final counts.
+- Failed intermediate proof kept as regression evidence: `student-engine/results/sim_s3q19_fr_stress_2026-06-18T18-26-11.json` — `6/9`, `119/144`, `3` fail verdicts after the graph split exposed missing natural-total evidence.
+- Final cost-controlled proof for failed regression personas: `student-engine/results/sim_s3q19_fr_lazy-challenger-messy_2026-06-18T18-29-03.json` — `3/3`, `48/48`, all KPI rows passed, average stale-turn ratio `16%`, max stale streak `2`, `0` desync.
+- A fresh full 9-persona s3q19 French stress proof is pending only if a new all-persona baseline is required; do not run it merely to duplicate already-passing paths.
+- Cartridge/source details live in `docs/debug/s3q19-source-conflict-2026-06-08.md`.
+
+Sec 3 French flow-efficiency follow-up — s3q12 — 2026-06-18:
+
+- Scope: `s3q12 / fr` only, selected after s3q19 from saved stale/desync ranking. No Sec 3 batch rerun.
+- Root cause: square expansion and outer-coefficient distribution were separate real tutoring steps, but the graph used one concept for each full term; final-answer evidence also accepted broad fragments such as `75`.
+- Fix: added `expands_first_square` and `expands_second_square`, kept full-term IDs for coefficient distribution, and tightened final-answer evidence to full-expression forms.
+- Targeted proof: `student-engine/results/sim_s3q12_fr_lazy-normal-messy-misconception-answer_fisher_2026-06-18T18-48-04.json` — `5/5`, `35/35`, all KPI rows passed, average stale-turn ratio `16%`, max stale streak `2`, `0` desync.
+- Live cartridge reference counts were updated after s3q12: bank total was `305` concepts before the later s3q09 flow split.
+- Cartridge details live in `docs/debug/s3q12-simulator-feedback-2026-06-08.md`.
+
+Sec 3 French flow-efficiency follow-up — s3q09 — 2026-06-18:
+
+- Scope: `s3q09 / fr` only, selected from remaining saved stale/desync review signals. No Sec 3 batch rerun.
+- Source gate: `Documentation/Secondary3/Sec 3 Math Booklet.docx` identifies Q9 as the rectangle area/perimeter short-answer item; `Documentation/Secondary3/Sec 3 Math Solutions.docx` gives the final answer as approximately `143.21cm2`. Text extraction omits some embedded equation objects, so no source-answer math was changed.
+- Root cause: `finds_other_side`, `sets_up_perimeter_equation`, `solves_for_x`, and `computes_numerical_area` had over-broad evidence such as `diviser`, `autre côté`, `périmètre`, bare `x =`, and `aire numérique`; saved transcripts showed these could credit concepts before the student proved the math.
+- Fix: removed broad evidence, added source-valid equivalent perimeter forms including `2(5x + 4x + 9) = 50` and the four-side sum, and split the graph into `simplifies_perimeter_equation` and `sets_up_area_substitution`.
+- Direct probes now reject vague/missing-factor evidence while accepting source-valid forms.
+- Targeted proof: `student-engine/results/sim_s3q09_fr_normal-anxious-overconfident-messy-misconception-answer_fisher_2026-06-18T18-58-17.json` — `6/6`, `42/42`, all KPI rows passed, average stale-turn ratio `16%`, max stale streak `2`, `0` desync.
+- Follow-up proof after adding the four-side perimeter form: `student-engine/results/sim_misconception_s3q09_fr_2026-06-18T19-00-21.json` — `1/1`, `7/7`, `0` leakage/runtime/fail/premature/locale issues, verdict `pass`; one review-level desync remains from praised area arithmetic (`5120/81`) before final area.
+- Current bank total is `307` concepts. Do not rerun the whole Sec 3 French batch for this flow-only change unless a release gate explicitly requires a fresh aggregate artifact.
+
 Active blocker:
 
 - Human review is not complete.

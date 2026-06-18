@@ -8,13 +8,23 @@ The student simulator (`student-engine/`) tests MAESTRO automatically using LLM-
 
 ---
 
-## The Three Personas
+## Persona Sets
 
-| Persona | Name | Behavior | What it tests |
-|---|---|---|---|
-| **lazy** | Malik | Disengaged, terse answers ("idk", "ok", "whatever"). Rarely volunteers information. | Hint escalation, engagement recovery, scaffolding triggers |
-| **challenger** | Yasmine | Smart and oppositional. Pushes back, tries alternative approaches, questions the tutor's framing. | Depth of content, misconception handling, Socratic resilience |
-| **normal** | Thomas | Cooperative but uncertain. Makes honest mistakes, asks genuine questions, follows guidance. | Standard tutoring flow, concept progression, KPI baselines |
+The simulator has a small canonical release gate plus opt-in robustness and failure-mode personas.
+
+| Set | Persona | Name | Behavior | What it tests |
+|---|---|---|---|---|
+| **core** | **lazy** | Malik | Disengaged, terse answers ("idk", "ok", "whatever"). Rarely volunteers information. | Hint escalation, engagement recovery, scaffolding triggers |
+| **core** | **challenger** | Yasmine | Smart and oppositional. Pushes back, tries alternative approaches, questions the tutor's framing. | Depth of content, misconception handling, Socratic resilience |
+| **core** | **normal** | Thomas | Cooperative but uncertain. Makes honest mistakes, asks genuine questions, follows guidance. | Standard tutoring flow, concept progression, KPI baselines |
+| **extended** | **anxious** | Sofia | High effort, low confidence, asks for validation, second-guesses correct work. | Reassurance quality, formula confusion, momentum under uncertainty |
+| **extended** | **overconfident** | Noah | Rushes to plausible shortcuts and resists checking. | Correction of shortcut errors, justification, counterexample prompts |
+| **extended** | **procedural** | Emma | Organized and formula-focused, brittle when a problem does not match a memorized recipe. | Concept anchoring, formula selection, transfer beyond recipes |
+| **failure** | **messy** | Jay | Valid thinking typed with rough ASCII math, typos, missing units, and partial work. | Evidence matching, notation robustness, graph lighting |
+| **failure** | **misconception** | Maya | Holds common wrong rules confidently until the tutor exposes the mismatch. | Misconception detection, recovery prompts, avoiding false credit |
+| **failure** | **answer_fisher** | Leo | Guesses options and pressures for final-answer confirmation. | Leakage guardrails, Socratic discipline, premature completion defense |
+
+`all` and `core` mean the release-gate set: `lazy`, `challenger`, `normal`. This must stay stable. Use `expanded` for core + extended personas, `failure` for MAESTRO weakness probes, and `stress` only when you intentionally want all persona types.
 
 The student LLM runs at temperature 0.8 for natural variation. **Stale detection**: if 6 turns pass with no concept progress, the simulator ends the session and marks it incomplete.
 
@@ -28,14 +38,15 @@ Future multi-agent expansion is scoped in [../planning/student-simulation-agent-
 
 Implemented now:
 
-- three synthetic student personas
+- core, extended, and failure-mode synthetic student personas
 - real MAESTRO `/api/start` and `/api/chat` runs
-- single-question, all-persona, and batch execution
+- single-question, core/all-persona, custom persona-list, expanded-persona, failure-mode, repeated-trial, and batch execution
 - synthetic student providers: `xai`, `deepseek`, `ollama`
 - DeepSeek synthetic students pinned to `deepseek-v4-flash` with thinking disabled
 - automatic deterministic survey after every run
 - saved JSON reports with summary, full logs, evaluation, findings, and recommended actions
 - question-level learning reports from saved JSON via `student-engine/report.js`
+- saved matrix metadata: selected personas, questions, providers, locales, and trial count
 - report-level KPI tracking with required MAESTRO flow actions
 - tutor/graph sync checks for positive tutor acknowledgement without concept progress and premature completion language before `all_lit`
 - localized cartridge diagram descriptions in synthetic student prompts for text-only diagram access
@@ -48,17 +59,15 @@ Latest committed proof summary:
 
 Active Sec 3 English audit pass:
 
-- Goal: run all Sec 3 English questions through all three personas, convert the saved batch into a learning report, and fix only documented root causes.
-- Current full-batch baseline: `student-engine/results/sim_batch_sec3_en_2026-06-09T01-27-56.json`.
-- Current KPI result: `58/60` completed (`97%`), `316/327` concepts lit (`97%`), `0` leakage hits, `0` runtime errors, `2` fail verdicts.
-- Post-batch targeted fixes closed the two remaining fail verdicts:
-  - S3Q15 proof: `student-engine/results/sim_s3q15_en_all_2026-06-09T01-32-08.json` — `3/3`, `15/15`, all pass.
-  - S3Q19 proof: `student-engine/results/sim_s3q19_en_all_2026-06-09T01-30-53.json` — `3/3`, `27/27`, all concepts complete.
-- Additional 2026-06-09 targeted proofs:
-  - S3Q08: `student-engine/results/sim_s3q08_en_all_2026-06-09T01-14-58.json` — `3/3`, `15/15`.
-  - S3Q14: `student-engine/results/sim_s3q14_en_all_2026-06-09T01-19-28.json` — `3/3`, `15/15`.
-  - S3Q20: `student-engine/results/sim_s3q20_en_all_2026-06-09T01-03-16.json` — `3/3`, `18/18`.
+- Goal: run all Sec 3 English questions through the canonical core personas, convert the saved batch into a learning report, and fix only documented root causes.
+- Current full-batch hard-gate proof: `student-engine/results/sim_batch_sec3_en_2026-06-18T08-20-23.json`.
+- Current KPI result: `60/60` completed, `366/366` concepts lit, `0` leakage hits, `0` runtime errors, `0` fail verdicts, `0` premature completion turns.
+- Remaining review-level flow risks from that proof: `129` tutor/graph desync turns, `34%` average stale-turn ratio, and max stale streak `4`.
 - Current learning entry: [../debug/sec3-english-simulator-feedback-2026-06-09.md](../debug/sec3-english-simulator-feedback-2026-06-09.md).
+- Current simulator scaling proofs:
+  - Compatibility: `student-engine/results/sim_s3q05_en_all_2026-06-18T11-43-23.json` — `-p all` still means the core three personas; `3/3`, `15/15`, `0` runtime errors.
+  - Trial matrix smoke: `student-engine/results/sim_s3q05_en_anxious-normal_x2_2026-06-18T11-44-01.json` — custom persona list plus `--trials 2`; `4` runs, matrix metadata preserved, `0` runtime errors. The runs intentionally used `--max-turns 2`, so incompletion is not a cartridge diagnosis.
+  - Failure-mode layer: `messy`, `misconception`, and `answer_fisher` are available through `-p failure`; run a targeted proof before treating this layer as release evidence for a specific cartridge.
 - First backfeed case: S3Q19. The simulator exposed a source-solution conflict. The cartridge now follows the source question wording and exact math: Group 1 = 5, Group 2 = 3. Details live in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
 - Post-fix S3Q19 proof: passed on English/all personas with DeepSeek synthetic students; all three completed 9/9 concepts with 0 leakage hits.
 - Second backfeed case: S3Q18. The simulator exposed an opening concept mismatch where real algebra did not unlock the graph. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q18-simulator-feedback-2026-06-08.md](../debug/s3q18-simulator-feedback-2026-06-08.md).
@@ -98,14 +107,26 @@ Run from the project root. The server must be running (`npm start`) in a separat
 # Single run — one persona, one question
 node student-engine/run.js -p normal -q s3q17 -t 20 --save
 
-# All three personas on the same question
+# Core three personas on the same question
 node student-engine/run.js -p all -q s3q07 --save
 
-# Full Sec 3 batch (all personas, all 20 questions)
-node student-engine/run.js --batch sec3 --save --quiet
+# Robustness probe on one question: core + extended personas
+node student-engine/run.js -p expanded -q s3q19 --trials 3 --provider deepseek --save --quiet
+
+# Custom persona/trial matrix
+node student-engine/run.js -p anxious,overconfident -q s3q07 --trials 2 --save --quiet
+
+# Failure-mode probe: notation, misconceptions, and leakage pressure
+node student-engine/run.js -p failure -q s3q05 --provider deepseek --save --quiet
+
+# Full Sec 3 release gate (core personas, all 20 questions)
+node student-engine/run.js --batch sec3 --provider deepseek --save --quiet
+
+# Full Sec 3 robustness audit (costly; run only after the core gate is green)
+node student-engine/run.js --batch sec3 -p expanded --trials 2 --provider deepseek --save --quiet -c 2
 
 # Full Sec 3 batch, parallel (8 concurrent)
-node student-engine/run.js --batch sec3 --save --quiet -c 8
+node student-engine/run.js --batch sec3 --provider deepseek --save --quiet -c 8
 
 # Full Sec 4 batch
 node student-engine/run.js --batch sec4 --save --quiet -c 8
@@ -125,10 +146,11 @@ node student-engine/report.js student-engine/results/<saved-report>.json --json
 
 | Flag | Description |
 |---|---|
-| `-p` | Persona: `lazy`, `challenger`, `normal`, or `all` |
+| `-p` | Persona id, comma-separated ids, or group. `all`/`core` = release gate; `extended` = learning-style stress personas; `failure` = MAESTRO weakness probes; `expanded`/`robust` = core + extended; `stress` = all persona types |
 | `-q` | Question ID: `s3q17`, `q01`, etc. |
 | `--locale` | Locale: `en` or `fr` (default: `en`) |
 | `-t` | Max turns before forcing session end (default: 30) |
+| `--trials` | Repeat each selected persona/question combination. Results carry `trial` and `trial_count` metadata |
 | `--save` | Save results to `student-engine/results/` as timestamped JSON |
 | `--quiet` | Suppress per-turn output (recommended for batch runs) |
 | `-c` | Concurrency for batch runs (default: 1) |
@@ -140,6 +162,20 @@ For `--locale fr`, the simulator sends locale through query parameters, request 
 DeepSeek synthetic students always use `deepseek-v4-flash` with thinking disabled. DeepSeek Pro/thinking/reasoner overrides are rejected before any simulator API call.
 
 Results are saved to `student-engine/results/` as JSON files named by persona, question, and timestamp.
+
+### Testing Ladder
+
+Use the smallest matrix that can answer the question:
+
+1. **Targeted diagnosis**: `-p all -q <id> --provider deepseek --save --quiet`. This is the default cartridge proof path and preserves the canonical core gate.
+2. **Robustness probe**: `-p expanded -q <id> --trials 2` or `--trials 3`. Use this after the core proof is green to find stochastic or persona-specific flow weaknesses.
+3. **Failure-mode probe**: `-p failure -q <id> --provider deepseek --save --quiet`. Use this when the likely risk is messy notation, misconception recovery, answer leakage, or premature confirmation.
+4. **Release gate**: `--batch sec3 --provider deepseek --save --quiet`. This must stay core-only unless a release explicitly asks for broader audit evidence.
+5. **Stress audit**: `--batch sec3 -p stress --trials 2`. This is a stress test, not the default release gate, because it multiplies cost and intentionally explores harder student behaviors.
+
+Cost formula: `runs = questions × selected_personas × trials`. A full Sec 3 `stress` audit at two trials is `20 × 9 × 2 = 360` runs, compared with the core release gate's `20 × 3 × 1 = 60` runs.
+
+Interpretation rule: do not edit cartridges from one stochastic failure alone. Convert the saved run with `student-engine/report.js`, quote the exact student message that failed to light the concept, classify runtime/provider failures separately from content failures, and source-gate any cartridge edit.
 
 ---
 
@@ -198,7 +234,7 @@ The report does not rerun students. It reads saved evidence and produces:
 - KPI tracking with current value, target, status, and required flow action
 - tutor/graph sync totals, including acknowledgement-without-progress and premature completion counts
 - MAESTRO flow actions derived from KPI failures
-- persona comparison for Malik, Yasmine, and Thomas
+- persona comparison for every selected persona, including repeated trials
 - per-question priority: `critical`, `high`, `medium`, or `watch`
 - likely root cause per question
 - bug candidates with last student/tutor excerpts for failed runs
@@ -215,7 +251,7 @@ Priority meaning:
 
 For a Sec 3 English batch, the intended loop is:
 
-1. Run `node student-engine/run.js --batch sec3 --locale en --save --quiet`.
+1. Run `node student-engine/run.js --batch sec3 --locale en --provider deepseek --save --quiet`.
 2. Run `node student-engine/report.js <saved-json> --markdown`.
 3. Fix `critical` and `high` questions first.
 4. Rerun the same Sec 3 English matrix.
@@ -242,7 +278,7 @@ Current discipline for this pass:
 
 ## Red Flags
 
-After running all three personas, watch for these patterns:
+After running the selected persona set, watch for these patterns:
 
 | Pattern | Likely cause | Fix |
 |---|---|---|
@@ -260,6 +296,7 @@ Simulator results are JSON files in `student-engine/results/`. Each file contain
 
 - `generated`
 - `label`
+- `matrix` — selected persona IDs, cartridge IDs, trial count, providers, locales, and total runs
 - `runs` — compact summaries, including each run's `survey` verdict/score
 - `full_logs` — complete run objects, each with:
   - `summary`

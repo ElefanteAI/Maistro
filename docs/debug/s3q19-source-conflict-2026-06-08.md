@@ -102,3 +102,39 @@ Post-fix proof:
 - completion: `3/3`
 - concepts: `27/27`
 - verdicts: `pass=2`, `review=1`
+
+## 2026-06-18 Flow-Efficiency Follow-Up
+
+Scope: review-level flow work only. The source-conflict decision remains unchanged: Group 1 = `5`, Group 2 = `3`.
+
+French saved-log baseline used for prioritization:
+
+- core: `student-engine/results/sim_s3q19_fr_all_2026-06-18T16-34-08.json`
+- non-core: `student-engine/results/sim_s3q19_fr_anxious-overconfident-procedural-messy-misconception-answer_fisher_2026-06-18T17-54-01.json`
+- combined signal: `9/9` completed, `126/126` concepts, `1` tutor/graph desync, average stale-turn ratio about `46%`, max stale streak `5`
+
+Root cause:
+
+- The tutor's real path asks Q3 setup as multiple useful substeps: median position/value, upper-half list, then 5th/6th-value average.
+- The graph previously credited only final Q3 computation, so valid median/upper-half work counted as stale.
+- A first prompt-only flow hint improved some personas but did not make the flow KPI clean.
+
+Changes applied:
+
+- Added `sets_up_group1_Q3` and `sets_up_group2_Q3` concepts so median/upper-half work is tracked separately from final Q3 computation.
+- Tightened final Q3 evidence so setup-only phrases like `5e et 6e` do not falsely light computation.
+- Added narrow source-valid French/English evidence for complete natural statements exposed by the graph split, including `somme totale du groupe 1 c'est 1690`, `total c'est 1627`, `7 notes`, `11e valeur c'est 79`, and `5 pour le groupe 1 et 3 pour le groupe 2`.
+- No answer, source wording, leakage pattern, or global matcher semantics changed.
+
+Verification:
+
+- Static: `jq empty data/cartridges/sec3/s3q19_statistical_choices.json`
+- Static: `node scripts/i18n/audit.js --strict` — `47` cartridges audited, `0` issues
+- Static: `node scripts/check_keyword_matching.js` — `30` cases passed
+- Intermediate proof after graph split but before natural-total evidence: `student-engine/results/sim_s3q19_fr_stress_2026-06-18T18-26-11.json` — `6/9`, `119/144`, `3` fail verdicts. This artifact is invalidated and kept only as regression evidence.
+- Final targeted proof for the failed regression personas: `student-engine/results/sim_s3q19_fr_lazy-challenger-messy_2026-06-18T18-29-03.json` — `3/3`, `48/48`, `0` leakage/runtime/fail/premature/desync/locale issues; all KPI rows passed; average stale-turn ratio `16%`, max stale streak `2`.
+
+Current status:
+
+- The flow regression caused by the graph split is closed for the failed personas.
+- A fresh full 9-persona French stress proof was not rerun after the final evidence patch for cost control; run it only if a new all-persona s3q19 baseline is required.

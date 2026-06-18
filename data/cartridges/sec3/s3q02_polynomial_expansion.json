@@ -122,20 +122,16 @@
       "en": [
         "answer is B",
         "option B",
-        "144x⁴ − 264x³ + 169x² − 44x + 4",
+        "choice B",
         "correct answer is B",
-        "-264x³",
-        "169x²",
-        "-44x"
+        "B is correct"
       ],
       "fr": [
         "la réponse est B",
         "option B",
-        "144x⁴ − 264x³ + 169x² − 44x + 4",
+        "choix B",
         "bonne réponse B",
-        "-264x³",
-        "169x²",
-        "-44x"
+        "B est correct"
       ]
     }
   },
@@ -158,6 +154,9 @@
     "expands_first_square",
     "expands_second_square",
     "multiplies_trinomials",
+    "distributes_negative_term",
+    "distributes_constant_term",
+    "collects_x3_terms",
     "collects_like_terms",
     "identifies_answer"
   ],
@@ -228,21 +227,48 @@
     },
     "expands_first_square": {
       "description": {
-        "en": "expands (4x − 1)² = 16x² − 8x + 1",
-        "fr": "développe (4x − 1)² = 16x² − 8x + 1"
+        "en": "expands (4x − 1)² = 16x² − 8x + 1, or sets up the valid shortcut [(4x − 1)(3x − 2)]²",
+        "fr": "développe (4x − 1)² = 16x² − 8x + 1, ou établit le raccourci valide [(4x − 1)(3x − 2)]²"
       },
       "evidence_keywords": {
         "en": [
-          "16x²",
-          "8x",
-          "4x − 1",
-          "first square"
+          "16x² − 8x + 1",
+          "16x^2 - 8x + 1",
+          "(4x)^2",
+          "2 times 4x",
+          "2 * 4x",
+          "minus 8x",
+          "-8x + 1",
+          "a is 4x",
+          "b is 1",
+          "first square",
+          "multiply the bases first",
+          "multiply (4x-1)(3x-2)",
+          "multiply (4x - 1)(3x - 2)",
+          "[(4x-1)(3x-2)]^2",
+          "[(4x - 1)(3x - 2)]^2",
+          "12x² - 11x + 2",
+          "12x^2 - 11x + 2",
+          "shortcut works"
         ],
         "fr": [
-          "16x²",
-          "8x",
-          "4x − 1",
-          "premier carré"
+          "16x² − 8x + 1",
+          "16x^2 - 8x + 1",
+          "(4x)^2",
+          "2 fois 4x",
+          "moins 8x",
+          "-8x + 1",
+          "a est 4x",
+          "b est 1",
+          "premier carré",
+          "multiplier les bases d'abord",
+          "multiplier (4x-1)(3x-2)",
+          "multiplier (4x - 1)(3x - 2)",
+          "[(4x-1)(3x-2)]^2",
+          "[(4x - 1)(3x - 2)]^2",
+          "12x² - 11x + 2",
+          "12x^2 - 11x + 2",
+          "le raccourci fonctionne"
         ]
       },
       "depends_on": [
@@ -266,25 +292,47 @@
     },
     "expands_second_square": {
       "description": {
-        "en": "expands (3x − 2)² = 9x² − 12x + 4",
-        "fr": "développe (3x − 2)² = 9x² − 12x + 4"
+        "en": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
+        "fr": "développe (3x − 2)² = 9x² − 12x + 4, ou reconnaît que le trinôme du raccourci doit être mis au carré"
       },
       "evidence_keywords": {
         "en": [
-          "9x²",
-          "12x",
-          "3x − 2",
-          "second square"
+          "9x² − 12x + 4",
+          "9x^2 - 12x + 4",
+          "(3x)^2",
+          "2 times 3x times 2",
+          "2 * 3x * 2",
+          "minus 12x",
+          "-12x + 4",
+          "a is 3x",
+          "b is 2",
+          "second square",
+          "(12x² - 11x + 2)^2",
+          "(12x^2 - 11x + 2)^2",
+          "square that whole thing",
+          "square the whole thing",
+          "square the trinomial",
+          "square it"
         ],
         "fr": [
-          "9x²",
-          "12x",
-          "3x − 2",
-          "deuxième carré"
+          "9x² − 12x + 4",
+          "9x^2 - 12x + 4",
+          "(3x)^2",
+          "2 fois 3x fois 2",
+          "moins 12x",
+          "-12x + 4",
+          "a est 3x",
+          "b est 2",
+          "deuxième carré",
+          "(12x² - 11x + 2)^2",
+          "(12x^2 - 11x + 2)^2",
+          "mettre tout ça au carré",
+          "mettre le trinôme au carré",
+          "le mettre au carré"
         ]
       },
       "depends_on": [
-        "understands_strategy"
+        "expands_first_square"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -304,43 +352,51 @@
     },
     "multiplies_trinomials": {
       "description": {
-        "en": "distributes every term of the first trinomial across the second, producing 9 individual terms",
-        "fr": "distribue chaque terme du premier trinôme sur le second, produisant 9 termes individuels"
+        "en": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²",
+        "fr": "distribue 16x² sur le second trinôme pour obtenir 144x⁴ − 192x³ + 64x²"
       },
       "evidence_keywords": {
         "en": [
-          "distribute",
-          "multiply",
+          "144x⁴ − 192x³ + 64x²",
+          "144x^4 - 192x^3 + 64x^2",
           "144x⁴",
           "144x^4",
           "−192x³",
           "-192x^3",
-          "−72x³",
-          "-72x^3",
-          "96x²",
-          "96x^2",
-          "-32x",
-          "9x^2 - 12x + 4",
           "16x^2 times 9x^2",
-          "-8x times 9x^2",
-          "1 times everything"
+          "16x² times 9x²",
+          "16x^2 times -12x",
+          "16x² times −12x",
+          "16x^2 times 4",
+          "144x⁴ - 132x³ + 24x²",
+          "144x^4 - 132x^3 + 24x^2",
+          "12x² times 12x²",
+          "12x^2 times 12x^2",
+          "12x² times -11x",
+          "12x^2 times -11x",
+          "12x² times 2",
+          "12x^2 times 2"
         ],
         "fr": [
-          "distribue",
-          "multiplie",
+          "144x⁴ − 192x³ + 64x²",
+          "144x^4 - 192x^3 + 64x^2",
           "144x⁴",
           "144x^4",
           "−192x³",
           "-192x^3",
-          "−72x³",
-          "-72x^3",
-          "96x²",
-          "96x^2",
-          "-32x",
-          "9x^2 - 12x + 4",
           "16x^2 fois 9x^2",
-          "-8x fois 9x^2",
-          "1 fois tout"
+          "16x² fois 9x²",
+          "16x^2 fois -12x",
+          "16x² fois −12x",
+          "16x^2 fois 4",
+          "144x⁴ - 132x³ + 24x²",
+          "144x^4 - 132x^3 + 24x^2",
+          "12x² fois 12x²",
+          "12x^2 fois 12x^2",
+          "12x² fois -11x",
+          "12x^2 fois -11x",
+          "12x² fois 2",
+          "12x^2 fois 2"
         ]
       },
       "depends_on": [
@@ -363,27 +419,51 @@
         }
       }
     },
-    "collects_like_terms": {
+    "distributes_negative_term": {
       "description": {
-        "en": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4",
-        "fr": "regroupe les termes semblables pour obtenir 144x⁴ − 264x³ + 169x² − 44x + 4"
+        "en": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x",
+        "fr": "distribue −8x sur le second trinôme pour obtenir −72x³ + 96x² − 32x"
       },
       "evidence_keywords": {
         "en": [
-          "−264",
-          "169",
-          "−44",
-          "combine",
-          "like terms",
-          "collect"
+          "−72x³ + 96x² − 32x",
+          "-72x^3 + 96x^2 - 32x",
+          "−72x³",
+          "-72x^3",
+          "96x²",
+          "96x^2",
+          "-32x",
+          "-8x times 9x^2",
+          "−8x times 9x²",
+          "-8x times -12x",
+          "negative times negative",
+          "-8x times 4",
+          "-132x³ + 121x² - 22x",
+          "-132x^3 + 121x^2 - 22x",
+          "-11x times 12x²",
+          "-11x times 12x^2",
+          "-11x times -11x",
+          "-11x times 2"
         ],
         "fr": [
-          "−264",
-          "169",
-          "−44",
-          "regroupe",
-          "termes semblables",
-          "collecte"
+          "−72x³ + 96x² − 32x",
+          "-72x^3 + 96x^2 - 32x",
+          "−72x³",
+          "-72x^3",
+          "96x²",
+          "96x^2",
+          "-32x",
+          "-8x fois 9x^2",
+          "−8x fois 9x²",
+          "-8x fois -12x",
+          "négatif fois négatif",
+          "-8x fois 4",
+          "-132x³ + 121x² - 22x",
+          "-132x^3 + 121x^2 - 22x",
+          "-11x fois 12x²",
+          "-11x fois 12x^2",
+          "-11x fois -11x",
+          "-11x fois 2"
         ]
       },
       "depends_on": [
@@ -391,14 +471,160 @@
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "x⁴: 144\nx³: −192 − 72 = −264\nx²: 64 + 96 + 9 = 169\nx: −32 − 12 = −44\nconstant: 4\n\nResult: 144x⁴ − 264x³ + 169x² − 44x + 4",
-        "fr": "x⁴ : 144\nx³ : −192 − 72 = −264\nx² : 64 + 96 + 9 = 169\nx : −32 − 12 = −44\nconstante : 4\n\nRésultat : 144x⁴ − 264x³ + 169x² − 44x + 4"
+        "en": "−8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x",
+        "fr": "−8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x"
+      }
+    },
+    "distributes_constant_term": {
+      "description": {
+        "en": "distributes 1 across the second trinomial to get 9x² − 12x + 4",
+        "fr": "distribue 1 sur le second trinôme pour obtenir 9x² − 12x + 4"
+      },
+      "evidence_keywords": {
+        "en": [
+          "1 times anything",
+          "1 times everything",
+          "1 times 9x^2",
+          "1 times -12x",
+          "1 times 4",
+          "9x² − 12x + 4",
+          "9x^2 - 12x + 4",
+          "itself",
+          "24x² - 22x + 4",
+          "24x^2 - 22x + 4",
+          "2 times 12x²",
+          "2 times 12x^2",
+          "2 times -11x",
+          "2 times 2"
+        ],
+        "fr": [
+          "1 fois n'importe quoi",
+          "1 fois tout",
+          "1 fois 9x^2",
+          "1 fois -12x",
+          "1 fois 4",
+          "9x² − 12x + 4",
+          "9x^2 - 12x + 4",
+          "lui-même",
+          "24x² - 22x + 4",
+          "24x^2 - 22x + 4",
+          "2 fois 12x²",
+          "2 fois 12x^2",
+          "2 fois -11x",
+          "2 fois 2"
+        ]
+      },
+      "depends_on": [
+        "distributes_negative_term"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "1 × (9x² − 12x + 4) = 9x² − 12x + 4",
+        "fr": "1 × (9x² − 12x + 4) = 9x² − 12x + 4"
+      }
+    },
+    "collects_x3_terms": {
+      "description": {
+        "en": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³",
+        "fr": "regroupe les termes en x³ du produit des trinômes : −192x³ − 72x³ = −264x³"
+      },
+      "evidence_keywords": {
+        "en": [
+          "−264x³",
+          "-264x^3",
+          "−192x³ − 72x³",
+          "-192x^3 - 72x^3",
+          "−192x³ and −72x³",
+          "-192x^3 and -72x^3",
+          "−192 + (−72)",
+          "-192 + (-72)",
+          "-132x³ - 132x³",
+          "-132x^3 - 132x^3",
+          "-132x³ and -132x³",
+          "-132x^3 and -132x^3",
+          "-132 + (-132)",
+          "x³ terms",
+          "x^3 terms"
+        ],
+        "fr": [
+          "−264x³",
+          "-264x^3",
+          "−192x³ − 72x³",
+          "-192x^3 - 72x^3",
+          "−192x³ et −72x³",
+          "-192x^3 et -72x^3",
+          "−192 + (−72)",
+          "-192 + (-72)",
+          "-132x³ - 132x³",
+          "-132x^3 - 132x^3",
+          "-132x³ et -132x³",
+          "-132x^3 et -132x^3",
+          "-132 + (-132)",
+          "termes en x³",
+          "termes en x^3"
+        ]
+      },
+      "depends_on": [
+        "distributes_constant_term"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "From the 9 distributed terms, the x³ terms are −192x³ and −72x³.\n\n−192x³ − 72x³ = −264x³",
+        "fr": "Parmi les 9 termes distribués, les termes en x³ sont −192x³ et −72x³.\n\n−192x³ − 72x³ = −264x³"
       },
       "misconceptions": {
         "x3_sign_error": {
           "en": "The x³ terms are −192x³ and −72x³. Both are negative: −192 + (−72) = −264. If you got +264, check your signs from the distribution step.",
           "fr": "Les termes en x³ sont −192x³ et −72x³. Les deux sont négatifs : −192 + (−72) = −264. Si tu as obtenu +264, vérifie tes signes à l'étape de distribution."
-        },
+        }
+      }
+    },
+    "collects_like_terms": {
+      "description": {
+        "en": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4",
+        "fr": "regroupe les termes semblables pour obtenir 144x⁴ − 264x³ + 169x² − 44x + 4"
+      },
+      "evidence_keywords": {
+        "en": [
+          "144x⁴ − 264x³ + 169x² − 44x + 4",
+          "144x^4 - 264x^3 + 169x^2 - 44x + 4",
+          "169x² − 44x",
+          "169x^2 - 44x",
+          "−44x",
+          "-44x",
+          "−32x − 12x",
+          "-32x - 12x",
+          "64 + 96 + 9",
+          "24 + 121 + 24",
+          "-22x - 22x",
+          "169x² - 44x",
+          "169x^2 - 44x"
+        ],
+        "fr": [
+          "144x⁴ − 264x³ + 169x² − 44x + 4",
+          "144x^4 - 264x^3 + 169x^2 - 44x + 4",
+          "169x² − 44x",
+          "169x^2 - 44x",
+          "−44x",
+          "-44x",
+          "−32x − 12x",
+          "-32x - 12x",
+          "64 + 96 + 9",
+          "24 + 121 + 24",
+          "-22x - 22x",
+          "169x² - 44x",
+          "169x^2 - 44x"
+        ]
+      },
+      "depends_on": [
+        "collects_x3_terms"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "x⁴: 144\nx³: −192 − 72 = −264\nx²: 64 + 96 + 9 = 169\nx: −32 − 12 = −44\nconstant: 4\n\nResult: 144x⁴ − 264x³ + 169x² − 44x + 4",
+        "fr": "x⁴ : 144\nx³ : −192 − 72 = −264\nx² : 64 + 96 + 9 = 169\nx : −32 − 12 = −44\nconstante : 4\n\nRésultat : 144x⁴ − 264x³ + 169x² − 44x + 4"
+      },
+      "misconceptions": {
         "x2_sign_error": {
           "en": "All three x² contributions are positive: 64 + 96 + 9 = 169. If you got −169, re-check: −8x × (−12x) gives +96x², not −96x².",
           "fr": "Les trois contributions en x² sont positives : 64 + 96 + 9 = 169. Si tu as obtenu −169, revérifie : −8x × (−12x) donne +96x², pas −96x²."
@@ -412,14 +638,17 @@
       },
       "evidence_keywords": {
         "en": [
-          "b",
           "option b",
-          "answer is b"
+          "answer b",
+          "answer is b",
+          "choice b",
+          "b is correct"
         ],
         "fr": [
-          "b",
           "option b",
-          "réponse b"
+          "réponse b",
+          "choix b",
+          "b est correct"
         ]
       },
       "validation_pattern": "\\b[Bb]\\b",
@@ -436,15 +665,15 @@
         "fr": "La forme développée correspond à l'option B."
       },
       "misconceptions": {
-        "A": {
+        "positive_x3_option_a": {
           "en": "Option A has +264x³ (positive). Since both binomials have negative second terms, the x³ coefficient must be negative.",
           "fr": "L'option A a +264x³ (positif). Puisque les deux binômes ont des seconds termes négatifs, le coefficient de x³ doit être négatif."
         },
-        "C": {
+        "negative_x2_option_c": {
           "en": "Option C has −169x² (negative). All three x² contributions (64, 96, 9) are positive, so the x² coefficient must be positive.",
           "fr": "L'option C a −169x² (négatif). Les trois contributions en x² (64, 96, 9) sont positives, donc le coefficient de x² doit être positif."
         },
-        "D": {
+        "positive_x_option_d": {
           "en": "Option D has +44x (positive). Both x contributions (−32 and −12) are negative, so the x coefficient must be negative.",
           "fr": "L'option D a +44x (positif). Les deux contributions en x (−32 et −12) sont négatives, donc le coefficient de x doit être négatif."
         }

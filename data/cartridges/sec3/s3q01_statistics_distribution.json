@@ -33,8 +33,8 @@
       "fr": "Étape 4 : La moyenne (15,6) ≠ la médiane (15) → B est faux"
     },
     {
-      "en": "Step 5: Find Q1 and Q3 — lower half: 10 12 14 14 14 15 15 → Q1 = 14; upper half: 16 18 18 19 19 20 → Q3 = 18 (middle of 7 values in each half, taking 4th value)",
-      "fr": "Étape 5 : Trouver Q1 et Q3 — moitié inférieure : 10 12 14 14 14 15 15 → Q1 = 14 ; moitié supérieure : 16 18 18 19 19 20 → Q3 = 18 (milieu de 7 valeurs dans chaque moitié, en prenant la 4ᵉ valeur)"
+      "en": "Step 5: Find Q1 and Q3 — lower half: 10 12 14 14 14 15 15 → Q1 = 14; upper half: 15 16 18 18 19 19 20 → Q3 = 18 (middle of 7 values in each half, taking 4th value)",
+      "fr": "Étape 5 : Trouver Q1 et Q3 — moitié inférieure : 10 12 14 14 14 15 15 → Q1 = 14 ; moitié supérieure : 15 16 18 18 19 19 20 → Q3 = 18 (milieu de 7 valeurs dans chaque moitié, en prenant la 4ᵉ valeur)"
     },
     {
       "en": "Step 6: Interquartile range = Q3 − Q1 = 18 − 14 = 4, not 10 → C is false",
@@ -158,6 +158,7 @@
   "concept_order": [
     "understands_goal",
     "checks_mode",
+    "computes_mean_sum",
     "checks_mean_median",
     "checks_iqr",
     "checks_range",
@@ -203,18 +204,69 @@
       },
       "evidence_keywords": {
         "en": [
-          "mode",
-          "15",
+          "mode is 15",
+          "15 is the mode",
           "appears 4",
+          "appears four",
+          "shows up 4",
+          "shows up four",
+          "4 times",
+          "four times",
+          "15 appears 4",
+          "15 appears four",
+          "15 appears",
+          "15 appears at positions",
+          "15 appears in positions",
+          "15 shows up 4",
+          "15 shows up four",
+          "15 shows up more",
+          "shows up more",
+          "mode 15",
+          "14 appears 3",
+          "14 is there 3",
+          "14 only shows up 3",
+          "shows up 3",
+          "3 times",
+          "14 shows up three",
+          "14 isnt the mode",
           "not 14",
-          "A false"
+          "14 isn't the mode",
+          "14 is not the mode",
+          "14 isnt",
+          "not the mode, it's 15",
+          "not the mode, it is 15",
+          "A is out",
+          "A false",
+          "A is false"
         ],
         "fr": [
-          "mode",
-          "15",
+          "mode est 15",
+          "15 est le mode",
           "apparaît 4",
+          "apparaît quatre",
+          "4 fois",
+          "quatre fois",
+          "15 apparaît 4",
+          "15 apparaît quatre",
+          "15 apparaît",
+          "15 apparaît aux positions",
+          "15 apparaît dans les positions",
+          "15 apparaît plus",
+          "apparaît plus",
+          "mode 15",
+          "14 apparaît 3",
+          "14 est là 3",
+          "14 apparaît seulement 3",
+          "apparaît 3",
+          "3 fois",
           "pas 14",
-          "A faux"
+          "14 n'est pas le mode",
+          "14 n’est pas le mode",
+          "ce n'est pas 14",
+          "ce n’est pas 14",
+          "A est éliminé",
+          "A faux",
+          "A est faux"
         ]
       },
       "depends_on": [
@@ -226,10 +278,62 @@
         "fr": "Compte chaque valeur :\n• 14 apparaît 3 fois\n• 15 apparaît 4 fois\n\nLe mode est 15, pas 14. L'affirmation A est fausse."
       },
       "misconceptions": {
-        "mode_is_14": {
+        "mode is 14": {
           "en": "14 appears 3 times, but 15 appears 4 times. The mode is the MOST frequent — that's 15.",
           "fr": "14 apparaît 3 fois, mais 15 apparaît 4 fois. Le mode est la valeur la PLUS fréquente — c'est 15."
         }
+      }
+    },
+    "computes_mean_sum": {
+      "description": {
+        "en": "adds the 15 data values, often in chunks, to get the total sum 234",
+        "fr": "additionne les 15 données, souvent par groupes, pour obtenir la somme totale 234"
+      },
+      "evidence_keywords": {
+        "en": [
+          "64",
+          "76",
+          "94",
+          "140",
+          "first five",
+          "next five",
+          "last five",
+          "234",
+          "so 234",
+          "10 + 12 + 14 + 14 + 14",
+          "18 + 18 + 19 + 19 + 20",
+          "sum is 234",
+          "total is 234",
+          "total sum is 234",
+          "add all",
+          "add them all"
+        ],
+        "fr": [
+          "64",
+          "76",
+          "94",
+          "140",
+          "cinq premiers",
+          "cinq suivants",
+          "cinq derniers",
+          "234",
+          "donc 234",
+          "10 + 12 + 14 + 14 + 14",
+          "18 + 18 + 19 + 19 + 20",
+          "somme est 234",
+          "total est 234",
+          "somme totale est 234",
+          "tout additionner",
+          "les additionner tous"
+        ]
+      },
+      "depends_on": [
+        "checks_mode"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "One organized way to add the data is by chunks:\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal: 64+76+94 = 234",
+        "fr": "Une façon organisée d'additionner les données est par groupes :\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal : 64+76+94 = 234"
       }
     },
     "checks_mean_median": {
@@ -239,28 +343,30 @@
       },
       "evidence_keywords": {
         "en": [
-          "mean",
           "15.6",
-          "234",
-          "median",
-          "15",
-          "8th",
+          "mean is 15.6",
+          "234 divided by 15",
+          "234 / 15",
+          "234 ÷ 15",
           "B false",
-          "not equal"
+          "B is false",
+          "not equal",
+          "not the same"
         ],
         "fr": [
-          "moyenne",
           "15,6",
-          "234",
-          "médiane",
-          "15",
-          "8ᵉ",
+          "moyenne est 15,6",
+          "234 divisé par 15",
+          "234 / 15",
+          "234 ÷ 15",
           "B faux",
-          "pas égal"
+          "B est faux",
+          "pas égal",
+          "pas la même"
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "computes_mean_sum"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -285,31 +391,51 @@
       },
       "evidence_keywords": {
         "en": [
-          "Q1",
-          "Q3",
-          "14",
-          "18",
-          "IQR",
-          "4",
-          "C false"
+          "Q1 is 14",
+          "Q1 = 14",
+          "Q3 is 18",
+          "Q3 = 18",
+          "lower half",
+          "upper half",
+          "4th number",
+          "fourth number",
+          "IQR is 4",
+          "interquartile range is 4",
+          "18 − 14",
+          "18 - 14",
+          "18 minus 14",
+          "4 not 10",
+          "not 10",
+          "C false",
+          "C is false"
         ],
         "fr": [
-          "Q1",
-          "Q3",
-          "14",
-          "18",
-          "ÉIQ",
-          "4",
-          "C faux"
+          "Q1 est 14",
+          "Q1 = 14",
+          "Q3 est 18",
+          "Q3 = 18",
+          "moitié inférieure",
+          "moitié supérieure",
+          "4e nombre",
+          "quatrième nombre",
+          "ÉIQ est 4",
+          "écart interquartile est 4",
+          "18 − 14",
+          "18 - 14",
+          "18 moins 14",
+          "4 pas 10",
+          "pas 10",
+          "C faux",
+          "C est faux"
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "checks_mean_median"
       ],
       "state": "UNLIT",
       "formula_explanation": {
-        "en": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false.",
-        "fr": "Moitié inférieure (positions 1–7) : 10 12 14 14 14 15 15 → Q1 = 14 (4ᵉ valeur)\nMoitié supérieure (positions 9–15) : 16 18 18 19 19 20 → Q3 = 18 (4ᵉ valeur de cette moitié, position 12)\n\nÉIQ = Q3 − Q1 = 18 − 14 = 4\n\nL'affirmation C dit que l'ÉIQ = 10. C'est faux."
+        "en": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 15 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false.",
+        "fr": "Moitié inférieure (positions 1–7) : 10 12 14 14 14 15 15 → Q1 = 14 (4ᵉ valeur)\nMoitié supérieure (positions 9–15) : 15 16 18 18 19 19 20 → Q3 = 18 (4ᵉ valeur de cette moitié, position 12)\n\nÉIQ = Q3 − Q1 = 18 − 14 = 4\n\nL'affirmation C dit que l'ÉIQ = 10. C'est faux."
       },
       "misconceptions": {
         "iqr_is_range": {
@@ -332,23 +458,37 @@
           "20 − 10",
           "20 - 10",
           "20 minus 10",
+          "range is 10",
+          "range = 10",
+          "D true",
+          "D is true",
+          "10 and 20",
           "max minus min",
           "maximum minus minimum",
           "largest value is 20",
-          "smallest value is 10"
+          "smallest value is 10",
+          "maximum is 20",
+          "minimum is 10"
         ],
         "fr": [
           "20 − 10",
           "20 - 10",
           "20 moins 10",
+          "étendue est 10",
+          "étendue = 10",
+          "D vrai",
+          "D est vrai",
+          "10 et 20",
           "max moins min",
           "maximum moins minimum",
           "la plus grande valeur est 20",
-          "la plus petite valeur est 10"
+          "la plus petite valeur est 10",
+          "maximum est 20",
+          "minimum est 10"
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "checks_iqr"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -398,15 +538,15 @@
         "fr": "Seule l'affirmation D est vraie : Étendue = max − min = 20 − 10 = 10."
       },
       "misconceptions": {
-        "A": {
+        "mode is 14": {
           "en": "The mode is not 14. Count again: 14 appears 3 times, but 15 appears 4 times. The mode is 15.",
           "fr": "Le mode n'est pas 14. Compte à nouveau : 14 apparaît 3 fois, mais 15 apparaît 4 fois. Le mode est 15."
         },
-        "B": {
+        "mean and median are the same": {
           "en": "The mean is 234/15 = 15.6, while the median (8th value) is 15. They are NOT the same.",
           "fr": "La moyenne est 234/15 = 15,6, tandis que la médiane (8ᵉ valeur) est 15. Elles ne sont PAS égales."
         },
-        "C": {
+        "interquartile range is 10": {
           "en": "The IQR = Q3 − Q1 = 18 − 14 = 4, not 10. You may be confusing IQR with the range.",
           "fr": "L'ÉIQ = Q3 − Q1 = 18 − 14 = 4, pas 10. Tu confonds peut-être l'ÉIQ avec l'étendue."
         }
