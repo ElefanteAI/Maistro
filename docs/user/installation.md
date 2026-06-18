@@ -18,19 +18,20 @@ Important facts:
 
 - New installs default to local Ollama mode.
 - Rerunning the installer preserves an existing `.env` unless you provide a valid environment override.
-- Local mode needs about 8 GB total for Ollama plus the default model.
-- The browser can open before the local model finishes downloading.
+- Local mode needs about 12 GB total for Ollama plus the default `gemma4:e4b-mlx` model.
+- The installer verifies that Ollama and the configured local model are installed and available before it marks setup complete.
 - On Windows, the installer still requires Administrator approval for first-run prerequisite repair.
 
 Provider selection rules:
 
 - Set `MAESTRO_XAI_API_KEY` before install to force xAI cloud mode.
 - Set `MAESTRO_DEEPSEEK_API_KEY` before install to force DeepSeek cloud mode.
+- Set `MAESTRO_OPENAI_API_KEY` before install to force OpenAI cloud mode.
 - Set `MAESTRO_OPENROUTER_API_KEY` before install to force OpenRouter cloud mode.
 - Set `MAESTRO_PROVIDER=ollama` before install to force local mode.
-- `MAESTRO_PROVIDER=xai`, `deepseek`, or `openrouter` by itself is ignored unless that provider already has a real key in `.env`.
+- `MAESTRO_PROVIDER=xai`, `deepseek`, `openai`, or `openrouter` by itself is ignored unless that provider already has a real key in `.env`.
 - If you do nothing, MAESTRO starts in local mode on a new install.
-- If you already have a valid `.env`, rerunning the installer preserves the current provider, key, model, base URLs, and port.
+- If you already have a valid `.env`, rerunning the installer preserves the current provider, key, model, base URLs, and port. Ollama and the configured local baseline model are still checked because local mode is the default/fallback development path.
 
 ## One-Click Install
 
@@ -45,8 +46,8 @@ The one-click installer runs these checkpoints:
 | Python bootstrap | Shell wrapper finds Python 3.8+ or installs it first |
 | Step 1 | Verifies or installs Node.js 18+ |
 | Step 2 | Runs `npm install` |
-| Step 3 | Verifies or installs Ollama for local mode |
-| Step 4 | Verifies the configured Ollama model and starts a background download if missing |
+| Step 3 | Verifies or installs Ollama |
+| Step 4 | Verifies the configured Ollama model and downloads it synchronously if missing |
 | Step 5 | Writes or repairs `.env` |
 | Launch handoff | Starts `start.py`, which launches the app and opens the browser |
 
@@ -91,7 +92,7 @@ Step 4/5  AI model
 Step 5/5  Configuration
 ```
 
-If the local model is missing, the launcher warns that local tutoring is not ready yet and starts a background download.
+If the local model is missing, the installer downloads it before setup completes.
 
 ### macOS and Linux
 
@@ -109,7 +110,7 @@ For later launches:
 bash start.sh
 ```
 
-If the local model is missing, MAESTRO still opens, but the launcher warns that local tutoring is not ready until the model finishes downloading.
+If the local model is missing on a later local launch, the launcher downloads it before starting MAESTRO.
 
 ### Optional environment overrides
 
@@ -122,6 +123,11 @@ bash install.sh
 
 ```bash
 export MAESTRO_DEEPSEEK_API_KEY=your-deepseek-key
+bash install.sh
+```
+
+```bash
+export MAESTRO_OPENAI_API_KEY=your-openai-key
 bash install.sh
 ```
 
@@ -144,6 +150,11 @@ install.bat
 
 ```powershell
 $env:MAESTRO_DEEPSEEK_API_KEY = 'your-deepseek-key'
+install.bat
+```
+
+```powershell
+$env:MAESTRO_OPENAI_API_KEY = 'your-openai-key'
 install.bat
 ```
 
@@ -200,14 +211,19 @@ cp .env.example .env
 
 ### 5. Configure your provider
 
-Option A: xAI Grok
+Option A: Ollama local default
 
-```dotenv
-XAI_API_KEY=xai-your-key-here
-DEFAULT_PROVIDER=xai
+```bash
+ollama pull gemma4:e4b-mlx
 ```
 
-Option B: DeepSeek
+```dotenv
+DEFAULT_PROVIDER=ollama
+OLLAMA_MODEL=gemma4:e4b-mlx
+OLLAMA_BASE_URL=http://127.0.0.1:11434
+```
+
+Option B: DeepSeek development proof
 
 ```dotenv
 DEEPSEEK_API_KEY=your-deepseek-key
@@ -215,26 +231,31 @@ DEEPSEEK_MODEL=deepseek-v4-flash
 DEFAULT_PROVIDER=deepseek
 ```
 
-Direct DeepSeek mode is pinned to `deepseek-v4-flash`; Pro, thinking, reasoner, and reasoning overrides are not used.
+Direct DeepSeek mode is kept for development proof and pinned to `deepseek-v4-flash`; Pro, thinking, reasoner, and reasoning overrides are not used.
 
-Option C: OpenRouter
+Option C: OpenAI developer option
+
+```dotenv
+OPENAI_API_KEY=your-openai-key
+OPENAI_MODEL=gpt-5.4-nano-2026-03-17
+DEFAULT_PROVIDER=openai
+```
+
+Option D: xAI Grok developer option
+
+```dotenv
+XAI_API_KEY=xai-your-key-here
+XAI_MODEL=grok-4.20-0309-non-reasoning
+XAI_REASONING_EFFORT=none
+DEFAULT_PROVIDER=xai
+```
+
+Option E: OpenRouter legacy/optional router
 
 ```dotenv
 OPENROUTER_API_KEY=your-openrouter-key
 OPENROUTER_MODEL=deepseek/deepseek-v4-flash
 DEFAULT_PROVIDER=openrouter
-```
-
-Option D: Ollama
-
-```bash
-ollama pull qwen3.5:9b
-```
-
-```dotenv
-DEFAULT_PROVIDER=ollama
-OLLAMA_MODEL=qwen3.5:9b
-OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
 ### 6. Start the app
@@ -274,30 +295,30 @@ Expected fields include:
 }
 ```
 
-If you are using a cloud provider, `provider` is `xai`, `deepseek`, or `openrouter` instead.
+If you are using a cloud provider, `provider` is `xai`, `deepseek`, `openai`, or `openrouter` instead.
 
 Local model check:
 
 ```bash
-ollama show qwen3.5:9b
+ollama show gemma4:e4b-mlx
 ```
 
 ## Troubleshooting
 
-### The app opened, but local tutoring is not ready
+### Local model is missing
 
-Root cause: the Ollama model is still downloading or missing.
+Root cause: the configured Ollama model is missing or was removed after installation.
 
 Check:
 
 ```bash
-ollama show qwen3.5:9b
+ollama show gemma4:e4b-mlx
 ```
 
 If needed, run:
 
 ```bash
-ollama pull qwen3.5:9b
+ollama pull gemma4:e4b-mlx
 ```
 
 ### `.env` is missing or wrong
@@ -357,18 +378,22 @@ All configuration lives in `.env` at the repository root.
 | Variable | Default | Required | Purpose |
 |---|---|---|---|
 | `XAI_API_KEY` | `placeholder` | Only for xAI mode | xAI API key |
-| `XAI_MODEL` | `grok-4-1-fast-reasoning` | No | xAI model name |
+| `XAI_MODEL` | `grok-4.20-0309-non-reasoning` | No | xAI model name |
 | `XAI_BASE_URL` | `https://api.x.ai/v1` | No | xAI API base URL |
+| `XAI_REASONING_EFFORT` | `none` | No | xAI reasoning effort override; keep `none` for the non-reasoning model |
 | `DEEPSEEK_API_KEY` | `placeholder` | Only for DeepSeek mode | DeepSeek API key |
 | `DEEPSEEK_MODEL` | `deepseek-v4-flash` | No | Direct DeepSeek model name; only `deepseek-v4-flash` is allowed |
 | `DEEPSEEK_BASE_URL` | `https://api.deepseek.com` | No | DeepSeek OpenAI-compatible API base URL |
+| `OPENAI_API_KEY` | `placeholder` | Only for OpenAI mode | OpenAI API key |
+| `OPENAI_MODEL` | `gpt-5.4-nano-2026-03-17` | No | OpenAI model snapshot |
+| `OPENAI_BASE_URL` | `https://api.openai.com/v1` | No | OpenAI API base URL |
 | `OPENROUTER_API_KEY` | `placeholder` | Only for OpenRouter mode | OpenRouter API key |
 | `OPENROUTER_MODEL` | `deepseek/deepseek-v4-flash` | No | OpenRouter model slug |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | No | OpenRouter OpenAI-compatible API base URL |
 | `OPENROUTER_HTTP_REFERER` | empty | No | Optional OpenRouter ranking header |
 | `OPENROUTER_TITLE` | `MAESTRO` | No | Optional OpenRouter ranking title |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
-| `OLLAMA_MODEL` | `qwen3.5:9b` | No | Local model name |
+| `OLLAMA_MODEL` | `gemma4:e4b-mlx` | No | Local model name |
 | `DEFAULT_PROVIDER` | `ollama` on new installs | Yes | Active provider |
 | `PORT` | `3001` | No | Server port |
 
@@ -384,6 +409,13 @@ Minimal DeepSeek configuration:
 ```dotenv
 DEEPSEEK_API_KEY=your-deepseek-key
 DEFAULT_PROVIDER=deepseek
+```
+
+Minimal OpenAI configuration:
+
+```dotenv
+OPENAI_API_KEY=your-openai-key
+DEFAULT_PROVIDER=openai
 ```
 
 Minimal OpenRouter configuration:
@@ -406,7 +438,7 @@ Use the platform launcher instead of reinstalling:
 - Windows: `start.bat`
 - macOS and Linux: `bash start.sh`
 
-The launcher checks `.env`, checks Node.js, checks Ollama, warns if the local model is not ready, and then starts MAESTRO.
+The launcher checks `.env`, checks Node.js, checks Ollama, verifies the configured local model, and starts MAESTRO only after local-mode readiness passes.
 
 ## Recommended Path Summary
 

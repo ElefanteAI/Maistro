@@ -24,8 +24,8 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 | Area | Change |
 |---|---|
-| Provider runtime | Cloud providers now include xAI, DeepSeek, and OpenRouter, plus local Ollama; keys persist to provider-specific `.env` variables |
-| Provider defaults | Direct DeepSeek uses `deepseek-v4-flash` with thinking disabled; OpenRouter defaults to `deepseek/deepseek-v4-flash` |
+| Provider runtime | Cloud providers now include xAI, DeepSeek, OpenAI, and OpenRouter, plus local Ollama; keys persist to provider-specific `.env` variables |
+| Provider defaults | Local Ollama defaults to `gemma4:e4b-mlx`; Direct DeepSeek uses `deepseek-v4-flash` with thinking disabled; OpenAI defaults to `gpt-5.4-nano-2026-03-17`; xAI defaults to `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`; OpenRouter defaults to `deepseek/deepseek-v4-flash` |
 | Provider guardrails | DeepSeek Pro/thinking/reasoner model overrides are blocked; runtime normalizes to Flash and translation tooling fails fast before any API call |
 | Locale runtime | `/api/chat` validates cartridge IDs before prompt-injection guard handling and returns fallback metadata on chat/start responses |
 | Tutor guardrails | Visible tutor text receives pre-mastery leakage redaction for configured leakage phrases and obvious final-answer option references; completion/reflection language is redirected until `all_lit` is true; blocked-concept misconception keys are checked deterministically before cloud tutor generation; misconception keys must be phrase-specific wrong assertions rather than bare values; newly mastered cloud turns use the deterministic completion response instead of a stale pre-advancement cloud follow-up; `all_lit` now makes the API session complete immediately |
@@ -35,7 +35,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | i18n audit gate | `formulas`, concept `misconceptions`, and concept `auto_celebrate` are now audited with the rest of the student-facing cartridge fields |
 | French draft content | All 47 cartridges now pass strict i18n shape audit; `fr_complete:false` remains until human review |
 | UI audit gate | `scripts/i18n/audit_ui.js` blocks visible hardcoded UI copy in `public/index.html` |
-| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; `-p all` remains the core release gate while `-p expanded`, `-p failure`, `-p stress`, comma-separated persona lists, and `--trials` add opt-in robustness and failure-mode matrices; saved runs include matrix metadata and deterministic survey evaluations with metric-aligned findings; `student-engine/report.js` converts saved batches into question-level learning reports with KPI status, MAESTRO flow actions, tutor/graph desync, premature completion, and per-run trial visibility; missing unused provider keys no longer block selected-provider runs |
+| Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; synthetic student providers are cloud/dev only (`xai`, `deepseek`, `openai`) and Ollama/local models are reserved for the MAESTRO tutor runtime under test; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; `-p all` remains the core release gate while `-p expanded`, `-p failure`, `-p stress`, comma-separated persona lists, and `--trials` add opt-in robustness and failure-mode matrices; saved runs include matrix metadata and deterministic survey evaluations with metric-aligned findings; `student-engine/report.js` converts saved batches into question-level learning reports with KPI status, MAESTRO flow actions, tutor/graph desync, premature completion, and per-run trial visibility; missing unused provider keys no longer block selected-provider runs |
 | Docs | README and cartridge reference now match source counts: 47 cartridges, 307 concepts, 447 solution steps; cartridge audit docs now route agents to original `Documentation/` booklet and solution files; the live MAESTRO skill now requires a documentation closeout before pausing, switching targets, or declaring an iteration done |
 
 ### Cleanup
@@ -55,9 +55,9 @@ The install and launch path is now tighter and safer to rerun.
 |---|---|
 | `install.py` bootstrap | Rich is optional; plain console fallback avoids macOS Homebrew Python `pip` failures before Step 1 |
 | `.env` handling | Installer preserves existing provider, provider-specific cloud keys, model/base URLs, and port on rerun |
-| Ollama model handling | Installer and launcher use the configured `OLLAMA_MODEL` instead of a hardcoded value |
+| Ollama model handling | Installer and launcher use the configured `OLLAMA_MODEL` instead of a hardcoded value; install now blocks until the local model is available |
 | Launch status | Install summary marks launch as handed off to `start.py` instead of staying in `in-progress` forever |
-| `start.py` | Launcher warns when local model readiness is incomplete and starts a background pull if needed |
+| `start.py` | Launcher blocks when local model readiness is incomplete and verifies the configured model before reporting readiness |
 | Docs | README, install guide, and Windows guides now match the actual no-prompt first-run flow |
 
 ### Cleanup

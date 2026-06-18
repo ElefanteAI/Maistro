@@ -35,13 +35,13 @@ This document is planning authority for future intent only. Shipped behavior rem
 
 Already in the root project:
 
-- Multi-provider runtime: xAI, DeepSeek, OpenRouter, Ollama.
-- Direct DeepSeek is pinned to `deepseek-v4-flash` with thinking disabled.
+- Multi-provider runtime: Ollama, DeepSeek, OpenAI, xAI, and OpenRouter.
+- Direct DeepSeek is pinned to `deepseek-v4-flash` with thinking disabled and retained as a development proof provider while local models are benchmarked.
 - Cloud providers have a failure counter and can fall back to the keyword-based local tutor path.
 - Ollama exists as a selectable local provider.
 - Compact math keyword matching and math-like misconception keys are handled through `lib/matching.js`.
 - Keyword fallback acknowledges actual concept progress before pointing to the next blocked concept.
-- S4Q07 source conflict is documented in `docs/debug/s4q07-source-conflict-2026-06-04.md`.
+- S4Q07 source conflict is resolved in `docs/debug/s4q07-source-conflict-2026-06-04.md` by correcting the inequality to `≥ 1` and proving the core simulator gate.
 - Current UI patch has representative desktop/mobile coverage.
 
 Not yet in the root project:
@@ -51,7 +51,7 @@ Not yet in the root project:
 
 Blocked:
 
-- S4Q07 cartridge correction requires a source-content decision before changing answer semantics.
+- None from S4Q07; the source-content decision was made on 2026-06-18.
 
 ## Add-on Intake Classification
 
@@ -68,7 +68,7 @@ The current root state is treated as good. New work must improve it measurably a
 | Static `Understand / Work / Conclude` step strip | Modify or discard | Keep only if it maps to real tutoring state or is clearly decorative and localized. |
 | UI i18n labels for the step strip | Conditional | Add only if the verified UI feature uses them. |
 | V2 mockup artifact | Conditional | Track only if design review needs it; fix `MAISTRO` to `MAESTRO` first. |
-| S4Q07 cartridge patch that teaches the conflict while accepting answer `B` | Discard as production code | Keep the source-conflict debug evidence, but do not change cartridge behavior until a source authority decision is made. |
+| S4Q07 cartridge patch that teaches the conflict while accepting answer `B` | Discard as production code | Obsolete after the accepted 2026-06-18 source correction to `≥ 1`; do not reintroduce a tutor path that teaches answer `B` as conflicting. |
 | Reconciliation docs from an alternate worktree | Do not import as-is | Use existing docs only; update this plan or the existing developer audit if a reusable protocol is adopted. |
 | Runtime artifacts, result logs with failed provider setup, `.env`, `node_modules`, `.DS_Store` | Discard | They are not evidence of tutor quality or source truth. |
 
@@ -109,8 +109,8 @@ Preferred fallback chain:
 Installer/launcher future accommodation:
 
 - If cloud mode is configured, still verify that Ollama can run as the emergency local path.
-- Ensure the expected model is present, for example `ollama show qwen3.5:9b`.
-- If missing, pull it with `ollama pull qwen3.5:9b` or report a clear setup warning.
+- Ensure the expected model is present, for example `ollama show gemma4:e4b-mlx`.
+- If missing, pull it with `ollama pull gemma4:e4b-mlx` or report a clear setup warning.
 - Health checks must not report local LLM readiness when Ollama is unreachable.
 
 ### Tasks
@@ -255,7 +255,7 @@ Static step labels such as `Understand`, `Work`, and `Conclude` are not accepted
 3. Implement compact math matching and misconception matching first because they target a known simulator root cause.
 4. Add local fallback progress acknowledgement second, after the matching checks exist.
 5. Run a Sec 4 simulator baseline before any broad Sec 4 cartridge edits.
-6. Resolve S4Q07 through a source authority decision before changing its cartridge.
+6. Keep S4Q07's 2026-06-18 source correction as the accepted authority decision unless a newer source supersedes it.
 7. Treat V2 UI as design work only until one narrow UI slice has browser proof.
 8. Update technical docs only after behavior ships.
 
@@ -275,4 +275,4 @@ This plan is ready to implement when:
 - Compact math matching can create false positives if applied too broadly.
 - Ollama model availability varies by machine and must be verified, not assumed.
 - V2 UI can regress math rendering or mobile layout if implemented as a large override.
-- S4Q07 remains unresolved until the source answer or inequality is corrected.
+- S4Q07 no longer blocks this plan; its remaining risk is ordinary flow-efficiency review, not source-answer correctness.

@@ -11,7 +11,7 @@
 //   --cartridge <id>      One cartridge by question_id prefix (e.g. s3q01)
 //   --all                 Every cartridge that has missing fr fields
 //   --write               Persist; otherwise dry-run prints proposed translations
-//   --provider <name>     "hermes" (default) | "anthropic" | "xai" | "deepseek" | "openrouter" | "stub"
+//   --provider <name>     "hermes" (default) | "anthropic" | "xai" | "deepseek" | "openai" | "openrouter" | "stub"
 //   --batch               Translate in provider batches where supported
 //   --dry-stub            Use a stub translator (prepends "[FR] ") — fastest sanity check
 //
@@ -323,6 +323,10 @@ async function openAiBatchTranslate(provider, items, context = {}) {
     temperature: 0.1,
     max_tokens: maxTokens,
   };
+  if (def.request?.reasoning_effort_env && provider !== 'deepseek') {
+    const reasoningEffort = process.env[def.request.reasoning_effort_env] || def.request.reasoning_effort_default || '';
+    if (reasoningEffort !== 'off') payload.reasoning_effort = reasoningEffort;
+  }
   if (provider === 'deepseek') {
     payload.thinking = { type: 'disabled' };
     delete payload.temperature;
@@ -612,7 +616,7 @@ async function main() {
     : (provider === 'anthropic' ? `llm:${process.env.ANTHROPIC_MODEL || 'claude-opus-4-7'}` : providerLabel(provider));
 
   if (!all && !onlyId) {
-    console.error('Usage: translate.js (--cartridge <id> | --all) [--write] [--provider hermes|anthropic|xai|deepseek|openrouter|stub]');
+    console.error('Usage: translate.js (--cartridge <id> | --all) [--write] [--provider hermes|anthropic|xai|deepseek|openai|openrouter|stub]');
     process.exit(2);
   }
 

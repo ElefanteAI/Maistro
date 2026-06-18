@@ -705,10 +705,7 @@ def ensure_ollama_running() -> bool:
 def ensure_ollama(provider: str) -> None:
     step(3, 5, "Ollama")
     if is_cloud_provider(provider):
-        ok("Cloud mode selected — local AI runtime skipped")
-        write_status("Ollama", "done", "skipped in cloud mode")
-        set_phase_state("Ollama", "done", "skipped in cloud mode")
-        return
+        info("Cloud mode selected, but local Ollama is still required as the installed baseline.")
 
     if command_exists("ollama"):
         ok("Ollama is already installed")
@@ -716,10 +713,7 @@ def ensure_ollama(provider: str) -> None:
             write_status("Ollama", "done", "already installed and running")
             set_phase_state("Ollama", "done", "already installed and running")
             return
-        warn("Ollama installed but did not answer immediately. Continuing.")
-        write_status("Ollama", "done", "installed but startup still pending")
-        set_phase_state("Ollama", "done", "installed but startup still pending")
-        return
+        fail("Ollama is installed but did not answer. Start Ollama manually and rerun the installer.")
 
     if IS_WINDOWS:
         if command_exists("winget"):
@@ -805,10 +799,7 @@ def ensure_ollama(provider: str) -> None:
 def ensure_model(provider: str, model_name: str) -> None:
     step(4, 5, "AI model")
     if is_cloud_provider(provider):
-        ok("Cloud mode selected — local model skipped")
-        write_status("AI model", "done", "skipped in cloud mode")
-        set_phase_state("AI model", "done", "skipped in cloud mode")
-        return
+        info("Cloud mode selected, but the local baseline model is still required.")
 
     if not command_exists("ollama"):
         fail("Ollama is not available, so the local model cannot be installed.")
@@ -828,20 +819,21 @@ def ensure_model(provider: str, model_name: str) -> None:
         set_phase_state("AI model", "done", f"{model_name} already installed")
         return
 
-    info(f"Starting background download of {model_name} — server will not wait.")
-    try:
-        popen_kwargs: dict = {
-            "stdout": subprocess.DEVNULL,
-            "stderr": subprocess.DEVNULL,
-        }
-        if IS_WINDOWS:
-            popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        subprocess.Popen(["ollama", "pull", model_name], **popen_kwargs)
-        ok(f"'{model_name}' downloading in background — available shortly after server starts")
-    except Exception as exc:
-        warn(f"Could not start model download: {exc}. Run `ollama pull {model_name}` manually.")
-    write_status("AI model", "done", f"{model_name} downloading in background")
-    set_phase_state("AI model", "done", f"{model_name} downloading in background")
+    if not run_live(["ollama", "pull", model_name], f"Downloading local model {model_name}"):
+        fail(f"Could not download local model '{model_name}'. Run `ollama pull {model_name}` manually and rerun the installer.")
+
+    verified = subprocess.run(
+        ["ollama", "show", model_name],
+        cwd=str(SCRIPT_DIR),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    if verified.returncode != 0:
+        fail(f"Local model '{model_name}' was downloaded but is not available to Ollama.")
+
+    ok(f"Model '{model_name}' is installed and available")
+    write_status("AI model", "done", f"{model_name} installed and available")
+    set_phase_state("AI model", "done", f"{model_name} installed and available")
 
 
 def write_env(config: dict[str, str]) -> None:

@@ -25,7 +25,7 @@ Current baseline:
 - All French cartridge content remains draft quality until human review sets provenance entries to `reviewed:true`.
 - Locale plumbing is implemented in `lib/i18n.js`, `server.js`, and `public/index.html`.
 - UI chrome copy is catalog-driven and enforced by `node scripts/i18n/audit_ui.js`.
-- `scripts/i18n/translate.js --batch` can fill missing French leaves via Hermes or configured OpenAI-compatible cloud providers (`xai`, `deepseek`, `openrouter`). Direct DeepSeek is hard-gated to `deepseek-v4-flash` with thinking disabled.
+- `scripts/i18n/translate.js --batch` can fill missing French leaves via Hermes or configured OpenAI-compatible cloud providers (`xai`, `deepseek`, `openai`, `openrouter`). Direct DeepSeek is hard-gated to `deepseek-v4-flash` with thinking disabled, and xAI uses the configured `XAI_REASONING_EFFORT` value.
 
 Sec 3 French simulator diagnostic — 2026-06-18:
 

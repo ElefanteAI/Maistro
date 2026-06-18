@@ -61,9 +61,9 @@ Expected:
 
 ## Current Status
 
-`CRITICAL`, unresolved source-content blocker.
+Resolved as of 2026-06-18 by correcting the source-facing inequality to `2x² + 3x − 1 ≥ 1` and proving S4Q07 with the core simulator personas.
 
-2026-06-10 decision: S4Q07 is excluded from simulator cleanup until the source is corrected. The latest source re-check still shows strict `> 1` with source answer `B`, and the endpoint check still rejects the closed endpoints in `B`.
+Historical 2026-06-10 decision: S4Q07 was excluded from simulator cleanup until the source was corrected. At that point, the source re-check still showed strict `> 1` with source answer `B`, and the endpoint check still rejected the closed endpoints in `B`.
 
 Current simulator evidence:
 
@@ -75,6 +75,29 @@ Do not silently change the answer key or the source transcript. Resolution requi
 
 1. If the intended inequality is strict `> 1`, then the answer choices/source key need correction.
 2. If the intended source answer is `B`, then the inequality should be non-strict `>= 1`.
+
+## Resolution - 2026-06-18
+
+Status: resolved by explicit source-correction decision.
+
+Decision:
+
+- Keep official answer `B`.
+- Correct the displayed inequality to non-strict `2x² + 3x − 1 ≥ 1`.
+- Keep closed endpoints because `x = -2` and `x = 1/2` both make the expression equal to `1`.
+
+Implementation:
+
+- Updated `data/cartridges/sec4/s4q07_quadratic_inequality.json` prompt text, solution path, tutor wording, and final-answer distractor feedback to use the non-strict inequality.
+- Removed the default production exclusion for `s4q07`.
+
+Verification:
+
+- Endpoint check: `x = -2` and `x = 0.5` both return `true` for `2x² + 3x − 1 ≥ 1`.
+- Static gates: `node scripts/i18n/audit.js --strict`, `node scripts/check_keyword_matching.js`, `node scripts/i18n/audit_ui.js`, and `node scripts/release/bump_version.js --check`.
+- Targeted proof: `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json`.
+- Result: `3/3` core personas completed, `18/18` concepts lit, `0` leakage hits, `0` runtime errors, `0` fail verdicts, `0` premature completions.
+- Remaining review item: stale/desync flow efficiency only; not a source-answer blocker.
 
 ## Reusable Lesson
 

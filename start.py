@@ -236,7 +236,9 @@ def ensure_ollama(provider: str) -> Optional[int]:
             return None
 
     if provider == LOCAL_PROVIDER_ID:
-        warn("Ollama did not respond yet. Local mode may not work until it finishes starting.")
+        warn("Ollama did not respond. Local mode cannot start until Ollama is running.")
+        write_launch_status("ollama", "blocked", "local provider configured but Ollama did not respond")
+        return 1
     else:
         warn("Ollama did not respond yet. This is fine if you are using cloud mode.")
     return None
@@ -255,29 +257,22 @@ def ollama_model_exists(model_name: str) -> bool:
     return result.returncode == 0
 
 
-def ensure_local_model(provider: str, model_name: str) -> None:
+def ensure_local_model(provider: str, model_name: str) -> Optional[int]:
     if provider != LOCAL_PROVIDER_ID:
-        return
+        return None
 
     if ollama_model_exists(model_name):
         ok(f"Local model is ready: {model_name}")
-        return
+        return None
 
-    warn(f"Local model '{model_name}' is not ready yet.")
-    try:
-        popen_kwargs: Dict[str, int] = {}
-        if IS_WINDOWS:
-            popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-        subprocess.Popen(
-            ["ollama", "pull", model_name],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            **popen_kwargs,
-        )
-        info(f"Started background download for {model_name}.")
-    except Exception as exc:
-        warn(f"Could not start background download for {model_name}: {exc}")
-    warn("MAESTRO will open, but local tutoring will not work until the model finishes downloading.")
+    warn(f"Local model '{model_name}' is missing. Downloading it now.")
+    result = subprocess.run(["ollama", "pull", model_name], cwd=str(SCRIPT_DIR), check=False)
+    if result.returncode != 0 or not ollama_model_exists(model_name):
+        warn(f"Could not install local model '{model_name}'.")
+        write_launch_status("ollama-model", "blocked", f"{model_name} missing")
+        return 1
+    ok(f"Local model is ready: {model_name}")
+    return None
 
 
 def find_listening_pids(port: int) -> List[int]:
@@ -435,7 +430,9 @@ def main() -> int:
     if ollama_result is not None:
         return ollama_result
 
-    ensure_local_model(provider, model_name)
+    model_result = ensure_local_model(provider, model_name)
+    if model_result is not None:
+        return model_result
 
     stop_existing_server(port)
     print()

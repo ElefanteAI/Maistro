@@ -31,9 +31,9 @@ First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windo
 
 Pristine Windows validation runbook: [docs/debug/windows-pristine-validation.md](docs/debug/windows-pristine-validation.md)
 
-> **Disk space**: Local mode uses about 8 GB total for Ollama plus the default model. The browser can open before the model finishes downloading, so local tutoring may become ready a little later on first run.
+> **Disk space**: Local mode uses about 12 GB total for Ollama plus the default `gemma4:e4b-mlx` model. The installer waits until Ollama and the model are available before the install is considered complete.
 
-The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install.
+The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENAI_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install. Ollama and the local baseline model are still installed for cloud-mode development machines.
 
 The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
 
@@ -61,10 +61,11 @@ npm start              # → http://localhost:3001
 
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
-| **xAI Grok** (recommended) | `grok-4-1-fast-reasoning` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | ~$0.002–0.005/turn |
-| **DeepSeek** | `deepseek-v4-flash` only | Add key in the UI after first launch, or set `MAESTRO_DEEPSEEK_API_KEY` before install | Provider pricing |
-| **OpenRouter** | `deepseek/deepseek-v4-flash` | Add key in the UI after first launch, or set `MAESTRO_OPENROUTER_API_KEY` before install | Model/provider pricing |
-| **Ollama** (free, offline) | `qwen3.5:9b` | Installer sets local mode automatically and downloads the model if needed | Free |
+| **Ollama** (recommended local default) | `gemma4:e4b-mlx` | Installer installs/starts Ollama and blocks until the model is available | Free |
+| **DeepSeek** (development proof) | `deepseek-v4-flash` only | Add key in the UI after first launch, or set `MAESTRO_DEEPSEEK_API_KEY` before install | Provider pricing |
+| **OpenAI** (developer option) | `gpt-5.4-nano-2026-03-17` | Add key in the UI after first launch, or set `MAESTRO_OPENAI_API_KEY` before install | Provider pricing |
+| **xAI Grok** (developer option) | `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | Provider pricing |
+| **OpenRouter** (legacy/optional router) | `deepseek/deepseek-v4-flash` | Set `MAESTRO_OPENROUTER_API_KEY` before install or in `.env` | Model/provider pricing |
 
 Switch providers at runtime via the UI dropdown — no restart needed.
 Provider metadata is centralized in `data/providers/llm.json`, so OpenAI-compatible providers can be added without rewriting the UI.
@@ -132,7 +133,7 @@ Every problem models understanding as a dependency graph. The tutor can't ask ab
 → [docs/technical/architecture.md#the-concept-tracker](docs/technical/architecture.md#the-concept-tracker)
 
 ### Multi-Provider LLM Runtime
-xAI, DeepSeek, and OpenRouter are available for cloud tutoring. Ollama (`qwen3.5:9b`) remains the free local option. All providers use the same OpenAI-compatible runtime and are switchable at runtime. Provider metadata lives in `data/providers/llm.json`; the circuit breaker auto-disables a failing cloud provider after repeated failures.
+Ollama (`gemma4:e4b-mlx`) is the recommended default. DeepSeek Flash remains configured for development proof runs while local-model quality is benchmarked. OpenAI, xAI, and OpenRouter are optional cloud providers. All providers use the same OpenAI-compatible runtime and are switchable at runtime. Provider metadata lives in `data/providers/llm.json`; the circuit breaker auto-disables a failing cloud provider after repeated failures.
 
 → [docs/user/installation.md](docs/user/installation.md)
 

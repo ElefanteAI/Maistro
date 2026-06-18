@@ -259,7 +259,7 @@ OPTIONS:
   --persona, -p <id>     Persona id, comma list, or group: all/core, extended, failure, expanded, stress
   --question, -q <id>    Question cartridge ID (e.g., s3q01, s3q05)
   --batch, -b <level>    Run selected personas against all questions for level (sec3)
-  --provider <id>        Student LLM provider: xai (default), deepseek, or ollama
+  --provider <id>        Student LLM provider: xai (default), deepseek, or openai
   --locale <en|fr>       Tutor/student locale for the run (default: en)
   --max-turns, -t <n>    Max conversation turns (default: 30)
   --concurrency, -c <n>  Parallel simulations (default: 1 = sequential)

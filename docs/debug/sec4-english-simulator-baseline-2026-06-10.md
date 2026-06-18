@@ -561,7 +561,7 @@ Proof:
 
 ### S4Q07 - Source Conflict Exclusion
 
-Status: excluded from simulator cleanup until source correction.
+Status: resolved by source correction on 2026-06-18. Historical exclusion details remain below for audit trail.
 
 Source gate:
 
@@ -577,9 +577,17 @@ Root cause:
 
 Decision:
 
-- Do not patch S4Q07 evidence, tutor prompts, or answer validation to make the simulator pass.
-- Keep the cartridge source-faithful until the source decision says whether the inequality should be non-strict or the answer/options should change.
+- Do not patch S4Q07 evidence, tutor prompts, or answer validation to make the simulator pass while the source is inconsistent.
+- Source decision made on 2026-06-18: keep answer `B` and correct the inequality to non-strict `2x² + 3x − 1 ≥ 1`.
 - Governing note: `docs/debug/s4q07-source-conflict-2026-06-04.md`.
+
+2026-06-18 closure:
+
+- Cartridge correction: `data/cartridges/sec4/s4q07_quadratic_inequality.json` now uses `2x² + 3x − 1 ≥ 1` across prompt text, tutor surfaces, solution path, and distractor feedback.
+- Runtime correction: default production exclusions are empty, so S4Q07 is production-visible unless explicitly excluded.
+- Targeted proof: `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json`.
+- Hard KPIs: `3/3` core personas completed, `18/18` concepts lit, `0` leakage hits, `0` runtime errors, `0` fail verdicts, `0` premature completions.
+- Review KPIs: tutor/graph desync `8`, average stale-turn ratio `63%`, max stale streak `5`; track as flow-efficiency work, not source-answer correctness.
 
 ### S4Q17 - Trapezoid Area
 
@@ -882,7 +890,7 @@ Rerun 2 blockers at that time:
 | `s4q20` | `1/3` | `10/21` | `2` | Resolved by targeted proof `student-engine/results/sim_s4q20_en_all_2026-06-10T20-10-34.json`; full Sec 4 rerun pending. |
 | `s4q06` | `2/3` | `12/18` | `1` | Resolved by targeted proof `student-engine/results/sim_s4q06_en_all_2026-06-10T20-40-01.json`; full Sec 4 rerun pending. |
 | `s4q11` | `2/3` | `12/18` | `1` | Resolved by targeted proof `student-engine/results/sim_s4q11_en_all_2026-06-10T20-54-31.json`; full Sec 4 rerun pending. |
-| `s4q07` | `2/3` | `16/18` | `1` | Excluded from simulator cleanup until source correction; see S4Q07 source-conflict note. |
+| `s4q07` | `2/3` | `16/18` | `1` | Historical pre-correction result; source conflict closed by 2026-06-18 targeted proof. |
 | `s4q24` | `1/3` | `23/27` | `1` | Full-batch instability after targeted proof; inspect `simplifies_a` and `solves_equation` transcripts before patching. |
 | `s4q14` | `2/3` | `18/24` | `1` | Lazy stalled at `writes_standard_form` after finding `k = 97/24`. |
 | `s4q15` | `2/3` | `14/18` | `1` | Lazy stalled at `identifies_slope` after earlier targeted proof; compare full-batch transcript before patching. |
@@ -945,7 +953,7 @@ Current full-batch blockers:
 | Question | Completed | Concepts | Fail verdicts | Leakage hits | Current signal |
 |---|---:|---:|---:|---:|---|
 | `s4q03` | `3/3` | `12/12` | `3` | `5` | Resolved by targeted proof `student-engine/results/sim_s4q03_en_all_2026-06-10T21-18-07.json`; full Sec 4 rerun pending. |
-| `s4q07` | `2/3` | `12/18` | `1` | `0` | Excluded from simulator cleanup until source correction; see S4Q07 source-conflict note. |
+| `s4q07` | `2/3` | `12/18` | `1` | `0` | Historical pre-correction result; source conflict closed by 2026-06-18 targeted proof. |
 | `s4q11` | `2/3` | `12/18` | `1` | `0` | Resolved by targeted proof `student-engine/results/sim_s4q11_en_all_2026-06-10T21-09-41.json`; full Sec 4 rerun pending. |
 | `s4q13` | `2/3` | `21/24` | `3` | `4` | Resolved by targeted proof `student-engine/results/sim_s4q13_en_all_2026-06-10T21-46-03.json`; full Sec 4 rerun pending. |
 | `s4q17` | `2/3` | `12/18` | `1` | `0` | Normal student did meaningful sine-law work while `understands_goal` stayed blocked. |
@@ -1103,7 +1111,7 @@ Rerun 6 blockers:
 
 | Question | Completed | Concepts | Fail verdicts | Leakage hits | Current signal |
 |---|---:|---:|---:|---:|---|
-| `s4q07` | `2/3` | `12/18` | `1` | `0` | Excluded from simulator cleanup pending source correction; strict `>` conflicts with closed-endpoint official option `B`. |
+| `s4q07` | `2/3` | `12/18` | `1` | `0` | Historical pre-correction result; source conflict closed by 2026-06-18 targeted proof. |
 | `s4q17` | `2/3` | `14/21` | `1` | `0` | Lazy did source-valid right-triangle work while `understands_goal` stayed blocked; closed by targeted proof below. |
 
 Pre-rerun targeted proofs in this release cluster:
@@ -1117,9 +1125,9 @@ Post-rerun targeted proof:
 
 Release status after Rerun 6:
 
-- All non-`s4q07` Sec 4 English cartridges have targeted completion/mastery/leakage/runtime/fail proof.
+- All Sec 4 English cartridges now have targeted completion/mastery/leakage/runtime/fail proof after the S4Q07 source correction proof on 2026-06-18.
 - The latest full Sec 4 English batch has no leakage hits and no runtime errors.
-- `s4q07` remains the only hard release decision: exclude it from production until the source prompt/answer key is corrected, or correct the source and rerun its targeted proof.
+- `s4q07` source conflict is closed by the 2026-06-18 non-strict inequality correction and targeted proof. Remaining S4Q07 item is review-level flow efficiency.
 
 ### Enhanced Audit Follow-Up - S4Q01
 
@@ -1277,7 +1285,7 @@ Proof:
 
 - No runtime errors across the original baseline and all six post-fix `81`-run reruns.
 - No leakage hits appeared in the original baseline, Rerun 1, Rerun 2, Rerun 4, Rerun 5, or Rerun 6. Rerun 3 reported `13` leakage hits; S4Q03, S4Q13, S4Q23, and S4Q27 false-positive or leakage clusters now have targeted proofs, and Rerun 6 confirms `0` leakage hits.
-- `s4q07` is excluded from simulator cleanup under `docs/debug/s4q07-source-conflict-2026-06-04.md`; simulator completion alone is not enough to resolve that source/math conflict.
+- `s4q07` was excluded from simulator cleanup under `docs/debug/s4q07-source-conflict-2026-06-04.md`; it is now closed by the 2026-06-18 source correction and targeted proof.
 - Full-batch failures are stochastic enough that a prior targeted green proof can fail in a later full batch under a different persona transcript. Use targeted proof for local acceptance and full batch only for cluster/release integration.
 
 ## Fix Policy
@@ -1293,7 +1301,7 @@ Status as of this checkpoint:
   - `s4q01`: `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json`
   - `s4q18`: `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json`
   - `s4q15`: `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json`
-- Excluded from cleanup: `s4q07`, because the source prompt and official answer key conflict.
+- Previously excluded from cleanup: `s4q07`; the source prompt and official answer key conflict was resolved on 2026-06-18 by changing the inequality to `≥ 1`.
 - Full Sec 4 batch has not been rerun after these enhanced-audit follow-ups. The next full batch should be a cluster/release gate, not a per-fix reflex.
 
 Documented fixes in this checkpoint:
@@ -1322,7 +1330,7 @@ Corrected mistakes / controls:
 Assumptions currently in force:
 
 - The active English Sec 4 cleanup target list is derived from `sim_batch_sec4_en_2026-06-11T11-01-50.json` until another cluster/release batch replaces it.
-- `s4q07` remains excluded until the source conflict is corrected or explicitly accepted as excluded for production.
+- `s4q07` is no longer excluded by default after the 2026-06-18 source correction and proof.
 - DeepSeek targeted proofs use direct `deepseek-v4-flash` with thinking disabled.
 - French simulation remains out of release scope until human review changes `fr_complete:false`.
 - Review-level flow inefficiency remains tracked, but it does not block the targeted proof unless it also causes incomplete runs, unlit concepts, leakage, runtime errors, fail verdicts, or premature completion.

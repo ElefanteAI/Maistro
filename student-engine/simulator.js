@@ -1,20 +1,23 @@
 // ── Student Simulator Engine ─────────────────────────────────
 // Plays as a student persona against the MAESTRO tutor API.
-// Uses the same LLM provider stack (Grok / DeepSeek / Ollama) to generate
+// Uses cloud/dev LLM providers (Grok / DeepSeek / OpenAI) to generate
 // student responses shaped by persona system prompts.
 
 import 'dotenv/config';
 import OpenAI from 'openai';
 import { personas } from './personas.js';
 
-// ── LLM Client (mirrors server.js provider logic) ───────────
-export const STUDENT_PROVIDERS = ['xai', 'deepseek', 'ollama'];
+// ── LLM Client ──────────────────────────────────────────────
+// Synthetic students must stay on capable cloud/dev models. Ollama/local
+// models are tutor-under-test only, never student persona providers.
+export const STUDENT_PROVIDERS = ['xai', 'deepseek', 'openai'];
 
 const grok = new OpenAI({
   apiKey: process.env.XAI_API_KEY || 'missing',
   baseURL: process.env.XAI_BASE_URL || 'https://api.x.ai/v1',
 });
-const GROK_MODEL = process.env.XAI_MODEL || 'grok-4-1-fast-reasoning';
+const GROK_MODEL = process.env.XAI_MODEL || 'grok-4.20-0309-non-reasoning';
+const XAI_REASONING_EFFORT = process.env.XAI_REASONING_EFFORT || 'none';
 const HAS_GROK = Boolean(
   process.env.XAI_API_KEY && !process.env.XAI_API_KEY.includes('placeholder')
 );
@@ -26,12 +29,14 @@ const deepseek = new OpenAI({
   baseURL: process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com',
 });
 
-const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen3.5:9b';
-const ollama = new OpenAI({
-  apiKey: 'ollama',
-  baseURL: `${OLLAMA_BASE}/v1`,
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY || 'missing',
+  baseURL: process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1',
 });
+const OPENAI_MODEL = process.env.OPENAI_MODEL || 'gpt-5.4-nano-2026-03-17';
+const HAS_OPENAI = Boolean(
+  process.env.OPENAI_API_KEY && !process.env.OPENAI_API_KEY.includes('placeholder')
+);
 
 function getDeepSeekModel() {
   const model = process.env.DEEPSEEK_MODEL || DEEPSEEK_ALLOWED_MODEL;
@@ -42,10 +47,13 @@ function getDeepSeekModel() {
 }
 
 function getStudentLLM(provider) {
-  if (provider === 'ollama') return { client: ollama, model: OLLAMA_MODEL };
   if (provider === 'deepseek') {
     if (!process.env.DEEPSEEK_API_KEY) throw new Error('DEEPSEEK_API_KEY is required for DeepSeek student simulation.');
     return { client: deepseek, model: getDeepSeekModel() };
+  }
+  if (provider === 'openai') {
+    if (!HAS_OPENAI) throw new Error('OPENAI_API_KEY is required for OpenAI student simulation.');
+    return { client: openai, model: OPENAI_MODEL };
   }
   if (provider === 'xai') {
     if (!HAS_GROK) throw new Error('XAI_API_KEY is required for xAI student simulation.');
@@ -59,6 +67,12 @@ function buildStudentCompletionOptions(provider, options) {
     return {
       ...options,
       thinking: { type: 'disabled' },
+    };
+  }
+  if (provider === 'xai' && XAI_REASONING_EFFORT && XAI_REASONING_EFFORT !== 'off') {
+    return {
+      ...options,
+      reasoning_effort: XAI_REASONING_EFFORT,
     };
   }
   return options;

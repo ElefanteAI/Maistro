@@ -128,7 +128,7 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 | **In-memory sessions** | No database; student data never persists (privacy by design) |
 | **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
-| **Multi-provider LLM runtime** | Cloud providers for quality/cost routing, local for offline/free testing |
+| **Multi-provider LLM runtime** | Local Ollama default for cost control, with cloud providers for development comparison and proof |
 | **Guarded additive evaluation** | Keywords and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
 
 ---

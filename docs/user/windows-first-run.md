@@ -34,7 +34,7 @@ The one-click installer can install or configure:
 - Node.js 18+
 - npm dependencies
 - Ollama for local mode
-- the local model `qwen3.5:9b` if it is missing
+- the local model `gemma4:e4b-mlx` if it is missing
 - the project `.env` configuration
 
 ## What you will see on screen
@@ -47,8 +47,8 @@ The installer window shows five numbered steps:
 4. AI model
 5. Configuration
 
-If the local model is missing, the browser can still open first.
-In that case the launcher warns that local tutoring is not ready until the model finishes downloading.
+If the local model is missing, the installer downloads and verifies it before setup is considered complete.
+The launcher also blocks local mode until the configured model is ready.
 
 ## Files that show progress
 

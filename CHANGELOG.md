@@ -15,6 +15,13 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Fixed
+
+- **S4Q07 source conflict is resolved by source correction.** The cartridge prompt, tutor surfaces, solution path, and final-answer distractor feedback now use `2x² + 3x − 1 ≥ 1`, which makes official answer `B` with closed endpoints mathematically valid. Targeted proof `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json` completed `3/3` core personas, lit `18/18` concepts, and had `0` leakage hits, `0` runtime errors, `0` fail verdicts, and `0` premature completions; stale/desync remain review-level flow work.
+- **S4Q07 is no longer excluded by default.** The default production exclusion list is empty, so production APIs expose all 47 cartridges unless `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES` is set explicitly.
+- **Local-first provider contract is now explicit.** Ollama now defaults to `gemma4:e4b-mlx`, and the installer blocks until Ollama and the configured local model are installed and available instead of opening MAESTRO while the model downloads in the background. OpenAI is now a first-class provider with `gpt-5.4-nano-2026-03-17`; xAI now defaults to `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`; DeepSeek Flash remains configured for development proof runs while local-model quality is benchmarked.
+- **Synthetic student personas are cloud/dev only.** `student-engine` now rejects Ollama as a student provider; local models are used only as the MAESTRO tutor runtime under test.
+
 ---
 
 ## [6.6.0] — 2026-06-18

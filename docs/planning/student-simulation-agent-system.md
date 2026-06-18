@@ -35,7 +35,7 @@ Current proven capabilities:
 
 - simulated students use safe cartridge data only
 - MAESTRO tutoring happens through the real server API
-- synthetic student provider can be `xai`, `deepseek`, or `ollama`
+- synthetic student provider can be `xai`, `deepseek`, or `openai`; Ollama/local models are tutor-under-test only
 - direct DeepSeek synthetic students use `deepseek-v4-flash` with thinking disabled
 - `all`/`core` remains the canonical release-gate persona set; `expanded`/`robust` is opt-in behavior/learning-style coverage; `failure` targets notation, misconception, and leakage pressure; `stress` combines all persona types
 - each selected persona/question pair can be repeated with `--trials`
@@ -61,7 +61,7 @@ Current non-capabilities:
 - no baseline comparison command yet
 - no trend dashboard yet
 - no automatic fix application, by design
-- no local Ollama proof on this machine because `ollama` is not installed
+- no accepted local Ollama tutor-quality baseline yet; corrected isolation probes with Ollama `llama3.1:8b` tutor plus DeepSeek synthetic student have passed S3Q05 and S4Q03 and completed S3Q01 with review risks, while S4Q25 exposed a deterministic signed-fraction misconception false positive and visible control-artifact leakage remains a measurement gap. Earlier all-Ollama probes are invalid for student-persona quality and should remain historical only.
 - no French release KPI proof yet because all cartridges remain `fr_complete:false` pending human review
 - no full-bank saved baseline across all 47 cartridges yet in the current worktree
 
@@ -336,7 +336,7 @@ Bug reports should include:
 2. Define bug-file drafting schema for promoted report findings.
 3. Define baseline summary schema for cartridge/persona/provider matrices.
 4. Define acceptance thresholds per release type: single cartridge, provider/runtime change, full release.
-5. Define local fallback acceptance once Ollama is available.
+5. Define local fallback acceptance after representative Ollama quality probes exist.
 6. Define trend history format for KPI changes across accepted baselines.
 
 ### Design
@@ -352,7 +352,7 @@ Bug reports should include:
    - release matrix: core personas across all release cartridges
    - stress matrix: opt-in core + extended + failure-mode persona audit
    - locale probe: reviewed French cartridges only
-5. Add Ollama/local-fallback proof once the local runtime is installed.
+5. Add Ollama/local-fallback quality proof once representative local probes are understood.
 
 ### Task
 
@@ -363,8 +363,8 @@ Bug reports should include:
 5. Use the existing saved Sec 3 English batch report to identify the next likely `critical` or `high` learning-report item.
 6. Rerun the full Sec 3 English batch only after the next root-cause target is clear, or when release proof requires fresh evidence.
 7. Run a focused baseline on representative Sec 3 and Sec 4 cartridges.
-8. Resolve S4Q07 source conflict before including it in a release-quality baseline.
-9. Install/prove Ollama before claiming local fallback readiness.
+8. Include S4Q07 in future release-quality baselines; its source conflict was resolved on 2026-06-18 by changing the inequality to `≥ 1`.
+9. Expand local Ollama probes before claiming local fallback readiness.
 10. Run French KPI tests only after human review updates `fr_complete:true`.
 
 ## What Comes Next
@@ -388,7 +388,7 @@ Nearest useful work:
 
 Later work:
 
-1. Add local Ollama verification and cloud-failure-to-local-fallback tests.
+1. Add local Ollama quality verification and cloud-failure-to-local-fallback tests.
 2. Add trend reports across runs.
 3. Add French simulation once French review is complete enough to make locale findings meaningful.
 4. Add a release matrix gate only after runtime cost and concurrency limits are controlled.
@@ -409,4 +409,4 @@ The design is acceptable only if:
 - LLM-generated student behavior is variable; repeat runs may differ.
 - The deterministic survey cannot prove every math sentence is factually perfect.
 - A narrow run matrix can miss cartridge-specific bugs.
-- Local fallback quality cannot be proven until Ollama is installed and running.
+- Local fallback quality is not proven by installation alone; representative Ollama probes must pass learning-flow KPIs and visible-output artifact checks before local fallback is treated as release-ready.

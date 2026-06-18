@@ -26,10 +26,11 @@ Browser (SPA)              Express.js (server.js)                  LLM Provider
 
 | Provider | Model | Use Case | Cost |
 |----------|-------|----------|------|
-| **xAI Grok** | `grok-4-1-fast-reasoning` | Cloud tutoring | Provider pricing |
-| **DeepSeek** | `deepseek-v4-flash` | Cloud tutoring | Provider pricing |
-| **OpenRouter** | `deepseek/deepseek-v4-flash` | Cloud routing through OpenRouter | Model/provider pricing |
-| **Ollama** (fallback) | `qwen3.5:9b` (configurable) | Local dev, offline | Free |
+| **Ollama** | `gemma4:e4b-mlx` (configurable) | Recommended local default, offline, cost control | Free |
+| **DeepSeek** | `deepseek-v4-flash` | Development proof / comparison while local models are benchmarked | Provider pricing |
+| **OpenAI** | `gpt-5.4-nano-2026-03-17` | Developer cloud option | Provider pricing |
+| **xAI Grok** | `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none` | Developer cloud option | Provider pricing |
+| **OpenRouter** | `deepseek/deepseek-v4-flash` | Legacy/optional cloud routing | Model/provider pricing |
 
 All providers are wired through the `openai` npm package with different `baseURL` values. Provider metadata lives in `data/providers/llm.json`; the active provider is stored in `let activeProvider` and switchable at runtime.
 
@@ -70,17 +71,21 @@ npm run dev          # node --watch server.js → hot reload
 
 ```bash
 XAI_API_KEY=xai-...                          # xAI Grok API key
-XAI_MODEL=grok-4-1-fast-reasoning
+XAI_MODEL=grok-4.20-0309-non-reasoning
 XAI_BASE_URL=https://api.x.ai/v1
+XAI_REASONING_EFFORT=none
 DEEPSEEK_API_KEY=...
 DEEPSEEK_MODEL=deepseek-v4-flash
 DEEPSEEK_BASE_URL=https://api.deepseek.com
+OPENAI_API_KEY=...
+OPENAI_MODEL=gpt-5.4-nano-2026-03-17
+OPENAI_BASE_URL=https://api.openai.com/v1
 OPENROUTER_API_KEY=...
 OPENROUTER_MODEL=deepseek/deepseek-v4-flash
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=qwen3.5:9b
-DEFAULT_PROVIDER=ollama                      # 'xai' | 'deepseek' | 'openrouter' | 'ollama'
+OLLAMA_MODEL=gemma4:e4b-mlx
+DEFAULT_PROVIDER=ollama                      # 'ollama' | 'deepseek' | 'openai' | 'xai' | 'openrouter'
 PORT=3001
 ```
 

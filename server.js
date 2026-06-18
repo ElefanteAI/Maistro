@@ -334,7 +334,7 @@ function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE) 
 
 // ── Cartridge cache ──────────────────────────────────────────
 const CARTRIDGES_ROOT = join(__dirname, 'data', 'cartridges');
-const DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES = ['s4q07'];
+const DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES = [];
 const cartridgeCache = new Map();
 
 function parseExcludedCartridgeIds(value) {

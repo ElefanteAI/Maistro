@@ -9,7 +9,7 @@ A **cartridge** is a JSON file that contains everything MAESTRO needs to tutor o
 
 Cartridges live in `data/cartridges/sec3/` and `data/cartridges/sec4/`.
 
-Production availability is runtime-filtered. `s4q07` is excluded by default through `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES=s4q07` because the source prompt uses a strict inequality while the official option uses closed endpoints. The cartridge remains in the source bank for correction and proof, but production APIs omit it unless the server is started with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES=none`.
+Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES`, but there are no default exclusions. S4Q07 was source-corrected to the non-strict inequality `2x² + 3x − 1 ≥ 1`, so all 47 cartridges are production-visible unless exclusions are configured explicitly.
 
 ---
 
@@ -168,7 +168,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | Metric | Value |
 |---|---|
 | Total cartridges | 47 |
-| Production-visible cartridges | 46 by default (`s4q07` excluded pending source correction) |
+| Production-visible cartridges | 47 by default |
 | Total concepts | 307 |
 | Average concepts per question | 6.5 |
 | Min / Max concepts | 3 / 16 (s4q04 / s3q19) |

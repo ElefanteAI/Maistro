@@ -58,7 +58,7 @@ The run passes if all of these are true:
 - `.maestro-launch-status.txt` shows `state=running`
 - MAESTRO is reachable at `http://localhost:3001`
 - local mode only: Ollama is reachable at `127.0.0.1:11434`
-- local mode only: either the model is already installed or the launcher clearly warns that the background download is still in progress
+- local mode only: the configured Ollama model is installed and verified before the launcher reports readiness
 
 ## Failure Triage Order
 

@@ -86,16 +86,16 @@ Server status check.
 ```json
 {
   "ok": true,
-  "cartridges_loaded": 46,
+  "cartridges_loaded": 47,
   "cartridges_total": 47,
-  "cartridges_excluded": ["s4q07"],
-  "grok_configured": true,
-  "cloud_configured": true,
-  "provider": "xai",
-  "provider_label": "xAI Grok (grok-4-1-fast-reasoning)",
-  "model": "grok-4-1-fast-reasoning",
+  "cartridges_excluded": [],
+  "grok_configured": false,
+  "cloud_configured": false,
+  "provider": "ollama",
+  "provider_label": "Ollama (gemma4:e4b-mlx)",
+  "model": "gemma4:e4b-mlx",
   "llm_available": true,
-  "providerOllamaAvailable": false
+  "providerOllamaAvailable": true
 }
 ```
 
@@ -140,7 +140,7 @@ Return the UI string catalog for one locale. Invalid locale returns `400`.
 
 List all cartridges. Optional query params: `?level=sec3|sec4&locale=fr`
 
-Production-excluded cartridges are omitted from this list. Current default exclusion: `s4q07`, pending source correction for its strict-inequality/closed-endpoint answer conflict. To deliberately test a source correction before inclusion, start the server with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES=none`.
+Production-excluded cartridges are omitted from this list. There are no default exclusions after the S4Q07 source correction; set `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES` explicitly only for a known unresolved source or production-risk override.
 
 **Response** — array, sorted by level then numeric ID:
 ```json
@@ -335,8 +335,8 @@ Get the current AI provider status.
       "name": "xAI Grok",
       "short_label": "xAI",
       "icon": "☁️",
-      "label": "xAI Grok (grok-4-1-fast-reasoning)",
-      "model": "grok-4-1-fast-reasoning",
+      "label": "xAI Grok (grok-4.20-0309-non-reasoning)",
+      "model": "grok-4.20-0309-non-reasoning",
       "cloud": true,
       "key_required": true,
       "key_hint": "xai-<alphanumeric>",
@@ -354,6 +354,15 @@ Get the current AI provider status.
       "available": false
     },
     {
+      "id": "openai",
+      "label": "OpenAI (gpt-5.4-nano-2026-03-17)",
+      "model": "gpt-5.4-nano-2026-03-17",
+      "cloud": true,
+      "key_required": true,
+      "configured": false,
+      "available": false
+    },
+    {
       "id": "openrouter",
       "label": "OpenRouter (deepseek/deepseek-v4-flash)",
       "model": "deepseek/deepseek-v4-flash",
@@ -364,8 +373,8 @@ Get the current AI provider status.
     },
     {
       "id": "ollama",
-      "label": "Ollama (qwen3.5:9b)",
-      "model": "qwen3.5:9b",
+      "label": "Ollama (gemma4:e4b-mlx)",
+      "model": "gemma4:e4b-mlx",
       "cloud": false,
       "key_required": false,
       "configured": true,
@@ -386,7 +395,7 @@ Switch the active AI provider at runtime. No restart needed.
 { "provider": "ollama" }
 ```
 
-Valid values: `"xai"` | `"deepseek"` | `"openrouter"` | `"ollama"`
+Valid values: `"xai"` | `"deepseek"` | `"openai"` | `"openrouter"` | `"ollama"`
 
 Switching to a cloud provider resets that provider's circuit breaker.
 
@@ -394,8 +403,8 @@ Switching to a cloud provider resets that provider's circuit breaker.
 ```json
 {
   "active": "ollama",
-  "model": "qwen3.5:9b",
-  "label": "Ollama (qwen3.5:9b)",
+  "model": "gemma4:e4b-mlx",
+  "label": "Ollama (gemma4:e4b-mlx)",
   "cloud": false,
   "configured": true
 }
@@ -405,7 +414,7 @@ Switching to a cloud provider resets that provider's circuit breaker.
 
 ## POST /api/settings/apikey
 
-Set a cloud provider API key at runtime and persist it to `.env`. xAI keys must match `xai-<alphanumeric>`; DeepSeek and OpenRouter keys must be 10-500 characters with no spaces.
+Set a cloud provider API key at runtime and persist it to `.env`. xAI keys must match `xai-<alphanumeric>`; DeepSeek, OpenAI, and OpenRouter keys must be 10-500 characters with no spaces.
 
 **Request**
 ```json

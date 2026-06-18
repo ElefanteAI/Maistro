@@ -15,13 +15,17 @@
         "base_url": "XAI_BASE_URL"
       },
       "defaults": {
-        "model": "grok-4-1-fast-reasoning",
+        "model": "grok-4.20-0309-non-reasoning",
         "base_url": "https://api.x.ai/v1"
       },
       "key": {
         "hint": "xai-<alphanumeric>",
         "placeholder": "xai-...",
         "pattern": "^xai-[A-Za-z0-9]{10,300}$"
+      },
+      "request": {
+        "reasoning_effort_env": "XAI_REASONING_EFFORT",
+        "reasoning_effort_default": "none"
       },
       "ui": {
         "name_key": "session_bar.provider_xai_name",
@@ -54,6 +58,30 @@
       "ui": {
         "name_key": "session_bar.provider_deepseek_name",
         "short_key": "session_bar.provider_deepseek_short"
+      }
+    },
+    {
+      "id": "openai",
+      "kind": "cloud",
+      "label": "OpenAI",
+      "short_label": "OpenAI",
+      "icon": "●",
+      "env": {
+        "api_key": "OPENAI_API_KEY",
+        "model": "OPENAI_MODEL",
+        "base_url": "OPENAI_BASE_URL"
+      },
+      "defaults": {
+        "model": "gpt-5.4-nano-2026-03-17",
+        "base_url": "https://api.openai.com/v1"
+      },
+      "key": {
+        "hint": "OpenAI API key",
+        "placeholder": "OpenAI API key"
+      },
+      "ui": {
+        "name_key": "session_bar.provider_openai_name",
+        "short_key": "session_bar.provider_openai_short"
       }
     },
     {
@@ -102,7 +130,7 @@
         "base_url": "OLLAMA_BASE_URL"
       },
       "defaults": {
-        "model": "qwen3.5:9b",
+        "model": "gemma4:e4b-mlx",
         "base_url": "http://127.0.0.1:11434"
       },
       "ui": {
