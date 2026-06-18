@@ -168,6 +168,8 @@ Required command:
 node student-engine/run.js -p all -q <id> --save --quiet
 ```
 
+`-p all` intentionally means the canonical core release gate. Use expanded, failure-mode, stress, or repeated-trial simulator matrices only as additional audits after this gate is understood.
+
 Acceptance target:
 - completion rate at least `90%`
 - concept mastery `100%`

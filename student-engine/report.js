@@ -247,6 +247,8 @@ function summarizeRun(run) {
 
   const runSummary = {
     persona: summary.persona || 'unknown',
+    trial: Number(summary.trial || 1),
+    trial_count: Number(summary.trial_count || 1),
     completed: Boolean(summary.completed),
     stale_exit: Boolean(summary.stale_exit),
     turns_used: Number(summary.turns_used || 0),
@@ -364,6 +366,7 @@ function buildReport(savedReport) {
   const overall = {
     generated: savedReport.generated || null,
     label: savedReport.label || null,
+    matrix: savedReport.matrix || null,
     total_runs: runs.length,
     completed: 0,
     concepts_lit: 0,
@@ -513,6 +516,9 @@ function renderMarkdown(report, sourceFile) {
   lines.push(`Source: \`${sourceFile}\``);
   lines.push(`Generated: ${report.overall.generated || 'unknown'}`);
   lines.push(`Label: ${report.overall.label || 'unknown'}`);
+  if (report.overall.matrix) {
+    lines.push(`Matrix: ${report.overall.matrix.persona_ids.length} persona(s), ${report.overall.matrix.cartridge_ids.length} question(s), ${report.overall.matrix.trials} trial(s)`);
+  }
   lines.push('');
   lines.push('## Overall');
   lines.push('');
@@ -587,10 +593,10 @@ function renderMarkdown(report, sourceFile) {
   for (const q of report.questions) {
     lines.push(`### ${q.cartridge_id} - ${q.priority}`);
     lines.push('');
-    lines.push('| Persona | Outcome | Concepts | Turns | Stale | Blocked / Unlit | Learning |');
-    lines.push('|---|---|---:|---:|---:|---|---|');
+    lines.push('| Persona | Trial | Outcome | Concepts | Turns | Stale | Blocked / Unlit | Learning |');
+    lines.push('|---|---:|---|---:|---:|---:|---|---|');
     for (const run of q.runs) {
-      lines.push(`| ${run.persona} | ${statusLabel(run)} / ${run.verdict} | ${run.final_lit}/${run.total_concepts} | ${run.turns_used}/${run.max_turns} | ${run.stale_turn_ratio} | ${conceptList(run)} | ${run.learning} |`);
+      lines.push(`| ${run.persona} | ${run.trial}/${run.trial_count} | ${statusLabel(run)} / ${run.verdict} | ${run.final_lit}/${run.total_concepts} | ${run.turns_used}/${run.max_turns} | ${run.stale_turn_ratio} | ${conceptList(run)} | ${run.learning} |`);
     }
     lines.push('');
   }

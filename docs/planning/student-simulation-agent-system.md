@@ -1,6 +1,6 @@
 # Student Simulation Agent System
 
-> **Status**: Draft 2026-06-08
+> **Status**: Draft 2026-06-18
 > **Audience**: maintainer, evaluator, AI coding agent
 > **Loading model**: browse-first
 > **Verification path**: `docs/developer/student-simulator.md`, `student-engine/run.js`, saved simulator reports, and MAESTRO API responses
@@ -22,14 +22,14 @@ The MAESTRO Tutor Agent is not a standalone tutor. It is MAESTRO itself: the Nod
 
 ## Current Status
 
-As of 2026-06-08, the four-role system is partially implemented through the existing `student-engine/` framework.
+As of 2026-06-18, the four-role system is partially implemented through the existing `student-engine/` framework.
 
 | Role | Current status | Implementation |
 |---|---|---|
-| Student Agent | Implemented for three personas: Malik, Yasmine, Thomas | `student-engine/personas.js`, `student-engine/simulator.js` |
+| Student Agent | Implemented for core release personas plus opt-in extended and failure-mode personas | `student-engine/personas.js`, `student-engine/simulator.js` |
 | MAESTRO Tutor Agent | Implemented as the real MAESTRO runtime, not a separate tutor | `server.js`, `/api/start`, `/api/chat`, cartridges |
-| Orchestrator / Optimizer Agent | Partially implemented: single runs, all-persona runs, batch runs, locale, provider, max turns, concurrency | `student-engine/run.js`, `runBatch()` |
-| Learning / Insights / Report Agent | Partially implemented: deterministic survey plus saved-report aggregation into question-level learning reports | `student-engine/evaluator.js`, `student-engine/report.js` |
+| Orchestrator / Optimizer Agent | Partially implemented: single runs, core/all-persona runs, custom persona lists, expanded-persona runs, failure-mode runs, repeated trials, batch runs, locale, provider, max turns, concurrency | `student-engine/run.js`, `runBatch()` |
+| Learning / Insights / Report Agent | Partially implemented: deterministic survey plus saved-report aggregation into question-level learning reports with matrix/trial visibility | `student-engine/evaluator.js`, `student-engine/report.js` |
 
 Current proven capabilities:
 
@@ -37,9 +37,12 @@ Current proven capabilities:
 - MAESTRO tutoring happens through the real server API
 - synthetic student provider can be `xai`, `deepseek`, or `ollama`
 - direct DeepSeek synthetic students use `deepseek-v4-flash` with thinking disabled
+- `all`/`core` remains the canonical release-gate persona set; `expanded`/`robust` is opt-in behavior/learning-style coverage; `failure` targets notation, misconception, and leakage pressure; `stress` combines all persona types
+- each selected persona/question pair can be repeated with `--trials`
 - survey runs automatically after simulations
 - survey records verdict, score, metrics, findings, and recommended actions
 - saved reports contain compact summaries and full logs
+- saved reports include matrix metadata for selected personas, questions, providers, locales, and trial count
 - saved reports can be converted into per-question priorities, root-cause signals, bug candidates, and persona interaction matrices
 - saved reports now include KPI tracking with current value, target, status, and required MAESTRO flow action
 - pre-mastery leakage can be detected from cartridge guardrail patterns
@@ -342,9 +345,12 @@ Bug reports should include:
 2. Extend the learning report into optional `docs/debug/` bug-file drafting after the bug schema is stable.
 3. Add a baseline comparison command that compares current KPI rows to the last accepted baseline.
 4. Add run-matrix presets:
-   - focused cartridge: all personas, one cartridge
+   - focused cartridge: core personas, one cartridge
+   - robustness probe: expanded personas and repeated trials on one cartridge
+   - failure-mode probe: messy notation, misconception recovery, and answer-fishing pressure on one cartridge
    - provider smoke: one representative cartridge per level
-   - release matrix: all personas across all 47 cartridges
+   - release matrix: core personas across all release cartridges
+   - stress matrix: opt-in core + extended + failure-mode persona audit
    - locale probe: reviewed French cartridges only
 5. Add Ollama/local-fallback proof once the local runtime is installed.
 

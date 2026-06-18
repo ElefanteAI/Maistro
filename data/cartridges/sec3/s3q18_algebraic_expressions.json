@@ -169,8 +169,16 @@
   ],
   "concept_order": [
     "understands_goal",
+    "expands_A_square",
+    "scales_A_square",
+    "distributes_A_second_part",
     "expands_A",
+    "expands_B_first_square",
+    "expands_B_second_square",
+    "scales_B_second_square",
     "expands_B",
+    "distributes_C_first_part",
+    "distributes_C_second_part",
     "expands_C",
     "combines_expression"
   ],
@@ -246,6 +254,127 @@
         "fr": "Stratégie :\n1. Développer A en élevant (2x − 3) au carré et en distribuant\n2. Développer B en élevant les deux binômes au carré\n3. Développer C en distribuant\n4. Combiner : A − B + 2C"
       }
     },
+    "expands_A_square": {
+      "description": {
+        "en": "expands the square in A: (2x − 3)² = 4x² − 12x + 9",
+        "fr": "développe le carré dans A : (2x − 3)² = 4x² − 12x + 9"
+      },
+      "evidence_keywords": {
+        "en": [
+          "4x² - 12x + 9",
+          "4x^2 - 12x + 9",
+          "4x² minus 12x plus 9",
+          "4x^2 minus 12x plus 9",
+          "4x squared minus 12x plus 9",
+          "-6x - 6x",
+          "-6x and -6x",
+          "also -6x",
+          "it's -12x",
+          "its -12x",
+          "(2x - 3)(2x - 3)"
+        ],
+        "fr": [
+          "4x² - 12x + 9",
+          "4x^2 - 12x + 9",
+          "4x² moins 12x plus 9",
+          "4x^2 moins 12x plus 9",
+          "4x carré moins 12x plus 9",
+          "-6x - 6x",
+          "-6x et -6x",
+          "aussi -6x",
+          "c'est -12x",
+          "(2x - 3)(2x - 3)"
+        ]
+      },
+      "depends_on": [
+        "understands_goal"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "(2x − 3)² = (2x − 3)(2x − 3) = 4x² − 6x − 6x + 9 = 4x² − 12x + 9",
+        "fr": "(2x − 3)² = (2x − 3)(2x − 3) = 4x² − 6x − 6x + 9 = 4x² − 12x + 9"
+      }
+    },
+    "scales_A_square": {
+      "description": {
+        "en": "multiplies A's squared binomial by 2 to get 8x² − 24x + 18",
+        "fr": "multiplie le binôme au carré de A par 2 pour obtenir 8x² − 24x + 18"
+      },
+      "evidence_keywords": {
+        "en": [
+          "8x² - 24x + 18",
+          "8x^2 - 24x + 18",
+          "8x² minus 24x plus 18",
+          "8x^2 minus 24x plus 18",
+          "2(4x² - 12x + 9)",
+          "2(4x^2 - 12x + 9)",
+          "2 times 4x²",
+          "2 times 4x^2",
+          "2 times -12x",
+          "2 times 9"
+        ],
+        "fr": [
+          "8x² - 24x + 18",
+          "8x^2 - 24x + 18",
+          "8x² moins 24x plus 18",
+          "8x^2 moins 24x plus 18",
+          "2(4x² - 12x + 9)",
+          "2(4x^2 - 12x + 9)",
+          "2 fois 4x²",
+          "2 fois 4x^2",
+          "2 fois -12x",
+          "2 fois 9"
+        ]
+      },
+      "depends_on": [
+        "expands_A_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "2(4x² − 12x + 9) = 8x² − 24x + 18",
+        "fr": "2(4x² − 12x + 9) = 8x² − 24x + 18"
+      }
+    },
+    "distributes_A_second_part": {
+      "description": {
+        "en": "distributes −3x(4x² − 1) to get −12x³ + 3x",
+        "fr": "distribue −3x(4x² − 1) pour obtenir −12x³ + 3x"
+      },
+      "evidence_keywords": {
+        "en": [
+          "-12x³ + 3x",
+          "-12x^3 + 3x",
+          "negative 12x³ plus 3x",
+          "negative 12x^3 plus 3x",
+          "-3x(4x² - 1)",
+          "-3x(4x^2 - 1)",
+          "-3x times 4x²",
+          "-3x times 4x^2",
+          "-3x times -1",
+          "positive 3x"
+        ],
+        "fr": [
+          "-12x³ + 3x",
+          "-12x^3 + 3x",
+          "moins 12x³ plus 3x",
+          "moins 12x^3 plus 3x",
+          "-3x(4x² - 1)",
+          "-3x(4x^2 - 1)",
+          "-3x fois 4x²",
+          "-3x fois 4x^2",
+          "-3x fois -1",
+          "positif 3x"
+        ]
+      },
+      "depends_on": [
+        "scales_A_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "−3x(4x² − 1) = −12x³ + 3x",
+        "fr": "−3x(4x² − 1) = −12x³ + 3x"
+      }
+    },
     "expands_A": {
       "description": {
         "en": "correctly expands A to −12x³ + 8x² − 21x + 18",
@@ -272,7 +401,7 @@
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "distributes_A_second_part"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -302,6 +431,8 @@
           "509x² - 288x + 49",
           "509x^2 - 288x + 49",
           "509x^2 -288x + 49",
+          "509x² minus 288x plus 49",
+          "509x^2 minus 288x plus 49",
           "-288x",
           "12x - 300x = -288x"
         ],
@@ -311,12 +442,14 @@
           "509x² - 288x + 49",
           "509x^2 - 288x + 49",
           "509x^2 -288x + 49",
+          "509x² moins 288x plus 49",
+          "509x^2 moins 288x plus 49",
           "-288x",
           "12x - 300x = -288x"
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "scales_B_second_square"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -334,6 +467,136 @@
         }
       }
     },
+    "expands_B_first_square": {
+      "description": {
+        "en": "expands the first square in B: (3x + 2)² = 9x² + 12x + 4",
+        "fr": "développe le premier carré de B : (3x + 2)² = 9x² + 12x + 4"
+      },
+      "evidence_keywords": {
+        "en": [
+          "9x² + 12x + 4",
+          "9x^2 + 12x + 4",
+          "9x² plus 12x plus 4",
+          "9x^2 plus 12x plus 4",
+          "9x squared plus 12x plus 4",
+          "(3x)² is 9x²",
+          "(3x)^2 is 9x^2",
+          "2 times 3x times 2",
+          "2² is 4",
+          "2^2 is 4"
+        ],
+        "fr": [
+          "9x² + 12x + 4",
+          "9x^2 + 12x + 4",
+          "9x² plus 12x plus 4",
+          "9x^2 plus 12x plus 4",
+          "9x carré plus 12x plus 4",
+          "(3x)² est 9x²",
+          "(3x)^2 est 9x^2",
+          "2 fois 3x fois 2",
+          "2² est 4",
+          "2^2 est 4"
+        ]
+      },
+      "depends_on": [
+        "expands_A"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "(3x + 2)² = (3x)² + 2(3x)(2) + 2² = 9x² + 12x + 4",
+        "fr": "(3x + 2)² = (3x)² + 2(3x)(2) + 2² = 9x² + 12x + 4"
+      }
+    },
+    "expands_B_second_square": {
+      "description": {
+        "en": "expands the second square in B: (10x − 3)² = 100x² − 60x + 9",
+        "fr": "développe le deuxième carré de B : (10x − 3)² = 100x² − 60x + 9"
+      },
+      "evidence_keywords": {
+        "en": [
+          "100x² − 60x + 9",
+          "100x^2 - 60x + 9",
+          "100x² - 60x + 9",
+          "100x^2 − 60x + 9",
+          "100x² minus 60x plus 9",
+          "100x^2 minus 60x plus 9",
+          "100x squared minus 60x plus 9",
+          "10x squared is 100x²",
+          "10x squared is 100x^2",
+          "2 times 10x times -3",
+          "2 times 10x times −3",
+          "-60x",
+          "-3 squared is 9"
+        ],
+        "fr": [
+          "100x² − 60x + 9",
+          "100x^2 - 60x + 9",
+          "100x² - 60x + 9",
+          "100x^2 − 60x + 9",
+          "100x² moins 60x plus 9",
+          "100x^2 moins 60x plus 9",
+          "100x carré moins 60x plus 9",
+          "10x au carré est 100x²",
+          "10x au carré est 100x^2",
+          "2 fois 10x fois -3",
+          "2 fois 10x fois −3",
+          "-60x",
+          "-3 au carré est 9"
+        ]
+      },
+      "depends_on": [
+        "expands_B_first_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "(10x − 3)² = (10x)² − 2(10x)(3) + 3² = 100x² − 60x + 9",
+        "fr": "(10x − 3)² = (10x)² − 2(10x)(3) + 3² = 100x² − 60x + 9"
+      }
+    },
+    "scales_B_second_square": {
+      "description": {
+        "en": "multiplies the second square in B by 5 to get 500x² − 300x + 45",
+        "fr": "multiplie le deuxième carré de B par 5 pour obtenir 500x² − 300x + 45"
+      },
+      "evidence_keywords": {
+        "en": [
+          "500x² − 300x + 45",
+          "500x^2 - 300x + 45",
+          "500x² - 300x + 45",
+          "500x^2 − 300x + 45",
+          "500x² minus 300x plus 45",
+          "500x^2 minus 300x plus 45",
+          "5 times 100x²",
+          "5 times 100x^2",
+          "5 times -60x",
+          "5 times 9",
+          "multiply the 5",
+          "times 5"
+        ],
+        "fr": [
+          "500x² − 300x + 45",
+          "500x^2 - 300x + 45",
+          "500x² - 300x + 45",
+          "500x^2 − 300x + 45",
+          "500x² moins 300x plus 45",
+          "500x^2 moins 300x plus 45",
+          "5 fois 100x²",
+          "5 fois 100x^2",
+          "5 fois -60x",
+          "5 fois 9",
+          "multiplier par 5",
+          "fois 5"
+        ]
+      },
+      "depends_on": [
+        "expands_B_second_square"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "5(100x² − 60x + 9) = 500x² − 300x + 45",
+        "fr": "5(100x² − 60x + 9) = 500x² − 300x + 45"
+      }
+    },
     "expands_C": {
       "description": {
         "en": "correctly expands C to 2x³ − 10x² + 3x",
@@ -345,6 +608,8 @@
           "C = 2x^3 - 10x^2 + 3x",
           "2x³ - 10x² + 3x",
           "2x^3 - 10x^2 + 3x",
+          "2x³ minus 10x² plus 3x",
+          "2x^3 minus 10x^2 plus 3x",
           "-10x²",
           "-2x² - 8x² = -10x²"
         ],
@@ -353,12 +618,14 @@
           "C = 2x^3 - 10x^2 + 3x",
           "2x³ - 10x² + 3x",
           "2x^3 - 10x^2 + 3x",
+          "2x³ moins 10x² plus 3x",
+          "2x^3 moins 10x^2 plus 3x",
           "-10x²",
           "-2x² - 8x² = -10x²"
         ]
       },
       "depends_on": [
-        "understands_goal"
+        "distributes_C_second_part"
       ],
       "state": "UNLIT",
       "formula_explanation": {
@@ -374,6 +641,94 @@
           "en": "C = 3x − 2x² − 8x² + 2x³. Combine the x² terms: −2x² − 8x² = −10x². The final answer is 2x³ − 10x² + 3x.",
           "fr": "C = 3x − 2x² − 8x² + 2x³. Combine les termes en x² : −2x² − 8x² = −10x². La réponse finale est 2x³ − 10x² + 3x."
         }
+      }
+    },
+    "distributes_C_first_part": {
+      "description": {
+        "en": "distributes x(3 − 2x) to get 3x − 2x²",
+        "fr": "distribue x(3 − 2x) pour obtenir 3x − 2x²"
+      },
+      "evidence_keywords": {
+        "en": [
+          "3x − 2x²",
+          "3x - 2x^2",
+          "3x - 2x²",
+          "3x minus 2x²",
+          "3x minus 2x^2",
+          "x times 3",
+          "x times -2x",
+          "x times −2x",
+          "-2x²",
+          "-2x^2"
+        ],
+        "fr": [
+          "3x − 2x²",
+          "3x - 2x^2",
+          "3x - 2x²",
+          "3x moins 2x²",
+          "3x moins 2x^2",
+          "x fois 3",
+          "x fois -2x",
+          "x fois −2x",
+          "-2x²",
+          "-2x^2"
+        ]
+      },
+      "depends_on": [
+        "expands_B"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "x(3 − 2x) = 3x − 2x²",
+        "fr": "x(3 − 2x) = 3x − 2x²"
+      }
+    },
+    "distributes_C_second_part": {
+      "description": {
+        "en": "distributes −2x²(4 − x) to get −8x² + 2x³",
+        "fr": "distribue −2x²(4 − x) pour obtenir −8x² + 2x³"
+      },
+      "evidence_keywords": {
+        "en": [
+          "−8x² + 2x³",
+          "-8x^2 + 2x^3",
+          "-8x² + 2x³",
+          "−8x^2 + 2x^3",
+          "negative 8x² plus 2x³",
+          "negative 8x^2 plus 2x^3",
+          "-8x² plus 2x³",
+          "-8x^2 plus 2x^3",
+          "-2x² times 4",
+          "-2x^2 times 4",
+          "-2x² times -x",
+          "-2x^2 times -x",
+          "positive 2x³",
+          "positive 2x^3"
+        ],
+        "fr": [
+          "−8x² + 2x³",
+          "-8x^2 + 2x^3",
+          "-8x² + 2x³",
+          "−8x^2 + 2x^3",
+          "moins 8x² plus 2x³",
+          "moins 8x^2 plus 2x^3",
+          "-8x² plus 2x³",
+          "-8x^2 plus 2x^3",
+          "-2x² fois 4",
+          "-2x^2 fois 4",
+          "-2x² fois -x",
+          "-2x^2 fois -x",
+          "positif 2x³",
+          "positif 2x^3"
+        ]
+      },
+      "depends_on": [
+        "distributes_C_first_part"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "−2x²(4 − x) = −8x² + 2x³",
+        "fr": "−2x²(4 − x) = −8x² + 2x³"
       }
     },
     "combines_expression": {

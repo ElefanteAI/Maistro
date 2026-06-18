@@ -118,17 +118,17 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s3q06 | Stratified Sampling | Statistics | MC | 4 |
 | s3q07 | Cone and Sphere Volume | Geometry | MC | 6 |
 | s3q08 | Linear Function from Graph | Linear Relations | MC | 5 |
-| s3q09 | Rectangle Area/Perimeter | Algebra | Short | 5 |
+| s3q09 | Rectangle Area/Perimeter | Algebra | Short | 7 |
 | s3q10 | Exponent Reduction | Algebra | Short | 5 |
 | s3q11 | Rate of Change / Intercepts | Linear Relations | Short | 5 |
-| s3q12 | Polynomial Simplification | Algebra | Short | 5 |
+| s3q12 | Polynomial Simplification | Algebra | Short | 7 |
 | s3q13 | Weighted Average | Statistics | Short | 5 |
-| s3q14 | White Border — Algebraic Areas | Algebra | Short | 5 |
+| s3q14 | White Border — Algebraic Areas | Algebra | Short | 7 |
 | s3q15 | The Water Tank | Linear Relations | Short | 5 |
 | s3q16 | Birdhouse Painting | Geometry | Long | 6 |
 | s3q17 | Renting a School Bus | Linear Relations | Long | 6 |
 | s3q18 | Algebraic Expressions A−B+2C | Algebra | Long | 5 |
-| s3q19 | Statistical Choices | Statistics | Long | 9 |
+| s3q19 | Statistical Choices | Statistics | Long | 16 |
 | s3q20 | Trapezoidal Park — Grass Cost | Geometry | Long | 6 |
 
 ### Secondary 4 — 27 Questions
@@ -169,9 +169,9 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 |---|---|
 | Total cartridges | 47 |
 | Production-visible cartridges | 46 by default (`s4q07` excluded pending source correction) |
-| Total concepts | 280 |
-| Average concepts per question | 6.0 |
-| Min / Max concepts | 4 / 10 (s3q06, s4q02, s4q03, s4q04, s4q08 / s4q26) |
+| Total concepts | 307 |
+| Average concepts per question | 6.5 |
+| Min / Max concepts | 3 / 16 (s4q04 / s3q19) |
 | Total solution steps | 447 |
 | Average solution steps | 9.5 |
 | Formula-mode questions | 13 (5 Sec 3, 8 Sec 4) |

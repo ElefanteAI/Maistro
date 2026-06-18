@@ -54,8 +54,8 @@ All providers are wired through the `openai` npm package with different `baseURL
 | `data/diagrams/{sec3,sec4}/` | Extracted SVGs (synced FROM cartridges, never reverse) |
 | `data/images/{sec3,sec4}/` | Source exam PNGs/JPEGs extracted from .docx |
 | `student-engine/simulator.js` | Automated student simulation engine |
-| `student-engine/personas.js` | 3 persona definitions — Malik/lazy, Yasmine/challenger, Thomas/normal |
-| `student-engine/run.js` | CLI runner — single, multi-persona, batch, result saving |
+| `student-engine/personas.js` | Core, extended, and failure-mode persona definitions — core gate is Malik/lazy, Yasmine/challenger, Thomas/normal |
+| `student-engine/run.js` | CLI runner — single, multi-persona, batch, trials, result saving |
 | `.github/skills/maestro-v6/SKILL.md` | Canonical build rules, source-first audit protocol, and shared install/start gate rules |
 
 ### 1.4 Running
@@ -307,11 +307,13 @@ INTRO HOOK → EXPLORATION LOOP → ALL LIT (celebrate) → REFLECTION → SESSI
 
 ## 9. Student Simulator
 
-Three LLM-driven personas (temp 0.8). Stale detection: 6 turns no progress → end.
+Core LLM-driven personas plus opt-in extended and failure-mode personas (temp 0.8). Stale detection: 6 turns no progress → end. `-p all` means the canonical core release gate; use `-p expanded`, `-p failure`, or `-p stress --trials <n>` only for deliberate audits.
 
 ```bash
 node student-engine/run.js -p normal -q s3q17 -t 20 --save
 node student-engine/run.js --batch sec3 --save --quiet -c 8
+node student-engine/run.js -p expanded -q s3q19 --trials 3 --provider deepseek --save --quiet
+node student-engine/run.js -p failure -q s3q05 --provider deepseek --save --quiet
 ```
 
 **KPIs**: Completion ≥85%, Turns/Completion ≤2×concepts, Concepts/Turn ≥0.4, Stale ratio ≤30%.
