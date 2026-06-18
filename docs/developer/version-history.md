@@ -14,11 +14,11 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
-## Current Version: 6.5.1 — March 2026
+## Current Version: 6.6.0 — June 2026
 
 ---
 
-## Unreleased — Locale Contract + Audit Gate Cleanup
+## V6.6.0 — Locale Contract + Audit Gate Cleanup
 
 ### What Changed
 

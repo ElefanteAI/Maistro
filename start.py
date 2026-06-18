@@ -20,7 +20,7 @@ LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "6.5.1"
+VERSION = "6.6.0"
 DEFAULT_PORT = 3001
 DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
 VALID_PROVIDERS = set(PROVIDERS)
