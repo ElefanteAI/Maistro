@@ -37,6 +37,7 @@ Before editing any cartridge, check the exact source question and exact source s
 ### The Pedagogy
 - **Concept graph** — a dependency chain of everything the student needs to understand (see below)
 - **Escalating hints** — 3-level scaffold per concept: redirect → simplified question → direct walkthrough
+- **Recovery scaffold** — optional concept-level checkpoint correction for wrong, drifting, or no-progress replies when no exact misconception trigger matches
 - **Misconceptions** — known wrong answers sourced from the exam's distractors, with targeted corrections
 - **Intro hook** — the tutor's opening message, written in the Socratic style
 - **Engagement response** — how to handle "I'm bored" / "skip this" / "just give me the answer"
@@ -80,13 +81,25 @@ The tutor cannot ask about costs until the student understands the rental rules.
 
 ### How Understanding is Detected
 
-Two mechanisms run in parallel — **whichever fires first** advances the concept:
+Several checks run in parallel -- **whichever fires first** advances the concept:
 
-1. **Keyword matching** — the server checks the student's message against a curated list of evidence keywords. Works fully offline, always deterministic. Numbers use digit-boundary checks (so "16" won't accidentally match inside "160").
+1. **Keyword matching** -- the server checks the student's message against a curated list of evidence keywords. Works fully offline, always deterministic. Numbers use digit-boundary checks (so "16" won't accidentally match inside "160").
 
-2. **LLM-as-Judge** — the AI evaluates the student's reasoning and appends a hidden structured judgment to its response. The server parses this and strips it before the student sees anything.
+2. **Numeric validation** -- concepts can define `numeric_validation.expected` and `numeric_validation.tolerance` for computed intermediate values. The matcher reads localized number formats (`1 754`, `1,754`, `1754ish`) and advances the concept only when a number in the student's message is within tolerance.
+
+3. **Validation pattern** -- final-answer or tightly formatted concepts can use `validation_pattern` when regex evidence is safer than keyword evidence.
+
+4. **LLM-as-Judge** -- the AI evaluates the student's reasoning and appends a hidden structured judgment to its response. The server parses this and strips it before the student sees anything.
 
 **Evaluation rules baked into the AI**: A question ("is it inverse?") is not evidence. Repeating the tutor's words without adding reasoning does not count. Paraphrasing counts. Partial reasoning with correct direction counts.
+
+Numeric validation is evidence, so author it carefully. Do not set a tolerance so wide that nearby source givens, angles, option numbers, or common wrong paths can accidentally light the concept. For setup concepts, prefer formula/relationship evidence plus a narrow numeric tolerance, or require explicit keyword evidence with `llm_judge_requires_evidence` when over-credit is risky.
+
+### Checkpoint Recovery
+
+Complex concepts can define `recovery_scaffold` as a bilingual `{en, fr}` field. MAESTRO uses it when the active concept is still blocked and the student reply does not advance the graph or match a specific misconception. Keep this scaffold short: name the current checkpoint, correct the direction, and ask for one next micro-action. Do not use it as a keyword bucket or as a final-answer reveal.
+
+Do not substitute `formula_explanation` as a generic student-visible recovery message. Formula explanations often contain answer-bearing solution math; recovery scaffolds must be authored separately when a concept needs flow help.
 
 ---
 
@@ -169,8 +182,8 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 |---|---|
 | Total cartridges | 47 |
 | Production-visible cartridges | 47 by default |
-| Total concepts | 307 |
-| Average concepts per question | 6.5 |
+| Total concepts | 309 |
+| Average concepts per question | 6.6 |
 | Min / Max concepts | 3 / 16 (s4q04 / s3q19) |
 | Total solution steps | 447 |
 | Average solution steps | 9.5 |

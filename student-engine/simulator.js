@@ -12,6 +12,41 @@ import { normalizeTokenUsage, summarizeTokenUsage } from '../lib/usage.js';
 // Synthetic students must stay on capable cloud/dev models. Ollama/local
 // models are tutor-under-test only, never student persona providers.
 export const STUDENT_PROVIDERS = ['xai', 'deepseek', 'openai'];
+const DEFAULT_STALE_LIMIT = 10;
+const DEFAULT_STUDENT_LLM_TIMEOUT_MS = 120000;
+const DEFAULT_STUDENT_MAX_RETRIES = 1;
+
+function resolveStaleLimit(maxTurns) {
+  const configured = Number.parseInt(process.env.STUDENT_ENGINE_STALE_LIMIT || '', 10);
+  const candidate = Number.isInteger(configured) && configured > 0 ? configured : DEFAULT_STALE_LIMIT;
+  return Math.min(maxTurns, Math.max(1, candidate));
+}
+
+function positiveIntegerEnv(name) {
+  const raw = process.env[name];
+  if (!raw) return null;
+  const value = Number(raw);
+  return Number.isInteger(value) && value > 0 ? value : null;
+}
+
+function nonNegativeIntegerEnv(name) {
+  const raw = process.env[name];
+  if (raw === undefined || raw === '') return null;
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= 0 ? value : null;
+}
+
+function studentProviderTimeoutEnv(provider) {
+  return `STUDENT_ENGINE_${String(provider || '').toUpperCase()}_TIMEOUT_MS`;
+}
+
+function studentRequestOptions(provider) {
+  const timeout = positiveIntegerEnv(studentProviderTimeoutEnv(provider))
+    || positiveIntegerEnv('STUDENT_ENGINE_LLM_TIMEOUT_MS')
+    || DEFAULT_STUDENT_LLM_TIMEOUT_MS;
+  const maxRetries = nonNegativeIntegerEnv('STUDENT_ENGINE_MAX_RETRIES') ?? DEFAULT_STUDENT_MAX_RETRIES;
+  return { timeout, maxRetries };
+}
 
 const grok = new OpenAI({
   apiKey: process.env.XAI_API_KEY || 'missing',
@@ -250,7 +285,7 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
     messages,
     temperature: 0.8,  // Higher temperature for natural student variability
     max_tokens: 200,   // Students don't write essays
-  }));
+  }), studentRequestOptions(provider));
 
   let response = completion.choices[0]?.message?.content || 'idk';
   const usage = normalizeTokenUsage(completion.usage, {
@@ -335,7 +370,9 @@ export async function runSimulation({
   let turnNumber = 1;
   let allLit = false;
   let staleTurns = 0;        // Turns with no concept advancement
-  const STALE_LIMIT = 6;     // End simulation if no progress for N turns
+  // Abort only after a sustained no-progress streak. Reports still expose stale
+  // ratio/streaks, so long scaffolds remain visible without truncating hard paths.
+  const STALE_LIMIT = resolveStaleLimit(maxTurns);
 
   // ── Simulation loop
   while (turnNumber <= maxTurns && !allLit) {

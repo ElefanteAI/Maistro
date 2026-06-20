@@ -49,6 +49,34 @@ function pickLocalized(value, locale = 'en') {
   return null;
 }
 
+function numericPhraseVariants(value, locale = 'en') {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return [];
+  const variants = new Set([
+    String(number),
+    number.toFixed(2),
+    number.toFixed(1),
+    String(Math.round(number)),
+  ]);
+  if (locale === 'fr') {
+    for (const variant of [...variants]) variants.add(variant.replace('.', ','));
+  }
+  return [...variants];
+}
+
+function earnedNumericLeakagePhrases(cartridge, conceptStates, locale = 'en') {
+  if (!cartridge?.concepts || !conceptStates) return new Set();
+  const phrases = new Set();
+  for (const [id, state] of Object.entries(conceptStates)) {
+    if (state !== 'LIT') continue;
+    const expected = cartridge.concepts[id]?.numeric_validation?.expected;
+    for (const phrase of numericPhraseVariants(expected, locale)) {
+      if (phrase.length >= 4) phrases.add(normalizeText(phrase));
+    }
+  }
+  return phrases;
+}
+
 function findCartridgeFile(questionId) {
   for (const level of ['sec3', 'sec4']) {
     const dir = join(CARTRIDGE_ROOT, level);
@@ -94,7 +122,9 @@ function findLeakage(log, cartridge, locale) {
   for (const [index, entry] of log.entries()) {
     if (entry.role !== 'tutor') continue;
     if (entry.all_lit === true) continue;
+    const earnedNumericPhrases = earnedNumericLeakagePhrases(cartridge, entry.concept_states, locale);
     for (const pattern of normalizedPatterns) {
+      if (earnedNumericPhrases.has(normalizeText(pattern))) continue;
       if (leakagePhraseMatch(entry.content, pattern)) {
         findings.push({
           index,
@@ -112,7 +142,7 @@ function countTutorQuestions(tutorTurns) {
 }
 
 const POSITIVE_ACKNOWLEDGEMENT_RE = /\b(exactly|perfect|correct|spot on|excellent work|great work|nice work|well done|you got|you found|that's right|that is right|you're right|you are right)\b/i;
-const PREMATURE_COMPLETION_RE = /\b(all concepts (are |have been )?(lit|mastered|unlocked)|(session|question) (is )?(complete|completed|done|over)|you'?re (all set|done with this question)|click (?:\*\*)?next question|final reflection|reflection questions?|before we wrap up|to wrap up|have a great rest|clos(e|es|ed|ing) (out|the session))\b/i;
+const PREMATURE_COMPLETION_RE = /\b(all concepts (are |have been )?(lit|mastered|unlocked)|(session|question) (is )?(complete|completed|done|over)|you'?re (all set|done with this question)|click (?:\*\*)?next question|clique (?:\*\*)?next question|clique(?:z)? sur (?:\*\*)?next question|(question|session|séance) (est )?(compl[eé]t[eé]e|termin[eé]e|finie)|tu as (compl[eé]t[eé]|termin[eé]) (cette )?question|tu es (termin[eé]|fini)(e)? avec cette question|bonne continuation|final reflection|reflection questions?|before we wrap up|to wrap up|have a great rest|clos(e|es|ed|ing) (out|the session))\b/i;
 
 function countSyncMetrics(tutorChatTurns) {
   let acknowledgedNoProgressTurns = 0;

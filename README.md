@@ -4,7 +4,7 @@
 
 MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges · 307 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
+**47 cartridges · 309 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
 
 ---
 
@@ -106,7 +106,7 @@ Provider defaults and UI metadata are centralized in `data/providers/llm.json`. 
 │  Cartridge Loader ─── Auto-discovers data/cartridges/{level}/   │
 │  Session Store ────── In-memory Map (ephemeral, no DB)          │
 │  Concept Engine ───── DAG: UNLIT → BLOCKED → LIT               │
-│  Dual Evaluator ───── Keywords (always) + LLM-as-Judge          │
+│  Evaluator ─────────── Deterministic evidence + LLM-as-Judge    │
 │  System Prompt ────── Rebuilt per-turn with live concept states  │
 │  Guardrails ─────── Anti-leakage pattern injection              │
 └─────────────────────────┬───────────────────────────────────────┘
@@ -131,7 +131,7 @@ Each of the 47 questions is a self-contained JSON file — problem, diagram, sol
 → [docs/technical/cartridges.md](docs/technical/cartridges.md) — full question bank, concept graph explained, diagram types
 
 ### Concept Engine
-Every problem models understanding as a dependency graph. The tutor can't ask about costs until the student understands the rules. Concepts unlock sequentially. Understanding is detected by keyword matching (always on) and LLM-as-Judge (additive — both can fire, neither can veto).
+Every problem models understanding as a dependency graph. The tutor can't ask about costs until the student understands the rules. Concepts unlock sequentially. Understanding is detected by deterministic evidence checks (keywords, numeric validation, and validation patterns) plus LLM-as-Judge. These paths are additive; any valid path can light a concept, while guarded concepts can require deterministic evidence before credit.
 
 → [docs/technical/architecture.md#the-concept-tracker](docs/technical/architecture.md#the-concept-tracker)
 

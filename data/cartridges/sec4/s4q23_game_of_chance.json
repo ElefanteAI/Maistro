@@ -188,12 +188,16 @@
         "en": [
           "system",
           "two equations",
+          "4 red + 3 yellow + 6 green = 72",
+          "5 yellow + 8 green = 64",
           "5y + 8g = 64",
           "48 + 3y + 6g = 72",
           "3y + 6g = 24",
           "y + 2g = 8",
+          "x = 8 - 2y",
           "y = 8 - 2g",
           "5(8 - 2g) + 8g = 64",
+          "40 - 10y + 8y = 64",
           "40 - 2g = 64",
           "g = -12",
           "point values",
@@ -316,21 +320,31 @@
           "yellow is 32",
           "green = -12",
           "green is -12",
+          "5(8 - 2g) + 8g = 64",
+          "5(8 - 2z) + 8z = 64",
           "40 - 10g + 8g = 64",
           "40 − 10g + 8g = 64",
+          "40 - 10z + 8z = 64",
           "-10g + 8g",
           "−10g + 8g",
+          "-10z + 8z",
           "-2g = 24",
           "−2g = 24",
+          "-2z = 24",
           "40 - 2g = 64",
           "40 − 2g = 64",
+          "40 - 2z = 64",
+          "z = -12",
           "40 - 10y + 8y = 64",
           "40 − 10y + 8y = 64",
           "-10y + 8y",
           "−10y + 8y",
           "-2y = 24",
           "−2y = 24",
-          "8 - 2(-12) = 32"
+          "8 - 2(-12) = 32",
+          "6g = -72",
+          "6g = −72",
+          "6 green = -72"
         ],
         "fr": [
           "x = 32",
@@ -341,30 +355,45 @@
           "jaune est 32",
           "vert = -12",
           "vert est -12",
+          "5(8 - 2g) + 8g = 64",
+          "5(8 - 2z) + 8z = 64",
           "40 - 10g + 8g = 64",
           "40 − 10g + 8g = 64",
+          "40 - 10z + 8z = 64",
           "-10g + 8g",
           "−10g + 8g",
+          "-10z + 8z",
           "-2g = 24",
           "−2g = 24",
+          "-2z = 24",
           "40 - 2g = 64",
           "40 − 2g = 64",
+          "40 - 2z = 64",
+          "z = -12",
           "40 - 10y + 8y = 64",
           "40 − 10y + 8y = 64",
           "-10y + 8y",
           "−10y + 8y",
           "-2y = 24",
           "−2y = 24",
-          "8 - 2(-12) = 32"
+          "8 - 2(-12) = 32",
+          "6g = -72",
+          "6g = −72",
+          "6 vert = -72"
         ]
       },
       "depends_on": [
         "sets_up_system"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
       "formula_explanation": {
         "en": "From (1): x = 8 − 2y\nSub into (2): 5(8−2y) + 8y = 64\n40 − 10y + 8y = 64\n−2y = 24 → y = −12\nx = 8 − 2(−12) = 32",
         "fr": "De (1) : x = 8 − 2y\nSubstituer dans (2) : 5(8−2y) + 8y = 64\n40 − 10y + 8y = 64\n−2y = 24 → y = −12\nx = 8 − 2(−12) = 32"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: use the two player equations together. Isolate one variable from the simpler equation, substitute it into the other equation, then simplify to solve one point value.",
+        "fr": "Point de contrôle : utilise les deux équations des joueurs ensemble. Isole une variable dans l'équation la plus simple, substitue-la dans l'autre équation, puis simplifie pour trouver une valeur de point."
       }
     },
     "interprets_values": {
@@ -375,7 +404,10 @@
       "evidence_keywords": {
         "en": [
           "yellow 32",
+          "yellow = 32",
+          "yellow is 32",
           "green -12",
+          "green = -12",
           "g = -12",
           "y = 32",
           "n(-12)",
@@ -403,7 +435,10 @@
         ],
         "fr": [
           "jaune 32",
+          "jaune = 32",
+          "jaune est 32",
           "vert -12",
+          "vert = -12",
           "g = -12",
           "y = 32",
           "n(-12)",
@@ -433,6 +468,7 @@
         "solves_system"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
       "formula_explanation": {
         "en": "Yellow marbles: +32 points each\nGreen marbles: −12 points each\nRed marbles: +12 points each (given)",
         "fr": "Billes jaunes : +32 points chacune\nBilles vertes : −12 points chacune\nBilles rouges : +12 points chacune (donné)"
@@ -446,6 +482,7 @@
       "evidence_keywords": {
         "en": [
           "n = 9",
+          "g = 9",
           "9 green",
           "9 green marbles",
           "selected 9",
@@ -459,6 +496,7 @@
         ],
         "fr": [
           "n = 9",
+          "g = 9",
           "9 vertes",
           "9 billes vertes",
           "a sélectionné 9",
@@ -475,6 +513,7 @@
         "interprets_values"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
       "auto_celebrate": {
         "en": "Ismael selected 9 green marbles! You reverse-engineered hidden point values and applied them perfectly.",
         "fr": "Ismael a sélectionné 9 billes vertes! Tu as déduit les valeurs de points cachées et tu les as appliquées parfaitement."
@@ -483,10 +522,44 @@
         "en": "Ismael: 4(32) + 2(12) + n(−12) = 44\n128 + 24 − 12n = 44\n152 − 12n = 44\n12n = 108\nn = 9",
         "fr": "Ismael : 4(32) + 2(12) + n(−12) = 44\n128 + 24 − 12n = 44\n152 − 12n = 44\n12n = 108\nn = 9"
       },
+      "recovery_scaffold": {
+        "en": "Checkpoint: negative green points are allowed here. Use the values already found: red = 12, yellow = 32, green = -12. Ismael's row is 2 red marbles, 4 yellow marbles, and n green marbles, so write 2(12) + 4(32) + n(-12) = 44 and solve for n.",
+        "fr": "Point de contrôle : les points négatifs pour les billes vertes sont permis ici. Utilise les valeurs déjà trouvées : rouge = 12, jaune = 32, vert = -12. La ligne d'Ismael contient 2 billes rouges, 4 billes jaunes et n billes vertes, donc écris 2(12) + 4(32) + n(-12) = 44 et résous n."
+      },
       "numeric_validation": {
         "expected": 9,
         "tolerance": 0,
         "feedback": "Ismael selected exactly 9 green marbles."
+      },
+      "misconceptions": {
+        "4 red marbles at 12": {
+          "en": "Re-read Ismael's row: he selected 2 red marbles and 4 yellow marbles, not 4 red and 2 yellow. His red/yellow subtotal is 2(12) + 4(32) = 152.",
+          "fr": "Relis la ligne d'Ismael : il a sélectionné 2 billes rouges et 4 billes jaunes, pas 4 rouges et 2 jaunes. Son sous-total rouge/jaune est 2(12) + 4(32) = 152."
+        },
+        "4 times 12 plus 2 times 32": {
+          "en": "That swaps Ismael's red and yellow counts. Use 2 red and 4 yellow: 2(12) + 4(32) = 152 before adding the green marbles.",
+          "fr": "Cela inverse les quantités rouges et jaunes d'Ismael. Utilise 2 rouges et 4 jaunes : 2(12) + 4(32) = 152 avant d'ajouter les billes vertes."
+        },
+        "4(12) + 2(32)": {
+          "en": "That swaps Ismael's red and yellow counts. Use 2(12) + 4(32), not 4(12) + 2(32).",
+          "fr": "Cela inverse les quantités rouges et jaunes d'Ismael. Utilise 2(12) + 4(32), pas 4(12) + 2(32)."
+        },
+        "48 plus 64": {
+          "en": "48 + 64 uses 4 red and 2 yellow. Ismael has 2 red and 4 yellow, so the subtotal is 24 + 128 = 152.",
+          "fr": "48 + 64 utilise 4 rouges et 2 jaunes. Ismael a 2 rouges et 4 jaunes, donc le sous-total est 24 + 128 = 152."
+        },
+        "112 points from red and yellow": {
+          "en": "112 comes from swapping Ismael's row. His red/yellow subtotal is 2(12) + 4(32) = 152.",
+          "fr": "112 vient de l'inversion de la ligne d'Ismael. Son sous-total rouge/jaune est 2(12) + 4(32) = 152."
+        },
+        "17/3": {
+          "en": "A fractional marble count signals the row was swapped. Use 2 red and 4 yellow for Ismael, giving 152 − 12n = 44 and n = 9.",
+          "fr": "Un nombre fractionnaire de billes indique que la ligne a été inversée. Utilise 2 rouges et 4 jaunes pour Ismael, ce qui donne 152 − 12n = 44 et n = 9."
+        },
+        "5.67": {
+          "en": "5.67 comes from swapping Ismael's red/yellow counts. With 2 red and 4 yellow, the equation is 152 − 12n = 44, so n = 9.",
+          "fr": "5,67 vient de l'inversion des quantités rouges/jaunes d'Ismael. Avec 2 rouges et 4 jaunes, l'équation est 152 − 12n = 44, donc n = 9."
+        }
       }
     }
   },

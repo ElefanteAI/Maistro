@@ -39,9 +39,9 @@ When a concept lights up, its dependents immediately become active. If a student
 
 ---
 
-## The Dual Evaluation System
+## The Understanding Evaluation System
 
-MAESTRO uses two independent mechanisms to detect understanding. **Both run on every message. Either one can advance a concept.**
+MAESTRO uses deterministic evidence checks plus optional LLM judging to detect understanding. **All eligible checks run on every message. Any valid path can advance a concept unless that concept requires deterministic evidence.**
 
 ### 1. Keyword Matching *(always on)*
 
@@ -56,7 +56,11 @@ The server checks the student's message against a curated list of evidence keywo
 
 If the student's message matches a known misconception for a currently blocked concept, the server returns the cartridge's correction before calling the cloud LLM. This keeps known wrong routes deterministic across providers. The same misconception matching is also used by the local fallback response path.
 
-### 2. LLM-as-Judge *(when AI is available)*
+### 2. Numeric Validation and Validation Patterns *(always on when configured)*
+
+Concepts can define `numeric_validation.expected` with a tolerance for computed intermediate values, or `validation_pattern` for final-answer and tightly formatted evidence. Numeric validation reads localized number formats such as `1 754`, `1,754`, and `1754ish`, so author tolerances carefully to avoid crediting nearby givens, angles, or common wrong paths.
+
+### 3. LLM-as-Judge *(when AI is available)*
 
 The AI evaluates the student's reasoning semantically and appends a hidden judgment block to its tutoring response. The server parses this judgment, uses it to advance concepts, and strips the block before the student sees anything.
 
@@ -81,7 +85,7 @@ MAESTRO enforces strict **anti-leakage** rules across every surface:
 | **Tutor opening** | Topic orientation + one question | Solving strategy, measurements, answer |
 | **API responses** | Concept descriptions | Keywords, solutions, guardrails, answers |
 
-The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly. Before all concepts are mastered, the server also redacts configured leakage phrases and obvious final-answer option references from visible tutor text as a deterministic safety net.
+The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly. Before all concepts are mastered, the server also redacts configured leakage phrases and obvious final-answer option references from visible tutor text as a deterministic safety net. Numeric intermediate phrases tied to a `numeric_validation` concept are no longer treated as leakage after that concept is already lit; this keeps earned work from being counted as an answer leak while still catching premature numeric reveals.
 
 ---
 
@@ -106,14 +110,15 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 │  Cartridge Loader ─── Auto-discovers data/cartridges/{level}/   │
 │  Session Store ────── In-memory Map (ephemeral, no DB)          │
 │  Concept Engine ───── DAG: UNLIT → BLOCKED → LIT               │
-│  Dual Evaluator ───── Keywords (always) + LLM-as-Judge          │
+│  Evaluator ─────────── Deterministic evidence + LLM-as-Judge    │
 │  System Prompt ────── Rebuilt per-turn with live concept states  │
 │  Guardrails ─────── Anti-leakage pattern injection              │
 └─────────────────────────┬───────────────────────────────────────┘
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  LLM: xAI / DeepSeek / OpenRouter (cloud) or Ollama (local)     │
+│  LLM: xAI / DeepSeek / OpenAI / OpenRouter (cloud) or Ollama    │
+│       (local)                                                    │
 │  Circuit breaker: auto-disables failing cloud providers         │
 └─────────────────────────────────────────────────────────────────┘
 ```
@@ -129,7 +134,7 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 | **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
 | **Multi-provider LLM runtime** | Local Ollama default for cost control, with cloud providers for development comparison and proof |
-| **Guarded additive evaluation** | Keywords and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
+| **Guarded additive evaluation** | Deterministic evidence and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
 
 ---
 

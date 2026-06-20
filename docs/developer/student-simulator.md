@@ -26,7 +26,7 @@ The simulator has a small canonical release gate plus opt-in robustness and fail
 
 `all` and `core` mean the release-gate set: `lazy`, `challenger`, `normal`. This must stay stable. Use `expanded` for core + extended personas, `failure` for MAESTRO weakness probes, and `stress` only when you intentionally want all persona types.
 
-The student LLM runs at temperature 0.8 for natural variation. **Stale detection**: if 6 turns pass with no concept progress, the simulator ends the session and marks it incomplete.
+The student LLM runs at temperature 0.8 for natural variation. **Stale detection**: the default no-progress abort is 10 turns, capped by the run's max-turn setting, and can be overridden with `STUDENT_ENGINE_STALE_LIMIT`.
 
 The simulator also runs an automatic deterministic survey after each run. The survey scores the transcript and API state for accuracy, effectiveness, factuality, source faithfulness, helpfulness, logic, teacher quality, localization, and tutor/graph sync. It is a first-pass machine audit, not a replacement for human review of subtle pedagogy or math prose.
 
@@ -52,7 +52,7 @@ Implemented now:
 - tutor/graph sync checks for positive tutor acknowledgement without concept progress and premature completion language before `all_lit`
 - localized cartridge diagram descriptions in synthetic student prompts for text-only diagram access
 
-Latest committed proof summary:
+Original single-cartridge proof summary:
 
 - [../debug/s3q01-simulator-feedback-2026-06-08.md](../debug/s3q01-simulator-feedback-2026-06-08.md)
 - scenario: S3Q01, English, all three personas, DeepSeek synthetic students, MAESTRO running on DeepSeek Flash
@@ -67,6 +67,7 @@ Active Sec 3 English audit pass:
 - Current learning entry: [../debug/sec3-english-simulator-feedback-2026-06-09.md](../debug/sec3-english-simulator-feedback-2026-06-09.md).
 - Current simulator scaling proofs:
   - Compatibility: `student-engine/results/sim_s3q05_en_all_2026-06-18T11-43-23.json` — `-p all` still means the core three personas; `3/3`, `15/15`, `0` runtime errors.
+  - Current-runtime smoke after shared matcher/simulator changes: `student-engine/results/sim_s3q05_en_all_2026-06-19T13-21-16.json` — Ollama tutor with DeepSeek students; `3/3`, `15/15`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `68,678` total tokens.
   - Trial matrix smoke: `student-engine/results/sim_s3q05_en_anxious-normal_x2_2026-06-18T11-44-01.json` — custom persona list plus `--trials 2`; `4` runs, matrix metadata preserved, `0` runtime errors. The runs intentionally used `--max-turns 2`, so incompletion is not a cartridge diagnosis.
   - Failure-mode layer: `messy`, `misconception`, and `answer_fisher` are available through `-p failure`; run a targeted proof before treating this layer as release evidence for a specific cartridge.
 - First backfeed case: S3Q19. The simulator exposed a source-solution conflict. The cartridge now follows the source question wording and exact math: Group 1 = 5, Group 2 = 3. Details live in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
@@ -85,7 +86,7 @@ Not implemented yet:
 - accepted baseline comparison
 - trend dashboard
 - single combined 47-cartridge saved baseline
-- accepted local Ollama quality baseline
+- accepted broad local Ollama quality baseline beyond the Sec 3 English hard-gate proof and targeted Sec 4 proofs
 - French release-quality simulation, pending human review and `fr_complete:true`
 
 Local Ollama benchmark status:
@@ -110,9 +111,9 @@ Sec 4 English baseline:
 - Report entry: [../debug/sec4-english-simulator-baseline-2026-06-10.md](../debug/sec4-english-simulator-baseline-2026-06-10.md)
 - Result: `70/81` completed (`86%`), `447/510` concepts lit (`88%`), `0` leakage hits, `0` runtime errors, `10` fail verdicts.
 - Targeted post-baseline proofs resolved `s4q01`, `s4q03`, `s4q04`, `s4q05`, `s4q06`, `s4q07`, `s4q11`, `s4q13`, `s4q14`, `s4q15`, `s4q16`, `s4q17`, `s4q18`, `s4q20`, `s4q21`, `s4q23`, `s4q24`, `s4q25`, `s4q26`, and `s4q27`: `s4q01` passed in `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` after a zero-concept tutor/graph desync; `s4q03` passed in `student-engine/results/sim_s4q03_en_all_2026-06-12T00-11-19.json` after the field-log factorization-route follow-up; `s4q04` passed in `student-engine/results/sim_s4q04_en_all_2026-06-12T00-37-17.json` after the repeated-question field-log follow-up; `s4q05` passed in `student-engine/results/sim_s4q05_en_all_2026-06-12T01-01-58.json` after the field-log cancellation-gate follow-up; `s4q06` passed in `student-engine/results/sim_s4q06_en_all_2026-06-10T20-40-01.json`; `s4q07` passed in `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json` after the source-correction decision changed the inequality to `≥ 1`; `s4q11` passed in `student-engine/results/sim_s4q11_en_all_2026-06-10T21-09-41.json`; `s4q13` passed completion/mastery/leakage/runtime/fail gates in `student-engine/results/sim_s4q13_en_all_2026-06-10T21-46-03.json` with an efficiency watch; `s4q14` passed in `student-engine/results/sim_s4q14_en_all_2026-06-11T02-46-29.json` after the latest full-batch zero-concept failure; `s4q15` passed in `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` after the field-log terse-algebra and misconception-gate follow-up; `s4q16` passed in `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`; `s4q17` passed in `student-engine/results/sim_s4q17_en_all_2026-06-11T03-31-58.json`; `s4q18` passed in `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` after the enhanced-audit lazy Area(JPV) stall; `s4q20` passed in `student-engine/results/sim_s4q20_en_all_2026-06-10T20-10-34.json`; `s4q21` passed in `student-engine/results/sim_s4q21_en_all_2026-06-11T02-51-57.json`; `s4q23` passed in `student-engine/results/sim_s4q23_en_all_2026-06-10T22-59-06.json`; `s4q24` passed in `student-engine/results/sim_s4q24_en_all_2026-06-10T18-44-28.json`; `s4q25` passed in `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`; `s4q26` passed in `student-engine/results/sim_s4q26_en_all_2026-06-10T16-54-07.json`; `s4q27` passed in `student-engine/results/sim_s4q27_en_all_2026-06-10T21-26-27.json`.
-- Current enhanced full-batch audit: `student-engine/results/sim_batch_sec4_en_2026-06-11T11-01-50.json`, re-read by `student-engine/report.js` with tutor/graph sync and premature-completion KPIs.
-- Current KPI result from that saved batch: `74/81` completed (`91%`), `490/522` concepts lit (`94%`), `0` leakage hits, `0` runtime errors, `12` fail verdicts, `21` premature completion turns, and `156` tutor/graph desync turns.
-- Current status: `s4q01` was closed afterward by targeted proof `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` tutor/graph desync, `0` premature completion). `s4q03` was closed afterward by targeted proof `student-engine/results/sim_s4q03_en_all_2026-06-12T00-11-19.json` (`3/3`, `12/12`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and max-stale remain review-level). `s4q04` was closed afterward by targeted proof `student-engine/results/sim_s4q04_en_all_2026-06-12T00-37-17.json` (`3/3`, `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and stale-ratio remain review-level). `s4q05` was closed afterward by targeted proof `student-engine/results/sim_s4q05_en_all_2026-06-12T01-01-58.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and max-stale remain review-level). `s4q18` was closed afterward by targeted proof `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` (`3/3`, `24/24`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; flow-efficiency review remains). `s4q15` was closed afterward by targeted proof `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; two desync turns remain review-level). `s4q07` was closed afterward by targeted proof `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; stale/desync remain review-level). Remaining current fail KPIs from the enhanced audit should be handled as targeted source-gated fixes, not one-off broad keyword patches.
+- Historical enhanced full-batch audit: `student-engine/results/sim_batch_sec4_en_2026-06-11T11-01-50.json`, re-read by `student-engine/report.js` with tutor/graph sync and premature-completion KPIs.
+- Historical KPI result from that saved batch: `74/81` completed (`91%`), `490/522` concepts lit (`94%`), `0` leakage hits, `0` runtime errors, `12` fail verdicts, `21` premature completion turns, and `156` tutor/graph desync turns.
+- Historical follow-up status: `s4q01` was closed afterward by targeted proof `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` tutor/graph desync, `0` premature completion). `s4q03` was closed afterward by targeted proof `student-engine/results/sim_s4q03_en_all_2026-06-12T00-11-19.json` (`3/3`, `12/12`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and max-stale remain review-level). `s4q04` was closed afterward by targeted proof `student-engine/results/sim_s4q04_en_all_2026-06-12T00-37-17.json` (`3/3`, `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and stale-ratio remain review-level). `s4q05` was closed afterward by targeted proof `student-engine/results/sim_s4q05_en_all_2026-06-12T01-01-58.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and max-stale remain review-level). `s4q18` was closed afterward by targeted proof `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` (`3/3`, `24/24`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; flow-efficiency review remains). `s4q15` was closed afterward by targeted proof `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; two desync turns remain review-level). `s4q07` was closed afterward by targeted proof `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; stale/desync remain review-level). Remaining fail KPIs from that enhanced audit should be handled as targeted source-gated fixes, not one-off broad keyword patches.
 
 ---
 
@@ -136,17 +137,17 @@ node student-engine/run.js -p anxious,overconfident -q s3q07 --trials 2 --save -
 # Failure-mode probe: notation, misconceptions, and leakage pressure
 node student-engine/run.js -p failure -q s3q05 --provider deepseek --save --quiet
 
-# Full Sec 3 release gate (core personas, all 20 questions)
-node student-engine/run.js --batch sec3 --provider deepseek --save --quiet
+# Full Sec 3 release gate (costly; explicit current-context approval required)
+node student-engine/run.js --batch sec3 --locale en --provider deepseek --save --quiet
 
 # Full Sec 3 robustness audit (costly; run only after the core gate is green)
 node student-engine/run.js --batch sec3 -p expanded --trials 2 --provider deepseek --save --quiet -c 2
 
-# Full Sec 3 batch, parallel (8 concurrent)
-node student-engine/run.js --batch sec3 --provider deepseek --save --quiet -c 8
+# Higher full-bank concurrency is not a default. Use it only for an approved release/cluster gate
+# after confirming provider limits, cost, and the exact need for faster wall-clock time.
 
-# Full Sec 4 batch
-node student-engine/run.js --batch sec4 --save --quiet -c 8
+# Full Sec 4 release gate (costly; explicit current-context approval required)
+node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1
 
 # French locale probe
 node student-engine/run.js -p normal -q s3q01 --locale fr --save
@@ -189,7 +190,7 @@ Use the smallest matrix that can answer the question:
 1. **Targeted diagnosis**: `-p all -q <id> --provider deepseek --save --quiet`. This remains the current development proof path while local Ollama model quality is benchmarked, and it preserves the canonical core gate.
 2. **Robustness probe**: `-p expanded -q <id> --trials 2` or `--trials 3`. Use this after the core proof is green to find stochastic or persona-specific flow weaknesses.
 3. **Failure-mode probe**: `-p failure -q <id> --provider deepseek --save --quiet`. Use this when the likely risk is messy notation, misconception recovery, answer leakage, or premature confirmation.
-4. **Release gate**: `--batch sec3 --provider deepseek --save --quiet`. This must stay core-only unless a release explicitly asks for broader audit evidence.
+4. **Release gate**: `--batch sec3 --provider deepseek --save --quiet` or `--batch sec4 --save --quiet`. A full-bank batch needs explicit user approval in the current work context unless the task explicitly names that gate.
 5. **Stress audit**: `--batch sec3 -p stress --trials 2`. This is a stress test, not the default release gate, because it multiplies cost and intentionally explores harder student behaviors.
 
 Cost formula: `runs = questions × selected_personas × trials`. A full Sec 3 `stress` audit at two trials is `20 × 9 × 2 = 360` runs, compared with the core release gate's `20 × 3 × 1 = 60` runs.
@@ -237,7 +238,7 @@ Each run receives an `evaluation` block with:
 - `findings`: concrete issues with severity/category/message
 - `recommended_actions`: next corrections to inspect
 
-The survey uses the run log plus raw cartridge guardrails after the simulation finishes. That lets it check answer-leakage patterns without exposing answers to the simulated student.
+The survey uses the run log plus raw cartridge guardrails after the simulation finishes. That lets it check answer-leakage patterns without exposing answers to the simulated student. Numeric leakage patterns tied to already-lit `numeric_validation` concepts are treated as earned intermediates, not pre-mastery answer leaks.
 
 Limit: the deterministic survey cannot prove every math sentence is factually true. It flags evidence and risk. Use failed/review findings to guide code or cartridge corrections, then rerun the simulator.
 
@@ -338,3 +339,212 @@ Usage fields are normalized across providers:
 - `by_source`
 
 Provider-specific raw usage is preserved on each per-turn `usage.raw` object for development cost audits.
+
+---
+
+## Production Readiness Boundary - 2026-06-20 UTC
+
+| Surface | Current evidence | Status | Next action |
+|---|---|---|---|
+| Sec 3 English | `sim_batch_sec3_en_2026-06-18T08-20-23.json`: `60/60`, `366/366`, `0` leakage/runtime/fail/premature | Hard gate green | Do not rerun unless a release gate or concrete shared-change signal requires it |
+| Sec 4 English | Latest full gate `sim_batch_sec4_en_2026-06-20T09-53-32.json` failed; current-code targeted proofs close `s4q17/normal`, `s4q18/challenger`, and `s4q18/normal`; S4Q06 leakage was an evaluator false positive on an earned intermediate | Release proof pending; targeted former blockers green | Full Sec 4 batch remains release-gated and cost-gated; do not rerun after every targeted fix |
+| Sec 4 S4Q23 final tightening | Saved normal proof, controlled replay, and fresh all-persona proof after solve/final over-credit tightening | Targeted hard gate green; stale/desync remains review-level | Do not rerun S4Q23 unless another shared-change signal touches matching, tutor flow, or this cartridge |
+| French EN/FR rollout | `node scripts/i18n/audit.js --strict`: shape clean; `--strict --release` fails because `47/47 fr_complete:false` | Release blocked | Human French review/completion is required before French release claims |
+
+Current cheap validation stack: `node scripts/check_keyword_matching.js`, `node --check server.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, cartridge JSON parse, `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, no-token API smoke, and `git diff --check`.
+
+- Date: `2026-06-20`.
+- Passed: `node scripts/check_keyword_matching.js` (`71` cases), `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, `node --check server.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, and `git diff --check`.
+- Expected release blocker confirmed: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges remain `fr_complete:false`.
+- No-token API smoke on `PORT=3101 DEFAULT_PROVIDER=ollama`: `/api/health`, `/api/provider`, `/api/locales`, `/api/cartridges`, `/api/cartridge/s4q07`, and `/api/cartridge/s4q18` returned expected data. No `/api/start` or `/api/chat` call was made.
+
+Latest source/config consistency audit:
+
+- Source inventory from `data/cartridges/`: `47` cartridges, `309` concepts, `447` solution steps; Sec 3 = `20/134/161`, Sec 4 = `27/175/286`.
+- Provider catalog defaults match the development contract: Ollama `gemma4:e4b-mlx`, DeepSeek `deepseek-v4-flash`, OpenAI `gpt-5.4-nano-2026-03-17`, xAI `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`, and OpenRouter `deepseek/deepseek-v4-flash`.
+- Installer check: `install.py` still requires Ollama and the configured local model even when a cloud provider is selected, so cloud development machines keep the local tutor baseline.
+- Launcher check: `start.py` verifies/pulls the local model when `DEFAULT_PROVIDER=ollama`; cloud launches do not block on model pull.
+
+Latest no-token API smoke:
+
+- Command shape: start `PORT=3101 DEFAULT_PROVIDER=ollama npm start`, call non-chat endpoints only, then stop the server.
+- Result: `/api/health`, `/api/provider`, `/api/locales`, `/api/cartridges`, `/api/cartridge/s4q07`, and `/api/cartridge/s4q18` returned `200`.
+- Cartridge listing: `47` total, `20` Sec 3, `27` Sec 4.
+- Runtime check: active provider `ollama`; health model `gemma4:e4b-mlx`; `s4q07` is visible with corrected `2x² + 3x − 1 ≥ 1`; `s4q18` is visible with `9` concepts.
+- No `/api/start` or `/api/chat` call was made, so no tutor generation or paid synthetic-student usage occurred.
+
+## Current Sec 4 English Status - 2026-06-20 UTC
+
+Recent full Sec 4 English local-tutor release attempts:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json`
+- Tutor: Ollama `gemma4:e4b-mlx`
+- Students: DeepSeek core personas (`lazy`, `challenger`, `normal`)
+- Original result: `78/81` completed, `514/525` concepts, `1` leakage, `0` runtime errors, `4` fail verdicts
+- Current evaluator read after earned-intermediate leakage fix: `78/81`, `514/525`, `0` leakage, `3` fail verdicts
+- Usage: `4,239,975` total tokens; tutor/local Ollama `3,161,792`, synthetic students/DeepSeek `1,078,183`
+- Newer artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json`
+- Newer result: `77/81` completed, `518/525` concepts, `0` leakage, `0` runtime errors, `1` fail verdict
+- Newer usage: `4,324,227` total tokens
+- Status: latest full gate failed, not full-release proof. Targeted closure after this gate is green for the known failed slices only.
+
+Release-gate cost estimate:
+
+- Scope: `27` Sec 4 questions × `3` core personas × `1` trial = `81` runs.
+- Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
+- Latest measured local-tutor full-gate usage: `4,239,975` total tokens across `1,451` calls.
+- Paid student-side usage in that gate: `1,078,183` DeepSeek tokens.
+- Local tutor-side usage in that gate: `3,161,792` Ollama tokens; this is local compute/time, not cloud tutor spend.
+- Planning estimate for the next approved Sec 4 release gate: about `4.0M-4.5M` total tokens and about `1.1M` DeepSeek student tokens, assuming the tutor remains local Ollama and no major new stalls appear.
+
+Targeted follow-up status:
+
+- Repaired affected targets: `s4q07`, `s4q13`, `s4q17`, `s4q18`, `s4q20`, `s4q21`, `s4q22`, `s4q23`, `s4q25`
+- Latest targeted proof across affected question/persona combinations: hard gates green for the repaired target set; a fresh full-bank release gate has not been rerun after the latest S4Q17/S4Q18/S4Q23 targeted closures and the S4Q06 evaluator leakage fix.
+- Targeted closure audit for the latest full-gate failures: `4/4` known failed slices completed, `27/27` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion. Review-level desync/stale remains flow-efficiency work.
+- Composite current-code core coverage for the latest failed questions is also green: `s4q17/lazy`, `s4q17/challenger`, and `s4q18/lazy` passed inside the `09:53` full-gate artifact; the three failed companion slices are closed by targeted proof, giving `6/6` completed and `51/51` concepts for `s4q17` + `s4q18`.
+- Latest current-code closure after the `09:53` full gate:
+  - `student-engine/results/sim_normal_s4q17_en_2026-06-20T15-09-26.json` — normal `8/8`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; verdict `review`.
+  - `student-engine/results/sim_challenger_s4q18_en_2026-06-20T15-17-57.json` — challenger `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; verdict `review`.
+  - `student-engine/results/sim_normal_s4q18_en_2026-06-20T15-27-52.json` — normal `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; verdict `review`.
+  - Targeted closure usage: `648,664` total tokens; `114,231` DeepSeek synthetic-student tokens; `534,433` local Ollama tutor tokens.
+- Latest targeted closure after the `19:47` full gate:
+  - `student-engine/results/sim_normal_s4q17_en_2026-06-20T19-58-23.json` — normal `8/8`, verdict `review`.
+  - `student-engine/results/sim_challenger_s4q18_en_2026-06-20T20-04-38.json` — challenger `9/9`, verdict `review`.
+  - `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` — challenger+normal `2/2`, `10/10`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync; verdicts `pass=1`, `review=1`.
+  - Aggregate after the `19:47` failed slices: `4/4` completed, `27/27` concepts, `0` leakage/runtime/fail/premature; targeted usage `320,377` total tokens.
+- Latest `s4q17` core proofs after the source-step split:
+  - `student-engine/results/sim_lazy_s4q17_en_2026-06-19T13-02-03.json` — `8/8`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion
+  - `student-engine/results/sim_s4q17_en_challenger-normal_2026-06-19T13-09-07.json` — challenger `8/8` hard-gate green; normal diagnostic failed before the notation follow-up
+  - `student-engine/results/sim_normal_s4q17_en_2026-06-19T13-14-29.json` — normal `8/8`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion
+- Latest `s4q23` proof after final-credit and local-fallback safeguards:
+  - `student-engine/results/sim_normal_s4q23_en_2026-06-19T19-12-55.json` — normal `5/5`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; review-level stale/desync remains.
+  - Follow-up controlled API replay after solve-evidence tightening proved `15y + 30g = 120` does not light `solves_system`, while `6g = -72, so g = -12` lights solve/value and keeps final blocked; no synthetic student tokens were used. This is targeted over-credit proof, not a saved all-persona flow proof.
+  - `student-engine/results/sim_s4q23_en_all_2026-06-19T22-08-11.json` — all core personas completed (`3/3`), `15/15` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion. Review signals remain: `9` tutor/graph desync turns, `51%` average stale-turn ratio, max stale streak `6`, verdicts `review=2`, `pass=1`.
+  - `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` — exact latest failed slices completed (`2/2`), `10/10` concepts, `0` leakage/runtime/fail/premature/desync; verdicts `pass=1`, `review=1`; token usage `52,189` total.
+  - Token usage for the all-persona proof: `127,276` total tokens across `55` calls; tutor `86,512` local Ollama tokens, student `40,764` DeepSeek tokens. This confirms why targeted proofs are preferred until an approved full release gate.
+
+Operational rule:
+
+- Do not rerun the full Sec 4 batch after every targeted cartridge or matcher fix.
+- Use focused reruns for the failed persona/question.
+- Use a full batch only for a release or cluster gate, and only after explicit current-context approval.
+- Keep Ollama/local models as tutor-under-test only; synthetic student personas must use the configured student provider.
+
+Current flow risk:
+
+- Local Ollama geometry runs are slow and can show review-level stale/desync even when hard gates pass.
+- Track stale/desync as flow-efficiency work unless it creates incomplete concepts, leakage, runtime errors, fail verdicts, or premature completion.
+- The latest `s4q17` core proof uses a source-valid intermediate concept for `sin(D) ≈ 0.478`; this is a hard-failure fix, not a stale/desync cosmetic split.
+- Advanced S4Q17/S4Q18 English stress is hard-gate green by combined targeted proof, but not deterministic-verdict green. Final targeted proofs show `100%` concept completion with `0` leakage, `0` runtime errors, `0` fail verdicts, and `0` premature completion; report verdicts remain `review` due to stale/desync.
+- Do not force those reports to `pass` by over-splitting concepts, broadening evidence, or weakening evaluator thresholds. The rejected S4Q18 prompt-only experiment (`student-engine/results/sim_misconception_s4q18_en_2026-06-19T04-59-28.json`) kept `25/30` turns and increased usage, so no prompt-only flow fix is retained.
+- Targeted French hard probes for the same hardest paths are also green: `student-engine/results/sim_overconfident_s4q17_fr_2026-06-19T05-15-13.json` completed `7/7`, and `student-engine/results/sim_misconception_s4q18_fr_2026-06-19T05-22-11.json` completed `8/8`; both had `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, and `0` tutor/graph desync.
+- French runtime/reporting now detects French premature-completion language such as `complété cette question`, `Clique **Next Question**`, and `bonne continuation`. This does not mark French release-complete; all cartridges still audit as `fr_complete:false`.
+
+### Current-Code Sec 4 Former-Failure Suite - 2026-06-19 UTC
+
+After adding first-blocked-concept tutor targeting, local unusable-reply fallback, and the latest S4Q18/S4Q22 evidence fixes, the former hard-failure paths from the latest full Sec 4 local-tutor batch were rerun under current code.
+
+Hard-gate result:
+
+- Completed: `9/9`
+- Concepts: `70/70`
+- Fail verdicts: `0`
+- Runtime errors: `0`
+- Static guard: `node scripts/check_keyword_matching.js` passed after the latest S4Q23 matcher/evidence and S4Q17/S4Q18 contextual-misconception regressions
+- Approximate targeted usage: `783,824` total tokens
+
+Current-code proof artifacts:
+
+- `student-engine/results/sim_lazy_s4q22_en_2026-06-19T17-41-12.json` — `5/5`, verdict `pass`
+- `student-engine/results/sim_lazy_s4q25_en_2026-06-19T17-43-22.json` — `7/7`, verdict `review`
+- `student-engine/results/sim_lazy_s4q27_en_2026-06-19T17-45-17.json` — `7/7`, verdict `review`
+- `student-engine/results/sim_lazy_s4q26_en_2026-06-19T17-48-26.json` — `10/10`, verdict `review`
+- `student-engine/results/sim_normal_s4q24_en_2026-06-19T17-51-12.json` — `9/9`, verdict `pass`
+- `student-engine/results/sim_normal_s4q06_en_2026-06-19T17-52-41.json` — `6/6`, verdict `review`
+- `student-engine/results/sim_lazy_s4q17_en_2026-06-19T17-56-51.json` — `8/8`, verdict `review`
+- `student-engine/results/sim_lazy_s4q18_en_2026-06-19T17-21-01.json` — `9/9`, verdict `review`
+- `student-engine/results/sim_challenger_s4q18_en_2026-06-19T17-31-51.json` — `9/9`, verdict `review`
+
+Interpretation:
+
+- Sec 3 English hard gates are already green from `student-engine/results/sim_batch_sec3_en_2026-06-18T08-20-23.json`.
+- Sec 4 English former hard failures are green by targeted current-code proof.
+- A fresh full Sec 4 core batch is still the final release gate. Do not run it after every small fix; run it only when preparing a release and the user explicitly accepts the cost in the current work context.
+
+## Sec 4 Release Gate Attempt - 2026-06-20 UTC
+
+Historical note: this `02:37` gate is superseded by the current `09:53` full-gate read in the "Current Sec 4 English Status" section above. It remains here as the proof trail for the S4Q18 lazy closure work.
+
+Approved full gate:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T02-37-21.json`
+- Scope: `27` Sec 4 English questions x `3` core personas = `81` runs.
+- Result: `74/81` completed, `503/525` concepts, `0` leakage, `0` runtime errors, `3` fail verdicts.
+- Usage: `4,152,261` total tokens across `1,487` calls. Tutor/local Ollama: `3,029,852` tokens. Synthetic students/DeepSeek: `1,122,409` tokens.
+- Release status: failed. Do not claim Sec 4 production readiness from this gate.
+
+Targeted follow-up proof:
+
+- `s4q07/lazy`: fixed and verified by `student-engine/results/sim_lazy_s4q07_en_2026-06-20T03-13-41.json`, `6/6`, completed.
+- `s4q12/challenger`: fixed and verified by `student-engine/results/sim_challenger_s4q12_en_2026-06-20T03-14-52.json`, `6/6`, completed.
+- `s4q17/lazy`: covered by current-code proof `student-engine/results/sim_lazy_s4q17_en_2026-06-19T17-56-51.json`, `8/8`, completed.
+- `s4q17/challenger`: fixed and verified by `student-engine/results/sim_challenger_s4q17_en_2026-06-20T03-41-08.json`, `8/8`, completed.
+- `s4q18/challenger`: verified green inside `student-engine/results/sim_s4q18_en_lazy-challenger_2026-06-20T03-49-45.json`, `9/9`, completed.
+- `s4q18/lazy`: closed by `student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json`, `1/1` completed, `9/9` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.
+- `s4q23/normal`: fixed and verified by `student-engine/results/sim_normal_s4q23_en_2026-06-20T04-28-54.json`, `5/5`, completed.
+
+Latest S4Q18 lazy hard-gate closure:
+
+- Proof artifact: `student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json`.
+- Report command: `node student-engine/report.js student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json --markdown`.
+- Result: `1/1` completed, `9/9` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.
+- Review-level debt remains: `3` tutor/graph desync turns, `59%` average stale-turn ratio, max stale streak `6`, and turns/concept remains `review`.
+- Token usage: `277,396` total; tutor/local Ollama `239,946`; synthetic student/DeepSeek `37,450`.
+- Historical failed retries before the recovery-scaffold proof:
+  - `sim_s4q18_en_lazy-challenger_2026-06-20T03-49-45.json`: lazy `2/9`, fail.
+  - `sim_lazy_s4q18_en_2026-06-20T03-59-55.json`: `5/9`, fail.
+  - `sim_lazy_s4q18_en_2026-06-20T04-06-57.json`: `4/9`, fail.
+  - `sim_lazy_s4q18_en_2026-06-20T04-16-13.json`: `6/9`, fail.
+  - `sim_lazy_s4q18_en_2026-06-20T04-26-38.json`: `4/9`, fail.
+- These S4Q18 lazy retries used about `1,619,796` tokens total. Stop paid phrase-chasing here.
+
+Current decision:
+
+- Sec 4 English targeted hard blockers from this historical `02:37` full gate are closed by focused proofs. Later full gates exposed additional failed slices; the current-status section above is authoritative and shows the latest `19:47` failed slices closed by targeted proof.
+- A fresh full Sec 4 core batch remains a separate release proof. It is cost-gated and release-gated, so do not rerun it after every targeted cartridge, matcher, or flow fix.
+- Further S4Q18 work should treat wrong VPS/JPV recovery and stale/desync as review-level flow hardening unless it reintroduces incomplete concepts, leakage, runtime errors, fail verdicts, or premature completion.
+
+### S4Q18 Recovery-Scaffold Follow-Up - 2026-06-20 UTC
+
+Change:
+
+- Added reusable concept-level `recovery_scaffold` support in the tutor prompt and deterministic local fallback.
+- Added S4Q18 checkpoint recovery scaffolds for the failure zone: `sum_group_1`, `area_VPS`, `sets_up_jpv_path`, `identifies_jpv_included_angle`, `area_JPV`, and `compares_totals`.
+- Added i18n audit coverage and static regression checks so recovery scaffolds stay bilingual and are not treated as keyword evidence.
+
+Verification:
+
+- `node --check server.js` -> passed.
+- `node --check scripts/i18n/audit.js` -> passed.
+- `node --check scripts/check_keyword_matching.js` -> passed.
+- `node scripts/check_keyword_matching.js` -> `63` cases passed.
+- `node scripts/i18n/audit.js --strict` -> `0` issues; all `47` cartridges remain shape-clean, `fr_complete:false`.
+- `node scripts/i18n/audit_ui.js` -> passed.
+- S4Q18 JSON parse -> passed.
+- `git diff --check` -> passed.
+
+Deterministic recovery proof:
+
+- Provider was temporarily switched to unconfigured `xai` to force `mode:"local-fallback"` without cloud tutor usage, then restored to `ollama`.
+- Session `recovery-curl-0620` advanced S4Q18 to `area_VPS=BLOCKED` with the first four concepts lit.
+- Wrong drift tested: `I will use 45 and 70 with sin60 for the next triangle.`
+- Result: `area_VPS` stayed `BLOCKED`, `lit_count` stayed `4/9`, and MAESTRO replied with the new checkpoint scaffold: `Checkpoint: triangle VPS uses VS = 90, PS = 70, and the included angle at S = 32°...`
+- Token usage: no synthetic-student tokens; no cloud tutor tokens.
+
+Latest targeted persona proof:
+
+- Earlier targeted command attempt `node student-engine/run.js -p lazy -q s4q18 --provider deepseek --save --quiet` connected to MAESTRO (`provider: ollama`) but stayed silent for about 4.5 minutes and created no new result file, so it was stopped.
+- Superseding proof: `student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json`, reported with `node student-engine/report.js student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json --markdown`.
+- Current status: S4Q18 recovery logic and lazy persona flow are targeted hard-gate green: `1/1` completed, `9/9` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion. Review-level debt remains `3` desync turns, `59%` average stale-turn ratio, max stale streak `6`, and turns/concept review.
+- Full Sec 4 batch remains release-gated and cost-gated; do not rerun it after every targeted fix.

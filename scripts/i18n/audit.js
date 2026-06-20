@@ -80,6 +80,10 @@ function auditCartridge(cart, file) {
         const r = checkPair(c.formula_explanation);
         if (!r.ok) issues.push(`concepts.${id}.formula_explanation: ${r.reason}`);
       }
+      if (c.recovery_scaffold != null) {
+        const r = checkPair(c.recovery_scaffold);
+        if (!r.ok) issues.push(`concepts.${id}.recovery_scaffold: ${r.reason}`);
+      }
       if (c.auto_celebrate != null) {
         const r = checkPair(c.auto_celebrate);
         if (!r.ok) issues.push(`concepts.${id}.auto_celebrate: ${r.reason}`);

@@ -4,6 +4,12 @@
 
 Load this entry when a Sec 3 English batch has lazy-persona stalls despite targeted question proofs, or when math-equivalent notation such as `y=2x+8`, `14940 divided by 10`, `(0,6)`, or `4/3 pi (5^3)` does not advance concepts.
 
+## Current Status - Read First
+
+- This file contains historical Sec 3 simulator findings. Older failure counts are superseded by later dated sections.
+- Current Sec 3 English hard gate: `student-engine/results/sim_batch_sec3_en_2026-06-18T08-20-23.json` completed `60/60`, lit `366/366` concepts, with `0` leakage, `0` runtime errors, `0` fail verdicts, and `0` premature completion.
+- Release boundary: rerun a full Sec 3 batch only for an approved release proof or a broad shared-runtime change. Use targeted proofs for isolated cartridge or matcher fixes.
+
 ## Diagnostic Question
 
 Are remaining Sec 3 failures caused by wrong math, or by the local MAESTRO engine missing valid student evidence and clarification routing?
@@ -127,15 +133,15 @@ Pipeline reliability first. Add retry/timeout classification for synthetic stude
 - Root cause: lazy phrasing often gives operational starter evidence instead of explicit "both criteria / Q3 and average" language. Long arithmetic also creates stale risk when the tutor decomposes sums one small step at a time.
 
 **Source Gate Status:**
-- `Documentation/Secondary3` still does not exist locally.
-- Confirmed local source files under `Documentation/`: only `Documentation/Secondary4/Sec 4 Math SO Solutions.md`.
+- Historical status at the time of this diagnostic: `Documentation/Secondary3` did not exist locally.
+- Superseded current status as of 2026-06-20: `Documentation/Secondary3` is restored locally with `Sec 3 Math Booklet.docx`, `Sec 3 Math Booklet.pdf`, `Sec 3 Math Solutions.docx`, and `EN - Math Sec 3.PDF`.
 - Raw images exist and match the visible problem statements:
   - `data/images/sec3/Raw/q07.png`
   - `data/images/sec3/Raw/q19.png`
-- Raw images are not a full source gate substitute because the official Secondary 3 solution document is still missing.
+- Raw images are not a full source gate substitute; use the restored booklet and solutions for future source-gated edits.
 
 **Current Recommendation:**
-Restore `Documentation/Secondary3` before cartridge edits. After source verification, fix only `s3q07` and `s3q19`.
+Historical recommendation at this point was to restore `Documentation/Secondary3` before cartridge edits. That blocker is now closed; future Sec3 edits should verify against the restored booklet and solutions before changing cartridges.
 
 Expected fix direction, pending source gate:
 - `s3q07`: make the opening concept robust to source-valid formula/equality setup from a lazy student, without broad keyword bloat.
@@ -526,3 +532,23 @@ Run full Sec 3 English batch again. Do not declare Sec 3 clean from targeted pro
 - Hard gates are green on the edited-question stress proofs.
 - Flow debt remains on some edited questions, especially stale/desync review metrics for `s3q14`, `s3q16`, and `s3q18`.
 - Next work should be a separate flow-efficiency pass, not more broad keyword tuning.
+
+---
+
+## 2026-06-19 — Sec3 Current-Runtime Smoke After Shared Engine Changes
+
+**Trigger:**
+- Sec4 local-tutor work changed shared matcher/simulator/server surfaces after the Sec3 full core proof.
+- A full Sec3 rebatch was not cost-justified because no Sec3 cartridges changed.
+
+**Proof:**
+- Saved run: `student-engine/results/sim_s3q05_en_all_2026-06-19T13-21-16.json`
+- Tutor under test: Ollama `gemma4:e4b-mlx`.
+- Synthetic students: DeepSeek core personas (`lazy`, `challenger`, `normal`). Ollama was not used as a student.
+- Result: `3/3` completed, `15/15` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.
+- Usage: `68,678` total tokens / `31` calls.
+
+**Interpretation:**
+- No Sec3 shared-runtime regression was observed in this smoke.
+- The current Sec3 hard-gate release proof remains `student-engine/results/sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`).
+- Do not rerun the full Sec3 batch unless a release gate is explicitly required or a shared change creates a concrete Sec3 failure signal.

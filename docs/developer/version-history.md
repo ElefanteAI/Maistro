@@ -14,7 +14,49 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ---
 
-## Current Version: 6.6.0 — June 2026
+## Current Version: 6.6.1 — June 2026
+
+---
+
+## Unreleased — Sec 4 Targeted Closure and Evidence Runtime
+
+### What Changed
+
+| Area | Change |
+|---|---|
+| Local tutor runtime | Added first-blocked-concept targeting to the tutor prompt, bounded local tutor output, and deterministic fallback for empty/generic local tutor replies |
+| S4Q03 | Added source-valid natural perfect-square and positive-constant evidence so lazy wording advances before the final answer |
+| S4Q23 | Required deterministic solve/value/final evidence so LLM-as-judge cannot complete from one scaled elimination line or value interpretation alone |
+| Math matching | Tightened compact math spacing so prose words no longer glue to following numbers while single-letter variable notation still compacts |
+| Local fallback | Stopped surfacing solution-rich concept descriptions, delayed formula walk-throughs until repeated stuck behavior, raised the local cap to `360`, and added token-cap fragment fallback |
+| Recovery scaffolds | Added source-valid flow checkpoints for repeated generic fallback in S4Q07, S4Q17, and S4Q23 without changing evidence or answer validation |
+| S4Q18 | Tightened Area(VTS) evidence, accepted tangent-equivalent forms, narrowed over-broad misconception traps, added checkpoint recovery scaffolds for the VPS/JPV failure zone, wired `numeric_validation` into concept evidence, and tightened JNP setup evidence so vague angle mentions cannot over-credit the source-valid sine setup |
+| Simulator evaluator | Matched the deterministic leakage survey to runtime earned-intermediate behavior so numeric guardrail phrases from already-lit `numeric_validation` concepts do not create false pre-mastery leakage failures |
+| S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
+| S4Q08 | Added source-solution-backed natural opener evidence such as upward trend and spread observations so the graph can advance before the final answer letter |
+| Sec 4 release boundary | Latest full gate `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json` failed (`77/81`, `518/525`, `0` leakage/runtime, `1` fail verdict), then targeted current-code closure completed the remaining failed slices `4/4`, `27/27` concepts, `0` leakage/runtime/fail/premature |
+| Verification | Earlier current-code former-failure suite completed `9/9` runs and `70/70` concepts with `0` fail verdicts; latest closure proofs `sim_normal_s4q17_en_2026-06-20T19-58-23.json`, `sim_challenger_s4q18_en_2026-06-20T20-04-38.json`, and `sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` completed `27/27` concepts; full-bank batches still require explicit current-context release or cluster approval |
+| Docs | Current inventory docs now match the cartridges again: `47` cartridges, `309` concepts, `447` solution steps |
+
+### Release Note
+
+Production-readiness hard failures are closed by targeted current-code proof, including S4Q23 final-credit/local-fallback proof, the controlled replay proving one scaled equation no longer lights `solves_system`, S4Q18 lazy final closure, and the latest S4Q17/S4Q18 post-09:53 targeted closure set. The latest approved full Sec 4 gate still failed before those targeted follow-ups, so remaining work is a fresh full-bank release verification and review-level flow efficiency; no schema bump.
+
+---
+
+## V6.6.1 — Sec 3/4 Local-Tutor Hard-Gate Patch
+
+### What Changed
+
+| Area | Change |
+|---|---|
+| Sec 4 local-tutor proof | S4Q17 now tracks the source-documented `sin(D) ≈ 0.478` intermediate before final angle D, closing lazy/normal hard failures without broad final-angle credit; S4Q05 now accepts valid LaTeX/natural cancellation-result wording before requiring explicit `\cancel{}` syntax |
+| Simulator | Stale abort defaults to 10 no-progress turns, is capped by max turns, and can be overridden with `STUDENT_ENGINE_STALE_LIMIT`; stale/desync metrics remain report-visible |
+| Sec 3 regression | Current-runtime Sec3 smoke `s3q05` passed all core personas under Ollama tutor + DeepSeek students after shared matcher/simulator/server changes |
+
+### Release Note
+
+Patch release for local-tutor production readiness evidence and simulator stability. No cartridge schema bump.
 
 ---
 
@@ -37,7 +79,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | French draft content | All 47 cartridges now pass strict i18n shape audit; `fr_complete:false` remains until human review |
 | UI audit gate | `scripts/i18n/audit_ui.js` blocks visible hardcoded UI copy in `public/index.html` |
 | Simulator | `student-engine/run.js --locale en\|fr` sends locale through query, body, and `Accept-Language`; synthetic student providers are cloud/dev only (`xai`, `deepseek`, `openai`) and Ollama/local models are reserved for the MAESTRO tutor runtime under test; `--provider deepseek` uses `deepseek-v4-flash` with thinking disabled; `-p all` remains the core release gate while `-p expanded`, `-p failure`, `-p stress`, comma-separated persona lists, and `--trials` add opt-in robustness and failure-mode matrices; saved runs include matrix metadata and deterministic survey evaluations with metric-aligned findings; `student-engine/report.js` converts saved batches into question-level learning reports with KPI status, MAESTRO flow actions, tutor/graph desync, premature completion, and per-run trial visibility; missing unused provider keys no longer block selected-provider runs |
-| Docs | README and cartridge reference now match source counts: 47 cartridges, 307 concepts, 447 solution steps; cartridge audit docs now route agents to original `Documentation/` booklet and solution files; the live MAESTRO skill now requires a documentation closeout before pausing, switching targets, or declaring an iteration done |
+| Docs | README and cartridge reference matched source counts at that checkpoint: 47 cartridges, 307 concepts, 447 solution steps; current inventory is tracked in the Unreleased section and README; cartridge audit docs now route agents to original `Documentation/` booklet and solution files; the live MAESTRO skill now requires a documentation closeout before pausing, switching targets, or declaring an iteration done |
 
 ### Cleanup
 

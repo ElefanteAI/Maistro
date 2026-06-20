@@ -52,7 +52,7 @@ The existing CHANGELOG uses em-dash `—` between version and date. New entries 
 
 - The CHANGELOG already exists and is well-maintained.
 - Release scripts exist under `scripts/release/`; release and version-check workflows exist under `.github/workflows/`.
-- `cartridge_version` is currently `"6.1.0"` on all 47 cartridges; `package.json` is `6.5.1`. The cartridge version reflects schema, not app build. **Do not retroactively bump cartridges.** The next cartridge bump requires a real schema change and `--include-cartridges`.
+- `cartridge_version` is currently `"6.1.0"` on all 47 cartridges; `package.json` is `6.6.1`. The cartridge version reflects schema, not app build. **Do not retroactively bump cartridges.** The next cartridge bump requires a real schema change and `--include-cartridges`.
 
 ## Non-goals
 

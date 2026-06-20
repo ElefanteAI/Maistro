@@ -4,11 +4,24 @@
 
 Load this entry when working on Sec 4 cartridge flow, evidence keywords, local fallback behavior, or release readiness for the full Sec 4 bank.
 
+## Current Status - Read First
+
+- This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by the latest dated sections at the end of the file.
+- Current hard-gate status: targeted current-code proofs close the known Sec 4 hard failures from the latest full gate; S4Q23 solve/value/final over-credit is now guarded by deterministic evidence.
+- Latest full Sec 4 local-tutor release attempt: `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json` (`77/81`, `518/525`, `0` leakage, `0` runtime errors, `1` fail verdict, `4,324,227` total tokens). This full gate failed and has not been superseded by a full passing gate.
+- The previous `09:53` full gate remains in the proof trail below; after the earned-intermediate leakage fix, that artifact reads `78/81`, `514/525`, `0` leakage, `3` fail verdicts.
+- Targeted closure audit after the latest failed full gate: `4/4` known failed slices completed, `27/27` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; review-level stale/desync remains flow-efficiency work.
+- Cost estimate for the next approved Sec 4 release gate, based on the latest saved full gate: expect about `4.0M-4.5M` total tokens, including about `1.1M` DeepSeek synthetic-student tokens and about `3.2M` local Ollama tutor tokens if no major new stalls appear. Use `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
+- Latest S4Q23 controlled replay proves `15y + 30g = 120` does not light `solves_system`, while `6g = -72, so g = -12` lights solve/value and keeps final blocked.
+- Release boundary: a fresh full Sec 4 core batch is still the final release gate and requires explicit current-context cost approval. Do not follow older historical rerun notes unless the user approves that gate.
+
 ## Diagnostic Question
 
 Which Sec 4 cartridges currently block a release-quality English simulator baseline, and are the failures correctness, leakage, runtime, or flow/evidence issues?
 
-## Reproduction
+## Historical Reference Reproduction - 2026-06-10 Batch
+
+This reproduces the old reference batch below. It is not the current next action. Current Sec 4 work should use targeted question/persona proofs first, and the fresh full-bank release gate requires explicit current-context cost approval.
 
 Run MAESTRO with DeepSeek Flash as the server provider and run DeepSeek Flash synthetic students:
 
@@ -887,9 +900,9 @@ Rerun 2 blockers at that time:
 
 | Question | Completed | Concepts | Fail verdicts | Current signal |
 |---|---:|---:|---:|---|
-| `s4q20` | `1/3` | `10/21` | `2` | Resolved by targeted proof `student-engine/results/sim_s4q20_en_all_2026-06-10T20-10-34.json`; full Sec 4 rerun pending. |
-| `s4q06` | `2/3` | `12/18` | `1` | Resolved by targeted proof `student-engine/results/sim_s4q06_en_all_2026-06-10T20-40-01.json`; full Sec 4 rerun pending. |
-| `s4q11` | `2/3` | `12/18` | `1` | Resolved by targeted proof `student-engine/results/sim_s4q11_en_all_2026-06-10T20-54-31.json`; full Sec 4 rerun pending. |
+| `s4q20` | `1/3` | `10/21` | `2` | Resolved by targeted proof `student-engine/results/sim_s4q20_en_all_2026-06-10T20-10-34.json`; historical rerun status superseded by later full-gate records. |
+| `s4q06` | `2/3` | `12/18` | `1` | Resolved by targeted proof `student-engine/results/sim_s4q06_en_all_2026-06-10T20-40-01.json`; historical rerun status superseded by later full-gate records. |
+| `s4q11` | `2/3` | `12/18` | `1` | Resolved by targeted proof `student-engine/results/sim_s4q11_en_all_2026-06-10T20-54-31.json`; historical rerun status superseded by later full-gate records. |
 | `s4q07` | `2/3` | `16/18` | `1` | Historical pre-correction result; source conflict closed by 2026-06-18 targeted proof. |
 | `s4q24` | `1/3` | `23/27` | `1` | Full-batch instability after targeted proof; inspect `simplifies_a` and `solves_equation` transcripts before patching. |
 | `s4q14` | `2/3` | `18/24` | `1` | Lazy stalled at `writes_standard_form` after finding `k = 97/24`. |
@@ -952,13 +965,13 @@ Current full-batch blockers:
 
 | Question | Completed | Concepts | Fail verdicts | Leakage hits | Current signal |
 |---|---:|---:|---:|---:|---|
-| `s4q03` | `3/3` | `12/12` | `3` | `5` | Resolved by targeted proof `student-engine/results/sim_s4q03_en_all_2026-06-10T21-18-07.json`; full Sec 4 rerun pending. |
+| `s4q03` | `3/3` | `12/12` | `3` | `5` | Resolved by targeted proof `student-engine/results/sim_s4q03_en_all_2026-06-10T21-18-07.json`; historical rerun status superseded by later full-gate records. |
 | `s4q07` | `2/3` | `12/18` | `1` | `0` | Historical pre-correction result; source conflict closed by 2026-06-18 targeted proof. |
-| `s4q11` | `2/3` | `12/18` | `1` | `0` | Resolved by targeted proof `student-engine/results/sim_s4q11_en_all_2026-06-10T21-09-41.json`; full Sec 4 rerun pending. |
-| `s4q13` | `2/3` | `21/24` | `3` | `4` | Resolved by targeted proof `student-engine/results/sim_s4q13_en_all_2026-06-10T21-46-03.json`; full Sec 4 rerun pending. |
+| `s4q11` | `2/3` | `12/18` | `1` | `0` | Resolved by targeted proof `student-engine/results/sim_s4q11_en_all_2026-06-10T21-09-41.json`; historical rerun status superseded by later full-gate records. |
+| `s4q13` | `2/3` | `21/24` | `3` | `4` | Resolved by targeted proof `student-engine/results/sim_s4q13_en_all_2026-06-10T21-46-03.json`; historical rerun status superseded by later full-gate records. |
 | `s4q17` | `2/3` | `12/18` | `1` | `0` | Normal student did meaningful sine-law work while `understands_goal` stayed blocked. |
 | `s4q23` | `1/3` | `10/15` | `2` | `1` | Lazy stalled at `solves_system`; challenger stalled at `interprets_values`; leakage also present. |
-| `s4q27` | `3/3` | `21/21` | `3` | `3` | Resolved by targeted proof `student-engine/results/sim_s4q27_en_all_2026-06-10T21-26-27.json`; full Sec 4 rerun pending. |
+| `s4q27` | `3/3` | `21/21` | `3` | `3` | Resolved by targeted proof `student-engine/results/sim_s4q27_en_all_2026-06-10T21-26-27.json`; historical rerun status superseded by later full-gate records. |
 
 Next priority after Rerun 3:
 
@@ -1053,7 +1066,7 @@ Rerun 5 blockers:
 
 | Question | Completed | Concepts | Fail verdicts | Leakage hits | Current signal |
 |---|---:|---:|---:|---:|---|
-| `s4q14` | `2/3` | `16/24` | `1` | `0` | Resolved by targeted proof `student-engine/results/sim_s4q14_en_all_2026-06-11T00-31-50.json`; full Sec 4 rerun pending. |
+| `s4q14` | `2/3` | `16/24` | `1` | `0` | Resolved by targeted proof `student-engine/results/sim_s4q14_en_all_2026-06-11T00-31-50.json`; historical rerun status superseded by later full-gate records. |
 | `s4q18` | `2/3` | `19/21` | `1` | `0` | Lazy stalled at `area_JPV` after a wrong `sin96` route. |
 | `s4q24` | `2/3` | `18/27` | `1` | `0` | Lazy did valid first factoring work while `understands_goal` stayed blocked. |
 | `s4q27` | `2/3` | `14/21` | `1` | `0` | Lazy did valid factoring work while `understands_goal` stayed blocked. |
@@ -1345,7 +1358,7 @@ This work is following a source-first, measurement-first loop:
 
 1. Preserve the clean root and avoid importing mixed alternate-worktree patches.
 2. Accept only isolated changes with a measurable benefit and a stated regression risk.
-3. Establish a full-bank baseline before choosing fixes.
+3. Use the latest saved full-bank baseline before choosing fixes; create a fresh full-bank baseline only for an approved release or cluster gate.
 4. Prioritize fail KPIs before review KPIs.
 5. For each failed cartridge, verify the source prompt and source solution before editing.
 6. Fix the smallest graph/evidence boundary that explains the failed transcript.
@@ -1366,3 +1379,834 @@ For each high-priority cartridge:
 ## Reusable Lesson
 
 The Sec 4 failure class is mostly not leakage or provider runtime. It is flow/evidence alignment: students often do real math, the tutor validates it, but the concept graph does not light the matching concept. Fixes should target the graph boundary and the active concept, not the whole transcript.
+
+## 2026-06-19 UTC - Local Ollama Tutor Sec 4 Core Follow-Up
+
+Scope:
+
+- Tutor under test: local Ollama `gemma4:e4b-mlx`.
+- Synthetic students: DeepSeek core personas only (`lazy`, `challenger`, `normal`). Ollama was not used as a student.
+- Baseline artifact: `student-engine/results/sim_batch_sec4_en_2026-06-19T00-11-21.json`.
+- Source gate status: partial. `Documentation/Secondary4/Sec 4 Math SO Solutions.md` is available; the original Sec 4 question booklet is still not available locally. `s4q07` follows `docs/debug/s4q07-source-conflict-2026-06-04.md` and the corrected inequality `>= 1`.
+
+Baseline KPI:
+
+- Runs: `81`.
+- Completed: `66/81`.
+- Concepts: `437/519`.
+- Leakage hits: `0`.
+- Runtime errors: `0`.
+- Premature completion: `0`.
+- Fail verdicts: `14`.
+- Tutor/graph desync turns: `152`.
+- Usage: `2,814,073` total tokens across `1,202` calls.
+
+Resolved hard-failure roots:
+
+- `s4q25`: unsigned numeric keywords matched negative values (`1/2` matched `-1/2`). Fixed in `lib/matching.js`; regression added in `scripts/check_keyword_matching.js`.
+- `s4q07`: source-corrected inequality and natural starter evidence were required for `2x^2 + 3x - 2 >= 0` / outside-roots reasoning.
+- `s4q13`: valid rational-division cancellation and coefficient simplification phrasing was missing.
+- `s4q17`: valid right-triangle starter language and terse `86 times cos55` AB setup were missing; broad `bd` evidence was removed because it could credit wrong BD work.
+- `s4q18`: `area_JNP` missed valid symbolic and tangent-leg routes; broad misconception keys like raw `sin(70)`, `sin96`, `82.5`, and `97.5` created false corrections.
+- `s4q20`: wrong source-dimension route (`3x`) needed deterministic misconception feedback, not credit.
+- `s4q21`: tutor accepted `2(x+5)` as `2x+20`; deterministic misconception feedback now catches the wrong `y = 2x - 39` path.
+- `s4q22`: valid factoring-by-grouping starter work was blocked behind meta `understands_goal`.
+- `s4q23`: valid row-equation starter work was blocked behind meta `understands_goal`.
+
+Proof artifacts:
+
+- `s4q07`: `student-engine/results/sim_s4q07_en_all_2026-06-19T00-25-10.json`
+- `s4q13`: `student-engine/results/sim_s4q13_en_all_2026-06-19T00-39-00.json`
+- `s4q17`: challenger/normal from `student-engine/results/sim_s4q17_en_all_2026-06-19T02-17-46.json`; lazy from `student-engine/results/sim_lazy_s4q17_en_2026-06-19T02-40-14.json`
+- `s4q18`: lazy/normal from `student-engine/results/sim_s4q18_en_all_2026-06-19T02-34-57.json`; challenger from `student-engine/results/sim_challenger_s4q18_en_2026-06-19T02-51-09.json`
+- `s4q20`: `student-engine/results/sim_s4q20_en_all_2026-06-19T01-12-58.json`
+- `s4q21`: `student-engine/results/sim_s4q21_en_all_2026-06-19T02-01-17.json`
+- `s4q22`: `student-engine/results/sim_s4q22_en_all_2026-06-19T01-26-17.json`
+- `s4q23`: `student-engine/results/sim_s4q23_en_all_2026-06-19T02-08-34.json`
+- `s4q25`: `student-engine/results/sim_s4q25_en_all_2026-06-19T00-19-50.json`
+
+Latest targeted proof status:
+
+- Affected question/persona matrix: `27/27` completed with all concepts lit.
+- Static checks: JSON parse OK, `node scripts/check_keyword_matching.js` OK, `node scripts/i18n/audit.js --strict` OK.
+- Report surface: `student-engine/report.js --json` exited `0` for the baseline and key final proof artifacts.
+- Final hard gates for repaired scenarios: `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.
+
+Usage notes:
+
+- `s4q17` final lazy proof: `69,992` total tokens / `25` calls.
+- `s4q18` final challenger proof: `126,328` total tokens / `27` calls.
+- Local Ollama tutor reduces paid tutor cost but is slow on geometry; Sec 4 local proofs can take many minutes per focused run.
+
+Reusable lessons:
+
+- Do not use bare numeric misconception keys when the number can appear inside correct reasoning.
+- Do not use raw trig-fragment misconception keys like `sin(70)` or `sin96` when the same expression is valid in a sine-law setup.
+- Do not add broad one-token evidence such as `bd`; it can light concepts from wrong work.
+- Accept equivalent source-valid methods, including right-triangle tangent/base-height routes, when they satisfy the same concept.
+- After a small targeted fix, rerun only the failed persona/question unless a release or cluster gate requires a full batch.
+
+Remaining risk:
+
+- This closes the targeted hard failures from the `2026-06-19T00-11-21` Sec 4 English local-tutor batch.
+- It is not a fresh full-bank release gate after all patches. A release gate should be run separately when cost/time is accepted.
+- Review-level stale/desync remains, especially under local Ollama geometry runs. Treat it as flow-efficiency work, not as a cartridge hard-failure unless it causes an incomplete run.
+
+## 2026-06-19 UTC - Advanced Persona Stress: S4Q17/S4Q18
+
+Scope:
+
+- Tutor under test: local Ollama `gemma4:e4b-mlx`.
+- Synthetic students: DeepSeek advanced/failure personas only. Ollama was not used as a student.
+- Target: hardest Sec 4 English geometry-flow surfaces from the local-tutor cleanup, not a full-bank rerun.
+
+Hard-gate result:
+
+- `s4q17`: advanced English gate is green by combined targeted proof. Original 9-persona stress exposed lazy, anxious, and overconfident failures; targeted reruns closed all three with `100%` concept completion, `0` leakage, `0` runtime errors, `0` fail verdicts, and `0` premature completion.
+- `s4q18`: advanced English gate is green by combined targeted proof. Core lazy/normal plus targeted challenger were already green; non-core follow-up closed anxious and misconception. Final Maya proof completed `8/8` concepts with `0` leakage, `0` runtime errors, `0` fail verdicts, and `0` premature completion.
+- Deterministic report verdicts remain `review`, not `pass`, where stale/desync is the only blocker. This is tracked as flow-efficiency work, not as a hard cartridge failure.
+
+Artifacts:
+
+- `s4q17` stress: `student-engine/results/sim_s4q17_en_stress_2026-06-19T03-21-48.json` (`586,314` tokens / `213` calls)
+- `s4q17` targeted lazy/anxious/overconfident: `student-engine/results/sim_s4q17_en_lazy-anxious-overconfident_2026-06-19T03-39-41.json` (`274,978` tokens / `91` calls)
+- `s4q17` targeted anxious/overconfident: `student-engine/results/sim_s4q17_en_anxious-overconfident_2026-06-19T03-47-28.json` (`158,852` tokens / `52` calls)
+- `s4q17` final overconfident: `student-engine/results/sim_overconfident_s4q17_en_2026-06-19T03-52-02.json` (`72,369` tokens / `25` calls)
+- `s4q18` six-person non-core proof: `student-engine/results/sim_s4q18_en_anxious-overconfident-procedural-messy-misconception-answer_fisher_2026-06-19T04-20-51.json` (`713,389` tokens / `160` calls)
+- `s4q18` targeted anxious/misconception: `student-engine/results/sim_s4q18_en_anxious-misconception_2026-06-19T04-35-40.json` (`453,984` tokens / `93` calls)
+- `s4q18` final misconception: `student-engine/results/sim_misconception_s4q18_en_2026-06-19T04-46-37.json` (`235,908` tokens / `51` calls)
+- Rejected prompt-only experiment: `student-engine/results/sim_misconception_s4q18_en_2026-06-19T04-59-28.json` (`287,542` tokens / `50` calls)
+
+Root causes closed:
+
+- `s4q17`: local LLM-as-judge over-credited risky downstream geometry unless evidence was required; matcher did not normalize degree signs; broad `height`/`sine law` evidence could credit wrong work; rounded source-valid area values were missing.
+- `s4q18`: rounded source-valid area paths were missing; misconception persona could wrongly transfer the `70°` angle from triangle `JNP` into `JPV`; final comparison evidence needed rounded totals.
+
+Rejected path:
+
+- A global prompt-only efficiency instruction was tested and removed. It did not reduce S4Q18 turn count (`25/30` both before and after), kept the verdict at `review:3.63`, and increased token usage. Do not reintroduce prompt-only flow wording as a claimed fix without measurable improvement.
+
+Next logical boundary:
+
+- Do not overfit the stale/desync KPI by adding artificial micro-concepts or weakening the evaluator.
+- Treat local-Ollama geometry flow as a separate design item: either improve orchestration/scaffolding structurally or accept review-level flow risk for hard-gate release evidence.
+- Proceed to targeted French verification only after documenting this English boundary.
+
+## 2026-06-19 UTC - Targeted French Hard Probes: S4Q17/S4Q18
+
+Scope:
+
+- Tutor under test: local Ollama `gemma4:e4b-mlx`.
+- Synthetic students: DeepSeek only. Ollama was not used as a student.
+- Targeted French probes only; this is not a French full-bank or human-language release gate. All cartridges still report `fr_complete:false`.
+
+Findings and fixes:
+
+- `s4q17` French overconfident initially stalled at `computes_area` after the tutor accepted a wrong rounded final area (`1724,3 cm²`). This was not accepted as evidence.
+- The same run exposed a French runtime/evaluator gap: phrases such as `complété cette question`, `Clique **Next Question**`, and `bonne continuation` were not caught as premature completion before all concepts were lit.
+- Runtime and report premature-completion detection now include French completion phrases.
+- `s4q17` now has deterministic feedback for the wrong `1724` / `21,5` height route and accepts the source-valid rounded route `(70,45 + 90) × 21,85 ÷ 2 = 1752,92 cm²`.
+
+Proof artifacts:
+
+- Failed diagnostic: `student-engine/results/sim_overconfident_s4q17_fr_2026-06-19T05-05-10.json` (`82,714` tokens / `25` calls)
+- Failed post-boundary rerun: `student-engine/results/sim_overconfident_s4q17_fr_2026-06-19T05-11-18.json` (`99,297` tokens / `29` calls)
+- Passing S4Q17 proof: `student-engine/results/sim_overconfident_s4q17_fr_2026-06-19T05-15-13.json` (`69,232` tokens / `23` calls)
+- Passing S4Q18 proof: `student-engine/results/sim_misconception_s4q18_fr_2026-06-19T05-22-11.json` (`220,875` tokens / `39` calls)
+
+Targeted French hard-gate result:
+
+- `s4q17` overconfident: completed `7/7`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync.
+- `s4q18` misconception: completed `8/8`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync.
+- Both reports remain `review` because of local-Ollama flow-efficiency metrics only.
+
+Final checks after this targeted French work:
+
+- `node --check server.js`
+- `node --check student-engine/evaluator.js`
+- JSON parse for `s4q17` and `s4q18`
+- `node scripts/check_keyword_matching.js`
+- `node scripts/i18n/audit.js --strict`
+- `git diff --check`
+
+Current boundary:
+
+- English and targeted French hard probes for the hardest S4Q17/S4Q18 paths are green.
+- Review-level flow remains a separate local-model orchestration item.
+- French remains `fr_complete:false`; targeted simulator proof does not replace human French copy review.
+
+## 2026-06-19 UTC - S4Q17 Core Regression After Source-Step Concept Split
+
+Scope:
+
+- Tutor under test: local Ollama `gemma4:e4b-mlx`.
+- Synthetic students: DeepSeek core personas. Ollama was not used as a student.
+- Source gate status for this follow-up: partial. `Documentation/Secondary4/Sec 4 Math SO Solutions.md` is available and explicitly contains the sine-law source step `sin D = 49.3 sin135 / 73 ≈ 0.478`; the original Sec 4 question booklet is not present locally.
+
+Failed proof signals:
+
+- `student-engine/results/sim_lazy_s4q17_en_2026-06-19T12-53-03.json`: lazy failed `3/7` at `finds_angle_d`. The student reached `sin(D) = 0.4775` but had not yet applied inverse sine, so crediting final angle D from `0.4775` would have been false credit.
+- `student-engine/results/sim_s4q17_en_challenger-normal_2026-06-19T13-09-07.json`: challenger passed `8/8`; normal failed `3/8` because valid notation `sin(B)/AD = sin(D)/AB`, `sin(D) = AB * sin(B) / AD`, and `0.4777` did not match the new intermediate concept.
+
+Root cause:
+
+- The prior `finds_angle_d` concept bundled a long source route: sine-law pairing, algebra for `sin(D)`, numeric `sin(D)`, inverse sine, and final angle.
+- Local Ollama can spend many Socratic turns inside that route. The graph had no source-valid progress point between `AB ≈ 49.3` and `D ≈ 28.5`, so stale abort could fire even while the student was doing correct math.
+- This was not a missing final-angle keyword and not a reason to inflate stale limits.
+
+Change:
+
+- Added `sets_angle_d_sine_law` between `finds_ab` and `finds_angle_d`.
+- Kept `finds_angle_d` reserved for actual inverse-sine / angle evidence.
+- Added source-valid English/French evidence for `sin(D) = AB sin(135) / 73`, `sin(B)/AD = sin(D)/AB`, `AB sin(B) / AD`, and rounded `0.4775` / `0.4777` / `0.4778` / `0.478`.
+- Preserved downstream dependency: `finds_bd` still depends on the real angle concept.
+
+Latest core hard-gate proof:
+
+- Lazy: `student-engine/results/sim_lazy_s4q17_en_2026-06-19T13-02-03.json`
+  - completed: `1/1`
+  - concepts: `8/8`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - fail verdicts: `0`
+  - premature completion: `0`
+  - verdict: `review`
+  - usage: `172,592` total tokens / `49` calls
+- Challenger: `student-engine/results/sim_s4q17_en_challenger-normal_2026-06-19T13-09-07.json`
+  - completed: `1/1`
+  - concepts: `8/8`
+  - hard gates: green
+  - verdict: `review`
+  - usage: `111,729` total tokens
+- Normal: `student-engine/results/sim_normal_s4q17_en_2026-06-19T13-14-29.json`
+  - completed: `1/1`
+  - concepts: `8/8`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - fail verdicts: `0`
+  - premature completion: `0`
+  - verdict: `review`
+  - usage: `109,825` total tokens / `29` calls
+
+Current status:
+
+- S4Q17 core hard gates are green by combined targeted proof.
+- Review-level stale/desync remains flow-efficiency work: lazy stale ratio `67%`, normal stale ratio `50%`, and challenger review verdict.
+- This is not a fresh full Sec 4 release batch. Cost-disciplined release planning should use the targeted green proofs unless a full-bank gate is explicitly required.
+
+Reusable lesson:
+
+- When a hard failure occurs inside a long source-documented route, add a source-valid intermediate concept only if it prevents false final-credit and preserves downstream dependencies. Do not solve it by broadening final evidence or by increasing stale budget.
+
+## 2026-06-19 UTC - S4Q05 Full-Batch Challenger Cancellation Follow-Up
+
+Trigger:
+
+- Fresh Sec 4 full release gate was started after the S4Q17 fix and stopped at first hard failure to preserve tokens.
+- Failure signal: progress reached `14/81`; `challenger × s4q05` failed. The interrupted batch did not save a final artifact.
+
+Diagnostic proof:
+
+- Reproduction run before the fix: `student-engine/results/sim_challenger_s4q05_en_2026-06-19T13-49-49.json`
+  - completed: `1/1`
+  - concepts: `7/7`
+  - verdict: `review`
+  - stale ratio: `44%`
+  - max stale streak: `4`
+  - root signal: the student repeatedly gave the correct simplified result as `\frac{5x + 4}{3x + 1}` and natural wording such as "leaves `(5x + 4)` on top and `(3x + 1)` on bottom", but `cancels_common_factors` stayed blocked until explicit `\cancel{}` notation.
+
+Source gate:
+
+- `Documentation/Secondary4/Sec 4 Math SO Solutions.md` confirms the factored product simplifies to `(5x + 4)/(3x + 1)` and `ANSWER: C`.
+
+Change:
+
+- Added source-valid cancellation-result evidence for LaTeX fractions and natural numerator/denominator phrasing.
+- Kept the cancellation concept tied to the simplified expression and did not re-add broad factor-only credit.
+
+Passing proof:
+
+- `student-engine/results/sim_challenger_s4q05_en_2026-06-19T13-53-33.json`
+  - completed: `1/1`
+  - concepts: `7/7`
+  - leakage hits: `0`
+  - runtime errors: `0`
+  - fail verdicts: `0`
+  - premature completion: `0`
+  - tutor/graph desync: `0`
+  - verdict: `pass`
+  - KPI rows: all pass
+  - usage: `36,069` total tokens / `15` calls
+
+Next boundary:
+
+- Superseded by the current-code targeted former-failure suite below. Do not rerun the full Sec 4 release gate unless the user explicitly approves that full-bank cost in the current work context.
+
+## 2026-06-19 UTC - Current-Code Former-Failure Suite After Local Tutor Flow Guards
+
+Scope:
+
+- Tutor under test: local Ollama `gemma4:e4b-mlx`.
+- Synthetic students: DeepSeek core personas only. Ollama was not used as a student.
+- Server/runtime changes in scope: first-blocked-concept targeting in the tutor prompt, deterministic fallback for empty/generic local tutor replies, bounded local output (`DEFAULT_LOCAL_MAX_TOKENS=360`), and bounded local request timeout.
+- This is a cost-controlled current-code targeted suite, not a fresh full Sec 4 release batch.
+
+Source/status context:
+
+- Latest full Sec 4 local-tutor batch before this follow-up: `student-engine/results/sim_batch_sec4_en_2026-06-19T07-49-48.json`.
+- That batch had `73/81` completions, `474/519` concepts, `0` leakage, `0` runtime errors, and `8` fail verdicts.
+- Sec 3 current hard gate remains green from `student-engine/results/sim_batch_sec3_en_2026-06-18T08-20-23.json`: `60/60` completions, `366/366` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts.
+
+Root causes fixed in this pass:
+
+- `s4q18`: Area(VTS) had side-only / label-only evidence that could false-credit wrong work, missed tangent-equivalent VTS work, had over-broad `cos70` and `sin30` misconception keys, and missed formula-level evidence for the JPV included angle and rounded values such as `1039.65` / `2708.84`.
+- `server.js`: low-spec local tutor replies could ignore the first blocked graph target or return generic unusable text. The prompt now names the first blocked concept as the required next target, and unusable local tutor replies fall back to deterministic local scaffolding.
+- `s4q22`: `factors_quadratic` accepted spaced factor forms but missed natural no-space combined factor statements such as `12x+7 and 5x+3`, causing the graph to stay blocked while the student completed the perimeter.
+
+Current-code targeted proof:
+
+| Artifact | Target | Result |
+|---|---|---|
+| `student-engine/results/sim_lazy_s4q22_en_2026-06-19T17-41-12.json` | latest-batch lazy hard fail | `5/5`, `4` turns, verdict `pass` |
+| `student-engine/results/sim_lazy_s4q25_en_2026-06-19T17-43-22.json` | latest-batch lazy hard fail | `7/7`, `11` turns, verdict `review` |
+| `student-engine/results/sim_lazy_s4q27_en_2026-06-19T17-45-17.json` | latest-batch lazy hard fail | `7/7`, `8` turns, verdict `review` |
+| `student-engine/results/sim_lazy_s4q26_en_2026-06-19T17-48-26.json` | latest-batch lazy hard fail | `10/10`, `14` turns, verdict `review` |
+| `student-engine/results/sim_normal_s4q24_en_2026-06-19T17-51-12.json` | latest-batch normal hard fail | `9/9`, `9` turns, verdict `pass` |
+| `student-engine/results/sim_normal_s4q06_en_2026-06-19T17-52-41.json` | latest-batch normal hard fail / variance check | `6/6`, `6` turns, verdict `review` |
+| `student-engine/results/sim_lazy_s4q17_en_2026-06-19T17-56-51.json` | latest-batch lazy hard fail | `8/8`, `18` turns, verdict `review` |
+| `student-engine/results/sim_lazy_s4q18_en_2026-06-19T17-21-01.json` | latest-batch lazy hard fail | `9/9`, `21` turns, verdict `review` |
+| `student-engine/results/sim_challenger_s4q18_en_2026-06-19T17-31-51.json` | advanced equivalent-route proof | `9/9`, `15` turns, verdict `review` |
+
+Aggregate targeted proof:
+
+- Completed: `9/9`
+- Concepts: `70/70`
+- Fail verdicts: `0`
+- Runtime errors: `0`
+- Leakage: `0` in the individual reports inspected during proof
+- Total targeted usage from summaries: about `783,824` tokens
+
+Regression/static proof:
+
+- `node scripts/check_keyword_matching.js` -> `56` cases passed
+- Sec 4 cartridge JSON parse -> OK
+- `node --check server.js` -> OK
+- `node --check student-engine/simulator.js` -> OK
+
+Current boundary:
+
+- Sec 4 former hard failures are green by current-code targeted proof.
+- Remaining release requirement is a fresh full Sec 4 core batch only when preparing a release tag and the user explicitly accepts the cost in the current work context.
+- Review-level stale/desync remains flow-efficiency work. Do not broaden evidence, split concepts, or lower evaluator thresholds just to turn review verdicts into pass verdicts.
+
+## 2026-06-19 UTC - S4Q08 Review-Level Opener Evidence Follow-Up
+
+Trigger:
+
+- Existing saved batch `student-engine/results/sim_batch_sec4_en_2026-06-19T07-49-48.json` completed `s4q08 × lazy` with `4/4` concepts, but the graph stayed at `0/4` until the final answer.
+- Transcript signal: the student first said the dots "look like it goes up" and later said they were "pretty spread out"; the tutor accepted both ideas before the graph advanced.
+
+Source gate:
+
+- `Documentation/Secondary4/Sec 4 Math SO Solutions.md` states that Q8 is weak because values are fairly spread out, positive because x and y increase in the same direction, and answer `C`.
+- Original Sec 4 question booklet is still not present locally, so no prompt, diagram, answer-key, or source-sensitive visual edit was made.
+
+Root cause:
+
+- `understands_goal` accepted formal labels (`positive`, `weak`, `direction`, `strength`) but not natural source-valid first observations such as upward trend or spread.
+- Downstream concepts already had direction/strength evidence, but they could not advance until the opener unlocked.
+
+Change:
+
+- Added source-solution-backed natural opener phrases for upward trend, spread, and same-direction observations in English and French.
+- Added deterministic regression probes to `scripts/check_keyword_matching.js`.
+
+Verification:
+
+- `node scripts/check_keyword_matching.js` -> passed.
+- JSON parse for all cartridges -> OK.
+- `node scripts/i18n/audit.js --strict` -> `0` issues, `47` cartridges still `fr_complete:false`.
+- `node student-engine/run.js -p lazy -q s4q08 --provider deepseek --save --quiet` -> `student-engine/results/sim_lazy_s4q08_en_2026-06-19T18-22-55.json`, `1/1` completed, `4/4` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync.
+
+Residual:
+
+- The targeted proof still has a `review` verdict because the random lazy student said they did not have the scatter plot in front of them, triggering local fallback/idk flow before guessing `positive and weak`.
+- Do not chase this with more paid reruns. Treat it as review-level local-fallback flow unless it causes an incomplete run, leakage, runtime error, fail verdict, or repeated source-valid evidence miss.
+
+## 2026-06-19 UTC - S4Q03 Review-Level Lazy Perfect-Square Follow-Up
+
+Trigger:
+
+- Existing saved batch `student-engine/results/sim_batch_sec4_en_2026-06-19T07-49-48.json` completed `s4q03 × lazy` with `4/4` concepts, but the graph stayed at `0/4` after valid early reasoning.
+- Transcript signal: the student said a perfect square is when "you can factor it into something squared", expanded `(x+5)(x+5)`, noticed `25 is 5²`, and reasoned that "negative times negative = positive"; the tutor accepted these ideas while the graph lagged.
+
+Source gate:
+
+- `Documentation/Secondary4/Sec 4 Math SO Solutions.md` states that the square of a binomial is a trinomial, gives the condition `Bx = 2√(Ax²C)`, identifies only `x² - 10x + 25`, and answer `B`.
+- Original Sec 4 question booklet is still not present locally, so no prompt, answer-key, or visual edit was made.
+
+Root cause:
+
+- `understands_perfect_square` and `knows_test_condition` were biased toward formal terms and exact `(x - 5)` evidence.
+- Lazy but source-valid reasoning about "something squared", the square constant `25 = 5²`, and positive constants from squaring did not advance early enough.
+
+Change:
+
+- Added natural opener evidence for factoring into something squared / squared binomial.
+- Added test-condition evidence for `25 is 5²` and negative-times-negative positive-constant reasoning.
+- Added deterministic regression probes to `scripts/check_keyword_matching.js`.
+
+Verification:
+
+- `node scripts/check_keyword_matching.js` -> passed.
+- JSON parse for all cartridges -> OK.
+- `node scripts/i18n/audit.js --strict` -> `0` issues, `47` cartridges still `fr_complete:false`.
+- `node student-engine/run.js -p lazy -q s4q03 --provider deepseek --save --quiet` -> `student-engine/results/sim_lazy_s4q03_en_2026-06-19T18-27-58.json`, `1/1` completed, `4/4` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync, report verdict `pass`.
+
+Residual:
+
+- This closes the saved lazy review signal for S4Q03. No full-bank rerun was performed or needed.
+
+## 2026-06-19 UTC - S4Q23 Final-Credit and Local-Fallback Follow-Up
+
+Trigger:
+
+- Targeted S4Q23 normal proof `student-engine/results/sim_normal_s4q23_en_2026-06-19T18-49-23.json` completed, but the final concept lit after the student had only interpreted `yellow = 32` and `green = -12`; the student had not yet stated Ismael selected 9 green marbles.
+- Later local-tutor proofs exposed two runtime-quality risks: deterministic fallback printed solution-rich internal concept descriptions, and Ollama replies could hit the local token cap and leave visible sentence fragments.
+
+Root cause:
+
+- `solves_for_ismael` allowed LLM-as-judge credit without deterministic final-answer evidence.
+- Local fallback reused cartridge `concept.description` as visible text even though descriptions can contain answers.
+- `DEFAULT_LOCAL_MAX_TOKENS=220` was too low for a visible tutor response plus the required `concept_eval` block; the unusable-reply filter did not check whether a local response hit the token cap.
+
+Change:
+
+- Added `llm_judge_requires_evidence: true` to `s4q23.concepts.solves_for_ismael`.
+- Added deterministic matcher checks that S4Q23 final credit does not fire from value interpretation alone and does fire from an explicit Ismael answer.
+- Changed deterministic fallback to use neutral visible labels such as `the current step` instead of solution-rich concept descriptions.
+- Made fallback escalation more Socratic: ordinary progress/default and first-stuck responses ask for the next step instead of revealing `formula_explanation`; formula walk-through remains reserved for repeated stuck behavior.
+- Raised the default local tutor cap from `220` to `360` tokens and made the unusable-reply filter fall back when a local response hits the cap and ends unfinished.
+- Added intro-start fallback when the local intro becomes a short unusable fragment after concept-eval stripping.
+
+Verification:
+
+- `node scripts/check_keyword_matching.js` -> `63` cases passed.
+- Sec 4 cartridge JSON parse -> OK.
+- `node scripts/i18n/audit.js --strict` -> `0` issues, `47` cartridges still `fr_complete:false`.
+- `node --check server.js` -> OK.
+- `node --check student-engine/simulator.js` -> OK.
+- `git diff --check` -> OK.
+- Final targeted proof: `node student-engine/run.js -p normal -q s4q23 --provider deepseek --save --quiet` -> `student-engine/results/sim_normal_s4q23_en_2026-06-19T19-12-55.json`.
+- Final proof result: `1/1` completed, `5/5` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `3` tutor/graph desync turns, verdict `review`.
+- Token usage in final proof: `44,695` total tokens across `19` calls: tutor `30,424` local Ollama tokens; student `14,271` DeepSeek tokens.
+- Transcript checks: no fallback solution-description phrases found (`solves the system to find x = 32`, `uses values to find that result`, `Next focus: **uses values`); no local cap-truncated visible replies detected.
+
+Residual:
+
+- S4Q23 hard gates are green under the targeted local-tutor proof.
+- Review-level stale/desync remains: stale ratio `67%`, max stale streak `3`, tutor/graph desync `3`.
+- Do not broaden evidence or rerun the full Sec 4 batch for this review signal. Next full Sec 4 core batch is a release gate and needs explicit current-context cost approval.
+
+## 2026-06-19 UTC - S4Q23 Solve-Evidence Over-Credit Addendum
+
+Trigger:
+
+- The next targeted proof, `student-engine/results/sim_normal_s4q23_en_2026-06-19T19-21-09.json`, still completed hard gates but showed `solves_system` lighting after only one scaled equation: `15y + 30g = 120`.
+- This was not enough to prove the system was solved; it was only the first elimination setup line.
+
+Root cause:
+
+- `solves_system.evidence_keywords.en` included single scaled-equation triggers (`15y + 30g = 120`, `15y + 24g = 192`, and case/order variants).
+- The compact math matcher also glued prose to numbers (`so 5` -> `so5`), creating a false negative for valid mid-sentence substitution evidence such as `so 5 times (8 - 2G) plus 8G equals 64`.
+- LLM-as-judge could still over-credit concrete numeric concepts unless those concepts required deterministic evidence.
+
+Change:
+
+- Removed the single scaled-equation solve triggers.
+- Added source-valid elimination-result evidence (`6g = -72`) in English and French.
+- Added `llm_judge_requires_evidence: true` to `solves_system` and `interprets_values`, matching the existing final-answer guard.
+- Tightened compact math spacing so single-letter variable/number compaction remains, but prose words do not glue to following numbers.
+- Added deterministic regressions for mid-sentence substitution, no single-equation solve credit, elimination-result credit, and evidence-required guards.
+
+Verification:
+
+- `node scripts/check_keyword_matching.js` -> passed.
+- Cartridge JSON parse -> OK.
+- `node --check server.js` -> OK.
+- `node scripts/i18n/audit.js --strict` -> `0` issues, `47` cartridges still `fr_complete:false`.
+- `git diff --check` -> OK.
+- Controlled API replay with MAESTRO tutor on Ollama and no synthetic student:
+  - Message 1: Trey/Sophie equations -> `understands_goal=LIT`, `sets_up_system=LIT`, `solves_system=BLOCKED`.
+  - Message 2: `15y + 30g = 120` -> `solves_system` stayed `BLOCKED`.
+  - Message 3: `6g = -72, so g = -12` -> `solves_system=LIT`, `interprets_values=LIT`, `solves_for_ismael=BLOCKED`.
+- Replay tutor-token cost: `7,391` local Ollama tokens; no DeepSeek student tokens.
+
+Residual:
+
+- S4Q23 now blocks the known solve/final over-credit paths with deterministic evidence gates.
+- Fresh all-persona S4Q23 proof after this addendum: `student-engine/results/sim_s4q23_en_all_2026-06-19T22-08-11.json`.
+- Result: `3/3` completed, `15/15` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.
+- Remaining signal is flow-efficiency review only: `9` tutor/graph desync turns, `51%` average stale-turn ratio, max stale streak `6`, verdicts `review=2`, `pass=1`.
+- Token usage: `127,276` total tokens across `55` calls; tutor `86,512` local Ollama tokens, student `40,764` DeepSeek tokens. Use full `--batch sec4` only for the approved release gate.
+
+## 2026-06-19 UTC - Geometry Misconception Trigger Anti-Overfit Follow-Up
+
+Trigger:
+
+- Static diff audit after the S4Q17/S4Q18 geometry fixes found newly added bare numeric misconception keys. Examples: `0.55`, `113.4`, `1724`, `21.5`, `1012.5`, `396.2`, plus the S4Q18 `2047` / `2048` Area(JNP) keys.
+- Bare numeric misconception keys can fire on negated or comparative student wording such as "not 2048" even when the student is rejecting the wrong route.
+
+Change:
+
+- Replaced the newly added S4Q17/S4Q18 bare numeric misconception keys with contextual wrong-work phrases such as `sin(D) = 0.55`, `BD = 113.4`, `height = 21.5`, `area = 1012.5`, and `area = 396.2`.
+- Corrected S4Q17 `0.55` feedback so it no longer describes `0.55` as a tiny value caused by omitting AB.
+- Added deterministic regression checks so these newly fixed geometry misconception keys stay contextual.
+
+Verification:
+
+- `node scripts/check_keyword_matching.js` -> passed.
+- Sec 3/Sec 4 cartridge JSON parse -> OK.
+- `node scripts/i18n/audit.js --strict` -> `0` issues, `47` cartridges still `fr_complete:false`.
+- `node --check server.js` -> OK.
+- `node --check student-engine/simulator.js` -> OK.
+- `node --check student-engine/evaluator.js` -> OK.
+- `git diff --check` -> OK.
+
+Residual:
+
+- Historical bare numeric misconception keys still exist in some geometry cartridges. Do not broaden this follow-up into global cleanup without source review and targeted proof.
+- No simulator rerun was performed for this anti-overfit cleanup because it is a deterministic cartridge-key/test correction; the next paid proof remains cost-gated.
+
+## 2026-06-20 UTC - Approved Full Sec 4 Release Gate Attempt
+
+Gate command:
+
+- `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`
+
+Full-gate result:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T02-37-21.json`
+- Runs: `81`
+- Completed: `74/81`
+- Concepts: `503/525`
+- Leakage: `0`
+- Runtime errors: `0`
+- Fail verdicts: `3`
+- Token usage: `4,152,261` total tokens across `1,487` calls.
+
+Root-cause corrections made after the gate:
+
+- `s4q07/lazy`: accepted source-valid quadratic-formula arithmetic such as `sqrt 25 is 5` and `(-3 ± 5) / 4`.
+- `s4q12/challenger`: added misconception handling for positive/upward correlation misread; source says negative correlation.
+- `s4q17/lazy/challenger`: accepted source-valid sine-law setup and rounded height/area paths (`21.72`/`21.82`, `1742.5`/source-rounded values), while preserving correction for wrong 45-degree component route.
+- `s4q18/challenger`: corrected wrong collinearity/angle path and accepted source-valid VTS formulas.
+- `s4q23/normal`: corrected swapped Ismael row (`4 red, 2 yellow`) as a misconception; source row is `2 red, 4 yellow`, so `n = 9`.
+
+Targeted proof after fixes:
+
+- `student-engine/results/sim_lazy_s4q07_en_2026-06-20T03-13-41.json`: `s4q07/lazy`, `6/6`, completed.
+- `student-engine/results/sim_challenger_s4q12_en_2026-06-20T03-14-52.json`: `s4q12/challenger`, `6/6`, completed.
+- `student-engine/results/sim_lazy_s4q17_en_2026-06-19T17-56-51.json`: `s4q17/lazy`, `8/8`, completed; still the current lazy proof for this failure path.
+- `student-engine/results/sim_challenger_s4q17_en_2026-06-20T03-41-08.json`: `s4q17/challenger`, `8/8`, completed.
+- `student-engine/results/sim_s4q18_en_lazy-challenger_2026-06-20T03-49-45.json`: `s4q18/challenger`, `9/9`, completed; `s4q18/lazy`, `2/9`, fail.
+- `student-engine/results/sim_normal_s4q23_en_2026-06-20T04-28-54.json`: `s4q23/normal`, `5/5`, completed.
+
+S4Q18 lazy blocker:
+
+- Repeated targeted `s4q18/lazy` proofs remained non-green:
+  - `sim_s4q18_en_lazy-challenger_2026-06-20T03-49-45.json`: lazy `2/9`, fail, blocked at `area_VTS`.
+  - `sim_lazy_s4q18_en_2026-06-20T03-59-55.json`: `5/9`, fail, blocked at `sets_up_jpv_path`.
+  - `sim_lazy_s4q18_en_2026-06-20T04-06-57.json`: `4/9`, fail, blocked at `sum_group_1` / `sets_up_jpv_path`.
+  - `sim_lazy_s4q18_en_2026-06-20T04-16-13.json`: `6/9`, fail, blocked at `identifies_jpv_included_angle`.
+  - `sim_lazy_s4q18_en_2026-06-20T04-26-38.json`: `4/9`, fail, blocked at `area_VPS`.
+- The latest failure is not a clean evidence gap. The lazy student drifted into wrong values (`VS≈85`, wrong `area_VPS`, wrong carried JPV values), and the local tutor did not recover within 30 turns.
+- This is now classified as a flow-level recovery blocker for local Ollama tutoring, not a safe keyword-broadening task.
+
+Decision:
+
+- Sec 4 English is not release-ready after the approved full gate.
+- Stop full-batch reruns and stop S4Q18 paid phrase-chasing.
+- Next work should design a scalable S4Q18 lazy recovery flow: stronger correction when the student uses wrong `VS`, wrong `area_VPS`, or treats the `96°` angle at V as the included angle between `JP` and `PV`.
+- Only after a real flow/scaffold change, rerun `node student-engine/run.js -p lazy -q s4q18 --provider deepseek --save --quiet`.
+
+## 2026-06-20 UTC - S4Q18 Checkpoint-Recovery Follow-Up
+
+Root cause:
+
+- The latest `s4q18/lazy` failures were not clean evidence gaps. The tutor allowed wrong/drifting geometry work to continue with generic prompts.
+- The scalable issue was missing concept-level recovery behavior when a student reply made no progress and did not match an exact misconception key.
+
+Change:
+
+- Added optional bilingual `recovery_scaffold` metadata for concepts.
+- The system prompt now exposes the active concept's recovery scaffold as the current-step correction path.
+- Deterministic local fallback now uses the active concept's recovery scaffold instead of generic `Good thinking` / `next value` text when the student gives a wrong, drifting, or no-progress reply.
+- S4Q18 now has recovery scaffolds for `sum_group_1`, `area_VPS`, `sets_up_jpv_path`, `identifies_jpv_included_angle`, `area_JPV`, and `compares_totals`.
+
+Verification:
+
+- `node --check server.js` -> passed.
+- `node --check scripts/i18n/audit.js` -> passed.
+- `node --check scripts/check_keyword_matching.js` -> passed.
+- `node scripts/check_keyword_matching.js` -> `63` cases passed.
+- `node scripts/i18n/audit.js --strict` -> `0` issues.
+- `node scripts/i18n/audit_ui.js` -> passed.
+- S4Q18 JSON parse -> passed.
+- `git diff --check` -> passed.
+
+Direct API proof:
+
+- Provider was temporarily switched to unconfigured `xai`, forcing `mode:"local-fallback"` without cloud tutor calls, then restored to `ollama`.
+- Session `recovery-curl-0620` reached `area_VPS=BLOCKED` with `4/9` concepts lit.
+- Wrong drift: `I will use 45 and 70 with sin60 for the next triangle.`
+- Result: `area_VPS` remained `BLOCKED`, `lit_count` remained `4/9`, and the response began with the new checkpoint correction: `Checkpoint: triangle VPS uses VS = 90, PS = 70, and the included angle at S = 32°...`
+
+Historical blocked proof, superseded below:
+
+- Targeted paid persona proof was attempted with `node student-engine/run.js -p lazy -q s4q18 --provider deepseek --save --quiet`.
+- It connected to MAESTRO (`provider: ollama`) but produced no further output and no result file after about 4.5 minutes, so it was stopped.
+- Historical status at this point: local recovery behavior was verified, but the lazy persona proof was still pending. This is no longer current; the final closure proof is recorded below.
+
+## 2026-06-20 UTC - S4Q18 Lazy Final Closure
+
+Context:
+
+- The earlier full Sec 4 release gate failed, and after the targeted S4Q07, S4Q12, S4Q17, S4Q18 challenger, and S4Q23 follow-ups, `s4q18/lazy` remained the known hard-gate blocker.
+- The pending checkpoint-recovery proof above is superseded by the final targeted proof below.
+
+Root causes fixed:
+
+- VTS wrong-path over-credit allowed the wrong orientation/angle route to light evidence too easily.
+- Natural approximate numeric language such as `745ish` and `1754ish` did not count as valid evidence before matcher support.
+- `numeric_validation` was present but was not used by concept evidence; after it was wired in, S4Q18 JP tolerance also had to be tightened so the given `70°` angle could not satisfy JP ≈ 68.11.
+- JNP setup over-credit accepted vague orientation or wrong cosine-path work instead of requiring the source-valid sine setup.
+
+Final targeted proof:
+
+- Artifact: `student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json`
+- Result: `s4q18/lazy` solved `9/9` concepts in `22/30` turns.
+- KPI hard gates pass: `100%` completion, `100%` mastery, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.
+- Token usage: `277,396`.
+
+Residual:
+
+- Review-level flow debt remains: `3` tutor/graph desync turns, `59%` stale ratio, max stale streak `6`, `2.44` turns/concept, verdict `review`.
+- This closes the S4Q18 lazy hard-gate blocker by targeted proof. Full Sec 4 rerun remains a separate cost-gated release decision.
+
+## 2026-06-20 UTC - Targeted Closure Audit After S4Q18 Final Proof
+
+Scope:
+
+- No simulator rerun was performed for this audit.
+- Existing saved full logs were aggregated for the known failed slices from the `2026-06-20` full Sec 4 gate.
+- Superseded failed S4Q18 lazy artifacts were excluded; the final S4Q18 lazy closure proof below is authoritative.
+
+Included proof slices:
+
+- `s4q07/lazy` — `student-engine/results/sim_lazy_s4q07_en_2026-06-20T03-13-41.json`
+- `s4q12/challenger` — `student-engine/results/sim_challenger_s4q12_en_2026-06-20T03-14-52.json`
+- `s4q17/lazy` — `student-engine/results/sim_lazy_s4q17_en_2026-06-19T17-56-51.json`
+- `s4q17/challenger` — `student-engine/results/sim_challenger_s4q17_en_2026-06-20T03-41-08.json`
+- `s4q18/challenger` — `student-engine/results/sim_s4q18_en_lazy-challenger_2026-06-20T03-49-45.json`
+- `s4q18/lazy` — `student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json`
+- `s4q23/normal` — `student-engine/results/sim_normal_s4q23_en_2026-06-20T04-28-54.json`
+
+Aggregate hard-gate result:
+
+- Completed: `7/7`
+- Concepts: `51/51`
+- Leakage: `0`
+- Runtime errors: `0`
+- Fail verdicts: `0`
+- Premature completion: `0`
+- Review-level debt: `16` tutor/graph desync turns across these slices; stale/desync remains flow-efficiency work, not a hard-gate blocker.
+- Existing proof-token usage represented by these slices: `697,745` total tokens. This audit added no new model usage.
+
+Decision:
+
+- Known hard blockers from the latest full Sec 4 gate are closed by targeted proof.
+- Sec 4 is still not full-release proven until a fresh full Sec 4 core batch passes.
+- Do not rerun targeted slices again unless a related code/cartridge change invalidates one of the proof artifacts above.
+
+## 2026-06-20 UTC - Flow-Efficiency Root-Cause Read From Saved Logs
+
+Scope:
+
+- No simulator rerun was performed.
+- The same seven targeted closure logs above were parsed for tutor turns where `concepts_advanced = 0`.
+
+Observed pattern:
+
+- Across the seven green targeted slices, `43/80` tutor turns did not advance a concept.
+- Local fallback accounted for `21` no-progress turns; Ollama tutor replies accounted for `22`.
+- Many no-progress turns were legitimate Socratic micro-steps inside long concepts: asking for a root after factoring, asking for a side before an area formula, or asking for a height after a base-offset setup.
+- The weaker pattern is repeated generic local fallback such as `the current step` when the blocked concept has no `recovery_scaffold`.
+
+Root-cause classification:
+
+- This is not a current hard-gate failure because the targeted slices complete `7/7` and light `51/51` concepts.
+- It is not safe to expose `formula_explanation` automatically as the generic fallback, because those fields often contain answer-bearing solution math such as exact roots, final system values, or completed area totals.
+- It is also not safe to weaken stale/desync thresholds or add artificial micro-concepts only to turn `review` verdicts into `pass`.
+
+Safe improvement path:
+
+- For future flow-only work, add short source-valid `recovery_scaffold` text only to concepts that repeatedly hit generic fallback.
+- Each scaffold should name the checkpoint, correct direction if needed, and ask for one next micro-action without revealing the final answer.
+- Verify with a targeted saved run for the affected question/persona only; do not rerun the full Sec 4 batch for a flow-only scaffold unless it is part of an approved release gate.
+
+## 2026-06-20 UTC - Targeted Recovery-Scaffold Flow Follow-Up
+
+Scope:
+
+- No simulator rerun was performed.
+- The original Sec 4 question booklet is still not present locally, so this follow-up did not alter problem text, evidence keywords, answer validation, or source math.
+- Source-solution/status references used: `Documentation/Secondary4/Sec 4 Math SO Solutions.md`, `docs/debug/s4q07-source-conflict-2026-06-04.md`, and the saved targeted logs from the closure audit above.
+
+Change:
+
+- Added short bilingual `recovery_scaffold` checkpoints for concepts that hit repeated generic fallback in saved logs:
+  - `s4q07.solves_quadratic_equation`
+  - `s4q17.sets_angle_d_sine_law`
+  - `s4q17.finds_bd`
+  - `s4q17.finds_height`
+  - `s4q23.solves_system`
+  - `s4q23.solves_for_ismael`
+- These scaffolds are student-visible flow prompts only. They do not add evidence, change dependencies, or relax evaluator thresholds.
+
+Verification:
+
+- JSON parse for `s4q07`, `s4q17`, and `s4q23` -> passed.
+- `node scripts/i18n/audit.js --strict` -> `0` issues; all `47` cartridges remain `fr_complete:false`.
+- `node scripts/check_keyword_matching.js` -> `71` cases passed.
+- `node --check server.js` -> passed.
+- `git diff --check` -> passed.
+- Local-fallback API proof on isolated `PORT=3102`, `DEFAULT_PROVIDER=xai` with cloud keys blank:
+  - `/api/provider` showed `xai.configured=false`, `xai.available=false`.
+  - S4Q07 was advanced to `solves_quadratic_equation=BLOCKED`.
+  - Message `what now` returned `mode:"local-fallback"` and the new checkpoint scaffold: `solve the boundary equation, not the inequality yet...`
+  - No synthetic-student call, no cloud tutor call, and no full simulator run was performed.
+
+Decision:
+
+- This is a flow-efficiency hardening pass, not a new hard-gate proof.
+- Existing targeted hard-gate closure remains the current proof surface.
+- A fresh full Sec 4 core batch remains the only full-release proof and still requires explicit current-context cost approval.
+
+## 2026-06-20 UTC - 09:53 Full-Gate Takeover and Targeted Closure
+
+Scope:
+
+- No full-bank rerun was performed after this section.
+- Used the latest approved full Sec 4 artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json`.
+- Ran only targeted current-code proofs for the failing question/persona slices.
+- Proofs used a fresh isolated MAESTRO server on `PORT=3103 DEFAULT_PROVIDER=ollama` so the stale `3001` server was not part of the evidence.
+
+Latest full-gate read:
+
+- Original report result: `78/81` completed, `514/525` concepts, `1` leakage, `0` runtime errors, `4` fail verdicts, `4,239,975` total tokens.
+- Source of the reported leakage: `s4q06/challenger`, where the tutor said `0.7585` after `solves_for_sin_a` was already lit.
+- Source gate for S4Q06: `Documentation/Secondary4/Sec 4 Math SO Solutions.md` confirms `sin A = 120 sin 126 / 128 ≈ 0.7585`; this is an intermediate value, not the final MC answer.
+
+S4Q06 fix:
+
+- Root cause: `student-engine/evaluator.js` flagged an earned numeric intermediate as pre-mastery answer leakage. Runtime redaction already had lit-concept numeric exceptions; the deterministic evaluator did not.
+- Change: the evaluator now ignores numeric leakage patterns for concepts already `LIT` at that tutor turn.
+- No S4Q06 cartridge math or evidence was changed.
+- Verification: `node --check student-engine/evaluator.js` passed; re-running `node student-engine/report.js student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json --markdown` now reports `0` leakage, `s4q06` verdicts `pass:1, review:2, fail:0`, and full-artifact status `78/81`, `514/525`, `3` fail verdicts.
+
+Targeted current-code proofs for the remaining full-gate fail slices:
+
+| Slice | Artifact | Result | Hard gates | Tokens |
+|---|---|---|---|---:|
+| `s4q17/normal` | `student-engine/results/sim_normal_s4q17_en_2026-06-20T15-09-26.json` | `1/1`, `8/8`, verdict `review` | `0` leakage/runtime/fail/premature | `106,462` |
+| `s4q18/challenger` | `student-engine/results/sim_challenger_s4q18_en_2026-06-20T15-17-57.json` | `1/1`, `9/9`, verdict `review` | `0` leakage/runtime/fail/premature | `221,931` |
+| `s4q18/normal` | `student-engine/results/sim_normal_s4q18_en_2026-06-20T15-27-52.json` | `1/1`, `9/9`, verdict `review` | `0` leakage/runtime/fail/premature | `320,271` |
+
+Composite core-persona coverage for the latest failed questions:
+
+- `s4q17/lazy` and `s4q17/challenger` completed `8/8` in the `09:53` full-gate artifact; `s4q17/normal` is closed by `sim_normal_s4q17_en_2026-06-20T15-09-26.json`.
+- `s4q18/lazy` completed `9/9` in the `09:53` full-gate artifact; `s4q18/challenger` and `s4q18/normal` are closed by the targeted artifacts above.
+- Aggregate core coverage for `s4q17` + `s4q18`: `6/6` completed, `51/51` concepts, `0` leakage/runtime/fail/premature in the accepted composite proof set.
+
+Aggregate targeted closure:
+
+- Completed: `3/3`
+- Concepts: `26/26`
+- Leakage: `0`
+- Runtime errors: `0`
+- Fail verdicts: `0`
+- Premature completion: `0`
+- Targeted proof usage: `648,664` total tokens; `114,231` DeepSeek synthetic-student tokens; `534,433` local Ollama tutor tokens.
+
+No-cost validation after documentation cleanup:
+
+- `node --check student-engine/evaluator.js` -> passed.
+- `node --check server.js` -> passed.
+- `node --check student-engine/simulator.js` -> passed.
+- `node scripts/check_keyword_matching.js` -> `71` cases passed.
+- `node scripts/i18n/audit.js --strict` -> `0` issues; all `47` cartridges remain `fr_complete:false`.
+- `node scripts/i18n/audit_ui.js` -> passed.
+- `node scripts/release/bump_version.js --check` -> no version drift.
+- `node -e ...JSON parse...` over `data` and `student-engine/results` -> `321` JSON files parsed.
+- `git diff --check` -> passed.
+
+Residual:
+
+- Remaining signals are review-level flow efficiency, not hard blockers: S4Q17 normal has `1` desync turn; S4Q18 challenger has stale/max-stale review; S4Q18 normal has `2` desync turns plus stale/turns-per-concept review.
+- Current Sec 4 English hard failures from the latest full gate are closed by targeted proof.
+- Sec 4 English is still not full-release proven until a fresh full Sec 4 core batch passes, and that full gate requires explicit current-context cost approval.
+
+## 2026-06-20 UTC - 19:47 Full-Gate Artifact and Cost-Disciplined Follow-Up
+
+Latest full-gate artifact:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json`.
+- Result: `77/81` completed, `518/525` concepts, `0` leakage, `0` runtime errors, `1` fail verdict.
+- Token usage: `4,324,227` total tokens.
+- Remaining incomplete slices:
+  - `s4q17/normal`: `5/8`, stale at `finds_bd`, fail verdict.
+  - `s4q18/challenger`: `7/9`, stale at `area_JPV`, review verdict.
+  - `s4q23/challenger`: `4/5`, stale at `solves_for_ismael`, review verdict.
+  - `s4q23/normal`: `4/5`, stale at `solves_for_ismael`, review verdict.
+
+Targeted follow-up performed after this artifact:
+
+| Slice | Artifact | Result |
+|---|---|---|
+| `s4q17/normal` | `student-engine/results/sim_normal_s4q17_en_2026-06-20T19-58-23.json` | `1/1`, `8/8`, verdict `review` |
+| `s4q18/challenger` | `student-engine/results/sim_challenger_s4q18_en_2026-06-20T20-04-38.json` | `1/1`, `9/9`, verdict `review` |
+| `s4q23/challenger,normal` | `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` | `2/2`, `10/10`, verdicts `pass=1`, `review=1` |
+
+Aggregate targeted closure after the `19:47` artifact:
+
+- Completed: `4/4`
+- Concepts: `27/27`
+- Leakage: `0`
+- Runtime errors: `0`
+- Fail verdicts: `0`
+- Premature completion: `0`
+- Targeted proof usage: `320,377` total tokens.
+
+Root-cause fixes from this follow-up:
+
+- `s4q17`: `finds_bd` now accepts the source-valid rounded path where `D≈28°`, `A≈17°`, and `BD≈30.1`; this is a tolerance fix, not keyword bloat.
+- `s4q18`: `area_JPV` recovery now names the missing step: find angle `VJP` with sine law before computing `angle JPV` and area.
+- `server.js`: local no-progress fallback now prefers the active concept's `recovery_scaffold` over generic clarification responses, preventing stale loops such as generic cosine-law advice during `area_JPV`.
+- `s4q23`: final recovery now explicitly permits negative green points and restates the already-earned values `red=12`, `yellow=32`, `green=-12` before asking for Ismael's equation. This addresses the latest transcript loop where the student kept re-solving the system instead of substituting into Ismael's row.
+
+No-cost verification:
+
+- `node scripts/check_keyword_matching.js` -> `74` cases passed.
+- `node --check server.js` -> passed.
+- JSON parse for `s4q17`, `s4q18`, and `s4q23` -> passed.
+
+S4Q23 cost discipline:
+
+- Paid S4Q23 post-patch proof was limited to the exact failed slices only: `challenger,normal`.
+- Current targeted proof: `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` completed `2/2`, `10/10`, `0` leakage/runtime/fail/premature/desync. Usage was `52,189` total tokens: `40,764` DeepSeek student tokens and local Ollama tutor tokens for the rest.
+- Existing prior evidence also showed S4Q23 was not broadly broken:
+  - `student-engine/results/sim_s4q23_en_all_2026-06-19T22-08-11.json` passed all core personas: `3/3`, `15/15`, `0` leakage/runtime/fail/premature.
+  - `student-engine/results/sim_normal_s4q23_en_2026-06-20T04-28-54.json` passed normal: `1/1`, `5/5`.
+- Latest `19:47` failures were narrower: challenger and normal both stalled after `interprets_values=LIT`, with `solves_for_ismael` blocked while fallback repeated row-level instructions without the earned values.
+- Do not rerun full Sec 4 for this patch. The only remaining full release proof is a separately approved full Sec 4 core gate.

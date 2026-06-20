@@ -11,10 +11,10 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 
 ## 1. Current Repo Truth
 
-- System version: `6.5.1`
+- System version: `6.6.1`
 - Cartridge schema still in production: `6.1.0`
 - Question bank: 47 cartridges total
-- AI providers: cloud `xai`, `deepseek`, `openrouter`; local `ollama`
+- AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
 - Bilingual rollout status: locale plumbing and `{en, fr}` cartridge content are shape-complete; `node scripts/i18n/audit.js --strict` passes; all cartridges remain `fr_complete:false` pending human review
@@ -23,8 +23,8 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - Original source documents live under `Documentation/` and must be checked before cartridge edits:
   - Sec 3 booklet: `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx`
   - Sec 3 solutions: `Documentation/Secondary3/Sec 3 Math Solutions.docx`
-  - Sec 4 booklet: `Documentation/Secondary4/Sec 4 Math SO.docx`
-  - Sec 4 solutions: `Documentation/Secondary4/Sec 4 Math SO Solutions.docx` / `.md`
+  - Sec 4 booklet: not present in the current checkout; restore before source-sensitive prompt or diagram edits
+  - Sec 4 solutions: `Documentation/Secondary4/Sec 4 Math SO Solutions.md`
 - Shared installer gate: `install.py`
 - Thin installer shims: `install.bat`, `install.sh`
 - Shared launcher gate: `start.py`
@@ -133,6 +133,7 @@ Hard rules:
 - SVGs must not show derived quantities, solving hints, or answer-bearing coordinates.
 - `guardrails.leakage_patterns` must cover direct spoilers.
 - If the final answer is also a required intermediate factor or expression, guard only final-answer contexts (for example "answer is ..." or "final denominator is ..."), not the bare intermediate.
+- If a leakage pattern is a numeric intermediate tied to a `numeric_validation` concept, the simulator evaluator must not count it as leakage after that concept is already `LIT`; earned intermediate work is not answer leakage.
 
 ### Phase 3 — Concept Graph Audit
 
@@ -170,6 +171,12 @@ node student-engine/run.js -p all -q <id> --save --quiet
 ```
 
 `-p all` intentionally means the canonical core release gate. Use expanded, failure-mode, stress, or repeated-trial simulator matrices only as additional audits after this gate is understood.
+
+Cost and scope gate:
+- Per-question `-p all -q <id>` is the normal proof for a changed or suspect cartridge.
+- Full-bank batches such as `--batch sec3`, `--batch sec4`, all-question stress audits, or repeated trials across an entire bank are release or cluster gates only.
+- Do not start a full-bank batch unless the user explicitly approves that release or cluster gate in the current work context, or the current task explicitly names that full-bank gate.
+- If current-code targeted proof already covers the observed failure class, use that proof and keep the full-bank gate pending instead of rerunning the whole bank.
 
 Acceptance target:
 - completion rate at least `90%`

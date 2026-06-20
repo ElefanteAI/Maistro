@@ -39,6 +39,7 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | See the EN/FR bilingual rollout plan | [planning/i18n-bilingual-en-fr.md](planning/i18n-bilingual-en-fr.md) |
 | See the release-versioning adoption plan | [planning/release-versioning-adoption.md](planning/release-versioning-adoption.md) |
 | See the documentation strategy itself | [planning/documentation-strategy.md](planning/documentation-strategy.md) |
+| Tutoring insights / Tutor View / co-pilot gap research (6.6.1) | [planning/tutoring-insights-research-2026-06-20.md](planning/tutoring-insights-research-2026-06-20.md) |
 
 ## Migration state
 

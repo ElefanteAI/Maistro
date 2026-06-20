@@ -3,7 +3,7 @@
 > **Status**: draft — 2026-06-07; factual audit corrections applied 2026-06-08
 > **Audience**: réviseur fr-CA, responsable contenu, mainteneur MAESTRO
 > **Loading model**: browse-first
-> **Verification path**: `node scripts/i18n/audit.js --strict`; provenance inspectée dans `data/cartridges/sec*/`; release gate par `node scripts/i18n/audit.js --release`
+> **Verification path**: `node scripts/i18n/audit.js --strict`; provenance inspectée dans `data/cartridges/sec*/`; release gate par `node scripts/i18n/audit.js --strict --release`
 
 **Date:** 7 juin 2026
 **Adressé à:** Réviseur professionnel — Français québécois (fr-CA)
@@ -40,7 +40,7 @@ Le système MAESTRO (tuteur Socratique pour préparation CST) contient **47 cart
 3. node scripts/i18n/translate.js --batch   # Remplissage auto via Hermes ou fournisseur configuré
 4. node scripts/i18n/audit.js --strict      # Porte de qualité (shape-clean seulement)
 5. [HUMAIN] Révision pédagogique + marquage reviewed:true
-6. [SCRIPT] node scripts/i18n/audit.js --release # Porte finale (100% fr_complete)
+6. [SCRIPT] node scripts/i18n/audit.js --strict --release # Porte finale (audit strict + 100% fr_complete)
 ```
 
 **Où nous sommes:** Étape 4 terminée. Nous attendons l'étape 5.
@@ -111,6 +111,99 @@ Les entrées `llm:deepseek:deepseek-v4-pro` restent dans les cartouches comme hi
 - Longueurs de chaînes (certains SVG peuvent se casser si FR > EN)
 - Gate simulateur en français après révision humaine
 
+### Résumé du Triage IA — 2026-06-19
+
+**Couverture:** 237 champs bilingues ciblés dans 11 cartouches Sec 4 (`s4q05`, `s4q07`, `s4q08`, `s4q13`, `s4q17`, `s4q18`, `s4q20`, `s4q21`, `s4q22`, `s4q23`, `s4q24`).
+
+**Usage IA total:** 28 480 tokens DeepSeek `deepseek-v4-flash`.
+
+**Résultat global:** 0 problème bloquant confirmé.
+
+**Corrections appliquées:** 4 corrections mineures de style/formulation, toutes avec `reviewed:false` conservé:
+- `s4q18`: phrase de célébration rendue plus naturelle.
+- `s4q05`: deux occurrences de « ne sont pas zéro » corrigées en « ne sont pas égaux à zéro ».
+- `s4q13`: même correction de formulation.
+
+**Leçon de processus:** ne pas appliquer directement les suggestions IA. Chaque remarque doit être vérifiée contre le champ exact et le raisonnement mathématique avant modification.
+
+### Vérification IA Ciblée — 2026-06-19
+
+**Portée:** 46 champs bilingues à risque élevé dans les cartouches Sec 4 géométrie `s4q17` et `s4q18`:
+- énoncés, formules, conseils d'étude;
+- descriptions/formula explanations des concepts récemment corrigés;
+- messages de misconceptions liés aux angles, sinus, hauteurs et aires.
+
+**Modèle utilisé:** DeepSeek `deepseek-v4-flash`, thinking désactivé.
+
+**Usage mesuré:** 15 921 caractères d'entrée; 5 731 prompt tokens; 207 completion tokens; 5 938 tokens total.
+
+**Résultat IA:** `pass_with_minor_issues`
+- 0 problème bloquant.
+- 42 champs sans problème signalé.
+- 1 problème mineur de style: `s4q18.concepts.compares_totals.auto_celebrate` utilise « Résolution multi-triangle épique! », jugé un peu moins naturel pour un contexte scolaire québécois. Suggestion IA: « Belle résolution multi-triangle! ».
+
+**Décision:** après continuation autorisée, seule la correction stylistique mineure a été appliquée dans `s4q18.concepts.compares_totals.auto_celebrate.fr`: « Belle résolution multi-triangle! ». Aucun `reviewed:true` ni `fr_complete:true` ajouté. Cette vérification est une aide de triage, pas un remplacement de la révision humaine.
+
+### Vérification IA Ciblée — 2026-06-19 — S4Q07/S4Q23
+
+**Portée:** 38 champs bilingues à risque élevé dans:
+- `s4q07` — inéquation quadratique, signes `≥`, racines, intervalles et choix de réponse;
+- `s4q23` — tableau de billes, couleurs, points, système d'équations et interprétation finale.
+
+**Modèle utilisé:** DeepSeek `deepseek-v4-flash`, thinking désactivé.
+
+**Usage mesuré:** 13 549 caractères d'entrée; 4 612 prompt tokens; 448 completion tokens; 5 060 tokens total.
+
+**Résultat IA brut:** `pass_with_minor_issues`, 0 problème bloquant.
+
+**Vérification locale des remarques IA:**
+- `s4q07.problem_text`: faux positif. L'option D française conserve bien `D) ]-∞, -½] ∪ [2, +∞[`.
+- `s4q23.concepts.sets_up_system.formula_explanation`: pas une erreur de traduction. Le `24` correspond à `72 - 4×12`; EN et FR ont le même raccourci pédagogique.
+- `s4q23.concepts.solves_for_ismael.formula_explanation`: pas une erreur de traduction. `4(32) + 2(12)` signifie 4 billes jaunes à 32 points et 2 billes rouges à 12 points; EN et FR correspondent.
+
+**Décision:** aucune correction appliquée pour ce second lot. Leçon de processus: les suggestions IA doivent être vérifiées contre les champs exacts avant toute modification, car le modèle peut confondre une notation compacte avec une erreur.
+
+### Vérification IA Ciblée — 2026-06-19 — S4Q05/S4Q13/S4Q24
+
+**Portée:** 68 champs bilingues à risque élevé dans:
+- `s4q05` — multiplication d'expressions rationnelles, signes de facteurs, annulation;
+- `s4q13` — division d'expressions rationnelles, inversion de la deuxième fraction, dénominateur final;
+- `s4q24` — factorisation, annulation dans `A × B`, résolution de l'équation.
+
+**Modèle utilisé:** DeepSeek `deepseek-v4-flash`, thinking désactivé.
+
+**Usage mesuré:** 20 123 caractères d'entrée; 7 821 prompt tokens; 369 completion tokens; 8 190 tokens total.
+
+**Résultat IA:** `pass_with_minor_issues`, 0 problème bloquant.
+
+**Corrections appliquées après vérification locale:**
+- `s4q05.problem_text.fr`: « ne sont pas zéro » → « ne sont pas égaux à zéro ».
+- `s4q05.conversation_anchors.clarification_responses.restrictions.fr`: même correction de formulation.
+- `s4q13.problem_text.fr`: même correction de formulation.
+
+**Correction non appliquée:** la remarque sur « enlever les carrés » dans `s4q05` a été classée non bloquante et acceptable comme conseil de tutorat.
+
+**Validation après correction:** `node scripts/i18n/audit.js --strict`, `node scripts/check_keyword_matching.js`, et `git diff --check` passent.
+
+### Vérification IA Ciblée — 2026-06-19 — S4Q08/S4Q20/S4Q21/S4Q22
+
+**Portée:** 85 champs bilingues à risque élevé dans:
+- `s4q08` — corrélation linéaire, direction, force et choix de réponse;
+- `s4q20` — système aire/périmètre, dimensions du rectangle extérieur, lignes internes vs contour, couples solutions;
+- `s4q21` — figures équivalentes, périmètre, rejet des longueurs négatives, dimension manquante;
+- `s4q22` — factorisation de l'aire, soustraction de 6 aux dimensions, expression du périmètre.
+
+**Modèle utilisé:** DeepSeek `deepseek-v4-flash`, thinking désactivé.
+
+**Usage mesuré:** 28 061 caractères d'entrée; 9 242 prompt tokens; 50 completion tokens; 9 292 tokens total.
+
+**Résultat IA:** `pass`
+- 0 problème bloquant.
+- 0 problème mineur.
+- Aucune correction appliquée.
+
+**Décision:** les surfaces vérifiées ne nécessitent pas de triage IA supplémentaire avant révision humaine.
+
 ---
 
 ## Charge de Travail Estimée pour Révision
@@ -137,7 +230,7 @@ Les entrées `llm:deepseek:deepseek-v4-pro` restent dans les cartouches comme hi
 
 ### Pour l'Équipe Technique
 1. Récupère cartouches marquées `reviewed: true`
-2. Exécute `node scripts/i18n/audit.js --release` (tous les cartouches doivent avoir `fr_complete: true`)
+2. Exécute `node scripts/i18n/audit.js --strict --release` (tous les cartouches doivent avoir `fr_complete: true`)
 3. Prépare la release bilingue selon le processus SemVer
 4. Crée et pousse uniquement le tag de release prévu après validation complète
 

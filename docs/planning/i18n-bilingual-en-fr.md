@@ -1,20 +1,20 @@
 # Bilingual EN/FR Rollout (PRD)
 
-> **Status**: Phase 2 — shape-complete French draft, human review pending; factual audit corrections applied 2026-06-08. Authority: this PRD is the adoption record; the skill at `~/.hermes/skills/elefante/bilingual-i18n/SKILL.md` is the authoritative process.
+> **Status**: Phase 3 / diagnostic draft — shape-complete French content; Sec 3 French diagnostics green; release blocked by human review and `fr_complete:false`. Authority: this PRD is the adoption record; the skill at `~/.hermes/skills/elefante/bilingual-i18n/SKILL.md` is the authoritative process.
 >
 > **Audience**: maintainer, content author, Quebec-French reviewer.
 >
 > **Loading model**: browse-first (humans), trigger-first (when adding a cartridge or auditing translation).
 >
-> **Verification path**: `scripts/i18n/audit.js --strict` must exit 0; simulator gate must show ≥95% locale-correct turns under `fr` sessions.
+> **Verification path**: `scripts/i18n/audit.js --strict` must exit 0; final release gate is `scripts/i18n/audit.js --strict --release`; simulator gate must show >=95% locale-correct turns under `fr` sessions.
 
-## Execution state — 2026-06-08
+## Execution state — 2026-06-20
 
 This is the durable tracking surface for the French rollout. Do not create a parallel rollout tracker unless `docs/README.md` is first updated to route there.
 
 Current baseline:
 
-- App version: `6.5.1`.
+- App version: `6.6.1`.
 - Cartridge schema: `6.1.0`.
 - All 47 cartridges have shape-complete `{en, fr}` content.
 - `node scripts/release/bump_version.js --check` passes.
@@ -79,7 +79,7 @@ Sec 3 French flow-efficiency follow-up — s3q09 — 2026-06-18:
 - Direct probes now reject vague/missing-factor evidence while accepting source-valid forms.
 - Targeted proof: `student-engine/results/sim_s3q09_fr_normal-anxious-overconfident-messy-misconception-answer_fisher_2026-06-18T18-58-17.json` — `6/6`, `42/42`, all KPI rows passed, average stale-turn ratio `16%`, max stale streak `2`, `0` desync.
 - Follow-up proof after adding the four-side perimeter form: `student-engine/results/sim_misconception_s3q09_fr_2026-06-18T19-00-21.json` — `1/1`, `7/7`, `0` leakage/runtime/fail/premature/locale issues, verdict `pass`; one review-level desync remains from praised area arithmetic (`5120/81`) before final area.
-- Current bank total is `307` concepts. Do not rerun the whole Sec 3 French batch for this flow-only change unless a release gate explicitly requires a fresh aggregate artifact.
+- Current bank total is `309` concepts. Do not rerun the whole Sec 3 French batch for this flow-only change unless a release gate explicitly requires a fresh aggregate artifact.
 
 Active blocker:
 
@@ -215,7 +215,7 @@ The existing field is `"locale": "quebec"` (vague). Repurpose to `global_config.
 ## CI gate
 
 - `audit.js` runs on PR. Failing audit blocks merge.
-- Release tags require `audit.js --release` (every cartridge `fr_complete: true`).
+- Release tags require `audit.js --strict --release` (strict shape audit plus every cartridge `fr_complete: true`).
 - `cartridge_version` remains `6.1.0` across the current bilingual draft. Do not bump cartridges for app-only releases; use `--include-cartridges` only when a new cartridge schema change ships.
 
 ## Phasing

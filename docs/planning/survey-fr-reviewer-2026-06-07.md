@@ -3,7 +3,7 @@
 > **Status**: draft — 2026-06-07; factual audit corrections applied 2026-06-08
 > **Audience**: réviseur fr-CA et responsable contenu
 > **Loading model**: browse-first / review worksheet
-> **Verification path**: comparer le formulaire rempli aux cartouches, marquer `reviewed:true`, puis exécuter `node scripts/i18n/audit.js --release`
+> **Verification path**: comparer le formulaire rempli aux cartouches, marquer `reviewed:true`, puis exécuter `node scripts/i18n/audit.js --strict --release`
 
 **Réviseur:** ________________________
 **Date:** ________________________

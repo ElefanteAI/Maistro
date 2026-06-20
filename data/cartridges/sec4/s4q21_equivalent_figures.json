@@ -187,7 +187,11 @@
           "rectangle",
           "find x",
           "find y",
-          "dimensions"
+          "dimensions",
+          "(y+2)(x+4) = 612",
+          "2(x-y) + 2(x+5) = 98",
+          "2(x - y) + 2(x + 5) = 98",
+          "y = 2x - 44"
         ],
         "fr": [
           "système",
@@ -267,6 +271,20 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "misconceptions": {
+        "4x - 2y + 20 = 98": {
+          "en": "Careful with the second term: 2(x+5) expands to 2x+10, not 2x+20. The perimeter simplifies to 4x - 2y + 10 = 98, so y = 2x - 44.",
+          "fr": "Attention au deuxième terme : 2(x+5) donne 2x+10, pas 2x+20. Le périmètre se simplifie en 4x - 2y + 10 = 98, donc y = 2x - 44."
+        },
+        "y = 2x - 39": {
+          "en": "That comes from expanding 2(x+5) as 2x+20. It should be 2x+10, giving y = 2x - 44.",
+          "fr": "Cela vient du développement de 2(x+5) comme 2x+20. Ce devrait être 2x+10, ce qui donne y = 2x - 44."
+        },
+        "2x - 39": {
+          "en": "The constant should be -44, not -39. Use 2(x+5)=2x+10 when simplifying the perimeter.",
+          "fr": "La constante devrait être -44, pas -39. Utilise 2(x+5)=2x+10 en simplifiant le périmètre."
+        }
+      },
       "formula_explanation": {
         "en": "2(x−y) + 2(x+5) = 98\n4x − 2y + 10 = 98\n4x − 2y = 88\ny = 2x − 44",
         "fr": "2(x−y) + 2(x+5) = 98\n4x − 2y + 10 = 98\n4x − 2y = 88\ny = 2x − 44"

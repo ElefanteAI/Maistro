@@ -17,7 +17,7 @@ import {
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
-import { normalizeUnicode, keywordMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
+import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -106,6 +106,35 @@ const DEFAULT_PROVIDER_ID = PROVIDER_IDS.includes(providerCatalog.default_provid
 const DEEPSEEK_ALLOWED_MODEL = 'deepseek-v4-flash';
 const FORBIDDEN_DEEPSEEK_MODEL_RE = /\b(pro|reasoner|reasoning|thinking|r1)\b/i;
 const warnedForbiddenProviderModels = new Set();
+const DEFAULT_LOCAL_LLM_TIMEOUT_MS = 120000;
+const DEFAULT_LOCAL_MAX_TOKENS = 360;
+
+function positiveIntegerEnv(name) {
+  const raw = process.env[name];
+  if (!raw) return null;
+  const value = Number(raw);
+  return Number.isInteger(value) && value > 0 ? value : null;
+}
+
+function providerTimeoutEnv(provider) {
+  return `${String(provider || '').toUpperCase()}_TIMEOUT_MS`;
+}
+
+function llmRequestOptions(provider) {
+  const timeout = positiveIntegerEnv(providerTimeoutEnv(provider))
+    || positiveIntegerEnv('MAESTRO_LLM_TIMEOUT_MS')
+    || (provider === LOCAL_PROVIDER_ID ? DEFAULT_LOCAL_LLM_TIMEOUT_MS : null);
+  const options = {};
+  if (timeout) options.timeout = timeout;
+  if (provider === LOCAL_PROVIDER_ID) options.maxRetries = 0;
+  return Object.keys(options).length ? options : undefined;
+}
+
+function localMaxTokens() {
+  return positiveIntegerEnv('OLLAMA_MAX_TOKENS')
+    || positiveIntegerEnv('MAESTRO_LOCAL_MAX_TOKENS')
+    || DEFAULT_LOCAL_MAX_TOKENS;
+}
 
 function isPlaceholderKey(value) {
   return !value || value.toLowerCase().includes('placeholder');
@@ -242,6 +271,12 @@ function buildCompletionOptions(provider, options) {
       delete payload.temperature;
     }
   }
+  if (provider === 'xai') {
+    delete payload.tools;
+  }
+  if (provider === LOCAL_PROVIDER_ID && Number.isFinite(payload.max_tokens)) {
+    payload.max_tokens = Math.min(payload.max_tokens, localMaxTokens());
+  }
   return payload;
 }
 
@@ -291,6 +326,24 @@ function cleanLLMResponse(text) {
   return text.replace(/<think>[\s\S]*?<\/think>\s*/g, '').trim();
 }
 
+function isUnusableTutorReply(reply, options = {}) {
+  const raw = normalizeUnicode(reply || '').trim();
+  const text = raw.toLowerCase();
+  if (!text || text === 'i encountered an issue. please try again.') return true;
+
+  // Low-spec local models sometimes spend the token budget on concept_eval and
+  // leave only a short, non-actionable visible fragment after parsing.
+  if (raw.length < 120 && !/[?？]/.test(raw) && /[,;:]$/.test(raw)) return true;
+  if (raw.length < 400 && !/[?？]/.test(raw) && !/[.!)]$/.test(raw)) return true;
+  if (
+    options.provider === LOCAL_PROVIDER_ID
+    && Number(options.completionTokens || 0) >= Number(options.maxTokens || localMaxTokens())
+    && !/[?؟.!)]$/.test(raw)
+  ) return true;
+
+  return false;
+}
+
 // Strip concept_eval blocks from text (for non-chat responses like /api/start)
 function stripConceptEval(text) {
   return text.replace(/\n*```concept_eval\n[\s\S]*?```\s*/g, '').trim();
@@ -312,13 +365,43 @@ function buildPreMasteryLeakagePhrases(cart, locale = DEFAULT_LOCALE) {
     .sort((a, b) => b.length - a.length);
 }
 
+function numericPhraseVariants(value, locale = DEFAULT_LOCALE) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return [];
+  const variants = new Set([
+    String(number),
+    number.toFixed(2),
+    number.toFixed(1),
+    String(Math.round(number)),
+  ]);
+  if (locale === 'fr') {
+    for (const variant of [...variants]) variants.add(variant.replace('.', ','));
+  }
+  return [...variants];
+}
+
+function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT_LOCALE) {
+  if (!cart?.concepts || !session?.conceptStates) return new Set();
+  const phrases = new Set();
+  for (const [id, state] of Object.entries(session.conceptStates)) {
+    if (state !== 'LIT') continue;
+    const expected = cart.concepts[id]?.numeric_validation?.expected;
+    for (const phrase of numericPhraseVariants(expected, locale)) {
+      if (phrase.length >= 2) phrases.add(phrase);
+    }
+  }
+  return phrases;
+}
+
 function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE) {
   if (!reply || !cart || !session || session.litCount >= session.totalConcepts) return reply;
   let redacted = reply;
   const quotedReplacement = locale === 'fr' ? '"cet énoncé"' : '"that statement"';
   const inlineReplacement = locale === 'fr' ? 'ce résultat' : 'that result';
+  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale);
 
   for (const phrase of buildPreMasteryLeakagePhrases(cart, locale)) {
+    if (litExceptions.has(String(phrase || '').trim())) continue;
     const source = leakagePhraseSource(phrase);
     const phraseRegex = leakagePhraseRegExp(phrase, 'gi');
     if (!source || !phraseRegex) continue;
@@ -621,12 +704,15 @@ function conceptHasEvidence(node, studentMsg, locale = DEFAULT_LOCALE) {
   const enList = pickArray(node.evidence_keywords, 'en').value;
   const keywords = Array.from(new Set([...(localized || []), ...(enList || [])]));
   const matched = keywords.some(kw => keywordMatch(studentMsg, kw));
+  const numeric = node.numeric_validation
+    ? numericValueMatch(studentMsg, node.numeric_validation.expected, node.numeric_validation.tolerance)
+    : false;
   let patternMatch = false;
   if (node.validation_pattern) {
     try { patternMatch = new RegExp(node.validation_pattern).test(studentMsg); }
     catch { /* invalid regex in cartridge — skip */ }
   }
-  return matched || patternMatch;
+  return matched || numeric || patternMatch;
 }
 
 function lightConcept(session, id) {
@@ -674,6 +760,28 @@ function applyPendingConceptEvidence(session, cart) {
   return anyLit;
 }
 
+function conceptDependsOn(cart, conceptId, ancestorId, seen = new Set()) {
+  if (conceptId === ancestorId) return true;
+  if (seen.has(conceptId)) return false;
+  seen.add(conceptId);
+  const deps = cart.concepts?.[conceptId]?.depends_on || [];
+  return deps.some(dep => conceptDependsOn(cart, dep, ancestorId, seen));
+}
+
+function applyConcreteEvidenceToOpeningGoal(session, cart) {
+  const pending = ensurePendingConceptEvidence(session);
+  let anyLit = false;
+  for (const [id, node] of Object.entries(cart.concepts)) {
+    const isOpeningGoal = id === 'understands_goal' && Array.isArray(node.depends_on) && node.depends_on.length === 0;
+    if (!isOpeningGoal || session.conceptStates[id] !== 'BLOCKED') continue;
+    const hasChildEvidence = Object.keys(pending).some(childId => (
+      childId !== id && conceptDependsOn(cart, childId, id)
+    ));
+    if (hasChildEvidence && lightConcept(session, id)) anyLit = true;
+  }
+  return anyLit;
+}
+
 function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
   const cart = cartridgeCache.get(session.cartridgeId);
   ensurePendingConceptEvidence(session);
@@ -681,7 +789,6 @@ function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
 
   for (const [id, node] of Object.entries(cart.concepts)) {
     if (session.conceptStates[id] === 'LIT') continue;
-    if (conceptHasMisconception(node, studentMsg)) continue;
     if (!conceptHasEvidence(node, studentMsg, locale)) continue;
     if (session.conceptStates[id] === 'BLOCKED') {
       if (lightConcept(session, id)) {
@@ -692,6 +799,7 @@ function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
     }
   }
 
+  if (applyConcreteEvidenceToOpeningGoal(session, cart)) anyChanged = true;
   if (applyPendingConceptEvidence(session, cart)) anyChanged = true;
   return anyChanged;
 }
@@ -708,7 +816,9 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
 
   const localizedLeakage = pickArray(cart.guardrails?.leakage_patterns, locale).value;
   const canonicalLeakage = pickArray(cart.guardrails?.leakage_patterns, DEFAULT_LOCALE).value;
-  const guardrailPhrases = Array.from(new Set([...(localizedLeakage || []), ...(canonicalLeakage || [])]));
+  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale);
+  const guardrailPhrases = Array.from(new Set([...(localizedLeakage || []), ...(canonicalLeakage || [])]))
+    .filter(p => !litExceptions.has(String(p || '').trim()));
   const guardrailLines = guardrailPhrases
     .map(p => `  - "${p}"`)
     .join('\n');
@@ -730,6 +840,17 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
   const studyTip = pick(cart.study_tip, locale).value;
   const solutionPath = (Array.isArray(cart.solution_path) ? cart.solution_path : [])
     .map(s => pick(s, locale).value || s);
+  const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
+  const targetDescription = targetConcept ? (pick(targetConcept.description, locale).value || targetId) : '';
+  const targetFormula = targetConcept ? pick(targetConcept.formula_explanation, locale).value : '';
+  const targetRecovery = targetConcept ? conceptRecoveryScaffold(targetConcept, locale) : '';
+  const currentTargetBlock = targetId ? [
+    `First BLOCKED concept: ${targetId} — ${targetDescription}`,
+    targetFormula ? `Target scaffold for you only: ${targetFormula}` : null,
+    targetRecovery ? `Recovery scaffold for wrong, drifting, or no-progress replies: ${targetRecovery}` : null,
+    'Tutor this concept next. Do not move to later concepts until this one is LIT, unless the student independently gives correct later-concept evidence; then acknowledge briefly and return to this target.',
+    targetRecovery ? 'If the latest reply misses this checkpoint, correct the checkpoint briefly before asking one next micro-question.' : null,
+  ].filter(Boolean).join('\n') : 'No blocked concept remains.';
 
   return `${localePromptPrefix(locale)}You are MAESTRO, a Socratic math tutor for Quebec ${secondaryLevel} students.
 
@@ -762,6 +883,9 @@ ${solutionPath.map((s, i) => `${i + 1}. ${s}`).join('\n')}
 ## CONCEPT TRACKING
 The student must demonstrate understanding of each concept. Current states:
 ${stateLines}
+
+## CURRENT REQUIRED STEP
+${currentTargetBlock}
 
 Focus tutoring on 🔶 BLOCKED concepts — these are what the student should work on next.
 When the student demonstrates a concept (shows the right idea, uses key terms), it will be marked LIT.
@@ -828,6 +952,11 @@ function getNextBlockedConcept(cart, session) {
     }
   }
   return [null, null];
+}
+
+function conceptRecoveryScaffold(concept, locale = DEFAULT_LOCALE) {
+  const recovery = pick(concept?.recovery_scaffold, locale).value;
+  return typeof recovery === 'string' ? recovery.trim() : '';
 }
 
 function findBlockedMisconceptionReply(cart, session, message, locale = DEFAULT_LOCALE) {
@@ -937,7 +1066,9 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const lowerMessage = message.toLowerCase();
   const anchors = cart.conversation_anchors || {};
   const conceptDesc = concept ? (t(concept.description) || conceptId || '') : '';
+  const visibleConceptFocus = fr ? "l'étape en cours" : 'the current step';
   const conceptFormula = concept ? t(concept.formula_explanation) : null;
+  const recoveryScaffold = conceptRecoveryScaffold(concept, locale);
 
   // --- Misconception matching ---
   const misconceptionReply = findBlockedMisconceptionReply(cart, session, message, locale);
@@ -947,19 +1078,22 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const clarifications = anchors.clarification_responses || {};
   const conceptTopic = `${conceptId || ''} ${conceptDesc || ''}`.toLowerCase();
   const clarificationMatches = [];
-  for (const [key, response] of Object.entries(clarifications)) {
-    const keyTerms = key.replace(/_/g, ' ').toLowerCase();
-    const messageMentionsTopic = lowerMessage.includes(keyTerms)
-      || keyTerms.split(' ').every(tok => tok.length > 2 && lowerMessage.includes(tok));
-    const activeConceptMatchesTopic = conceptTopic.includes(keyTerms)
-      || keyTerms.split(' ').every(tok => tok.length > 2 && conceptTopic.includes(tok));
-    if (messageMentionsTopic && activeConceptMatchesTopic) {
-      const conceptKey = String(conceptId || '').toLowerCase();
-      let score = keyTerms.length / 100;
-      if (conceptKey.includes(key.toLowerCase())) score += 10;
-      if (conceptTopic.includes(keyTerms)) score += 2;
-      if (lowerMessage.includes(keyTerms)) score += 2;
-      clarificationMatches.push({ score, response });
+  const preferRecoveryForBlockedStep = Boolean(recoveryScaffold) && !progressed;
+  if (!preferRecoveryForBlockedStep) {
+    for (const [key, response] of Object.entries(clarifications)) {
+      const keyTerms = key.replace(/_/g, ' ').toLowerCase();
+      const messageMentionsTopic = lowerMessage.includes(keyTerms)
+        || keyTerms.split(' ').every(tok => tok.length > 2 && lowerMessage.includes(tok));
+      const activeConceptMatchesTopic = conceptTopic.includes(keyTerms)
+        || keyTerms.split(' ').every(tok => tok.length > 2 && conceptTopic.includes(tok));
+      if (messageMentionsTopic && activeConceptMatchesTopic) {
+        const conceptKey = String(conceptId || '').toLowerCase();
+        let score = keyTerms.length / 100;
+        if (conceptKey.includes(key.toLowerCase())) score += 10;
+        if (conceptTopic.includes(keyTerms)) score += 2;
+        if (lowerMessage.includes(keyTerms)) score += 2;
+        clarificationMatches.push({ score, response });
+      }
     }
   }
   if (clarificationMatches.length) {
@@ -975,8 +1109,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   if (progressed) {
     return [
       COPY.progressMade,
-      COPY.nextFocus(conceptDesc),
-      conceptFormula || COPY.useWhatYouHave,
+      COPY.nextFocus(visibleConceptFocus),
+      COPY.useWhatYouHave,
       COPY.nextValue,
     ].join('\n\n');
   }
@@ -995,8 +1129,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     if (stuckCount <= 1) {
       return [
         COPY.noWorries,
-        COPY.workingOn(conceptDesc),
-        conceptFormula || COPY.breakDown,
+        COPY.workingOn(visibleConceptFocus),
+        COPY.breakDown,
         COPY.giveItATry,
       ].join('\n\n');
     }
@@ -1004,12 +1138,12 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       const ns = anchors.novice_scaffold;
       return [
         t(ns.opening) || COPY.noviceFallbackOpen,
-        t(ns.first_question) || COPY.noviceFallbackQ(conceptDesc),
+        t(ns.first_question) || COPY.noviceFallbackQ(visibleConceptFocus),
         t(ns.options) || COPY.noviceFallbackOpts,
       ].join('\n\n');
     }
     return [
-      COPY.walkConcept(conceptDesc),
+      COPY.walkConcept(visibleConceptFocus),
       conceptFormula || COPY.restateRelationship,
       COPY.nowUsing,
     ].join('\n\n');
@@ -1031,9 +1165,16 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     return lines.join('\n\n');
   }
 
+  if (recoveryScaffold) {
+    return [
+      COPY.workingOn(visibleConceptFocus),
+      recoveryScaffold,
+    ].join('\n\n');
+  }
+
   return [
-    COPY.keepGoing(conceptDesc),
-    conceptFormula || COPY.useWhatYouHave,
+    COPY.keepGoing(visibleConceptFocus),
+    COPY.useWhatYouHave,
     COPY.nextValue,
   ].join('\n\n');
 }
@@ -1043,6 +1184,12 @@ const PREMATURE_COMPLETION_PATTERNS = [
   /\b(session|question) (is )?(complete|completed|done|over)\b/i,
   /\byou'?re (all set|done with this question)\b/i,
   /\bclick (?:\*\*)?next question/i,
+  /\bclique (?:\*\*)?next question/i,
+  /\bclique(?:z)? sur (?:\*\*)?next question/i,
+  /\b(question|session|séance) (est )?(compl[eé]t[eé]e|termin[eé]e|finie)\b/i,
+  /\btu as (compl[eé]t[eé]|termin[eé]) (cette )?question\b/i,
+  /\btu es (termin[eé]|fini)(e)? avec cette question\b/i,
+  /\bbonne continuation\b/i,
   /\bfinal reflection\b/i,
   /\breflection questions?\b/i,
   /\bbefore we wrap up\b/i,
@@ -1073,11 +1220,9 @@ function hasPrematureCompletionSignal(reply) {
 
 function buildPrematureCompletionRedirect(cart, session, locale = DEFAULT_LOCALE) {
   const copy = PREMATURE_COMPLETION_REDIRECT[locale] || PREMATURE_COMPLETION_REDIRECT.en;
-  const [conceptId, concept] = getNextBlockedConcept(cart, session);
-  const description = concept ? pick(concept.description, locale).value || conceptId : '';
   return [
     copy.notDone,
-    description ? copy.nextFocus(description) : copy.genericFocus,
+    copy.genericFocus,
     copy.question,
   ].join('\n\n');
 }
@@ -1113,7 +1258,7 @@ function parseConceptEval(rawReply) {
 }
 
 function llmJudgmentAllowedForConcept(id, node, message, locale = DEFAULT_LOCALE) {
-  if (id === 'cancels_common_factors') {
+  if (node?.llm_judge_requires_evidence === true || id === 'cancels_common_factors') {
     return conceptHasEvidence(node, message, locale);
   }
   return true;
@@ -1356,6 +1501,7 @@ app.post('/api/chat', async (req, res) => {
   const fellBack = cartridgeLocaleFellBack(cart, locale);
   const litAtTurnStart = session.litCount;
   const wasAllLitAtTurnStart = session.litCount === session.totalConcepts;
+  const [targetIdAtTurnStart] = getNextBlockedConcept(cart, session);
 
   const finalizeReply = (reply, mode, options = {}) => {
     const allLit = session.litCount === session.totalConcepts;
@@ -1428,7 +1574,7 @@ app.post('/api/chat', async (req, res) => {
       messages,
       temperature: 0.4,
       max_tokens: 1500,
-    }));
+    }), llmRequestOptions(activeProvider));
     const usage = normalizeTokenUsage(completion.usage, {
       provider: activeProvider,
       model,
@@ -1436,10 +1582,20 @@ app.post('/api/chat', async (req, res) => {
     });
 
     recordProviderSuccess(activeProvider);
-    const rawReply = cleanLLMResponse(completion.choices[0]?.message?.content || 'I encountered an issue. Please try again.');
+    const rawReply = cleanLLMResponse(completion.choices[0]?.message?.content || '');
 
     // Parse concept evaluation from LLM response
     const { reply, judgments } = parseConceptEval(rawReply);
+
+    if (isUnusableTutorReply(reply, {
+      provider: activeProvider,
+      completionTokens: usage.completion_tokens,
+      maxTokens: localMaxTokens(),
+    })) {
+      const progressed = advanceConcepts(session, message, locale);
+      const fallbackReply = buildLocalTutorReply(cart, session, message, locale, { progressed });
+      return finalizeReply(fallbackReply, 'local-fallback', { usage });
+    }
 
     // Always run keyword matching as a safety net
     advanceConcepts(session, message, locale);
@@ -1449,6 +1605,16 @@ app.post('/api/chat', async (req, res) => {
       // Re-scan keywords: LLM may have lit concepts that cascaded new ones
       // which match the same student message (e.g. "D" lights both parent + child)
       advanceConcepts(session, message, locale);
+    }
+
+    if (
+      activeProvider === LOCAL_PROVIDER_ID
+      && session.litCount === litAtTurnStart
+      && targetIdAtTurnStart
+      && conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
+    ) {
+      const fallbackReply = buildLocalTutorReply(cart, session, message, locale, { progressed: false });
+      return finalizeReply(fallbackReply, 'local-fallback', { usage });
     }
 
     return finalizeReply(reply, activeProvider, { usage });
@@ -1501,7 +1667,7 @@ app.post('/api/start', async (req, res) => {
         ],
         temperature: 0.6,
         max_tokens: 300,
-      }));
+      }), llmRequestOptions(activeProvider));
       usage = normalizeTokenUsage(completion.usage, {
         provider: activeProvider,
         model,
@@ -1509,6 +1675,11 @@ app.post('/api/start', async (req, res) => {
       });
       recordProviderSuccess(activeProvider);
       intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || buildLocalOpening(cart, locale);
+      if (isUnusableTutorReply(intro, {
+        provider: activeProvider,
+        completionTokens: usage.completion_tokens,
+        maxTokens: Math.min(300, localMaxTokens()),
+      })) intro = buildLocalOpening(cart, locale);
     } catch (err) {
       console.error(`${activeProvider} intro error:`, err.message);
       recordProviderFailure(activeProvider);

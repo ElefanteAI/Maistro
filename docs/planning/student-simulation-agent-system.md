@@ -1,6 +1,6 @@
 # Student Simulation Agent System
 
-> **Status**: Draft 2026-06-18
+> **Status**: Draft 2026-06-20
 > **Audience**: maintainer, evaluator, AI coding agent
 > **Loading model**: browse-first
 > **Verification path**: `docs/developer/student-simulator.md`, `student-engine/run.js`, saved simulator reports, and MAESTRO API responses
@@ -22,7 +22,7 @@ The MAESTRO Tutor Agent is not a standalone tutor. It is MAESTRO itself: the Nod
 
 ## Current Status
 
-As of 2026-06-18, the four-role system is partially implemented through the existing `student-engine/` framework.
+As of 2026-06-20, the four-role system is partially implemented through the existing `student-engine/` framework.
 
 | Role | Current status | Implementation |
 |---|---|---|
@@ -61,17 +61,19 @@ Current non-capabilities:
 - no baseline comparison command yet
 - no trend dashboard yet
 - no automatic fix application, by design
-- no accepted local Ollama tutor-quality baseline yet; corrected isolation probes with Ollama `llama3.1:8b` tutor plus DeepSeek synthetic student have passed S3Q05 and S4Q03 and completed S3Q01 with review risks, while S4Q25 exposed a deterministic signed-fraction misconception false positive and visible control-artifact leakage remains a measurement gap. Earlier all-Ollama probes are invalid for student-persona quality and should remain historical only.
+- local Ollama tutor quality is accepted for Sec 3 English hard gates from the saved full-batch proof. The 2026-06-20 full Sec 4 gate failed, known failed slices are green by targeted proof, and the next post-closure full Sec 4 core batch remains cost-gated and requires explicit current-context approval. Earlier all-Ollama probes are invalid for student-persona quality and should remain historical only.
 - no French release KPI proof yet because all cartridges remain `fr_complete:false` pending human review
-- no full-bank saved baseline across all 47 cartridges yet in the current worktree
+- no fresh post-latest-fix Sec 4 full-bank release gate yet; run that only with explicit current-context cost approval
 
 Current release blocker unrelated to the simulator implementation:
 
-- `node scripts/i18n/audit.js --release` fails until French human review marks cartridges complete.
+- `node scripts/i18n/audit.js --strict --release` fails until French human review marks cartridges complete.
 
 Current active focus:
 
-- Resume the Sec 3 English all-question simulation pass.
+- Sec 3 English hard gates are green from the saved full-batch proof; do not rerun the full Sec 3 bank unless a release proof or concrete shared-change signal requires it.
+- Sec 4 English former hard failures are green by current-code targeted proof; the fresh full Sec 4 core batch remains a release gate that requires explicit current-context cost approval.
+- Sec 4 release-gate cost estimate from the latest saved local-tutor full gate: about `4.0M-4.5M` total tokens, including about `1.1M` DeepSeek synthetic-student tokens if the MAESTRO tutor remains local Ollama.
 - Treat S3Q19 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
 - Treat S3Q18 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
 - Treat S3Q02 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
@@ -79,8 +81,8 @@ Current active focus:
 - Treat S3Q15 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
 - Treat S3Q17 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
 - Treat S3Q20 as fixed at the cartridge/documentation level with post-fix all-persona proof passed.
-- The original `critical` and `high` items from the saved Sec 3 English batch have targeted post-fix proofs. Remaining work is either medium-priority tutoring efficiency or a fresh full Sec 3 English rerun for current baseline proof.
-- Use the existing saved Sec 3 English batch report first to identify the next likely `high` item, then spend on a full rerun only when it answers a necessary proof question.
+- The original `critical` and `high` items from the saved Sec 3 English batch have targeted post-fix proofs. Remaining work is medium-priority tutoring efficiency unless a release gate is explicitly approved.
+- Use existing saved reports first to identify the next likely `high` item, then spend on a full rerun only when it answers a necessary proof question and has explicit current-context approval.
 - Keep token/API spend controlled: use saved reports and local deterministic checks before paid reruns.
 
 ## Authority
@@ -371,8 +373,8 @@ Bug reports should include:
 
 Nearest useful work:
 
-1. Decide whether to spend on a fresh full Sec 3 English batch after the targeted fixes.
-2. If not running the full batch yet, inspect remaining KPI `review` rows and medium-priority items one by one from the saved Sec 3 English learning report.
+1. Inspect remaining KPI `review` rows and medium-priority items one by one from saved reports.
+2. Spend on a fresh full-bank batch only for an explicit release or cluster gate with current-context cost approval.
 3. Convert any meaningful finding into a tracked `docs/debug/` issue when it requires a source or behavior change.
 4. Rerun the targeted question after each fix.
 5. Add `student-engine/report-bugs.js` or equivalent only if manual bug promotion becomes repetitive.
@@ -392,6 +394,96 @@ Later work:
 2. Add trend reports across runs.
 3. Add French simulation once French review is complete enough to make locale findings meaningful.
 4. Add a release matrix gate only after runtime cost and concurrency limits are controlled.
+
+## Build Operator Workflow (draft — NOT adopted)
+
+> **Status**: draft — NOT adopted (pilot before any enforcement in `AGENTS.md`, `docs/agent/`, or `.github/skills/maestro-v6/SKILL.md`)
+>
+> **Verification path**: same proof stack as shipped development — `maestro-v6` phases, `node student-engine/run.js`, `student-engine/report.js`, `node scripts/i18n/audit.js`, saved reports in `docs/debug/`
+
+### Question this section answers
+
+How should a coding agent **build or fix** MAESTRO (cartridges, server, UI, docs) without multi-agent ceremony, token waste, or drift from the requester's purpose — while reusing the four-role **test** system above only for proof, not as a build swarm?
+
+### Decision: WRITE-ONE
+
+One writer per request. Sequential MAESTRO work (source-first cartridge edits, leakage checks, simulator proof) does not benefit from parallel build agents; research and MAESTRO's own audit phases already serialize the work.
+
+```text
+Request
+  → rule router (regex / path / keyword — no LLM)
+  → [if ambiguous only: slim TriageAgent — JSON intent, entities, ambiguities]
+  → single operator (AGENTS.md + maestro-v6 Phases 0–6)
+  → script proof (run.js, report.js, i18n/release audits as applicable)
+  → [optional: clean-context review pass on the diff only]
+  → learn (docs/debug > skill pitfalls > Elefante search optional)
+```
+
+| Layer | Role | Notes |
+|---|---|---|
+| Rule router | Deterministic | Maps obvious requests (`fix S3Q12 leakage`, `bump patch`, `translate batch`) without an LLM call. |
+| TriageAgent | Optional (~20–30% of requests) | JSON shape like `UnderstandAgent`: `intent`, `entities`, `ambiguities`, `financial_constraints` replaced with MAESTRO intents (`cartridge_fix`, `simulator_proof`, `i18n_batch`, `release`, `doc_routing`). Ask one clarifying question when `ambiguities` is non-empty. |
+| Single operator | One writer | Loads `.github/skills/maestro-v6/SKILL.md` for how; does not spawn sub-builders. |
+| Script proof | Deterministic | KPI and leakage claims require saved simulator output or explicit gate commands — same contract as the Learning agent above. |
+| Review | Optional | Second pass with fresh context on the diff only; not a standing daily orchestrator. |
+| Learn | After verified fix | Write `docs/debug/` or append planning only when proof exists. |
+
+### Boundary: test swarm vs build workflow
+
+| | Test swarm (above) | Build workflow (this section) |
+|---|---|---|
+| Purpose | Evaluate MAESTRO tutoring quality | Change MAESTRO source or behavior |
+| Tutor under test | Real `server.js` API | N/A — operator edits repo |
+| Agent count | Four roles (partially implemented) | One operator |
+| Proof | `student-engine/` saved reports | Same reports + maestro-v6 audits |
+| Auto-fix | Forbidden by design | Human/agent applies smallest source-first patch |
+
+The Orchestrator / Optimizer and Learning roles are **proof and reporting**, not a panel that edits cartridges in parallel.
+
+### Anti-drift status block
+
+The operator keeps a short in-thread block (about eight lines), refreshed when scope shifts:
+
+```text
+PURPOSE: <why the requester cares — outcome, not activity>
+FOCUS:   <single measurable target for this session>
+TASK:    <exact next action>
+PROOF:   <command or saved report that will close the task>
+OUT:     <explicit non-goals for this session>
+```
+
+If `TASK` diverges from `PURPOSE`, stop and re-triage. Purpose is not the same as task.
+
+### Elefante (optional recall)
+
+- **Not authority.** On conflict, repo docs win: `docs/README.md` → `maestro-v6/SKILL.md` → `CHANGELOG.md` → `AGENTS.md`.
+- **Build-only recall:** search before repeating a solved mistake; write a lesson only after verified proof.
+- **Workflow must work with Elefante down** — no hard dependency on MCP memory for routing or proof.
+
+### Non-goals (rejected patterns)
+
+- Multi-agent **build** swarm (planner + implementer + reviewer + …) for routine cartridge or server work.
+- Standing master orchestrator with daily KPI gates independent of a concrete request.
+- Tiered ceremony (T0–T3) on every change.
+- Elefante as routing or proof authority.
+- TriageAgent / UnderstandAgent on every message.
+- LLM-based student personas as a substitute for `student-engine/` when claiming release proof.
+
+### Acceptance (pilot only)
+
+Adopt this build workflow only if a pilot shows:
+
+- lower token spend vs multi-agent attempts on the same cartridge-fix tasks;
+- no increase in leakage or i18n regressions vs single-operator baseline;
+- anti-drift block reduces scope creep without adding process overhead.
+
+Until then, shipped build rules remain `AGENTS.md` and `maestro-v6/SKILL.md` only.
+
+### Residual risk (build workflow)
+
+- Stale Elefante memory can contradict current cartridges — always verify against repo proof.
+- TriageAgent JSON can over-classify ambiguous requests and delay obvious fixes.
+- Optional review pass can duplicate maestro-v6 Phase 6 if not scoped to the diff only.
 
 ## Acceptance
 

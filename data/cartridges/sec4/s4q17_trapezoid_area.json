@@ -195,6 +195,7 @@
     "understands_goal",
     "finds_bc_and_ab",
     "finds_ab",
+    "sets_angle_d_sine_law",
     "finds_angle_d",
     "finds_bd",
     "finds_height",
@@ -213,10 +214,24 @@
           "parallel sides",
           "formula",
           "SOH CAH TOA",
+          "find BC and AB first",
+          "BC and AB first",
+          "use sine and cosine",
+          "sine and cosine",
+          "BC is opposite",
+          "AB is adjacent",
           "sin55 = BC/86",
           "sin 55 = BC/86",
+          "sin55° = BC / 86",
+          "sin(55) = BC / 86",
+          "BC = 86 * sin55",
+          "BC = 86 * sin(55)",
           "cos55 = AB/86",
           "cos 55 = AB/86",
+          "cos55° = AB / 86",
+          "cos(55) = AB / 86",
+          "AB = 86 * cos55",
+          "AB = 86 * cos(55)",
           "opposite/hypotenuse",
           "adjacent/hypotenuse",
           "right triangle ABC",
@@ -271,9 +286,14 @@
           "BC = 86 sin55",
           "BC = 86 sin(55",
           "BC = 86 times sin",
+          "BC = 86 * sin55",
+          "BC = 86 * sin(55",
           "86 sin55",
+          "86 * sin55",
+          "86 * sin(55",
           "86 × sin(55",
           "86 times sin(55",
+          "sin55° = BC / 86",
           "sin55 = BC/86",
           "sin 55 = BC/86"
         ],
@@ -342,9 +362,15 @@
           "AB = 86 cos55",
           "AB = 86 cos(55",
           "AB = 86 times cos",
+          "AB = 86 * cos55",
+          "AB = 86 * cos(55",
           "86 cos55",
+          "86 times cos55",
+          "86 * cos55",
+          "86 * cos(55",
           "86 × cos(55",
           "86 times cos(55",
+          "cos55° = AB / 86",
           "cos(55°) = AB/86",
           "cos55 = AB/86",
           "cos 55 = AB/86"
@@ -358,6 +384,7 @@
           "AB = 86 cos(55",
           "AB = 86 fois cos",
           "86 cos55",
+          "86 fois cos55",
           "86 × cos(55",
           "86 fois cos(55",
           "cos(55°) = AB/86",
@@ -379,6 +406,118 @@
         "fr": "cos(55°) = AB/86 → AB ≈ 49,33"
       }
     },
+    "sets_angle_d_sine_law": {
+      "description": {
+        "en": "sets up the sine law in triangle ABD and computes sin(D) ≈ 0.478",
+        "fr": "établit la loi des sinus dans le triangle ABD et calcule sin(D) ≈ 0,478"
+      },
+      "evidence_keywords": {
+        "en": [
+          "73/sin(135) = AB/sin(D)",
+          "73 / sin(135) = AB / sin(D)",
+          "sin(B)/AD = sin(D)/AB",
+          "sin(135°) over AD equals sin(angle D) over AB",
+          "AB/sin(D)",
+          "AB / sin(D)",
+          "sin(D) = AB * sin(135) / 73",
+          "sin(D) = AB × sin(135) / 73",
+          "sin(D) = AB times sin(135) / 73",
+          "sin(D) = AB times sin(135) divided by 73",
+          "sin(D) = AB * sin(B) / AD",
+          "AB * sin(B) / AD",
+          "AB * sin(135°) / AD",
+          "AB times sin(135) divided by 73",
+          "sin(D) = 49.3 * sin(135) / 73",
+          "sin(D) = 49.33 * sin(135) / 73",
+          "49.3 * sin(135) / 73",
+          "49.33 * sin(135) / 73",
+          "49 times 0.7071 / 73",
+          "49 * 0.7071 / 73",
+          "34.65 / 73",
+          "34.6 / 73",
+          "0.475",
+          "49.32 times 0.7071",
+          "49.32 * 0.7071",
+          "49.3 * 0.7071",
+          "49.33 * 0.7071",
+          "0.4775",
+          "0.4777",
+          "0.4778",
+          "0.478",
+          "sin(D) = 0.477",
+          "sin(D) ≈ 0.478",
+          "sine of angle D"
+        ],
+        "fr": [
+          "73/sin(135) = AB/sin(D)",
+          "73 / sin(135) = AB / sin(D)",
+          "sin(B)/AD = sin(D)/AB",
+          "sin(135°) sur AD égale sin(angle D) sur AB",
+          "AB/sin(D)",
+          "AB / sin(D)",
+          "sin(D) = AB * sin(135) / 73",
+          "sin(D) = AB × sin(135) / 73",
+          "sin(D) = AB fois sin(135) / 73",
+          "sin(D) = AB fois sin(135) divisé par 73",
+          "sin(D) = AB * sin(B) / AD",
+          "AB * sin(B) / AD",
+          "AB * sin(135°) / AD",
+          "AB fois sin(135) divisé par 73",
+          "sin(D) = 49,3 * sin(135) / 73",
+          "sin(D) = 49,33 * sin(135) / 73",
+          "49,3 * sin(135) / 73",
+          "49,33 * sin(135) / 73",
+          "49 fois 0,7071 / 73",
+          "49 * 0,7071 / 73",
+          "34,65 / 73",
+          "34,6 / 73",
+          "0,475",
+          "49,32 fois 0,7071",
+          "49,32 * 0,7071",
+          "49,3 * 0,7071",
+          "49,33 * 0,7071",
+          "0,4775",
+          "0,4777",
+          "0,4778",
+          "0,478",
+          "sin(D) = 0,477",
+          "sin(D) ≈ 0,478",
+          "sinus de l'angle D"
+        ]
+      },
+      "depends_on": [
+        "finds_ab"
+      ],
+      "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
+      "numeric_validation": {
+        "expected": 0.4778,
+        "tolerance": 0.005,
+        "feedback_if_wrong": "Use the sine law with AB opposite angle D and AD = 73 opposite 135°: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478."
+      },
+      "misconceptions": {
+        "sin(D) = 0.009": {
+          "en": "That uses only sin(135°) ÷ 73. In the sine law, AB is paired with angle D, so multiply by AB too: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
+          "fr": "Cela utilise seulement sin(135°) ÷ 73. Dans la loi des sinus, AB est associé à l'angle D, donc il faut aussi multiplier par AB : sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478."
+        },
+        "sin(D) = 0.55": {
+          "en": "Recheck the sine-law proportion and arithmetic: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
+          "fr": "Revérifie la proportion de la loi des sinus et le calcul : sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478."
+        },
+        "sin(D) = 0,55": {
+          "en": "Recheck the sine-law proportion and arithmetic: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
+          "fr": "Revérifie la proportion de la loi des sinus et le calcul : sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478."
+        }
+      },
+      "formula_explanation": {
+        "en": "sin(D)/49.33 = sin(135°)/73\nsin(D) ≈ 0.4778",
+        "fr": "sin(D)/49,33 = sin(135°)/73\nsin(D) ≈ 0,4778"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: in triangle ABD, side AB is opposite angle D, and side AD = 73 is opposite the 135° angle. Write the sine-law proportion that pairs those two sides and angles.",
+        "fr": "Point de contrôle : dans le triangle ABD, le côté AB est opposé à l'angle D, et le côté AD = 73 est opposé à l'angle de 135°. Écris la proportion de la loi des sinus qui associe ces deux côtés et angles."
+      }
+    },
     "finds_angle_d": {
       "description": {
         "en": "uses the sine law in triangle ABD to find angle D ≈ 28.54°",
@@ -386,30 +525,63 @@
       },
       "evidence_keywords": {
         "en": [
+          "28.4",
+          "28.47",
+          "28.48",
+          "28.49",
           "28.5",
+          "28.54",
           "28.55",
-          "sin d",
-          "sinD",
-          "0.478",
-          "angle d",
-          "73 / sin135",
-          "49.36 / sinD"
+          "28.6",
+          "28 degrees",
+          "around 28",
+          "D = 28",
+          "D is 28",
+          "angle D = 28",
+          "angle D is 28",
+          "sin^-1(0.47)",
+          "arcsin(0.47)",
+          "inverse sine of 0.47"
         ],
         "fr": [
+          "28,4",
+          "28,47",
+          "28,48",
+          "28,49",
           "28,5",
+          "28,54",
           "28,55",
-          "sin d",
-          "sinD",
-          "0,478",
-          "angle d",
-          "73 / sin135",
-          "49,36 / sinD"
+          "28,6",
+          "28 degrés",
+          "environ 28",
+          "D = 28",
+          "D est 28",
+          "angle D = 28",
+          "angle D est 28",
+          "sin^-1(0,47)",
+          "arcsin(0,47)",
+          "sinus inverse de 0,47"
         ]
       },
       "depends_on": [
-        "finds_ab"
+        "sets_angle_d_sine_law"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
+      "misconceptions": {
+        "sin(D) = 0.009": {
+          "en": "That uses only sin(135°) ÷ 73. In the sine law, AB is paired with angle D, so multiply by AB too: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478, then D ≈ 28.54°.",
+          "fr": "Cela utilise seulement sin(135°) ÷ 73. Dans la loi des sinus, AB est associé à l'angle D, donc il faut aussi multiplier par AB : sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478, puis D ≈ 28,54°."
+        },
+        "sin(D) = 0.55": {
+          "en": "Recheck the sine-law proportion and arithmetic: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478, so D ≈ 28.54°.",
+          "fr": "Revérifie la proportion de la loi des sinus et le calcul : sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478, donc D ≈ 28,54°."
+        },
+        "sin(D) = 0,55": {
+          "en": "Recheck the sine-law proportion and arithmetic: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478, so D ≈ 28.54°.",
+          "fr": "Revérifie la proportion de la loi des sinus et le calcul : sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478, donc D ≈ 28,54°."
+        }
+      },
       "formula_explanation": {
         "en": "sin(D)/49.33 = sin(135°)/73\nsin(D) ≈ 0.4778\nD ≈ 28.54°",
         "fr": "sin(D)/49,33 = sin(135°)/73\nsin(D) ≈ 0,4778\nD ≈ 28,54°"
@@ -426,38 +598,79 @@
           "29.25",
           "29.27",
           "29.3",
-          "bd",
-          "sin 16.5",
-          "sin 16.46",
-          "sine law",
-          "BD / sin",
-          "73 * sin"
+          "29.31",
+          "29.32",
+          "29.33",
+          "BD = 29",
+          "BD is 29",
+          "BD ≈ 29",
+          "BD about 29",
+          "73 times sin16.5",
+          "73 times sin(16.5",
+          "73 times sin16.4",
+          "73 times sin(16.4",
+          "73 times sin16.7",
+          "73 times sin(16.7",
+          "73 * sin16",
+          "73 * sin(16",
+          "73*sin16",
+          "73*sin(16"
         ],
         "fr": [
           "29,22",
           "29,25",
           "29,27",
           "29,3",
-          "bd",
-          "sin 16,5",
-          "sin 16,46",
-          "loi des sinus",
-          "BD / sin",
-          "73 * sin"
+          "29,31",
+          "29,32",
+          "29,33",
+          "BD = 29",
+          "BD est 29",
+          "BD ≈ 29",
+          "BD environ 29",
+          "73 fois sin16,5",
+          "73 fois sin(16,5",
+          "73 fois sin16,4",
+          "73 fois sin(16,4",
+          "73 fois sin16,7",
+          "73 fois sin(16,7",
+          "73 * sin16",
+          "73 * sin(16",
+          "73*sin16",
+          "73*sin(16"
         ]
       },
       "depends_on": [
         "finds_angle_d"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
       "numeric_validation": {
         "expected": 29.25,
-        "tolerance": 0.5,
-        "feedback_if_wrong": "Angle A = 180 − 135 − 28.54 = 16.46°. Then BD/sin(16.46°) = 73/sin(135°), so BD ≈ 29.25 cm."
+        "tolerance": 1,
+        "feedback_if_wrong": "Angle A = 180 − 135 − 28.54 = 16.46°. Then BD/sin(16.46°) = 73/sin(135°), so BD ≈ 29.25 cm. If you rounded angle D to 28°, BD should be about 30 cm."
+      },
+      "misconceptions": {
+        "BD = 113.4": {
+          "en": "That uses angle B as if it were between AB and AD. In this triangle, AD is opposite angle B, so use the sine law: first A = 180 - 135 - 28.54, then BD/sin(A) = 73/sin(135°).",
+          "fr": "Cela utilise l'angle B comme s'il était entre AB et AD. Dans ce triangle, AD est opposé à l'angle B, donc utilise la loi des sinus : d'abord A = 180 - 135 - 28,54, puis BD/sin(A) = 73/sin(135°)."
+        },
+        "BD^2 = AB^2 + AD^2": {
+          "en": "Cosine law with AB and AD would require the included angle between those two sides. Angle B is opposite AD, so this setup does not find BD here. Use the sine law after finding angle A.",
+          "fr": "La loi des cosinus avec AB et AD exigerait l'angle compris entre ces deux côtés. L'angle B est opposé à AD, donc cette démarche ne trouve pas BD ici. Utilise la loi des sinus après avoir trouvé l'angle A."
+        },
+        "cos(angle B)": {
+          "en": "Angle B is not the included angle between AB and AD. Since AD is opposite angle B, continue with the sine law to find BD.",
+          "fr": "L'angle B n'est pas l'angle compris entre AB et AD. Comme AD est opposé à l'angle B, continue avec la loi des sinus pour trouver BD."
+        }
       },
       "formula_explanation": {
         "en": "A = 16.46°\nBD/sin(16.46°) = 73/sin(135°)\nBD ≈ 29.25 cm",
         "fr": "A = 16,46°\nBD/sin(16,46°) = 73/sin(135°)\nBD ≈ 29,25 cm"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: once angle D is known, find angle A from the triangle sum. Then pair BD with angle A and AD = 73 with the 135° angle in the sine law.",
+        "fr": "Point de contrôle : une fois l'angle D connu, trouve l'angle A avec la somme des angles du triangle. Ensuite, associe BD à l'angle A et AD = 73 à l'angle de 135° dans la loi des sinus."
       }
     },
     "finds_height": {
@@ -468,55 +681,167 @@
       "evidence_keywords": {
         "en": [
           "21.75",
+          "21.72",
           "21.78",
+          "21.8",
+          "21.82",
+          "21.83",
+          "21.85",
           "21.9",
-          "height",
-          "19.5",
-          "19.55",
-          "473",
-          "474",
-          "478",
-          "BD² -",
-          "BD^2 -",
-          "pythagorean theorem"
+          "h = 21",
+          "h is 21",
+          "h = 21.72",
+          "h = 21.82",
+          "h ≈ 21.72",
+          "h ≈ 21.82",
+          "height = 21",
+          "height is 21",
+          "h² = 473",
+          "h² = 471",
+          "h² = 474",
+          "h² = 476",
+          "h² = 478",
+          "h^2 = 473",
+          "h^2 = 471",
+          "h^2 = 474",
+          "h^2 = 476",
+          "h^2 = 478",
+          "h = sqrt(BD² - offset²)",
+          "h = sqrt(BD^2 - offset^2)",
+          "height = sqrt(BD² - offset²)",
+          "height = sqrt(BD^2 - offset^2)",
+          "sqrt(BD² - offset²)",
+          "sqrt(BD^2 - offset^2)",
+          "h = sqrt(29.22² - 19.55²)",
+          "h = sqrt(29.22^2 - 19.55^2)",
+          "sqrt(29.22² - 19.55²)",
+          "sqrt(29.22^2 - 19.55^2)",
+          "h = sqrt(29.3² - 19.55²)",
+          "h = sqrt(29.3^2 - 19.55^2)",
+          "sqrt(29.3² - 19.55²)",
+          "sqrt(29.3^2 - 19.55^2)",
+          "sqrt(471",
+          "sqrt(473",
+          "sqrt(474",
+          "sqrt(476",
+          "sqrt(478",
+          "square root of 473",
+          "square root of 474",
+          "square root of 476",
+          "square root of 478"
         ],
         "fr": [
           "21,75",
+          "21,72",
           "21,78",
+          "21,8",
+          "21,82",
+          "21,83",
+          "21,85",
           "21,9",
-          "hauteur",
-          "19,5",
-          "19,55",
-          "473",
-          "474",
-          "478",
-          "BD² -",
-          "BD^2 -",
-          "théorème de Pythagore"
+          "h = 21",
+          "h est 21",
+          "h = 21,72",
+          "h = 21,82",
+          "h ≈ 21,72",
+          "h ≈ 21,82",
+          "hauteur = 21",
+          "hauteur est 21",
+          "h² = 473",
+          "h² = 471",
+          "h² = 474",
+          "h² = 476",
+          "h² = 478",
+          "h^2 = 473",
+          "h^2 = 471",
+          "h^2 = 474",
+          "h^2 = 476",
+          "h^2 = 478",
+          "h = sqrt(BD² - décalage²)",
+          "h = sqrt(BD^2 - décalage^2)",
+          "hauteur = sqrt(BD² - décalage²)",
+          "hauteur = sqrt(BD^2 - décalage^2)",
+          "sqrt(BD² - décalage²)",
+          "sqrt(BD^2 - décalage^2)",
+          "h = sqrt(29,22² - 19,55²)",
+          "h = sqrt(29,22^2 - 19,55^2)",
+          "sqrt(29,22² - 19,55²)",
+          "sqrt(29,22^2 - 19,55^2)",
+          "h = sqrt(29,3² - 19,55²)",
+          "h = sqrt(29,3^2 - 19,55^2)",
+          "sqrt(29,3² - 19,55²)",
+          "sqrt(29,3^2 - 19,55^2)",
+          "sqrt(471",
+          "sqrt(473",
+          "sqrt(474",
+          "sqrt(476",
+          "sqrt(478",
+          "racine carrée de 473",
+          "racine carrée de 474",
+          "racine carrée de 476",
+          "racine carrée de 478"
         ]
       },
       "depends_on": [
         "finds_bd"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
       "numeric_validation": {
         "expected": 21.75,
         "tolerance": 0.3,
         "feedback_if_wrong": "Offset = 90 − 70.45 = 19.55. Then h² = 29.25² − 19.55², so h ≈ 21.75 cm."
       },
+      "misconceptions": {
+        "BD * sin(45": {
+          "en": "That treats BD's 45° component as the trapezoid height. The source route uses the horizontal offset 90 − BC with BD as the hypotenuse: h² = BD² − (90 − BC)².",
+          "fr": "Cela traite la composante à 45° de BD comme la hauteur du trapèze. La démarche source utilise le décalage horizontal 90 − BC avec BD comme hypoténuse : h² = BD² − (90 − BC)²."
+        },
+        "BD times sin(45": {
+          "en": "That gives a component from BD, but the source height is found with the base offset: h² = BD² − (90 − BC)².",
+          "fr": "Cela donne une composante de BD, mais la hauteur source se trouve avec le décalage des bases : h² = BD² − (90 − BC)²."
+        },
+        "vertical component of BD": {
+          "en": "Do not use BD's vertical component directly here. First use the base offset 90 − BC, then apply Pythagorean theorem with BD.",
+          "fr": "N'utilise pas directement la composante verticale de BD ici. Utilise d'abord le décalage 90 − BC, puis applique Pythagore avec BD."
+        },
+        "height = 20.73": {
+          "en": "20.73 comes from a 45° component route. The source offset route gives h² = 29.25² − 19.55², so h is about 21.8 cm.",
+          "fr": "20,73 vient d'une démarche avec une composante à 45°. La démarche source donne h² = 29,25² − 19,55², donc h vaut environ 21,8 cm."
+        },
+        "height is 20.73": {
+          "en": "20.73 comes from a 45° component route. The source offset route gives h² = 29.25² − 19.55², so h is about 21.8 cm.",
+          "fr": "20,73 vient d'une démarche avec une composante à 45°. La démarche source donne h² = 29,25² − 19,55², donc h vaut environ 21,8 cm."
+        },
+        "height is BC": {
+          "en": "BC is one parallel base of the trapezoid, not the perpendicular height. Use the base offset 90 - BC with BD as the hypotenuse: h² = BD² - (90 - BC)².",
+          "fr": "BC est une base parallèle du trapèze, pas la hauteur perpendiculaire. Utilise le décalage 90 - BC avec BD comme hypoténuse : h² = BD² - (90 - BC)²."
+        },
+        "BD^2 = AB^2 + AD^2": {
+          "en": "That cosine-law setup treats angle B as if it were between AB and AD. Here AD is opposite angle B, so keep using the sine-law route for BD, then use the base offset to find the height.",
+          "fr": "Cette démarche avec la loi des cosinus traite l'angle B comme s'il était entre AB et AD. Ici, AD est opposé à l'angle B, donc garde la loi des sinus pour BD, puis utilise le décalage des bases pour trouver la hauteur."
+        }
+      },
       "formula_explanation": {
         "en": "Offset = 90 − 70.45 = 19.55\nh² = 29.25² − 19.55²\nh ≈ 21.75 cm",
         "fr": "Décalage = 90 − 70,45 = 19,55\nh² = 29,25² − 19,55²\nh ≈ 21,75 cm"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: do not use BD as the height directly. First find the horizontal offset between the bases, 90 - BC, then use BD as the hypotenuse of the small right triangle.",
+        "fr": "Point de contrôle : n'utilise pas BD directement comme hauteur. Trouve d'abord le décalage horizontal entre les bases, 90 - BC, puis utilise BD comme hypoténuse du petit triangle rectangle."
       }
     },
     "computes_area": {
       "description": {
-        "en": "calculates the area of trapezoid BCED as ≈ 1744.99 cm²",
-        "fr": "calcule l'aire du trapèze BCED comme ≈ 1744,99 cm²"
+        "en": "calculates the area of trapezoid BCED as ≈ 1744.99 cm², or ≈ 1757.48 cm² when using the source-rounded height",
+        "fr": "calcule l'aire du trapèze BCED comme ≈ 1744,99 cm², ou ≈ 1757,48 cm² avec la hauteur arrondie de la source"
       },
       "evidence_keywords": {
         "en": [
           "1744",
+          "1742",
+          "1742.5",
+          "1743",
           "1744.89",
           "1744.9",
           "1744.99",
@@ -524,15 +849,51 @@
           "1747",
           "1747.3",
           "1747.30",
+          "1748",
           "1749",
+          "1750",
+          "1750.5",
+          "1751",
+          "1752.9",
+          "1752.92",
+          "1753",
+          "1757",
+          "1757.4",
+          "1757.47",
+          "1757.48",
+          "1757.5",
+          "1758",
+          "3514.95",
           "0.5 * (70.45 + 90)",
+          "(70.45 + 90) / 2 * 21.72",
+          "(70.4 + 90) * 21.8 / 2",
+          "(70.45 + 90) * 21.85 / 2",
+          "(70.5 + 90) * 21.9 / 2",
+          "(70.45 + 90) / 2 * 21.82",
+          "(70.5 + 90) / 2 * 21.9",
           "(70.45 + 90) * 21.75",
+          "(70.45 + 90) * 21.85",
+          "(70.5 + 90) * 21.9",
           "160.45 * 21.75",
+          "160.45 * 21.85",
+          "160.5 * 21.9",
+          "160.4 * 21.8",
+          "80.2 * 21.8",
+          "80.25 * 21.9",
+          "80.25 times 21.9",
+          "area = (70.4 + 90)",
+          "area = (70.45 + 90)",
+          "area = (70.5 + 90)",
+          "80.225 * 21.72",
+          "80.225 * 21.82",
           "80.225 * 21.78",
           "80.225 times 21.75"
         ],
         "fr": [
           "1744",
+          "1742",
+          "1742,5",
+          "1743",
           "1744,89",
           "1744,9",
           "1744,99",
@@ -540,11 +901,44 @@
           "1747",
           "1747,3",
           "1747,30",
+          "1748",
           "1749",
+          "1750",
+          "1750,5",
+          "1751",
+          "1752,9",
+          "1752,92",
+          "1753",
+          "1757",
+          "1757,4",
+          "1757,47",
+          "1757,48",
+          "1757,5",
+          "1758",
           "1 749",
+          "3514,95",
           "0,5 * (70,45 + 90)",
+          "(70,45 + 90) / 2 * 21,72",
+          "(70,4 + 90) * 21,8 / 2",
+          "(70,45 + 90) * 21,85 / 2",
+          "(70,5 + 90) * 21,9 / 2",
+          "(70,45 + 90) / 2 * 21,82",
+          "(70,5 + 90) / 2 * 21,9",
           "(70,45 + 90) * 21,75",
+          "(70,45 + 90) * 21,85",
+          "(70,5 + 90) * 21,9",
           "160,45 * 21,75",
+          "160,45 * 21,85",
+          "160,5 * 21,9",
+          "160,4 * 21,8",
+          "80,2 * 21,8",
+          "80,25 * 21,9",
+          "80,25 fois 21,9",
+          "aire = (70,4 + 90)",
+          "aire = (70,45 + 90)",
+          "aire = (70,5 + 90)",
+          "80,225 * 21,72",
+          "80,225 * 21,82",
           "80,225 * 21,78",
           "80,225 fois 21,75"
         ]
@@ -554,18 +948,33 @@
         "finds_bc_and_ab"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
       "auto_celebrate": {
-        "en": "Excellent. You used right-triangle trig, the sine law, and the trapezoid formula to get ≈ 1744.99 cm².",
-        "fr": "Excellent. Tu as utilisé la trigonométrie dans un triangle rectangle, la loi des sinus et la formule d'aire du trapèze pour obtenir ≈ 1744,99 cm²."
+        "en": "Excellent. You used right-triangle trig, the sine law, and the trapezoid formula. With the precise height, the area is ≈ 1744.99 cm²; with the source-rounded height, it is ≈ 1757.48 cm².",
+        "fr": "Excellent. Tu as utilisé la trigonométrie dans un triangle rectangle, la loi des sinus et la formule d'aire du trapèze. Avec la hauteur précise, l'aire est ≈ 1744,99 cm²; avec la hauteur arrondie de la source, elle est ≈ 1757,48 cm²."
+      },
+      "misconceptions": {
+        "area = 1724": {
+          "en": "That area comes from a height near 21.5 cm, which is too low. Recheck the height with the base offset: h² = 29.25² − 19.55², so h ≈ 21.75 cm and the area is about 1744.99 cm².",
+          "fr": "Cette aire vient d'une hauteur près de 21,5 cm, qui est trop basse. Revérifie la hauteur avec le décalage des bases : h² = 29,25² − 19,55², donc h ≈ 21,75 cm et l'aire vaut environ 1744,99 cm²."
+        },
+        "height = 21.5": {
+          "en": "A height of 21.5 cm is a bit too low from rounding BD and the base offset. Use h² = 29.25² − 19.55², so h ≈ 21.75 cm before applying the trapezoid area formula.",
+          "fr": "Une hauteur de 21,5 cm est un peu trop basse à cause de l'arrondissement de BD et du décalage. Utilise h² = 29,25² − 19,55², donc h ≈ 21,75 cm avant d'appliquer la formule d'aire du trapèze."
+        },
+        "hauteur = 21,5": {
+          "en": "A height of 21.5 cm is a bit too low from rounding BD and the base offset. Use h² = 29.25² − 19.55², so h ≈ 21.75 cm before applying the trapezoid area formula.",
+          "fr": "Une hauteur de 21,5 cm est un peu trop basse à cause de l'arrondissement de BD et du décalage. Utilise h² = 29,25² − 19,55², donc h ≈ 21,75 cm avant d'appliquer la formule d'aire du trapèze."
+        }
       },
       "numeric_validation": {
         "expected": 1744.99,
-        "tolerance": 5,
-        "feedback_if_wrong": "Area = (70.45 + 90) × 21.75 / 2 ≈ 1744.99 cm²."
+        "tolerance": 15,
+        "feedback_if_wrong": "Area = (70.45 + 90) × 21.75 / 2 ≈ 1744.99 cm². If using the source-rounded height 21.9, the same formula gives ≈ 1757.48 cm²."
       },
       "formula_explanation": {
-        "en": "Area = (BC + DE) × h / 2\n= (70.45 + 90) × 21.75 / 2\n≈ 1744.99 cm²",
-        "fr": "Aire = (BC + DE) × h / 2\n= (70,45 + 90) × 21,75 / 2\n≈ 1744,99 cm²"
+        "en": "Area = (BC + DE) × h / 2\n= (70.45 + 90) × 21.75 / 2\n≈ 1744.99 cm²\nUsing the source-rounded height 21.9 gives ≈ 1757.48 cm².",
+        "fr": "Aire = (BC + DE) × h / 2\n= (70,45 + 90) × 21,75 / 2\n≈ 1744,99 cm²\nAvec la hauteur arrondie de la source 21,9, on obtient ≈ 1757,48 cm²."
       }
     }
   },
