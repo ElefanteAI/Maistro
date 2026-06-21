@@ -41,7 +41,7 @@ No fallback metadata means the returned localized fields were available in the r
 
 `POST /api/start` and `POST /api/chat` return a server-owned `analytics` object. The browser should render this object instead of deriving session health from local UI counters.
 
-The analytics object is in-memory only, tied to `session_id + cartridge_id`, and is reset by `/api/start` or `/api/reset/:id`. It stores counters, not student text.
+Live analytics are tied to `session_id + cartridge_id` and reset by `/api/start` or `/api/reset/:id`. Completed sessions may also produce persisted session insight snapshots when `MAESTRO_SESSION_INSIGHTS_ENABLED` is not `false`. Both live analytics and persisted snapshots store counters, concept states, and event metadata only — not student message text or chat history.
 
 ```json
 {
@@ -119,6 +119,64 @@ Definitions are shared with `lib/session-metrics.js` and `student-engine/evaluat
 ### Session export
 
 `GET /api/session/export?session_id=&cartridge_id=&locale=` returns a tutor-safe JSON snapshot: final `analytics`, `concept_states`, `events[]` (counter-only), and mode totals. No `history` or student message text. See [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) for the response schema.
+
+Missing sessions return `404`; the export endpoint does not create a new session.
+
+### Persisted session insight reports
+
+Phase C of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) persists a completed-session snapshot on `session_complete:true`.
+
+Storage defaults:
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `MAESTRO_SESSION_INSIGHTS_ENABLED` | enabled unless set to `false` | Enables counter-only snapshot persistence |
+| `MAESTRO_SESSION_INSIGHT_DIR` | `data/session-insights/` | Local JSON snapshot directory |
+
+Snapshot files are runtime artifacts and are ignored by git. They are session insight snapshots, not a chat archive.
+
+`GET /api/session/report?session_id=&cartridge_id=` returns a persisted `maestro-session-insight-v1` snapshot after completion:
+
+```json
+{
+  "schema": "maestro-session-insight-v1",
+  "session_id": "session-1710765432100",
+  "cartridge_id": "s4q04",
+  "student_id": "local-student-id",
+  "student_label": null,
+  "source": "session_complete",
+  "completed_at": "2026-06-21T12:00:00.000Z",
+  "analytics": {},
+  "concept_states": {},
+  "concept_states_summary": { "LIT": 3, "BLOCKED": 0, "UNLIT": 0 },
+  "mastery_summary": { "lit": 3, "total": 3, "percent": 100, "completed": true },
+  "modes_summary": {},
+  "events": []
+}
+```
+
+`GET /api/tutor/sessions?student_id=&cartridge_id=&limit=` returns summary rows for the Tutor View History tab. The response excludes full events and transcripts:
+
+```json
+{
+  "sessions": [
+    {
+      "session_id": "session-1710765432100",
+      "cartridge_id": "s4q04",
+      "student_id": "local-student-id",
+      "completed_at": "2026-06-21T12:00:00.000Z",
+      "mastery_summary": { "percent": 100, "completed": true },
+      "turns": { "student": 1 },
+      "interventions": {},
+      "quality": {}
+    }
+  ],
+  "meta": {
+    "persistence": "session insight snapshots",
+    "includes_transcripts": false
+  }
+}
+```
 
 Additional analytics fields also shipped on live responses:
 

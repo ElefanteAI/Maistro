@@ -31,14 +31,14 @@ What does MAESTRO already capture and surface for **human tutoring insights** (T
 
 MAESTRO **does** ship a tutoring-insights surface: **Tutor View** (`public/index.html`) plus **server-owned session `analytics`** (`server.js` → `buildSessionAnalytics()` on `/api/start` and `/api/chat`). This is real, running product — not aspirational.
 
+Implementation update (2026-06-21): Phase A/B/C are now shipped in the PRD. MAESTRO has live Tutor View analytics, deterministic event counters, shared simulator/live metrics, counter-only session export, and completed-session insight snapshots retrievable after restart. The remaining gaps are roster/push signals, topic rollups, and tutor action controls.
+
 The problem is **not** absence of a tutor UI. The problems are:
 
-1. **Thin surfacing** — the API computes rich analytics; Tutor View renders roughly 40% of them.
-2. **Poor retention** — per-turn pedagogical truth (LLM judgments, misconception hits, evidence paths) is computed then discarded; only aggregates survive.
-3. **Split instrumentation** — release QA metrics (simulator) and live session health (Tutor View) use different vocabulary (`stale` vs `idle`) and thresholds; maintainers see desync/leakage; live human tutors do not.
-4. **No persistence** — Hydro V1 co-pilot requires cross-session memory; MAESTRO sessions are in-memory only.
-5. **No human action plane** — watch-only; no intervene, flag, resume, or export for a human tutor workflow.
-6. **Product/documentation mismatch** — docs label the concept tracker “developer-only”; the UI labels the toggle “Tutor” and exposes it without authentication.
+1. **No roster / push layer** — completed snapshots exist, but there is no multi-student prioritization or follow-up workflow yet.
+2. **No topic rollup** — cartridge `concept_tag` exists, but saved snapshots are not aggregated by topic.
+3. **No human action plane** — watch/history only; no intervene, flag, resume, or coach-inject workflow.
+4. **Product/documentation mismatch risk** — the Tutor View toggle remains unauthenticated; deployment mode or role gating is still unresolved.
 
 **Correct product direction:** extend **Tutor View + `analytics` API + concept graph + cartridge `concept_tag`** into a persisted co-pilot layer. Do not build a separate greenfield “dashboard” or school LMS.
 
@@ -63,13 +63,13 @@ Documented V1 scope:
 
 > Quebec CST Socratic tutor on real exam problems; concept dependency graph; guides without giving answers.
 
-Explicit constraints: **no database**, sessions **in-memory**, does **not store student data** (as currently documented).
+Current constraint after Phase C: live chat sessions remain in memory and MAESTRO does not store chat transcripts. Completed sessions can persist local counter-only insight snapshots for Tutor View history.
 
 ### Synthesis (purpose Codex and planners must hold)
 
 **One sentence:** Help students prep for CST exams via Socratic tutoring **while giving a human tutor enough visibility to coach and follow up** — not replace the human.
 
-MAESTRO built the **engine + content** slice strongly (~70%). The **co-pilot product slice** is partial (~30%): live observability exists; persistence, aggregation, and human-action workflows do not.
+MAESTRO built the **engine + content** slice strongly (~70%). The **co-pilot product slice** is partial: live observability and completed-session persistence now exist; roster aggregation and human-action workflows do not.
 
 ---
 
@@ -195,17 +195,17 @@ POST /api/chat   → data.analytics     → state.sessionAnalytics
 | Data | Captured? | Survives turn? | Tutor View? |
 |------|-----------|----------------|-------------|
 | Concept states | Yes | Until reset | Yes |
-| Turn aggregates | Yes | Yes | Partial |
-| Per-turn event log | **No** | — | — |
-| Concept lit timing / path | **No** | Discarded | — |
+| Turn aggregates | Yes | Yes; persisted on completion | Yes |
+| Per-turn event log | Yes | In memory; persisted on completion | Summary/history |
+| Concept lit timing / path | Concept-lit timing yes; evidence path no | Events persisted; evidence path discarded | Summary/history |
 | LLM `concept_eval` | Ephemeral | **Discarded** | — |
-| Misconception key | Ephemeral | **Never logged** | — |
+| Misconception key | Yes | Events persisted | Count/history |
 | Evidence path | Ephemeral | **Never logged** | — |
-| `stuckCounts` / hint tier | Yes | In-memory | **No** |
-| Disengagement triggers | Yes (chat) | **Not counted** | — |
+| `stuckCounts` / hint tier | Yes | Count/tier persisted | Yes |
+| Disengagement triggers | Yes | Count persisted | Yes |
 | Chat transcript | ≤30 msgs | Partial | DOM only |
 | Guardrail turns | Omitted from `history` | — | — |
-| Token usage | Per response | **Not rolled up** | — |
+| Token usage | Per response | Rolled up in analytics | Yes |
 
 **Events recorded vs lost per turn:**
 
@@ -227,11 +227,11 @@ POST /api/chat   → data.analytics     → state.sessionAnalytics
 |-----------------|---------------|-----|
 | Socratic tutor | Built | — |
 | Real CST questions | 47 cartridges | — |
-| Human watches live session | Tutor View | Under-wired, under-documented |
+| Human watches live session | Tutor View + analytics + History tab | Role gating / remote observe not built |
 | Leveled hints visible to human | Engine (`stuckCounts`) | Not in analytics/UI |
 | Weakness / error patterns | `misconceptions` in cartridges | No aggregation for human |
 | Who needs a push | AI gets signals | Human does not |
-| Cross-session tutor dashboard | — | No persistence |
+| Cross-session tutor dashboard | Completed-session History tab + persisted snapshots | No roster/push dashboard |
 | Topic mastery rollup | `concept_tag` per cartridge | No aggregation |
 | U/P/E phase KPIs | Finer concept DAG | No coarse display mapping |
 | School mastery proof | — | Simulator ≠ student evidence |
@@ -508,12 +508,12 @@ Roll up saved snapshots by cartridge `concept_tag`. Export CSV/JSON for pilot cu
 | Live concept progress for human watching | Tutor View tracker + ring | Focus not analytics-driven | Phase A |
 | Session flow / momentum | API idle/streaks; UI partial | Productive, max streak, pending hidden | Phase A |
 | Leveled hints visible to human | `stuckCounts` in engine | Not in API/UI | Phase B |
-| Misconception / weakness signals | Runtime + cartridges | No tutor log | Phase B |
-| Engagement / disengagement | Chat responses | Not counted for human | Phase B |
+| Misconception / weakness signals | Runtime + cartridges + event counters | No cross-session aggregation | Phase B shipped; D/E next |
+| Engagement / disengagement | Chat responses + event counters | No roster/push trigger | Phase B shipped; D next |
 | Who needs push (roster) | — | No identity/roster | Phase D |
 | Topic mastery across questions | `concept_tag` | No rollup | Phase E |
 | U/P/E / DaDIT display | Concept DAG | No coarse phase label | Optional map on `concept_order` indices |
-| Cross-session tutor dashboard | Tutor View = one session | No persistence | Phase C |
+| Cross-session tutor dashboard | Completed-session History tab + persisted snapshots | No roster/push dashboard | Phase C shipped; D next |
 | School/board mastery proof | Simulator QA only | Wrong instrument | Phase C+E export; not sim batches |
 | Human intervention | Watch only | No actions | Phase F |
 | Weakness → next question | 47 fixed cartridges | No routing | Suggest by unlit `concept_tag` in Tutor View |
@@ -539,7 +539,7 @@ Roll up saved snapshots by cartridge `concept_tag`. Export CSV/JSON for pilot cu
 
 ## 12. Residual risk
 
-- **Privacy:** Any persistence phase requires explicit scope (snapshots vs transcripts) and Quebec Law 25 review — out of scope for this research doc but blocking for Phase C production.
+- **Privacy:** Phase C persistence is scoped to snapshots, not transcripts. Any real deployment using identifiable `student_id` or `student_label` still requires Quebec Law 25 review and a retention policy.
 - **Gaming:** Exposing more insight to tutors without role gating still leaves student self-toggle risk until deployment mode or auth exists.
 - **Metric regression:** Phase B shared metrics must not change `lightConcept` timing or Socratic boundaries; simulator gate required on touched cartridges.
 - **Docx originals unread in this pass:** Hydro `.docx` files on external volume were not re-extracted byte-for-byte; alignment relies on prior extraction + MAESTRO repo evidence. Re-verify before contractual or investor-facing claims.
@@ -553,12 +553,12 @@ Roll up saved snapshots by cartridge `concept_tag`. Export CSV/JSON for pilot cu
 - [x] Consolidated “not doing right” list.
 - [x] Seamless phased extension plan anchored on Tutor View + analytics.
 - [x] Prior agent Tutor View conflation error recorded.
-- [x] Follow-up adopted PRD for Phase A/B implementation — [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md).
+- [x] Follow-up adopted PRD for Phase A/B/C implementation — [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md).
 
 ---
 
 ## 14. Implementation PRD
 
-**Adopted:** [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) — Phase A (wire analytics + session export) and Phase B (deterministic event counters). Corrected priorities: metrics-first, local `llama3.1:8b` tutor default, French secondary, Sec 4 no full reruns; synthetic student = cloud/dev only, Ollama = tutor only.
+**Adopted:** [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) — Phase A (wire analytics + session export), Phase B (deterministic event counters), and Phase C (counter-only completed-session persistence). Corrected priorities: metrics-first, local `llama3.1:8b` tutor default, French secondary, Sec 4 no full reruns; synthetic student = cloud/dev only, Ollama = tutor only.
 
 **This file remains the canonical research record** for tutoring insights gap analysis on MAESTRO 6.6.1. The PRD is the canonical implementation adoption record.

@@ -81,7 +81,7 @@ Provider defaults and UI metadata are centralized in `data/providers/llm.json`. 
 - **Tracks** conceptual mastery via a live dependency graph (⬜ Unlit → 🔶 Blocked → ✅ Lit) → [Concept engine](docs/technical/architecture.md#the-concept-tracker)
 - **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
 
-**What it does NOT do**: calculate answers, grade work, store student data, or generate new problems. All 47 questions are hand-crafted from real exam materials.
+**What it does NOT do**: calculate answers, grade work, store chat transcripts, or generate new problems. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. All 47 questions are hand-crafted from real exam materials.
 
 ---
 
@@ -195,7 +195,7 @@ MAESTRO/
 | **Frontend** | Vanilla HTML/CSS/JS — single file, zero build tools |
 | **LLM** | xAI, DeepSeek, OpenAI, OpenRouter, or Ollama via OpenAI-compatible API |
 | **Math rendering** | KaTeX (CDN) |
-| **Data format** | JSON cartridges — self-contained, no database |
+| **Data format** | JSON cartridges; optional local JSON session-insight snapshots, no database |
 | **Dependencies** | 4 npm packages: `express`, `cors`, `dotenv`, `openai` |
 
 ---

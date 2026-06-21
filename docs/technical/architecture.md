@@ -130,7 +130,7 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 | Decision | Rationale |
 |---|---|
 | **Single HTML file, no build step** | Opens in any browser — no Node.js or build tools needed for the frontend |
-| **In-memory sessions** | No database; student data never persists (privacy by design) |
+| **In-memory live sessions + counter-only snapshots** | Live chat state stays in memory; completed sessions may persist local insight snapshots without transcript text |
 | **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
 | **Multi-provider LLM runtime** | Local Ollama default for cost control, with cloud providers for development comparison and proof |
@@ -140,16 +140,17 @@ The server injects a "forbidden phrases" list into the AI's system prompt — th
 
 ## Sessions
 
-Sessions are **ephemeral** — they live in server memory and are lost when the server restarts. There is no database. This is intentional: no student data is ever stored permanently.
+Live sessions are **ephemeral** — chat state lives in server memory and is lost when the server restarts. Completed sessions may persist local JSON insight snapshots for Tutor View history. These snapshots are counters, concept states, and event metadata only; they are not a transcript archive.
 
 - Each session is keyed by `sessionId + cartridgeId`
 - Conversation history is capped at 30 messages (sliding window)
 - Restarting a question resets the session instantly
 - Session analytics are server-owned counters returned from `/api/start` and `/api/chat`; the browser renders them but does not derive learning health from local UI counters.
+- Completed-session insight snapshots are written to `data/session-insights/` by default, can be redirected with `MAESTRO_SESSION_INSIGHT_DIR`, and can be disabled with `MAESTRO_SESSION_INSIGHTS_ENABLED=false`.
 
 ### Session Analytics
 
-The analytics object tracks only counters: turns, productive turns, idle turns/streaks, mode counts, current active concept, pending downstream evidence count, and completion turn. It does not store student text and is reset with the in-memory session.
+The analytics object tracks only counters: turns, productive turns, idle turns/streaks, mode counts, current active concept, pending downstream evidence count, intervention counts, quality counters, and completion turn. It does not store student text. Live analytics reset with the in-memory session; completed snapshots preserve the final counter state for reports and Tutor View history.
 
 ---
 

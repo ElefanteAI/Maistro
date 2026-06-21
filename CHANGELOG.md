@@ -18,6 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ### Added
 
 - **Tutor Insights Phase A+B shipped.** Tutor View now surfaces the full server-owned `analytics` contract: productive/idle split, pending evidence, max idle streak, elapsed time, mode histogram, intervention counters (misconceptions, scaffolds, engagement), and quality counters (desync, leakage redactions, concepts/turn, tutor question ratio). Deterministic metrics live in `lib/session-metrics.js` and are shared with simulator thresholds.
+- **Tutor Insights Phase C shipped.** Completed sessions now persist counter-only `maestro-session-insight-v1` snapshots locally, retrievable via `GET /api/session/report` after server restart and summarized in the Tutor View History tab via `GET /api/tutor/sessions`. Snapshots exclude chat history and student message text.
 - **Session export endpoint.** `GET /api/session/export` returns a counter-only JSON snapshot (no student transcript). Tutor View includes an export button.
 - **Tutor View turn tags.** Tutor-only chat margin tags now show productive `+N concepts` turns and amber desync flags from server analytics.
 - **Co-pilot planning docs adopted.** `docs/planning/tutoring-insights-co-pilot-prd.md` and updated research record define metrics-first priorities, local `llama3.1:8b` tutor default, Sec 4 no-wasteful-rerun policy, and French as secondary.

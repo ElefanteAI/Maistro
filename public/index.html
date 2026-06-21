@@ -650,6 +650,46 @@
         border: 1px solid rgba(210, 167, 59, 0.18);
       }
       body.tutor-view .kpi-panel { display: block; }
+      .tracker-tabs {
+        display: none;
+        gap: 4px;
+        padding: 2px;
+        border-radius: 6px;
+        background: rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--line);
+      }
+      body.tutor-view .tracker-tabs { display: flex; }
+      .tracker-tab-option {
+        flex: 1;
+        padding: 6px 8px;
+        border: none;
+        border-radius: 4px;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+        font: inherit;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .tracker-tab-option.active {
+        background: var(--paper-strong);
+        color: var(--accent-2);
+      }
+      .tracker-tab-panel {
+        min-height: 0;
+      }
+      body.tutor-view .tracker-tab-panel {
+        display: none;
+      }
+      body.tutor-view .tracker-tab-panel.active {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: 8px;
+        min-height: 0;
+      }
+      body.tutor-view #tracker-history-panel.active {
+        display: block;
+      }
       .kpi-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -727,6 +767,60 @@
         cursor: pointer;
       }
       .kpi-export-btn:hover { background: rgba(210, 167, 59, 0.2); }
+      .history-card {
+        padding: 8px;
+        border-radius: 6px;
+        background: rgba(210, 167, 59, 0.06);
+        border: 1px solid rgba(210, 167, 59, 0.18);
+      }
+      .history-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+      .history-title-row h3 {
+        font-size: 13px;
+        margin: 0;
+      }
+      .history-refresh-btn {
+        padding: 5px 8px;
+        border-radius: 4px;
+        border: 1px solid rgba(210, 167, 59, 0.35);
+        background: rgba(210, 167, 59, 0.12);
+        color: var(--ink);
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .history-list {
+        display: grid;
+        gap: 6px;
+      }
+      .history-empty {
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      .history-item {
+        padding: 8px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.6);
+        border: 1px solid var(--line);
+      }
+      .history-item-title {
+        font-size: 11px;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+      .history-item-meta {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 9px;
+        line-height: 1.4;
+      }
 
       /* Mastery ring */
       .mastery-ring {
@@ -947,7 +1041,7 @@
 
       body.tutor-view .tracker {
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto minmax(0, 1fr);
         gap: 8px;
       }
 
@@ -1411,68 +1505,83 @@
       </main>
 
       <aside class="panel tracker">
-        <div class="focus-card">
-          <div id="focus-chip" class="focus-chip"></div>
-          <h3 id="focus-title"></h3>
-          <p id="focus-copy"></p>
+        <div class="tracker-tabs" id="tracker-tabs">
+          <button class="tracker-tab-option active" type="button" data-tracker-tab="current" id="tracker-tab-current"></button>
+          <button class="tracker-tab-option" type="button" data-tracker-tab="history" id="tracker-tab-history"></button>
         </div>
-        <div id="concept-list" class="concept-list"></div>
-        <div class="kpi-panel" id="kpi-panel">
-          <h3 id="kpi-tracker-title" style="font-size:12px; margin-bottom:4px; color:var(--muted);"></h3>
-          <h3 id="kpi-title" style="font-size:13px; margin-bottom:10px;"></h3>
-          <div class="kpi-grid">
-            <div class="kpi-stat gold" style="grid-column:1/3;">
-              <div class="mastery-ring" id="mastery-ring">
-                <svg viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="22"/><circle class="ring-fill" id="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23"/></svg>
-                <div class="ring-text" id="ring-text">0%</div>
+        <div class="tracker-tab-panel active" id="tracker-current-panel">
+          <div class="focus-card">
+            <div id="focus-chip" class="focus-chip"></div>
+            <h3 id="focus-title"></h3>
+            <p id="focus-copy"></p>
+          </div>
+          <div id="concept-list" class="concept-list"></div>
+          <div class="kpi-panel" id="kpi-panel">
+            <h3 id="kpi-tracker-title" style="font-size:12px; margin-bottom:4px; color:var(--muted);"></h3>
+            <h3 id="kpi-title" style="font-size:13px; margin-bottom:10px;"></h3>
+            <div class="kpi-grid">
+              <div class="kpi-stat gold" style="grid-column:1/3;">
+                <div class="mastery-ring" id="mastery-ring">
+                  <svg viewBox="0 0 56 56"><circle class="ring-bg" cx="28" cy="28" r="22"/><circle class="ring-fill" id="ring-fill" cx="28" cy="28" r="22" stroke-dasharray="138.23" stroke-dashoffset="138.23"/></svg>
+                  <div class="ring-text" id="ring-text">0%</div>
+                </div>
+                <div class="kpi-label" id="kpi-mastery-label"></div>
+                <div class="kpi-tag tag-gold" id="kpi-mastery-tag"></div>
               </div>
-              <div class="kpi-label" id="kpi-mastery-label"></div>
-              <div class="kpi-tag tag-gold" id="kpi-mastery-tag"></div>
+              <div class="kpi-stat good">
+                <div class="kpi-value" id="kpi-turns">0</div>
+                <div class="kpi-label" id="kpi-turns-label"></div>
+                <div class="kpi-tag tag-good" id="kpi-turns-tag"></div>
+              </div>
+              <div class="kpi-stat" id="kpi-momentum-box">
+                <div class="kpi-value" id="kpi-momentum">—</div>
+                <div class="kpi-label" id="kpi-momentum-label"></div>
+                <div class="kpi-tag" id="kpi-momentum-tag"></div>
+              </div>
             </div>
-            <div class="kpi-stat good">
-              <div class="kpi-value" id="kpi-turns">0</div>
-              <div class="kpi-label" id="kpi-turns-label"></div>
-              <div class="kpi-tag tag-good" id="kpi-turns-tag"></div>
+            <div class="kpi-detail-row">
+              <div class="kpi-stat">
+                <div class="kpi-value" id="kpi-productive-idle">—</div>
+                <div class="kpi-label" id="kpi-productive-idle-label"></div>
+              </div>
+              <div class="kpi-stat" id="kpi-max-streak-box">
+                <div class="kpi-value" id="kpi-max-streak">0</div>
+                <div class="kpi-label" id="kpi-max-streak-label"></div>
+                <div class="kpi-tag" id="kpi-max-streak-tag"></div>
+              </div>
+              <div class="kpi-stat">
+                <div class="kpi-value" id="kpi-pending">0</div>
+                <div class="kpi-label" id="kpi-pending-label"></div>
+              </div>
+              <div class="kpi-stat">
+                <div class="kpi-value" id="kpi-elapsed">—</div>
+                <div class="kpi-label" id="kpi-elapsed-label"></div>
+              </div>
             </div>
-            <div class="kpi-stat" id="kpi-momentum-box">
-              <div class="kpi-value" id="kpi-momentum">—</div>
-              <div class="kpi-label" id="kpi-momentum-label"></div>
-              <div class="kpi-tag" id="kpi-momentum-tag"></div>
+            <div class="kpi-modes-strip" id="kpi-modes-strip"></div>
+            <div class="kpi-interventions" id="kpi-interventions"></div>
+            <div class="kpi-detail-row">
+              <div class="kpi-stat">
+                <div class="kpi-value" id="kpi-tokens">0</div>
+                <div class="kpi-label" id="kpi-tokens-label"></div>
+              </div>
+              <div class="kpi-stat" id="kpi-desync-box">
+                <div class="kpi-value" id="kpi-desync">0</div>
+                <div class="kpi-label" id="kpi-desync-label"></div>
+                <div class="kpi-tag" id="kpi-desync-tag"></div>
+              </div>
             </div>
+            <button type="button" class="kpi-export-btn" id="kpi-export-btn"></button>
           </div>
-          <div class="kpi-detail-row">
-            <div class="kpi-stat">
-              <div class="kpi-value" id="kpi-productive-idle">—</div>
-              <div class="kpi-label" id="kpi-productive-idle-label"></div>
+        </div>
+        <div class="tracker-tab-panel" id="tracker-history-panel">
+          <div class="history-card">
+            <div class="history-title-row">
+              <h3 id="history-title"></h3>
+              <button type="button" class="history-refresh-btn" id="history-refresh-btn"></button>
             </div>
-            <div class="kpi-stat" id="kpi-max-streak-box">
-              <div class="kpi-value" id="kpi-max-streak">0</div>
-              <div class="kpi-label" id="kpi-max-streak-label"></div>
-              <div class="kpi-tag" id="kpi-max-streak-tag"></div>
-            </div>
-            <div class="kpi-stat">
-              <div class="kpi-value" id="kpi-pending">0</div>
-              <div class="kpi-label" id="kpi-pending-label"></div>
-            </div>
-            <div class="kpi-stat">
-              <div class="kpi-value" id="kpi-elapsed">—</div>
-              <div class="kpi-label" id="kpi-elapsed-label"></div>
-            </div>
+            <div class="history-list" id="history-list"></div>
           </div>
-          <div class="kpi-modes-strip" id="kpi-modes-strip"></div>
-          <div class="kpi-interventions" id="kpi-interventions"></div>
-          <div class="kpi-detail-row">
-            <div class="kpi-stat">
-              <div class="kpi-value" id="kpi-tokens">0</div>
-              <div class="kpi-label" id="kpi-tokens-label"></div>
-            </div>
-            <div class="kpi-stat" id="kpi-desync-box">
-              <div class="kpi-value" id="kpi-desync">0</div>
-              <div class="kpi-label" id="kpi-desync-label"></div>
-              <div class="kpi-tag" id="kpi-desync-tag"></div>
-            </div>
-          </div>
-          <button type="button" class="kpi-export-btn" id="kpi-export-btn"></button>
         </div>
       </aside>
     </div>
@@ -1495,6 +1604,21 @@
     <script>
       const state = {
         sessionId: `session-${Date.now()}`,
+        studentId: (function () {
+          const key = 'maestro.student_id';
+          try {
+            const stored = localStorage.getItem(key);
+            if (stored) return stored;
+            const id = (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function')
+              ? crypto.randomUUID()
+              : `student-${Date.now()}`;
+            localStorage.setItem(key, id);
+            return id;
+          } catch (_err) {
+            return `student-${Date.now()}`;
+          }
+        })(),
+        studentLabel: null,
         currentId: null,
         currentCartridge: null,
         conceptStates: {},
@@ -1509,6 +1633,7 @@
         sessionAnalytics: null,
         lastLitCount: 0,
         lastTurnDesync: false,
+        trackerTab: 'current',
         locale: (function () {
           const stored = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale'));
           const userSet = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale.user_set') === 'true');
@@ -1540,6 +1665,12 @@
         focusTitle: document.getElementById('focus-title'),
         focusCopy: document.getElementById('focus-copy'),
         conceptList: document.getElementById('concept-list'),
+        trackerTabs: document.getElementById('tracker-tabs'),
+        trackerCurrentPanel: document.getElementById('tracker-current-panel'),
+        trackerHistoryPanel: document.getElementById('tracker-history-panel'),
+        historyTitle: document.getElementById('history-title'),
+        historyRefreshBtn: document.getElementById('history-refresh-btn'),
+        historyList: document.getElementById('history-list'),
         engineToggle: document.getElementById('engine-toggle'),
         apiKeyProvider: document.getElementById('apikey-provider'),
       };
@@ -2103,6 +2234,10 @@
         set('#kpi-tokens-label', t('kpi.tokens'));
         set('#kpi-desync-label', t('kpi.desync'));
         set('#kpi-export-btn', t('kpi.export_session'));
+        set('#tracker-tab-current', t('tracker.tab_current'));
+        set('#tracker-tab-history', t('tracker.tab_history'));
+        set('#history-title', t('history.title'));
+        set('#history-refresh-btn', t('history.refresh'));
         set('#apikey-title', t('session_bar.api_key_modal_title'));
         set('#apikey-body', t('session_bar.api_key_modal_body'));
         setAttr('#apikey-modal-backdrop', 'aria-label', t('session_bar.api_key_modal_title'));
@@ -2229,7 +2364,12 @@
         const intro = await fetchJson('/api/start', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ cartridge_id: id, session_id: state.sessionId }),
+          body: JSON.stringify({
+            cartridge_id: id,
+            session_id: state.sessionId,
+            student_id: state.studentId,
+            student_label: state.studentLabel,
+          }),
         });
 
         if (myToken !== _activeRequestToken) return; // user clicked another question
@@ -2278,6 +2418,8 @@
             body: JSON.stringify({
               cartridge_id: state.currentId,
               session_id: state.sessionId,
+              student_id: state.studentId,
+              student_label: state.studentLabel,
               message: text,
             }),
           });
@@ -2317,6 +2459,7 @@
           if (data.session_complete && !state.nextQuestionShown) {
             state.nextQuestionShown = true;
             showNextQuestionButton();
+            if (state.trackerTab === 'history') loadSessionHistory();
           }
         } catch (error) {
           hideTypingIndicator();
@@ -2380,6 +2523,82 @@
         } catch (error) {
           console.error('session export failed', error);
         }
+      }
+
+      function formatHistoryDate(value) {
+        if (!value) return '—';
+        try {
+          return new Intl.DateTimeFormat(state.locale === 'fr' ? 'fr-CA' : 'en-CA', {
+            month: 'short',
+            day: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+          }).format(new Date(value));
+        } catch (_err) {
+          return String(value);
+        }
+      }
+
+      function renderSessionHistory(items = []) {
+        if (!els.historyList) return;
+        if (!items.length) {
+          els.historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('history.empty'))}</div>`;
+          return;
+        }
+
+        els.historyList.innerHTML = items.map(item => {
+          const title = item.meta?.cartridge_title || item.cartridge_id;
+          const tag = item.meta?.concept_tag ? ` · ${item.meta.concept_tag}` : '';
+          const mastery = item.mastery_summary || {};
+          const turns = item.turns || {};
+          const quality = item.quality || {};
+          const interventions = item.interventions || {};
+          return `
+            <div class="history-item">
+              <div class="history-item-title">${escapeHtml(String(title || ''))}</div>
+              <div class="history-item-meta">
+                ${escapeHtml(formatHistoryDate(item.completed_at || item.exported_at))}${escapeHtml(tag)}<br>
+                ${escapeHtml(t('history.mastery_line', {
+                  percent: mastery.percent ?? 0,
+                  lit: mastery.lit ?? 0,
+                  total: mastery.total ?? 0,
+                  turns: turns.student ?? 0,
+                }))}<br>
+                ${escapeHtml(t('history.quality_line', {
+                  idle_status: formatQualityStatus(quality.idle_ratio_status),
+                  desync: quality.desync_events || 0,
+                  interventions: (interventions.misconceptions || 0) + (interventions.scaffolds || 0) + (interventions.engagement_triggers || 0),
+                }))}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function loadSessionHistory() {
+        if (!els.historyList || !state.studentId) return;
+        els.historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('history.loading'))}</div>`;
+        try {
+          const data = await fetchJson(`/api/tutor/sessions?student_id=${encodeURIComponent(state.studentId)}&limit=20`);
+          renderSessionHistory(data.sessions || []);
+        } catch (error) {
+          els.historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('history.load_failed'))}</div>`;
+          console.error('session history failed', error);
+        }
+      }
+
+      function showTrackerTab(tab) {
+        state.trackerTab = tab === 'history' ? 'history' : 'current';
+        document.querySelectorAll('.tracker-tab-option').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.trackerTab === state.trackerTab);
+        });
+        if (els.trackerCurrentPanel) {
+          els.trackerCurrentPanel.classList.toggle('active', state.trackerTab === 'current');
+        }
+        if (els.trackerHistoryPanel) {
+          els.trackerHistoryPanel.classList.toggle('active', state.trackerTab === 'history');
+        }
+        if (state.trackerTab === 'history') loadSessionHistory();
       }
 
       // View toggle (Student / Tutor)
@@ -2502,6 +2721,16 @@
       }
 
       document.getElementById('kpi-export-btn').addEventListener('click', exportSessionReport);
+      if (els.trackerTabs) {
+        els.trackerTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.tracker-tab-option');
+          if (!btn) return;
+          showTrackerTab(btn.dataset.trackerTab);
+        });
+      }
+      if (els.historyRefreshBtn) {
+        els.historyRefreshBtn.addEventListener('click', loadSessionHistory);
+      }
 
       document.getElementById('view-toggle').addEventListener('click', (e) => {
         const btn = e.target.closest('.view-toggle-option');

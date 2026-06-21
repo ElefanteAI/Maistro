@@ -1,7 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import { readdir, readFile, writeFile, stat } from 'fs/promises';
+import { mkdir, readdir, readFile, rename, writeFile, stat } from 'fs/promises';
 import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
@@ -21,8 +21,8 @@ import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource,
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
   buildSessionAnalytics as buildSessionAnalyticsSnapshot,
+  buildSessionInsightSnapshot,
   createSessionAnalytics,
-  ensureSessionAnalytics,
   recordConceptLitInsight,
   recordEngagementInsight,
   recordMisconceptionInsight,
@@ -33,6 +33,7 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const providerCatalog = require('./data/providers/llm.json');
+const packageMeta = require('./package.json');
 const app = express();
 app.use(cors());
 app.use(express.json());
@@ -571,9 +572,20 @@ function cartridgeLocaleFellBack(cart, locale = DEFAULT_LOCALE) {
 
 // ── Session store (in-memory) ────────────────────────────────
 const sessions = new Map();
+const SESSION_INSIGHTS_ENABLED = process.env.MAESTRO_SESSION_INSIGHTS_ENABLED !== 'false';
+const SESSION_INSIGHT_DIR = process.env.MAESTRO_SESSION_INSIGHT_DIR
+  || join(__dirname, 'data', 'session-insights');
+
+function sessionKey(sessionId, cartridgeId) {
+  return `${sessionId}:${cartridgeId}`;
+}
+
+function getExistingSession(sessionId, cartridgeId) {
+  return sessions.get(sessionKey(sessionId, cartridgeId)) || null;
+}
 
 function getSession(sessionId, cartridgeId) {
-  const key = `${sessionId}:${cartridgeId}`;
+  const key = sessionKey(sessionId, cartridgeId);
   if (!sessions.has(key)) {
     const cart = cartridgeCache.get(cartridgeId);
     if (!cart) return null;
@@ -583,6 +595,7 @@ function getSession(sessionId, cartridgeId) {
       conceptStates[id] = node.depends_on.length === 0 ? 'BLOCKED' : 'UNLIT';
     }
     sessions.set(key, {
+      sessionId,
       cartridgeId,
       conceptStates,
       pendingConceptEvidence: {},
@@ -590,9 +603,23 @@ function getSession(sessionId, cartridgeId) {
       litCount: 0,
       totalConcepts: Object.keys(cart.concepts).length,
       analytics: createSessionAnalytics(),
+      studentId: null,
+      studentLabel: null,
+      insightSnapshotStatus: null,
     });
   }
   return sessions.get(key);
+}
+
+function applySessionIdentity(session, { sessionId, cartridgeId, studentId = null, studentLabel = null } = {}) {
+  if (!session) return null;
+  session.sessionId = String(sessionId || session.sessionId || 'default');
+  session.cartridgeId = String(cartridgeId || session.cartridgeId || '');
+  const normalizedStudentId = String(studentId || '').trim();
+  const normalizedStudentLabel = String(studentLabel || '').trim();
+  if (normalizedStudentId) session.studentId = normalizedStudentId.slice(0, 120);
+  if (normalizedStudentLabel) session.studentLabel = normalizedStudentLabel.slice(0, 120);
+  return session;
 }
 
 function getActiveConceptInfo(session, cart, locale = DEFAULT_LOCALE) {
@@ -614,6 +641,135 @@ function buildSessionAnalytics(session, cart, locale = DEFAULT_LOCALE) {
     pendingEvidenceCount: Object.keys(pending).length,
     totalConcepts: session.totalConcepts || Object.keys(cart.concepts || {}).length || 0,
   });
+}
+
+function snapshotCartMeta(cart, locale = DEFAULT_LOCALE) {
+  return {
+    level: cart.level,
+    question_title: pick(cart.question_title, locale).value || cart.question_title,
+    concept_tag: pick(cart.concept_tag, locale).value || cart.concept_tag,
+  };
+}
+
+function buildInsightSnapshot(session, cart, locale = DEFAULT_LOCALE, {
+  sessionId = session?.sessionId,
+  cartridgeId = session?.cartridgeId,
+  source = 'session_export',
+  timestamp = new Date().toISOString(),
+} = {}) {
+  const active = getActiveConceptInfo(session, cart, locale);
+  const pending = ensurePendingConceptEvidence(session);
+  return buildSessionInsightSnapshot(session, {
+    sessionId,
+    cartridgeId,
+    cart: snapshotCartMeta(cart, locale),
+    locale,
+    studentId: session?.studentId || null,
+    studentLabel: session?.studentLabel || null,
+    source,
+    version: packageMeta.version,
+    timestamp,
+    activeConcept: active,
+    pendingEvidenceCount: Object.keys(pending).length,
+    totalConcepts: session?.totalConcepts || Object.keys(cart.concepts || {}).length || 0,
+  });
+}
+
+function safeInsightFilePart(value) {
+  const safe = String(value || '')
+    .trim()
+    .replace(/[^A-Za-z0-9._-]/g, '_')
+    .replace(/_+/g, '_')
+    .slice(0, 120);
+  return safe || 'unknown';
+}
+
+function insightSnapshotPath(sessionId, cartridgeId) {
+  return join(
+    SESSION_INSIGHT_DIR,
+    `${safeInsightFilePart(cartridgeId)}__${safeInsightFilePart(sessionId)}.json`
+  );
+}
+
+async function writeInsightSnapshot(snapshot) {
+  if (!SESSION_INSIGHTS_ENABLED) return null;
+  await mkdir(SESSION_INSIGHT_DIR, { recursive: true });
+  const finalPath = insightSnapshotPath(snapshot.session_id, snapshot.cartridge_id);
+  const tmpPath = `${finalPath}.${process.pid}.${Date.now()}.tmp`;
+  await writeFile(tmpPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf-8');
+  await rename(tmpPath, finalPath);
+  return finalPath;
+}
+
+async function readInsightSnapshot(sessionId, cartridgeId) {
+  const raw = await readFile(insightSnapshotPath(sessionId, cartridgeId), 'utf-8');
+  return JSON.parse(raw);
+}
+
+function summarizeInsightSnapshot(snapshot) {
+  return {
+    schema: snapshot.schema,
+    session_id: snapshot.session_id,
+    cartridge_id: snapshot.cartridge_id,
+    student_id: snapshot.student_id || null,
+    student_label: snapshot.student_label || null,
+    completed_at: snapshot.completed_at || null,
+    exported_at: snapshot.exported_at || null,
+    meta: snapshot.meta || {},
+    mastery_summary: snapshot.mastery_summary || {},
+    turns: snapshot.analytics?.turns || {},
+    modes_summary: snapshot.modes_summary || {},
+    interventions: snapshot.analytics?.interventions || {},
+    quality: snapshot.analytics?.quality || {},
+  };
+}
+
+async function listInsightSnapshots({ studentId = '', cartridgeId = '', limit = 50 } = {}) {
+  let entries;
+  try {
+    entries = await readdir(SESSION_INSIGHT_DIR, { withFileTypes: true });
+  } catch (err) {
+    if (err.code === 'ENOENT') return [];
+    throw err;
+  }
+
+  const snapshots = [];
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
+    try {
+      const raw = await readFile(join(SESSION_INSIGHT_DIR, entry.name), 'utf-8');
+      const snapshot = JSON.parse(raw);
+      if (studentId && snapshot.student_id !== studentId) continue;
+      if (cartridgeId && snapshot.cartridge_id !== cartridgeId) continue;
+      snapshots.push(summarizeInsightSnapshot(snapshot));
+    } catch (err) {
+      console.error(`Skipping invalid session insight snapshot ${entry.name}:`, err.message);
+    }
+  }
+
+  snapshots.sort((a, b) => String(b.completed_at || b.exported_at || '').localeCompare(String(a.completed_at || a.exported_at || '')));
+  return snapshots.slice(0, Math.max(1, Math.min(200, Number(limit) || 50)));
+}
+
+async function persistCompletedInsightSnapshot(session, cart, locale, sessionId, cartridgeId) {
+  if (!SESSION_INSIGHTS_ENABLED || session.insightSnapshotStatus === 'saved' || session.insightSnapshotStatus === 'pending') {
+    return null;
+  }
+  session.insightSnapshotStatus = 'pending';
+  const snapshot = buildInsightSnapshot(session, cart, locale, {
+    sessionId,
+    cartridgeId,
+    source: 'session_complete',
+  });
+  try {
+    const filePath = await writeInsightSnapshot(snapshot);
+    session.insightSnapshotStatus = 'saved';
+    return filePath;
+  } catch (err) {
+    session.insightSnapshotStatus = 'failed';
+    console.error('Session insight snapshot write failed:', err.message);
+    return null;
+  }
 }
 
 // ── Concept engine ───────────────────────────────────────────
@@ -1442,7 +1598,13 @@ function isPromptInjection(text) {
 
 // Chat endpoint
 app.post('/api/chat', async (req, res) => {
-  const { cartridge_id, message, session_id = 'default' } = req.body;
+  const {
+    cartridge_id,
+    message,
+    session_id = 'default',
+    student_id = null,
+    student_label = null,
+  } = req.body;
   if (!cartridge_id || !message) {
     return res.status(400).json({ error: 'cartridge_id and message required' });
   }
@@ -1453,12 +1615,18 @@ app.post('/api/chat', async (req, res) => {
   const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
   const session = getSession(session_id, cartridge_id);
+  applySessionIdentity(session, {
+    sessionId: session_id,
+    cartridgeId: cartridge_id,
+    studentId: student_id,
+    studentLabel: student_label,
+  });
   const fellBack = cartridgeLocaleFellBack(cart, locale);
   const litAtTurnStart = session.litCount;
   const wasAllLitAtTurnStart = session.litCount === session.totalConcepts;
   const [targetIdAtTurnStart] = getNextBlockedConcept(cart, session);
 
-  const finalizeReply = (reply, mode, options = {}) => {
+  const finalizeReply = async (reply, mode, options = {}) => {
     const allLit = session.litCount === session.totalConcepts;
     const newlyMastered = !wasAllLitAtTurnStart && allLit;
     const masteryReply = newlyMastered && mode !== 'local-fallback'
@@ -1476,6 +1644,10 @@ app.post('/api/chat', async (req, res) => {
       leakageRedacted,
       usage: options.usage || null,
     });
+
+    if (newlyMastered) {
+      await persistCompletedInsightSnapshot(session, cart, locale, session_id, cartridge_id);
+    }
 
     if (options.recordHistory !== false) {
       session.history.push({ role: 'user', content: message });
@@ -1594,7 +1766,12 @@ app.post('/api/chat', async (req, res) => {
 
 // Start a new session (sends intro_hook)
 app.post('/api/start', async (req, res) => {
-  const { cartridge_id, session_id = 'default' } = req.body;
+  const {
+    cartridge_id,
+    session_id = 'default',
+    student_id = null,
+    student_label = null,
+  } = req.body;
   const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
 
@@ -1610,9 +1787,15 @@ app.post('/api/start', async (req, res) => {
   if (diagram.fellBack) fellBack = true;
 
   // Reset session
-  const key = `${session_id}:${cartridge_id}`;
+  const key = sessionKey(session_id, cartridge_id);
   sessions.delete(key);
   const session = getSession(session_id, cartridge_id);
+  applySessionIdentity(session, {
+    sessionId: session_id,
+    cartridgeId: cartridge_id,
+    studentId: student_id,
+    studentLabel: student_label,
+  });
 
   let intro;
   let usage = null;
@@ -1680,7 +1863,7 @@ app.post('/api/start', async (req, res) => {
 // Reset session
 app.post('/api/reset/:id', (req, res) => {
   const sid = req.query.session_id || 'default';
-  sessions.delete(`${sid}:${req.params.id}`);
+  sessions.delete(sessionKey(sid, req.params.id));
   res.json({ ok: true });
 });
 
@@ -1698,26 +1881,63 @@ app.get('/api/session/export', (req, res) => {
   const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
 
-  const session = getSession(session_id, cartridge_id);
+  const session = getExistingSession(session_id, cartridge_id);
   if (!session) return res.status(404).json({ error: 'Session not found' });
 
-  const analytics = buildSessionAnalytics(session, cart, locale);
-  return res.json({
-    session_id,
-    cartridge_id,
-    exported_at: new Date().toISOString(),
-    meta: { locale },
-    analytics,
-    concept_states: { ...session.conceptStates },
-    mastery_summary: {
-      lit: session.litCount,
-      total: session.totalConcepts,
-      percent: analytics.mastery.percent,
-      completed: analytics.mastery.completed,
-    },
-    modes_summary: { ...analytics.modes.counts },
-    events: [...(ensureSessionAnalytics(session).events || [])],
-  });
+  return res.json(buildInsightSnapshot(session, cart, locale, {
+    sessionId: session_id,
+    cartridgeId: cartridge_id,
+    source: 'session_export',
+  }));
+});
+
+// Persisted session report — counter-only completed snapshot, no transcript.
+app.get('/api/session/report', async (req, res) => {
+  const session_id = String(req.query.session_id || '').trim();
+  const cartridge_id = String(req.query.cartridge_id || '').trim();
+  if (!session_id || !cartridge_id) {
+    return res.status(400).json({ error: 'session_id and cartridge_id are required' });
+  }
+  if (!SESSION_INSIGHTS_ENABLED) {
+    return res.status(503).json({ error: 'Session insight persistence is disabled' });
+  }
+
+  try {
+    const snapshot = await readInsightSnapshot(session_id, cartridge_id);
+    return res.json(snapshot);
+  } catch (err) {
+    if (err.code === 'ENOENT') return res.status(404).json({ error: 'Session report not found' });
+    console.error('Session report read failed:', err.message);
+    return res.status(500).json({ error: 'Session report read failed' });
+  }
+});
+
+// Tutor history — completed snapshot summaries only, no transcript.
+app.get('/api/tutor/sessions', async (req, res) => {
+  if (!SESSION_INSIGHTS_ENABLED) {
+    return res.status(503).json({ error: 'Session insight persistence is disabled' });
+  }
+  const student_id = String(req.query.student_id || '').trim();
+  const cartridge_id = String(req.query.cartridge_id || '').trim();
+  const limit = Number(req.query.limit) || 50;
+
+  try {
+    const insightSessions = await listInsightSnapshots({
+      studentId: student_id,
+      cartridgeId: cartridge_id,
+      limit,
+    });
+    return res.json({
+      sessions: insightSessions,
+      meta: {
+        persistence: 'session insight snapshots',
+        includes_transcripts: false,
+      },
+    });
+  } catch (err) {
+    console.error('Tutor session history read failed:', err.message);
+    return res.status(500).json({ error: 'Tutor session history read failed' });
+  }
 });
 
 // ── Boot ─────────────────────────────────────────────────────
