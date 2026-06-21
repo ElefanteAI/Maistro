@@ -1,7 +1,7 @@
 # Tutoring Insights Co-Pilot PRD
 
 > **Status**: adopted — 2026-06-20
-> **Implementation status**: Phase A+B+C shipped — 2026-06-21
+> **Implementation status**: Phase A+B+C+D+E+F shipped — 2026-06-21
 > **Audience**: Codex, planners, maintainers implementing Tutor View and session analytics
 > **Loading model**: browse-first / route-first when scoping tutoring-insights work
 > **Verification path**: cross-check implementation against `public/index.html`, `server.js`, `lib/session-analytics.js`, `docs/technical/api.md`, and targeted simulator artifacts; simulator alignment against `student-engine/evaluator.js`
@@ -13,7 +13,7 @@ How do we extend MAESTRO’s existing Tutor View and server-owned `analytics` in
 
 ## Decision
 
-Adopt the Phase A/B/C implementation anchored on Tutor View + `buildSessionAnalytics()` + concept graph. Phase C is now the Hydro V1 minimum persistence layer: completed-session insight snapshots only, with no chat transcript archive. Later roster, topic rollup, and tutor action-plane phases remain out of scope.
+Adopt the Phase A-F implementation anchored on Tutor View + `buildSessionAnalytics()` + concept graph. The shipped co-pilot layer now covers live analytics, deterministic events, counter-only persistence, roster/push signals, topic rollups, and a minimal tutor action plane without a greenfield dashboard or chat transcript archive.
 
 ### Corrected priorities (2026-06-20)
 
@@ -39,7 +39,7 @@ These supersede the priority table in the research report §9 where they differ:
 
 ## Authority
 
-- This PRD is authoritative for **Phase A, Phase B, and Phase C scope, acceptance, and priorities** as of MAESTRO **6.6.1**.
+- This PRD is authoritative for **Phase A-F scope, acceptance, and priorities** as of MAESTRO **6.6.1**.
 - Shipped runtime behavior remains `docs/technical/architecture.md`, `docs/technical/api.md`, and `server.js`.
 - Gap analysis and Hydro alignment remain in the research report; this PRD is the **implementation adoption record**.
 
@@ -237,17 +237,26 @@ New blocks documented in `docs/technical/api.md` as **planned** until shipped:
 
 ## Implementation closeout — 2026-06-21
 
-Phase A+B+C are implemented as a server-owned analytics contract with one shared analytics owner, one shared metric threshold source, and a local JSON session-insight persistence layer.
+Phase A-F are implemented as a server-owned co-pilot layer with one shared analytics owner, one shared metric threshold source, local JSON session-insight persistence, roster/push aggregation, topic rollup/export, and minimal tutor controls.
 
 Phase C shipped behavior:
 
-- `session_complete:true` persists a `maestro-session-insight-v1` snapshot.
+- `/api/start` and `/api/chat` persist the latest `maestro-session-insight-v1` snapshot when persistence is enabled; completed snapshots carry `completed_at`.
 - Snapshots contain final `analytics`, `concept_states`, `concept_states_summary`, `events[]`, and optional client-provided `student_id` / `student_label`.
 - Snapshots explicitly exclude `history` and student message text.
 - `GET /api/session/report?session_id=&cartridge_id=` retrieves persisted reports after server restart.
 - `GET /api/tutor/sessions?student_id=&cartridge_id=&limit=` returns summary rows for the Tutor View History tab.
 - Persistence defaults to `data/session-insights/`, can be disabled with `MAESTRO_SESSION_INSIGHTS_ENABLED=false`, and can be redirected with `MAESTRO_SESSION_INSIGHT_DIR`.
 - Runtime snapshots are ignored by git.
+
+Phase D/E/F shipped behavior:
+
+- `GET /api/tutor/roster` aggregates snapshots by student and flags `needs_push` when an incomplete session has low mastery plus idle/engagement risk.
+- `GET /api/tutor/topics` rolls snapshots up by `concept_tag` and supports JSON plus CSV export via `?format=csv`.
+- `GET /api/cartridge/:id/tutor` exposes tutor-only scaffolds/misconception support while excluding answer keys, solution paths, evidence keywords, and guardrails.
+- `POST /api/tutor/note` stores a private note injected into the next tutor prompt without exposing it to the student.
+- `POST /api/tutor/session-control` pauses/resumes a live session; paused `/api/chat` returns `423`.
+- Tutor View surfaces roster, topic rollup, note/pause controls, tutor support, History, and local/URL session resume (`?q=&session_id=`).
 
 Verified checks:
 
@@ -261,6 +270,7 @@ Verified checks:
 - No-paid API smoke on port `3114`: `/api/start`, two `/api/chat` turns, `/api/session/export`; export had events, no `history`, and `0` token usage
 - Counter probe: misconception, scaffold tier, engagement, desync, leakage-redaction, usage totals, and last-turn flags all incremented through `lib/session-analytics.js`
 - No-paid Phase C API smoke on port `3198`: missing export returned `404`; `s4q04` completed `3/3` concepts through deterministic fallback; report persisted as `maestro-session-insight-v1`; `/api/session/report` and `/api/tutor/sessions` still returned the snapshot after server restart; report contained no `history`, `message`, or student transcript text
+- No-paid Phase D/E/F API smoke on port `3200`: two labeled sessions produced correct roster rows; only the idle/low-mastery student was flagged `needs_push`; topic JSON and CSV export returned `concept_tag` rollups; tutor-only cartridge endpoint exposed no forbidden solution fields; tutor note saved; pause made `/api/chat` return `423`; completed session resumed from snapshot after restart with `3/3` concepts
 - Saved report compatibility: `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` reports `0` analytics parity issues
 - Targeted local-tutor proof only: `student-engine/results/sim_normal_s4q23_en_2026-06-21T05-48-24.json` with MAESTRO tutor on Ollama `llama3.1:8b` and DeepSeek synthetic student completed `5/5` concepts, with `0` leakage, `0` runtime errors, `0` fail verdicts, `0` desync, and `0` analytics parity issues
 
@@ -274,23 +284,21 @@ Cost discipline:
 
 ---
 
-## Deferred phases (reference only)
+## Future hardening (reference only)
 
-| Phase | Scope | Trigger |
+| Area | Scope | Trigger |
 |-------|-------|---------|
-| D — Roster / push | Per-student aggregation, “needs push” signals | Hydro V1 pilot |
-| E — Topic rollup | `concept_tag` aggregation, CSV export | Tutoring-company pilot |
-| F — Tutor action plane | Coach inject, pause, tutor-only cartridge endpoint | Post-pilot |
-
-Details for D–F remain in research report §7; not adopted for implementation until this PRD is amended.
+| Role gating | Hide Tutor View/action plane behind deployment auth or role mode | Before real student deployment |
+| Retention policy | Snapshot retention, deletion, and identifiable-label rules | Before pilot with real student identities |
+| Remote observe | Shareable tutor observation flow beyond same-browser Tutor View | Tutoring-company pilot |
 
 ---
 
 ## Residual risk
 
 - **Metric regression:** Phase B shared metrics must not alter `lightConcept` or completion boundaries; targeted sim required on touched code paths.
-- **Gaming:** Richer Tutor View without role gating leaves student self-toggle risk.
-- **Privacy:** Phase C persistence is counter-only and excludes transcripts, but any real deployment using identifiable `student_id` or `student_label` still needs Quebec Law 25 review and retention policy.
+- **Gaming:** Tutor View and tutor actions remain ungated in the local app; real deployment needs auth/role gating.
+- **Privacy:** Persistence is counter-only and excludes transcripts, but any real deployment using identifiable `student_id` or `student_label` still needs Quebec Law 25 review and retention policy.
 - **Model default drift:** Current config and operating docs now use `llama3.1:8b` as the local tutor default. Historical proof artifacts may still name `gemma4:e4b-mlx`; treat those as provenance for the old run, not as current default guidance.
 - **Vocabulary:** Live UI uses “idle”; simulator reports use “stale” — same math (`conceptDelta === 0`); Phase B status fields unify thresholds, not necessarily labels.
 
@@ -304,6 +312,7 @@ Details for D–F remain in research report §7; not adopted for implementation 
 | Analytics owner | `lib/session-analytics.js` |
 | Analytics wiring + export | `server.js` |
 | API contract | `docs/technical/api.md` |
+| Roster/topic/action plane | `server.js`, `public/index.html` |
 | Shared metrics (Phase B) | `lib/session-metrics.js` |
 | Simulator parity | `student-engine/evaluator.js`, `simulator.js` |
 | Research / gaps | `docs/planning/tutoring-insights-research-2026-06-20.md` |
@@ -322,3 +331,6 @@ Details for D–F remain in research report §7; not adopted for implementation 
 - [x] Phase A implementation shipped.
 - [x] Phase B implementation shipped.
 - [x] Phase C implementation shipped with counter-only persistence, report retrieval after restart, and Tutor View History tab.
+- [x] Phase D implementation shipped with roster/push aggregation.
+- [x] Phase E implementation shipped with topic rollup and CSV export.
+- [x] Phase F implementation shipped with tutor-only cartridge support, private tutor notes, pause/resume, and session resume links.

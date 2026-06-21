@@ -41,7 +41,7 @@ No fallback metadata means the returned localized fields were available in the r
 
 `POST /api/start` and `POST /api/chat` return a server-owned `analytics` object. The browser should render this object instead of deriving session health from local UI counters.
 
-Live analytics are tied to `session_id + cartridge_id` and reset by `/api/start` or `/api/reset/:id`. Completed sessions may also produce persisted session insight snapshots when `MAESTRO_SESSION_INSIGHTS_ENABLED` is not `false`. Both live analytics and persisted snapshots store counters, concept states, and event metadata only — not student message text or chat history.
+Live analytics are tied to `session_id + cartridge_id` and reset by `/api/start` when `resume` is false or by `/api/reset/:id`. Sessions produce persisted session insight snapshots when `MAESTRO_SESSION_INSIGHTS_ENABLED` is not `false`. Both live analytics and persisted snapshots store counters, concept states, and event metadata only — not student message text or chat history.
 
 ```json
 {
@@ -124,7 +124,7 @@ Missing sessions return `404`; the export endpoint does not create a new session
 
 ### Persisted session insight reports
 
-Phase C of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) persists a completed-session snapshot on `session_complete:true`.
+Phase C of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) persists the latest counter-only snapshot on start, progress, resume, and completion. Completed sessions include `completed_at`.
 
 Storage defaults:
 
@@ -135,7 +135,7 @@ Storage defaults:
 
 Snapshot files are runtime artifacts and are ignored by git. They are session insight snapshots, not a chat archive.
 
-`GET /api/session/report?session_id=&cartridge_id=` returns a persisted `maestro-session-insight-v1` snapshot after completion:
+`GET /api/session/report?session_id=&cartridge_id=` returns a persisted `maestro-session-insight-v1` snapshot:
 
 ```json
 {
@@ -177,6 +177,36 @@ Snapshot files are runtime artifacts and are ignored by git. They are session in
   }
 }
 ```
+
+### Tutor roster, topics, and action plane
+
+`GET /api/tutor/roster?student_id=&limit=` aggregates snapshots by student and returns `needs_push` when an incomplete session has mastery below `80%` plus an idle/engagement risk signal.
+
+`GET /api/tutor/topics?student_id=&limit=&format=json|csv` rolls snapshots up by cartridge `concept_tag`. `format=csv` returns `text/csv` for pilot exports.
+
+`GET /api/cartridge/:id/tutor?locale=` returns tutor-only support fields: concept descriptions, recovery scaffolds, formula hints, and misconception replies. It does not return answer keys, solution paths, evidence keywords, or guardrails.
+
+`POST /api/tutor/note` stores private coaching context for the next tutor reply:
+
+```json
+{
+  "cartridge_id": "s4q04",
+  "session_id": "session-1710765432100",
+  "note": "Ask for the interval before the answer letter."
+}
+```
+
+`POST /api/tutor/session-control` pauses or resumes one live session:
+
+```json
+{
+  "cartridge_id": "s4q04",
+  "session_id": "session-1710765432100",
+  "paused": true
+}
+```
+
+When paused, `POST /api/chat` returns `423` with the current counter state and does not call a tutor model.
 
 Additional analytics fields also shipped on live responses:
 
@@ -341,7 +371,7 @@ Production-excluded cartridges return `404`.
 
 ## POST /api/start
 
-Start a tutoring session. Resets any existing session for this `cartridge_id + session_id` pair and delivers the tutor's opening message.
+Start a tutoring session. By default this resets any existing session for this `cartridge_id + session_id` pair and delivers the tutor's opening message. With `"resume": true`, MAESTRO reuses an in-memory session or restores the latest counter-only snapshot for that `session_id + cartridge_id` without restoring a transcript.
 
 Production-excluded cartridges return `404`.
 
@@ -350,6 +380,9 @@ Production-excluded cartridges return `404`.
 {
   "cartridge_id": "s3q17",
   "session_id": "session-1710765432100",
+  "student_id": "student-123",
+  "student_label": "Student A",
+  "resume": true,
   "locale": "fr"
 }
 ```

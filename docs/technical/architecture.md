@@ -147,6 +147,7 @@ Live sessions are **ephemeral** — chat state lives in server memory and is los
 - Restarting a question resets the session instantly
 - Session analytics are server-owned counters returned from `/api/start` and `/api/chat`; the browser renders them but does not derive learning health from local UI counters.
 - Completed-session insight snapshots are written to `data/session-insights/` by default, can be redirected with `MAESTRO_SESSION_INSIGHT_DIR`, and can be disabled with `MAESTRO_SESSION_INSIGHTS_ENABLED=false`.
+- Tutor roster, topic rollups, and History are derived from those snapshots. Tutor pause and private notes are live session controls; private notes are prompt context, not student-visible chat text.
 
 ### Session Analytics
 

@@ -80,6 +80,7 @@ Provider defaults and UI metadata are centralized in `data/providers/llm.json`. 
 - **Guides** students through the Socratic method — asking questions, never giving answers directly → [How it works](docs/technical/architecture.md)
 - **Tracks** conceptual mastery via a live dependency graph (⬜ Unlit → 🔶 Blocked → ✅ Lit) → [Concept engine](docs/technical/architecture.md#the-concept-tracker)
 - **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
+- **Supports** human tutors with live analytics, session history, roster push signals, topic rollups, and pause/private-note controls
 
 **What it does NOT do**: calculate answers, grade work, store chat transcripts, or generate new problems. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. All 47 questions are hand-crafted from real exam materials.
 

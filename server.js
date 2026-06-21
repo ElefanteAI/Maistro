@@ -605,6 +605,8 @@ function getSession(sessionId, cartridgeId) {
       analytics: createSessionAnalytics(),
       studentId: null,
       studentLabel: null,
+      tutorNote: null,
+      paused: false,
       insightSnapshotStatus: null,
     });
   }
@@ -675,6 +677,58 @@ function buildInsightSnapshot(session, cart, locale = DEFAULT_LOCALE, {
   });
 }
 
+function restoreAnalyticsFromSnapshot(snapshot = {}) {
+  const restored = createSessionAnalytics();
+  const analytics = snapshot.analytics || {};
+  const turns = analytics.turns || {};
+  const mastery = analytics.mastery || {};
+  const modes = analytics.modes || {};
+  const interventions = analytics.interventions || {};
+  const quality = analytics.quality || {};
+  restored.startedAt = analytics.started_at || snapshot.exported_at || restored.startedAt;
+  restored.turns = Number(turns.student) || 0;
+  restored.productiveTurns = Number(turns.productive) || 0;
+  restored.idleTurns = Number(turns.idle) || 0;
+  restored.currentIdleStreak = Number(turns.current_idle_streak) || 0;
+  restored.maxIdleStreak = Number(turns.max_idle_streak) || 0;
+  restored.lastConceptDelta = Number(mastery.last_concept_delta) || 0;
+  restored.lastMode = modes.current || null;
+  restored.modeCounts = { ...(modes.counts || {}) };
+  restored.completionTurn = mastery.completion_turn ?? null;
+  restored.misconceptions = Number(interventions.misconceptions) || 0;
+  restored.scaffolds = Number(interventions.scaffolds) || 0;
+  restored.scaffoldMaxTier = Number(interventions.scaffold_max_tier) || 0;
+  restored.engagementTriggers = Number(interventions.engagement_triggers) || 0;
+  restored.desyncEvents = Number(quality.desync_events) || 0;
+  restored.leakageRedactions = Number(quality.leakage_redactions) || 0;
+  restored.usageTotals = { ...(analytics.usage_totals || restored.usageTotals) };
+  restored.lastTurnFlags = { ...(analytics.last_turn_flags || restored.lastTurnFlags) };
+  restored.events = Array.isArray(snapshot.events) ? snapshot.events.slice(-120) : [];
+  return restored;
+}
+
+async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
+  let snapshot;
+  try {
+    snapshot = await readInsightSnapshot(sessionId, cartridgeId);
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  }
+
+  const session = getSession(sessionId, cartridgeId);
+  const conceptStates = snapshot.concept_states || {};
+  session.conceptStates = { ...session.conceptStates, ...conceptStates };
+  session.litCount = Object.values(session.conceptStates).filter(state => state === 'LIT').length;
+  session.totalConcepts = Number(snapshot.mastery_summary?.total) || session.totalConcepts;
+  session.analytics = restoreAnalyticsFromSnapshot(snapshot);
+  session.studentId = snapshot.student_id || session.studentId;
+  session.studentLabel = snapshot.student_label || session.studentLabel;
+  session.history = [];
+  session.insightSnapshotStatus = snapshot.mastery_summary?.completed ? 'saved' : 'in_progress';
+  return session;
+}
+
 function safeInsightFilePart(value) {
   const safe = String(value || '')
     .trim()
@@ -724,7 +778,7 @@ function summarizeInsightSnapshot(snapshot) {
   };
 }
 
-async function listInsightSnapshots({ studentId = '', cartridgeId = '', limit = 50 } = {}) {
+async function loadInsightSnapshots({ studentId = '', cartridgeId = '', limit = 200 } = {}) {
   let entries;
   try {
     entries = await readdir(SESSION_INSIGHT_DIR, { withFileTypes: true });
@@ -741,7 +795,7 @@ async function listInsightSnapshots({ studentId = '', cartridgeId = '', limit = 
       const snapshot = JSON.parse(raw);
       if (studentId && snapshot.student_id !== studentId) continue;
       if (cartridgeId && snapshot.cartridge_id !== cartridgeId) continue;
-      snapshots.push(summarizeInsightSnapshot(snapshot));
+      snapshots.push(snapshot);
     } catch (err) {
       console.error(`Skipping invalid session insight snapshot ${entry.name}:`, err.message);
     }
@@ -751,25 +805,156 @@ async function listInsightSnapshots({ studentId = '', cartridgeId = '', limit = 
   return snapshots.slice(0, Math.max(1, Math.min(200, Number(limit) || 50)));
 }
 
-async function persistCompletedInsightSnapshot(session, cart, locale, sessionId, cartridgeId) {
-  if (!SESSION_INSIGHTS_ENABLED || session.insightSnapshotStatus === 'saved' || session.insightSnapshotStatus === 'pending') {
+async function listInsightSnapshots({ studentId = '', cartridgeId = '', limit = 50 } = {}) {
+  return (await loadInsightSnapshots({ studentId, cartridgeId, limit })).map(summarizeInsightSnapshot);
+}
+
+async function persistSessionInsightSnapshot(session, cart, locale, sessionId, cartridgeId, source = 'session_progress') {
+  if (!SESSION_INSIGHTS_ENABLED || session.insightSnapshotStatus === 'pending') {
     return null;
   }
   session.insightSnapshotStatus = 'pending';
   const snapshot = buildInsightSnapshot(session, cart, locale, {
     sessionId,
     cartridgeId,
-    source: 'session_complete',
+    source,
   });
   try {
     const filePath = await writeInsightSnapshot(snapshot);
-    session.insightSnapshotStatus = 'saved';
+    session.insightSnapshotStatus = snapshot.mastery_summary.completed ? 'saved' : 'in_progress';
     return filePath;
   } catch (err) {
     session.insightSnapshotStatus = 'failed';
     console.error('Session insight snapshot write failed:', err.message);
     return null;
   }
+}
+
+function latestSnapshotTime(snapshot) {
+  return snapshot.completed_at || snapshot.exported_at || snapshot.analytics?.started_at || '';
+}
+
+function latestEventTurn(snapshot, type) {
+  const events = Array.isArray(snapshot.events) ? snapshot.events : [];
+  const found = [...events].reverse().find(event => event.type === type);
+  return found?.turn ?? null;
+}
+
+function snapshotNeedsPush(snapshot) {
+  const mastery = snapshot.mastery_summary || {};
+  const turns = snapshot.analytics?.turns || {};
+  const quality = snapshot.analytics?.quality || {};
+  const interventions = snapshot.analytics?.interventions || {};
+  const incomplete = mastery.completed !== true;
+  const lowMastery = (Number(mastery.percent) || 0) < 80;
+  const stuck = (Number(turns.current_idle_streak) || 0) >= 2
+    || (Number(turns.max_idle_streak) || 0) >= 3
+    || quality.idle_ratio_status === 'warn'
+    || (Number(interventions.engagement_triggers) || 0) > 0;
+  return incomplete && lowMastery && stuck;
+}
+
+function aggregateRoster(snapshots = []) {
+  const byStudent = new Map();
+  for (const snapshot of snapshots) {
+    const studentId = snapshot.student_id || 'anonymous';
+    if (!byStudent.has(studentId)) {
+      byStudent.set(studentId, {
+        student_id: studentId,
+        student_label: snapshot.student_label || null,
+        sessions: [],
+      });
+    }
+    const record = byStudent.get(studentId);
+    if (!record.student_label && snapshot.student_label) record.student_label = snapshot.student_label;
+    record.sessions.push(snapshot);
+  }
+
+  return [...byStudent.values()].map(record => {
+    record.sessions.sort((a, b) => String(latestSnapshotTime(b)).localeCompare(String(latestSnapshotTime(a))));
+    const latest = record.sessions[0] || {};
+    const incomplete = record.sessions
+      .filter(snapshot => snapshot.mastery_summary?.completed !== true)
+      .map(snapshot => ({
+        cartridge_id: snapshot.cartridge_id,
+        title: snapshot.meta?.cartridge_title || snapshot.cartridge_id,
+        mastery_percent: snapshot.mastery_summary?.percent ?? 0,
+        last_seen_at: latestSnapshotTime(snapshot),
+      }));
+    const needsPush = snapshotNeedsPush(latest);
+    const reasons = [];
+    if ((latest.mastery_summary?.percent ?? 0) < 80 && latest.mastery_summary?.completed !== true) reasons.push('low_mastery');
+    if ((latest.analytics?.turns?.current_idle_streak ?? 0) >= 2) reasons.push('idle_streak');
+    if ((latest.analytics?.turns?.max_idle_streak ?? 0) >= 3) reasons.push('max_idle_streak');
+    if ((latest.analytics?.interventions?.engagement_triggers ?? 0) > 0) reasons.push('engagement');
+    if (latest.analytics?.quality?.idle_ratio_status === 'warn') reasons.push('idle_ratio');
+
+    return {
+      student_id: record.student_id,
+      student_label: record.student_label,
+      needs_push: needsPush,
+      needs_push_reasons: needsPush ? reasons : [],
+      last_seen_at: latestSnapshotTime(latest),
+      last_cartridge_id: latest.cartridge_id || null,
+      last_cartridge_title: latest.meta?.cartridge_title || latest.cartridge_id || null,
+      mastery_percent: latest.mastery_summary?.percent ?? 0,
+      current_idle_streak: latest.analytics?.turns?.current_idle_streak ?? 0,
+      max_idle_streak: latest.analytics?.turns?.max_idle_streak ?? 0,
+      last_engagement_turn: latestEventTurn(latest, 'engagement'),
+      incomplete_cartridges: incomplete,
+      completed_sessions: record.sessions.filter(snapshot => snapshot.mastery_summary?.completed === true).length,
+      total_sessions: record.sessions.length,
+    };
+  }).sort((a, b) => {
+    if (a.needs_push !== b.needs_push) return a.needs_push ? -1 : 1;
+    return String(b.last_seen_at || '').localeCompare(String(a.last_seen_at || ''));
+  });
+}
+
+function aggregateTopics(snapshots = []) {
+  const byTopic = new Map();
+  for (const snapshot of snapshots) {
+    const topic = snapshot.meta?.concept_tag || 'Uncategorized';
+    if (!byTopic.has(topic)) {
+      byTopic.set(topic, {
+        concept_tag: topic,
+        sessions: 0,
+        completed_sessions: 0,
+        mastery_total: 0,
+        needs_push_sessions: 0,
+        students: new Set(),
+        last_seen_at: null,
+      });
+    }
+    const record = byTopic.get(topic);
+    record.sessions++;
+    if (snapshot.mastery_summary?.completed === true) record.completed_sessions++;
+    record.mastery_total += Number(snapshot.mastery_summary?.percent) || 0;
+    if (snapshotNeedsPush(snapshot)) record.needs_push_sessions++;
+    if (snapshot.student_id) record.students.add(snapshot.student_id);
+    const seen = latestSnapshotTime(snapshot);
+    if (!record.last_seen_at || String(seen).localeCompare(String(record.last_seen_at)) > 0) {
+      record.last_seen_at = seen;
+    }
+  }
+
+  return [...byTopic.values()]
+    .map(record => ({
+      concept_tag: record.concept_tag,
+      sessions: record.sessions,
+      completed_sessions: record.completed_sessions,
+      completion_rate: record.sessions ? Number((record.completed_sessions / record.sessions).toFixed(3)) : 0,
+      average_mastery_percent: record.sessions ? Math.round(record.mastery_total / record.sessions) : 0,
+      needs_push_sessions: record.needs_push_sessions,
+      students: record.students.size,
+      last_seen_at: record.last_seen_at,
+    }))
+    .sort((a, b) => String(b.last_seen_at || '').localeCompare(String(a.last_seen_at || '')));
+}
+
+function csvEscape(value) {
+  const text = String(value ?? '');
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 // ── Concept engine ───────────────────────────────────────────
@@ -949,6 +1134,9 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
     'Tutor this concept next. Do not move to later concepts until this one is LIT, unless the student independently gives correct later-concept evidence; then acknowledge briefly and return to this target.',
     targetRecovery ? 'If the latest reply misses this checkpoint, correct the checkpoint briefly before asking one next micro-question.' : null,
   ].filter(Boolean).join('\n') : 'No blocked concept remains.';
+  const tutorNoteBlock = session.tutorNote
+    ? `\n## HUMAN TUTOR NOTE (private guidance for your next reply)\n${session.tutorNote}\nUse this as coaching context. Do not quote it or mention that a note exists.\n`
+    : '';
 
   return `${localePromptPrefix(locale)}You are MAESTRO, a Socratic math tutor for Quebec ${secondaryLevel} students.
 
@@ -985,6 +1173,7 @@ ${stateLines}
 
 ## CURRENT REQUIRED STEP
 ${currentTargetBlock}
+${tutorNoteBlock}
 
 Focus tutoring on 🔶 BLOCKED concepts — these are what the student should work on next.
 When the student demonstrates a concept (shows the right idea, uses key terms), it will be marked LIT.
@@ -1580,6 +1769,51 @@ app.get('/api/cartridge/:id', (req, res) => {
   });
 });
 
+// Tutor-only cartridge support data. This intentionally excludes answer keys,
+// solution paths, evidence keywords, and leakage patterns.
+app.get('/api/cartridge/:id/tutor', (req, res) => {
+  const cart = getProductionCartridge(req.params.id);
+  if (!cart) return res.status(404).json({ error: 'Not found' });
+  const locale = resolveLocaleOrSend400(req, res);
+  if (!locale) return;
+  let fellBack = false;
+  const r = (field) => {
+    const out = pick(field, locale);
+    if (out.fellBack) fellBack = true;
+    return out.value;
+  };
+
+  const concepts = Object.fromEntries(Object.entries(cart.concepts || {}).map(([id, node]) => {
+    const misconceptions = Object.entries(node.misconceptions || {}).map(([key, reply]) => ({
+      key,
+      reply: r(reply),
+    }));
+    return [id, {
+      description: r(node.description),
+      recovery_scaffold: r(node.recovery_scaffold) || null,
+      formula_hint: r(node.formula_explanation) || null,
+      misconceptions,
+    }];
+  }));
+
+  res.json({
+    question_id: cart.question_id,
+    question_title: r(cart.question_title),
+    level: cart._level,
+    concept_tag: r(cart.concept_tag),
+    novice_scaffold: {
+      first_question: r(cart.conversation_anchors?.novice_scaffold?.first_question) || null,
+    },
+    recovery_scaffold: r(cart.conversation_anchors?.recovery_scaffold) || null,
+    concepts,
+    meta: {
+      locale,
+      tutor_only: true,
+      ...(fellBack ? { locale_fallback: 'en' } : {}),
+    },
+  });
+});
+
 // ── Prompt-injection guard ────────────────────────────────────
 const INJECTION_PATTERNS = [
   /ignore\s+(all\s+)?(previous|prior|above)\s+(instructions|rules|prompts)/i,
@@ -1621,6 +1855,16 @@ app.post('/api/chat', async (req, res) => {
     studentId: student_id,
     studentLabel: student_label,
   });
+  if (session.paused) {
+    return res.status(423).json({
+      error: 'Session paused by tutor',
+      paused: true,
+      concept_states: session.conceptStates,
+      lit_count: session.litCount,
+      total_concepts: session.totalConcepts,
+      analytics: buildSessionAnalytics(session, cart, locale),
+    });
+  }
   const fellBack = cartridgeLocaleFellBack(cart, locale);
   const litAtTurnStart = session.litCount;
   const wasAllLitAtTurnStart = session.litCount === session.totalConcepts;
@@ -1645,10 +1889,6 @@ app.post('/api/chat', async (req, res) => {
       usage: options.usage || null,
     });
 
-    if (newlyMastered) {
-      await persistCompletedInsightSnapshot(session, cart, locale, session_id, cartridge_id);
-    }
-
     if (options.recordHistory !== false) {
       session.history.push({ role: 'user', content: message });
       session.history.push({ role: 'assistant', content: visibleReply });
@@ -1657,6 +1897,15 @@ app.post('/api/chat', async (req, res) => {
         session.history = session.history.slice(-30);
       }
     }
+
+    await persistSessionInsightSnapshot(
+      session,
+      cart,
+      locale,
+      session_id,
+      cartridge_id,
+      allLit ? 'session_complete' : 'session_progress'
+    );
 
     return res.json({
       response: visibleReply,
@@ -1771,6 +2020,7 @@ app.post('/api/start', async (req, res) => {
     session_id = 'default',
     student_id = null,
     student_label = null,
+    resume = false,
   } = req.body;
   const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
@@ -1786,10 +2036,25 @@ app.post('/api/start', async (req, res) => {
   const diagram = localizeDiagram(cart.diagram, locale);
   if (diagram.fellBack) fellBack = true;
 
-  // Reset session
+  const resumeRequested = resume === true || resume === 'true';
   const key = sessionKey(session_id, cartridge_id);
-  sessions.delete(key);
-  const session = getSession(session_id, cartridge_id);
+  let session = null;
+  let resumed = false;
+  let resumedFromSnapshot = false;
+  if (resumeRequested) {
+    session = getExistingSession(session_id, cartridge_id);
+    if (!session) {
+      session = await resumeSessionFromSnapshot(session_id, cartridge_id);
+      resumedFromSnapshot = Boolean(session);
+    }
+    resumed = Boolean(session);
+  }
+
+  if (!session) {
+    sessions.delete(key);
+    session = getSession(session_id, cartridge_id);
+  }
+
   applySessionIdentity(session, {
     sessionId: session_id,
     cartridgeId: cartridge_id,
@@ -1799,7 +2064,11 @@ app.post('/api/start', async (req, res) => {
 
   let intro;
   let usage = null;
-  if (isLLMAvailable()) {
+  if (resumed) {
+    intro = locale === 'fr'
+      ? 'Session reprise. Continue à partir de l’idée active, puis écris ta prochaine étape.'
+      : 'Session resumed. Keep going from the active idea, then write your next step.';
+  } else if (isLLMAvailable()) {
     try {
       const { client, model } = getActiveClient();
       const sysPrompt = buildSystemPrompt(cart, session, locale);
@@ -1838,13 +2107,26 @@ app.post('/api/start', async (req, res) => {
   }
 
   intro = redactPreMasteryLeakage(intro, cart, session, locale);
-  session.history.push({ role: 'assistant', content: intro });
+  if (!resumed) session.history.push({ role: 'assistant', content: intro });
+
+  await persistSessionInsightSnapshot(
+    session,
+    cart,
+    locale,
+    session_id,
+    cartridge_id,
+    resumed ? 'session_resume' : 'session_start'
+  );
 
   res.json({
     response: intro,
     concept_states: session.conceptStates,
-    lit_count: 0,
+    lit_count: session.litCount,
     total_concepts: session.totalConcepts,
+    all_lit: session.litCount === session.totalConcepts,
+    session_complete: session.litCount === session.totalConcepts,
+    resumed,
+    resumed_from_snapshot: resumedFromSnapshot,
     diagram: diagram.value,
     diagram_visible: cart.diagram_visible ?? true,
     concept_tag: r(cart.concept_tag),
@@ -1865,6 +2147,51 @@ app.post('/api/reset/:id', (req, res) => {
   const sid = req.query.session_id || 'default';
   sessions.delete(sessionKey(sid, req.params.id));
   res.json({ ok: true });
+});
+
+// Tutor action plane: pause/resume a live session.
+app.post('/api/tutor/session-control', (req, res) => {
+  const {
+    session_id = 'default',
+    cartridge_id,
+    paused,
+  } = req.body || {};
+  if (!cartridge_id || typeof paused !== 'boolean') {
+    return res.status(400).json({ error: 'cartridge_id and boolean paused are required' });
+  }
+  const cart = getProductionCartridge(cartridge_id);
+  if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
+  const session = getSession(session_id, cartridge_id);
+  session.paused = paused;
+  res.json({
+    ok: true,
+    session_id,
+    cartridge_id,
+    paused: session.paused,
+  });
+});
+
+// Tutor action plane: add private coaching context for the next tutor reply.
+app.post('/api/tutor/note', (req, res) => {
+  const {
+    session_id = 'default',
+    cartridge_id,
+    note = '',
+  } = req.body || {};
+  if (!cartridge_id) {
+    return res.status(400).json({ error: 'cartridge_id is required' });
+  }
+  const cart = getProductionCartridge(cartridge_id);
+  if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
+  const session = getSession(session_id, cartridge_id);
+  const cleanNote = String(note || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+  session.tutorNote = cleanNote || null;
+  res.json({
+    ok: true,
+    session_id,
+    cartridge_id,
+    note_active: Boolean(session.tutorNote),
+  });
 });
 
 // Session export — counters and concept states only (no transcript)
@@ -1937,6 +2264,74 @@ app.get('/api/tutor/sessions', async (req, res) => {
   } catch (err) {
     console.error('Tutor session history read failed:', err.message);
     return res.status(500).json({ error: 'Tutor session history read failed' });
+  }
+});
+
+// Phase D: roster and "needs push" signals from counter-only snapshots.
+app.get('/api/tutor/roster', async (req, res) => {
+  if (!SESSION_INSIGHTS_ENABLED) {
+    return res.status(503).json({ error: 'Session insight persistence is disabled' });
+  }
+  const student_id = String(req.query.student_id || '').trim();
+  const limit = Number(req.query.limit) || 200;
+
+  try {
+    const snapshots = await loadInsightSnapshots({ studentId: student_id, limit });
+    const students = aggregateRoster(snapshots);
+    return res.json({
+      students,
+      meta: {
+        needs_push_rule: 'incomplete AND mastery < 80 AND (current idle streak >= 2 OR max idle streak >= 3 OR idle status warn OR engagement trigger)',
+        includes_transcripts: false,
+      },
+    });
+  } catch (err) {
+    console.error('Tutor roster read failed:', err.message);
+    return res.status(500).json({ error: 'Tutor roster read failed' });
+  }
+});
+
+// Phase E: topic rollup by cartridge concept_tag, exportable as JSON or CSV.
+app.get('/api/tutor/topics', async (req, res) => {
+  if (!SESSION_INSIGHTS_ENABLED) {
+    return res.status(503).json({ error: 'Session insight persistence is disabled' });
+  }
+  const student_id = String(req.query.student_id || '').trim();
+  const format = String(req.query.format || 'json').toLowerCase();
+  const limit = Number(req.query.limit) || 200;
+
+  try {
+    const snapshots = await loadInsightSnapshots({ studentId: student_id, limit });
+    const topics = aggregateTopics(snapshots);
+    if (format === 'csv') {
+      const headers = [
+        'concept_tag',
+        'sessions',
+        'completed_sessions',
+        'completion_rate',
+        'average_mastery_percent',
+        'needs_push_sessions',
+        'students',
+        'last_seen_at',
+      ];
+      const rows = [
+        headers.join(','),
+        ...topics.map(topic => headers.map(header => csvEscape(topic[header])).join(',')),
+      ];
+      res.set('Content-Type', 'text/csv; charset=utf-8');
+      res.set('Content-Disposition', 'attachment; filename="maestro-topic-rollup.csv"');
+      return res.send(`${rows.join('\n')}\n`);
+    }
+    return res.json({
+      topics,
+      meta: {
+        rollup: 'concept_tag',
+        includes_transcripts: false,
+      },
+    });
+  } catch (err) {
+    console.error('Tutor topic rollup read failed:', err.message);
+    return res.status(500).json({ error: 'Tutor topic rollup read failed' });
   }
 });
 

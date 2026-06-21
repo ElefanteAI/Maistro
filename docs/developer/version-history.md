@@ -27,6 +27,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | Provider defaults | Local Ollama production default is now `llama3.1:8b`; `gemma4:e4b-mlx` remains a valid alternate local model via `OLLAMA_MODEL` |
 | Tutor Insights | Tutor View now surfaces server-owned analytics for productive/idle turns, pending evidence, mode counts, interventions, quality counters, token usage totals, and counter-only session export; shared metric definitions live in `lib/session-metrics.js` and are used by simulator evaluation/reporting |
 | Tutor Insights Phase C | Completed sessions now persist counter-only `maestro-session-insight-v1` snapshots locally, with `/api/session/report`, `/api/tutor/sessions`, and a Tutor View History tab; snapshots exclude chat history and student message text |
+| Tutor Insights Phase D/E/F | Added roster/push signals, topic rollups with CSV export, tutor-only cartridge support, private tutor notes, pause/resume controls, and local/URL session resume |
 | Tutor Insights ownership | `lib/session-analytics.js` is the single owner for live analytics counters, event append, and session snapshots; `server.js` only wires runtime context into that module |
 | Tutor View turn tags | Productive turns show `+N concepts` and current desync turns show amber tutor-only tags derived from server analytics |
 | Simulator analytics parity | Reports now include an `Analytics Parity` KPI comparing saved live counters with transcript-derived desync and misconception metrics |

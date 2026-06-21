@@ -40,7 +40,7 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | See the release-versioning adoption plan | [planning/release-versioning-adoption.md](planning/release-versioning-adoption.md) |
 | See the documentation strategy itself | [planning/documentation-strategy.md](planning/documentation-strategy.md) |
 | Tutoring insights / Tutor View / co-pilot gap research (6.6.1) | [planning/tutoring-insights-research-2026-06-20.md](planning/tutoring-insights-research-2026-06-20.md) |
-| Tutoring insights co-pilot PRD — Phase A/B/C implementation | [planning/tutoring-insights-co-pilot-prd.md](planning/tutoring-insights-co-pilot-prd.md) |
+| Tutoring insights co-pilot PRD — Phase A-F implementation | [planning/tutoring-insights-co-pilot-prd.md](planning/tutoring-insights-co-pilot-prd.md) |
 
 ## Migration state
 

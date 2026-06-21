@@ -767,6 +767,91 @@
         cursor: pointer;
       }
       .kpi-export-btn:hover { background: rgba(210, 167, 59, 0.2); }
+      .tutor-sidebar-card,
+      .tutor-action-panel {
+        display: none;
+        margin-top: 10px;
+        padding: 8px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.55);
+        border: 1px solid var(--line);
+      }
+      body.tutor-view .tutor-sidebar-card,
+      body.tutor-view .tutor-action-panel {
+        display: block;
+      }
+      .tutor-card-title,
+      .tutor-action-title {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .tutor-list {
+        display: grid;
+        gap: 6px;
+      }
+      .tutor-list-item {
+        padding: 7px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.64);
+        border: 1px solid var(--line);
+        font-size: 10px;
+        line-height: 1.35;
+      }
+      .tutor-list-item.warn {
+        border-color: rgba(182,72,40,0.28);
+        background: rgba(182,72,40,0.08);
+      }
+      .tutor-list-title {
+        color: var(--ink);
+        font-weight: 800;
+      }
+      .tutor-list-meta {
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .tutor-action-panel textarea {
+        width: 100%;
+        min-height: 46px;
+        resize: vertical;
+        box-sizing: border-box;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px;
+        font: inherit;
+        font-size: 11px;
+        color: var(--ink);
+        background: rgba(255,255,255,0.76);
+      }
+      .tutor-action-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .tutor-action-btn {
+        padding: 7px 8px;
+        border-radius: 6px;
+        border: 1px solid rgba(210, 167, 59, 0.35);
+        background: rgba(210, 167, 59, 0.12);
+        color: var(--ink);
+        font-size: 10px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tutor-action-btn.warn {
+        border-color: rgba(182,72,40,0.28);
+        background: rgba(182,72,40,0.08);
+      }
+      .tutor-support-copy {
+        margin-top: 7px;
+        color: var(--muted);
+        font-size: 10px;
+        line-height: 1.4;
+      }
       .history-card {
         padding: 8px;
         border-radius: 6px;
@@ -1454,6 +1539,15 @@
           <button id="next-q" disabled></button>
         </div>
         <span id="sidebar-count" class="sidebar-count"></span>
+        <div class="tutor-sidebar-card">
+          <div class="tutor-card-title" id="roster-title"></div>
+          <div class="tutor-list" id="roster-list"></div>
+        </div>
+        <div class="tutor-sidebar-card">
+          <div class="tutor-card-title" id="topics-title"></div>
+          <div class="tutor-list" id="topics-list"></div>
+          <button type="button" class="tutor-action-btn" id="topics-export-btn"></button>
+        </div>
       </aside>
 
       <main class="main">
@@ -1572,6 +1666,15 @@
               </div>
             </div>
             <button type="button" class="kpi-export-btn" id="kpi-export-btn"></button>
+            <div class="tutor-action-panel">
+              <div class="tutor-action-title" id="tutor-actions-title"></div>
+              <textarea id="tutor-note-input"></textarea>
+              <div class="tutor-action-row">
+                <button type="button" class="tutor-action-btn" id="tutor-note-btn"></button>
+                <button type="button" class="tutor-action-btn warn" id="tutor-pause-btn"></button>
+              </div>
+              <div class="tutor-support-copy" id="tutor-support-copy"></div>
+            </div>
           </div>
         </div>
         <div class="tracker-tab-panel" id="tracker-history-panel">
@@ -1634,6 +1737,8 @@
         lastLitCount: 0,
         lastTurnDesync: false,
         trackerTab: 'current',
+        paused: false,
+        tutorSupport: null,
         locale: (function () {
           const stored = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale'));
           const userSet = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale.user_set') === 'true');
@@ -1650,6 +1755,11 @@
         prevQ: document.getElementById('prev-q'),
         nextQ: document.getElementById('next-q'),
         sidebarCount: document.getElementById('sidebar-count'),
+        rosterTitle: document.getElementById('roster-title'),
+        rosterList: document.getElementById('roster-list'),
+        topicsTitle: document.getElementById('topics-title'),
+        topicsList: document.getElementById('topics-list'),
+        topicsExportBtn: document.getElementById('topics-export-btn'),
         sessionTitle: document.getElementById('session-title'),
         sessionMeta: document.getElementById('session-meta'),
         statusMode: document.getElementById('status-mode'),
@@ -1671,12 +1781,43 @@
         historyTitle: document.getElementById('history-title'),
         historyRefreshBtn: document.getElementById('history-refresh-btn'),
         historyList: document.getElementById('history-list'),
+        tutorActionsTitle: document.getElementById('tutor-actions-title'),
+        tutorNoteInput: document.getElementById('tutor-note-input'),
+        tutorNoteBtn: document.getElementById('tutor-note-btn'),
+        tutorPauseBtn: document.getElementById('tutor-pause-btn'),
+        tutorSupportCopy: document.getElementById('tutor-support-copy'),
         engineToggle: document.getElementById('engine-toggle'),
         apiKeyProvider: document.getElementById('apikey-provider'),
       };
 
       function setSidebarOpen(open) {
         // Sidebar is permanently visible at 272px — no toggle needed
+      }
+
+      function savedSessionKey(questionId) {
+        return `maestro.session.${questionId || 'default'}`;
+      }
+
+      function getSavedSessionId(questionId) {
+        try {
+          return localStorage.getItem(savedSessionKey(questionId));
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function saveSessionId(questionId, sessionId) {
+        try {
+          localStorage.setItem(savedSessionKey(questionId), sessionId);
+        } catch (_err) {}
+      }
+
+      function updateSessionUrl(questionId, sessionId) {
+        if (!questionId || !sessionId || !window.history?.replaceState) return;
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', questionId);
+        url.searchParams.set('session_id', sessionId);
+        window.history.replaceState(null, '', url);
       }
 
       function friendlyConceptText(text) {
@@ -2026,6 +2167,7 @@
         // Store for next diff
         state._prevConceptStates = { ...state.conceptStates };
         updateFocusPanel();
+        renderTutorSupport();
       }
 
       function updateProgress(lit, total) {
@@ -2222,6 +2364,9 @@
         set('#status-health', t('session_bar.status_library_checking'));
         if (!state.currentCartridge) set('#status-progress', t('session_bar.status_progress', { lit: 0, total: 0 }));
         if (!state.questionIds.length) set('#sidebar-count', t('sidebar.loading'));
+        set('#roster-title', t('roster.title'));
+        set('#topics-title', t('topics.title'));
+        set('#topics-export-btn', t('topics.export_csv'));
         set('#kpi-tracker-title', t('tracker.title'));
         set('#kpi-title', t('tracker.analytics_title'));
         set('#kpi-mastery-label', t('kpi.mastery_progress'));
@@ -2238,6 +2383,9 @@
         set('#tracker-tab-history', t('tracker.tab_history'));
         set('#history-title', t('history.title'));
         set('#history-refresh-btn', t('history.refresh'));
+        set('#tutor-actions-title', t('tutor_actions.title'));
+        set('#tutor-note-btn', t('tutor_actions.save_note'));
+        setAttr('#tutor-note-input', 'placeholder', t('tutor_actions.note_placeholder'));
         set('#apikey-title', t('session_bar.api_key_modal_title'));
         set('#apikey-body', t('session_bar.api_key_modal_body'));
         setAttr('#apikey-modal-backdrop', 'aria-label', t('session_bar.api_key_modal_title'));
@@ -2246,6 +2394,8 @@
         set('#apikey-btn-save', t('session_bar.api_key_modal_save'));
         updateFocusPanel();
         updateKPIs();
+        updatePauseUI();
+        renderTutorSupport();
         // Locale toggle reflection
         document.querySelectorAll('.locale-toggle-option').forEach(b => {
           b.classList.toggle('active', b.dataset.locale === state.locale);
@@ -2297,7 +2447,12 @@
         els.sidebarCount.textContent = t('sidebar.question_count', { count: questions.length });
 
         if (questions.length) {
-          await startQuestion(questions[0].id);
+          const params = new URLSearchParams(window.location.search);
+          const requestedId = params.get('q');
+          const requestedSessionId = params.get('session_id');
+          const initialId = state.questionIds.includes(requestedId) ? requestedId : questions[0].id;
+          if (requestedSessionId) saveSessionId(initialId, requestedSessionId);
+          await startQuestion(initialId);
         }
       }
 
@@ -2315,14 +2470,18 @@
       // Guard: each startQuestion gets a unique token; stale calls abort silently
       let _activeRequestToken = 0;
 
-      async function startQuestion(id) {
+      async function startQuestion(id, options = {}) {
         const myToken = ++_activeRequestToken;
         state.currentId = id;
         state.selectedChoiceLetter = null;
         state.masteryShown = false;
         state.nextQuestionShown = false;
         state._prevConceptStates = {};
-        state.sessionId = `session-${Date.now()}`;
+        const savedSessionId = options.forceNew ? null : getSavedSessionId(id);
+        state.sessionId = options.sessionId || savedSessionId || `session-${Date.now()}`;
+        saveSessionId(id, state.sessionId);
+        updateSessionUrl(id, state.sessionId);
+        state.paused = false;
         state.sessionTurns = 0;
         state.staleTurns = 0;
         state.sessionAnalytics = null;
@@ -2369,6 +2528,7 @@
             session_id: state.sessionId,
             student_id: state.studentId,
             student_label: state.studentLabel,
+            resume: Boolean(savedSessionId && !options.forceNew),
           }),
         });
 
@@ -2377,9 +2537,13 @@
 
         state.conceptStates = intro.concept_states || {};
         state.sessionAnalytics = intro.analytics || null;
+        state.lastLitCount = intro.lit_count || 0;
         renderConcepts();
         updateProgress(intro.lit_count || 0, intro.total_concepts || 0);
         updateKPIs();
+        updatePauseUI();
+        loadTutorSupport();
+        loadTutorDashboard();
 
         // Deliver concept + formulas + study tip in the Chat section (not in Problem section)
         if (cartridge.concept_tag || cartridge.study_tip || cartridge.formulas) {
@@ -2404,6 +2568,7 @@
       async function sendMessage() {
         const text = els.messageInput.value.trim();
         if (!text || !state.currentId) return;
+        if (state.paused) return;
         const previousLit = state.lastLitCount || 0;
 
         appendMessage('user', text);
@@ -2436,6 +2601,7 @@
           renderConcepts();
           updateProgress(newLit, data.total_concepts || 0);
           updateKPIs();
+          loadTutorDashboard();
           const modeLabel = data.mode === state.activeProvider
             ? state.providerLabel
             : data.mode === 'guardrail'
@@ -2465,15 +2631,16 @@
           hideTypingIndicator();
           appendMessage('assistant', t('errors.request_failed_with_reason', { reason: error.message }));
         } finally {
-          els.sendBtn.disabled = false;
-          els.messageInput.focus();
+          els.sendBtn.disabled = state.paused;
+          if (!state.paused) els.messageInput.focus();
         }
       }
 
       async function resetCurrent() {
         if (!state.currentId) return;
-        state.sessionId = `session-${Date.now()}`;
-        await startQuestion(state.currentId);
+        const freshSessionId = `session-${Date.now()}`;
+        saveSessionId(state.currentId, freshSessionId);
+        await startQuestion(state.currentId, { forceNew: true, sessionId: freshSessionId });
       }
 
       els.sendBtn.addEventListener('click', sendMessage);
@@ -2585,6 +2752,139 @@
           els.historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('history.load_failed'))}</div>`;
           console.error('session history failed', error);
         }
+      }
+
+      function renderRoster(students = []) {
+        if (!els.rosterList) return;
+        if (!students.length) {
+          els.rosterList.innerHTML = `<div class="tutor-list-item">${escapeHtml(t('roster.empty'))}</div>`;
+          return;
+        }
+        els.rosterList.innerHTML = students.slice(0, 6).map(student => `
+          <div class="tutor-list-item ${student.needs_push ? 'warn' : ''}">
+            <div class="tutor-list-title">${escapeHtml(student.student_label || student.student_id)}</div>
+            <div class="tutor-list-meta">${escapeHtml(t(student.needs_push ? 'roster.needs_push' : 'roster.stable'))}</div>
+            <div class="tutor-list-meta">${escapeHtml(t('roster.line', {
+              mastery: student.mastery_percent ?? 0,
+              idle: student.current_idle_streak ?? 0,
+              incomplete: student.incomplete_cartridges?.length ?? 0,
+            }))}</div>
+          </div>
+        `).join('');
+      }
+
+      function renderTopics(topics = []) {
+        if (!els.topicsList) return;
+        if (!topics.length) {
+          els.topicsList.innerHTML = `<div class="tutor-list-item">${escapeHtml(t('topics.empty'))}</div>`;
+          return;
+        }
+        els.topicsList.innerHTML = topics.slice(0, 5).map(topic => `
+          <div class="tutor-list-item ${topic.needs_push_sessions > 0 ? 'warn' : ''}">
+            <div class="tutor-list-title">${escapeHtml(topic.concept_tag)}</div>
+            <div class="tutor-list-meta">${escapeHtml(t('topics.line', {
+              mastery: topic.average_mastery_percent ?? 0,
+              complete: topic.completed_sessions ?? 0,
+              sessions: topic.sessions ?? 0,
+              push: topic.needs_push_sessions ?? 0,
+            }))}</div>
+          </div>
+        `).join('');
+      }
+
+      async function loadTutorDashboard() {
+        if (!state.tutorView) return;
+        try {
+          const roster = await fetchJson('/api/tutor/roster?limit=50');
+          renderRoster(roster.students || []);
+        } catch (error) {
+          if (els.rosterList) els.rosterList.innerHTML = `<div class="tutor-list-item">${escapeHtml(t('roster.load_failed'))}</div>`;
+        }
+        try {
+          const topics = await fetchJson('/api/tutor/topics?limit=50');
+          renderTopics(topics.topics || []);
+        } catch (error) {
+          if (els.topicsList) els.topicsList.innerHTML = `<div class="tutor-list-item">${escapeHtml(t('topics.load_failed'))}</div>`;
+        }
+      }
+
+      function getActiveConceptId() {
+        const analyticsId = state.sessionAnalytics?.mastery?.active_concept_id;
+        if (analyticsId) return analyticsId;
+        const order = state.currentCartridge?.concept_order || [];
+        return order.find(id => state.conceptStates[id] === 'BLOCKED') || order[0] || null;
+      }
+
+      function renderTutorSupport() {
+        if (!els.tutorSupportCopy) return;
+        const support = state.tutorSupport;
+        const conceptId = getActiveConceptId();
+        const concept = conceptId ? support?.concepts?.[conceptId] : null;
+        if (!support || !concept) {
+          els.tutorSupportCopy.textContent = t('tutor_actions.support_empty');
+          return;
+        }
+        const parts = [];
+        if (concept.recovery_scaffold) parts.push(t('tutor_actions.recovery_line', { text: concept.recovery_scaffold }));
+        if (concept.formula_hint) parts.push(t('tutor_actions.hint_line', { text: concept.formula_hint }));
+        if (concept.misconceptions?.length) parts.push(t('tutor_actions.misconceptions_line', { count: concept.misconceptions.length }));
+        els.tutorSupportCopy.textContent = parts.join(' ');
+      }
+
+      async function loadTutorSupport() {
+        state.tutorSupport = null;
+        if (!state.currentId) {
+          renderTutorSupport();
+          return;
+        }
+        try {
+          state.tutorSupport = await fetchJson(`/api/cartridge/${state.currentId}/tutor`);
+        } catch (error) {
+          state.tutorSupport = null;
+        }
+        renderTutorSupport();
+      }
+
+      function updatePauseUI() {
+        if (els.tutorPauseBtn) {
+          els.tutorPauseBtn.textContent = state.paused ? t('tutor_actions.resume') : t('tutor_actions.pause');
+        }
+        if (els.sendBtn) els.sendBtn.disabled = state.paused;
+        if (els.messageInput) els.messageInput.disabled = state.paused;
+      }
+
+      async function saveTutorNote() {
+        if (!state.currentId) return;
+        await fetchJson('/api/tutor/note', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cartridge_id: state.currentId,
+            session_id: state.sessionId,
+            note: els.tutorNoteInput?.value || '',
+          }),
+        });
+      }
+
+      async function togglePause() {
+        if (!state.currentId) return;
+        const nextPaused = !state.paused;
+        const result = await fetchJson('/api/tutor/session-control', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            cartridge_id: state.currentId,
+            session_id: state.sessionId,
+            paused: nextPaused,
+          }),
+        });
+        state.paused = result.paused === true;
+        updatePauseUI();
+      }
+
+      function exportTopicCsv() {
+        const url = `/api/tutor/topics?format=csv&limit=200&locale=${encodeURIComponent(state.locale)}`;
+        window.open(url, '_blank', 'noopener');
       }
 
       function showTrackerTab(tab) {
@@ -2731,6 +3031,15 @@
       if (els.historyRefreshBtn) {
         els.historyRefreshBtn.addEventListener('click', loadSessionHistory);
       }
+      if (els.topicsExportBtn) {
+        els.topicsExportBtn.addEventListener('click', exportTopicCsv);
+      }
+      if (els.tutorNoteBtn) {
+        els.tutorNoteBtn.addEventListener('click', saveTutorNote);
+      }
+      if (els.tutorPauseBtn) {
+        els.tutorPauseBtn.addEventListener('click', togglePause);
+      }
 
       document.getElementById('view-toggle').addEventListener('click', (e) => {
         const btn = e.target.closest('.view-toggle-option');
@@ -2740,6 +3049,8 @@
         state.tutorView = btn.dataset.view === 'tutor';
         document.body.classList.toggle('tutor-view', state.tutorView);
         updateKPIs();
+        loadTutorDashboard();
+        loadTutorSupport();
       });
 
       // Provider switch (pill toggle)
@@ -2876,6 +3187,12 @@
             openApikeyModal(health.provider);
           }
         } catch { /* health errors already handled in loadHealth */ }
+        const requestedQuestion = new URLSearchParams(window.location.search).get('q');
+        if (/^s4q/i.test(requestedQuestion || '')) state.currentLevel = 'sec4';
+        if (/^s3q/i.test(requestedQuestion || '')) state.currentLevel = 'sec3';
+        document.querySelectorAll('.level-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.level === state.currentLevel);
+        });
         loadQuestions().catch(error => {
           appendMessage('assistant', t('errors.startup_failed_with_reason', { reason: error.message }));
         });
