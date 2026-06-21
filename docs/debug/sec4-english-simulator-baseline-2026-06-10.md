@@ -2210,3 +2210,58 @@ S4Q23 cost discipline:
   - `student-engine/results/sim_normal_s4q23_en_2026-06-20T04-28-54.json` passed normal: `1/1`, `5/5`.
 - Latest `19:47` failures were narrower: challenger and normal both stalled after `interprets_values=LIT`, with `solves_for_ismael` blocked while fallback repeated row-level instructions without the earned values.
 - Do not rerun full Sec 4 for this patch. The only remaining full release proof is a separately approved full Sec 4 core gate.
+
+## 2026-06-21 UTC - 08:55 Full-Gate Artifact and Targeted Closure
+
+Full-gate artifact:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-21T08-55-32.json`.
+- Tutor under test: local Ollama `llama3.1:8b` on isolated `PORT=3116`; synthetic student provider: DeepSeek `deepseek-v4-flash`.
+- Result: `77/81` completed, `511/525` concepts, `0` leakage, `0` runtime errors, `0` analytics parity issues, `3` fail verdicts.
+- Token usage: `3,599,348` total tokens across `1,306` calls.
+- Remaining hard/review slices from the full gate:
+  - `s4q17/lazy`: stale at `finds_height`, `6/8`, review verdict.
+  - `s4q17/normal`: stale at `finds_ab`, `2/8`, fail verdict.
+  - `s4q19/normal`: stale at `finds_point_f`, `4/7`, fail verdict.
+  - `s4q24/normal`: stale at `simplifies_b`, `6/9`, fail verdict.
+
+Root-cause fixes:
+
+- Shared matcher/server: `numeric_validation` now supports optional `required_keywords` / `required_keyword_groups`, and server concept evidence passes those guards through. This prevents a nearby unrelated number from lighting a numeric concept.
+- `s4q17`: `finds_bd` now requires `BD` context for its numeric tolerance, so angle `D≈28.5°` cannot falsely light side `BD≈29.25`. Added source-mapping recovery for `finds_ab` and `finds_angle_d`, wrong-route corrections for `AD/sin(A)`, `A=45°-D`, `tan(D)`, `arctan`, and AB-vs-BD confusion.
+- `s4q19`: `finds_point_f` now reinforces the source route `g(x)=3`, not the x-intercept route. Added source-valid starter evidence, LLM evidence gating, and corrections for `F=(11,0)` / setting the second parabola equal to `0`.
+- `s4q24`: `simplifies_b` now accepts the natural failed-transcript form `x(2x-1)(x-5)/(x²(3x+4))` plus "cancel an x from top and bottom", and has a recovery scaffold that keeps the tutor on B simplification before solving.
+
+Targeted current-code proofs after fixes:
+
+| Slice | Artifact | Result | Hard gates | Tokens |
+|---|---|---|---|---:|
+| `s4q17/lazy` | `student-engine/results/sim_s4q17_en_lazy-normal_2026-06-21T09-15-33.json` | `1/1`, `8/8`, verdict `review` | `0` leakage/runtime/fail/premature | `113,140` |
+| `s4q17/normal` | `student-engine/results/sim_normal_s4q17_en_2026-06-21T09-22-43.json` | `1/1`, `8/8`, verdict `review` | `0` leakage/runtime/fail/premature/desync | `136,637` |
+| `s4q19/normal` | `student-engine/results/sim_normal_s4q19_en_2026-06-21T09-26-07.json` | `1/1`, `7/7`, verdict `review` | `0` leakage/runtime/fail/premature | `59,828` |
+| `s4q24/normal` | `student-engine/results/sim_normal_s4q24_en_2026-06-21T09-28-33.json` | `1/1`, `9/9`, verdict `review` | `0` leakage/runtime/fail/premature | `46,296` |
+
+Aggregate targeted closure:
+
+- Completed: `4/4`
+- Concepts: `32/32`
+- Leakage: `0`
+- Runtime errors: `0`
+- Fail verdicts: `0`
+- Premature completion: `0`
+- Analytics parity issues: `0`
+- Tutor/graph desync: `5` review-level turns across targeted proofs.
+- Targeted proof usage: `355,901` total tokens.
+
+No-cost verification:
+
+- `node --check server.js` -> passed.
+- `node --check student-engine/evaluator.js` -> passed.
+- JSON parse for `s4q17`, `s4q19`, `s4q24` -> passed.
+- `node scripts/check_keyword_matching.js` -> `74` cases passed.
+
+Decision:
+
+- The 2026-06-21 full-gate hard failures are closed by targeted proof only.
+- No second full Sec 4 rerun was performed after these fixes; doing so would repeat already-known green slices and spend millions of tokens.
+- Remaining signals are review-level flow efficiency/desync, not hard blockers for these corrected slices.

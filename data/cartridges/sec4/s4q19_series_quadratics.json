@@ -381,6 +381,16 @@
           "f = (10, 3)",
           "x = 10",
           "6.25",
+          "g(x) = 3",
+          "set g(x) = 3",
+          "set it equal to 3",
+          "3 = -0.5(x - 7.5)^2 + 6.125",
+          "3 = -1/2(x - 7.5)^2 + 6.125",
+          "(x - 7.5)^2 = 6.25",
+          "x = 7.5 + 2.5",
+          "7.5 + 2.5 = 10",
+          "point F is where y = 3",
+          "F has y = 3",
           "F = (10,3)",
           "(10, 3)"
         ],
@@ -388,6 +398,16 @@
           "f = (10, 3)",
           "x = 10",
           "6,25",
+          "g(x) = 3",
+          "poser g(x) = 3",
+          "égaler à 3",
+          "3 = -0,5(x - 7,5)^2 + 6,125",
+          "3 = -1/2(x - 7,5)^2 + 6,125",
+          "(x - 7,5)^2 = 6,25",
+          "x = 7,5 + 2,5",
+          "7,5 + 2,5 = 10",
+          "point F est où y = 3",
+          "F a y = 3",
           "F = (10,3)",
           "(10, 3)"
         ]
@@ -396,9 +416,32 @@
         "builds_second_function"
       ],
       "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
+      "misconceptions": {
+        "F = (11,0)": {
+          "en": "That finds the x-intercept of the second parabola. Point F is not the zero; in the source route it is where the second parabola reaches y = 3, so set g(x) = 3.",
+          "fr": "Cela trouve l'abscisse à l'origine de la deuxième parabole. Le point F n'est pas le zéro; dans la démarche source, il est où la deuxième parabole atteint y = 3, donc pose g(x) = 3."
+        },
+        "F is (11, 0)": {
+          "en": "That finds the x-intercept of the second parabola. Point F is not the zero; in the source route it is where the second parabola reaches y = 3, so set g(x) = 3.",
+          "fr": "Cela trouve l'abscisse à l'origine de la deuxième parabole. Le point F n'est pas le zéro; dans la démarche source, il est où la deuxième parabole atteint y = 3, donc pose g(x) = 3."
+        },
+        "point F is at (11, 0)": {
+          "en": "That uses the second zero. F is the point on the second parabola at height y = 3 after the zeros, so solve g(x) = 3 and choose x = 10.",
+          "fr": "Cela utilise le deuxième zéro. F est le point de la deuxième parabole à la hauteur y = 3 après les zéros, donc résous g(x) = 3 et choisis x = 10."
+        },
+        "set it equal to 0": {
+          "en": "Setting g(x) = 0 finds zeros. For F, use the source height y = 3 instead: set g(x) = 3.",
+          "fr": "Poser g(x) = 0 trouve les zéros. Pour F, utilise plutôt la hauteur source y = 3 : pose g(x) = 3."
+        }
+      },
       "formula_explanation": {
         "en": "Set g(x) = 3 and solve for x.\nIsolate (x − h)², take the square root, and choose the x-value that falls after the second zero (reject the one that falls before it).",
         "fr": "Poser g(x) = 3 et résoudre pour x.\nIsoler (x − h)², prendre la racine carrée et choisir la valeur de x qui se trouve après le deuxième zéro (rejeter celle qui se trouve avant)."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: F is not the x-intercept of the second parabola. Use the source height y = 3: set g(x) = 3, solve for x, then choose the x-value after the second zero.",
+        "fr": "Point de contrôle : F n'est pas l'abscisse à l'origine de la deuxième parabole. Utilise la hauteur source y = 3 : pose g(x) = 3, résous pour x, puis choisis la valeur de x après le deuxième zéro."
       }
     },
     "builds_third_function": {

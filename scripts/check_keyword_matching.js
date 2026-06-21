@@ -92,6 +92,12 @@ const s4q18 = JSON.parse(
 const s4q17 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url), 'utf8')
 );
+const s4q19 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q19_series_quadratics.json', import.meta.url), 'utf8')
+);
+const s4q24 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q24_rational_equation.json', import.meta.url), 'utf8')
+);
 const s4q12 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q12_correlation_estimation.json', import.meta.url), 'utf8')
 );
@@ -119,9 +125,13 @@ const s4q23FinalMisconceptions = Object.keys(s4q23.concepts.solves_for_ismael.mi
 const s4q07SolveEn = s4q07.concepts.solves_quadratic_equation.evidence_keywords.en;
 const s4q12DirectionMisconceptions = Object.keys(s4q12.concepts.identifies_direction.misconceptions || {});
 const s4q17AngleSetupEn = s4q17.concepts.sets_angle_d_sine_law.evidence_keywords.en;
+const s4q17AngleDMisconceptions = Object.keys(s4q17.concepts.finds_angle_d.misconceptions || {});
 const s4q17HeightEn = s4q17.concepts.finds_height.evidence_keywords.en;
 const s4q17HeightMisconceptions = Object.keys(s4q17.concepts.finds_height.misconceptions || {});
 const s4q17AreaEn = s4q17.concepts.computes_area.evidence_keywords.en;
+const s4q19PointFEn = s4q19.concepts.finds_point_f.evidence_keywords.en;
+const s4q19PointFMisconceptions = Object.keys(s4q19.concepts.finds_point_f.misconceptions || {});
+const s4q24SimplifiesBEn = s4q24.concepts.simplifies_b.evidence_keywords.en;
 const s4q18JnpSetupEn = s4q18.concepts.sets_up_jnp_sine_ratio.evidence_keywords.en;
 const s4q18AreaJnpMisconceptions = Object.keys(s4q18.concepts.area_JNP.misconceptions || {});
 const s4q18AreaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
@@ -235,6 +245,30 @@ assert.equal(
   1,
   's4q17 BD validation should allow source-valid rounded angle paths'
 );
+assert.equal(
+  numericValueMatch(
+    'D = sin^-1(0.478), so D is about 28.5 degrees',
+    s4q17.concepts.finds_bd.numeric_validation.expected,
+    s4q17.concepts.finds_bd.numeric_validation.tolerance,
+    { required_keywords: s4q17.concepts.finds_bd.numeric_validation.required_keywords.en }
+  ),
+  false,
+  's4q17 BD numeric validation should not credit angle D as side BD'
+);
+assert.equal(
+  numericValueMatch(
+    'BD is about 30.1 cm from my rounded angle.',
+    s4q17.concepts.finds_bd.numeric_validation.expected,
+    s4q17.concepts.finds_bd.numeric_validation.tolerance,
+    { required_keywords: s4q17.concepts.finds_bd.numeric_validation.required_keywords.en }
+  ),
+  true,
+  's4q17 BD numeric validation should credit rounded BD only with BD context'
+);
+assert.ok(
+  s4q17AngleDMisconceptions.some((keyword) => keywordMatch('AB / sin(D) = AD / sin(A), so A = 45° - D', keyword)),
+  's4q17 angle D should correct the wrong two-unknown angle route'
+);
 assert.ok(
   s4q17HeightEn.some((keyword) => keywordMatch('h = sqrt(29.3² - 19.55²) ≈ 21.82 cm', keyword)),
   's4q17 height concept should accept formula-level height evidence'
@@ -250,6 +284,22 @@ assert.ok(
 assert.ok(
   s4q17HeightMisconceptions.some((keyword) => keywordMatch('the vertical component of BD is BD * sin(45°) = 20.73 cm', keyword)),
   's4q17 height concept should correct the 45-degree component route'
+);
+assert.ok(
+  s4q17HeightMisconceptions.some((keyword) => keywordMatch('BD was like 49.33 from earlier, right?', keyword)),
+  's4q17 height concept should correct confusing AB for BD'
+);
+assert.ok(
+  s4q19PointFEn.some((keyword) => keywordMatch('Set g(x) = 3, so 3 = -0.5(x - 7.5)^2 + 6.125 and x = 10.', keyword)),
+  's4q19 point F should accept source-valid y=3 setup'
+);
+assert.ok(
+  s4q19PointFMisconceptions.some((keyword) => keywordMatch('I set it equal to 0 and got F=(11,0)', keyword)),
+  's4q19 point F should correct the zero-route misconception'
+);
+assert.ok(
+  s4q24SimplifiesBEn.some((keyword) => keywordMatch('B = x(2x-1)(x-5) / x²(3x+4), so I cancel an x from top and bottom.', keyword)),
+  's4q24 simplifies_b should accept natural cancel-x wording from the failed transcript'
 );
 assert.ok(
   s4q18AreaVtsEn.some((keyword) => keywordMatch('area VTS is 0.5 * 45 * 90 * sin60', keyword)),

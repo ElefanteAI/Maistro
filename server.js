@@ -638,8 +638,15 @@ function conceptHasEvidence(node, studentMsg, locale = DEFAULT_LOCALE) {
   const enList = pickArray(node.evidence_keywords, 'en').value;
   const keywords = Array.from(new Set([...(localized || []), ...(enList || [])]));
   const matched = keywords.some(kw => keywordMatch(studentMsg, kw));
+  const numericContext = node.numeric_validation ? {
+    required_keywords: Array.from(new Set([
+      ...pickArray(node.numeric_validation.required_keywords, locale).value,
+      ...pickArray(node.numeric_validation.required_keywords, 'en').value,
+    ])),
+    required_keyword_groups: node.numeric_validation.required_keyword_groups || [],
+  } : {};
   const numeric = node.numeric_validation
-    ? numericValueMatch(studentMsg, node.numeric_validation.expected, node.numeric_validation.tolerance)
+    ? numericValueMatch(studentMsg, node.numeric_validation.expected, node.numeric_validation.tolerance, numericContext)
     : false;
   let patternMatch = false;
   if (node.validation_pattern) {
