@@ -1,7 +1,14 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { keywordMatch, leakagePhraseMatch, leakagePhraseRegExp, normalizeUnicode, numericValueMatch } from '../lib/matching.js';
+import {
+  keywordMatch,
+  leakagePhraseMatch,
+  leakagePhraseRegExp,
+  normalizeUnicode,
+  numericValueMatch,
+  stripInternalTrackerLanguage,
+} from '../lib/matching.js';
 
 const cases = [
   ['unicode exponent matches caret exponent', keywordMatch('2x² + 3x − 2 > 0', '2x^2 + 3x - 2 > 0'), true],
@@ -78,6 +85,8 @@ const cases = [
   ['numeric validation accepts French comma and space formatting', numericValueMatch('le total est 2 499,1 cm²', 2499.14, 0.1), true],
   ['numeric validation preserves negative sign', numericValueMatch('r = -0.75', -0.75, 0.1), true],
   ['s4q22 no-space combined factors match natural dimension statement', keywordMatch('so the dimensions are 12x+7 and 5x+3', '12x+7 and 5x+3'), true],
+  ['internal concept id is stripped from tutor reply', stripInternalTrackerLanguage('You successfully lit up the concept of finding point F (finds_point_f)!'), 'worked on finding point F!'],
+  ['tracker states are stripped from tutor reply', stripInternalTrackerLanguage('This concept is LIT, but the next one is BLOCKED.'), 'This step is complete, but the next one is not ready yet.'],
 ];
 
 for (const [label, actual, expected] of cases) {

@@ -2265,3 +2265,32 @@ Decision:
 - The 2026-06-21 full-gate hard failures are closed by targeted proof only.
 - No second full Sec 4 rerun was performed after these fixes; doing so would repeat already-known green slices and spend millions of tokens.
 - Remaining signals are review-level flow efficiency/desync, not hard blockers for these corrected slices.
+
+## 2026-06-21 UTC - Review-Level Local Tutor Language Guard
+
+Trigger:
+
+- Existing post-fix targeted proof logs still showed review-level tutor/graph desync and one visible local-tutor phrasing problem: the tutor could expose internal graph language such as `lit up the concept... (finds_point_f)`.
+- This was not a correctness blocker and did not justify a paid simulator rerun.
+
+Root cause:
+
+- The system prompt must expose concept IDs and `LIT`/`BLOCKED`/`UNLIT` states so the model can append `concept_eval`, but low-spec local models can echo those internals in the student-visible prose.
+
+Fix:
+
+- Added a prompt rule forbidding internal tracker words and IDs in visible tutor prose.
+- Added `stripInternalTrackerLanguage()` as a deterministic final reply guard. It removes fenced `concept_eval` blocks, concept IDs, and tracker states from visible replies.
+- The guard is shared through `lib/matching.js` and covered by `scripts/check_keyword_matching.js`.
+
+No-cost verification:
+
+- `node --check server.js` -> passed.
+- `node scripts/check_keyword_matching.js` -> `76` cases passed.
+- Direct sanitizer assertion -> passed.
+- `git diff --check` -> passed.
+
+Decision:
+
+- No paid targeted or full Sec 4 run was performed for this review-level language guard.
+- Next paid simulator work should remain limited to newly failing slices or explicitly approved gates.

@@ -17,7 +17,7 @@ import {
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
-import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
+import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp, stripInternalTrackerLanguage } from './lib/matching.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
   buildSessionAnalytics as buildSessionAnalyticsSnapshot,
@@ -806,6 +806,7 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
 - NEVER restate the problem text or answer options — the student already sees them in the UI.
 - NEVER announce or assume the correct answer in your wording (e.g., do NOT say "these lines are perpendicular" when that is one of the answer choices).
 - NEVER tell the student which formula, law, or theorem to use. Guide them to identify it themselves.
+- NEVER mention internal tracker words or IDs to the student: concept_eval, concept IDs, LIT, BLOCKED, UNLIT, "lit/unlocked a concept".
 - If a final-answer or answer-choice concept is still BLOCKED or UNLIT, do NOT begin final reflection. Ask the student to state the answer choice in their own words; do not infer or name it for them.
 
 ## CURRENT PROBLEM
@@ -1464,7 +1465,7 @@ app.post('/api/chat', async (req, res) => {
       ? buildLocalTutorReply(cart, session, message, locale)
       : reply;
     const boundedReply = allLit ? masteryReply : enforcePreMasteryCompletionBoundary(masteryReply, cart, session, locale);
-    const visibleReply = redactPreMasteryLeakage(boundedReply, cart, session, locale);
+    const visibleReply = redactPreMasteryLeakage(stripInternalTrackerLanguage(boundedReply), cart, session, locale);
     const conceptDelta = Math.max(0, session.litCount - litAtTurnStart);
     const leakageRedacted = visibleReply !== boundedReply;
     recordSessionTurn(session, {
