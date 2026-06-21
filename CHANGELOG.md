@@ -17,6 +17,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Added
 
+- **Tutor API authentication.** Tutor-only endpoints now require `X-Maestro-Tutor-Token` (or `?tutor_token=`). Token is set via `MAESTRO_TUTOR_TOKEN` in `.env` or auto-generated on first boot. `POST /api/settings/tutor-token` validates tokens for Tutor View without exposing the secret in `/api/health`.
+
+### Added
+
 - **Tutor Insights Phase A+B shipped.** Tutor View now surfaces the full server-owned `analytics` contract: productive/idle split, pending evidence, max idle streak, elapsed time, mode histogram, intervention counters (misconceptions, scaffolds, engagement), and quality counters (desync, leakage redactions, concepts/turn, tutor question ratio). Deterministic metrics live in `lib/session-metrics.js` and are shared with simulator thresholds.
 - **Tutor Insights Phase C shipped.** Completed sessions now persist counter-only `maestro-session-insight-v1` snapshots locally, retrievable via `GET /api/session/report` after server restart and summarized in the Tutor View History tab via `GET /api/tutor/sessions`. Snapshots exclude chat history and student message text.
 - **Tutor Insights Phase D/E/F shipped.** Tutor View now has roster/push signals, topic rollups with CSV export, tutor-only cartridge support, private tutor notes, pause/resume controls, and local/URL session resume. New endpoints: `GET /api/tutor/roster`, `GET /api/tutor/topics`, `GET /api/cartridge/:id/tutor`, `POST /api/tutor/note`, and `POST /api/tutor/session-control`.
@@ -32,6 +36,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Fixed
 
+- **Tutor cartridge endpoint no longer leaks answer letters.** Final-answer concepts are redacted in `GET /api/cartridge/:id/tutor`; answer-bearing `formula_hint` values are omitted.
+- **Session resume is hardened.** `/api/start` with `resume:true` now catches snapshot restore failures and returns `500` instead of crashing the request.
 - **Tutor Insights metric flags are now turn-scoped.** Scaffold-level flags reset after the turn they belong to, concepts-per-turn reports `0` instead of blank for zero-progress sessions, and simulator evaluator/report thresholds import shared definitions from `lib/session-metrics.js`.
 - **Simulator reports now gate analytics parity.** `student-engine/evaluator.js` compares live `quality.desync_events` and `interventions.misconceptions` against transcript-derived metrics, and `student-engine/report.js` surfaces an `Analytics Parity` KPI.
 - **Local tutor flow now follows the first blocked graph target more reliably.** The tutor prompt names the current first blocked concept as the required next step, local Ollama requests are bounded by timeout/output caps, and empty/generic local replies fall back to deterministic MAESTRO scaffolding instead of wasting turns.

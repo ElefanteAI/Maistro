@@ -1731,6 +1731,10 @@
         currentLevel: 'sec3',
         questionIds: [],
         tutorView: false,
+        tutorToken: (function () {
+          try { return sessionStorage.getItem('maestro.tutor_token') || ''; } catch (_err) { return ''; }
+        })(),
+        tutorAuthRequired: false,
         sessionTurns: 0,
         staleTurns: 0,
         sessionAnalytics: null,
@@ -2188,11 +2192,46 @@
         els.chatLog.scrollTop = els.chatLog.scrollHeight;
       }
 
-      async function fetchJson(url, options) {
+      function isTutorApiUrl(url) {
+        return /\/api\/tutor\//.test(url)
+          || /\/api\/session\/(export|report)/.test(url)
+          || /\/api\/cartridge\/[^/]+\/tutor/.test(url);
+      }
+
+      function saveTutorToken(token) {
+        state.tutorToken = String(token || '').trim();
+        try { sessionStorage.setItem('maestro.tutor_token', state.tutorToken); } catch (_err) {}
+      }
+
+      async function ensureTutorToken() {
+        if (state.tutorToken) return state.tutorToken;
+        if (!state.tutorAuthRequired) return '';
+        const entered = window.prompt('Enter the MAESTRO tutor token (from .env MAESTRO_TUTOR_TOKEN):');
+        if (!entered) throw new Error('Tutor authentication required');
+        const response = await fetch('/api/settings/tutor-token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: entered.trim() }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Invalid tutor token');
+        saveTutorToken(entered.trim());
+        return state.tutorToken;
+      }
+
+      async function fetchJson(url, options, retryAuth = true) {
         // Inject locale into outgoing requests so the server returns localized content.
         const opts = options ? { ...options } : {};
         const headers = new Headers(opts.headers || {});
         headers.set('Accept-Language', state.locale);
+        if (isTutorApiUrl(url)) {
+          if (state.tutorAuthRequired && !state.tutorToken) {
+            await ensureTutorToken();
+          }
+          if (state.tutorToken) {
+            headers.set('X-Maestro-Tutor-Token', state.tutorToken);
+          }
+        }
         opts.headers = headers;
         // For GETs, append ?locale=… if the URL doesn't already carry one.
         let finalUrl = url;
@@ -2211,6 +2250,12 @@
         }
         const response = await fetch(finalUrl, opts);
         const data = await response.json();
+        if (response.status === 401 && retryAuth && isTutorApiUrl(url)) {
+          state.tutorToken = '';
+          try { sessionStorage.removeItem('maestro.tutor_token'); } catch (_err) {}
+          await ensureTutorToken();
+          return fetchJson(url, options, false);
+        }
         if (!response.ok) {
           throw new Error(data.detail || data.error || 'Request failed');
         }
@@ -2421,6 +2466,7 @@
       async function loadHealth() {
         try {
           const health = await fetchJson('/api/health');
+          state.tutorAuthRequired = health.tutor_auth_required === true;
           els.statusHealth.textContent = t('session_bar.status_library_ready', { count: health.cartridges_loaded });
           setProviderStatus(health.provider, health.model, health.llm_available);
           return health;
@@ -2882,9 +2928,25 @@
         updatePauseUI();
       }
 
-      function exportTopicCsv() {
-        const url = `/api/tutor/topics?format=csv&limit=200&locale=${encodeURIComponent(state.locale)}`;
-        window.open(url, '_blank', 'noopener');
+      async function exportTopicCsv() {
+        try {
+          if (state.tutorAuthRequired && !state.tutorToken) await ensureTutorToken();
+          const url = `/api/tutor/topics?format=csv&limit=200&locale=${encodeURIComponent(state.locale)}`;
+          const headers = { 'Accept-Language': state.locale };
+          if (state.tutorToken) headers['X-Maestro-Tutor-Token'] = state.tutorToken;
+          const response = await fetch(url, { headers });
+          if (response.status === 401) throw new Error('Tutor authentication required');
+          if (!response.ok) throw new Error('Topic export failed');
+          const blob = await response.blob();
+          const objectUrl = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = objectUrl;
+          link.download = 'maestro-topic-rollup.csv';
+          link.click();
+          URL.revokeObjectURL(objectUrl);
+        } catch (error) {
+          console.error('topic export failed', error);
+        }
       }
 
       function showTrackerTab(tab) {

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import { randomBytes, timingSafeEqual } from 'crypto';
 import { mkdir, readdir, readFile, rename, writeFile, stat } from 'fs/promises';
 import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
@@ -575,6 +576,66 @@ const sessions = new Map();
 const SESSION_INSIGHTS_ENABLED = process.env.MAESTRO_SESSION_INSIGHTS_ENABLED !== 'false';
 const SESSION_INSIGHT_DIR = process.env.MAESTRO_SESSION_INSIGHT_DIR
   || join(__dirname, 'data', 'session-insights');
+
+// Tutor-only API plane — requires X-Maestro-Tutor-Token on protected routes.
+let activeTutorToken = String(process.env.MAESTRO_TUTOR_TOKEN || '').trim() || null;
+const ANSWER_CONCEPT_ID_RE = /identifies_answer|selects_answer|final_answer|choose_answer/i;
+const ANSWER_TEXT_RE = /\b(answer|réponse)\s+(is\s+)?[A-D]\b|selects answer|correct answer|bonne réponse/i;
+
+function ensureTutorToken() {
+  if (activeTutorToken) return activeTutorToken;
+  activeTutorToken = randomBytes(24).toString('hex');
+  console.log('[MAESTRO] Generated tutor token. Set MAESTRO_TUTOR_TOKEN in .env to pin it.');
+  return activeTutorToken;
+}
+
+function tutorTokenMatches(candidate) {
+  const expected = Buffer.from(ensureTutorToken());
+  const actual = Buffer.from(String(candidate || '').trim());
+  if (expected.length !== actual.length) return false;
+  return timingSafeEqual(expected, actual);
+}
+
+function readTutorTokenFromRequest(req) {
+  return req.get('X-Maestro-Tutor-Token') || req.query.tutor_token || null;
+}
+
+function requireTutorAuth(req, res, next) {
+  if (!tutorTokenMatches(readTutorTokenFromRequest(req))) {
+    return res.status(401).json({ error: 'Tutor authentication required' });
+  }
+  return next();
+}
+
+function isAnswerBearingConcept(conceptId, description = '') {
+  return ANSWER_CONCEPT_ID_RE.test(conceptId) || ANSWER_TEXT_RE.test(description);
+}
+
+function sanitizeTutorDescription(conceptId, description, locale = DEFAULT_LOCALE) {
+  if (isAnswerBearingConcept(conceptId, description)) {
+    return locale === 'fr'
+      ? 'Guide l’élève pour justifier son choix final sans révéler la bonne réponse.'
+      : 'Guide the student to justify their final choice without revealing the answer letter.';
+  }
+  return String(description || '').replace(/\b(answer|réponse)\s+[A-D]\b/gi, locale === 'fr' ? 'le bon choix' : 'the correct choice');
+}
+
+function sanitizeTutorFormulaHint(hint) {
+  if (!hint || ANSWER_TEXT_RE.test(hint)) return null;
+  return hint;
+}
+
+async function persistTutorToken(token) {
+  const envPath = join(__dirname, '.env');
+  let envContent = '';
+  try {
+    envContent = await readFile(envPath, 'utf-8');
+  } catch {
+    envContent = '';
+  }
+  envContent = upsertEnvLine(envContent, 'MAESTRO_TUTOR_TOKEN', token);
+  await writeFile(envPath, envContent, 'utf-8');
+}
 
 function sessionKey(sessionId, cartridgeId) {
   return `${sessionId}:${cartridgeId}`;
@@ -1602,6 +1663,7 @@ app.get('/api/health', async (_req, res) => {
     model: providerModel(activeProvider),
     llm_available: isConfiguredProviderAvailable(ollamaAvailable),
     providerOllamaAvailable: ollamaAvailable,
+    tutor_auth_required: true,
   });
 });
 
@@ -1701,6 +1763,15 @@ app.post('/api/settings/apikey', async (req, res) => {
   res.json({ ok: true, provider, model: providerModel(provider), label: providerLabel(provider) });
 });
 
+// Validate tutor token for Tutor View (does not return the token).
+app.post('/api/settings/tutor-token', (req, res) => {
+  const { token } = req.body || {};
+  if (!tutorTokenMatches(token)) {
+    return res.status(401).json({ error: 'Invalid tutor token' });
+  }
+  return res.json({ ok: true });
+});
+
 // List all cartridges (optionally filter by ?level=sec3)
 app.get('/api/cartridges', (req, res) => {
   const filterLevel = req.query.level || null;
@@ -1771,7 +1842,7 @@ app.get('/api/cartridge/:id', (req, res) => {
 
 // Tutor-only cartridge support data. This intentionally excludes answer keys,
 // solution paths, evidence keywords, and leakage patterns.
-app.get('/api/cartridge/:id/tutor', (req, res) => {
+app.get('/api/cartridge/:id/tutor', requireTutorAuth, (req, res) => {
   const cart = getProductionCartridge(req.params.id);
   if (!cart) return res.status(404).json({ error: 'Not found' });
   const locale = resolveLocaleOrSend400(req, res);
@@ -1784,15 +1855,18 @@ app.get('/api/cartridge/:id/tutor', (req, res) => {
   };
 
   const concepts = Object.fromEntries(Object.entries(cart.concepts || {}).map(([id, node]) => {
+    const rawDescription = r(node.description);
     const misconceptions = Object.entries(node.misconceptions || {}).map(([key, reply]) => ({
       key,
       reply: r(reply),
     }));
+    const answerRedacted = isAnswerBearingConcept(id, rawDescription);
     return [id, {
-      description: r(node.description),
+      description: sanitizeTutorDescription(id, rawDescription, locale),
       recovery_scaffold: r(node.recovery_scaffold) || null,
-      formula_hint: r(node.formula_explanation) || null,
+      formula_hint: answerRedacted ? null : sanitizeTutorFormulaHint(r(node.formula_explanation)),
       misconceptions,
+      answer_redacted: answerRedacted,
     }];
   }));
 
@@ -2042,12 +2116,17 @@ app.post('/api/start', async (req, res) => {
   let resumed = false;
   let resumedFromSnapshot = false;
   if (resumeRequested) {
-    session = getExistingSession(session_id, cartridge_id);
-    if (!session) {
-      session = await resumeSessionFromSnapshot(session_id, cartridge_id);
-      resumedFromSnapshot = Boolean(session);
+    try {
+      session = getExistingSession(session_id, cartridge_id);
+      if (!session) {
+        session = await resumeSessionFromSnapshot(session_id, cartridge_id);
+        resumedFromSnapshot = Boolean(session);
+      }
+      resumed = Boolean(session);
+    } catch (err) {
+      console.error('Session resume failed:', err.message);
+      return res.status(500).json({ error: 'Session resume failed' });
     }
-    resumed = Boolean(session);
   }
 
   if (!session) {
@@ -2150,7 +2229,7 @@ app.post('/api/reset/:id', (req, res) => {
 });
 
 // Tutor action plane: pause/resume a live session.
-app.post('/api/tutor/session-control', (req, res) => {
+app.post('/api/tutor/session-control', requireTutorAuth, (req, res) => {
   const {
     session_id = 'default',
     cartridge_id,
@@ -2172,7 +2251,7 @@ app.post('/api/tutor/session-control', (req, res) => {
 });
 
 // Tutor action plane: add private coaching context for the next tutor reply.
-app.post('/api/tutor/note', (req, res) => {
+app.post('/api/tutor/note', requireTutorAuth, (req, res) => {
   const {
     session_id = 'default',
     cartridge_id,
@@ -2195,7 +2274,7 @@ app.post('/api/tutor/note', (req, res) => {
 });
 
 // Session export — counters and concept states only (no transcript)
-app.get('/api/session/export', (req, res) => {
+app.get('/api/session/export', requireTutorAuth, (req, res) => {
   const locale = resolveLocaleOrSend400(req, res);
   if (!locale) return;
 
@@ -2219,7 +2298,7 @@ app.get('/api/session/export', (req, res) => {
 });
 
 // Persisted session report — counter-only completed snapshot, no transcript.
-app.get('/api/session/report', async (req, res) => {
+app.get('/api/session/report', requireTutorAuth, async (req, res) => {
   const session_id = String(req.query.session_id || '').trim();
   const cartridge_id = String(req.query.cartridge_id || '').trim();
   if (!session_id || !cartridge_id) {
@@ -2240,7 +2319,7 @@ app.get('/api/session/report', async (req, res) => {
 });
 
 // Tutor history — completed snapshot summaries only, no transcript.
-app.get('/api/tutor/sessions', async (req, res) => {
+app.get('/api/tutor/sessions', requireTutorAuth, async (req, res) => {
   if (!SESSION_INSIGHTS_ENABLED) {
     return res.status(503).json({ error: 'Session insight persistence is disabled' });
   }
@@ -2268,7 +2347,7 @@ app.get('/api/tutor/sessions', async (req, res) => {
 });
 
 // Phase D: roster and "needs push" signals from counter-only snapshots.
-app.get('/api/tutor/roster', async (req, res) => {
+app.get('/api/tutor/roster', requireTutorAuth, async (req, res) => {
   if (!SESSION_INSIGHTS_ENABLED) {
     return res.status(503).json({ error: 'Session insight persistence is disabled' });
   }
@@ -2292,7 +2371,7 @@ app.get('/api/tutor/roster', async (req, res) => {
 });
 
 // Phase E: topic rollup by cartridge concept_tag, exportable as JSON or CSV.
-app.get('/api/tutor/topics', async (req, res) => {
+app.get('/api/tutor/topics', requireTutorAuth, async (req, res) => {
   if (!SESSION_INSIGHTS_ENABLED) {
     return res.status(503).json({ error: 'Session insight persistence is disabled' });
   }
@@ -2338,7 +2417,15 @@ app.get('/api/tutor/topics', async (req, res) => {
 // ── Boot ─────────────────────────────────────────────────────
 const PORT = process.env.PORT || 3001;
 
-loadCartridges().then(() => {
+loadCartridges().then(async () => {
+  const token = ensureTutorToken();
+  if (!process.env.MAESTRO_TUTOR_TOKEN) {
+    try {
+      await persistTutorToken(token);
+    } catch (err) {
+      console.warn('Could not persist MAESTRO_TUTOR_TOKEN to .env:', err.message);
+    }
+  }
   app.listen(PORT, () => {
     console.log(`MAESTRO running on http://localhost:${PORT}`);
   });
