@@ -26,6 +26,9 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 |---|---|
 | Provider defaults | Local Ollama production default is now `llama3.1:8b`; `gemma4:e4b-mlx` remains a valid alternate local model via `OLLAMA_MODEL` |
 | Tutor Insights | Tutor View now surfaces server-owned analytics for productive/idle turns, pending evidence, mode counts, interventions, quality counters, token usage totals, and counter-only session export; shared metric definitions live in `lib/session-metrics.js` and are used by simulator evaluation/reporting |
+| Tutor Insights ownership | `lib/session-analytics.js` is the single owner for live analytics counters, event append, and session snapshots; `server.js` only wires runtime context into that module |
+| Tutor View turn tags | Productive turns show `+N concepts` and current desync turns show amber tutor-only tags derived from server analytics |
+| Simulator analytics parity | Reports now include an `Analytics Parity` KPI comparing saved live counters with transcript-derived desync and misconception metrics |
 | Local tutor runtime | Added first-blocked-concept targeting to the tutor prompt, bounded local tutor output, and deterministic fallback for empty/generic local tutor replies |
 | S4Q03 | Added source-valid natural perfect-square and positive-constant evidence so lazy wording advances before the final answer |
 | S4Q23 | Required deterministic solve/value/final evidence so LLM-as-judge cannot complete from one scaled elimination line or value interpretation alone |
@@ -37,7 +40,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
 | S4Q08 | Added source-solution-backed natural opener evidence such as upward trend and spread observations so the graph can advance before the final answer letter |
 | Sec 4 release boundary | Latest full gate `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json` failed (`77/81`, `518/525`, `0` leakage/runtime, `1` fail verdict), then targeted current-code closure completed the remaining failed slices `4/4`, `27/27` concepts, `0` leakage/runtime/fail/premature |
-| Verification | Earlier current-code former-failure suite completed `9/9` runs and `70/70` concepts with `0` fail verdicts; latest closure proofs `sim_normal_s4q17_en_2026-06-20T19-58-23.json`, `sim_challenger_s4q18_en_2026-06-20T20-04-38.json`, and `sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` completed `27/27` concepts; full-bank batches still require explicit current-context release or cluster approval |
+| Verification | Earlier current-code former-failure suite completed `9/9` runs and `70/70` concepts with `0` fail verdicts; latest closure proofs `sim_normal_s4q17_en_2026-06-20T19-58-23.json`, `sim_challenger_s4q18_en_2026-06-20T20-04-38.json`, and `sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` completed `27/27` concepts; Phase B local-tutor proof `sim_normal_s4q23_en_2026-06-21T05-48-24.json` completed `5/5` concepts with `0` leakage/runtime/fail/desync/parity issues but kept flow-efficiency review findings; full-bank batches still require explicit current-context release or cluster approval |
 | Docs | Current inventory docs now match the cartridges again: `47` cartridges, `309` concepts, `447` solution steps |
 
 ### Release Note

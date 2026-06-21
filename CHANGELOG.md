@@ -19,16 +19,19 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 - **Tutor Insights Phase A+B shipped.** Tutor View now surfaces the full server-owned `analytics` contract: productive/idle split, pending evidence, max idle streak, elapsed time, mode histogram, intervention counters (misconceptions, scaffolds, engagement), and quality counters (desync, leakage redactions, concepts/turn, tutor question ratio). Deterministic metrics live in `lib/session-metrics.js` and are shared with simulator thresholds.
 - **Session export endpoint.** `GET /api/session/export` returns a counter-only JSON snapshot (no student transcript). Tutor View includes an export button.
+- **Tutor View turn tags.** Tutor-only chat margin tags now show productive `+N concepts` turns and amber desync flags from server analytics.
 - **Co-pilot planning docs adopted.** `docs/planning/tutoring-insights-co-pilot-prd.md` and updated research record define metrics-first priorities, local `llama3.1:8b` tutor default, Sec 4 no-wasteful-rerun policy, and French as secondary.
 
 ### Changed
 
 - **Local Ollama default is now `llama3.1:8b`.** Provider catalog, `.env.example`, installer docs, and operational README sections updated. `gemma4:e4b-mlx` remains a valid alternate via `OLLAMA_MODEL`.
+- **Server analytics now has one owner.** `lib/session-analytics.js` owns live counters, event append, and session snapshots; `server.js` only supplies context and hooks.
 - **Simulator logs now preserve per-turn server `analytics`.** Saved runs can align live Tutor View metrics with LEL review.
 
 ### Fixed
 
 - **Tutor Insights metric flags are now turn-scoped.** Scaffold-level flags reset after the turn they belong to, concepts-per-turn reports `0` instead of blank for zero-progress sessions, and simulator evaluator/report thresholds import shared definitions from `lib/session-metrics.js`.
+- **Simulator reports now gate analytics parity.** `student-engine/evaluator.js` compares live `quality.desync_events` and `interventions.misconceptions` against transcript-derived metrics, and `student-engine/report.js` surfaces an `Analytics Parity` KPI.
 - **Local tutor flow now follows the first blocked graph target more reliably.** The tutor prompt names the current first blocked concept as the required next step, local Ollama requests are bounded by timeout/output caps, and empty/generic local replies fall back to deterministic MAESTRO scaffolding instead of wasting turns.
 - **S4Q03 lazy flow is no longer blocked behind formal perfect-square wording.** Natural, source-valid reasoning such as factoring into something squared, `25 is 5²`, and negative-times-negative positive-constant logic now advances the graph before final-answer selection.
 - **S4Q23 final-answer over-credit is blocked.** The Ismael final concept now requires deterministic final-answer evidence before LLM-as-judge can light it, so value interpretation such as `yellow = 32` and `green = -12` cannot complete the question by itself.

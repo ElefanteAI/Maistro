@@ -1,9 +1,10 @@
 # Tutoring Insights Co-Pilot PRD
 
 > **Status**: adopted — 2026-06-20
+> **Implementation status**: Phase A+B shipped — 2026-06-21
 > **Audience**: Codex, planners, maintainers implementing Tutor View and session analytics
 > **Loading model**: browse-first / route-first when scoping tutoring-insights work
-> **Verification path**: cross-check implementation against `public/index.html`, `server.js`, `docs/technical/api.md`, and manual Tutor View walkthrough; simulator alignment against `student-engine/evaluator.js` after Phase B
+> **Verification path**: cross-check implementation against `public/index.html`, `server.js`, `lib/session-analytics.js`, `docs/technical/api.md`, and targeted simulator artifacts; simulator alignment against `student-engine/evaluator.js`
 > **Research basis**: [tutoring-insights-research-2026-06-20.md](tutoring-insights-research-2026-06-20.md) (adopted-with-implementation)
 
 ## Question this PRD answers
@@ -133,7 +134,7 @@ These supersede the priority table in the research report §9 where they differ:
 
 ## Phase B — Deterministic event counters + shared metrics
 
-**Scope:** `server.js`, new `lib/session-metrics.js`, `public/index.html` (intervention strip), `student-engine/simulator.js` (log `analytics` per turn), thin wrapper in `student-engine/evaluator.js`.
+**Scope:** `server.js`, `lib/session-analytics.js`, `lib/session-metrics.js`, `public/index.html` (intervention strip and turn tags), `student-engine/simulator.js` (log `analytics` per turn), thin wrapper in `student-engine/evaluator.js`.
 
 **Goal:** Live Tutor View and simulator use **one definition** for misconception hits, stuck tier, desync, and leakage redactions. Counters are deterministic — no new LLM calls.
 
@@ -189,6 +190,8 @@ New blocks documented in `docs/technical/api.md` as **planned** until shipped:
 
 **Shared module:** `lib/session-metrics.js` ports `POSITIVE_ACKNOWLEDGEMENT_RE`, idle/stale counting, question-ratio logic, and desync detection from `student-engine/evaluator.js` so live and sim definitions cannot drift.
 
+**Analytics owner:** `lib/session-analytics.js` owns live counter state, event append, and analytics snapshot construction. `server.js` only supplies session/cartridge context and calls the shared owner.
+
 ### B.3 — Tutor View (Phase B additions)
 
 - “Interventions this session” strip: misconceptions, scaffolds (max tier), desync count, leakage redactions.
@@ -232,6 +235,34 @@ New blocks documented in `docs/technical/api.md` as **planned** until shipped:
 
 ---
 
+## Implementation closeout — 2026-06-21
+
+Phase A+B are implemented as a server-owned analytics contract with one shared analytics owner and one shared metric threshold source.
+
+Verified checks:
+
+- `node --check server.js lib/session-analytics.js lib/session-metrics.js student-engine/evaluator.js student-engine/report.js student-engine/simulator.js`
+- `node scripts/i18n/audit_ui.js`
+- `node scripts/i18n/audit.js --strict`
+- `node scripts/check_keyword_matching.js`
+- `node scripts/release/bump_version.js --check`
+- `git diff --check`
+- Browserless parse of the inline UI script in `public/index.html`
+- No-paid API smoke on port `3114`: `/api/start`, two `/api/chat` turns, `/api/session/export`; export had events, no `history`, and `0` token usage
+- Counter probe: misconception, scaffold tier, engagement, desync, leakage-redaction, usage totals, and last-turn flags all incremented through `lib/session-analytics.js`
+- Saved report compatibility: `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` reports `0` analytics parity issues
+- Targeted local-tutor proof only: `student-engine/results/sim_normal_s4q23_en_2026-06-21T05-48-24.json` with MAESTRO tutor on Ollama `llama3.1:8b` and DeepSeek synthetic student completed `5/5` concepts, with `0` leakage, `0` runtime errors, `0` fail verdicts, `0` desync, and `0` analytics parity issues
+
+Known non-blocking risk:
+
+- The targeted local-tutor proof is `review`, not `pass`, because flow-efficiency KPIs remain high (`67%` stale ratio, max stale streak `3`, tutor question ratio `40%`). This is the intended next optimization surface for Tutor Insights; it is not a hard correctness failure and does not justify a full Sec 4 rerun.
+
+Cost discipline:
+
+- No full Sec 4 batch was run for this implementation. Sec 4 is treated GREEN per current project instruction; only the single targeted local-tutor proof above was spent.
+
+---
+
 ## Deferred phases (reference only)
 
 | Phase | Scope | Trigger |
@@ -260,9 +291,10 @@ Details remain in research report §7; not adopted for implementation until this
 | Concern | Path |
 |---------|------|
 | Tutor View UI | `public/index.html` |
-| Analytics + export | `server.js` |
+| Analytics owner | `lib/session-analytics.js` |
+| Analytics wiring + export | `server.js` |
 | API contract | `docs/technical/api.md` |
-| Shared metrics (Phase B) | `lib/session-metrics.js` (new) |
+| Shared metrics (Phase B) | `lib/session-metrics.js` |
 | Simulator parity | `student-engine/evaluator.js`, `simulator.js` |
 | Research / gaps | `docs/planning/tutoring-insights-research-2026-06-20.md` |
 | Provider boundary | `student-engine/simulator.js`, `docs/developer/student-simulator.md` |
@@ -277,5 +309,5 @@ Details remain in research report §7; not adopted for implementation until this
 - [x] Phase B scope: deterministic counters (misconception, stuck tier, desync, leakage redactions) with acceptance and verification.
 - [x] Provider boundary explicit: synthetic student = cloud/dev only; Ollama = tutor only.
 - [x] Non-goals and deferred phases recorded.
-- [ ] Phase A implementation shipped.
-- [ ] Phase B implementation shipped.
+- [x] Phase A implementation shipped.
+- [x] Phase B implementation shipped.

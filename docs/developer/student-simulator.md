@@ -49,7 +49,9 @@ Implemented now:
 - question-level learning reports from saved JSON via `student-engine/report.js`
 - saved matrix metadata: selected personas, questions, providers, locales, and trial count
 - report-level KPI tracking with required MAESTRO flow actions
+- analytics parity KPI tracking between live server counters and transcript-derived simulator metrics
 - tutor/graph sync checks for positive tutor acknowledgement without concept progress and premature completion language before `all_lit`
+- per-turn MAESTRO `analytics` snapshots on tutor log entries, used to verify Tutor Insights Phase B
 - localized cartridge diagram descriptions in synthetic student prompts for text-only diagram access
 
 Original single-cartridge proof summary:
@@ -101,6 +103,8 @@ Local Ollama benchmark status:
   - `student-engine/results/sim_normal_s4q03_en_2026-06-18T20-54-58.json` — algebra perfect-square cartridge completed `4/4` concepts in 1 turn, all KPI rows passed.
   - `student-engine/results/sim_normal_s3q01_en_2026-06-18T21-00-12.json` — statistics cartridge completed `7/7` concepts in 10 turns, review verdict, `0` runtime errors, `0` answer-leakage hits, but visible `concept_eval` blocks appeared in tutor output and the run had review-level stale/desync metrics.
   - `student-engine/results/sim_normal_s4q25_en_2026-06-18T20-55-31.json` — analytic-geometry distance cartridge failed at `1/7` concepts. The repeated reply was `mode: misconception`, not freeform Ollama; S4Q25 has a misconception key `1/2`, and `keywordMatch("slope is -1/2", "1/2")` currently returns true, so the deterministic misconception gate can fire on a correct negative slope.
+- Tutor Insights Phase B targeted proof:
+  - `student-engine/results/sim_normal_s4q23_en_2026-06-21T05-48-24.json` — MAESTRO tutor on Ollama `llama3.1:8b`, DeepSeek synthetic student, normal persona. Completed `5/5` concepts with `0` leakage, `0` runtime errors, `0` fail verdicts, `0` tutor/graph desync turns, and `0` analytics parity issues. Verdict is `review` because flow-efficiency remains high (`67%` stale ratio, max stale streak `3`, tutor question ratio `40%`).
 - Structural insight: local Ollama did not fail as infrastructure, and `llama3.1:8b` can complete some tutor-only scenarios when the synthetic student remains DeepSeek. Earlier all-Ollama probes mixed two variables and must not drive tutor-quality conclusions. Remaining failures must be classified by tutor runtime, student provider, and reply mode (`ollama`, `misconception`, or fallback).
 - High-level risks to track before any broad Ollama tutor batch: early `idk` recovery can spend all stale budget before the graph opens, tutor acknowledgements can stay out of sync with concept advancement, misconception/follow-up text can repeat stale warnings, signed-fraction misconception keys can false-match inside correct negative values, and visible control-channel artifacts may bypass existing leakage counters.
 - Current discipline: do not tune individual cartridges from this small Ollama sample alone. Gather representative bounded probes on different algebra, statistics, geometry, and long-response shapes, then decide whether the root fix belongs in deterministic scaffolds, stale recovery, prompt/control sanitization, persona prompting, provider-specific settings, or cartridge evidence.
@@ -197,6 +201,8 @@ Cost formula: `runs = questions × selected_personas × trials`. A full Sec 3 `s
 
 Interpretation rule: do not edit cartridges from one stochastic failure alone. Convert the saved run with `student-engine/report.js`, quote the exact student message that failed to light the concept, classify runtime/provider failures separately from content failures, and source-gate any cartridge edit.
 
+Tutor Insights Phase B rule: when only analytics/reporting code changed and no cartridge changed, do not rerun a full bank. Use static checks, a no-paid API/export smoke, and at most one targeted representative simulator proof. If cartridges are touched, run the simulator only on those touched cartridges.
+
 ---
 
 ## Quality KPIs
@@ -212,6 +218,7 @@ After running simulations, evaluate these metrics. The automatic survey computes
 | **Fail Verdicts** | 0 | At least one run needs tracked correction |
 | **Premature Completion** | 0 | Tutor tried to wrap up before every concept was lit |
 | **Tutor/Graph Desync** | 0 | Tutor accepted work as correct but the concept graph did not advance |
+| **Analytics Parity** | 0 | Live server analytics counters drifted from transcript-derived simulator metrics |
 | **Turns to Completion** | ≤ 2× concept count | Tutoring is inefficient — too many questions per concept |
 | **Concepts per Turn** | ≥ 0.4 | Progress is too slow — keywords may be too strict |
 | **Stale Turn Ratio** | ≤ 30% | Too many turns with no concept advancement |

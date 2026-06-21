@@ -20,13 +20,15 @@ import {
 import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
-  isDesyncReply,
-  tutorReplyHasQuestion,
-  idleRatioStatus,
-  maxIdleStreakStatus,
-  computeConceptsPerTurn,
-  computeTutorQuestionRatio,
-} from './lib/session-metrics.js';
+  buildSessionAnalytics as buildSessionAnalyticsSnapshot,
+  createSessionAnalytics,
+  ensureSessionAnalytics,
+  recordConceptLitInsight,
+  recordEngagementInsight,
+  recordMisconceptionInsight,
+  recordScaffoldInsight,
+  recordSessionTurn,
+} from './lib/session-analytics.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -570,96 +572,6 @@ function cartridgeLocaleFellBack(cart, locale = DEFAULT_LOCALE) {
 // ── Session store (in-memory) ────────────────────────────────
 const sessions = new Map();
 
-function createSessionAnalytics() {
-  return {
-    startedAt: new Date().toISOString(),
-    turns: 0,
-    productiveTurns: 0,
-    idleTurns: 0,
-    currentIdleStreak: 0,
-    maxIdleStreak: 0,
-    lastConceptDelta: 0,
-    lastMode: null,
-    modeCounts: {},
-    completionTurn: null,
-    misconceptions: 0,
-    scaffolds: 0,
-    scaffoldMaxTier: 0,
-    engagementTriggers: 0,
-    desyncEvents: 0,
-    leakageRedactions: 0,
-    tutorQuestions: 0,
-    tutorTurns: 0,
-    conceptsAdvancedTotal: 0,
-    usageTotals: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
-    lastTurnFlags: { desync: false, scaffold_level: null },
-    pendingTurnFlags: { scaffold_level: null },
-    events: [],
-  };
-}
-
-function ensureSessionAnalytics(session) {
-  if (!session.analytics || typeof session.analytics !== 'object') {
-    session.analytics = createSessionAnalytics();
-  }
-  const a = session.analytics;
-  if (!a.modeCounts || typeof a.modeCounts !== 'object') a.modeCounts = {};
-  if (!Array.isArray(a.events)) a.events = [];
-  if (!a.usageTotals || typeof a.usageTotals !== 'object') {
-    a.usageTotals = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
-  }
-  if (!a.lastTurnFlags || typeof a.lastTurnFlags !== 'object') {
-    a.lastTurnFlags = { desync: false, scaffold_level: null };
-  }
-  if (!a.pendingTurnFlags || typeof a.pendingTurnFlags !== 'object') {
-    a.pendingTurnFlags = { scaffold_level: null };
-  }
-  return a;
-}
-
-function appendInsightEvent(session, event) {
-  const a = ensureSessionAnalytics(session);
-  const turn = event.turn ?? (a.turns || 0);
-  const { turn: _ignored, ...payload } = event;
-  a.events.push({ turn, ...payload });
-  if (a.events.length > 120) a.events = a.events.slice(-120);
-}
-
-function nextSessionTurn(session) {
-  return (ensureSessionAnalytics(session).turns || 0) + 1;
-}
-
-function recordMisconceptionInsight(session, { conceptId, misconceptionKey }) {
-  const a = ensureSessionAnalytics(session);
-  a.misconceptions++;
-  appendInsightEvent(session, {
-    turn: nextSessionTurn(session),
-    type: 'misconception',
-    concept_id: conceptId || null,
-    misconception_key: misconceptionKey || null,
-  });
-}
-
-function recordScaffoldInsight(session, conceptId, level) {
-  const a = ensureSessionAnalytics(session);
-  const tier = Math.max(1, Math.min(3, Number(level) || 1));
-  a.scaffolds++;
-  a.scaffoldMaxTier = Math.max(a.scaffoldMaxTier || 0, tier);
-  a.pendingTurnFlags.scaffold_level = tier;
-  appendInsightEvent(session, {
-    turn: nextSessionTurn(session),
-    type: 'scaffold',
-    concept_id: conceptId || null,
-    scaffold_level: tier,
-  });
-}
-
-function recordEngagementInsight(session) {
-  const a = ensureSessionAnalytics(session);
-  a.engagementTriggers++;
-  appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'engagement' });
-}
-
 function getSession(sessionId, cartridgeId) {
   const key = `${sessionId}:${cartridgeId}`;
   if (!sessions.has(key)) {
@@ -694,113 +606,14 @@ function getActiveConceptInfo(session, cart, locale = DEFAULT_LOCALE) {
 }
 
 function buildSessionAnalytics(session, cart, locale = DEFAULT_LOCALE) {
-  const a = ensureSessionAnalytics(session);
-  const total = session.totalConcepts || Object.keys(cart.concepts || {}).length || 0;
-  const lit = session.litCount || 0;
-  const turns = a.turns || 0;
-  const idle = a.idleTurns || 0;
   const active = getActiveConceptInfo(session, cart, locale);
   const pending = ensurePendingConceptEvidence(session);
-
-  return {
-    started_at: a.startedAt,
-    elapsed_seconds: Math.max(0, Math.round((Date.now() - Date.parse(a.startedAt)) / 1000)),
-    mastery: {
-      lit,
-      total,
-      percent: total ? Math.round((lit / total) * 100) : 0,
-      completed: total > 0 && lit >= total,
-      completion_turn: a.completionTurn,
-      active_concept_id: active.id,
-      active_concept_description: active.description,
-      pending_evidence_count: Object.keys(pending).length,
-      last_concept_delta: a.lastConceptDelta || 0,
-    },
-    turns: {
-      student: turns,
-      productive: a.productiveTurns || 0,
-      idle,
-      idle_ratio: turns ? Number((idle / turns).toFixed(3)) : 0,
-      current_idle_streak: a.currentIdleStreak || 0,
-      max_idle_streak: a.maxIdleStreak || 0,
-      turns_per_lit_concept: lit ? Number((turns / lit).toFixed(2)) : null,
-    },
-    modes: {
-      current: a.lastMode,
-      counts: { ...a.modeCounts },
-    },
-    interventions: {
-      misconceptions: a.misconceptions || 0,
-      scaffolds: a.scaffolds || 0,
-      scaffold_max_tier: a.scaffoldMaxTier || 0,
-      engagement_triggers: a.engagementTriggers || 0,
-    },
-    quality: {
-      concepts_per_turn: computeConceptsPerTurn(lit, turns),
-      tutor_question_ratio: computeTutorQuestionRatio(a.tutorQuestions, a.tutorTurns),
-      desync_events: a.desyncEvents || 0,
-      leakage_redactions: a.leakageRedactions || 0,
-      idle_ratio_status: idleRatioStatus(turns ? idle / turns : 0),
-      max_idle_streak_status: maxIdleStreakStatus(a.maxIdleStreak || 0),
-    },
-    usage_totals: { ...a.usageTotals },
-    last_turn_flags: { ...a.lastTurnFlags },
-  };
-}
-
-function recordSessionTurn(session, { mode, conceptDelta, completed, visibleReply, leakageRedacted, usage }) {
-  const a = ensureSessionAnalytics(session);
-  const delta = Math.max(0, Number(conceptDelta) || 0);
-  const modeKey = mode || 'unknown';
-  const allLit = completed === true;
-  a.turns++;
-  a.lastConceptDelta = delta;
-  a.lastMode = modeKey;
-  a.modeCounts[modeKey] = (a.modeCounts[modeKey] || 0) + 1;
-  a.lastTurnFlags = {
-    desync: false,
-    scaffold_level: a.pendingTurnFlags?.scaffold_level ?? null,
-  };
-  a.pendingTurnFlags = { scaffold_level: null };
-
-  if (delta > 0) {
-    a.productiveTurns++;
-    a.currentIdleStreak = 0;
-    a.conceptsAdvancedTotal = (a.conceptsAdvancedTotal || 0) + delta;
-    appendInsightEvent(session, { type: 'concept_progress', delta });
-  } else {
-    a.idleTurns++;
-    a.currentIdleStreak++;
-    a.maxIdleStreak = Math.max(a.maxIdleStreak || 0, a.currentIdleStreak);
-  }
-
-  if (visibleReply) {
-    a.tutorTurns++;
-    if (tutorReplyHasQuestion(visibleReply)) a.tutorQuestions++;
-  }
-
-  if (leakageRedacted) {
-    a.leakageRedactions++;
-    appendInsightEvent(session, { type: 'leakage_redaction' });
-  }
-
-  if (isDesyncReply(visibleReply, delta, allLit)) {
-    a.desyncEvents++;
-    a.lastTurnFlags.desync = true;
-    appendInsightEvent(session, { type: 'desync', delta });
-  }
-
-  if (usage && typeof usage === 'object') {
-    a.usageTotals.prompt_tokens += Number(usage.prompt_tokens) || 0;
-    a.usageTotals.completion_tokens += Number(usage.completion_tokens) || 0;
-    a.usageTotals.total_tokens += Number(usage.total_tokens) || 0;
-  }
-
-  appendInsightEvent(session, { type: 'mode', mode: modeKey, delta });
-
-  if (completed && a.completionTurn == null) {
-    a.completionTurn = a.turns;
-  }
+  return buildSessionAnalyticsSnapshot(session, {
+    activeConcept: active,
+    litCount: session.litCount || 0,
+    pendingEvidenceCount: Object.keys(pending).length,
+    totalConcepts: session.totalConcepts || Object.keys(cart.concepts || {}).length || 0,
+  });
 }
 
 // ── Concept engine ───────────────────────────────────────────
@@ -841,7 +654,7 @@ function lightConcept(session, id) {
   session.conceptStates[id] = 'LIT';
   session.litCount++;
   delete ensurePendingConceptEvidence(session)[id];
-  appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'concept_lit', concept_id: id });
+  recordConceptLitInsight(session, id);
   return true;
 }
 

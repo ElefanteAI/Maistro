@@ -875,6 +875,43 @@
         max-width: 100%;
       }
 
+      .message-turn-tags {
+        display: none;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 7px;
+      }
+
+      body.tutor-view .message-turn-tags {
+        display: flex;
+      }
+
+      .message-turn-tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 20px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        border: 1px solid rgba(31, 36, 31, 0.1);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.64);
+      }
+
+      .message-turn-tag.good {
+        color: var(--accent-2);
+        border-color: rgba(23, 104, 95, 0.22);
+        background: rgba(23, 104, 95, 0.08);
+      }
+
+      .message-turn-tag.warn {
+        color: #9a5f00;
+        border-color: rgba(210, 167, 59, 0.32);
+        background: rgba(210, 167, 59, 0.12);
+      }
+
       /* ── Typing Indicator ── */
       .typing-indicator {
         display: flex;
@@ -1682,10 +1719,27 @@
           .replace(/\n/g, '<br>');
       }
 
-      function appendMessage(role, text) {
+      function appendMessage(role, text, meta = {}) {
         const node = document.createElement('div');
         node.className = `message ${role}`;
         node.innerHTML = formatMessage(text);
+        if (role === 'assistant' && meta && (meta.conceptsAdvanced > 0 || meta.desync)) {
+          const tags = document.createElement('div');
+          tags.className = 'message-turn-tags';
+          if (meta.conceptsAdvanced > 0) {
+            const tag = document.createElement('span');
+            tag.className = 'message-turn-tag good';
+            tag.textContent = t('kpi.last_gain', { count: meta.conceptsAdvanced });
+            tags.appendChild(tag);
+          }
+          if (meta.desync) {
+            const tag = document.createElement('span');
+            tag.className = 'message-turn-tag warn';
+            tag.textContent = t('kpi.desync_now');
+            tags.appendChild(tag);
+          }
+          node.appendChild(tags);
+        }
         els.chatLog.appendChild(node);
         renderMath(node);
         els.chatLog.scrollTop = els.chatLog.scrollHeight;
@@ -2210,6 +2264,7 @@
       async function sendMessage() {
         const text = els.messageInput.value.trim();
         if (!text || !state.currentId) return;
+        const previousLit = state.lastLitCount || 0;
 
         appendMessage('user', text);
         els.messageInput.value = '';
@@ -2231,6 +2286,10 @@
           state.sessionAnalytics = data.analytics || null;
           state.lastTurnDesync = data.analytics?.last_turn_flags?.desync === true;
           const newLit = data.lit_count || 0;
+          const analyticsDelta = Number(data.analytics?.mastery?.last_concept_delta);
+          const conceptsAdvanced = Number.isFinite(analyticsDelta)
+            ? Math.max(0, analyticsDelta)
+            : Math.max(0, newLit - previousLit);
           state.lastLitCount = newLit;
           renderConcepts();
           updateProgress(newLit, data.total_concepts || 0);
@@ -2244,7 +2303,10 @@
 
           hideTypingIndicator();
 
-          appendMessage('assistant', data.response);
+          appendMessage('assistant', data.response, {
+            conceptsAdvanced,
+            desync: state.lastTurnDesync,
+          });
 
           // Celebration on full mastery + next question button
           if (data.all_lit && !state.masteryShown) {

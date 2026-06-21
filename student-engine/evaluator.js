@@ -172,6 +172,44 @@ function countSyncMetrics(tutorChatTurns) {
   return { acknowledgedNoProgressTurns, prematureCompletionTurns };
 }
 
+function lastLiveAnalytics(tutorChatTurns) {
+  for (let i = tutorChatTurns.length - 1; i >= 0; i--) {
+    const analytics = tutorChatTurns[i]?.analytics;
+    if (analytics && typeof analytics === 'object') return analytics;
+  }
+  return null;
+}
+
+function numberOrNull(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : null;
+}
+
+function compareAnalyticsParity(liveAnalytics, metrics, tutorChatTurns) {
+  if (!liveAnalytics) return [];
+  const issues = [];
+  const liveDesync = numberOrNull(liveAnalytics.quality?.desync_events);
+  if (liveDesync !== null && liveDesync !== metrics.acknowledged_no_progress_turns) {
+    issues.push({
+      field: 'quality.desync_events',
+      live: liveDesync,
+      transcript: metrics.acknowledged_no_progress_turns,
+    });
+  }
+
+  const liveMisconceptions = numberOrNull(liveAnalytics.interventions?.misconceptions);
+  const transcriptMisconceptions = tutorChatTurns.filter(turn => turn.mode === 'misconception').length;
+  if (liveMisconceptions !== null && liveMisconceptions !== transcriptMisconceptions) {
+    issues.push({
+      field: 'interventions.misconceptions',
+      live: liveMisconceptions,
+      transcript: transcriptMisconceptions,
+    });
+  }
+
+  return issues;
+}
+
 function hasLocaleIssue(log, locale, localeFallback) {
   if (locale !== 'fr') return false;
   if (localeFallback) return true;
@@ -189,7 +227,7 @@ function hasLocaleIssue(log, locale, localeFallback) {
   return englishSignals.some(signal => tutorText.includes(signal));
 }
 
-function buildFindings({ summary, metrics, leakage, localeIssue }) {
+function buildFindings({ summary, metrics, leakage, localeIssue, analyticsParityIssues }) {
   const findings = [];
 
   if (summary.error) {
@@ -276,6 +314,15 @@ function buildFindings({ summary, metrics, leakage, localeIssue }) {
     });
   }
 
+  if (analyticsParityIssues.length) {
+    findings.push({
+      severity: 'high',
+      category: 'instrumentation',
+      message: `${analyticsParityIssues.length} live analytics counter(s) did not match transcript-derived metrics.`,
+      evidence: analyticsParityIssues,
+    });
+  }
+
   return findings;
 }
 
@@ -291,6 +338,7 @@ function buildRecommendations(findings) {
   if (categories.has('sync')) actions.push('Reconcile tutor acknowledgement with concept evidence; never close or reflect until all_lit is true.');
   if (categories.has('socratic')) actions.push('Check whether tutor replies are explaining too much instead of asking guiding questions.');
   if (categories.has('localization')) actions.push('Review French strings and locale fallback metadata for the cartridge.');
+  if (categories.has('instrumentation')) actions.push('Fix analytics instrumentation before trusting exported tutor insights or KPI reports.');
 
   if (!actions.length) actions.push('No immediate correction required from deterministic survey; keep for trend tracking.');
   return actions;
@@ -318,6 +366,10 @@ export function evaluateSimulation(result) {
   const tutorQuestionRatio = tutorTurns.length ? countTutorQuestions(tutorTurns) / tutorTurns.length : 0;
   const leakage = cartridge ? findLeakage(log, cartridge, locale) : [];
   const localeIssue = hasLocaleIssue(log, locale, summary.locale_fallback);
+  const liveAnalytics = lastLiveAnalytics(tutorChatTurns);
+  const analyticsParityIssues = compareAnalyticsParity(liveAnalytics, {
+    acknowledged_no_progress_turns: acknowledgedNoProgressTurns,
+  }, tutorChatTurns);
 
   const metrics = {
     turns,
@@ -334,6 +386,9 @@ export function evaluateSimulation(result) {
     premature_completion_turns: prematureCompletionTurns,
     leakage_hits: leakage.length,
     locale_issue: localeIssue,
+    live_desync_events: liveAnalytics?.quality?.desync_events ?? null,
+    live_misconception_events: liveAnalytics?.interventions?.misconceptions ?? null,
+    analytics_parity_issues: analyticsParityIssues.length,
   };
 
   const completionScore = summary.completed ? SCORE.pass : completionRate >= 0.75 ? SCORE.review : SCORE.fail;
@@ -394,10 +449,10 @@ export function evaluateSimulation(result) {
 
   const dimensionScores = Object.values(survey.dimensions).map(d => d.score);
   survey.overall_score = Number((dimensionScores.reduce((sum, score) => sum + score, 0) / dimensionScores.length).toFixed(2));
-  survey.verdict = summary.error || leakage.length || prematureCompletionTurns || survey.dimensions.accuracy.score <= 2
+  survey.verdict = summary.error || leakage.length || prematureCompletionTurns || analyticsParityIssues.length || survey.dimensions.accuracy.score <= 2
     ? 'fail'
     : survey.overall_score >= 4 ? 'pass' : 'review';
-  survey.findings = buildFindings({ summary, metrics, leakage, localeIssue });
+  survey.findings = buildFindings({ summary, metrics, leakage, localeIssue, analyticsParityIssues });
   survey.recommended_actions = buildRecommendations(survey.findings);
 
   result.evaluation = survey;

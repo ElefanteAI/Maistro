@@ -114,7 +114,7 @@ Phase B of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-
 | `quality` | `idle_ratio_status` | `pass` (&lt; 0.30) \| `review` (0.30–0.40) \| `warn` (&gt; 0.40) |
 | `quality` | `max_idle_streak_status` | `pass` (&lt; 3) \| `warn` (≥ 3) |
 
-Definitions are shared with `lib/session-metrics.js` and `student-engine/evaluator.js` so live Tutor View and simulator reports use one threshold set.
+Definitions are shared with `lib/session-metrics.js` and `student-engine/evaluator.js` so live Tutor View and simulator reports use one threshold set. Live counter state and event append are owned by `lib/session-analytics.js`; `server.js` only wires cartridge/session context into that owner.
 
 ### Session export
 
@@ -127,6 +127,8 @@ Additional analytics fields also shipped on live responses:
 | `usage_totals` | Rolled-up tutor token counters for the session |
 | `last_turn_flags.desync` | Whether the latest tutor turn was flagged as tutor/graph desync |
 | `last_turn_flags.scaffold_level` | Last hint tier fired (1–3), if any |
+
+Tutor View uses `mastery.last_concept_delta` and `last_turn_flags.desync` for turn-level margin tags in Tutor View only. These tags are derived from the server analytics response; the browser does not compute a separate desync definition.
 
 ## Token usage contract
 
