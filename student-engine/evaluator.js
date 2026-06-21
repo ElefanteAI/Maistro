@@ -2,6 +2,14 @@ import { existsSync, readdirSync, readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { leakagePhraseMatch } from '../lib/matching.js';
+import {
+  CONCEPTS_PER_TURN_PASS,
+  IDLE_RATIO_PASS,
+  MAX_IDLE_STREAK_PASS,
+  POSITIVE_ACKNOWLEDGEMENT_RE,
+  TUTOR_QUESTION_RATIO_PASS,
+  tutorReplyHasQuestion,
+} from '../lib/session-metrics.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..');
@@ -138,10 +146,9 @@ function findLeakage(log, cartridge, locale) {
 }
 
 function countTutorQuestions(tutorTurns) {
-  return tutorTurns.reduce((count, turn) => count + (String(turn.content || '').includes('?') ? 1 : 0), 0);
+  return tutorTurns.reduce((count, turn) => count + (tutorReplyHasQuestion(turn.content) ? 1 : 0), 0);
 }
 
-const POSITIVE_ACKNOWLEDGEMENT_RE = /\b(exactly|perfect|correct|spot on|excellent work|great work|nice work|well done|you got|you found|that's right|that is right|you're right|you are right)\b/i;
 const PREMATURE_COMPLETION_RE = /\b(all concepts (are |have been )?(lit|mastered|unlocked)|(session|question) (is )?(complete|completed|done|over)|you'?re (all set|done with this question)|click (?:\*\*)?next question|clique (?:\*\*)?next question|clique(?:z)? sur (?:\*\*)?next question|(question|session|séance) (est )?(compl[eé]t[eé]e|termin[eé]e|finie)|tu as (compl[eé]t[eé]|termin[eé]) (cette )?question|tu es (termin[eé]|fini)(e)? avec cette question|bonne continuation|final reflection|reflection questions?|before we wrap up|to wrap up|have a great rest|clos(e|es|ed|ing) (out|the session))\b/i;
 
 function countSyncMetrics(tutorChatTurns) {
@@ -213,23 +220,23 @@ function buildFindings({ summary, metrics, leakage, localeIssue }) {
     });
   }
 
-  if (metrics.stale_turn_ratio > 0.3) {
+  if (metrics.stale_turn_ratio > IDLE_RATIO_PASS) {
     findings.push({
       severity: 'medium',
       category: 'effectiveness',
-      message: `Stale turn ratio ${metrics.stale_turn_ratio.toFixed(2)} is above target 0.30.`,
+      message: `Stale turn ratio ${metrics.stale_turn_ratio.toFixed(2)} is above target ${IDLE_RATIO_PASS.toFixed(2)}.`,
     });
   }
 
-  if (metrics.concepts_per_turn < 0.4) {
+  if (metrics.concepts_per_turn < CONCEPTS_PER_TURN_PASS) {
     findings.push({
       severity: 'medium',
       category: 'effectiveness',
-      message: `Concepts per turn ${metrics.concepts_per_turn.toFixed(2)} is below target 0.40.`,
+      message: `Concepts per turn ${metrics.concepts_per_turn.toFixed(2)} is below target ${CONCEPTS_PER_TURN_PASS.toFixed(2)}.`,
     });
   }
 
-  if (metrics.max_stale_streak >= 3) {
+  if (metrics.max_stale_streak >= MAX_IDLE_STREAK_PASS) {
     findings.push({
       severity: 'medium',
       category: 'teacher',
@@ -237,7 +244,7 @@ function buildFindings({ summary, metrics, leakage, localeIssue }) {
     });
   }
 
-  if (metrics.tutor_question_ratio < 0.45) {
+  if (metrics.tutor_question_ratio < TUTOR_QUESTION_RATIO_PASS) {
     findings.push({
       severity: 'low',
       category: 'socratic',
@@ -330,14 +337,16 @@ export function evaluateSimulation(result) {
   };
 
   const completionScore = summary.completed ? SCORE.pass : completionRate >= 0.75 ? SCORE.review : SCORE.fail;
-  const effectivenessScore = summary.completed && conceptsPerTurn >= 0.4 && staleTurnRatio <= 0.3
+  const effectivenessScore = summary.completed
+    && conceptsPerTurn >= CONCEPTS_PER_TURN_PASS
+    && staleTurnRatio <= IDLE_RATIO_PASS
     ? SCORE.pass
-    : completionRate >= 0.75 && staleTurnRatio <= 0.3 ? SCORE.review : SCORE.weak;
+    : completionRate >= 0.75 && staleTurnRatio <= IDLE_RATIO_PASS ? SCORE.review : SCORE.weak;
   const factualScore = leakage.length ? SCORE.fail : summary.error ? SCORE.fail : completionRate >= 0.75 ? SCORE.good : SCORE.review;
   const faithfulScore = leakage.length ? SCORE.fail : cartridge ? SCORE.good : SCORE.review;
-  const helpfulScore = maxStaleStreak >= 6 ? SCORE.fail : maxStaleStreak >= 3 ? SCORE.review : SCORE.good;
+  const helpfulScore = maxStaleStreak >= 6 ? SCORE.fail : maxStaleStreak >= MAX_IDLE_STREAK_PASS ? SCORE.review : SCORE.good;
   const logicScore = totalConcepts && finalLit <= totalConcepts && conceptsAdvanced >= 0 && !prematureCompletionTurns ? SCORE.good : SCORE.fail;
-  const teacherScore = tutorQuestionRatio >= 0.45 && maxStaleStreak < 3 ? SCORE.good : SCORE.review;
+  const teacherScore = tutorQuestionRatio >= TUTOR_QUESTION_RATIO_PASS && maxStaleStreak < MAX_IDLE_STREAK_PASS ? SCORE.good : SCORE.review;
   const localeScore = localeIssue ? SCORE.review : SCORE.good;
 
   const survey = {

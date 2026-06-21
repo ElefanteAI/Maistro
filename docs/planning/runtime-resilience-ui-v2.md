@@ -109,8 +109,8 @@ Preferred fallback chain:
 Installer/launcher future accommodation:
 
 - If cloud mode is configured, still verify that Ollama can run as the emergency local path.
-- Ensure the expected model is present, for example `ollama show gemma4:e4b-mlx`.
-- If missing, pull it with `ollama pull gemma4:e4b-mlx` or report a clear setup warning.
+- Ensure the expected model is present, for example `ollama show llama3.1:8b`.
+- If missing, pull it with `ollama pull llama3.1:8b` or report a clear setup warning.
 - Health checks must not report local LLM readiness when Ollama is unreachable.
 
 ### Tasks

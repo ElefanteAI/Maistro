@@ -76,6 +76,58 @@ The analytics object is in-memory only, tied to `session_id + cartridge_id`, and
 }
 ```
 
+### Intervention and quality counters (shipped)
+
+Phase B of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) adds deterministic intervention and quality counters. Keys are downward-compatible additions to the same `analytics` object on `POST /api/start` and `POST /api/chat`. No student message text is included.
+
+```json
+{
+  "analytics": {
+    "interventions": {
+      "misconceptions": 2,
+      "scaffolds": 5,
+      "scaffold_max_tier": 3,
+      "engagement_triggers": 1
+    },
+    "quality": {
+      "concepts_per_turn": 0.42,
+      "tutor_question_ratio": 0.48,
+      "desync_events": 1,
+      "leakage_redactions": 0,
+      "idle_ratio_status": "review",
+      "max_idle_streak_status": "pass"
+    }
+  }
+}
+```
+
+| Block | Field | Meaning |
+|-------|-------|---------|
+| `interventions` | `misconceptions` | Count of deterministic misconception replies (`mode: misconception`) |
+| `interventions` | `scaffolds` | Count of stuck-tier hint escalations from `stuckCounts` |
+| `interventions` | `scaffold_max_tier` | Highest scaffold level fired this session (1–3) |
+| `interventions` | `engagement_triggers` | Count of disengagement recovery paths fired |
+| `quality` | `concepts_per_turn` | `mastery.lit / turns.student` |
+| `quality` | `tutor_question_ratio` | Fraction of tutor turns containing `?` (shared with simulator) |
+| `quality` | `desync_events` | Turns where positive acknowledgement fired with `last_concept_delta === 0` before mastery |
+| `quality` | `leakage_redactions` | Count of `redactPreMasteryLeakage` applications (pattern text not exposed) |
+| `quality` | `idle_ratio_status` | `pass` (&lt; 0.30) \| `review` (0.30–0.40) \| `warn` (&gt; 0.40) |
+| `quality` | `max_idle_streak_status` | `pass` (&lt; 3) \| `warn` (≥ 3) |
+
+Definitions are shared with `lib/session-metrics.js` and `student-engine/evaluator.js` so live Tutor View and simulator reports use one threshold set.
+
+### Session export
+
+`GET /api/session/export?session_id=&cartridge_id=&locale=` returns a tutor-safe JSON snapshot: final `analytics`, `concept_states`, `events[]` (counter-only), and mode totals. No `history` or student message text. See [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) for the response schema.
+
+Additional analytics fields also shipped on live responses:
+
+| Field | Meaning |
+|-------|---------|
+| `usage_totals` | Rolled-up tutor token counters for the session |
+| `last_turn_flags.desync` | Whether the latest tutor turn was flagged as tutor/graph desync |
+| `last_turn_flags.scaffold_level` | Last hint tier fired (1–3), if any |
+
 ## Token usage contract
 
 `POST /api/start` and `POST /api/chat` also return `usage` for the tutor LLM call when a provider call was made. Deterministic replies such as guardrails, misconception responses, local fallback, or local openings return `"usage": null`.
@@ -116,8 +168,8 @@ Server status check.
   "grok_configured": false,
   "cloud_configured": false,
   "provider": "ollama",
-  "provider_label": "Ollama (gemma4:e4b-mlx)",
-  "model": "gemma4:e4b-mlx",
+  "provider_label": "Ollama (llama3.1:8b)",
+  "model": "llama3.1:8b",
   "llm_available": true,
   "providerOllamaAvailable": true
 }
@@ -424,8 +476,8 @@ Get the current AI provider status.
     },
     {
       "id": "ollama",
-      "label": "Ollama (gemma4:e4b-mlx)",
-      "model": "gemma4:e4b-mlx",
+      "label": "Ollama (llama3.1:8b)",
+      "model": "llama3.1:8b",
       "cloud": false,
       "key_required": false,
       "configured": true,
@@ -454,8 +506,8 @@ Switching to a cloud provider resets that provider's circuit breaker.
 ```json
 {
   "active": "ollama",
-  "model": "gemma4:e4b-mlx",
-  "label": "Ollama (gemma4:e4b-mlx)",
+  "model": "llama3.1:8b",
+  "label": "Ollama (llama3.1:8b)",
   "cloud": false,
   "configured": true
 }

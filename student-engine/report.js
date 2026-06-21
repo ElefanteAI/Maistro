@@ -4,6 +4,12 @@
 
 import { readFile } from 'fs/promises';
 import { evaluateResults } from './evaluator.js';
+import {
+  CONCEPTS_PER_TURN_PASS,
+  IDLE_RATIO_PASS,
+  MAX_IDLE_STREAK_PASS,
+  TUTOR_QUESTION_RATIO_PASS,
+} from '../lib/session-metrics.js';
 import { addTokenUsage, createTokenUsageTotals } from '../lib/usage.js';
 
 function parseArgs() {
@@ -142,7 +148,7 @@ const KPI_DEFINITIONS = [
     label: 'Avg Stale Turn Ratio',
     target: '<= 30%',
     direction: 'atMost',
-    threshold: 0.3,
+    threshold: IDLE_RATIO_PASS,
     format: 'percent',
     severity: 'review',
     action: 'Improve MAESTRO flow: reduce no-progress replies and advance the blocked concept faster.',
@@ -152,7 +158,7 @@ const KPI_DEFINITIONS = [
     label: 'Max Stale Streak',
     target: '< 3',
     direction: 'atMost',
-    threshold: 2,
+    threshold: MAX_IDLE_STREAK_PASS - 1,
     format: 'integer',
     severity: 'review',
     action: 'Add stronger recovery prompts or misconception handling for stalled concepts.',
@@ -162,7 +168,7 @@ const KPI_DEFINITIONS = [
     label: 'Concepts Per Turn',
     target: '>= 0.40',
     direction: 'atLeast',
-    threshold: 0.4,
+    threshold: CONCEPTS_PER_TURN_PASS,
     format: 'decimal',
     severity: 'review',
     action: 'Tighten concept granularity and evidence so valid student work advances promptly.',
@@ -182,7 +188,7 @@ const KPI_DEFINITIONS = [
     label: 'Tutor Question Ratio',
     target: '>= 45%',
     direction: 'atLeast',
-    threshold: 0.45,
+    threshold: TUTOR_QUESTION_RATIO_PASS,
     format: 'percent',
     severity: 'review',
     action: 'Review tutor replies for over-explaining instead of asking the next useful question.',
@@ -300,10 +306,10 @@ function runLearning(run) {
   if (!run.completed) {
     return 'Incomplete run without a clear blocked concept; inspect transcript and runtime state.';
   }
-  if (run.stale_turn_ratio > 0.3) {
+  if (run.stale_turn_ratio > IDLE_RATIO_PASS) {
     return 'Completed, but with high no-progress turns; tutor is not advancing concepts efficiently.';
   }
-  if (run.concepts_per_turn < 0.4) {
+  if (run.concepts_per_turn < CONCEPTS_PER_TURN_PASS) {
     return 'Completed, but concept progress per turn is below target.';
   }
   return 'Completed within deterministic KPI watch range.';
@@ -313,7 +319,7 @@ function questionPriority(question) {
   if (question.completed === 0) return 'critical';
   if (question.premature_completion_turns > 0) return 'high';
   if (question.fail > 1 || question.zero_concept_runs > 0) return 'high';
-  if (question.fail > 0 || question.avg_stale_turn_ratio > 0.3) return 'medium';
+  if (question.fail > 0 || question.avg_stale_turn_ratio > IDLE_RATIO_PASS) return 'medium';
   return 'watch';
 }
 
@@ -330,7 +336,7 @@ function likelyRootCause(question) {
   if (question.fail > 1) {
     return 'Concept bottleneck: multiple personas stall before completion.';
   }
-  if (question.avg_stale_turn_ratio > 0.3) {
+  if (question.avg_stale_turn_ratio > IDLE_RATIO_PASS) {
     return 'Tutor progress inefficiency: students complete, but many turns do not advance concepts.';
   }
   return 'No immediate root-cause signal from deterministic report.';
@@ -361,7 +367,7 @@ function recommendedAction(question) {
   if (question.fail > 0) {
     return 'Inspect failed persona transcripts and add missing evidence pathways or shorter scaffolds.';
   }
-  if (question.avg_stale_turn_ratio > 0.3) {
+  if (question.avg_stale_turn_ratio > IDLE_RATIO_PASS) {
     return 'Review no-progress turns; tighten tutor prompt or concept granularity.';
   }
   return 'Keep as baseline evidence; no urgent action.';

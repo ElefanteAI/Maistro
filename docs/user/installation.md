@@ -18,7 +18,7 @@ Important facts:
 
 - New installs default to local Ollama mode.
 - Rerunning the installer preserves an existing `.env` unless you provide a valid environment override.
-- Local mode needs about 12 GB total for Ollama plus the default `gemma4:e4b-mlx` model.
+- Local mode needs about 12 GB total for Ollama plus the default `llama3.1:8b` model.
 - The installer verifies that Ollama and the configured local model are installed and available before it marks setup complete.
 - On Windows, the installer still requires Administrator approval for first-run prerequisite repair.
 
@@ -214,12 +214,12 @@ cp .env.example .env
 Option A: Ollama local default
 
 ```bash
-ollama pull gemma4:e4b-mlx
+ollama pull llama3.1:8b
 ```
 
 ```dotenv
 DEFAULT_PROVIDER=ollama
-OLLAMA_MODEL=gemma4:e4b-mlx
+OLLAMA_MODEL=llama3.1:8b
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
@@ -300,7 +300,7 @@ If you are using a cloud provider, `provider` is `xai`, `deepseek`, `openai`, or
 Local model check:
 
 ```bash
-ollama show gemma4:e4b-mlx
+ollama show llama3.1:8b
 ```
 
 ## Troubleshooting
@@ -312,13 +312,13 @@ Root cause: the configured Ollama model is missing or was removed after installa
 Check:
 
 ```bash
-ollama show gemma4:e4b-mlx
+ollama show llama3.1:8b
 ```
 
 If needed, run:
 
 ```bash
-ollama pull gemma4:e4b-mlx
+ollama pull llama3.1:8b
 ```
 
 ### `.env` is missing or wrong
@@ -393,7 +393,7 @@ All configuration lives in `.env` at the repository root.
 | `OPENROUTER_HTTP_REFERER` | empty | No | Optional OpenRouter ranking header |
 | `OPENROUTER_TITLE` | `MAESTRO` | No | Optional OpenRouter ranking title |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
-| `OLLAMA_MODEL` | `gemma4:e4b-mlx` | No | Local model name |
+| `OLLAMA_MODEL` | `llama3.1:8b` | No | Local model name |
 | `DEFAULT_PROVIDER` | `ollama` on new installs | Yes | Active provider |
 | `PORT` | `3001` | No | Server port |
 

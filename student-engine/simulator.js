@@ -413,6 +413,7 @@ export async function runSimulation({
       mode: chatResult.mode,
       all_lit: chatResult.all_lit,
       usage: chatResult.usage || null,
+      analytics: chatResult.analytics || null,
     });
 
     if (verbose) {

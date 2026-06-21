@@ -24,6 +24,8 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 | Area | Change |
 |---|---|
+| Provider defaults | Local Ollama production default is now `llama3.1:8b`; `gemma4:e4b-mlx` remains a valid alternate local model via `OLLAMA_MODEL` |
+| Tutor Insights | Tutor View now surfaces server-owned analytics for productive/idle turns, pending evidence, mode counts, interventions, quality counters, token usage totals, and counter-only session export; shared metric definitions live in `lib/session-metrics.js` and are used by simulator evaluation/reporting |
 | Local tutor runtime | Added first-blocked-concept targeting to the tutor prompt, bounded local tutor output, and deterministic fallback for empty/generic local tutor replies |
 | S4Q03 | Added source-valid natural perfect-square and positive-constant evidence so lazy wording advances before the final answer |
 | S4Q23 | Required deterministic solve/value/final evidence so LLM-as-judge cannot complete from one scaled elimination line or value interpretation alone |

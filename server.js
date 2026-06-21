@@ -19,6 +19,14 @@ import {
 } from './lib/i18n.js';
 import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp } from './lib/matching.js';
 import { normalizeTokenUsage } from './lib/usage.js';
+import {
+  isDesyncReply,
+  tutorReplyHasQuestion,
+  idleRatioStatus,
+  maxIdleStreakStatus,
+  computeConceptsPerTurn,
+  computeTutorQuestionRatio,
+} from './lib/session-metrics.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -574,6 +582,19 @@ function createSessionAnalytics() {
     lastMode: null,
     modeCounts: {},
     completionTurn: null,
+    misconceptions: 0,
+    scaffolds: 0,
+    scaffoldMaxTier: 0,
+    engagementTriggers: 0,
+    desyncEvents: 0,
+    leakageRedactions: 0,
+    tutorQuestions: 0,
+    tutorTurns: 0,
+    conceptsAdvancedTotal: 0,
+    usageTotals: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+    lastTurnFlags: { desync: false, scaffold_level: null },
+    pendingTurnFlags: { scaffold_level: null },
+    events: [],
   };
 }
 
@@ -581,10 +602,62 @@ function ensureSessionAnalytics(session) {
   if (!session.analytics || typeof session.analytics !== 'object') {
     session.analytics = createSessionAnalytics();
   }
-  if (!session.analytics.modeCounts || typeof session.analytics.modeCounts !== 'object') {
-    session.analytics.modeCounts = {};
+  const a = session.analytics;
+  if (!a.modeCounts || typeof a.modeCounts !== 'object') a.modeCounts = {};
+  if (!Array.isArray(a.events)) a.events = [];
+  if (!a.usageTotals || typeof a.usageTotals !== 'object') {
+    a.usageTotals = { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 };
   }
-  return session.analytics;
+  if (!a.lastTurnFlags || typeof a.lastTurnFlags !== 'object') {
+    a.lastTurnFlags = { desync: false, scaffold_level: null };
+  }
+  if (!a.pendingTurnFlags || typeof a.pendingTurnFlags !== 'object') {
+    a.pendingTurnFlags = { scaffold_level: null };
+  }
+  return a;
+}
+
+function appendInsightEvent(session, event) {
+  const a = ensureSessionAnalytics(session);
+  const turn = event.turn ?? (a.turns || 0);
+  const { turn: _ignored, ...payload } = event;
+  a.events.push({ turn, ...payload });
+  if (a.events.length > 120) a.events = a.events.slice(-120);
+}
+
+function nextSessionTurn(session) {
+  return (ensureSessionAnalytics(session).turns || 0) + 1;
+}
+
+function recordMisconceptionInsight(session, { conceptId, misconceptionKey }) {
+  const a = ensureSessionAnalytics(session);
+  a.misconceptions++;
+  appendInsightEvent(session, {
+    turn: nextSessionTurn(session),
+    type: 'misconception',
+    concept_id: conceptId || null,
+    misconception_key: misconceptionKey || null,
+  });
+}
+
+function recordScaffoldInsight(session, conceptId, level) {
+  const a = ensureSessionAnalytics(session);
+  const tier = Math.max(1, Math.min(3, Number(level) || 1));
+  a.scaffolds++;
+  a.scaffoldMaxTier = Math.max(a.scaffoldMaxTier || 0, tier);
+  a.pendingTurnFlags.scaffold_level = tier;
+  appendInsightEvent(session, {
+    turn: nextSessionTurn(session),
+    type: 'scaffold',
+    concept_id: conceptId || null,
+    scaffold_level: tier,
+  });
+}
+
+function recordEngagementInsight(session) {
+  const a = ensureSessionAnalytics(session);
+  a.engagementTriggers++;
+  appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'engagement' });
 }
 
 function getSession(sessionId, cartridgeId) {
@@ -656,26 +729,74 @@ function buildSessionAnalytics(session, cart, locale = DEFAULT_LOCALE) {
       current: a.lastMode,
       counts: { ...a.modeCounts },
     },
+    interventions: {
+      misconceptions: a.misconceptions || 0,
+      scaffolds: a.scaffolds || 0,
+      scaffold_max_tier: a.scaffoldMaxTier || 0,
+      engagement_triggers: a.engagementTriggers || 0,
+    },
+    quality: {
+      concepts_per_turn: computeConceptsPerTurn(lit, turns),
+      tutor_question_ratio: computeTutorQuestionRatio(a.tutorQuestions, a.tutorTurns),
+      desync_events: a.desyncEvents || 0,
+      leakage_redactions: a.leakageRedactions || 0,
+      idle_ratio_status: idleRatioStatus(turns ? idle / turns : 0),
+      max_idle_streak_status: maxIdleStreakStatus(a.maxIdleStreak || 0),
+    },
+    usage_totals: { ...a.usageTotals },
+    last_turn_flags: { ...a.lastTurnFlags },
   };
 }
 
-function recordSessionTurn(session, { mode, conceptDelta, completed }) {
+function recordSessionTurn(session, { mode, conceptDelta, completed, visibleReply, leakageRedacted, usage }) {
   const a = ensureSessionAnalytics(session);
   const delta = Math.max(0, Number(conceptDelta) || 0);
   const modeKey = mode || 'unknown';
+  const allLit = completed === true;
   a.turns++;
   a.lastConceptDelta = delta;
   a.lastMode = modeKey;
   a.modeCounts[modeKey] = (a.modeCounts[modeKey] || 0) + 1;
+  a.lastTurnFlags = {
+    desync: false,
+    scaffold_level: a.pendingTurnFlags?.scaffold_level ?? null,
+  };
+  a.pendingTurnFlags = { scaffold_level: null };
 
   if (delta > 0) {
     a.productiveTurns++;
     a.currentIdleStreak = 0;
+    a.conceptsAdvancedTotal = (a.conceptsAdvancedTotal || 0) + delta;
+    appendInsightEvent(session, { type: 'concept_progress', delta });
   } else {
     a.idleTurns++;
     a.currentIdleStreak++;
     a.maxIdleStreak = Math.max(a.maxIdleStreak || 0, a.currentIdleStreak);
   }
+
+  if (visibleReply) {
+    a.tutorTurns++;
+    if (tutorReplyHasQuestion(visibleReply)) a.tutorQuestions++;
+  }
+
+  if (leakageRedacted) {
+    a.leakageRedactions++;
+    appendInsightEvent(session, { type: 'leakage_redaction' });
+  }
+
+  if (isDesyncReply(visibleReply, delta, allLit)) {
+    a.desyncEvents++;
+    a.lastTurnFlags.desync = true;
+    appendInsightEvent(session, { type: 'desync', delta });
+  }
+
+  if (usage && typeof usage === 'object') {
+    a.usageTotals.prompt_tokens += Number(usage.prompt_tokens) || 0;
+    a.usageTotals.completion_tokens += Number(usage.completion_tokens) || 0;
+    a.usageTotals.total_tokens += Number(usage.total_tokens) || 0;
+  }
+
+  appendInsightEvent(session, { type: 'mode', mode: modeKey, delta });
 
   if (completed && a.completionTurn == null) {
     a.completionTurn = a.turns;
@@ -720,6 +841,7 @@ function lightConcept(session, id) {
   session.conceptStates[id] = 'LIT';
   session.litCount++;
   delete ensurePendingConceptEvidence(session)[id];
+  appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'concept_lit', concept_id: id });
   return true;
 }
 
@@ -959,7 +1081,7 @@ function conceptRecoveryScaffold(concept, locale = DEFAULT_LOCALE) {
   return typeof recovery === 'string' ? recovery.trim() : '';
 }
 
-function findBlockedMisconceptionReply(cart, session, message, locale = DEFAULT_LOCALE) {
+function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_LOCALE) {
   const lowerMessage = String(message || '').toLowerCase();
   const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
   for (const id of conceptIds) {
@@ -967,11 +1089,19 @@ function findBlockedMisconceptionReply(cart, session, message, locale = DEFAULT_
     if (session.conceptStates[id] !== 'BLOCKED' || !node?.misconceptions) continue;
     for (const [wrong, correction] of Object.entries(node.misconceptions)) {
       if (keywordMatch(lowerMessage, wrong)) {
-        return pick(correction, locale).value || (typeof correction === 'string' ? correction : '');
+        return {
+          reply: pick(correction, locale).value || (typeof correction === 'string' ? correction : ''),
+          conceptId: id,
+          misconceptionKey: wrong,
+        };
       }
     }
   }
   return null;
+}
+
+function findBlockedMisconceptionReply(cart, session, message, locale = DEFAULT_LOCALE) {
+  return findBlockedMisconceptionMatch(cart, session, message, locale)?.reply || null;
 }
 
 function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
@@ -1127,6 +1257,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
 
   if (soundsStuck) {
     if (stuckCount <= 1) {
+      recordScaffoldInsight(session, conceptId, 1);
       return [
         COPY.noWorries,
         COPY.workingOn(visibleConceptFocus),
@@ -1135,6 +1266,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].join('\n\n');
     }
     if (stuckCount === 2 && anchors.novice_scaffold) {
+      recordScaffoldInsight(session, conceptId, 2);
       const ns = anchors.novice_scaffold;
       return [
         t(ns.opening) || COPY.noviceFallbackOpen,
@@ -1142,6 +1274,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
         t(ns.options) || COPY.noviceFallbackOpts,
       ].join('\n\n');
     }
+    recordScaffoldInsight(session, conceptId, 3);
     return [
       COPY.walkConcept(visibleConceptFocus),
       conceptFormula || COPY.restateRelationship,
@@ -1152,6 +1285,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   // --- Disengagement detection ---
   const disengaged = ['boring', 'dont care', "don't care", 'skip', 'whatever', 'give up', 'plate', 'abandonner', 'laisse tomber'].some(tok => lowerMessage.includes(tok));
   if (disengaged && anchors.engagement_response) {
+    recordEngagementInsight(session);
     const er = anchors.engagement_response;
     const lines = [];
     const empathy = t(er.empathy);
@@ -1512,7 +1646,15 @@ app.post('/api/chat', async (req, res) => {
     const boundedReply = allLit ? masteryReply : enforcePreMasteryCompletionBoundary(masteryReply, cart, session, locale);
     const visibleReply = redactPreMasteryLeakage(boundedReply, cart, session, locale);
     const conceptDelta = Math.max(0, session.litCount - litAtTurnStart);
-    recordSessionTurn(session, { mode, conceptDelta, completed: allLit });
+    const leakageRedacted = visibleReply !== boundedReply;
+    recordSessionTurn(session, {
+      mode,
+      conceptDelta,
+      completed: allLit,
+      visibleReply,
+      leakageRedacted,
+      usage: options.usage || null,
+    });
 
     if (options.recordHistory !== false) {
       session.history.push({ role: 'user', content: message });
@@ -1555,9 +1697,10 @@ app.post('/api/chat', async (req, res) => {
     { role: 'user', content: message },
   ];
 
-  const misconceptionReply = findBlockedMisconceptionReply(cart, session, message, locale);
-  if (misconceptionReply) {
-    return finalizeReply(misconceptionReply, 'misconception');
+  const misconceptionMatch = findBlockedMisconceptionMatch(cart, session, message, locale);
+  if (misconceptionMatch) {
+    recordMisconceptionInsight(session, misconceptionMatch);
+    return finalizeReply(misconceptionMatch.reply, 'misconception');
   }
 
   if (!isLLMAvailable()) {
@@ -1718,6 +1861,42 @@ app.post('/api/reset/:id', (req, res) => {
   const sid = req.query.session_id || 'default';
   sessions.delete(`${sid}:${req.params.id}`);
   res.json({ ok: true });
+});
+
+// Session export — counters and concept states only (no transcript)
+app.get('/api/session/export', (req, res) => {
+  const locale = resolveLocaleOrSend400(req, res);
+  if (!locale) return;
+
+  const session_id = String(req.query.session_id || '').trim();
+  const cartridge_id = String(req.query.cartridge_id || '').trim();
+  if (!session_id || !cartridge_id) {
+    return res.status(400).json({ error: 'session_id and cartridge_id are required' });
+  }
+
+  const cart = getProductionCartridge(cartridge_id);
+  if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
+
+  const session = getSession(session_id, cartridge_id);
+  if (!session) return res.status(404).json({ error: 'Session not found' });
+
+  const analytics = buildSessionAnalytics(session, cart, locale);
+  return res.json({
+    session_id,
+    cartridge_id,
+    exported_at: new Date().toISOString(),
+    meta: { locale },
+    analytics,
+    concept_states: { ...session.conceptStates },
+    mastery_summary: {
+      lit: session.litCount,
+      total: session.totalConcepts,
+      percent: analytics.mastery.percent,
+      completed: analytics.mastery.completed,
+    },
+    modes_summary: { ...analytics.modes.counts },
+    events: [...(ensureSessionAnalytics(session).events || [])],
+  });
 });
 
 // ── Boot ─────────────────────────────────────────────────────

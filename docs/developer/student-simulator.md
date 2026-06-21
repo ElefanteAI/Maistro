@@ -91,7 +91,7 @@ Not implemented yet:
 
 Local Ollama benchmark status:
 
-- Runtime proof exists on this machine: Ollama is installed, `gemma4:e4b-mlx` is available, MAESTRO starts with `DEFAULT_PROVIDER=ollama`, and `/api/health` reports the local provider available.
+- Runtime proof exists on this machine: Ollama is installed, `llama3.1:8b` is available, MAESTRO starts with `DEFAULT_PROVIDER=ollama`, and `/api/health` reports the local provider available.
 - Two early S4Q25 all-Ollama probes are invalid for student-persona quality because they used a local model for the synthetic student. Keep them only as historical evidence that mixing local tutor and local student variables produces noisy results:
   - `student-engine/results/sim_challenger_s4q25_en_2026-06-18T20-22-27.json` — `5/7` concepts, stale exit at `intersection_d`, fail verdict.
   - `student-engine/results/sim_normal_s4q25_en_2026-06-18T20-28-31.json` — `0/7` concepts, stale exit at `understands_goal`, fail verdict.
@@ -351,34 +351,35 @@ Provider-specific raw usage is preserved on each per-turn `usage.raw` object for
 | Sec 4 S4Q23 final tightening | Saved normal proof, controlled replay, and fresh all-persona proof after solve/final over-credit tightening | Targeted hard gate green; stale/desync remains review-level | Do not rerun S4Q23 unless another shared-change signal touches matching, tutor flow, or this cartridge |
 | French EN/FR rollout | `node scripts/i18n/audit.js --strict`: shape clean; `--strict --release` fails because `47/47 fr_complete:false` | Release blocked | Human French review/completion is required before French release claims |
 
-Current cheap validation stack: `node scripts/check_keyword_matching.js`, `node --check server.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, cartridge JSON parse, `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, no-token API smoke, and `git diff --check`.
+Current cheap validation stack: `node scripts/check_keyword_matching.js`, `node --check server.js`, `node --check lib/session-metrics.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, `node --check student-engine/report.js`, cartridge JSON parse, `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, saved-report compatibility, no-token API smoke, and `git diff --check`.
 
-- Date: `2026-06-20`.
-- Passed: `node scripts/check_keyword_matching.js` (`71` cases), `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, `node --check server.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, and `git diff --check`.
+- Date: `2026-06-21`.
+- Passed: `node scripts/check_keyword_matching.js` (`74` cases), `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, `node --check server.js`, `node --check lib/session-metrics.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, `node --check student-engine/report.js`, saved-report compatibility via `node student-engine/report.js student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json --markdown`, JSON parse for `data`, and `git diff --check`.
 - Expected release blocker confirmed: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges remain `fr_complete:false`.
-- No-token API smoke on `PORT=3101 DEFAULT_PROVIDER=ollama`: `/api/health`, `/api/provider`, `/api/locales`, `/api/cartridges`, `/api/cartridge/s4q07`, and `/api/cartridge/s4q18` returned expected data. No `/api/start` or `/api/chat` call was made.
+- No-paid Tutor Insights API smoke on `PORT=3111 DEFAULT_PROVIDER=xai` with xAI keys blank: `/api/provider` showed active xAI unavailable, `/api/start` on `s3q05` returned analytics with zero turns, two `idk` chat turns returned `mode:"local-fallback"` with scaffold counters rising to `2`, `quality.concepts_per_turn:0`, `usage_totals.total_tokens:0`, and `GET /api/session/export` returned `events[]` plus analytics/concept states with no `history`.
 
 Latest source/config consistency audit:
 
 - Source inventory from `data/cartridges/`: `47` cartridges, `309` concepts, `447` solution steps; Sec 3 = `20/134/161`, Sec 4 = `27/175/286`.
-- Provider catalog defaults match the development contract: Ollama `gemma4:e4b-mlx`, DeepSeek `deepseek-v4-flash`, OpenAI `gpt-5.4-nano-2026-03-17`, xAI `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`, and OpenRouter `deepseek/deepseek-v4-flash`.
+- Provider catalog defaults match the development contract: Ollama `llama3.1:8b`, DeepSeek `deepseek-v4-flash`, OpenAI `gpt-5.4-nano-2026-03-17`, xAI `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`, and OpenRouter `deepseek/deepseek-v4-flash`.
+- Local model note: `llama3.1:8b` is the production default local tutor model. `gemma4:e4b-mlx` remains a valid alternate local model via `OLLAMA_MODEL`.
 - Installer check: `install.py` still requires Ollama and the configured local model even when a cloud provider is selected, so cloud development machines keep the local tutor baseline.
 - Launcher check: `start.py` verifies/pulls the local model when `DEFAULT_PROVIDER=ollama`; cloud launches do not block on model pull.
 
-Latest no-token API smoke:
+Latest no-paid API smoke:
 
-- Command shape: start `PORT=3101 DEFAULT_PROVIDER=ollama npm start`, call non-chat endpoints only, then stop the server.
-- Result: `/api/health`, `/api/provider`, `/api/locales`, `/api/cartridges`, `/api/cartridge/s4q07`, and `/api/cartridge/s4q18` returned `200`.
-- Cartridge listing: `47` total, `20` Sec 3, `27` Sec 4.
-- Runtime check: active provider `ollama`; health model `gemma4:e4b-mlx`; `s4q07` is visible with corrected `2x² + 3x − 1 ≥ 1`; `s4q18` is visible with `9` concepts.
-- No `/api/start` or `/api/chat` call was made, so no tutor generation or paid synthetic-student usage occurred.
+- Command shape: start `PORT=3111 DEFAULT_PROVIDER=xai XAI_API_KEY= MAESTRO_XAI_API_KEY= OLLAMA_MODEL=llama3.1:8b npm start`, call `/api/start`, two deterministic fallback `/api/chat` turns, export, then stop the server.
+- Result: `/api/provider` returned `xai.configured=false` and `xai.available=false`; `/api/start` and `/api/chat` returned `200`.
+- Runtime check: active provider `xai` unavailable by design; fallback mode handled `s3q05` without paid tutor or synthetic-student calls.
+- Analytics check: two `idk` turns produced `interventions.scaffolds=2`, `scaffold_max_tier=2`, `last_turn_flags.scaffold_level=2`, `quality.concepts_per_turn=0`, `idle_ratio_status:"warn"`, and `usage_totals.total_tokens=0`.
+- Export check: `GET /api/session/export` returned analytics, concept states, mode summary, and tutor-safe `events[]`; it did not include `history`.
 
 ## Current Sec 4 English Status - 2026-06-20 UTC
 
 Recent full Sec 4 English local-tutor release attempts:
 
 - Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json`
-- Tutor: Ollama `gemma4:e4b-mlx`
+- Tutor: Ollama `gemma4:e4b-mlx` for this historical artifact; current local default is `llama3.1:8b`
 - Students: DeepSeek core personas (`lazy`, `challenger`, `normal`)
 - Original result: `78/81` completed, `514/525` concepts, `1` leakage, `0` runtime errors, `4` fail verdicts
 - Current evaluator read after earned-intermediate leakage fix: `78/81`, `514/525`, `0` leakage, `3` fail verdicts

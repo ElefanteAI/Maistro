@@ -689,6 +689,44 @@
       .kpi-stat.warn .kpi-value { color: var(--accent); }
       .kpi-stat.good .kpi-value { color: var(--accent-2); }
       .kpi-stat.gold .kpi-value { color: var(--accent-3); }
+      .kpi-detail-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .kpi-detail-row .kpi-stat .kpi-value { font-size: 14px; }
+      .kpi-modes-strip {
+        margin-top: 8px;
+        font-size: 9px;
+        color: var(--muted);
+        line-height: 1.5;
+        word-break: break-word;
+      }
+      .kpi-interventions {
+        margin-top: 8px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: rgba(255,255,255,0.55);
+        border: 1px solid var(--line);
+        font-size: 9px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .kpi-interventions strong { color: var(--ink); font-weight: 700; }
+      .kpi-export-btn {
+        margin-top: 8px;
+        width: 100%;
+        padding: 7px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(210, 167, 59, 0.35);
+        background: rgba(210, 167, 59, 0.12);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .kpi-export-btn:hover { background: rgba(210, 167, 59, 0.2); }
 
       /* Mastery ring */
       .mastery-ring {
@@ -1343,6 +1381,7 @@
         </div>
         <div id="concept-list" class="concept-list"></div>
         <div class="kpi-panel" id="kpi-panel">
+          <h3 id="kpi-tracker-title" style="font-size:12px; margin-bottom:4px; color:var(--muted);"></h3>
           <h3 id="kpi-title" style="font-size:13px; margin-bottom:10px;"></h3>
           <div class="kpi-grid">
             <div class="kpi-stat gold" style="grid-column:1/3;">
@@ -1364,6 +1403,39 @@
               <div class="kpi-tag" id="kpi-momentum-tag"></div>
             </div>
           </div>
+          <div class="kpi-detail-row">
+            <div class="kpi-stat">
+              <div class="kpi-value" id="kpi-productive-idle">—</div>
+              <div class="kpi-label" id="kpi-productive-idle-label"></div>
+            </div>
+            <div class="kpi-stat" id="kpi-max-streak-box">
+              <div class="kpi-value" id="kpi-max-streak">0</div>
+              <div class="kpi-label" id="kpi-max-streak-label"></div>
+              <div class="kpi-tag" id="kpi-max-streak-tag"></div>
+            </div>
+            <div class="kpi-stat">
+              <div class="kpi-value" id="kpi-pending">0</div>
+              <div class="kpi-label" id="kpi-pending-label"></div>
+            </div>
+            <div class="kpi-stat">
+              <div class="kpi-value" id="kpi-elapsed">—</div>
+              <div class="kpi-label" id="kpi-elapsed-label"></div>
+            </div>
+          </div>
+          <div class="kpi-modes-strip" id="kpi-modes-strip"></div>
+          <div class="kpi-interventions" id="kpi-interventions"></div>
+          <div class="kpi-detail-row">
+            <div class="kpi-stat">
+              <div class="kpi-value" id="kpi-tokens">0</div>
+              <div class="kpi-label" id="kpi-tokens-label"></div>
+            </div>
+            <div class="kpi-stat" id="kpi-desync-box">
+              <div class="kpi-value" id="kpi-desync">0</div>
+              <div class="kpi-label" id="kpi-desync-label"></div>
+              <div class="kpi-tag" id="kpi-desync-tag"></div>
+            </div>
+          </div>
+          <button type="button" class="kpi-export-btn" id="kpi-export-btn"></button>
         </div>
       </aside>
     </div>
@@ -1398,8 +1470,8 @@
         sessionTurns: 0,
         staleTurns: 0,
         sessionAnalytics: null,
-        conceptsLitThisSession: 0,
         lastLitCount: 0,
+        lastTurnDesync: false,
         locale: (function () {
           const stored = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale'));
           const userSet = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale.user_set') === 'true');
@@ -1441,18 +1513,21 @@
 
       function friendlyConceptText(text) {
         if (!text) return t('tracker.focus_default');
-        let cleaned = String(text).trim().replace(/^[a-z]/, c => c.toUpperCase());
-        cleaned = cleaned.replace(/^Understands\s+/i, 'Notice ');
-        cleaned = cleaned.replace(/^Finds\s+/i, 'Try to find ');
-        cleaned = cleaned.replace(/^Computes\s+/i, 'Work out ');
-        cleaned = cleaned.replace(/^Identifies\s+/i, 'Identify ');
-        cleaned = cleaned.replace(/^Applies\s+/i, 'Use ');
-        cleaned = cleaned.replace(/^Writes\s+/i, 'Write ');
-        cleaned = cleaned.replace(/^Checks\s+/i, 'Check ');
-        cleaned = cleaned.replace(/^Compares\s+/i, 'Compare ');
-        cleaned = cleaned.replace(/^Solves\s+/i, 'Solve ');
-        cleaned = cleaned.replace(/^Combines\s+/i, 'Combine ');
-        cleaned = cleaned.replace(/^Sets\s+up\s+/i, 'Set up ');
+        let cleaned = String(text).trim();
+        if (state.locale === 'en') {
+          cleaned = cleaned.replace(/^[a-z]/, c => c.toUpperCase());
+          cleaned = cleaned.replace(/^Understands\s+/i, 'Notice ');
+          cleaned = cleaned.replace(/^Finds\s+/i, 'Try to find ');
+          cleaned = cleaned.replace(/^Computes\s+/i, 'Work out ');
+          cleaned = cleaned.replace(/^Identifies\s+/i, 'Identify ');
+          cleaned = cleaned.replace(/^Applies\s+/i, 'Use ');
+          cleaned = cleaned.replace(/^Writes\s+/i, 'Write ');
+          cleaned = cleaned.replace(/^Checks\s+/i, 'Check ');
+          cleaned = cleaned.replace(/^Compares\s+/i, 'Compare ');
+          cleaned = cleaned.replace(/^Solves\s+/i, 'Solve ');
+          cleaned = cleaned.replace(/^Combines\s+/i, 'Combine ');
+          cleaned = cleaned.replace(/^Sets\s+up\s+/i, 'Set up ');
+        }
         if (!/[.!?]$/.test(cleaned)) cleaned += '.';
         return cleaned;
       }
@@ -1465,6 +1540,8 @@
           return;
         }
 
+        const analytics = state.sessionAnalytics;
+        const pendingCount = analytics?.mastery?.pending_evidence_count ?? 0;
         const order = state.currentCartridge.concept_order || [];
         const concepts = state.currentCartridge.concepts || {};
         const blocked = order.filter(id => state.conceptStates[id] === 'BLOCKED');
@@ -1472,10 +1549,17 @@
         const lit = order.filter(id => state.conceptStates[id] === 'LIT');
 
         if (blocked.length) {
-          const active = concepts[blocked[0]];
+          const activeId = analytics?.mastery?.active_concept_id || blocked[0];
+          const active = concepts[activeId] || concepts[blocked[0]];
+          const activeDesc = analytics?.mastery?.active_concept_description
+            || active?.description;
           els.focusChip.textContent = blocked.length > 1 ? t('tracker.focus_blocked_chip_many') : t('tracker.focus_blocked_chip_one');
           els.focusTitle.textContent = blocked.length > 1 ? t('tracker.focus_blocked_title_many') : t('tracker.focus_blocked_title_one');
-          els.focusCopy.textContent = t('tracker.focus_blocked_copy', { concept: friendlyConceptText(active?.description) });
+          let focusCopy = t('tracker.focus_blocked_copy', { concept: friendlyConceptText(activeDesc) });
+          if (pendingCount > 0) {
+            focusCopy += ' ' + t('tracker.pending_evidence_copy', { count: pendingCount });
+          }
+          els.focusCopy.textContent = focusCopy;
           return;
         }
 
@@ -1953,10 +2037,18 @@
         set('#status-health', t('session_bar.status_library_checking'));
         if (!state.currentCartridge) set('#status-progress', t('session_bar.status_progress', { lit: 0, total: 0 }));
         if (!state.questionIds.length) set('#sidebar-count', t('sidebar.loading'));
+        set('#kpi-tracker-title', t('tracker.title'));
         set('#kpi-title', t('tracker.analytics_title'));
         set('#kpi-mastery-label', t('kpi.mastery_progress'));
         set('#kpi-turns-label', t('kpi.turns'));
         set('#kpi-momentum-label', t('kpi.momentum'));
+        set('#kpi-productive-idle-label', t('kpi.productive_idle'));
+        set('#kpi-max-streak-label', t('kpi.max_idle_streak'));
+        set('#kpi-pending-label', t('kpi.pending_evidence'));
+        set('#kpi-elapsed-label', t('kpi.elapsed'));
+        set('#kpi-tokens-label', t('kpi.tokens'));
+        set('#kpi-desync-label', t('kpi.desync'));
+        set('#kpi-export-btn', t('kpi.export_session'));
         set('#apikey-title', t('session_bar.api_key_modal_title'));
         set('#apikey-body', t('session_bar.api_key_modal_body'));
         setAttr('#apikey-modal-backdrop', 'aria-label', t('session_bar.api_key_modal_title'));
@@ -2137,11 +2229,8 @@
 
           state.conceptStates = data.concept_states || {};
           state.sessionAnalytics = data.analytics || null;
+          state.lastTurnDesync = data.analytics?.last_turn_flags?.desync === true;
           const newLit = data.lit_count || 0;
-          if (!state.sessionAnalytics) {
-            state.sessionTurns++;
-            if (newLit === state.lastLitCount) state.staleTurns++;
-          }
           state.lastLitCount = newLit;
           renderConcepts();
           updateProgress(newLit, data.total_concepts || 0);
@@ -2206,40 +2295,77 @@
         if (dots) dots.remove();
       }
 
+      function formatQualityStatus(status) {
+        if (status === 'pass') return t('kpi.status_pass');
+        if (status === 'review') return t('kpi.status_review');
+        if (status === 'warn') return t('kpi.status_warn');
+        return '—';
+      }
+
+      async function exportSessionReport() {
+        if (!state.currentId || !state.sessionId) return;
+        try {
+          const data = await fetchJson(
+            `/api/session/export?session_id=${encodeURIComponent(state.sessionId)}&cartridge_id=${encodeURIComponent(state.currentId)}&locale=${encodeURIComponent(state.locale)}`
+          );
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `maestro-session-${state.currentId}-${state.sessionId}.json`;
+          link.click();
+          URL.revokeObjectURL(url);
+        } catch (error) {
+          console.error('session export failed', error);
+        }
+      }
+
       // View toggle (Student / Tutor)
       function updateKPIs() {
         const analytics = state.sessionAnalytics;
         const total = analytics?.mastery?.total ?? (state.currentCartridge?.concept_order?.length || 0);
         const litCount = analytics?.mastery?.lit ?? Object.values(state.conceptStates).filter(s => s === 'LIT').length;
         const pct = analytics?.mastery?.percent ?? (total > 0 ? Math.round((litCount / total) * 100) : 0);
-        const turnCount = analytics?.turns?.student ?? state.sessionTurns;
+        const turnCount = analytics?.turns?.student ?? 0;
         const turnsPerConcept = analytics?.turns?.turns_per_lit_concept;
-        const idleRatio = analytics?.turns?.idle_ratio ?? (turnCount > 0 ? state.staleTurns / turnCount : 0);
+        const idleRatio = analytics?.turns?.idle_ratio ?? 0;
         const idlePct = Math.round(idleRatio * 100);
         const idleStreak = analytics?.turns?.current_idle_streak ?? 0;
+        const maxIdleStreak = analytics?.turns?.max_idle_streak ?? 0;
+        const productive = analytics?.turns?.productive ?? 0;
+        const idle = analytics?.turns?.idle ?? 0;
         const lastDelta = analytics?.mastery?.last_concept_delta ?? 0;
+        const pending = analytics?.mastery?.pending_evidence_count ?? 0;
+        const elapsed = analytics?.elapsed_seconds ?? 0;
         const hasTurnsPerConcept = Number.isFinite(turnsPerConcept);
+        const interventions = analytics?.interventions || {};
+        const quality = analytics?.quality || {};
+        const usageTotals = analytics?.usage_totals || {};
+        const modeCounts = analytics?.modes?.counts || {};
 
         // Mastery ring
-        const circumference = 2 * Math.PI * 22; // r=22
+        const circumference = 2 * Math.PI * 22;
         const offset = circumference - (pct / 100) * circumference;
         document.getElementById('ring-fill').style.strokeDashoffset = offset;
         document.getElementById('ring-text').textContent = `${pct}%`;
         const masteryTag = document.getElementById('kpi-mastery-tag');
         if (litCount === 0) { masteryTag.textContent = t('kpi.not_started'); masteryTag.className = 'kpi-tag'; }
-        else if (litCount >= total) { masteryTag.textContent = t('kpi.all_mastered'); masteryTag.className = 'kpi-tag tag-gold'; }
-        else { masteryTag.textContent = t('kpi.concepts_count', { lit: litCount, total }); masteryTag.className = 'kpi-tag tag-good'; }
+        else if (litCount >= total) {
+          const completionTurn = analytics?.mastery?.completion_turn;
+          masteryTag.textContent = completionTurn
+            ? t('kpi.completed_turn', { turn: completionTurn })
+            : t('kpi.all_mastered');
+          masteryTag.className = 'kpi-tag tag-gold';
+        } else { masteryTag.textContent = t('kpi.concepts_count', { lit: litCount, total }); masteryTag.className = 'kpi-tag tag-good'; }
 
-        // Server-tracked turns + efficiency tag
         document.getElementById('kpi-turns').textContent = turnCount;
         const turnsTag = document.getElementById('kpi-turns-tag');
-        if (turnCount === 0) { turnsTag.textContent = t('kpi.turns'); turnsTag.className = 'kpi-tag tag-good'; }
+        if (turnCount === 0) { turnsTag.textContent = t('kpi.awaiting_input'); turnsTag.className = 'kpi-tag'; }
         else if (hasTurnsPerConcept && turnsPerConcept <= 2) { turnsTag.textContent = t('kpi.efficient'); turnsTag.className = 'kpi-tag tag-good'; }
         else if (hasTurnsPerConcept && turnsPerConcept <= 3) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag'; }
         else if (litCount > 0) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag tag-warn'; }
         else { turnsTag.textContent = t('kpi.warming_up'); turnsTag.className = 'kpi-tag'; }
 
-        // Momentum from server-tracked progress, not local browser guesses.
         const momentumBox = document.getElementById('kpi-momentum-box');
         const momentumTag = document.getElementById('kpi-momentum-tag');
         if (turnCount === 0) {
@@ -2251,18 +2377,69 @@
           momentumBox.className = 'kpi-stat good';
           momentumTag.textContent = t('kpi.last_gain', { count: lastDelta }); momentumTag.className = 'kpi-tag tag-good';
         } else if (idlePct <= 30 && idleStreak <= 1) {
-          document.getElementById('kpi-momentum').textContent = '0';
+          document.getElementById('kpi-momentum').textContent = t('kpi.flowing');
           momentumBox.className = 'kpi-stat';
-          momentumTag.textContent = t('kpi.no_new_concepts'); momentumTag.className = 'kpi-tag';
+          momentumTag.textContent = t('kpi.great_pace'); momentumTag.className = 'kpi-tag tag-good';
         } else {
-          document.getElementById('kpi-momentum').textContent = '0';
+          document.getElementById('kpi-momentum').textContent = t('kpi.stalling');
           momentumBox.className = 'kpi-stat warn';
           momentumTag.textContent = idleStreak > 1
             ? t('kpi.idle_streak', { count: idleStreak })
             : t('kpi.idle_turns', { percent: idlePct });
           momentumTag.className = 'kpi-tag tag-warn';
         }
+
+        document.getElementById('kpi-productive-idle').textContent = turnCount
+          ? `${productive}/${idle}`
+          : '—';
+        document.getElementById('kpi-max-streak').textContent = String(maxIdleStreak);
+        const maxStreakBox = document.getElementById('kpi-max-streak-box');
+        const maxStreakTag = document.getElementById('kpi-max-streak-tag');
+        const maxStreakStatus = quality.max_idle_streak_status || (maxIdleStreak >= 3 ? 'warn' : 'pass');
+        maxStreakTag.textContent = formatQualityStatus(maxStreakStatus);
+        maxStreakTag.className = `kpi-tag ${maxStreakStatus === 'warn' ? 'tag-warn' : 'tag-good'}`;
+        maxStreakBox.className = `kpi-stat ${maxStreakStatus === 'warn' ? 'warn' : ''}`;
+
+        document.getElementById('kpi-pending').textContent = String(pending);
+        document.getElementById('kpi-elapsed').textContent = t('kpi.elapsed_value', { seconds: elapsed });
+
+        const modeParts = Object.entries(modeCounts)
+          .filter(([, count]) => count > 0)
+          .map(([mode, count]) => `${mode}: ${count}`);
+        document.getElementById('kpi-modes-strip').textContent = modeParts.length
+          ? `${t('kpi.modes_label')}: ${modeParts.join(' · ')}`
+          : '';
+
+        document.getElementById('kpi-interventions').innerHTML = [
+          `<strong>${t('kpi.interventions_title')}</strong>`,
+          t('kpi.interventions_line', {
+            misconceptions: interventions.misconceptions || 0,
+            scaffolds: interventions.scaffolds || 0,
+            tier: interventions.scaffold_max_tier || 0,
+            engagement: interventions.engagement_triggers || 0,
+            leakage: quality.leakage_redactions || 0,
+          }),
+          t('kpi.quality_line', {
+            desync: quality.desync_events || 0,
+            idle_status: formatQualityStatus(quality.idle_ratio_status),
+            concepts_per_turn: quality.concepts_per_turn ?? '—',
+            question_ratio: quality.tutor_question_ratio != null
+              ? `${Math.round((quality.tutor_question_ratio || 0) * 100)}%`
+              : '—',
+          }),
+        ].join('<br>');
+
+        document.getElementById('kpi-tokens').textContent = String(usageTotals.total_tokens || 0);
+        document.getElementById('kpi-desync').textContent = String(quality.desync_events || 0);
+        const desyncBox = document.getElementById('kpi-desync-box');
+        const desyncTag = document.getElementById('kpi-desync-tag');
+        const desyncNow = analytics?.last_turn_flags?.desync === true;
+        desyncTag.textContent = desyncNow ? t('kpi.desync_now') : t('kpi.desync_total');
+        desyncTag.className = `kpi-tag ${desyncNow || (quality.desync_events || 0) > 0 ? 'tag-warn' : 'tag-good'}`;
+        desyncBox.className = `kpi-stat ${desyncNow ? 'warn' : ''}`;
       }
+
+      document.getElementById('kpi-export-btn').addEventListener('click', exportSessionReport);
 
       document.getElementById('view-toggle').addEventListener('click', (e) => {
         const btn = e.target.closest('.view-toggle-option');

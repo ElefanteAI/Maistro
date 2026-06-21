@@ -26,7 +26,7 @@ Browser (SPA)              Express.js (server.js)                  LLM Provider
 
 | Provider | Model | Use Case | Cost |
 |----------|-------|----------|------|
-| **Ollama** | `gemma4:e4b-mlx` (configurable) | Recommended local default, offline, cost control | Free |
+| **Ollama** | `llama3.1:8b` (configurable) | Recommended local default, offline, cost control | Free |
 | **DeepSeek** | `deepseek-v4-flash` | Development proof / comparison while local models are benchmarked | Provider pricing |
 | **OpenAI** | `gpt-5.4-nano-2026-03-17` | Developer cloud option | Provider pricing |
 | **xAI Grok** | `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none` | Developer cloud option | Provider pricing |
@@ -84,7 +84,7 @@ OPENROUTER_API_KEY=...
 OPENROUTER_MODEL=deepseek/deepseek-v4-flash
 OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OLLAMA_BASE_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=gemma4:e4b-mlx
+OLLAMA_MODEL=llama3.1:8b
 DEFAULT_PROVIDER=ollama                      # 'ollama' | 'deepseek' | 'openai' | 'xai' | 'openrouter'
 PORT=3001
 ```

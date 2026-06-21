@@ -34,7 +34,7 @@ The one-click installer can install or configure:
 - Node.js 18+
 - npm dependencies
 - Ollama for local mode
-- the local model `gemma4:e4b-mlx` if it is missing
+- the local model `llama3.1:8b` if it is missing
 - the project `.env` configuration
 
 ## What you will see on screen

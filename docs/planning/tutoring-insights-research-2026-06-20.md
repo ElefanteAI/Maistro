@@ -1,6 +1,6 @@
 # Tutoring Insights — Deep Research Report
 
-> **Status**: draft — 2026-06-20
+> **Status**: adopted-with-implementation — 2026-06-20
 > **Audience**: Codex, planners, product owners, maintainers extending the co-pilot layer
 > **Loading model**: browse-first / route-first when scoping tutoring-insights work
 > **Verification path**: cross-check claims against `public/index.html`, `server.js`, `docs/technical/api.md`, `student-engine/report.js`, `student-engine/evaluator.js`, and this file’s file-reference table
@@ -14,7 +14,7 @@ What does MAESTRO already capture and surface for **human tutoring insights** (T
 
 - This document is authoritative for **research findings and gap analysis** as of MAESTRO **6.6.1** (2026-06-20).
 - It is **not** authoritative for shipped runtime behavior — that remains `docs/technical/architecture.md`, `docs/technical/api.md`, and `server.js`.
-- It is **not** an adoption record — implementation phases below are recommendations until a follow-up PRD adopts them.
+- Implementation phases are **adopted** in [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md); priority order there supersedes §9 where they differ.
 - Original vision references come from `/Volumes/X10Pro/NOGARBAGE/mini m4 - Feb 2026/AI Education project/` (Project Hydro, KPI framework, PRD, user flows) plus prior session extractions; MAESTRO repo files are primary evidence for “what exists today.”
 
 ## Non-goals
@@ -553,17 +553,12 @@ Roll up saved snapshots by cartridge `concept_tag`. Export CSV/JSON for pilot cu
 - [x] Consolidated “not doing right” list.
 - [x] Seamless phased extension plan anchored on Tutor View + analytics.
 - [x] Prior agent Tutor View conflation error recorded.
-- [ ] Follow-up adopted PRD for Phase A implementation (not part of this doc).
+- [x] Follow-up adopted PRD for Phase A/B implementation — [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md).
 
 ---
 
-## 14. Next document (suggested)
+## 14. Implementation PRD
 
-When ready to implement Phase A, create `docs/planning/tutoring-insights-co-pilot-prd.md` (adopted) with:
+**Adopted:** [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) — Phase A (wire analytics + session export) and Phase B (deterministic event counters). Corrected priorities: metrics-first, local `llama3.1:8b` tutor default, French secondary, Sec 4 no full reruns; synthetic student = cloud/dev only, Ollama = tutor only.
 
-- Exact `analytics` fields to wire in UI
-- FR fix for `friendlyConceptText`
-- Acceptance screenshots / manual test script
-- Explicit non-goals for that phase
-
-Until then, **this file is the canonical research record** for tutoring insights gap analysis on MAESTRO 6.6.1.
+**This file remains the canonical research record** for tutoring insights gap analysis on MAESTRO 6.6.1. The PRD is the canonical implementation adoption record.
