@@ -1350,6 +1350,50 @@ function recordBlockedIdleTurn(session, conceptId, progressed) {
   return session.blockedIdleStreaks[conceptId];
 }
 
+function scaffoldTierFromIdleStreak(idleStreak) {
+  if (idleStreak >= 5) return 3;
+  if (idleStreak >= 3) return 2;
+  if (idleStreak >= 1) return 1;
+  return 0;
+}
+
+function blockedIdleScaffoldTier(session, conceptId, overrideTier = 0) {
+  if (overrideTier > 0) return overrideTier;
+  return scaffoldTierFromIdleStreak(session.blockedIdleStreaks?.[conceptId] || 0);
+}
+
+function messageWantsGuidedStep(message) {
+  const lowerMessage = String(message || '').toLowerCase();
+  return [
+    'phase by phase', 'phase-by-phase', 'étape par étape', 'etape par etape',
+    'tell me what to do', 'what do i do next', 'what now', 'so what now',
+    'guide me', 'just tell me', 'dis moi quoi faire',
+  ].some(tok => lowerMessage.includes(tok));
+}
+
+function findBlockedGuidedStepMatch(cart, session, message, locale = DEFAULT_LOCALE) {
+  const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
+  if (!targetId || !targetConcept) return null;
+  if (!messageWantsGuidedStep(message)) return null;
+  const recoveryScaffold = conceptRecoveryScaffold(targetConcept, locale);
+  if (!recoveryScaffold) return null;
+  const reply = buildLocalTutorReply(cart, session, message, locale, {
+    progressed: false,
+    scaffoldTier: 1,
+  });
+  return { reply, conceptId: targetId };
+}
+
+function buildIdleAwareLocalFallback(cart, session, message, locale, targetIdAtTurnStart, progressed) {
+  const idleStreak = recordBlockedIdleTurn(session, targetIdAtTurnStart, progressed);
+  const targetScaffold = targetIdAtTurnStart
+    ? conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
+    : '';
+  const shouldUseDeterministicScaffold = !progressed && targetScaffold && idleStreak >= 2;
+  const scaffoldTier = shouldUseDeterministicScaffold ? scaffoldTierFromIdleStreak(idleStreak) : 0;
+  return buildLocalTutorReply(cart, session, message, locale, { progressed, scaffoldTier });
+}
+
 function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_LOCALE) {
   const lowerMessage = String(message || '').toLowerCase();
   const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
@@ -1560,12 +1604,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     ].join('\n\n');
   }
 
-  const wantsGuidedStep = [
-    'phase by phase', 'phase-by-phase', 'étape par étape', 'etape par etape',
-    'tell me what to do', 'what do i do next', 'what now', 'so what now',
-    'guide me', 'just tell me', 'dis moi quoi faire',
-  ].some(tok => lowerMessage.includes(tok));
-  if (wantsGuidedStep && recoveryScaffold) {
+  if (messageWantsGuidedStep(message) && recoveryScaffold) {
     recordScaffoldInsight(session, conceptId, Math.max(1, scaffoldTier || 1));
     return [
       COPY.noWorries,
@@ -1593,7 +1632,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   if (recoveryScaffold) {
-    const idleTier = scaffoldTier || recordNoProgressRepeat(session, conceptId, message);
+    const idleTier = blockedIdleScaffoldTier(session, conceptId, scaffoldTier);
     if (idleTier >= 5 || scaffoldTier >= 3) {
       recordScaffoldInsight(session, conceptId, 3);
       return [
@@ -2110,10 +2149,17 @@ app.post('/api/chat', async (req, res) => {
     return finalizeReply(misconceptionMatch.reply, 'misconception');
   }
 
+  const guidedStepMatch = findBlockedGuidedStepMatch(cart, session, message, locale);
+  if (guidedStepMatch) {
+    recordScaffoldInsight(session, guidedStepMatch.conceptId, 1);
+    return finalizeReply(guidedStepMatch.reply, 'local-fallback');
+  }
+
   if (!isLLMAvailable()) {
-    // Offline fallback: keyword-based concept advancement
     const progressed = advanceConcepts(session, message, locale);
-    const reply = buildLocalTutorReply(cart, session, message, locale, { progressed });
+    const reply = buildIdleAwareLocalFallback(
+      cart, session, message, locale, targetIdAtTurnStart, progressed,
+    );
     return finalizeReply(reply, 'local-fallback');
   }
 
@@ -2143,7 +2189,9 @@ app.post('/api/chat', async (req, res) => {
       maxTokens: localMaxTokens(),
     })) {
       const progressed = advanceConcepts(session, message, locale);
-      const fallbackReply = buildLocalTutorReply(cart, session, message, locale, { progressed });
+      const fallbackReply = buildIdleAwareLocalFallback(
+        cart, session, message, locale, targetIdAtTurnStart, progressed,
+      );
       return finalizeReply(fallbackReply, 'local-fallback', { usage });
     }
 
@@ -2166,10 +2214,9 @@ app.post('/api/chat', async (req, res) => {
       && targetScaffold
       && idleStreak >= 2;
     if (shouldUseDeterministicScaffold) {
-      const scaffoldTier = idleStreak >= 5 ? 3 : idleStreak >= 3 ? 2 : 1;
       const fallbackReply = buildLocalTutorReply(cart, session, message, locale, {
         progressed: false,
-        scaffoldTier,
+        scaffoldTier: scaffoldTierFromIdleStreak(idleStreak),
       });
       return finalizeReply(fallbackReply, 'local-fallback', { usage });
     }
@@ -2178,9 +2225,10 @@ app.post('/api/chat', async (req, res) => {
   } catch (err) {
     console.error(`${activeProvider} API error:`, err.message);
     recordProviderFailure(activeProvider);
-    // Offline fallback: keyword-based concept advancement
     const progressed = advanceConcepts(session, message, locale);
-    const reply = buildLocalTutorReply(cart, session, message, locale, { progressed });
+    const reply = buildIdleAwareLocalFallback(
+      cart, session, message, locale, targetIdAtTurnStart, progressed,
+    );
     return finalizeReply(reply, 'local-fallback');
   }
 });

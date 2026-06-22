@@ -9,7 +9,11 @@ import {
   numericValueMatch,
   stripInternalTrackerLanguage,
 } from '../lib/matching.js';
-import { conceptHasEvidence, findNumericMismatchFeedback } from '../lib/concept-evidence.js';
+import {
+  conceptHasEvidence,
+  downstreamImplicationParentIds,
+  findNumericMismatchFeedback,
+} from '../lib/concept-evidence.js';
 import { sineLawPairingEvidence } from '../lib/proportion-evidence.js';
 
 const cases = [
@@ -308,6 +312,56 @@ assert.equal(
   ),
   false,
   's4q17 BC step should require numeric BC when evidence_requires_numeric is set'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_bc_and_ab,
+    'BC = 70, h = 21.34',
+    'en'
+  ),
+  false,
+  's4q17 BC step should reject lazy integer rounding via reject_bands'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_bc_and_ab,
+    'BC = 70.4',
+    'en'
+  ),
+  true,
+  's4q17 BC step should still accept valid 70.4 rounding'
+);
+assert.ok(
+  findNumericMismatchFeedback(
+    s4q17.concepts.finds_bc_and_ab,
+    'BC is 70',
+    'en'
+  ) != null,
+  's4q17 BC step should correct lazy BC=70 via reject_bands even inside tolerance'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_ab,
+    'AB = 86 cos(55)',
+    'en'
+  ),
+  false,
+  's4q17 AB step should require numeric AB when evidence_requires_numeric is set'
+);
+assert.deepEqual(
+  downstreamImplicationParentIds(
+    s4q17,
+    {
+      conceptStates: {
+        sets_angle_d_sine_law: 'BLOCKED',
+        computes_sin_d: 'UNLIT',
+      },
+    },
+    'sin(D) is about 0.478',
+    'en'
+  ),
+  ['sets_angle_d_sine_law'],
+  's4q17 skip-ahead sin(D) should credit setup via cartridge evidence_implications'
 );
 assert.equal(
   conceptHasEvidence(

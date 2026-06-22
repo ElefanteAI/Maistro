@@ -6,8 +6,23 @@
 
 - Cartridge concepts: **9** (`sets_angle_d_sine_law` + `computes_sin_d` split since `1f51b6a`)
 - Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-22T13-50-59.json`)
-- Lazy slice: **stochastic-green** — `sim_s4q17_en_lazy_x5_2026-06-22T16-47-51.json` **5/5** at **9/9** on commit after round-2 fixes
+- Lazy slice: **stochastic-green** — `sim_s4q17_en_lazy_x5_2026-06-22T17-11-49.json` **5/5** at **9/9** after round-3 structural hardening (prior: `16-47-51`)
 - Prior best: **4/5** (`15-48-14`) before proportion parser + idle escalation + reject_bands
+
+## 2026-06-22 — Multi-agent round 3 (close remaining structural gaps)
+
+- **Trigger:** Post-green audit found engine-hardcoded `DOWNSTREAM_IMPLICATIONS`, dual idle models, BC=70 tolerance leak, `finds_ab` formula-only credit.
+- **Agents:** engine auditor, tutor-flow auditor, batch-failure analyst (parallel).
+- **Root causes closed (structural):**
+  1. **ENGINE:** `evidence_implications` moved to cartridge; engine reads declaratively.
+  2. **ENGINE:** `reject_bands` now override tolerance for evidence + feedback (BC=70 band).
+  3. **ENGINE:** `finds_ab` gets `evidence_requires_numeric`.
+  4. **TUTOR_FLOW:** Idle escalation unified on `blockedIdleStreaks` (fingerprint demoted).
+  5. **TUTOR_FLOW:** `buildIdleAwareLocalFallback` on offline/unusable/error paths.
+  6. **TUTOR_FLOW:** Pre-LLM `findBlockedGuidedStepMatch` for phase-by-phase / so-what-now.
+- **Proof:** `sim_s4q17_en_lazy_x5_2026-06-22T17-11-49.json` — **5/5**, **9/9**, all `review`, `0` fail.
+- **Status:** **stochastic-green** (round-3 confirmation).
+- **Next:** User approval before full 81-run; optional lazy×s4q18 hammer (sole batch fail verdict).
 
 ## 2026-06-22 — Multi-agent root-cause round 2 (engine + flow, not keywords)
 
@@ -39,12 +54,13 @@
 | `15-48-14` | `1f51b6a` | 4/5 | 1 | `computes_sin_d` @ 4/9 | trial 4: `0.73` wrong sin(D) |
 | `16-04-58` | `044b92a` | 3/5 | 2 | t1 `sets_angle_d`; t4 infra | 1 DeepSeek abort |
 | `16-47-51` | round-2 engine | **5/5** | 0 | — | **9/9** all trials |
+| `17-11-49` | round-3 hardening | **5/5** | 0 | — | **9/9** confirmation |
 
 ## Failure mode index
 
 | Mode | Blocked concept | Example student line | Engine fix | Status |
 |---|---|---|---|---|
-| Height over-round BC→70 | `finds_height` | `BC=70, h=21.34` | misconceptions + carry BC | targeted-green (`14-01-19`) |
+| Height over-round BC→70 | `finds_height` | `BC=70, h=21.34` | `reject_bands` on `finds_bc_and_ab` + tolerance override | **fix shipped** (round-3) |
 | Proportion NL / inverted / compact | `sets_angle_d_sine_law` | `AB/sinD = 73/sin135` | `proportion_validation` parser | **fix shipped** |
 | Proportion only, no sin(D) decimal | `computes_sin_d` | `so what now` after setup | split concept + idle escalation | partial |
 | Wrong sin(D) band (0.73, 0.55) | `computes_sin_d` | `0.73. happy?` | `reject_bands` + mismatch handler | **fix shipped** |

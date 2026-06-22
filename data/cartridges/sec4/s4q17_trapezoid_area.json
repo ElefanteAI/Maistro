@@ -191,6 +191,10 @@
       "fr": "Pourrais-tu résoudre ce problème avec une approche différente?"
     }
   ],
+  "evidence_implications": [
+    { "child": "computes_sin_d", "parent": "sets_angle_d_sine_law" },
+    { "child": "finds_angle_d", "parent": "computes_sin_d" }
+  ],
   "concept_order": [
     "understands_goal",
     "finds_bc_and_ab",
@@ -351,7 +355,17 @@
       "numeric_validation": {
         "expected": 70.45,
         "tolerance": 0.5,
-        "feedback_if_wrong": "BC = 86 × sin(55°) ≈ 70.45 cm."
+        "feedback_if_wrong": "BC = 86 × sin(55°) ≈ 70.45 cm.",
+        "reject_bands": [
+          {
+            "min": 69.98,
+            "max": 70.02,
+            "feedback_if_wrong": {
+              "en": "BC = 86 × sin(55°) ≈ 70.45 cm — keep the decimal, not a rounded 70.",
+              "fr": "BC = 86 × sin(55°) ≈ 70,45 cm — garde la décimale, pas un 70 arrondi."
+            }
+          }
+        ]
       },
       "formula_explanation": {
         "en": "sin(55°) = BC/86 → BC ≈ 70.45",
@@ -406,6 +420,7 @@
         "finds_bc_and_ab"
       ],
       "state": "BLOCKED",
+      "evidence_requires_numeric": true,
       "numeric_validation": {
         "expected": 49.33,
         "tolerance": 0.5,
