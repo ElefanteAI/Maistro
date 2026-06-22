@@ -278,6 +278,16 @@ assert.ok(
   s4q17AngleDMisconceptions.some((keyword) => keywordMatch('d = 33.6 degrees', keyword)),
   's4q17 angle D should correct the wrong 33.6 degree route from bad sin(135)'
 );
+assert.ok(
+  s4q17AngleSetupEn.some((keyword) => keywordMatch('AB/sinD = 73/sin135', keyword)),
+  's4q17 sine-law setup should accept compact AB/sinD proportion'
+);
+assert.ok(
+  Object.keys(s4q17.concepts.finds_bc_and_ab.misconceptions).some(
+    (keyword) => keywordMatch('tan(55) = AB/86', keyword)
+  ),
+  's4q17 BC step should correct tangent route on AB'
+);
 assert.equal(
   s4q17.concepts.sets_angle_d_sine_law.numeric_validation.expected,
   0.4778,
