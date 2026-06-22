@@ -317,6 +317,7 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "evidence_requires_numeric": true,
       "misconceptions": {
         "right angle at C": {
           "en": "Check the diagram labels: the right angle is at B, so AC is the hypotenuse. Use BC = 86 sin(55°) and AB = 86 cos(55°).",
@@ -453,6 +454,19 @@
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
+      "proportion_validation": {
+        "type": "sine_law",
+        "pairs": [
+          {
+            "sides": ["AB", "49.33", "49.3", "49.32", "49.4", "49"],
+            "angles": ["D", "d"]
+          },
+          {
+            "sides": ["73", "AD"],
+            "angles": ["135"]
+          }
+        ]
+      },
       "misconceptions": {
         "AD / sin(A)": {
           "en": "That pairs AD with angle A, but in the source triangle AD is opposite the 135° angle. Pair AD = 73 with 135° and AB ≈ 49.33 with angle D.",
@@ -507,7 +521,19 @@
       "numeric_validation": {
         "expected": 0.4778,
         "tolerance": 0.005,
-        "feedback_if_wrong": "Use the sine law with AB opposite angle D and AD = 73 opposite 135°: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478."
+        "feedback_if_wrong": "Use the sine law with AB opposite angle D and AD = 73 opposite 135°: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
+        "reject_bands": [
+          {
+            "min": 0.52,
+            "max": 0.82,
+            "feedback_if_wrong": "That sine value is too large — sin(135°) is about 0.707, not 0.819. Recalculate sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478."
+          },
+          {
+            "min": 0.65,
+            "max": 0.75,
+            "feedback_if_wrong": "0.73 is not sin(D) here. Use sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478."
+          }
+        ]
       },
       "misconceptions": {
         "sin(135) = 0.819": {

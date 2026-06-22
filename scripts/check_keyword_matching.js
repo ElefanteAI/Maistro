@@ -9,7 +9,8 @@ import {
   numericValueMatch,
   stripInternalTrackerLanguage,
 } from '../lib/matching.js';
-import { conceptHasEvidence } from '../lib/concept-evidence.js';
+import { conceptHasEvidence, findNumericMismatchFeedback } from '../lib/concept-evidence.js';
+import { sineLawPairingEvidence } from '../lib/proportion-evidence.js';
 
 const cases = [
   ['unicode exponent matches caret exponent', keywordMatch('2x² + 3x − 2 > 0', '2x^2 + 3x - 2 > 0'), true],
@@ -91,6 +92,18 @@ const cases = [
   ['s4q22 no-space combined factors match natural dimension statement', keywordMatch('so the dimensions are 12x+7 and 5x+3', '12x+7 and 5x+3'), true],
   ['trig compact sinD matches sin(D) proportion', keywordMatch('AB/sinD = 73/sin135', 'AB/sin(D) = 73/sin(135)'), true],
   ['trig compact sin d matches sin(D) proportion', keywordMatch('sin(135)/73 = sin d/49.33', 'sin(135)/73 = sin(D)/49.33'), true],
+  ['sine-law parser accepts compact reciprocal setup', sineLawPairingEvidence('AB/sinD = 73/sin135', [
+    { sides: ['AB', '49.33', '49.3'], angles: ['D', 'd'] },
+    { sides: ['73', 'AD'], angles: ['135'] },
+  ]), true],
+  ['sine-law parser accepts natural-language inverted setup', sineLawPairingEvidence('sin(135) over 73 equals sin D over 49.32', [
+    { sides: ['AB', '49.33', '49.3', '49.32'], angles: ['D', 'd'] },
+    { sides: ['73', 'AD'], angles: ['135'] },
+  ]), true],
+  ['sine-law parser rejects unrelated ratio', sineLawPairingEvidence('BC/sin(55) = 86/sin(90)', [
+    { sides: ['AB', '49.33'], angles: ['D'] },
+    { sides: ['73'], angles: ['135'] },
+  ]), false],
   ['internal concept id is stripped from tutor reply', stripInternalTrackerLanguage('You successfully lit up the concept of finding point F (finds_point_f)!'), 'worked on finding point F!'],
   ['tracker states are stripped from tutor reply', stripInternalTrackerLanguage('This concept is LIT, but the next one is BLOCKED.'), 'This step is complete, but the next one is not ready yet.'],
   ['trig angle notation is preserved in tutor reply cleanup', stripInternalTrackerLanguage('Compute sin(D) from the proportion for angle D.'), 'Compute sin(D) from the proportion for angle D.'],
@@ -267,7 +280,34 @@ assert.equal(
     'en'
   ),
   true,
-  's4q17 sine-law setup should credit proportion setup without numeric sin(D)'
+  's4q17 sine-law setup should credit canonical proportion setup without numeric sin(D)'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'sinD over 49.32 equals sin135 over 73',
+    'en'
+  ),
+  true,
+  's4q17 sine-law setup should credit natural-language proportion via parser'
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q17.concepts.computes_sin_d,
+    'sin(D) is like 0.73',
+    'en'
+  ) != null,
+  true,
+  's4q17 sin(D) compute should correct wrong 0.73 band via reject_bands'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_bc_and_ab,
+    'BC = 86 * sin(55)',
+    'en'
+  ),
+  false,
+  's4q17 BC step should require numeric BC when evidence_requires_numeric is set'
 );
 assert.equal(
   conceptHasEvidence(
@@ -295,15 +335,6 @@ assert.equal(
   ),
   false,
   's4q17 sin(D) compute must not credit wrong sin(135) arithmetic'
-);
-assert.equal(
-  conceptHasEvidence(
-    s4q17.concepts.finds_bc_and_ab,
-    'BC = 86 * sin(55)',
-    'en'
-  ),
-  true,
-  's4q17 BC step should still accept formula evidence without llm numeric gate'
 );
 assert.ok(
   keywordMatch('AB/sinD = 73/sin135', 'AB/sin(D) = 73/sin(135)'),

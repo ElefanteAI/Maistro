@@ -20,11 +20,12 @@ Latest saved full Sec 4 English gate:
 - Review signals: `65` tutor/graph desync turns, average stale-turn ratio `36%`, max stale streak `10`
 - Token usage: `3,057,337` total tokens across `1,239` calls
 
-The latest failed slices are now targeted-closed:
+**S4Q17 lazy stochastic status (9-concept graph):** not slice-green. Single-trial height closure `sim_lazy_s4q17_en_2026-06-22T14-01-19.json` passed `8/8` on pre-split graph; post-split lazy×5 hammer best is **4/5** (`sim_s4q17_en_lazy_x5_2026-06-22T15-48-14.json`). Root-cause log: `docs/debug/s4q17-lazy-root-cause-log.md`.
+
+Latest targeted closures (other slices):
 
 | Slice | Closure artifact | Result |
 |---|---|---|
-| `s4q17/lazy` | `student-engine/results/sim_lazy_s4q17_en_2026-06-22T14-01-19.json` | `8/8`, verdict `review`, `0` fail/desync |
 | `s4q18/lazy` | `student-engine/results/sim_lazy_s4q18_en_2026-06-22T14-09-16.json` | `9/9`, verdict `review`, `0` fail/desync |
 
 The earlier `06:32` failed slices are also targeted-closed:
@@ -37,7 +38,7 @@ The earlier `06:32` failed slices are also targeted-closed:
 | `s4q24/lazy` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `review` |
 | `s4q24/challenger` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `pass` |
 
-Status phrase to use: latest full gate is RED, but every failed slice from that gate is targeted-closed on current code. Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `525/525`, `0` fail verdicts.
+Status phrase to use: latest full gate is RED. `s4q17/lazy` is **hammer-inconclusive** after the 9-concept split (not stochastically closed at 5/5). Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `0` fail verdicts, and lazy×s4q17 hammer is green on current HEAD.
 
 ## Recent Work
 
@@ -61,7 +62,7 @@ Status phrase to use: latest full gate is RED, but every failed slice from that 
 
 | Persona | Gate result | What this persona reveals | Tutor implication |
 |---|---:|---|---|
-| Malik, lazy | `25/27`, `167/175`, `1` fail verdict | Low-effort shortcuts, frustration after repeated prompts, arithmetic drift. In the latest gate he exposed S4Q17 over-rounding (`BC=70`, `h=21.34`) and S4Q18 vague evidence / wrong remembered JNP area (`2141.1`). | Corrections must be short, exact, and attached to the wrong intermediate. Generic "write the next step" loops make him disengage or repeat the wrong number. |
+| Malik, lazy | `25/27`, `167/175`, `1` fail verdict | Low-effort shortcuts, frustration after repeated prompts, arithmetic drift. On S4Q17 he fails in two modes: (1) height over-rounding (`BC=70`, `h=21.34`) — closed on single proof; (2) sine-law zone — gives valid-looking proportions (`AB/sinD = 73/sin135`) or wrong `sin(D)` (`0.73`, `0.55`) then disengages (`phase by phase`, `so what now`). S4Q18: vague JNP evidence / wrong `2141.1`. | Corrections must be short, exact, and attached to the wrong intermediate. Deterministic checkpoint + numeric-band correction beats generic loops. See `docs/debug/s4q17-lazy-root-cause-log.md`. |
 | Yasmine, challenger | `27/27`, `175/175`, `0` fail verdicts | Correct alternate routes plus pushback when the tutor contradicts valid work. After the S4Q24 fix, her correct B route passes in the full bank. | Challenger green is a strong false-negative check: if she fails, suspect over-broad misconception keys or missing equivalent-form evidence. |
 | Thomas, normal | `27/27`, `175/175`, `0` fail verdicts | Cooperative standard-route work with natural wording. The previous S4Q05 compact "over" wording and S4Q17 reciprocal sine-law gaps now hold. | Normal-persona issues are now mostly flow review; standard classroom phrasing coverage is currently adequate for latest hard gates. |
 

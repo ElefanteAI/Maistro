@@ -19,7 +19,11 @@ import {
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
 import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp, stripInternalTrackerLanguage } from './lib/matching.js';
-import { conceptHasEvidence } from './lib/concept-evidence.js';
+import {
+  conceptHasEvidence,
+  downstreamImplicationParentIds,
+  findNumericMismatchFeedback,
+} from './lib/concept-evidence.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
   buildSessionAnalytics as buildSessionAnalyticsSnapshot,
@@ -1042,6 +1046,7 @@ function lightConcept(session, id) {
   session.litCount++;
   delete ensurePendingConceptEvidence(session)[id];
   clearNoProgressRepeats(session, id);
+  if (session.blockedIdleStreaks) session.blockedIdleStreaks[id] = 0;
   recordConceptLitInsight(session, id);
   return true;
 }
@@ -1110,6 +1115,12 @@ function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
   ensurePendingConceptEvidence(session);
   let anyChanged = false;
 
+  for (const parentId of downstreamImplicationParentIds(cart, session, studentMsg, locale)) {
+    if (session.conceptStates[parentId] === 'BLOCKED' && lightConcept(session, parentId)) {
+      anyChanged = true;
+    }
+  }
+
   for (const [id, node] of Object.entries(cart.concepts)) {
     if (session.conceptStates[id] === 'LIT') continue;
     if (!conceptHasEvidence(node, studentMsg, locale)) continue;
@@ -1161,9 +1172,13 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
   const problemText = pick(cart.problem_text, locale).value || cart.problem_text;
   const strategyOverview = pick(cart.strategy_overview, locale).value || cart.strategy_overview;
   const studyTip = pick(cart.study_tip, locale).value;
-  const solutionPath = (Array.isArray(cart.solution_path) ? cart.solution_path : [])
-    .map(s => pick(s, locale).value || s);
   const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
+  const targetIndex = targetId
+    ? (cart.concept_order || []).indexOf(targetId)
+    : ((cart.concept_order || []).length - 1);
+  const solutionPath = (Array.isArray(cart.solution_path) ? cart.solution_path : [])
+    .map(s => pick(s, locale).value || s)
+    .slice(0, Math.max(1, targetIndex + 1));
   const targetDescription = targetConcept ? (pick(targetConcept.description, locale).value || targetId) : '';
   const targetFormula = targetConcept ? pick(targetConcept.formula_explanation, locale).value : '';
   const targetRecovery = targetConcept ? conceptRecoveryScaffold(targetConcept, locale) : '';
@@ -1250,11 +1265,13 @@ Guide the student to discover these ideas themselves.
 ## MISCONCEPTION RESPONSES
 ${misconceptionLines}
 
-## FORMULA HINTS (use when student is stuck on a BLOCKED concept)
-${Object.entries(cart.concepts)
-  .filter(([id]) => session.conceptStates[id] === 'BLOCKED' || session.conceptStates[id] === 'LIT')
-  .map(([id, n]) => {
-    const expl = pick(n.formula_explanation, locale).value || 'No hint available';
+## FORMULA HINTS (current and prior steps only — do not reveal later steps)
+${(cart.concept_order || [])
+  .slice(0, Math.max(1, targetIndex + 1))
+  .filter(id => session.conceptStates[id] === 'BLOCKED' || session.conceptStates[id] === 'LIT')
+  .map(id => {
+    const n = cart.concepts[id];
+    const expl = pick(n?.formula_explanation, locale).value || 'No hint available';
     return `${id}: ${expl}`;
   })
   .join('\n\n')}
@@ -1314,6 +1331,25 @@ function clearNoProgressRepeats(session, conceptId = null) {
   else session.noProgressRepeats = {};
 }
 
+function findBlockedNumericMismatchMatch(cart, session, message, locale = DEFAULT_LOCALE) {
+  const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
+  if (!targetId || !targetConcept) return null;
+  const feedback = findNumericMismatchFeedback(targetConcept, message, locale);
+  if (!feedback) return null;
+  return { reply: feedback, conceptId: targetId, mismatch: true };
+}
+
+function recordBlockedIdleTurn(session, conceptId, progressed) {
+  if (!conceptId) return 0;
+  if (!session.blockedIdleStreaks) session.blockedIdleStreaks = {};
+  if (progressed) {
+    session.blockedIdleStreaks[conceptId] = 0;
+    return 0;
+  }
+  session.blockedIdleStreaks[conceptId] = (session.blockedIdleStreaks[conceptId] || 0) + 1;
+  return session.blockedIdleStreaks[conceptId];
+}
+
 function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_LOCALE) {
   const lowerMessage = String(message || '').toLowerCase();
   const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
@@ -1364,6 +1400,7 @@ function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
 function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, options = {}) {
   const fr = locale === 'fr';
   const progressed = Boolean(options.progressed);
+  const scaffoldTier = Number(options.scaffoldTier) || 0;
   const t = (field) => pick(field, locale).value;
   const progressCopy = {
     progressMade: {
@@ -1523,6 +1560,21 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     ].join('\n\n');
   }
 
+  const wantsGuidedStep = [
+    'phase by phase', 'phase-by-phase', 'étape par étape', 'etape par etape',
+    'tell me what to do', 'what do i do next', 'what now', 'so what now',
+    'guide me', 'just tell me', 'dis moi quoi faire',
+  ].some(tok => lowerMessage.includes(tok));
+  if (wantsGuidedStep && recoveryScaffold) {
+    recordScaffoldInsight(session, conceptId, Math.max(1, scaffoldTier || 1));
+    return [
+      COPY.noWorries,
+      COPY.workingOn(visibleConceptFocus),
+      recoveryScaffold,
+      COPY.giveItATry,
+    ].join('\n\n');
+  }
+
   // --- Disengagement detection ---
   const disengaged = ['boring', 'dont care', "don't care", 'skip', 'whatever', 'give up', 'plate', 'abandonner', 'laisse tomber'].some(tok => lowerMessage.includes(tok));
   if (disengaged && anchors.engagement_response) {
@@ -1541,8 +1593,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   if (recoveryScaffold) {
-    const repeatCount = recordNoProgressRepeat(session, conceptId, message);
-    if (repeatCount >= 3) {
+    const idleTier = scaffoldTier || recordNoProgressRepeat(session, conceptId, message);
+    if (idleTier >= 5 || scaffoldTier >= 3) {
       recordScaffoldInsight(session, conceptId, 3);
       return [
         COPY.walkConcept(visibleConceptFocus),
@@ -1550,7 +1602,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
         COPY.nowUsing,
       ].join('\n\n');
     }
-    if (repeatCount >= 2 && anchors.novice_scaffold) {
+    if ((idleTier >= 3 || scaffoldTier >= 2) && anchors.novice_scaffold) {
       recordScaffoldInsight(session, conceptId, 2);
       const ns = anchors.novice_scaffold;
       return [
@@ -2046,6 +2098,12 @@ app.post('/api/chat', async (req, res) => {
     { role: 'user', content: message },
   ];
 
+  const numericMismatchMatch = findBlockedNumericMismatchMatch(cart, session, message, locale);
+  if (numericMismatchMatch) {
+    recordMisconceptionInsight(session, numericMismatchMatch);
+    return finalizeReply(numericMismatchMatch.reply, 'misconception');
+  }
+
   const misconceptionMatch = findBlockedMisconceptionMatch(cart, session, message, locale);
   if (misconceptionMatch) {
     recordMisconceptionInsight(session, misconceptionMatch);
@@ -2099,13 +2157,20 @@ app.post('/api/chat', async (req, res) => {
       advanceConcepts(session, message, locale);
     }
 
-    if (
-      activeProvider === LOCAL_PROVIDER_ID
-      && session.litCount === litAtTurnStart
-      && targetIdAtTurnStart
-      && conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
-    ) {
-      const fallbackReply = buildLocalTutorReply(cart, session, message, locale, { progressed: false });
+    const progressed = session.litCount > litAtTurnStart;
+    const idleStreak = recordBlockedIdleTurn(session, targetIdAtTurnStart, progressed);
+    const targetScaffold = targetIdAtTurnStart
+      ? conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
+      : '';
+    const shouldUseDeterministicScaffold = !progressed
+      && targetScaffold
+      && idleStreak >= 2;
+    if (shouldUseDeterministicScaffold) {
+      const scaffoldTier = idleStreak >= 5 ? 3 : idleStreak >= 3 ? 2 : 1;
+      const fallbackReply = buildLocalTutorReply(cart, session, message, locale, {
+        progressed: false,
+        scaffoldTier,
+      });
       return finalizeReply(fallbackReply, 'local-fallback', { usage });
     }
 
