@@ -264,6 +264,20 @@ assert.ok(
   s4q17AngleSetupEn.some((keyword) => keywordMatch('AB/sin D = 73/sin 135°', keyword)),
   's4q17 sine-law setup should accept reciprocal side-over-sine notation without parentheses'
 );
+assert.ok(
+  s4q17AngleSetupEn.some((keyword) => keywordMatch('sin(135)/73 = sin(D)/49.4', keyword)),
+  's4q17 sine-law setup should accept reversed proportion with rounded AB'
+);
+assert.ok(
+  Object.keys(s4q17.concepts.sets_angle_d_sine_law.misconceptions).some(
+    (keyword) => keyword === 'sin(135) = 0.819' && keywordMatch('sin(135) = 0.819', keyword)
+  ),
+  's4q17 sine-law setup should correct sin(55) value used for sin(135)'
+);
+assert.ok(
+  s4q17AngleDMisconceptions.some((keyword) => keywordMatch('d = 33.6 degrees', keyword)),
+  's4q17 angle D should correct the wrong 33.6 degree route from bad sin(135)'
+);
 assert.equal(
   s4q17.concepts.sets_angle_d_sine_law.numeric_validation.expected,
   0.4778,
