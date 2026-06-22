@@ -9,6 +9,7 @@ import {
   numericValueMatch,
   stripInternalTrackerLanguage,
 } from '../lib/matching.js';
+import { conceptHasEvidence } from '../lib/concept-evidence.js';
 
 const cases = [
   ['unicode exponent matches caret exponent', keywordMatch('2x² + 3x − 2 > 0', '2x^2 + 3x - 2 > 0'), true],
@@ -88,6 +89,8 @@ const cases = [
   ['numeric validation accepts French comma and space formatting', numericValueMatch('le total est 2 499,1 cm²', 2499.14, 0.1), true],
   ['numeric validation preserves negative sign', numericValueMatch('r = -0.75', -0.75, 0.1), true],
   ['s4q22 no-space combined factors match natural dimension statement', keywordMatch('so the dimensions are 12x+7 and 5x+3', '12x+7 and 5x+3'), true],
+  ['trig compact sinD matches sin(D) proportion', keywordMatch('AB/sinD = 73/sin135', 'AB/sin(D) = 73/sin(135)'), true],
+  ['trig compact sin d matches sin(D) proportion', keywordMatch('sin(135)/73 = sin d/49.33', 'sin(135)/73 = sin(D)/49.33'), true],
   ['internal concept id is stripped from tutor reply', stripInternalTrackerLanguage('You successfully lit up the concept of finding point F (finds_point_f)!'), 'worked on finding point F!'],
   ['tracker states are stripped from tutor reply', stripInternalTrackerLanguage('This concept is LIT, but the next one is BLOCKED.'), 'This step is complete, but the next one is not ready yet.'],
 ];
@@ -139,7 +142,6 @@ const s4q12DirectionMisconceptions = Object.keys(s4q12.concepts.identifies_direc
 const s4q05CancelsEn = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q05_rational_expression.json', import.meta.url), 'utf8')
 ).concepts.cancels_common_factors.evidence_keywords.en;
-const s4q17AngleSetupEn = s4q17.concepts.sets_angle_d_sine_law.evidence_keywords.en;
 const s4q17AngleDMisconceptions = Object.keys(s4q17.concepts.finds_angle_d.misconceptions || {});
 const s4q17HeightEn = s4q17.concepts.finds_height.evidence_keywords.en;
 const s4q17HeightMisconceptions = Object.keys(s4q17.concepts.finds_height.misconceptions || {});
@@ -256,17 +258,45 @@ assert.ok(
   s4q05CancelsEn.some((keyword) => keywordMatch('I can cancel those, so I am left with (5x+4) over (3x+1)', keyword)),
   's4q05 cancellation should accept compact over-form final expression from normal full-gate transcript'
 );
-assert.ok(
-  s4q17AngleSetupEn.some((keyword) => keywordMatch('sin(D) = AB times sin(135) divided by 73', keyword)),
-  's4q17 sine-law setup should accept natural divided-by wording'
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'AB/sinD = 73/sin135',
+    'en'
+  ),
+  false,
+  's4q17 sine-law setup must not credit proportion-only work without sin(D) value'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'So sin(D) is around 0.4785, right?',
+    'en'
+  ),
+  true,
+  's4q17 sine-law setup should require numeric sin(D) evidence'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'sin(D) = 49.33 * 0.819 / 73 = 0.553',
+    'en'
+  ),
+  false,
+  's4q17 sine-law setup must not credit wrong sin(135) arithmetic even with a numeric'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_bc_and_ab,
+    'BC = 86 * sin(55)',
+    'en'
+  ),
+  true,
+  's4q17 BC step should still accept formula evidence without llm numeric gate'
 );
 assert.ok(
-  s4q17AngleSetupEn.some((keyword) => keywordMatch('AB/sin D = 73/sin 135°', keyword)),
-  's4q17 sine-law setup should accept reciprocal side-over-sine notation without parentheses'
-);
-assert.ok(
-  s4q17AngleSetupEn.some((keyword) => keywordMatch('sin(135)/73 = sin(D)/49.4', keyword)),
-  's4q17 sine-law setup should accept reversed proportion with rounded AB'
+  keywordMatch('AB/sinD = 73/sin135', 'AB/sin(D) = 73/sin(135)'),
+  'matcher should canonicalize compact trig proportions for future setup concepts'
 );
 assert.ok(
   Object.keys(s4q17.concepts.sets_angle_d_sine_law.misconceptions).some(
@@ -278,10 +308,7 @@ assert.ok(
   s4q17AngleDMisconceptions.some((keyword) => keywordMatch('d = 33.6 degrees', keyword)),
   's4q17 angle D should correct the wrong 33.6 degree route from bad sin(135)'
 );
-assert.ok(
-  s4q17AngleSetupEn.some((keyword) => keywordMatch('AB/sinD = 73/sin135', keyword)),
-  's4q17 sine-law setup should accept compact AB/sinD proportion'
-);
+
 assert.ok(
   Object.keys(s4q17.concepts.finds_bc_and_ab.misconceptions).some(
     (keyword) => keywordMatch('tan(55) = AB/86', keyword)

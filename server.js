@@ -19,6 +19,7 @@ import {
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
 import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp, stripInternalTrackerLanguage } from './lib/matching.js';
+import { conceptHasEvidence } from './lib/concept-evidence.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
   buildSessionAnalytics as buildSessionAnalyticsSnapshot,
@@ -1035,34 +1036,12 @@ function conceptHasMisconception(node, message) {
   return false;
 }
 
-function conceptHasEvidence(node, studentMsg, locale = DEFAULT_LOCALE) {
-  const localized = pickArray(node.evidence_keywords, locale).value;
-  const enList = pickArray(node.evidence_keywords, 'en').value;
-  const keywords = Array.from(new Set([...(localized || []), ...(enList || [])]));
-  const matched = keywords.some(kw => keywordMatch(studentMsg, kw));
-  const numericContext = node.numeric_validation ? {
-    required_keywords: Array.from(new Set([
-      ...pickArray(node.numeric_validation.required_keywords, locale).value,
-      ...pickArray(node.numeric_validation.required_keywords, 'en').value,
-    ])),
-    required_keyword_groups: node.numeric_validation.required_keyword_groups || [],
-  } : {};
-  const numeric = node.numeric_validation
-    ? numericValueMatch(studentMsg, node.numeric_validation.expected, node.numeric_validation.tolerance, numericContext)
-    : false;
-  let patternMatch = false;
-  if (node.validation_pattern) {
-    try { patternMatch = new RegExp(node.validation_pattern).test(studentMsg); }
-    catch { /* invalid regex in cartridge — skip */ }
-  }
-  return matched || numeric || patternMatch;
-}
-
 function lightConcept(session, id) {
   if (session.conceptStates[id] === 'LIT') return false;
   session.conceptStates[id] = 'LIT';
   session.litCount++;
   delete ensurePendingConceptEvidence(session)[id];
+  clearNoProgressRepeats(session, id);
   recordConceptLitInsight(session, id);
   return true;
 }
@@ -1308,6 +1287,33 @@ function conceptRecoveryScaffold(concept, locale = DEFAULT_LOCALE) {
   return typeof recovery === 'string' ? recovery.trim() : '';
 }
 
+function blockedReplyFingerprint(message) {
+  return normalizeUnicode(String(message || '').toLowerCase())
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 240);
+}
+
+function recordNoProgressRepeat(session, conceptId, message) {
+  if (!session.noProgressRepeats) session.noProgressRepeats = {};
+  const fingerprint = blockedReplyFingerprint(message);
+  if (!fingerprint) return 0;
+  const state = session.noProgressRepeats[conceptId] || { last: '', count: 0 };
+  if (fingerprint === state.last) state.count += 1;
+  else {
+    state.last = fingerprint;
+    state.count = 1;
+  }
+  session.noProgressRepeats[conceptId] = state;
+  return state.count;
+}
+
+function clearNoProgressRepeats(session, conceptId = null) {
+  if (!session.noProgressRepeats) return;
+  if (conceptId) delete session.noProgressRepeats[conceptId];
+  else session.noProgressRepeats = {};
+}
+
 function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_LOCALE) {
   const lowerMessage = String(message || '').toLowerCase();
   const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
@@ -1527,6 +1533,25 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   if (recoveryScaffold) {
+    const repeatCount = recordNoProgressRepeat(session, conceptId, message);
+    if (repeatCount >= 3) {
+      recordScaffoldInsight(session, conceptId, 3);
+      return [
+        COPY.walkConcept(visibleConceptFocus),
+        conceptFormula || recoveryScaffold,
+        COPY.nowUsing,
+      ].join('\n\n');
+    }
+    if (repeatCount >= 2 && anchors.novice_scaffold) {
+      recordScaffoldInsight(session, conceptId, 2);
+      const ns = anchors.novice_scaffold;
+      return [
+        t(ns.opening) || COPY.noviceFallbackOpen,
+        t(ns.first_question) || COPY.noviceFallbackQ(visibleConceptFocus),
+        recoveryScaffold,
+        t(ns.options) || COPY.noviceFallbackOpts,
+      ].join('\n\n');
+    }
     return [
       COPY.workingOn(visibleConceptFocus),
       recoveryScaffold,
