@@ -6,8 +6,8 @@
 
 - Cartridge concepts: **9** (`sets_angle_d_sine_law` + `computes_sin_d` split since `1f51b6a`)
 - Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-22T13-50-59.json`)
-- Lazy slice: **hammer-inconclusive** (best post-split: **4/5** at `15-48-14`, not **5/5**)
-- Last hammer before structural round 2: `sim_s4q17_en_lazy_x5_2026-06-22T16-04-58.json` — **3/5** (1 infra, 1 early stall)
+- Lazy slice: **stochastic-green** — `sim_s4q17_en_lazy_x5_2026-06-22T16-47-51.json` **5/5** at **9/9** on commit after round-2 fixes
+- Prior best: **4/5** (`15-48-14`) before proportion parser + idle escalation + reject_bands
 
 ## 2026-06-22 — Multi-agent root-cause round 2 (engine + flow, not keywords)
 
@@ -25,8 +25,9 @@
   - `lib/concept-evidence.js` — `findNumericMismatchFeedback`, `downstreamImplicationParentIds`, `evidence_requires_numeric`.
   - `server.js` — numeric mismatch before misconceptions; idle-streak scaffold escalation; deterministic scaffold after 2 idle turns; prompt masks future steps; phase-by-phase → checkpoint.
   - `s4q17` — `proportion_validation` on setup; `reject_bands` on `computes_sin_d`; `evidence_requires_numeric` on `finds_bc_and_ab`.
-- **Status:** open — re-hammer required on current HEAD.
-- **Next action:** Restart port 3218, run `lazy -q s4q17 --trials 5 --save`.
+- **Proof after fix:** `sim_s4q17_en_lazy_x5_2026-06-22T16-47-51.json` — **5/5**, **9/9**, all `review` verdicts, `0` fail.
+- **Status:** **stochastic-green** on lazy×s4q17 hammer (2026-06-22).
+- **Next action:** User approval before any full 81-run; optional normal/challenger spot-check on s4q17.
 
 ## Hammer registry
 
@@ -37,6 +38,7 @@
 | `15-16-38` | `406c5bb` | 0/5 | 5 | `sets_angle_d_sine_law` @ 3/8 | numeric-only gate regression |
 | `15-48-14` | `1f51b6a` | 4/5 | 1 | `computes_sin_d` @ 4/9 | trial 4: `0.73` wrong sin(D) |
 | `16-04-58` | `044b92a` | 3/5 | 2 | t1 `sets_angle_d`; t4 infra | 1 DeepSeek abort |
+| `16-47-51` | round-2 engine | **5/5** | 0 | — | **9/9** all trials |
 
 ## Failure mode index
 

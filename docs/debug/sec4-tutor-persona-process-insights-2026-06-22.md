@@ -20,7 +20,7 @@ Latest saved full Sec 4 English gate:
 - Review signals: `65` tutor/graph desync turns, average stale-turn ratio `36%`, max stale streak `10`
 - Token usage: `3,057,337` total tokens across `1,239` calls
 
-**S4Q17 lazy stochastic status (9-concept graph):** not slice-green. Single-trial height closure `sim_lazy_s4q17_en_2026-06-22T14-01-19.json` passed `8/8` on pre-split graph; post-split lazy×5 hammer best is **4/5** (`sim_s4q17_en_lazy_x5_2026-06-22T15-48-14.json`). Root-cause log: `docs/debug/s4q17-lazy-root-cause-log.md`.
+**S4Q17 lazy stochastic status (9-concept graph):** **5/5 hammer green** on `sim_s4q17_en_lazy_x5_2026-06-22T16-47-51.json` after engine round-2 fixes (proportion parser, reject_bands, idle escalation). Root-cause log: `docs/debug/s4q17-lazy-root-cause-log.md`.
 
 Latest targeted closures (other slices):
 
@@ -38,7 +38,7 @@ The earlier `06:32` failed slices are also targeted-closed:
 | `s4q24/lazy` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `review` |
 | `s4q24/challenger` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `pass` |
 
-Status phrase to use: latest full gate is RED. `s4q17/lazy` is **hammer-inconclusive** after the 9-concept split (not stochastically closed at 5/5). Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `0` fail verdicts, and lazy×s4q17 hammer is green on current HEAD.
+Status phrase to use: latest full gate is RED. `s4q17/lazy` is **stochastically green** on lazy×5 hammer (`16-47-51`, **5/5**, **9/9**). Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `0` fail verdicts, with explicit user approval for the 81-run.
 
 ## Recent Work
 
