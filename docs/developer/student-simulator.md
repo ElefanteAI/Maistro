@@ -405,31 +405,26 @@ Historical proof trail (superseded for current-status claims, retained for debug
 - `sim_batch_sec4_en_2026-06-20T19-47-47.json` — `77/81`, `518/525`, `1` fail
 - `sim_batch_sec4_en_2026-06-20T09-53-32.json` — `78/81`, `514/525`, `0` leakage after earned-intermediate evaluator fix, `3` fail verdicts
 
-Release-gate cost estimate:
+Release-gate cost estimate (from latest saved full gate `21:51`):
 
 - Scope: `27` Sec 4 questions × `3` core personas × `1` trial = `81` runs.
 - Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
-- Latest measured local-tutor full-gate usage: `4,239,975` total tokens across `1,451` calls.
+- Latest measured local-tutor full-gate usage: `3,879,722` total tokens across `1,368` calls.
 - Paid student-side usage in that gate: `1,078,183` DeepSeek tokens.
-- Local tutor-side usage in that gate: `3,161,792` Ollama tokens; this is local compute/time, not cloud tutor spend.
-- Planning estimate for the next approved Sec 4 release gate: about `4.0M-4.5M` total tokens and about `1.1M` DeepSeek student tokens, assuming the tutor remains local Ollama and no major new stalls appear.
+- Local tutor-side usage in that gate: `2,801,539` Ollama tokens; this is local compute/time, not cloud tutor spend.
+- Planning estimate for the next approved Sec 4 release gate: about `3.8M-4.5M` total tokens and about `1.0M-1.1M` DeepSeek student tokens, assuming the tutor remains local Ollama and no major new stalls appear.
 
-Targeted follow-up status:
+Targeted follow-up status (after latest saved full gate `21:51`):
 
-- Repaired affected targets: `s4q07`, `s4q13`, `s4q17`, `s4q18`, `s4q20`, `s4q21`, `s4q22`, `s4q23`, `s4q25`
-- Latest targeted proof across affected question/persona combinations: hard gates green for the repaired target set; a fresh full-bank release gate has not been rerun after the latest S4Q17/S4Q18/S4Q23 targeted closures and the S4Q06 evaluator leakage fix.
-- Targeted closure audit for the latest full-gate failures: `4/4` known failed slices completed, `27/27` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion. Review-level desync/stale remains flow-efficiency work.
-- Composite current-code core coverage for the latest failed questions is also green: `s4q17/lazy`, `s4q17/challenger`, and `s4q18/lazy` passed inside the `09:53` full-gate artifact; the three failed companion slices are closed by targeted proof, giving `6/6` completed and `51/51` concepts for `s4q17` + `s4q18`.
-- Latest current-code closure after the `09:53` full gate:
-  - `student-engine/results/sim_normal_s4q17_en_2026-06-20T15-09-26.json` — normal `8/8`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; verdict `review`.
-  - `student-engine/results/sim_challenger_s4q18_en_2026-06-20T15-17-57.json` — challenger `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; verdict `review`.
-  - `student-engine/results/sim_normal_s4q18_en_2026-06-20T15-27-52.json` — normal `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; verdict `review`.
-  - Targeted closure usage: `648,664` total tokens; `114,231` DeepSeek synthetic-student tokens; `534,433` local Ollama tutor tokens.
-- Latest targeted closure after the `19:47` full gate:
-  - `student-engine/results/sim_normal_s4q17_en_2026-06-20T19-58-23.json` — normal `8/8`, verdict `review`.
-  - `student-engine/results/sim_challenger_s4q18_en_2026-06-20T20-04-38.json` — challenger `9/9`, verdict `review`.
-  - `student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` — challenger+normal `2/2`, `10/10`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync; verdicts `pass=1`, `review=1`.
-  - Aggregate after the `19:47` failed slices: `4/4` completed, `27/27` concepts, `0` leakage/runtime/fail/premature; targeted usage `320,377` total tokens.
+- Latest saved full-gate failure: `lazy × s4q06` (`1` fail verdict). All other hard gates passed (`0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues).
+- Targeted closures after `21:51`:
+  - `s4q06/lazy` → `student-engine/results/sim_lazy_s4q06_en_2026-06-21T21-55-44.json` — `6/6`, hard gates green, verdict `review`
+  - `s4q18/challenger` (before cartridge fix) → `sim_challenger_s4q18_en_2026-06-21T22-00-55.json` — `3/9`, fail
+  - `s4q18/challenger` (after cartridge fix) → `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` — `9/9`, hard gates green, verdict `review`
+- A second full Sec 4 core gate was in flight on port `3218` as of 2026-06-21. Bank-wide release clearance requires a saved green full-batch artifact (`81/81`, `525/525`, `0` fail verdicts); targeted proofs close slices only.
+- Historical targeted closures (superseded for current-status claims, retained for debugging):
+  - After `09:53` full gate: `s4q17/lazy`, `s4q17/challenger`, `s4q18/lazy` passed inside the batch; companion slices closed by `sim_normal_s4q17_en_2026-06-20T15-09-26.json`, `sim_challenger_s4q18_en_2026-06-20T15-17-57.json`, `sim_normal_s4q18_en_2026-06-20T15-27-52.json`.
+  - After `19:47` full gate: `s4q17/normal`, `s4q18/challenger`, `s4q23/challenger+normal` closed by `sim_normal_s4q17_en_2026-06-20T19-58-23.json`, `sim_challenger_s4q18_en_2026-06-20T20-04-38.json`, `sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` (`4/4` slices, `27/27` concepts).
 - Latest `s4q17` core proofs after the source-step split:
   - `student-engine/results/sim_lazy_s4q17_en_2026-06-19T13-02-03.json` — `8/8`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion
   - `student-engine/results/sim_s4q17_en_challenger-normal_2026-06-19T13-09-07.json` — challenger `8/8` hard-gate green; normal diagnostic failed before the notation follow-up
@@ -491,7 +486,7 @@ Interpretation:
 
 ## Sec 4 Release Gate Attempt - 2026-06-20 UTC
 
-Historical note: this `02:37` gate is superseded by the current `09:53` full-gate read in the "Current Sec 4 English Status" section above. It remains here as the proof trail for the S4Q18 lazy closure work.
+Historical note: this `02:37` gate is superseded by the "Current Sec 4 English Status" section above (`21:51` latest saved full gate). It remains here as the proof trail for the S4Q18 lazy closure work.
 
 Approved full gate:
 
@@ -528,7 +523,7 @@ Latest S4Q18 lazy hard-gate closure:
 
 Current decision:
 
-- Sec 4 English targeted hard blockers from this historical `02:37` full gate are closed by focused proofs. Later full gates exposed additional failed slices; the current-status section above is authoritative and shows the latest `19:47` failed slices closed by targeted proof.
+- Sec 4 English targeted hard blockers from this historical `02:37` full gate are closed by focused proofs. Later full gates exposed additional failed slices; the current-status section above is authoritative and shows the latest `21:51` saved gate (`lazy×s4q06`) with targeted closures green.
 - A fresh full Sec 4 core batch remains a separate release proof. It is cost-gated and release-gated, so do not rerun it after every targeted cartridge, matcher, or flow fix.
 - Further S4Q18 work should treat wrong VPS/JPV recovery and stale/desync as review-level flow hardening unless it reintroduces incomplete concepts, leakage, runtime errors, fail verdicts, or premature completion.
 

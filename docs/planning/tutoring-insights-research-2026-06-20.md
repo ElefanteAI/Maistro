@@ -151,24 +151,36 @@ POST /api/chat   → data.analytics     → state.sessionAnalytics
 
 ## 4. Gap map — all angles
 
-### 4.1 UI / Tutor View surface
+> **Historical snapshot notice:** §4.1 below records the **pre-Phase-A** gap table from the original 2026-06-20 research pass. Phase A–F shipped 2026-06-21; see §4.2 for the post-ship residual gaps. Do not cite §4.1 `MISSING` rows as current product truth.
 
-| Insight | Status | Problem |
-|---------|--------|---------|
-| Mastery % | EXISTS | OK |
-| Turn efficiency | PARTIAL | Only `turns_per_lit_concept`; no `concepts_per_turn` (sim target ≥ 0.4) |
-| Momentum / stall | PARTIAL | Idle embedded in momentum tags; no dedicated stall KPI row |
-| Active concept | PARTIAL | `updateFocusPanel()` recomputes from `concept_states`; ignores `analytics.mastery.active_concept_*` |
-| Pending evidence | MISSING in UI | Strong “almost there” signal in API |
-| Mode breakdown | MISSING | `modes.counts` invisible — misconception loops invisible |
-| Desync (praise, no graph advance) | MISSING | Simulator KPI only |
-| Leakage redactions | MISSING | Server redacts; no hit counter |
-| Session duration | MISSING | `elapsed_seconds` unused |
-| Token cost | MISSING | `usage` returned; never rendered |
-| Intervention timeline | MISSING | No “what fired this session” strip |
-| Session export | MISSING | No download / report endpoint |
-| Tracker section title | MISSING | `tracker.title` in i18n; no DOM binding |
-| Alt momentum copy | MISSING | `kpi.flowing`, `kpi.stalling`, `kpi.conversation` unwired |
+### 4.1 UI / Tutor View surface *(pre-ship baseline — 2026-06-20)*
+
+| Insight | Pre-ship status | Post-ship status (2026-06-21) |
+|---------|-----------------|-------------------------------|
+| Mastery % | EXISTS | SHIPPED — Tutor View KPI panel |
+| Turn efficiency | PARTIAL | SHIPPED — `concepts_per_turn` + `turns_per_lit_concept` wired |
+| Momentum / stall | PARTIAL | SHIPPED — productive/idle split, max idle streak, status thresholds |
+| Active concept | PARTIAL | SHIPPED — focus panel uses `analytics.mastery.active_concept_*` |
+| Pending evidence | MISSING in UI | SHIPPED — pending evidence count in KPI panel |
+| Mode breakdown | MISSING | SHIPPED — `modes.counts` strip |
+| Desync (praise, no graph advance) | MISSING | SHIPPED — `quality.desync_events` + amber turn tags |
+| Leakage redactions | MISSING | SHIPPED — `quality.leakage_redactions` counter |
+| Session duration | MISSING | SHIPPED — `elapsed_seconds` in KPI panel |
+| Token cost | MISSING | PARTIAL — per-response `usage` optional chip; roll-up deferred |
+| Intervention timeline | MISSING | SHIPPED — interventions strip (misconceptions, scaffolds, desync, leakage) |
+| Session export | MISSING | SHIPPED — `GET /api/session/export` + Tutor View download |
+| Tracker section title | MISSING | SHIPPED — `tracker.title` bound in Tutor View |
+| Alt momentum copy | MISSING | SHIPPED — `kpi.flowing`, `kpi.stalling`, `kpi.conversation` wired |
+
+### 4.2 Residual gaps after Phase A–F (2026-06-21)
+
+| Gap | Status | Notes |
+|-----|--------|-------|
+| Tutor surface auth/role gating | OPEN | Local Tutor View works without login; production needs role control beyond `MAESTRO_TUTOR_TOKEN` |
+| Token cost roll-up in UI | PARTIAL | Per-turn usage returned; no session total chip yet |
+| Stuck-tier visibility in live UI | PARTIAL | Counters exist; dedicated stuck-tier timeline deferred |
+| French tutor insights parity | BLOCKED | French cartridges `fr_complete:false`; insights ship but FR release claims blocked |
+| Sec 4 English bank-wide gate | OPEN | Latest saved full gate RED (`79/81`); insights do not substitute for engine gate |
 
 **Human in Tutor View CAN see (live, same browser):**
 
@@ -323,7 +335,7 @@ advanceConcepts / advanceConceptsFromLLM
 
 Consolidated from all research angles after Phase A-F:
 
-1. **Tutor surface is still ungated** — local Tutor View and tutor actions are visible without auth/role control.
+1. **Tutor surface lacks role gating beyond token** — tutor APIs now require `MAESTRO_TUTOR_TOKEN`, but the local SPA still exposes Tutor View toggle without login/role control; production needs stronger auth.
 2. **Privacy policy is still a deployment task** — snapshots exclude transcripts, but real identifiable labels need retention/deletion rules.
 3. **Remote tutoring workflow is not built** — roster and history are local surfaces, not a remote observation console.
 4. **Follow-up actions are minimal** — pause/resume and private notes exist; assigned flags, comments, and push notifications do not.

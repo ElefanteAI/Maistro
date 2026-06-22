@@ -12,9 +12,14 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 ## 1. Current Repo Truth
 
 - System version: `6.6.1`
+- Active development branch: `codex/local-first-ollama-tutor-contract`
 - Cartridge schema still in production: `6.1.0`
-- Question bank: 47 cartridges total
+- Question bank: `47` cartridges, `309` concepts, `447` solution steps
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
+- Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
+- Sec 3 English release gate: GREEN — `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`)
+- Sec 4 English latest saved full gate: RED — `sim_batch_sec4_en_2026-06-21T21-51-36.json` (`79/81`, `521/525`, `1` fail). Authoritative status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First"
+- French rollout: shape-clean; all `47` cartridges `fr_complete:false` — release blocked
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
 - Bilingual rollout status: locale plumbing and `{en, fr}` cartridge content are shape-complete; `node scripts/i18n/audit.js --strict` passes; all cartridges remain `fr_complete:false` pending human review

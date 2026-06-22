@@ -1,5 +1,7 @@
 # Sec 4 English Simulator Baseline - 2026-06-10
 
+> **Navigation:** For current release-gate status, read **§ "Current Status - Read First"** below. Everything after the historical reproduction section is a dated proof trail; mid-file "latest" claims refer to the artifact named in that section's heading, not necessarily today's authoritative gate.
+
 ## Trigger
 
 Load this entry when working on Sec 4 cartridge flow, evidence keywords, local fallback behavior, or release readiness for the full Sec 4 bank.
@@ -2097,16 +2099,18 @@ Decision:
 - Existing targeted hard-gate closure remains the current proof surface.
 - A fresh full Sec 4 core batch remains the only full-release proof and still requires explicit current-context cost approval.
 
-## 2026-06-20 UTC - 09:53 Full-Gate Takeover and Targeted Closure
+## 2026-06-20 UTC - 09:53 Full-Gate Takeover and Targeted Closure *(historical)*
+
+> Superseded for current-status claims by § "Current Status - Read First" (`21:51` artifact). Retained as proof trail for the S4Q06 earned-intermediate evaluator fix.
 
 Scope:
 
 - No full-bank rerun was performed after this section.
-- Used the latest approved full Sec 4 artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json`.
+- Used the then-latest approved full Sec 4 artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json`.
 - Ran only targeted current-code proofs for the failing question/persona slices.
 - Proofs used a fresh isolated MAESTRO server on `PORT=3103 DEFAULT_PROVIDER=ollama` so the stale `3001` server was not part of the evidence.
 
-Latest full-gate read:
+Full-gate read at time of this section (historical):
 
 - Original report result: `78/81` completed, `514/525` concepts, `1` leakage, `0` runtime errors, `4` fail verdicts, `4,239,975` total tokens.
 - Source of the reported leakage: `s4q06/challenger`, where the tutor said `0.7585` after `solves_for_sin_a` was already lit.
@@ -2158,12 +2162,14 @@ No-cost validation after documentation cleanup:
 Residual:
 
 - Remaining signals are review-level flow efficiency, not hard blockers: S4Q17 normal has `1` desync turn; S4Q18 challenger has stale/max-stale review; S4Q18 normal has `2` desync turns plus stale/turns-per-concept review.
-- Current Sec 4 English hard failures from the latest full gate are closed by targeted proof.
+- Sec 4 English hard failures from the `09:53` gate were closed by targeted proof at the time of this section. Later gates (`19:47`, `21:51`) exposed new slices; see § "Current Status - Read First".
 - Sec 4 English is still not full-release proven until a fresh full Sec 4 core batch passes, and that full gate requires explicit current-context cost approval.
 
-## 2026-06-20 UTC - 19:47 Full-Gate Artifact and Cost-Disciplined Follow-Up
+## 2026-06-20 UTC - 19:47 Full-Gate Artifact and Cost-Disciplined Follow-Up *(historical)*
 
-Latest full-gate artifact:
+> Superseded for current-status claims by § "Current Status - Read First" (`21:51` artifact).
+
+Full-gate artifact at time of this section (historical):
 
 - Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json`.
 - Result: `77/81` completed, `518/525` concepts, `0` leakage, `0` runtime errors, `1` fail verdict.

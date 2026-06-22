@@ -209,7 +209,7 @@ MAESTRO/
 | [docs/user/installation.md](docs/user/installation.md) | Step-by-step setup — Node.js, cloud provider keys, Ollama local inference |
 | [docs/technical/cartridges.md](docs/technical/cartridges.md) | What cartridges are, the full 47-question bank, concept graph |
 | [docs/technical/architecture.md](docs/technical/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
-| [docs/technical/api.md](docs/technical/api.md) | All 11 REST endpoints with typed request/response examples |
+| [docs/technical/api.md](docs/technical/api.md) | All 20 REST endpoints (student + tutor planes) with typed request/response examples |
 | [docs/developer/student-simulator.md](docs/developer/student-simulator.md) | Automated testing with core, extended, failure-mode, and repeated-trial matrices |
 | [docs/developer/version-history.md](docs/developer/version-history.md) | Version history, platform cleanup log, and major fix summaries |
 | [docs/agent/agent-prompt.md](docs/agent/agent-prompt.md) | AI development agent system prompt |

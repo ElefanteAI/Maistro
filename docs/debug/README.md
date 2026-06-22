@@ -26,7 +26,7 @@ Proof-first: a failure or verifier points here as the next step. Also browse-fir
 | [s3q19-source-conflict-2026-06-08.md](s3q19-source-conflict-2026-06-08.md) | Cartridge source/math conflict discovered by Sec 3 English simulator runs |
 | [s3q20-simulator-feedback-2026-06-08.md](s3q20-simulator-feedback-2026-06-08.md) | Simulator-discovered source-diagram wording and exact-radical evidence gaps for S3Q20 |
 | [sec3-english-simulator-feedback-2026-06-09.md](sec3-english-simulator-feedback-2026-06-09.md) | Sec 3 English full-batch KPI baseline and targeted post-fix proofs |
-| [sec4-english-simulator-baseline-2026-06-10.md](sec4-english-simulator-baseline-2026-06-10.md) | Sec 4 English full-batch KPI baseline and first high-priority flow/evidence failures |
+| [sec4-english-simulator-baseline-2026-06-10.md](sec4-english-simulator-baseline-2026-06-10.md) | Sec 4 English release gate — **read § "Current Status - Read First"** for authoritative latest saved artifact; remainder is historical proof trail |
 
 ## Adding a debug entry
 

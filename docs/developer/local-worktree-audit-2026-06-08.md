@@ -2,7 +2,7 @@
 
 ## Status
 
-Current-state developer audit after the documentation/provider cleanup pass and local environment cleanup. This records local drift, useful candidates, retained local-only resources, and remaining risks. It is not a release note and not project truth by itself.
+**Frozen historical audit — 2026-06-08.** This records a point-in-time local worktree snapshot after the documentation/provider cleanup pass. It is not current project truth. For live gate status, branch, and tutor auth, read `docs/README.md` § "Current project status" and `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First".
 
 ## Constraints
 

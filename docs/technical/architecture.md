@@ -163,6 +163,21 @@ To re-enable a cloud provider: switch provider via the UI dropdown or `POST /api
 
 ---
 
+## Student View vs Tutor View
+
+`public/index.html` hosts two planes toggled in the same SPA:
+
+| Plane | Audience | APIs | What it shows |
+|---|---|---|---|
+| **Student View** | Student | Unauthenticated student routes (`/api/start`, `/api/chat`, `/api/cartridge/:id`, etc.) | Problem, diagram, chat, progress chip |
+| **Tutor View** | Human tutor / coach | Tutor-authenticated routes (see `docs/technical/api.md`) | Live analytics KPIs, concept focus, intervention strip, roster, history, topic rollups, pause/note controls |
+
+Tutor-only endpoints require `MAESTRO_TUTOR_TOKEN` via header `X-Maestro-Tutor-Token` or query `?tutor_token=`. The token is set in `.env` or auto-generated on first boot. `GET /api/cartridge/:id/tutor` returns a tutor-safe cartridge subset with final-answer concepts redacted.
+
+Session analytics are server-owned in `lib/session-analytics.js`. The browser renders the `analytics` object from `/api/start` and `/api/chat`; it must not derive learning-health metrics from local UI counters. Completed sessions may persist counter-only insight snapshots (no transcript) for Tutor View history.
+
+---
+
 ## Frontend
 
 A single `public/index.html` file. No framework, no build step. Math equations are rendered by KaTeX (loaded from CDN).

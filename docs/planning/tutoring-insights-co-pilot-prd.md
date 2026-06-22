@@ -112,13 +112,13 @@ These supersede the priority table in the research report §9 where they differ:
 
 ### Phase A — Acceptance
 
-- [ ] Tutor View displays all fields in §A.1 when present in API responses.
-- [ ] Focus panel uses `analytics.mastery.active_concept_*` when available.
-- [ ] No client-derived idle/stale counters when `state.sessionAnalytics` is set.
-- [ ] FR session: focus panel concept labels respect locale (manual `?locale=fr` walkthrough).
-- [ ] `GET /api/session/export` returns valid JSON for an in-progress session; 404 when session missing.
-- [ ] Export file contains no student `message` text or `history` entries.
-- [ ] Manual test script: start session → 3+ chat turns with at least one misconception or idle turn → toggle Tutor View → confirm KPI rows → export → validate JSON schema.
+- [x] Tutor View displays all fields in §A.1 when present in API responses.
+- [x] Focus panel uses `analytics.mastery.active_concept_*` when available.
+- [x] No client-derived idle/stale counters when `state.sessionAnalytics` is set.
+- [x] FR session: focus panel concept labels respect locale (manual `?locale=fr` walkthrough).
+- [x] `GET /api/session/export` returns valid JSON for an in-progress session; 404 when session missing.
+- [x] Export file contains no student `message` text or `history` entries.
+- [x] Manual test script: start session → 3+ chat turns with at least one misconception or idle turn → toggle Tutor View → confirm KPI rows → export → validate JSON schema.
 
 ### Phase A — Verification paths
 
@@ -158,9 +158,9 @@ Append to `session.events[]` from existing hooks inside `finalizeReply` / `light
 | `engagement` | disengagement path | count only |
 | `mode` | `recordSessionTurn` | `mode` |
 
-### B.2 — Extend `buildSessionAnalytics()` (planned contract)
+### B.2 — Extend `buildSessionAnalytics()` (shipped contract)
 
-New blocks documented in `docs/technical/api.md` as **planned** until shipped:
+New blocks documented in `docs/technical/api.md` § Session analytics contract — shipped 2026-06-21:
 
 ```json
 {
@@ -214,13 +214,13 @@ New blocks documented in `docs/technical/api.md` as **planned** until shipped:
 
 ### Phase B — Acceptance
 
-- [ ] One manual desync turn (praise + no graph advance) increments `quality.desync_events` and shows amber tag in Tutor View.
-- [ ] Misconception reply increments `interventions.misconceptions` and appends `events[]` entry with `misconception_key`.
-- [ ] Stuck escalation increments `interventions.scaffolds` and records `scaffold_level` 1–3.
-- [ ] `redactPreMasteryLeakage` increments `quality.leakage_redactions` without exposing pattern text.
-- [ ] Saved simulator run includes per-turn `analytics`; `quality.desync_events` matches evaluator count for same session.
-- [ ] `idle_ratio_status` and `max_idle_streak_status` match simulator pass/review thresholds on a known review-level proof artifact.
-- [ ] No change to concept lit timing on regression cartridge pair (one Sec 3 + one Sec 4 targeted sim).
+- [x] One manual desync turn (praise + no graph advance) increments `quality.desync_events` and shows amber tag in Tutor View.
+- [x] Misconception reply increments `interventions.misconceptions` and appends `events[]` entry with `misconception_key`.
+- [x] Stuck escalation increments `interventions.scaffolds` and records `scaffold_level` 1–3.
+- [x] `redactPreMasteryLeakage` increments `quality.leakage_redactions` without exposing pattern text.
+- [x] Saved simulator run includes per-turn `analytics`; `quality.desync_events` matches evaluator count for same session.
+- [x] `idle_ratio_status` and `max_idle_streak_status` match simulator pass/review thresholds on a known review-level proof artifact.
+- [x] No change to concept lit timing on regression cartridge pair (one Sec 3 + one Sec 4 targeted sim).
 
 ### Phase B — Verification paths
 

@@ -8,19 +8,36 @@ Your most dangerous failure mode is **adding information that isn't in the sourc
 
 ## 1. Architecture
 
+MAESTRO has two UI planes in `public/index.html`:
+
+- **Student View** — problem, diagram, chat, progress chip. Uses student-safe cartridge subset and unauthenticated student APIs.
+- **Tutor View** — co-pilot analytics, roster, history, topic rollups, pause/note controls. Requires `MAESTRO_TUTOR_TOKEN` on tutor-only APIs via header `X-Maestro-Tutor-Token` or query `?tutor_token=`.
+
 ```
 Browser (SPA)              Express.js (server.js)                  LLM Provider
 ├─ Question picker    →    GET  /api/cartridges?level=sec3|sec4
 ├─ Cartridge detail   →    GET  /api/cartridge/:id  (safe subset)
+├─ Tutor cartridge  →    GET  /api/cartridge/:id/tutor  (auth; redacted answers)
 ├─ Health check       →    GET  /api/health
 ├─ Start session      →    POST /api/start                    →    intro generation (temp 0.6)
 ├─ Chat               →    POST /api/chat                     →    Socratic tutoring (temp 0.4)
 ├─ Reset session      →    POST /api/reset/:id?session_id=sid
 ├─ Provider switch    →    GET/POST /api/provider
+├─ Session export     →    GET  /api/session/export           (tutor auth)
+├─ Session report     →    GET  /api/session/report           (tutor auth)
+├─ Tutor roster       →    GET  /api/tutor/roster             (tutor auth)
+├─ Tutor topics       →    GET  /api/tutor/topics             (tutor auth)
+├─ Tutor sessions     →    GET  /api/tutor/sessions           (tutor auth)
+├─ Tutor note         →    POST /api/tutor/note               (tutor auth)
+├─ Session control    →    POST /api/tutor/session-control    (tutor auth)
+├─ Token validate     →    POST /api/settings/tutor-token
 ├─ Diagram (SVG)      ←    cart.diagram.svg (inline)
 ├─ Diagram (IMG)      ←    /images/:file (static)
-└─ Concept tracker    ←    concept_states (rebuilt per-turn)
+├─ Concept tracker    ←    concept_states (rebuilt per-turn)
+└─ Session analytics  ←    analytics (server-owned; lib/session-analytics.js)
 ```
+
+Full endpoint contract: [docs/technical/api.md](../technical/api.md) (20 REST routes).
 
 ### 1.1 LLM Providers (switchable at runtime via `/api/provider`)
 
@@ -49,8 +66,10 @@ All providers are wired through the `openai` npm package with different `baseURL
 
 | File | Role |
 |------|------|
-| `server.js` | Backend — cartridge auto-discovery, multi-provider LLM runtime, concept engine, session store, circuit breaker, system prompt builder, LLM-as-Judge parser |
-| `public/index.html` | Frontend SPA — 3-column layout, level tabs, provider selector, chat composer, KaTeX math |
+| `server.js` | Backend — cartridge auto-discovery, multi-provider LLM runtime, concept engine, session store, circuit breaker, system prompt builder, LLM-as-Judge parser, tutor auth hooks |
+| `lib/session-analytics.js` | Server-owned session analytics owner — live counters, event append, insight snapshots |
+| `lib/session-metrics.js` | Shared metric thresholds for Tutor View and simulator parity |
+| `public/index.html` | Frontend SPA — Student View + Tutor View, 3-column layout, level tabs, provider selector, chat composer, KaTeX math |
 | `data/cartridges/{sec3,sec4}/*.json` | 47 cartridge JSONs — **SOLE source of truth** |
 | `data/diagrams/{sec3,sec4}/` | Extracted SVGs (synced FROM cartridges, never reverse) |
 | `data/images/{sec3,sec4}/` | Source exam PNGs/JPEGs extracted from .docx |
@@ -86,6 +105,7 @@ OPENROUTER_BASE_URL=https://openrouter.ai/api/v1
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 OLLAMA_MODEL=llama3.1:8b
 DEFAULT_PROVIDER=ollama                      # 'ollama' | 'deepseek' | 'openai' | 'xai' | 'openrouter'
+MAESTRO_TUTOR_TOKEN=                         # auto-generated on first boot if unset; required for tutor APIs
 PORT=3001
 ```
 
