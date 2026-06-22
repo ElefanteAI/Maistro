@@ -22,7 +22,7 @@ Browse-first (humans planning or onboarding). Not loaded by agents at runtime.
 | [fr-review-report-2026-06-07.md](fr-review-report-2026-06-07.md) | Human-review briefing for draft French cartridge translations |
 | [survey-fr-reviewer-2026-06-07.md](survey-fr-reviewer-2026-06-07.md) | Quebec-French reviewer questionnaire for cartridge translation review |
 | [tutoring-insights-research-2026-06-20.md](tutoring-insights-research-2026-06-20.md) | Deep research: Tutor View, session analytics, Hydro alignment, gap map (adopted-with-implementation) |
-| [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) | Adopted PRD: Phase A wire analytics + export, Phase B event counters; corrected priorities |
+| [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) | Adopted PRD: Phase A–F shipped 2026-06-21; tutor API auth; Sec 4 engine gate tracked separately |
 
 ## Adding a planning doc
 

@@ -178,13 +178,45 @@ Snapshot files are runtime artifacts and are ignored by git. They are session in
 }
 ```
 
+### Tutor authentication
+
+Tutor-only endpoints require the shared secret configured as `MAESTRO_TUTOR_TOKEN` in `.env`. If omitted on first boot, MAESTRO generates a token and persists it to `.env`.
+
+Send the token on every tutor-only request:
+
+- Header: `X-Maestro-Tutor-Token: <token>`
+- Query fallback: `?tutor_token=<token>` (use only when headers are unavailable)
+
+`GET /api/health` returns `tutor_auth_required: true` but never exposes the token.
+
+`POST /api/settings/tutor-token` validates a submitted token for Tutor View setup:
+
+```json
+{ "token": "your-maestro-tutor-token" }
+```
+
+Returns `200 { "ok": true }` on success or `401` on failure.
+
+Protected routes:
+
+- `GET /api/session/export`
+- `GET /api/session/report`
+- `GET /api/tutor/sessions`
+- `GET /api/tutor/roster`
+- `GET /api/tutor/topics`
+- `GET /api/cartridge/:id/tutor`
+- `POST /api/tutor/note`
+- `POST /api/tutor/session-control`
+
+Student routes (`/api/start`, `/api/chat`, `/api/cartridge/:id`, etc.) do not require the tutor token.
+
 ### Tutor roster, topics, and action plane
 
 `GET /api/tutor/roster?student_id=&limit=` aggregates snapshots by student and returns `needs_push` when an incomplete session has mastery below `80%` plus an idle/engagement risk signal.
 
 `GET /api/tutor/topics?student_id=&limit=&format=json|csv` rolls snapshots up by cartridge `concept_tag`. `format=csv` returns `text/csv` for pilot exports.
 
-`GET /api/cartridge/:id/tutor?locale=` returns tutor-only support fields: concept descriptions, recovery scaffolds, formula hints, and misconception replies. It does not return answer keys, solution paths, evidence keywords, or guardrails.
+`GET /api/cartridge/:id/tutor?locale=` returns tutor-only support fields: concept descriptions, recovery scaffolds, formula hints, and misconception replies. Final-answer concepts are redacted and answer-bearing `formula_hint` values are omitted. The endpoint does not return answer keys, solution paths, evidence keywords, or guardrails. Requires tutor authentication.
 
 `POST /api/tutor/note` stores private coaching context for the next tutor reply:
 

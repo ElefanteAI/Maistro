@@ -349,13 +349,15 @@ Provider-specific raw usage is preserved on each per-turn `usage.raw` object for
 
 ---
 
-## Production Readiness Boundary - 2026-06-20 UTC
+## Production Readiness Boundary - 2026-06-21 UTC
 
 | Surface | Current evidence | Status | Next action |
 |---|---|---|---|
 | Sec 3 English | `sim_batch_sec3_en_2026-06-18T08-20-23.json`: `60/60`, `366/366`, `0` leakage/runtime/fail/premature | Hard gate green | Do not rerun unless a release gate or concrete shared-change signal requires it |
-| Sec 4 English | Latest full gate `sim_batch_sec4_en_2026-06-20T09-53-32.json` failed; current-code targeted proofs close `s4q17/normal`, `s4q18/challenger`, and `s4q18/normal`; S4Q06 leakage was an evaluator false positive on an earned intermediate | Release proof pending; targeted former blockers green | Full Sec 4 batch remains release-gated and cost-gated; do not rerun after every targeted fix |
-| Sec 4 S4Q23 final tightening | Saved normal proof, controlled replay, and fresh all-persona proof after solve/final over-credit tightening | Targeted hard gate green; stale/desync remains review-level | Do not rerun S4Q23 unless another shared-change signal touches matching, tutor flow, or this cartridge |
+| Sec 3 + `llama3.1:8b` smoke | `sim_normal_s3q05_en_2026-06-21T18-03-34.json`: `5/5`, `0` fail | Smoke green | Optional broader llama smoke only if shared tutor flow changes |
+| Sec 4 English | Latest **saved** full gate `sim_batch_sec4_en_2026-06-21T21-51-36.json`: `79/81`, `521/525`, `0` leakage/runtime/premature/analytics-parity, **`1` fail** (`lazy×s4q06`) | **RED** — not release clearance | Wait for in-flight port-`3218` gate artifact, or rerun only with explicit approval |
+| Sec 4 targeted closures | `sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`); `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9` after cartridge fix) | Slice green | Update docs when new full gate lands; do not claim bank-wide green from slices alone |
+| Tutor co-pilot + security | Phase A–F shipped; `MAESTRO_TUTOR_TOKEN` on tutor APIs; commit `b848ebf` | Production-ready for EN local pilot | Share tutor token only with coaches; restart server after pull |
 | French EN/FR rollout | `node scripts/i18n/audit.js --strict`: shape clean; `--strict --release` fails because `47/47 fr_complete:false` | Release blocked | Human French review/completion is required before French release claims |
 
 Current cheap validation stack: `node scripts/check_keyword_matching.js`, `node --check server.js`, `node --check lib/session-metrics.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, `node --check student-engine/report.js`, cartridge JSON parse, `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, saved-report compatibility, no-token API smoke, and `git diff --check`.
@@ -381,20 +383,27 @@ Latest no-paid API smoke:
 - Analytics check: two `idk` turns produced `interventions.scaffolds=2`, `scaffold_max_tier=2`, `last_turn_flags.scaffold_level=2`, `quality.concepts_per_turn=0`, `idle_ratio_status:"warn"`, and `usage_totals.total_tokens=0`.
 - Export check: `GET /api/session/export` returned analytics, concept states, mode summary, and tutor-safe `events[]`; it did not include `history`.
 
-## Current Sec 4 English Status - 2026-06-20 UTC
+## Current Sec 4 English Status - 2026-06-21 UTC
 
-Recent full Sec 4 English local-tutor release attempts:
+Authoritative latest saved full gate:
 
-- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T09-53-32.json`
-- Tutor: Ollama `gemma4:e4b-mlx` for this historical artifact; current local default is `llama3.1:8b`
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-21T21-51-36.json`
+- Tutor: Ollama `llama3.1:8b`
 - Students: DeepSeek core personas (`lazy`, `challenger`, `normal`)
-- Original result: `78/81` completed, `514/525` concepts, `1` leakage, `0` runtime errors, `4` fail verdicts
-- Current evaluator read after earned-intermediate leakage fix: `78/81`, `514/525`, `0` leakage, `3` fail verdicts
-- Usage: `4,239,975` total tokens; tutor/local Ollama `3,161,792`, synthetic students/DeepSeek `1,078,183`
-- Newer artifact: `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json`
-- Newer result: `77/81` completed, `518/525` concepts, `0` leakage, `0` runtime errors, `1` fail verdict
-- Newer usage: `4,324,227` total tokens
-- Status: latest full gate failed, not full-release proof. Targeted closure after this gate is green for the known failed slices only.
+- Result: `79/81` completed, `521/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict** (`lazy × s4q06`)
+- Usage: `3,879,722` total tokens across `1,368` calls
+- Status: **RED** — not release clearance
+
+In-flight second full gate (2026-06-21):
+
+- Isolated MAESTRO server on port `3218`, same command shape as the release gate
+- Started after S4Q18 challenger cartridge fix; result pending saved JSON
+- See `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "In-Flight Second Full Gate"
+
+Historical proof trail (superseded for current-status claims, retained for debugging):
+
+- `sim_batch_sec4_en_2026-06-20T19-47-47.json` — `77/81`, `518/525`, `1` fail
+- `sim_batch_sec4_en_2026-06-20T09-53-32.json` — `78/81`, `514/525`, `0` leakage after earned-intermediate evaluator fix, `3` fail verdicts
 
 Release-gate cost estimate:
 

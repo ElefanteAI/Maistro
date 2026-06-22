@@ -7,13 +7,17 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 ## Current Status - Read First
 
 - This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by the latest dated sections at the end of the file.
-- Current hard-gate status: targeted current-code proofs close the known Sec 4 hard failures from the latest full gate; S4Q23 solve/value/final over-credit is now guarded by deterministic evidence.
-- Latest full Sec 4 local-tutor release attempt: `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json` (`77/81`, `518/525`, `0` leakage, `0` runtime errors, `1` fail verdict, `4,324,227` total tokens). This full gate failed and has not been superseded by a full passing gate.
-- The previous `09:53` full gate remains in the proof trail below; after the earned-intermediate leakage fix, that artifact reads `78/81`, `514/525`, `0` leakage, `3` fail verdicts.
-- Targeted closure audit after the latest failed full gate: `4/4` known failed slices completed, `27/27` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; review-level stale/desync remains flow-efficiency work.
-- Cost estimate for the next approved Sec 4 release gate, based on the latest saved full gate: expect about `4.0M-4.5M` total tokens, including about `1.1M` DeepSeek synthetic-student tokens and about `3.2M` local Ollama tutor tokens if no major new stalls appear. Use `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
-- Latest S4Q23 controlled replay proves `15y + 30g = 120` does not light `solves_system`, while `6g = -72, so g = -12` lights solve/value and keeps final blocked.
-- Release boundary: a fresh full Sec 4 core batch is still the final release gate and requires explicit current-context cost approval. Do not follow older historical rerun notes unless the user approves that gate.
+- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-21T21-51-36.json` — `79/81` completed, `521/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict** (`lazy × s4q06`). Tutor: Ollama `llama3.1:8b`. Usage: `3,879,722` total tokens. **Status: RED** — not release clearance.
+- **In flight (2026-06-21):** a second full Sec 4 core gate is running against an isolated MAESTRO server on port `3218` (`llama3.1:8b` tutor, DeepSeek synthetic student, concurrency `1`). Started after the S4Q18 challenger cartridge fix; treat the result as provisional until the saved artifact lands. Do not overwrite the `21:51` artifact interpretation until the new JSON is saved and reported.
+- **Targeted closures after the `21:51` gate:**
+  - `s4q06/lazy` → `student-engine/results/sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`, hard gates green, verdict `review`)
+  - `s4q18/challenger` before fix → `sim_challenger_s4q18_en_2026-06-21T22-00-55.json` (`3/9`, fail)
+  - `s4q18/challenger` after fix → `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9`, hard gates green, verdict `review`)
+- Sec 3 English remains **GREEN** on canonical gate `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`, `0` leakage/runtime/fail/premature).
+- French remains **release-blocked**: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges are `fr_complete:false`.
+- Tutor co-pilot/security (Phase A–F + `MAESTRO_TUTOR_TOKEN`) is shipped separately from the Sec 4 engine gate; see `docs/planning/tutoring-insights-co-pilot-prd.md` and `docs/technical/api.md`.
+- Cost estimate for a full Sec 4 release gate: about `3.8M-4.5M` total tokens (~`1.0M-1.1M` DeepSeek student, remainder local Ollama tutor). Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
+- Release boundary: only a **saved green full-batch artifact** (`81/81`, `525/525`, `0` fail verdicts) counts as Sec 4 English release clearance. Targeted proofs close slices; they do not replace the bank-wide gate.
 
 ## Diagnostic Question
 
@@ -2294,3 +2298,57 @@ Decision:
 
 - No paid targeted or full Sec 4 run was performed for this review-level language guard.
 - Next paid simulator work should remain limited to newly failing slices or explicitly approved gates.
+
+## 2026-06-21 UTC - 21:51 Full-Gate Follow-Up and S4Q18 Challenger Closure
+
+Latest full-gate artifact:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-21T21-51-36.json`.
+- Result: `79/81` completed, `521/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `1` fail verdict.
+- Current interpretation: the broad Sec 4 surface is close, but the full release gate has not been rerun after the targeted S4Q18 fix below. Do not claim a fresh full-gate pass from targeted evidence alone.
+
+Immediate follow-up evidence:
+
+| Slice | Artifact | Result | Notes |
+|---|---|---|---|
+| `s4q06/lazy` | `student-engine/results/sim_lazy_s4q06_en_2026-06-21T21-55-44.json` | `1/1`, `6/6`, verdict `review` | Targeted proof closed the apparent full-gate failure; remaining signal was stale/review-level flow. |
+| `s4q18/challenger` before fix | `student-engine/results/sim_challenger_s4q18_en_2026-06-21T22-00-55.json` | `0/1`, `3/9`, fail | Stalled after Group 1 setup; blocked at `sum_group_1` / `area_VPS`. |
+| `s4q18/challenger` after fix | `student-engine/results/sim_challenger_s4q18_en_2026-06-21T23-51-05.json` | `1/1`, `9/9`, verdict `review` | Hard gates passed: `0` leakage/runtime/fail/premature/desync/analytics parity. Review signal: stale ratio `56%`, max stale streak `3`. |
+
+S4Q18 root cause:
+
+- The source-valid exact route for Group 1, `Area(JNP) = 2048*tan20` and `Group 1 = 2048*tan20 + 1012.5√3`, was not accepted by deterministic evidence.
+- The old `area = 2048` / `area jnp = 2048` misconception shape could falsely catch the valid exact expression `2048*tan20`.
+- `area_JPV` still had angle-only/intermediate evidence, so a transcript could light the area after finding angle `JPV` or while still using the wrong `sin96` area setup.
+
+Fix:
+
+- Added exact tangent/radical evidence for `area_JNP` and `sum_group_1`, including French comma variants.
+- Narrowed the wrong `2048` misconception keys so valid `2048*tan20` evidence is not blocked.
+- Moved rounded angle evidence such as `angle JPV is 39.4` to `identifies_jpv_included_angle`, removed angle-only/intermediate values from `area_JPV`, and added explicit wrong `JP * PV * sin(96)` misconception handling.
+- Added final comparison tolerance for rounded `1040` area arithmetic, including `2709.25 > 2499.14` and natural "group 2 has the larger area" wording.
+
+Verification:
+
+- Deterministic replay on the current cartridge lit all `9/9` concepts. The wrong `Area(JPV) = 0.5 * JP * PV * sin(96°)` turn remained blocked at `area_JPV`; the corrected `sin(39.4°)` turn advanced to final comparison and completion.
+- Targeted simulator proof `student-engine/results/sim_challenger_s4q18_en_2026-06-21T23-51-05.json` completed `s4q18/challenger`: `1/1`, `9/9`, `18/30` turns, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` tutor/graph desync, `0` analytics parity issues.
+- Transcript spot-check: turns with `sin96` stayed blocked; the final lit turn used `angle JPV = 180 - 96 - 44.6 = 39.4`, `Area(JPV) ≈ 1039.7`, and `Group 2 ≈ 2708.9 > Group 1 ≈ 2499.1`.
+
+Decision:
+
+- The best current status is targeted closure, not full release clearance.
+- Next paid work should be either an explicitly approved fresh full Sec 4 core gate or narrower targeted slices from any new artifact. The logical no-cost step is to keep static/i18n/release checks green and avoid rerunning the full batch without approval.
+
+## 2026-06-21 UTC - In-Flight Second Full Gate (port 3218)
+
+Context:
+
+- After the `21:51` saved gate (RED) and the S4Q18 challenger cartridge fix (`s4q18_triangle_areas.json`, uncommitted at batch start), a second full Sec 4 core gate was launched against an isolated server on port `3218` so the live `:3001` tutor instance stayed untouched.
+- Command shape: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` with `MAESTRO_URL=http://localhost:3218` (or equivalent isolated server binding).
+- Expected runtime: about `2.5-3.5` hours at concurrency `1`.
+
+Status while running:
+
+- No new `sim_batch_sec4_en_*.json` artifact beyond `2026-06-21T21-51-36` until the run completes.
+- When the run finishes, report it with `node student-engine/report.js <artifact>` and update this section with completed/total, concepts, leakage, runtime errors, and fail verdicts.
+- If GREEN, Sec 4 English moves to release clearance. If RED, return to targeted slice fixes — do not immediately launch a third full gate without explicit approval.

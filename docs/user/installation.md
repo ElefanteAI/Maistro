@@ -395,6 +395,7 @@ All configuration lives in `.env` at the repository root.
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
 | `OLLAMA_MODEL` | `llama3.1:8b` | No | Local model name |
 | `DEFAULT_PROVIDER` | `ollama` on new installs | Yes | Active provider |
+| `MAESTRO_TUTOR_TOKEN` | auto-generated on first boot if omitted | Yes for Tutor View | Shared secret for tutor-only APIs (`X-Maestro-Tutor-Token`). Share only with coaches/tutors. |
 | `PORT` | `3001` | No | Server port |
 
 Minimal xAI configuration:

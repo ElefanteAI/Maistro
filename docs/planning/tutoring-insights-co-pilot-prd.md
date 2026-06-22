@@ -253,7 +253,7 @@ Phase D/E/F shipped behavior:
 
 - `GET /api/tutor/roster` aggregates snapshots by student and flags `needs_push` when an incomplete session has low mastery plus idle/engagement risk.
 - `GET /api/tutor/topics` rolls snapshots up by `concept_tag` and supports JSON plus CSV export via `?format=csv`.
-- `GET /api/cartridge/:id/tutor` exposes tutor-only scaffolds/misconception support while excluding answer keys, solution paths, evidence keywords, and guardrails.
+- `GET /api/cartridge/:id/tutor` exposes tutor-only scaffolds/misconception support while redacting final-answer concepts and omitting answer-bearing `formula_hint` values. Tutor-only endpoints require `X-Maestro-Tutor-Token` (see `MAESTRO_TUTOR_TOKEN` in `.env`).
 - `POST /api/tutor/note` stores a private note injected into the next tutor prompt without exposing it to the student.
 - `POST /api/tutor/session-control` pauses/resumes a live session; paused `/api/chat` returns `423`.
 - Tutor View surfaces roster, topic rollup, note/pause controls, tutor support, History, and local/URL session resume (`?q=&session_id=`).
@@ -280,7 +280,8 @@ Known non-blocking risk:
 
 Cost discipline:
 
-- No full Sec 4 batch was run for this implementation. Sec 4 is treated GREEN per current project instruction; only the single targeted local-tutor proof above was spent.
+- Tutor Insights implementation did not require a full Sec 4 batch for co-pilot correctness. Sec 4 English engine release remains governed separately by the simulator full gate in `docs/debug/sec4-english-simulator-baseline-2026-06-10.md`.
+- As of 2026-06-21, the latest **saved** Sec 4 full gate is **RED** (`sim_batch_sec4_en_2026-06-21T21-51-36.json`: `79/81`, `521/525`, `1` fail verdict). A second full gate was in flight after the S4Q18 challenger fix; treat co-pilot features as shipped and Sec 4 bank clearance as pending that artifact.
 
 ---
 

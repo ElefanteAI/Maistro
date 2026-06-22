@@ -41,6 +41,16 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | See the documentation strategy itself | [planning/documentation-strategy.md](planning/documentation-strategy.md) |
 | Tutoring insights / Tutor View / co-pilot gap research (6.6.1) | [planning/tutoring-insights-research-2026-06-20.md](planning/tutoring-insights-research-2026-06-20.md) |
 | Tutoring insights co-pilot PRD — Phase A-F implementation | [planning/tutoring-insights-co-pilot-prd.md](planning/tutoring-insights-co-pilot-prd.md) |
+| Sec 4 English simulator status and release gate | [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) — read **Current Status - Read First** |
+
+## Current project status (2026-06-21)
+
+- **Version:** 6.6.1 · branch `codex/local-first-ollama-tutor-contract`
+- **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped (`b848ebf` + earlier insights commits)
+- **Sec 3 English:** hard gate green (`60/60`, `366/366`)
+- **Sec 4 English:** latest **saved** full gate **RED** (`79/81`, `521/525`, `1` fail); second full gate in flight on port `3218`
+- **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
+- **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md)
 
 ## Migration state
 

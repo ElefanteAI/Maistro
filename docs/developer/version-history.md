@@ -41,13 +41,14 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | Simulator evaluator | Matched the deterministic leakage survey to runtime earned-intermediate behavior so numeric guardrail phrases from already-lit `numeric_validation` concepts do not create false pre-mastery leakage failures |
 | S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
 | S4Q08 | Added source-solution-backed natural opener evidence such as upward trend and spread observations so the graph can advance before the final answer letter |
-| Sec 4 release boundary | Latest full gate `student-engine/results/sim_batch_sec4_en_2026-06-20T19-47-47.json` failed (`77/81`, `518/525`, `0` leakage/runtime, `1` fail verdict), then targeted current-code closure completed the remaining failed slices `4/4`, `27/27` concepts, `0` leakage/runtime/fail/premature |
-| Verification | Earlier current-code former-failure suite completed `9/9` runs and `70/70` concepts with `0` fail verdicts; latest closure proofs `sim_normal_s4q17_en_2026-06-20T19-58-23.json`, `sim_challenger_s4q18_en_2026-06-20T20-04-38.json`, and `sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` completed `27/27` concepts; Phase B local-tutor proof `sim_normal_s4q23_en_2026-06-21T05-48-24.json` completed `5/5` concepts with `0` leakage/runtime/fail/desync/parity issues but kept flow-efficiency review findings; full-bank batches still require explicit current-context release or cluster approval |
+| Tutor API auth | Tutor-only endpoints require `X-Maestro-Tutor-Token`; `MAESTRO_TUTOR_TOKEN` in `.env` or auto-generated on first boot (`b848ebf`) |
+| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-21T21-51-36.json` failed (`79/81`, `521/525`, `0` leakage/runtime/premature/analytics-parity, `1` fail verdict on `lazy×s4q06`). Targeted closures: `sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`), `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9` after cartridge fix). Second full gate in flight on port `3218` as of 2026-06-21 |
+| Verification | Sec 3 canonical gate green (`60/60`, `366/366`); Sec 3 llama smoke `sim_normal_s3q05_en_2026-06-21T18-03-34.json` (`5/5`); tutor co-pilot Phase A–F + auth smoke green; bank-wide Sec 4 clearance still requires a saved green full-batch artifact |
 | Docs | Current inventory docs now match the cartridges again: `47` cartridges, `309` concepts, `447` solution steps |
 
 ### Release Note
 
-Production-readiness hard failures are closed by targeted current-code proof, including S4Q23 final-credit/local-fallback proof, the controlled replay proving one scaled equation no longer lights `solves_system`, S4Q18 lazy final closure, and the latest S4Q17/S4Q18 post-09:53 targeted closure set. The latest approved full Sec 4 gate still failed before those targeted follow-ups, so remaining work is a fresh full-bank release verification and review-level flow efficiency; no schema bump.
+Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`21-51-36`) is RED, targeted slices are green, and a second full gate was in flight on 2026-06-21. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
 
 ---
 
