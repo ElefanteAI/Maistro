@@ -14,7 +14,9 @@ import { normalizeTokenUsage, summarizeTokenUsage } from '../lib/usage.js';
 export const STUDENT_PROVIDERS = ['xai', 'deepseek', 'openai'];
 const DEFAULT_STALE_LIMIT = 10;
 const DEFAULT_STUDENT_LLM_TIMEOUT_MS = 120000;
-const DEFAULT_STUDENT_MAX_RETRIES = 1;
+const DEFAULT_STUDENT_MAX_RETRIES = 2;
+const DEFAULT_STUDENT_APP_RETRIES = 3;
+const RETRYABLE_STUDENT_ERROR_RE = /connection error|premature close|etimedout|econnreset|socket hang up|fetch failed|network|timeout/i;
 
 function resolveStaleLimit(maxTurns) {
   const configured = Number.parseInt(process.env.STUDENT_ENGINE_STALE_LIMIT || '', 10);
@@ -46,6 +48,52 @@ function studentRequestOptions(provider) {
     || DEFAULT_STUDENT_LLM_TIMEOUT_MS;
   const maxRetries = nonNegativeIntegerEnv('STUDENT_ENGINE_MAX_RETRIES') ?? DEFAULT_STUDENT_MAX_RETRIES;
   return { timeout, maxRetries };
+}
+
+function studentAppRetryAttempts() {
+  const configured = nonNegativeIntegerEnv('STUDENT_ENGINE_APP_RETRIES');
+  return (configured ?? DEFAULT_STUDENT_APP_RETRIES) + 1;
+}
+
+function studentRetryBaseDelayMs() {
+  return positiveIntegerEnv('STUDENT_ENGINE_RETRY_BASE_MS') || 500;
+}
+
+function isRetryableStudentProviderError(err) {
+  const msg = String(err?.message || err || '');
+  return RETRYABLE_STUDENT_ERROR_RE.test(msg);
+}
+
+function classifySimulatorError(err) {
+  const message = String(err?.message || err || '');
+  if (message.startsWith('MAESTRO ')) {
+    return { error_source: 'maestro_tutor', error_kind: 'runtime' };
+  }
+  if (isRetryableStudentProviderError(err)) {
+    return { error_source: 'student_provider', error_kind: 'runtime' };
+  }
+  return { error_source: 'simulator', error_kind: 'runtime' };
+}
+
+async function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function withStudentLLMRetry(fn) {
+  const maxAttempts = studentAppRetryAttempts();
+  const baseDelayMs = studentRetryBaseDelayMs();
+  let lastErr;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastErr = err;
+      if (attempt >= maxAttempts || !isRetryableStudentProviderError(err)) throw err;
+      const delay = baseDelayMs * (2 ** (attempt - 1)) * (0.75 + Math.random() * 0.5);
+      await sleep(delay);
+    }
+  }
+  throw lastErr;
 }
 
 const grok = new OpenAI({
@@ -280,12 +328,15 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
 
   const { client, model } = getStudentLLM(provider);
 
-  const completion = await client.chat.completions.create(buildStudentCompletionOptions(provider, {
-    model,
-    messages,
-    temperature: 0.8,  // Higher temperature for natural student variability
-    max_tokens: 200,   // Students don't write essays
-  }), studentRequestOptions(provider));
+  const completion = await withStudentLLMRetry(() => client.chat.completions.create(
+    buildStudentCompletionOptions(provider, {
+      model,
+      messages,
+      temperature: 0.8,
+      max_tokens: 200,
+    }),
+    studentRequestOptions(provider),
+  ));
 
   let response = completion.choices[0]?.message?.content || 'idk';
   const usage = normalizeTokenUsage(completion.usage, {
@@ -564,6 +615,7 @@ export async function runBatch({
       return result;
     } catch (err) {
       done++;
+      const errMeta = classifySimulatorError(err);
       const errResult = {
         summary: {
           persona: personaId,
@@ -572,13 +624,17 @@ export async function runBatch({
           trial_count: trialCount,
           completed: false,
           error: err.message,
+          ...errMeta,
           max_turns: maxTurns,
           provider,
           locale,
         },
         log: [],
       };
-      console.error(`ERROR: ${personaId} × ${cartridgeId}: ${err.message}`);
+      const sourceLabel = errMeta.error_source === 'student_provider'
+        ? `${provider} student API`
+        : errMeta.error_source;
+      console.error(`ERROR: ${personaId} × ${cartridgeId}: [${sourceLabel}] ${err.message}`);
       if (onProgress) onProgress(done, total, personaId, cartridgeId, errResult.summary, trial);
       return errResult;
     }

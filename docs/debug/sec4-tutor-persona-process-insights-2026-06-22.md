@@ -50,6 +50,14 @@ Status phrase to use: latest full gate is RED. `s4q17/lazy` is **stochastically 
 - Reran targeted proofs for both latest failed slices.
 - Updated the Sec 4 baseline doc and changelog with latest status.
 
+## DeepSeek vs MAESTRO (provider separation)
+
+- **MAESTRO tutor** (gate server on `:3218`): `DEFAULT_PROVIDER=ollama` → `llama3.1:8b` only.
+- **Synthetic student** (`student-engine`): `--provider deepseek` → `deepseek-v4-flash` only.
+- `--provider deepseek` does **not** configure the tutor. All `Connection error.` / `Premature close` failures in sim artifacts are **student-provider infra** (`error_source: student_provider`), not cartridge/engine defects.
+- Forensic scan (310 artifacts): **18/18** runtime errors are DeepSeek student API; **0** MAESTRO engine failures.
+- **lazy×s4q18 hammer (2026-06-22):** 4/4 completed trials **9/9**; trial 5 = DeepSeek connection error; retry **9/9** → slice stochastic-green.
+
 ## Pipeline Features Status
 
 - Tutor Insights Phase A-F is shipped in code and documented in the changelog.

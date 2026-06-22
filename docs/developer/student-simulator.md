@@ -181,6 +181,16 @@ For `--locale fr`, the simulator sends locale through query parameters, request 
 
 `--provider` controls the synthetic student LLM, not the MAESTRO server under test. Current student providers are `xai`, `deepseek`, and `openai`. The MAESTRO server itself uses whichever provider is configured in its own runtime.
 
+Gate runs therefore use **two separate LLM paths**: tutor on Ollama (`DEFAULT_PROVIDER=ollama` on the gate server) and synthetic students on DeepSeek (`--provider deepseek`). `Connection error.` / `Premature close` failures in saved runs are **student-provider infra**, not MAESTRO tutoring defects — check `error_source: "student_provider"` in the artifact summary.
+
+Student-provider resilience env vars (simulator only):
+
+| Env var | Default | Purpose |
+|---|---:|---|
+| `STUDENT_ENGINE_APP_RETRIES` | `3` | App-level retries around each student LLM call (4 total attempts) |
+| `STUDENT_ENGINE_RETRY_BASE_MS` | `500` | Exponential backoff base delay |
+| `STUDENT_ENGINE_MAX_RETRIES` | `2` | OpenAI SDK per-request retries |
+
 Ollama/local models are never valid synthetic student providers. Use Ollama only as the MAESTRO tutor runtime under test, with a capable cloud/dev model driving the student persona.
 
 DeepSeek synthetic students always use `deepseek-v4-flash` with thinking disabled. DeepSeek Pro/thinking/reasoner overrides are rejected before any simulator API call.

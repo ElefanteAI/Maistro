@@ -208,6 +208,12 @@ async function runSingleSafely(options) {
   try {
     return await runSimulation(options);
   } catch (err) {
+    const message = String(err?.message || err || '');
+    const error_source = message.startsWith('MAESTRO ')
+      ? 'maestro_tutor'
+      : /connection error|premature close|etimedout|econnreset|socket hang up|fetch failed|network|timeout/i.test(message)
+        ? 'student_provider'
+        : 'simulator';
     return {
       summary: {
         persona: options.personaId,
@@ -216,6 +222,8 @@ async function runSingleSafely(options) {
         trial_count: options.trialCount || 1,
         completed: false,
         error: err.message,
+        error_source,
+        error_kind: 'runtime',
         max_turns: options.maxTurns,
         provider: options.provider,
         locale: options.locale,
@@ -338,7 +346,9 @@ async function main() {
 
   // Health check
   const health = await checkHealth();
-  console.log(`\n✅ MAESTRO server connected (${health.cartridges_loaded} cartridges, provider: ${health.provider})`);
+  const studentProvider = args.provider || 'xai';
+  console.log(`\n✅ MAESTRO tutor connected (${health.cartridges_loaded} cartridges, tutor provider: ${health.provider})`);
+  console.log(`   Synthetic student provider: ${studentProvider} (simulator only — not MAESTRO tutor)`);
 
   // ── Batch mode
   if (args.batch) {
