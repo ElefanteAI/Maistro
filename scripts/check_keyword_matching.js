@@ -93,6 +93,8 @@ const cases = [
   ['trig compact sin d matches sin(D) proportion', keywordMatch('sin(135)/73 = sin d/49.33', 'sin(135)/73 = sin(D)/49.33'), true],
   ['internal concept id is stripped from tutor reply', stripInternalTrackerLanguage('You successfully lit up the concept of finding point F (finds_point_f)!'), 'worked on finding point F!'],
   ['tracker states are stripped from tutor reply', stripInternalTrackerLanguage('This concept is LIT, but the next one is BLOCKED.'), 'This step is complete, but the next one is not ready yet.'],
+  ['trig angle notation is preserved in tutor reply cleanup', stripInternalTrackerLanguage('Compute sin(D) from the proportion for angle D.'), 'Compute sin(D) from the proportion for angle D.'],
+  ['concept ids with underscores are still stripped', stripInternalTrackerLanguage('You lit finds_angle_d (finds_angle_d) already.'), 'You lit finds_angle_d already.'],
 ];
 
 for (const [label, actual, expected] of cases) {
