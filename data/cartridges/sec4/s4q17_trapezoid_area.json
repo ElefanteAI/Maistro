@@ -196,6 +196,7 @@
     "finds_bc_and_ab",
     "finds_ab",
     "sets_angle_d_sine_law",
+    "computes_sin_d",
     "finds_angle_d",
     "finds_bd",
     "finds_height",
@@ -420,13 +421,68 @@
     },
     "sets_angle_d_sine_law": {
       "description": {
-        "en": "sets up the sine law in triangle ABD and computes sin(D) ≈ 0.478",
-        "fr": "établit la loi des sinus dans le triangle ABD et calcule sin(D) ≈ 0,478"
+        "en": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°",
+        "fr": "établit la proportion de la loi des sinus dans le triangle ABD en associant AB à l'angle D et AD = 73 à 135°"
       },
       "evidence_keywords": {
         "en": [
-          "sin(D) = 49.33 * sin(135) / 73",
+          "AB/sin(D) = 73/sin(135)",
+          "sin(D)/49.33 = sin(135)/73",
+          "sin(D)/49.4 = sin(135)/73",
           "sin(D) = AB * sin(135) / 73",
+          "sin(D) = 49.33 * sin(135) / 73",
+          "73/sin(135) = AB/sin(D)",
+          "AD / sin(135)",
+          "AB opposite angle D",
+          "AD = 73 opposite 135"
+        ],
+        "fr": [
+          "AB/sin(D) = 73/sin(135)",
+          "sin(D)/49,33 = sin(135)/73",
+          "sin(D)/49,4 = sin(135)/73",
+          "sin(D) = AB * sin(135) / 73",
+          "sin(D) = 49,33 * sin(135) / 73",
+          "73/sin(135) = AB/sin(D)",
+          "AD / sin(135)",
+          "AB opposé à l'angle D",
+          "AD = 73 opposé à 135"
+        ]
+      },
+      "depends_on": [
+        "finds_ab"
+      ],
+      "state": "BLOCKED",
+      "llm_judge_requires_evidence": true,
+      "misconceptions": {
+        "AD / sin(A)": {
+          "en": "That pairs AD with angle A, but in the source triangle AD is opposite the 135° angle. Pair AD = 73 with 135° and AB ≈ 49.33 with angle D.",
+          "fr": "Cela associe AD à l'angle A, mais dans le triangle source AD est opposé à l'angle de 135°. Associe AD = 73 à 135° et AB ≈ 49,33 à l'angle D."
+        },
+        "73 / sin(A)": {
+          "en": "That pairs AD with angle A, but in the source triangle AD is opposite the 135° angle. Pair AD = 73 with 135° and AB ≈ 49.33 with angle D.",
+          "fr": "Cela associe AD à l'angle A, mais dans le triangle source AD est opposé à l'angle de 135°. Associe AD = 73 à 135° et AB ≈ 49,33 à l'angle D."
+        },
+        "AD is opposite angle A": {
+          "en": "Check the source mapping: AD = 73 is opposite the 135° angle, and AB ≈ 49.33 is opposite angle D. Use sin(D)/49.33 = sin(135°)/73.",
+          "fr": "Vérifie l'association source : AD = 73 est opposé à l'angle de 135°, et AB ≈ 49,33 est opposé à l'angle D. Utilise sin(D)/49,33 = sin(135°)/73."
+        }
+      },
+      "formula_explanation": {
+        "en": "sin(D)/49.33 = sin(135°)/73",
+        "fr": "sin(D)/49,33 = sin(135°)/73"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: in triangle ABD, side AB is opposite angle D, and side AD = 73 is opposite the 135° angle. Write the sine-law proportion that pairs those two sides and angles.",
+        "fr": "Point de contrôle : dans le triangle ABD, le côté AB est opposé à l'angle D, et le côté AD = 73 est opposé à l'angle de 135°. Écris la proportion de la loi des sinus qui associe ces deux côtés et angles."
+      }
+    },
+    "computes_sin_d": {
+      "description": {
+        "en": "computes sin(D) ≈ 0.478 from the sine-law proportion",
+        "fr": "calcule sin(D) ≈ 0,478 à partir de la proportion de la loi des sinus"
+      },
+      "evidence_keywords": {
+        "en": [
           "0.4775",
           "0.4777",
           "0.4778",
@@ -435,8 +491,6 @@
           "sin(D) ≈ 0.478"
         ],
         "fr": [
-          "sin(D) = 49,33 * sin(135) / 73",
-          "sin(D) = AB * sin(135) / 73",
           "0,4775",
           "0,4777",
           "0,4778",
@@ -446,7 +500,7 @@
         ]
       },
       "depends_on": [
-        "finds_ab"
+        "sets_angle_d_sine_law"
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
@@ -482,12 +536,12 @@
         }
       },
       "formula_explanation": {
-        "en": "sin(D)/49.33 = sin(135°)/73\nsin(D) ≈ 0.4778",
-        "fr": "sin(D)/49,33 = sin(135°)/73\nsin(D) ≈ 0,4778"
+        "en": "sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478",
+        "fr": "sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478"
       },
       "recovery_scaffold": {
-        "en": "Checkpoint: in triangle ABD, side AB is opposite angle D, and side AD = 73 is opposite the 135° angle. Write the sine-law proportion that pairs those two sides and angles.",
-        "fr": "Point de contrôle : dans le triangle ABD, le côté AB est opposé à l'angle D, et le côté AD = 73 est opposé à l'angle de 135°. Écris la proportion de la loi des sinus qui associe ces deux côtés et angles."
+        "en": "Checkpoint: use your sine-law proportion and compute the decimal value of sin(D). What do you get for sin(D)?",
+        "fr": "Point de contrôle : utilise ta proportion de la loi des sinus et calcule la valeur décimale de sin(D). Qu'obtiens-tu pour sin(D)?"
       }
     },
     "finds_angle_d": {
@@ -542,7 +596,7 @@
         ]
       },
       "depends_on": [
-        "sets_angle_d_sine_law"
+        "computes_sin_d"
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,

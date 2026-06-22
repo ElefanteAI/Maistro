@@ -1491,6 +1491,14 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   if (soundsStuck) {
     if (stuckCount <= 1) {
       recordScaffoldInsight(session, conceptId, 1);
+      if (recoveryScaffold) {
+        return [
+          COPY.noWorries,
+          COPY.workingOn(visibleConceptFocus),
+          recoveryScaffold,
+          COPY.giveItATry,
+        ].join('\n\n');
+      }
       return [
         COPY.noWorries,
         COPY.workingOn(visibleConceptFocus),

@@ -176,7 +176,7 @@ const s4q18RecoveryScaffoldConcepts = [
   'compares_totals',
 ];
 const newlyAddedBareNumericMisconceptions = [
-  ...Object.keys(s4q17.concepts.sets_angle_d_sine_law.misconceptions || {}),
+  ...Object.keys(s4q17.concepts.computes_sin_d.misconceptions || {}),
   ...Object.keys(s4q17.concepts.finds_angle_d.misconceptions || {}),
   ...Object.keys(s4q17.concepts.finds_bd.misconceptions || {}),
   ...Object.keys(s4q17.concepts.computes_area.misconceptions || {}),
@@ -264,26 +264,35 @@ assert.equal(
     'AB/sinD = 73/sin135',
     'en'
   ),
-  false,
-  's4q17 sine-law setup must not credit proportion-only work without sin(D) value'
+  true,
+  's4q17 sine-law setup should credit proportion setup without numeric sin(D)'
 );
 assert.equal(
   conceptHasEvidence(
-    s4q17.concepts.sets_angle_d_sine_law,
+    s4q17.concepts.computes_sin_d,
+    'AB/sinD = 73/sin135',
+    'en'
+  ),
+  false,
+  's4q17 sin(D) compute must not credit proportion-only work'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.computes_sin_d,
     'So sin(D) is around 0.4785, right?',
     'en'
   ),
   true,
-  's4q17 sine-law setup should require numeric sin(D) evidence'
+  's4q17 sin(D) compute should require numeric sin(D) evidence'
 );
 assert.equal(
   conceptHasEvidence(
-    s4q17.concepts.sets_angle_d_sine_law,
+    s4q17.concepts.computes_sin_d,
     'sin(D) = 49.33 * 0.819 / 73 = 0.553',
     'en'
   ),
   false,
-  's4q17 sine-law setup must not credit wrong sin(135) arithmetic even with a numeric'
+  's4q17 sin(D) compute must not credit wrong sin(135) arithmetic'
 );
 assert.equal(
   conceptHasEvidence(
@@ -299,10 +308,10 @@ assert.ok(
   'matcher should canonicalize compact trig proportions for future setup concepts'
 );
 assert.ok(
-  Object.keys(s4q17.concepts.sets_angle_d_sine_law.misconceptions).some(
+  Object.keys(s4q17.concepts.computes_sin_d.misconceptions).some(
     (keyword) => keyword === 'sin(135) = 0.819' && keywordMatch('sin(135) = 0.819', keyword)
   ),
-  's4q17 sine-law setup should correct sin(55) value used for sin(135)'
+  's4q17 sin(D) compute should correct sin(55) value used for sin(135)'
 );
 assert.ok(
   s4q17AngleDMisconceptions.some((keyword) => keywordMatch('d = 33.6 degrees', keyword)),
@@ -316,9 +325,9 @@ assert.ok(
   's4q17 BC step should correct tangent route on AB'
 );
 assert.equal(
-  s4q17.concepts.sets_angle_d_sine_law.numeric_validation.expected,
+  s4q17.concepts.computes_sin_d.numeric_validation.expected,
   0.4778,
-  's4q17 sine-law setup should have numeric validation for the source intermediate sin(D)'
+  's4q17 sin(D) compute should have numeric validation for the source intermediate sin(D)'
 );
 assert.equal(
   s4q17.concepts.finds_bd.numeric_validation.tolerance,
@@ -621,7 +630,7 @@ assert.ok(
   's4q18 final comparison should accept rounded JPV-to-1040 totals and natural larger-area wording'
 );
 assert.ok(
-  Object.keys(s4q17.concepts.sets_angle_d_sine_law.misconceptions).some((keyword) => keyword === 'sin(D) = 0.55' && keywordMatch('sin(D) = 0.55', keyword)),
+  Object.keys(s4q17.concepts.computes_sin_d.misconceptions).some((keyword) => keyword === 'sin(D) = 0.55' && keywordMatch('sin(D) = 0.55', keyword)),
   's4q17 should still catch contextual wrong sin(D) value'
 );
 assert.ok(
