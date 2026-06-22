@@ -60,6 +60,9 @@ const cases = [
   ['leakage regex matches caret from superscript pattern', leakagePhraseRegExp('(x - 5)²').test('(x - 5)^2'), true],
   ['s4q18 equivalent JNP area expression matches compact math', keywordMatch('area = 1/2 * 64 * (64/sin70) * sin20', '1/2 * 64 * (64/sin70) * sin20'), true],
   ['s4q18 tangent-equivalent JNP area expression matches compact math', keywordMatch('4096 * tan20 / 2', '4096 * tan20 / 2'), true],
+  ['s4q18 compact exact JNP area matches tangent form', keywordMatch('area JNP = 2048*tan20', '2048*tan20'), true],
+  ['s4q18 group one exact expression matches compact math', keywordMatch('Group 1 = 2048*tan(20°) + 1012.5√3', '2048*tan(20°) + 1012.5√3'), true],
+  ['s4q18 group one exact radical expression matches compact math', keywordMatch('Group 1 = 2048*tan20 + (2025√3)/2', '2048*tan20 + (2025√3)/2'), true],
   ['s4q18 JPV included-angle realization matches ordinary phrase', keywordMatch('JP and PV meet at point P, so the included angle is angle JPV', 'jp and pv meet at point p'), true],
   ['s4q18 PV misconception catches VS length transfer', keywordMatch('For triangle JPV, I know side PV is 90 cm', 'pv is 90'), true],
   ['s4q18 tangent-equivalent VTS expression matches compact math', keywordMatch('area = (2025√3)/2', '(2025√3)/2'), true],
@@ -133,6 +136,9 @@ const s4q23FinalEn = s4q23.concepts.solves_for_ismael.evidence_keywords.en;
 const s4q23FinalMisconceptions = Object.keys(s4q23.concepts.solves_for_ismael.misconceptions || {});
 const s4q07SolveEn = s4q07.concepts.solves_quadratic_equation.evidence_keywords.en;
 const s4q12DirectionMisconceptions = Object.keys(s4q12.concepts.identifies_direction.misconceptions || {});
+const s4q05CancelsEn = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q05_rational_expression.json', import.meta.url), 'utf8')
+).concepts.cancels_common_factors.evidence_keywords.en;
 const s4q17AngleSetupEn = s4q17.concepts.sets_angle_d_sine_law.evidence_keywords.en;
 const s4q17AngleDMisconceptions = Object.keys(s4q17.concepts.finds_angle_d.misconceptions || {});
 const s4q17HeightEn = s4q17.concepts.finds_height.evidence_keywords.en;
@@ -140,8 +146,12 @@ const s4q17HeightMisconceptions = Object.keys(s4q17.concepts.finds_height.miscon
 const s4q17AreaEn = s4q17.concepts.computes_area.evidence_keywords.en;
 const s4q19PointFEn = s4q19.concepts.finds_point_f.evidence_keywords.en;
 const s4q19PointFMisconceptions = Object.keys(s4q19.concepts.finds_point_f.misconceptions || {});
+const s4q24SimplifiesAEn = s4q24.concepts.simplifies_a.evidence_keywords.en;
+const s4q24FactorsBDenominatorEn = s4q24.concepts.factors_b_denominator.evidence_keywords.en;
 const s4q24SimplifiesBEn = s4q24.concepts.simplifies_b.evidence_keywords.en;
+const s4q24MultipliesEn = s4q24.concepts.multiplies_and_cancels.evidence_keywords.en;
 const s4q18JnpSetupEn = s4q18.concepts.sets_up_jnp_sine_ratio.evidence_keywords.en;
+const s4q18AreaJnpEn = s4q18.concepts.area_JNP.evidence_keywords.en;
 const s4q18AreaJnpMisconceptions = Object.keys(s4q18.concepts.area_JNP.misconceptions || {});
 const s4q18AreaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
 const s4q18AreaVtsMisconceptions = Object.keys(s4q18.concepts.area_VTS.misconceptions || {});
@@ -151,8 +161,10 @@ const s4q18JpvIncludedEn = s4q18.concepts.identifies_jpv_included_angle.evidence
 const s4q18JpvIncludedMisconceptions = Object.keys(s4q18.concepts.identifies_jpv_included_angle.misconceptions || {});
 const s4q18AreaJpvEn = s4q18.concepts.area_JPV.evidence_keywords.en;
 const s4q18AreaJpvMisconceptions = Object.keys(s4q18.concepts.area_JPV.misconceptions || {});
+const s4q18CompareEn = s4q18.concepts.compares_totals.evidence_keywords.en;
 const s4q18RecoveryScaffoldConcepts = [
   'sets_up_jnp_sine_ratio',
+  'area_JNP',
   'area_VTS',
   'sum_group_1',
   'area_VPS',
@@ -241,8 +253,16 @@ assert.ok(
   's4q12 direction concept should correct upward/positive trend misread'
 );
 assert.ok(
+  s4q05CancelsEn.some((keyword) => keywordMatch('I can cancel those, so I am left with (5x+4) over (3x+1)', keyword)),
+  's4q05 cancellation should accept compact over-form final expression from normal full-gate transcript'
+);
+assert.ok(
   s4q17AngleSetupEn.some((keyword) => keywordMatch('sin(D) = AB times sin(135) divided by 73', keyword)),
   's4q17 sine-law setup should accept natural divided-by wording'
+);
+assert.ok(
+  s4q17AngleSetupEn.some((keyword) => keywordMatch('AB/sin D = 73/sin 135°', keyword)),
+  's4q17 sine-law setup should accept reciprocal side-over-sine notation without parentheses'
 );
 assert.equal(
   s4q17.concepts.sets_angle_d_sine_law.numeric_validation.expected,
@@ -298,6 +318,19 @@ assert.ok(
   s4q17HeightMisconceptions.some((keyword) => keywordMatch('BD was like 49.33 from earlier, right?', keyword)),
   's4q17 height concept should correct confusing AB for BD'
 );
+assert.equal(
+  numericValueMatch(
+    'Height = sqrt(29.25² - 20²) = sqrt455.56 = 21.34 cm',
+    s4q17.concepts.finds_height.numeric_validation.expected,
+    s4q17.concepts.finds_height.numeric_validation.tolerance
+  ),
+  false,
+  's4q17 height numeric validation should not accept over-rounded 21.34 as mastery'
+);
+assert.ok(
+  s4q17HeightMisconceptions.some((keyword) => keywordMatch('Height = sqrt(29.25² - 20²) = sqrt455.56 = 21.34 cm', keyword)),
+  's4q17 height concept should correct the over-rounded BC=70 path'
+);
 assert.ok(
   s4q19PointFEn.some((keyword) => keywordMatch('Set g(x) = 3, so 3 = -0.5(x - 7.5)^2 + 6.125 and x = 10.', keyword)),
   's4q19 point F should accept source-valid y=3 setup'
@@ -307,8 +340,78 @@ assert.ok(
   's4q19 point F should correct the zero-route misconception'
 );
 assert.ok(
-  s4q24SimplifiesBEn.some((keyword) => keywordMatch('B = x(2x-1)(x-5) / x²(3x+4), so I cancel an x from top and bottom.', keyword)),
-  's4q24 simplifies_b should accept natural cancel-x wording from the failed transcript'
+  s4q24SimplifiesBEn.some((keyword) => keywordMatch('B = (2x-1)(x-5)/(x(3x+4))', keyword)),
+  's4q24 simplifies_b should accept the correct simplified B form'
+);
+assert.ok(
+  s4q24SimplifiesBEn.some((keyword) => keywordMatch(`it's (2x-1)(x-5) / (x(3x+4))`, keyword)),
+  's4q24 simplifies_b should accept the correct B form with parenthesized denominator'
+);
+assert.equal(
+  Object.keys(s4q24.concepts.simplifies_b.misconceptions).some((keyword) => keywordMatch('B = (2x-1)(x-5) / x(3x+4)', keyword)),
+  false,
+  's4q24 simplifies_b misconception must not fire as a substring inside the correct B form'
+);
+assert.ok(
+  Object.keys(s4q24.concepts.simplifies_b.misconceptions).some((keyword) => keywordMatch('B = (x-5)/x(3x+4)', keyword)),
+  's4q24 simplifies_b misconception should still catch dropping the required (2x-1) factor when stated as B'
+);
+assert.ok(
+  s4q24SimplifiesAEn.some((keyword) => keywordMatch('A = 2(6x + 8)/(2x - 1)', keyword)),
+  's4q24 simplifies_a should accept equivalent 2(6x+8)/(2x-1) form from lazy full-gate transcript'
+);
+assert.ok(
+  s4q24SimplifiesAEn.some((keyword) => keywordMatch('the (3x - 4) cancels', keyword)),
+  's4q24 simplifies_a should accept natural cancellation wording from lazy full-gate transcript'
+);
+assert.ok(
+  s4q24FactorsBDenominatorEn.some((keyword) => keywordMatch(`the x cancels with one of the x's in the denominator, so B = (2x-1)(x-5)/[x(3x+4)]`, keyword)),
+  's4q24 factors_b_denominator should accept implicit denominator evidence from lazy targeted transcript'
+);
+assert.equal(
+  s4q24SimplifiesBEn.some((keyword) => keywordMatch(`leaves (x-5) over x(3x+4)`, keyword)),
+  false,
+  's4q24 simplifies_b must not credit dropping the required (2x-1) factor'
+);
+assert.equal(
+  s4q24MultipliesEn.some((keyword) => keywordMatch(`then it's 4(x-5) over x(2x-1)`, keyword)),
+  false,
+  's4q24 product concept must not credit the wrong x(2x-1) denominator'
+);
+assert.equal(
+  s4q24.concepts.simplifies_b.llm_judge_requires_evidence,
+  true,
+  's4q24 simplifies_b should require deterministic evidence after false-positive targeted proof'
+);
+assert.equal(
+  s4q24.concepts.multiplies_and_cancels.llm_judge_requires_evidence,
+  true,
+  's4q24 product concept should require deterministic evidence after false-positive targeted proof'
+);
+assert.equal(
+  s4q24.concepts.solves_equation.llm_judge_requires_evidence,
+  true,
+  's4q24 final solve should require deterministic evidence after false-positive targeted proof'
+);
+assert.equal(
+  numericValueMatch(
+    'A × B = [2(6x + 8)/(2x - 1)] × [(2x - 1)(x - 5)/x(3x + 4)]',
+    s4q24.concepts.solves_equation.numeric_validation.expected,
+    s4q24.concepts.solves_equation.numeric_validation.tolerance,
+    { required_keyword_groups: s4q24.concepts.solves_equation.numeric_validation.required_keyword_groups }
+  ),
+  false,
+  's4q24 solves_equation numeric validation must not complete from a bare 4 in product setup'
+);
+assert.equal(
+  numericValueMatch(
+    'x = 4 is fine, so the answer is just x = 4',
+    s4q24.concepts.solves_equation.numeric_validation.expected,
+    s4q24.concepts.solves_equation.numeric_validation.tolerance,
+    { required_keyword_groups: s4q24.concepts.solves_equation.numeric_validation.required_keyword_groups }
+  ),
+  true,
+  's4q24 solves_equation numeric validation should still accept explicit x = 4 solving context'
 );
 assert.ok(
   s4q18AreaVtsEn.some((keyword) => keywordMatch('area VTS is 0.5 * 45 * 90 * sin60', keyword)),
@@ -349,9 +452,26 @@ assert.ok(
   's4q18 Group 1 should accept rough rounded sum'
 );
 assert.equal(
+  s4q18AreaJnpEn.some((keyword) => keywordMatch('is it base times height divided by 2? but i dont have the height...', keyword)),
+  false,
+  's4q18 Area(JNP) must not accept a generic area-formula question as evidence'
+);
+assert.equal(
   s4q18.concepts.sum_group_1.llm_judge_requires_evidence,
   true,
   's4q18 Group 1 should require deterministic numeric evidence'
+);
+assert.ok(
+  Object.keys(s4q18.concepts.sum_group_1.misconceptions || {}).some((keyword) => keywordMatch('area JNP + area VTS = 2265.6', keyword)),
+  's4q18 Group 1 should correct the repeated wrong 2265.6 sum path'
+);
+assert.ok(
+  s4q18AreaJnpMisconceptions.some((keyword) => keywordMatch('area JNP is like 2141.something', keyword)),
+  's4q18 Area(JNP) should correct the wrong 2141 remembered area'
+);
+assert.ok(
+  Object.keys(s4q18.concepts.sum_group_1.misconceptions || {}).some((keyword) => keywordMatch('sum group 1 = area JNP + area VTS = 2141.1 + 1753.7 = 3894.8 cm²', keyword)),
+  's4q18 Group 1 should correct the wrong 3894.8 total from the bad JNP area'
 );
 assert.equal(
   s4q18SumGroup1En.includes('jnp + vts') || s4q18SumGroup1En.includes('jnp and vts'),
@@ -376,6 +496,10 @@ assert.ok(
   's4q18 JPV included-angle concept should accept rounded angle-P derivation'
 );
 assert.ok(
+  s4q18JpvIncludedEn.some((keyword) => keywordMatch('angle JPV is 39.4 degrees', keyword)),
+  's4q18 JPV included-angle concept should accept common rounded angle-JPV wording'
+);
+assert.ok(
   s4q18JpvIncludedMisconceptions.some((keyword) => keywordMatch('we use JP and PV, and the angle between them is at V, which is 96', keyword)),
   's4q18 JPV included-angle concept should correct using angle V as the included angle'
 );
@@ -388,9 +512,23 @@ assert.ok(
   s4q18AreaJpvEn.some((keyword) => keywordMatch('area of JPV = 1/2 * JP * PV * sin(39.7°)', keyword)),
   's4q18 Area(JPV) should accept rounded included-angle area setup'
 );
+assert.equal(
+  s4q18AreaJpvEn.some((keyword) => keywordMatch('angle JPV is about 39.4 degrees', keyword)),
+  false,
+  's4q18 Area(JPV) must not credit angle identification alone'
+);
+assert.equal(
+  s4q18AreaJpvEn.some((keyword) => keywordMatch('half of JP times PV is about 1638.2', keyword)),
+  false,
+  's4q18 Area(JPV) must not credit half-product work before the included-angle sine is used'
+);
 assert.ok(
   s4q18AreaJpvMisconceptions.some((keyword) => keywordMatch('if J, P, and S are collinear then angle JPV = 62.45 and area JPV ≈ 1451.1', keyword)),
   's4q18 Area(JPV) should correct the collinear angle route'
+);
+assert.ok(
+  s4q18AreaJpvMisconceptions.some((keyword) => keyword === '0.5 * jp * pv * sin(96' && keywordMatch('area JPV = 0.5 * JP * PV * sin(96°)', keyword)),
+  's4q18 Area(JPV) should correct variable-form sin96 area setup'
 );
 assert.equal(
   s4q18AreaJnpMisconceptions.includes('2047') || s4q18AreaJnpMisconceptions.includes('2048'),
@@ -403,8 +541,33 @@ assert.deepEqual(
   'new geometry misconception fixes should use contextual triggers, not newly added bare numbers'
 );
 assert.ok(
-  s4q18AreaJnpMisconceptions.some((keyword) => keyword === 'area = 2048' && keywordMatch('area = 2048', keyword)),
+  s4q18AreaJnpMisconceptions.some((keyword) => keyword === 'area is 2048' && keywordMatch('area is 2048', keyword)),
   's4q18 Area(JNP) should still catch contextual 2048 wrong-area wording'
+);
+assert.equal(
+  s4q18AreaJnpMisconceptions.some((keyword) => keywordMatch('Area JNP = 2048*tan20', keyword)),
+  false,
+  's4q18 Area(JNP) misconceptions must not block the exact tangent-equivalent area form'
+);
+assert.ok(
+  s4q18AreaJnpMisconceptions.some((keyword) => keyword === '1/2 * 68.11 * 64 * sin(70' && keywordMatch('I used 1/2 * 68.11 * 64 * sin(70°)', keyword)),
+  's4q18 Area(JNP) should correct the reversed-side wrong 70-degree area setup'
+);
+assert.ok(
+  s4q18AreaJnpEn.some((keyword) => keyword === '2048*tan20' && keywordMatch('Area JNP = 2048*tan20', keyword)),
+  's4q18 Area(JNP) should accept the exact tangent-equivalent area form'
+);
+assert.ok(
+  s4q18SumGroup1En.some((keyword) => keyword === '2048*tan(20°) + 1012.5√3' && keywordMatch('Group 1 = 2048*tan(20°) + 1012.5√3', keyword)),
+  's4q18 Group 1 should accept exact symbolic sum with tangent and radical forms'
+);
+assert.ok(
+  s4q18SumGroup1En.some((keyword) => keyword === '2048*tan20 + (2025√3)/2' && keywordMatch('Group 1 = 2048*tan20 + (2025√3)/2', keyword)),
+  's4q18 Group 1 should accept exact symbolic sum with VTS half-radical form'
+);
+assert.ok(
+  s4q18CompareEn.some((keyword) => keyword === '2709.25 > 2499.14' && keywordMatch('Group 2 = 2709.25 > 2499.14, so group 2 has the larger area', keyword)),
+  's4q18 final comparison should accept rounded JPV-to-1040 totals and natural larger-area wording'
 );
 assert.ok(
   Object.keys(s4q17.concepts.sets_angle_d_sine_law.misconceptions).some((keyword) => keyword === 'sin(D) = 0.55' && keywordMatch('sin(D) = 0.55', keyword)),

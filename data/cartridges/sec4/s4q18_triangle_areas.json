@@ -286,6 +286,10 @@
           "1/2 * 64 * (64 / sin70) * sin20",
           "4096 * sin20 / (2 * sin70)",
           "4096 * tan20 / 2",
+          "2048 * tan20",
+          "2048*tan20",
+          "2048 * tan(20",
+          "2048*tan(20",
           "64/tan(70",
           "64 / tan(70",
           "JN = 64/tan",
@@ -297,7 +301,6 @@
           "64 * 23.32 / 2",
           "64 times 23.3 divided by 2",
           "64 * 23.3 / 2",
-          "base times height divided by 2",
           "32 * 23.3",
           "32*23.3",
           "745.6",
@@ -339,6 +342,10 @@
           "1/2 * 64 * (64 / sin70) * sin20",
           "4096 * sin20 / (2 * sin70)",
           "4096 * tan20 / 2",
+          "2048 * tan20",
+          "2048*tan20",
+          "2048 * tan(20",
+          "2048*tan(20",
           "JP * NP * sin(20",
           "JP * 64 * sin(20",
           "64/tan(70",
@@ -373,6 +380,10 @@
         "en": "Angle NPJ = 180−90−70 = 20°.\nArea(JNP) = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
         "fr": "Angle NPJ = 180−90−70 = 20°.\nAire(JNP) = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
       },
+      "recovery_scaffold": {
+        "en": "Checkpoint: for Area(JNP), use JP ≈ 68.11, NP = 64, and the included angle at P = 20°. Write the expression (64)(68.11)sin(20°)/2 and then its value.",
+        "fr": "Point de contrôle : pour Aire(JNP), utilise JP ≈ 68,11, NP = 64 et l'angle compris en P = 20°. Écris l'expression (64)(68,11)sin(20°)/2 puis sa valeur."
+      },
       "numeric_validation": {
         "expected": 745.44,
         "tolerance": 10,
@@ -390,6 +401,10 @@
         "1/2 * 64 * 68.11 * sin(70": {
           "en": "For the area of triangle JNP, use the included angle between JP and NP. Since the right angle is at N and angle J is 70°, the included angle at P is 20°, not 70°.",
           "fr": "Pour l'aire du triangle JNP, utilise l'angle compris entre JP et NP. Comme l'angle droit est en N et l'angle J vaut 70°, l'angle compris en P vaut 20°, pas 70°."
+        },
+        "1/2 * 68.11 * 64 * sin(70": {
+          "en": "For the area of triangle JNP, use the included angle between JP and NP. JP and NP meet at P, so the included angle is 20°, not the 70° angle at J.",
+          "fr": "Pour l'aire du triangle JNP, utilise l'angle compris entre JP et NP. JP et NP se rencontrent en P, donc l'angle compris vaut 20°, pas l'angle de 70° en J."
         },
         "area = 2047": {
           "en": "That uses 70° as the included angle. For triangle JNP, the included angle between JP and NP is 20°, so the area is about 745.44 cm².",
@@ -431,17 +446,45 @@
           "en": "Careful: multiplying 68.1 by sin(70°) just returns the 64 cm side. For Area(JNP), use JP ≈ 68.11 and NP = 64 with the included angle 20°: (64)(68.11)sin(20°)/2.",
           "fr": "Attention : multiplier 68,1 par sin(70°) redonne simplement le côté de 64 cm. Pour l'aire de JNP, utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2."
         },
-        "area = 2048": {
+        "area is 2048": {
           "en": "2048 assumes the two legs are both 64 cm. They are not. Use the two known sides JP ≈ 68.11 and NP = 64 with the included 20° angle: (64)(68.11)sin(20°)/2 ≈ 745.44.",
           "fr": "2048 suppose que les deux côtés perpendiculaires mesurent tous les deux 64 cm. Ce n'est pas le cas. Utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2 ≈ 745,44."
         },
-        "area jnp = 2048": {
+        "area jnp is about 2048": {
+          "en": "2048 assumes the two legs are both 64 cm. They are not. Use the two known sides JP ≈ 68.11 and NP = 64 with the included 20° angle: (64)(68.11)sin(20°)/2 ≈ 745.44.",
+          "fr": "2048 suppose que les deux côtés perpendiculaires mesurent tous les deux 64 cm. Ce n'est pas le cas. Utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2 ≈ 745,44."
+        },
+        "area jnp ≈ 2048": {
+          "en": "2048 assumes the two legs are both 64 cm. They are not. Use the two known sides JP ≈ 68.11 and NP = 64 with the included 20° angle: (64)(68.11)sin(20°)/2 ≈ 745.44.",
+          "fr": "2048 suppose que les deux côtés perpendiculaires mesurent tous les deux 64 cm. Ce n'est pas le cas. Utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2 ≈ 745,44."
+        },
+        "area ≈ 2048": {
+          "en": "2048 assumes the two legs are both 64 cm. They are not. Use the two known sides JP ≈ 68.11 and NP = 64 with the included 20° angle: (64)(68.11)sin(20°)/2 ≈ 745.44.",
+          "fr": "2048 suppose que les deux côtés perpendiculaires mesurent tous les deux 64 cm. Ce n'est pas le cas. Utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2 ≈ 745,44."
+        },
+        "area = 2048 cm": {
+          "en": "2048 assumes the two legs are both 64 cm. They are not. Use the two known sides JP ≈ 68.11 and NP = 64 with the included 20° angle: (64)(68.11)sin(20°)/2 ≈ 745.44.",
+          "fr": "2048 suppose que les deux côtés perpendiculaires mesurent tous les deux 64 cm. Ce n'est pas le cas. Utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2 ≈ 745,44."
+        },
+        "area jnp = 2048 cm": {
           "en": "2048 assumes the two legs are both 64 cm. They are not. Use the two known sides JP ≈ 68.11 and NP = 64 with the included 20° angle: (64)(68.11)sin(20°)/2 ≈ 745.44.",
           "fr": "2048 suppose que les deux côtés perpendiculaires mesurent tous les deux 64 cm. Ce n'est pas le cas. Utilise JP ≈ 68,11 et NP = 64 avec l'angle compris de 20° : (64)(68,11)sin(20°)/2 ≈ 745,44."
         },
         "5623": {
           "en": "That result comes from the wrong JP length. With JP ≈ 68.11 and angle NPJ = 20°, Area(JNP) is about 745.44 cm².",
           "fr": "Ce résultat vient d'une mauvaise longueur pour JP. Avec JP ≈ 68,11 et l'angle NPJ = 20°, Aire(JNP) vaut environ 745,44 cm²."
+        },
+        "area JNP is like 2141": {
+          "en": "2141 is too large for Area(JNP). Use the included angle at P: Area(JNP) = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
+          "fr": "2141 est trop grand pour Aire(JNP). Utilise l'angle compris en P : Aire(JNP) = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
+        },
+        "area JNP is 2141": {
+          "en": "2141 is too large for Area(JNP). Use the included angle at P: Area(JNP) = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
+          "fr": "2141 est trop grand pour Aire(JNP). Utilise l'angle compris en P : Aire(JNP) = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
+        },
+        "area JNP = 2141": {
+          "en": "2141 is too large for Area(JNP). Use the included angle at P: Area(JNP) = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
+          "fr": "2141 est trop grand pour Aire(JNP). Utilise l'angle compris en P : Aire(JNP) = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
         }
       }
     },
@@ -637,7 +680,14 @@
           "745.44 + 1753.70",
           "745.4 + 1753.7",
           "741 + 1755",
-          "2496"
+          "2496",
+          "2048*tan20 + 1012.5√3",
+          "2048 * tan20 + 1012.5√3",
+          "2048*tan(20°) + 1012.5√3",
+          "2048 * tan(20°) + 1012.5√3",
+          "2048*tan20 + 1012.5 sqrt(3)",
+          "2048*tan20 + (2025√3)/2",
+          "2048 * tan20 + (2025√3)/2"
         ],
         "fr": [
           "2499",
@@ -656,7 +706,14 @@
           "745,1 + 1753,7",
           "745,28 + 1753,65",
           "745,44 + 1753,70",
-          "745,4 + 1753,7"
+          "745,4 + 1753,7",
+          "2048*tan20 + 1012,5√3",
+          "2048 * tan20 + 1012,5√3",
+          "2048*tan(20°) + 1012,5√3",
+          "2048 * tan(20°) + 1012,5√3",
+          "2048*tan20 + 1012,5 sqrt(3)",
+          "2048*tan20 + (2025√3)/2",
+          "2048 * tan20 + (2025√3)/2"
         ]
       },
       "depends_on": [
@@ -673,6 +730,36 @@
         "expected": 2499.14,
         "tolerance": 12,
         "feedback_if_wrong": "Group 1 is Area(JNP) + Area(VTS) = 745.44 + 1753.70 ≈ 2499.14."
+      },
+      "misconceptions": {
+        "area JNP + area VTS = 2265.6": {
+          "en": "Your JNP area is close, but the VTS area is not 1520. Use Area(VTS) = 1/2 × 45 × 90 × sin(60°) ≈ 1753.70, then add it to Area(JNP) ≈ 745.44.",
+          "fr": "Ton aire de JNP est proche, mais l'aire de VTS n'est pas 1520. Utilise Aire(VTS) = 1/2 × 45 × 90 × sin(60°) ≈ 1753,70, puis additionne-la avec Aire(JNP) ≈ 745,44."
+        },
+        "745.6 + 1520": {
+          "en": "The 1520 for VTS came from the wrong area calculation. Recalculate VTS with the included-angle formula: 1/2 × 45 × 90 × sin(60°) ≈ 1753.70, then add to about 745.44.",
+          "fr": "Le 1520 pour VTS vient d'un mauvais calcul d'aire. Recalcule VTS avec la formule de l'angle inclus : 1/2 × 45 × 90 × sin(60°) ≈ 1753,70, puis additionne avec environ 745,44."
+        },
+        "sum is like 2266": {
+          "en": "2266 uses the wrong VTS area. Keep Area(JNP) ≈ 745.44, but replace VTS with 1/2 × 45 × 90 × sin(60°) ≈ 1753.70 before adding.",
+          "fr": "2266 utilise une mauvaise aire de VTS. Garde Aire(JNP) ≈ 745,44, mais remplace VTS par 1/2 × 45 × 90 × sin(60°) ≈ 1753,70 avant d'additionner."
+        },
+        "2141.1 + 1753.7": {
+          "en": "The VTS area is good, but 2141.1 is not Area(JNP). Recompute JNP with the included 20° angle: Area(JNP) ≈ 745.44, so Group 1 ≈ 745.44 + 1753.70 = 2499.14.",
+          "fr": "L'aire de VTS est bonne, mais 2141,1 n'est pas l'aire de JNP. Recalcule JNP avec l'angle compris de 20° : Aire(JNP) ≈ 745,44, donc le groupe 1 ≈ 745,44 + 1753,70 = 2499,14."
+        },
+        "group 1 = 3894.8": {
+          "en": "3894.8 uses an incorrect JNP area. Group 1 should use Area(JNP) ≈ 745.44 and Area(VTS) ≈ 1753.70, giving about 2499.14 cm².",
+          "fr": "3894,8 utilise une aire de JNP incorrecte. Le groupe 1 doit utiliser Aire(JNP) ≈ 745,44 et Aire(VTS) ≈ 1753,70, ce qui donne environ 2499,14 cm²."
+        },
+        "sum group 1 = 3894.8": {
+          "en": "3894.8 uses an incorrect JNP area. Group 1 should use Area(JNP) ≈ 745.44 and Area(VTS) ≈ 1753.70, giving about 2499.14 cm².",
+          "fr": "3894,8 utilise une aire de JNP incorrecte. Le groupe 1 doit utiliser Aire(JNP) ≈ 745,44 et Aire(VTS) ≈ 1753,70, ce qui donne environ 2499,14 cm²."
+        },
+        "group 1 is 3894.8": {
+          "en": "3894.8 uses an incorrect JNP area. Group 1 should use Area(JNP) ≈ 745.44 and Area(VTS) ≈ 1753.70, giving about 2499.14 cm².",
+          "fr": "3894,8 utilise une aire de JNP incorrecte. Le groupe 1 doit utiliser Aire(JNP) ≈ 745,44 et Aire(VTS) ≈ 1753,70, ce qui donne environ 2499,14 cm²."
+        }
       },
       "recovery_scaffold": {
         "en": "Checkpoint: Group 1 is only Area(JNP) + Area(VTS). Use the two triangle areas you already found; do not start a new triangle yet. Write one line for that sum.",
@@ -951,8 +1038,16 @@
           "last angle at p",
           "angle at p is 39.7",
           "p is 39.7",
+          "angle at p is 39.4",
+          "p is 39.4",
+          "angle jpv is 39.4",
+          "angle jpv = 39.4",
+          "jpv is 39.4",
+          "jpv = 39.4",
           "180 - 96 - 44.3",
           "180 - 96 - 44.3 = 39.7",
+          "180 - 96 - 44.6",
+          "180 - 96 - 44.6 = 39.4",
           "thats the angle we need for area",
           "that's the angle we need for area",
           "sin(angle jpv)",
@@ -988,8 +1083,16 @@
           "dernier angle en p",
           "angle en p est 39,7",
           "p est 39,7",
+          "angle en p est 39,4",
+          "p est 39,4",
+          "angle jpv est 39,4",
+          "angle jpv = 39,4",
+          "jpv est 39,4",
+          "jpv = 39,4",
           "180 - 96 - 44,3",
           "180 - 96 - 44,3 = 39,7",
+          "180 - 96 - 44,6",
+          "180 - 96 - 44,6 = 39,4",
           "c'est l'angle nécessaire pour l'aire",
           "sin(angle jpv)",
           "sin de angle jpv",
@@ -1086,16 +1189,8 @@
           "1038.7",
           "1036.9",
           "1037",
-          "1638.2",
-          "39.37",
-          "39.4",
-          "39.6",
-          "angle jpv = 39",
-          "jpv = 39.37",
           "sin(39.6",
           "68.11 * 47.85",
-          "3260.07",
-          "2076.5",
           "sin(39.3",
           "sin(39",
           "sin 39",
@@ -1120,16 +1215,8 @@
           "1038,7",
           "1036,9",
           "1037",
-          "1638,2",
-          "39,37",
-          "39,4",
-          "39,6",
-          "angle jpv = 39",
-          "jpv = 39,37",
           "sin(39,6",
           "68,11 * 47,85",
-          "3260,07",
-          "2076,5",
           "sin(39,3",
           "sin(39",
           "sin 39",
@@ -1239,6 +1326,18 @@
           "en": "JP and PV meet at P, so the included angle for those sides is angle JPV, not the 96° angle at V. Find angle JPV first.",
           "fr": "JP et PV se rencontrent en P, donc l'angle compris pour ces côtés est l'angle JPV, pas l'angle de 96° en V. Trouve d'abord l'angle JPV."
         },
+        "0.5 * jp * pv * sin(96": {
+          "en": "The 96° angle is at V, not between JP and PV. Since JP and PV meet at P, use angle JPV (about 39.37°) in the area formula.",
+          "fr": "L'angle de 96° est en V, pas entre JP et PV. Comme JP et PV se rencontrent en P, utilise l'angle JPV (environ 39,37°) dans la formule d'aire."
+        },
+        "1/2 * jp * pv * sin(96": {
+          "en": "The 96° angle is at V, not between JP and PV. Since JP and PV meet at P, use angle JPV (about 39.37°) in the area formula.",
+          "fr": "L'angle de 96° est en V, pas entre JP et PV. Comme JP et PV se rencontrent en P, utilise l'angle JPV (environ 39,37°) dans la formule d'aire."
+        },
+        "jp * pv * sin(96": {
+          "en": "The 96° angle is at V, not between JP and PV. Since JP and PV meet at P, use angle JPV (about 39.37°) in the area formula.",
+          "fr": "L'angle de 96° est en V, pas entre JP et PV. Comme JP et PV se rencontrent en P, utilise l'angle JPV (environ 39,37°) dans la formule d'aire."
+        },
         "1629": {
           "en": "That area uses sin(96°) with sides JP and PV. Since JP and PV meet at P, the included angle is JPV ≈ 39.37°, giving Area(JPV) ≈ 1039.27 cm².",
           "fr": "Cette aire utilise sin(96°) avec les côtés JP et PV. Comme JP et PV se rencontrent en P, l'angle compris est JPV ≈ 39,37°, ce qui donne Aire(JPV) ≈ 1 039,27 cm²."
@@ -1303,7 +1402,9 @@
           "1669.25 + 1039.27",
           "2709.6",
           "2709.85",
+          "2709.25",
           "2710",
+          "2709.25 > 2499.14",
           "2708.84 > 2498.95",
           "2708.8 > 2498.9",
           "vps + jpv",
@@ -1314,8 +1415,13 @@
           "jpv + vps is greater",
           "area of jpv and vps is greater",
           "second group is greater",
+          "second group has the larger area",
+          "second group has a larger area",
           "group 2 is bigger",
           "group 2 is greater",
+          "group 2 has the larger area",
+          "group 2 has a larger area",
+          "group 2 has greater area",
           "vps + jpv is greater"
         ],
         "fr": [
@@ -1334,7 +1440,9 @@
           "1669,25 + 1039,27",
           "2709,6",
           "2709,85",
+          "2709,25",
           "2710",
+          "2709,25 > 2499,14",
           "2708,84 > 2498,95",
           "2708,8 > 2498,9",
           "vps + jpv",
@@ -1345,8 +1453,12 @@
           "jpv + vps est plus grande",
           "aire de jpv et vps est plus grande",
           "deuxième groupe est plus grand",
+          "deuxième groupe a la plus grande aire",
+          "deuxième groupe a une plus grande aire",
           "groupe 2 est plus gros",
           "groupe 2 est plus grand",
+          "groupe 2 a la plus grande aire",
+          "groupe 2 a une plus grande aire",
           "vps + jpv est plus grand"
         ]
       },

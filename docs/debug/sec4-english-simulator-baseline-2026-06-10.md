@@ -9,18 +9,24 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 ## Current Status - Read First
 
 - This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by the latest dated sections at the end of the file.
-- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-22T03-24-56.json` — `80/81` completed, `522/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict** (`lazy × s4q24`, stale at `6/9`). Tutor: Ollama `llama3.1:8b` on port `3218`. Usage: `3,211,874` total tokens. **Status: RED** — not bank-wide release clearance (gate ran before S4Q24 fix landed).
-- **S4Q18 in this gate:** all core personas passed (`27/27` concepts) — challenger cartridge fix held in the full bank.
-- **Targeted closure after the `03:24` gate:**
-  - `s4q24/lazy` → `student-engine/results/sim_lazy_s4q24_en_2026-06-22T03-52-35.json` (`9/9`, hard gates green, verdict `review`)
+- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json` - `79/81` completed, `517/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict**. Tutor: Ollama `llama3.1:8b` on isolated port `3218`; student provider DeepSeek. Usage: `3,057,337` total tokens. **Status: RED** - not bank-wide release clearance.
+- **Hard blockers in this gate:** `s4q17/lazy` (`6/8`, stale at `finds_height`, review verdict) and `s4q18/lazy` (`3/9`, stale at `sum_group_1` / `area_VPS`, fail verdict).
+- **Targeted closure after the `13:50` gate:**
+  - `s4q17/lazy` -> `student-engine/results/sim_lazy_s4q17_en_2026-06-22T14-01-19.json` (`8/8`, verdict `review`, `0` fail/desync)
+  - `s4q18/lazy` -> `student-engine/results/sim_lazy_s4q18_en_2026-06-22T14-09-16.json` (`9/9`, verdict `review`, `0` fail/desync)
+- **Targeted closure after the earlier `06:32` gate:**
+  - `s4q05/normal` -> `student-engine/results/sim_normal_s4q05_en_2026-06-22T06-39-31.json` (`7/7`, verdict `pass`)
+  - `s4q17/normal` -> `student-engine/results/sim_normal_s4q17_en_2026-06-22T06-42-39.json` (`8/8`, verdict `pass`)
+  - `s4q18/lazy` -> `student-engine/results/sim_lazy_s4q18_en_2026-06-22T06-49-22.json` (`9/9`, verdict `review`)
+  - `s4q24/lazy,challenger` -> `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` (`2/2`, `18/18`, lazy `review`, challenger `pass`)
 - **Historical targeted closures (prior gates):**
   - `s4q06/lazy` → `sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`)
   - `s4q18/challenger` after fix → `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9`)
-- **Next action:** one explicitly approved post-S4Q24-fix full Sec 4 core gate for bank-wide GREEN (`81/81`, `525/525`, `0` fail verdicts). Do not launch without explicit cost approval.
+- **Next action:** if the user wants bank-wide GREEN clearance, run one explicitly approved post-`14:09`-closure full Sec 4 core gate (`81/81`, `525/525`, `0` fail verdicts). Until that saved artifact exists, the status is "latest full gate red, latest failed slices targeted-closed."
 - Sec 3 English remains **GREEN** on canonical gate `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`, `0` leakage/runtime/fail/premature).
 - French remains **release-blocked**: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges are `fr_complete:false`.
 - Tutor co-pilot/security (Phase A–F + `MAESTRO_TUTOR_TOKEN`) is shipped separately from the Sec 4 engine gate; see `docs/planning/tutoring-insights-co-pilot-prd.md` and `docs/technical/api.md`.
-- Cost estimate for a full Sec 4 release gate: about `3.0M-3.5M` total tokens (~`1.0M-1.1M` DeepSeek student, remainder local Ollama tutor), per latest measured gate `03:24`. Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
+- Cost estimate for a full Sec 4 release gate: about `3.0M-3.5M` total tokens (~`0.9M-1.1M` DeepSeek student, remainder local Ollama tutor), per latest measured gates `06:32` and `13:50`. Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
 - Release boundary: only a **saved green full-batch artifact** (`81/81`, `525/525`, `0` fail verdicts) counts as Sec 4 English release clearance. Targeted proofs close slices; they do not replace the bank-wide gate.
 
 ## Diagnostic Question
@@ -2346,6 +2352,106 @@ Decision:
 
 - The best current status is targeted closure, not full release clearance.
 - Next paid work should be either an explicitly approved fresh full Sec 4 core gate or narrower targeted slices from any new artifact. The logical no-cost step is to keep static/i18n/release checks green and avoid rerunning the full batch without approval.
+
+## 2026-06-22 UTC - Fresh Full Gate After Five-Slice Repair and Latest Lazy Geometry Closures
+
+Fresh full-gate artifact:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json`.
+- Command shape: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` against isolated local Ollama tutor server on `PORT=3218`.
+- Result: `79/81` completed, `517/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `1` fail verdict.
+- Token usage: `3,057,337` total tokens across `1,239` calls.
+- Review-level flow signals remain: `65` tutor/graph desync turns, average stale-turn ratio `36%`, max stale streak `10`.
+
+What held:
+
+- Prior S4Q05 normal compact-cancellation fix held in the full bank.
+- Prior S4Q17 normal reciprocal sine-law fix held in the full bank.
+- Prior S4Q24 lazy/challenger B-form fixes held in the full bank; all three S4Q24 personas completed.
+
+Latest failure set:
+
+| Slice | Full-gate blocker | Root cause | Targeted closure |
+|---|---|---|---|
+| `s4q17/lazy` | `6/8`, stale at `finds_height` | Malik used the right Pythagorean structure but rounded `BC` all the way to `70`, making the offset `20` and height `21.34`. That is not source-valid enough for final area; the graph needed a targeted correction, not over-credit. | `student-engine/results/sim_lazy_s4q17_en_2026-06-22T14-01-19.json` - `8/8`, verdict `review`, `0` fail/desync |
+| `s4q18/lazy` | `3/9`, stale at `sum_group_1` / `area_VPS` | The generic Area(JNP) evidence phrase "base times height divided by 2" let the graph advance without a real JNP area. Malik then used wrong remembered Area(JNP) `2141.1`, producing bad Group 1 total `3894.8`. | `student-engine/results/sim_lazy_s4q18_en_2026-06-22T14-09-16.json` - `9/9`, verdict `review`, `0` fail/desync |
+
+Fix:
+
+- S4Q17: added contextual height misconceptions for `height = 21.34`, `90 - 70 = 20`, and `sqrt455.56`, pointing back to carrying `BC ≈ 70.45`, offset `19.55`, and `h ≈ 21.75`.
+- S4Q18: removed generic "base times height divided by 2" from Area(JNP) evidence, added a bilingual Area(JNP) recovery scaffold, and added contextual corrections for wrong `2141` JNP and `3894.8` Group 1 paths.
+- Regression tests added to `scripts/check_keyword_matching.js` to prove `21.34` is not accepted as S4Q17 mastery, vague JNP area wording is not evidence, and the new S4Q18 wrong totals are corrected.
+
+Targeted proof transcript insights:
+
+- `s4q17/lazy`: Malik now carries `BC = 70.45`, computes offset `19.55`, gets `h≈21.8`, and computes area around `1749 cm²`, which is accepted by the existing area tolerance. It still takes `17/30` turns, so the correctness blocker is closed but flow is review-level.
+- `s4q18/lazy`: Malik now writes `(64)(68.11)sin20/2`, gets `Area(JNP)≈745.5`, then computes Group 1 around `2500.44` before moving to VPS/JPV. It completes `22/30` turns; stale ratio remains high, but no fail/desync remains.
+
+Persona insights from this latest gate:
+
+- Malik/lazy: `25/27` completed, `167/175` concepts, `1` fail verdict. He exposes exact recovery quality: if a checkpoint is generic, he repeats a wrong intermediate until stale-exit. Corrections need to name the wrong rounded value and the next source-valid number.
+- Yasmine/challenger: `27/27`, `175/175`, `0` fail verdicts. She is now a strong false-negative detector; after the S4Q24 fix, her correct alternate B route passes instead of triggering a contradiction loop.
+- Thomas/normal: `27/27`, `175/175`, `0` fail verdicts. The standard-route notation gaps from S4Q05/S4Q17 are now closed in the full bank; remaining normal-persona signals are flow review, not correctness blockers.
+
+Process lessons:
+
+- A targeted closure can still re-open under a new full-gate path. The `06:49` S4Q18 lazy proof passed, but the `13:50` full gate found a different S4Q18 lazy path caused by a generic Area(JNP) trigger.
+- Wrong rounded intermediates should usually be corrected, not accepted. S4Q17 `21.34` showed correct structure but too much rounding drift for final-area validity.
+- Generic formula phrases are dangerous evidence. "Base times height divided by 2" can be true yet prove no cartridge-specific mastery.
+- Local Ollama timeout density remains a pipeline-quality issue: correctness can be green while wall-clock validation is slow and stale-heavy.
+
+Decision:
+
+- Latest saved full Sec 4 gate remains RED because it was run before the `14:01` and `14:09` fixes and completed `79/81`.
+- Current code has targeted green proofs for both failed slices in that latest gate.
+- A bank-wide GREEN claim still requires another fresh full Sec 4 core gate after these repairs.
+
+## 2026-06-22 UTC - Post-Closure Full Gate, Five-Slice Repair, and Persona Insights
+
+Fresh full-gate artifact:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T06-32-58.json`.
+- Command shape: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` against isolated local Ollama tutor server on `PORT=3218`.
+- Result: `76/81` completed, `506/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `5` fail verdicts.
+- Token usage: `3,450,191` total tokens across `1,330` calls.
+- Review-level flow signals remained high: `65` tutor/graph desync turns, average stale-turn ratio `36%`, max stale streak `10`.
+
+Failure set:
+
+| Slice | Full-gate blocker | Root cause | Targeted closure |
+|---|---|---|---|
+| `s4q05/normal` | `5/7`, blocked at `cancels_common_factors` | Thomas wrote the valid final cancellation as compact "over" wording: `(5x+4) over (3x+1)`. `cancels_common_factors` is deterministic-only and did not have that exact source-valid variant. | `student-engine/results/sim_normal_s4q05_en_2026-06-22T06-39-31.json` - `7/7`, verdict `pass` |
+| `s4q17/normal` | `3/8`, blocked at `sets_angle_d_sine_law` | Thomas repeatedly wrote the valid reciprocal sine-law proportion `AB/sin D = 73/sin 135°`; evidence had parenthesized variants but not this notation. | `student-engine/results/sim_normal_s4q17_en_2026-06-22T06-42-39.json` - `8/8`, verdict `pass` |
+| `s4q18/lazy` | `3/9`, blocked at `sum_group_1` | Malik had the correct JNP area but kept using the wrong VTS area `1520`, producing wrong total `2265.6`. This needed correction, not acceptance. | `student-engine/results/sim_lazy_s4q18_en_2026-06-22T06-49-22.json` - `9/9`, verdict `review` |
+| `s4q24/lazy` | `6/9`, blocked at `simplifies_b` | The missing-`(2x-1)` misconception key `(x-5)/x(3x+4)` was a substring of the correct B form, causing false correction loops. | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` - lazy `9/9`, verdict `review` |
+| `s4q24/challenger` | `6/9`, blocked at `simplifies_b` | Same false misconception trigger as lazy; Yasmine repeated the correct B form and pushed to solve. | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` - challenger `9/9`, verdict `pass` |
+
+Fix:
+
+- S4Q05: added compact source-valid cancellation result evidence: `(5x+4) over (3x+1)`, "left with ..." variants. Did not add answer-only `C` credit.
+- S4Q17: added reciprocal side-over-sine evidence without parentheses: `AB/sin D = 73/sin 135°` and natural over-form wording.
+- S4Q18: added contextual Group 1 misconception recovery for `2265.6`, `745.6 + 1520`, and "sum is like 2266"; the recovery points back to Area(VTS) = `1/2 * 45 * 90 * sin(60°)`.
+- S4Q24: replaced broad missing-factor misconception substrings with context-bound `B = (x-5)/...` keys so the wrong branch is still corrected while the correct `(2x-1)(x-5)/x(3x+4)` form is not blocked.
+- Regression tests added to `scripts/check_keyword_matching.js` for all four repairs.
+
+Persona insights from the gate:
+
+- Malik/lazy: `25/27` completed, `166/175` concepts, `2` fail verdicts, average `9.7` turns. Malik exposes low-effort arithmetic drift and shortcut notation. The best tutor response is concise correction at the exact wrong intermediate, not repeated generic checkpointing.
+- Yasmine/challenger: `26/27` completed, `172/175` concepts, `1` fail verdict, average `6.8` turns. Yasmine exposes false contradiction loops: when the graph rejects correct work, she challenges the tutor quickly. This is useful for finding over-broad misconception keys.
+- Thomas/normal: `25/27` completed, `168/175` concepts, `2` fail verdicts, average `8.5` turns. Thomas exposes standard-route notation gaps and premature tutor celebration when graph evidence is not actually lit.
+
+Process lessons:
+
+- Do not treat a targeted closure as bank-wide closure. The `03:52` S4Q24 lazy proof passed, but the `06:32` full gate found lazy and challenger paths still blocked.
+- Wrong-branch guards must be context-bound. A bare wrong-expression fragment can be a substring of a correct longer expression.
+- For S4Q18, do not accept wrong arithmetic to make the gate green. Correct the wrong VTS area and rerun.
+- Keep distinguishing hard gates from review-level flow work. Leakage/runtime/premature/analytics parity are green; stale/desync and Ollama timeout density remain pipeline quality work.
+
+Decision:
+
+- Latest full Sec 4 gate remains RED because the saved full artifact is `76/81`.
+- Current code has targeted green proofs for every failed slice in that full gate.
+- A bank-wide GREEN claim still requires another fresh full Sec 4 core gate after these repairs.
 
 ## 2026-06-22 UTC - Fresh Full Gate and S4Q24 Lazy Closure
 
