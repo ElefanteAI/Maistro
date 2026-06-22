@@ -42,13 +42,13 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
 | S4Q08 | Added source-solution-backed natural opener evidence such as upward trend and spread observations so the graph can advance before the final answer letter |
 | Tutor API auth | Tutor-only endpoints require `X-Maestro-Tutor-Token`; `MAESTRO_TUTOR_TOKEN` in `.env` or auto-generated on first boot (`b848ebf`) |
-| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-21T21-51-36.json` failed (`79/81`, `521/525`, `0` leakage/runtime/premature/analytics-parity, `1` fail verdict on `lazy×s4q06`). Targeted closures: `sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`), `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9` after cartridge fix). Second full gate in flight on port `3218` as of 2026-06-21 |
+| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-22T03-24-56.json` failed (`80/81`, `522/525`, `0` leakage/runtime/premature/analytics-parity, `1` fail on `lazy×s4q24`). S4Q18 held `27/27` in full gate. Targeted closure: `sim_lazy_s4q24_en_2026-06-22T03-52-35.json` (`9/9`). Bank-wide GREEN needs one post-fix full gate |
 | Verification | Sec 3 canonical gate green (`60/60`, `366/366`); Sec 3 llama smoke `sim_normal_s3q05_en_2026-06-21T18-03-34.json` (`5/5`); tutor co-pilot Phase A–F + auth smoke green; bank-wide Sec 4 clearance still requires a saved green full-batch artifact |
 | Docs | Current inventory docs now match the cartridges again: `47` cartridges, `309` concepts, `447` solution steps |
 
 ### Release Note
 
-Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`21-51-36`) is RED, targeted slices are green, and a second full gate was in flight on 2026-06-21. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
+Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`03-24-56`) is RED at `80/81`, the sole blocker (`s4q24/lazy`) is targeted-closed, and one post-S4Q24-fix full gate is required for bank-wide GREEN. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
 
 ---
 

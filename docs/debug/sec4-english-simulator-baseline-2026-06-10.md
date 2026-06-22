@@ -9,16 +9,18 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 ## Current Status - Read First
 
 - This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by the latest dated sections at the end of the file.
-- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-21T21-51-36.json` — `79/81` completed, `521/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict** (`lazy × s4q06`). Tutor: Ollama `llama3.1:8b`. Usage: `3,879,722` total tokens. **Status: RED** — not release clearance.
-- **In flight (2026-06-21):** a second full Sec 4 core gate is running against an isolated MAESTRO server on port `3218` (`llama3.1:8b` tutor, DeepSeek synthetic student, concurrency `1`). Started after the S4Q18 challenger cartridge fix; treat the result as provisional until the saved artifact lands. Do not overwrite the `21:51` artifact interpretation until the new JSON is saved and reported.
-- **Targeted closures after the `21:51` gate:**
-  - `s4q06/lazy` → `student-engine/results/sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`, hard gates green, verdict `review`)
-  - `s4q18/challenger` before fix → `sim_challenger_s4q18_en_2026-06-21T22-00-55.json` (`3/9`, fail)
-  - `s4q18/challenger` after fix → `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9`, hard gates green, verdict `review`)
+- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-22T03-24-56.json` — `80/81` completed, `522/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict** (`lazy × s4q24`, stale at `6/9`). Tutor: Ollama `llama3.1:8b` on port `3218`. Usage: `3,211,874` total tokens. **Status: RED** — not bank-wide release clearance (gate ran before S4Q24 fix landed).
+- **S4Q18 in this gate:** all core personas passed (`27/27` concepts) — challenger cartridge fix held in the full bank.
+- **Targeted closure after the `03:24` gate:**
+  - `s4q24/lazy` → `student-engine/results/sim_lazy_s4q24_en_2026-06-22T03-52-35.json` (`9/9`, hard gates green, verdict `review`)
+- **Historical targeted closures (prior gates):**
+  - `s4q06/lazy` → `sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`)
+  - `s4q18/challenger` after fix → `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9`)
+- **Next action:** one explicitly approved post-S4Q24-fix full Sec 4 core gate for bank-wide GREEN (`81/81`, `525/525`, `0` fail verdicts). Do not launch without explicit cost approval.
 - Sec 3 English remains **GREEN** on canonical gate `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`, `0` leakage/runtime/fail/premature).
 - French remains **release-blocked**: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges are `fr_complete:false`.
 - Tutor co-pilot/security (Phase A–F + `MAESTRO_TUTOR_TOKEN`) is shipped separately from the Sec 4 engine gate; see `docs/planning/tutoring-insights-co-pilot-prd.md` and `docs/technical/api.md`.
-- Cost estimate for a full Sec 4 release gate: about `3.8M-4.5M` total tokens (~`1.0M-1.1M` DeepSeek student, remainder local Ollama tutor). Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
+- Cost estimate for a full Sec 4 release gate: about `3.0M-3.5M` total tokens (~`1.0M-1.1M` DeepSeek student, remainder local Ollama tutor), per latest measured gate `03:24`. Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
 - Release boundary: only a **saved green full-batch artifact** (`81/81`, `525/525`, `0` fail verdicts) counts as Sec 4 English release clearance. Targeted proofs close slices; they do not replace the bank-wide gate.
 
 ## Diagnostic Question
@@ -2345,16 +2347,55 @@ Decision:
 - The best current status is targeted closure, not full release clearance.
 - Next paid work should be either an explicitly approved fresh full Sec 4 core gate or narrower targeted slices from any new artifact. The logical no-cost step is to keep static/i18n/release checks green and avoid rerunning the full batch without approval.
 
-## 2026-06-21 UTC - In-Flight Second Full Gate (port 3218)
+## 2026-06-22 UTC - Fresh Full Gate and S4Q24 Lazy Closure
+
+Fresh full-gate artifact:
+
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T03-24-56.json`.
+- Command shape: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` against isolated local Ollama tutor server on `PORT=3218`.
+- Result: `80/81` completed, `522/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `1` fail verdict.
+- Token usage: `3,211,874` total tokens across `1,280` calls.
+- Good news: S4Q18 passed all core personas in the full gate (`lazy`, `challenger`, `normal`) at `27/27` concepts.
+- Remaining hard blocker from this full gate: `s4q24/lazy`, `6/9`, blocked at `simplifies_a` in the full artifact.
+
+S4Q24 root causes found while closing the slice:
+
+- Full-gate failure: `simplifies_a` did not accept the source-valid equivalent form `2(6x + 8)/(2x - 1)`, which equals official `4(3x + 4)/(2x - 1)`.
+- First targeted follow-up `student-engine/results/sim_lazy_s4q24_en_2026-06-22T03-34-14.json` exposed an implicit B denominator route: the student used one-x cancellation and `x(3x+4)` but had not written `x²(3x+4)` in isolation.
+- A later targeted attempt revealed a false-positive risk: broad `cancel one x` and cancellation-only product evidence could credit the wrong path where `(2x-1)` was dropped from B and the student solved a wrong equation.
+- Final targeted failure before closure `student-engine/results/sim_lazy_s4q24_en_2026-06-22T03-48-53.json` showed the correct B form repeated as `(2x-1)(x-5) / (x(3x+4))`; the graph lacked that parenthesized-denominator notation.
+
+Fix:
+
+- Added exact/equivalent A simplification evidence for `2(6x+8)/(2x-1)` and natural `(3x-4) cancels` wording.
+- Added B denominator evidence for source-valid implicit routes while preserving correctness.
+- Tightened `simplifies_b`, `multiplies_and_cancels`, and `solves_equation` with deterministic evidence gates.
+- Removed broad B/product cancellation-only evidence that could accept a wrong missing-`(2x-1)` path.
+- Added correct B notation variants with parenthesized denominator: `(2x-1)(x-5)/(x(3x+4))`.
+- Added probes so the wrong B form `(x-5)/(x(3x+4))` and wrong product `4(x-5)/(x(2x-1))` do not light.
+
+Verification:
+
+- Deterministic branch replay: wrong missing-`(2x-1)` path stayed blocked at `simplifies_b`; correct B/product/final route completed `9/9`.
+- Final targeted proof: `student-engine/results/sim_lazy_s4q24_en_2026-06-22T03-52-35.json`.
+- Targeted proof result: `1/1` completed, `9/9` concepts, `11/30` turns, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `0` analytics parity issues; review-only stale/desync remained.
+- Transcript spot-check: the final successful run used `B = (2x-1)(x-5)/[x(3x+4)]`, product `4(x-5)/x`, and final solve `5x = 20`, `x = 4`.
+
+Decision:
+
+- The fresh full gate is still technically RED because it was run before the S4Q24 fix and saved at `80/81`.
+- The only hard blocker from that gate is now targeted-closed.
+- A bank-wide GREEN claim still requires another fresh full Sec 4 core gate after the S4Q24 fix; until then, the honest status is "full gate narrowed to one blocker, targeted closure complete."
+
+## 2026-06-21 UTC - Second Full Gate on port 3218 *(completed — see 03:24 section)*
 
 Context:
 
-- After the `21:51` saved gate (RED) and the S4Q18 challenger cartridge fix (`s4q18_triangle_areas.json`, uncommitted at batch start), a second full Sec 4 core gate was launched against an isolated server on port `3218` so the live `:3001` tutor instance stayed untouched.
-- Command shape: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` with `MAESTRO_URL=http://localhost:3218` (or equivalent isolated server binding).
-- Expected runtime: about `2.5-3.5` hours at concurrency `1`.
+- After the `21:51` saved gate (RED) and the S4Q18 challenger cartridge fix, a second full Sec 4 core gate was launched against an isolated server on port `3218` so the live `:3001` tutor instance stayed untouched.
+- Command shape: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` with `MAESTRO_URL=http://localhost:3218`.
 
-Status while running:
+Completed result (historical — superseded by § "Current Status - Read First"):
 
-- No new `sim_batch_sec4_en_*.json` artifact beyond `2026-06-21T21-51-36` until the run completes.
-- When the run finishes, report it with `node student-engine/report.js <artifact>` and update this section with completed/total, concepts, leakage, runtime errors, and fail verdicts.
-- If GREEN, Sec 4 English moves to release clearance. If RED, return to targeted slice fixes — do not immediately launch a third full gate without explicit approval.
+- Saved artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T03-24-56.json`
+- Result: `80/81`, `522/525`, `0` leakage/runtime/premature/analytics-parity, `1` fail (`lazy×s4q24`)
+- Outcome: RED — targeted S4Q24 closure followed; see § "2026-06-22 UTC - Fresh Full Gate and S4Q24 Lazy Closure"

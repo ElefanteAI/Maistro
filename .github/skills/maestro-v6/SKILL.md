@@ -18,7 +18,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
 - Sec 3 English release gate: GREEN — `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`)
-- Sec 4 English latest saved full gate: RED — `sim_batch_sec4_en_2026-06-21T21-51-36.json` (`79/81`, `521/525`, `1` fail). Authoritative status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First"
+- Sec 4 English latest saved full gate: RED — `sim_batch_sec4_en_2026-06-22T03-24-56.json` (`80/81`, `522/525`, `1` fail `lazy×s4q24`; sole blocker targeted-closed). Bank-wide GREEN needs one post-S4Q24-fix full gate. Authoritative status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First"
 - French rollout: shape-clean; all `47` cartridges `fr_complete:false` — release blocked
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
