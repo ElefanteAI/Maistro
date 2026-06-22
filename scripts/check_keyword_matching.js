@@ -132,6 +132,9 @@ const s4q19 = JSON.parse(
 const s4q24 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q24_rational_equation.json', import.meta.url), 'utf8')
 );
+const s4q26 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q26_parallelogram_proof.json', import.meta.url), 'utf8')
+);
 const s4q12 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q12_correlation_estimation.json', import.meta.url), 'utf8')
 );
@@ -165,8 +168,12 @@ const s4q17AngleDMisconceptions = Object.keys(s4q17.concepts.finds_angle_d.misco
 const s4q17HeightEn = s4q17.concepts.finds_height.evidence_keywords.en;
 const s4q17HeightMisconceptions = Object.keys(s4q17.concepts.finds_height.misconceptions || {});
 const s4q17AreaEn = s4q17.concepts.computes_area.evidence_keywords.en;
+const s4q19PointCEn = s4q19.concepts.finds_point_c.evidence_keywords.en;
+const s4q19PointCMisconceptions = Object.keys(s4q19.concepts.finds_point_c.misconceptions || {});
 const s4q19PointFEn = s4q19.concepts.finds_point_f.evidence_keywords.en;
 const s4q19PointFMisconceptions = Object.keys(s4q19.concepts.finds_point_f.misconceptions || {});
+const s4q26BeMisconceptions = Object.keys(s4q26.concepts.computes_be.misconceptions || {});
+const s4q26CeMisconceptions = Object.keys(s4q26.concepts.computes_ce_sine_law.misconceptions || {});
 const s4q24SimplifiesAEn = s4q24.concepts.simplifies_a.evidence_keywords.en;
 const s4q24FactorsBDenominatorEn = s4q24.concepts.factors_b_denominator.evidence_keywords.en;
 const s4q24SimplifiesBEn = s4q24.concepts.simplifies_b.evidence_keywords.en;
@@ -479,6 +486,31 @@ assert.ok(
   's4q17 height concept should correct the over-rounded BC=70 path'
 );
 assert.ok(
+  s4q19PointCEn.some((keyword) => keywordMatch('ok so if i set f(x) = 0, i get 0 = -0.25(x-1)² + 2.25 and x = 4', keyword)),
+  's4q19 point C should accept source-valid f(x)=0 zero route'
+);
+assert.ok(
+  s4q19PointCMisconceptions.some((keyword) => keywordMatch('find where the first parabola has a y-coordinate of 5', keyword)),
+  's4q19 point C should correct the y=5 connection misconception'
+);
+assert.ok(
+  s4q19PointCMisconceptions.some((keyword) => keywordMatch('derivatives should be equal at the connection point', keyword)),
+  's4q19 point C should correct the derivative-connection misconception'
+);
+assert.ok(
+  s4q19.concepts.finds_point_c.recovery_scaffold?.en?.includes('Checkpoint:'),
+  's4q19 point C should define English checkpoint recovery'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q19.concepts.finds_point_c,
+    'plug in x = 6 and compare to y = 5',
+    'en'
+  ),
+  false,
+  's4q19 point C must not credit the wrong x=6/y=5 connection route'
+);
+assert.ok(
   s4q19PointFEn.some((keyword) => keywordMatch('Set g(x) = 3, so 3 = -0.5(x - 7.5)^2 + 6.125 and x = 10.', keyword)),
   's4q19 point F should accept source-valid y=3 setup'
 );
@@ -524,6 +556,50 @@ assert.equal(
   s4q24MultipliesEn.some((keyword) => keywordMatch(`then it's 4(x-5) over x(2x-1)`, keyword)),
   false,
   's4q24 product concept must not credit the wrong x(2x-1) denominator'
+);
+assert.ok(
+  s4q24MultipliesEn.some((keyword) => keywordMatch('cancel the (3x-4) and (3x+4). left with 4(x-5) / x', keyword)),
+  's4q24 product concept should accept dual-cancel narration to 4(x-5)/x'
+);
+assert.equal(
+  s4q24MultipliesEn.some((keyword) => keywordMatch('A × B = (12x+16)(x-5) / x(3x+4)', keyword)),
+  false,
+  's4q24 product concept must not credit unsimplified challenger partial product'
+);
+assert.ok(
+  Object.keys(s4q24.concepts.multiplies_and_cancels.misconceptions).some(
+    (keyword) => keywordMatch('A × B = (12x+16)(x-5) / x(3x+4)', keyword)
+  ),
+  's4q24 product concept should correct unsimplified challenger partial product'
+);
+assert.ok(
+  s4q24.concepts.multiplies_and_cancels.recovery_scaffold?.en?.includes('Checkpoint:'),
+  's4q24 product concept should define English checkpoint recovery'
+);
+assert.ok(
+  s4q26BeMisconceptions.some((keyword) => keywordMatch('BC / sin(15°) = CE / sin(131°)', keyword)),
+  's4q26 BE step should correct BC-over-sin wrong-route setup'
+);
+assert.ok(
+  s4q26BeMisconceptions.some((keyword) => keywordMatch('BC is about 3.65', keyword)),
+  's4q26 BE step should correct using rounded BC before distance-formula BE'
+);
+assert.ok(
+  s4q26.concepts.computes_be.recovery_scaffold?.en?.includes('Checkpoint:'),
+  's4q26 BE step should define English checkpoint recovery'
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q26.concepts.computes_ce_sine_law,
+    'CE would be 14.09 times 0.755... that gives about 10.64',
+    'en'
+  ) != null,
+  true,
+  's4q26 CE step should correct wrong BC-route CE via reject_bands'
+);
+assert.ok(
+  s4q26CeMisconceptions.some((keyword) => keywordMatch('3.65 divided by 0.259', keyword)),
+  's4q26 CE step should correct BC-over-sin(15) arithmetic route'
 );
 assert.equal(
   s4q24.concepts.simplifies_b.llm_judge_requires_evidence,

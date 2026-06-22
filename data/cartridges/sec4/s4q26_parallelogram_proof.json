@@ -576,7 +576,23 @@
         "√13 times sin(34": {
           "en": "Using √13 as the known side for CE depends on a rounded BC value. Use the source route instead: compute BE from B and E, then use BE/sin(131°) = CE/sin(34°).",
           "fr": "Utiliser √13 comme côté connu pour CE dépend d’une valeur arrondie de BC. Utilise plutôt la démarche de la source : calcule BE avec B et E, puis utilise BE/sin(131°) = CE/sin(34°)."
+        },
+        "BC / sin(15": {
+          "en": "Do not use BC as the known side for the sine law here. First compute BE with the distance formula from B(2, 5) and E(12, 1). What is BE?",
+          "fr": "N'utilise pas BC comme côté connu pour la loi des sinus ici. Calcule d'abord BE avec la formule de distance entre B(2, 5) et E(12, 1). Quelle est la valeur de BE ?"
+        },
+        "BC is about 3.65": {
+          "en": "BC ≈ 3.65 is from cosine law, but BE is a separate coordinate distance. Use B(2, 5) and E(12, 1) in the distance formula first. What is BE?",
+          "fr": "BC ≈ 3,65 vient de la loi des cosinus, mais BE est une distance de coordonnées distincte. Utilise d'abord B(2, 5) et E(12, 1) dans la formule de distance. Quelle est la valeur de BE ?"
+        },
+        "3.65 divided by 0.259": {
+          "en": "That sine-law setup uses rounded BC instead of BE. Compute BE from B and E with the distance formula before using sine law in triangle BCE.",
+          "fr": "Cette mise en place de la loi des sinus utilise BC arrondi au lieu de BE. Calcule BE avec B et E via la formule de distance avant d'utiliser la loi des sinus dans le triangle BCE."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: before sine law in triangle BCE, find BE with the distance formula from B(2, 5) and E(12, 1). What is BE?",
+        "fr": "Point de contrôle : avant la loi des sinus dans le triangle BCE, trouve BE avec la formule de distance entre B(2, 5) et E(12, 1). Quelle est la valeur de BE ?"
       }
     },
     "computes_ce_sine_law": {
@@ -629,6 +645,39 @@
       "formula_explanation": {
         "en": "In △BCE, ∠BCE = 131°, ∠CBE = 34°\nBE/sin(131°) = CE/sin(34°)\nCE = 10.77 × sin(34°)/sin(131°)\n≈ 10.77 × 0.559/0.755\n≈ 7.98 ≈ 8",
         "fr": "Dans △BCE, ∠BCE = 131°, ∠CBE = 34°\nBE/sin(131°) = CE/sin(34°)\nCE = 10,77 × sin(34°)/sin(131°)\n≈ 10,77 × 0,559/0,755\n≈ 7,98 ≈ 8"
+      },
+      "misconceptions": {
+        "BC / sin(15": {
+          "en": "That sine-law setup uses BC as the known side, which gives CE around 10–11. Use BE from the distance formula instead: BE/sin(131°) = CE/sin(34°).",
+          "fr": "Cette mise en place utilise BC comme côté connu, ce qui donne CE autour de 10–11. Utilise plutôt BE de la formule de distance : BE/sin(131°) = CE/sin(34°)."
+        },
+        "3.65 divided by 0.259": {
+          "en": "That uses rounded BC instead of BE. Compute BE from B(2, 5) and E(12, 1), then pair BE with angle 131° in the sine law.",
+          "fr": "Cela utilise BC arrondi au lieu de BE. Calcule BE avec B(2, 5) et E(12, 1), puis associe BE à l'angle de 131° dans la loi des sinus."
+        },
+        "CE would be 14.09": {
+          "en": "CE ≈ 10.6 comes from using BC as the known side. The source route uses BE ≈ 10.77 opposite 131° to get CE ≈ 8.",
+          "fr": "CE ≈ 10,6 vient de l'utilisation de BC comme côté connu. La démarche source utilise BE ≈ 10,77 opposé à 131° pour obtenir CE ≈ 8."
+        }
+      },
+      "numeric_validation": {
+        "expected": 8,
+        "tolerance": 0.5,
+        "reject_bands": [
+          {
+            "min": 10,
+            "max": 11,
+            "feedback_if_wrong": {
+              "en": "CE around 10–11 comes from using BC as the known side. Compute BE from B(2, 5) and E(12, 1), then use BE/sin(131°) = CE/sin(34°).",
+              "fr": "CE autour de 10–11 vient de l'utilisation de BC comme côté connu. Calcule BE avec B(2, 5) et E(12, 1), puis utilise BE/sin(131°) = CE/sin(34°)."
+            }
+          }
+        ],
+        "feedback_if_wrong": "CE ≈ 8 from BE/sin(131°) = CE/sin(34°) with BE ≈ 10.77."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: use BE from the distance formula, not rounded BC. In triangle BCE, BE/sin(131°) = CE/sin(34°). What is CE?",
+        "fr": "Point de contrôle : utilise BE de la formule de distance, pas BC arrondi. Dans le triangle BCE, BE/sin(131°) = CE/sin(34°). Quelle est la valeur de CE ?"
       }
     },
     "shows_bd_eq_ce": {

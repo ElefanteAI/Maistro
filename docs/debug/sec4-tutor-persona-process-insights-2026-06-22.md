@@ -13,16 +13,24 @@ MAESTRO is a local-first Socratic Quebec CST math tutor. The current Sec 4 work 
 
 Latest saved full Sec 4 English gate:
 
-- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json`
-- Result: `79/81` completed, `517/525` concepts
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T21-26-48.json`
+- Result: `78/81` completed, `516/528` concepts
 - Hard gates green: `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues
-- Hard gates red: `2` incomplete slices and `1` fail verdict
-- Review signals: `65` tutor/graph desync turns, average stale-turn ratio `36%`, max stale streak `10`
-- Token usage: `3,057,337` total tokens across `1,239` calls
+- Hard gates red: `2` fail verdicts, `1` incomplete review slice
+- Review signals: high stale/desync on failed slices; lazy bank `27/27` with `0` fail verdicts in this gate
+- Token usage: ~`3.0M` total tokens across long local Ollama runtime (~3h)
 
 **S4Q17 lazy stochastic status (9-concept graph):** **5/5 hammer green** on `sim_s4q17_en_lazy_x5_2026-06-22T16-47-51.json` after engine round-2 fixes (proportion parser, reject_bands, idle escalation). Root-cause log: `docs/debug/s4q17-lazy-root-cause-log.md`.
 
-Latest targeted closures (other slices):
+Latest targeted closures (post-`21-26-48` gate failures):
+
+| Slice | Closure artifact | Result |
+|---|---|---|
+| `s4q19/challenger` | `student-engine/results/sim_challenger_s4q19_en_2026-06-22T21-53-30.json` | `7/7`, verdict `review` |
+| `s4q24/challenger` | `student-engine/results/sim_challenger_s4q24_en_2026-06-22T21-49-59.json` | `9/9`, verdict `pass` |
+| `s4q26/normal` | `student-engine/results/sim_normal_s4q26_en_2026-06-22T21-52-18.json` | `10/10`, verdict `review` |
+
+Earlier targeted closures (other slices):
 
 | Slice | Closure artifact | Result |
 |---|---|---|
@@ -38,10 +46,13 @@ The earlier `06:32` failed slices are also targeted-closed:
 | `s4q24/lazy` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `review` |
 | `s4q24/challenger` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `pass` |
 
-Status phrase to use: latest full gate is RED. `s4q17/lazy` is **stochastically green** on lazy×5 hammer (`16-47-51`, **5/5**, **9/9**). Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `0` fail verdicts, with explicit user approval for the 81-run.
+Status phrase to use: latest full gate is RED (`21-26-48`). The three hard slices from that gate (`challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`) are **targeted-closed** as of `2026-06-22T21:53`. `s4q17/lazy` remains **stochastically green** on lazy×5 hammer (`17-11-49`, **5/5**, **9/9**). Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `528/528` concepts, `0` fail verdicts, with explicit user approval for the 81-run.
 
 ## Recent Work
 
+- Closed the three remaining hard slices from full gate `21-26-48` with structural cartridge fixes (recovery scaffolds, misconceptions, dual-cancel evidence, BE-first route, CE reject_bands) — not keyword whack-a-mole.
+- Added deterministic regression checks in `scripts/check_keyword_matching.js` for s4q19 `finds_point_c`, s4q24 `multiplies_and_cancels`, and s4q26 `computes_be` / `computes_ce_sine_law`.
+- Ran targeted proofs: challenger×s4q19 `7/7`, challenger×s4q24 `9/9`, normal×s4q26 `10/10`.
 - Ran a fresh full Sec 4 English gate after the S4Q05/S4Q17/S4Q18/S4Q24 closures.
 - Confirmed S4Q05 normal, S4Q17 normal, and S4Q24 all-persona fixes held in the full bank.
 - Found two remaining lazy-geometry blockers: S4Q17 over-rounded height (`21.34`) and S4Q18 generic JNP evidence leading to wrong Group 1 (`3894.8`).
