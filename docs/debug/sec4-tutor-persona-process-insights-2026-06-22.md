@@ -1,5 +1,7 @@
 # Sec 4 Tutor and Persona Process Insights - 2026-06-22
 
+> **Status superseded (2026-06-23):** For authoritative gate status, read `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". Problematic-slice hammer (6×5) is **GREEN**; latest saved full gate remains **RED** (`13-50-59`). This file retains process/persona notes from 2026-06-22.
+
 ## Purpose
 
 MAESTRO is a local-first Socratic Quebec CST math tutor. The current Sec 4 work is not a new feature sprint; it is a release-readiness and process-quality effort for the English Sec 4 cartridge bank using:

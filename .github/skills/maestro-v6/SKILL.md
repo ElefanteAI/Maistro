@@ -18,7 +18,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
 - Sec 3 English release gate: GREEN — `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`)
-- Sec 4 English latest saved full gate: RED — `sim_batch_sec4_en_2026-06-22T03-24-56.json` (`80/81`, `522/525`, `1` fail `lazy×s4q24`; sole blocker targeted-closed). Bank-wide GREEN needs one post-S4Q24-fix full gate. Authoritative status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First"
+- Sec 4 English latest saved full gate: RED — `sim_batch_sec4_en_2026-06-22T13-50-59.json` (`79/81`, `517/525`, `1` fail). Problematic-slice hammer (6×5): GREEN as of `2026-06-23` (see sec4 baseline § "Current Status - Read First"). Bank-wide GREEN needs one post-`2026-06-23`-fixes full `81/81` gate with explicit approval. S4Q17 lazy log: `docs/debug/s4q17-lazy-root-cause-log.md`
 - French rollout: shape-clean; all `47` cartridges `fr_complete:false` — release blocked
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
@@ -152,6 +152,7 @@ Rules:
 - Short keywords need boundary-safe matching.
 - Single factors or short math fragments are only valid evidence when boundary-safe and not reused by another step; prefer full source-valid factored forms.
 - Each concept should have multiple robust evidence phrases, not one brittle substring.
+- Prefer declarative validators over keyword expansion: `proportion_validation` (`sine_law`, `trig_ratio`), `rational_form_validation` (`factored_fraction`), `reject_bands`, `evidence_requires_numeric`, `evidence_implications`. Extend parsers in `lib/proportion-evidence.js` / `lib/concept-evidence.js`, not phrase lists.
 - Known misconception keys are deterministic gates for blocked concepts. If a cloud tutor accepts a matched wrong route, fix the misconception routing or key before adding prompt prose.
 - Misconception keys must be phrase-specific wrong assertions. Do not use bare values or fragments if correct reasoning can mention them as givens, intermediates, or rejected alternatives.
 - For cancellation or simplification synthesis concepts, factorization-only work is not enough. Require explicit cancelled factors or the resulting simplified expression before crediting the synthesis.

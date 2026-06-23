@@ -22,6 +22,7 @@ import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource,
 import {
   conceptHasEvidence,
   downstreamImplicationParentIds,
+  findDownstreamProportionSetupConcept,
   findNumericMismatchFeedback,
 } from './lib/concept-evidence.js';
 import { normalizeTokenUsage } from './lib/usage.js';
@@ -1124,6 +1125,7 @@ function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
   for (const [id, node] of Object.entries(cart.concepts)) {
     if (session.conceptStates[id] === 'LIT') continue;
     if (!conceptHasEvidence(node, studentMsg, locale)) continue;
+    if (conceptHasMisconception(node, studentMsg)) continue;
     if (session.conceptStates[id] === 'BLOCKED') {
       if (lightConcept(session, id)) {
         anyChanged = true;
@@ -1334,7 +1336,12 @@ function clearNoProgressRepeats(session, conceptId = null) {
 function findBlockedNumericMismatchMatch(cart, session, message, locale = DEFAULT_LOCALE) {
   const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
   if (!targetId || !targetConcept) return null;
-  const feedback = findNumericMismatchFeedback(targetConcept, message, locale);
+  const skipForDownstreamProportion = Boolean(
+    findDownstreamProportionSetupConcept(cart, targetId, message),
+  );
+  const feedback = findNumericMismatchFeedback(targetConcept, message, locale, {
+    skipForDownstreamProportion,
+  });
   if (!feedback) return null;
   return { reply: feedback, conceptId: targetId, mismatch: true };
 }
@@ -1384,12 +1391,17 @@ function findBlockedGuidedStepMatch(cart, session, message, locale = DEFAULT_LOC
   return { reply, conceptId: targetId };
 }
 
+function tutorReplyLooksLikePraise(reply) {
+  const text = String(reply || '').toLowerCase();
+  return /\b(correct|well done|spot on|successfully|great job|exactly right|you(?:'ve| have) got it|your steps are)\b/.test(text);
+}
+
 function buildIdleAwareLocalFallback(cart, session, message, locale, targetIdAtTurnStart, progressed) {
   const idleStreak = recordBlockedIdleTurn(session, targetIdAtTurnStart, progressed);
   const targetScaffold = targetIdAtTurnStart
     ? conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
     : '';
-  const shouldUseDeterministicScaffold = !progressed && targetScaffold && idleStreak >= 2;
+  const shouldUseDeterministicScaffold = !progressed && targetScaffold && idleStreak >= 1;
   const scaffoldTier = shouldUseDeterministicScaffold ? scaffoldTierFromIdleStreak(idleStreak) : 0;
   return buildLocalTutorReply(cart, session, message, locale, { progressed, scaffoldTier });
 }
@@ -1760,6 +1772,7 @@ function advanceConceptsFromLLM(session, judgments, message, locale = DEFAULT_LO
     if (!cart.concepts[id] || session.conceptStates[id] === 'LIT') continue;
     if (!judgment.demonstrated) continue;
     if (!llmJudgmentAllowedForConcept(id, cart.concepts[id], message, locale)) continue;
+    if (conceptHasMisconception(cart.concepts[id], message)) continue;
     if (session.conceptStates[id] === 'BLOCKED') {
       if (lightConcept(session, id)) anyChanged = true;
     } else if (session.conceptStates[id] === 'UNLIT') {
@@ -2205,6 +2218,18 @@ app.post('/api/chat', async (req, res) => {
       advanceConcepts(session, message, locale);
     }
 
+    const postAdvanceMisconception = findBlockedMisconceptionMatch(cart, session, message, locale);
+    if (postAdvanceMisconception) {
+      recordMisconceptionInsight(session, postAdvanceMisconception);
+      return finalizeReply(postAdvanceMisconception.reply, 'misconception', { usage });
+    }
+
+    const postAdvanceNumericMismatch = findBlockedNumericMismatchMatch(cart, session, message, locale);
+    if (postAdvanceNumericMismatch) {
+      recordMisconceptionInsight(session, postAdvanceNumericMismatch);
+      return finalizeReply(postAdvanceNumericMismatch.reply, 'misconception', { usage });
+    }
+
     const progressed = session.litCount > litAtTurnStart;
     const idleStreak = recordBlockedIdleTurn(session, targetIdAtTurnStart, progressed);
     const targetScaffold = targetIdAtTurnStart
@@ -2212,13 +2237,28 @@ app.post('/api/chat', async (req, res) => {
       : '';
     const shouldUseDeterministicScaffold = !progressed
       && targetScaffold
-      && idleStreak >= 2;
+      && idleStreak >= 1;
     if (shouldUseDeterministicScaffold) {
       const fallbackReply = buildLocalTutorReply(cart, session, message, locale, {
         progressed: false,
         scaffoldTier: scaffoldTierFromIdleStreak(idleStreak),
       });
       return finalizeReply(fallbackReply, 'local-fallback', { usage });
+    }
+
+    const [activeBlockedId] = getNextBlockedConcept(cart, session);
+    if (
+      !progressed
+      && activeBlockedId
+      && targetIdAtTurnStart === activeBlockedId
+      && tutorReplyLooksLikePraise(reply)
+      && conceptRecoveryScaffold(cart.concepts?.[activeBlockedId], locale)
+    ) {
+      const desyncReply = buildLocalTutorReply(cart, session, message, locale, {
+        progressed: false,
+        scaffoldTier: 1,
+      });
+      return finalizeReply(desyncReply, 'local-fallback', { usage });
     }
 
     return finalizeReply(reply, activeProvider, { usage });

@@ -359,21 +359,21 @@ Provider-specific raw usage is preserved on each per-turn `usage.raw` object for
 
 ---
 
-## Production Readiness Boundary - 2026-06-22 UTC
+## Production Readiness Boundary - 2026-06-23 UTC
 
 | Surface | Current evidence | Status | Next action |
 |---|---|---|---|
 | Sec 3 English | `sim_batch_sec3_en_2026-06-18T08-20-23.json`: `60/60`, `366/366`, `0` leakage/runtime/fail/premature | Hard gate green | Do not rerun unless a release gate or concrete shared-change signal requires it |
 | Sec 3 + `llama3.1:8b` smoke | `sim_normal_s3q05_en_2026-06-21T18-03-34.json`: `5/5`, `0` fail | Smoke green | Optional broader llama smoke only if shared tutor flow changes |
-| Sec 4 English | Latest **saved** full gate `sim_batch_sec4_en_2026-06-22T03-24-56.json`: `80/81`, `522/525`, `0` leakage/runtime/premature/analytics-parity, **`1` fail** (`lazy×s4q24`) | **RED** — not bank-wide release clearance | One post-S4Q24-fix full gate for GREEN; requires explicit approval |
-| Sec 4 targeted closures | `sim_lazy_s4q24_en_2026-06-22T03-52-35.json` (`9/9`); prior: `s4q06/lazy`, `s4q18/challenger` slices green | Sole `03:24` blocker closed | Do not claim bank-wide green until a fresh full gate passes |
+| Sec 4 English (bank-wide) | Latest **saved** full gate `sim_batch_sec4_en_2026-06-22T13-50-59.json`: `79/81`, `517/525`, `0` leakage/runtime/premature/analytics-parity, **`1` fail** | **RED** — not bank-wide release clearance | One post-`2026-06-23`-fixes full `81/81` gate; requires explicit approval |
+| Sec 4 problematic-slice hammer (6×5) | All six slices `5/5` (2026-06-23); see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First" | **GREEN** | Do not rerun hammer unless engine/cartridge regression; run full gate for bank clearance |
 | Tutor co-pilot + security | Phase A–F shipped; `MAESTRO_TUTOR_TOKEN` on tutor APIs; commit `b848ebf` | Production-ready for EN local pilot | Share tutor token only with coaches; restart server after pull |
 | French EN/FR rollout | `node scripts/i18n/audit.js --strict`: shape clean; `--strict --release` fails because `47/47 fr_complete:false` | Release blocked | Human French review/completion is required before French release claims |
 
 Current cheap validation stack: `node scripts/check_keyword_matching.js`, `node --check server.js`, `node --check lib/session-metrics.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, `node --check student-engine/report.js`, cartridge JSON parse, `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, saved-report compatibility, no-token API smoke, and `git diff --check`.
 
 - Date: `2026-06-21`.
-- Passed: `node scripts/check_keyword_matching.js` (`74` cases), `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, `node --check server.js`, `node --check lib/session-metrics.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, `node --check student-engine/report.js`, saved-report compatibility via `node student-engine/report.js student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json --markdown`, JSON parse for `data`, and `git diff --check`.
+- Passed: `node scripts/check_keyword_matching.js` (`86` cases), `node scripts/i18n/audit.js --strict`, `node scripts/i18n/audit_ui.js`, `node scripts/release/bump_version.js --check`, `node --check server.js`, `node --check lib/session-metrics.js`, `node --check student-engine/simulator.js`, `node --check student-engine/evaluator.js`, `node --check student-engine/report.js`, saved-report compatibility via `node student-engine/report.js student-engine/results/sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json --markdown`, JSON parse for `data`, and `git diff --check`.
 - Expected release blocker confirmed: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges remain `fr_complete:false`.
 - No-paid Tutor Insights API smoke on `PORT=3111 DEFAULT_PROVIDER=xai` with xAI keys blank: `/api/provider` showed active xAI unavailable, `/api/start` on `s3q05` returned analytics with zero turns, two `idk` chat turns returned `mode:"local-fallback"` with scaffold counters rising to `2`, `quality.concepts_per_turn:0`, `usage_totals.total_tokens:0`, and `GET /api/session/export` returned `events[]` plus analytics/concept states with no `history`.
 
@@ -393,22 +393,23 @@ Latest no-paid API smoke:
 - Analytics check: two `idk` turns produced `interventions.scaffolds=2`, `scaffold_max_tier=2`, `last_turn_flags.scaffold_level=2`, `quality.concepts_per_turn=0`, `idle_ratio_status:"warn"`, and `usage_totals.total_tokens=0`.
 - Export check: `GET /api/session/export` returned analytics, concept states, mode summary, and tutor-safe `events[]`; it did not include `history`.
 
-## Current Sec 4 English Status - 2026-06-22 UTC
+## Current Sec 4 English Status - 2026-06-23 UTC
 
-Authoritative latest saved full gate:
+Authoritative latest saved **full gate**:
 
-- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T03-24-56.json`
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json`
 - Tutor: Ollama `llama3.1:8b` (isolated server on port `3218`)
 - Students: DeepSeek core personas (`lazy`, `challenger`, `normal`)
-- Result: `80/81` completed, `522/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict** (`lazy × s4q24`, stale at `6/9`)
-- Usage: `3,211,874` total tokens across `1,280` calls
-- Status: **RED** — not bank-wide release clearance (gate saved before S4Q24 cartridge fix)
-- S4Q18 held in full gate: all core personas `27/27` concepts
+- Result: `79/81` completed, `517/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict**
+- Usage: `3,057,337` total tokens
+- Status: **RED** — not bank-wide release clearance (saved before `2026-06-23` engine fixes)
 
-Targeted closure after `03:24` gate:
+Problematic-slice hammer (6×5 trials, 2026-06-23):
 
-- `s4q24/lazy` → `student-engine/results/sim_lazy_s4q24_en_2026-06-22T03-52-35.json` — `9/9`, hard gates green, verdict `review`
-- Honest status: sole hard blocker from `03:24` is targeted-closed; bank-wide GREEN still requires one post-fix full Sec 4 core gate with explicit approval.
+- Status: **GREEN** — all six hard slices `5/5`, `0` fail verdicts, `0` stale_exit
+- Proof table: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First"
+- Latest engine fix: `lazy×s4q17` `trig_ratio` proportion validation — proof `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json`
+- Honest status: hammer GREEN ≠ bank-wide GREEN; one post-fix full `81/81` gate still required with explicit approval
 
 Historical proof trail (superseded for current-status claims, retained for debugging):
 
@@ -425,11 +426,11 @@ Release-gate cost estimate (from latest saved full gate `03:24`):
 - Local tutor-side usage in that gate: `2,140,782` Ollama tokens; this is local compute/time, not cloud tutor spend.
 - Planning estimate for the next approved Sec 4 release gate: about `3.0M-3.5M` total tokens and about `1.0M-1.1M` DeepSeek student tokens, assuming the tutor remains local Ollama and no major new stalls appear.
 
-Targeted follow-up status (after latest saved full gate `03:24`):
+Targeted follow-up status (after latest saved full gate `13:50` and protocol hammer `2026-06-23`):
 
-- Latest saved full-gate failure: `lazy × s4q24` (`1` fail verdict). All other hard gates passed (`0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues).
-- Targeted closure: `sim_lazy_s4q24_en_2026-06-22T03-52-35.json` (`9/9`, hard gates green).
-- Bank-wide release clearance requires a saved green full-batch artifact (`81/81`, `525/525`, `0` fail verdicts) after the S4Q24 fix; targeted proofs close slices only.
+- Problematic-slice hammer (6×5): **GREEN** — proof table in `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First".
+- Latest engine fix: `lazy×s4q17` `trig_ratio` — `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` (`5/5`, `9/9` each trial).
+- Bank-wide release clearance still requires a saved green full-batch artifact (`81/81`, full concept total, `0` fail verdicts); hammer GREEN does not replace the full gate.
 - Historical targeted closures (superseded for current-status claims, retained for debugging):
   - After `09:53` full gate: `s4q17/lazy`, `s4q17/challenger`, `s4q18/lazy` passed inside the batch; companion slices closed by `sim_normal_s4q17_en_2026-06-20T15-09-26.json`, `sim_challenger_s4q18_en_2026-06-20T15-17-57.json`, `sim_normal_s4q18_en_2026-06-20T15-27-52.json`.
   - After `19:47` full gate: `s4q17/normal`, `s4q18/challenger`, `s4q23/challenger+normal` closed by `sim_normal_s4q17_en_2026-06-20T19-58-23.json`, `sim_challenger_s4q18_en_2026-06-20T20-04-38.json`, `sim_s4q23_en_challenger-normal_2026-06-20T20-19-17.json` (`4/4` slices, `27/27` concepts).
@@ -508,7 +509,7 @@ Targeted follow-up proof:
 
 - `s4q07/lazy`: fixed and verified by `student-engine/results/sim_lazy_s4q07_en_2026-06-20T03-13-41.json`, `6/6`, completed.
 - `s4q12/challenger`: fixed and verified by `student-engine/results/sim_challenger_s4q12_en_2026-06-20T03-14-52.json`, `6/6`, completed.
-- `s4q17/lazy`: covered by current-code proof `student-engine/results/sim_lazy_s4q17_en_2026-06-19T17-56-51.json`, `8/8`, completed.
+- `s4q17/lazy`: current hammer proof `student-engine/results/sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json`, `5/5` trials, `9/9` concepts each (9-concept graph).
 - `s4q17/challenger`: fixed and verified by `student-engine/results/sim_challenger_s4q17_en_2026-06-20T03-41-08.json`, `8/8`, completed.
 - `s4q18/challenger`: verified green inside `student-engine/results/sim_s4q18_en_lazy-challenger_2026-06-20T03-49-45.json`, `9/9`, completed.
 - `s4q18/lazy`: closed by `student-engine/results/sim_lazy_s4q18_en_2026-06-20T06-12-59.json`, `1/1` completed, `9/9` concepts, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion.

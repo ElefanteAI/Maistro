@@ -367,6 +367,22 @@
         "plug in x = 6": {
           "en": "Checking x = 6 does not locate point C. Use the source route instead: set f(x) = 0 for the first parabola and choose the right zero.",
           "fr": "Vérifier x = 6 ne localise pas le point C. Utilise plutôt la démarche source : pose f(x) = 0 pour la première parabole et choisis le zéro droit."
+        },
+        "point C at (2, 2)": {
+          "en": "Point C is not the point symmetric to A across the vertex. C is the right zero of the first parabola: set f(x) = 0, solve (x−1)² = 9, and choose x = 4.",
+          "fr": "Le point C n'est pas le point symétrique à A par rapport au sommet. C est le zéro droit de la première parabole : pose f(x) = 0, résous (x−1)² = 9 et choisis x = 4."
+        },
+        "point C would be at (2, 2)": {
+          "en": "Point C is not the point symmetric to A across the vertex. C is the right zero of the first parabola: set f(x) = 0, solve (x−1)² = 9, and choose x = 4.",
+          "fr": "Le point C n'est pas le point symétrique à A par rapport au sommet. C est le zéro droit de la première parabole : pose f(x) = 0, résous (x−1)² = 9 et choisis x = 4."
+        },
+        "symmetric point would have x = 2": {
+          "en": "Symmetry about the vertex gives x = 2, not point C. Set f(x) = 0 for the first parabola: (x−1)² = 9 → x = 4 (right zero).",
+          "fr": "La symétrie par rapport au sommet donne x = 2, pas le point C. Pose f(x) = 0 pour la première parabole : (x−1)² = 9 → x = 4 (zéro droit)."
+        },
+        "x-coordinate of point C is 2": {
+          "en": "x = 2 is not point C. Set f(x) = 0: (x−1)² = 9 → x = 4 (right zero), so C = (4, 0).",
+          "fr": "x = 2 n'est pas le point C. Pose f(x) = 0 : (x−1)² = 9 → x = 4 (zéro droit), donc C = (4, 0)."
         }
       },
       "recovery_scaffold": {
@@ -389,7 +405,17 @@
             "(x−1)² = 9"
           ]
         ],
-        "feedback_if_wrong": "Set f(x) = 0: (x−1)² = 9 → x = 4 (right zero)."
+        "feedback_if_wrong": "Set f(x) = 0: (x−1)² = 9 → x = 4 (right zero).",
+        "reject_bands": [
+          {
+            "min": 2,
+            "max": 2,
+            "feedback_if_wrong": {
+              "en": "x = 2 is the symmetric point to A, not point C. Set f(x) = 0: (x−1)² = 9 → x = 4 (right zero).",
+              "fr": "x = 2 est le point symétrique à A, pas le point C. Pose f(x) = 0 : (x−1)² = 9 → x = 4 (zéro droit)."
+            }
+          }
+        ]
       }
     },
     "builds_second_function": {

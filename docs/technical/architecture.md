@@ -60,6 +60,15 @@ If the student's message matches a known misconception for a currently blocked c
 
 Concepts can define `numeric_validation.expected` with a tolerance for computed intermediate values, or `validation_pattern` for final-answer and tightly formatted evidence. Numeric validation reads localized number formats such as `1 754`, `1,754`, and `1754ish`, so author tolerances carefully to avoid crediting nearby givens, angles, or common wrong paths.
 
+Concepts may also declare **`proportion_validation`** for setup work that should not depend on brittle keyword lists:
+
+| `type` | Use when | Parser |
+|---|---|---|
+| `sine_law` | Side-angle pairing in sine-law proportions | `lib/proportion-evidence.js` |
+| `trig_ratio` | SOH-CAH-TOA setup such as `sin(55°) = BC/86` | `lib/proportion-evidence.js` |
+
+When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
+
 ### 3. LLM-as-Judge *(when AI is available)*
 
 The AI evaluates the student's reasoning semantically and appends a hidden judgment block to its tutoring response. The server parses this judgment, uses it to advance concepts, and strips the block before the student sees anything.

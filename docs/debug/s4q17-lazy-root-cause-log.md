@@ -5,9 +5,27 @@
 ## Quick status
 
 - Cartridge concepts: **9** (`sets_angle_d_sine_law` + `computes_sin_d` split since `1f51b6a`)
-- Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-22T13-50-59.json`)
-- Lazy slice: **stochastic-green** — `sim_s4q17_en_lazy_x5_2026-06-22T17-11-49.json` **5/5** at **9/9** after round-3 structural hardening (prior: `16-47-51`)
-- Prior best: **4/5** (`15-48-14`) before proportion parser + idle escalation + reject_bands
+- Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-22T13-50-59.json`); problematic-slice hammer: **GREEN** (6/6 slices `5/5`, 2026-06-23)
+- Lazy slice: **GREEN** — `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` **5/5** at **9/9**, `0` fail verdicts, `0` stale_exit (post trig_ratio fix)
+- Prior RED: `sim_s4q17_en_lazy_x5_2026-06-23T13-55-24.json` **4/5** — trial 3 `stale_exit` @ `finds_bc_and_ab`
+
+## 2026-06-23 — Trig proportion setup false mismatch (protocol hammer trial 3)
+
+- **Trigger:** Protocol hammer `sim_s4q17_en_lazy_x5_2026-06-23T13-55-24.json` — **4/5**; trial 3 DNF **1/9**, `stale_exit` turn 10, only `understands_goal` LIT.
+- **Transcript:** T3 `sin55 = BC / 86?` (valid) → tutor `misconception` `BC = 86 × sin(55°) ≈ 70.45 cm`; T4+ `cos55 = AB / 86?` → same BC numeric loop ×7.
+- **Root cause (ENGINE evidence policy, not keywords):**
+  1. `finds_bc_and_ab` has `evidence_requires_numeric` — setup proportions never satisfy `conceptHasEvidence`.
+  2. `findNumericMismatchFeedback` treats angle/hypotenuse literals **55** and **86** as wrong BC answers whenever any number is present, firing `feedback_if_wrong` on correct setup.
+  3. `compactProportionText` rewrote **sine** → `sin(e)`, breaking proportion parse on natural student phrasing.
+  4. No `proportion_validation` for SOH-CAH-TOA setup (unlike sine-law setup concept).
+- **Fix (structural):**
+  - `lib/proportion-evidence.js` — `trig_ratio` parser; protect `sine`/`cosine`/`tangent` English tokens; strip punctuation from proportion sides.
+  - `lib/concept-evidence.js` — proportion credits numeric-gated trig steps; skip numeric mismatch on proportion setup; `findDownstreamProportionSetupConcept` for cos-AB while BC blocked.
+  - `s4q17_trapezoid_area.json` — `proportion_validation` (`trig_ratio`) on `finds_bc_and_ab` + `finds_ab`.
+  - `server.js` — downstream proportion guard in `findBlockedNumericMismatchMatch`.
+  - `scripts/check_keyword_matching.js` — regression cases for trial-3 phrases.
+- **Proof:** `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` — **5/5**, **9/9**, all `review`, trial 3 **16/30** turns (was DNF 1/9).
+- **Status:** **GREEN** (lazy×s4q17 hammer 2026-06-23).
 
 ## 2026-06-22 — Multi-agent round 3 (close remaining structural gaps)
 
@@ -21,7 +39,7 @@
   5. **TUTOR_FLOW:** `buildIdleAwareLocalFallback` on offline/unusable/error paths.
   6. **TUTOR_FLOW:** Pre-LLM `findBlockedGuidedStepMatch` for phase-by-phase / so-what-now.
 - **Proof:** `sim_s4q17_en_lazy_x5_2026-06-22T17-11-49.json` — **5/5**, **9/9**, all `review`, `0` fail.
-- **Status:** **stochastic-green** (round-3 confirmation).
+- **Status:** superseded by **GREEN** hammer `15-27-26` (2026-06-23 `trig_ratio` fix).
 - **Next:** User approval before full 81-run; optional lazy×s4q18 hammer (sole batch fail verdict).
 
 ## 2026-06-22 — Multi-agent root-cause round 2 (engine + flow, not keywords)
@@ -41,7 +59,7 @@
   - `server.js` — numeric mismatch before misconceptions; idle-streak scaffold escalation; deterministic scaffold after 2 idle turns; prompt masks future steps; phase-by-phase → checkpoint.
   - `s4q17` — `proportion_validation` on setup; `reject_bands` on `computes_sin_d`; `evidence_requires_numeric` on `finds_bc_and_ab`.
 - **Proof after fix:** `sim_s4q17_en_lazy_x5_2026-06-22T16-47-51.json` — **5/5**, **9/9**, all `review` verdicts, `0` fail.
-- **Status:** **stochastic-green** on lazy×s4q17 hammer (2026-06-22).
+- **Status:** superseded — round-3 was stochastic-green until `trig_ratio` fix (2026-06-23).
 - **Next action:** User approval before any full 81-run; optional normal/challenger spot-check on s4q17.
 
 ## Hammer registry
@@ -55,6 +73,8 @@
 | `16-04-58` | `044b92a` | 3/5 | 2 | t1 `sets_angle_d`; t4 infra | 1 DeepSeek abort |
 | `16-47-51` | round-2 engine | **5/5** | 0 | — | **9/9** all trials |
 | `17-11-49` | round-3 hardening | **5/5** | 0 | — | **9/9** confirmation |
+| `13-55-24` | pre-trig_ratio (protocol) | 4/5 | 1 | `finds_bc_and_ab` @ 1/9 | trial 3 numeric mismatch loop |
+| `15-27-26` | trig_ratio fix | **5/5** | 0 | — | **9/9** hammer green |
 
 ## Failure mode index
 
@@ -67,6 +87,7 @@
 | Skip-ahead sin(D) before setup lit | `sets_angle_d_sine_law` | `sin(D)=0.4778` first | downstream implication credit | **fix shipped** |
 | sin(D) stripped in tutor text | (flow) | tutor says "compute sin" | `stripInternalTrackerLanguage` | closed (`044b92a`) |
 | DeepSeek premature close | (runtime) | — | retry policy (pending) | open |
+| Trig setup → numeric mismatch loop | `finds_bc_and_ab` | `sin55 = BC / 86?` then `cos55 = AB / 86?` | `trig_ratio` proportion_validation + mismatch guard | **fix shipped** (2026-06-23) |
 
 ## Rules for future agents
 

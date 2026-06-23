@@ -43,14 +43,16 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | Tutoring insights co-pilot PRD — Phase A-F implementation | [planning/tutoring-insights-co-pilot-prd.md](planning/tutoring-insights-co-pilot-prd.md) |
 | Sec 4 English simulator status and release gate | [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) — read **Current Status - Read First** |
 
-## Current project status (2026-06-22)
+## Current project status (2026-06-23)
 
 - **Version:** 6.6.1 · branch `codex/local-first-ollama-tutor-contract`
 - **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped (`b848ebf` + earlier insights commits)
 - **Sec 3 English:** hard gate green (`60/60`, `366/366`)
-- **Sec 4 English:** latest **saved** full gate **RED** (`80/81`, `522/525`, `1` fail `lazy×s4q24`); sole blocker targeted-closed (`sim_lazy_s4q24_en_2026-06-22T03-52-35.json`); bank-wide GREEN still needs one post-fix full gate
+- **Sec 4 English bank-wide:** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-22T13-50-59.json` (`79/81`, `517/525`, `1` fail); bank-wide GREEN still needs one post-fix `81/81` full gate with explicit approval (~3M tokens)
+- **Sec 4 problematic-slice hammer (6×5):** **GREEN** (2026-06-23) — all six hard slices `5/5` at full concept mastery; proof bundle in [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
-- **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md)
+- **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
+- **S4Q17 lazy investigation log:** [debug/s4q17-lazy-root-cause-log.md](debug/s4q17-lazy-root-cause-log.md)
 
 ## Migration state
 

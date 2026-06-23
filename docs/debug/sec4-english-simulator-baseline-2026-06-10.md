@@ -8,21 +8,22 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 
 ## Current Status - Read First
 
-- This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by the latest dated sections at the end of the file.
-- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json` - `79/81` completed, `517/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict**. Tutor: Ollama `llama3.1:8b` on isolated port `3218`; student provider DeepSeek. Usage: `3,057,337` total tokens. **Status: RED** - not bank-wide release clearance.
-- **Hard blockers in this gate:** `s4q17/lazy` (`6/8`, stale at `finds_height`, review verdict) and `s4q18/lazy` (`3/9`, stale at `sum_group_1` / `area_VPS`, fail verdict).
-- **Targeted closure after the `13:50` gate:**
-  - `s4q17/lazy` -> `student-engine/results/sim_lazy_s4q17_en_2026-06-22T14-01-19.json` (`8/8`, verdict `review`, `0` fail/desync)
-  - `s4q18/lazy` -> `student-engine/results/sim_lazy_s4q18_en_2026-06-22T14-09-16.json` (`9/9`, verdict `review`, `0` fail/desync)
-- **Targeted closure after the earlier `06:32` gate:**
-  - `s4q05/normal` -> `student-engine/results/sim_normal_s4q05_en_2026-06-22T06-39-31.json` (`7/7`, verdict `pass`)
-  - `s4q17/normal` -> `student-engine/results/sim_normal_s4q17_en_2026-06-22T06-42-39.json` (`8/8`, verdict `pass`)
-  - `s4q18/lazy` -> `student-engine/results/sim_lazy_s4q18_en_2026-06-22T06-49-22.json` (`9/9`, verdict `review`)
-  - `s4q24/lazy,challenger` -> `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` (`2/2`, `18/18`, lazy `review`, challenger `pass`)
-- **Historical targeted closures (prior gates):**
-  - `s4q06/lazy` → `sim_lazy_s4q06_en_2026-06-21T21-55-44.json` (`6/6`)
-  - `s4q18/challenger` after fix → `sim_challenger_s4q18_en_2026-06-21T23-51-05.json` (`9/9`)
-- **Next action:** if the user wants bank-wide GREEN clearance, run one explicitly approved post-`14:09`-closure full Sec 4 core gate (`81/81`, `525/525`, `0` fail verdicts). Until that saved artifact exists, the status is "latest full gate red, latest failed slices targeted-closed."
+- This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by this section and the latest dated section at the end of the file.
+- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json` — `79/81` completed, `517/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict**. Tutor: Ollama `llama3.1:8b` on isolated port `3218`; student provider DeepSeek. Usage: `3,057,337` total tokens. **Status: RED** — not bank-wide release clearance.
+- **Problematic-slice hammer (6 personas×questions × 5 trials each): GREEN** as of `2026-06-23`. Sequential hammer log: `/tmp/hammer_protocol_2026-06-23.log`. All slices `5/5`, `0` fail verdicts, `0` stale_exit:
+
+| Slice | Proof artifact | Result |
+|---|---|---|
+| `challenger×s4q19` | `student-engine/results/sim_s4q19_en_challenger_x5_2026-06-23T13-19-34.json` | `5/5`, full concept mastery |
+| `challenger×s4q24` | `student-engine/results/sim_s4q24_en_challenger_x5_2026-06-23T13-30-56.json` | `5/5`, full concept mastery |
+| `normal×s4q26` | `student-engine/results/sim_s4q26_en_normal_x5_2026-06-23T13-43-11.json` | `5/5`, full concept mastery |
+| `lazy×s4q17` | `student-engine/results/sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` | `5/5`, `9/9` each trial (post `trig_ratio` fix) |
+| `lazy×s4q18` | `student-engine/results/sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json` | `5/5`, full concept mastery |
+| `lazy×s4q24` | `student-engine/results/sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json` | `5/5`, full concept mastery |
+
+- **Latest engine fix (2026-06-23):** `lazy×s4q17` trig proportion setup (`sin55 = BC/86`) no longer false-triggers BC numeric mismatch; declarative `proportion_validation.type: trig_ratio` on `finds_bc_and_ab` / `finds_ab`. Investigation log: `docs/debug/s4q17-lazy-root-cause-log.md`.
+- **Targeted closures (historical full-gate failures, pre-hammer):** see dated sections below (`06:32`, `13:50`, `21:26` gates). Do not treat single-trial targeted proofs as bank-wide clearance.
+- **Next action:** bank-wide GREEN requires one explicitly approved post-`2026-06-23`-fixes full Sec 4 core gate (`81/81`, full concept total, `0` fail verdicts). Command: `MAESTRO_URL=http://localhost:3218 node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`. Until that saved artifact exists: **full gate RED, problematic slices GREEN**.
 - Sec 3 English remains **GREEN** on canonical gate `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`, `0` leakage/runtime/fail/premature).
 - French remains **release-blocked**: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges are `fr_complete:false`.
 - Tutor co-pilot/security (Phase A–F + `MAESTRO_TUTOR_TOKEN`) is shipped separately from the Sec 4 engine gate; see `docs/planning/tutoring-insights-co-pilot-prd.md` and `docs/technical/api.md`.
@@ -2505,3 +2506,53 @@ Completed result (historical — superseded by § "Current Status - Read First")
 - Saved artifact: `student-engine/results/sim_batch_sec4_en_2026-06-22T03-24-56.json`
 - Result: `80/81`, `522/525`, `0` leakage/runtime/premature/analytics-parity, `1` fail (`lazy×s4q24`)
 - Outcome: RED — targeted S4Q24 closure followed; see § "2026-06-22 UTC - Fresh Full Gate and S4Q24 Lazy Closure"
+
+## 2026-06-23 UTC - Protocol Hammer GREEN and S4Q17 Trig Ratio Fix
+
+Context:
+
+- After the `13:50` full gate and subsequent targeted closures, a **protocol hammer** ran six problematic slices sequentially (`5` trials each, no parallel batch): `challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q17`, `lazy×s4q18`, `lazy×s4q24`.
+- Tutor: Ollama `llama3.1:8b` on `http://localhost:3218`; student: DeepSeek `deepseek-v4-flash`.
+- Log: `/tmp/hammer_protocol_2026-06-23.log` (first pass); re-hammer log for `lazy×s4q17`: `/tmp/hammer_lazy_s4q17_2026-06-23.log`.
+
+First hammer result:
+
+- `29/30` trials green; sole failure `lazy×s4q17` trial 3 — DNF `1/9`, `stale_exit` at `finds_bc_and_ab`.
+- Transcript: valid `sin55 = BC/86` setup → tutor `misconception` loop `BC = 86 × sin(55°) ≈ 70.45 cm` while student moved to `cos55 = AB/86`.
+
+Root cause (ENGINE, not keywords):
+
+1. `finds_bc_and_ab` has `evidence_requires_numeric` — proportion setup did not satisfy `conceptHasEvidence`.
+2. `findNumericMismatchFeedback` treated angle/hypotenuse literals `55` and `86` as wrong BC answers.
+3. `compactProportionText` rewrote English **sine** → `sin(e)`, breaking the parser.
+
+Structural fix:
+
+- `lib/proportion-evidence.js` — `trig_ratio` parser; protect `sine`/`cosine`/`tangent`; strip punctuation from proportion sides.
+- `lib/concept-evidence.js` — proportion credits numeric-gated trig steps; skip mismatch on setup; `findDownstreamProportionSetupConcept`.
+- `data/cartridges/sec4/s4q17_trapezoid_area.json` — `proportion_validation` on `finds_bc_and_ab` and `finds_ab`.
+- `server.js` — downstream proportion guard in `findBlockedNumericMismatchMatch`.
+- `scripts/check_keyword_matching.js` — regression cases for trial-3 phrases.
+- Log: `docs/debug/s4q17-lazy-root-cause-log.md`.
+
+Re-hammer proof (`lazy×s4q17` only):
+
+- Artifact: `student-engine/results/sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json`
+- Result: **5/5**, all trials **9/9**, all `review`, `0` fail, `0` stale_exit; trial 3 **16/30** turns (was DNF `1/9`).
+
+Final protocol hammer status:
+
+| Slice | Artifact | Result |
+|---|---|---|
+| `challenger×s4q19` | `sim_s4q19_en_challenger_x5_2026-06-23T13-19-34.json` | **5/5** |
+| `challenger×s4q24` | `sim_s4q24_en_challenger_x5_2026-06-23T13-30-56.json` | **5/5** |
+| `normal×s4q26` | `sim_s4q26_en_normal_x5_2026-06-23T13-43-11.json` | **5/5** |
+| `lazy×s4q17` | `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` | **5/5**, **9/9** each |
+| `lazy×s4q18` | `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json` | **5/5** |
+| `lazy×s4q24` | `sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json` | **5/5** |
+
+Outcome:
+
+- **Problematic-slice hammer: GREEN** (`6/6` slices, `30/30` trials after re-hammer).
+- **Bank-wide Sec 4 English: still RED** — no new saved `81/81` full gate artifact exists after these fixes.
+- **Next action:** one explicitly approved full Sec 4 core gate (`81/81`, full concept total, `0` fail verdicts).

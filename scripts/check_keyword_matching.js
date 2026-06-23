@@ -14,7 +14,7 @@ import {
   downstreamImplicationParentIds,
   findNumericMismatchFeedback,
 } from '../lib/concept-evidence.js';
-import { sineLawPairingEvidence } from '../lib/proportion-evidence.js';
+import { sineLawPairingEvidence, trigRatioEvidence } from '../lib/proportion-evidence.js';
 
 const cases = [
   ['unicode exponent matches caret exponent', keywordMatch('2x² + 3x − 2 > 0', '2x^2 + 3x - 2 > 0'), true],
@@ -323,6 +323,51 @@ assert.equal(
 assert.equal(
   conceptHasEvidence(
     s4q17.concepts.finds_bc_and_ab,
+    'sine? so like sin55 = BC / 86?',
+    'en'
+  ),
+  true,
+  's4q17 BC step should credit canonical sin proportion setup via trig_ratio parser'
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q17.concepts.finds_bc_and_ab,
+    'sine? so like sin55 = BC / 86?',
+    'en'
+  ),
+  null,
+  's4q17 BC step should not treat angle/hypotenuse literals as wrong BC on proportion setup'
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q17.concepts.finds_bc_and_ab,
+    'oh wait thats not that hard. so then AB would be cosine? cos55 = AB / 86?',
+    'en',
+    { skipForDownstreamProportion: true },
+  ),
+  null,
+  's4q17 BC step should not mismatch when student gives downstream cos proportion setup'
+);
+assert.equal(
+  trigRatioEvidence(
+    'cos55 = AB / 86?',
+    s4q17.concepts.finds_ab.proportion_validation,
+  ),
+  true,
+  's4q17 AB step should parse cos proportion setup'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_ab,
+    'cos55 = AB / 86?',
+    'en'
+  ),
+  true,
+  's4q17 AB step should credit cos proportion setup via trig_ratio parser'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_bc_and_ab,
     'BC = 70, h = 21.34',
     'en'
   ),
@@ -501,6 +546,19 @@ assert.ok(
   s4q19.concepts.finds_point_c.recovery_scaffold?.en?.includes('Checkpoint:'),
   's4q19 point C should define English checkpoint recovery'
 );
+assert.ok(
+  s4q19PointCMisconceptions.some((keyword) => keywordMatch('point C would be at (2, 2)', keyword)),
+  's4q19 point C should correct the symmetry (2,2) misconception'
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q19.concepts.finds_point_c,
+    'the x-coordinate of point C is 2',
+    'en'
+  ) != null,
+  true,
+  's4q19 point C should reject x=2 via reject_bands'
+);
 assert.equal(
   conceptHasEvidence(
     s4q19.concepts.finds_point_c,
@@ -575,6 +633,58 @@ assert.ok(
 assert.ok(
   s4q24.concepts.multiplies_and_cancels.recovery_scaffold?.en?.includes('Checkpoint:'),
   's4q24 product concept should define English checkpoint recovery'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q24.concepts.factors_a_numerator,
+    'uhh is it like a difference of squares or something',
+    'en'
+  ),
+  false,
+  's4q24 factors_a_numerator must not credit bare difference-of-squares pattern language'
+);
+assert.ok(
+  Object.keys(s4q24.concepts.factors_a_numerator.misconceptions).some(
+    (keyword) => keywordMatch('(6x - 8)(6x + 8)', keyword)
+  ),
+  's4q24 factors_a_numerator should correct the (6x±8) alternate form'
+);
+assert.ok(
+  s4q24.concepts.simplifies_a.recovery_scaffold?.en?.includes('Checkpoint:'),
+  's4q24 simplifies_a should define English checkpoint recovery'
+);
+assert.ok(
+  Object.keys(s4q24.concepts.simplifies_a.misconceptions).some(
+    (keyword) => keywordMatch('no cancelling', keyword)
+  ),
+  's4q24 simplifies_a should correct the no-cancelling stall'
+);
+assert.ok(
+  Object.keys(s4q24.concepts.multiplies_and_cancels.misconceptions).some(
+    (keyword) => keywordMatch('A × B = 4(x-5)(2x-1) / [x(2x+1)]', keyword)
+  ),
+  's4q24 product concept should correct partial dual-cancel product'
+);
+assert.ok(
+  s4q24.concepts.factors_b_denominator.recovery_scaffold?.en?.includes('Checkpoint:'),
+  's4q24 factors_b_denominator should define English checkpoint recovery'
+);
+assert.ok(
+  conceptHasEvidence(
+    s4q24.concepts.simplifies_b,
+    'B = (x-5)(2x-1) / x(3x+4)',
+    'en'
+  ),
+  's4q24 simplifies_b rational_form_validation should accept commutative factor order'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q24.concepts.simplifies_b,
+    'B = (x-5)/x(3x+4)',
+    'en'
+  ),
+  false,
+  's4q24 simplifies_b rational_form_validation must not credit dropping (2x-1)'
 );
 assert.ok(
   s4q26BeMisconceptions.some((keyword) => keywordMatch('BC / sin(15°) = CE / sin(131°)', keyword)),
