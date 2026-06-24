@@ -43,9 +43,10 @@ Sec 4 sample: `/?partner=1&level=sec4&q=s4q17`
 ## One-command showroom gate (run before every partner meeting)
 
 ```bash
-# Server must be running
-MAESTRO_ORCHESTRATOR=phase MAESTRO_AFFECT=on PORT=3001 node server.js
+# One command: installs env, starts server, opens partner showroom (DeepSeek production)
+bash start.sh
 
+# Then verify before the meeting (server must be running)
 ./scripts/showroom-gate.sh
 ```
 
