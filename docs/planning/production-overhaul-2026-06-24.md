@@ -81,7 +81,7 @@ Same commands with `--batch sec4` when Sec 4 cartridges in production set.
 | Input chips wired in UI | **Shipped** — stuck/guided/hint + **A–D MC chips** at `identifies_answer` |
 | `lib/session-orchestrator.js` extract | Planned (logic in `server.js` + libs today) |
 | Final-answer expression → `identifies_answer` | **Shipped** — `studentMatchesFinalAnswer()` universal |
-| `replay_s3q05_live` deterministic script | Planned |
+| `replay_s3q05_live` deterministic script | **Shipped** — `scripts/replay_s3q05_live.js` |
 | Sec 4 full batch under coherence gate | Pending run |
 | French student path | Out of scope until `fr_complete` |
 
