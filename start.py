@@ -150,6 +150,37 @@ def is_cloud_provider(provider: str) -> bool:
     return provider in CLOUD_PROVIDER_ENV_KEYS
 
 
+def showroom_runtime_flags(env_values: Dict[str, str]) -> Dict[str, str]:
+    flags = {
+        "MAESTRO_ORCHESTRATOR": env_values.get("MAESTRO_ORCHESTRATOR", "phase").strip() or "phase",
+        "MAESTRO_AFFECT": env_values.get("MAESTRO_AFFECT", "on").strip() or "on",
+        "MAESTRO_STUDENT_OPENING": env_values.get("MAESTRO_STUDENT_OPENING", "deterministic").strip() or "deterministic",
+        "MAESTRO_PRODUCTION_FAIL_CLOSED": env_values.get("MAESTRO_PRODUCTION_FAIL_CLOSED", "true").strip() or "true",
+    }
+    deepseek_ready = has_real_key(env_values.get("DEEPSEEK_API_KEY", ""))
+    flags["MAESTRO_TUTOR_PROFILE"] = (
+        "production"
+        if deepseek_ready
+        else (env_values.get("MAESTRO_TUTOR_PROFILE", "test").strip() or "test")
+    )
+    return flags
+
+
+def build_server_env(env_values: Dict[str, str]) -> Dict[str, str]:
+    merged = dict(os.environ)
+    merged.update(env_values)
+    merged.update(showroom_runtime_flags(env_values))
+    merged["PORT"] = str(parse_port(env_values.get("PORT")))
+    return merged
+
+
+def launch_url(port: int, env_values: Dict[str, str]) -> str:
+    base = f"http://127.0.0.1:{port}"
+    if has_real_key(env_values.get("DEEPSEEK_API_KEY", "")):
+        return f"{base}/?partner=1&q=s3q05"
+    return base
+
+
 def parse_port(raw_value: Optional[str]) -> int:
     if not raw_value:
         return DEFAULT_PORT
@@ -355,17 +386,25 @@ def open_browser(url: str) -> None:
         warn(f"Could not open the browser automatically. Open {url} yourself.")
 
 
-def start_server(port: int) -> int:
+def start_server(port: int, env_values: Dict[str, str]) -> int:
     info("Starting MAESTRO server...")
-    write_launch_status("server", "in-progress", f"starting on port {port}")
+    server_env = build_server_env(env_values)
+    profile = server_env.get("MAESTRO_TUTOR_PROFILE", "test")
+    if profile == "production":
+        ok("Production tutor: DeepSeek (student URLs use production profile automatically)")
+    write_launch_status("server", "in-progress", f"starting on port {port} profile={profile}")
     try:
-        process = subprocess.Popen(["node", "server.js"], cwd=str(SCRIPT_DIR))
+        process = subprocess.Popen(
+            ["node", "server.js"],
+            cwd=str(SCRIPT_DIR),
+            env=server_env,
+        )
     except OSError as exc:
         warn(f"Could not start Node.js: {exc}")
         write_launch_status("server", "blocked", str(exc))
         return 1
 
-    url = f"http://127.0.0.1:{port}"
+    url = launch_url(port, env_values)
     if wait_for_server(port):
         open_browser(url)
         print()
@@ -436,7 +475,7 @@ def main() -> int:
 
     stop_existing_server(port)
     print()
-    return start_server(port)
+    return start_server(port, env_values)
 
 
 if __name__ == "__main__":

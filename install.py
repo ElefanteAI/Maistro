@@ -868,12 +868,25 @@ def write_env(config: dict[str, str]) -> None:
                 sections.append(f"{env_names[0]}={config.get(env_names[0], '')}")
         sections.append("")
 
+    deepseek_ready = has_real_key(config.get("DEEPSEEK_API_KEY", ""))
+    tutor_profile = "production" if deepseek_ready else "test"
+    existing_token = load_env_values().get("MAESTRO_TUTOR_TOKEN", "").strip()
+    tutor_token = existing_token or config.get("MAESTRO_TUTOR_TOKEN", "").strip()
+
     sections.extend([
         f"# ── Active AI provider: {', '.join(PROVIDERS)}",
         f"DEFAULT_PROVIDER={config['DEFAULT_PROVIDER']}",
         "",
+        "# ── Showroom / production student tutor",
+        "MAESTRO_ORCHESTRATOR=phase",
+        "MAESTRO_AFFECT=on",
+        f"MAESTRO_TUTOR_PROFILE={tutor_profile}",
+        "MAESTRO_PRODUCTION_FAIL_CLOSED=true",
+        "MAESTRO_STUDENT_OPENING=deterministic",
+        "",
         "# ── Server port",
         f"PORT={config['PORT']}",
+        f"MAESTRO_TUTOR_TOKEN={tutor_token}",
         "",
     ])
     env_text = "\n".join(sections)
