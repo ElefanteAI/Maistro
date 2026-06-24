@@ -61,6 +61,8 @@ For direct Node development, `npm start` is still available, but it assumes the 
 
 **Documentation map** → [docs/README.md](docs/README.md)
 
+**Partner showroom** → [docs/planning/partner-pilot-handoff.md](docs/planning/partner-pilot-handoff.md) · pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`
+
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
 | **Ollama** (recommended local default) | `llama3.1:8b` | Installer installs/starts Ollama and blocks until the model is available | Free |

@@ -6,7 +6,9 @@ If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this
 
 MAESTRO — Quebec CST Socratic math tutor. Node/Express + vanilla SPA, 47 JSON cartridges (sec3 + sec4), multi-provider LLM runtime (xAI, DeepSeek, OpenAI, OpenRouter, local Ollama), no database. Live cartridge-driven Socratic tutoring with concept dependency graph and Tutor View co-pilot (Phase A–F shipped).
 
-**Gate status (2026-06-24):** Sec 3 English GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`79/81`, artifact `sim_batch_sec4_en_2026-06-24T00-43-18.json`, failures `lazy×s4q05`, `normal×s4q21`); prior `21-26-48` slice fixes passed in batch. French release-blocked. Test-run log: `docs/debug/sec4-test-run-log.md`. Authoritative Sec 4 status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First".
+**Partner showroom (2026-06-24):** `./scripts/showroom-gate.sh` GREEN — supervised pilot demo (s3q05 safety + adversary + 47 launch + coach plane). Handoff: `docs/planning/partner-pilot-handoff.md`.
+
+**Maintainer gates (not partner blockers):** Sec 3 English sim GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`79/81`) — see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". French release-blocked (`fr_complete:false` on all 47).
 
 **Tutor auth:** tutor-only APIs require `MAESTRO_TUTOR_TOKEN` via `X-Maestro-Tutor-Token` or `?tutor_token=`. See `docs/technical/api.md`.
 

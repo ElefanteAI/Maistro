@@ -47,12 +47,13 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | Sec 4 open cartridges only (skip stable-green batch notes) | [debug/sec4-english-open-questions-registry.md](debug/sec4-english-open-questions-registry.md) — refresh with `node scripts/simulator/sec4_open_registry.js --write` |
 | Log every simulator test run | [debug/sec4-test-run-log.md](debug/sec4-test-run-log.md) — refresh with `node scripts/simulator/document_test_runs.js --write` |
 
-## Current project status (2026-06-23)
+## Current project status (2026-06-24)
 
 - **Version:** 6.6.1 · branch `codex/local-first-ollama-tutor-contract`
-- **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped (`b848ebf` + earlier insights commits)
-- **Sec 3 English:** hard gate green (`60/60`, `366/366`)
-- **Sec 4 English bank-wide:** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-24T00-43-18.json` (`79/81`, `520/528`, `2` fail: `lazy×s4q05`, `normal×s4q21`); prior `21-26-48` slice fixes **held** in batch
+- **Partner showroom gate:** `./scripts/showroom-gate.sh` — run before partner meetings; handoff `docs/planning/partner-pilot-handoff.md`
+- **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped
+- **Sec 3 English:** hard gate green (`60/60`, `366/366`); flagship `s3q05` coherence + live replay safety green
+- **Sec 4 English bank-wide (maintainer):** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-24T00-43-18.json` (`79/81`); partner browse includes Sec 4 but v1 sell is supervised pilot, not Sec 4 certification
 - **Sec 4 latest-batch slice hammer (4×5):** **GREEN** (2026-06-23) — `challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26`; proof in [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
 - **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"

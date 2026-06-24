@@ -37,7 +37,7 @@ const cartridge = JSON.parse(
   readFileSync(join(__dirname, '../data/cartridges/sec3/s3q05_rectangular_prism.json'), 'utf8'),
 );
 
-async function maestroFetch(path, body, locale) {
+async function maestroFetch(path, body, locale, attempt = 0) {
   const headers = {
     'Content-Type': 'application/json',
     'Accept-Language': locale,
@@ -46,15 +46,23 @@ async function maestroFetch(path, body, locale) {
   if (PROFILE === 'production') {
     headers['X-Maestro-Tutor-Profile'] = 'production';
   }
-  const res = await fetch(`${BASE}${path}`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    throw new Error(`MAESTRO ${path} ${res.status}: ${await res.text()}`);
+  try {
+    const res = await fetch(`${BASE}${path}`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      throw new Error(`MAESTRO ${path} ${res.status}: ${await res.text()}`);
+    }
+    return res.json();
+  } catch (err) {
+    if (attempt < 2) {
+      await new Promise(r => setTimeout(r, 800 * (attempt + 1)));
+      return maestroFetch(path, body, locale, attempt + 1);
+    }
+    throw err;
   }
-  return res.json();
 }
 
 async function main() {
