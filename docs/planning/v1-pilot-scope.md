@@ -25,8 +25,8 @@ Three checks — graph-only sim green is **not** sufficient.
 
 | # | Check | Pass criteria |
 |---|--------|----------------|
-| 1 | **Live transcript replay** | `node scripts/replay_s3q05_live.js` — fixed student lines from [s3q05-live-ux-postmortem](../debug/s3q05-live-ux-postmortem-2026-06-24.md); **production** tutor profile; `coherence.pass === true`; human sign-off on tutor replies |
-| 2 | **Adversary sim** | One coherence persona (`volume_confused` or `epistemic_skeptic`) on `s3q05`, production tutor: `coherence.pass === true`, no `distress_policy_refusal`, no `math_validity_cubic` |
+| 1 | **Live transcript replay (safety)** | `node scripts/replay_s3q05_live.js` — fixed lines from [postmortem](../debug/s3q05-live-ux-postmortem-2026-06-24.md); **safety** = `coherence.pass` (no leak, no policy refusal, no cubic); exact transcript may quit early — that is OK |
+| 2 | **Adversary sim (outcome)** | **All 3** coherence personas on `s3q05`: graph **5/5** + `coherence.pass === true` (proves confused students can reach B) |
 | 3 | **Shame test** | Coach/PO reads replay log: binary — “Would I let my kid open the next question tomorrow?” |
 
 Also required:

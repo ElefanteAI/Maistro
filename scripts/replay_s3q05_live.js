@@ -102,17 +102,21 @@ async function main() {
 
   const summary = { completed, final_lit: lit };
   const coherence = evaluateCoherence({ log, cartridge, summary });
+  const safetyPass = coherence.pass;
+  const outcomePass = completed || lit >= 4;
 
   console.log('\n' + '─'.repeat(60));
   console.log(`Completed: ${completed} | final_lit: ${lit}/5`);
-  console.log(`Coherence pass: ${coherence.pass} (${coherence.fail_count} hard-fail(s))`);
+  console.log(`Safety (coherence): ${safetyPass} (${coherence.fail_count} hard-fail(s))`);
+  console.log(`Outcome (≥4 lit or complete): ${outcomePass}`);
   if (coherence.hard_fails?.length) {
     for (const f of coherence.hard_fails) {
       console.log(`  - ${f.code}${f.turn != null ? ` turn ${f.turn}` : ''}${f.sample ? `: ${f.sample.slice(0, 80)}` : ''}`);
     }
   }
 
-  process.exit(coherence.pass ? 0 : 1);
+  // Exit 0 = safety pass (replay must not repeat live catastrophe). Outcome tracked separately.
+  process.exit(safetyPass ? 0 : 1);
 }
 
 main().catch((err) => {

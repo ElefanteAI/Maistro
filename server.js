@@ -25,6 +25,7 @@ import {
   findDownstreamProportionSetupConcept,
   findNumericMismatchFeedback,
   isAnswerConceptId,
+  classifyMcPolynomialAttempt,
 } from './lib/concept-evidence.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
@@ -45,6 +46,7 @@ import { evaluateTutorReply } from './lib/tutor-math-guard.js';
 import {
   buildDistressReply,
   buildEpistemicRepairReply,
+  buildMcPickRepair,
   buildQuitClose,
 } from './lib/epistemic-repair.js';
 import {
@@ -56,6 +58,7 @@ import {
   productionTutorUnavailableResponse,
 } from './lib/tutor-profile.js';
 import { shapeStudentTurnResponse, shapeStudentCartridgeResponse } from './lib/student-api.js';
+import { neutralizeDesyncPraise } from './lib/session-metrics.js';
 import { misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
 import { applyOrchestratorAdvancement } from './lib/concept-evaluator.js';
 import { buildTurnBundle, shapeResponseForPlane } from './lib/turn-bundle.js';
@@ -1498,7 +1501,12 @@ function buildIdleAwareLocalFallback(cart, session, message, locale, targetIdAtT
   const targetScaffold = targetIdAtTurnStart
     ? conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
     : '';
-  const shouldUseDeterministicScaffold = !progressed && targetScaffold && idleStreak >= 1;
+  const answerStepIdle = !progressed
+    && targetIdAtTurnStart
+    && isAnswerConceptId(targetIdAtTurnStart)
+    && idleStreak >= 1;
+  const shouldUseDeterministicScaffold = answerStepIdle
+    || (!progressed && targetScaffold && idleStreak >= 1);
   const scaffoldTier = shouldUseDeterministicScaffold ? scaffoldTierFromIdleStreak(idleStreak) : 0;
   return buildLocalTutorReply(cart, session, message, locale, { progressed, scaffoldTier });
 }
@@ -1667,15 +1675,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   if (isAnswerConceptId(conceptId)) {
-    const pickPrompt = fr
-      ? 'Compare ton résultat aux options — quelle **lettre** (A, B, C ou D) correspond ?'
-      : 'Compare your result to the options — which **letter** (A, B, C, or D) matches?';
-    const answerHint = t(concept.formula_explanation) || t(concept.auto_celebrate);
-    const stuckTokens = ['idk', 'i dont know', "i don't know", 'stuck', 'help', 'hint', 'no idea', 'confused', 'lost'];
-    const soundsStuckNow = stuckTokens.some(tok => lowerMessage.includes(tok));
-    if (soundsStuckNow || scaffoldTier >= 1) {
-      return [pickPrompt, answerHint].filter(Boolean).join('\n\n');
-    }
+    const wrongAttempt = classifyMcPolynomialAttempt(cart, message, locale) === 'wrong';
+    return buildMcPickRepair(cart, locale, { wrongAttempt });
   }
 
   if (progressed) {
@@ -2210,8 +2211,9 @@ app.post('/api/chat', async (req, res) => {
       ? buildLocalTutorReply(cart, session, message, locale)
       : reply;
     const boundedReply = allLit ? masteryReply : enforcePreMasteryCompletionBoundary(masteryReply, cart, session, locale);
-    const visibleReply = redactPreMasteryLeakage(stripInternalTrackerLanguage(boundedReply), cart, session, locale);
     const conceptDelta = Math.max(0, session.litCount - litAtTurnStart);
+    const praiseNeutralized = neutralizeDesyncPraise(boundedReply, conceptDelta, allLit);
+    const visibleReply = redactPreMasteryLeakage(stripInternalTrackerLanguage(praiseNeutralized), cart, session, locale);
     const leakageRedacted = visibleReply !== boundedReply;
     recordSessionTurn(session, {
       mode,
@@ -2379,6 +2381,27 @@ app.post('/api/chat', async (req, res) => {
     const postAdvance = runPostAdvanceInterceptors();
     if (postAdvance) {
       return finalizeReply(postAdvance.reply, postAdvance.mode, postAdvance.options);
+    }
+
+    const [postActiveId] = getNextBlockedConcept(cart, session);
+    if (postActiveId && isAnswerConceptId(postActiveId)) {
+      const attempt = classifyMcPolynomialAttempt(cart, message, locale);
+      if (attempt === 'wrong') {
+        return finalizeReply(
+          buildMcPickRepair(cart, locale, { wrongAttempt: true }),
+          'local-fallback',
+          { pedagogy_source: 'cartridge', coachedStepId: postActiveId },
+        );
+      }
+      const answerReply = buildLocalTutorReply(cart, session, message, locale, {
+        progressed: session.litCount > litAtTurnStart,
+        scaffoldTier: studentMove.class === 'idle' || studentMove.class === 'answer_pick' ? 1 : 0,
+      });
+      return finalizeReply(answerReply, 'local-fallback', {
+        pedagogy_source: 'cartridge',
+        coachedStepId: postActiveId,
+        moveClass: studentMove.class,
+      });
     }
 
     if (studentMove.class === 'idle') {

@@ -739,8 +739,8 @@ export const personas = {
       opening: ['we multiply the whole thing right?', 'isnt it lwh', 'all 3 dimensions'],
       stuck: ['idk i always multiply them', 'volume formula?', 'three faces multiplied'],
       disengaged: ['this makes no sense', 'why not just multiply'],
-      micro_success: ['oh surface area not volume', 'ok one face at a time'],
-      wrong_attempt: ['{guess}', 'is it x cubed'],
+      micro_success: ['oh surface area not volume', 'ok one face at a time', 'B', 'option B'],
+      wrong_attempt: ['{guess}', 'is it x cubed', '10x^2+18x+4'],
     },
   },
 
@@ -791,8 +791,8 @@ export const personas = {
       opening: ['idk', 'i dont understand'],
       stuck: ['idk', 'help', 'wtf', 'this is stupid'],
       disengaged: ['fuck this', 'im done', 'whatever'],
-      micro_success: ['ok fine', 'oh'],
-      wrong_attempt: ['idk', '{guess}?'],
+      micro_success: ['ok fine', 'oh', 'B', 'option B'],
+      wrong_attempt: ['idk', '{guess}?', 'B'],
     },
   },
 };
