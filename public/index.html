@@ -82,6 +82,61 @@
         display: none;
       }
 
+      .partner-showroom {
+        display: none;
+        padding: 10px 14px;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        background: rgba(23, 104, 95, 0.08);
+        border: 1px solid rgba(23, 104, 95, 0.18);
+        border-radius: 6px;
+      }
+
+      body.partner-view:not(.tutor-view) .partner-showroom {
+        display: flex;
+      }
+
+      .partner-showroom-copy {
+        min-width: 0;
+        display: grid;
+        gap: 2px;
+      }
+
+      .partner-showroom-title {
+        font-size: 13px;
+        font-weight: 800;
+        color: var(--accent-2);
+      }
+
+      .partner-showroom-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .partner-demo-btn {
+        padding: 7px 14px;
+        border: 1px solid rgba(23, 104, 95, 0.35);
+        border-radius: 6px;
+        background: var(--accent-2);
+        color: #fff;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .partner-demo-btn.secondary {
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--accent-2);
+      }
+
+      .partner-demo-btn:hover {
+        opacity: 0.92;
+      }
+
       body.partner-view .partner-bank-header,
       body.tutor-view .partner-bank-header {
         display: flex;
@@ -1841,6 +1896,17 @@
           </div>
         </section>
 
+        <section id="partner-showroom" class="partner-showroom panel">
+          <div class="partner-showroom-copy">
+            <span class="partner-showroom-title" id="partner-showroom-title"></span>
+            <p class="subtle" id="partner-showroom-body"></p>
+          </div>
+          <div class="partner-showroom-actions">
+            <button type="button" class="partner-demo-btn" id="partner-flagship-btn" data-q="s3q05"></button>
+            <button type="button" class="partner-demo-btn secondary" id="partner-sec4-btn" data-q="s4q17"></button>
+          </div>
+        </section>
+
         <div class="workspace-grid">
           <div class="workspace-stack">
             <section class="panel diagram-card" id="diagram-card">
@@ -2875,6 +2941,10 @@
         set('[data-level="sec3"]', t('sidebar.level_sec3'));
         set('[data-level="sec4"]', t('sidebar.level_sec4'));
         set('#partner-bank-title', t('sidebar.bank_title'));
+        set('#partner-showroom-title', t('partner.showroom_title'));
+        set('#partner-showroom-body', t('partner.showroom_body'));
+        set('#partner-flagship-btn', t('partner.flagship_btn'));
+        set('#partner-sec4-btn', t('partner.sec4_btn'));
         setAttr('#question-search', 'placeholder', t('sidebar.search_placeholder'));
         if (els.partnerBankToggle) {
           const open = document.body.classList.contains('sidebar-open');
@@ -3732,6 +3802,32 @@
           else openPartnerDrawer();
         });
       }
+
+      document.getElementById('partner-flagship-btn')?.addEventListener('click', async (e) => {
+        const id = e.currentTarget.dataset.q;
+        if (!id) return;
+        state.currentLevel = 'sec3';
+        document.querySelectorAll('.level-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.level === 'sec3');
+        });
+        syncLevelToUrl('sec3');
+        if (els.questionSearch) els.questionSearch.value = '';
+        await loadQuestions({ autoStart: false, preferredId: id });
+        await startQuestion(id);
+      });
+
+      document.getElementById('partner-sec4-btn')?.addEventListener('click', async (e) => {
+        const id = e.currentTarget.dataset.q;
+        if (!id) return;
+        state.currentLevel = 'sec4';
+        document.querySelectorAll('.level-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.level === 'sec4');
+        });
+        syncLevelToUrl('sec4');
+        if (els.questionSearch) els.questionSearch.value = '';
+        await loadQuestions({ autoStart: false, preferredId: id });
+        await startQuestion(id);
+      });
 
       if (els.sidebarBackdrop) {
         els.sidebarBackdrop.addEventListener('click', closePartnerDrawer);
