@@ -82,6 +82,114 @@
         display: none;
       }
 
+      body.partner-view .partner-bank-header,
+      body.tutor-view .partner-bank-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      body.partner-view .question-search,
+      body.tutor-view .question-search {
+        display: block;
+      }
+
+      .partner-bank-header {
+        display: none;
+      }
+
+      .partner-bank-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.3;
+      }
+
+      .question-search {
+        display: none;
+        width: 100%;
+        padding: 7px 10px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.6);
+        font-family: inherit;
+        font-size: 12px;
+        color: var(--ink);
+      }
+
+      .question-search:focus {
+        outline: 2px solid rgba(23, 104, 95, 0.3);
+        outline-offset: -1px;
+      }
+
+      .question-search::placeholder {
+        color: var(--muted);
+      }
+
+      .question-select.is-loading {
+        opacity: 0.55;
+        pointer-events: none;
+      }
+
+      .session-bar.is-loading-question .session-primary h1 {
+        opacity: 0.65;
+      }
+
+      .partner-bank-toggle {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.72);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent-2);
+        cursor: pointer;
+      }
+
+      body.partner-view .partner-bank-toggle {
+        display: inline-flex;
+      }
+
+      .partner-bank-toggle:hover {
+        border-color: rgba(23, 104, 95, 0.28);
+      }
+
+      .sidebar-backdrop {
+        display: none;
+      }
+
+      .next-question-btn {
+        margin-top: 10px;
+        padding: 10px 22px;
+        background: var(--accent-2);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+      }
+
+      .next-question-btn:hover {
+        opacity: 0.9;
+      }
+
+      .session-complete-card {
+        display: grid;
+        gap: 4px;
+      }
+
+      .session-complete-card .subtle {
+        margin: 0;
+        font-size: 13px;
+      }
+
       .panel {
         background: var(--paper);
         backdrop-filter: none;
@@ -172,9 +280,15 @@
       }
 
       .sidebar {
-        grid-template-rows: auto auto auto auto minmax(0, 1fr);
+        grid-auto-rows: auto;
         gap: 8px;
         align-content: start;
+      }
+
+      @media (min-width: 901px) {
+        body.partner-view .partner-bank-toggle {
+          display: none !important;
+        }
       }
 
       .question-select {
@@ -1250,8 +1364,56 @@
         grid-column: auto !important;
       }
 
+      @media (max-width: 900px) {
+        body.partner-view {
+          overflow: hidden;
+        }
+
+        body.partner-view .shell {
+          height: 100vh;
+          grid-template-columns: 1fr;
+          padding: 0;
+        }
+
+        body.partner-view .sidebar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          width: min(300px, 88vw);
+          height: 100vh;
+          transform: translateX(-105%);
+          transition: transform 0.2s ease;
+          z-index: 8000;
+          box-shadow: var(--shadow);
+          border-right: 1px solid rgba(31, 36, 31, 0.09);
+          border-radius: 0;
+        }
+
+        body.partner-view.sidebar-open .sidebar {
+          transform: translateX(0);
+        }
+
+        body.partner-view .sidebar-backdrop {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background: rgba(31, 36, 31, 0.42);
+          z-index: 7999;
+        }
+
+        body.partner-view.sidebar-open .sidebar-backdrop {
+          display: block;
+        }
+
+        body.partner-view .main {
+          min-height: 0;
+          height: 100%;
+        }
+      }
+
       @media (max-width: 1180px) {
-        body {
+        body:not(.partner-view) {
           overflow: auto;
         }
 
@@ -1262,6 +1424,11 @@
           padding: 12px;
         }
 
+        body.partner-view .shell {
+          height: 100vh;
+          padding: 0;
+        }
+
         .sidebar,
         .tracker {
           height: auto;
@@ -1270,6 +1437,10 @@
           border-left: none;
           border-bottom: 1px solid rgba(31, 36, 31, 0.09);
           border-radius: 6px;
+        }
+
+        body.partner-view .sidebar {
+          overflow: auto;
         }
 
         .workspace-grid {
@@ -1344,9 +1515,15 @@
           border-color: var(--line);
           color: var(--ink);
         }
-        .question-select {
+        .question-select,
+        .question-search {
           background: rgba(28, 32, 40, 0.6);
           color: var(--ink);
+          border-color: var(--line);
+        }
+        .partner-bank-toggle {
+          background: rgba(28, 32, 40, 0.6);
+          color: #5dd9c4;
           border-color: var(--line);
         }
         .question-nav button {
@@ -1611,12 +1788,17 @@
         }
       })();
     </script>
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
     <div class="shell">
       <aside class="panel sidebar">
+        <div class="partner-bank-header">
+          <span class="partner-bank-title" id="partner-bank-title"></span>
+        </div>
         <div class="level-tabs" id="level-tabs">
           <button class="level-tab active" data-level="sec3"></button>
           <button class="level-tab" data-level="sec4"></button>
         </div>
+        <input type="search" id="question-search" class="question-search" autocomplete="off" />
         <select id="question-select" class="question-select"></select>
         <div class="question-nav">
           <button id="prev-q" disabled></button>
@@ -1641,6 +1823,7 @@
             <p id="session-meta" class="session-meta"></p>
           </div>
           <div class="session-controls">
+            <button type="button" id="partner-bank-toggle" class="partner-bank-toggle" aria-expanded="false"></button>
             <div class="engine-toggle" id="engine-toggle">
             </div>
             <div class="view-toggle" id="view-toggle">
@@ -1820,6 +2003,10 @@
         studentDeploy: (function () {
           return new URLSearchParams(window.location.search).get('dev') !== '1';
         })(),
+        isPartner: (function () {
+          return new URLSearchParams(window.location.search).get('partner') === '1';
+        })(),
+        questionCatalog: [],
         tutorToken: (function () {
           const params = new URLSearchParams(window.location.search);
           const fromUrl = params.get('tutor_token');
@@ -1851,6 +2038,11 @@
         shell: document.querySelector('.shell'),
         sidebar: document.querySelector('.sidebar'),
         questionSelect: document.getElementById('question-select'),
+        questionSearch: document.getElementById('question-search'),
+        partnerBankToggle: document.getElementById('partner-bank-toggle'),
+        partnerBankTitle: document.getElementById('partner-bank-title'),
+        sidebarBackdrop: document.getElementById('sidebar-backdrop'),
+        sessionBar: document.querySelector('.session-bar'),
         prevQ: document.getElementById('prev-q'),
         nextQ: document.getElementById('next-q'),
         sidebarCount: document.getElementById('sidebar-count'),
@@ -1891,8 +2083,137 @@
         apiKeyProvider: document.getElementById('apikey-provider'),
       };
 
-      function setSidebarOpen(open) {
-        // Sidebar is permanently visible at 272px — no toggle needed
+      function openPartnerDrawer() {
+        if (!state.isPartner) return;
+        document.body.classList.add('sidebar-open');
+        if (els.partnerBankToggle) {
+          els.partnerBankToggle.setAttribute('aria-expanded', 'true');
+          els.partnerBankToggle.textContent = t('sidebar.close_bank');
+        }
+      }
+
+      function closePartnerDrawer() {
+        document.body.classList.remove('sidebar-open');
+        if (els.partnerBankToggle) {
+          els.partnerBankToggle.setAttribute('aria-expanded', 'false');
+          els.partnerBankToggle.textContent = t('sidebar.open_bank');
+        }
+      }
+
+      function syncLevelToUrl(level) {
+        if (!window.history?.replaceState) return;
+        const url = new URL(window.location.href);
+        url.searchParams.set('level', level);
+        if (state.isPartner) url.searchParams.set('partner', '1');
+        window.history.replaceState(null, '', url);
+      }
+
+      function setQuestionLoading(loading) {
+        els.questionSelect?.classList.toggle('is-loading', loading);
+        els.sessionBar?.classList.toggle('is-loading-question', loading);
+        if (loading && state.isPartner && !state.currentCartridge) {
+          els.sessionTitle.textContent = t('sidebar.loading_question');
+        }
+      }
+
+      function filterQuestionList(query) {
+        const needle = String(query || '').trim().toLowerCase();
+        const source = state.questionCatalog || [];
+        let filtered = needle
+          ? source.filter(item =>
+              item.id.toLowerCase().includes(needle)
+              || String(item.title || '').toLowerCase().includes(needle))
+          : source;
+
+        if (state.currentId && !filtered.some(item => item.id === state.currentId)) {
+          const current = source.find(item => item.id === state.currentId);
+          if (current) filtered = [current, ...filtered];
+        }
+
+        const previous = state.currentId || els.questionSelect.value;
+        els.questionSelect.innerHTML = '';
+        filtered.forEach(question => {
+          const option = document.createElement('option');
+          option.value = question.id;
+          option.textContent = `${question.id.toUpperCase()} · ${question.title}`;
+          els.questionSelect.appendChild(option);
+        });
+
+        if (filtered.some(item => item.id === previous)) {
+          els.questionSelect.value = previous;
+        } else if (filtered.length) {
+          els.questionSelect.value = filtered[0].id;
+        }
+
+        if (needle) {
+          els.sidebarCount.textContent = t('sidebar.search_results', {
+            shown: filtered.length,
+            total: source.length,
+          });
+        } else {
+          els.sidebarCount.textContent = t('sidebar.question_count', { count: source.length });
+        }
+      }
+
+      async function resolveNextQuestion() {
+        const idx = state.questionIds.indexOf(state.currentId);
+        if (idx >= 0 && idx < state.questionIds.length - 1) {
+          return { id: state.questionIds[idx + 1], level: state.currentLevel };
+        }
+        if (!state.isPartner || state.currentLevel !== 'sec3') return null;
+        try {
+          const questions = await fetchJson('/api/cartridges?level=sec4');
+          if (!questions.length) return null;
+          return { id: questions[0].id, level: 'sec4' };
+        } catch {
+          return null;
+        }
+      }
+
+      async function resolvePrevQuestion() {
+        const idx = state.questionIds.indexOf(state.currentId);
+        if (idx > 0) return { id: state.questionIds[idx - 1], level: state.currentLevel };
+        if (!state.isPartner || state.currentLevel !== 'sec4') return null;
+        try {
+          const questions = await fetchJson('/api/cartridges?level=sec3');
+          if (!questions.length) return null;
+          return { id: questions[questions.length - 1].id, level: 'sec3' };
+        } catch {
+          return null;
+        }
+      }
+
+      async function navigateToQuestion(id, level) {
+        if (!id) return;
+        if (level && level !== state.currentLevel) {
+          state.currentLevel = level;
+          document.querySelectorAll('.level-tab').forEach(tab => {
+            tab.classList.toggle('active', tab.dataset.level === level);
+          });
+          syncLevelToUrl(level);
+          if (els.questionSearch) els.questionSearch.value = '';
+          await loadQuestions({ autoStart: false, preferredId: id });
+        }
+        await startQuestion(id);
+        closePartnerDrawer();
+      }
+
+      function updatePartnerSessionMeta(cartridge, qLabel) {
+        if (!state.isPartner) return;
+        const idx = state.questionIds.indexOf(state.currentId);
+        const position = idx >= 0
+          ? t('sidebar.position', { current: idx + 1, total: state.questionIds.length })
+          : '';
+        const levelLabel = state.currentLevel === 'sec4'
+          ? t('sidebar.level_sec4')
+          : t('sidebar.level_sec3');
+        const fallbackNotice = cartridge.meta?.locale_fallback
+          ? ` · ${t('main_panel.locale_fallback_notice')}`
+          : '';
+        const parts = [qLabel, levelLabel];
+        if (position) parts.push(position);
+        parts.push(cartridge.question_type || t('main_panel.session_meta_fallback'));
+        els.sessionMeta.textContent = `${parts.join(' · ')}${fallbackNotice}`;
       }
 
       function savedSessionKey(questionId) {
@@ -2314,15 +2635,32 @@
         els.degradedBanner.classList.add('visible');
       }
 
-      function showNextQuestionButton() {
-        const idx = state.questionIds.indexOf(state.currentId);
-        const nextId = idx >= 0 && idx < state.questionIds.length - 1 ? state.questionIds[idx + 1] : null;
+      async function showNextQuestionButton() {
+        const target = await resolveNextQuestion();
         const node = document.createElement('div');
-        node.className = 'message tip';
-        if (nextId) {
-          node.innerHTML = `<button onclick="startQuestion('${nextId}')" style="margin-top:8px; padding:10px 24px; background:#1a6b62; color:#fff; border:none; border-radius:8px; cursor:pointer; font-size:1em; font-weight:600;">${escapeHtml(t('session_complete.next_button'))}</button>`;
+        node.className = 'message tip session-complete-card';
+        if (target) {
+          const title = document.createElement('strong');
+          title.textContent = t('session_complete.title');
+          node.appendChild(title);
+          const subtitle = document.createElement('p');
+          subtitle.className = 'subtle';
+          subtitle.textContent = t('session_complete.subtitle');
+          node.appendChild(subtitle);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'next-question-btn';
+          btn.textContent = target.level !== state.currentLevel
+            ? t('session_complete.next_level_button')
+            : t('session_complete.next_button');
+          btn.addEventListener('click', () => navigateToQuestion(target.id, target.level));
+          node.appendChild(btn);
         } else {
-          node.innerHTML = `<strong>${escapeHtml(t('session_complete.finished_section'))}</strong>`;
+          const done = document.createElement('strong');
+          done.textContent = state.isPartner
+            ? t('session_complete.finished_all')
+            : t('session_complete.finished_section');
+          node.appendChild(done);
         }
         els.chatLog.appendChild(node);
         els.chatLog.scrollTop = els.chatLog.scrollHeight;
@@ -2536,6 +2874,12 @@
         if (!state.currentCartridge) set('#session-title', t('session_bar.choose_question'));
         set('[data-level="sec3"]', t('sidebar.level_sec3'));
         set('[data-level="sec4"]', t('sidebar.level_sec4'));
+        set('#partner-bank-title', t('sidebar.bank_title'));
+        setAttr('#question-search', 'placeholder', t('sidebar.search_placeholder'));
+        if (els.partnerBankToggle) {
+          const open = document.body.classList.contains('sidebar-open');
+          els.partnerBankToggle.textContent = open ? t('sidebar.close_bank') : t('sidebar.open_bank');
+        }
         set('#prev-q', t('sidebar.prev'));
         set('#next-q', t('sidebar.next'));
         renderProviderControls();
@@ -2621,24 +2965,16 @@
         }
       }
 
-      async function loadQuestions() {
+      async function loadQuestions(options = {}) {
+        const { autoStart = true, preferredId = null } = options;
         const questions = await fetchJson(`/api/cartridges?level=${state.currentLevel}`);
-        els.questionSelect.innerHTML = '';
-        state.questionIds = [];
+        state.questionCatalog = questions;
+        state.questionIds = questions.map(question => question.id);
+        filterQuestionList(els.questionSearch?.value || '');
 
-        questions.forEach(question => {
-            state.questionIds.push(question.id);
-            const option = document.createElement('option');
-            option.value = question.id;
-            option.textContent = `${question.id.toUpperCase()} · ${question.title}`;
-            els.questionSelect.appendChild(option);
-        });
-
-        els.sidebarCount.textContent = t('sidebar.question_count', { count: questions.length });
-
-        if (questions.length) {
+        if (questions.length && autoStart) {
           const params = new URLSearchParams(window.location.search);
-          const requestedId = params.get('q');
+          const requestedId = preferredId || params.get('q');
           const requestedSessionId = params.get('session_id');
           const initialId = state.questionIds.includes(requestedId) ? requestedId : questions[0].id;
           if (requestedSessionId) saveSessionId(initialId, requestedSessionId);
@@ -2652,9 +2988,20 @@
       }
 
       function updateNavButtons() {
+        if (state.isPartner) {
+          updateNavButtonsAsync();
+          return;
+        }
         const idx = state.questionIds.indexOf(state.currentId);
         els.prevQ.disabled = idx <= 0;
         els.nextQ.disabled = idx < 0 || idx >= state.questionIds.length - 1;
+      }
+
+      async function updateNavButtonsAsync() {
+        const prev = await resolvePrevQuestion();
+        const next = await resolveNextQuestion();
+        els.prevQ.disabled = !prev;
+        els.nextQ.disabled = !next;
       }
 
       // Guard: each startQuestion gets a unique token; stale calls abort silently
@@ -2680,6 +3027,10 @@
         setActiveQuestion(id);
         els.chatLog.innerHTML = '';
         hideTypingIndicator();
+        setQuestionLoading(true);
+        if (state.isPartner) {
+          els.sessionTitle.textContent = t('sidebar.loading_question');
+        }
 
         try {
         const cartridge = await fetchJson(`/api/cartridge/${id}`);
@@ -2702,10 +3053,14 @@
           renderDiagram(cartridge.diagram, qLabel);
         }
 
-        const fallbackNotice = cartridge.meta?.locale_fallback
-          ? ` · ${t('main_panel.locale_fallback_notice')}`
-          : '';
-        els.sessionMeta.textContent = `${qLabel} · ${cartridge.question_type} · ${cartridge.concept_tag || t('main_panel.session_meta_fallback')}${fallbackNotice}`;
+        if (state.isPartner) {
+          updatePartnerSessionMeta(cartridge, qLabel);
+        } else {
+          const fallbackNotice = cartridge.meta?.locale_fallback
+            ? ` · ${t('main_panel.locale_fallback_notice')}`
+            : '';
+          els.sessionMeta.textContent = `${qLabel} · ${cartridge.question_type} · ${cartridge.concept_tag || t('main_panel.session_meta_fallback')}${fallbackNotice}`;
+        }
 
         // Show thinking indicator
         showTypingIndicator();
@@ -2755,6 +3110,8 @@
         } catch (error) {
           if (myToken !== _activeRequestToken) return;
           appendMessage('assistant', t('errors.load_failed_with_reason', { reason: error.message }));
+        } finally {
+          if (myToken === _activeRequestToken) setQuestionLoading(false);
         }
       }
 
@@ -3341,6 +3698,8 @@
         if (!tab || tab.dataset.level === state.currentLevel) return;
         state.currentLevel = tab.dataset.level;
         document.querySelectorAll('.level-tab').forEach(t => t.classList.toggle('active', t === tab));
+        syncLevelToUrl(state.currentLevel);
+        if (els.questionSearch) els.questionSearch.value = '';
         await loadQuestions();
       });
 
@@ -3359,14 +3718,32 @@
         startQuestion(els.questionSelect.value);
       });
 
+      // Question search
+      if (els.questionSearch) {
+        els.questionSearch.addEventListener('input', () => {
+          filterQuestionList(els.questionSearch.value);
+        });
+      }
+
+      if (els.partnerBankToggle) {
+        els.partnerBankToggle.addEventListener('click', () => {
+          if (document.body.classList.contains('sidebar-open')) closePartnerDrawer();
+          else openPartnerDrawer();
+        });
+      }
+
+      if (els.sidebarBackdrop) {
+        els.sidebarBackdrop.addEventListener('click', closePartnerDrawer);
+      }
+
       // Prev / Next navigation
-      els.prevQ.addEventListener('click', () => {
-        const idx = state.questionIds.indexOf(state.currentId);
-        if (idx > 0) startQuestion(state.questionIds[idx - 1]);
+      els.prevQ.addEventListener('click', async () => {
+        const target = await resolvePrevQuestion();
+        if (target) await navigateToQuestion(target.id, target.level);
       });
-      els.nextQ.addEventListener('click', () => {
-        const idx = state.questionIds.indexOf(state.currentId);
-        if (idx >= 0 && idx < state.questionIds.length - 1) startQuestion(state.questionIds[idx + 1]);
+      els.nextQ.addEventListener('click', async () => {
+        const target = await resolveNextQuestion();
+        if (target) await navigateToQuestion(target.id, target.level);
       });
 
       // ── API key modal ───────────────────────────────────────────
@@ -3440,6 +3817,7 @@
         const level = params.get('level');
         if (level === 'sec3' || level === 'sec4') state.currentLevel = level;
         if (params.get('partner') === '1') {
+          state.isPartner = true;
           document.body.classList.add('partner-view');
           const userSet = (typeof localStorage !== 'undefined'
             && localStorage.getItem('maestro.locale.user_set') === 'true');
