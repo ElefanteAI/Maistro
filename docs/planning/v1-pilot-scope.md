@@ -19,6 +19,12 @@
 - Full `81/81` simulator gate as ship blocker
 - New features / LMS / parent portal
 
+## Partner handoff
+
+Sales/onboarding pack: [partner-pilot-handoff.md](./partner-pilot-handoff.md)  
+Automated gate: `./scripts/pilot-gate.sh` (replay + adversary assert + coach plane).  
+Maintainer regression only: `./scripts/gate-test.sh` (sec3/sec4 batch — **not** partner blocker).
+
 ## Done when (release blockers)
 
 Three checks — graph-only sim green is **not** sufficient.

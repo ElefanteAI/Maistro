@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# MAESTRO gates — Ollama tutor (test) + DeepSeek synthetic student
+# MAESTRO MAINTAINER gates — engine regression (sec3/sec4 batch). NOT the partner pilot gate.
+# Partner / sales release: ./scripts/pilot-gate.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export MAESTRO_ORCHESTRATOR="${MAESTRO_ORCHESTRATOR:-phase}"
