@@ -1857,7 +1857,7 @@
           <section class="panel chat-card">
             <div id="degraded-banner" class="degraded-banner" role="status"></div>
             <div id="chat-log" class="chat-log"></div>
-            <div id="affordance-row" class="affordance-row" aria-label="Quick prompts"></div>
+            <div id="affordance-row" class="affordance-row"></div>
             <div class="composer">
               <textarea id="message-input"></textarea>
               <button id="send-btn" class="action"></button>
@@ -2890,6 +2890,7 @@
         setAttr('#locale-toggle', 'aria-label', t('locale_toggle.label'));
         set('#diagram-title', t('main_panel.diagram_title'));
         setAttr('#message-input', 'placeholder', t('main_panel.chat_placeholder'));
+        setAttr('#affordance-row', 'aria-label', t('main_panel.affordance_label'));
         const sendBtn = document.getElementById('send-btn');
         if (sendBtn) sendBtn.textContent = t('main_panel.chat_send');
         set('#reset-btn', t('main_panel.chat_reset'));
