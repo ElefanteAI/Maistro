@@ -6,6 +6,7 @@
 
 - Sec 3 English (20 cartridges)
 - Student URL (default): `/?q=s3q05` — problem + diagram + chat + progress chip
+- Partner browse: `/?partner=1` — full Sec 3+4 bank, production tutor, no dev chrome
 - Coach URL: `/?tutor=1&tutor_token=<secret>&q=s3q05`
 - Developer: `/?dev=1` (full UI)
 - Coach: Tutor View + roster `needs_push` + topic CSV export

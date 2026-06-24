@@ -39,7 +39,7 @@ import {
   recordSessionTurn,
 } from './lib/session-analytics.js';
 import { classifyStudentMove } from './lib/student-move-classifier.js';
-import { studentProgressLabel, defaultInputAffordances } from './lib/session-progress.js';
+import { studentProgressLabel, defaultInputAffordances, humanizeConceptId } from './lib/session-progress.js';
 import { buildStudentOpening } from './lib/student-opening.js';
 import { buildTutorPrompt } from './lib/tutor-prompt.js';
 import { evaluateTutorReply } from './lib/tutor-math-guard.js';
@@ -1634,7 +1634,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const lowerMessage = message.toLowerCase();
   const anchors = cart.conversation_anchors || {};
   const conceptDesc = concept ? (t(concept.description) || conceptId || '') : '';
-  const visibleConceptFocus = fr ? "l'étape en cours" : 'the current step';
+  const visibleConceptFocus = humanizeConceptId(conceptId, locale)
+    || (fr ? "l'étape en cours" : 'the current step');
   const conceptFormula = concept ? t(concept.formula_explanation) : null;
   const recoveryScaffold = conceptRecoveryScaffold(concept, locale);
 
@@ -1783,6 +1784,23 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     return [
       COPY.workingOn(visibleConceptFocus),
       recoveryScaffold,
+    ].join('\n\n');
+  }
+
+  const ns = anchors.novice_scaffold;
+  const firstQuestion = ns ? t(ns.first_question) : '';
+  if (firstQuestion) {
+    return [
+      COPY.noWorries,
+      firstQuestion,
+      COPY.giveItATry,
+    ].join('\n\n');
+  }
+  if (recoveryScaffold) {
+    return [
+      COPY.workingOn(visibleConceptFocus),
+      recoveryScaffold,
+      COPY.giveItATry,
     ].join('\n\n');
   }
 

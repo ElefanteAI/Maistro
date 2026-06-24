@@ -5,18 +5,30 @@
 
 ## What we sell
 
-**MAESTRO supervised homework pilot** for Sec 3 English CST prep:
+**MAESTRO supervised homework pilot** for Sec 3 + Sec 4 English CST prep:
 
-- **20 cartridges** (Sec 3 EN bank); flagship demo question **`s3q05`** (rectangular prism surface area).
+- **47 production cartridges** (20 Sec 3 + 27 Sec 4 EN); flagship demo **`s3q05`**.  
+  (“81” in sim docs = persona×question matrix, not cartridge count.)
 - **Student experience:** problem + diagram + chat + honest progress chip — no dev chrome in default URL.
 - **Coach moat:** Tutor View, `needs_push` roster, session export (counters only, no transcript leak), topic CSV rollup.
 - **Engine truth:** orchestrator owns turn state; confused students can reach option B without policy refusal, rubric leak, or cubic volume hallucination.
 
 **We do not sell:** unsupervised “AI tutor replaces teacher,” Sec 4 as v1, French completeness, LMS integration, or graph-only sim green as proof.
 
+## Partner browse URLs
+
+| Mode | URL | Use |
+|------|-----|-----|
+| **Partner play** | `/?partner=1&q=s3q05` | Browse all 47 Qs (sidebar), production tutor, EN default, no dev chrome |
+| **Student link** | `/?q=s3q05` | What a kid gets — single question, no bank |
+| **Coach console** | `/?tutor=1&tutor_token=<secret>&q=s3q05` | Roster, KPIs, export, full bank |
+| **Developer** | `/?dev=1` | Provider switch, internals |
+
+Sec 4 entry: `/?partner=1&level=sec4&q=s4q17`
+
 ## Demo script (~5 min, coach-supervised)
 
-1. **Student URL:** `/?q=s3q05` — show clean UI, one opening question (base area).
+1. **Partner URL:** `/?partner=1&q=s3q05` — show bank (Sec 3/4 tabs), pick any question.
 2. **Confusion arc:** student says “multiply all three” → tutor separates volume vs surface area (no x³ teaching).
 3. **Epistemic arc:** “none of these match” → repair, not refusal.
 4. **Coach URL:** `/?tutor=1&tutor_token=<secret>&q=s3q05` — show roster, `needs_push`, export, topic CSV.
@@ -36,6 +48,7 @@ MAESTRO_ORCHESTRATOR=phase MAESTRO_AFFECT=on PORT=3001 node server.js
 | `replay_s3q05_live.js` | Live failure arc cannot repeat catastrophe (safety `coherence.pass`) |
 | `assert-pilot-coherence.js` | Jordan / Riley / Alex → 5/5 + `coherence.pass` |
 | `verify-coach-plane.js` | Roster, export, topic CSV, tutor token — **packaging we sell** |
+| `verify-partner-bank.js` | All 47 Sec 3+4 cartridges load with problem + concept graph |
 
 Reuse a known-green adversary artifact (avoid Ollama variance on re-gate):
 

@@ -57,8 +57,29 @@
         align-items: stretch;
       }
 
-      body.tutor-view .shell {
+      body.tutor-view .shell,
+      body.partner-view .shell {
         grid-template-columns: clamp(176px, 11vw, 220px) minmax(0, 1fr) clamp(248px, 17vw, 310px);
+      }
+
+      body.partner-view .shell {
+        grid-template-columns: clamp(200px, 14vw, 260px) minmax(0, 1fr);
+      }
+
+      body.partner-view .sidebar {
+        display: grid;
+      }
+
+      body.partner-view .tracker {
+        display: none;
+      }
+
+      body.partner-view:not(.tutor-view) .tutor-sidebar-card {
+        display: none;
+      }
+
+      body.partner-view:not(.tutor-view) .view-toggle {
+        display: none;
       }
 
       .panel {
@@ -3418,6 +3439,17 @@
         const params = new URLSearchParams(window.location.search);
         const level = params.get('level');
         if (level === 'sec3' || level === 'sec4') state.currentLevel = level;
+        if (params.get('partner') === '1') {
+          document.body.classList.add('partner-view');
+          const userSet = (typeof localStorage !== 'undefined'
+            && localStorage.getItem('maestro.locale.user_set') === 'true');
+          const localeParam = params.get('locale');
+          if (localeParam === 'en' || localeParam === 'fr') {
+            state.locale = localeParam;
+          } else if (!userSet) {
+            state.locale = 'en';
+          }
+        }
         if (params.get('tutor') === '1') {
           setTutorView(true);
         }
@@ -3425,6 +3457,7 @@
 
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
+        applyDeployModeFromUrl();
         // Load locale catalog FIRST so static chrome strings are correct.
         await loadLocaleCatalog(state.locale);
         try {
@@ -3435,7 +3468,6 @@
             openApikeyModal(health.provider);
           }
         } catch { /* health errors already handled in loadHealth */ }
-        applyDeployModeFromUrl();
         const requestedQuestion = new URLSearchParams(window.location.search).get('q');
         if (/^s4q/i.test(requestedQuestion || '')) state.currentLevel = 'sec4';
         if (/^s3q/i.test(requestedQuestion || '')) state.currentLevel = 'sec3';
