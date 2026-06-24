@@ -41,15 +41,19 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | See the documentation strategy itself | [planning/documentation-strategy.md](planning/documentation-strategy.md) |
 | Tutoring insights / Tutor View / co-pilot gap research (6.6.1) | [planning/tutoring-insights-research-2026-06-20.md](planning/tutoring-insights-research-2026-06-20.md) |
 | Tutoring insights co-pilot PRD — Phase A-F implementation | [planning/tutoring-insights-co-pilot-prd.md](planning/tutoring-insights-co-pilot-prd.md) |
+| **Student session coherence (architecture)** — why the live log exposes split subsystems | [planning/student-session-coherence.md](planning/student-session-coherence.md) |
+| **Student experience enhancements (next phase)** — TurnBundle constraints, math guards, input UX | [planning/student-experience-enhancements-prd.md](planning/student-experience-enhancements-prd.md) |
 | Sec 4 English simulator status and release gate | [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) — read **Current Status - Read First** |
+| Sec 4 open cartridges only (skip stable-green batch notes) | [debug/sec4-english-open-questions-registry.md](debug/sec4-english-open-questions-registry.md) — refresh with `node scripts/simulator/sec4_open_registry.js --write` |
+| Log every simulator test run | [debug/sec4-test-run-log.md](debug/sec4-test-run-log.md) — refresh with `node scripts/simulator/document_test_runs.js --write` |
 
 ## Current project status (2026-06-23)
 
 - **Version:** 6.6.1 · branch `codex/local-first-ollama-tutor-contract`
 - **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped (`b848ebf` + earlier insights commits)
 - **Sec 3 English:** hard gate green (`60/60`, `366/366`)
-- **Sec 4 English bank-wide:** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-22T13-50-59.json` (`79/81`, `517/525`, `1` fail); bank-wide GREEN still needs one post-fix `81/81` full gate with explicit approval (~3M tokens)
-- **Sec 4 problematic-slice hammer (6×5):** **GREEN** (2026-06-23) — all six hard slices `5/5` at full concept mastery; proof bundle in [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
+- **Sec 4 English bank-wide:** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-24T00-43-18.json` (`79/81`, `520/528`, `2` fail: `lazy×s4q05`, `normal×s4q21`); prior `21-26-48` slice fixes **held** in batch
+- **Sec 4 latest-batch slice hammer (4×5):** **GREEN** (2026-06-23) — `challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26`; proof in [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
 - **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **S4Q17 lazy investigation log:** [debug/s4q17-lazy-root-cause-log.md](debug/s4q17-lazy-root-cause-log.md)

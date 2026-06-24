@@ -24,6 +24,7 @@ import {
   downstreamImplicationParentIds,
   findDownstreamProportionSetupConcept,
   findNumericMismatchFeedback,
+  isAnswerConceptId,
 } from './lib/concept-evidence.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
@@ -36,6 +37,29 @@ import {
   recordScaffoldInsight,
   recordSessionTurn,
 } from './lib/session-analytics.js';
+import { classifyStudentMove } from './lib/student-move-classifier.js';
+import { studentProgressLabel, defaultInputAffordances } from './lib/session-progress.js';
+import { buildStudentOpening } from './lib/student-opening.js';
+import { buildTutorPrompt } from './lib/tutor-prompt.js';
+import { evaluateTutorReply } from './lib/tutor-math-guard.js';
+import {
+  buildDistressReply,
+  buildEpistemicRepairReply,
+  buildQuitClose,
+} from './lib/epistemic-repair.js';
+import {
+  resolveTutorProfile,
+  providerForProfile,
+  resolveTutorProvider,
+  isStudentResponsePlane,
+  productionFailClosedEnabled,
+  productionTutorUnavailableResponse,
+} from './lib/tutor-profile.js';
+import { shapeStudentTurnResponse, shapeStudentCartridgeResponse } from './lib/student-api.js';
+import { misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
+import { applyOrchestratorAdvancement } from './lib/concept-evaluator.js';
+import { buildTurnBundle, shapeResponseForPlane } from './lib/turn-bundle.js';
+import { selectPreLlmReply } from './lib/reply-selector.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -312,14 +336,77 @@ let activeProvider = PROVIDER_IDS.includes(process.env.DEFAULT_PROVIDER)
   ? process.env.DEFAULT_PROVIDER
   : DEFAULT_PROVIDER_ID;
 
-function getActiveClient() {
-  if (activeProvider === LOCAL_PROVIDER_ID) return { client: ollama, model: OLLAMA_MODEL };
-  return { client: getCloudClient(activeProvider), model: providerModel(activeProvider) };
+const USE_ORCHESTRATOR = process.env.MAESTRO_ORCHESTRATOR !== 'legacy';
+const USE_AFFECT_ROUTING = process.env.MAESTRO_AFFECT !== 'off';
+const STUDENT_OPENING_MODE = process.env.MAESTRO_STUDENT_OPENING || 'deterministic';
+
+function getActiveClient(providerId = activeProvider) {
+  if (providerId === LOCAL_PROVIDER_ID) return { client: ollama, model: OLLAMA_MODEL, provider: providerId };
+  return { client: getCloudClient(providerId), model: providerModel(providerId), provider: providerId };
 }
 
-function isLLMAvailable() {
-  if (activeProvider === LOCAL_PROVIDER_ID) return true;  // chat path attempts local provider; failures fall back.
-  return isProviderAvailable(activeProvider);
+function getTutorClient(req) {
+  const resolved = resolveTutorProvider(req, {
+    isProviderAvailable,
+    LOCAL_PROVIDER_ID,
+  });
+  return {
+    ...getActiveClient(resolved.providerId),
+    profile: resolved.profile,
+    providerId: resolved.providerId,
+    requiredProvider: resolved.requiredProvider,
+    degraded: resolved.degraded,
+  };
+}
+
+function rejectProductionTutorUnavailable(req, res, locale) {
+  if (!productionFailClosedEnabled()) return false;
+  const resolved = resolveTutorProvider(req, {
+    isProviderAvailable,
+    LOCAL_PROVIDER_ID,
+  });
+  if (resolved.profile !== 'production' || !resolved.degraded) return false;
+  res.status(503).json(productionTutorUnavailableResponse(locale));
+  return true;
+}
+
+function buildTutorMeta(tutorClient, locale, fellBack = false) {
+  return {
+    locale,
+    tutor_profile: tutorClient.profile,
+    tutor_provider: tutorClient.providerId,
+    tutor_provider_required: tutorClient.requiredProvider,
+    degraded: Boolean(tutorClient.degraded),
+    orchestrator: USE_ORCHESTRATOR ? 'phase' : 'legacy',
+    ...(fellBack ? { locale_fallback: 'en' } : {}),
+  };
+}
+
+function sendStudentTurnResponse(req, res, payload) {
+  return res.json(shapeResponseForPlane(payload, req));
+}
+
+function isLLMAvailable(providerId = activeProvider) {
+  if (providerId === LOCAL_PROVIDER_ID) return true;
+  return isProviderAvailable(providerId);
+}
+
+function isTutorLLMAvailable(req) {
+  const { provider } = getTutorClient(req);
+  return isLLMAvailable(provider);
+}
+
+function ensureOrchestratorFlags(session) {
+  if (!session.orchestratorFlags) {
+    session.orchestratorFlags = {
+      epistemicHold: false,
+      epistemicHoldReason: null,
+      distressStreak: 0,
+      lastMoveClass: null,
+      lastActiveStepId: null,
+    };
+  }
+  return session.orchestratorFlags;
 }
 
 async function isOllamaReachable(timeoutMs = 750) {
@@ -675,8 +762,16 @@ function getSession(sessionId, cartridgeId) {
       tutorNote: null,
       paused: false,
       insightSnapshotStatus: null,
+      orchestratorFlags: {
+        epistemicHold: false,
+        epistemicHoldReason: null,
+        distressStreak: 0,
+        lastMoveClass: null,
+        lastActiveStepId: null,
+      },
     });
   }
+  ensureOrchestratorFlags(sessions.get(key));
   return sessions.get(key);
 }
 
@@ -962,9 +1057,11 @@ function aggregateRoster(snapshots = []) {
       needs_push: needsPush,
       needs_push_reasons: needsPush ? reasons : [],
       last_seen_at: latestSnapshotTime(latest),
+      last_session_id: latest.session_id || null,
       last_cartridge_id: latest.cartridge_id || null,
       last_cartridge_title: latest.meta?.cartridge_title || latest.cartridge_id || null,
       mastery_percent: latest.mastery_summary?.percent ?? 0,
+      misconceptions_count: latest.analytics?.interventions?.misconceptions ?? 0,
       current_idle_streak: latest.analytics?.turns?.current_idle_streak ?? 0,
       max_idle_streak: latest.analytics?.turns?.max_idle_streak ?? 0,
       last_engagement_turn: latestEventTurn(latest, 'engagement'),
@@ -1033,10 +1130,10 @@ function ensurePendingConceptEvidence(session) {
   return session.pendingConceptEvidence;
 }
 
-function conceptHasMisconception(node, message) {
+function conceptHasMisconception(node, message, locale = DEFAULT_LOCALE) {
   const lowerMessage = String(message || '').toLowerCase();
-  for (const wrong of Object.keys(node?.misconceptions || {})) {
-    if (keywordMatch(lowerMessage, wrong)) return true;
+  for (const [wrong, correction] of Object.entries(node?.misconceptions || {})) {
+    if (misconceptionPhraseMatches(lowerMessage, wrong, correction, locale)) return true;
   }
   return false;
 }
@@ -1125,7 +1222,7 @@ function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
   for (const [id, node] of Object.entries(cart.concepts)) {
     if (session.conceptStates[id] === 'LIT') continue;
     if (!conceptHasEvidence(node, studentMsg, locale)) continue;
-    if (conceptHasMisconception(node, studentMsg)) continue;
+    if (conceptHasMisconception(node, studentMsg, locale)) continue;
     if (session.conceptStates[id] === 'BLOCKED') {
       if (lightConcept(session, id)) {
         anyChanged = true;
@@ -1413,7 +1510,7 @@ function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_
     const node = cart.concepts?.[id];
     if (session.conceptStates[id] !== 'BLOCKED' || !node?.misconceptions) continue;
     for (const [wrong, correction] of Object.entries(node.misconceptions)) {
-      if (keywordMatch(lowerMessage, wrong)) {
+      if (misconceptionPhraseMatches(lowerMessage, wrong, correction, locale)) {
         return {
           reply: pick(correction, locale).value || (typeof correction === 'string' ? correction : ''),
           conceptId: id,
@@ -1427,6 +1524,13 @@ function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_
 
 function findBlockedMisconceptionReply(cart, session, message, locale = DEFAULT_LOCALE) {
   return findBlockedMisconceptionMatch(cart, session, message, locale)?.reply || null;
+}
+
+function resolveSessionOpening(cart, locale, req) {
+  if (isStudentResponsePlane(req) || USE_ORCHESTRATOR) {
+    return buildStudentOpening(cart, locale);
+  }
+  return buildLocalOpening(cart, locale);
 }
 
 function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
@@ -1560,6 +1664,18 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
 
   if (!conceptId || !concept) {
     return COPY.fallbackPrompt;
+  }
+
+  if (isAnswerConceptId(conceptId)) {
+    const pickPrompt = fr
+      ? 'Compare ton résultat aux options — quelle **lettre** (A, B, C ou D) correspond ?'
+      : 'Compare your result to the options — which **letter** (A, B, C, or D) matches?';
+    const answerHint = t(concept.formula_explanation) || t(concept.auto_celebrate);
+    const stuckTokens = ['idk', 'i dont know', "i don't know", 'stuck', 'help', 'hint', 'no idea', 'confused', 'lost'];
+    const soundsStuckNow = stuckTokens.some(tok => lowerMessage.includes(tok));
+    if (soundsStuckNow || scaffoldTier >= 1) {
+      return [pickPrompt, answerHint].filter(Boolean).join('\n\n');
+    }
   }
 
   if (progressed) {
@@ -1772,7 +1888,7 @@ function advanceConceptsFromLLM(session, judgments, message, locale = DEFAULT_LO
     if (!cart.concepts[id] || session.conceptStates[id] === 'LIT') continue;
     if (!judgment.demonstrated) continue;
     if (!llmJudgmentAllowedForConcept(id, cart.concepts[id], message, locale)) continue;
-    if (conceptHasMisconception(cart.concepts[id], message)) continue;
+    if (conceptHasMisconception(cart.concepts[id], message, locale)) continue;
     if (session.conceptStates[id] === 'BLOCKED') {
       if (lightConcept(session, id)) anyChanged = true;
     } else if (session.conceptStates[id] === 'UNLIT') {
@@ -1955,7 +2071,7 @@ app.get('/api/cartridge/:id', (req, res) => {
   };
   const diagram = localizeDiagram(cart.diagram, locale);
   if (diagram.fellBack) fellBack = true;
-  res.json({
+  const payload = {
     question_id: cart.question_id,
     question_title: r(cart.question_title),
     question_type: cart.question_type,
@@ -1974,7 +2090,11 @@ app.get('/api/cartridge/:id', (req, res) => {
       locale,
       ...(fellBack ? { locale_fallback: 'en' } : {}),
     },
-  });
+  };
+  if (isStudentResponsePlane(req)) {
+    return res.json(shapeStudentCartridgeResponse(payload));
+  }
+  res.json(payload);
 });
 
 // Tutor-only cartridge support data. This intentionally excludes answer keys,
@@ -2056,6 +2176,7 @@ app.post('/api/chat', async (req, res) => {
 
   const locale = resolveLocaleOrSend400(req, res);
   if (!locale) return;
+  if (rejectProductionTutorUnavailable(req, res, locale)) return;
 
   const cart = getProductionCartridge(cartridge_id);
   if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
@@ -2080,6 +2201,7 @@ app.post('/api/chat', async (req, res) => {
   const litAtTurnStart = session.litCount;
   const wasAllLitAtTurnStart = session.litCount === session.totalConcepts;
   const [targetIdAtTurnStart] = getNextBlockedConcept(cart, session);
+  let turnGraphDelta = [];
 
   const finalizeReply = async (reply, mode, options = {}) => {
     const allLit = session.litCount === session.totalConcepts;
@@ -2118,103 +2240,289 @@ app.post('/api/chat', async (req, res) => {
       allLit ? 'session_complete' : 'session_progress'
     );
 
-    return res.json({
-      response: visibleReply,
-      concept_states: session.conceptStates,
-      lit_count: session.litCount,
-      total_concepts: session.totalConcepts,
-      all_lit: allLit,
-      session_complete: allLit,
+    const orchFlags = ensureOrchestratorFlags(session);
+    const [postActiveId] = getNextBlockedConcept(cart, session);
+    orchFlags.lastActiveStepId = postActiveId;
+    const tutorClient = getTutorClient(req);
+    const { _bundle, ...payload } = buildTurnBundle({
+      cart,
+      session,
+      locale,
+      visibleReply,
       mode,
-      meta: {
-        locale,
-        ...(fellBack ? { locale_fallback: 'en' } : {}),
-      },
-      analytics: buildSessionAnalytics(session, cart, locale),
-      usage: options.usage || null,
+      options,
+      litAtTurnStart,
+      targetIdAtTurnStart,
+      wasAllLitAtTurnStart,
+      getNextBlockedConcept,
+      buildTutorMeta,
+      buildSessionAnalytics,
+      tutorClient,
+      fellBack,
+      graphDelta: turnGraphDelta,
     });
+    return sendStudentTurnResponse(req, res, payload);
   };
 
-  if (isPromptInjection(message)) {
-    const guardrailMessage = locale === 'fr'
-      ? "Restons concentrés sur le problème de mathématiques ! 😊 Sur quelle partie de la question veux-tu travailler ?"
-      : "Let's stay focused on the math problem! 😊 What part of the question would you like to work on?";
-    return finalizeReply(guardrailMessage, 'guardrail', { recordHistory: false });
+  const orchFlags = ensureOrchestratorFlags(session);
+  const studentMove = classifyStudentMove(message, locale);
+  orchFlags.lastMoveClass = studentMove.class;
+
+  const guardrailMessage = locale === 'fr'
+    ? "Restons concentrés sur le problème de mathématiques ! 😊 Sur quelle partie de la question veux-tu travailler ?"
+    : "Let's stay focused on the math problem! 😊 What part of the question would you like to work on?";
+
+  const preAffectReply = selectPreLlmReply({
+    cart,
+    session,
+    message,
+    locale,
+    studentMove,
+    flags: orchFlags,
+    deps: {
+      useAffectRouting: USE_AFFECT_ROUTING,
+      useOrchestrator: false,
+      getNextBlockedConcept,
+      buildQuitClose,
+      buildDistressReply,
+      buildEpistemicRepairReply,
+      recordEngagementInsight,
+      isPromptInjection,
+      guardrailMessage,
+    },
+  });
+  if (preAffectReply) {
+    if (preAffectReply.moveClass === 'distress') orchFlags.distressStreak++;
+    if (preAffectReply.moveClass === 'epistemic_challenge') orchFlags.epistemicHold = true;
+    return finalizeReply(preAffectReply.reply, preAffectReply.mode, {
+      recordHistory: preAffectReply.recordHistory !== false,
+      moveClass: preAffectReply.moveClass,
+      pedagogy_source: preAffectReply.pedagogy_source,
+      coachedStepId: preAffectReply.coachedStepId,
+    });
   }
 
-  // Build system prompt BEFORE concept advancement (LLM will evaluate concepts)
-  const systemPrompt = buildSystemPrompt(cart, session, locale);
-  const messages = [
-    { role: 'system', content: systemPrompt },
-    ...session.history,
-    { role: 'user', content: message },
-  ];
+  const tutorClient = getTutorClient(req);
+  const tutorProvider = tutorClient.provider;
 
-  const numericMismatchMatch = findBlockedNumericMismatchMatch(cart, session, message, locale);
-  if (numericMismatchMatch) {
-    recordMisconceptionInsight(session, numericMismatchMatch);
-    return finalizeReply(numericMismatchMatch.reply, 'misconception');
+  const applyPreLlmAdvancement = () => {
+    const [activeId] = getNextBlockedConcept(cart, session);
+    const result = applyOrchestratorAdvancement({
+      cart,
+      session,
+      message,
+      locale,
+      studentMove,
+      flags: orchFlags,
+      activeStepId: activeId,
+    });
+    turnGraphDelta = result.graphDelta || [];
+    return result.anyChanged;
+  };
+
+  const runPostAdvanceInterceptors = () => {
+    const volumeConfusionMatch = findVolumeConfusionReply(cart, session, message, locale);
+    if (volumeConfusionMatch) {
+      recordMisconceptionInsight(session, volumeConfusionMatch);
+      return {
+        reply: volumeConfusionMatch.reply,
+        mode: 'misconception',
+        options: { coachedStepId: volumeConfusionMatch.conceptId, pedagogy_source: 'misconception' },
+      };
+    }
+
+    const numericMismatchMatch = findBlockedNumericMismatchMatch(cart, session, message, locale);
+    if (numericMismatchMatch) {
+      recordMisconceptionInsight(session, numericMismatchMatch);
+      return {
+        reply: numericMismatchMatch.reply,
+        mode: 'misconception',
+        options: { pedagogy_source: 'misconception' },
+      };
+    }
+
+    const misconceptionMatch = findBlockedMisconceptionMatch(cart, session, message, locale);
+    if (misconceptionMatch) {
+      recordMisconceptionInsight(session, misconceptionMatch);
+      return {
+        reply: misconceptionMatch.reply,
+        mode: 'misconception',
+        options: { pedagogy_source: 'misconception' },
+      };
+    }
+
+    const guidedStepMatch = findBlockedGuidedStepMatch(cart, session, message, locale);
+    if (guidedStepMatch) {
+      recordScaffoldInsight(session, guidedStepMatch.conceptId, 1);
+      return {
+        reply: guidedStepMatch.reply,
+        mode: 'local-fallback',
+        options: {
+          coachedStepId: guidedStepMatch.conceptId,
+          pedagogy_source: 'cartridge',
+        },
+      };
+    }
+
+    return null;
+  };
+
+  if (USE_ORCHESTRATOR) {
+    const progressed = applyPreLlmAdvancement();
+    if (session.litCount === session.totalConcepts) {
+      return finalizeReply(buildLocalTutorReply(cart, session, message, locale), 'local-fallback', {
+        pedagogy_source: 'cartridge',
+        kind: 'mastery_close',
+      });
+    }
+
+    const postAdvance = runPostAdvanceInterceptors();
+    if (postAdvance) {
+      return finalizeReply(postAdvance.reply, postAdvance.mode, postAdvance.options);
+    }
+
+    if (studentMove.class === 'idle') {
+      const [idleStepId] = getNextBlockedConcept(cart, session);
+      const idleReply = buildIdleAwareLocalFallback(
+        cart, session, message, locale, idleStepId || targetIdAtTurnStart, progressed,
+      );
+      return finalizeReply(idleReply, 'local-fallback', {
+        moveClass: 'idle',
+        pedagogy_source: 'cartridge',
+        coachedStepId: idleStepId || targetIdAtTurnStart,
+      });
+    }
+  } else {
+    const legacyPreAdvance = runPostAdvanceInterceptors();
+    if (legacyPreAdvance) {
+      return finalizeReply(legacyPreAdvance.reply, legacyPreAdvance.mode, legacyPreAdvance.options);
+    }
+
+    if (studentMove.class === 'idle') {
+      const [idleStepId] = getNextBlockedConcept(cart, session);
+      const idleReply = buildIdleAwareLocalFallback(
+        cart, session, message, locale, idleStepId || targetIdAtTurnStart, false,
+      );
+      return finalizeReply(idleReply, 'local-fallback', {
+        moveClass: 'idle',
+        pedagogy_source: 'cartridge',
+        coachedStepId: idleStepId || targetIdAtTurnStart,
+      });
+    }
   }
 
-  const misconceptionMatch = findBlockedMisconceptionMatch(cart, session, message, locale);
-  if (misconceptionMatch) {
-    recordMisconceptionInsight(session, misconceptionMatch);
-    return finalizeReply(misconceptionMatch.reply, 'misconception');
-  }
-
-  const guidedStepMatch = findBlockedGuidedStepMatch(cart, session, message, locale);
-  if (guidedStepMatch) {
-    recordScaffoldInsight(session, guidedStepMatch.conceptId, 1);
-    return finalizeReply(guidedStepMatch.reply, 'local-fallback');
-  }
-
-  if (!isLLMAvailable()) {
-    const progressed = advanceConcepts(session, message, locale);
+  if (!isTutorLLMAvailable(req)) {
+    const progressed = USE_ORCHESTRATOR ? session.litCount > litAtTurnStart : applyPreLlmAdvancement();
+    const [postId] = getNextBlockedConcept(cart, session);
     const reply = buildIdleAwareLocalFallback(
-      cart, session, message, locale, targetIdAtTurnStart, progressed,
+      cart, session, message, locale, postId || targetIdAtTurnStart, progressed,
     );
-    return finalizeReply(reply, 'local-fallback');
+    return finalizeReply(reply, 'local-fallback', {
+      pedagogy_source: 'cartridge',
+      coachedStepId: postId || targetIdAtTurnStart,
+    });
   }
 
   try {
-    const { client, model } = getActiveClient();
-    const completion = await client.chat.completions.create(buildCompletionOptions(activeProvider, {
-      model,
+    let reply;
+    let usage = null;
+    let mode = tutorProvider;
+
+    if (USE_ORCHESTRATOR) {
+      const progressed = session.litCount > litAtTurnStart;
+      const [activeStepId] = getNextBlockedConcept(cart, session);
+      const coachedStepId = activeStepId || targetIdAtTurnStart;
+      const systemPrompt = buildTutorPrompt(cart, session, locale, activeStepId);
+      const messages = [
+        { role: 'system', content: systemPrompt },
+        ...session.history,
+        { role: 'user', content: message },
+      ];
+
+      const completion = await tutorClient.client.chat.completions.create(buildCompletionOptions(tutorProvider, {
+        model: tutorClient.model,
+        messages,
+        temperature: 0.4,
+        max_tokens: 900,
+      }), llmRequestOptions(tutorProvider));
+      usage = normalizeTokenUsage(completion.usage, {
+        provider: tutorProvider,
+        model: tutorClient.model,
+        source: 'maestro_tutor_chat',
+      });
+      recordProviderSuccess(tutorProvider);
+      reply = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || ''));
+
+      const mathGuard = evaluateTutorReply(reply, { cart, activeStepId, locale });
+      if (!mathGuard.allow || isUnusableTutorReply(reply, {
+        provider: tutorProvider,
+        completionTokens: usage.completion_tokens,
+        maxTokens: localMaxTokens(),
+      })) {
+        reply = buildLocalTutorReply(cart, session, message, locale, {
+          progressed,
+          scaffoldTier: studentMove.class === 'idle' ? 2 : 1,
+        });
+        mode = 'local-fallback';
+      } else {
+        const progressedNow = session.litCount > litAtTurnStart;
+        const idleStreak = recordBlockedIdleTurn(session, activeStepId, progressedNow);
+        if (!progressedNow && idleStreak >= 1 && conceptRecoveryScaffold(cart.concepts?.[activeStepId], locale)) {
+          reply = buildLocalTutorReply(cart, session, message, locale, {
+            progressed: false,
+            scaffoldTier: scaffoldTierFromIdleStreak(idleStreak),
+          });
+          mode = 'local-fallback';
+        }
+      }
+      return finalizeReply(reply, mode, {
+        usage,
+        pedagogy_source: mode === 'local-fallback' ? 'cartridge' : 'validated_llm',
+        coachedStepId,
+      });
+    }
+
+    // Legacy path: prompt before advancement + concept_eval judge
+    const systemPrompt = buildSystemPrompt(cart, session, locale);
+    const messages = [
+      { role: 'system', content: systemPrompt },
+      ...session.history,
+      { role: 'user', content: message },
+    ];
+    const completion = await tutorClient.client.chat.completions.create(buildCompletionOptions(tutorProvider, {
+      model: tutorClient.model,
       messages,
       temperature: 0.4,
       max_tokens: 1500,
-    }), llmRequestOptions(activeProvider));
-    const usage = normalizeTokenUsage(completion.usage, {
-      provider: activeProvider,
-      model,
+    }), llmRequestOptions(tutorProvider));
+    usage = normalizeTokenUsage(completion.usage, {
+      provider: tutorProvider,
+      model: tutorClient.model,
       source: 'maestro_tutor_chat',
     });
-
-    recordProviderSuccess(activeProvider);
+    recordProviderSuccess(tutorProvider);
     const rawReply = cleanLLMResponse(completion.choices[0]?.message?.content || '');
-
-    // Parse concept evaluation from LLM response
-    const { reply, judgments } = parseConceptEval(rawReply);
+    const { reply: parsedReply, judgments } = parseConceptEval(rawReply);
+    reply = parsedReply;
 
     if (isUnusableTutorReply(reply, {
-      provider: activeProvider,
+      provider: tutorProvider,
       completionTokens: usage.completion_tokens,
       maxTokens: localMaxTokens(),
     })) {
-      const progressed = advanceConcepts(session, message, locale);
+      const progressed = applyPreLlmAdvancement();
       const fallbackReply = buildIdleAwareLocalFallback(
         cart, session, message, locale, targetIdAtTurnStart, progressed,
       );
-      return finalizeReply(fallbackReply, 'local-fallback', { usage });
+      return finalizeReply(fallbackReply, 'local-fallback', {
+        usage,
+        coachedStepId: targetIdAtTurnStart,
+      });
     }
 
-    // Always run keyword matching as a safety net
     advanceConcepts(session, message, locale);
-    // Then layer on LLM-as-Judge semantic evaluation (can light concepts keywords missed)
     if (judgments && Object.keys(judgments).length > 0) {
       advanceConceptsFromLLM(session, judgments, message, locale);
-      // Re-scan keywords: LLM may have lit concepts that cascaded new ones
-      // which match the same student message (e.g. "D" lights both parent + child)
       advanceConcepts(session, message, locale);
     }
 
@@ -2235,15 +2543,12 @@ app.post('/api/chat', async (req, res) => {
     const targetScaffold = targetIdAtTurnStart
       ? conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
       : '';
-    const shouldUseDeterministicScaffold = !progressed
-      && targetScaffold
-      && idleStreak >= 1;
-    if (shouldUseDeterministicScaffold) {
-      const fallbackReply = buildLocalTutorReply(cart, session, message, locale, {
+    if (!progressed && targetScaffold && idleStreak >= 1) {
+      reply = buildLocalTutorReply(cart, session, message, locale, {
         progressed: false,
         scaffoldTier: scaffoldTierFromIdleStreak(idleStreak),
       });
-      return finalizeReply(fallbackReply, 'local-fallback', { usage });
+      return finalizeReply(reply, 'local-fallback', { usage });
     }
 
     const [activeBlockedId] = getNextBlockedConcept(cart, session);
@@ -2254,22 +2559,24 @@ app.post('/api/chat', async (req, res) => {
       && tutorReplyLooksLikePraise(reply)
       && conceptRecoveryScaffold(cart.concepts?.[activeBlockedId], locale)
     ) {
-      const desyncReply = buildLocalTutorReply(cart, session, message, locale, {
+      reply = buildLocalTutorReply(cart, session, message, locale, {
         progressed: false,
         scaffoldTier: 1,
       });
-      return finalizeReply(desyncReply, 'local-fallback', { usage });
+      return finalizeReply(reply, 'local-fallback', { usage });
     }
 
-    return finalizeReply(reply, activeProvider, { usage });
+    return finalizeReply(reply, tutorProvider, { usage });
   } catch (err) {
-    console.error(`${activeProvider} API error:`, err.message);
-    recordProviderFailure(activeProvider);
-    const progressed = advanceConcepts(session, message, locale);
+    console.error(`${tutorProvider} API error:`, err.message);
+    recordProviderFailure(tutorProvider);
+    const progressed = applyPreLlmAdvancement();
     const reply = buildIdleAwareLocalFallback(
       cart, session, message, locale, targetIdAtTurnStart, progressed,
     );
-    return finalizeReply(reply, 'local-fallback');
+    return finalizeReply(reply, 'local-fallback', {
+      coachedStepId: targetIdAtTurnStart,
+    });
   }
 });
 
@@ -2287,6 +2594,7 @@ app.post('/api/start', async (req, res) => {
 
   const locale = resolveLocaleOrSend400(req, res);
   if (!locale) return;
+  if (rejectProductionTutorUnavailable(req, res, locale)) return;
   let fellBack = cartridgeLocaleFellBack(cart, locale);
   const r = (field) => {
     const out = pick(field, locale);
@@ -2333,45 +2641,53 @@ app.post('/api/start', async (req, res) => {
     intro = locale === 'fr'
       ? 'Session reprise. Continue à partir de l’idée active, puis écris ta prochaine étape.'
       : 'Session resumed. Keep going from the active idea, then write your next step.';
-  } else if (isLLMAvailable()) {
-    try {
-      const { client, model } = getActiveClient();
-      const sysPrompt = buildSystemPrompt(cart, session, locale);
-      const startInstruction = locale === 'fr'
-        ? "[SYSTÈME] L'élève vient d'ouvrir ce problème. Écris une ouverture chaleureuse (3 à 5 phrases). (1) Salue brièvement l'élève. (2) Mentionne le concept ou le sujet naturellement. (3) Reformule le TEACHING TIP comme un conseil utile — sans jamais le citer mot pour mot. (4) Pose UNE question guide pour commencer à résoudre (ex. : quelle forme nous aide à lire la pente ?). Ne reprends PAS les équations du problème ni les choix de réponses — l'élève les voit déjà. Ne nomme PAS la bonne réponse, la méthode ou la formule. Sois conversationnel, pas formulaire. Réponds uniquement en français québécois."
-        : '[SYSTEM] The student just opened this problem. Write a warm opening (3-5 sentences). (1) Welcome the student briefly. (2) Mention the concept/topic naturally. (3) Paraphrase the TEACHING TIP as a helpful pointer — but never quote it word-for-word. (4) Ask ONE guiding question to start solving (e.g., what form helps us read the slope?). Do NOT restate the problem equations or answer options — the student already sees those. Do NOT name the correct answer, method, or formula. Be conversational, not formulaic.';
-      const completion = await client.chat.completions.create(buildCompletionOptions(activeProvider, {
-        model,
-        messages: [
-          { role: 'system', content: sysPrompt },
-          { role: 'user', content: startInstruction },
-        ],
-        temperature: 0.6,
-        max_tokens: 300,
-      }), llmRequestOptions(activeProvider));
-      usage = normalizeTokenUsage(completion.usage, {
-        provider: activeProvider,
-        model,
-        source: 'maestro_tutor_start',
-      });
-      recordProviderSuccess(activeProvider);
-      intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || buildLocalOpening(cart, locale);
-      if (isUnusableTutorReply(intro, {
-        provider: activeProvider,
-        completionTokens: usage.completion_tokens,
-        maxTokens: Math.min(300, localMaxTokens()),
-      })) intro = buildLocalOpening(cart, locale);
-    } catch (err) {
-      console.error(`${activeProvider} intro error:`, err.message);
-      recordProviderFailure(activeProvider);
-      intro = buildLocalOpening(cart, locale);
-      usage = null;
-    }
   } else {
-    intro = buildLocalOpening(cart, locale);
+    const tutorClient = getTutorClient(req);
+    const useDeterministicOpening = STUDENT_OPENING_MODE === 'deterministic'
+      || resolveTutorProfile(req) === 'production'
+      || USE_ORCHESTRATOR;
+    if (useDeterministicOpening) {
+      intro = resolveSessionOpening(cart, locale, req);
+    } else if (isTutorLLMAvailable(req)) {
+      try {
+        const [activeStepId] = getNextBlockedConcept(cart, session);
+        const sysPrompt = buildTutorPrompt(cart, session, locale, activeStepId);
+        const startInstruction = locale === 'fr'
+          ? "[SYSTÈME] L'élève ouvre le problème. Écris 2–3 phrases chaleureuses et pose UNE question pour commencer l'étape active. Pas de formule complète, pas de choix de réponse."
+          : '[SYSTEM] The student opened this problem. Write 2-3 warm sentences and ask ONE question for the active step. No full formula dump, no answer choices.';
+        const completion = await tutorClient.client.chat.completions.create(buildCompletionOptions(tutorClient.provider, {
+          model: tutorClient.model,
+          messages: [
+            { role: 'system', content: sysPrompt },
+            { role: 'user', content: startInstruction },
+          ],
+          temperature: 0.5,
+          max_tokens: 280,
+        }), llmRequestOptions(tutorClient.provider));
+        usage = normalizeTokenUsage(completion.usage, {
+          provider: tutorClient.provider,
+          model: tutorClient.model,
+          source: 'maestro_tutor_start',
+        });
+        recordProviderSuccess(tutorClient.provider);
+        intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || resolveSessionOpening(cart, locale, req);
+        if (isUnusableTutorReply(intro, {
+          provider: tutorClient.provider,
+          completionTokens: usage.completion_tokens,
+          maxTokens: Math.min(280, localMaxTokens()),
+        })) intro = resolveSessionOpening(cart, locale, req);
+      } catch (err) {
+        console.error(`${tutorClient.provider} intro error:`, err.message);
+        recordProviderFailure(tutorClient.provider);
+        intro = resolveSessionOpening(cart, locale, req);
+        usage = null;
+      }
+    } else {
+      intro = resolveSessionOpening(cart, locale, req);
+    }
   }
 
-  intro = redactPreMasteryLeakage(intro, cart, session, locale);
+  intro = redactPreMasteryLeakage(stripInternalTrackerLanguage(intro), cart, session, locale);
   if (!resumed) session.history.push({ role: 'assistant', content: intro });
 
   await persistSessionInsightSnapshot(
@@ -2383,8 +2699,14 @@ app.post('/api/start', async (req, res) => {
     resumed ? 'session_resume' : 'session_start'
   );
 
-  res.json({
+  const tutorClient = getTutorClient(req);
+  const [openingStepId] = getNextBlockedConcept(cart, session);
+  const startPayload = {
     response: intro,
+    progress_label: studentProgressLabel(cart, session, locale),
+    active_step_id: openingStepId,
+    kind: 'opening',
+    input_affordances: defaultInputAffordances(locale, cart, session),
     concept_states: session.conceptStates,
     lit_count: session.litCount,
     total_concepts: session.totalConcepts,
@@ -2398,13 +2720,18 @@ app.post('/api/start', async (req, res) => {
     study_tip: r(cart.study_tip),
     formulas: r(cart.formulas) || null,
     problem_text: r(cart.problem_text),
-    meta: {
-      locale,
-      ...(fellBack ? { locale_fallback: 'en' } : {}),
+    meta: buildTutorMeta(tutorClient, locale, fellBack),
+    coherence: {
+      pre_active_step_id: openingStepId,
+      post_active_step_id: openingStepId,
+      coached_step_id: openingStepId,
+      progress_reply_aligned: true,
+      reply_step_aligned: true,
     },
     analytics: buildSessionAnalytics(session, cart, locale),
     usage,
-  });
+  };
+  sendStudentTurnResponse(req, res, startPayload);
 });
 
 // Reset session

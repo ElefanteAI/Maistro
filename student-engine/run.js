@@ -15,14 +15,18 @@ import { STUDENT_PROVIDERS, runSimulation, runBatch } from './simulator.js';
 import { evaluateResults } from './evaluator.js';
 import { personas, getPersonaIds, PERSONA_GROUPS } from './personas.js';
 import { summarizeTokenUsage } from '../lib/usage.js';
-import { writeFile, mkdir } from 'fs/promises';
+import { writeFile, mkdir, rename } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..');
 const OUTPUT_DIR = join(PROJECT_ROOT, 'student-engine', 'results');
+const CHECKPOINT_DIR = join(OUTPUT_DIR, 'checkpoints');
 const MAESTRO_BASE = process.env.MAESTRO_URL || 'http://localhost:3001';
+
+let activeCheckpoint = null;
+let handlingSignal = false;
 
 // ── Arg parsing ──────────────────────────────────────────────
 function parseArgs() {
@@ -145,6 +149,244 @@ function reportMatrix(summaries) {
   };
 }
 
+function plannedRuns({ cartridgeIds, personaIds, trials, maxTurns, provider, locale }) {
+  const runs = [];
+  const trialCount = Math.max(1, Number(trials) || 1);
+  let jobIndex = 0;
+  for (let trial = 1; trial <= trialCount; trial++) {
+    for (const cartridgeId of cartridgeIds) {
+      for (const personaId of personaIds) {
+        runs.push({
+          job_index: jobIndex++,
+          persona: personaId,
+          cartridge_id: cartridgeId,
+          trial,
+          trial_count: trialCount,
+          max_turns: maxTurns,
+          provider,
+          locale,
+        });
+      }
+    }
+  }
+  return runs;
+}
+
+async function writeJsonAtomic(filepath, data) {
+  const tmp = `${filepath}.tmp-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  await writeFile(tmp, `${JSON.stringify(data, null, 2)}\n`);
+  await rename(tmp, filepath);
+}
+
+async function createCheckpointWriter(label, planned = []) {
+  await mkdir(CHECKPOINT_DIR, { recursive: true });
+  const ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+  const dir = join(CHECKPOINT_DIR, `sim_${label}_${ts}`);
+  await mkdir(dir, { recursive: true });
+
+  const runRecords = new Map();
+  let writeQueue = Promise.resolve();
+  const manifestPath = join(dir, 'manifest.json');
+  const manifest = {
+    checkpoint_format: 'maestro-sim-checkpoint-v1',
+    generated: new Date().toISOString(),
+    updated: new Date().toISOString(),
+    status: 'running',
+    label,
+    directory: dir,
+    planned_runs: planned,
+    run_files: {},
+    completed_runs: 0,
+    error_runs: 0,
+    final_report: null,
+    interruption: null,
+  };
+
+  const enqueue = task => {
+    const next = writeQueue.then(task, task);
+    writeQueue = next.catch(() => {});
+    return next;
+  };
+
+  const runKey = meta => {
+    const index = Number.isInteger(meta?.job_index) ? meta.job_index : 0;
+    return [
+      String(index + 1).padStart(3, '0'),
+      filenameToken(meta?.persona || meta?.summary?.persona || 'unknown'),
+      filenameToken(meta?.cartridge_id || meta?.summary?.cartridge_id || 'unknown'),
+      `t${meta?.trial || meta?.summary?.trial || 1}`,
+    ].join('_');
+  };
+
+  const ensureRunRecord = meta => {
+    const key = runKey(meta || {});
+    if (runRecords.has(key)) return runRecords.get(key);
+    const filename = `${key}.json`;
+    const record = {
+      filepath: join(dir, filename),
+      data: {
+        checkpoint_format: 'maestro-sim-run-v1',
+        generated: new Date().toISOString(),
+        updated: new Date().toISOString(),
+        status: 'running',
+        run: {
+          job_index: meta?.job_index ?? null,
+          persona: meta?.persona || meta?.summary?.persona || null,
+          cartridge_id: meta?.cartridge_id || meta?.summary?.cartridge_id || null,
+          cartridge_title: meta?.cartridge_title || null,
+          trial: meta?.trial || meta?.summary?.trial || 1,
+          trial_count: meta?.trial_count || meta?.summary?.trial_count || 1,
+          max_turns: meta?.max_turns || meta?.summary?.max_turns || null,
+          provider: meta?.provider || meta?.summary?.provider || null,
+          locale: meta?.locale || meta?.summary?.locale || null,
+          session_id: meta?.session_id || meta?.summary?.session_id || null,
+          total_concepts: meta?.total_concepts || null,
+        },
+        summary: null,
+        log: [],
+      },
+    };
+    runRecords.set(key, record);
+    manifest.run_files[key] = filename;
+    return record;
+  };
+
+  const writeManifest = async () => {
+    manifest.updated = new Date().toISOString();
+    await writeJsonAtomic(manifestPath, manifest);
+  };
+
+  const writeRun = async record => {
+    record.data.updated = new Date().toISOString();
+    await writeJsonAtomic(record.filepath, record.data);
+  };
+
+  await writeManifest();
+
+  const onRunStart = meta => enqueue(async () => {
+    const record = ensureRunRecord(meta);
+    record.data.status = 'running';
+    record.data.run = { ...record.data.run, ...meta };
+    await writeRun(record);
+    await writeManifest();
+  });
+
+  const onLogEntry = (meta, entry) => enqueue(async () => {
+    const record = ensureRunRecord(meta);
+    record.data.status = 'running';
+    record.data.run = { ...record.data.run, ...meta };
+    record.data.log.push(entry);
+    await writeRun(record);
+  });
+
+  const onRunComplete = (meta, result) => enqueue(async () => {
+    const summary = result?.summary || {};
+    const record = ensureRunRecord({ ...meta, summary });
+    record.data.status = summary.error ? 'error' : 'complete';
+    record.data.run = {
+      ...record.data.run,
+      ...meta,
+      session_id: summary.session_id || meta?.session_id || record.data.run.session_id,
+    };
+    record.data.summary = summary;
+    if (Array.isArray(result?.log) && result.log.length > 0) {
+      record.data.log = result.log;
+    }
+    await writeRun(record);
+
+    const records = [...runRecords.values()].map(r => r.data);
+    manifest.completed_runs = records.filter(r => r.status === 'complete').length;
+    manifest.error_runs = records.filter(r => r.status === 'error').length;
+    await writeManifest();
+  });
+
+  const finalize = ({ status = 'complete', finalReport = null, error = null } = {}) => enqueue(async () => {
+    manifest.status = status;
+    manifest.final_report = finalReport;
+    if (error) manifest.error = error;
+    await writeManifest();
+  });
+
+  const markInterrupted = signal => enqueue(async () => {
+    manifest.status = 'interrupted';
+    manifest.interruption = {
+      signal,
+      at: new Date().toISOString(),
+      note: 'Run interrupted before final report; inspect per-run checkpoint JSON files for the latest saved turns.',
+    };
+    await writeManifest();
+  });
+
+  return {
+    dir,
+    manifestPath,
+    onRunStart,
+    onLogEntry,
+    onRunComplete,
+    finalize,
+    markInterrupted,
+  };
+}
+
+async function markActiveCheckpointInterrupted(signal) {
+  if (!activeCheckpoint) return;
+  await activeCheckpoint.markInterrupted(signal);
+  console.error(`\n🧾 Checkpoint preserved: ${activeCheckpoint.dir}`);
+}
+
+function checkpointHooks(checkpoint) {
+  if (!checkpoint) return {};
+  return {
+    onRunStart: checkpoint.onRunStart,
+    onLogEntry: checkpoint.onLogEntry,
+    onRunComplete: checkpoint.onRunComplete,
+  };
+}
+
+function setupSignalHandlers() {
+  const handleSignal = async signal => {
+    if (handlingSignal) return;
+    handlingSignal = true;
+    console.error(`\n\n⚠️  Received ${signal} — preserving checkpoint...`);
+    try {
+      await markActiveCheckpointInterrupted(signal);
+    } catch (err) {
+      console.error(`Checkpoint flush failed: ${err.message}`);
+    }
+    process.exit(signal === 'SIGINT' ? 130 : 143);
+  };
+  process.on('SIGINT', () => { void handleSignal('SIGINT'); });
+  process.on('SIGTERM', () => { void handleSignal('SIGTERM'); });
+}
+
+async function runWithOptionalCheckpoint({ args, label, planned, execute }) {
+  const checkpoint = args.save ? await createCheckpointWriter(label, planned) : null;
+  if (checkpoint) {
+    activeCheckpoint = checkpoint;
+    console.log(`\n🧾 Incremental checkpoint: ${checkpoint.dir}`);
+  }
+  try {
+    const rawResults = await execute(checkpoint);
+    const results = evaluateResults(rawResults);
+    printSummaryTable(results);
+    let finalReport = null;
+    if (args.save) {
+      finalReport = await saveResults(results, label);
+    }
+    if (checkpoint) {
+      await checkpoint.finalize({ status: 'complete', finalReport });
+    }
+    return results;
+  } catch (err) {
+    if (checkpoint) {
+      await checkpoint.finalize({ status: 'error', error: err.message });
+    }
+    throw err;
+  } finally {
+    if (activeCheckpoint === checkpoint) activeCheckpoint = null;
+  }
+}
+
 // ── Save results to disk ─────────────────────────────────────
 async function saveResults(results, label) {
   await mkdir(OUTPUT_DIR, { recursive: true });
@@ -206,7 +448,32 @@ function printSummaryTable(results) {
 
 async function runSingleSafely(options) {
   try {
-    return await runSimulation(options);
+    const result = await runSimulation({
+      personaId: options.personaId,
+      cartridgeId: options.cartridgeId,
+      maxTurns: options.maxTurns,
+      provider: options.provider,
+      locale: options.locale,
+      verbose: options.verbose,
+      trial: options.trial,
+      trialCount: options.trialCount,
+      jobIndex: options.jobIndex,
+      onRunStart: options.onRunStart,
+      onLogEntry: options.onLogEntry,
+    });
+    if (options.onRunComplete) {
+      await options.onRunComplete({
+        job_index: options.jobIndex ?? 0,
+        persona: options.personaId,
+        cartridge_id: options.cartridgeId,
+        trial: options.trial || 1,
+        trial_count: options.trialCount || 1,
+        provider: options.provider,
+        locale: options.locale,
+        session_id: result.summary?.session_id || null,
+      }, result);
+    }
+    return result;
   } catch (err) {
     const message = String(err?.message || err || '');
     const error_source = message.startsWith('MAESTRO ')
@@ -214,8 +481,9 @@ async function runSingleSafely(options) {
       : /connection error|premature close|etimedout|econnreset|socket hang up|fetch failed|network|timeout/i.test(message)
         ? 'student_provider'
         : 'simulator';
-    return {
+    const errResult = {
       summary: {
+        job_index: options.jobIndex ?? 0,
         persona: options.personaId,
         cartridge_id: options.cartridgeId,
         trial: options.trial || 1,
@@ -230,6 +498,19 @@ async function runSingleSafely(options) {
       },
       log: [],
     };
+    if (options.onRunComplete) {
+      await options.onRunComplete({
+        job_index: options.jobIndex ?? 0,
+        persona: options.personaId,
+        cartridge_id: options.cartridgeId,
+        trial: options.trial || 1,
+        trial_count: options.trialCount || 1,
+        provider: options.provider,
+        locale: options.locale,
+        session_id: null,
+      }, errResult);
+    }
+    return errResult;
   }
 }
 
@@ -332,6 +613,8 @@ REQUIREMENTS:
 
 // ── Main ─────────────────────────────────────────────────────
 async function main() {
+  setupSignalHandlers();
+
   const args = parseArgs();
   args.locale = validateLocale(args.locale);
   args.provider = validateProvider(args.provider);
@@ -372,28 +655,39 @@ async function main() {
       if (done === total) console.log();
     } : null;
 
-    const results = evaluateResults(await runBatch({
+    const label = resultLabel({
+      batch: level,
+      locale: args.locale,
+      personaSpec: args.persona,
+      personaIds,
+      trials: args.trials,
+    });
+    const planned = plannedRuns({
       cartridgeIds,
       personaIds,
       trials: args.trials,
       maxTurns: args.maxTurns,
       provider: args.provider,
       locale: args.locale,
-      verbose: !args.quiet,
-      concurrency: effectiveConcurrency,
-      onProgress: progressCb,
-    }));
+    });
 
-    printSummaryTable(results);
-    if (args.save) {
-      await saveResults(results, resultLabel({
-        batch: level,
-        locale: args.locale,
-        personaSpec: args.persona,
+    await runWithOptionalCheckpoint({
+      args,
+      label,
+      planned,
+      execute: async checkpoint => runBatch({
+        cartridgeIds,
         personaIds,
         trials: args.trials,
-      }));
-    }
+        maxTurns: args.maxTurns,
+        provider: args.provider,
+        locale: args.locale,
+        verbose: !args.quiet,
+        concurrency: effectiveConcurrency,
+        onProgress: progressCb,
+        ...checkpointHooks(checkpoint),
+      }),
+    });
     return;
   }
 
@@ -418,49 +712,72 @@ async function main() {
   validatePersonaIds(personaIds);
 
   if (personaIds.length > 1 || args.trials > 1) {
-    // Matrix mode: one question across multiple personas and/or trials.
-    const results = evaluateResults(await runBatch({
+    const label = resultLabel({
+      question: args.question,
+      locale: args.locale,
+      personaSpec: args.persona,
+      personaIds,
+      trials: args.trials,
+    });
+    const planned = plannedRuns({
       cartridgeIds: [args.question],
       personaIds,
       trials: args.trials,
       maxTurns: args.maxTurns,
       provider: args.provider,
       locale: args.locale,
-      verbose: !args.quiet,
-      concurrency: args.concurrency,
-    }));
-    printSummaryTable(results);
-    if (args.save) {
-      await saveResults(results, resultLabel({
-        question: args.question,
-        locale: args.locale,
-        personaSpec: args.persona,
+    });
+
+    await runWithOptionalCheckpoint({
+      args,
+      label,
+      planned,
+      execute: async checkpoint => runBatch({
+        cartridgeIds: [args.question],
         personaIds,
         trials: args.trials,
-      }));
-    }
+        maxTurns: args.maxTurns,
+        provider: args.provider,
+        locale: args.locale,
+        verbose: !args.quiet,
+        concurrency: args.concurrency,
+        ...checkpointHooks(checkpoint),
+      }),
+    });
   } else {
-    // Single run
-    const result = evaluateResults(await runSingleSafely({
-      personaId: personaIds[0],
-      cartridgeId: args.question,
+    const label = resultLabel({
+      question: args.question,
+      locale: args.locale,
+      personaSpec: args.persona,
+      personaIds,
+      trials: args.trials,
+    });
+    const planned = plannedRuns({
+      cartridgeIds: [args.question],
+      personaIds,
+      trials: 1,
       maxTurns: args.maxTurns,
       provider: args.provider,
       locale: args.locale,
-      verbose: !args.quiet,
-      trial: 1,
-      trialCount: 1,
-    }));
-    printSummaryTable(result);
-    if (args.save) {
-      await saveResults(result, resultLabel({
-        question: args.question,
+    });
+
+    await runWithOptionalCheckpoint({
+      args,
+      label,
+      planned,
+      execute: async checkpoint => runSingleSafely({
+        personaId: personaIds[0],
+        cartridgeId: args.question,
+        maxTurns: args.maxTurns,
+        provider: args.provider,
         locale: args.locale,
-        personaSpec: args.persona,
-        personaIds,
-        trials: args.trials,
-      }));
-    }
+        verbose: !args.quiet,
+        trial: 1,
+        trialCount: 1,
+        jobIndex: 0,
+        ...checkpointHooks(checkpoint),
+      }),
+    });
   }
 }
 

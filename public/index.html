@@ -281,6 +281,15 @@
         display: none;
       }
 
+      /* v1 student deployment (?dev=1 disables): student link by default */
+      body.student-deploy .view-toggle,
+      body.student-deploy:not(.tutor-view) .engine-toggle,
+      body.student-deploy:not(.tutor-view) #api-key-btn,
+      body.student-deploy:not(.tutor-view) #status-mode,
+      body.student-deploy:not(.tutor-view) #status-health {
+        display: none !important;
+      }
+
       .workspace-grid {
         min-height: 0;
         display: grid;
@@ -458,6 +467,45 @@
       }
 
       /* chat-log, message, typing styles are below in the Chat Polish section */
+
+      .affordance-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .affordance-chip {
+        border: 1px solid rgba(26, 107, 98, 0.25);
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--accent-2);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .affordance-chip:hover {
+        background: rgba(26, 107, 98, 0.08);
+      }
+
+      .degraded-banner {
+        display: none;
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: rgba(184, 90, 52, 0.12);
+        border: 1px solid rgba(184, 90, 52, 0.28);
+        color: #6b3b1f;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+
+      body.student-deploy .degraded-banner.visible {
+        display: block;
+      }
 
       .composer {
         margin-top: 10px;
@@ -812,6 +860,14 @@
       .tutor-list-meta {
         color: var(--muted);
         margin-top: 3px;
+      }
+      .tutor-list-link {
+        color: var(--accent-2);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .tutor-list-link:hover {
+        text-decoration: underline;
       }
       .tutor-action-panel textarea {
         width: 100%;
@@ -1527,6 +1583,13 @@
     </style>
   </head>
   <body class="i18n-pending">
+    <script>
+      (function () {
+        if (new URLSearchParams(window.location.search).get('dev') !== '1') {
+          document.body.classList.add('student-deploy');
+        }
+      })();
+    </script>
     <div class="shell">
       <aside class="panel sidebar">
         <div class="level-tabs" id="level-tabs">
@@ -1588,7 +1651,9 @@
           </div>
 
           <section class="panel chat-card">
+            <div id="degraded-banner" class="degraded-banner" role="status"></div>
             <div id="chat-log" class="chat-log"></div>
+            <div id="affordance-row" class="affordance-row" aria-label="Quick prompts"></div>
             <div class="composer">
               <textarea id="message-input"></textarea>
               <button id="send-btn" class="action"></button>
@@ -1731,7 +1796,16 @@
         currentLevel: 'sec3',
         questionIds: [],
         tutorView: false,
+        studentDeploy: (function () {
+          return new URLSearchParams(window.location.search).get('dev') !== '1';
+        })(),
         tutorToken: (function () {
+          const params = new URLSearchParams(window.location.search);
+          const fromUrl = params.get('tutor_token');
+          if (fromUrl) {
+            try { sessionStorage.setItem('maestro.tutor_token', fromUrl.trim()); } catch (_err) {}
+            return fromUrl.trim();
+          }
           try { return sessionStorage.getItem('maestro.tutor_token') || ''; } catch (_err) { return ''; }
         })(),
         tutorAuthRequired: false,
@@ -1773,6 +1847,8 @@
         diagramStage: document.getElementById('diagram-stage'),
         chatLog: document.getElementById('chat-log'),
         messageInput: document.getElementById('message-input'),
+        affordanceRow: document.getElementById('affordance-row'),
+        degradedBanner: document.getElementById('degraded-banner'),
         sendBtn: document.getElementById('send-btn'),
         resetBtn: document.getElementById('reset-btn'),
         focusChip: document.getElementById('focus-chip'),
@@ -2174,8 +2250,47 @@
         renderTutorSupport();
       }
 
-      function updateProgress(lit, total) {
+      function updateProgress(lit, total, label) {
+        const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
+        if (isStudentDeploy && label) {
+          els.statusProgress.textContent = label;
+          return;
+        }
         els.statusProgress.textContent = t('session_bar.status_progress', { lit, total });
+      }
+
+      function renderAffordances(affordances) {
+        if (!els.affordanceRow) return;
+        els.affordanceRow.innerHTML = '';
+        const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
+        if (!isStudentDeploy || !Array.isArray(affordances) || !affordances.length) return;
+        for (const item of affordances) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'affordance-chip';
+          btn.textContent = item.label || item.payload || '';
+          btn.addEventListener('click', () => {
+            if (!item.payload || state.paused) return;
+            els.messageInput.value = item.payload;
+            sendMessage();
+          });
+          els.affordanceRow.appendChild(btn);
+        }
+      }
+
+      function updateDegradedBanner(meta) {
+        if (!els.degradedBanner) return;
+        const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
+        if (!isStudentDeploy || !meta?.degraded) {
+          els.degradedBanner.classList.remove('visible');
+          els.degradedBanner.textContent = '';
+          return;
+        }
+        const msg = state.locale === 'fr'
+          ? 'Le tuteur fonctionne en mode limité pour le moment. Les réponses peuvent être plus courtes.'
+          : 'The tutor is running in a limited mode right now. Replies may be shorter than usual.';
+        els.degradedBanner.textContent = msg;
+        els.degradedBanner.classList.add('visible');
       }
 
       function showNextQuestionButton() {
@@ -2224,6 +2339,14 @@
         const opts = options ? { ...options } : {};
         const headers = new Headers(opts.headers || {});
         headers.set('Accept-Language', state.locale);
+        const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
+        if (isStudentDeploy && (url === '/api/chat' || url === '/api/start')) {
+          headers.set('X-Maestro-Tutor-Profile', 'production');
+          headers.set('X-Maestro-Response-Plane', 'student');
+        }
+        if (isStudentDeploy && url.startsWith('/api/cartridge/') && !url.includes('/tutor')) {
+          headers.set('X-Maestro-Response-Plane', 'student');
+        }
         if (isTutorApiUrl(url)) {
           if (state.tutorAuthRequired && !state.tutorToken) {
             await ensureTutorToken();
@@ -2581,18 +2704,21 @@
         if (myToken !== _activeRequestToken) return; // user clicked another question
         hideTypingIndicator();
 
-        state.conceptStates = intro.concept_states || {};
-        state.sessionAnalytics = intro.analytics || null;
+        if (intro.concept_states) state.conceptStates = intro.concept_states;
+        if (intro.analytics) state.sessionAnalytics = intro.analytics;
         state.lastLitCount = intro.lit_count || 0;
-        renderConcepts();
-        updateProgress(intro.lit_count || 0, intro.total_concepts || 0);
+        if (intro.concept_states) renderConcepts();
+        updateProgress(intro.lit_count || 0, intro.total_concepts || 0, intro.progress_label);
+        renderAffordances(intro.input_affordances);
+        updateDegradedBanner(intro.meta);
         updateKPIs();
         updatePauseUI();
         loadTutorSupport();
         loadTutorDashboard();
 
-        // Deliver concept + formulas + study tip in the Chat section (not in Problem section)
-        if (cartridge.concept_tag || cartridge.study_tip || cartridge.formulas) {
+        // Student-deploy: server owns opening — no client tip wall (coach/dev may still see tips)
+        const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
+        if (!isStudentDeploy && (cartridge.concept_tag || cartridge.study_tip || cartridge.formulas)) {
           let tipParts = [];
           if (cartridge.concept_tag) tipParts.push(`📚 **${t('main_panel.tip_concept')}:** ${cartridge.concept_tag}`);
           if (cartridge.formulas) tipParts.push(`📐 **${t('main_panel.tip_formulas')}:** ${cartridge.formulas}`);
@@ -2635,17 +2761,20 @@
             }),
           });
 
-          state.conceptStates = data.concept_states || {};
-          state.sessionAnalytics = data.analytics || null;
-          state.lastTurnDesync = data.analytics?.last_turn_flags?.desync === true;
+          if (data.concept_states) state.conceptStates = data.concept_states;
+          if (data.analytics) state.sessionAnalytics = data.analytics;
+          state.lastTurnDesync = data.coherence?.progress_reply_aligned === false
+            || data.analytics?.last_turn_flags?.desync === true;
           const newLit = data.lit_count || 0;
           const analyticsDelta = Number(data.analytics?.mastery?.last_concept_delta);
           const conceptsAdvanced = Number.isFinite(analyticsDelta)
             ? Math.max(0, analyticsDelta)
             : Math.max(0, newLit - previousLit);
           state.lastLitCount = newLit;
-          renderConcepts();
-          updateProgress(newLit, data.total_concepts || 0);
+          if (data.concept_states) renderConcepts();
+          updateProgress(newLit, data.total_concepts || 0, data.progress_label);
+          renderAffordances(data.input_affordances);
+          updateDegradedBanner(data.meta);
           updateKPIs();
           loadTutorDashboard();
           const modeLabel = data.mode === state.activeProvider
@@ -2800,13 +2929,40 @@
         }
       }
 
+      function formatRosterPushReasons(student) {
+        const reasons = Array.isArray(student.needs_push_reasons) ? student.needs_push_reasons : [];
+        if (reasons.length) {
+          return reasons.map(reason => t(`roster.reason_${reason}`)).join(' · ');
+        }
+        return t('roster.push_counts', {
+          idle: student.current_idle_streak ?? 0,
+          misconceptions: student.misconceptions_count ?? 0,
+        });
+      }
+
+      function buildTutorResumeUrl(cartridgeId, sessionId) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('q', cartridgeId);
+        url.searchParams.set('session_id', sessionId);
+        url.searchParams.set('tutor', '1');
+        if (state.tutorToken) url.searchParams.set('tutor_token', state.tutorToken);
+        return `${url.pathname}${url.search}`;
+      }
+
       function renderRoster(students = []) {
         if (!els.rosterList) return;
         if (!students.length) {
           els.rosterList.innerHTML = `<div class="tutor-list-item">${escapeHtml(t('roster.empty'))}</div>`;
           return;
         }
-        els.rosterList.innerHTML = students.slice(0, 6).map(student => `
+        els.rosterList.innerHTML = students.slice(0, 6).map(student => {
+          const canResume = student.needs_push
+            && student.last_cartridge_id
+            && student.last_session_id;
+          const resumeHref = canResume
+            ? buildTutorResumeUrl(student.last_cartridge_id, student.last_session_id)
+            : '';
+          return `
           <div class="tutor-list-item ${student.needs_push ? 'warn' : ''}">
             <div class="tutor-list-title">${escapeHtml(student.student_label || student.student_id)}</div>
             <div class="tutor-list-meta">${escapeHtml(t(student.needs_push ? 'roster.needs_push' : 'roster.stable'))}</div>
@@ -2815,8 +2971,11 @@
               idle: student.current_idle_streak ?? 0,
               incomplete: student.incomplete_cartridges?.length ?? 0,
             }))}</div>
+            ${student.needs_push ? `<div class="tutor-list-meta">${escapeHtml(formatRosterPushReasons(student))}</div>` : ''}
+            ${resumeHref ? `<div class="tutor-list-meta"><a class="tutor-list-link" href="${escapeHtml(resumeHref)}">${escapeHtml(t('roster.resume_session'))}</a></div>` : ''}
           </div>
-        `).join('');
+        `;
+        }).join('');
       }
 
       function renderTopics(topics = []) {
@@ -3103,16 +3262,34 @@
         els.tutorPauseBtn.addEventListener('click', togglePause);
       }
 
+      async function setTutorView(enabled) {
+        if (enabled && state.studentDeploy) {
+          try { await ensureTutorToken(); } catch (_err) { return; }
+        }
+        state.tutorView = Boolean(enabled);
+        document.body.classList.toggle('tutor-view', state.tutorView);
+        document.querySelectorAll('.view-toggle-option').forEach(b => {
+          b.classList.toggle('active', b.dataset.view === (state.tutorView ? 'tutor' : 'student'));
+        });
+        if (state.tutorView) {
+          updateKPIs();
+          loadTutorDashboard();
+          loadTutorSupport();
+        }
+      }
+
       document.getElementById('view-toggle').addEventListener('click', (e) => {
         const btn = e.target.closest('.view-toggle-option');
         if (!btn || btn.classList.contains('active')) return;
-        document.querySelectorAll('.view-toggle-option').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.tutorView = btn.dataset.view === 'tutor';
-        document.body.classList.toggle('tutor-view', state.tutorView);
-        updateKPIs();
-        loadTutorDashboard();
-        loadTutorSupport();
+        if (state.studentDeploy && btn.dataset.view === 'tutor') {
+          setTutorView(true);
+          return;
+        }
+        if (state.studentDeploy && btn.dataset.view === 'student') {
+          setTutorView(false);
+          return;
+        }
+        setTutorView(btn.dataset.view === 'tutor');
       });
 
       // Provider switch (pill toggle)
@@ -3237,6 +3414,15 @@
         if (e.target === apikeyBackdrop) closeApikeyModal();
       });
 
+      function applyDeployModeFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const level = params.get('level');
+        if (level === 'sec3' || level === 'sec4') state.currentLevel = level;
+        if (params.get('tutor') === '1') {
+          setTutorView(true);
+        }
+      }
+
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
         // Load locale catalog FIRST so static chrome strings are correct.
@@ -3244,11 +3430,12 @@
         try {
           await loadProviders();
           const health = await loadHealth();
-          // Auto-show key modal on first load if cloud key is missing
-          if (health && health.provider !== 'ollama' && !health.cloud_configured) {
+          // Auto-show key modal on first load if cloud key is missing (developer mode only)
+          if (!state.studentDeploy && health && health.provider !== 'ollama' && !health.cloud_configured) {
             openApikeyModal(health.provider);
           }
         } catch { /* health errors already handled in loadHealth */ }
+        applyDeployModeFromUrl();
         const requestedQuestion = new URLSearchParams(window.location.search).get('q');
         if (/^s4q/i.test(requestedQuestion || '')) state.currentLevel = 'sec4';
         if (/^s3q/i.test(requestedQuestion || '')) state.currentLevel = 'sec3';

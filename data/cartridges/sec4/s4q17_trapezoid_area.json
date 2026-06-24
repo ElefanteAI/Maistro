@@ -192,8 +192,14 @@
     }
   ],
   "evidence_implications": [
-    { "child": "computes_sin_d", "parent": "sets_angle_d_sine_law" },
-    { "child": "finds_angle_d", "parent": "computes_sin_d" }
+    {
+      "child": "computes_sin_d",
+      "parent": "sets_angle_d_sine_law"
+    },
+    {
+      "child": "finds_angle_d",
+      "parent": "computes_sin_d"
+    }
   ],
   "concept_order": [
     "understands_goal",
@@ -228,13 +234,11 @@
           "sin55 = BC/86",
           "sin 55 = BC/86",
           "sin55° = BC / 86",
-          "sin(55) = BC / 86",
           "BC = 86 * sin55",
           "BC = 86 * sin(55)",
           "cos55 = AB/86",
           "cos 55 = AB/86",
           "cos55° = AB / 86",
-          "cos(55) = AB / 86",
           "AB = 86 * cos55",
           "AB = 86 * cos(55)",
           "opposite/hypotenuse",
@@ -325,9 +329,16 @@
       "proportion_validation": {
         "type": "trig_ratio",
         "fn": "sin",
-        "angle": ["55"],
-        "numerator": ["BC"],
-        "denominator": ["86", "AC"]
+        "angle": [
+          "55"
+        ],
+        "numerator": [
+          "BC"
+        ],
+        "denominator": [
+          "86",
+          "AC"
+        ]
       },
       "misconceptions": {
         "right angle at C": {
@@ -431,9 +442,16 @@
       "proportion_validation": {
         "type": "trig_ratio",
         "fn": "cos",
-        "angle": ["55"],
-        "numerator": ["AB"],
-        "denominator": ["86", "AC"]
+        "angle": [
+          "55"
+        ],
+        "numerator": [
+          "AB"
+        ],
+        "denominator": [
+          "86",
+          "AC"
+        ]
       },
       "numeric_validation": {
         "expected": 49.33,
@@ -487,12 +505,27 @@
         "type": "sine_law",
         "pairs": [
           {
-            "sides": ["AB", "49.33", "49.3", "49.32", "49.4", "49"],
-            "angles": ["D", "d"]
+            "sides": [
+              "AB",
+              "49.33",
+              "49.3",
+              "49.32",
+              "49.4",
+              "49"
+            ],
+            "angles": [
+              "D",
+              "d"
+            ]
           },
           {
-            "sides": ["73", "AD"],
-            "angles": ["135"]
+            "sides": [
+              "73",
+              "AD"
+            ],
+            "angles": [
+              "135"
+            ]
           }
         ]
       },

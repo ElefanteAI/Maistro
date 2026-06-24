@@ -27,6 +27,9 @@ Proof-first: a failure or verifier points here as the next step. Also browse-fir
 | [s3q20-simulator-feedback-2026-06-08.md](s3q20-simulator-feedback-2026-06-08.md) | Simulator-discovered source-diagram wording and exact-radical evidence gaps for S3Q20 |
 | [sec3-english-simulator-feedback-2026-06-09.md](sec3-english-simulator-feedback-2026-06-09.md) | Sec 3 English full-batch KPI baseline and targeted post-fix proofs |
 | [sec4-english-simulator-baseline-2026-06-10.md](sec4-english-simulator-baseline-2026-06-10.md) | Sec 4 English release gate — **read § "Current Status - Read First"** for authoritative latest saved artifact; remainder is historical proof trail |
+| [sec4-english-open-questions-registry.md](sec4-english-open-questions-registry.md) | **Open cartridges only** — per-question batch feedback; stable-green questions listed by ID without per-batch notes (`node scripts/simulator/sec4_open_registry.js --write`) |
+| [sec4-open-slices-investigation-log.md](sec4-open-slices-investigation-log.md) | Append-only iterate log for latest-batch failing slices only (read → test → fix → hammer) |
+| [sec4-test-run-log.md](sec4-test-run-log.md) | **All simulator runs** — generated manifest of every saved `sim_*.json` artifact (`node scripts/simulator/document_test_runs.js --write`) |
 | [s4q17-lazy-root-cause-log.md](s4q17-lazy-root-cause-log.md) | Append-only S4Q17 lazy failure modes, hammer registry, structural fix log (not keyword patches) |
 | [sec4-tutor-persona-process-insights-2026-06-22.md](sec4-tutor-persona-process-insights-2026-06-22.md) | Sec 4 tutor/persona process notes — **superseded for gate status** by sec4 baseline § "Current Status - Read First" |
 

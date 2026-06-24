@@ -6,7 +6,7 @@ If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this
 
 MAESTRO — Quebec CST Socratic math tutor. Node/Express + vanilla SPA, 47 JSON cartridges (sec3 + sec4), multi-provider LLM runtime (xAI, DeepSeek, OpenAI, OpenRouter, local Ollama), no database. Live cartridge-driven Socratic tutoring with concept dependency graph and Tutor View co-pilot (Phase A–F shipped).
 
-**Gate status (2026-06-23):** Sec 3 English GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`79/81`, artifact `sim_batch_sec4_en_2026-06-22T13-50-59.json`); **problematic-slice hammer (6×5) GREEN** (all slices `5/5`, proof bundle in sec4 baseline § "Current Status - Read First"); bank-wide GREEN needs one post-`2026-06-23`-fixes full `81/81` gate with explicit approval. French release-blocked (`fr_complete:false` on all cartridges). S4Q17 lazy log: `docs/debug/s4q17-lazy-root-cause-log.md`. Authoritative Sec 4 status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First".
+**Gate status (2026-06-24):** Sec 3 English GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`79/81`, artifact `sim_batch_sec4_en_2026-06-24T00-43-18.json`, failures `lazy×s4q05`, `normal×s4q21`); prior `21-26-48` slice fixes passed in batch. French release-blocked. Test-run log: `docs/debug/sec4-test-run-log.md`. Authoritative Sec 4 status: `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First".
 
 **Tutor auth:** tutor-only APIs require `MAESTRO_TUTOR_TOKEN` via `X-Maestro-Tutor-Token` or `?tutor_token=`. See `docs/technical/api.md`.
 
@@ -48,6 +48,12 @@ These are non-negotiable. Each has caused a regression at least once (see `maist
 ```bash
 node scripts/release/bump_version.js --check    # version drift
 node scripts/i18n/audit.js                      # i18n shape (release: --strict / --release)
+```
+
+After any simulator run with `--save`, log it:
+
+```bash
+node scripts/simulator/document_test_runs.js --write   # → docs/debug/sec4-test-run-log.md
 ```
 
 ## Where things live (cheat sheet)

@@ -9,21 +9,23 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 ## Current Status - Read First
 
 - This file contains historical Sec 4 batch baselines and fix notes. Older "next action" items are superseded by this section and the latest dated section at the end of the file.
-- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-22T13-50-59.json` — `79/81` completed, `517/525` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, **`1` fail verdict**. Tutor: Ollama `llama3.1:8b` on isolated port `3218`; student provider DeepSeek. Usage: `3,057,337` total tokens. **Status: RED** — not bank-wide release clearance.
-- **Problematic-slice hammer (6 personas×questions × 5 trials each): GREEN** as of `2026-06-23`. Sequential hammer log: `/tmp/hammer_protocol_2026-06-23.log`. All slices `5/5`, `0` fail verdicts, `0` stale_exit:
+- **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-24T00-43-18.json` — `79/81` completed, `520/528` concepts, `0` leakage, `0` runtime errors, `0` premature completion, **`2` fail verdicts** (`lazy×s4q05` @ `factors_second_denominator` 4/7; `normal×s4q21` @ `substitutes_into_area` 3/8). Tutor: Ollama `llama3.1:8b` on port `3001`; student provider DeepSeek. Elapsed ~2.8h. **Status: RED** — not bank-wide release clearance.
+- **Post-fix regression note:** All four `21-26-48` slice failures (`challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26`) **passed** in this gate. New blockers are different slices.
+- **Prior saved full gate (reference):** `sim_batch_sec4_en_2026-06-22T21-26-48.json` — `78/81`, `516/525`, `3` stalls.
+- **Latest-batch slice hammer (4 failing slices × 5 trials): GREEN** as of `2026-06-23` post-fix. All `5/5`, full concept mastery, `0` fail verdicts:
 
 | Slice | Proof artifact | Result |
 |---|---|---|
-| `challenger×s4q19` | `student-engine/results/sim_s4q19_en_challenger_x5_2026-06-23T13-19-34.json` | `5/5`, full concept mastery |
-| `challenger×s4q24` | `student-engine/results/sim_s4q24_en_challenger_x5_2026-06-23T13-30-56.json` | `5/5`, full concept mastery |
-| `normal×s4q26` | `student-engine/results/sim_s4q26_en_normal_x5_2026-06-23T13-43-11.json` | `5/5`, full concept mastery |
-| `lazy×s4q17` | `student-engine/results/sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` | `5/5`, `9/9` each trial (post `trig_ratio` fix) |
-| `lazy×s4q18` | `student-engine/results/sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json` | `5/5`, full concept mastery |
-| `lazy×s4q24` | `student-engine/results/sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json` | `5/5`, full concept mastery |
+| `challenger×s4q19` | `student-engine/results/sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json` | `5/5`, full concept mastery |
+| `challenger×s4q24` | `student-engine/results/sim_s4q24_en_challenger_x5_2026-06-23T20-40-20.json` | `5/5`, full concept mastery |
+| `normal×s4q26` | `student-engine/results/sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json` | `5/5`, full concept mastery |
+| `lazy×s4q26` | `student-engine/results/sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json` | `5/5`, `10/10` each trial (Option B re-hammer) |
 
-- **Latest engine fix (2026-06-23):** `lazy×s4q17` trig proportion setup (`sin55 = BC/86`) no longer false-triggers BC numeric mismatch; declarative `proportion_validation.type: trig_ratio` on `finds_bc_and_ab` / `finds_ab`. Investigation log: `docs/debug/s4q17-lazy-root-cause-log.md`.
-- **Targeted closures (historical full-gate failures, pre-hammer):** see dated sections below (`06:32`, `13:50`, `21:26` gates). Do not treat single-trial targeted proofs as bank-wide clearance.
-- **Next action:** bank-wide GREEN requires one explicitly approved post-`2026-06-23`-fixes full Sec 4 core gate (`81/81`, full concept total, `0` fail verdicts). Command: `MAESTRO_URL=http://localhost:3218 node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`. Until that saved artifact exists: **full gate RED, problematic slices GREEN**.
+- **Historical problematic-slice hammer (6×5, pre-`s4q26` fix):** still valid for `lazy×s4q17`, `lazy×s4q18`, `lazy×s4q24` — see `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json`, `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json`, `sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json`.
+- **Latest cartridge fix (2026-06-23):** `s4q26` graph-order (`computes_be` → `shows_bc_eq_de`) + lazy rounded-value keywords. Investigation log: `docs/debug/sec4-open-slices-investigation-log.md`.
+- **Open-cartridge registry:** [sec4-english-open-questions-registry.md](sec4-english-open-questions-registry.md) — refresh with `node scripts/simulator/sec4_open_registry.js --write` after each full gate.
+- **Test-run log (all saved runs):** [sec4-test-run-log.md](sec4-test-run-log.md) — `node scripts/simulator/document_test_runs.js --write`.
+- **Next action:** targeted retest + classify `lazy×s4q05` and `normal×s4q21` (see [sec4-open-slices-investigation-log.md](sec4-open-slices-investigation-log.md)); hammer x5 if structural; then re-run full gate only after both slices close or are classified stochastic.
 - Sec 3 English remains **GREEN** on canonical gate `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`, `0` leakage/runtime/fail/premature).
 - French remains **release-blocked**: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges are `fr_complete:false`.
 - Tutor co-pilot/security (Phase A–F + `MAESTRO_TUTOR_TOKEN`) is shipped separately from the Sec 4 engine gate; see `docs/planning/tutoring-insights-co-pilot-prd.md` and `docs/technical/api.md`.

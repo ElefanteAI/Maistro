@@ -177,12 +177,30 @@ function withLocale(path, locale) {
   return `${path}${separator}locale=${encodeURIComponent(locale)}`;
 }
 
+const SIM_TUTOR_PROFILE = String(process.env.MAESTRO_SIM_TUTOR_PROFILE || process.env.MAESTRO_TUTOR_PROFILE || 'test')
+  .trim()
+  .toLowerCase();
+
+function stripMultipleChoiceFromProblem(problemText) {
+  const text = String(problemText || '');
+  const cutPatterns = [
+    /\n\s*A\)\s*[\s\S]*/i,
+    /\n\s*Which of the following[\s\S]*/i,
+    /\n\s*Laquelle des propositions[\s\S]*/i,
+  ];
+  for (const pattern of cutPatterns) {
+    if (pattern.test(text)) return text.replace(pattern, '\n\n[Answer choices hidden during simulation.]');
+  }
+  return text;
+}
+
 async function maestroFetch(path, options = {}, locale = 'en') {
   const activeLocale = normalizeLocale(locale);
   const url = `${MAESTRO_BASE}${withLocale(path, activeLocale)}`;
   const headers = {
     'Content-Type': 'application/json',
     'Accept-Language': activeLocale,
+    ...(SIM_TUTOR_PROFILE === 'production' ? { 'X-Maestro-Tutor-Profile': 'production' } : {}),
     ...(options.headers || {}),
   };
   const res = await fetch(url, {
@@ -288,7 +306,7 @@ The mistake must be BELIEVABLE — something a real student would do.`;
   return `${p.system_prompt}
 
 ## CURRENT PROBLEM
-${cartridge.problem_text}
+${stripMultipleChoiceFromProblem(cartridge.problem_text)}
 ${diagramDescription ? `\n## DIAGRAM DESCRIPTION\n${diagramDescription}` : ''}
 
 ## YOUR PROGRESS
@@ -363,6 +381,9 @@ export async function runSimulation({
   sessionId = null,
   trial = 1,
   trialCount = 1,
+  jobIndex = null,
+  onRunStart = null,
+  onLogEntry = null,
 }) {
   locale = normalizeLocale(locale);
   const persona = personas[personaId];
@@ -372,15 +393,31 @@ export async function runSimulation({
   const nonce = Math.random().toString(36).slice(2, 8);
   sessionId = sessionId || `sim-${personaId}-${cartridgeId}-${locale}-t${trial}-${Date.now()}-${nonce}`;
 
+  const runMeta = {
+    job_index: jobIndex,
+    persona: personaId,
+    cartridge_id: cartridgeId,
+    trial,
+    trial_count: trialCount,
+    max_turns: maxTurns,
+    provider,
+    locale,
+    session_id: sessionId,
+  };
+
   const log = [];
-  const logEntry = (role, content, meta = {}) => {
+  const logEntry = async (role, content, meta = {}) => {
     const entry = { turn: log.length, role, content, timestamp: new Date().toISOString(), ...meta };
     log.push(entry);
+    if (onLogEntry) await onLogEntry({ ...runMeta }, entry);
     return entry;
   };
 
   // ── Fetch cartridge metadata (safe subset — no answers)
   const cartridge = await maestroCartridge(cartridgeId, locale);
+  runMeta.cartridge_title = cartridge.question_title;
+  runMeta.total_concepts = cartridge.concept_order.length;
+  if (onRunStart) await onRunStart({ ...runMeta });
 
   if (verbose) {
     console.log('\n' + '═'.repeat(70));
@@ -399,11 +436,12 @@ export async function runSimulation({
 
   // ── Start the session
   const startResult = await maestroStart(cartridgeId, sessionId, locale);
-  logEntry('tutor', startResult.response, {
+  await logEntry('tutor', startResult.response, {
     concept_states: startResult.concept_states,
     lit_count: startResult.lit_count,
     total_concepts: startResult.total_concepts,
     usage: startResult.usage || null,
+    meta: startResult.meta || null,
   });
 
   if (verbose) {
@@ -434,7 +472,7 @@ export async function runSimulation({
     );
     const studentMsg = studentResult.response;
 
-    logEntry('student', studentMsg, {
+    await logEntry('student', studentMsg, {
       persona: personaId,
       turn: turnNumber,
       lit_before: litCount,
@@ -457,7 +495,7 @@ export async function runSimulation({
 
     const conceptsAdvanced = litCount - prevLit;
 
-    logEntry('tutor', chatResult.response, {
+    await logEntry('tutor', chatResult.response, {
       concept_states: chatResult.concept_states,
       lit_count: chatResult.lit_count,
       concepts_advanced: conceptsAdvanced,
@@ -465,6 +503,9 @@ export async function runSimulation({
       all_lit: chatResult.all_lit,
       usage: chatResult.usage || null,
       analytics: chatResult.analytics || null,
+      meta: chatResult.meta || null,
+      coherence: chatResult.coherence || null,
+      move_class: chatResult.move_class || null,
     });
 
     if (verbose) {
@@ -501,6 +542,7 @@ export async function runSimulation({
 
   // ── Summary
   const summary = {
+    job_index: jobIndex,
     persona: personaId,
     persona_name: persona.name,
     cartridge_id: cartridgeId,
@@ -577,6 +619,9 @@ export async function runBatch({
   verbose = false,
   concurrency = 1,
   onProgress = null,
+  onRunStart = null,
+  onLogEntry = null,
+  onRunComplete = null,
 }) {
   locale = normalizeLocale(locale);
   const trialCount = Math.max(1, Number(trials) || 1);
@@ -594,7 +639,7 @@ export async function runBatch({
   let done = 0;
 
   // Wrap each job as an async task
-  const tasks = jobs.map(({ personaId, cartridgeId, trial }) => async () => {
+  const tasks = jobs.map(({ personaId, cartridgeId, trial }, jobIndex) => async () => {
     if (verbose) {
       const trialLabel = trialCount > 1 ? ` trial ${trial}/${trialCount}` : '';
       console.log(`\n>>> Starting: ${personaId} × ${cartridgeId}${trialLabel}`);
@@ -609,7 +654,22 @@ export async function runBatch({
         verbose,
         trial,
         trialCount,
+        jobIndex,
+        onRunStart,
+        onLogEntry,
       });
+      if (onRunComplete) {
+        await onRunComplete({
+          job_index: jobIndex,
+          persona: personaId,
+          cartridge_id: cartridgeId,
+          trial,
+          trial_count: trialCount,
+          provider,
+          locale,
+          session_id: result.summary?.session_id || null,
+        }, result);
+      }
       done++;
       if (onProgress) onProgress(done, total, personaId, cartridgeId, result.summary, trial);
       return result;
@@ -618,6 +678,7 @@ export async function runBatch({
       const errMeta = classifySimulatorError(err);
       const errResult = {
         summary: {
+          job_index: jobIndex,
           persona: personaId,
           cartridge_id: cartridgeId,
           trial,
@@ -631,6 +692,18 @@ export async function runBatch({
         },
         log: [],
       };
+      if (onRunComplete) {
+        await onRunComplete({
+          job_index: jobIndex,
+          persona: personaId,
+          cartridge_id: cartridgeId,
+          trial,
+          trial_count: trialCount,
+          provider,
+          locale,
+          session_id: null,
+        }, errResult);
+      }
       const sourceLabel = errMeta.error_source === 'student_provider'
         ? `${provider} student API`
         : errMeta.error_source;

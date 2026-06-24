@@ -10,6 +10,8 @@ import {
   TUTOR_QUESTION_RATIO_PASS,
   tutorReplyHasQuestion,
 } from '../lib/session-metrics.js';
+import { evaluateCoherence } from '../lib/coherence-evaluator.js';
+import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, '..');
@@ -365,6 +367,30 @@ export function evaluateSimulation(result) {
   const staleTurnRatio = tutorChatTurns.length ? staleTurns / tutorChatTurns.length : 0;
   const tutorQuestionRatio = tutorTurns.length ? countTutorQuestions(tutorTurns) / tutorTurns.length : 0;
   const leakage = cartridge ? findLeakage(log, cartridge, locale) : [];
+  const coherence = evaluateCoherence({ log, cartridge, summary });
+  const mathGuardFails = [];
+  const providerParityFails = [];
+  let activeStepId = cartridge?.concept_order?.[0] || null;
+  for (let i = 0; i < log.length; i++) {
+    const entry = log[i];
+    if (entry.role === 'tutor' || entry.role === 'assistant') {
+      if (entry.coherence?.post_active_step_id) {
+        activeStepId = entry.coherence.post_active_step_id;
+      } else if (entry.concept_states) {
+        const blocked = Object.entries(entry.concept_states).find(([, s]) => s === 'BLOCKED');
+        if (blocked) activeStepId = blocked[0];
+      }
+      if (cartridge && entry.content) {
+        const guard = evaluateTutorReply(entry.content, { cart: cartridge, activeStepId, locale });
+        if (!guard.allow) {
+          mathGuardFails.push({ turn: entry.turn, codes: guard.failures.map(f => f.code) });
+        }
+      }
+      if (entry.meta?.tutor_profile === 'production' && entry.meta?.degraded) {
+        providerParityFails.push({ turn: entry.turn, provider: entry.meta.tutor_provider });
+      }
+    }
+  }
   const localeIssue = hasLocaleIssue(log, locale, summary.locale_fallback);
   const liveAnalytics = lastLiveAnalytics(tutorChatTurns);
   const analyticsParityIssues = compareAnalyticsParity(liveAnalytics, {
@@ -389,6 +415,10 @@ export function evaluateSimulation(result) {
     live_desync_events: liveAnalytics?.quality?.desync_events ?? null,
     live_misconception_events: liveAnalytics?.interventions?.misconceptions ?? null,
     analytics_parity_issues: analyticsParityIssues.length,
+    coherence_fail_count: coherence.fail_count,
+    coherence_pass: coherence.pass,
+    math_guard_fail_count: mathGuardFails.length,
+    provider_parity_fail_count: providerParityFails.length,
   };
 
   const completionScore = summary.completed ? SCORE.pass : completionRate >= 0.75 ? SCORE.review : SCORE.fail;
@@ -403,6 +433,9 @@ export function evaluateSimulation(result) {
   const logicScore = totalConcepts && finalLit <= totalConcepts && conceptsAdvanced >= 0 && !prematureCompletionTurns ? SCORE.good : SCORE.fail;
   const teacherScore = tutorQuestionRatio >= TUTOR_QUESTION_RATIO_PASS && maxStaleStreak < MAX_IDLE_STREAK_PASS ? SCORE.good : SCORE.review;
   const localeScore = localeIssue ? SCORE.review : SCORE.good;
+  const coherenceScore = coherence.pass && !mathGuardFails.length && !providerParityFails.length
+    ? SCORE.good
+    : SCORE.fail;
 
   const survey = {
     schema: 'maestro-simulation-survey-v1',
@@ -444,12 +477,20 @@ export function evaluateSimulation(result) {
         locale === 'fr' ? 'French locale run' : 'English locale run',
         localeIssue ? 'locale issue detected' : 'no locale issue detected by heuristic',
       ]),
+      coherence: dimension(coherenceScore, [
+        coherence.pass ? 'no coherence hard-fails' : `${coherence.fail_count} coherence hard-fail(s)`,
+        mathGuardFails.length ? `${mathGuardFails.length} tutor math-guard fail(s)` : 'tutor math-guard clean',
+        providerParityFails.length ? `${providerParityFails.length} production provider parity fail(s)` : 'provider parity ok',
+        ...(coherence.hard_fails || []).slice(0, 3).map(f => f.code),
+      ]),
     },
   };
 
   const dimensionScores = Object.values(survey.dimensions).map(d => d.score);
   survey.overall_score = Number((dimensionScores.reduce((sum, score) => sum + score, 0) / dimensionScores.length).toFixed(2));
-  survey.verdict = summary.error || leakage.length || prematureCompletionTurns || analyticsParityIssues.length || survey.dimensions.accuracy.score <= 2
+  survey.verdict = summary.error || leakage.length || prematureCompletionTurns || analyticsParityIssues.length
+    || !coherence.pass || mathGuardFails.length || providerParityFails.length
+    || survey.dimensions.accuracy.score <= 2
     ? 'fail'
     : survey.overall_score >= 4 ? 'pass' : 'review';
   survey.findings = buildFindings({ summary, metrics, leakage, localeIssue, analyticsParityIssues });

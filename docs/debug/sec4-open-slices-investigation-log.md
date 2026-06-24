@@ -1,0 +1,108 @@
+# Sec 4 open slices investigation log
+
+> Append-only. Newest entry at top. Documents only cartridges/slices that are **not** stable-green across all saved full batches. Stable-green list: [sec4-english-open-questions-registry.md](sec4-english-open-questions-registry.md).
+
+## Quick status (2026-06-24)
+
+| Slice | Latest full-batch failure | Retest / hammer | Status |
+|---|---|---|---|
+| `lazy×s4q05` | `00-43-18`: stale @ `factors_second_denominator` 4/7 | **7/7** `sim_lazy_s4q05_en_2026-06-24T00-47-08.json` | stochastic — hammer optional |
+| `normal×s4q21` | `00-43-18`: stale @ `substitutes_into_area` 3/8 | **8/8** `sim_normal_s4q21_en_2026-06-24T00-48-39.json` | stochastic — hammer optional |
+| `challenger×s4q19` | passed in `00-43-18` | hammer `20-29-21` | CLOSED |
+| `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
+| `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
+| `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-24 — Full gate `00-43-18` (RED — 2 new slices)
+
+- **Artifact:** `sim_batch_sec4_en_2026-06-24T00-43-18.json` — `79/81`, `520/528`, `2` fail verdicts, `0` leakage/runtime.
+- **Passed (prior fixes held):** `challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26` — all full concept mastery in batch.
+- **`lazy×s4q05`:** DNF 4/7 @ stale; `factors_second_denominator` BLOCKED. Student confused second denominator factorization (`5x²+6x-8` as `(5x-4)(5x+4)` duplicate of first).
+- **`normal×s4q21`:** DNF 3/8 @ stale; `substitutes_into_area` BLOCKED. Student started rectangle B area route but stalled mid-thought.
+- **Retest (2026-06-24):** `lazy×s4q05` **7/7** pass (`00-47-08`); `normal×s4q21` **8/8** pass (`00-48-39`). **Classification: stochastic** — no cartridge change; optional x5 hammer or re-run full gate.
+
+## 2026-06-23 — s4q26/lazy Option B re-hammer (CLOSED)
+
+- **Trigger:** User chose Option B — one more lazy x5 after `21-22-28` **4/5** (trial 3 persona drift).
+- **Command:** `node student-engine/run.js -p lazy -q s4q26 --trials 5 --locale en --provider deepseek --save --quiet --max-turns 30 -c 1`
+- **Proof:** `sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json` — **5/5**, **10/10** each trial, `0` fail verdicts (all `review`).
+- **Classification:** stochastic prior drift; cartridge/keyword fixes held.
+- **Status:** **GREEN** — slice closed; all four latest-batch failure slices now hammer-green.
+
+## 2026-06-23 — s4q26/lazy hammer regression (persona drift, not cartridge)
+
+- **Trigger:** Complete lazy x5 hammer `sim_s4q26_en_lazy_x5_2026-06-23T21-22-28.json` — **4/5**; trial 3 DNF **4/10** @ stale exit.
+- **Transcript:** Trial 3 student drifted off-topic (`white bread`, `shoelace thing`, unrelated `2w + 60 = 480` algebra) — Malik persona left the parallelogram problem entirely.
+- **Classification:** `student_persona_drift` — not a graph/keyword defect; trials 1, 2, 4, 5 passed **10/10**.
+- **Prior proof:** `sim_s4q26_en_lazy_x5_2026-06-23T21-00-58.json` — **5/5** post keyword fix (stochastic pass).
+- **Status:** **OPEN** — re-hammer or accept drift as noise; do not patch cartridge for off-topic student text.
+
+## 2026-06-23 — s4q26/lazy evidence gap (post graph-order fix)
+
+- **Trigger:** Post-fix smoke `sim_s4q26_en_lazy-challenger_2026-06-23T20-45-20.json` — lazy DNF **4/10**; challenger **10/10** on same run.
+- **Transcript:** Lazy said `DE is about 3.6. That's pretty close to BC` and `BE is about 10.8` — neither lit `shows_bc_eq_de` / `computes_be` (rounded phrasing not in evidence).
+- **Fix:** `s4q26_parallelogram_proof.json` — added lazy-route keywords (`pretty close`, `10.8`, etc.) EN+fr; regression in `check_keyword_matching.js`.
+- **Proof:** `sim_s4q26_en_lazy_x5_2026-06-23T21-00-58.json` — **5/5**, **10/10**, `0` fail.
+- **Status:** Superseded by lazy x5 regression entry above (`21-22-28`); keyword fix held on 4/5 trials.
+
+## 2026-06-23 — s4q26/normal graph-order fix (trial 4 hammer failure)
+
+- **Trigger:** Pre-fix hammer `sim_s4q26_en_normal_x5_2026-06-23T19-51-16.json` — **4/5**; trial 4 DNF **4/10** @ stale exit.
+- **Transcript:** Student angle-chased in △BDE without computing DE/BD; lit `computes_bc_cosine_law` + `computes_be` + `computes_ce_sine_law` while `computes_de`/`computes_bd` stayed BLOCKED — `shows_bc_eq_de` never unlocked.
+- **Root cause (graph order):** `computes_be` depended only on `understands_goal`, allowing BE/CE before the first opposite-side pair (BC ≈ DE) was established.
+- **Fix:** `data/cartridges/sec4/s4q26_parallelogram_proof.json` — `computes_be.depends_on` → `["shows_bc_eq_de"]` (source-route order: DE + BC → BC≈DE → BE → CE).
+- **Regression:** `scripts/check_keyword_matching.js` asserts new dependency.
+- **Proof:** `sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json` — **5/5**, **10/10** each trial, `0` fail verdicts.
+- **Status:** **GREEN** (normal×s4q26 hammer 2026-06-23 post-fix).
+
+## 2026-06-23 — Latest-batch slice triage (read → test → learn)
+
+**Trigger:** User directive: focus on specific failing questions; document only open slices; iterate test/fix loop.
+
+**Latest saved full gate:** `sim_batch_sec4_en_2026-06-22T21-26-48.json` — three failing slices (all others green in that batch).
+
+### challenger×s4q19 — CLOSED on retest
+
+- **Batch stall:** `finds_point_c` BLOCKED @ 2/7; student chased vertex/derivative route instead of `f(x)=0` right zero.
+- **Cartridge defenses already present:** misconceptions (`derivatives should be equal`, `x-coordinate of point C is 2`), `recovery_scaffold`, `numeric_validation` + `reject_bands`.
+- **Retest:** `sim_challenger_s4q19_en_2026-06-23T19-30-54.json` — **7/7**, verdict `review`, `0` fail.
+- **Classification:** stochastic full-batch failure; structural fixes from 2026-06-22 held.
+- **Action:** no cartridge change; optional x5 confirmation only if full gate regresses.
+
+### challenger×s4q24 — CLOSED on retest
+
+- **Batch stall:** `multiplies_and_cancels` BLOCKED @ 7/9; student wrote unsimplified `(12x+16)(x-5)/x(3x+4)` and jumped to solve.
+- **Cartridge defenses already present:** misconception keys for exact batch phrase, `recovery_scaffold`, `llm_judge_requires_evidence`.
+- **Retest:** `sim_challenger_s4q24_en_2026-06-23T19-33-42.json` — **9/9**, verdict `pass`.
+- **Classification:** stochastic; misconception/scaffold path recovered within run.
+- **Action:** no cartridge change.
+
+### normal×s4q26 — CLOSED (graph-order fix + 5/5 hammer)
+
+- **Batch stall:** `computes_be` BLOCKED @ 5/10; student used BC/sin(15°) route (`3.65/0.259` → CE ≈ 10.64), declared done at T24 without distance-formula BE.
+- **Hammer gap (pre-fix):** trial 4 lit BE/CE before DE/BD — see graph-order fix entry above.
+- **Proof:** `sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json` — **5/5**, **10/10**, `0` fail.
+- **Action:** slice closed; all three latest-batch failures now hammer-green under current code.
+
+## Iterate loop (standing procedure)
+
+```text
+1. Read latest full gate + open registry (not stable-green IDs)
+2. For each latest-batch failure slice:
+   a. Extract blocked concept + last student lines from artifact
+   b. Read cartridge misconceptions/scaffolds for that concept
+   c. Run targeted: node student-engine/run.js -p <persona> -q <id> --save --quiet
+   d. If fail → structural fix (cartridge/engine), static check, re-test
+   e. If pass → run --trials 5 hammer before claiming slice closed
+3. Append entry here (not a new file per stable-green question)
+4. Log every run: `node scripts/simulator/document_test_runs.js --write` → [sec4-test-run-log.md](sec4-test-run-log.md)
+5. Refresh registry: `node scripts/simulator/sec4_open_registry.js --write`
+6. Full 81/81 gate only after all latest-batch slices hammer-green + explicit approval
+```
+
+## Rules
+
+1. Do **not** write per-question docs for stable-green cartridges (see registry).
+2. Classify `student_provider` errors separately from graph failures.
+3. One stochastic full-batch fail ≠ structural bug if targeted + hammer pass under current code.
+4. Deep-dive append-only logs (e.g. `s4q17-lazy-root-cause-log.md`) only when a failure class repeats after fixes.

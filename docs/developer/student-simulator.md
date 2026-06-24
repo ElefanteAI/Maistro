@@ -211,6 +211,10 @@ Cost formula: `runs = questions × selected_personas × trials`. A full Sec 3 `s
 
 Interpretation rule: do not edit cartridges from one stochastic failure alone. Convert the saved run with `student-engine/report.js`, quote the exact student message that failed to light the concept, classify runtime/provider failures separately from content failures, and source-gate any cartridge edit.
 
+**Test-run documentation (mandatory):** after every `--save` run, refresh the generated manifest with `node scripts/simulator/document_test_runs.js --write`. Every saved `student-engine/results/sim_*.json` artifact must appear in [../debug/sec4-test-run-log.md](../debug/sec4-test-run-log.md) with inferred command, status, and failure classification.
+
+Sec 4 batch feedback discipline: after each full `--batch sec4` gate, refresh the open-cartridge registry with `node scripts/simulator/sec4_open_registry.js --write`. Stable-green cartridges (green in every saved full batch) are listed by ID only in [../debug/sec4-english-open-questions-registry.md](../debug/sec4-english-open-questions-registry.md); do not write per-question batch notes for them unless a future gate regresses them. Deep-dive debug logs are reserved for structural root-cause work on open cartridges.
+
 Tutor Insights Phase B rule: when only analytics/reporting code changed and no cartridge changed, do not rerun a full bank. Use static checks, a no-paid API/export smoke, and at most one targeted representative simulator proof. If cartridges are touched, run the simulator only on those touched cartridges.
 
 ---

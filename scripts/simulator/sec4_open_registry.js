@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+// Build Sec 4 open-questions registry from saved full-batch artifacts.
+// Stable-green questions (green in every analyzed batch) are listed by ID only.
+// Open questions get per-cartridge batch feedback rows.
+
+import { readFileSync, readdirSync, writeFileSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..', '..');
+const RESULTS_DIR = join(ROOT, 'student-engine', 'results');
+const REGISTRY_DOC = join(ROOT, 'docs', 'debug', 'sec4-english-open-questions-registry.md');
+const BATCH_RE = /^sim_batch_sec4_en_.+\.json$/;
+const CORE_PERSONAS = ['lazy', 'challenger', 'normal'];
+
+const HAMMER_GREEN = {
+  's4q17/lazy': 'sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json',
+  's4q18/lazy': 'sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json',
+  's4q24/lazy': 'sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json',
+  's4q19/challenger': 'sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json',
+  's4q24/challenger': 'sim_s4q24_en_challenger_x5_2026-06-23T20-40-20.json',
+  's4q26/normal': 'sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json',
+  's4q26/lazy': 'sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json',
+};
+
+const DEEP_DIVE = {
+  s4q07: 'docs/debug/s4q07-source-conflict-2026-06-04.md',
+  s4q17: 'docs/debug/s4q17-lazy-root-cause-log.md',
+};
+
+function loadBatches() {
+  return readdirSync(RESULTS_DIR)
+    .filter(name => BATCH_RE.test(name))
+    .sort()
+    .map(name => {
+      const path = join(RESULTS_DIR, name);
+      const data = JSON.parse(readFileSync(path, 'utf8'));
+      const stamp = name.replace('sim_batch_sec4_en_', '').replace('.json', '');
+      return { name, path, stamp, data };
+    });
+}
+
+function runIsGreen(run) {
+  if (run.error) return false;
+  if (!run.completed) return false;
+  if (run.survey?.verdict === 'fail') return false;
+  const lit = Number(run.final_lit);
+  const total = Number(run.total_concepts);
+  if (!Number.isFinite(lit) || !Number.isFinite(total) || lit !== total) return false;
+  return true;
+}
+
+function summarizeBatch(batch) {
+  const byQuestion = new Map();
+  for (const run of batch.data.runs || []) {
+    const q = run.cartridge_id;
+    if (!q) continue;
+    if (!byQuestion.has(q)) byQuestion.set(q, []);
+    byQuestion.get(q).push(run);
+  }
+
+  const perQuestion = {};
+  for (const [q, runs] of byQuestion.entries()) {
+    const issues = runs
+      .filter(r => !runIsGreen(r))
+      .map(r => ({
+        persona: r.persona,
+        verdict: r.survey?.verdict || (r.error ? 'error' : 'dnf'),
+        concepts: `${r.final_lit ?? '-'}/${r.total_concepts ?? '-'}`,
+        error: r.error || null,
+      }));
+    perQuestion[q] = {
+      green: issues.length === 0 && runs.length === CORE_PERSONAS.length,
+      completed: runs.filter(r => r.completed && !r.error).length,
+      total: runs.length,
+      issues,
+    };
+  }
+  return perQuestion;
+}
+
+function buildRegistry(batches) {
+  const questions = new Set();
+  const matrix = new Map();
+
+  for (const batch of batches) {
+    const summary = summarizeBatch(batch);
+    for (const [q, state] of Object.entries(summary)) {
+      questions.add(q);
+      if (!matrix.has(q)) {
+        matrix.set(q, { batchHits: [], latest: null });
+      }
+      const entry = matrix.get(q);
+      entry.batchHits.push({
+        stamp: batch.stamp,
+        artifact: batch.name,
+        green: state.green,
+        issues: state.issues,
+      });
+      entry.latest = {
+        stamp: batch.stamp,
+        artifact: batch.name,
+        green: state.green,
+        issues: state.issues,
+      };
+    }
+  }
+
+  const stable = [];
+  const open = [];
+
+  for (const q of [...questions].sort()) {
+    const entry = matrix.get(q);
+    const greenCount = entry.batchHits.filter(hit => hit.green).length;
+    const totalBatches = entry.batchHits.length;
+    const alwaysGreen = entry.batchHits.every(hit => hit.green);
+    const record = {
+      cartridge_id: q,
+      green_batches: greenCount,
+      total_batches: totalBatches,
+      latest: entry.latest,
+      deep_dive: DEEP_DIVE[q] || null,
+      hammer_slices: Object.entries(HAMMER_GREEN)
+        .filter(([slice]) => slice.startsWith(`${q}/`))
+        .map(([slice, artifact]) => ({ slice, artifact })),
+    };
+    if (alwaysGreen) stable.push(record);
+    else open.push(record);
+  }
+
+  return {
+    generated: new Date().toISOString(),
+    batch_count: batches.length,
+    latest_batch: batches.at(-1)?.name || null,
+    stable,
+    open,
+  };
+}
+
+function formatIssueList(issues) {
+  if (!issues?.length) return '—';
+  return issues.map(i => `${i.persona}:${i.verdict} (${i.concepts})`).join('; ');
+}
+
+function renderMarkdown(registry) {
+  const lines = [];
+  lines.push('<!-- REGISTRY:START -->');
+  lines.push('');
+  lines.push(`_Generated: ${registry.generated}_`);
+  lines.push('');
+  lines.push(`- Full batches analyzed: **${registry.batch_count}**`);
+  lines.push(`- Latest batch artifact: \`${registry.latest_batch}\``);
+  lines.push(`- Stable green cartridges: **${registry.stable.length}/27**`);
+  lines.push(`- Open cartridges: **${registry.open.length}/27**`);
+  lines.push('');
+  lines.push('## Stable green — do not document per batch');
+  lines.push('');
+  lines.push('These cartridges were green (3/3 core personas, full concept mastery, no fail/error) in **every** saved full Sec 4 batch. No per-question batch notes required unless a future batch regresses.');
+  lines.push('');
+  lines.push(registry.stable.map(s => s.cartridge_id).join(', ') || '_none_');
+  lines.push('');
+  lines.push('## Open registry — batch feedback per question');
+  lines.push('');
+  lines.push('| Cartridge | Green batches | Latest batch issue | Hammer / targeted proof | Deep dive | Next action |');
+  lines.push('|---|---:|---|---|---|---|');
+
+  for (const q of registry.open) {
+    const hammer = q.hammer_slices.length
+      ? q.hammer_slices.map(s => `\`${s.slice}\` → \`${s.artifact}\``).join('<br>')
+      : '—';
+    const deep = q.deep_dive
+      ? `[log](${q.deep_dive.replace(/^docs\/debug\//, '')})`
+      : '—';
+    const next = q.latest.green
+      ? 'Stable in latest batch; keep on watch until consecutive full gates stay green'
+      : (q.hammer_slices.length
+        ? 'Hammer green; run approved full `81/81` gate to close bank-wide'
+        : 'Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause');
+    lines.push(`| ${q.cartridge_id} | ${q.green_batches}/${q.total_batches} | ${formatIssueList(q.latest.issues)} | ${hammer} | ${deep} | ${next} |`);
+  }
+
+  lines.push('');
+  lines.push('## Latest batch failures only');
+  lines.push('');
+  const latestOpen = registry.open.filter(q => !q.latest.green);
+  if (!latestOpen.length) {
+    lines.push('_No open cartridges failed the latest saved full batch._');
+  } else {
+    for (const q of latestOpen) {
+      lines.push(`- **${q.cartridge_id}** (\`${q.latest.artifact}\`): ${formatIssueList(q.latest.issues)}`);
+    }
+  }
+  lines.push('');
+  lines.push('<!-- REGISTRY:END -->');
+  return lines.join('\n');
+}
+
+function upsertRegistryDoc(generatedBlock) {
+  const header = readFileSync(REGISTRY_DOC, 'utf8');
+  const start = '<!-- REGISTRY:START -->';
+  const end = '<!-- REGISTRY:END -->';
+  const startIdx = header.indexOf(start);
+  const endIdx = header.indexOf(end);
+  if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) {
+    throw new Error(`Markers missing in ${REGISTRY_DOC}`);
+  }
+  const updated = `${header.slice(0, startIdx)}${generatedBlock}\n${header.slice(endIdx + end.length)}`;
+  writeFileSync(REGISTRY_DOC, updated);
+}
+
+function main() {
+  const write = process.argv.includes('--write');
+  const batches = loadBatches();
+  if (!batches.length) {
+    console.error('No Sec 4 full-batch artifacts found.');
+    process.exit(1);
+  }
+  const registry = buildRegistry(batches);
+  const markdown = renderMarkdown(registry);
+
+  if (write) {
+    upsertRegistryDoc(markdown);
+    console.log(`Updated ${REGISTRY_DOC}`);
+    console.log(`Stable: ${registry.stable.length}; Open: ${registry.open.length}`);
+    return;
+  }
+
+  console.log(markdown);
+  console.error(`\nStable: ${registry.stable.length}; Open: ${registry.open.length}`);
+  console.error('Use --write to update the registry doc.');
+}
+
+main();

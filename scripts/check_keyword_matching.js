@@ -698,6 +698,29 @@ assert.ok(
   s4q26.concepts.computes_be.recovery_scaffold?.en?.includes('Checkpoint:'),
   's4q26 BE step should define English checkpoint recovery'
 );
+assert.deepEqual(
+  s4q26.concepts.computes_be.depends_on,
+  ['shows_bc_eq_de'],
+  's4q26 BE step should require first opposite-side pair before distance-formula BE'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q26.concepts.shows_bc_eq_de,
+    "DE is about 3.6. That's pretty close to BC",
+    'en'
+  ),
+  true,
+  's4q26 shows_bc_eq_de should credit lazy rounded DE≈BC comparison'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q26.concepts.computes_be,
+    'BE is about 10.8',
+    'en'
+  ),
+  true,
+  's4q26 computes_be should credit lazy rounded BE from sqrt(116)'
+);
 assert.equal(
   findNumericMismatchFeedback(
     s4q26.concepts.computes_ce_sine_law,
