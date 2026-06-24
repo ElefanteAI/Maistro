@@ -20,28 +20,31 @@ if ! curl -sf "${MAESTRO_URL}/api/health" >/dev/null 2>&1; then
   exit 2
 fi
 
-echo "=== [1/4] Live transcript replay (safety) ==="
+echo "=== [1/5] Live transcript replay (safety) ==="
 node scripts/replay_s3q05_live.js
 
 if [[ -z "${PILOT_SKIP_ADVERSARY:-}" ]]; then
   if [[ -n "${PILOT_SIM_ARTIFACT:-}" && -f "${PILOT_SIM_ARTIFACT}" ]]; then
-    echo "=== [2/4] Adversary assert (existing artifact) ==="
+    echo "=== [2/5] Adversary assert (existing artifact) ==="
     node scripts/assert-pilot-coherence.js "${PILOT_SIM_ARTIFACT}"
   else
-    echo "=== [2/4] Adversary sim (s3q05 coherence × 3 personas) ==="
+    echo "=== [2/5] Adversary sim (s3q05 coherence × 3 personas) ==="
     node student-engine/run.js -p coherence -q s3q05 --provider "$STUDENT_PROVIDER" --save --quiet
     node scripts/assert-pilot-coherence.js
   fi
 else
-  echo "=== [2/4] Adversary SKIPPED (PILOT_SKIP_ADVERSARY set) ==="
+  echo "=== [2/5] Adversary SKIPPED (PILOT_SKIP_ADVERSARY set) ==="
 fi
 
-echo "=== [3/4] Coach plane (roster + export + topic CSV) ==="
+echo "=== [3/5] Coach plane (roster + export + topic CSV) ==="
 node scripts/verify-coach-plane.js
 
-echo "=== [4/4] Partner bank (all sec3+sec4 cartridges load) ==="
+echo "=== [4/5] Partner bank (all sec3+sec4 cartridges load) ==="
 node scripts/verify-partner-bank.js
 
+echo "=== [5/5] Student launch (all cartridges open with student plane) ==="
+node scripts/verify-student-launch.js
+
 echo ""
-echo "PILOT GATE: GREEN (replay + adversary + coach plane + bank)"
+echo "PILOT GATE: GREEN (replay + adversary + coach plane + bank + student launch)"
 echo "Shame test remains human — see docs/planning/partner-pilot-handoff.md"
