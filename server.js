@@ -1929,6 +1929,8 @@ app.get('/api/health', async (_req, res) => {
     cartridges_total: cartridgeCache.size,
     cartridges_excluded: [...productionExcludedCartridgeIds],
     grok_configured: PROVIDER_CONFIG.xai ? isProviderAvailable('xai') : false,
+    deepseek_configured: isProviderAvailable('deepseek'),
+    production_tutor_ready: hasProviderKey('deepseek'),
     cloud_configured: isCloudProvider(activeProvider) && isProviderAvailable(activeProvider),
     provider: activeProvider,
     provider_label: providerLabel(activeProvider),

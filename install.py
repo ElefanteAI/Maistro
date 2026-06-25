@@ -359,9 +359,16 @@ def is_cloud_provider(provider: str) -> bool:
     return provider in CLOUD_PROVIDER_ENV_KEYS
 
 
+def cloud_key_from_process(env_name: str) -> str:
+    return (
+        os.environ.get(f"MAESTRO_{env_name}", "").strip()
+        or os.environ.get(env_name, "").strip()
+    )
+
+
 def provider_from_environment() -> tuple[dict[str, str], str]:
     api_keys = {
-        provider: os.environ.get(f"MAESTRO_{key_env}", "").strip()
+        provider: cloud_key_from_process(key_env)
         for provider, key_env in CLOUD_PROVIDER_ENV_KEYS.items()
     }
     provider_hint = os.environ.get("MAESTRO_PROVIDER", "").strip().lower()

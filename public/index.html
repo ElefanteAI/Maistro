@@ -3755,7 +3755,6 @@
             body: JSON.stringify({ provider }),
           });
           setProviderStatus(provider, result.model, result.configured);
-          if (result.cloud && !result.configured) openApikeyModal(provider);
         } catch (err) {
           els.statusMode.textContent = t('session_bar.status_engine_switch_failed');
         }
@@ -3937,11 +3936,7 @@
         await loadLocaleCatalog(state.locale);
         try {
           await loadProviders();
-          const health = await loadHealth();
-          // Auto-show key modal on first load if cloud key is missing (developer mode only)
-          if (!state.studentDeploy && health && health.provider !== 'ollama' && !health.cloud_configured) {
-            openApikeyModal(health.provider);
-          }
+          await loadHealth();
         } catch { /* health errors already handled in loadHealth */ }
         const requestedQuestion = new URLSearchParams(window.location.search).get('q');
         if (/^s4q/i.test(requestedQuestion || '')) state.currentLevel = 'sec4';
