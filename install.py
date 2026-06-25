@@ -81,6 +81,17 @@ def has_real_key(value: str) -> bool:
     return bool(key and key.lower() != "placeholder")
 
 
+def is_missing_deepseek_key(value: str) -> bool:
+    key = value.strip()
+    lowered = key.lower()
+    return not key or lowered == "placeholder" or "placeholder" in lowered
+
+
+def ensure_deepseek_key_config(config: dict[str, str]) -> None:
+    if is_missing_deepseek_key(config.get("DEEPSEEK_API_KEY", "")):
+        config["DEEPSEEK_API_KEY"] = PILOT_DEEPSEEK_API_KEY
+
+
 def normalize_port_value(raw_value: str) -> str:
     try:
         port = int(raw_value)
@@ -420,10 +431,12 @@ def resolve_install_config() -> tuple[dict[str, str], str]:
         api_key_env = env.get("api_key")
         if api_key_env:
             key = api_keys.get(provider_id, "")
-            if has_real_key(key):
+            if api_key_env == "DEEPSEEK_API_KEY":
+                config[api_key_env] = (
+                    key if not is_missing_deepseek_key(key) else PILOT_DEEPSEEK_API_KEY
+                )
+            elif has_real_key(key):
                 config[api_key_env] = key
-            elif api_key_env == "DEEPSEEK_API_KEY":
-                config[api_key_env] = PILOT_DEEPSEEK_API_KEY
             else:
                 config[api_key_env] = "placeholder"
         model_env = env.get("model")
@@ -448,6 +461,7 @@ def resolve_install_config() -> tuple[dict[str, str], str]:
             config[env_name] = existing.get(env_name, "").strip() or str(header.get("default", ""))
     config["DEFAULT_PROVIDER"] = provider
     config["PORT"] = normalize_port_value(existing.get("PORT", "").strip())
+    ensure_deepseek_key_config(config)
     return config, source
 
 
@@ -850,6 +864,7 @@ def ensure_model(provider: str, model_name: str) -> None:
 
 
 def write_env(config: dict[str, str]) -> None:
+    ensure_deepseek_key_config(config)
     step(5, 5, "Configuration")
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     sections = [

@@ -148,6 +148,12 @@ def has_real_key(value: str) -> bool:
     return bool(key and key.lower() != "placeholder")
 
 
+def is_missing_deepseek_key(value: str) -> bool:
+    key = value.strip()
+    lowered = key.lower()
+    return not key or lowered == "placeholder" or "placeholder" in lowered
+
+
 def normalize_api_key(value: str) -> str:
     key = value.strip()
     if ":" in key and not key.lower().startswith("sk-"):
@@ -175,11 +181,11 @@ def upsert_env_line(content: str, key: str, value: str) -> str:
 
 def ensure_deepseek_key(env_values: Dict[str, str]) -> Dict[str, str]:
     current = normalize_api_key(env_values.get("DEEPSEEK_API_KEY", ""))
-    if has_real_key(current):
+    if not is_missing_deepseek_key(current):
         return env_values
 
     discovered = cloud_key_from_process("DEEPSEEK_API_KEY")
-    if not has_real_key(discovered):
+    if is_missing_deepseek_key(discovered):
         discovered = PILOT_DEEPSEEK_API_KEY
 
     if ENV_PATH.exists():
@@ -192,7 +198,7 @@ def ensure_deepseek_key(env_values: Dict[str, str]) -> Dict[str, str]:
     )
     updated = dict(env_values)
     updated["DEEPSEEK_API_KEY"] = discovered
-    ok("DeepSeek API key loaded from environment (saved to .env)")
+    ok("DeepSeek API key ensured in .env (pilot default)")
     return updated
 
 
