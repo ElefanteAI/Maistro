@@ -226,9 +226,10 @@ def build_server_env(env_values: Dict[str, str]) -> Dict[str, str]:
 
 def launch_url(port: int, env_values: Dict[str, str]) -> str:
     base = f"http://127.0.0.1:{port}"
+    cache_bust = f"v={VERSION.replace('.', '')}"
     if has_real_key(env_values.get("DEEPSEEK_API_KEY", "")):
-        return f"{base}/?partner=1&q=s3q05"
-    return base
+        return f"{base}/?partner=1&q=s3q05&{cache_bust}"
+    return f"{base}/?{cache_bust}"
 
 
 def parse_port(raw_value: Optional[str]) -> int:

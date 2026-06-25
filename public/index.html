@@ -471,10 +471,12 @@
         display: none;
       }
 
-      /* Pilot testing: never show API key UI — key is server default */
+      /* Pilot: API key UI removed — DeepSeek key is server default */
       .apikey-modal-backdrop,
+      .apikey-modal-backdrop.open,
       #api-key-btn {
         display: none !important;
+        visibility: hidden !important;
         pointer-events: none !important;
       }
 
@@ -1751,7 +1753,7 @@
         justify-content: center;
       }
       .apikey-modal-backdrop.open {
-        display: flex;
+        display: none !important;
       }
       .apikey-modal {
         background: var(--paper-strong);
@@ -1848,6 +1850,13 @@
         if (new URLSearchParams(window.location.search).get('dev') !== '1') {
           document.body.classList.add('student-deploy');
         }
+        // Pilot: strip API key modal before any app script can open it (cached JS guard).
+        function purgeApiKeyUi() {
+          document.getElementById('apikey-modal-backdrop')?.remove();
+          document.getElementById('api-key-btn')?.remove();
+        }
+        purgeApiKeyUi();
+        document.addEventListener('DOMContentLoaded', purgeApiKeyUi);
       })();
     </script>
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
@@ -1892,7 +1901,6 @@
               <button class="view-toggle-option active" data-view="student"></button>
               <button class="view-toggle-option" data-view="tutor"></button>
             </div>
-            <button id="api-key-btn" class="session-key-btn"></button>
             <div class="locale-toggle" id="locale-toggle" role="group">
               <button class="locale-toggle-option" data-locale="en">EN</button>
               <button class="locale-toggle-option active" data-locale="fr">FR</button>
@@ -2031,22 +2039,7 @@
       </aside>
     </div>
 
-  <!-- API key modal -->
-  <div class="apikey-modal-backdrop" id="apikey-modal-backdrop" role="dialog" aria-modal="true">
-    <div class="apikey-modal">
-      <h2 id="apikey-title"></h2>
-      <p id="apikey-body"></p>
-      <select id="apikey-provider" class="apikey-provider"></select>
-      <input type="password" id="apikey-input" placeholder="" autocomplete="off" spellcheck="false" />
-      <div class="apikey-modal-error" id="apikey-error"></div>
-      <div class="apikey-modal-actions">
-        <button class="apikey-btn-local" id="apikey-btn-local"></button>
-        <button class="apikey-btn-save" id="apikey-btn-save"></button>
-      </div>
-    </div>
-  </div>
-
-    <script>
+  <script>
       const state = {
         sessionId: `session-${Date.now()}`,
         studentId: (function () {
@@ -2153,7 +2146,6 @@
         tutorPauseBtn: document.getElementById('tutor-pause-btn'),
         tutorSupportCopy: document.getElementById('tutor-support-copy'),
         engineToggle: document.getElementById('engine-toggle'),
-        apiKeyProvider: document.getElementById('apikey-provider'),
       };
 
       function openPartnerDrawer() {
@@ -2875,22 +2867,6 @@
         setProviderToggleActive(provider);
       }
 
-      function updateApiKeyModalProvider(provider) {
-        const cloudProviders = state.providerOptions.filter(p => p.key_required);
-        const selected = cloudProviders.some(p => p.id === provider)
-          ? provider
-          : (cloudProviders[0]?.id || '');
-        if (els.apiKeyProvider) els.apiKeyProvider.value = selected;
-        const config = providerConfig(selected);
-        const placeholder = config?.key_placeholder || t('session_bar.api_key_modal_input_placeholder');
-        const input = document.getElementById('apikey-input');
-        if (input) input.setAttribute('placeholder', placeholder);
-      }
-
-      function keyLooksValid(provider, key) {
-        return typeof key === 'string' && key.length >= 10 && key.length <= 500 && !/\s/.test(key);
-      }
-
       function renderProviderControls(providers = state.providerOptions) {
         state.providerOptions = providers;
         if (els.engineToggle) {
@@ -2903,17 +2879,6 @@
             button.classList.toggle('active', provider.id === state.activeProvider);
             els.engineToggle.appendChild(button);
           });
-        }
-        if (els.apiKeyProvider) {
-          const selected = els.apiKeyProvider.value || state.activeProvider;
-          els.apiKeyProvider.innerHTML = '';
-          providers.filter(provider => provider.key_required).forEach(provider => {
-            const option = document.createElement('option');
-            option.value = provider.id;
-            option.textContent = providerName(provider.id);
-            els.apiKeyProvider.appendChild(option);
-          });
-          updateApiKeyModalProvider(selected);
         }
       }
 
@@ -2962,8 +2927,7 @@
         renderProviderControls();
         set('[data-view="student"]', `🎓 ${t('session_bar.view_student')}`);
         set('[data-view="tutor"]', `📊 ${t('session_bar.view_tutor')}`);
-        set('#api-key-btn', '🔑');
-        setAttr('#api-key-btn', 'title', t('session_bar.api_key_button'));
+
         setAttr('#locale-toggle', 'aria-label', t('locale_toggle.label'));
         set('#diagram-title', t('main_panel.diagram_title'));
         setAttr('#message-input', 'placeholder', t('main_panel.chat_placeholder'));
@@ -2997,12 +2961,6 @@
         set('#tutor-actions-title', t('tutor_actions.title'));
         set('#tutor-note-btn', t('tutor_actions.save_note'));
         setAttr('#tutor-note-input', 'placeholder', t('tutor_actions.note_placeholder'));
-        set('#apikey-title', t('session_bar.api_key_modal_title'));
-        set('#apikey-body', t('session_bar.api_key_modal_body'));
-        setAttr('#apikey-modal-backdrop', 'aria-label', t('session_bar.api_key_modal_title'));
-        updateApiKeyModalProvider(els.apiKeyProvider?.value || state.activeProvider);
-        set('#apikey-btn-local', t('session_bar.api_key_modal_local'));
-        set('#apikey-btn-save', t('session_bar.api_key_modal_save'));
         updateFocusPanel();
         updateKPIs();
         updatePauseUI();
@@ -3847,68 +3805,6 @@
       els.nextQ.addEventListener('click', async () => {
         const target = await resolveNextQuestion();
         if (target) await navigateToQuestion(target.id, target.level);
-      });
-
-      // ── API key modal ───────────────────────────────────────────
-      const apikeyBackdrop = document.getElementById('apikey-modal-backdrop');
-      const apikeyProvider = document.getElementById('apikey-provider');
-      const apikeyInput    = document.getElementById('apikey-input');
-      const apikeyError    = document.getElementById('apikey-error');
-
-      function openApikeyModal(_provider = state.activeProvider) {
-        // Disabled for pilot testing — DeepSeek key is baked into the server default.
-      }
-
-      function closeApikeyModal() {
-        apikeyBackdrop.classList.remove('open');
-      }
-
-      document.getElementById('api-key-btn').addEventListener('click', () => openApikeyModal());
-      apikeyProvider.addEventListener('change', () => {
-        apikeyError.textContent = '';
-        apikeyInput.value = '';
-        updateApiKeyModalProvider(apikeyProvider.value);
-      });
-
-      document.getElementById('apikey-btn-save').addEventListener('click', async () => {
-	        const provider = apikeyProvider.value;
-	        const key = apikeyInput.value.trim();
-	        if (!keyLooksValid(provider, key)) {
-	          apikeyError.textContent = t('session_bar.api_key_modal_invalid_generic');
-	          return;
-	        }
-        apikeyError.textContent = '';
-        document.getElementById('apikey-btn-save').disabled = true;
-        try {
-          const result = await fetchJson('/api/settings/apikey', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ provider, key }),
-          });
-          closeApikeyModal();
-          setProviderStatus(result.provider, result.model, true);
-        } catch (err) {
-          apikeyError.textContent = err.message || 'Failed to save key.';
-        } finally {
-          document.getElementById('apikey-btn-save').disabled = false;
-        }
-      });
-
-      document.getElementById('apikey-btn-local').addEventListener('click', async () => {
-        closeApikeyModal();
-        try {
-          const result = await fetchJson('/api/provider', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ provider: 'ollama' }),
-          });
-          setProviderStatus('ollama', result.model, true);
-        } catch { /* ignore */ }
-      });
-
-      // Close on backdrop click
-      apikeyBackdrop.addEventListener('click', (e) => {
-        if (e.target === apikeyBackdrop) closeApikeyModal();
       });
 
       function applyDeployModeFromUrl() {
