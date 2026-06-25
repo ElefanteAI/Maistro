@@ -2745,17 +2745,18 @@
       async function ensureTutorToken() {
         if (state.tutorToken) return state.tutorToken;
         if (!state.tutorAuthRequired) return '';
-        const entered = window.prompt('Enter the MAESTRO tutor token (from .env MAESTRO_TUTOR_TOKEN):');
-        if (!entered) throw new Error('Tutor authentication required');
-        const response = await fetch('/api/settings/tutor-token', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token: entered.trim() }),
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || 'Invalid tutor token');
-        saveTutorToken(entered.trim());
-        return state.tutorToken;
+        // Pilot/local: auto-load from .env via server — never prompt on launch.
+        try {
+          const boot = await fetch('/api/bootstrap/pilot');
+          if (boot.ok) {
+            const data = await boot.json();
+            if (data.tutor_token) {
+              saveTutorToken(data.tutor_token);
+              return state.tutorToken;
+            }
+          }
+        } catch (_err) { /* fall through */ }
+        throw new Error('Tutor authentication required');
       }
 
       async function fetchJson(url, options, retryAuth = true) {
@@ -3452,6 +3453,10 @@
 
       async function loadTutorSupport() {
         state.tutorSupport = null;
+        if (!state.tutorView) {
+          renderTutorSupport();
+          return;
+        }
         if (!state.currentId) {
           renderTutorSupport();
           return;

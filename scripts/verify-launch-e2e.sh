@@ -169,7 +169,25 @@ else
 fi
 log '```'
 
-log "### 2c. No auto-open on grok_configured"
+log "### 2c. No tutor token window.prompt"
+log '```'
+if html_has "$HTML_STUDENT" 'window\.prompt'; then
+  echo "FAIL: window.prompt still in HTML" | tee -a "$REPORT"
+  PROMPT_OK=0
+else
+  echo "OK: no window.prompt in served HTML" | tee -a "$REPORT"
+  PROMPT_OK=1
+fi
+if html_has "$HTML_STUDENT" '/api/bootstrap/pilot'; then
+  echo "OK: pilot tutor bootstrap present" | tee -a "$REPORT"
+  BOOT_OK=1
+else
+  echo "FAIL: pilot bootstrap missing" | tee -a "$REPORT"
+  BOOT_OK=0
+fi
+log '```'
+
+log "### 2d. No auto-open on grok_configured"
 log '```'
 if html_has "$HTML_STUDENT" 'grok_configured.*openApikeyModal|openApikeyModal.*grok_configured'; then
   echo "FAIL: auto-open wiring found" | tee -a "$REPORT"
@@ -192,10 +210,11 @@ fi
 log '```'
 
 if [[ "${MODAL_DOM_OK:-0}" -eq 1 && "${MODAL_BTN_OK:-0}" -eq 1 && "${MODAL_GUARD_OK:-0}" -eq 1 \
-  && "${MODAL_JS_OK:-0}" -eq 1 && "${MODAL_AUTO_OK:-0}" -eq 1 && "${DEPLOY_OK:-0}" -eq 1 ]]; then
-  pass "API_KEY_MODAL" "Modal DOM removed + purge guard + no auto-open"
+  && "${MODAL_JS_OK:-0}" -eq 1 && "${MODAL_AUTO_OK:-0}" -eq 1 && "${DEPLOY_OK:-0}" -eq 1 \
+  && "${PROMPT_OK:-0}" -eq 1 && "${BOOT_OK:-0}" -eq 1 ]]; then
+  pass "API_KEY_MODAL" "No API key modal + no tutor prompt + pilot bootstrap"
 else
-  fail "API_KEY_MODAL" "API key popup may still appear"
+  fail "API_KEY_MODAL" "Startup popup may still appear"
 fi
 
 # ── 3. /api/health ───────────────────────────────────────────────

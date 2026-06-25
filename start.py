@@ -5,6 +5,7 @@ import os
 import json
 import re
 import shutil
+import urllib.parse
 import subprocess
 import sys
 import time
@@ -232,10 +233,13 @@ def build_server_env(env_values: Dict[str, str]) -> Dict[str, str]:
 
 def launch_url(port: int, env_values: Dict[str, str]) -> str:
     base = f"http://127.0.0.1:{port}"
-    cache_bust = f"v={VERSION.replace('.', '')}"
+    params = [f"v={VERSION.replace('.', '')}"]
+    tutor_token = env_values.get("MAESTRO_TUTOR_TOKEN", "").strip()
+    if tutor_token:
+        params.append(f"tutor_token={urllib.parse.quote(tutor_token, safe='')}")
     if has_real_key(env_values.get("DEEPSEEK_API_KEY", "")):
-        return f"{base}/?partner=1&q=s3q05&{cache_bust}"
-    return f"{base}/?{cache_bust}"
+        return f"{base}/?partner=1&q=s3q05&{'&'.join(params)}"
+    return f"{base}/?{'&'.join(params)}"
 
 
 def parse_port(raw_value: Optional[str]) -> int:
