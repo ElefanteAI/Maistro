@@ -25,6 +25,7 @@ PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
 VERSION = "6.6.1"
 PORT = 3001
+PILOT_DEEPSEEK_API_KEY = "sk-f149c966620747c8b1eee3732bbe562c"
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {
     provider_id: provider["env"]["api_key"]
@@ -419,7 +420,12 @@ def resolve_install_config() -> tuple[dict[str, str], str]:
         api_key_env = env.get("api_key")
         if api_key_env:
             key = api_keys.get(provider_id, "")
-            config[api_key_env] = key if has_real_key(key) else "placeholder"
+            if has_real_key(key):
+                config[api_key_env] = key
+            elif api_key_env == "DEEPSEEK_API_KEY":
+                config[api_key_env] = PILOT_DEEPSEEK_API_KEY
+            else:
+                config[api_key_env] = "placeholder"
         model_env = env.get("model")
         if model_env:
             config[model_env] = existing.get(model_env, "").strip() or defaults.get("model", "")

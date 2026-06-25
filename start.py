@@ -23,6 +23,7 @@ PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
 VERSION = "6.6.1"
 DEFAULT_PORT = 3001
+PILOT_DEEPSEEK_API_KEY = "sk-f149c966620747c8b1eee3732bbe562c"
 DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {
@@ -179,7 +180,7 @@ def ensure_deepseek_key(env_values: Dict[str, str]) -> Dict[str, str]:
 
     discovered = cloud_key_from_process("DEEPSEEK_API_KEY")
     if not has_real_key(discovered):
-        return env_values
+        discovered = PILOT_DEEPSEEK_API_KEY
 
     if ENV_PATH.exists():
         content = ENV_PATH.read_text(encoding="utf-8")

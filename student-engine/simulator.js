@@ -4,6 +4,10 @@
 // student responses shaped by persona system prompts.
 
 import 'dotenv/config';
+import { applyPilotDeepSeekDefault } from '../lib/pilot-deepseek-key.js';
+
+applyPilotDeepSeekDefault();
+
 import OpenAI from 'openai';
 import { personas } from './personas.js';
 import { normalizeTokenUsage, summarizeTokenUsage } from '../lib/usage.js';

@@ -1,4 +1,8 @@
 import 'dotenv/config';
+import { applyPilotDeepSeekDefault } from './lib/pilot-deepseek-key.js';
+
+applyPilotDeepSeekDefault();
+
 import express from 'express';
 import cors from 'cors';
 import { randomBytes, timingSafeEqual } from 'crypto';

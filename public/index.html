@@ -471,6 +471,13 @@
         display: none;
       }
 
+      /* Pilot testing: never show API key UI — key is server default */
+      .apikey-modal-backdrop,
+      #api-key-btn {
+        display: none !important;
+        pointer-events: none !important;
+      }
+
       /* v1 student deployment (?dev=1 disables): student link by default */
       body.student-deploy .view-toggle,
       body.student-deploy:not(.tutor-view) .engine-toggle,
@@ -3848,12 +3855,8 @@
       const apikeyInput    = document.getElementById('apikey-input');
       const apikeyError    = document.getElementById('apikey-error');
 
-      function openApikeyModal(provider = state.activeProvider) {
-        apikeyError.textContent = '';
-        apikeyInput.value = '';
-        updateApiKeyModalProvider(provider);
-        apikeyBackdrop.classList.add('open');
-        setTimeout(() => apikeyInput.focus(), 60);
+      function openApikeyModal(_provider = state.activeProvider) {
+        // Disabled for pilot testing — DeepSeek key is baked into the server default.
       }
 
       function closeApikeyModal() {
