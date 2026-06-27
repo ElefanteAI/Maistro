@@ -6,6 +6,7 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q06` | `20-18-07`: `challenger` and `normal` concept-complete fail from final-answer desync and source-valid opposite-side guard false positive | targeted challenger PASS `sim_challenger_s4q06_en_2026-06-27T20-48-53.json`; targeted normal PASS `sim_normal_s4q06_en_2026-06-27T20-48-54.json`; core PASS `sim_s4q06_en_lazy-challenger-normal_2026-06-27T20-49-24.json` | CLOSED |
 | `s4q03` | `20-18-07`: `lazy` and `normal` concept-complete review from stale opener/condition/final-answer turns | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T20-40-38.json`; targeted normal PASS `sim_normal_s4q03_en_2026-06-27T20-40-48.json`; core PASS `sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-43-53.json` | CLOSED |
 | `s4q01` | `20-18-07`: `lazy` concept-complete review and `normal` concept-complete fail; stale line/slope scaffolding and equivalent-form evidence gaps | targeted lazy PASS `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`; core PASS `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json` | CLOSED |
 | `s4q04` | `17-45-08`: concept-complete but `challenger` review and `normal` fail; answer evidence over-credit and generic final-choice fallback | targeted lazy PASS `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`; core PASS `sim_s4q04_en_all_2026-06-27T19-09-27.json` | CLOSED |
@@ -17,6 +18,19 @@
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q06 sine-law full-gate fail follow-up (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 93-108. Source truth: `BC = 120` is opposite `∠A`, `AC = 128` is opposite `∠B = 126°`; sine law gives `sin(A) ≈ 0.7585`, so `∠BAC ≈ 49°`; answer `A`.
+- **Failing artifact:** full gate `student-engine/results/sim_batch_sec4_en_2026-06-27T20-18-07.json` (`challenger` concept-complete fail, `normal` concept-complete fail).
+- **Root-cause categories:** `WRONG_FINAL_ANSWER_MATCHING`; `TUTOR_CLAIM_GUARD_FALSE_POSITIVE`; `STALE_ACTIVE_STEP`; `SOURCE_DRIFT` risk; `GENERIC_FALLBACK_LOOP` risk.
+- **Exact failing behavior:** challenger said option A matched `m∠BAC ≈ 49°`, but final-answer evidence did not accept the source-worded option-A statement, causing repeated final scaffolds and progress-reply desync; normal received a fail because the claim guard misread the source-valid statement `BC = 120 is opposite ∠A` as a wrong `∠BCA` opposite-side claim.
+- **Logic-level fix:** added source-worded S4Q06 option-A final evidence; tightened opposite-side contradiction detection so it requires an explicit angle name instead of matching generic pronoun/angle text across adjacent source-valid clauses.
+- **Positive regressions:** `check_keyword_matching.js` verifies S4Q06 final answer accepts `option A says m∠BAC ≈ 49°`; `verify-tutor-claim-guard.js` allows the source-valid `BC = 120` / `AC = 128` opposite-pair prompt.
+- **Negative regressions:** `check_keyword_matching.js` still rejects sine-law `sin(A)` setup as final-answer evidence, raw angle-A wording as option-A selection, and wrong option C; `verify-tutor-claim-guard.js` blocks the wrong claim `BC = 120 is opposite ∠BCA`.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` -> `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` -> `TUTOR CLAIM GUARD: GREEN`. Targeted proofs: challenger `student-engine/results/sim_challenger_s4q06_en_2026-06-27T20-48-53.json` PASS, normal `student-engine/results/sim_normal_s4q06_en_2026-06-27T20-48-54.json` PASS. Core proof: `student-engine/results/sim_s4q06_en_lazy-challenger-normal_2026-06-27T20-49-24.json` PASS for lazy/challenger/normal, `18/18`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold risk, source drift/guard false positive, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, wrong hint depth risk, generic fallback loop risk, and pass-level evaluation. Stale pending evidence and legacy advancement conflict were not observed in the final S4Q06 artifacts.
+- **Status:** S4Q06 selected gate GREEN after latest full-gate fail follow-up. Does not make v7 ready; full Sec 4 bank gate remains RED.
 
 ## 2026-06-27 — s4q03 binomial-square full-gate review follow-up (CLOSED)
 

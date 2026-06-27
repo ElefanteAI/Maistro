@@ -836,6 +836,16 @@ assert.equal(
 assert.equal(
   conceptHasEvidence(
     s4q06.concepts.identifies_answer,
+    "option A says m∠BAC ≈ 49°, which matches what I got.",
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q06 final answer should accept source-worded option-A statement'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
     'ok i think its option C. yeah, im pretty sure it was C that said angle BCA is about 5 degrees.',
     'en',
     { cart: s4q06, conceptId: 'identifies_answer' },

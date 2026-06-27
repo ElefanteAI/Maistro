@@ -57,6 +57,21 @@ function main() {
   if (g2a2.allow) { console.error('FAIL s4q02 early answer-choice prompt should block'); fails++; }
   else console.log('OK s4q02 blocks early answer-choice prompt');
 
+  const s4q06 = byId.s4q06;
+  const g2a3 = evaluateTutorReply(
+    'From the diagram: BC = 120 is opposite ∠A, and AC = 128 is opposite ∠B = 126°.',
+    { cart: s4q06, activeStepId: 'recalls_sine_law', locale: 'en' },
+  );
+  if (!g2a3.allow) { console.error('FAIL s4q06 source-valid opposite pairs should allow'); fails++; }
+  else console.log('OK s4q06 allows source-valid opposite pairs');
+
+  const g2a4 = evaluateTutorReply(
+    'BC = 120 is opposite ∠BCA.',
+    { cart: s4q06, activeStepId: 'recalls_sine_law', locale: 'en' },
+  );
+  if (g2a4.allow) { console.error('FAIL s4q06 wrong BCA opposite-side claim should block'); fails++; }
+  else console.log('OK s4q06 blocks wrong BCA opposite-side claim');
+
   const s4q18 = byId.s4q18;
   const g2b = evaluateTutorReply(
     'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',
