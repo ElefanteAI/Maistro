@@ -20,6 +20,26 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-27 — s4q08 scatter-plot correlation full-gate fail follow-up (FIX APPLIED, local verified; pending full targeted sim)
+
+- **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md ( "**8.** C" ); cartridge problem_text is contingency table for linear correlation; answer C = positive and weak.
+- **Failing artifact:** `sim_batch_sec4_en_2026-06-27T20-18-07.json` (lazy:fail 4/4, challenger:fail 4/4, normal:fail 3/4); also prior checkpoints.
+- **Root-cause categories:** WRONG_HINT_DEPTH; EVIDENCE_OVER_CREDIT; WRONG_FINAL_ANSWER_MATCHING; GENERIC_FALLBACK_LOOP; STALE_PENDING_EVIDENCE risk; TUTOR_GRAPH_DESYNC; LOW_QUESTION_RATIO.
+- **Exact failing behavior (from full_logs):** first tutor turn = novice_scaffold "Welcome! **Now match your analysis to the answer choices**... which letter says BOTH 'positive' AND 'weak'?" (bypassed intro_hook); student "idk is it B?" or "A... positive and weak" or "B" immediately triggers "Excellent... unlocked all 4 concepts"; normal loops 10+ turns on wrong "B" with repeated "type B" prompts, tutor positive ack despite no correct advance, then endless polite close loop. EVAL fails on stale >30%, concepts/turn <0.4, no-progress streak, desync praise, low socratic questions. "weak positive" phrase + wrong letter lit identifies_answer.
+- **Logic-level fix:**
+  - lib/student-opening.js: swap priority so buildStudentOpening prefers cartridge intro_hook (Socratic direction question) for initial open; novice_scaffold.first_question reserved for escalation.
+  - data/cartridges/sec4/s4q08_scatter_plot.json: tightened identifies_answer evidence_keywords to require C letter context with description phrase (removed bare "weak positive" over-credit path); added "b_or_wrong_letter" and wrong_strength misconceptions with source-faithful corrections.
+  - scripts/check_keyword_matching.js: added positive (C + desc) and negative (B + desc) regressions + misconception presence.
+- **Positive regressions:** opening now emits direction question; C-context matches answer evidence; B-phrase does not.
+- **Negative regressions:** B "weak positive" blocked from lighting answer; early answer-choice prompt prevented at open.
+- **Verification:**
+  - node scripts/check_keyword_matching.js → PASS (88 cases).
+  - node scripts/verify-tutor-claim-guard.js → TUTOR CLAIM GUARD: GREEN.
+  - Local unit: buildStudentOpening now correct intro; keyword good-C true, bad-B false; misconception present.
+  - Targeted sim command (requires live server + student key): `MAESTRO_URL=http://127.0.0.1:3199 node student-engine/run.js -p lazy,challenger,normal -q s4q08 --locale en --provider deepseek --save --quiet`
+- **Failure-class check:** covered early wrong-hint (opening), evidence over-credit on phrase vs letter, wrong final matching, post-mastery generic loop, stale, desync, low tutor questions.
+- **Status:** Fix applied + locally verified. S4Q08 selected gate not yet full-sim green. Full Sec4 remains RED. Does not make v7 ready.
+
 ## 2026-06-27 — s4q07 quadratic-inequality full-gate review/fail follow-up (CLOSED)
 
 - **Source artifact:** `docs/debug/s4q07-source-conflict-2026-06-04.md` governs this cartridge: keep answer `B`, use corrected non-strict inequality `2x² + 3x − 1 ≥ 1`, and keep closed endpoints. `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 108-145 supply the source solution route: rewrite to `2x² + 3x − 2 = 0`, roots `1/2` and `-2`, test `0`, answer `B`.

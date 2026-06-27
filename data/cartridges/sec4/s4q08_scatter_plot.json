@@ -267,13 +267,8 @@
         "en": [
           "c",
           "option c",
-          "weak positive",
           "answer is c",
           "choice c",
-          "weak and positive",
-          "positive and weak",
-          "positive weak",
-          "answer c",
           "letter c",
           "pick c",
           "select c",
@@ -281,18 +276,16 @@
           "it's c",
           "its c",
           "must be c",
-          "that's c"
+          "that's c",
+          "c.*(weak and positive|positive and weak|weak positive)",
+          "(weak and positive|positive and weak|weak positive).*c",
+          "the answer is c"
         ],
         "fr": [
           "c",
           "option c",
-          "faible et positive",
           "la réponse est c",
           "choix c",
-          "faible et positive",
-          "positive et faible",
-          "positive faible",
-          "réponse c",
           "lettre c",
           "je prends c",
           "je choisis c",
@@ -300,10 +293,22 @@
           "c'est c",
           "c c'est",
           "ça doit être c",
-          "c'est ça c"
+          "c'est ça c",
+          "c.*(faible et positive|positive et faible)",
+          "(faible et positive|positive et faible).*c"
         ]
       },
       "validation_pattern": "\\b[Cc]\\b",
+      "misconceptions": {
+        "b_or_wrong_letter": {
+          "en": "B describes a negative and weak correlation. Check the direction from the table: as x increases the y values trend upward (positive), and spread means weak — that is C.",
+          "fr": "B décrit une corrélation négative et faible. Vérifie la direction : quand x augmente, y augmente (positive), et la dispersion indique faible — c'est C."
+        },
+        "wrong_strength": {
+          "en": "If the points were tightly clustered on a rising line it would be strong, but they are spread — so weak (and positive).",
+          "fr": "Si les points étaient serrés sur une droite montante ce serait forte, mais ils sont dispersés — donc faible (et positive)."
+        }
+      },
       "auto_celebrate": {
         "en": "Correct! The scatter plot shows a weak positive correlation — the trend goes up, but the points are spread out. Good reading!",
         "fr": "Bonne réponse! Le nuage de points montre une corrélation faible positive — la tendance monte, mais les points sont dispersés. Bonne lecture du graphique!"

@@ -3766,6 +3766,23 @@ assert.ok(
   s4q08GoalEn.some((keyword) => keywordMatch('the values are pretty spread out', keyword)),
   's4q08 opener should accept source-valid spread observations'
 );
+
+// S4Q08 answer concept: must require correct letter C in context; "weak positive" phrase alone must not light identifies_answer (prevents wrong-letter credit)
+const s4q08AnswerEn = s4q08.concepts.identifies_answer.evidence_keywords.en;
+assert.ok(
+  s4q08AnswerEn.some((keyword) => keywordMatch('option c weak and positive', keyword) || keywordMatch('c is the weak positive', keyword)),
+  's4q08 identifies_answer must credit C + description'
+);
+assert.equal(
+  s4q08AnswerEn.some((keyword) => keywordMatch('b is weak and positive', keyword) || keywordMatch('weak positive is b', keyword)),
+  false,
+  's4q08 identifies_answer must not credit wrong letter B even with correct description phrase'
+);
+
+// Misconception coverage for wrong choice
+const s4q08AnswerMis = Object.keys(s4q08.concepts.identifies_answer.misconceptions || {});
+assert.ok(s4q08AnswerMis.includes('b_or_wrong_letter'), 's4q08 should have b_or_wrong_letter misconception');
+
 const areaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
 const areaVtsFr = s4q18.concepts.area_VTS.evidence_keywords.fr;
 const jnpMisconceptions = s4q18.concepts.sets_up_jnp_sine_ratio.misconceptions;
