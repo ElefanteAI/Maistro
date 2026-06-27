@@ -6,6 +6,7 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q04` | `17-45-08`: concept-complete but `challenger` review and `normal` fail; answer evidence over-credit and generic final-choice fallback | targeted lazy PASS `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`; core PASS `sim_s4q04_en_all_2026-06-27T19-09-27.json` | CLOSED |
 | `s4q02` | `17-45-08`: all personas concept-complete but fail-level evaluation; fresh current rerun `18-30-00` reproduced fail; targeted lazy `18-34-46` DNF 0/4 after stale strength comparison | targeted lazy PASS `sim_lazy_s4q02_en_2026-06-27T18-37-17.json`; core PASS `sim_s4q02_en_all_2026-06-27T18-37-44.json` | CLOSED |
 | `s4q03` | `17-45-08`: lazy DNF 0/4; challenger/normal review with stale opener/option flow | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T18-19-52.json`; core PASS `sim_s4q03_en_all_2026-06-27T18-20-33.json` | CLOSED |
 | `s4q11` | interrupted 2026-06-26 full batch; targeted/core review/fail on stale prompts and evidence gaps | targeted lazy/challenger/normal PASS; core PASS `sim_s4q11_en_all_2026-06-27T00-22-47.json` | CLOSED |
@@ -15,6 +16,19 @@
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q04 interval-of-increase gated close (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` line 65. Source truth: Q4 answer is `D`, matching the closed interval `[-1, 2]`.
+- **Failing artifacts:** full gate `student-engine/results/sim_batch_sec4_en_2026-06-27T17-45-08.json` (`lazy` concept-complete pass, `challenger` concept-complete review, `normal` concept-complete fail); current-code core failures before close included `student-engine/results/sim_s4q04_en_all_2026-06-27T18-45-03.json`, `student-engine/results/sim_s4q04_en_all_2026-06-27T19-06-30.json`, and `student-engine/results/sim_s4q04_en_all_2026-06-27T19-08-03.json`.
+- **Root-cause categories:** `WRONG_FINAL_ANSWER_MATCHING`; `EVIDENCE_OVER_CREDIT`; `EVIDENCE_EXTRACTION_MISS`; `WRONG_HINT_DEPTH`; `GENERIC_FALLBACK_LOOP`; `TUTOR_CLAIM_GUARD_FALSE_POSITIVE`.
+- **Exact failing behavior:** neutral/comparative answer-choice text could light final answer `D` even when the student affirmed `C`; interval evidence lit from partial endpoint mentions; source-valid vertex/bottom/increasing-start language was missed; final-answer fallback asked for a letter without consistently presenting the actual A-D choices; the claim guard treated a neutral full MC listing as teaching the wrong `C` misconception.
+- **Logic-level fix:** require a real choice-letter claim for S4Q04 final answer, reject contradictory MC option claims, narrow interval evidence to explicit endpoint-to-endpoint wording, add source-valid equivalent increasing evidence, force source-faithful interval and final-answer scaffolds, add C/open-bracket remediation, and allow neutral full MC listings in the tutor claim guard.
+- **Positive regressions:** `check_keyword_matching.js` covers vertex/bottom/stops-going-down evidence, explicit `-1` to `2` interval evidence, contextual D answer forms, source choice scaffolding, and C/open-bracket misconception repair; `verify-tutor-claim-guard.js` allows the S4Q04 neutral answer-choice listing.
+- **Negative regressions:** `check_keyword_matching.js` rejects lone-vertex interval credit, interval-only answer credit, affirmed C while D is mentioned, negated D, uncertain C-or-D, bare `D?`, and answer templates that announce `D` instead of asking for the matching letter.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` -> `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` -> `TUTOR CLAIM GUARD: GREEN`. Targeted proof: `student-engine/results/sim_lazy_s4q04_en_2026-06-27T19-05-54.json` PASS. Core proof: `student-engine/results/sim_s4q04_en_all_2026-06-27T19-09-27.json` PASS for lazy/challenger/normal, `9/9`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold, source drift, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, wrong hint depth, generic fallback loop, and pass-level evaluation. Stale pending evidence and legacy advancement conflict were not observed in the final S4Q04 artifacts.
+- **Status:** S4Q04 selected gate GREEN. Does not make v7 ready; full Sec 4 bank gate is still required.
 
 ## 2026-06-27 — s4q02 correlation-ordering gated close (CLOSED)
 

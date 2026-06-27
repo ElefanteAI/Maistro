@@ -1,6 +1,6 @@
 # Sec 4 Tutor and Persona Process Insights - 2026-06-22
 
-> **Status superseded (2026-06-23):** For authoritative gate status, read `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". Problematic-slice hammer (6×5) is **GREEN**; latest saved full gate remains **RED** (`13-50-59`). This file retains process/persona notes from 2026-06-22.
+> **Status superseded (2026-06-27):** For authoritative gate status, read `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". Latest saved full gate remains **RED** (`17-45-08`); historical hammers are concept-complete/no-fail evidence, not pass-level release GREEN. This file retains process/persona notes from 2026-06-22.
 
 ## Purpose
 
@@ -48,7 +48,7 @@ The earlier `06:32` failed slices are also targeted-closed:
 | `s4q24/lazy` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `review` |
 | `s4q24/challenger` | `student-engine/results/sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` | `9/9`, verdict `pass` |
 
-Status phrase to use: latest full gate is RED (`21-26-48`). The three hard slices from that gate (`challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`) are **targeted-closed** as of `2026-06-22T21:53`. `s4q17/lazy` remains **stochastically green** on lazy×5 hammer (`17-11-49`, **5/5**, **9/9**). Do not claim Sec 4 English GREEN until a fresh full batch passes `81/81`, `528/528` concepts, `0` fail verdicts, with explicit user approval for the 81-run.
+Historical status phrase from 2026-06-22: latest full gate was RED (`21-26-48`). The three hard slices from that gate (`challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`) were targeted-closed as of `2026-06-22T21:53`. `s4q17/lazy` was concept-complete/no-fail on lazy×5 hammer (`17-11-49`, **5/5**, **9/9**), but this is not pass-level release GREEN under the v7 contract. Current authoritative status is in `docs/debug/sec4-english-simulator-baseline-2026-06-10.md`.
 
 ## Recent Work
 

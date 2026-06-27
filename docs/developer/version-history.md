@@ -33,6 +33,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | Simulator analytics parity | Reports now include an `Analytics Parity` KPI comparing saved live counters with transcript-derived desync and misconception metrics |
 | Local tutor runtime | Added first-blocked-concept targeting to the tutor prompt, bounded local tutor output, and deterministic fallback for empty/generic local tutor replies |
 | S4Q03 | Added source-valid natural perfect-square and positive-constant evidence so lazy wording advances before the final answer |
+| S4Q04 | Tightened interval/final-answer evidence, added contradictory MC-option rejection, source-faithful final-choice scaffolding, and positive/negative regressions after concept-complete review/fail full-gate slices |
 | S4Q23 | Required deterministic solve/value/final evidence so LLM-as-judge cannot complete from one scaled elimination line or value interpretation alone |
 | Math matching | Tightened compact math spacing so prose words no longer glue to following numbers while single-letter variable notation still compacts |
 | Local fallback | Stopped surfacing solution-rich concept descriptions, delayed formula walk-throughs until repeated stuck behavior, raised the local cap to `360`, and added token-cap fragment fallback |
@@ -42,14 +43,14 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
 | S4Q08 | Added source-solution-backed natural opener evidence such as upward trend and spread observations so the graph can advance before the final answer letter |
 | Tutor API auth | Tutor-only endpoints require `X-Maestro-Tutor-Token`; `MAESTRO_TUTOR_TOKEN` in `.env` or auto-generated on first boot (`b848ebf`) |
-| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-22T13-50-59.json` failed (`79/81`, `517/525`, `1` fail). Problematic-slice hammer (6×5) GREEN `2026-06-23`. Bank-wide GREEN needs one post-`2026-06-23`-fixes full `81/81` gate |
+| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-27T17-45-08.json` failed (`71/81`, `506/534`, `26` fail, `18` review). Selected gates S4Q02/S4Q03/S4Q04/S4Q11 are targeted/core GREEN. Bank-wide GREEN needs one fresh full `81/81` gate after these fixes |
 | S4Q17 lazy trig_ratio | `proportion_validation.type: trig_ratio` + mismatch guard; proof `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` (`5/5`, `9/9`); log `docs/debug/s4q17-lazy-root-cause-log.md` |
 | Verification | Sec 3 canonical gate green (`60/60`, `366/366`); Sec 3 llama smoke `sim_normal_s3q05_en_2026-06-21T18-03-34.json` (`5/5`); tutor co-pilot Phase A–F + auth smoke green; bank-wide Sec 4 clearance still requires a saved green full-batch artifact |
 | Docs | Current inventory docs now match the cartridges again: `47` cartridges, `309` concepts, `447` solution steps |
 
 ### Release Note
 
-Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`13-50-59`) is RED at `79/81`, the problematic-slice hammer (6×5) is GREEN as of `2026-06-23`, and one post-fix full `81/81` gate is required for bank-wide GREEN. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
+Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`17-45-08`) is RED at `71/81`, selected gates S4Q02/S4Q03/S4Q04/S4Q11 are targeted/core GREEN, and one post-fix full `81/81` gate is required for bank-wide GREEN. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
 
 ---
 

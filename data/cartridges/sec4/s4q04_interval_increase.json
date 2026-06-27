@@ -155,13 +155,29 @@
           "increasing",
           "going up",
           "uphill",
-          "y gets bigger"
+          "y gets bigger",
+          "bottom",
+          "lowest point",
+          "(-1, -5)",
+          "(-1,-5)",
+          "x = -1",
+          "x=-1",
+          "stops going down",
+          "changes direction",
+          "after the vertex",
+          "goes down before the vertex",
+          "starts increasing",
+          "begins to go up"
         ],
         "fr": [
           "croissante",
           "monte",
           "en montant",
-          "y devient plus grand"
+          "y devient plus grand",
+          "arrête de descendre",
+          "change de direction",
+          "après le sommet",
+          "commence à croître"
         ]
       },
       "depends_on": [],
@@ -178,17 +194,28 @@
       },
       "evidence_keywords": {
         "en": [
-          "-1",
-          "2",
-          "interval",
-          "from -1 to 2"
+          "[-1, 2]",
+          "[-1,2]",
+          "from -1 to 2",
+          "from x = -1 to x = 2",
+          "between -1 and 2",
+          "starts at -1 and ends at 2",
+          "increases from -1 to 2"
         ],
         "fr": [
-          "-1",
-          "2",
-          "intervalle",
-          "de -1 à 2"
+          "[-1, 2]",
+          "[-1,2]",
+          "de -1 à 2",
+          "de x = -1 à x = 2",
+          "entre -1 et 2",
+          "croît de -1 à 2"
         ]
+      },
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "The vertex is at x = -1, and the right endpoint is at x = 2.\n\nWrite the increasing interval using brackets or parentheses.",
+        "fr": "Le sommet est à x = -1, et l'extrémité droite est à x = 2.\n\nÉcris l'intervalle de croissance avec des crochets ou des parenthèses."
       },
       "depends_on": [
         "understands_increasing"
@@ -206,6 +233,14 @@
         "]-1, 2[": {
           "en": "Close! The interval is right, but the brackets matter. The function IS increasing at x = -1 (vertex) and at x = 2 (endpoint), so we need closed brackets [-1, 2].",
           "fr": "Presque! L'intervalle est le bon, mais les crochets ont leur importance. La fonction EST croissante à x = -1 (sommet) et à x = 2 (extrémité), donc on a besoin des crochets fermés [-1, 2]."
+        },
+        "(-1, 2]": {
+          "en": "The endpoint x = -1 is the vertex where the increasing part begins, so it is included in this source interval. Use the bracket that includes the vertex.",
+          "fr": "L'extrémité x = -1 est le sommet où la partie croissante commence, donc elle est incluse dans cet intervalle source. Utilise le crochet qui inclut le sommet."
+        },
+        "open at -1": {
+          "en": "The endpoint x = -1 is the vertex where the increasing part begins, so it is included in this source interval. Use the bracket that includes the vertex.",
+          "fr": "L'extrémité x = -1 est le sommet où la partie croissante commence, donc elle est incluse dans cet intervalle source. Utilise le crochet qui inclut le sommet."
         }
       },
       "formula_explanation": {
@@ -220,15 +255,105 @@
       },
       "evidence_keywords": {
         "en": [
-          "d",
-          "option d"
+          "option d",
+          "choice d",
+          "answer d",
+          "said d",
+          "pick d",
+          "choose d",
+          "go with d",
+          "that's d",
+          "that is d",
+          "so d",
+          "d is correct",
+          "d has",
+          "d because",
+          "d, because",
+          "d since",
+          "d, since",
+          "d then",
+          "d matches"
         ],
         "fr": [
-          "d",
-          "choix d"
+          "choix d",
+          "réponse d",
+          "reponse d",
+          "je choisis d",
+          "d est correct",
+          "d parce que",
+          "d correspond"
         ]
       },
-      "validation_pattern": "\\b[Dd]\\b",
+      "validation_pattern": "(?:^|[^A-Za-z0-9])[Dd]\\s*[.!](?:\\s|$)|\\b(?:answer|option|choice|letter|réponse|reponse|choix)\\s+[Dd]\\b|\\b(?:said|say|pick|choose|chose|select|selected|go\\s+with|going\\s+with)\\s+[Dd]\\b|\\b(?:that'?s|that\\s+is|this\\s+is|it'?s|it\\s+is)\\s+[Dd]\\??\\b|\\bso\\s+[Dd]\\?\\b|\\b[Dd]\\?\\s+(?:with|because|since|cause|cuz)\\b|\\b[Dd]\\s+(?:has|uses)\\b|\\b[Dd]\\s*,?\\s+(?:is|seems|looks|matches|fits|works|because|since|cause|cuz|then)\\b",
+      "requires_choice_letter": true,
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "Match your interval to the actual answer choices:\n\nA) The function increases over its entire domain.\nB) The function increases over [-2, -1].\nC) The function increases over ]-1, 2[.\nD) The function increases over [-1, 2].\n\nWhich letter matches the interval you found?",
+        "fr": "Associe ton intervalle aux vrais choix de réponse :\n\nA) La fonction croît sur tout son domaine.\nB) La fonction croît sur [-2, -1].\nC) La fonction croît sur ]-1, 2[.\nD) La fonction croît sur [-1, 2].\n\nQuelle lettre correspond à l'intervalle que tu as trouvé?"
+      },
+      "misconceptions": {
+        "c i think": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "c?": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "c then": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "its c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "it's c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "i said c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "said c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "go with c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "pick c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "choose c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "c or d": {
+          "en": "Compare the brackets: C is open at both endpoints, while the closed-bracket choice includes x = -1 and x = 2. The graph includes the vertex and the closed right endpoint, so which letter has closed brackets at both endpoints?",
+          "fr": "Compare les crochets : C est ouvert aux deux extrémités, tandis que le choix à crochets fermés inclut x = -1 et x = 2. Le graphique inclut le sommet et l'extrémité droite fermée, donc quelle lettre a des crochets fermés aux deux extrémités?"
+        },
+        "option c": {
+          "en": "C uses open brackets at both endpoints. The graph includes the vertex at x = -1 and the closed right endpoint at x = 2, so compare C with the closed-bracket choice. Which letter has both endpoints included?",
+          "fr": "C utilise des crochets ouverts aux deux extrémités. Le graphique inclut le sommet à x = -1 et l'extrémité droite fermée à x = 2, alors compare C avec le choix à crochets fermés. Quelle lettre inclut les deux extrémités?"
+        },
+        "]-1, 2[": {
+          "en": "That interval excludes both endpoints. Here, the source graph includes the vertex at x = -1 and the closed endpoint at x = 2. Choose the option with closed brackets at both endpoints.",
+          "fr": "Cet intervalle exclut les deux extrémités. Ici, le graphique source inclut le sommet à x = -1 et l'extrémité fermée à x = 2. Choisis l'option avec des crochets fermés aux deux extrémités."
+        },
+        "(-1, 2)": {
+          "en": "That interval excludes both endpoints. Here, the source graph includes the vertex at x = -1 and the closed endpoint at x = 2. Choose the option with closed brackets at both endpoints.",
+          "fr": "Cet intervalle exclut les deux extrémités. Ici, le graphique source inclut le sommet à x = -1 et l'extrémité fermée à x = 2. Choisis l'option avec des crochets fermés aux deux extrémités."
+        },
+        "open at -1": {
+          "en": "The vertex at x = -1 is included as the start of the source interval. Compare C and the closed-bracket option again: which letter includes x = -1?",
+          "fr": "Le sommet à x = -1 est inclus comme début de l'intervalle source. Compare C et le choix à crochet fermé encore une fois : quelle lettre inclut x = -1?"
+        }
+      },
       "auto_celebrate": {
         "en": "Correct! The function increases over the interval [-1, 2]. You correctly identified the vertex at x = -1 as the starting point of increase!",
         "fr": "Exact! La fonction croît sur l'intervalle [-1, 2]. Tu as bien repéré le sommet à x = -1 comme point de départ de la croissance!"

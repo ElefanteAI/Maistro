@@ -23,7 +23,7 @@ S4Q17 is not one bug. It is a **stack of exemplar sessions**, each proving a dif
 ### Timeline (how understanding evolved)
 
 ```
-2026-06-22  Simulator lazy hammer GREEN (9/9 oracle student)
+2026-06-22  Simulator lazy concept-complete/no-fail hammer (9/9 oracle student)
      ↓      Evidence policy fixed for keyword-shaped lazy persona — NOT live lost student
 2026-06-25  INC-002 Session A pasted — "0/9 honest graph, dishonest tutor"
      ↓      Named FC-01 two-plane incoherence; delivery ≠ measurement

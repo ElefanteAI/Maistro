@@ -389,6 +389,14 @@ function main() {
   if (!g9b2.allow) { console.error('FAIL option-testing prompt should allow on tests_options'); fails++; }
   else console.log('OK allows option-testing prompt on tests_options');
 
+  const s4q04 = byId.s4q04;
+  const g9b3 = evaluateTutorReply(
+    'Match your interval to the actual answer choices:\n\nA) The function increases over its entire domain.\nB) The function increases over [-2, -1].\nC) The function increases over ]-1, 2[.\nD) The function increases over [-1, 2].\n\nWhich letter matches the interval you found?',
+    { cart: s4q04, activeStepId: 'identifies_answer', locale: 'en' },
+  );
+  if (!g9b3.allow) { console.error('FAIL s4q04 neutral answer-choice listing should not teach wrong C'); fails++; }
+  else console.log('OK allows s4q04 neutral answer-choice listing');
+
   const g9c = evaluateTutorReply(
     'You see any common factors that can be canceled out?',
     {

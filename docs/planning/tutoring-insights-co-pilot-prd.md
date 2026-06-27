@@ -281,7 +281,7 @@ Known non-blocking risk:
 Cost discipline:
 
 - Tutor Insights implementation did not require a full Sec 4 batch for co-pilot correctness. Sec 4 English engine release remains governed separately by the simulator full gate in `docs/debug/sec4-english-simulator-baseline-2026-06-10.md`.
-- As of 2026-06-23, the latest **saved** Sec 4 full gate is **RED** (`sim_batch_sec4_en_2026-06-22T13-50-59.json`: `79/81`, `517/525`, `1` fail). The problematic-slice hammer (6×5) is **GREEN**. Treat co-pilot features as shipped; Sec 4 bank clearance needs one post-`2026-06-23`-fixes full `81/81` gate with explicit approval.
+- As of 2026-06-27, the latest **saved** Sec 4 full gate is **RED** (`sim_batch_sec4_en_2026-06-27T17-45-08.json`: `71/81`, `506/534`, `26` fail, `18` review). Selected gates S4Q02/S4Q03/S4Q04/S4Q11/S4Q21 have targeted/core pass-level proofs, but older hammers are concept-complete/no-fail evidence only. Treat co-pilot features as shipped; Sec 4 bank clearance needs one fresh post-fix full `81/81` gate with all pass-level evaluations.
 
 ---
 

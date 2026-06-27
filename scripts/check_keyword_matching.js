@@ -28,6 +28,7 @@ import {
   shouldBlockGraphDelta,
 } from '../lib/student-move-classifier.js';
 import { applyOrchestratorAdvancement, reconcileHistoryEvidence } from '../lib/concept-evaluator.js';
+import { misconceptionPhraseMatches } from '../lib/misconception-triggers.js';
 import {
   effectiveLabelLiterals,
   proportionSetupLiterals,
@@ -198,6 +199,9 @@ const s4q23 = JSON.parse(
 );
 const s4q03 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q03_binomial_square.json', import.meta.url), 'utf8')
+);
+const s4q04 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q04_interval_increase.json', import.meta.url), 'utf8')
 );
 const s4q02 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q02_correlation_ordering.json', import.meta.url), 'utf8')
@@ -3006,6 +3010,252 @@ assert.equal(
   assert.ok(reply.includes('A)') && reply.includes('D)'), 's4q02 answer template should show all source answer choices');
   assert.ok(reply.includes('Which letter matches'), 's4q02 answer template should ask for the matching letter');
   assert.equal(/answer is C/i.test(reply), false, 's4q02 answer template should not announce the correct option');
+}
+{
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.understands_increasing,
+      'it starts when the graph stops going down',
+      'en',
+      { cart: s4q04, conceptId: 'understands_increasing' },
+    ),
+    true,
+    's4q04 increasing concept should accept source-valid stops-going-down wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.understands_increasing,
+      'uhh idk, like at the bottom?',
+      'en',
+      { cart: s4q04, conceptId: 'understands_increasing' },
+    ),
+    true,
+    's4q04 increasing concept should accept source-valid bottom wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.understands_increasing,
+      'isnt it at (-1, -5) or something',
+      'en',
+      { cart: s4q04, conceptId: 'understands_increasing' },
+    ),
+    true,
+    's4q04 increasing concept should accept source-valid vertex coordinate wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_interval,
+      'maybe the uphill starts at x = -1?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_interval' },
+    ),
+    false,
+    's4q04 interval should not credit a lone vertex mention'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_interval,
+      'the graph increases from x = -1 to x = 2',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_interval' },
+    ),
+    true,
+    's4q04 interval should accept explicit endpoint-to-endpoint wording'
+  );
+}
+{
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'ok so vertex is at x=-1, right endpoint is at x=2 with a closed dot. so increasing from -1 to 2?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should require a choice letter, not interval-only evidence'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'C says ]-1, 2[ and D says [-1, 2], so C is correct.',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should not credit D when the student affirms C'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      "option C has open at both ends and option D has closed at both. I'll go with C.",
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should not credit D when the student goes with C'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'C? cause the increasing part is from -1 to 2 but not including the endpoints.',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should not credit D when the student gives C-because reasoning'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'hmm wait is it C or D? but do i use brackets or parentheses?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should not credit an uncertain C-or-D question'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'D?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should not credit bare uncertain D question'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'Option D is not correct because I think C is the answer.',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    false,
+    's4q04 final answer should not credit a negated correct option'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'D is correct because [-1, 2] includes both endpoints.',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit an affirmed D with interval reasoning'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'oh wait so D then? [-1, 2] cause both endpoints are included?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit D-then correction wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      "oh wait, i said -1 to 2 but with brackets... so that's D?",
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit contextual thats-D question wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'uhh D? with the square brackets?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit contextual D-with-brackets question wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'D? cause -1 to 2 with brackets makes sense',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit contextual D-cause reasoning'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'since there is a closed circle at 2, it should have a bracket there. so D?',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit source-reasoned so-D wording'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'D has [-1, 2] with both included, so D matches the graph.',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit D-has-brackets reasoning'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'fine, D. since it starts increasing at -1 and goes to 2.',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit terse D punctuation plus reasoning'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q04.concepts.identifies_answer,
+      'bro i already said D. can we just move on',
+      'en',
+      { cart: s4q04, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q04 final answer should credit repeated stated D'
+  );
+}
+{
+  const wrongCMessage = "C i think? cause it's from -1 to 2 with open brackets";
+  assert.ok(
+    Object.entries(s4q04.concepts.identifies_answer.misconceptions || {}).some(([key, correction]) => (
+      misconceptionPhraseMatches(wrongCMessage.toLowerCase(), key, correction, 'en')
+    )),
+    's4q04 answer misconceptions should catch contextual C/open-bracket wrong choices'
+  );
+  const cOrDMessage = 'hmm wait is it C or D? but do i use brackets or parentheses?';
+  assert.ok(
+    Object.entries(s4q04.concepts.identifies_answer.misconceptions || {}).some(([key, correction]) => (
+      misconceptionPhraseMatches(cOrDMessage.toLowerCase(), key, correction, 'en')
+    )),
+    's4q04 answer misconceptions should catch C-or-D bracket uncertainty'
+  );
+  const cThenMessage = 'oh its C then right? since theres an open circle at -2 and closed at 2';
+  assert.ok(
+    Object.entries(s4q04.concepts.identifies_answer.misconceptions || {}).some(([key, correction]) => (
+      misconceptionPhraseMatches(cThenMessage.toLowerCase(), key, correction, 'en')
+    )),
+    's4q04 answer misconceptions should catch C-then wrong choices'
+  );
+}
+{
+  const intervalReply = buildCartridgeTemplateReply(s4q04, 'identifies_interval', 'en');
+  assert.ok(intervalReply.includes('vertex') && intervalReply.includes('right endpoint'), 's4q04 interval template should focus the source graph endpoints');
+  assert.equal(intervalReply.includes('[-1, 2]'), false, 's4q04 interval template should not reveal the final interval before evidence');
+  const answerReply = buildCartridgeTemplateReply(s4q04, 'identifies_answer', 'en');
+  assert.ok(answerReply.includes('A)') && answerReply.includes('D)'), 's4q04 answer template should show all source answer choices');
+  assert.ok(answerReply.includes('Which letter matches'), 's4q04 answer template should ask for the matching letter');
+  assert.equal(/answer is D/i.test(answerReply), false, 's4q04 answer template should not announce the correct option');
 }
 const s4q03PerfectSquareEn = s4q03.concepts.understands_perfect_square.evidence_keywords.en;
 const s4q03ConditionEn = s4q03.concepts.knows_test_condition.evidence_keywords.en;

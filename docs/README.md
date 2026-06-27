@@ -65,14 +65,14 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 
 ---
 
-## Current project status (2026-06-24)
+## Current project status (2026-06-27)
 
 - **Version:** 6.6.1 · branch `codex/local-first-ollama-tutor-contract`
 - **Partner showroom gate:** `./scripts/showroom-gate.sh` — run before partner meetings; handoff `docs/planning/partner-pilot-handoff.md`
 - **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped
 - **Sec 3 English:** hard gate green (`60/60`, `366/366`); flagship `s3q05` coherence + live replay safety green
-- **Sec 4 English bank-wide (maintainer):** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-24T00-43-18.json` (`79/81`); partner browse includes Sec 4 but v1 sell is supervised pilot, not Sec 4 certification
-- **Sec 4 latest-batch slice hammer (4×5):** **GREEN** (2026-06-23) — `challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26`; proof in [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
+- **Sec 4 English bank-wide (maintainer):** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-27T17-45-08.json` (`71/81`, `26` fail, `18` review); partner browse includes Sec 4 but v1 sell is supervised pilot, not Sec 4 certification
+- **Sec 4 selected-gate proofs:** S4Q02/S4Q03/S4Q04/S4Q11/S4Q21 have targeted/core pass-level proofs; older slice hammers are concept-complete/no-fail evidence, not pass-level release green. See [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
 - **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **S4Q17 source authority (CRITICAL):** [debug/s4q17-source-booklet-authority-2026-06-25.md](debug/s4q17-source-booklet-authority-2026-06-25.md) — official booklet Q17, angle pairing, height method

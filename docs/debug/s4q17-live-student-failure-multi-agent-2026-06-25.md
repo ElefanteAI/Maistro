@@ -100,7 +100,7 @@ Cartridge-first cascade; distress/epistemic before LLM; narrow student prompt; O
 | Tutor math guard | Bank-wide validity | SA/volume only |
 | `architecture.md` | Authority for shipped behavior | **Still describes pre-overhaul model** |
 
-**Simulator gap:** S4Q17 lazy hammer GREEN ([s4q17-lazy-root-cause-log.md](s4q17-lazy-root-cause-log.md)) fixed **evidence policy** (trig_ratio, reject_bands, numeric gates) for an **oracle student** that eventually supplies keyword-shaped evidence. It does **not** certify: lost student, tutor teaches wrong angle, 59 idle turns.
+**Simulator gap:** S4Q17 lazy concept-complete/no-fail hammer ([s4q17-lazy-root-cause-log.md](s4q17-lazy-root-cause-log.md)) fixed **evidence policy** (trig_ratio, reject_bands, numeric gates) for an **oracle student** that eventually supplies keyword-shaped evidence. It does **not** certify: lost student, tutor teaches wrong angle, 59 idle turns.
 
 ---
 
@@ -355,7 +355,7 @@ node student-engine/run.js -p coherence -q s4q17 --save --quiet
 | `studentMove` TDZ fix | Infra | Yes — restored DeepSeek calls |
 | evidence_keywords expansion | Measurement | Marginal — treats phrasing, not pedagogy |
 
-The lazy hammer GREEN proof ([s4q17-lazy-root-cause-log.md](s4q17-lazy-root-cause-log.md)) remains valid for **simulator evidence policy**. It does **not** close this **live delivery** incident.
+The lazy concept-complete/no-fail hammer proof ([s4q17-lazy-root-cause-log.md](s4q17-lazy-root-cause-log.md)) remains valid for **simulator evidence policy**. It does **not** close this **live delivery** incident.
 
 ---
 

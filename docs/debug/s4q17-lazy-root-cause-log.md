@@ -7,8 +7,8 @@
 > **Simulator ≠ live:** This log tracks **oracle lazy student** simulator evidence policy. It does **not** close live partner UI failures (INC-002, INC-003). See [live-student-incident-registry-2026-06-25.md](live-student-incident-registry-2026-06-25.md).
 
 - Cartridge concepts: **9** (`sets_angle_d_sine_law` + `computes_sin_d` split since `1f51b6a`)
-- Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-22T13-50-59.json`); problematic-slice hammer: **GREEN** (6/6 slices `5/5`, 2026-06-23)
-- Lazy slice: **GREEN** — `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` **5/5** at **9/9**, `0` fail verdicts, `0` stale_exit (post trig_ratio fix)
+- Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-27T17-45-08.json`); historical problematic-slice hammer is concept-complete/no-fail evidence, not pass-level release GREEN.
+- Lazy slice: concept-complete/no-fail — `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` **5/5** at **9/9**, `0` fail verdicts, `0` stale_exit, but `review` verdicts remain non-green under the v7 pass-level contract.
 - Prior RED: `sim_s4q17_en_lazy_x5_2026-06-23T13-55-24.json` **4/5** — trial 3 `stale_exit` @ `finds_bc_and_ab`
 
 ## 2026-06-23 — Trig proportion setup false mismatch (protocol hammer trial 3)

@@ -12,7 +12,7 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 - **Authoritative latest saved full gate:** `student-engine/results/sim_batch_sec4_en_2026-06-27T17-45-08.json` — `71/81` completed, `506/534` concepts, `37` pass / `26` fail / `18` review verdicts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `31` tutor/graph desync events. Tutor: Ollama `llama3.1:8b`; student provider DeepSeek. **Status: RED** — not bank-wide release clearance.
 - **Post-fix regression note:** All four `21-26-48` slice failures (`challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26`) **passed** in this gate. New blockers are different slices.
 - **Prior saved full gate (reference):** `sim_batch_sec4_en_2026-06-24T00-43-18.json` — `79/81`, `520/528`, `2` fail verdicts.
-- **Latest-batch slice hammer (4 failing slices × 5 trials): GREEN** as of `2026-06-23` post-fix. All `5/5`, full concept mastery, `0` fail verdicts:
+- **Latest-batch slice hammer (4 failing slices × 5 trials): concept-complete/no-fail, not release GREEN** as of `2026-06-23` post-fix. These older hammers were useful structural checks, but `review` verdicts do not satisfy the v7 pass-level acceptance contract:
 
 | Slice | Proof artifact | Result |
 |---|---|---|
@@ -21,11 +21,11 @@ Load this entry when working on Sec 4 cartridge flow, evidence keywords, local f
 | `normal×s4q26` | `student-engine/results/sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json` | `5/5`, full concept mastery |
 | `lazy×s4q26` | `student-engine/results/sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json` | `5/5`, `10/10` each trial (Option B re-hammer) |
 
-- **Historical problematic-slice hammer (6×5, pre-`s4q26` fix):** still valid for `lazy×s4q17`, `lazy×s4q18`, `lazy×s4q24` — see `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json`, `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json`, `sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json`.
-- **Latest selected-gate fix (2026-06-27):** `s4q02` correlation-ordering close. Targeted lazy proof `student-engine/results/sim_lazy_s4q02_en_2026-06-27T18-37-17.json` is green, and core proof `student-engine/results/sim_s4q02_en_all_2026-06-27T18-37-44.json` is green (`3/3`, `12/12`, all pass-level evaluations). Same-day selected gates `s4q03` and `s4q11` remain green by targeted/core proof. Investigation log: `docs/debug/sec4-open-slices-investigation-log.md`.
+- **Historical problematic-slice hammer (6×5, pre-`s4q26` fix):** retained as concept-complete/no-fail evidence, not pass-level release clearance — see `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json`, `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json`, `sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json`.
+- **Latest selected-gate fix (2026-06-27):** `s4q04` interval-of-increase close. Targeted lazy proof `student-engine/results/sim_lazy_s4q04_en_2026-06-27T19-05-54.json` is green, and core proof `student-engine/results/sim_s4q04_en_all_2026-06-27T19-09-27.json` is green (`3/3`, `9/9`, all pass-level evaluations). Same-day selected gates `s4q02`, `s4q03`, and `s4q11` remain green by targeted/core proof. Investigation log: `docs/debug/sec4-open-slices-investigation-log.md`.
 - **Open-cartridge registry:** [sec4-english-open-questions-registry.md](sec4-english-open-questions-registry.md) — refresh with `node scripts/simulator/sec4_open_registry.js --write` after each full gate.
 - **Test-run log (all saved runs):** [sec4-test-run-log.md](sec4-test-run-log.md) — `node scripts/simulator/document_test_runs.js --write`.
-- **Next action:** inspect `s4q04` from the latest full-batch RED artifact (`lazy pass`, `challenger review`, `normal fail`, all `3/3` concepts). Do not use targeted/core selected-gate proofs as release clearance.
+- **Next action:** checkpoint the S4Q04 closure, then run one fresh full Sec 4 English batch after the worktree is clean/audited. Do not use targeted/core selected-gate proofs as release clearance.
 - Sec 3 English remains **GREEN** on canonical gate `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`, `0` leakage/runtime/fail/premature).
 - French remains **release-blocked**: `node scripts/i18n/audit.js --strict --release` fails because all `47` cartridges are `fr_complete:false`.
 - Tutor co-pilot/security (Phase A–F + `MAESTRO_TUTOR_TOKEN`) is shipped separately from the Sec 4 engine gate; see `docs/planning/tutoring-insights-co-pilot-prd.md` and `docs/technical/api.md`.
@@ -220,6 +220,19 @@ Proof:
   - verdicts: `review=3`
   - KPI pass rows: completion rate, concept mastery, pre-mastery leakage, runtime errors, fail verdicts, premature completion, max stale streak, concepts per turn, turns per concept, tutor question ratio, locale issues
   - KPI review rows: tutor/graph desync `4`, average stale-turn ratio `41%`
+
+2026-06-27 selected-gate update:
+
+- Trigger/source artifact: latest full Sec 4 gate `student-engine/results/sim_batch_sec4_en_2026-06-27T17-45-08.json`; `s4q04` was concept-complete but not green (`lazy` pass, `challenger` review, `normal` fail).
+- Source artifact: `Documentation/Secondary4/Sec 4 Math SO Solutions.md` line 65 confirms `**4. ANSWER: D**`; the source interval is `[-1, 2]`.
+- Root-cause categories: `WRONG_FINAL_ANSWER_MATCHING`, `EVIDENCE_OVER_CREDIT`, `EVIDENCE_EXTRACTION_MISS`, `WRONG_HINT_DEPTH`, `GENERIC_FALLBACK_LOOP`, and stale active-step risk.
+- Exact failing behavior: answer evidence credited option `D` from neutral/comparative text even when the student affirmed `C`; interval evidence credited lone endpoint mentions; the answer fallback asked a generic letter question without showing the source choices; valid source wording such as vertex/bottom/starts-increasing language was under-recognized.
+- Logic-level fix: answer-step evidence now requires an explicit choice-letter claim for S4Q04, rejects contradictory MC answers, tightens interval evidence to endpoint-to-endpoint language, adds source-valid first-step evidence, and forces source-faithful interval/answer scaffolds that show all A-D choices only at the final step.
+- Positive regressions: `scripts/check_keyword_matching.js` covers source-valid increasing language, endpoint-to-endpoint interval wording, contextual D answer forms, C/open-bracket misconception repair, answer-choice scaffolding, and answer-template non-leakage.
+- Negative regressions: `scripts/check_keyword_matching.js` rejects lone vertex interval credit, interval-only final-answer credit, affirmed `C` while `D` is mentioned, negated `D`, uncertain `C or D`, and bare `D?`; `scripts/verify-tutor-claim-guard.js` allows neutral full MC listings without teaching the wrong option.
+- Verification: `node scripts/check_keyword_matching.js` -> `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` -> `TUTOR CLAIM GUARD: GREEN`; targeted lazy `student-engine/results/sim_lazy_s4q04_en_2026-06-27T19-05-54.json` PASS; core proof `student-engine/results/sim_s4q04_en_all_2026-06-27T19-09-27.json` PASS for lazy/challenger/normal with `3/3`, `9/9`, all pass-level evaluations.
+- Failure-class check: explicitly covered stale active step, repeated completed scaffold, source drift, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, wrong hint depth, generic fallback loop, and pass-level evaluation. Stale pending evidence and legacy advancement conflict were not observed in the final S4Q04 artifacts.
+- Status: S4Q04 selected gate GREEN. This does not make v7 ready; a fresh full Sec 4 bank gate is still required.
 
 ### S4Q05 - Rational Expression
 
@@ -2556,6 +2569,6 @@ Final protocol hammer status:
 
 Outcome:
 
-- **Problematic-slice hammer: GREEN** (`6/6` slices, `30/30` trials after re-hammer).
+- **Problematic-slice hammer:** concept-complete/no-fail (`6/6` slices, `30/30` trials after re-hammer), but not pass-level release GREEN under the v7 acceptance contract.
 - **Bank-wide Sec 4 English: still RED** — no new saved `81/81` full gate artifact exists after these fixes.
-- **Next action:** one explicitly approved full Sec 4 core gate (`81/81`, full concept total, `0` fail verdicts).
+- **Next action:** one fresh full Sec 4 core gate (`81/81`, full concept total, all pass-level evaluations).

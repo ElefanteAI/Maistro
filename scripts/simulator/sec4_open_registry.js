@@ -12,16 +12,26 @@ const ROOT = join(__dirname, '..', '..');
 const RESULTS_DIR = join(ROOT, 'student-engine', 'results');
 const REGISTRY_DOC = join(ROOT, 'docs', 'debug', 'sec4-english-open-questions-registry.md');
 const BATCH_RE = /^sim_batch_sec4_en_.+\.json$/;
+const BATCH_STAMP_RE = /(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/;
 const CORE_PERSONAS = ['lazy', 'challenger', 'normal'];
 
-const HAMMER_GREEN = {
-  's4q17/lazy': 'sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json',
-  's4q18/lazy': 'sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json',
-  's4q24/lazy': 'sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json',
-  's4q19/challenger': 'sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json',
-  's4q24/challenger': 'sim_s4q24_en_challenger_x5_2026-06-23T20-40-20.json',
-  's4q26/normal': 'sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json',
-  's4q26/lazy': 'sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json',
+const GREEN_PROOFS = {
+  's4q02/targeted lazy': 'sim_lazy_s4q02_en_2026-06-27T18-37-17.json',
+  's4q02/core': 'sim_s4q02_en_all_2026-06-27T18-37-44.json',
+  's4q03/targeted lazy': 'sim_lazy_s4q03_en_2026-06-27T18-19-52.json',
+  's4q03/core': 'sim_s4q03_en_all_2026-06-27T18-20-33.json',
+  's4q04/targeted lazy': 'sim_lazy_s4q04_en_2026-06-27T19-05-54.json',
+  's4q04/core': 'sim_s4q04_en_all_2026-06-27T19-09-27.json',
+  's4q11/core': 'sim_s4q11_en_all_2026-06-27T00-22-47.json',
+  's4q17/lazy hammer': 'sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json',
+  's4q18/lazy hammer': 'sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json',
+  's4q19/challenger hammer': 'sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json',
+  's4q21/targeted lazy': 'sim_lazy_s4q21_en_2026-06-26T23-11-53.json',
+  's4q21/core': 'sim_s4q21_en_all_2026-06-26T23-13-58.json',
+  's4q24/lazy hammer': 'sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json',
+  's4q24/challenger hammer': 'sim_s4q24_en_challenger_x5_2026-06-23T20-40-20.json',
+  's4q26/normal hammer': 'sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json',
+  's4q26/lazy hammer': 'sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json',
 };
 
 const DEEP_DIVE = {
@@ -32,19 +42,20 @@ const DEEP_DIVE = {
 function loadBatches() {
   return readdirSync(RESULTS_DIR)
     .filter(name => BATCH_RE.test(name))
-    .sort()
     .map(name => {
       const path = join(RESULTS_DIR, name);
       const data = JSON.parse(readFileSync(path, 'utf8'));
       const stamp = name.replace('sim_batch_sec4_en_', '').replace('.json', '');
-      return { name, path, stamp, data };
-    });
+      const sortStamp = name.match(BATCH_STAMP_RE)?.[1] || stamp;
+      return { name, path, stamp, sortStamp, data };
+    })
+    .sort((a, b) => a.sortStamp.localeCompare(b.sortStamp) || a.name.localeCompare(b.name));
 }
 
 function runIsGreen(run) {
   if (run.error) return false;
   if (!run.completed) return false;
-  if (run.survey?.verdict === 'fail') return false;
+  if (run.survey?.verdict !== 'pass') return false;
   const lit = Number(run.final_lit);
   const total = Number(run.total_concepts);
   if (!Number.isFinite(lit) || !Number.isFinite(total) || lit !== total) return false;
@@ -121,7 +132,7 @@ function buildRegistry(batches) {
       total_batches: totalBatches,
       latest: entry.latest,
       deep_dive: DEEP_DIVE[q] || null,
-      hammer_slices: Object.entries(HAMMER_GREEN)
+      proof_slices: Object.entries(GREEN_PROOFS)
         .filter(([slice]) => slice.startsWith(`${q}/`))
         .map(([slice, artifact]) => ({ slice, artifact })),
     };
@@ -156,7 +167,7 @@ function renderMarkdown(registry) {
   lines.push('');
   lines.push('## Stable green — do not document per batch');
   lines.push('');
-  lines.push('These cartridges were green (3/3 core personas, full concept mastery, no fail/error) in **every** saved full Sec 4 batch. No per-question batch notes required unless a future batch regresses.');
+  lines.push('These cartridges were green (3/3 core personas, full concept mastery, pass-level evaluation) in **every** saved full Sec 4 batch. No per-question batch notes required unless a future batch regresses.');
   lines.push('');
   lines.push(registry.stable.map(s => s.cartridge_id).join(', ') || '_none_');
   lines.push('');
@@ -166,18 +177,18 @@ function renderMarkdown(registry) {
   lines.push('|---|---:|---|---|---|---|');
 
   for (const q of registry.open) {
-    const hammer = q.hammer_slices.length
-      ? q.hammer_slices.map(s => `\`${s.slice}\` → \`${s.artifact}\``).join('<br>')
+    const proof = q.proof_slices.length
+      ? q.proof_slices.map(s => `\`${s.slice}\` → \`${s.artifact}\``).join('<br>')
       : '—';
     const deep = q.deep_dive
       ? `[log](${q.deep_dive.replace(/^docs\/debug\//, '')})`
       : '—';
     const next = q.latest.green
       ? 'Stable in latest batch; keep on watch until consecutive full gates stay green'
-      : (q.hammer_slices.length
-        ? 'Hammer green; run approved full `81/81` gate to close bank-wide'
+      : (q.proof_slices.length
+        ? 'Proof recorded; run fresh full `81/81` gate to close bank-wide'
         : 'Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause');
-    lines.push(`| ${q.cartridge_id} | ${q.green_batches}/${q.total_batches} | ${formatIssueList(q.latest.issues)} | ${hammer} | ${deep} | ${next} |`);
+    lines.push(`| ${q.cartridge_id} | ${q.green_batches}/${q.total_batches} | ${formatIssueList(q.latest.issues)} | ${proof} | ${deep} | ${next} |`);
   }
 
   lines.push('');
@@ -205,7 +216,8 @@ function upsertRegistryDoc(generatedBlock) {
   if (startIdx < 0 || endIdx < 0 || endIdx < startIdx) {
     throw new Error(`Markers missing in ${REGISTRY_DOC}`);
   }
-  const updated = `${header.slice(0, startIdx)}${generatedBlock}\n${header.slice(endIdx + end.length)}`;
+  const suffix = header.slice(endIdx + end.length).replace(/^\n+/, '\n\n');
+  const updated = `${header.slice(0, startIdx)}${generatedBlock}${suffix}`;
   writeFileSync(REGISTRY_DOC, updated);
 }
 

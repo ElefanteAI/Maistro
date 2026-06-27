@@ -180,7 +180,7 @@ POST /api/chat   → data.analytics     → state.sessionAnalytics
 | Token cost roll-up in UI | PARTIAL | Per-turn usage returned; no session total chip yet |
 | Stuck-tier visibility in live UI | PARTIAL | Counters exist; dedicated stuck-tier timeline deferred |
 | French tutor insights parity | BLOCKED | French cartridges `fr_complete:false`; insights ship but FR release claims blocked |
-| Sec 4 English bank-wide gate | OPEN | Latest saved full gate RED (`79/81`, `13-50-59`); problematic-slice hammer (6×5) GREEN `2026-06-23`; bank-wide GREEN needs one post-fix full `81/81` gate |
+| Sec 4 English bank-wide gate | OPEN | Latest saved full gate RED (`71/81`, `17-45-08`, `26` fail, `18` review); selected gates S4Q02/S4Q03/S4Q04/S4Q11/S4Q21 targeted/core GREEN; bank-wide GREEN needs one fresh post-fix full `81/81` gate with all pass-level evaluations |
 
 **Human in Tutor View CAN see (live, same browser):**
 

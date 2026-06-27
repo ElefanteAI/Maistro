@@ -8,7 +8,7 @@ MAESTRO — Quebec CST Socratic math tutor. Node/Express + vanilla SPA, 47 JSON 
 
 **Partner showroom (2026-06-24):** `./scripts/showroom-gate.sh` GREEN — supervised pilot demo (s3q05 safety + adversary + 47 launch + coach plane). Handoff: `docs/planning/partner-pilot-handoff.md`.
 
-**Maintainer gates (not partner blockers):** Sec 3 English sim GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`79/81`) — see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". French release-blocked (`fr_complete:false` on all 47).
+**Maintainer gates (not partner blockers):** Sec 3 English sim GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`71/81`, `sim_batch_sec4_en_2026-06-27T17-45-08.json`) — see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". French release-blocked (`fr_complete:false` on all 47).
 
 **MAESTRO v7 release acceptance contract (2026-06-26):** Do not call v7 ready until all conditions are true:
 
