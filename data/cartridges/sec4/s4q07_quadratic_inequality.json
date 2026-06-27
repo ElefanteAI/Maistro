@@ -161,18 +161,28 @@
     "tests_intervals",
     "identifies_answer"
   ],
+  "evidence_implications": [
+    {
+      "child": "finds_both_zeros",
+      "parent": "solves_quadratic_equation"
+    }
+  ],
   "concepts": {
     "understands_goal": {
       "description": {
         "en": "understands we need to find all x-values satisfying the inequality",
         "fr": "comprend qu’on doit trouver toutes les valeurs de x qui satisfont l’inéquation"
       },
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "evidence_keywords": {
         "en": [
           "solve",
           "inequality",
           "solution set",
           "x values",
+          "2x² + 3x ≥ 2",
+          "2x^2 + 3x >= 2",
           "greater than or equal to zero",
           "outside the roots"
         ],
@@ -188,6 +198,10 @@
       "formula_explanation": {
         "en": "We need to find all values of x where 2x² + 3x − 1 ≥ 1.",
         "fr": "On doit trouver toutes les valeurs de x pour lesquelles 2x² + 3x − 1 ≥ 1."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: we need the x-values that make the inequality true. Do not divide by x or factor yet. First move the constant so the right side is 0: what do you get after subtracting 1 from both sides?",
+        "fr": "Point de contrôle : on cherche les valeurs de x qui rendent l'inéquation vraie. Ne divise pas par x et ne factorise pas encore. Déplace d'abord la constante pour que le côté droit soit 0 : qu'obtiens-tu après avoir soustrait 1 des deux côtés?"
       }
     },
     "simplifies_inequality": {
@@ -195,6 +209,8 @@
         "en": "rewrites as 2x² + 3x − 2 ≥ 0",
         "fr": "réécrit sous la forme 2x² + 3x − 2 ≥ 0"
       },
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "evidence_keywords": {
         "en": [
           "subtract 1",
@@ -216,15 +232,28 @@
       "formula_explanation": {
         "en": "2x² + 3x − 1 ≥ 1\nSubtract 1: 2x² + 3x − 2 ≥ 0\n\nNow find where the parabola is on or above the x-axis.",
         "fr": "2x² + 3x − 1 ≥ 1\nSoustraire 1 : 2x² + 3x − 2 ≥ 0\n\nOn cherche maintenant où la parabole est sur l’axe des x ou au-dessus."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: keep this as a quadratic inequality. Do not divide by x. Move everything to one side so the right side is 0: from 2x² + 3x ≥ 2, subtract 2. What inequality do you get?",
+        "fr": "Point de contrôle : garde une inéquation quadratique. Ne divise pas par x. Ramène tout d'un côté pour que le côté droit soit 0 : à partir de 2x² + 3x ≥ 2, soustrais 2. Quelle inéquation obtiens-tu?"
       }
     },
     "solves_quadratic_equation": {
       "description": {
-        "en": "uses quadratic formula on 2x² + 3x − 2 = 0",
-        "fr": "utilise la formule quadratique sur 2x² + 3x − 2 = 0"
+        "en": "solves the boundary equation 2x² + 3x − 2 = 0",
+        "fr": "résout l'équation frontière 2x² + 3x − 2 = 0"
       },
+      "force_cartridge_template": true,
       "evidence_keywords": {
         "en": [
+          "2x² + 3x − 2 = 0",
+          "2x^2 + 3x - 2 = 0",
+          "(2x − 1)(x + 2) = 0",
+          "(2x - 1)(x + 2) = 0",
+          "(2x−1)(x+2)=0",
+          "2x − 1 = 0 or x + 2 = 0",
+          "2x - 1 = 0 or x + 2 = 0",
+          "2x-1=0 or x+2=0",
           "quadratic formula",
           "−b ± √",
           "discriminant",
@@ -254,12 +283,12 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "Set 2x² + 3x − 2 = 0:\na=2, b=3, c=−2\nΔ = b² − 4ac = 9 − 4(2)(−2) = 9 + 16 = 25\nx = (−3 ± √25) / (2×2) = (−3 ± 5) / 4",
-        "fr": "On pose 2x² + 3x − 2 = 0 :\na=2, b=3, c=−2\nΔ = b² − 4ac = 9 − 4(2)(−2) = 9 + 16 = 25\nx = (−3 ± √25) / (2×2) = (−3 ± 5) / 4"
+        "en": "Set 2x² + 3x − 2 = 0.\nFactoring route: 2x² + 3x − 2 = (2x − 1)(x + 2), so (2x − 1)(x + 2)=0.\nQuadratic-formula route: a=2, b=3, c=−2, so Δ = 9 + 16 = 25 and x = (−3 ± 5) / 4.",
+        "fr": "On pose 2x² + 3x − 2 = 0.\nMéthode par factorisation : 2x² + 3x − 2 = (2x − 1)(x + 2), donc (2x − 1)(x + 2)=0.\nMéthode avec la formule quadratique : a=2, b=3, c=−2, donc Δ = 9 + 16 = 25 et x = (−3 ± 5) / 4."
       },
       "recovery_scaffold": {
-        "en": "Checkpoint: solve the boundary equation, not the inequality yet. Identify a = 2, b = 3, c = -2, compute the discriminant, then write the quadratic-formula numerator.",
-        "fr": "Point de contrôle : résous l'équation frontière, pas encore l'inéquation. Identifie a = 2, b = 3, c = -2, calcule le discriminant, puis écris le numérateur de la formule quadratique."
+        "en": "Checkpoint: solve the boundary equation 2x² + 3x − 2 = 0. You may factor it as (2x − 1)(x + 2)=0 or use the quadratic formula. Solve for x now: what are the two x-values?",
+        "fr": "Point de contrôle : résous l'équation frontière 2x² + 3x − 2 = 0. Tu peux la factoriser en (2x − 1)(x + 2)=0 ou utiliser la formule quadratique. Résous pour x maintenant : quelles sont les deux valeurs de x?"
       }
     },
     "finds_both_zeros": {
@@ -269,18 +298,30 @@
       },
       "evidence_keywords": {
         "en": [
-          "1/2",
-          "0.5",
-          "−2",
-          "-2",
-          "zeros"
+          "x = 1/2 or x = -2",
+          "x = 1/2 and x = -2",
+          "x = -2 or x = 1/2",
+          "x = -2 and x = 1/2",
+          "x = 0.5 or x = -2",
+          "x = 0.5 and x = -2",
+          "x = -2 or x = 0.5",
+          "x = -2 and x = 0.5",
+          "roots are x = 1/2 and x = -2",
+          "roots are x = -2 and x = 1/2",
+          "zeros are x = 1/2 and x = -2",
+          "zeros are x = -2 and x = 1/2",
+          "1/2 and -2",
+          "-2 and 1/2",
+          "0.5 and -2",
+          "-2 and 0.5"
         ],
         "fr": [
-          "1/2",
-          "0,5",
-          "−2",
-          "-2",
-          "zéros"
+          "x = 1/2 et x = -2",
+          "x = -2 et x = 1/2",
+          "1/2 et -2",
+          "-2 et 1/2",
+          "zéros x = 1/2 et x = -2",
+          "zéros x = -2 et x = 1/2"
         ]
       },
       "depends_on": [
@@ -311,11 +352,24 @@
         "en": "tests x = 0 to determine the parabola is negative between zeros",
         "fr": "teste x = 0 pour déterminer que la parabole est négative entre les zéros"
       },
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "evidence_keywords": {
         "en": [
           "test",
           "x = 0",
           "false",
+          "not ≥ 0",
+          "not >= 0",
+          "middle part doesn't work",
+          "middle part does not work",
+          "between doesn't work",
+          "between does not work",
+          "only the outside parts",
+          "x ≤ -2 or x ≥ 1/2",
+          "x <= -2 or x >= 1/2",
+          "x ≤ −2 or x ≥ 1/2",
+          "]-∞, -2] ∪ [1/2, +∞[",
           "outside",
           "between",
           "interval"
@@ -336,6 +390,10 @@
       "formula_explanation": {
         "en": "Test x = 0 (between the zeros):\n2(0)² + 3(0) − 2 = −2\nIs −2 ≥ 0? No.\n\nSince the parabola opens upward (a > 0) and the test point between zeros is negative, the solution is OUTSIDE the zeros.",
         "fr": "Test x = 0 (entre les zéros) :\n2(0)² + 3(0) − 2 = −2\nEst-ce que −2 ≥ 0? Non.\n\nPuisque la parabole s'ouvre vers le haut (a > 0) et que le point test entre les zéros est négatif, la solution est À L'EXTÉRIEUR des zéros."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: test the point between the zeros. Use x = 0 in 2x² + 3x − 2 ≥ 0. Is it true or false, and does that mean the solution is between the roots or outside them?",
+        "fr": "Point de contrôle : teste le point entre les zéros. Utilise x = 0 dans 2x² + 3x − 2 ≥ 0. Est-ce vrai ou faux, et cela signifie-t-il que la solution est entre les racines ou à l'extérieur?"
       }
     },
     "identifies_answer": {
@@ -343,21 +401,48 @@
         "en": "selects answer B: ]−∞, −2] ∪ [½, +∞[",
         "fr": "sélectionne la réponse B : ]−∞, −2] ∪ [½, +∞["
       },
+      "force_cartridge_template": true,
+      "requires_choice_letter": true,
       "evidence_keywords": {
         "en": [
-          "b",
           "option b",
           "answer is b",
-          "choice b"
+          "answer b",
+          "choice b",
+          "letter b",
+          "so b",
+          "that's b",
+          "thats b",
+          "it's b",
+          "its b",
+          "definitely b",
+          "b then",
+          "b yeah",
+          "b, yeah",
+          "b it is",
+          "b is the answer",
+          "b final answer",
+          "b no doubt",
+          "said b",
+          "already said b",
+          "b. obviously",
+          "b is correct",
+          "b matches",
+          "b fits"
         ],
         "fr": [
-          "b",
           "option b",
           "la réponse est b",
-          "choix b"
+          "réponse b",
+          "choix b",
+          "lettre b",
+          "donc b",
+          "b est correct"
         ]
       },
-      "validation_pattern": "\\b[Bb]\\b",
+      "validation_pattern": "(?:^|[^A-Za-z0-9])[Bb]\\s*[.!?](?:\\s|$)|\\b(?:[Oo]ption|[Cc]hoice|[Aa]nswer|[Ll]etter)\\s*[Bb]\\b|\\b(?:so|then|therefore|thus|definitely|clearly|obviously|literally)\\s+(?:it'?s\\s+|it\\s+is\\s+|the\\s+answer\\s+is\\s+|option\\s+|choice\\s+)?[Bb]\\b(?!\\s*(?:or|and)\\b)|\\b(?:it'?s|its|that'?s|thats)\\s+(?:definitely\\s+|clearly\\s+|obviously\\s+)?[Bb]\\b(?!\\s*(?:or|and)\\b)|\\b[Bb]\\s*,?\\s*(?:then|yeah|right|obviously|clearly|definitely|makes\\s+sense|it\\s+is|is\\s+the\\s+answer|final\\s+answer|no\\s+doubt)\\b|\\b[Bb]\\s*(?:is|seems|looks|matches|fits|works)\\s*(?:correct|right|true|best|the\\s+one|the\\s+answer)?\\b|\\b[Bb]\\s*(?:because|since)\\b|\\b(?:said|saying|choose|pick|go\\s+with)\\s+[Bb]\\b(?!\\s*(?:or|and)\\b)",
+      "llm_judge_requires_evidence": true,
+      "template_include_formula": false,
       "auto_celebrate": {
         "en": "Correct! The solution is ]−∞, −2] ∪ [½, +∞[. You found the zeros and correctly identified where the parabola is non-negative!",
         "fr": "Bonne réponse! La solution est ]−∞, −2] ∪ [½, +∞[. Tu as trouvé les zéros et correctement identifié où la parabole est non négative!"
@@ -367,19 +452,39 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "The parabola is ≥ 0 outside the zeros (inclusive). Express this in interval notation, using closed brackets at the zeros since the inequality is non-strict (≥).",
-        "fr": "La parabole est ≥ 0 à l'extérieur des zéros (inclus). Exprime cela en notation d'intervalle, en utilisant des crochets fermés aux zéros puisque l'inégalité est non stricte (≥)."
+        "en": "The parabola is ≥ 0 outside the zeros (inclusive), so the interval is ]−∞, −2] ∪ [½, +∞[. The matching choice is B.",
+        "fr": "La parabole est ≥ 0 à l'extérieur des zéros (inclus), donc l'intervalle est ]−∞, −2] ∪ [½, +∞[. Le choix correspondant est B."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: match your interval to the choices:\nA) [-2, ½]\nB) ]-∞, -2] ∪ [½, +∞[\nC) [-½, 2]\nD) ]-∞, -½] ∪ [2, +∞[\n\nWhich letter matches x ≤ -2 or x ≥ 1/2?",
+        "fr": "Point de contrôle : associe ton intervalle aux choix :\nA) [-2, ½]\nB) ]-∞, -2] ∪ [½, +∞[\nC) [-½, 2]\nD) ]-∞, -½] ∪ [2, +∞[\n\nQuelle lettre correspond à x ≤ -2 ou x ≥ 1/2?"
       },
       "misconceptions": {
-        "A": {
+        "answer is A": {
           "en": "A is the interval BETWEEN the roots. Testing x = 0 gives −2, which is not ≥ 0, so the solution is outside the roots.",
           "fr": "A est l'intervalle ENTRE les racines. En testant x = 0, on obtient −2, ce qui n'est pas ≥ 0, donc la solution est à l'extérieur des racines."
         },
-        "C": {
+        "option A": {
+          "en": "A is the interval BETWEEN the roots. Testing x = 0 gives −2, which is not ≥ 0, so the solution is outside the roots.",
+          "fr": "A est l'intervalle ENTRE les racines. En testant x = 0, on obtient −2, ce qui n'est pas ≥ 0, donc la solution est à l'extérieur des racines."
+        },
+        "A is correct": {
+          "en": "A is the interval BETWEEN the roots. Testing x = 0 gives −2, which is not ≥ 0, so the solution is outside the roots.",
+          "fr": "A est l'intervalle ENTRE les racines. En testant x = 0, on obtient −2, ce qui n'est pas ≥ 0, donc la solution est à l'extérieur des racines."
+        },
+        "answer is C": {
           "en": "C uses the wrong roots and the inside interval. The roots are −2 and ½, and the solution is outside them.",
           "fr": "C utilise les mauvaises racines et l'intervalle intérieur. Les racines sont −2 et ½, et la solution est à l'extérieur."
         },
-        "D": {
+        "option C": {
+          "en": "C uses the wrong roots and the inside interval. The roots are −2 and ½, and the solution is outside them.",
+          "fr": "C utilise les mauvaises racines et l'intervalle intérieur. Les racines sont −2 et ½, et la solution est à l'extérieur."
+        },
+        "answer is D": {
+          "en": "D has the right outside shape, but the wrong roots. It uses −½ and 2 instead of −2 and ½.",
+          "fr": "D a la bonne forme extérieure, mais les mauvaises racines. Il utilise −½ et 2 au lieu de −2 et ½."
+        },
+        "option D": {
           "en": "D has the right outside shape, but the wrong roots. It uses −½ and 2 instead of −2 and ½.",
           "fr": "D a la bonne forme extérieure, mais les mauvaises racines. Il utilise −½ et 2 au lieu de −2 et ½."
         }

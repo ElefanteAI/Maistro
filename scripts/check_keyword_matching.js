@@ -345,6 +345,185 @@ assert.ok(
 );
 assert.equal(
   conceptHasEvidence(
+    s4q07.concepts.understands_goal,
+    'So it is 2x² + 3x ≥ 2, right?',
+    'en',
+    { cart: s4q07, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q07 equivalent non-zero form should count as goal recognition'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.simplifies_inequality,
+    'If I divide by x, I get 2x + 3 ≥ 2/x.',
+    'en',
+    { cart: s4q07, conceptId: 'simplifies_inequality' },
+  ),
+  false,
+  's4q07 simplification must not credit divide-by-x drift'
+);
+{
+  const reply = buildCartridgeTemplateReply(s4q07, 'simplifies_inequality', 'en') || '';
+  assert.ok(
+    reply.includes('Do not divide by x') && reply.includes('subtract 2') && reply.includes('right side is 0'),
+    's4q07 simplification scaffold should redirect equivalent form to zero form'
+  );
+}
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.solves_quadratic_equation,
+    'Set it equal to zero: 2x² + 3x − 2 = 0, then factor as (2x − 1)(x + 2)=0.',
+    'en',
+    { cart: s4q07, conceptId: 'solves_quadratic_equation' },
+  ),
+  true,
+  's4q07 solve concept should accept the source-valid factoring route'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.finds_both_zeros,
+    'From the factors, x = 1/2 or x = -2.',
+    'en',
+    { cart: s4q07, conceptId: 'finds_both_zeros' },
+  ),
+  true,
+  's4q07 zeros concept should accept both roots stated in transcript order'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.finds_both_zeros,
+    'I only found x = 1/2 so far.',
+    'en',
+    { cart: s4q07, conceptId: 'finds_both_zeros' },
+  ),
+  false,
+  's4q07 zeros concept must not credit a single root as both zeros'
+);
+assert.ok(
+  downstreamImplicationParentIds(
+    s4q07,
+    {
+      conceptStates: {
+        understands_goal: 'LIT',
+        simplifies_inequality: 'LIT',
+        solves_quadratic_equation: 'BLOCKED',
+        finds_both_zeros: 'UNLIT',
+        tests_intervals: 'UNLIT',
+        identifies_answer: 'UNLIT',
+      },
+    },
+    'The roots are x = 1/2 and x = -2.',
+    'en',
+  ).includes('solves_quadratic_equation'),
+  's4q07 both-root evidence should bridge the blocked solve concept'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'The solution is x <= -2 or x >= 1/2, whichever option says that.',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q07 final answer should require selecting the matching choice letter'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'It is either B or D; whichever one has the outside interval.',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q07 final answer must not credit ambiguous B-or-D language'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'Option B matches x <= -2 or x >= 1/2.',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q07 final answer should accept an explicit option B selection'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'ok so B then?',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q07 final answer should accept concise unambiguous B-then wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'B. obviously.',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q07 final answer should accept terse B punctuation wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'Okay, I get it. B it is.',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q07 final answer should accept B-it-is wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    "oh wait its B, right? cause thats the one with the two separate intervals",
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q07 final answer should accept transcript its-B-right wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.identifies_answer,
+    'B yeah',
+    'en',
+    { cart: s4q07, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q07 final answer should accept terse B-yeah wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q07.concepts.tests_intervals,
+    "2(0) + 0 - 2 = -2, so no it's not ≥ 0.",
+    'en',
+    { cart: s4q07, conceptId: 'tests_intervals' },
+  ),
+  true,
+  's4q07 interval concept should accept the transcript x=0 negative test'
+);
+{
+  const reply = buildCartridgeTemplateReply(s4q07, 'tests_intervals', 'en') || '';
+  assert.ok(
+    reply.includes('Use x = 0') && reply.includes('true or false') && !reply.includes('x = -3'),
+    's4q07 interval scaffold should force the x=0 between-roots test'
+  );
+}
+{
+  const reply = buildCartridgeTemplateReply(s4q07, 'identifies_answer', 'en') || '';
+  assert.ok(
+    reply.includes('A) [-2, ½]') && reply.includes('B) ]-∞, -2] ∪ [½, +∞[') && reply.includes('Which letter'),
+    's4q07 final-answer scaffold should show choices before asking for the letter'
+  );
+}
+assert.equal(
+  conceptHasEvidence(
     s4q21.concepts.substitutes_into_area,
     'xy + 2x + 4y = 604',
     'en'

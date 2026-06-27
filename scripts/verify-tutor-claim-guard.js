@@ -6,6 +6,7 @@ import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
+import { buildCartridgeTemplateReply } from '../lib/step-templates.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -71,6 +72,42 @@ function main() {
   );
   if (g2a4.allow) { console.error('FAIL s4q06 wrong BCA opposite-side claim should block'); fails++; }
   else console.log('OK s4q06 blocks wrong BCA opposite-side claim');
+
+  const s4q07 = byId.s4q07;
+  const g2a5 = evaluateTutorReply(
+    buildCartridgeTemplateReply(s4q07, 'solves_quadratic_equation', 'en'),
+    { cart: s4q07, activeStepId: 'solves_quadratic_equation', locale: 'en' },
+  );
+  if (!g2a5.allow) { console.error(`FAIL s4q07 solve scaffold should not trigger ${g2a5.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q07 allows solve-for-x scaffold');
+
+  const g2a6 = evaluateTutorReply(
+    buildCartridgeTemplateReply(s4q07, 'simplifies_inequality', 'en'),
+    { cart: s4q07, activeStepId: 'simplifies_inequality', locale: 'en' },
+  );
+  if (!g2a6.allow) { console.error(`FAIL s4q07 simplification scaffold should not trigger ${g2a6.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q07 allows zero-form simplification scaffold');
+
+  const g2a6b = evaluateTutorReply(
+    buildCartridgeTemplateReply(s4q07, 'tests_intervals', 'en'),
+    { cart: s4q07, activeStepId: 'tests_intervals', locale: 'en' },
+  );
+  if (!g2a6b.allow) { console.error(`FAIL s4q07 interval scaffold should not trigger ${g2a6b.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q07 allows x=0 interval scaffold');
+
+  const g2a7 = evaluateTutorReply(
+    'The answer is A.',
+    { cart: s4q07, activeStepId: 'identifies_answer', locale: 'en' },
+  );
+  if (g2a7.allow) { console.error('FAIL s4q07 wrong answer A claim should block'); fails++; }
+  else console.log('OK s4q07 blocks wrong answer A claim');
+
+  const g2a8 = evaluateTutorReply(
+    'A is the interval BETWEEN the roots. Testing x = 0 gives −2, which is not ≥ 0, so the solution is outside the roots.',
+    { cart: s4q07, activeStepId: 'identifies_answer', locale: 'en' },
+  );
+  if (!g2a8.allow) { console.error(`FAIL s4q07 correction for option A should allow, got ${g2a8.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q07 allows option A correction');
 
   const s4q18 = byId.s4q18;
   const g2b = evaluateTutorReply(
