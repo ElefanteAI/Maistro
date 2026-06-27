@@ -6,6 +6,7 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q08` | `20-18-07`: `lazy`/`challenger` fail at `4/4`, `normal` fail at `3/4`; answer-choice over-credit, wrong-direction drift, stale opener/final evidence | targeted lazy PASS `sim_lazy_s4q08_en_2026-06-27T23-07-41.json`; targeted challenger PASS `sim_challenger_s4q08_en_2026-06-27T23-05-24.json`; targeted normal PASS `sim_normal_s4q08_en_2026-06-27T23-01-46.json`; core PASS `sim_s4q08_en_lazy-challenger-normal_2026-06-27T23-08-03.json` | CLOSED |
 | `s4q07` | `20-18-07`: `lazy` concept-complete review and `challenger` concept-complete fail from stale solve/final scaffolds and missing factoring/final-choice evidence | targeted lazy PASS `sim_lazy_s4q07_en_2026-06-27T21-11-26.json`; targeted challenger PASS `sim_challenger_s4q07_en_2026-06-27T21-12-40.json`; targeted normal PASS `sim_normal_s4q07_en_2026-06-27T21-09-51.json`; core PASS `sim_s4q07_en_lazy-challenger-normal_2026-06-27T21-11-49.json` | CLOSED |
 | `s4q06` | `20-18-07`: `challenger` and `normal` concept-complete fail from final-answer desync and source-valid opposite-side guard false positive | targeted challenger PASS `sim_challenger_s4q06_en_2026-06-27T20-48-53.json`; targeted normal PASS `sim_normal_s4q06_en_2026-06-27T20-48-54.json`; core PASS `sim_s4q06_en_lazy-challenger-normal_2026-06-27T20-49-24.json` | CLOSED |
 | `s4q03` | `20-18-07`: `lazy` and `normal` concept-complete review from stale opener/condition/final-answer turns | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T20-40-38.json`; targeted normal PASS `sim_normal_s4q03_en_2026-06-27T20-40-48.json`; core PASS `sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-43-53.json` | CLOSED |
@@ -20,25 +21,29 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
-## 2026-06-27 — s4q08 scatter-plot correlation full-gate fail follow-up (FIX APPLIED, local verified; pending full targeted sim)
+## 2026-06-27 — s4q08 scatter-plot correlation full-gate fail follow-up (CLOSED)
 
 - **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md ( "**8.** C" ); cartridge problem_text is contingency table for linear correlation; answer C = positive and weak.
 - **Failing artifact:** `sim_batch_sec4_en_2026-06-27T20-18-07.json` (lazy:fail 4/4, challenger:fail 4/4, normal:fail 3/4); also prior checkpoints.
-- **Root-cause categories:** WRONG_HINT_DEPTH; EVIDENCE_OVER_CREDIT; WRONG_FINAL_ANSWER_MATCHING; GENERIC_FALLBACK_LOOP; STALE_PENDING_EVIDENCE risk; TUTOR_GRAPH_DESYNC; LOW_QUESTION_RATIO.
-- **Exact failing behavior (from full_logs):** first tutor turn = novice_scaffold "Welcome! **Now match your analysis to the answer choices**... which letter says BOTH 'positive' AND 'weak'?" (bypassed intro_hook); student "idk is it B?" or "A... positive and weak" or "B" immediately triggers "Excellent... unlocked all 4 concepts"; normal loops 10+ turns on wrong "B" with repeated "type B" prompts, tutor positive ack despite no correct advance, then endless polite close loop. EVAL fails on stale >30%, concepts/turn <0.4, no-progress streak, desync praise, low socratic questions. "weak positive" phrase + wrong letter lit identifies_answer.
+- **Root-cause categories:** `WRONG_HINT_DEPTH`; `EVIDENCE_OVER_CREDIT`; `WRONG_FINAL_ANSWER_MATCHING`; `EVIDENCE_EXTRACTION_MISS`; `GENERIC_FALLBACK_LOOP`; `STALE_PENDING_EVIDENCE` risk; `STATE_RECONCILIATION_FAILURE`; `TEST_COVERAGE_GAP`.
+- **Exact failing behavior (from full_logs and targeted/core follow-ups):** first tutor turn = novice_scaffold "Welcome! **Now match your analysis to the answer choices**... which letter says BOTH 'positive' AND 'weak'?" (bypassed intro_hook); student "idk is it B?" or "A... positive and weak" or "B" immediately triggers "Excellent... unlocked all 4 concepts"; normal loops 10+ turns on wrong "B" with repeated "type B" prompts, tutor positive ack despite no correct advance, then endless polite close loop. Later targeted/core follow-ups exposed two narrower evidence gaps: clear uppercase/direct `C — positive and weak` wording stayed stale, and lazy opener wording `all over the place... maybe up` did not count as source observation. EVAL failed on stale >30%, concepts/turn <0.4, no-progress streak, desync praise, low Socratic questions. "weak positive" phrase + wrong letter lit identifies_answer.
 - **Logic-level fix:**
   - lib/student-opening.js: swap priority so buildStudentOpening prefers cartridge intro_hook (Socratic direction question) for initial open; novice_scaffold.first_question reserved for escalation.
-  - data/cartridges/sec4/s4q08_scatter_plot.json: tightened identifies_answer evidence_keywords to require C letter context with description phrase (removed bare "weak positive" over-credit path); added "b_or_wrong_letter" and wrong_strength misconceptions with source-faithful corrections.
-  - scripts/check_keyword_matching.js: added positive (C + desc) and negative (B + desc) regressions + misconception presence.
-- **Positive regressions:** opening now emits direction question; C-context matches answer evidence; B-phrase does not.
-- **Negative regressions:** B "weak positive" blocked from lighting answer; early answer-choice prompt prevented at open.
+  - data/cartridges/sec4/s4q08_scatter_plot.json: tightened identifies_answer evidence_keywords/validation to require C letter context with description phrase; accept clear direct C forms including uppercase/direct `C — positive and weak`; reject wrong-letter/uncertain B/A variants; added source-faithful direction/strength/final scaffolds; added natural opener evidence for spread language.
+  - scripts/check_keyword_matching.js: added positive opener/final-answer regressions and negative idle, wrong-letter, neutral-choice, and ambiguous-final regressions.
+  - scripts/verify-tutor-claim-guard.js: blocks downward/negative tutor claims while allowing source-faithful upward correction and final-choice scaffold.
+- **Positive regressions:** opening emits direction question; natural spread/up opener advances; C-context/direct C final answers match; upward direction correction allowed.
+- **Negative regressions:** idle `idk` opener blocked; weak-positive phrase without C blocked; neutral `A, B, C, D` listing blocked; wrong/uncertain B and maybe-C-then-B blocked; downward/negative tutor claim blocked; early answer-choice prompt prevented at open.
 - **Verification:**
   - node scripts/check_keyword_matching.js → PASS (88 cases).
   - node scripts/verify-tutor-claim-guard.js → TUTOR CLAIM GUARD: GREEN.
   - Local unit: buildStudentOpening now correct intro; keyword good-C true, bad-B false; misconception present.
-  - Targeted sim command (requires live server + student key): `MAESTRO_URL=http://127.0.0.1:3199 node student-engine/run.js -p lazy,challenger,normal -q s4q08 --locale en --provider deepseek --save --quiet`
-- **Failure-class check:** covered early wrong-hint (opening), evidence over-credit on phrase vs letter, wrong final matching, post-mastery generic loop, stale, desync, low tutor questions.
-- **Status:** Fix applied + locally verified. S4Q08 selected gate not yet full-sim green. Full Sec4 remains RED. Does not make v7 ready.
+  - Targeted lazy PASS: `student-engine/results/sim_lazy_s4q08_en_2026-06-27T23-07-41.json` (`4/4`, pass-level).
+  - Targeted challenger PASS: `student-engine/results/sim_challenger_s4q08_en_2026-06-27T23-05-24.json` (`4/4`, pass-level).
+  - Targeted normal PASS: `student-engine/results/sim_normal_s4q08_en_2026-06-27T23-01-46.json` (`4/4`, pass-level).
+  - Core proof PASS: `student-engine/results/sim_s4q08_en_lazy-challenger-normal_2026-06-27T23-08-03.json` (`3/3`, `12/12`, all pass-level evaluations).
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold risk, source drift, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, stale pending evidence risk, wrong hint depth, generic fallback loop, and pass-level evaluation. Legacy advancement conflict was not observed in the final S4Q08 artifacts.
+- **Status:** S4Q08 selected gate GREEN after latest full-gate fail follow-up. Does not make v7 ready; full Sec4 remains RED.
 
 ## 2026-06-27 — s4q07 quadratic-inequality full-gate review/fail follow-up (CLOSED)
 

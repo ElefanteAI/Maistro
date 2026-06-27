@@ -41,16 +41,16 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | S4Q18 | Tightened Area(VTS) evidence, accepted tangent-equivalent forms, narrowed over-broad misconception traps, added checkpoint recovery scaffolds for the VPS/JPV failure zone, wired `numeric_validation` into concept evidence, and tightened JNP setup evidence so vague angle mentions cannot over-credit the source-valid sine setup |
 | Simulator evaluator | Matched the deterministic leakage survey to runtime earned-intermediate behavior so numeric guardrail phrases from already-lit `numeric_validation` concepts do not create false pre-mastery leakage failures |
 | S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
-| S4Q08 | Added source-solution-backed natural opener evidence such as upward trend and spread observations so the graph can advance before the final answer letter |
+| S4Q08 | Added source-solution-backed natural opener evidence, source-faithful direction/strength/final scaffolds, strict C-context final-answer matching, wrong-letter negatives, and targeted/core pass-level proof artifacts |
 | Tutor API auth | Tutor-only endpoints require `X-Maestro-Tutor-Token`; `MAESTRO_TUTOR_TOKEN` in `.env` or auto-generated on first boot (`b848ebf`) |
-| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-27T20-18-07.json` failed (`68/81`, `486/534`, `27` fail, `21` review). Selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q11/S4Q21 are targeted/core GREEN. Bank-wide GREEN still needs one saved full `81/81` pass-level gate after checkpointed selected closures |
+| Sec 4 release boundary | Latest **saved** full gate `sim_batch_sec4_en_2026-06-27T20-18-07.json` failed (`68/81`, `486/534`, `27` fail, `21` review). Selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q11/S4Q21 are targeted/core GREEN. Bank-wide GREEN still needs one saved full `81/81` pass-level gate after checkpointed selected closures |
 | S4Q17 lazy trig_ratio | `proportion_validation.type: trig_ratio` + mismatch guard; proof `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` (`5/5`, `9/9`); log `docs/debug/s4q17-lazy-root-cause-log.md` |
 | Verification | Sec 3 canonical gate green (`60/60`, `366/366`); Sec 3 llama smoke `sim_normal_s3q05_en_2026-06-21T18-03-34.json` (`5/5`); tutor co-pilot Phase A–F + auth smoke green; bank-wide Sec 4 clearance still requires a saved green full-batch artifact |
 | Docs | Current inventory docs now match the cartridges again: `47` cartridges, `309` concepts, `447` solution steps |
 
 ### Release Note
 
-Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`20-18-07`) is RED at `68/81`, selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q11/S4Q21 are targeted/core GREEN, and one saved full `81/81` pass-level gate is required for bank-wide GREEN. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
+Tutor co-pilot Phase A–F and tutor API authentication are production-ready for English local pilot use. Sec 4 English bank-wide release clearance remains open: the latest saved full gate (`20-18-07`) is RED at `68/81`, selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q11/S4Q21 are targeted/core GREEN, and one saved full `81/81` pass-level gate is required for bank-wide GREEN. French bilingual release remains blocked on human `fr_complete` review. No schema bump until a green Sec 4 full-batch artifact lands.
 
 ---
 

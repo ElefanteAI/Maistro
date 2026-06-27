@@ -72,7 +72,7 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 - **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped
 - **Sec 3 English:** hard gate green (`60/60`, `366/366`); flagship `s3q05` coherence + live replay safety green
 - **Sec 4 English bank-wide (maintainer):** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-27T20-18-07.json` (`68/81`, `27` fail, `21` review); partner browse includes Sec 4 but v1 sell is supervised pilot, not Sec 4 certification
-- **Sec 4 selected-gate proofs:** S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q11/S4Q21 have targeted/core pass-level proofs; older slice hammers are concept-complete/no-fail evidence, not pass-level release green. See [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
+- **Sec 4 selected-gate proofs:** S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q11/S4Q21 have targeted/core pass-level proofs; older slice hammers are concept-complete/no-fail evidence, not pass-level release green. See [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
 - **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **S4Q17 source authority (CRITICAL):** [debug/s4q17-source-booklet-authority-2026-06-25.md](debug/s4q17-source-booklet-authority-2026-06-25.md) — official booklet Q17, angle pairing, height method

@@ -53,6 +53,7 @@ import {
   countTutorReplyFingerprint,
   wouldExceedTutorReplyRepeatLimit,
 } from '../lib/scaffold-escalation.js';
+import { buildStudentOpening } from '../lib/student-opening.js';
 import { evaluateSimulation } from '../student-engine/evaluator.js';
 
 const cases = [
@@ -3766,22 +3767,172 @@ assert.ok(
   s4q08GoalEn.some((keyword) => keywordMatch('the values are pretty spread out', keyword)),
   's4q08 opener should accept source-valid spread observations'
 );
-
-// S4Q08 answer concept: must require correct letter C in context; "weak positive" phrase alone must not light identifies_answer (prevents wrong-letter credit)
-const s4q08AnswerEn = s4q08.concepts.identifies_answer.evidence_keywords.en;
-assert.ok(
-  s4q08AnswerEn.some((keyword) => keywordMatch('option c weak and positive', keyword) || keywordMatch('c is the weak positive', keyword)),
-  's4q08 identifies_answer must credit C + description'
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.understands_goal,
+    'idk. they look kinda all over the place. maybe up?',
+    'en',
+    { cart: s4q08, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q08 opener should accept natural spread/up source observations'
 );
 assert.equal(
-  s4q08AnswerEn.some((keyword) => keywordMatch('b is weak and positive', keyword) || keywordMatch('weak positive is b', keyword)),
+  conceptHasEvidence(
+    s4q08.concepts.understands_goal,
+    'idk',
+    'en',
+    { cart: s4q08, conceptId: 'understands_goal' },
+  ),
   false,
-  's4q08 identifies_answer must not credit wrong letter B even with correct description phrase'
+  's4q08 opener must not advance on idle uncertainty alone'
+);
+{
+  const opening = buildStudentOpening(s4q08, 'en');
+  assert.ok(
+    opening.includes('does y generally go UP or DOWN?') && !opening.includes('answer choices') && !opening.includes('Type just the letter'),
+    's4q08 opening should ask the source direction question before answer-choice matching'
+  );
+}
+assert.equal(
+  s4q08.concepts.identifies_direction.llm_judge_requires_evidence,
+  true,
+  's4q08 direction should require deterministic source-aligned evidence'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_direction,
+    'The points are trending downward, so it is negative.',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_direction' },
+  ),
+  false,
+  's4q08 direction must not credit a negative/downward reading'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_direction,
+    'The points go up as x increases, so the direction is positive.',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_direction' },
+  ),
+  true,
+  's4q08 direction should credit upward/positive source evidence'
+);
+
+// S4Q08 answer concept: require a clear C choice; weak-positive phrasing or neutral choices alone must not light final answer.
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'Option C says positive and weak.',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q08 identifies_answer should credit explicit option C context'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'C i guess?',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q08 identifies_answer should accept terse C-i-guess wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    "That's obviously C — positive and weak. The other ones either say negative or strong.",
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q08 identifies_answer should accept clear uppercase C with positive-weak reasoning'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'C',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q08 identifies_answer should accept a bare single-letter C response'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'oh wait thats actually not that hard. C?',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q08 identifies_answer should accept the transcript C-question wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'dude i already said C',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q08 identifies_answer should accept repeated already-said-C wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'weak positive',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q08 identifies_answer must not credit weak-positive phrase without a letter'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    'A, B, C, D are the choices.',
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q08 identifies_answer must not credit a neutral answer-choice listing'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    "whichever one says weak positive. Probably B or something, I don't know.",
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q08 identifies_answer must not credit weak-positive wording with wrong/uncertain B'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q08.concepts.identifies_answer,
+    "I'll go with... maybe C? I'm not sure, but I'll say B.",
+    'en',
+    { cart: s4q08, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q08 identifies_answer must not credit maybe-C when the final affirmed choice is B'
 );
 
 // Misconception coverage for wrong choice
 const s4q08AnswerMis = Object.keys(s4q08.concepts.identifies_answer.misconceptions || {});
 assert.ok(s4q08AnswerMis.includes('b_or_wrong_letter'), 's4q08 should have b_or_wrong_letter misconception');
+assert.ok(s4q08AnswerMis.includes('weak negative'), 's4q08 should correct weak-negative final reasoning');
+{
+  const reply = buildCartridgeTemplateReply(s4q08, 'identifies_answer', 'en') || '';
+  assert.ok(
+    reply.includes('A) negative and weak') && reply.includes('C) positive and weak') && reply.includes('Which single letter'),
+    's4q08 final-answer scaffold should list choices before asking for one letter'
+  );
+}
 
 const areaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
 const areaVtsFr = s4q18.concepts.area_VTS.evidence_keywords.fr;

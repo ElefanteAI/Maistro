@@ -149,6 +149,8 @@
         "en": "understands we need to identify both direction and strength of linear correlation",
         "fr": "comprend qu'on doit identifier à la fois la direction et la force de la corrélation linéaire"
       },
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "evidence_keywords": {
       "en": [
         "correlation",
@@ -162,6 +164,7 @@
         "trend up",
         "increases",
         "spread out",
+        "all over the place",
         "same direction"
       ],
       "fr": [
@@ -184,6 +187,28 @@
       "formula_explanation": {
         "en": "Linear correlation has two properties:\n1. Direction: positive (y increases with x) or negative (y decreases with x)\n2. Strength: strong (tight cluster) or weak (spread out)",
         "fr": "La corrélation linéaire a deux propriétés :\n1. La direction : positive (y augmente avec x) ou négative (y diminue avec x)\n2. La force : forte (les points sont groupés proche) ou faible (les points sont dispersés)"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: start with direction only. Read the table/scatter pattern from left to right: as x gets bigger, y generally goes up, not down. Is the direction positive or negative?",
+        "fr": "Point de contrôle : commence seulement par la direction. Lis le tableau/nuage de points de gauche à droite : quand x augmente, y monte généralement, il ne descend pas. La direction est-elle positive ou négative?"
+      },
+      "misconceptions": {
+        "goes down": {
+          "en": "Look left to right again: the overall trend goes up, not down. That means the direction is positive.",
+          "fr": "Regarde encore de gauche à droite : la tendance générale monte, elle ne descend pas. Donc la direction est positive."
+        },
+        "trending downward": {
+          "en": "The source pattern trends upward overall, not downward. Direction first: positive.",
+          "fr": "La tendance de la source monte globalement, elle ne descend pas. D'abord la direction : positive."
+        },
+        "negative correlation": {
+          "en": "Negative would mean y generally decreases as x increases. Here y generally increases, so the direction is positive.",
+          "fr": "Négative voudrait dire que y diminue généralement quand x augmente. Ici y augmente généralement, donc la direction est positive."
+        },
+        "sloping downward": {
+          "en": "This is not a downward trend. The general table/scatter pattern rises, so the direction is positive.",
+          "fr": "Ce n'est pas une tendance descendante. Le tableau/nuage de points monte globalement, donc la direction est positive."
+        }
       }
     },
     "identifies_direction": {
@@ -211,9 +236,16 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "llm_judge_requires_evidence": true,
       "formula_explanation": {
         "en": "Look at the general trend: as you move right (x increases), the points generally move UP (y increases). This means positive correlation.",
         "fr": "Observe la tendance générale : quand tu te déplaces vers la droite (x augmente), les points montent généralement (y augmente). Ça signifie une corrélation positive."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: focus on direction. From left to right, the trend goes up overall. Does that make the correlation positive or negative?",
+        "fr": "Point de contrôle : concentre-toi sur la direction. De gauche à droite, la tendance monte globalement. Est-ce que cela rend la corrélation positive ou négative?"
       },
       "misconceptions": {
         "negative": {
@@ -247,9 +279,16 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "llm_judge_requires_evidence": true,
       "formula_explanation": {
         "en": "Strong correlation: points cluster tightly near an imaginary line.\nWeak correlation: points are spread out — the trend is visible but there's lots of scatter.\n\nHere the points are widely spread → weak correlation.",
         "fr": "Corrélation forte : les points sont très proches d'une ligne imaginaire.\nCorrélation faible : les points sont dispersés — la tendance est visible, mais il y a beaucoup de dispersion.\n\nIci, les points sont très éparpillés → corrélation faible."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: now judge strength. The points are spread out, not tightly clustered around one line. Is that strong or weak?",
+        "fr": "Point de contrôle : juge maintenant la force. Les points sont dispersés, pas serrés autour d'une droite. Est-ce fort ou faible?"
       },
       "misconceptions": {
         "strong": {
@@ -263,28 +302,43 @@
         "en": "selects answer C: weak and positive",
         "fr": "sélectionne la réponse C : faible et positive"
       },
+      "force_cartridge_template": true,
+      "requires_choice_letter": true,
+      "template_include_formula": false,
+      "llm_judge_requires_evidence": true,
       "evidence_keywords": {
         "en": [
-          "c",
           "option c",
           "answer is c",
+          "answer c",
           "choice c",
           "letter c",
           "pick c",
           "select c",
+          "choose c",
           "go with c",
           "it's c",
           "its c",
           "must be c",
           "that's c",
-          "c.*(weak and positive|positive and weak|weak positive)",
-          "(weak and positive|positive and weak|weak positive).*c",
+          "that's obviously c",
+          "that is c",
+          "c is weak and positive",
+          "c is positive and weak",
+          "c — positive and weak",
+          "c - positive and weak",
+          "c says weak positive",
+          "c says positive and weak",
+          "c has weak positive",
+          "c i guess",
+          "already said c",
+          "said c",
           "the answer is c"
         ],
         "fr": [
-          "c",
           "option c",
           "la réponse est c",
+          "réponse c",
           "choix c",
           "lettre c",
           "je prends c",
@@ -294,15 +348,31 @@
           "c c'est",
           "ça doit être c",
           "c'est ça c",
-          "c.*(faible et positive|positive et faible)",
-          "(faible et positive|positive et faible).*c"
+          "c est faible et positive",
+          "c est positive et faible"
         ]
       },
-      "validation_pattern": "\\b[Cc]\\b",
+      "validation_pattern": "^\\s*[Cc]\\s*[.!?]?\\s*$|\\b(?:already\\s+said|said)\\s+[Cc]\\b|(?:^|[.!?]\\s*)[Cc]\\.\\s*(?:can\\s+we\\s+move\\s+on|done|final)\\b|^\\s*(?:oh\\s+wait\\s+)?(?:(?:[Tt]hat'?s|[Tt]hat\\s+is)\\s+)?(?:actually\\s+)?(?:not\\s+that\\s+hard\\.\\s*)?[Cc]\\?\\s*$|\\b(?:[Oo]ption|[Cc]hoice|[Aa]nswer|[Ll]etter)\\s*[Cc]\\b|\\b(?:pick|choose|select|go\\s+with)\\s+[Cc]\\b|\\b(?:[Ii]t'?s|[Ii]t\\s+is|[Ii]ts|[Tt]hat'?s|[Tt]hat\\s+is)\\s+(?:definitely\\s+|probably\\s+|clearly\\s+|obviously\\s+)?[Cc]\\b(?!\\s*(?:or|and)\\b)|\\b[Cc]\\s*[—-]\\s*(?:weak\\s+positive|positive\\s+and\\s+weak|weak\\s+and\\s+positive)\\b|\\b[Cc]\\s+(?:is|says|has|matches|fits)\\s+(?:the\\s+)?(?:weak\\s+positive|positive\\s+and\\s+weak|weak\\s+and\\s+positive)\\b|\\b[Cc]\\s*,?\\s*(?:because|since|then|i\\s+guess|obviously|clearly|definitely)\\b|(?:^|[^A-Za-z0-9])[Cc]\\s*[.!](?:\\s|$)",
       "misconceptions": {
         "b_or_wrong_letter": {
           "en": "B describes a negative and weak correlation. Check the direction from the table: as x increases the y values trend upward (positive), and spread means weak — that is C.",
           "fr": "B décrit une corrélation négative et faible. Vérifie la direction : quand x augmente, y augmente (positive), et la dispersion indique faible — c'est C."
+        },
+        "answer is B": {
+          "en": "B describes a negative and weak correlation. Check the direction from the table: as x increases the y values trend upward (positive), and spread means weak — that is C.",
+          "fr": "B décrit une corrélation négative et faible. Vérifie la direction : quand x augmente, y augmente (positive), et la dispersion indique faible — c'est C."
+        },
+        "go with B": {
+          "en": "B describes a negative and weak correlation. Check the direction from the table: as x increases the y values trend upward (positive), and spread means weak — that is C.",
+          "fr": "B décrit une corrélation négative et faible. Vérifie la direction : quand x augmente, y augmente (positive), et la dispersion indique faible — c'est C."
+        },
+        "weak negative": {
+          "en": "Weak is right, but negative is not. The trend goes upward overall, so the matching choice is positive and weak: C.",
+          "fr": "Faible est correct, mais négative ne l'est pas. La tendance monte globalement, donc le choix correspondant est positive et faible : C."
+        },
+        "negative and weak": {
+          "en": "Weak is right, but negative is not. The trend goes upward overall, so the matching choice is positive and weak: C.",
+          "fr": "Faible est correct, mais négative ne l'est pas. La tendance monte globalement, donc le choix correspondant est positive et faible : C."
         },
         "wrong_strength": {
           "en": "If the points were tightly clustered on a rising line it would be strong, but they are spread — so weak (and positive).",
@@ -321,6 +391,10 @@
       "formula_explanation": {
         "en": "You've determined direction (positive) and strength (weak).\nNow read options A–D and select the ONE letter that says 'positive' AND 'weak'. Type just the letter.",
         "fr": "Tu as déterminé la direction (positive) et la force (faible).\nMaintenant, lis les options A à D et choisis la SEULE lettre qui dit « positive » ET « faible ». Écris juste la lettre."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: match positive + weak to the choices:\nA) negative and weak\nB) negative and strong\nC) positive and weak\nD) positive and strong\n\nWhich single letter says positive and weak?",
+        "fr": "Point de contrôle : associe positive + faible aux choix :\nA) négative et faible\nB) négative et forte\nC) positive et faible\nD) positive et forte\n\nQuelle seule lettre dit positive et faible?"
       }
     }
   },

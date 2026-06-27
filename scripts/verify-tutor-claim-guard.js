@@ -109,6 +109,28 @@ function main() {
   if (!g2a8.allow) { console.error(`FAIL s4q07 correction for option A should allow, got ${g2a8.reason?.code || 'guard block'}`); fails++; }
   else console.log('OK s4q07 allows option A correction');
 
+  const s4q08 = byId.s4q08;
+  const g2a9 = evaluateTutorReply(
+    'The points appear to be trending downward as x increases, so the correlation is negative.',
+    { cart: s4q08, activeStepId: 'understands_goal', locale: 'en' },
+  );
+  if (g2a9.allow) { console.error('FAIL s4q08 downward/negative tutor claim should block'); fails++; }
+  else console.log('OK s4q08 blocks downward/negative tutor claim');
+
+  const g2a10 = evaluateTutorReply(
+    'The source pattern trends upward overall, not downward. Direction first: positive.',
+    { cart: s4q08, activeStepId: 'understands_goal', locale: 'en' },
+  );
+  if (!g2a10.allow) { console.error(`FAIL s4q08 upward correction should allow, got ${g2a10.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q08 allows upward direction correction');
+
+  const g2a11 = evaluateTutorReply(
+    buildCartridgeTemplateReply(s4q08, 'identifies_answer', 'en'),
+    { cart: s4q08, activeStepId: 'identifies_answer', locale: 'en' },
+  );
+  if (!g2a11.allow) { console.error(`FAIL s4q08 final scaffold should not trigger ${g2a11.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q08 allows final choice scaffold');
+
   const s4q18 = byId.s4q18;
   const g2b = evaluateTutorReply(
     'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',

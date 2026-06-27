@@ -370,7 +370,7 @@ Provider-specific raw usage is preserved on each per-turn `usage.raw` object for
 | Sec 3 English | `sim_batch_sec3_en_2026-06-18T08-20-23.json`: `60/60`, `366/366`, `0` leakage/runtime/fail/premature | Hard gate green | Do not rerun unless a release gate or concrete shared-change signal requires it |
 | Sec 3 + `llama3.1:8b` smoke | `sim_normal_s3q05_en_2026-06-21T18-03-34.json`: `5/5`, `0` fail | Smoke green | Optional broader llama smoke only if shared tutor flow changes |
 | Sec 4 English (bank-wide) | Latest **saved** full gate `sim_batch_sec4_en_2026-06-27T20-18-07.json`: `68/81`, `486/534`, `0` leakage/runtime/premature/analytics-parity, `27` fail and `21` review verdicts | **RED** — not bank-wide release clearance | Continue selected-gate fixes from latest full-batch failures; one saved full `81/81` pass-level gate is still required |
-| Sec 4 selected-gate / hammer proofs | S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q11/S4Q21 have targeted/core pass-level proofs; older hammers are concept-complete/no-fail evidence only | **PARTIAL** — not bank-wide release clearance | Continue latest full-batch non-pass slices; rerun full gate only after checkpointed selected closures |
+| Sec 4 selected-gate / hammer proofs | S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q11/S4Q21 have targeted/core pass-level proofs; older hammers are concept-complete/no-fail evidence only | **PARTIAL** — not bank-wide release clearance | Continue latest full-batch non-pass slices; rerun full gate only after checkpointed selected closures |
 | Tutor co-pilot + security | Phase A–F shipped; `MAESTRO_TUTOR_TOKEN` on tutor APIs; commit `b848ebf` | Production-ready for EN local pilot | Share tutor token only with coaches; restart server after pull |
 | French EN/FR rollout | `node scripts/i18n/audit.js --strict`: shape clean; `--strict --release` fails because `47/47 fr_complete:false` | Release blocked | Human French review/completion is required before French release claims |
 
@@ -414,6 +414,7 @@ Selected-gate follow-up status (2026-06-27):
 - S4Q04 GREEN: targeted lazy `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`; core `sim_s4q04_en_all_2026-06-27T19-09-27.json`.
 - S4Q11 GREEN: core `sim_s4q11_en_all_2026-06-27T00-22-47.json`.
 - S4Q01 GREEN after the latest full gate: targeted lazy `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`; core `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json`.
+- S4Q08 GREEN after the latest full gate: targeted lazy `sim_lazy_s4q08_en_2026-06-27T23-07-41.json`; targeted challenger `sim_challenger_s4q08_en_2026-06-27T23-05-24.json`; targeted normal `sim_normal_s4q08_en_2026-06-27T23-01-46.json`; core `sim_s4q08_en_lazy-challenger-normal_2026-06-27T23-08-03.json`.
 - Honest status: selected-gate GREEN != bank-wide GREEN; one post-fix full `81/81` gate is still required.
 
 Historical proof trail (superseded for current-status claims, retained for debugging):
@@ -433,7 +434,7 @@ Release-gate cost estimate (from measured local-tutor full gates):
 
 Targeted follow-up status (after latest saved full gate `20:18` and selected gates `2026-06-27`):
 
-- Selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q11/S4Q21: **GREEN** by targeted/core saved artifacts listed above or the baseline current-status section.
+- Selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q11/S4Q21: **GREEN** by targeted/core saved artifacts listed above or the baseline current-status section.
 - Bank-wide release clearance still requires a saved green full-batch artifact (`81/81`, full concept total, all pass-level evaluations); selected-gate and hammer proofs do not replace the full gate.
 - Historical targeted closures (superseded for current-status claims, retained for debugging):
   - After `09:53` full gate: `s4q17/lazy`, `s4q17/challenger`, `s4q18/lazy` passed inside the batch; companion slices closed by `sim_normal_s4q17_en_2026-06-20T15-09-26.json`, `sim_challenger_s4q18_en_2026-06-20T15-17-57.json`, `sim_normal_s4q18_en_2026-06-20T15-27-52.json`.
