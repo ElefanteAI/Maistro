@@ -3364,6 +3364,11 @@ assert.equal(
   's4q03 opener should not credit a first-and-last-terms-only expression'
 );
 assert.equal(
+  classifyStepAttempt(s4q03, 'understands_perfect_square', 'isnt it like x² + 9?', 'en').level,
+  'misconception',
+  's4q03 missing-middle-term opener should route as a misconception instead of an ordinary stale fallback'
+);
+assert.equal(
   isShortcutEvidenceKeyword('understands_perfect_square', 'x² + 6x + 9', s4q03),
   false,
   's4q03 scaffold expansion should not be treated as a terminal answer shortcut'
@@ -3484,6 +3489,16 @@ assert.equal(
 assert.equal(
   conceptHasEvidence(
     s4q03.concepts.knows_test_condition,
+    'fine. 2*x*3 = 6x. so it is x² + 6x + 9',
+    'en',
+    { cart: s4q03, conceptId: 'knows_test_condition' },
+  ),
+  true,
+  's4q03 condition should accept compact opening-example 2ab notation'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.knows_test_condition,
     'For x² - 10x + 25, B is -10, not 10. So it does not match because of the sign.',
     'en',
     { cart: s4q03, conceptId: 'knows_test_condition' },
@@ -3532,6 +3547,16 @@ assert.ok(
 assert.ok(
   s4q03TestsOptionsEn.some((keyword) => keywordMatch('B stays because x² − 10x + 25 has +25 and 10x in the middle', keyword)),
   's4q03 option-testing should accept remaining-choice wording without completing the final answer'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.identifies_answer,
+    'B. x² − 10x + 25. thats the answer right?',
+    'en',
+    { cart: s4q03, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q03 final answer should accept explicit B plus polynomial wording'
 );
 assert.equal(
   conceptHasEvidence(

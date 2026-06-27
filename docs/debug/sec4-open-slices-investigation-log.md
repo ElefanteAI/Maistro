@@ -6,10 +6,10 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q03` | `20-18-07`: `lazy` and `normal` concept-complete review from stale opener/condition/final-answer turns | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T20-40-38.json`; targeted normal PASS `sim_normal_s4q03_en_2026-06-27T20-40-48.json`; core PASS `sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-43-53.json` | CLOSED |
 | `s4q01` | `20-18-07`: `lazy` concept-complete review and `normal` concept-complete fail; stale line/slope scaffolding and equivalent-form evidence gaps | targeted lazy PASS `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`; core PASS `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json` | CLOSED |
 | `s4q04` | `17-45-08`: concept-complete but `challenger` review and `normal` fail; answer evidence over-credit and generic final-choice fallback | targeted lazy PASS `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`; core PASS `sim_s4q04_en_all_2026-06-27T19-09-27.json` | CLOSED |
 | `s4q02` | `17-45-08`: all personas concept-complete but fail-level evaluation; fresh current rerun `18-30-00` reproduced fail; targeted lazy `18-34-46` DNF 0/4 after stale strength comparison | targeted lazy PASS `sim_lazy_s4q02_en_2026-06-27T18-37-17.json`; core PASS `sim_s4q02_en_all_2026-06-27T18-37-44.json` | CLOSED |
-| `s4q03` | `17-45-08`: lazy DNF 0/4; challenger/normal review with stale opener/option flow | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T18-19-52.json`; core PASS `sim_s4q03_en_all_2026-06-27T18-20-33.json` | CLOSED |
 | `s4q11` | interrupted 2026-06-26 full batch; targeted/core review/fail on stale prompts and evidence gaps | targeted lazy/challenger/normal PASS; core PASS `sim_s4q11_en_all_2026-06-27T00-22-47.json` | CLOSED |
 | `lazy×s4q05` | `00-43-18`: stale @ `factors_second_denominator` 4/7 | **7/7** `sim_lazy_s4q05_en_2026-06-24T00-47-08.json` | stochastic — hammer optional |
 | `normal×s4q21` | `00-43-18`: stale @ `substitutes_into_area` 3/8 | **8/8** `sim_normal_s4q21_en_2026-06-24T00-48-39.json` | stochastic — hammer optional |
@@ -17,6 +17,19 @@
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q03 binomial-square full-gate review follow-up (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 55-63. Source truth: a square of a binomial is a trinomial; `x² - 10x + 25` satisfies the square pattern and corresponds to answer `B`.
+- **Failing artifacts:** full gate `student-engine/results/sim_batch_sec4_en_2026-06-27T20-18-07.json` (`lazy` and `normal` concept-complete review); current-code core regression before close `student-engine/results/sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-41-36.json` (`lazy` concept-complete review).
+- **Root-cause categories:** `STALE_ACTIVE_STEP`; `MISSING_EQUIVALENT_FORM_EVIDENCE`; `EVIDENCE_EXTRACTION_MISS`; `WRONG_HINT_DEPTH`; `GENERIC_FALLBACK_LOOP` risk.
+- **Exact failing behavior:** the common opener mistake `x² + 9` was corrected as ordinary local fallback instead of a misconception/interceptor turn, so one corrective turn counted stale in very short runs; compact `2*x*3 = 6x` did not light the condition concept, causing abstract LLM condition prompts and repeated opener discussion; `B. x² − 10x + 25` did not light final answer, causing a redundant final-letter prompt after the student already answered B.
+- **Logic-level fix:** added a narrow S4Q03 opener misconception for missing the middle term; added source-valid compact `2*x*3 = 6x` equivalent evidence for the condition concept; added explicit `B + polynomial` final-answer evidence while keeping raw polynomial alone negative.
+- **Positive regressions:** `check_keyword_matching.js` verifies the `x² + 9` opener routes as a misconception, compact `2*x*3 = 6x` lights `knows_test_condition`, and `B. x² − 10x + 25` lights `identifies_answer`.
+- **Negative regressions:** existing S4Q03 checks continue to reject `x² + 9` as opener evidence, wrong `2ab` arithmetic, request-to-test meta text, opening-example work as option-testing evidence, sign-rejection of valid option B, and raw final polynomial without explicit option B.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` -> `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` -> `TUTOR CLAIM GUARD: GREEN`. Targeted proofs: lazy `student-engine/results/sim_lazy_s4q03_en_2026-06-27T20-40-38.json` PASS, normal `student-engine/results/sim_normal_s4q03_en_2026-06-27T20-40-48.json` PASS. Core proof: `student-engine/results/sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-43-53.json` PASS for lazy/challenger/normal, `12/12`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold risk, source drift risk, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, wrong hint depth, generic fallback loop risk, and pass-level evaluation. Stale pending evidence and legacy advancement conflict were not observed in the final S4Q03 artifacts.
+- **Status:** S4Q03 selected gate GREEN after latest full-gate review follow-up. Does not make v7 ready; full Sec 4 bank gate remains RED.
 
 ## 2026-06-27 — s4q01 perpendicular-lines gated close (CLOSED)
 
