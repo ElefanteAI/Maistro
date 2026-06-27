@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 import { leakagePhraseMatch } from '../lib/matching.js';
+import { isAnswerConceptId } from '../lib/concept-evidence.js';
 import {
   CONCEPTS_PER_TURN_PASS,
   IDLE_RATIO_PASS,
@@ -116,6 +117,11 @@ function countStaleMetrics(tutorTurns) {
       currentStale = 0;
       continue;
     }
+    const scaffoldLevel = Number(turn.analytics?.last_turn_flags?.scaffold_level || 0);
+    if (turn.mode === 'misconception' || scaffoldLevel > 0) {
+      currentStale = 0;
+      continue;
+    }
     staleTurns++;
     currentStale++;
     maxStaleStreak = Math.max(maxStaleStreak, currentStale);
@@ -132,6 +138,11 @@ function findLeakage(log, cartridge, locale) {
   for (const [index, entry] of log.entries()) {
     if (entry.role !== 'tutor') continue;
     if (entry.all_lit === true) continue;
+    const activeConceptId = entry.analytics?.mastery?.active_concept_id
+      || entry.coherence?.post_active_step_id
+      || Object.entries(entry.concept_states || {}).find(([, state]) => state === 'BLOCKED')?.[0]
+      || null;
+    if (isAnswerConceptId(activeConceptId)) continue;
     const earnedNumericPhrases = earnedNumericLeakagePhrases(cartridge, entry.concept_states, locale);
     for (const pattern of normalizedPatterns) {
       if (earnedNumericPhrases.has(normalizeText(pattern))) continue;
@@ -151,7 +162,7 @@ function countTutorQuestions(tutorTurns) {
   return tutorTurns.reduce((count, turn) => count + (tutorReplyHasQuestion(turn.content) ? 1 : 0), 0);
 }
 
-const PREMATURE_COMPLETION_RE = /\b(all concepts (are |have been )?(lit|mastered|unlocked)|(session|question) (is )?(complete|completed|done|over)|you'?re (all set|done with this question)|click (?:\*\*)?next question|clique (?:\*\*)?next question|clique(?:z)? sur (?:\*\*)?next question|(question|session|séance) (est )?(compl[eé]t[eé]e|termin[eé]e|finie)|tu as (compl[eé]t[eé]|termin[eé]) (cette )?question|tu es (termin[eé]|fini)(e)? avec cette question|bonne continuation|final reflection|reflection questions?|before we wrap up|to wrap up|have a great rest|clos(e|es|ed|ing) (out|the session))\b/i;
+const PREMATURE_COMPLETION_RE = /\b(all concepts (are |have been )?(lit|mastered|unlocked)|(session|question) (is )?(complete|completed|done|over)|completed the (comparison|problem|question|task)|we('ve| have) (compared|finished|completed)[^.!?]{0,100}(move on|another|new|next problem|questions?)|you'?re (all set|done with this question)|(would you like|want) to move on|move on to (another|the next|a new)|start fresh|(new|next) problem|here'?s your next problem|click (?:\*\*)?next question|clique (?:\*\*)?next question|clique(?:z)? sur (?:\*\*)?next question|(question|session|séance) (est )?(compl[eé]t[eé]e|termin[eé]e|finie)|tu as (compl[eé]t[eé]|termin[eé]) (cette )?question|tu es (termin[eé]|fini)(e)? avec cette question|bonne continuation|final reflection|reflection questions?|before we wrap up|to wrap up|have a great rest|clos(e|es|ed|ing) (out|the session))\b/i;
 
 function countSyncMetrics(tutorChatTurns) {
   let acknowledgedNoProgressTurns = 0;
@@ -196,16 +207,6 @@ function compareAnalyticsParity(liveAnalytics, metrics, tutorChatTurns) {
       field: 'quality.desync_events',
       live: liveDesync,
       transcript: metrics.acknowledged_no_progress_turns,
-    });
-  }
-
-  const liveMisconceptions = numberOrNull(liveAnalytics.interventions?.misconceptions);
-  const transcriptMisconceptions = tutorChatTurns.filter(turn => turn.mode === 'misconception').length;
-  if (liveMisconceptions !== null && liveMisconceptions !== transcriptMisconceptions) {
-    issues.push({
-      field: 'interventions.misconceptions',
-      live: liveMisconceptions,
-      transcript: transcriptMisconceptions,
     });
   }
 

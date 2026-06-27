@@ -201,6 +201,20 @@
       "depends_on": [],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
+      "proportion_validation": {
+        "type": "trig_ratio",
+        "fn": "sin",
+        "angle": [
+          "70"
+        ],
+        "numerator": [
+          "64",
+          "NP"
+        ],
+        "denominator": [
+          "JP"
+        ]
+      },
       "formula_explanation": {
         "en": "In triangle JNP, N is a right angle, so JP is the hypotenuse. The 64 cm side NP is opposite the 70° angle, so sin(70°) = 64/JP and JP = 64/sin(70°) ≈ 68.11 cm.",
         "fr": "Dans le triangle JNP, N est un angle droit, donc JP est l'hypoténuse. Le côté NP de 64 cm est opposé à l'angle de 70°, donc sin(70°) = 64/JP et JP = 64/sin(70°) ≈ 68,11 cm."
@@ -372,6 +386,7 @@
       ],
       "state": "UNLIT",
       "llm_judge_requires_evidence": true,
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "Angle NPJ = 180−90−70 = 20°.\nArea(JNP) = (64)(68.11)sin(20°)/2 ≈ 745.44 cm².",
         "fr": "Angle NPJ = 180−90−70 = 20°.\nAire(JNP) = (64)(68,11)sin(20°)/2 ≈ 745,44 cm²."
@@ -567,6 +582,7 @@
       ],
       "state": "UNLIT",
       "llm_judge_requires_evidence": true,
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "Triangle VTS: the 60° angle is at V, between VT and VS. Since T is a right angle, angle VST = 180−90−60 = 30°. TV = 45 cm is opposite 30°, so VS = 2×TV = 90 cm.\nArea = (45)(90)sin(60°)/2 ≈ 1753.70 cm².",
         "fr": "Triangle VTS : l'angle de 60° est en V, entre VT et VS. Comme T est un angle droit, l'angle VST = 180−90−60 = 30°. TV = 45 cm est opposé à 30°, donc VS = 2×TV = 90 cm.\nAire = (45)(90)sin(60°)/2 ≈ 1753,70 cm²."
@@ -609,13 +625,25 @@
           "en": "TS ≈ 26 comes from multiplying by tan(30°). Since tan(30°) = VT/TS, TS should be 45/tan(30°) ≈ 77.9.",
           "fr": "TS ≈ 26 vient de la multiplication par tan(30°). Comme tan(30°) = VT/TS, TS devrait être 45/tan(30°) ≈ 77,9."
         },
+        "ts ≈ 25.57": {
+          "en": "TS ≈ 25.57 comes from multiplying by tan(30°). Since tan(30°) = VT/TS, TS should be 45/tan(30°) ≈ 77.9, or use VS = 90 with the included 60° angle.",
+          "fr": "TS ≈ 25,57 vient de la multiplication par tan(30°). Comme tan(30°) = VT/TS, TS devrait être 45/tan(30°) ≈ 77,9, ou utilise VS = 90 avec l'angle compris de 60°."
+        },
         "1/2 * 45 * 26": {
           "en": "That area uses TS ≈ 26, which comes from the wrong tangent operation. Use TS ≈ 77.9 with base VT = 45, or use VS = 90 and the included 60° angle.",
           "fr": "Cette aire utilise TS ≈ 26, qui vient d'une mauvaise opération avec la tangente. Utilise TS ≈ 77,9 avec la base VT = 45, ou utilise VS = 90 et l'angle compris de 60°."
         },
+        "0.5 * 45 * 25.57": {
+          "en": "That area uses TS ≈ 25.57, which comes from the wrong tangent operation. Use VS = 90 and the included 60° angle: Area(VTS) ≈ 1753.70 cm².",
+          "fr": "Cette aire utilise TS ≈ 25,57, qui vient d'une mauvaise opération avec la tangente. Utilise VS = 90 et l'angle compris de 60° : Aire(VTS) ≈ 1 753,70 cm²."
+        },
         "area vts = 585": {
           "en": "585 is based on TS ≈ 26. Recheck the tangent ratio: tan(30°) = VT/TS, so TS = 45/tan(30°) ≈ 77.9 and Area(VTS) is about 1753.70 cm².",
           "fr": "585 est basé sur TS ≈ 26. Revérifie le rapport de tangente : tan(30°) = VT/TS, donc TS = 45/tan(30°) ≈ 77,9 et Aire(VTS) vaut environ 1 753,70 cm²."
+        },
+        "575.3": {
+          "en": "575.3 is based on TS ≈ 25.57 from the wrong tangent operation. Use VS = 90 and the included 60° angle, so Area(VTS) ≈ 1753.70 cm².",
+          "fr": "575,3 est basé sur TS ≈ 25,57 à partir d'une mauvaise opération avec la tangente. Utilise VS = 90 et l'angle compris de 60°, donc Aire(VTS) ≈ 1 753,70 cm²."
         },
         "angle at s is 60": {
           "en": "Check the source diagram orientation: in triangle VTS, the 60° angle is at V. The angle at S is 30°.",
@@ -718,6 +746,7 @@
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "Group 1 total: 745.44 + 1753.70 = 2499.14 cm².",
         "fr": "Total du groupe 1 : 745,44 + 1753,70 = 2499,14 cm²."
@@ -755,6 +784,18 @@
         "group 1 is 3894.8": {
           "en": "3894.8 uses an incorrect JNP area. Group 1 should use Area(JNP) ≈ 745.44 and Area(VTS) ≈ 1753.70, giving about 2499.14 cm².",
           "fr": "3894,8 utilise une aire de JNP incorrecte. Le groupe 1 doit utiliser Aire(JNP) ≈ 745,44 et Aire(VTS) ≈ 1753,70, ce qui donne environ 2499,14 cm²."
+        },
+        "triangle jpv 60° at v": {
+          "en": "The 60° angle belongs to triangle VTS, not triangle JPV. For now, finish Group 1: Area(JNP) + Area(VTS) ≈ 2499.14 cm².",
+          "fr": "L'angle de 60° appartient au triangle VTS, pas au triangle JPV. Pour l'instant, termine le groupe 1 : Aire(JNP) + Aire(VTS) ≈ 2499,14 cm²."
+        },
+        "for triangle jpv: 60° at v": {
+          "en": "The 60° angle belongs to triangle VTS, not triangle JPV. For now, finish Group 1: Area(JNP) + Area(VTS) ≈ 2499.14 cm².",
+          "fr": "L'angle de 60° appartient au triangle VTS, pas au triangle JPV. Pour l'instant, termine le groupe 1 : Aire(JNP) + Aire(VTS) ≈ 2499,14 cm²."
+        },
+        "60° at v in triangle jpv": {
+          "en": "The 60° angle belongs to triangle VTS, not triangle JPV. For now, finish Group 1: Area(JNP) + Area(VTS) ≈ 2499.14 cm².",
+          "fr": "L'angle de 60° appartient au triangle VTS, pas au triangle JPV. Pour l'instant, termine le groupe 1 : Aire(JNP) + Aire(VTS) ≈ 2499,14 cm²."
         }
       },
       "recovery_scaffold": {
@@ -805,6 +846,7 @@
       ],
       "state": "UNLIT",
       "llm_judge_requires_evidence": true,
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "Triangle VPS: the 32° angle is at S (angle VSP), between VS and SP. Area = (VS)(SP)sin(32°)/2 = (90)(70)sin(32°)/2 ≈ 1669.25 cm².",
         "fr": "Triangle VPS : l'angle de 32° est en S (angle VSP), entre VS et SP. Aire = (VS)(SP)sin(32°)/2 = (90)(70)sin(32°)/2 ≈ 1669,25 cm²."
@@ -817,6 +859,16 @@
         "expected": 1669.25,
         "tolerance": 10,
         "feedback_if_wrong": "Area = (90)(70)sin(32°)/2 ≈ 1669.25"
+      },
+      "misconceptions": {
+        "angle vsj": {
+          "en": "J is not part of triangle VPS. For Area(VPS), use angle VSP at S: 32°.",
+          "fr": "J ne fait pas partie du triangle VPS. Pour Aire(VPS), utilise l'angle VSP en S : 32°."
+        },
+        "vsj in triangle vps": {
+          "en": "Triangle VPS uses points V, P, and S only. The included angle between VS and SP is angle VSP = 32°.",
+          "fr": "Le triangle VPS utilise seulement les points V, P et S. L'angle compris entre VS et SP est l'angle VSP = 32°."
+        }
       }
     },
     "sets_up_jpv_path": {
@@ -947,6 +999,7 @@
         "area_JNP"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "To finish triangle JPV, first find PV with the cosine law in triangle VPS: PV ≈ 48.11 cm. Then use sine law in triangle JPV: sin(VJP)/48.11 = sin(96°)/68.11, so VJP ≈ 44.63°.",
         "fr": "Pour terminer le triangle JPV, trouve d'abord PV avec la loi des cosinus dans le triangle VPS : PV ≈ 48,11 cm. Ensuite, utilise la loi des sinus dans le triangle JPV : sin(VJP)/48,11 = sin(96°)/68,11, donc VJP ≈ 44,63°."
@@ -984,6 +1037,46 @@
           "en": "PV is not the 90 cm side; VS is 90 cm. Find PV with the cosine law first: PV ≈ 48.11 cm.",
           "fr": "PV n'est pas le côté de 90 cm; VS mesure 90 cm. Trouve d'abord PV avec la loi des cosinus : PV ≈ 48,11 cm."
         },
+        "vp² = vs² + sp²": {
+          "en": "Triangle VPS is not right-angled, so do not use Pythagorean theorem. Use the cosine law with the included 32° angle: PV² = 90² + 70² − 2(90)(70)cos(32°), so PV ≈ 48.11 cm.",
+          "fr": "Le triangle VPS n'est pas rectangle, donc n'utilise pas le théorème de Pythagore. Utilise la loi des cosinus avec l'angle compris de 32° : PV² = 90² + 70² − 2(90)(70)cos(32°), donc PV ≈ 48,11 cm."
+        },
+        "pv² = vs² + sp²": {
+          "en": "Triangle VPS is not right-angled, so do not use Pythagorean theorem. Use the cosine law with the included 32° angle: PV² = 90² + 70² − 2(90)(70)cos(32°), so PV ≈ 48.11 cm.",
+          "fr": "Le triangle VPS n'est pas rectangle, donc n'utilise pas le théorème de Pythagore. Utilise la loi des cosinus avec l'angle compris de 32° : PV² = 90² + 70² − 2(90)(70)cos(32°), donc PV ≈ 48,11 cm."
+        },
+        "vp^2 = vs^2 + sp^2": {
+          "en": "Triangle VPS is not right-angled, so do not use Pythagorean theorem. Use the cosine law with the included 32° angle: PV² = 90² + 70² − 2(90)(70)cos(32°), so PV ≈ 48.11 cm.",
+          "fr": "Le triangle VPS n'est pas rectangle, donc n'utilise pas le théorème de Pythagore. Utilise la loi des cosinus avec l'angle compris de 32° : PV² = 90² + 70² − 2(90)(70)cos(32°), donc PV ≈ 48,11 cm."
+        },
+        "pv^2 = vs^2 + sp^2": {
+          "en": "Triangle VPS is not right-angled, so do not use Pythagorean theorem. Use the cosine law with the included 32° angle: PV² = 90² + 70² − 2(90)(70)cos(32°), so PV ≈ 48.11 cm.",
+          "fr": "Le triangle VPS n'est pas rectangle, donc n'utilise pas le théorème de Pythagore. Utilise la loi des cosinus avec l'angle compris de 32° : PV² = 90² + 70² − 2(90)(70)cos(32°), donc PV ≈ 48,11 cm."
+        },
+        "sqrt(13000": {
+          "en": "sqrt(13000) comes from dropping the cosine-law term. For PV, use PV² = 90² + 70² − 2(90)(70)cos(32°), giving PV ≈ 48.11 cm.",
+          "fr": "sqrt(13000) vient de l'oubli du terme de la loi des cosinus. Pour PV, utilise PV² = 90² + 70² − 2(90)(70)cos(32°), ce qui donne PV ≈ 48,11 cm."
+        },
+        "square root of 13000": {
+          "en": "sqrt(13000) comes from dropping the cosine-law term. For PV, use PV² = 90² + 70² − 2(90)(70)cos(32°), giving PV ≈ 48.11 cm.",
+          "fr": "sqrt(13000) vient de l'oubli du terme de la loi des cosinus. Pour PV, utilise PV² = 90² + 70² − 2(90)(70)cos(32°), ce qui donne PV ≈ 48,11 cm."
+        },
+        "pv = 114": {
+          "en": "PV is not about 114 cm; that result ignores the 32° angle. With cosine law, PV ≈ 48.11 cm.",
+          "fr": "PV n'est pas environ 114 cm; ce résultat ignore l'angle de 32°. Avec la loi des cosinus, PV ≈ 48,11 cm."
+        },
+        "pv ≈ 114": {
+          "en": "PV is not about 114 cm; that result ignores the 32° angle. With cosine law, PV ≈ 48.11 cm.",
+          "fr": "PV n'est pas environ 114 cm; ce résultat ignore l'angle de 32°. Avec la loi des cosinus, PV ≈ 48,11 cm."
+        },
+        "vp = 114": {
+          "en": "PV is not about 114 cm; that result ignores the 32° angle. With cosine law, PV ≈ 48.11 cm.",
+          "fr": "PV n'est pas environ 114 cm; ce résultat ignore l'angle de 32°. Avec la loi des cosinus, PV ≈ 48,11 cm."
+        },
+        "vp ≈ 114": {
+          "en": "PV is not about 114 cm; that result ignores the 32° angle. With cosine law, PV ≈ 48.11 cm.",
+          "fr": "PV n'est pas environ 114 cm; ce résultat ignore l'angle de 32°. Avec la loi des cosinus, PV ≈ 48,11 cm."
+        },
         "96° is at J": {
           "en": "The source route uses the 96° angle in triangle JPV with JP opposite it. Keep the source orientation and find angle JPV ≈ 39.37°.",
           "fr": "La démarche source utilise l'angle de 96° dans le triangle JPV avec JP en face. Garde l'orientation de la source et trouve l'angle JPV ≈ 39,37°."
@@ -1011,6 +1104,26 @@
         "jpv ≈ 44.6": {
           "en": "44.6° is angle VJP at J, not angle JPV at P. Use angle JPV = 180 − 96 − 44.6 ≈ 39.4°.",
           "fr": "44,6° est l'angle VJP en J, pas l'angle JPV en P. Utilise angle JPV = 180 − 96 − 44,6 ≈ 39,4°."
+        },
+        "included angle is VJP": {
+          "en": "VJP is the angle at J, but the sides JP and PV meet at P. For Area(JPV), the included angle is angle JPV ≈ 39.37°.",
+          "fr": "VJP est l'angle en J, mais les côtés JP et PV se rencontrent en P. Pour Aire(JPV), l'angle compris est angle JPV ≈ 39,37°."
+        },
+        "included angle is 44.63": {
+          "en": "44.63° is angle VJP at J, not the included angle between JP and PV. Use angle JPV = 180 − 96 − 44.63 ≈ 39.37°.",
+          "fr": "44,63° est l'angle VJP en J, pas l'angle compris entre JP et PV. Utilise angle JPV = 180 − 96 − 44,63 ≈ 39,37°."
+        },
+        "included angle between jp and pv is vjp": {
+          "en": "VJP is at J, but JP and PV meet at P. The included angle between JP and PV is angle JPV ≈ 39.37°.",
+          "fr": "VJP est en J, mais JP et PV se rencontrent en P. L'angle compris entre JP et PV est angle JPV ≈ 39,37°."
+        },
+        "included angle between sides jp and pv is vjp": {
+          "en": "VJP is at J, but JP and PV meet at P. The included angle between JP and PV is angle JPV ≈ 39.37°.",
+          "fr": "VJP est en J, mais JP et PV se rencontrent en P. L'angle compris entre JP et PV est angle JPV ≈ 39,37°."
+        },
+        "included angle between sides jp and pv which is vjp": {
+          "en": "VJP is at J, but JP and PV meet at P. The included angle between JP and PV is angle JPV ≈ 39.37°.",
+          "fr": "VJP est en J, mais JP et PV se rencontrent en P. L'angle compris entre JP et PV est angle JPV ≈ 39,37°."
         }
       }
     },
@@ -1113,6 +1226,7 @@
         "sets_up_jpv_path"
       ],
       "state": "UNLIT",
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "For Area(JPV), JP and PV meet at P, so the included angle is angle JPV. The 96° angle is at V, opposite JP. Use the sine law first: sin(VJP)/48.11 = sin(96°)/68.11, so VJP ≈ 44.63°, then angle JPV ≈ 39.37°.",
         "fr": "Pour Aire(JPV), JP et PV se rencontrent en P, donc l'angle compris est l'angle JPV. L'angle de 96° est en V, opposé à JP. Utilise d'abord la loi des sinus : sin(VJP)/48,11 = sin(96°)/68,11, donc VJP ≈ 44,63°, puis angle JPV ≈ 39,37°."
@@ -1161,6 +1275,34 @@
         "0.5 * 68.1 * 48 * sin96": {
           "en": "That uses the 96° angle at V as if it were between JP and PV. JP and PV meet at P, so find angle JPV first.",
           "fr": "Cela utilise l'angle de 96° en V comme s'il était entre JP et PV. JP et PV se rencontrent en P, donc trouve d'abord angle JPV."
+        },
+        "180 - (90 + 44.63)": {
+          "en": "The 90° angle is not in triangle JPV. Use the two known JPV angles: angle JPV = 180 − 96 − 44.63 ≈ 39.37°.",
+          "fr": "L'angle de 90° n'est pas dans le triangle JPV. Utilise les deux angles connus de JPV : angle JPV = 180 − 96 − 44,63 ≈ 39,37°."
+        },
+        "180 - 90 - 44.63": {
+          "en": "The 90° angle is not in triangle JPV. Use angle JPV = 180 − 96 − 44.63 ≈ 39.37°.",
+          "fr": "L'angle de 90° n'est pas dans le triangle JPV. Utilise angle JPV = 180 − 96 − 44,63 ≈ 39,37°."
+        },
+        "90 + 44.63": {
+          "en": "Do not use 90° for triangle JPV. The known angles are 96° at V and VJP ≈ 44.63°, so JPV ≈ 39.37°.",
+          "fr": "N'utilise pas 90° pour le triangle JPV. Les angles connus sont 96° en V et VJP ≈ 44,63°, donc JPV ≈ 39,37°."
+        },
+        "sin(44.63": {
+          "en": "44.63° is angle VJP at J, not angle JPV at P. For Area(JPV), use angle JPV = 180 − 96 − 44.63 ≈ 39.37°.",
+          "fr": "44,63° est l'angle VJP en J, pas l'angle JPV en P. Pour Aire(JPV), utilise angle JPV = 180 − 96 − 44,63 ≈ 39,37°."
+        },
+        "sin44.63": {
+          "en": "44.63° is angle VJP at J, not angle JPV at P. For Area(JPV), use angle JPV ≈ 39.37°.",
+          "fr": "44,63° est l'angle VJP en J, pas l'angle JPV en P. Pour Aire(JPV), utilise angle JPV ≈ 39,37°."
+        },
+        "have the areas of triangles vps and jpv": {
+          "en": "Area(JPV) is not known yet. First identify angle JPV ≈ 39.37°, then calculate Area(JPV).",
+          "fr": "Aire(JPV) n'est pas encore connue. Identifie d'abord angle JPV ≈ 39,37°, puis calcule Aire(JPV)."
+        },
+        "we have the areas of vps and jpv": {
+          "en": "Area(JPV) is not known yet. First identify angle JPV ≈ 39.37°, then calculate Area(JPV).",
+          "fr": "Aire(JPV) n'est pas encore connue. Identifie d'abord angle JPV ≈ 39,37°, puis calcule Aire(JPV)."
         }
       }
     },
@@ -1228,6 +1370,7 @@
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
+      "force_cartridge_template": true,
       "formula_explanation": {
         "en": "Cosine law: PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314.59 → PV ≈ 48.11 cm.\nThe 96° angle is at V (angle JVP), opposite side JP, so it is not the included angle between JP and PV.\nSine law: sin(VJP)/48.11 = sin(96°)/68.11 → VJP ≈ 44.63°.\nAngle JPV = 180−96−44.63 = 39.37°.\nArea = (68.11)(48.11)sin(39.37°)/2 ≈ 1039.27 cm².",
         "fr": "Loi des cosinus : PV² = 70² + 90² − 2(70)(90)cos(32°) ≈ 2314,59 → PV ≈ 48,11 cm.\nL'angle de 96° est en V (angle JVP), opposé au côté JP; ce n'est donc pas l'angle compris entre JP et PV.\nLoi des sinus : sin(VJP)/48,11 = sin(96°)/68,11 → VJP ≈ 44,63°.\nAngle JPV = 180−96−44,63 = 39,37°.\nAire = (68,11)(48,11)sin(39,37°)/2 ≈ 1039,27 cm²."
@@ -1281,6 +1424,18 @@
         "1451.1": {
           "en": "1451.1 comes from the wrong included angle. With source angle JPV ≈ 39.37°, Area(JPV) is about 1039 cm².",
           "fr": "1451,1 vient du mauvais angle compris. Avec l'angle source JPV ≈ 39,37°, Aire(JPV) vaut environ 1 039 cm²."
+        },
+        "1150": {
+          "en": "1150 comes from using angle VJP (44.63°) as the included area angle. JP and PV meet at P, so use angle JPV ≈ 39.37°; Area(JPV) is about 1039 cm².",
+          "fr": "1150 vient de l'utilisation de l'angle VJP (44,63°) comme angle compris pour l'aire. JP et PV se rencontrent en P, donc utilise angle JPV ≈ 39,37°; Aire(JPV) vaut environ 1 039 cm²."
+        },
+        "68.11 * 48.11 * sin(44.63": {
+          "en": "44.63° is angle VJP at J, not the included angle between JP and PV. Use sin(39.37°) for Area(JPV).",
+          "fr": "44,63° est l'angle VJP en J, pas l'angle compris entre JP et PV. Utilise sin(39,37°) pour Aire(JPV)."
+        },
+        "68.1 * 48.1 * sin44.63": {
+          "en": "44.63° is angle VJP at J, not the included angle between JP and PV. Use sin(39.37°) for Area(JPV).",
+          "fr": "44,63° est l'angle VJP en J, pas l'angle compris entre JP et PV. Utilise sin(39,37°) pour Aire(JPV)."
         },
         "vp is 70": {
           "en": "The 70 cm label is PS, not VP. For triangle JPV, first find PV from triangle VPS using VS = 90, PS = 70, and the included 32° angle.",
@@ -1465,6 +1620,7 @@
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
+      "force_cartridge_template": true,
       "auto_celebrate": {
         "en": "Nailed it! Area(JPV + VPS) ≈ 2708.52 cm² > Area(JNP + VTS) ≈ 2499.14 cm². Epic multi-triangle solve!",
         "fr": "Tout bon! Aire(JPV + VPS) ≈ 2708,52 cm² > Aire(JNP + VTS) ≈ 2499,14 cm². Belle résolution multi-triangle!"

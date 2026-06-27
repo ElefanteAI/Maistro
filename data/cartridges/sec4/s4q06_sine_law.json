@@ -167,6 +167,12 @@
     "applies_inverse_sine",
     "identifies_answer"
   ],
+  "evidence_implications": [
+    {
+      "child": "substitutes_values",
+      "parent": "recalls_sine_law"
+    }
+  ],
   "concepts": {
     "understands_goal": {
       "description": {
@@ -220,6 +226,7 @@
         "en": "recalls the sine-law side/opposite-angle relationship",
         "fr": "se rappelle la relation côté/angle opposé de la loi des sinus"
       },
+      "force_cartridge_template": true,
       "evidence_keywords": {
         "en": [
           "sine law",
@@ -227,6 +234,12 @@
           "law of sines",
           "a/sina",
           "b/sinb",
+          "BC/sin(A) = AC/sin(B)",
+          "BC / sin(A) = AC / sin(B)",
+          "AC is opposite B",
+          "BC is opposite A",
+          "side a for angle A",
+          "side b for angle B",
           "a over sin a",
           "side over sine",
           "opposite angle",
@@ -237,6 +250,12 @@
           "règle des sinus",
           "a/sinA",
           "b/sinB",
+          "BC/sin(A) = AC/sin(B)",
+          "BC / sin(A) = AC / sin(B)",
+          "AC est opposé à B",
+          "BC est opposé à A",
+          "côté a pour l'angle A",
+          "côté b pour l'angle B",
           "a sur sin A",
           "côté sur sinus",
           "angle opposé",
@@ -248,8 +267,12 @@
       ],
       "state": "BLOCKED",
       "formula_explanation": {
-        "en": "Sine Law: a/sin(A) = b/sin(B) = c/sin(C)\n\nUse when you have a side-angle pair (a side and its OPPOSITE angle).",
-        "fr": "Loi des sinus : a/sin(A) = b/sin(B) = c/sin(C)\n\nOn l’utilise quand on a une paire côté-angle (un côté et son angle OPPOSÉ)."
+        "en": "Sine Law: a/sin(A) = b/sin(B) = c/sin(C)\n\nFrom the diagram: BC = 120 is opposite ∠A, and AC = 128 is opposite ∠B = 126°.",
+        "fr": "Loi des sinus : a/sin(A) = b/sin(B) = c/sin(C)\n\nD'après le diagramme : BC = 120 est opposé à ∠A, et AC = 128 est opposé à ∠B = 126°."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: use the two known opposite pairs from the diagram, not side AB. Write the proportion with BC = 120 opposite ∠A and AC = 128 opposite ∠B = 126°.",
+        "fr": "Point de contrôle : utilise les deux paires opposées connues du diagramme, pas le côté AB. Écris la proportion avec BC = 120 opposé à ∠A et AC = 128 opposé à ∠B = 126°."
       }
     },
     "substitutes_values": {
@@ -257,18 +280,55 @@
         "en": "substitutes a=120, b=128, B=126° into the sine law",
         "fr": "substitue a=120, b=128, B=126° dans la loi des sinus"
       },
+      "force_cartridge_template": true,
       "evidence_keywords": {
         "en": [
-          "120",
-          "128",
-          "126",
-          "sin 126"
+          "120/sin(A) = 128/sin(126)",
+          "120 / sin(A) = 128 / sin(126)",
+          "120/sin(A) = 128/0.809",
+          "120 / sin(A) = 128 / 0.809",
+          "120 over sin A equals 128 over sin 126",
+          "120/sin(A) = 128/sin(126°)",
+          "sinA / 120 = sin126 / 128",
+          "sin(A) / 120 = sin(126) / 128",
+          "sinA / 120 = sin126° / 128",
+          "sin(A) / 120 = sin(126°) / 128",
+          "sinA = (120 * sin126) / 128",
+          "sin(A) = (120 * sin(126)) / 128",
+          "sinA = (120 * sin126°) / 128",
+          "sin(A) = (120 * sin(126°)) / 128",
+          "sinA = 120 * sin126 / 128",
+          "sin(A) = 120 * sin(126) / 128",
+          "sinA = 120 × sin126° / 128",
+          "sin(A) = 120 × sin(126°) / 128",
+          "sinA = (120 * 0.809) / 128",
+          "sin(A) = (120 * 0.809) / 128",
+          "sinA = 120 * 0.809 / 128",
+          "sin(A) = 120 * 0.809 / 128"
         ],
         "fr": [
-          "120",
-          "128",
-          "126",
-          "sin 126"
+          "120/sin(A) = 128/sin(126)",
+          "120 / sin(A) = 128 / sin(126)",
+          "120/sin(A) = 128/0.809",
+          "120 / sin(A) = 128 / 0.809",
+          "120 sur sin A égale 128 sur sin 126",
+          "120/sin(A) = 128/sin(126°)",
+          "sinA / 120 = sin126 / 128",
+          "sin(A) / 120 = sin(126) / 128",
+          "sinA / 120 = sin126° / 128",
+          "sin(A) / 120 = sin(126°) / 128",
+          "sinA = (120 * sin126) / 128",
+          "sin(A) = (120 * sin(126)) / 128",
+          "sinA = (120 * sin126°) / 128",
+          "sin(A) = (120 * sin(126°)) / 128",
+          "sinA = 120 * sin126 / 128",
+          "sin(A) = 120 * sin(126) / 128",
+          "sinA = 120 × sin126° / 128",
+          "sin(A) = 120 × sin(126°) / 128",
+          "sinA = (120 * 0.809) / 128",
+          "sin(A) = (120 * 0.809) / 128",
+          "sinA = 120 * 0.809 / 128",
+          "sin(A) = 120 * 0.809 / 128"
         ]
       },
       "depends_on": [
@@ -278,6 +338,10 @@
       "formula_explanation": {
         "en": "120/sin(A) = 128/sin(126°)\n\nIsolate sin(A):\nsin(A) = 120 × sin(126°) / 128",
         "fr": "120/sin(A) = 128/sin(126°)\n\nIsoler sin(A) :\nsin(A) = 120 × sin(126°) / 128"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: write the full substitution before calculating. Use 120/sin(A) = 128/sin(126°), or the equivalent reciprocal setup sin(A)/120 = sin(126°)/128. Then isolate sin(A).",
+        "fr": "Point de contrôle : écris la substitution complète avant de calculer. Utilise 120/sin(A) = 128/sin(126°), ou la forme réciproque équivalente sin(A)/120 = sin(126°)/128. Puis isole sin(A)."
       }
     },
     "solves_for_sin_a": {
@@ -285,6 +349,7 @@
         "en": "isolates or calculates sin(A) ≈ 0.7585",
         "fr": "isole ou calcule sin(A) ≈ 0,7585"
       },
+      "force_cartridge_template": true,
       "evidence_keywords": {
         "en": [
           "0.758",
@@ -312,9 +377,14 @@
         "tolerance": 0.005,
         "feedback_if_wrong": "Check: sin(126°) ≈ 0.8090. Then 120 × 0.8090 = 97.08, divided by 128 ≈ 0.7585."
       },
+      "llm_judge_requires_evidence": true,
       "formula_explanation": {
         "en": "sin(A) = 120 × sin(126°) / 128\nsin(126°) ≈ 0.8090\n= 120 × 0.8090 / 128\n= 97.08 / 128\n≈ 0.7585",
         "fr": "sin(A) = 120 × sin(126°) / 128\nsin(126°) ≈ 0,8090\n= 120 × 0,8090 / 128\n= 97,08 / 128\n≈ 0,7585"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: compute sin(A), not angle A yet. Use sin(A) = 120 × sin(126°) / 128, then give the decimal value.",
+        "fr": "Point de contrôle : calcule sin(A), pas encore l'angle A. Utilise sin(A) = 120 × sin(126°) / 128, puis donne la valeur décimale."
       }
     },
     "applies_inverse_sine": {
@@ -322,6 +392,7 @@
         "en": "calculates A = sin⁻¹(0.7585) ≈ 49°, i.e. ∠BAC ≈ 49°",
         "fr": "calcule A = sin⁻¹(0,7585) ≈ 49°, c.-à-d. ∠BAC ≈ 49°"
       },
+      "force_cartridge_template": true,
       "evidence_keywords": {
         "en": [
           "49",
@@ -349,6 +420,7 @@
         "tolerance": 1,
         "feedback_if_wrong": "sin⁻¹(0.7585) ≈ 49.33° ≈ 49°. Make sure your calculator is in degree mode!"
       },
+      "llm_judge_requires_evidence": true,
       "misconceptions": {
         "5": {
           "en": "≈ 5° is the angle at C (∠BCA), not at A. C = 180° − 126° − 49° ≈ 5°. The sine law gave us ∠BAC ≈ 49°, not 5°.",
@@ -372,8 +444,12 @@
         }
       },
       "formula_explanation": {
-        "en": "A = sin⁻¹(0.7585)\nA ≈ 49.33°\nA ≈ 49°\n\nThis is the angle at vertex A, i.e. ∠BAC.",
-        "fr": "A = sin⁻¹(0,7585)\nA ≈ 49,33°\nA ≈ 49°\n\nIl s’agit de l’angle au sommet A, c.-à-d. ∠BAC."
+        "en": "A = sin⁻¹(0.7585)\nUse degree mode on the calculator. Since ∠B is already 126°, the result for ∠A must be acute. This is the angle at vertex A, i.e. ∠BAC.",
+        "fr": "A = sin⁻¹(0,7585)\nUtilise le mode degrés sur la calculatrice. Puisque ∠B vaut déjà 126°, le résultat pour ∠A doit être aigu. Il s’agit de l’angle au sommet A, c.-à-d. ∠BAC."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: now convert from sine value to the angle. Compute A = sin⁻¹(0.7585), then state which angle you found.",
+        "fr": "Point de contrôle : transforme maintenant la valeur du sinus en angle. Calcule A = sin⁻¹(0,7585), puis indique quel angle tu as trouvé."
       }
     },
     "identifies_answer": {
@@ -381,6 +457,7 @@
         "en": "selects answer A: m∠BAC ≈ 49°",
         "fr": "sélectionne la réponse A : m∠BAC ≈ 49°"
       },
+      "force_cartridge_template": true,
       "evidence_keywords": {
         "en": [
           "answer A",
@@ -399,6 +476,7 @@
         ]
       },
       "validation_pattern": "\\b(?:[Oo]ption|[Cc]hoice|[Aa]nswer)\\s*[Aa]\\b|\\b[Aa]\\s*(?:is|seems|looks)\\s*(?:correct|right|true)\\b|\\b[Aa]\\s*(?:obviously|clearly)\\b",
+      "llm_judge_requires_evidence": true,
       "auto_celebrate": {
         "en": "Correct! m∠BAC ≈ 49°. You applied the sine law perfectly and identified the right angle at the right vertex!",
         "fr": "Bonne réponse! m∠BAC ≈ 49°. Tu as appliqué la loi des sinus à la perfection et bien identifié l’angle au bon sommet!"
@@ -407,9 +485,35 @@
         "applies_inverse_sine"
       ],
       "state": "BLOCKED",
+      "misconceptions": {
+        "option C is correct": {
+          "en": "Careful: option C says m∠BAC ≈ 5°, but we found m∠BAC ≈ 49°. The choice that matches ∠BAC ≈ 49° is A.",
+          "fr": "Attention : le choix C dit m∠BAC ≈ 5°, mais nous avons trouvé m∠BAC ≈ 49°. Le choix qui correspond à ∠BAC ≈ 49° est A."
+        },
+        "answer is C": {
+          "en": "Careful: C is not the final answer. C gives the wrong measure for ∠BAC. Since ∠BAC ≈ 49°, choose A.",
+          "fr": "Attention : C n'est pas la réponse finale. C donne la mauvaise mesure pour ∠BAC. Puisque ∠BAC ≈ 49°, choisis A."
+        },
+        "choice C": {
+          "en": "Check the actual wording of C: it says m∠BAC ≈ 5°, not ∠BCA ≈ 5°. The statement matching ∠BAC ≈ 49° is A.",
+          "fr": "Vérifie le libellé exact du choix C : il dit m∠BAC ≈ 5°, pas ∠BCA ≈ 5°. L'énoncé qui correspond à ∠BAC ≈ 49° est A."
+        },
+        "option C says angle BCA is about 5": {
+          "en": "That mixes up the option text. The problem's option C says m∠BAC ≈ 5°. Since we found m∠BAC ≈ 49°, the matching option is A.",
+          "fr": "Cela mélange le texte du choix. Dans le problème, le choix C dit m∠BAC ≈ 5°. Puisque nous avons trouvé m∠BAC ≈ 49°, le choix correspondant est A."
+        },
+        "m∠BCA ≈ 5": {
+          "en": "Yes, ∠BCA is the small angle, about 5°. But the answer choice we need is the one that states ∠BAC ≈ 49°, which is A.",
+          "fr": "Oui, ∠BCA est le petit angle, environ 5°. Mais le choix demandé est celui qui indique ∠BAC ≈ 49°, soit A."
+        }
+      },
       "formula_explanation": {
-        "en": "∠BAC ≈ 49° matches option A.\n\nWhy the others are wrong:\nB) ∠BCA ≈ 49° — No, ∠BCA ≈ 5° (angle at C is tiny).\nC) ∠BAC ≈ 5° — No, 5° is ∠BCA, not ∠BAC.\nD) AB ≈ 49 cm — No, AB ≈ 12.9 cm (side c is very short).",
-        "fr": "∠BAC ≈ 49° correspond au choix A.\n\nPourquoi les autres sont faux :\nB) ∠BCA ≈ 49° — Non, ∠BCA ≈ 5° (l’angle en C est minuscule).\nC) ∠BAC ≈ 5° — Non, 5° est ∠BCA, pas ∠BAC.\nD) AB ≈ 49 cm — Non, AB ≈ 12,9 cm (le côté c est très court)."
+        "en": "The computed statement is ∠BAC ≈ 49°. Match both the angle name and the value exactly: ∠BCA is a different angle, and 49 cm is a side length.",
+        "fr": "L'énoncé calculé est ∠BAC ≈ 49°. Fais correspondre exactement le nom de l'angle et la valeur : ∠BCA est un autre angle, et 49 cm est une longueur de côté."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: you found ∠BAC ≈ 49°. Match that result to the choices:\nA) m∠BAC ≈ 49°\nB) m∠BCA ≈ 49°\nC) m∠BAC ≈ 5°\nD) mAB ≈ 49 cm\n\nWhich letter states ∠BAC ≈ 49°?",
+        "fr": "Point de contrôle : tu as trouvé ∠BAC ≈ 49°. Associe ce résultat aux choix :\nA) m∠BAC ≈ 49°\nB) m∠BCA ≈ 49°\nC) m∠BAC ≈ 5°\nD) mAB ≈ 49 cm\n\nQuelle lettre indique ∠BAC ≈ 49°?"
       }
     }
   },

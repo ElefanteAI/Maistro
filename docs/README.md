@@ -30,11 +30,15 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | Run on Windows for the first time | [user/windows-first-run.md](user/windows-first-run.md) |
 | Validate the installer on a fresh Windows VM | [debug/windows-pristine-validation.md](debug/windows-pristine-validation.md) |
 | Understand the Socratic engine and concept tracker | [technical/architecture.md](technical/architecture.md) |
+| LLM-primary student delivery (Llama + anti-drift prompt) | [technical/llm-primary-delivery.md](technical/llm-primary-delivery.md) |
+| **P0: cartridge guides LLM, LLM teaches** | [planning/math-state-tutoring-architecture.md](planning/math-state-tutoring-architecture.md) |
 | See the cartridge schema and the 47-question bank | [technical/cartridges.md](technical/cartridges.md) |
 | Find the original exam/source documents for cartridge audits | [technical/cartridges.md#source-document-reference](technical/cartridges.md#source-document-reference) |
 | Use the REST API | [technical/api.md](technical/api.md) |
 | Run automated student simulations | [developer/student-simulator.md](developer/student-simulator.md) |
 | See the development version history | [developer/version-history.md](developer/version-history.md) |
+| **Bank-wide delivery failures (47 cartridges)** | [debug/bank-wide-delivery-failure-classes-2026-06-25.md](debug/bank-wide-delivery-failure-classes-2026-06-25.md) |
+| **Live exemplar sessions (acceptance test)** | [debug/live-student-incident-registry-2026-06-25.md](debug/live-student-incident-registry-2026-06-25.md) |
 | Read the AI development agent system prompt | [agent/agent-prompt.md](agent/agent-prompt.md) |
 | See the EN/FR bilingual rollout plan | [planning/i18n-bilingual-en-fr.md](planning/i18n-bilingual-en-fr.md) |
 | See the release-versioning adoption plan | [planning/release-versioning-adoption.md](planning/release-versioning-adoption.md) |
@@ -47,6 +51,20 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | Sec 4 open cartridges only (skip stable-green batch notes) | [debug/sec4-english-open-questions-registry.md](debug/sec4-english-open-questions-registry.md) — refresh with `node scripts/simulator/sec4_open_registry.js --write` |
 | Log every simulator test run | [debug/sec4-test-run-log.md](debug/sec4-test-run-log.md) — refresh with `node scripts/simulator/document_test_runs.js --write` |
 
+## Live student quality (2026-06-25) — read first for tutoring UX
+
+**Status: RED on delivery plane — all 47 cartridges.** S3Q05 and S4Q17 are **exemplar sessions** where bank-wide failure classes surfaced; fixes must not be S4Q17-only. Simulator/keyword greens are insufficient (`idle-loop` fails **s3q05**, **s4q09**).
+
+| Doc | Role |
+|-----|------|
+| **[planning/bank-wide-delivery-swarm-plan-2026-06-25.md](planning/bank-wide-delivery-swarm-plan-2026-06-25.md)** | **EXECUTION PLAN** — 5-agent swarm, 23-PR DAG, 7 sprints, all 47 questions |
+| **[debug/bank-wide-delivery-failure-classes-2026-06-25.md](debug/bank-wide-delivery-failure-classes-2026-06-25.md)** | **PRIMARY** — FC-01–FC-10, 47-cartridge scope, scalable P0 roadmap |
+| [debug/live-student-incident-registry-2026-06-25.md](debug/live-student-incident-registry-2026-06-25.md) | Exemplar index — INC-001 `s3q05`, INC-002/003 `s4q17` (instances only) |
+| [debug/s3q05-live-ux-postmortem-2026-06-24.md](debug/s3q05-live-ux-postmortem-2026-06-24.md) | INC-001 detail |
+| [debug/s4q17-live-student-failure-multi-agent-2026-06-25.md](debug/s4q17-live-student-failure-multi-agent-2026-06-25.md) | INC-002 + INC-003 forensic |
+
+---
+
 ## Current project status (2026-06-24)
 
 - **Version:** 6.6.1 · branch `codex/local-first-ollama-tutor-contract`
@@ -57,6 +75,7 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 - **Sec 4 latest-batch slice hammer (4×5):** **GREEN** (2026-06-23) — `challenger×s4q19`, `challenger×s4q24`, `normal×s4q26`, `lazy×s4q26`; proof in [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
 - **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
+- **S4Q17 source authority (CRITICAL):** [debug/s4q17-source-booklet-authority-2026-06-25.md](debug/s4q17-source-booklet-authority-2026-06-25.md) — official booklet Q17, angle pairing, height method
 - **S4Q17 lazy investigation log:** [debug/s4q17-lazy-root-cause-log.md](debug/s4q17-lazy-root-cause-log.md)
 
 ## Migration state

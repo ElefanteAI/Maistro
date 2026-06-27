@@ -1,5 +1,7 @@
 # How MAESTRO Works
 
+> **Staleness notice (2026-06-25):** Pre-overhaul model. Current delivery: [llm-primary-delivery.md](llm-primary-delivery.md) · orchestrator: [session-orchestrator-spec.md](../planning/session-orchestrator-spec.md) · failure classes: [bank-wide-delivery-failure-classes-2026-06-25.md](../debug/bank-wide-delivery-failure-classes-2026-06-25.md).
+
 MAESTRO is a **Socratic math tutor**. It never gives students the answer — it guides them to discover it through targeted questions. This document explains the key mechanisms that make that work.
 
 ---

@@ -15,8 +15,35 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Known open — bank-wide delivery quality (2026-06-25)
+
+**Delivery plane: RED for all 47 cartridges.** S3Q05 and S4Q17 are exemplar sessions only. **Authoritative scope:** `docs/debug/bank-wide-delivery-failure-classes-2026-06-25.md` (FC-01–FC-10). **Exemplar map:** `docs/debug/live-student-incident-registry-2026-06-25.md`.
+
+| Failure class | Scope | Status |
+|---------------|-------|--------|
+| FC-01 Two-plane incoherence | 47/47 | **OPEN** |
+| FC-02 Cartridge-first interceptors | 47/47 | **OPEN** |
+| FC-03 `recovery_scaffold` loops | 26 concepts | **OPEN** |
+| FC-04 Affordance → same script | 47/47 | **OPEN** |
+| FC-05 Valid work not advancing | 47/47 | **OPEN** |
+| FC-06 Unvalidated tutor output | diagram + geometry carts | **PARTIAL** |
+| FC-07–FC-09 Affect, leaks, progress chip | 47/47 | **PARTIAL** / **OPEN** |
+| FC-10 Wrong verification plane | release process | **OPEN** |
+
+**Exemplar incidents:** INC-001 `s3q05` PARTIAL · INC-002/003 `s4q17` PARTIAL (L3 replay GREEN); partner UI manual bar remains.
+
+**Do not treat as closed:** `verify-student-idle-breadth.js` 47/47 alone, any single-cartridge sim hammer, live INC browser sessions without replay. **Delivery gates GREEN (2026-06-25):** `verify-student-idle-loop.js` showcase **5/5** + `IDLE_LOOP_ALL=1` **47/47**; `verify-live-coherence-breadth.js` **16/16** (13-cart matrix + INC-001/002/003 replays). Partner UI manual sign-off still required.
+
+**Execution plan:** 5-agent swarm plan adopted — `docs/planning/bank-wide-delivery-swarm-plan-2026-06-25.md` (23 PRs, 7 sprints, all 47 cartridges). **Audit:** `docs/debug/swarm-plan-audit-2026-06-25.md` — verifies plan vs codebase; corrects distress/proportion/FC-02 stale claims.
+
 ### Added
 
+- **TutorBrief shadow gate (2026-06-26).** Added `lib/evidence-ledger.js` and `lib/tutor-brief.js` as a gated first slice of cartridge-guided LLM tutoring. `MAESTRO_TUTOR_BRIEF=on` adds a hidden prompt brief with active step, prior evidence, grounded next operation, forbid list, misconceptions, leakage rails, and a response contract; default remains `off`. Guard-rejected LLM replies now get one LLM repair prompt with the guard reason before cartridge fallback. Proof: `node scripts/verify-tutor-brief.js` validates TutorBrief-enabled prompt blocks and non-generic next operations across `47` cartridges / `310` concepts in English and French; `node scripts/verify-tutor-brief-runtime.js` verifies the gated `/api/chat` path and guard repair with an isolated fake DeepSeek provider.
+- **Cartridge-guided LLM tutoring architecture (2026-06-26).** P0 pivot — cartridges structure `TutorBrief` for Llama; LLM is the tutor every normal turn; evidence ledger feeds brief; student may drift, tutor cannot. Replaces inverted cartridge-script-primary implementation. `docs/planning/math-state-tutoring-architecture.md`.
+- **LLM-primary student delivery (2026-06-26).** Student plane defaults to **Ollama Llama 3.1** as the primary tutor; cartridge scripts are rare fallback only (misconception, affect, mastery close, wrong MC, opening, guard reject, engagement, LLM degrade). New policy module `lib/llm-primary-policy.js`; routing updates in `lib/pedagogy-contract.js` and `lib/session-orchestrator.js`; anti-drift prompt blocks in `lib/tutor-prompt.js` (completed steps, graph-advance ack, one next operation). Env: `MAESTRO_LLM_PRIMARY=true` (`.env.example`); `false` restores scaffold-first `progress_ack` / `micro_gap` behavior. Doc: `docs/technical/llm-primary-delivery.md`.
+- **L3 live coherence breadth gate (2026-06-25).** `scripts/verify-live-coherence-breadth.js` runs FC-03 idle class across 13-cart showcase matrix plus INC-001/002/003 exemplar replays (`scripts/replay/carts/*.json`) via shared `scripts/replay/lib/replay-runner.js`.
+- **Partner INC-003 acceptance probe (2026-06-25).** `scripts/verify-partner-inc003.js` warms `s4q17` to 3/9 then replays Session B lines with partner student-deploy headers (`production` + test insights).
+- **INC-004 evolution doc + student-card gate (2026-06-25).** `docs/debug/s4q17-inc004-evolution-and-discovery-2026-06-25.md` documents how live S4Q17 failures evolve (INC-002→003→004) and how to discover notation/desync bugs via grammar grids; `scripts/verify-partner-s4q17-student-card.js` + `scripts/replay/carts/s4q17-student-card.json`.
 - **Tutor API authentication.** Tutor-only endpoints now require `X-Maestro-Tutor-Token` (or `?tutor_token=`). Token is set via `MAESTRO_TUTOR_TOKEN` in `.env` or auto-generated on first boot. `POST /api/settings/tutor-token` validates tokens for Tutor View without exposing the secret in `/api/health`.
 - **Tutor Insights Phase A+B shipped.** Tutor View now surfaces the full server-owned `analytics` contract: productive/idle split, pending evidence, max idle streak, elapsed time, mode histogram, intervention counters (misconceptions, scaffolds, engagement), and quality counters (desync, leakage redactions, concepts/turn, tutor question ratio). Deterministic metrics live in `lib/session-metrics.js` and are shared with simulator thresholds.
 - **Tutor Insights Phase C shipped.** Completed sessions now persist counter-only `maestro-session-insight-v1` snapshots locally, retrievable via `GET /api/session/report` after server restart and summarized in the Tutor View History tab via `GET /api/tutor/sessions`. Snapshots exclude chat history and student message text.
@@ -30,12 +57,16 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Changed
 
+- **Student tutor profile precedence (2026-06-26).** When `isLlmPrimaryDelivery(req)`, `resolveTutorProfile()` returns `local` (Llama) before `MAESTRO_TUTOR_PROFILE=production` — cloud production profile applies to coach/test planes unless header overrides.
+- **Pedagogy routing under LLM-primary (2026-06-26).** `graph_advanced` and `partial` attempts route to `tutor_llm` instead of `progress_ack` / `micro_gap` on the student plane. Keyword-matching probe adds three regression cases.
 - **Local Ollama default is now `llama3.1:8b`.** Provider catalog, `.env.example`, installer docs, and operational README sections updated. `gemma4:e4b-mlx` remains a valid alternate via `OLLAMA_MODEL`.
 - **Server analytics now has one owner.** `lib/session-analytics.js` owns live counters, event append, and session snapshots; `server.js` only supplies context and hooks.
 - **Simulator logs now preserve per-turn server `analytics`.** Saved runs can align live Tutor View metrics with LEL review.
 
 ### Fixed
 
+- **INC-004 S4Q17 natural notation + idle history reconcile (2026-06-25).** `proportion-evidence.js` credits juxtaposition (`49.33sin`) and parenthetical solved-form; `concept-evidence.js` reject_bands skip when a clean expected value is present; `reconcileHistoryEvidence()` in `concept-evaluator.js` rescans user history before idle paths. Proof: `verify-partner-s4q17-student-card.js` **6/9** @ `finds_bd`; `check_keyword_matching.js` **88** cases; INC-003 probe still GREEN.
+- **Bank-wide delivery P0 (2026-06-25).** Idle/guided/affordance/rejection moves no longer advance concept graph (`shouldBlockGraphDelta`); bare `NO` and bare `help` classify as idle (not productive LLM); idle/LLM paths block 3rd+ identical tutor fingerprint (`wouldExceedTutorReplyRepeatLimit`); trig evidence keywords (`tan`/`sin`/`cos`) require word boundaries; tier 0–1 idle uses `composeTierScaffoldReply` instead of full `recovery_scaffold`; `evaluateTutorReply` runs on all emit paths; `emitTurnBundle()` sole emit in `lib/turn-bundle.js`; `lib/session-orchestrator.js` owns `runChatTurn()` phase machine; scaffold-move coherence no longer false-desyncs when idle escalates to LLM. Proof: `verify-student-idle-loop.js` showcase **5/5** + `IDLE_LOOP_ALL=1` **47/47**; `verify-live-coherence-breadth.js` **16/16**; `check_keyword_matching.js` **89** cases.
 - **S4Q26 parallelogram proof graph-order and lazy evidence (2026-06-23).** `computes_be.depends_on` now requires `shows_bc_eq_de` so BE/CE cannot light before the first opposite-side pair; lazy-route keywords accept rounded phrasing (`pretty close`, `10.8`, etc.) EN+fr. Regression in `scripts/check_keyword_matching.js`. Hammer proofs: `sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json` and `sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json` (**5/5** each). Log: `docs/debug/sec4-open-slices-investigation-log.md`.
 - **Latest-batch Sec 4 slices hammer-closed (post `21-26-48`).** All four failing slices from `sim_batch_sec4_en_2026-06-22T21-26-48.json` now have fresh x5 hammer GREEN under current code: `challenger×s4q19` (`20-29-21`), `challenger×s4q24` (`20-40-20`), `normal×s4q26` (`20-06-54`), `lazy×s4q26` (`21-53-36`). Those four slices also **passed** in post-fix full gate `sim_batch_sec4_en_2026-06-24T00-43-18.json`.
 - **Post-fix full Sec 4 gate still RED (`00-43-18`).** `79/81`, `520/528`, `2` fail verdicts: `lazy×s4q05` (stale @ `factors_second_denominator` 4/7), `normal×s4q21` (stale @ `substitutes_into_area` 3/8). Bank-wide GREEN still requires `81/81`, full concept total, `0` fail verdicts.

@@ -4,6 +4,8 @@
 
 ## Quick status
 
+> **Simulator ≠ live:** This log tracks **oracle lazy student** simulator evidence policy. It does **not** close live partner UI failures (INC-002, INC-003). See [live-student-incident-registry-2026-06-25.md](live-student-incident-registry-2026-06-25.md).
+
 - Cartridge concepts: **9** (`sets_angle_d_sine_law` + `computes_sin_d` split since `1f51b6a`)
 - Bank-wide Sec 4: **RED** (latest full gate: `sim_batch_sec4_en_2026-06-22T13-50-59.json`); problematic-slice hammer: **GREEN** (6/6 slices `5/5`, 2026-06-23)
 - Lazy slice: **GREEN** — `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` **5/5** at **9/9**, `0` fail verdicts, `0` stale_exit (post trig_ratio fix)
@@ -91,6 +93,7 @@
 
 ## Rules for future agents
 
+0. **Read first:** [s4q17-source-booklet-authority-2026-06-25.md](s4q17-source-booklet-authority-2026-06-25.md) — official Q17 solution, ∠ABD vs ∠BAD, sine-law pairing, height ≠ CE.
 1. Default proof for lazy×s4q17: `node student-engine/run.js -p lazy -q s4q17 --trials 5 --save`.
 2. Report concept counts as **X/9** after `1f51b6a`.
 3. Classify runtime errors separately from graph failures.

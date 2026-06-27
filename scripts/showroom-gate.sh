@@ -41,6 +41,10 @@ echo "▶ Idle breadth (all 47 cartridges)"
 IDLE_BREADTH_ALL=1 node scripts/verify-student-idle-breadth.js
 echo ""
 
+echo "▶ Tutor claim guard (bank-wide validators)"
+node scripts/verify-tutor-claim-guard.js
+echo ""
+
 echo "▶ Hygiene"
 node scripts/check_keyword_matching.js
 node scripts/i18n/audit_ui.js

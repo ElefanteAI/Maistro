@@ -1,0 +1,34 @@
+{
+  "id": "s4q17-student-card",
+  "cartridge_id": "s4q17",
+  "failure_classes": ["FC-02", "FC-05"],
+  "description": "S4Q17 student-card transcript — natural notation, stuck recovery, angle D",
+  "warmup": [
+    "DE and BC are parallel sides of the trapezoid",
+    "sin(55) = BC/86",
+    "BC = 70.45",
+    "cos(55) = AB/86 so AB = 86*cos(55) = 49.33"
+  ],
+  "lines": [
+    "sin(D) = 49.33sin(135)/73",
+    "sin(135°) = √2/2 ≈ 0.7071",
+    "sin(D) = (49.33 × 0.7071) / 73 ≈ 0.478",
+    "I'm stuck",
+    "D ≈ 28.5°",
+    "A = 180 - 135 - 28.5",
+    "A ≈ 16.5°",
+    "I'm stuck"
+  ],
+  "expect": {
+    "min_warmup_lit": 3,
+    "min_lit": 6,
+    "min_lit_by_turn": [4, 4, 5, 5, 6, 6, 6, 6],
+    "stuck_turns": [4, 8],
+    "active_step_after": "finds_bd",
+    "no_regress_phrases": [
+      "What is the very first line",
+      "Write the sine-law proportion that pairs"
+    ],
+    "max_repeat": 2
+  }
+}

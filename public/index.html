@@ -12,21 +12,23 @@
       @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
       :root {
-        --bg: #e8ebe5;
-        --bg-deep: #dbe2db;
-        --paper: rgba(255, 253, 248, 0.94);
-        --paper-strong: rgba(255, 253, 248, 0.98);
-        --ink: #1f241f;
-        --muted: #667066;
-        --line: rgba(31, 36, 31, 0.11);
-        --line-strong: rgba(31, 36, 31, 0.18);
-        --accent: #b85a34;
-        --accent-2: #17685f;
+        --bg: #e4e9e2;
+        --bg-deep: #d5ddd2;
+        --paper: rgba(255, 253, 248, 0.96);
+        --paper-strong: rgba(255, 253, 248, 0.99);
+        --ink: #1a201a;
+        --muted: #5c665c;
+        --line: rgba(31, 36, 31, 0.1);
+        --line-strong: rgba(31, 36, 31, 0.16);
+        --accent: #c4623a;
+        --accent-2: #146b62;
         --accent-3: #c79a2b;
-        --accent-4: #7f3321;
-        --shadow: 0 8px 32px rgba(67, 46, 25, 0.09);
-        --shadow-soft: 0 4px 14px rgba(67, 46, 25, 0.05);
-        --radius: 18px;
+        --accent-4: #7a331f;
+        --shadow: 0 14px 40px rgba(45, 34, 22, 0.1);
+        --shadow-soft: 0 6px 18px rgba(45, 34, 22, 0.06);
+        --radius: 16px;
+        --radius-lg: 22px;
+        --workspace-gap: 14px;
       }
 
       * {
@@ -37,7 +39,10 @@
         margin: 0;
         font-family: "Manrope", sans-serif;
         color: var(--ink);
-        background: linear-gradient(180deg, #f7f8f4 0%, var(--bg) 58%, var(--bg-deep) 100%);
+        background:
+          radial-gradient(ellipse 80% 50% at 12% -8%, rgba(23, 104, 95, 0.14), transparent 55%),
+          radial-gradient(ellipse 70% 45% at 92% 4%, rgba(196, 98, 58, 0.1), transparent 50%),
+          linear-gradient(175deg, #f8faf6 0%, var(--bg) 52%, var(--bg-deep) 100%);
         min-height: 100vh;
         overflow: hidden;
       }
@@ -57,17 +62,53 @@
         align-items: stretch;
       }
 
-      body.tutor-view .shell,
-      body.partner-view .shell {
+      body.tutor-view .shell {
         grid-template-columns: clamp(176px, 11vw, 220px) minmax(0, 1fr) clamp(248px, 17vw, 310px);
       }
 
       body.partner-view .shell {
-        grid-template-columns: clamp(200px, 14vw, 260px) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      body.partner-view:not(.tutor-view) .shell {
+        grid-template-columns: minmax(0, 1fr) clamp(210px, 15vw, 260px);
       }
 
       body.partner-view .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(280px, 86vw);
+        height: 100vh;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        z-index: 8000;
         display: grid;
+        padding: 10px;
+        gap: 6px;
+        box-shadow: var(--shadow);
+        border-right: 1px solid rgba(31, 36, 31, 0.09);
+        border-radius: 0;
+        overflow: auto;
+        align-content: start;
+      }
+
+      body.partner-view.sidebar-open .sidebar {
+        transform: translateX(0);
+      }
+
+      body.partner-view .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(20, 24, 20, 0.38);
+        backdrop-filter: blur(2px);
+        z-index: 7999;
+      }
+
+      body.partner-view.sidebar-open .sidebar-backdrop {
+        display: block;
       }
 
       body.partner-view .tracker {
@@ -82,59 +123,152 @@
         display: none;
       }
 
+      body.partner-view:not(.tutor-view) #status-progress {
+        display: none;
+      }
+
+      body.partner-view:not(.tutor-view) #pedagogy-badge {
+        display: inline-flex;
+      }
+
+      #pedagogy-badge {
+        display: none;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.78);
+      }
+
+      #pedagogy-badge.ai {
+        color: var(--accent-2);
+        border-color: rgba(23, 104, 95, 0.28);
+        background: rgba(23, 104, 95, 0.1);
+      }
+
+      #pedagogy-badge.script {
+        color: var(--accent-4);
+        border-color: rgba(196, 98, 58, 0.28);
+        background: rgba(196, 98, 58, 0.1);
+      }
+
+      .test-insights {
+        display: none;
+        padding: 10px;
+        gap: 10px;
+        grid-auto-rows: auto;
+        align-content: start;
+        overflow: auto;
+        background: rgba(255, 251, 245, 0.98);
+        border-left: 1px solid rgba(31, 36, 31, 0.09);
+      }
+
+      body.partner-view:not(.tutor-view) .test-insights {
+        display: grid;
+      }
+
+      .test-insights-title {
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .test-insights-card {
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        display: grid;
+        gap: 6px;
+      }
+
+      .test-insights-card h4 {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .test-insights-line {
+        font-size: 11px;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+
+      .test-insights-line strong {
+        color: var(--ink);
+      }
+
+      body.partner-view:not(.tutor-view) .test-insights .concept-id {
+        display: block;
+        font-size: 9px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      body.partner-view:not(.tutor-view) .test-insights .concept-list {
+        max-height: 34vh;
+        overflow: auto;
+      }
+
       .partner-showroom {
         display: none;
-        padding: 10px 14px;
-        gap: 10px;
         align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        background: rgba(23, 104, 95, 0.08);
-        border: 1px solid rgba(23, 104, 95, 0.18);
-        border-radius: 6px;
+        gap: 8px;
+        flex-shrink: 0;
       }
 
       body.partner-view:not(.tutor-view) .partner-showroom {
-        display: flex;
-      }
-
-      .partner-showroom-copy {
-        min-width: 0;
-        display: grid;
-        gap: 2px;
+        display: inline-flex;
       }
 
       .partner-showroom-title {
-        font-size: 13px;
+        font-size: 10px;
         font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
         color: var(--accent-2);
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: rgba(23, 104, 95, 0.1);
+        border: 1px solid rgba(23, 104, 95, 0.16);
+        white-space: nowrap;
       }
 
       .partner-showroom-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
+        display: inline-flex;
+        flex-wrap: nowrap;
+        gap: 6px;
       }
 
       .partner-demo-btn {
-        padding: 7px 14px;
-        border: 1px solid rgba(23, 104, 95, 0.35);
-        border-radius: 6px;
+        padding: 5px 11px;
+        border: 1px solid rgba(23, 104, 95, 0.28);
+        border-radius: 999px;
         background: var(--accent-2);
         color: #fff;
         font-family: inherit;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
         cursor: pointer;
+        white-space: nowrap;
+        transition: transform 0.12s ease, opacity 0.12s ease;
       }
 
       .partner-demo-btn.secondary {
-        background: rgba(255, 255, 255, 0.72);
+        background: rgba(255, 255, 255, 0.78);
         color: var(--accent-2);
       }
 
       .partner-demo-btn:hover {
-        opacity: 0.92;
+        opacity: 0.9;
+        transform: translateY(-1px);
       }
 
       body.partner-view .partner-bank-header,
@@ -208,10 +342,17 @@
 
       body.partner-view .partner-bank-toggle {
         display: inline-flex;
+        order: -1;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        border-color: rgba(23, 104, 95, 0.22);
+        box-shadow: var(--shadow-soft);
       }
 
       .partner-bank-toggle:hover {
-        border-color: rgba(23, 104, 95, 0.28);
+        border-color: rgba(23, 104, 95, 0.38);
+        background: rgba(255, 255, 255, 0.96);
       }
 
       .sidebar-backdrop {
@@ -284,12 +425,17 @@
       }
 
       .main {
-        padding: 12px 14px;
+        padding: 10px 12px 12px;
         display: grid;
-        gap: 12px;
+        gap: var(--workspace-gap);
         min-height: 0;
         grid-template-rows: auto minmax(0, 1fr);
         background: transparent;
+      }
+
+      body.partner-view .main {
+        padding: 8px 10px 10px;
+        gap: 10px;
       }
 
       /* eyebrow labels removed — Uncodixify: no uppercase label patterns */
@@ -338,12 +484,6 @@
         grid-auto-rows: auto;
         gap: 8px;
         align-content: start;
-      }
-
-      @media (min-width: 901px) {
-        body.partner-view .partner-bank-toggle {
-          display: none !important;
-        }
       }
 
       .question-select {
@@ -431,14 +571,22 @@
       /* question-btn styles removed — using native <select> now */
 
       .session-bar {
-        padding: 10px 14px;
+        padding: 8px 12px;
         display: flex;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
         align-items: center;
-        background: rgba(255, 252, 248, 0.94);
-        border: 1px solid rgba(31, 36, 31, 0.06);
-        border-radius: 4px;
+        flex-wrap: wrap;
+        background: rgba(255, 252, 248, 0.88);
+        border: 1px solid rgba(31, 36, 31, 0.07);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-soft);
+      }
+
+      body.partner-view .session-bar {
+        padding: 6px 10px;
+        gap: 8px;
+        border-radius: 12px;
       }
 
       .session-primary {
@@ -492,42 +640,63 @@
       .workspace-grid {
         min-height: 0;
         display: grid;
-        grid-template-columns: minmax(430px, 0.4fr) minmax(620px, 0.6fr);
-        gap: 12px;
+        grid-template-columns: minmax(380px, 0.44fr) minmax(480px, 0.56fr);
+        gap: var(--workspace-gap);
+      }
+
+      body.partner-view .workspace-grid {
+        grid-template-columns: minmax(340px, 0.4fr) minmax(520px, 0.6fr);
       }
 
       .workspace-stack {
         min-height: 0;
         display: grid;
-        grid-template-rows: minmax(190px, 0.42fr) minmax(300px, 0.58fr);
-        gap: 12px;
+        grid-template-rows: minmax(220px, 0.48fr) minmax(280px, 0.52fr);
+        gap: var(--workspace-gap);
+      }
+
+      body.partner-view .workspace-stack {
+        grid-template-rows: minmax(260px, 0.56fr) minmax(240px, 0.44fr);
       }
 
       .diagram-card,
       .chat-card,
       .problem-card {
-        padding: 14px;
+        padding: 16px 18px;
         min-height: 0;
-        font-size: 14px;
-        border: 1px solid rgba(31, 36, 31, 0.05);
-        border-radius: 6px;
-        box-shadow: none;
+        font-size: 15px;
+        border: 1px solid rgba(31, 36, 31, 0.07);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
         overflow: hidden;
       }
 
       .diagram-card,
       .problem-card,
       .chat-card {
-        background: rgba(255, 252, 248, 0.92);
+        background: var(--paper);
+      }
+
+      .diagram-card {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        max-height: none;
+        border-top: 3px solid rgba(23, 104, 95, 0.35);
+      }
+
+      .diagram-card h2 {
+        font-size: clamp(15px, 1.1vw, 18px);
+        color: var(--accent-2);
+        margin-bottom: 2px;
       }
 
       .diagram-stage {
-        margin-top: 8px;
-        border-radius: 6px;
-        border: 1px solid rgba(23, 36, 31, 0.06);
+        margin-top: 6px;
+        border-radius: 12px;
+        border: 1px solid rgba(23, 36, 31, 0.08);
         background:
-          linear-gradient(180deg, rgba(255,255,255,0.92), rgba(250,246,238,0.98));
-        padding: 6px;
+          radial-gradient(ellipse at center, rgba(255,255,255,0.98) 0%, rgba(248,244,236,0.96) 100%);
+        padding: 10px 12px;
         overflow: auto;
         min-height: 0;
         display: flex;
@@ -535,16 +704,15 @@
         justify-content: center;
       }
 
-      .diagram-card {
-        display: grid;
-        grid-template-rows: auto minmax(0, 1fr);
-        max-height: none;
+      body.partner-view .diagram-stage {
+        min-height: 180px;
       }
 
       .problem-card {
         display: grid;
         grid-template-rows: auto minmax(0, 1fr);
-        gap: 10px;
+        gap: 12px;
+        border-top: 3px solid rgba(196, 98, 58, 0.32);
       }
 
       #problem-copy {
@@ -555,9 +723,9 @@
 
       .problem-body {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 1rem;
-        line-height: 1.52;
-        color: #2c2c2c;
+        font-size: clamp(1rem, 1.05vw, 1.12rem);
+        line-height: 1.58;
+        color: #2a2c2a;
         word-break: break-word;
         overflow-wrap: break-word;
         white-space: pre-wrap;
@@ -565,64 +733,66 @@
       }
 
       .problem-options {
-        margin-top: 10px;
+        margin-top: 14px;
         display: grid;
-        gap: 6px;
+        gap: 10px;
       }
 
       .option-card {
         width: 100%;
         display: grid;
-        grid-template-columns: 30px minmax(0, 1fr);
-        gap: 10px;
-        align-items: center;
-        padding: 10px 14px;
-        border: 1px solid rgba(184, 90, 52, 0.1);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.65);
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        padding: 14px 16px;
+        border: 1.5px solid rgba(184, 90, 52, 0.14);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.78);
         color: inherit;
         text-align: left;
         cursor: pointer;
-        transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+        transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease, transform 120ms ease;
         font-family: inherit;
       }
 
       .option-card:hover,
       .option-card:focus-visible {
-        border-color: rgba(184, 90, 52, 0.28);
-        box-shadow: 0 1px 4px rgba(67, 46, 25, 0.06);
+        border-color: rgba(184, 90, 52, 0.32);
+        box-shadow: 0 4px 14px rgba(67, 46, 25, 0.08);
+        transform: translateY(-1px);
       }
 
       .option-card.active {
-        border-color: rgba(23, 104, 95, 0.42);
-        background: rgba(230, 245, 242, 0.92);
-        box-shadow: none;
+        border-color: rgba(23, 104, 95, 0.48);
+        background: rgba(228, 246, 242, 0.95);
+        box-shadow: 0 2px 10px rgba(23, 104, 95, 0.1);
       }
 
       .option-card-letter {
-        width: 30px;
-        height: 30px;
-        border-radius: 8px;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(184, 90, 52, 0.08);
+        background: rgba(184, 90, 52, 0.1);
         color: var(--accent);
-        font-size: 12px;
+        font-size: 13px;
         font-weight: 800;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.06em;
+        margin-top: 2px;
       }
 
       .option-card.active .option-card-letter {
-        background: rgba(23, 104, 95, 0.14);
+        background: rgba(23, 104, 95, 0.16);
         color: var(--accent-2);
       }
 
       .option-card-copy {
         min-width: 0;
-        color: #30312f;
-        line-height: 1.5;
-        font-size: 0.88rem;
+        color: #2a2c2a;
+        line-height: 1.55;
+        font-size: clamp(0.92rem, 0.95vw, 1rem);
         word-break: break-word;
         overflow-wrap: break-word;
       }
@@ -654,9 +824,13 @@
 
       .diagram-stage img {
         max-width: 100%;
-        max-height: 360px;
+        max-height: min(52vh, 520px);
         display: block;
-        border-radius: 10px;
+        border-radius: 12px;
+      }
+
+      body.partner-view .diagram-stage img {
+        max-height: min(46vh, 480px);
       }
 
       /* Problem card — all visual styles are forced inline by renderProblem() */
@@ -707,40 +881,50 @@
       }
 
       .composer {
-        margin-top: 10px;
+        margin-top: 12px;
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 8px;
+        gap: 10px;
         align-items: stretch;
       }
 
       textarea {
         width: 100%;
-        min-height: 64px;
+        min-height: 80px;
         resize: vertical;
-        border-radius: 8px;
-        border: 1px solid rgba(23, 33, 33, 0.12);
-        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(23, 33, 33, 0.14);
+        padding: 12px 16px;
         font: inherit;
-        font-size: 14px;
-        line-height: 1.45;
-        background: rgba(255, 255, 255, 0.76);
+        font-size: 15px;
+        line-height: 1.5;
+        background: rgba(255, 255, 255, 0.82);
         color: var(--ink);
         box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
       }
 
+      body.partner-view textarea {
+        min-height: 92px;
+      }
+
       button.action {
         border: none;
-        border-radius: 8px;
-        padding: 0 18px;
+        border-radius: 12px;
+        padding: 0 20px;
         font: inherit;
         font-size: 14px;
         cursor: pointer;
-        min-height: 44px;
+        min-height: 48px;
         font-weight: 700;
         color: #fff8f1;
         background: linear-gradient(135deg, var(--accent), var(--accent-4));
-        box-shadow: 0 2px 6px rgba(184, 90, 52, 0.18);
+        box-shadow: 0 3px 10px rgba(184, 90, 52, 0.2);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+
+      button.action:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 14px rgba(184, 90, 52, 0.24);
       }
 
       button.secondary {
@@ -1259,28 +1443,52 @@
       }
 
       /* ── Chat Polish ── */
+      .chat-card {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto auto;
+        font-size: 15px;
+        border-top: 3px solid rgba(199, 154, 43, 0.38);
+      }
+
+      .chat-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .chat-card-header h2 {
+        font-size: clamp(15px, 1.1vw, 18px);
+        color: var(--accent-4);
+        font-weight: 600;
+      }
+
+      .chat-card-hint {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
       .chat-log {
         display: grid;
         align-content: start;
         grid-auto-rows: max-content;
-        gap: 12px;
+        gap: 14px;
         min-height: 0;
         overflow: auto;
-        padding: 4px 6px 4px 0;
-      }
-
-      .chat-card {
-        display: grid;
-        grid-template-rows: minmax(0, 1fr) auto;
-        font-size: 14px;
+        padding: 2px 8px 6px 2px;
+        scroll-behavior: smooth;
       }
 
       .message {
-        padding: 13px 16px;
-        border-radius: 10px;
-        line-height: 1.55;
-        font-size: 14px;
-        max-width: 88%;
+        padding: 14px 18px;
+        border-radius: 14px;
+        line-height: 1.58;
+        font-size: clamp(14px, 0.95vw, 15.5px);
+        max-width: 90%;
         word-break: break-word;
         overflow-wrap: break-word;
       }
@@ -1435,44 +1643,40 @@
 
         body.partner-view .shell {
           height: 100vh;
-          grid-template-columns: 1fr;
           padding: 0;
-        }
-
-        body.partner-view .sidebar {
-          position: fixed;
-          top: 0;
-          left: 0;
-          bottom: 0;
-          width: min(300px, 88vw);
-          height: 100vh;
-          transform: translateX(-105%);
-          transition: transform 0.2s ease;
-          z-index: 8000;
-          box-shadow: var(--shadow);
-          border-right: 1px solid rgba(31, 36, 31, 0.09);
-          border-radius: 0;
-        }
-
-        body.partner-view.sidebar-open .sidebar {
-          transform: translateX(0);
-        }
-
-        body.partner-view .sidebar-backdrop {
-          display: none;
-          position: fixed;
-          inset: 0;
-          background: rgba(31, 36, 31, 0.42);
-          z-index: 7999;
-        }
-
-        body.partner-view.sidebar-open .sidebar-backdrop {
-          display: block;
         }
 
         body.partner-view .main {
           min-height: 0;
           height: 100%;
+        }
+
+        body.partner-view .workspace-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr);
+        }
+
+        body.partner-view .workspace-stack {
+          grid-template-rows: minmax(200px, 0.5fr) minmax(220px, 0.5fr);
+        }
+
+        body.partner-view:not(.tutor-view) .shell {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        body.partner-view:not(.tutor-view) .test-insights {
+          display: none;
+        }
+
+        body.partner-view .session-bar {
+          align-items: flex-start;
+        }
+
+        body.partner-view .partner-showroom {
+          width: 100%;
+          order: 3;
+          justify-content: flex-start;
+          padding-top: 2px;
         }
       }
 
@@ -1738,6 +1942,18 @@
           background: rgba(27, 31, 37, 0.92);
           border-color: rgba(255, 255, 255, 0.07);
         }
+        .chat-card-header {
+          border-bottom-color: var(--line);
+        }
+        .partner-showroom-title {
+          background: rgba(23, 104, 95, 0.18);
+          border-color: rgba(93, 217, 196, 0.2);
+          color: #5dd9c4;
+        }
+        .partner-demo-btn.secondary {
+          background: rgba(28, 32, 40, 0.72);
+          color: #5dd9c4;
+        }
         .typing-indicator {
           background: rgba(28, 32, 40, 0.9);
         }
@@ -1893,6 +2109,13 @@
             <h1 id="session-title"></h1>
             <p id="session-meta" class="session-meta"></p>
           </div>
+          <div id="partner-showroom" class="partner-showroom">
+            <span class="partner-showroom-title" id="partner-showroom-title"></span>
+            <div class="partner-showroom-actions">
+              <button type="button" class="partner-demo-btn" id="partner-flagship-btn" data-q="s3q05"></button>
+              <button type="button" class="partner-demo-btn secondary" id="partner-sec4-btn" data-q="s4q17"></button>
+            </div>
+          </div>
           <div class="session-controls">
             <button type="button" id="partner-bank-toggle" class="partner-bank-toggle" aria-expanded="false"></button>
             <div class="engine-toggle" id="engine-toggle">
@@ -1905,20 +2128,10 @@
               <button class="locale-toggle-option" data-locale="en">EN</button>
               <button class="locale-toggle-option active" data-locale="fr">FR</button>
             </div>
+            <span id="pedagogy-badge" class="status-chip" role="status"></span>
             <span id="status-mode" class="status-chip"></span>
             <span id="status-health" class="status-chip"></span>
             <span id="status-progress" class="status-chip"></span>
-          </div>
-        </section>
-
-        <section id="partner-showroom" class="partner-showroom panel">
-          <div class="partner-showroom-copy">
-            <span class="partner-showroom-title" id="partner-showroom-title"></span>
-            <p class="subtle" id="partner-showroom-body"></p>
-          </div>
-          <div class="partner-showroom-actions">
-            <button type="button" class="partner-demo-btn" id="partner-flagship-btn" data-q="s3q05"></button>
-            <button type="button" class="partner-demo-btn secondary" id="partner-sec4-btn" data-q="s4q17"></button>
           </div>
         </section>
 
@@ -1936,6 +2149,10 @@
           </div>
 
           <section class="panel chat-card">
+            <div class="chat-card-header">
+              <h2 id="chat-title"></h2>
+              <span class="chat-card-hint" id="chat-hint"></span>
+            </div>
             <div id="degraded-banner" class="degraded-banner" role="status"></div>
             <div id="chat-log" class="chat-log"></div>
             <div id="affordance-row" class="affordance-row"></div>
@@ -1947,6 +2164,20 @@
           </section>
         </div>
       </main>
+
+      <aside class="panel test-insights" id="test-insights" aria-label="Testing insights">
+        <span class="test-insights-title" id="test-insights-title"></span>
+        <div class="test-insights-card">
+          <h4 id="test-focus-title"></h4>
+          <div class="test-insights-line" id="test-focus-copy"></div>
+        </div>
+        <div class="test-insights-card">
+          <h4 id="test-kpi-title"></h4>
+          <div class="test-insights-line" id="test-kpi-line"></div>
+          <div class="test-insights-line" id="test-turn-line"></div>
+        </div>
+        <div id="test-concept-list" class="concept-list"></div>
+      </aside>
 
       <aside class="panel tracker">
         <div class="tracker-tabs" id="tracker-tabs">
@@ -2119,8 +2350,16 @@
         topicsExportBtn: document.getElementById('topics-export-btn'),
         sessionTitle: document.getElementById('session-title'),
         sessionMeta: document.getElementById('session-meta'),
+        pedagogyBadge: document.getElementById('pedagogy-badge'),
         statusMode: document.getElementById('status-mode'),
         statusHealth: document.getElementById('status-health'),
+        testInsightsTitle: document.getElementById('test-insights-title'),
+        testFocusTitle: document.getElementById('test-focus-title'),
+        testFocusCopy: document.getElementById('test-focus-copy'),
+        testKpiTitle: document.getElementById('test-kpi-title'),
+        testKpiLine: document.getElementById('test-kpi-line'),
+        testTurnLine: document.getElementById('test-turn-line'),
+        testConceptList: document.getElementById('test-concept-list'),
         statusProgress: document.getElementById('status-progress'),
         diagramCard: document.getElementById('diagram-card'),
         diagramStage: document.getElementById('diagram-stage'),
@@ -2471,7 +2710,10 @@
       }
 
       function formatMessage(text) {
-        const escaped = escapeHtml(protectLiteralDollars(text));
+        let prepared = String(text || '');
+        prepared = prepared.replace(/\\\[([\s\S]*?)\\\]/g, (_, math) => `$$${math}$$`);
+        prepared = prepared.replace(/\\\(([\s\S]*?)\\\)/g, (_, math) => `$${math}$`);
+        const escaped = escapeHtml(protectLiteralDollars(prepared));
         return escaped
           .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
           .replace(/^(\d+)\.\s/gm, '<br><strong>$1.</strong> ')
@@ -2595,17 +2837,16 @@
         els.diagramStage.innerHTML = `<p class="subtle">${escapeHtml(t('main_panel.diagram_unrenderable'))}</p>`;
       }
 
-      function renderConcepts() {
+      function renderConceptListInto(container) {
+        if (!container) return;
         const order = state.currentCartridge?.concept_order || [];
         const concepts = state.currentCartridge?.concepts || {};
         const prevStates = state._prevConceptStates || {};
-
-        // Build new cards if structure changed; otherwise update in-place
-        const existingCards = els.conceptList.querySelectorAll('.concept');
+        const existingCards = container.querySelectorAll('.concept');
         const needsRebuild = existingCards.length !== order.length;
 
         if (needsRebuild) {
-          els.conceptList.innerHTML = '';
+          container.innerHTML = '';
         }
 
         for (let i = 0; i < order.length; i++) {
@@ -2625,13 +2866,11 @@
           let card;
           if (needsRebuild) {
             card = document.createElement('div');
-            els.conceptList.appendChild(card);
+            container.appendChild(card);
           } else {
             card = existingCards[i];
           }
 
-          const stepNum = i + 1;
-          // Clean concept name: use description, else humanize the key
           const cleanName = concept?.description
             || id.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
           card.className = `concept ${statusClass}`;
@@ -2644,17 +2883,89 @@
             <div class="concept-id">${escapeHtml(id)}</div>
           `;
 
-          // Trigger pop animation when transitioning to LIT
           if (status === 'LIT' && prevStatus !== 'LIT') {
             card.classList.add('just-mastered');
             card.addEventListener('animationend', () => card.classList.remove('just-mastered'), { once: true });
           }
         }
+      }
 
-        // Store for next diff
+      function renderConcepts() {
+        renderConceptListInto(els.conceptList);
+        renderConceptListInto(els.testConceptList);
         state._prevConceptStates = { ...state.conceptStates };
         updateFocusPanel();
+        updateTestInsightsPanel();
         renderTutorSupport();
+      }
+
+      function updatePedagogyBadge(data) {
+        if (!els.pedagogyBadge || !state.isPartner) return;
+        const pedagogy = data?.pedagogy_source || data?.mode || '';
+        const isScript = pedagogy === 'cartridge'
+          || data?.mode === 'local-fallback'
+          || data?.mode === 'misconception'
+          || data?.mode === 'engagement';
+        els.pedagogyBadge.classList.toggle('ai', !isScript);
+        els.pedagogyBadge.classList.toggle('script', isScript);
+        els.pedagogyBadge.textContent = isScript
+          ? t('session_bar.pedagogy_script')
+          : t('session_bar.pedagogy_ai');
+      }
+
+      function updateTestInsightsPanel(data = null) {
+        if (!state.isPartner || document.body.classList.contains('tutor-view')) return;
+        if (els.testInsightsTitle) {
+          els.testInsightsTitle.textContent = t('session_bar.test_insights_title');
+        }
+        const analytics = state.sessionAnalytics;
+        const lit = analytics?.mastery?.lit ?? Object.values(state.conceptStates).filter(s => s === 'LIT').length;
+        const total = analytics?.mastery?.total ?? (state.currentCartridge?.concept_order?.length || 0);
+        const pct = analytics?.mastery?.percent ?? (total > 0 ? Math.round((lit / total) * 100) : 0);
+        const activeId = data?.active_step_id || analytics?.mastery?.active_concept_id || '';
+        const progressLabel = data?.progress_label || '';
+        const turns = analytics?.turns?.student ?? 0;
+        const idle = analytics?.turns?.idle ?? 0;
+        const productive = analytics?.turns?.productive ?? 0;
+        const idleStreak = analytics?.turns?.current_idle_streak ?? 0;
+
+        if (els.testFocusTitle) {
+          els.testFocusTitle.textContent = progressLabel || t('session_bar.test_focus_pending');
+        }
+        if (els.testFocusCopy) {
+          els.testFocusCopy.innerHTML = activeId
+            ? t('session_bar.test_active_step', { step: escapeHtml(activeId) })
+            : t('session_bar.test_no_active_step');
+        }
+        if (els.testKpiTitle) {
+          els.testKpiTitle.textContent = t('session_bar.test_kpi_title');
+        }
+        if (els.testKpiLine) {
+          els.testKpiLine.innerHTML = t('session_bar.test_kpi_line', {
+            lit,
+            total,
+            percent: pct,
+            productive,
+            idle,
+          });
+        }
+        if (els.testTurnLine && data) {
+          const mode = data.mode || '—';
+          const pedagogy = data.pedagogy_source || '—';
+          const move = data.move_class || '—';
+          const aligned = data.coherence?.progress_reply_aligned !== false
+            ? t('session_bar.test_aligned_yes')
+            : t('session_bar.test_aligned_no');
+          els.testTurnLine.innerHTML = t('session_bar.test_turn_line', {
+            mode: escapeHtml(String(mode)),
+            pedagogy: escapeHtml(String(pedagogy)),
+            move: escapeHtml(String(move)),
+            aligned,
+          });
+        }
+        if (idleStreak > 1 && els.testTurnLine) {
+          els.testTurnLine.innerHTML += `<br>${t('session_bar.test_idle_streak', { count: idleStreak })}`;
+        }
       }
 
       function updateProgress(lit, total, label) {
@@ -2765,9 +3076,16 @@
         const headers = new Headers(opts.headers || {});
         headers.set('Accept-Language', state.locale);
         const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
-        if (isStudentDeploy && (url === '/api/chat' || url === '/api/start')) {
+        const isPartnerDev = state.isPartner && new URLSearchParams(window.location.search).get('dev') === '1';
+        if (isPartnerDev && (url === '/api/chat' || url === '/api/start')) {
+          headers.set('X-Maestro-Tutor-Profile', 'test');
+          headers.set('X-Maestro-Response-Plane', 'student');
+        } else if (isStudentDeploy && (url === '/api/chat' || url === '/api/start')) {
           headers.set('X-Maestro-Tutor-Profile', 'production');
           headers.set('X-Maestro-Response-Plane', 'student');
+        }
+        if (state.isPartner && (url === '/api/chat' || url === '/api/start')) {
+          headers.set('X-Maestro-Test-Insights', '1');
         }
         if (isStudentDeploy && url.startsWith('/api/cartridge/') && !url.includes('/tutor')) {
           headers.set('X-Maestro-Response-Plane', 'student');
@@ -2915,7 +3233,6 @@
         set('[data-level="sec4"]', t('sidebar.level_sec4'));
         set('#partner-bank-title', t('sidebar.bank_title'));
         set('#partner-showroom-title', t('partner.showroom_title'));
-        set('#partner-showroom-body', t('partner.showroom_body'));
         set('#partner-flagship-btn', t('partner.flagship_btn'));
         set('#partner-sec4-btn', t('partner.sec4_btn'));
         setAttr('#question-search', 'placeholder', t('sidebar.search_placeholder'));
@@ -2931,6 +3248,10 @@
 
         setAttr('#locale-toggle', 'aria-label', t('locale_toggle.label'));
         set('#diagram-title', t('main_panel.diagram_title'));
+        set('#chat-title', t('main_panel.chat_title'));
+        set('#chat-hint', t('main_panel.chat_hint'));
+        set('#test-insights-title', t('session_bar.test_insights_title'));
+        set('#test-kpi-title', t('session_bar.test_kpi_title'));
         setAttr('#message-input', 'placeholder', t('main_panel.chat_placeholder'));
         setAttr('#affordance-row', 'aria-label', t('main_panel.affordance_label'));
         const sendBtn = document.getElementById('send-btn');
@@ -3125,6 +3446,8 @@
         renderAffordances(intro.input_affordances);
         updateDegradedBanner(intro.meta);
         updateKPIs();
+        updatePedagogyBadge(intro);
+        updateTestInsightsPanel(intro);
         updatePauseUI();
         loadTutorSupport();
         loadTutorDashboard();
@@ -3191,6 +3514,8 @@
           renderAffordances(data.input_affordances);
           updateDegradedBanner(data.meta);
           updateKPIs();
+          updatePedagogyBadge(data);
+          updateTestInsightsPanel(data);
           loadTutorDashboard();
           const modeLabel = data.mode === state.activeProvider
             ? state.providerLabel

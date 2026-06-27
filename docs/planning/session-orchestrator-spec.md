@@ -1,8 +1,8 @@
 # Session Orchestrator — Implementation Specification
 
-> **Status**: adopted — 2026-06-24 (multi-agent synthesis → implementable spec)
+> **Status**: adopted — 2026-06-24 (orchestrator shell). **Phase 4 superseded 2026-06-26** by [math-state-tutoring-architecture.md](math-state-tutoring-architecture.md) — **LLM teaches every turn**; cartridge feeds `TutorBrief`, not canned replies.
 > **Audience**: maintainer, AI coding agent
-> **Prerequisite**: [student-session-coherence.md](student-session-coherence.md)
+> **Prerequisite**: [student-session-coherence.md](student-session-coherence.md) · **P0 tutoring brain:** [math-state-tutoring-architecture.md](math-state-tutoring-architecture.md)
 > **Implements constraints from**: [student-experience-enhancements-prd.md](student-experience-enhancements-prd.md)
 
 ---
@@ -86,13 +86,31 @@ const progressLabel = studentProgressLabel(cart, session, locale);
 
 ### Phase 4 — REPLY (priority)
 
+**LLM-primary student plane** (`MAESTRO_LLM_PRIMARY` + `X-Maestro-Response-Plane: student`) — see [llm-primary-delivery.md](../technical/llm-primary-delivery.md):
+
+1. injection / quit / distress / epistemic (no LLM) — **rare cartridge**
+2. misconception on post-apply active step — **rare cartridge**
+3. mastery close — **rare cartridge**
+4. wrong MC pick — **rare cartridge**
+5. active numeric-required `proportion_setup` — deterministic `micro_gap`
+6. active source-backed `proportion_template` when no valid proportion is set — deterministic cartridge prompt
+7. `buildTutorPrompt` + Llama (`validated_llm`) — **default** for productive, partial, graph-advanced, idle
+8. cartridge fallback — LLM unavailable, guard reject, repeat limit
+
+**Legacy** (`MAESTRO_LLM_PRIMARY=false`):
+
 1. injection / quit / distress / epistemic (no LLM)
 2. misconception / numeric on **post-apply** active step
 3. guided step
 4. mastery close
-5. idle scaffold (`buildLocalTutorReply` / `buildIdleAwareLocalFallback`)
-6. `buildTutorPrompt` + LLM (`validated_llm`)
-7. cartridge fallback
+5. `progress_ack` when graph advanced
+6. idle scaffold — `shouldRouteToIdleScaffold()` in `lib/reply-routing-policy.js`
+7. `micro_gap` on partial attempts
+8. proportion cartridge template — productive only, before LLM
+9. `buildTutorPrompt` + LLM (`validated_llm`)
+10. cartridge fallback
+
+**Routing invariant:** scaffold moves (idle / guided / UI affordance chips) never receive proportion-template short-circuit. Numeric mismatch skip uses cartridge `proportion_validation` + `diagram.description` literals (`lib/numeric-mismatch-policy.js`), not hardcoded question values.
 
 ### Phase 5 — VALIDATE
 
@@ -169,6 +187,9 @@ Retains full `buildCoachSystemPrompt()` — unchanged.
 
 ```bash
 MAESTRO_ORCHESTRATOR=legacy|phase    # flip at S5
+MAESTRO_LLM_PRIMARY=true|false        # student default true — Llama teaches; cartridge rare
+MAESTRO_TUTOR_PROFILE=local|test|production  # local = Llama; production = DeepSeek (non-student)
+MAESTRO_IDLE_ROUTE_LLM=true|false     # idle → LLM; default true under LLM-primary
 MAESTRO_AFFECT=on|off                 # distress/epistemic pre-LLM
 MAESTRO_STUDENT_JUDGE=off|on          # v1 default off
 MAESTRO_STUDENT_OPENING=deterministic|llm

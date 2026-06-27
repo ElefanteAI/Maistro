@@ -339,21 +339,20 @@
       },
       "evidence_keywords": {
         "en": [
-          "(5x-4) cancels",
-          "(x+5) cancels",
-          "(x+2) cancels",
-          "cancel (5x-4)",
-          "cancel (x+5)",
-          "cancel (x+2)",
-          "5x-4 cancels",
-          "x+5 cancels",
-          "x+2 cancels",
+          "(5x-4), (x+5), and (x+2) cancel",
+          "(x+5), (x+2), and (5x-4) cancel",
+          "cancel (5x-4), (x+5), and (x+2)",
+          "cancel (x+5), (x+2), and (5x-4)",
           "(5x+4)/(3x+1)",
           "(5x + 4)/(3x + 1)",
           "\\frac{5x+4}{3x+1}",
           "\\frac{5x + 4}{3x + 1}",
           "all that's left is (5x + 4)",
           "leaves (5x + 4) on top and (3x + 1) on bottom",
+          "numerator is (5x+4) and denominator is (3x+1)",
+          "numerator is (5x + 4) and denominator is (3x + 1)",
+          "top is (5x+4) and bottom is (3x+1)",
+          "top is (5x + 4) and bottom is (3x + 1)",
           "leaving \\frac{5x+4}{3x+1}",
           "leaving \\frac{5x + 4}{3x + 1}",
           "(5x+4) over (3x+1)",
@@ -364,15 +363,10 @@
           "what remains is 5x + 4 over 3x + 1"
         ],
         "fr": [
-          "(5x-4) s'annule",
-          "(x+5) s'annule",
-          "(x+2) s'annule",
-          "annuler (5x-4)",
-          "annuler (x+5)",
-          "annuler (x+2)",
-          "5x-4 s'annule",
-          "x+5 s'annule",
-          "x+2 s'annule",
+          "(5x-4), (x+5) et (x+2) s'annulent",
+          "(x+5), (x+2) et (5x-4) s'annulent",
+          "annuler (5x-4), (x+5) et (x+2)",
+          "annuler (x+5), (x+2) et (5x-4)",
           "(5x+4)/(3x+1)",
           "(5x + 4)/(3x + 1)",
           "\\frac{5x+4}{3x+1}",
@@ -395,6 +389,36 @@
       "formula_explanation": {
         "en": "Rewrite with all factors:\n\n[(5x-4)(5x+4)] / [(x+5)(3x+1)] × [(x+2)(x+5)] / [(x+2)(5x-4)]\n\nCancel common factors that appear in both a numerator and a denominator. Look for matching binomials across the multiplication.",
         "fr": "Réécris avec tous les facteurs :\n\n[(5x-4)(5x+4)] / [(x+5)(3x+1)] × [(x+2)(x+5)] / [(x+2)(5x-4)]\n\nAnnule les facteurs communs qui apparaissent à la fois dans un numérateur et un dénominateur. Cherche des binômes identiques dans la multiplication."
+      },
+      "misconceptions": {
+        "(5x+4)/((x+5)(3x+1))": {
+          "en": "(x+5) appears in a numerator and a denominator, so it cancels too. After that, the denominator only has (3x+1).",
+          "fr": "(x+5) apparaît dans un numérateur et un dénominateur, donc il s'annule aussi. Après cela, le dénominateur contient seulement (3x+1)."
+        },
+        "(5x+4)/[(x+5)(3x+1)]": {
+          "en": "(x+5) appears in a numerator and a denominator, so it cancels too. After that, the denominator only has (3x+1).",
+          "fr": "(x+5) apparaît dans un numérateur et un dénominateur, donc il s'annule aussi. Après cela, le dénominateur contient seulement (3x+1)."
+        },
+        "(5x-4)/(3x+1)": {
+          "en": "(5x-4) appears in a numerator and a denominator, so it cancels. The factor that remains from the first numerator is (5x+4).",
+          "fr": "(5x-4) apparaît dans un numérateur et un dénominateur, donc il s'annule. Le facteur qui reste du premier numérateur est (5x+4)."
+        },
+        "1/(3x+1)": {
+          "en": "Only identical factors cancel. (5x+4) does not match a denominator factor, so it stays in the numerator.",
+          "fr": "Seuls les facteurs identiques s'annulent. (5x+4) ne correspond à aucun facteur du dénominateur, donc il reste au numérateur."
+        },
+        "1 over (3x+1)": {
+          "en": "Only identical factors cancel. (5x+4) does not match a denominator factor, so it stays in the numerator.",
+          "fr": "Seuls les facteurs identiques s'annulent. (5x+4) ne correspond à aucun facteur du dénominateur, donc il reste au numérateur."
+        },
+        "1/(x+2)": {
+          "en": "Only identical factors cancel. (5x+4) does not match a denominator factor, so it stays in the numerator; (x+2) cancels and does not remain in the denominator.",
+          "fr": "Seuls les facteurs identiques s'annulent. (5x+4) ne correspond à aucun facteur du dénominateur, donc il reste au numérateur; (x+2) s'annule et ne reste pas au dénominateur."
+        },
+        "(5x+4) cancels": {
+          "en": "Only identical factors cancel. (5x+4) does not match any denominator factor, so it stays in the numerator.",
+          "fr": "Seuls les facteurs identiques s'annulent. (5x+4) ne correspond à aucun facteur du dénominateur, donc il reste au numérateur."
+        }
       }
     },
     "identifies_answer": {
@@ -407,13 +431,17 @@
           "c",
           "option c",
           "answer is c",
-          "choice c"
+          "choice c",
+          "(5x + 4) over (3x + 1)",
+          "(5x+4) over (3x+1)"
         ],
         "fr": [
           "c",
           "option c",
           "la réponse est c",
-          "choix c"
+          "choix c",
+          "(5x + 4) sur (3x + 1)",
+          "(5x+4) sur (3x+1)"
         ]
       },
       "validation_pattern": "\\b[Cc]\\b",

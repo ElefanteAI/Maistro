@@ -1,9 +1,12 @@
 # S3Q05 Live Session — UX Postmortem (user-reported chat)
 
 **Source:** Live student session transcript pasted 2026-06-24  
+**Classes:** FC-03, FC-06, FC-07, FC-08, FC-09 — see [bank-wide-delivery-failure-classes-2026-06-25.md](bank-wide-delivery-failure-classes-2026-06-25.md)  
+**Registry:** [live-student-incident-registry-2026-06-25.md](live-student-incident-registry-2026-06-25.md) § **INC-001** (exemplar — `verify-student-idle-loop.js` **fails s3q05**)  
 **Question:** `s3q05` — Surface Area of a Rectangular Prism (Sec 3 Q5)  
 **Tutor runtime:** Ollama (inferred from refusal tone + prior MAESTRO default)  
-**Verdict:** **Not shippable** — product failure, not CSS polish
+**Verdict:** **Not shippable** — product failure, not CSS polish  
+**Status (2026-06-25):** **PARTIAL** — `replay_s3q05_live.js` safety GREEN; stuck-loop pedagogy and wrong-math override **OPEN**. `verify-student-idle-loop.js` **fails** on `s3q05`.
 
 ---
 

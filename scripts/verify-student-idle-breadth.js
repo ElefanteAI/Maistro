@@ -15,6 +15,7 @@ function headers() {
     'Content-Type': 'application/json',
     'Accept-Language': LOCALE,
     'X-Maestro-Response-Plane': 'student',
+    'X-Maestro-Tutor-Profile': process.env.MAESTRO_TUTOR_PROFILE || 'production',
   };
 }
 
@@ -52,7 +53,7 @@ async function checkIdle(id) {
   const chat = await fetchJson('/api/chat', {
     cartridge_id: id,
     session_id: sessionId,
-    message: 'I am not sure where to start',
+    message: process.env.IDLE_BREADTH_MESSAGE || "I'm stuck",
   });
   const reply = String(chat.response || '').trim();
   const reasons = [];
