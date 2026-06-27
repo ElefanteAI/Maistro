@@ -14,7 +14,44 @@ import {
   downstreamImplicationParentIds,
   findNumericMismatchFeedback,
 } from '../lib/concept-evidence.js';
-import { sineLawPairingEvidence, trigRatioEvidence } from '../lib/proportion-evidence.js';
+import { formatInterceptorReply } from '../lib/interceptor-reply.js';
+import {
+  shouldPreferCartridgeTemplate,
+  buildCartridgeTemplateReply,
+  shouldPreferComputeNudge,
+  hasWrongProportionToolAttempt,
+  messageHasUpstreamProportionSetup,
+} from '../lib/step-templates.js';
+import {
+  classifyStudentMove,
+  isEngagementAffordance,
+  shouldBlockGraphDelta,
+} from '../lib/student-move-classifier.js';
+import { applyOrchestratorAdvancement, reconcileHistoryEvidence } from '../lib/concept-evaluator.js';
+import {
+  effectiveLabelLiterals,
+  proportionSetupLiterals,
+  diagramLiteralsFromCart,
+  matchesUpstreamNumericExpected,
+} from '../lib/numeric-mismatch-policy.js';
+import { shouldRouteToIdleScaffold } from '../lib/reply-routing-policy.js';
+import {
+  sineLawPairingEvidence,
+  sineLawSolvedFormEvidence,
+  trigRatioEvidence,
+  trigRatioSolvedFormEvidence,
+} from '../lib/proportion-evidence.js';
+import { isStudentRejection } from '../lib/reply-routing-policy.js';
+import { classifyStepAttempt, isFactorProductMismatchAttempt } from '../lib/step-attempt.js';
+import { resolvePedagogyRoute, buildTurnPedagogyContext } from '../lib/pedagogy-contract.js';
+import { buildMicroGapReply } from '../lib/pedagogy-selector.js';
+import { buildEpistemicRepairReply } from '../lib/epistemic-repair.js';
+import { cartridgeFallbackAllowed } from '../lib/llm-primary-policy.js';
+import {
+  countTutorReplyFingerprint,
+  wouldExceedTutorReplyRepeatLimit,
+} from '../lib/scaffold-escalation.js';
+import { evaluateSimulation } from '../student-engine/evaluator.js';
 
 const cases = [
   ['unicode exponent matches caret exponent', keywordMatch('2x² + 3x − 2 > 0', '2x^2 + 3x - 2 > 0'), true],
@@ -112,6 +149,8 @@ const cases = [
   ['tracker states are stripped from tutor reply', stripInternalTrackerLanguage('This concept is LIT, but the next one is BLOCKED.'), 'This step is complete, but the next one is not ready yet.'],
   ['trig angle notation is preserved in tutor reply cleanup', stripInternalTrackerLanguage('Compute sin(D) from the proportion for angle D.'), 'Compute sin(D) from the proportion for angle D.'],
   ['concept ids with underscores are still stripped', stripInternalTrackerLanguage('You lit finds_angle_d (finds_angle_d) already.'), 'You lit finds_angle_d already.'],
+  ['trig tan keyword rejects idle phrase substring', keywordMatch("I don't understand", 'tan'), false],
+  ['trig tan keyword accepts explicit ratio setup', keywordMatch('use tan(31) = BD/AB', 'tan'), true],
 ];
 
 for (const [label, actual, expected] of cases) {
@@ -122,6 +161,9 @@ assert.equal(normalizeUnicode('x² ≤ 4'), 'x2 <= 4');
 
 const s4q18 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q18_triangle_areas.json', import.meta.url), 'utf8')
+);
+const s3q05 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec3/s3q05_rectangular_prism.json', import.meta.url), 'utf8')
 );
 const s4q17 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url), 'utf8')
@@ -144,6 +186,9 @@ const s4q07 = JSON.parse(
 const s4q22 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q22_factoring_perimeter.json', import.meta.url), 'utf8')
 );
+const s4q21 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q21_equivalent_figures.json', import.meta.url), 'utf8')
+);
 const s4q08 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q08_scatter_plot.json', import.meta.url), 'utf8')
 );
@@ -153,6 +198,15 @@ const s4q23 = JSON.parse(
 const s4q03 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q03_binomial_square.json', import.meta.url), 'utf8')
 );
+const s4q05 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q05_rational_expression.json', import.meta.url), 'utf8')
+);
+const s4q06 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q06_sine_law.json', import.meta.url), 'utf8')
+);
+const s4q11 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q11_cosine_law.json', import.meta.url), 'utf8')
+);
 const s4q23GoalEn = s4q23.concepts.understands_goal.evidence_keywords.en;
 const s4q23SetupEn = s4q23.concepts.sets_up_system.evidence_keywords.en;
 const s4q23SolveEn = s4q23.concepts.solves_system.evidence_keywords.en;
@@ -161,9 +215,8 @@ const s4q23FinalEn = s4q23.concepts.solves_for_ismael.evidence_keywords.en;
 const s4q23FinalMisconceptions = Object.keys(s4q23.concepts.solves_for_ismael.misconceptions || {});
 const s4q07SolveEn = s4q07.concepts.solves_quadratic_equation.evidence_keywords.en;
 const s4q12DirectionMisconceptions = Object.keys(s4q12.concepts.identifies_direction.misconceptions || {});
-const s4q05CancelsEn = JSON.parse(
-  fs.readFileSync(new URL('../data/cartridges/sec4/s4q05_rational_expression.json', import.meta.url), 'utf8')
-).concepts.cancels_common_factors.evidence_keywords.en;
+const s4q05CancelsEn = s4q05.concepts.cancels_common_factors.evidence_keywords.en;
+const s4q05CancelMisconceptions = Object.keys(s4q05.concepts.cancels_common_factors.misconceptions || {});
 const s4q17AngleDMisconceptions = Object.keys(s4q17.concepts.finds_angle_d.misconceptions || {});
 const s4q17HeightEn = s4q17.concepts.finds_height.evidence_keywords.en;
 const s4q17HeightMisconceptions = Object.keys(s4q17.concepts.finds_height.misconceptions || {});
@@ -175,9 +228,11 @@ const s4q19PointFMisconceptions = Object.keys(s4q19.concepts.finds_point_f.misco
 const s4q26BeMisconceptions = Object.keys(s4q26.concepts.computes_be.misconceptions || {});
 const s4q26CeMisconceptions = Object.keys(s4q26.concepts.computes_ce_sine_law.misconceptions || {});
 const s4q24SimplifiesAEn = s4q24.concepts.simplifies_a.evidence_keywords.en;
+const s4q24GoalEn = s4q24.concepts.understands_goal.evidence_keywords.en;
 const s4q24FactorsBDenominatorEn = s4q24.concepts.factors_b_denominator.evidence_keywords.en;
 const s4q24SimplifiesBEn = s4q24.concepts.simplifies_b.evidence_keywords.en;
 const s4q24MultipliesEn = s4q24.concepts.multiplies_and_cancels.evidence_keywords.en;
+const s4q21SolveMisconceptions = Object.keys(s4q21.concepts.substitutes_and_solves.misconceptions || {});
 const s4q18JnpSetupEn = s4q18.concepts.sets_up_jnp_sine_ratio.evidence_keywords.en;
 const s4q18AreaJnpEn = s4q18.concepts.area_JNP.evidence_keywords.en;
 const s4q18AreaJnpMisconceptions = Object.keys(s4q18.concepts.area_JNP.misconceptions || {});
@@ -185,6 +240,7 @@ const s4q18AreaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
 const s4q18AreaVtsMisconceptions = Object.keys(s4q18.concepts.area_VTS.misconceptions || {});
 const s4q18SumGroup1En = s4q18.concepts.sum_group_1.evidence_keywords.en;
 const s4q18JpvPathEn = s4q18.concepts.sets_up_jpv_path.evidence_keywords.en;
+const s4q18JpvPathMisconceptions = Object.keys(s4q18.concepts.sets_up_jpv_path.misconceptions || {});
 const s4q18JpvIncludedEn = s4q18.concepts.identifies_jpv_included_angle.evidence_keywords.en;
 const s4q18JpvIncludedMisconceptions = Object.keys(s4q18.concepts.identifies_jpv_included_angle.misconceptions || {});
 const s4q18AreaJpvEn = s4q18.concepts.area_JPV.evidence_keywords.en;
@@ -276,6 +332,229 @@ assert.ok(
   s4q07SolveEn.some((keyword) => keywordMatch('sqrt 25 is 5. so x = (-3 ± 5) / 4', keyword)),
   's4q07 solve concept should accept natural quadratic-formula arithmetic'
 );
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.substitutes_into_area,
+    'xy + 2x + 4y = 604',
+    'en'
+  ),
+  false,
+  's4q21 substitution concept must not advance from expanded area before y is substituted'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.simplifies_perimeter_b,
+    '2x−2y + 2x+10 = 98. then 4x−2y+10=98. then 4x−2y=88.',
+    'en'
+  ),
+  true,
+  's4q21 perimeter concept should accept compact simplified perimeter equations'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.substitutes_into_area,
+    'x(2x - 44) + 2x + 4(2x - 44) = 604',
+    'en'
+  ),
+  true,
+  's4q21 substitution concept should accept expanded-route substitution evidence'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.substitutes_into_area,
+    'x times (2x - 44) plus 4 times (2x - 44) plus 2x plus 8 equals 612',
+    'en'
+  ),
+  true,
+  's4q21 substitution concept should accept transcript expanded substitution before like-term combine'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.forms_zero_quadratic,
+    '2x² - 34x - 168 - 612 = 0, so x² - 17x - 390 = 0',
+    'en'
+  ),
+  true,
+  's4q21 zero-form microstate should accept moving 612 and dividing by 2'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.forms_zero_quadratic,
+    '2x² - 34x - 168 = 612',
+    'en'
+  ),
+  false,
+  's4q21 zero-form microstate must not advance before the equation is set to zero'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.substitutes_and_solves,
+    '2x² - 34x - 780 = 0, so x² - 17x - 390 = 0',
+    'en'
+  ),
+  false,
+  's4q21 solve concept must not advance from zero-form quadratic before roots are found'
+);
+assert.ok(
+  s4q21SolveMisconceptions.some((keyword) => keywordMatch('so 2x - 42 = 0 and x + 4 = 0, giving x = 21 or x = -4', keyword)),
+  's4q21 solve concept should correct setting the nonzero product factors equal to zero'
+);
+assert.equal(
+  s4q21.concepts.substitutes_and_solves.formula_explanation.en.includes('(2x−42)(x+4) = 612'),
+  false,
+  's4q21 solve scaffold must not invite zero-product solving from the nonzero product equation'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.substitutes_and_solves,
+    'x = (17 ± 43) / 2, so x = 30 or x = -13',
+    'en'
+  ),
+  true,
+  's4q21 solve concept should accept quadratic-formula roots'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    'x = 30',
+    'en'
+  ),
+  false,
+  's4q21 reject-negative concept must not advance from x = 30 alone'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    "x = -13 doesn't make sense because a length can't be negative",
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept explicit negative-dimension rejection'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    'so x = 30 or x = -13? but dimensions cant be negative right? so x is probably 30.',
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept transcript no-apostrophe dimension rejection'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    'since we got x=30 and x=-13, and dimensions cant be negative, we reject x=-13.',
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept compact x=-13 rejection'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    "if x = -13, then y = -70. dimensions would be 57 and -8. a negative length doesn't make sense, so that's not valid.",
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept checked negative-length rejection'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    'x = 30 i guess. if x is -13 then x + 5 would be -8 which is negative so that makes no sense. so x = 30.',
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept negative side-length rejection from lazy transcript'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    "we already did that part. x=-13 is negative so we toss it. x=30 is the one we keep.",
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept toss-negative-root wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    "well -13 makes side lengths negative so that's dumb. so x = 30.",
+    'en'
+  ),
+  true,
+  's4q21 reject-negative concept should accept side-lengths-negative wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    'x = -13',
+    'en'
+  ),
+  false,
+  's4q21 reject-negative concept must not advance from negative root alone'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.rejects_negative,
+    'x = -13 gives y = -70 and side x + 5 = -8',
+    'en'
+  ),
+  false,
+  's4q21 reject-negative concept must not advance from negative arithmetic without rejection reasoning'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.finds_y_value,
+    'so 2(30) - y = 44, which gives y = 16',
+    'en'
+  ),
+  true,
+  's4q21 y-value microstate should accept y = 16 after x = 30'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q21.concepts.finds_y_value,
+    'so 2(30) - y = 44',
+    'en'
+  ),
+  false,
+  's4q21 y-value microstate must not advance from setup before y = 16'
+);
+{
+  const session = {
+    conceptStates: Object.fromEntries(s4q21.concept_order.map((id, index) => {
+      if (index <= s4q21.concept_order.indexOf('substitutes_and_solves')) return [id, 'LIT'];
+      if (id === 'rejects_negative') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+    litCount: s4q21.concept_order.indexOf('substitutes_and_solves') + 1,
+    totalConcepts: s4q21.concept_order.length,
+    pendingConceptEvidence: {
+      finds_y_value: true,
+      finds_b_area: true,
+      finds_c_dimension: true,
+    },
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q21,
+    session,
+    message: "if x = -13, then y = -70. dimensions would be 57 and -8. a negative length doesn't make sense, so that's not valid.",
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'rejects_negative',
+  });
+  assert.equal(result.anyChanged, true, 's4q21 reject-negative evidence should release stale pending downstream evidence');
+  assert.equal(session.conceptStates.rejects_negative, 'LIT', 's4q21 reject-negative should light from transcript evidence');
+  assert.equal(session.conceptStates.finds_y_value, 'LIT', 's4q21 pending y value should release after reject-negative lights');
+  assert.equal(session.conceptStates.finds_b_area, 'LIT', 's4q21 pending B area should release after reject-negative lights');
+  assert.equal(session.conceptStates.finds_c_dimension, 'LIT', 's4q21 pending C dimension should release after B area lights');
+}
+assert.equal(
+  s4q21.concepts.rejects_negative.formula_explanation.en.includes('(x-3)'),
+  false,
+  's4q21 reject-negative scaffold must not cite the unrelated side (x-3)'
+);
 assert.ok(
   s4q12DirectionMisconceptions.some((keyword) => keywordMatch('the points are rising from left to right, so the correlation is positive', keyword)),
   's4q12 direction concept should correct upward/positive trend misread'
@@ -283,6 +562,761 @@ assert.ok(
 assert.ok(
   s4q05CancelsEn.some((keyword) => keywordMatch('I can cancel those, so I am left with (5x+4) over (3x+1)', keyword)),
   's4q05 cancellation should accept compact over-form final expression from normal full-gate transcript'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q05.concepts.cancels_common_factors,
+    'oh ok. so numerator is (5x+4) and denominator is (3x+1)?',
+    'en',
+    { cart: s4q05, conceptId: 'cancels_common_factors' },
+  ),
+  true,
+  's4q05 cancellation should accept natural numerator/denominator wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q05.concepts.cancels_common_factors,
+    'so like (5x-4) cancels? and maybe (x+2) too? idk im just guessing',
+    'en',
+    { cart: s4q05, conceptId: 'cancels_common_factors' },
+  ),
+  false,
+  's4q05 cancellation must not credit partial cancelled-factor list',
+);
+assert.ok(
+  s4q05CancelMisconceptions.some((keyword) => keywordMatch('so its just (5x+4) / [(x+5)(3x+1)]? thats it?', keyword)),
+  's4q05 cancellation should correct missed x+5 cancellation leftover'
+);
+assert.ok(
+  s4q05CancelMisconceptions.some((keyword) => keywordMatch('so the answer is just (5x-4)/(3x+1)', keyword)),
+  's4q05 cancellation should correct leftover (5x-4) misconception'
+);
+assert.ok(
+  s4q05CancelMisconceptions.some((keyword) => keywordMatch('oh they all cancel? so its just 1 over (3x+1)', keyword)),
+  's4q05 cancellation should correct over-cancelled 1/(3x+1) misconception'
+);
+assert.ok(
+  s4q05CancelMisconceptions.some((keyword) => keywordMatch('wait does (5x+4) cancel too? then it is 1/(x+2)', keyword)),
+  's4q05 cancellation should correct over-cancelled 1/(x+2) misconception',
+);
+assert.ok(
+  s4q05CancelMisconceptions.some((keyword) => keywordMatch('so (5x+4) cancels too right', keyword)),
+  's4q05 cancellation should correct attempts to cancel nonmatching (5x+4)',
+);
+{
+  const factorMicroGap = buildMicroGapReply(s4q05, 'factors_difference_of_squares', 'en');
+  assert.match(
+    factorMicroGap,
+    /complete factored form/i,
+    's4q05 factor micro-gap should ask for complete factoring',
+  );
+  assert.doesNotMatch(
+    factorMicroGap,
+    /\(5x\s*-\s*4\)\(5x\s*\+\s*4\)|a² - b² =/i,
+    's4q05 factor micro-gap must not reveal blocked factorization',
+  );
+  const cancelMicroGap = buildMicroGapReply(s4q05, 'cancels_common_factors', 'en');
+  assert.match(
+    cancelMicroGap,
+    /common factors.*remaining fraction/i,
+    's4q05 cancellation micro-gap should ask for all cancels and remainder together',
+  );
+  const cancelCorrection = formatInterceptorReply(
+    s4q05,
+    s4q05.concepts.cancels_common_factors,
+    'cancels_common_factors',
+    'Only identical factors cancel. (5x+4) does not match a denominator factor, so it stays in the numerator.',
+    'en',
+  );
+  assert.match(
+    cancelCorrection,
+    /common factors.*remaining fraction/i,
+    's4q05 cancellation correction should not fall back to a partial next-line prompt',
+  );
+}
+assert.equal(
+  classifyStepAttempt(s4q05, 'factors_second_denominator', '(5x - 2)(x + 4)', 'en').kind,
+  'factor_product_mismatch',
+  'factor steps should classify wrong binomial products as targeted mismatch attempts',
+);
+assert.equal(
+  isFactorProductMismatchAttempt(
+    s4q05,
+    'factors_second_numerator',
+    'we already have (5x-4)(5x+4) over (3x+1)(x+5)',
+    'en',
+  ),
+  false,
+  'factor mismatch classifier must not treat prior-step factors as active wrong attempts',
+);
+{
+  const s4q24FactorBNumPrompt = buildMicroGapReply(s4q24, 'factors_b_numerator', 'en');
+  assert.match(
+    s4q24FactorBNumPrompt,
+    /complete factored form of 2x³ − 11x² \+ 5x/i,
+    's4q24 factor prompt should name only the original expression',
+  );
+  assert.doesNotMatch(
+    s4q24FactorBNumPrompt,
+    /=\s*x\(2x²|x\(2x\s*−\s*1\)\(x\s*−\s*5\)/i,
+    's4q24 factor prompt must not reveal the active factorization',
+  );
+  assert.equal(
+    isFactorProductMismatchAttempt(s4q24, 'factors_a_numerator', '(6x - 8)(6x + 8)', 'en'),
+    true,
+    's4q24 difference-of-squares missing-common-factor product should route to generic factor mismatch',
+  );
+  const s4q24UnfactoredProductCorrection = formatInterceptorReply(
+    s4q24,
+    s4q24.concepts.factors_a_numerator,
+    'factors_a_numerator',
+    s4q24.concepts.factors_a_numerator.misconceptions['(6x - 8)(6x + 8)'].en,
+    'en',
+  );
+  assert.doesNotMatch(
+    s4q24UnfactoredProductCorrection,
+    /does not expand back/i,
+    's4q24 unfactored equivalent product correction must not falsely deny expansion',
+  );
+  assert.doesNotMatch(
+    s4q24UnfactoredProductCorrection,
+    /4\(3x\s*[+-]\s*4\)\(3x\s*[+-]\s*4\)|4\(9x²\s*−\s*16\)/i,
+    's4q24 unfactored equivalent product correction must not reveal the active factorization',
+  );
+}
+{
+  const finalAnswerWithElimination = 'ok so A is wrong too. then it has to be C. thats the only one left.';
+  assert.equal(
+    conceptHasEvidence(
+      s4q05.concepts.identifies_answer,
+      finalAnswerWithElimination,
+      'en',
+      { cart: s4q05, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q05 final answer evidence should survive eliminated wrong-option text',
+  );
+  const session = {
+    conceptStates: Object.fromEntries(
+      s4q05.concept_order.map((id) => [id, id === 'identifies_answer' ? 'BLOCKED' : 'LIT']),
+    ),
+    litCount: s4q05.concept_order.length - 1,
+    totalConcepts: s4q05.concept_order.length,
+    history: [],
+    orchestratorFlags: {},
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q05,
+    session,
+    message: finalAnswerWithElimination,
+    locale: 'en',
+    studentMove: classifyStudentMove(finalAnswerWithElimination, 'en'),
+    flags: session.orchestratorFlags,
+    activeStepId: 'identifies_answer',
+  });
+  assert.equal(result.anyChanged, true, 's4q05 final answer with elimination text should advance graph');
+  assert.equal(session.conceptStates.identifies_answer, 'LIT', 's4q05 identifies_answer should light');
+}
+{
+  const finalExpressionAnswer = "Oh yeah, the (x+5) on top and bottom cancel too. So it's just (5x+4)/(3x+1). That's the answer.";
+  assert.equal(
+    conceptHasEvidence(
+      s4q05.concepts.identifies_answer,
+      finalExpressionAnswer,
+      'en',
+      { cart: s4q05, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q05 final expression should count as final-answer evidence',
+  );
+  const session = {
+    conceptStates: Object.fromEntries(
+      s4q05.concept_order.map((id) => [id, id === 'identifies_answer' ? 'BLOCKED' : 'LIT']),
+    ),
+    litCount: s4q05.concept_order.length - 1,
+    totalConcepts: s4q05.concept_order.length,
+    history: [],
+    orchestratorFlags: {},
+  };
+  applyOrchestratorAdvancement({
+    cart: s4q05,
+    session,
+    message: finalExpressionAnswer,
+    locale: 'en',
+    studentMove: classifyStudentMove(finalExpressionAnswer, 'en'),
+    flags: session.orchestratorFlags,
+    activeStepId: 'identifies_answer',
+  });
+  assert.equal(session.conceptStates.identifies_answer, 'LIT', 's4q05 final expression should complete answer step');
+}
+{
+  const finalExpressionOver = 'so final is (5x + 4) over (3x + 1).';
+  assert.equal(
+    conceptHasEvidence(
+      s4q05.concepts.identifies_answer,
+      finalExpressionOver,
+      'en',
+      { cart: s4q05, conceptId: 'identifies_answer' },
+    ),
+    true,
+    's4q05 final answer should accept symbolic over-form expression',
+  );
+}
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    '120/sin(A) = 128/sin(126). ok so now what',
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q06 final answer must not treat sin(A) notation as choosing option A',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    'that has to be A',
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q06 final answer should still accept contextual option-A selection',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    'oh ok. A. cool. finally done.',
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q06 final answer should accept short standalone option-A confirmation',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    "yeah, A is the one. m∠BAC ≈ 49° matches what we got.",
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q06 final answer should accept natural A-is-the-one wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    "it's A because that's the only one that says ∠BAC ≈ 49°",
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q06 final answer should accept natural it-is-A-because wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    "Oh, so it's obviously A then. m∠BAC ≈ 49° is exactly what we got.",
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q06 final answer should accept natural obviously-A wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    'ok i think its option C. yeah, im pretty sure it was C that said angle BCA is about 5 degrees.',
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q06 final answer must not credit wrong option C',
+);
+assert.equal(
+  s4q06.concepts.identifies_answer.force_cartridge_template,
+  true,
+  's4q06 final answer should use a source-backed option scaffold',
+);
+assert.equal(
+  s4q06.concepts.identifies_answer.llm_judge_requires_evidence,
+  true,
+  's4q06 final answer should not advance from LLM judgment without deterministic option evidence',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.identifies_answer,
+    'so A is like 49.3 degrees? thats what i got from pressing sin inverse',
+    'en',
+    { cart: s4q06, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q06 final answer must not credit angle-A wording as option-A selection',
+);
+assert.match(
+  buildCartridgeTemplateReply(s4q06, 'identifies_answer', 'en') || '',
+  /A\) m∠BAC ≈ 49°[\s\S]*B\) m∠BCA ≈ 49°[\s\S]*C\) m∠BAC ≈ 5°[\s\S]*D\) mAB ≈ 49 cm/,
+  's4q06 final answer scaffold should show the source answer choices',
+);
+assert.ok(
+  Object.keys(s4q06.concepts.identifies_answer.misconceptions || {}).some(
+    (keyword) => keywordMatch('option C says angle BCA is about 5 degrees', keyword),
+  ),
+  's4q06 final answer should correct the option-C angle-name hallucination',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.recalls_sine_law,
+    'BC/sin(A) = AC/sin(B)',
+    'en',
+    { cart: s4q06, conceptId: 'recalls_sine_law' },
+  ),
+  true,
+  's4q06 sine-law recall should accept the side/opposite-angle equation',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.recalls_sine_law,
+    'side AC is opposite B and side BC is opposite A',
+    'en',
+    { cart: s4q06, conceptId: 'recalls_sine_law' },
+  ),
+  true,
+  's4q06 sine-law recall should accept source-valid opposite-side identification',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.recalls_sine_law,
+    'side a for angle A and side b for angle B',
+    'en',
+    { cart: s4q06, conceptId: 'recalls_sine_law' },
+  ),
+  true,
+  's4q06 sine-law recall should accept generic side/angle pairing language',
+);
+assert.equal(
+  s4q06.concepts.recalls_sine_law.force_cartridge_template,
+  true,
+  's4q06 sine-law recall should be source-template-first to prevent opposite-side drift',
+);
+assert.equal(
+  shouldPreferCartridgeTemplate(
+    s4q06.concepts.recalls_sine_law,
+    'idk which side goes where',
+    { studentMove: { class: 'productive' }, locale: 'en' },
+  ),
+  true,
+  's4q06 forced sine-law recall step should prefer the cartridge template',
+);
+assert.match(
+  buildCartridgeTemplateReply(s4q06, 'recalls_sine_law', 'en') || '',
+  /BC = 120 is opposite ∠A[\s\S]*AC = 128 is opposite ∠B = 126°/,
+  's4q06 cartridge template should state the source-valid opposite pairs',
+);
+assert.doesNotMatch(
+  buildCartridgeTemplateReply(s4q06, 'recalls_sine_law', 'en') || '',
+  /AB\s*=\s*128|AB is opposite/i,
+  's4q06 cartridge template must not route through side AB',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    'i know side BC is 120 and angle B is 126 and side AC is 128',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  false,
+  's4q06 substitution must not advance from listed numbers before equation setup',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    '120/sin(A) = 128/sin(126). ok so now what',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q06 substitution should accept the source numeric sine-law setup',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    '120 / sin(A) = 128 / 0.809',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q06 substitution should accept the setup after sin(126) is evaluated',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    'sinA / 120 = sin126° / 128',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q06 substitution should accept equivalent reciprocal sine-law setup',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    'sinA = (120 * sin126°) / 128',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q06 substitution should accept isolated solved-form substitution',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    'sin(A) = 120 × sin(126°) / 128',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q06 substitution should accept solved-form substitution without parentheses',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    'sinA = (120 * 0.809) / 128',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q06 substitution should accept evaluated sine substitution before final decimal',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.substitutes_values,
+    'sin(A) = 128 × sin(126°) / 120',
+    'en',
+    { cart: s4q06, conceptId: 'substitutes_values' },
+  ),
+  false,
+  's4q06 substitution must reject flipped solved-form substitution',
+);
+assert.equal(
+  s4q06.concepts.substitutes_values.force_cartridge_template,
+  true,
+  's4q06 substitution should be source-template-first',
+);
+assert.equal(
+  s4q06.concepts.solves_for_sin_a.force_cartridge_template,
+  true,
+  's4q06 sin(A) computation should be source-template-first',
+);
+assert.equal(
+  s4q06.concepts.solves_for_sin_a.llm_judge_requires_evidence,
+  true,
+  's4q06 sin(A) computation should require numeric evidence',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.solves_for_sin_a,
+    'sin(126) first, then multiply by 120 and divide by 128',
+    'en',
+    { cart: s4q06, conceptId: 'solves_for_sin_a' },
+  ),
+  false,
+  's4q06 sin(A) computation must not advance from operation order alone',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.solves_for_sin_a,
+    'sin(A) is about 0.86',
+    'en',
+    { cart: s4q06, conceptId: 'solves_for_sin_a' },
+  ),
+  false,
+  's4q06 sin(A) computation must reject the 0.86 drift path',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.solves_for_sin_a,
+    'sin(A) = 97.08 / 128 = 0.758',
+    'en',
+    { cart: s4q06, conceptId: 'solves_for_sin_a' },
+  ),
+  true,
+  's4q06 sin(A) computation should accept the correct numeric value',
+);
+assert.match(
+  buildCartridgeTemplateReply(s4q06, 'solves_for_sin_a', 'en') || '',
+  /sin\(A\) = 120 × sin\(126°\) \/ 128[\s\S]*0\.7585/,
+  's4q06 sin(A) scaffold should stay on the source computation',
+);
+assert.doesNotMatch(
+  buildCartridgeTemplateReply(s4q06, 'solves_for_sin_a', 'en') || '',
+  /option A|answer A/i,
+  's4q06 sin(A) scaffold must not reveal the final MC option',
+);
+assert.equal(
+  s4q06.concepts.applies_inverse_sine.llm_judge_requires_evidence,
+  true,
+  's4q06 inverse-sine step should require numeric angle evidence',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.applies_inverse_sine,
+    'do I just press the inverse sine button?',
+    'en',
+    { cart: s4q06, conceptId: 'applies_inverse_sine' },
+  ),
+  false,
+  's4q06 inverse-sine step must not advance from button mention alone',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.applies_inverse_sine,
+    'A = sin^-1(0.7585) = about 49 degrees',
+    'en',
+    { cart: s4q06, conceptId: 'applies_inverse_sine' },
+  ),
+  true,
+  's4q06 inverse-sine step should accept the correct angle value',
+);
+assert.doesNotMatch(
+  buildCartridgeTemplateReply(s4q06, 'applies_inverse_sine', 'en') || '',
+  /option A|answer A/i,
+  's4q06 inverse-sine scaffold must not reveal the final MC option',
+);
+assert.doesNotMatch(
+  buildCartridgeTemplateReply(s4q06, 'applies_inverse_sine', 'en') || '',
+  /answer choice|which choice|which option|which letter/i,
+  's4q06 inverse-sine scaffold must not prompt for the final answer choice early',
+);
+assert.doesNotMatch(
+  buildCartridgeTemplateReply(s4q06, 'applies_inverse_sine', 'en') || '',
+  /49\.33°|≈ 49°/,
+  's4q06 inverse-sine scaffold must not reveal the active angle value before student computes it',
+);
+assert.deepEqual(
+  downstreamImplicationParentIds(
+    s4q06,
+    {
+      conceptStates: {
+        understands_goal: 'LIT',
+        recalls_sine_law: 'BLOCKED',
+        substitutes_values: 'UNLIT',
+      },
+    },
+    '120/sin(A) = 128/sin(126). ok so now what',
+    'en'
+  ),
+  ['recalls_sine_law'],
+  's4q06 numeric substitution should imply the sine-law recall parent',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    'ok so 9² = 7² + 15² - 2(7)(15)cos(A)?',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  true,
+  's4q11 cosine-law step should accept transcript substituted cosine-law equation',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'Uhh opposite BAC would be BC, which is 9. The other sides are 7 and 15.',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q11 opening should accept natural opposite-BAC-would-be-BC wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'opposite BAC is BC which is 9. the other sides are AB=7 and AC=15.',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q11 opening should accept opposite-BAC-is-BC wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'idk which one is opposite. is it BC?',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q11 opening should accept tentative correct opposite-side question',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'opposite is like across from the angle right? that would be BC, which is 9 m.',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q11 opening should accept tentative that-would-be-BC wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'opposite BAC would be AC',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  false,
+  's4q11 opening must not accept wrong opposite side',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'opposite BAC is AC',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  false,
+  's4q11 opening must not accept opposite-BAC-is-wrong-side wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.understands_goal,
+    'that would be AC',
+    'en',
+    { cart: s4q11, conceptId: 'understands_goal' },
+  ),
+  false,
+  's4q11 opening must not accept wrong tentative side',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    "so it's 9² = 7² + 15² − 2(7)(15)·cos(A)",
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  true,
+  's4q11 cosine-law step should accept dotted multiplication before cos',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    '9² = 7² + 15² − 2·7·15·cos(A)',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  true,
+  's4q11 cosine-law step should accept coefficient product with middle dots',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    'so like... 9 squared = 7 squared + 15 squared minus 2 times 7 times 15 times cos(A)?',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  true,
+  's4q11 cosine-law step should accept worded squared/times equation',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    '9 squared = 7 squared + 15 squared',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  false,
+  's4q11 cosine-law step must not accept incomplete squared-side sum',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    'a = 9, b = 7, c = 15, or b and c can swap',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  true,
+  's4q11 cosine-law step should accept complete source-valid a/b/c mapping',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    "b is 7, c is 15. that's it right?",
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  false,
+  's4q11 cosine-law step must not advance from side labels without the law',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    'a = 15, b = 7, c = 9',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  false,
+  's4q11 cosine-law step must not accept wrong opposite-side assignment',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.substitutes_values,
+    'a = 9, b = 7, c = 15, or b and c can swap',
+    'en',
+    { cart: s4q11, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q11 substitution step should accept complete source-valid a/b/c mapping',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.substitutes_values,
+    'So 9² = 7² + 15² - 2(7)(15)·cos(A). Then I guess move stuff around.',
+    'en',
+    { cart: s4q11, conceptId: 'substitutes_values' },
+  ),
+  false,
+  's4q11 substitution step must not advance before the squared values are evaluated',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.substitutes_values,
+    "b is 7, c is 15. that's it right?",
+    'en',
+    { cart: s4q11, conceptId: 'substitutes_values' },
+  ),
+  false,
+  's4q11 substitution step must not advance from b/c labels without a = 9',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.substitutes_values,
+    'a = 15, b = 7, c = 9',
+    'en',
+    { cart: s4q11, conceptId: 'substitutes_values' },
+  ),
+  false,
+  's4q11 substitution step must not accept wrong opposite-side assignment',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.applies_inverse_cosine,
+    'cos(A) is about 0.9190. Now I just need to find the angle whose cosine is that, right?',
+    'en',
+    { cart: s4q11, conceptId: 'applies_inverse_cosine' },
+  ),
+  true,
+  's4q11 inverse-cosine step should accept angle-whose-cosine wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.applies_inverse_cosine,
+    'cos(A) is about 0.9190.',
+    'en',
+    { cart: s4q11, conceptId: 'applies_inverse_cosine' },
+  ),
+  false,
+  's4q11 inverse-cosine step must not advance from cosine value alone',
 );
 assert.equal(
   conceptHasEvidence(
@@ -391,6 +1425,761 @@ assert.ok(
   ) != null,
   's4q17 BC step should correct lazy BC=70 via reject_bands even inside tolerance'
 );
+assert.ok(
+  effectiveLabelLiterals(s4q17.concepts.finds_bc_and_ab, s4q17).includes(86),
+  'BC step label literals should derive 86 from proportion_validation + diagram',
+);
+assert.ok(
+  diagramLiteralsFromCart(s4q17).includes(90),
+  'diagram.description should supply shared numeric givens bank-wide',
+);
+for (const label of ['86', '90', '135', '49.3']) {
+  assert.equal(
+    findNumericMismatchFeedback(
+      s4q17.concepts.finds_bc_and_ab,
+      label,
+      'en',
+      { cart: s4q17, targetId: 'finds_bc_and_ab' },
+    ),
+    null,
+    `BC step should not mismatch diagram label ${label} via derived literals`,
+  );
+}
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q17.concepts.finds_ab,
+    '86',
+    'en',
+    { cart: s4q17, targetId: 'finds_ab' },
+  ),
+  null,
+  's4q17 AB step should not mismatch bare hypotenuse label 86',
+);
+const wrappedMismatch = formatInterceptorReply(
+  s4q17,
+  s4q17.concepts.finds_bc_and_ab,
+  'finds_bc_and_ab',
+  'BC = 86 × sin(55°) ≈ 70.45 cm.',
+  'en',
+);
+assert.ok(wrappedMismatch.includes('We are working on'), 'interceptor reply should name active step');
+assert.ok(wrappedMismatch.includes('next line'), 'slim interceptor should end with one-line prompt');
+assert.ok(!wrappedMismatch.includes('Checkpoint:'), 'slim interceptor must not stack recovery_scaffold checkpoint');
+assert.equal(
+  shouldPreferCartridgeTemplate(s4q17.concepts.finds_bc_and_ab, '86'),
+  true,
+  's4q17 BC step should prefer cartridge template when student names diagram constant without proportion',
+);
+assert.equal(
+  shouldPreferCartridgeTemplate(s4q17.concepts.finds_bc_and_ab, 'sin55 = BC / 86'),
+  false,
+  's4q17 BC step should not prefer template when proportion is already set up',
+);
+assert.equal(
+  conceptHasEvidence(s4q17.concepts.finds_bc_and_ab, 'BC = 86 × sin(55°)', 'en'),
+  false,
+  'BC solved form should not LIT numeric-required step without decimal',
+);
+assert.equal(
+  trigRatioSolvedFormEvidence('BC = 86 × sin(55°)', s4q17.concepts.finds_bc_and_ab.proportion_validation),
+  true,
+  'BC solved form should parse as setup intent bank-wide',
+);
+assert.equal(
+  shouldPreferCartridgeTemplate(s4q17.concepts.finds_bc_and_ab, 'BC = 86 × sin(55°)'),
+  false,
+  'BC solved form should not repeat proportion template',
+);
+assert.equal(
+  shouldPreferComputeNudge(s4q17.concepts.finds_bc_and_ab, 'BC = 86 × sin(55°)'),
+  true,
+  'BC solved form without decimal should nudge compute not re-template',
+);
+assert.equal(
+  hasWrongProportionToolAttempt(s4q17.concepts.sets_angle_d_sine_law, 'AD = 73 × cos(135°)'),
+  true,
+  'sine_law step should detect lone cos ratio as wrong tool class',
+);
+assert.equal(
+  sineLawSolvedFormEvidence(
+    'SIN(D)=49.33X(SIN135/73',
+    s4q17.concepts.sets_angle_d_sine_law.proportion_validation.pairs,
+  ),
+  true,
+  's4q17 sine-law setup should credit compact solved-form proportion',
+);
+assert.equal(
+  sineLawSolvedFormEvidence(
+    'sin(D) = 49.33sin(135)/73',
+    s4q17.concepts.sets_angle_d_sine_law.proportion_validation.pairs,
+  ),
+  true,
+  's4q17 sine-law setup should credit juxtaposed solved-form proportion',
+);
+assert.equal(
+  sineLawSolvedFormEvidence(
+    'sin(D) = (49.33 × sin(135°)) / 73',
+    s4q17.concepts.sets_angle_d_sine_law.proportion_validation.pairs,
+  ),
+  true,
+  's4q17 sine-law setup should credit parenthetical solved-form proportion',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'sin D = 49.33 sin 135 / 73',
+    'en',
+  ),
+  true,
+  's4q17 sine-law setup should credit spaced sin D / sin 135 solved form',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'sin(D) = 49,33*sin(135)/73',
+    'fr',
+  ),
+  true,
+  's4q17 sine-law setup should credit French decimal comma solved form',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.computes_sin_d,
+    'sin(D)=0.73',
+    'en',
+  ),
+  false,
+  's4q17 sin(D) compute must not credit wrong 0.73 band',
+);
+assert.ok(
+  typeof findNumericMismatchFeedback(
+    s4q17.concepts.computes_sin_d,
+    'sin(D)=0.73',
+    'en',
+  ) === 'string'
+  && findNumericMismatchFeedback(
+    s4q17.concepts.computes_sin_d,
+    'sin(D)=0.73',
+    'en',
+  ).includes('0.73'),
+  's4q17 sin(D) compute should surface reject_bands feedback for 0.73',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.computes_sin_d,
+    'sin(D) = (49.33 × 0.7071) / 73 ≈ 0.478',
+    'en',
+  ),
+  true,
+  's4q17 sin(D) compute should credit full substitution line with intermediate sin(135)',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'sin(D) = (49.33 × 0.7071) / 73 ≈ 0.478',
+    'en',
+  ),
+  true,
+  's4q17 sine-law setup should also credit substituted-ratio solved form on full compute line',
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q17.concepts.computes_sin_d,
+    'sin(D) = (49.33 × 0.7071) / 73 ≈ 0.478',
+    'en',
+  ),
+  null,
+  's4q17 sin(D) compute should not reject line when clean 0.478 coexists with sin(135) intermediate',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'SIN(D)=49.33X(SIN135/73',
+    'en',
+  ),
+  true,
+  's4q17 sine-law setup should advance on compact solved-form proportion',
+);
+assert.equal(
+  hasWrongProportionToolAttempt(s4q17.concepts.sets_angle_d_sine_law, 'SIN(D)=49.33X(SIN135/73'),
+  false,
+  's4q17 solved-form sine-law setup must not trigger wrong-tool interceptor',
+);
+assert.equal(
+  hasWrongProportionToolAttempt(s4q17.concepts.sets_angle_d_sine_law, 'sin(D) = 49.33 * sin(135) / 73'),
+  false,
+  's4q17 spaced solved-form must not trigger wrong-tool interceptor',
+);
+assert.equal(
+  isStudentRejection('NO'),
+  true,
+  'student rejection should block proportion template loop',
+);
+assert.equal(
+  classifyStudentMove('NO', 'en').class,
+  'idle',
+  'bare NO should classify as idle rejection, not productive',
+);
+assert.equal(
+  classifyStudentMove('help', 'en').class,
+  'idle',
+  'bare help should classify as idle, not productive LLM',
+);
+{
+  const uncertainFactor = "ummm so it's like (3x+1)(x+5)? idk if thats right";
+  assert.equal(
+    classifyStudentMove(uncertainFactor, 'en').class,
+    'productive',
+    'math-bearing uncertainty should stay productive',
+  );
+  const session = {
+    conceptStates: {
+      understands_goal: 'LIT',
+      factors_difference_of_squares: 'LIT',
+      factors_first_denominator: 'BLOCKED',
+      factors_second_numerator: 'BLOCKED',
+      factors_second_denominator: 'BLOCKED',
+      cancels_common_factors: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+    litCount: 2,
+    totalConcepts: 7,
+    history: [],
+    orchestratorFlags: {},
+  };
+  applyOrchestratorAdvancement({
+    cart: s4q05,
+    session,
+    message: uncertainFactor,
+    locale: 'en',
+    studentMove: classifyStudentMove(uncertainFactor, 'en'),
+    flags: session.orchestratorFlags,
+    activeStepId: 'factors_first_denominator',
+  });
+  assert.equal(
+    session.conceptStates.factors_first_denominator,
+    'LIT',
+    'math-bearing uncertainty should still advance matching factor evidence',
+  );
+}
+{
+  const selfDoubtFactor = "uhhh is it (5x - 4)(5x + 4)? wait no that's wrong prolly";
+  assert.equal(
+    classifyStudentMove(selfDoubtFactor, 'en').class,
+    'productive',
+    'math-bearing self-doubt should stay productive, not epistemic challenge',
+  );
+  const session = {
+    conceptStates: {
+      understands_goal: 'LIT',
+      factors_difference_of_squares: 'BLOCKED',
+      factors_first_denominator: 'UNLIT',
+      factors_second_numerator: 'UNLIT',
+      factors_second_denominator: 'UNLIT',
+      cancels_common_factors: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+    litCount: 1,
+    totalConcepts: 7,
+    history: [],
+    orchestratorFlags: {},
+  };
+  applyOrchestratorAdvancement({
+    cart: s4q05,
+    session,
+    message: selfDoubtFactor,
+    locale: 'en',
+    studentMove: classifyStudentMove(selfDoubtFactor, 'en'),
+    flags: session.orchestratorFlags,
+    activeStepId: 'factors_difference_of_squares',
+  });
+  assert.equal(
+    session.conceptStates.factors_difference_of_squares,
+    'LIT',
+    'math-bearing self-doubt should still advance matching factor evidence',
+  );
+}
+{
+  const session = {
+    history: [
+      { role: 'assistant', content: 'Let us look at the triangle vertices A, B, and C.' },
+      { role: 'assistant', content: 'Let us look at the triangle vertices A, B, and C.' },
+    ],
+  };
+  const reply = 'Let us look at the triangle vertices A, B, and C.';
+  assert.equal(countTutorReplyFingerprint(session, reply), 2, 'repeat fingerprint count');
+  assert.equal(
+    wouldExceedTutorReplyRepeatLimit(session, reply),
+    true,
+    'third identical tutor reply should be blocked',
+  );
+}
+{
+  const states = Object.fromEntries(
+    s4q05.concept_order.map((id) => [id, id === 'factors_second_denominator' ? 'BLOCKED' : 'LIT']),
+  );
+  states.cancels_common_factors = 'UNLIT';
+  states.identifies_answer = 'UNLIT';
+  const result = evaluateSimulation({
+    summary: {
+      cartridge_id: 's4q05',
+      persona: 'lazy',
+      locale: 'en',
+      completed: true,
+      final_lit: 7,
+      total_concepts: 7,
+    },
+    log: [
+      {
+        role: 'tutor',
+        turn: 2,
+        mode: 'misconception',
+        content: 'That product does not expand back to **5x² + 6x - 8**. Check the full expansion, then try again: what complete factored form expands to **5x² + 6x - 8**?',
+        concepts_advanced: 0,
+        concept_states: states,
+        coherence: {
+          coached_step_id: 'factors_second_denominator',
+          post_active_step_id: 'factors_second_denominator',
+        },
+      },
+      {
+        role: 'tutor',
+        turn: 4,
+        mode: 'local-fallback',
+        content: 'Yes, that moves the reasoning forward. Next focus: **Cancels common factors**. Which common factors cancel, and what remaining fraction is left?',
+        concepts_advanced: 1,
+        concept_states: states,
+        coherence: {
+          coached_step_id: 'cancels_common_factors',
+          post_active_step_id: 'cancels_common_factors',
+        },
+      },
+    ],
+  });
+  assert.equal(
+    result.evaluation.metrics.stale_turns,
+    0,
+    'targeted misconception corrections should not count as stale tutor turns',
+  );
+}
+{
+  const activeAnswerStates = Object.fromEntries(
+    s4q06.concept_order.map((id) => [id, id === 'identifies_answer' ? 'BLOCKED' : 'LIT']),
+  );
+  const activeAnswerResult = evaluateSimulation({
+    summary: {
+      cartridge_id: 's4q06',
+      persona: 'normal',
+      locale: 'en',
+      completed: false,
+      final_lit: 5,
+      total_concepts: 6,
+    },
+    log: [
+      {
+        role: 'tutor',
+        turn: 10,
+        mode: 'local-fallback',
+        content: 'A) m∠BAC ≈ 49°\nB) m∠BCA ≈ 49°\nC) m∠BAC ≈ 5°\nD) mAB ≈ 49 cm',
+        concepts_advanced: 0,
+        concept_states: activeAnswerStates,
+        analytics: { mastery: { active_concept_id: 'identifies_answer' } },
+        coherence: {
+          coached_step_id: 'identifies_answer',
+          post_active_step_id: 'identifies_answer',
+        },
+      },
+    ],
+  });
+  assert.equal(
+    activeAnswerResult.evaluation.metrics.leakage_hits,
+    0,
+    'final-answer option text should not count as leakage while the answer concept is active',
+  );
+}
+assert.equal(
+  classifyStudentMove('YOU REPEATED THE SAME FUKING QUESTION TWICE', 'en').class,
+  'distress',
+  'repetition frustration with typo profanity should classify as distress',
+);
+assert.equal(
+  classifyStudentMove('you fucked up', 'en').class,
+  'epistemic_challenge',
+  'profane math challenge should stay epistemic, not become generic distress',
+);
+{
+  const normalRepair = buildEpistemicRepairReply(s3q05, {}, 'understands_goal', 'en');
+  const profaneRepair = buildEpistemicRepairReply(s3q05, {}, 'understands_goal', 'en', { profanity: true });
+  assert.notEqual(
+    profaneRepair,
+    normalRepair,
+    'profane epistemic repair must not repeat the prior normal epistemic script',
+  );
+  assert.match(
+    profaneRepair,
+    /frustration/i,
+    'profane epistemic repair should acknowledge frustration',
+  );
+}
+{
+  const denominatorRepair = buildEpistemicRepairReply(s4q05, {}, 'factors_second_denominator', 'en');
+  assert.match(
+    denominatorRepair,
+    /factors second denominator/i,
+    's4q05 epistemic repair should stay on the active denominator step',
+  );
+  assert.doesNotMatch(
+    denominatorRepair,
+    /25x² - 16|difference of squares/i,
+    's4q05 epistemic repair must not fall back to the opening difference-of-squares scaffold',
+  );
+}
+assert.equal(
+  messageHasUpstreamProportionSetup(
+    s4q17,
+    'computes_sin_d',
+    'sin(D) = 49.33 * sin(135) / 73',
+  ),
+  true,
+  'compute step should detect upstream sine-law solved form',
+);
+assert.equal(
+  shouldPreferComputeNudge(
+    s4q17.concepts.computes_sin_d,
+    'sin(D) = 49.33 * sin(135) / 73',
+    s4q17,
+    'computes_sin_d',
+  ),
+  true,
+  'compute step should nudge when upstream proportion is set up but numeric missing',
+);
+assert.equal(
+  matchesUpstreamNumericExpected(s4q17, 'computes_sin_d', 'BC=70.45'),
+  true,
+  'upstream numeric answer should skip mismatch on later step',
+);
+const wrongHeightWithUpstreamValues = 'height = BD * sin(angle BDE). angle BDE is 28.54. sin is about 0.477. times 29.25 is 13.96, so height is 14 cm.';
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q17.concepts.finds_height,
+    wrongHeightWithUpstreamValues,
+    'en',
+    { cart: s4q17, targetId: 'finds_height' },
+  ),
+  s4q17.concepts.finds_height.numeric_validation.feedback_if_wrong,
+  'wrong active height should not be hidden by valid upstream BD/angle values',
+);
+assert.deepEqual(
+  classifyStepAttempt(s4q17, 'finds_height', wrongHeightWithUpstreamValues, 'en'),
+  { level: 'misconception', kind: 'numeric_mismatch' },
+  'wrong active height should route through numeric mismatch before tutor LLM praise',
+);
+assert.equal(
+  classifyStepAttempt(s4q17, 'sets_angle_d_sine_law', 'SIN(D)=49.33X(SIN135/73').level,
+  'complete',
+  'step attempt should classify solved-form as complete evidence',
+);
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: 'SIN(D)=49.33X(SIN135/73',
+    locale: 'en',
+    req: { headers: {} },
+    session: { litCount: 3, conceptStates: { sets_angle_d_sine_law: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: false,
+      activeStepId: 'sets_angle_d_sine_law',
+      attempt: classifyStepAttempt(s4q17, 'sets_angle_d_sine_law', 'SIN(D)=49.33X(SIN135/73'),
+    },
+  }).route,
+  'tutor_llm',
+  'productive complete attempt should route to tutor LLM not cartridge template',
+);
+const studentReq = { headers: { 'x-maestro-response-plane': 'student' } };
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: 'BC=70.45',
+    locale: 'en',
+    req: studentReq,
+    session: { litCount: 4, conceptStates: { computes_sin_d: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: true,
+      litDelta: 1,
+      activeStepId: 'computes_sin_d',
+      attempt: { level: 'complete' },
+    },
+  }).route,
+  'tutor_llm',
+  'LLM-primary student plane should route graph advance to tutor LLM not progress_ack',
+);
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: '(3x+1)(x+5)',
+    locale: 'en',
+    req: studentReq,
+    session: { litCount: 3, conceptStates: { factors_second_numerator: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: true,
+      litDelta: 1,
+      activeStepId: 'factors_second_numerator',
+      attempt: { level: 'complete' },
+    },
+  }).route,
+  'progress_ack',
+  'factor-step graph advance should use deterministic progress prompt under LLM-primary',
+);
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: '(2x-1)(3x-4)',
+    locale: 'en',
+    req: studentReq,
+    session: { litCount: 3, conceptStates: { simplifies_a: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: true,
+      litDelta: 1,
+      activeStepId: 'simplifies_a',
+      advancedStepIds: ['factors_a_denominator'],
+      attempt: { level: 'none' },
+    },
+  }).route,
+  'progress_ack',
+  'factor-step graph advance should not reopen factor work when post-active step is simplification',
+);
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: 'sin(D)=0.4',
+    locale: 'en',
+    req: studentReq,
+    session: { litCount: 2, conceptStates: { sets_angle_d_sine_law: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: false,
+      activeStepId: 'sets_angle_d_sine_law',
+      attempt: { level: 'partial', kind: 'upstream_proportion' },
+    },
+  }).route,
+  'tutor_llm',
+  'LLM-primary student plane should route partial attempts to tutor LLM not micro_gap',
+);
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: 'BC = 86 × sin(55°)',
+    locale: 'en',
+    req: studentReq,
+    session: { litCount: 1, conceptStates: { finds_bc_and_ab: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: false,
+      activeStepId: 'finds_bc_and_ab',
+      attempt: classifyStepAttempt(s4q17, 'finds_bc_and_ab', 'BC = 86 × sin(55°)', 'en'),
+    },
+  }).route,
+  'micro_gap',
+  'LLM-primary should still use deterministic micro-gap for numeric-required active proportion setup',
+);
+assert.equal(
+  cartridgeFallbackAllowed(studentReq, 'proportion_setup'),
+  true,
+  'LLM-primary should allow the active proportion_setup micro-gap fallback',
+);
+assert.ok(
+  buildMicroGapReply(s4q17, 'finds_bc_and_ab', 'en', { kind: 'proportion_setup' })?.includes('compute the numeric value'),
+  's4q17 proportion setup micro-gap should ask for the numeric value',
+);
+{
+  const message = "I have AD = 73 and AB = 49.3, but I don't know how to use sine law yet.";
+  const session = {
+    litCount: 3,
+    conceptStates: {
+      understands_goal: 'LIT',
+      finds_bc_and_ab: 'LIT',
+      finds_ab: 'LIT',
+      sets_angle_d_sine_law: 'BLOCKED',
+    },
+  };
+  const turnContext = buildTurnPedagogyContext(s4q17, session, message, 'en', {
+    litAtTurnStart: 3,
+    getNextBlockedConcept: () => ['sets_angle_d_sine_law', s4q17.concepts.sets_angle_d_sine_law],
+    graphDelta: [],
+  });
+  assert.equal(
+    turnContext.activeStepHasProportion,
+    true,
+    'turn context should mark active proportion-validation steps',
+  );
+  assert.equal(
+    resolvePedagogyRoute({
+      studentMove: classifyStudentMove(message, 'en'),
+      message,
+      locale: 'en',
+      req: studentReq,
+      session,
+      turnContext,
+    }).reason,
+    'proportion_template',
+    'LLM-primary should allow source-backed active proportion template before LLM drift',
+  );
+}
+assert.equal(
+  cartridgeFallbackAllowed(studentReq, 'proportion_template'),
+  true,
+  'LLM-primary should allow active proportion template fallback',
+);
+assert.equal(
+  s4q18.concepts.sets_up_jpv_path.force_cartridge_template,
+  true,
+  's4q18 JPV path should be declared source-template-first',
+);
+{
+  const session = {
+    litCount: 5,
+    conceptStates: Object.fromEntries(s4q18.concept_order.map((id) => [
+      id,
+      ['sets_up_jpv_path', 'identifies_jpv_included_angle', 'area_JPV', 'compares_totals'].includes(id)
+        ? (id === 'sets_up_jpv_path' ? 'BLOCKED' : 'UNLIT')
+        : 'LIT',
+    ])),
+  };
+  const turnContext = buildTurnPedagogyContext(s4q18, session, 'what now', 'en', {
+    litAtTurnStart: 5,
+    getNextBlockedConcept: () => ['sets_up_jpv_path', s4q18.concepts.sets_up_jpv_path],
+    graphDelta: [],
+  });
+  assert.equal(
+    turnContext.activeStepForceCartridgeTemplate,
+    true,
+    'turn context should expose forced cartridge-template steps',
+  );
+  assert.equal(
+    shouldPreferCartridgeTemplate(
+      s4q18.concepts.sets_up_jpv_path,
+      'what now',
+      { studentMove: { class: 'productive' }, locale: 'en' },
+    ),
+    true,
+    'forced source step should prefer cartridge template even without proportion_validation',
+  );
+  assert.deepEqual(
+    resolvePedagogyRoute({
+      studentMove: { class: 'productive' },
+      message: 'what now',
+      locale: 'en',
+      req: studentReq,
+      session,
+      turnContext,
+    }),
+    { route: 'cartridge_probe', reason: 'forced_template' },
+    'LLM-primary should route unresolved forced source steps to cartridge template',
+  );
+  assert.deepEqual(
+    resolvePedagogyRoute({
+      studentMove: { class: 'productive' },
+      message: 'area vps is 1669.5',
+      locale: 'en',
+      req: studentReq,
+      session,
+      turnContext: {
+        ...turnContext,
+        graphAdvanced: true,
+        litDelta: 1,
+      },
+    }),
+    { route: 'progress_ack', reason: 'forced_template_after_advance' },
+    'LLM-primary should use deterministic progress after advancing into a forced source step',
+  );
+}
+assert.equal(
+  resolvePedagogyRoute({
+    studentMove: { class: 'productive' },
+    message: 'BC=70.45',
+    locale: 'en',
+    req: { headers: {} },
+    session: { litCount: 4, conceptStates: { computes_sin_d: 'BLOCKED' } },
+    turnContext: {
+      graphAdvanced: true,
+      litDelta: 1,
+      activeStepId: 'computes_sin_d',
+      attempt: { level: 'complete' },
+    },
+  }).route,
+  'progress_ack',
+  'non-student plane without LLM_PRIMARY should keep progress_ack cartridge path',
+);
+assert.ok(
+  buildCartridgeTemplateReply(s4q17, 'finds_bc_and_ab', 'en')?.includes('sin(55°)'),
+  's4q17 BC cartridge template should surface trig ratio scaffold',
+);
+assert.equal(
+  shouldPreferCartridgeTemplate(
+    s4q17.concepts.sets_angle_d_sine_law,
+    "I'm stuck",
+    { studentMove: { class: 'idle' }, locale: 'en' },
+  ),
+  false,
+  'sine-law step should not cartridge-template idle affordance clicks',
+);
+assert.equal(
+  shouldPreferCartridgeTemplate(
+    s4q17.concepts.sets_angle_d_sine_law,
+    'Hint',
+    { studentMove: classifyStudentMove('Hint', 'en'), locale: 'en' },
+  ),
+  false,
+  'sine-law step should not cartridge-template hint affordance clicks',
+);
+assert.equal(isEngagementAffordance('Step by step', 'en'), true, 'step-by-step chip should be engagement affordance');
+assert.equal(classifyStudentMove('Step by step', 'en').class, 'guided_step', 'step-by-step chip should classify as guided_step');
+assert.equal(
+  shouldRouteToIdleScaffold(classifyStudentMove("I'm stuck", 'en'), "I'm stuck", 'en'),
+  true,
+  'reply routing should send affordance moves to scaffold path',
+);
+assert.equal(
+  shouldBlockGraphDelta('idle', {}, "I don't understand", 'en'),
+  true,
+  'idle move class must block positive graph deltas',
+);
+assert.equal(
+  shouldBlockGraphDelta('productive', {}, "I don't understand", 'en'),
+  false,
+  'productive move class may advance graph when evidence matches',
+);
+assert.equal(
+  (() => {
+    const s4q09 = JSON.parse(
+      fs.readFileSync(new URL('../data/cartridges/sec4/s4q09_tangent_ratio.json', import.meta.url), 'utf8'),
+    );
+    const conceptStates = {};
+    for (const [id, node] of Object.entries(s4q09.concepts)) {
+      conceptStates[id] = node.depends_on?.length === 0 ? 'BLOCKED' : 'UNLIT';
+    }
+    const session = {
+      conceptStates,
+      litCount: 0,
+      totalConcepts: Object.keys(s4q09.concepts).length,
+      orchestratorFlags: {},
+    };
+    const move = classifyStudentMove("I don't understand", 'en');
+    const result = applyOrchestratorAdvancement({
+      cart: s4q09,
+      session,
+      message: "I don't understand",
+      locale: 'en',
+      studentMove: move,
+      flags: session.orchestratorFlags,
+    });
+    return result.anyChanged ? session.litCount : 0;
+  })(),
+  0,
+  's4q09 idle phrase must not phantom-advance understands_goal',
+);
+assert.ok(
+  proportionSetupLiterals(s4q17.concepts.sets_angle_d_sine_law).includes(73),
+  'sine_law proportion_validation should derive setup literals without per-question ignore_values',
+);
 assert.equal(
   conceptHasEvidence(
     s4q17.concepts.finds_ab,
@@ -414,6 +2203,124 @@ assert.deepEqual(
   ),
   ['sets_angle_d_sine_law'],
   's4q17 skip-ahead sin(D) should credit setup via cartridge evidence_implications'
+);
+assert.equal(
+  (() => {
+    const conceptStates = {
+      understands_goal: 'LIT',
+      finds_bc_and_ab: 'LIT',
+      finds_ab: 'LIT',
+      sets_angle_d_sine_law: 'BLOCKED',
+      computes_sin_d: 'UNLIT',
+      finds_angle_d: 'UNLIT',
+      finds_bd: 'UNLIT',
+      finds_height: 'UNLIT',
+      computes_area: 'UNLIT',
+    };
+    const session = {
+      conceptStates,
+      litCount: 3,
+      totalConcepts: Object.keys(conceptStates).length,
+      history: [
+        { role: 'user', content: 'sin(D) is about 0.478 and angle D is about 28.54 degrees' },
+        { role: 'user', content: 'BC = 86 sin(55) so BC is about 70.45' },
+        { role: 'user', content: 'AB = 86 cos(55) so AB is about 49.33' },
+      ],
+    };
+    reconcileHistoryEvidence(s4q17, session, 'en');
+    return session.litCount;
+  })(),
+  3,
+  's4q17 out-of-order sin(D)+angle-D history must not jump 3→6 before AB evidence'
+);
+assert.equal(
+  (() => {
+    const conceptStates = {
+      understands_goal: 'LIT',
+      finds_bc_and_ab: 'LIT',
+      finds_ab: 'LIT',
+      sets_angle_d_sine_law: 'BLOCKED',
+      computes_sin_d: 'UNLIT',
+      finds_angle_d: 'UNLIT',
+      finds_bd: 'UNLIT',
+      finds_height: 'UNLIT',
+      computes_area: 'UNLIT',
+    };
+    const session = {
+      conceptStates,
+      litCount: 3,
+      totalConcepts: Object.keys(conceptStates).length,
+      history: [
+        { role: 'user', content: 'BC = 86 sin(55) so BC is about 70.45' },
+        { role: 'user', content: 'AB = 86 cos(55) so AB is about 49.33' },
+        { role: 'user', content: 'angle D is about 28.54 degrees' },
+      ],
+    };
+    reconcileHistoryEvidence(s4q17, session, 'en');
+    return session.litCount;
+  })(),
+  3,
+  's4q17 angle-D-only history must not jump past sine-law setup without sin(D) evidence'
+);
+assert.equal(
+  (() => {
+    const conceptStates = {
+      understands_goal: 'LIT',
+      finds_bc_and_ab: 'LIT',
+      finds_ab: 'LIT',
+      sets_angle_d_sine_law: 'BLOCKED',
+      computes_sin_d: 'UNLIT',
+      finds_angle_d: 'UNLIT',
+      finds_bd: 'UNLIT',
+      finds_height: 'UNLIT',
+      computes_area: 'UNLIT',
+    };
+    const session = {
+      conceptStates,
+      litCount: 3,
+      totalConcepts: Object.keys(conceptStates).length,
+      history: [
+        { role: 'user', content: 'BC = 86 sin(55) so BC is about 70.45' },
+        { role: 'user', content: 'AB = 86 cos(55) so AB is about 49.33' },
+        { role: 'user', content: 'sin(D) is about 0.478' },
+        { role: 'user', content: 'angle D is about 28.54 degrees' },
+      ],
+    };
+    reconcileHistoryEvidence(s4q17, session, 'en');
+    return session.litCount;
+  })(),
+  6,
+  's4q17 history reconcile should still cascade skip-ahead setup from sin(D) evidence'
+);
+assert.equal(
+  (() => {
+    const conceptStates = {
+      understands_goal: 'LIT',
+      finds_bc_and_ab: 'LIT',
+      finds_ab: 'LIT',
+      sets_angle_d_sine_law: 'BLOCKED',
+      computes_sin_d: 'UNLIT',
+      finds_angle_d: 'UNLIT',
+      finds_bd: 'UNLIT',
+      finds_height: 'UNLIT',
+      computes_area: 'UNLIT',
+    };
+    const session = {
+      conceptStates,
+      litCount: 3,
+      totalConcepts: Object.keys(conceptStates).length,
+      history: [
+        { role: 'user', content: 'BC = 86 sin(55) so BC is about 70.45' },
+        { role: 'user', content: 'AB = 86 cos(55) so AB is about 49.33' },
+        { role: 'user', content: 'sin(D) is about 0.478 and angle D is about 28.54 degrees' },
+        { role: 'user', content: 'sin(D)/49.33 = sin(135)/73' },
+      ],
+    };
+    reconcileHistoryEvidence(s4q17, session, 'en');
+    return session.conceptStates.sets_angle_d_sine_law;
+  })(),
+  'LIT',
+  's4q17 out-of-order sin(D) before explicit setup should still credit setup after history cascade'
 );
 assert.equal(
   conceptHasEvidence(
@@ -577,8 +2484,42 @@ assert.ok(
   's4q19 point F should correct the zero-route misconception'
 );
 assert.ok(
+  s4q24GoalEn.some((keyword) => keywordMatch('squares. 36x² and 64 are both squares.', keyword)),
+  's4q24 opening goal should accept the direct difference-of-squares response'
+);
+{
+  const session = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => [id, id === 'understands_goal' ? 'BLOCKED' : 'UNLIT'])),
+    litCount: 0,
+    totalConcepts: s4q24.concept_order.length,
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q24,
+    session,
+    message: 'squares? idk',
+    locale: 'en',
+    studentMove: { class: 'idle' },
+    activeStepId: 'understands_goal',
+  });
+  assert.equal(result.anyChanged, true, 'evidence-bearing idle filler should still advance the active concept');
+  assert.equal(session.conceptStates.understands_goal, 'LIT', 's4q24 opening evidence should win over trailing idk');
+}
+assert.ok(
   s4q24SimplifiesBEn.some((keyword) => keywordMatch('B = (2x-1)(x-5)/(x(3x+4))', keyword)),
   's4q24 simplifies_b should accept the correct simplified B form'
+);
+assert.ok(
+  buildMicroGapReply(s4q24, 'simplifies_b', 'en', { kind: 'partial' })?.includes('What is B as one simplified factored fraction?'),
+  's4q24 simplifies_b micro-gap should stay on the active rational fraction'
+);
+assert.ok(
+  buildMicroGapReply(s4q24, 'simplifies_b', 'en', { kind: 'partial' })?.includes('remaining numerator fully factored'),
+  's4q24 simplifies_b micro-gap should nudge the missing numerator factorization'
+);
+assert.equal(
+  /A\s*(?:×|x|\*)\s*B|2x³|2x\^3/.test(buildMicroGapReply(s4q24, 'simplifies_b', 'en', { kind: 'partial' }) || ''),
+  false,
+  's4q24 simplifies_b micro-gap must not jump to product work or dump the numerator formula'
 );
 assert.ok(
   s4q24SimplifiesBEn.some((keyword) => keywordMatch(`it's (2x-1)(x-5) / (x(3x+4))`, keyword)),
@@ -596,6 +2537,10 @@ assert.ok(
 assert.ok(
   s4q24SimplifiesAEn.some((keyword) => keywordMatch('A = 2(6x + 8)/(2x - 1)', keyword)),
   's4q24 simplifies_a should accept equivalent 2(6x+8)/(2x-1) form from lazy full-gate transcript'
+);
+assert.ok(
+  buildMicroGapReply(s4q24, 'simplifies_a', 'en', { kind: 'partial' })?.includes('What is A in simplified form?'),
+  's4q24 simplifies_a micro-gap should ask for the active simplified expression'
 );
 assert.ok(
   s4q24SimplifiesAEn.some((keyword) => keywordMatch('the (3x - 4) cancels', keyword)),
@@ -618,6 +2563,10 @@ assert.equal(
 assert.ok(
   s4q24MultipliesEn.some((keyword) => keywordMatch('cancel the (3x-4) and (3x+4). left with 4(x-5) / x', keyword)),
   's4q24 product concept should accept dual-cancel narration to 4(x-5)/x'
+);
+assert.ok(
+  s4q24MultipliesEn.some((keyword) => keywordMatch("The (2x - 1) cancels, and the (3x + 4) cancels too. So I'm left with 4(x - 5) / x.", keyword)),
+  's4q24 product concept should accept spaced challenger product result'
 );
 assert.equal(
   s4q24MultipliesEn.some((keyword) => keywordMatch('A × B = (12x+16)(x-5) / x(3x+4)', keyword)),
@@ -643,12 +2592,38 @@ assert.equal(
   false,
   's4q24 factors_a_numerator must not credit bare difference-of-squares pattern language'
 );
+assert.equal(
+  conceptHasEvidence(
+    s4q24.concepts.factors_a_numerator,
+    'uhhh 4(9x² - 16)?',
+    'en'
+  ),
+  false,
+  's4q24 factors_a_numerator must not credit the partial common-factor form'
+);
 assert.ok(
   Object.keys(s4q24.concepts.factors_a_numerator.misconceptions).some(
     (keyword) => keywordMatch('(6x - 8)(6x + 8)', keyword)
   ),
   's4q24 factors_a_numerator should correct the (6x±8) alternate form'
 );
+{
+  const session = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => [id, id === 'factors_a_numerator' ? 'BLOCKED' : (id === 'understands_goal' ? 'LIT' : 'UNLIT')])),
+    litCount: 1,
+    totalConcepts: s4q24.concept_order.length,
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q24,
+    session,
+    message: 'It is 4(3x - 4)(3x + 4), same as (6x - 8)(6x + 8) with the 4 factored out.',
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'factors_a_numerator',
+  });
+  assert.equal(result.anyChanged, true, 'correct evidence should win when an alternate misconception is also mentioned');
+  assert.equal(session.conceptStates.factors_a_numerator, 'LIT', 's4q24 factors_a_numerator should advance from correct evidence plus alternate mention');
+}
 assert.ok(
   s4q24.concepts.simplifies_a.recovery_scaffold?.en?.includes('Checkpoint:'),
   's4q24 simplifies_a should define English checkpoint recovery'
@@ -664,6 +2639,12 @@ assert.ok(
     (keyword) => keywordMatch('A × B = 4(x-5)(2x-1) / [x(2x+1)]', keyword)
   ),
   's4q24 product concept should correct partial dual-cancel product'
+);
+assert.ok(
+  Object.keys(s4q24.concepts.multiplies_and_cancels.misconceptions).some(
+    (keyword) => keywordMatch('A × B = 16(x-5)/x, so x = 80/17', keyword)
+  ),
+  's4q24 product concept should correct carrying 16 instead of 4'
 );
 assert.ok(
   s4q24.concepts.factors_b_denominator.recovery_scaffold?.en?.includes('Checkpoint:'),
@@ -685,6 +2666,14 @@ assert.equal(
   ),
   false,
   's4q24 simplifies_b rational_form_validation must not credit dropping (2x-1)'
+);
+assert.ok(
+  conceptHasEvidence(
+    s4q24.concepts.simplifies_b,
+    'B = x(2x - 1)(x - 5) over x²(3x + 4), giving B = (2x - 1)(x - 5) over x(3x + 4)',
+    'en'
+  ),
+  's4q24 simplifies_b rational_form_validation should credit the latest corrected B fraction'
 );
 assert.ok(
   s4q26BeMisconceptions.some((keyword) => keywordMatch('BC / sin(15°) = CE / sin(131°)', keyword)),
@@ -748,6 +2737,15 @@ assert.equal(
   s4q24.concepts.solves_equation.llm_judge_requires_evidence,
   true,
   's4q24 final solve should require deterministic evidence after false-positive targeted proof'
+);
+assert.ok(
+  buildMicroGapReply(s4q24, 'solves_equation', 'en', { kind: 'partial' })?.includes('give the final value'),
+  's4q24 solve micro-gap should ask for the final variable value'
+);
+assert.equal(
+  /x\s*=\s*4|5x\s*=\s*20/.test(buildMicroGapReply(s4q24, 'solves_equation', 'en', { kind: 'partial' }) || ''),
+  false,
+  's4q24 solve micro-gap must not dump the solution steps'
 );
 assert.equal(
   numericValueMatch(
@@ -992,6 +2990,33 @@ assert.equal(
 assert.ok(
   s4q18JnpSetupEn.some((keyword) => keywordMatch('sin70 = 64/jp, so jp = 64/sin70', keyword)),
   's4q18 JNP setup should still accept explicit sine-ratio setup'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q18.concepts.sets_up_jnp_sine_ratio,
+    'sin70 = NP/JP, so JP = 64/sin70',
+    'en',
+    { cart: s4q18, conceptId: 'sets_up_jnp_sine_ratio' },
+  ),
+  true,
+  's4q18 JNP numeric-gated setup should credit declarative trig_ratio evidence'
+);
+assert.equal(
+  trigRatioEvidence(
+    'JP = 64/sin70',
+    s4q18.concepts.sets_up_jnp_sine_ratio.proportion_validation,
+  ),
+  true,
+  'trig_ratio parser should accept denominator-isolated solved form JP = 64/sin70',
+);
+assert.ok(
+  s4q18JpvPathMisconceptions.some((keyword) => keywordMatch('VP² = VS² + SP², so PV = sqrt(13000) ≈ 114', keyword)),
+  's4q18 JPV path should catch Pythagorean shortcut for PV',
+);
+assert.equal(
+  s4q18JpvPathMisconceptions.some((keyword) => keywordMatch('PV² = 90² + 70² − 2(90)(70)cos32, so PV ≈ 48.11', keyword)),
+  false,
+  's4q18 JPV path misconceptions must not block the source cosine-law setup',
 );
 assert.equal(Object.hasOwn(jnpMisconceptions, 'cos70'), false, 's4q18 JNP must not block every cosine use');
 assert.equal(Object.hasOwn(jnpMisconceptions, 'cos(70'), false, 's4q18 JNP must not block every cosine use');

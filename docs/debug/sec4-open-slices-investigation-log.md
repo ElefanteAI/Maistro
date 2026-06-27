@@ -6,12 +6,26 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q11` | interrupted 2026-06-26 full batch; targeted/core review/fail on stale prompts and evidence gaps | targeted lazy/challenger/normal PASS; core PASS `sim_s4q11_en_all_2026-06-27T00-22-47.json` | CLOSED |
 | `lazy×s4q05` | `00-43-18`: stale @ `factors_second_denominator` 4/7 | **7/7** `sim_lazy_s4q05_en_2026-06-24T00-47-08.json` | stochastic — hammer optional |
 | `normal×s4q21` | `00-43-18`: stale @ `substitutes_into_area` 3/8 | **8/8** `sim_normal_s4q21_en_2026-06-24T00-48-39.json` | stochastic — hammer optional |
 | `challenger×s4q19` | passed in `00-43-18` | hammer `20-29-21` | CLOSED |
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q11 cosine-law gated close (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 191-225. Source truth: ∠BAC uses opposite side `BC = 9`; adjacent sides are `AB = 7`, `AC = 15`; equation route `9² = 15² + 7² - 2(15)(7)cos(A)` → `cos(A)=193/210` → `23°`.
+- **Failing artifacts:** `sim_s4q11_en_all_2026-06-27T00-04-35.json` challenger concept-complete `review`; `sim_s4q11_en_all_2026-06-27T00-13-41.json` lazy `fail`, normal `review`; `sim_normal_s4q11_en_2026-06-27T00-19-42.json` normal concept-complete `fail`.
+- **Root-cause categories:** `SOURCE_DRIFT` / tutor claim guard miss; `WRONG_HINT_DEPTH` / repeated completed scaffold; `EVIDENCE_EXTRACTION_MISS`; `EVIDENCE_OVER_CREDIT` risk on raw substitution.
+- **Exact failing behavior:** tutor sometimes contradicted source by treating `AC` as opposite ∠BAC or using hypotenuse language; tutor asked b/c-only, side-label, arithmetic-only, or fraction-only micro-prompts after the equation was already set; evidence missed valid wording such as `opposite BAC is BC`, middle-dot/worded cosine equations, `angle whose cosine`; raw substituted equation had to remain negative for `substitutes_values` until squared values were evaluated.
+- **Logic-level fix:** guard source-invalid AC/hypotenuse claims; guard b/c-only and markdown b/c prompts; guard stale setup prompts during isolation; guard arithmetic-only isolation and inverse-cosine micro-prompts; focus local/LLM prompts on complete equation, direct isolation, and direct inverse-cosine step; add source-valid equivalent evidence while retaining negatives for wrong side assignment and early raw substitution.
+- **Positive regressions:** `check_keyword_matching.js` covers `opposite BAC is BC`, dotted and worded cosine-law equations, complete a/b/c mapping, `angle whose cosine`; `verify-tutor-claim-guard.js` covers correct BC-opposite claim, full-equation prompt, direct isolation prompt, direct inverse-cosine prompt.
+- **Negative regressions:** `check_keyword_matching.js` rejects wrong `AC` opposite-side wording, b/c labels without `a=9`, wrong `a=15`, raw substituted equation before squared values, cosine value alone for inverse cosine; `verify-tutor-claim-guard.js` rejects AC-opposite claims, unsupported hypotenuse, b/c-only prompts including markdown, plus/minus formula-choice prompts, stale setup prompts, isolation arithmetic/subtraction micro-prompts, and inverse-cosine fraction micro-prompts.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` → `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` → `TUTOR CLAIM GUARD: GREEN`. Targeted proof artifacts: lazy `sim_lazy_s4q11_en_2026-06-27T00-16-52.json` PASS, challenger `sim_challenger_s4q11_en_2026-06-27T00-11-05.json` PASS, normal `sim_normal_s4q11_en_2026-06-27T00-21-41.json` PASS. Core proof: `sim_s4q11_en_all_2026-06-27T00-22-47.json` PASS for lazy/challenger/normal, `18/18`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold, source drift, evidence over-credit, missing equivalent-form evidence, and wrong hint depth. Wrong final-answer matching, stale pending evidence, legacy advancement conflict, and generic fallback loop were not observed in the final S4Q11 artifacts.
+- **Status:** S4Q11 selected gate GREEN. Does not make v7 ready; full Sec 4 bank gate is still required.
 
 ## 2026-06-24 — Full gate `00-43-18` (RED — 2 new slices)
 

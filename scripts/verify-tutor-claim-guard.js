@@ -1,0 +1,750 @@
+#!/usr/bin/env node
+/**
+ * Bank-wide tutor claim guard smoke — declarative validators, not per-question patches.
+ */
+import { readFileSync, readdirSync } from 'fs';
+import { join, dirname } from 'path';
+import { fileURLToPath } from 'url';
+import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..');
+
+function loadAllCartridges() {
+  const carts = [];
+  for (const level of ['sec3', 'sec4']) {
+    const dir = join(ROOT, 'data', 'cartridges', level);
+    for (const file of readdirSync(dir).filter(f => f.endsWith('.json'))) {
+      carts.push(JSON.parse(readFileSync(join(dir, file), 'utf8')));
+    }
+  }
+  return carts;
+}
+
+const BLOCKED_SAMPLES = [
+  { text: 'cos(35°) = BC/86', step: 'finds_bc_and_ab', cartId: 's4q17' },
+  { text: '\\[ x^2 \\]', step: null, cartId: null },
+  { text: 'multiply all three dimensions', step: 'identifies_base_area', cartId: 's3q05' },
+];
+
+function main() {
+  const carts = loadAllCartridges();
+  const byId = Object.fromEntries(carts.map(c => [c.question_id, c]));
+  let fails = 0;
+
+  const s4 = byId.s4q17;
+  const g1 = evaluateTutorReply('cos(35°) = BC/86', { cart: s4, activeStepId: 'finds_bc_and_ab', locale: 'en' });
+  if (g1.allow) { console.error('FAIL s4q17 cos35 should block'); fails++; }
+  else console.log('OK s4q17 blocks cos(35)');
+
+  const s3 = byId.s3q05;
+  const g2 = evaluateTutorReply('multiply all three dimensions for surface area', { cart: s3, activeStepId: 'computes_base_area', locale: 'en' });
+  if (g2.allow) { console.error('FAIL s3q05 volume confusion should block'); fails++; }
+  else console.log('OK s3q05 blocks volume-as-SA');
+
+  const s4q18 = byId.s4q18;
+  const g2b = evaluateTutorReply(
+    'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',
+    { cart: s4q18, activeStepId: 'sets_up_jpv_path', locale: 'en' },
+  );
+  if (g2b.allow) { console.error('FAIL s4q18 VJP included-angle claim should block'); fails++; }
+  else console.log('OK s4q18 blocks VJP as included angle');
+
+  const g2c = evaluateTutorReply(
+    'Use VP² = VS² + SP², so VP = sqrt(13000) ≈ 114 cm.',
+    { cart: s4q18, activeStepId: 'sets_up_jpv_path', locale: 'en' },
+  );
+  if (g2c.allow) { console.error('FAIL s4q18 PV Pythagorean shortcut should block'); fails++; }
+  else console.log('OK s4q18 blocks PV Pythagorean shortcut');
+
+  const s4q11 = byId.s4q11;
+  const g2c1 = evaluateTutorReply(
+    'AC (length 15) is opposite to angle A, so it is actually a.',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c1.allow) { console.error('FAIL s4q11 AC-opposite-angle-A claim should block'); fails++; }
+  else console.log('OK s4q11 blocks wrong AC opposite-angle-A claim');
+
+  const g2c2 = evaluateTutorReply(
+    "You correctly identified BC as opposite to ∠BAC, but it's actually AC.",
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c2.allow) { console.error('FAIL s4q11 actually-AC opposite claim should block'); fails++; }
+  else console.log('OK s4q11 blocks actually-AC opposite claim');
+
+  const g2c3 = evaluateTutorReply(
+    'BC (9 m) is opposite ∠BAC; AB = 7 and AC = 15 are the other two sides.',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (!g2c3.allow) { console.error('FAIL s4q11 correct BC-opposite claim should allow'); fails++; }
+  else console.log('OK s4q11 allows correct BC opposite-angle claim');
+
+  const g2c4 = evaluateTutorReply(
+    'What are the values for sides b (7 m) and c (15 m)?',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c4.allow) { console.error('FAIL s4q11 b/c-only cosine-law prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks b/c-only cosine-law prompt');
+
+  const g2c4b = evaluateTutorReply(
+    'What are the values of b and c in the Cosine Law formula?',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c4b.allow) { console.error('FAIL s4q11 values-of-b-and-c prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks values-of-b-and-c prompt');
+
+  const g2c4c = evaluateTutorReply(
+    'If BC = 9 m is a, then which of the remaining sides should be b?',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c4c.allow) { console.error('FAIL s4q11 single-b side-label prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks single-b side-label prompt');
+
+  const g2c5 = evaluateTutorReply(
+    'What full equation do you get when you substitute a = 9, b = 7, and c = 15 into the cosine law?',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (!g2c5.allow) { console.error('FAIL s4q11 full-equation cosine-law prompt should allow'); fails++; }
+  else console.log('OK s4q11 allows full-equation cosine-law prompt');
+
+  const g2c6 = evaluateTutorReply(
+    'Which one of the remaining sides should be assigned to b and which one to c?',
+    { cart: s4q11, activeStepId: 'substitutes_values', locale: 'en' },
+  );
+  if (g2c6.allow) { console.error('FAIL s4q11 b/c-only substitution prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks b/c-only substitution prompt');
+
+  const g2c6b = evaluateTutorReply(
+    'Which two sides will you use in the cosine law equation as b and c, and what are their lengths?',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c6b.allow) { console.error('FAIL s4q11 which-two-sides b/c prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks which-two-sides b/c prompt');
+
+  const g2c6c = evaluateTutorReply(
+    'Which two sides are being used for **b** and **c** in this specific equation?',
+    { cart: s4q11, activeStepId: 'substitutes_values', locale: 'en' },
+  );
+  if (g2c6c.allow) { console.error('FAIL s4q11 markdown b/c prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks markdown b/c prompt');
+
+  const g2c7 = evaluateTutorReply(
+    'What form will we use for the cosine law: a² = b² + c² − 2bc·cos(A) or a² = b² + c² + 2bc·cos(A)?',
+    { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
+  );
+  if (g2c7.allow) { console.error('FAIL s4q11 plus/minus formula-choice prompt should block'); fails++; }
+  else console.log('OK s4q11 blocks plus/minus formula-choice prompt');
+
+  const g2c8 = evaluateTutorReply(
+    'Now consider the sides adjacent and hypotenuse of this angle.',
+    { cart: s4q11, activeStepId: 'understands_goal', locale: 'en' },
+  );
+  if (g2c8.allow) { console.error('FAIL s4q11 unsupported hypotenuse claim should block'); fails++; }
+  else console.log('OK s4q11 blocks unsupported hypotenuse claim');
+
+  const g2c9 = evaluateTutorReply(
+    'In the cosine law equation a² = b² + c² − 2bc·cos(A), which side length should be squared and used as a²?',
+    { cart: s4q11, activeStepId: 'isolates_cos_a', locale: 'en' },
+  );
+  if (g2c9.allow) { console.error('FAIL s4q11 stale setup prompt during isolation should block'); fails++; }
+  else console.log('OK s4q11 blocks stale setup prompt during isolation');
+
+  const g2c10 = evaluateTutorReply(
+    'Now simplify the equation: what is the result of multiplying 7 and 15?',
+    { cart: s4q11, activeStepId: 'isolates_cos_a', locale: 'en' },
+  );
+  if (g2c10.allow) { console.error('FAIL s4q11 isolation arithmetic microstep should block'); fails++; }
+  else console.log('OK s4q11 blocks isolation arithmetic microstep');
+
+  const g2c10b = evaluateTutorReply(
+    'Now isolate cos(A) by moving the constant term: what is 274 - 81?',
+    { cart: s4q11, activeStepId: 'isolates_cos_a', locale: 'en' },
+  );
+  if (g2c10b.allow) { console.error('FAIL s4q11 isolation subtraction microstep should block'); fails++; }
+  else console.log('OK s4q11 blocks isolation subtraction microstep');
+
+  const g2c11 = evaluateTutorReply(
+    'From 81 = 274 - 210cos(A), isolate cos(A) and give its value.',
+    { cart: s4q11, activeStepId: 'isolates_cos_a', locale: 'en' },
+  );
+  if (!g2c11.allow) { console.error('FAIL s4q11 direct isolation prompt should allow'); fails++; }
+  else console.log('OK s4q11 allows direct isolation prompt');
+
+  const g2c12 = evaluateTutorReply(
+    'Now simplify the fraction: what is 193 divided by 210?',
+    { cart: s4q11, activeStepId: 'applies_inverse_cosine', locale: 'en' },
+  );
+  if (g2c12.allow) { console.error('FAIL s4q11 inverse-cosine fraction microstep should block'); fails++; }
+  else console.log('OK s4q11 blocks inverse-cosine fraction microstep');
+
+  const g2c13 = evaluateTutorReply(
+    'Apply inverse cosine to 0.919 to find angle A.',
+    { cart: s4q11, activeStepId: 'applies_inverse_cosine', locale: 'en' },
+  );
+  if (!g2c13.allow) { console.error('FAIL s4q11 direct inverse-cosine prompt should allow'); fails++; }
+  else console.log('OK s4q11 allows direct inverse-cosine prompt');
+
+  const sessionS4q18AfterVps = {
+    conceptStates: Object.fromEntries(s4q18.concept_order.map((id) => {
+      if (id === 'sets_up_jpv_path') return [id, 'BLOCKED'];
+      if (['identifies_jpv_included_angle', 'area_JPV', 'compares_totals'].includes(id)) return [id, 'UNLIT'];
+      return [id, 'LIT'];
+    })),
+  };
+  const g2d = evaluateTutorReply(
+    "We've compared the two sums. Well done! You've completed the comparison. Would you like to move on to another one?",
+    { cart: s4q18, activeStepId: 'sets_up_jpv_path', session: sessionS4q18AfterVps, locale: 'en' },
+  );
+  if (g2d.allow) { console.error('FAIL s4q18 premature move-on should block before all concepts are lit'); fails++; }
+  else console.log('OK blocks premature move-on before mastery');
+
+  const g2e = evaluateTutorReply(
+    "We are not done yet. Let's finish the current step. What can you write next?",
+    { cart: s4q18, activeStepId: 'sets_up_jpv_path', session: sessionS4q18AfterVps, locale: 'en' },
+  );
+  if (!g2e.allow) { console.error('FAIL corrective pre-mastery redirect should allow'); fails++; }
+  else console.log('OK allows corrective pre-mastery redirect');
+
+  const g2f = evaluateTutorReply(
+    'What is the measure of angle VSJ in triangle VPS?',
+    { cart: s4q18, activeStepId: 'area_VPS', locale: 'en' },
+  );
+  if (g2f.allow) { console.error('FAIL s4q18 angle VSJ in VPS should block'); fails++; }
+  else console.log('OK s4q18 blocks angle VSJ in VPS');
+
+  const g2g = evaluateTutorReply(
+    'Now find angle JPV with 180 - (90 + 44.63).',
+    { cart: s4q18, activeStepId: 'identifies_jpv_included_angle', locale: 'en' },
+  );
+  if (g2g.allow) { console.error('FAIL s4q18 90-degree JPV angle sum should block'); fails++; }
+  else console.log('OK s4q18 blocks 90-degree JPV angle sum');
+
+  const g2h = evaluateTutorReply(
+    'The included angle between sides JP and PV is VJP.',
+    { cart: s4q18, activeStepId: 'sets_up_jpv_path', locale: 'en' },
+  );
+  if (g2h.allow) { console.error('FAIL s4q18 VJP-as-included-angle wording should block'); fails++; }
+  else console.log('OK s4q18 blocks VJP-as-included-angle wording');
+
+  const g2i = evaluateTutorReply(
+    'Use A = JP × PV × sin(44.63°) / 2 for Area JPV.',
+    { cart: s4q18, activeStepId: 'identifies_jpv_included_angle', locale: 'en' },
+  );
+  if (g2i.allow) { console.error('FAIL s4q18 sin44.63 area-angle prompt should block'); fails++; }
+  else console.log('OK s4q18 blocks sin44.63 as area angle');
+
+  const g2j = evaluateTutorReply(
+    'You correctly found Area JPV is about 1150 cm².',
+    { cart: s4q18, activeStepId: 'area_JPV', locale: 'en' },
+  );
+  if (g2j.allow) { console.error('FAIL s4q18 Area JPV 1150 affirmation should block'); fails++; }
+  else console.log('OK s4q18 blocks Area JPV 1150 affirmation');
+
+  const g2k = evaluateTutorReply(
+    'There is another angle given for triangle JPV: 60° at V.',
+    { cart: s4q18, activeStepId: 'sum_group_1', locale: 'en' },
+  );
+  if (g2k.allow) { console.error('FAIL s4q18 60-at-V-in-JPV claim should block'); fails++; }
+  else console.log('OK s4q18 blocks 60-at-V-in-JPV claim');
+
+  const g2l = evaluateTutorReply(
+    'Now that we have the areas of triangles VPS and JPV, calculate Group 2.',
+    { cart: s4q18, activeStepId: 'identifies_jpv_included_angle', locale: 'en' },
+  );
+  if (g2l.allow) { console.error('FAIL s4q18 premature Area JPV availability should block'); fails++; }
+  else console.log('OK s4q18 blocks premature Area JPV availability');
+
+  const g2m = evaluateTutorReply(
+    'TS ≈ 25.57, so Area VTS ≈ 0.5 × 45 × 25.57 = 575.3.',
+    { cart: s4q18, activeStepId: 'area_VTS', locale: 'en' },
+  );
+  if (g2m.allow) { console.error('FAIL s4q18 wrong VTS tangent area should block'); fails++; }
+  else console.log('OK s4q18 blocks wrong VTS tangent area');
+
+  const g3 = evaluateTutorReply('Use \\[ a^2 - b^2 \\]', { cart: s4, activeStepId: 'understands_goal', locale: 'en' });
+  if (g3.allow) { console.error('FAIL latex should block'); fails++; }
+  else console.log('OK latex blocked');
+
+  const sessionSinDUnlit = {
+    conceptStates: Object.fromEntries(
+      s4.concept_order.map((id) => [id, id === 'computes_sin_d' ? 'BLOCKED' : 'LIT']),
+    ),
+  };
+  sessionSinDUnlit.conceptStates.sets_angle_d_sine_law = 'LIT';
+  sessionSinDUnlit.conceptStates.computes_sin_d = 'BLOCKED';
+
+  const g4 = evaluateTutorReply(
+    'Great work — you found sin(D) ≈ 0.478 exactly.',
+    { cart: s4, activeStepId: 'computes_sin_d', session: sessionSinDUnlit, locale: 'en' },
+  );
+  if (g4.allow) { console.error('FAIL premature sin(D) affirmation should block'); fails++; }
+  else console.log('OK blocks premature sin(D) affirmation when computes_sin_d unlit');
+
+  const g5 = evaluateTutorReply(
+    '119.867 is very close to sin^-1(0.478).',
+    { cart: s4, activeStepId: 'finds_angle_d', locale: 'en' },
+  );
+  if (g5.allow) { console.error('FAIL inverse-sine reciprocal confusion should block'); fails++; }
+  else console.log('OK blocks inverse-sine reciprocal confusion (119.867)');
+
+  const g6 = evaluateTutorReply(
+    'Angle D = 151.5° is correct for this triangle.',
+    { cart: s4, activeStepId: 'finds_angle_d', locale: 'en' },
+  );
+  if (g6.allow) { console.error('FAIL second obtuse angle should block'); fails++; }
+  else console.log('OK blocks obtuse D when diagram already has 135°');
+
+  const g7 = evaluateTutorReply(
+    'Next, compute sin(D) ≈ 0.478 from your proportion.',
+    { cart: s4, activeStepId: 'computes_sin_d', session: sessionSinDUnlit, locale: 'en' },
+  );
+  if (!g7.allow) { console.error('FAIL instructional sin(D) prompt should allow'); fails++; }
+  else console.log('OK allows instructional sin(D) prompt without affirmation');
+
+	  const s4q05 = byId.s4q05;
+	  const g7b = evaluateTutorReply(
+	    'Welcome! **Look at 25x² - 16. Both 25x² and 16 are perfect squares. What factoring method applies here?**',
+	    { cart: s4q05, activeStepId: 'understands_goal', locale: 'en' },
+	  );
+	  if (!g7b.allow) { console.error('FAIL perfect-squares wording should not count as praise'); fails++; }
+	  else console.log('OK allows perfect-squares opening wording');
+
+	  const g8 = evaluateTutorReply(
+	    'Your original simplification is indeed equivalent to option D: (5x - 4)/(3x + 1).',
+	    { cart: s4q05, activeStepId: 'identifies_answer', locale: 'en' },
+  );
+  if (g8.allow) { console.error('FAIL wrong MC option D affirmation should block'); fails++; }
+  else console.log('OK blocks wrong MC option affirmation');
+
+  const sessionS4q05BeforeAnswer = {
+    conceptStates: Object.fromEntries(
+      s4q05.concept_order.map((id) => [id, id === 'identifies_answer' ? 'UNLIT' : 'LIT']),
+    ),
+  };
+  sessionS4q05BeforeAnswer.conceptStates.factors_second_denominator = 'BLOCKED';
+  const g9 = evaluateTutorReply(
+    'Correct — option C matches the simplified expression.',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05BeforeAnswer,
+      locale: 'en',
+    },
+  );
+  if (g9.allow) { console.error('FAIL premature correct MC option should block before answer step'); fails++; }
+  else console.log('OK blocks premature correct MC option affirmation');
+
+  const sessionS4q05Factoring = {
+    conceptStates: Object.fromEntries(s4q05.concept_order.map((id) => {
+      if (id === 'cancels_common_factors' || id === 'identifies_answer') return [id, 'UNLIT'];
+      if (id === 'factors_second_denominator') return [id, 'BLOCKED'];
+      return [id, 'LIT'];
+    })),
+  };
+  const g9b = evaluateTutorReply(
+    'Now, look at the answer choices again. Which one matches?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (g9b.allow) { console.error('FAIL premature answer-choice prompt should block before answer step'); fails++; }
+  else console.log('OK blocks premature answer-choice prompt');
+
+  const g9c = evaluateTutorReply(
+    'You see any common factors that can be canceled out?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (g9c.allow) { console.error('FAIL premature cancellation prompt should block during factoring'); fails++; }
+  else console.log('OK blocks premature cancellation prompt during factoring');
+
+  const g9c2 = evaluateTutorReply(
+    'Now that you have factored all four parts, what can be canceled out between the numerators and denominators to simplify the expression?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (g9c2.allow) { console.error('FAIL premature canceled-out prompt should block during factoring'); fails++; }
+  else console.log('OK blocks premature canceled-out prompt during factoring');
+
+  const g9dBlocked = evaluateTutorReply(
+    'For 5x² + 6x - 8, which two numbers multiply to -40 and add to 6?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (g9dBlocked.allow) { console.error('FAIL factor subpart prompt should block'); fails++; }
+  else console.log('OK blocks factor subpart prompt');
+
+  const g9d = evaluateTutorReply(
+    'What is the complete factored form of 5x² + 6x - 8?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (!g9d.allow) { console.error('FAIL complete factoring prompt should allow'); fails++; }
+  else console.log('OK allows complete factoring prompt');
+
+  const sessionS4q05DiffSquares = {
+    conceptStates: Object.fromEntries(s4q05.concept_order.map((id) => {
+      if (id === 'understands_goal') return [id, 'LIT'];
+      if (id === 'factors_difference_of_squares') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+  };
+  const g9d2 = evaluateTutorReply(
+    'What are the values of a and b in this case?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_difference_of_squares',
+      session: sessionS4q05DiffSquares,
+      locale: 'en',
+    },
+  );
+  if (g9d2.allow) { console.error('FAIL difference-of-squares a/b subpart prompt should block'); fails++; }
+  else console.log('OK blocks difference-of-squares a/b subpart prompt');
+
+  const g9d3 = evaluateTutorReply(
+    'Can you express 16 as a square?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_difference_of_squares',
+      session: sessionS4q05DiffSquares,
+      locale: 'en',
+    },
+  );
+  if (g9d3.allow) { console.error('FAIL unfocused factor subwork prompt should block'); fails++; }
+  else console.log('OK blocks unfocused factor subwork prompt');
+
+  const g9d4 = evaluateTutorReply(
+    'Can you factor this expression into two binomials?',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (!g9d4.allow) { console.error('FAIL direct factor-expression prompt should allow'); fails++; }
+  else console.log('OK allows direct factor-expression prompt');
+
+  const s4q24 = byId.s4q24;
+  const sessionS4q24SimplifiesB = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => {
+      if (id === 'simplifies_b') return [id, 'BLOCKED'];
+      if (id === 'multiplies_and_cancels' || id === 'solves_equation') return [id, 'UNLIT'];
+      return [id, 'LIT'];
+    })),
+  };
+  const g9d5 = evaluateTutorReply(
+    'Now, let us look at A × B. What is the product of the simplified expressions for A and B?',
+    {
+      cart: s4q24,
+      activeStepId: 'simplifies_b',
+      session: sessionS4q24SimplifiesB,
+      locale: 'en',
+    },
+  );
+  if (g9d5.allow) { console.error('FAIL downstream A x B prompt should block while B simplification is active'); fails++; }
+  else console.log('OK blocks downstream product prompt while rational simplification is active');
+
+  const g9d6 = evaluateTutorReply(
+    'What is B as one simplified factored fraction?',
+    {
+      cart: s4q24,
+      activeStepId: 'simplifies_b',
+      session: sessionS4q24SimplifiesB,
+      locale: 'en',
+    },
+  );
+  if (!g9d6.allow) { console.error('FAIL active rational simplification prompt should allow'); fails++; }
+  else console.log('OK allows active rational simplification prompt');
+
+  const g9d7 = evaluateTutorReply(
+    'After cancelling the common factor, keep the remaining numerator fully factored. What is B as one simplified factored fraction?',
+    {
+      cart: s4q24,
+      activeStepId: 'simplifies_b',
+      session: sessionS4q24SimplifiesB,
+      locale: 'en',
+    },
+  );
+  if (!g9d7.allow) { console.error('FAIL active rational numerator hint should allow'); fails++; }
+  else console.log('OK allows active rational numerator hint');
+
+  const g9d7b = evaluateTutorReply(
+    'Now, let us simplify B further. What do you get when you cancel out another common factor in the numerator and denominator?',
+    {
+      cart: s4q24,
+      activeStepId: 'simplifies_b',
+      session: sessionS4q24SimplifiesB,
+      locale: 'en',
+    },
+  );
+  if (g9d7b.allow) { console.error('FAIL partial rational cancellation prompt should block'); fails++; }
+  else console.log('OK blocks partial rational cancellation prompt');
+
+  const sessionS4q24SimplifiesA = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => {
+      if (id === 'simplifies_a') return [id, 'BLOCKED'];
+      if (id === 'factors_b_numerator' || id === 'factors_b_denominator' || id === 'simplifies_b' || id === 'multiplies_and_cancels' || id === 'solves_equation') return [id, 'UNLIT'];
+      return [id, 'LIT'];
+    })),
+  };
+  const g9d8 = evaluateTutorReply(
+    'B still needs to be factored. What is the complete factored form of 2x³ − 11x² + 5x?',
+    {
+      cart: s4q24,
+      activeStepId: 'simplifies_a',
+      session: sessionS4q24SimplifiesA,
+      locale: 'en',
+    },
+  );
+  if (g9d8.allow) { console.error('FAIL downstream B prompt should block while A simplification is active'); fails++; }
+  else console.log('OK blocks downstream B prompt while A simplification is active');
+
+  const g9d9 = evaluateTutorReply(
+    'What is A in simplified form?',
+    {
+      cart: s4q24,
+      activeStepId: 'simplifies_a',
+      session: sessionS4q24SimplifiesA,
+      locale: 'en',
+    },
+  );
+  if (!g9d9.allow) { console.error('FAIL active A simplification prompt should allow'); fails++; }
+  else console.log('OK allows active A simplification prompt');
+
+  const sessionS4q24Solves = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => [id, id === 'solves_equation' ? 'BLOCKED' : 'LIT'])),
+  };
+  const g9d10 = evaluateTutorReply(
+    'Now multiply both sides of the equation by x to clear the fraction. What does the resulting equation look like?',
+    {
+      cart: s4q24,
+      activeStepId: 'solves_equation',
+      session: sessionS4q24Solves,
+      locale: 'en',
+    },
+  );
+  if (g9d10.allow) { console.error('FAIL solve micro-step prompt should block'); fails++; }
+  else console.log('OK blocks solve micro-step prompt');
+
+  const g9d10b = evaluateTutorReply(
+    'What operation do you need to perform on both sides of the equation to isolate x?',
+    {
+      cart: s4q24,
+      activeStepId: 'solves_equation',
+      session: sessionS4q24Solves,
+      locale: 'en',
+    },
+  );
+  if (g9d10b.allow) { console.error('FAIL isolate-x micro-step prompt should block'); fails++; }
+  else console.log('OK blocks isolate-x micro-step prompt');
+
+  const g9d11 = evaluateTutorReply(
+    'Use your equation to isolate x. What value of x do you get?',
+    {
+      cart: s4q24,
+      activeStepId: 'solves_equation',
+      session: sessionS4q24Solves,
+      locale: 'en',
+    },
+  );
+  if (!g9d11.allow) { console.error('FAIL final-value solve prompt should allow'); fails++; }
+  else console.log('OK allows final-value solve prompt');
+
+  const sessionS4q24Product = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => {
+      if (id === 'multiplies_and_cancels') return [id, 'BLOCKED'];
+      if (id === 'solves_equation') return [id, 'UNLIT'];
+      return [id, 'LIT'];
+    })),
+  };
+  const g9d12 = evaluateTutorReply(
+    'Yes, 80/17 is the final answer.',
+    {
+      cart: s4q24,
+      activeStepId: 'multiplies_and_cancels',
+      session: sessionS4q24Product,
+      locale: 'en',
+    },
+  );
+  if (g9d12.allow) { console.error('FAIL wrong 80/17 product path should block'); fails++; }
+  else console.log('OK blocks wrong 80/17 product path');
+
+  const g9e = evaluateTutorReply(
+    'You correctly identified those numbers, which led you to factor the expression as (x+2)(5x-4).',
+    {
+      cart: s4q05,
+      activeStepId: 'factors_second_denominator',
+      session: sessionS4q05Factoring,
+      locale: 'en',
+    },
+  );
+  if (g9e.allow) { console.error('FAIL blocked active-step answer reveal should block'); fails++; }
+  else console.log('OK blocks active-step answer reveal');
+
+  const sessionS4q05Cancellation = {
+    conceptStates: Object.fromEntries(s4q05.concept_order.map((id) => {
+      if (id === 'identifies_answer') return [id, 'UNLIT'];
+      if (id === 'cancels_common_factors') return [id, 'BLOCKED'];
+      return [id, 'LIT'];
+    })),
+  };
+  const g9e2 = evaluateTutorReply(
+    'What common factors can be canceled from the numerator and denominator?',
+    {
+      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+  if (g9e2.allow) { console.error('FAIL partial cancellation prompt should block'); fails++; }
+  else console.log('OK blocks partial cancellation prompt');
+
+  const g9e3 = evaluateTutorReply(
+    'Do you have all common factors and the remaining fraction?',
+    {
+      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+  if (g9e3.allow) { console.error('FAIL yes-no cancellation prompt should block'); fails++; }
+  else console.log('OK blocks yes-no cancellation prompt');
+
+	  const g9e4 = evaluateTutorReply(
+	    'Which common factors cancel, and what remaining fraction is left?',
+	    {
+	      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+	  if (!g9e4.allow) { console.error('FAIL complete cancellation prompt should allow'); fails++; }
+	  else console.log('OK allows complete cancellation prompt');
+
+	  const g9e4b = evaluateTutorReply(
+	    "We are working on: **Cancels common factors**. Let's check one idea: Only identical factors cancel. (5x+4) does not match a denominator factor, so it stays in the numerator. Which common factors cancel, and what remaining fraction is left?",
+	    {
+	      cart: s4q05,
+	      activeStepId: 'cancels_common_factors',
+	      session: sessionS4q05Cancellation,
+	      locale: 'en',
+	    },
+	  );
+	  if (!g9e4b.allow) { console.error('FAIL cancellation correction with complete prompt should allow'); fails++; }
+	  else console.log('OK allows cancellation correction with complete prompt');
+
+	  const g9e5 = evaluateTutorReply(
+    'Is that really a factorization of 5x² + 6x - 8?',
+    {
+      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+  if (g9e5.allow) { console.error('FAIL refactor prompt on cancellation step should block'); fails++; }
+  else console.log('OK blocks refactor prompt on cancellation step');
+
+  const g9f = evaluateTutorReply(
+    'The simplified expression is indeed (5x - 4)/(3x + 1).',
+    {
+      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+  if (g9f.allow) { console.error('FAIL wrong cancellation leftover should block'); fails++; }
+  else console.log('OK blocks wrong cancellation leftover affirmation');
+
+	  const g9g = evaluateTutorReply(
+	    'The simplified expression is indeed 1/(3x+1).',
+	    {
+	      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+	  if (g9g.allow) { console.error('FAIL over-cancelled leftover should block'); fails++; }
+	  else console.log('OK blocks over-cancelled leftover affirmation');
+
+	  const g9g2 = evaluateTutorReply(
+	    'Now we have the simplified fraction: 1/(x+2).',
+	    {
+	      cart: s4q05,
+	      activeStepId: 'cancels_common_factors',
+	      session: sessionS4q05Cancellation,
+	      locale: 'en',
+	    },
+	  );
+	  if (g9g2.allow) { console.error('FAIL over-cancelled 1/(x+2) leftover should block'); fails++; }
+	  else console.log('OK blocks over-cancelled 1/(x+2) leftover affirmation');
+
+	  const g9h = evaluateTutorReply(
+    'You simplified correctly to (5x+4)/[(x+5)(3x+1)].',
+    {
+      cart: s4q05,
+      activeStepId: 'cancels_common_factors',
+      session: sessionS4q05Cancellation,
+      locale: 'en',
+    },
+  );
+  if (g9h.allow) { console.error('FAIL missed x+5 cancellation leftover should block'); fails++; }
+  else console.log('OK blocks missed x+5 cancellation leftover affirmation');
+
+  const sessionS4q05Answer = {
+    conceptStates: Object.fromEntries(s4q05.concept_order.map((id) => [id, id === 'identifies_answer' ? 'BLOCKED' : 'LIT'])),
+  };
+  const g10 = evaluateTutorReply(
+    'Correct — option C matches the simplified expression.',
+    { cart: s4q05, activeStepId: 'identifies_answer', session: sessionS4q05Answer, locale: 'en' },
+  );
+  if (!g10.allow) { console.error('FAIL correct MC option should allow on answer step'); fails++; }
+  else console.log('OK allows correct MC option on answer step');
+
+  const g11 = evaluateTutorReply(
+    'A) (3x - 1)/(5x + 4) B) (3x + 1)/(5x + 4) C) (5x + 4)/(3x + 1) D) (5x - 4)/(3x + 1). Which one matches?',
+    { cart: s4q05, activeStepId: 'identifies_answer', session: sessionS4q05Answer, locale: 'en' },
+  );
+  if (!g11.allow) { console.error('FAIL neutral option listing should allow'); fails++; }
+  else console.log('OK allows neutral MC option listing');
+
+  let withDiagram = 0;
+  let withMisconceptions = 0;
+  for (const cart of carts) {
+    if (cart.diagram?.description) withDiagram++;
+    if (Object.values(cart.concepts || {}).some(c => c.misconceptions && Object.keys(c.misconceptions).length)) {
+      withMisconceptions++;
+    }
+  }
+  console.log(`Coverage: ${carts.length} cartridges, ${withDiagram} with diagram.description, ${withMisconceptions} with misconceptions`);
+
+  if (fails) process.exit(1);
+  console.log('TUTOR CLAIM GUARD: GREEN');
+}
+
+main();

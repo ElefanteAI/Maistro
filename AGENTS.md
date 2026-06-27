@@ -10,6 +10,15 @@ MAESTRO — Quebec CST Socratic math tutor. Node/Express + vanilla SPA, 47 JSON 
 
 **Maintainer gates (not partner blockers):** Sec 3 English sim GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`79/81`) — see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". French release-blocked (`fr_complete:false` on all 47).
 
+**MAESTRO v7 release acceptance contract (2026-06-26):** Do not call v7 ready until all conditions are true:
+
+1. Static guards pass: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`.
+2. Every selected Sec 4 gate has a green targeted failing persona, green core personas (`lazy`, `normal`, `challenger`), pass-level evaluation rather than concept completion only, and a saved artifact path recorded.
+3. For each fixed failure, the status report records root-cause category, source artifact, exact failing behavior, logic-level fix, positive regression test, negative regression test, verification command, and result.
+4. Before release, explicitly check these failure classes: stale active step, repeated completed scaffold, source drift, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, stale pending evidence, legacy advancement conflict, wrong hint depth, and generic fallback loop.
+5. If a gate completes concepts but receives a `fail` or `review` evaluation, it is not green.
+6. Final release output must include green gates, remaining red/review gates, files changed, tests added, known risks, and the next release blocker if any.
+
 **Tutor auth:** tutor-only APIs require `MAESTRO_TUTOR_TOKEN` via `X-Maestro-Tutor-Token` or `?tutor_token=`. See `docs/technical/api.md`.
 
 ## Authority — read these in this order

@@ -53,13 +53,24 @@ function classifyFailure(run) {
   return 'graph_or_flow';
 }
 
+function isNonGreenSummary(summary) {
+  const verdict = summary?.survey?.verdict;
+  return Boolean(summary?.error)
+    || !summary?.completed
+    || (verdict && verdict !== 'pass')
+    || (
+      summary?.final_lit != null
+      && summary?.total_concepts != null
+      && summary.final_lit !== summary.total_concepts
+    );
+}
+
 function summarizeFile(file) {
   const data = JSON.parse(readFileSync(join(RESULTS_DIR, file), 'utf8'));
   const runs = (data.full_logs || []).map(r => ({ summary: r.summary, log: r.log }));
   const summaries = runs.length ? runs.map(r => r.summary) : (data.runs || []);
   const matrix = data.matrix || {};
-  const fails = summaries.filter(s => s.error || !s.completed || s.survey?.verdict === 'fail'
-    || (s.final_lit != null && s.total_concepts != null && s.final_lit !== s.total_concepts));
+  const fails = summaries.filter(isNonGreenSummary);
   const conceptsLit = summaries.reduce((a, s) => a + (s.final_lit || 0), 0);
   const conceptsTotal = summaries.reduce((a, s) => a + (s.total_concepts || 0), 0);
   const stamp = (file.match(/(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/) || [])[1] || '';
@@ -68,8 +79,7 @@ function summarizeFile(file) {
   const classification = fails.length
     ? [...new Set(runs.filter((_, i) => {
       const s = summaries[i];
-      return s.error || !s.completed || s.survey?.verdict === 'fail'
-        || (s.final_lit != null && s.total_concepts != null && s.final_lit !== s.total_concepts);
+      return isNonGreenSummary(s);
     }).map(r => classifyFailure(r)))].join(', ')
     : 'pass';
   return {
