@@ -1931,6 +1931,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     return buildMcPickRepair(cart, locale, { wrongAttempt });
   }
 
+  if (forcedTemplateReply) return forcedTemplateReply;
+
   // --- Stuck detection with graduated response ---
   const stuckTokens = ['idk', 'i dont know', "i don't know", 'stuck', 'help', 'hint', 'no idea', 'confused', 'lost', 'sais pas', 'aide', 'perdu', 'indice'];
   const scaffoldAffordance = isEngagementAffordance(message, locale) && !messageWantsGuidedStep(message);

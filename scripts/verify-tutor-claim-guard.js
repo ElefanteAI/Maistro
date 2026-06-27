@@ -353,6 +353,27 @@ function main() {
   if (g9b.allow) { console.error('FAIL premature answer-choice prompt should block before answer step'); fails++; }
   else console.log('OK blocks premature answer-choice prompt');
 
+  const s4q03 = byId.s4q03;
+  const sessionS4q03TestingOptions = {
+    conceptStates: {
+      understands_perfect_square: 'LIT',
+      knows_test_condition: 'LIT',
+      tests_options: 'BLOCKED',
+      identifies_answer: 'UNLIT',
+    },
+  };
+  const g9b2 = evaluateTutorReply(
+    'A) x² − 10x − 25\nB) x² − 10x + 25\nC) x² + 10x − 25\nD) x² − 25\n\nWhich remaining trinomial has 25 = 5² and a middle term of 10x in magnitude?',
+    {
+      cart: s4q03,
+      activeStepId: 'tests_options',
+      session: sessionS4q03TestingOptions,
+      locale: 'en',
+    },
+  );
+  if (!g9b2.allow) { console.error('FAIL option-testing prompt should allow on tests_options'); fails++; }
+  else console.log('OK allows option-testing prompt on tests_options');
+
   const g9c = evaluateTutorReply(
     'You see any common factors that can be canceled out?',
     {

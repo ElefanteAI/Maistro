@@ -2,10 +2,11 @@
 
 > Append-only. Newest entry at top. Documents only cartridges/slices that are **not** stable-green across all saved full batches. Stable-green list: [sec4-english-open-questions-registry.md](sec4-english-open-questions-registry.md).
 
-## Quick status (2026-06-24)
+## Quick status (2026-06-27)
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q03` | `17-45-08`: lazy DNF 0/4; challenger/normal review with stale opener/option flow | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T18-19-52.json`; core PASS `sim_s4q03_en_all_2026-06-27T18-20-33.json` | CLOSED |
 | `s4q11` | interrupted 2026-06-26 full batch; targeted/core review/fail on stale prompts and evidence gaps | targeted lazy/challenger/normal PASS; core PASS `sim_s4q11_en_all_2026-06-27T00-22-47.json` | CLOSED |
 | `lazy×s4q05` | `00-43-18`: stale @ `factors_second_denominator` 4/7 | **7/7** `sim_lazy_s4q05_en_2026-06-24T00-47-08.json` | stochastic — hammer optional |
 | `normal×s4q21` | `00-43-18`: stale @ `substitutes_into_area` 3/8 | **8/8** `sim_normal_s4q21_en_2026-06-24T00-48-39.json` | stochastic — hammer optional |
@@ -13,6 +14,19 @@
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q03 binomial-square gated close (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 55-63. Source truth: a square of a binomial is a trinomial; for `x² - 10x + 25`, the first/last terms are squares and the middle term magnitude is `2·x·5 = 10x`; the negative sign is valid from `(x - 5)²`; answer `B`.
+- **Failing artifacts:** full gate `student-engine/results/sim_batch_sec4_en_2026-06-27T17-45-08.json` (`lazy×s4q03` DNF `0/4`; challenger/normal review); targeted regressions before close included `sim_lazy_s4q03_en_2026-06-27T17-55-00.json`, `sim_lazy_s4q03_en_2026-06-27T18-04-13.json`, and `sim_lazy_s4q03_en_2026-06-27T18-10-16.json`.
+- **Root-cause categories:** `EVIDENCE_EXTRACTION_MISS`; `STALE_PENDING_EVIDENCE`; `EVIDENCE_OVER_CREDIT`; `WRONG_HINT_DEPTH`; `WRONG_FINAL_ANSWER_MATCHING`; `GENERIC_FALLBACK_LOOP` / source drift risk.
+- **Exact failing behavior:** valid `x² + 6x + 9`, `middle term is twice the product`, and `B = 2√(AC)` evidence stayed stale or pending; opening-example evidence (`x times x`, `2 times 3`) over-credited `tests_options`; final-answer concept credited raw polynomial text without an explicit option-B answer; fallback answer repair injected unrelated surface-area text; forced templates dumped final-answer formula before option-testing evidence.
+- **Logic-level fix:** made opener shortcut hygiene cartridge-aware; added source-valid non-terminal perfect-square/condition evidence; forced concise S4Q03 opener and option-testing scaffolds; omitted formula dumps from forced templates where recovery text is sufficient; made option-testing prompts legal only on option-testing concepts; removed broad opening-example triggers from `tests_options`; tightened final-answer evidence to require explicit option-B wording.
+- **Positive regressions:** `check_keyword_matching.js` covers scaffold expansion, twice-product wording, `√`/`×` condition notation, remaining-option wording, option-testing prompt/template behavior, and core graph advancement from transcript-shaped evidence.
+- **Negative regressions:** `check_keyword_matching.js` rejects `x²+9`, wrong `2ab` arithmetic, request-to-test meta text, opening-example FOIL as option-testing evidence, sign-rejection of valid negative middle term, and raw final polynomial without explicit option B; `verify-tutor-claim-guard.js` still blocks premature answer-choice prompts on unrelated steps and allows neutral option-testing prompts only for `tests_options`.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` → `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` → `TUTOR CLAIM GUARD: GREEN`. Targeted proof: `student-engine/results/sim_lazy_s4q03_en_2026-06-27T18-19-52.json` PASS. Core proof: `student-engine/results/sim_s4q03_en_all_2026-06-27T18-20-33.json` PASS for lazy/challenger/normal, `12/12`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold, source drift/generic fallback, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, stale pending evidence, wrong hint depth, and pass-level evaluation. Legacy advancement conflict was not observed in the final S4Q03 artifacts.
+- **Status:** S4Q03 selected gate GREEN. Does not make v7 ready; full Sec 4 bank gate is still required.
 
 ## 2026-06-27 — s4q11 cosine-law gated close (CLOSED)
 

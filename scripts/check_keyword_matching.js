@@ -35,6 +35,7 @@ import {
   matchesUpstreamNumericExpected,
 } from '../lib/numeric-mismatch-policy.js';
 import { shouldRouteToIdleScaffold } from '../lib/reply-routing-policy.js';
+import { isShortcutEvidenceKeyword } from '../lib/evidence-hygiene.js';
 import {
   sineLawPairingEvidence,
   sineLawSolvedFormEvidence,
@@ -2938,10 +2939,145 @@ assert.equal(
 );
 const s4q03PerfectSquareEn = s4q03.concepts.understands_perfect_square.evidence_keywords.en;
 const s4q03ConditionEn = s4q03.concepts.knows_test_condition.evidence_keywords.en;
+const s4q03TestsOptionsEn = s4q03.concepts.tests_options.evidence_keywords.en;
 assert.ok(
   s4q03PerfectSquareEn.some((keyword) => keywordMatch('it can factor into something squared', keyword)),
   's4q03 opener should accept natural binomial-square reasoning'
 );
+assert.ok(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('they both start and end with squares, and the middle is 2 times the product but the sign depends on plus or minus', keyword)),
+  's4q03 opener should accept source-valid perfect-square pattern explanation'
+);
+assert.ok(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('(x+3)^2 = x^2 + 6x + 9', keyword)),
+  's4q03 opener should accept a correct binomial-square expansion as pattern evidence'
+);
+assert.ok(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('x² + 6x + 9', keyword)),
+  's4q03 opener should accept the expanded trinomial from the opening square'
+);
+assert.ok(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('middle term becomes -2ab so -2(x)(3) = -6x', keyword)),
+  's4q03 opener should accept sign-dependent middle-term pattern evidence'
+);
+assert.ok(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('the middle term is always twice the product of the square roots of the first and last terms', keyword)),
+  's4q03 opener should accept twice-product wording from lazy transcript'
+);
+assert.ok(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('oh wait yeah it matches. 2 times 3x is 6x. so it works.', keyword)),
+  's4q03 opener should accept numeric 2ab evidence from lazy transcript'
+);
+assert.equal(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('2 times 3x is 7x', keyword)),
+  false,
+  's4q03 opener should not credit wrong 2ab arithmetic'
+);
+assert.equal(
+  s4q03PerfectSquareEn.some((keyword) => keywordMatch('x²+9', keyword)),
+  false,
+  's4q03 opener should not credit a first-and-last-terms-only expression'
+);
+assert.equal(
+  isShortcutEvidenceKeyword('understands_perfect_square', 'x² + 6x + 9', s4q03),
+  false,
+  's4q03 scaffold expansion should not be treated as a terminal answer shortcut'
+);
+assert.equal(
+  isShortcutEvidenceKeyword('understands_perfect_square', 'x² - 10x + 25', s4q03),
+  true,
+  's4q03 final-answer polynomial should remain shortcut-blocked on opener'
+);
+{
+  const reply = buildCartridgeTemplateReply(s4q03, 'understands_perfect_square', 'en');
+  assert.ok(reply.includes('problem givens'), 's4q03 forced opener template should reference problem givens');
+  assert.equal(/diagram givens/i.test(reply), false, 's4q03 forced opener template should not reference diagram givens');
+  assert.ok(reply.includes('2·x·3'), 's4q03 forced opener template should ask the concise binomial-square step');
+}
+{
+  const reply = buildCartridgeTemplateReply(s4q03, 'tests_options', 'en');
+  assert.ok(reply.includes('actual answer choices'), 's4q03 option template should focus on option testing');
+  assert.ok(reply.includes('A)') && reply.includes('D)'), 's4q03 option template should show the actual A-D choices');
+  assert.equal(reply.includes('B is verified'), false, 's4q03 option template should not reveal B before option-testing evidence');
+}
+{
+  const session = {
+    conceptStates: {
+      understands_perfect_square: 'BLOCKED',
+      knows_test_condition: 'UNLIT',
+      tests_options: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+    litCount: 0,
+    totalConcepts: 4,
+    pendingConceptEvidence: {},
+    history: [
+      { role: 'user', content: 'uhh... is it x² + 9?' },
+    ],
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q03,
+    session,
+    message: 'oh wait... x² + 6x + 9?',
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'understands_perfect_square',
+  });
+  assert.equal(result.anyChanged, true, 's4q03 opener should advance from correct scaffold expansion');
+  assert.equal(session.conceptStates.understands_perfect_square, 'LIT', 's4q03 correct expansion should light opener');
+}
+{
+  const session = {
+    conceptStates: {
+      understands_perfect_square: 'BLOCKED',
+      knows_test_condition: 'UNLIT',
+      tests_options: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+    litCount: 0,
+    totalConcepts: 4,
+    pendingConceptEvidence: {},
+    history: [
+      { role: 'user', content: 'uh (x+3)² = x² + 9' },
+      { role: 'user', content: 'first term is x², last term is 9. middle term is... uh 6x?' },
+      { role: 'user', content: 'the square root of x² is x, and square root of 9 is 3. so x times 3 is 3x.' },
+    ],
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q03,
+    session,
+    message: 'oh wait yeah it matches. 2 times 3x is 6x. so it works.',
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'understands_perfect_square',
+  });
+  assert.equal(result.anyChanged, true, 's4q03 opener should advance from valid 2ab transcript evidence');
+  assert.equal(session.conceptStates.understands_perfect_square, 'LIT', 's4q03 opener should light before stale scaffold repeats');
+}
+{
+  const session = {
+    conceptStates: {
+      understands_perfect_square: 'BLOCKED',
+      knows_test_condition: 'UNLIT',
+      tests_options: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+    litCount: 0,
+    totalConcepts: 4,
+    pendingConceptEvidence: {},
+    history: [],
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q03,
+    session,
+    message: 'uh (x+3)² = x² + 9',
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'understands_perfect_square',
+  });
+  assert.equal(result.anyChanged, false, 's4q03 opener should not advance from missing-middle-term expansion');
+  assert.equal(session.conceptStates.understands_perfect_square, 'BLOCKED', 's4q03 opener should stay blocked on x² + 9');
+}
 assert.ok(
   s4q03ConditionEn.some((keyword) => keywordMatch('25 is 5²', keyword)),
   's4q03 condition should accept source-valid square constant evidence'
@@ -2949,6 +3085,78 @@ assert.ok(
 assert.ok(
   s4q03ConditionEn.some((keyword) => keywordMatch('negative times negative = positive', keyword)),
   's4q03 condition should accept source-valid positive-constant reasoning'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.knows_test_condition,
+    'For x² + 6x + 9, A=1, C=9, so √(1×9)=3, then 2×3=6, and B is 6. So it works.',
+    'en',
+    { cart: s4q03, conceptId: 'knows_test_condition' },
+  ),
+  true,
+  's4q03 condition should accept symbolic square-root and multiplication notation'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.knows_test_condition,
+    'For x² - 10x + 25, B is -10, not 10. So it does not match because of the sign.',
+    'en',
+    { cart: s4q03, conceptId: 'knows_test_condition' },
+  ),
+  false,
+  's4q03 condition should not credit sign-rejection of the valid negative middle term'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.tests_options,
+    'idk can we just test one of the options and see if it works',
+    'en',
+    { cart: s4q03, conceptId: 'tests_options' },
+  ),
+  false,
+  's4q03 option-testing should not credit a request to test'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.tests_options,
+    '2 times 3 times x... that is 6x. so yeah x² + 6x + 9.',
+    'en',
+    { cart: s4q03, conceptId: 'tests_options' },
+  ),
+  false,
+  's4q03 option-testing should not credit opening-example 2ab work'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.tests_options,
+    'x times x is x², x times 3 is 3x, another 3x, and 3 times 3 is 9, so x² + 6x + 9',
+    'en',
+    { cart: s4q03, conceptId: 'tests_options' },
+  ),
+  false,
+  's4q03 option-testing should not credit opening-example FOIL work'
+);
+assert.ok(
+  s4q03TestsOptionsEn.some((keyword) => keywordMatch('A and C are out because the last term is negative, D is out because it has two terms, so B works', keyword)),
+  's4q03 option-testing should accept real option elimination'
+);
+assert.ok(
+  s4q03TestsOptionsEn.some((keyword) => keywordMatch("B is the answer because it's the only one that works", keyword)),
+  's4q03 option-testing should accept a source-valid remaining-option conclusion'
+);
+assert.ok(
+  s4q03TestsOptionsEn.some((keyword) => keywordMatch('B stays because x² − 10x + 25 has +25 and 10x in the middle', keyword)),
+  's4q03 option-testing should accept remaining-choice wording without completing the final answer'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q03.concepts.identifies_answer,
+    'x² − 10x + 25 has the +25 and 10x in the middle',
+    'en',
+    { cart: s4q03, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q03 final answer should not credit raw polynomial evidence without explicit option B'
 );
 const s4q08GoalEn = s4q08.concepts.understands_goal.evidence_keywords.en;
 assert.ok(
