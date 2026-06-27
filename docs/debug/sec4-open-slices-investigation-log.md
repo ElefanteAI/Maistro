@@ -6,6 +6,7 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q01` | `20-18-07`: `lazy` concept-complete review and `normal` concept-complete fail; stale line/slope scaffolding and equivalent-form evidence gaps | targeted lazy PASS `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`; core PASS `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json` | CLOSED |
 | `s4q04` | `17-45-08`: concept-complete but `challenger` review and `normal` fail; answer evidence over-credit and generic final-choice fallback | targeted lazy PASS `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`; core PASS `sim_s4q04_en_all_2026-06-27T19-09-27.json` | CLOSED |
 | `s4q02` | `17-45-08`: all personas concept-complete but fail-level evaluation; fresh current rerun `18-30-00` reproduced fail; targeted lazy `18-34-46` DNF 0/4 after stale strength comparison | targeted lazy PASS `sim_lazy_s4q02_en_2026-06-27T18-37-17.json`; core PASS `sim_s4q02_en_all_2026-06-27T18-37-44.json` | CLOSED |
 | `s4q03` | `17-45-08`: lazy DNF 0/4; challenger/normal review with stale opener/option flow | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T18-19-52.json`; core PASS `sim_s4q03_en_all_2026-06-27T18-20-33.json` | CLOSED |
@@ -16,6 +17,19 @@
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q01 perpendicular-lines gated close (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 3-13. Source truth: `l1` isolates to `y = s - (s/r)x` with slope `-s/r`; `l2` isolates to `y = (r/s)x + 1/s` with slope `r/s`; slopes are negative reciprocals, so the lines are perpendicular; answer `A`.
+- **Failing artifacts:** full gate `student-engine/results/sim_batch_sec4_en_2026-06-27T20-18-07.json` (`lazy` concept-complete review, `normal` concept-complete fail); targeted/core regressions before close included `student-engine/results/sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-24-21.json` (`lazy` DNF `4/7`) and `student-engine/results/sim_lazy_s4q01_en_2026-06-27T20-26-06.json` (`lazy` concept-complete review).
+- **Root-cause categories:** `EVIDENCE_EXTRACTION_MISS`; `MISSING_EQUIVALENT_FORM_EVIDENCE`; `STALE_ACTIVE_STEP`; `WRONG_HINT_DEPTH`; `GENERIC_FALLBACK_LOOP` risk.
+- **Exact failing behavior:** source-valid `sx + ry = rs`, `sy = rx + 1`, and `-(s/r)` evidence did not reliably light the intended line-isolation or slope concepts; the active `isolates_y_line2` step drifted to relationship/perpendicular prompts before line 2 was isolated; the active `identifies_slope1` step asked for the opposite/negative reciprocal before the student had stated `m1`, producing stale turns and review/fail evaluation despite concept completion.
+- **Logic-level fix:** added source-valid equivalent evidence for both line isolations and the parenthesized negative slope form; forced source-faithful cartridge scaffolds for `isolates_y_line1`, `identifies_slope1`, `isolates_y_line2`, and `identifies_slope2` so each active step asks only for the current equation or slope before advancing.
+- **Positive regressions:** `check_keyword_matching.js` covers source-valid line-2 isolation (`sy = rx + 1`, `y = (r/s)x + 1/s`), parenthesized `-(s/r)` slope evidence, and the forced S4Q01 line/slope scaffolds.
+- **Negative regressions:** `check_keyword_matching.js` rejects relationship-only evidence for line-2 isolation and verifies S4Q01 line/slope templates do not call correct work "backwards" or jump to opposite/negative-reciprocal, perpendicular, or final-answer prompts before the active step is complete.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` -> `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` -> `TUTOR CLAIM GUARD: GREEN`. Targeted proof: `student-engine/results/sim_lazy_s4q01_en_2026-06-27T20-29-11.json` PASS. Core proof: `student-engine/results/sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json` PASS for lazy/challenger/normal, `21/21`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold risk, source drift, evidence over-credit risk, missing equivalent-form evidence, wrong hint depth, generic fallback loop risk, and pass-level evaluation. Wrong final-answer matching, stale pending evidence, and legacy advancement conflict were not observed in the final S4Q01 artifacts.
+- **Status:** S4Q01 selected gate GREEN. Does not make v7 ready; full Sec 4 bank gate remains RED.
 
 ## 2026-06-27 — s4q04 interval-of-increase gated close (CLOSED)
 

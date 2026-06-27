@@ -369,8 +369,8 @@ Provider-specific raw usage is preserved on each per-turn `usage.raw` object for
 |---|---|---|---|
 | Sec 3 English | `sim_batch_sec3_en_2026-06-18T08-20-23.json`: `60/60`, `366/366`, `0` leakage/runtime/fail/premature | Hard gate green | Do not rerun unless a release gate or concrete shared-change signal requires it |
 | Sec 3 + `llama3.1:8b` smoke | `sim_normal_s3q05_en_2026-06-21T18-03-34.json`: `5/5`, `0` fail | Smoke green | Optional broader llama smoke only if shared tutor flow changes |
-| Sec 4 English (bank-wide) | Latest **saved** full gate `sim_batch_sec4_en_2026-06-27T17-45-08.json`: `71/81`, `506/534`, `0` leakage/runtime/premature/analytics-parity, `26` fail and `18` review verdicts | **RED** — not bank-wide release clearance | One post-selected-gate-fixes full `81/81` gate |
-| Sec 4 selected-gate / hammer proofs | S4Q02/S4Q03/S4Q04/S4Q11/S4Q21 have targeted/core pass-level proofs; older hammers are concept-complete/no-fail evidence only | **PARTIAL** — not bank-wide release clearance | Run fresh full gate for bank clearance after checkpoint |
+| Sec 4 English (bank-wide) | Latest **saved** full gate `sim_batch_sec4_en_2026-06-27T20-18-07.json`: `68/81`, `486/534`, `0` leakage/runtime/premature/analytics-parity, `27` fail and `21` review verdicts | **RED** — not bank-wide release clearance | Continue selected-gate fixes from latest full-batch failures; one saved full `81/81` pass-level gate is still required |
+| Sec 4 selected-gate / hammer proofs | S4Q01/S4Q02/S4Q03/S4Q04/S4Q11/S4Q21 have targeted/core pass-level proofs; older hammers are concept-complete/no-fail evidence only | **PARTIAL** — not bank-wide release clearance | Continue latest full-batch non-pass slices; rerun full gate only after checkpointed selected closures |
 | Tutor co-pilot + security | Phase A–F shipped; `MAESTRO_TUTOR_TOKEN` on tutor APIs; commit `b848ebf` | Production-ready for EN local pilot | Share tutor token only with coaches; restart server after pull |
 | French EN/FR rollout | `node scripts/i18n/audit.js --strict`: shape clean; `--strict --release` fails because `47/47 fr_complete:false` | Release blocked | Human French review/completion is required before French release claims |
 
@@ -401,10 +401,10 @@ Latest no-paid API smoke:
 
 Authoritative latest saved **full gate**:
 
-- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-27T17-45-08.json`
+- Artifact: `student-engine/results/sim_batch_sec4_en_2026-06-27T20-18-07.json`
 - Tutor: Ollama `llama3.1:8b`
 - Students: DeepSeek core personas (`lazy`, `challenger`, `normal`)
-- Result: `71/81` completed, `506/534` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `26` fail verdicts, `18` review verdicts, `31` tutor/graph desync events
+- Result: `68/81` completed, `486/534` concepts, `0` leakage, `0` runtime errors, `0` premature completion, `0` analytics parity issues, `27` fail verdicts, `21` review verdicts, `23` tutor/graph desync events
 - Status: **RED** — not bank-wide release clearance
 
 Selected-gate follow-up status (2026-06-27):
@@ -413,6 +413,7 @@ Selected-gate follow-up status (2026-06-27):
 - S4Q03 GREEN: targeted lazy `sim_lazy_s4q03_en_2026-06-27T18-19-52.json`; core `sim_s4q03_en_all_2026-06-27T18-20-33.json`.
 - S4Q04 GREEN: targeted lazy `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`; core `sim_s4q04_en_all_2026-06-27T19-09-27.json`.
 - S4Q11 GREEN: core `sim_s4q11_en_all_2026-06-27T00-22-47.json`.
+- S4Q01 GREEN after the latest full gate: targeted lazy `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`; core `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json`.
 - Honest status: selected-gate GREEN != bank-wide GREEN; one post-fix full `81/81` gate is still required.
 
 Historical proof trail (superseded for current-status claims, retained for debugging):
@@ -424,15 +425,15 @@ Historical proof trail (superseded for current-status claims, retained for debug
 Release-gate cost estimate (from measured local-tutor full gates):
 
 - Scope: `27` Sec 4 questions × `3` core personas × `1` trial = `81` runs.
-- Command: `node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1`.
+- Command: `MAESTRO_URL=http://127.0.0.1:3199 node student-engine/run.js --batch sec4 --locale en --provider deepseek --save --quiet -c 1` when the local server is on port `3199`.
 - Latest measured local-tutor full-gate usage: `3,211,874` total tokens across `1,280` calls.
 - Paid student-side usage in that gate: `1,071,092` DeepSeek tokens.
 - Local tutor-side usage in that gate: `2,140,782` Ollama tokens; this is local compute/time, not cloud tutor spend.
 - Planning estimate for the next approved Sec 4 release gate: about `3.0M-3.5M` total tokens and about `1.0M-1.1M` DeepSeek student tokens, assuming the tutor remains local Ollama and no major new stalls appear.
 
-Targeted follow-up status (after latest saved full gate `17:45` and selected gates `2026-06-27`):
+Targeted follow-up status (after latest saved full gate `20:18` and selected gates `2026-06-27`):
 
-- Selected gates S4Q02/S4Q03/S4Q04/S4Q11: **GREEN** by targeted/core saved artifacts listed above.
+- Selected gates S4Q01/S4Q02/S4Q03/S4Q04/S4Q11/S4Q21: **GREEN** by targeted/core saved artifacts listed above or the baseline current-status section.
 - Bank-wide release clearance still requires a saved green full-batch artifact (`81/81`, full concept total, all pass-level evaluations); selected-gate and hammer proofs do not replace the full gate.
 - Historical targeted closures (superseded for current-status claims, retained for debugging):
   - After `09:53` full gate: `s4q17/lazy`, `s4q17/challenger`, `s4q18/lazy` passed inside the batch; companion slices closed by `sim_normal_s4q17_en_2026-06-20T15-09-26.json`, `sim_challenger_s4q18_en_2026-06-20T15-17-57.json`, `sim_normal_s4q18_en_2026-06-20T15-27-52.json`.

@@ -215,6 +215,9 @@ const s4q06 = JSON.parse(
 const s4q11 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q11_cosine_law.json', import.meta.url), 'utf8')
 );
+const s4q01 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q01_perpendicular_lines.json', import.meta.url), 'utf8')
+);
 const s4q23GoalEn = s4q23.concepts.understands_goal.evidence_keywords.en;
 const s4q23SetupEn = s4q23.concepts.sets_up_system.evidence_keywords.en;
 const s4q23SolveEn = s4q23.concepts.solves_system.evidence_keywords.en;
@@ -3256,6 +3259,68 @@ assert.equal(
   assert.ok(answerReply.includes('A)') && answerReply.includes('D)'), 's4q04 answer template should show all source answer choices');
   assert.ok(answerReply.includes('Which letter matches'), 's4q04 answer template should ask for the matching letter');
   assert.equal(/answer is D/i.test(answerReply), false, 's4q04 answer template should not announce the correct option');
+}
+{
+  assert.equal(
+    conceptHasEvidence(
+      s4q01.concepts.isolates_y_line2,
+      "they're different, so they cross and are not parallel",
+      'en',
+      { cart: s4q01, conceptId: 'isolates_y_line2' },
+    ),
+    false,
+    's4q01 line2 isolation should not credit relationship-only evidence'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q01.concepts.isolates_y_line2,
+      'for l2, sy = rx + 1, so y = (r/s)x + 1/s',
+      'en',
+      { cart: s4q01, conceptId: 'isolates_y_line2' },
+    ),
+    true,
+    's4q01 line2 isolation should credit the source-valid isolated equation'
+  );
+  assert.equal(
+    conceptHasEvidence(
+      s4q01.concepts.identifies_slope1,
+      'the coefficient is -(s/r), so m1 is -(s/r)',
+      'en',
+      { cart: s4q01, conceptId: 'identifies_slope1' },
+    ),
+    true,
+    's4q01 slope1 should accept source-valid parenthesized negative fraction'
+  );
+  assert.equal(
+    shouldPreferCartridgeTemplate(
+      s4q01.concepts.isolates_y_line2,
+      'they are different, right?',
+      { locale: 'en' },
+    ),
+    true,
+    's4q01 line2 active step should force the cartridge scaffold instead of relationship drift'
+  );
+  assert.equal(
+    shouldPreferCartridgeTemplate(
+      s4q01.concepts.identifies_slope1,
+      'the opposite is r/s?',
+      { locale: 'en' },
+    ),
+    true,
+    's4q01 slope1 active step should force the slope-identification scaffold'
+  );
+  const line1Reply = buildCartridgeTemplateReply(s4q01, 'isolates_y_line1', 'en');
+  assert.ok(line1Reply.includes('x/r + y/s = 1'), 's4q01 line1 template should stay on line1 source equation');
+  assert.equal(/backwards/i.test(line1Reply), false, 's4q01 line1 template should not falsely call the correct transformation backwards');
+  const slope1Reply = buildCartridgeTemplateReply(s4q01, 'identifies_slope1', 'en');
+  assert.ok(slope1Reply.includes('What is m₁?'), 's4q01 slope1 template should ask directly for m1');
+  assert.equal(/opposite|negative reciprocal|perpendicular/i.test(slope1Reply), false, 's4q01 slope1 template should not jump to the relationship step');
+  const line2Reply = buildCartridgeTemplateReply(s4q01, 'isolates_y_line2', 'en');
+  assert.ok(line2Reply.includes('-rx + sy - 1 = 0'), 's4q01 line2 template should stay on line2 source equation');
+  assert.equal(/perpendicular|answer is A|option A/i.test(line2Reply), false, 's4q01 line2 template should not jump to relationship or answer');
+  const slope2Reply = buildCartridgeTemplateReply(s4q01, 'identifies_slope2', 'en');
+  assert.ok(slope2Reply.includes('What is m₂?'), 's4q01 slope2 template should ask directly for m2');
+  assert.equal(/perpendicular|answer is A|option A/i.test(slope2Reply), false, 's4q01 slope2 template should not jump to relationship or answer');
 }
 const s4q03PerfectSquareEn = s4q03.concepts.understands_perfect_square.evidence_keywords.en;
 const s4q03ConditionEn = s4q03.concepts.knows_test_condition.evidence_keywords.en;

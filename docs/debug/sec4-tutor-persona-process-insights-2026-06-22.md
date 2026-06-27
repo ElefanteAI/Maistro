@@ -1,6 +1,6 @@
 # Sec 4 Tutor and Persona Process Insights - 2026-06-22
 
-> **Status superseded (2026-06-27):** For authoritative gate status, read `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". Latest saved full gate remains **RED** (`17-45-08`); historical hammers are concept-complete/no-fail evidence, not pass-level release GREEN. This file retains process/persona notes from 2026-06-22.
+> **Status superseded (2026-06-27):** For authoritative gate status, read `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". Latest saved full gate remains **RED** (`20-18-07`); historical hammers are concept-complete/no-fail evidence, not pass-level release GREEN. This file retains process/persona notes from 2026-06-22.
 
 ## Purpose
 

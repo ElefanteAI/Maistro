@@ -143,7 +143,9 @@ function main() {
   const startIdx = header.indexOf(START);
   const endIdx = header.indexOf(END);
   if (startIdx < 0 || endIdx < 0) throw new Error(`Markers missing in ${MANIFEST}`);
-  const updated = `${header.slice(0, startIdx)}${block}\n${header.slice(endIdx + END.length)}`;
+  const rawSuffix = header.slice(endIdx + END.length);
+  const suffix = rawSuffix.trim() ? rawSuffix.replace(/^\n+/, '\n\n') : '\n';
+  const updated = `${header.slice(0, startIdx)}${block}${suffix}`;
   writeFileSync(MANIFEST, updated);
   console.log(`Updated ${MANIFEST} (${rows.length} rows)`);
 }

@@ -16,6 +16,8 @@ const BATCH_STAMP_RE = /(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/;
 const CORE_PERSONAS = ['lazy', 'challenger', 'normal'];
 
 const GREEN_PROOFS = {
+  's4q01/targeted lazy': 'sim_lazy_s4q01_en_2026-06-27T20-29-11.json',
+  's4q01/core': 'sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json',
   's4q02/targeted lazy': 'sim_lazy_s4q02_en_2026-06-27T18-37-17.json',
   's4q02/core': 'sim_s4q02_en_all_2026-06-27T18-37-44.json',
   's4q03/targeted lazy': 'sim_lazy_s4q03_en_2026-06-27T18-19-52.json',
