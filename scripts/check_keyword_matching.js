@@ -195,6 +195,9 @@ const s4q21 = JSON.parse(
 const s4q08 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q08_scatter_plot.json', import.meta.url), 'utf8')
 );
+const s4q09 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q09_tangent_ratio.json', import.meta.url), 'utf8')
+);
 const s4q23 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q23_game_of_chance.json', import.meta.url), 'utf8')
 );
@@ -2350,9 +2353,6 @@ assert.equal(
 );
 assert.equal(
   (() => {
-    const s4q09 = JSON.parse(
-      fs.readFileSync(new URL('../data/cartridges/sec4/s4q09_tangent_ratio.json', import.meta.url), 'utf8'),
-    );
     const conceptStates = {};
     for (const [id, node] of Object.entries(s4q09.concepts)) {
       conceptStates[id] = node.depends_on?.length === 0 ? 'BLOCKED' : 'UNLIT';
@@ -2377,6 +2377,173 @@ assert.equal(
   0,
   's4q09 idle phrase must not phantom-advance understands_goal',
 );
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_sides,
+    'uhh opposite? wait no. adjacent? idk man',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_sides' },
+  ),
+  false,
+  's4q09 side-label evidence must not credit ambiguous opposite/adjacent words without segment labels',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_sides,
+    'BD is opposite and AB is adjacent.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_sides' },
+  ),
+  true,
+  's4q09 side-label evidence should credit correct BD/AB roles',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_sides,
+    'Opposite = BD, adjacent = AB.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_sides' },
+  ),
+  true,
+  's4q09 side-label evidence should credit reverse-order role statements',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.calculates_bd,
+    'tan(31) = BD/5',
+    'en',
+    { cart: s4q09, conceptId: 'calculates_bd' },
+  ),
+  false,
+  's4q09 calculation must not light from setup equation alone',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.selects_tangent_ratio,
+    'BD = 5 * tan(31°). Can I just calculate it now?',
+    'en',
+    { cart: s4q09, conceptId: 'selects_tangent_ratio' },
+  ),
+  true,
+  's4q09 tangent-ratio step should accept rearranged BD = 5*tan(31) setup',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.calculates_bd,
+    'BD = 5 * tan(31°). Can I just calculate it now?',
+    'en',
+    { cart: s4q09, conceptId: 'calculates_bd' },
+  ),
+  false,
+  's4q09 calculation should still require the numeric BD result, not only rearranged setup',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.calculates_bd,
+    'BD = 5 * tan(31) = 3.0 cm',
+    'en',
+    { cart: s4q09, conceptId: 'calculates_bd' },
+  ),
+  true,
+  's4q09 calculation should credit numeric BD work',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.calculates_bd,
+    'tan(31°) is about 0.6009, so 5 times that would be 3.0045, so about 3.0 cm.',
+    'en',
+    { cart: s4q09, conceptId: 'calculates_bd' },
+  ),
+  true,
+  's4q09 calculation should credit numeric multiply-by-tangent work without repeated BD label',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.calculates_bd,
+    '3 cm',
+    'en',
+    { cart: s4q09, conceptId: 'calculates_bd' },
+  ),
+  false,
+  's4q09 calculation must not credit bare 3 cm without BD or calculation context',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_answer,
+    'The statement says BD is approximately 3.0 cm — that is the one.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q09 final answer should not credit BD-about-3 without the matching B statement',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_answer,
+    'um i think option A says BD = about 3.0 cm? or is it B?',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_answer' },
+  ),
+  false,
+  's4q09 final answer should not credit ambiguous A-or-B wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_answer,
+    'B is the answer.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q09 final answer should accept explicit B answer wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_answer,
+    'B) m BD ≈ 3 cm. Obviously.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q09 final answer should accept source option-B notation',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_answer,
+    'I already said B.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q09 final answer should accept repeated already-said-B wording',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q09.concepts.identifies_answer,
+    'Statement B says m BD ≈ 3 cm.',
+    'en',
+    { cart: s4q09, conceptId: 'identifies_answer' },
+  ),
+  true,
+  's4q09 final answer should accept statement-B source wording',
+);
+{
+  const sideReply = buildCartridgeTemplateReply(s4q09, 'identifies_sides', 'en') || '';
+  assert.ok(
+    sideReply.includes('BD is opposite') && sideReply.includes('AB is adjacent') && !sideReply.includes('AB is the hypotenuse'),
+    's4q09 side scaffold should be source-faithful about BD/AB roles',
+  );
+  const calcReply = buildCartridgeTemplateReply(s4q09, 'calculates_bd', 'en') || '';
+  assert.ok(
+    calcReply.includes('BD = 5') && calcReply.includes('What value do you get for BD'),
+    's4q09 calculation scaffold should ask for numeric BD after setup',
+  );
+  const answerReply = buildCartridgeTemplateReply(s4q09, 'identifies_answer', 'en') || '';
+  assert.ok(
+    answerReply.includes('A) m BC') && answerReply.includes('B) m BD') && answerReply.includes('Which single letter'),
+    's4q09 final scaffold should list choices and ask for one letter',
+  );
+}
 assert.ok(
   proportionSetupLiterals(s4q17.concepts.sets_angle_d_sine_law).includes(73),
   'sine_law proportion_validation should derive setup literals without per-question ignore_values',

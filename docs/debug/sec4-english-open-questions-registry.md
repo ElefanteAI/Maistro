@@ -41,14 +41,14 @@ node student-engine/report.js student-engine/results/<latest-batch>.json --markd
 
 | Step | Status |
 |---|---|
-| Selected-gate proofs | **PARTIAL GREEN** — S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q11/S4Q21 have targeted/core proof; see baseline § "Current Status - Read First" |
+| Selected-gate proofs | **PARTIAL GREEN** — S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q09/S4Q11/S4Q21 have targeted/core proof; see baseline § "Current Status - Read First" |
 | Incremental checkpointing (`--save`) | **Shipped** — interrupted runs preserve per-turn JSON under `student-engine/results/checkpoints/` |
 | Latest saved full gate | **RED** — `sim_batch_sec4_en_2026-06-27T20-18-07.json` (`68/81`, `27` fail, `21` review) |
 | Next release proof | One fresh post-fix `81/81` gate with all pass-level evaluations |
 
 <!-- REGISTRY:START -->
 
-_Generated: 2026-06-27T23:08:34.546Z_
+_Generated: 2026-06-27T23:30:14.448Z_
 
 - Full batches analyzed: **15**
 - Latest batch artifact: `sim_batch_sec4_en_2026-06-27T20-18-07.json`
@@ -73,7 +73,7 @@ _none_
 | s4q06 | 1/15 | challenger:fail (6/6); normal:fail (6/6) | `s4q06/targeted challenger` → `sim_challenger_s4q06_en_2026-06-27T20-48-53.json`<br>`s4q06/targeted normal` → `sim_normal_s4q06_en_2026-06-27T20-48-54.json`<br>`s4q06/core` → `sim_s4q06_en_lazy-challenger-normal_2026-06-27T20-49-24.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
 | s4q07 | 0/15 | lazy:review (6/6); challenger:fail (6/6) | `s4q07/targeted lazy` → `sim_lazy_s4q07_en_2026-06-27T21-11-26.json`<br>`s4q07/targeted challenger` → `sim_challenger_s4q07_en_2026-06-27T21-12-40.json`<br>`s4q07/targeted normal` → `sim_normal_s4q07_en_2026-06-27T21-09-51.json`<br>`s4q07/core` → `sim_s4q07_en_lazy-challenger-normal_2026-06-27T21-11-49.json` | [log](s4q07-source-conflict-2026-06-04.md) | Proof recorded; run fresh full `81/81` gate to close bank-wide |
 | s4q08 | 0/15 | lazy:fail (4/4); challenger:fail (4/4); normal:fail (3/4) | `s4q08/targeted lazy` → `sim_lazy_s4q08_en_2026-06-27T23-07-41.json`<br>`s4q08/targeted challenger` → `sim_challenger_s4q08_en_2026-06-27T23-05-24.json`<br>`s4q08/targeted normal` → `sim_normal_s4q08_en_2026-06-27T23-01-46.json`<br>`s4q08/core` → `sim_s4q08_en_lazy-challenger-normal_2026-06-27T23-08-03.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q09 | 6/15 | lazy:review (5/5); challenger:fail (5/5); normal:review (5/5) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q09 | 6/15 | lazy:review (5/5); challenger:fail (5/5); normal:review (5/5) | `s4q09/targeted lazy` → `sim_lazy_s4q09_en_2026-06-27T23-29-49.json`<br>`s4q09/targeted challenger` → `sim_challenger_s4q09_en_2026-06-27T23-29-47.json`<br>`s4q09/targeted normal` → `sim_normal_s4q09_en_2026-06-27T23-29-50.json`<br>`s4q09/core` → `sim_s4q09_en_lazy-challenger-normal_2026-06-27T23-29-23.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
 | s4q10 | 3/15 | lazy:review (6/6); normal:review (6/6) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
 | s4q11 | 0/15 | lazy:fail (1/6); normal:fail (1/6) | `s4q11/core` → `sim_s4q11_en_all_2026-06-27T00-22-47.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
 | s4q12 | 1/15 | — | — | — | Stable in latest batch; keep on watch until consecutive full gates stay green |

@@ -190,9 +190,15 @@
       },
       "depends_on": [],
       "state": "UNLIT",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "formula_explanation": {
         "en": "We have a right triangle with angle A = 31° and AB = 5 cm. We need to find BD.",
         "fr": "On a un triangle rectangle avec un angle A = 31° et AB = 5 cm. Il faut trouver BD."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: use triangle ABD first. Relative to the 31° angle at A, decide which side BD is and which side AB is.",
+        "fr": "Point de contrôle : utilise d'abord le triangle ABD. Par rapport à l'angle de 31° au point A, décide quel côté est BD et quel côté est AB."
       }
     },
     "identifies_sides": {
@@ -202,33 +208,56 @@
       },
       "evidence_keywords": {
         "en": [
-          "opposite",
-          "adjacent",
           "bd opposite",
+          "bd is opposite",
+          "bd is the opposite",
+          "bd is across",
           "ab adjacent",
-          "opp",
-          "adj",
-          "opposite side",
-          "adjacent side"
+          "ab is adjacent",
+          "ab is the adjacent",
+          "opposite is bd",
+          "opposite = bd",
+          "opposite side = bd",
+          "adjacent is ab",
+          "adjacent = ab",
+          "adjacent side = ab",
+          "bd is opposite and ab is adjacent",
+          "ab is adjacent and bd is opposite",
+          "opposite is bd and adjacent is ab",
+          "opposite = bd, adjacent = ab"
         ],
         "fr": [
-          "côté opposé",
-          "côté adjacent",
           "bd opposé",
+          "bd est opposé",
+          "bd est le côté opposé",
           "ab adjacent",
-          "opp",
-          "adj",
-          "côté opposé",
-          "côté adjacent"
+          "ab est adjacent",
+          "ab est le côté adjacent",
+          "opposé est bd",
+          "opposé = bd",
+          "côté opposé = bd",
+          "adjacent est ab",
+          "adjacent = ab",
+          "côté adjacent = ab",
+          "bd est opposé et ab est adjacent",
+          "ab est adjacent et bd est opposé",
+          "opposé est bd et adjacent est ab",
+          "opposé = bd, adjacent = ab"
         ]
       },
       "depends_on": [
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "formula_explanation": {
         "en": "Relative to 31° at vertex A:\n• BD is the OPPOSITE side (across from the angle)\n• AB is the ADJACENT side (next to the angle, not hypotenuse)\n• AD is the HYPOTENUSE",
         "fr": "Par rapport à l’angle de 31° au sommet A :\n• BD est le côté OPPOSÉ (en face de l’angle)\n• AB est le côté ADJACENT (à côté de l’angle, pas l’hypoténuse)\n• AD est l’HYPOTÉNUSE"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: stand at angle A = 31°. BD is across from that angle, so BD is opposite. AB touches that angle and is not the hypotenuse, so AB is adjacent. What are the two labels?",
+        "fr": "Point de contrôle : place-toi à l'angle A = 31°. BD est en face de cet angle, donc BD est opposé. AB touche cet angle et n'est pas l'hypoténuse, donc AB est adjacent. Quels sont les deux labels?"
       },
       "misconceptions": {
         "BD is adjacent": {
@@ -238,6 +267,18 @@
         "AB is hypotenuse": {
           "en": "AB is adjacent (the side touching the 31° angle along the base). The hypotenuse is the longest side (AD), opposite the right angle.",
           "fr": "AB est adjacent (le côté qui touche l’angle de 31° le long de la base). L’hypoténuse est le côté le plus long (AD), opposé à l’angle droit."
+        },
+        "AB is the hypotenuse": {
+          "en": "AB is adjacent, not the hypotenuse. In triangle ABD, AD is the hypotenuse because it is across from the right angle.",
+          "fr": "AB est adjacent, pas l'hypoténuse. Dans le triangle ABD, AD est l'hypoténuse parce qu'il est en face de l'angle droit."
+        },
+        "hypotenuse AB": {
+          "en": "AB is adjacent to the 31° angle. AD is the hypotenuse.",
+          "fr": "AB est adjacent à l'angle de 31°. AD est l'hypoténuse."
+        },
+        "hypotenuse (AB": {
+          "en": "AB is adjacent to the 31° angle. AD is the hypotenuse.",
+          "fr": "AB est adjacent à l'angle de 31°. AD est l'hypoténuse."
         }
       }
     },
@@ -248,14 +289,32 @@
       },
       "evidence_keywords": {
         "en": [
-          "tangent",
-          "tan",
+          "tan(31) = bd/5",
+          "tan(31)=bd/5",
+          "tan 31 = bd / 5",
+          "tan 31 = bd/5",
+          "tan(31°) = bd / 5",
+          "tan(31°)=bd/5",
+          "bd = 5 * tan",
+          "bd=5*tan",
+          "bd = 5 times tan",
+          "bd equals 5 times tan",
+          "tan is opposite over adjacent",
+          "tangent is opposite over adjacent",
           "toa",
           "opposite over adjacent"
         ],
         "fr": [
-          "tangente",
-          "tan",
+          "tan(31) = bd/5",
+          "tan(31)=bd/5",
+          "tan 31 = bd / 5",
+          "tan 31 = bd/5",
+          "tan(31°) = bd / 5",
+          "tan(31°)=bd/5",
+          "bd = 5 * tan",
+          "bd=5*tan",
+          "bd = 5 fois tan",
+          "la tangente est opposé sur adjacent",
           "toa",
           "côté opposé sur côté adjacent"
         ]
@@ -264,9 +323,33 @@
         "identifies_sides"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
       "formula_explanation": {
         "en": "We know adjacent (AB = 5) and want opposite (BD).\n\ntan(angle) = opposite / adjacent\ntan(31°) = BD / 5",
         "fr": "On connaît le côté adjacent (AB = 5) et on cherche le côté opposé (BD).\n\ntan(angle) = côté opposé / côté adjacent\ntan(31°) = BD / 5"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: now choose the ratio. We know adjacent AB = 5 and want opposite BD, so use tangent: tan(31°) = BD / 5. Write that ratio.",
+        "fr": "Point de contrôle : choisis maintenant le rapport. On connaît l'adjacent AB = 5 et on cherche l'opposé BD, donc utilise la tangente : tan(31°) = BD / 5. Écris ce rapport."
+      },
+      "misconceptions": {
+        "sine": {
+          "en": "Sine uses opposite over hypotenuse. We do not know the hypotenuse here; AB is adjacent, so use tangent.",
+          "fr": "Le sinus utilise opposé sur hypoténuse. On ne connaît pas l'hypoténuse ici; AB est adjacent, donc utilise la tangente."
+        },
+        "sin(31": {
+          "en": "sin(31°) would use the hypotenuse. Since AB is adjacent and BD is opposite, use tan(31°) = BD / 5.",
+          "fr": "sin(31°) utiliserait l'hypoténuse. Comme AB est adjacent et BD est opposé, utilise tan(31°) = BD / 5."
+        },
+        "cosine": {
+          "en": "Cosine uses adjacent over hypotenuse. This step needs opposite over adjacent, so use tangent.",
+          "fr": "Le cosinus utilise adjacent sur hypoténuse. Cette étape demande opposé sur adjacent, donc utilise la tangente."
+        },
+        "adjacent over opposite": {
+          "en": "Tangent is opposite over adjacent, not adjacent over opposite.",
+          "fr": "La tangente est opposé sur adjacent, pas adjacent sur opposé."
+        }
       }
     },
     "calculates_bd": {
@@ -276,38 +359,65 @@
       },
       "evidence_keywords": {
         "en": [
-          "3",
-          "0.60",
           "3.00",
           "5 times tan",
-          "tan 31",
-          "tan(31)",
-          "0.6",
-          "times tan"
+          "5 tan",
+          "5*tan",
+          "times tan",
+          "bd = 3",
+          "bd is 3",
+          "bd ≈ 3",
+          "bd about 3",
+          "bd is about 3",
+          "bd is roughly 3",
+          "bd equals 3"
         ],
         "fr": [
-          "3",
-          "0,60",
           "3,00",
           "5 fois tan",
-          "tan 31",
-          "tan(31)",
-          "0,6",
-          "fois tan"
+          "5 tan",
+          "5*tan",
+          "fois tan",
+          "bd = 3",
+          "bd est 3",
+          "bd ≈ 3",
+          "bd environ 3",
+          "bd est environ 3",
+          "bd vaut 3"
         ]
       },
       "depends_on": [
         "selects_tangent_ratio"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "llm_judge_requires_evidence": true,
       "numeric_validation": {
         "expected": 3,
         "tolerance": 0.1,
+        "required_keyword_groups": [
+          [
+            "BD",
+            "x",
+            "5 times",
+            "times that",
+            "5 *",
+            "5 ×",
+            "5*tan",
+            "tan31",
+            "tan(31"
+          ]
+        ],
         "feedback_if_wrong": "BD = 5 × tan(31°) = 5 × 0.6009 ≈ 3.005 ≈ 3 cm. Make sure your calculator is in degrees!"
       },
       "formula_explanation": {
         "en": "BD = 5 × tan(31°)\ntan(31°) ≈ 0.6009\nBD = 5 × 0.6009 = 3.005 ≈ 3 cm",
         "fr": "BD = 5 × tan(31°)\ntan(31°) ≈ 0,6009\nBD = 5 × 0,6009 = 3,005 ≈ 3 cm"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: solve the ratio. tan(31°) = BD / 5, so BD = 5 × tan(31°). What value do you get for BD?",
+        "fr": "Point de contrôle : résous le rapport. tan(31°) = BD / 5, donc BD = 5 × tan(31°). Quelle valeur obtiens-tu pour BD?"
       }
     },
     "identifies_answer": {
@@ -315,19 +425,47 @@
         "en": "selects answer B: m BD ≈ 3 cm",
         "fr": "choisit la réponse B : m BD ≈ 3 cm"
       },
+      "force_cartridge_template": true,
+      "requires_choice_letter": true,
+      "template_include_formula": false,
+      "llm_judge_requires_evidence": true,
       "evidence_keywords": {
         "en": [
-          "b",
           "option b",
-          "3 cm"
+          "choice b",
+          "answer b",
+          "answer is b",
+          "letter b",
+          "statement b",
+          "b is true",
+          "b is correct",
+          "b is the answer",
+          "pick b",
+          "choose b",
+          "select b",
+          "go with b",
+          "statement b says bd",
+          "b says bd",
+          "b) m bd",
+          "b) bd",
+          "already said b",
+          "said b"
         ],
         "fr": [
-          "b",
+          "option b",
           "choix b",
-          "3 cm"
+          "réponse b",
+          "la réponse est b",
+          "lettre b",
+          "énoncé b",
+          "b est vrai",
+          "b est correct",
+          "je prends b",
+          "b) m bd",
+          "b) bd"
         ]
       },
-      "validation_pattern": "\\b[Bb]\\b",
+      "validation_pattern": "^\\s*[Bb]\\s*[.!?]?\\s*$|\\b(?:already\\s+said|said)\\s+[Bb]\\b|\\b(?:[Oo]ption|[Cc]hoice|[Aa]nswer|[Ll]etter|[Ss]tatement)\\s*[Bb]\\b|\\b(?:pick|choose|select|go\\s+with)\\s+[Bb]\\b|\\b[Bb]\\s*[)]\\s*(?:m\\s*)?BD\\b|\\b[Bb]\\s+(?:is|says|matches|fits)\\s+(?:true|correct|the\\s+answer|m?\\s*BD|BD)\\b|\\b[Bb]\\s*,?\\s*(?:because|since|then|i\\s+guess|obviously|clearly|definitely)\\b|(?:^|[^A-Za-z0-9])[Bb]\\s*[.!)](?:\\s|$)",
       "auto_celebrate": {
         "en": "Correct! m BD ≈ 3 cm is the true statement. You verified this using tan(31°) = BD/5, giving BD ≈ 3 cm.",
         "fr": "Correct! m BD ≈ 3 cm est l'énoncé vrai. Tu as vérifié avec tan(31°) = BD/5, ce qui donne BD ≈ 3 cm."
@@ -339,6 +477,36 @@
       "formula_explanation": {
         "en": "Compare the computed BD value to the answer choices.",
         "fr": "On compare la valeur calculée de BD aux choix de réponse."
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: match your result to the choices:\nA) m BC ≈ 8 cm\nB) m BD ≈ 3 cm\nC) m CD ≈ 3 cm\nD) m AD ≈ 7 cm\n\nWhich single letter matches BD ≈ 3 cm?",
+        "fr": "Point de contrôle : associe ton résultat aux choix :\nA) m BC ≈ 8 cm\nB) m BD ≈ 3 cm\nC) m CD ≈ 3 cm\nD) m AD ≈ 7 cm\n\nQuelle seule lettre correspond à BD ≈ 3 cm?"
+      },
+      "misconceptions": {
+        "option A": {
+          "en": "A is about BC, not BD. Your calculation found BD ≈ 3 cm, so the matching statement is B.",
+          "fr": "A parle de BC, pas de BD. Ton calcul donne BD ≈ 3 cm, donc l'énoncé correspondant est B."
+        },
+        "statement A": {
+          "en": "Statement A is about BC, not BD. The calculated true statement is B: BD ≈ 3 cm.",
+          "fr": "L'énoncé A parle de BC, pas de BD. L'énoncé vrai calculé est B : BD ≈ 3 cm."
+        },
+        "option C": {
+          "en": "C says CD ≈ 3 cm, but the calculation found BD ≈ 3 cm. The matching statement is B.",
+          "fr": "C dit CD ≈ 3 cm, mais le calcul donne BD ≈ 3 cm. L'énoncé correspondant est B."
+        },
+        "statement C": {
+          "en": "Statement C is about CD. The source calculation proves BD ≈ 3 cm, so choose B.",
+          "fr": "L'énoncé C parle de CD. Le calcul de la source prouve BD ≈ 3 cm, donc choisis B."
+        },
+        "option D": {
+          "en": "D is about AD, not BD. Since BD ≈ 3 cm, the correct statement is B.",
+          "fr": "D parle de AD, pas de BD. Puisque BD ≈ 3 cm, l'énoncé correct est B."
+        },
+        "CD ≈ 3": {
+          "en": "The value near 3 cm is BD, not CD. That matches statement B.",
+          "fr": "La valeur près de 3 cm est BD, pas CD. Cela correspond à l'énoncé B."
+        }
       }
     }
   },

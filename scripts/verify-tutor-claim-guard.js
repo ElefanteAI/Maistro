@@ -131,6 +131,35 @@ function main() {
   if (!g2a11.allow) { console.error(`FAIL s4q08 final scaffold should not trigger ${g2a11.reason?.code || 'guard block'}`); fails++; }
   else console.log('OK s4q08 allows final choice scaffold');
 
+  const s4q09 = byId.s4q09;
+  const g2a12 = evaluateTutorReply(
+    'We have the hypotenuse (AB = 5 cm) and need to find the opposite side (BD). Which trigonometric ratio involves the opposite side?',
+    { cart: s4q09, activeStepId: 'identifies_sides', locale: 'en' },
+  );
+  if (g2a12.allow) { console.error('FAIL s4q09 AB-as-hypotenuse tutor claim should block'); fails++; }
+  else console.log('OK s4q09 blocks AB-as-hypotenuse tutor claim');
+
+  const g2a13 = evaluateTutorReply(
+    'Good thinking. Since sine is opposite over hypotenuse, use sin(31°) = BD / 5.',
+    { cart: s4q09, activeStepId: 'selects_tangent_ratio', locale: 'en' },
+  );
+  if (g2a13.allow) { console.error('FAIL s4q09 sine tutor claim should block on tangent step'); fails++; }
+  else console.log('OK s4q09 blocks sine tutor claim on tangent step');
+
+  const g2a14 = evaluateTutorReply(
+    buildCartridgeTemplateReply(s4q09, 'selects_tangent_ratio', 'en'),
+    { cart: s4q09, activeStepId: 'selects_tangent_ratio', locale: 'en' },
+  );
+  if (!g2a14.allow) { console.error(`FAIL s4q09 tangent scaffold should allow, got ${g2a14.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q09 allows tangent scaffold');
+
+  const g2a15 = evaluateTutorReply(
+    buildCartridgeTemplateReply(s4q09, 'identifies_answer', 'en'),
+    { cart: s4q09, activeStepId: 'identifies_answer', locale: 'en' },
+  );
+  if (!g2a15.allow) { console.error(`FAIL s4q09 final choice scaffold should allow, got ${g2a15.reason?.code || 'guard block'}`); fails++; }
+  else console.log('OK s4q09 allows final choice scaffold');
+
   const s4q18 = byId.s4q18;
   const g2b = evaluateTutorReply(
     'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',
