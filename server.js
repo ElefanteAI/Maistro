@@ -1703,8 +1703,8 @@ function activeStepNextPrompt(conceptId, locale = DEFAULT_LOCALE, concept = null
   }
   if (isAnswerConceptId(conceptId)) {
     return fr
-      ? 'Quel choix correspond a ton expression simplifiee ?'
-      : 'Which answer choice matches your simplified expression?';
+      ? 'Quel choix correspond a ton resultat ?'
+      : 'Which answer choice matches your result?';
   }
   return null;
 }

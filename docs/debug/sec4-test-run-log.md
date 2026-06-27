@@ -23,9 +23,9 @@
 
 <!-- TEST_RUNS:START -->
 
-_Generated: 2026-06-27T18:20:51.032Z_
+_Generated: 2026-06-27T18:38:06.782Z_
 
-Rows: **531**
+Rows: **535**
 
 | UTC stamp | Purpose | Status | Runs | Concepts | Classification | Artifact | Fail detail |
 |---|---|---|---:|---|---|---|
@@ -560,6 +560,10 @@ Rows: **531**
 | 2026-06-27T18-18-30 | multi_persona | FAIL | 3/3 | 12/12 | graph_or_flow | `sim_s4q03_en_all_2026-06-27T18-18-30.json` | normal t1 4/4 review |
 | 2026-06-27T18-19-52 | targeted | PASS | 1/1 | 4/4 | pass | `sim_lazy_s4q03_en_2026-06-27T18-19-52.json` | — |
 | 2026-06-27T18-20-33 | multi_persona | PASS | 3/3 | 12/12 | pass | `sim_s4q03_en_all_2026-06-27T18-20-33.json` | — |
+| 2026-06-27T18-30-00 | multi_persona | FAIL | 3/3 | 12/12 | graph_or_flow | `sim_s4q02_en_all_2026-06-27T18-30-00.json` | lazy t1 4/4 fail; challenger t1 4/4 fail; normal t1 4/4 fail |
+| 2026-06-27T18-34-46 | targeted | FAIL | 0/1 | 0/4 | graph_or_flow | `sim_lazy_s4q02_en_2026-06-27T18-34-46.json` | lazy t1 0/4 fail |
+| 2026-06-27T18-37-17 | targeted | PASS | 1/1 | 4/4 | pass | `sim_lazy_s4q02_en_2026-06-27T18-37-17.json` | — |
+| 2026-06-27T18-37-44 | multi_persona | PASS | 3/3 | 12/12 | pass | `sim_s4q02_en_all_2026-06-27T18-37-44.json` | — |
 
 ### Commands (unique)
 
@@ -728,5 +732,7 @@ Rows: **531**
 - `node student-engine/run.js -p challenger -q s4q11 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q11_en_2026-06-27T00-11-05.json` (PASS)
 - `node student-engine/run.js -p normal -q s4q11 --locale en --provider deepseek --save --quiet` → latest `sim_normal_s4q11_en_2026-06-27T00-21-41.json` (PASS)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q03 --locale en --provider deepseek --save --quiet` → latest `sim_s4q03_en_all_2026-06-27T18-20-33.json` (PASS)
+- `node student-engine/run.js -p lazy,challenger,normal -q s4q02 --locale en --provider deepseek --save --quiet` → latest `sim_s4q02_en_all_2026-06-27T18-37-44.json` (PASS)
+- `node student-engine/run.js -p lazy -q s4q02 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s4q02_en_2026-06-27T18-37-17.json` (PASS)
 
 <!-- TEST_RUNS:END -->

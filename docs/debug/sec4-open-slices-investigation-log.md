@@ -6,6 +6,7 @@
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |
 |---|---|---|---|
+| `s4q02` | `17-45-08`: all personas concept-complete but fail-level evaluation; fresh current rerun `18-30-00` reproduced fail; targeted lazy `18-34-46` DNF 0/4 after stale strength comparison | targeted lazy PASS `sim_lazy_s4q02_en_2026-06-27T18-37-17.json`; core PASS `sim_s4q02_en_all_2026-06-27T18-37-44.json` | CLOSED |
 | `s4q03` | `17-45-08`: lazy DNF 0/4; challenger/normal review with stale opener/option flow | targeted lazy PASS `sim_lazy_s4q03_en_2026-06-27T18-19-52.json`; core PASS `sim_s4q03_en_all_2026-06-27T18-20-33.json` | CLOSED |
 | `s4q11` | interrupted 2026-06-26 full batch; targeted/core review/fail on stale prompts and evidence gaps | targeted lazy/challenger/normal PASS; core PASS `sim_s4q11_en_all_2026-06-27T00-22-47.json` | CLOSED |
 | `lazy×s4q05` | `00-43-18`: stale @ `factors_second_denominator` 4/7 | **7/7** `sim_lazy_s4q05_en_2026-06-24T00-47-08.json` | stochastic — hammer optional |
@@ -14,6 +15,19 @@
 | `challenger×s4q24` | passed in `00-43-18` | hammer `20-40-20` | CLOSED |
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
+
+## 2026-06-27 — s4q02 correlation-ordering gated close (CLOSED)
+
+- **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 45-53. Source truth: coefficient closest to `0` is `0.52`; coefficient closest to `1` in strength/absolute value is `0.88`; order from weakest to strongest is `2, 1, 3`; answer `C`.
+- **Failing artifacts:** full gate `student-engine/results/sim_batch_sec4_en_2026-06-27T17-45-08.json` (lazy/challenger/normal all `4/4` but fail-level evaluation); current-code reproduction `student-engine/results/sim_s4q02_en_all_2026-06-27T18-30-00.json` (all `4/4`, all fail); targeted lazy failure `student-engine/results/sim_lazy_s4q02_en_2026-06-27T18-34-46.json` (DNF `0/4`).
+- **Root-cause categories:** `EVIDENCE_EXTRACTION_MISS`; `WRONG_HINT_DEPTH`; `SOURCE_DRIFT` / LLM comparison drift; `WRONG_FINAL_ANSWER_MATCHING`; `GENERIC_FALLBACK_LOOP` risk; `TUTOR_CLAIM_GUARD_FALSE_POSITIVE`.
+- **Exact failing behavior:** source-valid “closer/farther from 0,” “ignore the sign,” and absolute-value comparison language did not reliably light the graph; the LLM incorrectly taught `0.52` as stronger than `-0.56`; the guard classified the opener phrase “which one tells you...” as a premature answer-choice prompt; final-answer prompts asked for a letter or “simplified expression” without consistently showing all A-D choices.
+- **Logic-level fix:** added S4Q02 source-valid strength/absolute-value/order evidence; forced cartridge scaffolds for strength, absolute-value computation, ordering, and final choice; changed answer-step wording from “simplified expression” to “result”; narrowed the premature-answer-choice guard so ordinary “which one is stronger?” tutoring is not blocked while real early answer-choice prompts still fail.
+- **Positive regressions:** `check_keyword_matching.js` covers distance-from-zero/absolute-value wording, closest-to-zero weakness wording, transcript-shaped graph advancement, and S4Q02 forced templates for all four steps; `verify-tutor-claim-guard.js` allows the S4Q02 correlation “which one” opener.
+- **Negative regressions:** `check_keyword_matching.js` rejects sign-based “positive means stronger” evidence and ensures early templates do not reveal the final option/order; `verify-tutor-claim-guard.js` still blocks a real early “Which answer choice matches your result?” prompt before the final-answer step.
+- **Verification:** static guards GREEN: `node scripts/check_keyword_matching.js` → `Keyword matching probe passed (88 cases).`; `node scripts/verify-tutor-claim-guard.js` → `TUTOR CLAIM GUARD: GREEN`; `node scripts/verify-notation-grammar-grid.js` → `NOTATION GRAMMAR GRID: GREEN`; `node scripts/verify-tutor-brief.js` → `PASS (47 cartridges, 312 concepts)`. Targeted proof: `student-engine/results/sim_lazy_s4q02_en_2026-06-27T18-37-17.json` PASS. Core proof: `student-engine/results/sim_s4q02_en_all_2026-06-27T18-37-44.json` PASS for lazy/challenger/normal, `12/12`, all pass-level evaluations.
+- **Failure-class check:** explicitly covered stale active step, repeated completed scaffold, source drift, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, wrong hint depth, generic fallback loop, and pass-level evaluation. Stale pending evidence and legacy advancement conflict were not observed in the final S4Q02 artifacts.
+- **Status:** S4Q02 selected gate GREEN. Does not make v7 ready; full Sec 4 bank gate is still required.
 
 ## 2026-06-27 — s4q03 binomial-square gated close (CLOSED)
 

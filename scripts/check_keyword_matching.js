@@ -199,6 +199,9 @@ const s4q23 = JSON.parse(
 const s4q03 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q03_binomial_square.json', import.meta.url), 'utf8')
 );
+const s4q02 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q02_correlation_ordering.json', import.meta.url), 'utf8')
+);
 const s4q05 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q05_rational_expression.json', import.meta.url), 'utf8')
 );
@@ -2937,6 +2940,73 @@ assert.equal(
   false,
   's4q18 Area(JNP) should not fire the 2048 misconception from a negated bare mention'
 );
+const s4q02StrengthEn = s4q02.concepts.understands_correlation_strength.evidence_keywords.en;
+assert.ok(
+  s4q02StrengthEn.some((keyword) => keywordMatch('it is closer to 1 or -1, ignoring the sign, so it is stronger', keyword)),
+  's4q02 strength should accept distance-from-zero/absolute-value wording'
+);
+assert.ok(
+  s4q02StrengthEn.some((keyword) => keywordMatch('0.52 is weaker than -0.56 because it is closer to 0', keyword)),
+  's4q02 strength should accept closest-to-zero weakness wording'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q02.concepts.understands_correlation_strength,
+    'positive means stronger, so +0.3 is stronger than -0.9',
+    'en',
+    { cart: s4q02, conceptId: 'understands_correlation_strength' },
+  ),
+  false,
+  's4q02 strength should not credit sign-based strength misconception'
+);
+{
+  const session = {
+    conceptStates: {
+      understands_correlation_strength: 'BLOCKED',
+      computes_absolute_values: 'UNLIT',
+      orders_by_strength: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+    litCount: 0,
+    totalConcepts: 4,
+    pendingConceptEvidence: {},
+    history: [],
+  };
+  const result = applyOrchestratorAdvancement({
+    cart: s4q02,
+    session,
+    message: 'ignore the sign; the absolute values are 0.56, 0.52, and 0.88, so weakest to strongest is 2 then 1 then 3',
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'understands_correlation_strength',
+  });
+  assert.equal(result.anyChanged, true, 's4q02 transcript evidence should advance the correlation ordering chain');
+  assert.equal(session.conceptStates.understands_correlation_strength, 'LIT', 's4q02 strength should light from transcript evidence');
+  assert.equal(session.conceptStates.computes_absolute_values, 'LIT', 's4q02 absolute values should light from transcript evidence');
+  assert.equal(session.conceptStates.orders_by_strength, 'LIT', 's4q02 order should light from transcript evidence');
+}
+{
+  const reply = buildCartridgeTemplateReply(s4q02, 'understands_correlation_strength', 'en');
+  assert.ok(reply.includes('|-0.9| = 0.9'), 's4q02 strength template should force absolute-value comparison');
+  assert.ok(reply.includes('farther from 0'), 's4q02 strength template should ask the source-valid distance question');
+  assert.equal(/answer is C/i.test(reply), false, 's4q02 strength template should not reveal the final option');
+}
+{
+  const reply = buildCartridgeTemplateReply(s4q02, 'computes_absolute_values', 'en');
+  assert.ok(reply.includes('Distribution 1') && reply.includes('Distribution 3'), 's4q02 absolute-value template should ask all three distributions');
+  assert.equal(reply.includes('0.52 < 0.56 < 0.88'), false, 's4q02 absolute-value template should not pre-order the values');
+}
+{
+  const reply = buildCartridgeTemplateReply(s4q02, 'orders_by_strength', 'en');
+  assert.ok(reply.includes('Smallest |r| comes first'), 's4q02 order template should state the ordering rule');
+  assert.ok(reply.includes('Write the distribution numbers'), 's4q02 order template should ask for the student order');
+}
+{
+  const reply = buildCartridgeTemplateReply(s4q02, 'identifies_answer', 'en');
+  assert.ok(reply.includes('A)') && reply.includes('D)'), 's4q02 answer template should show all source answer choices');
+  assert.ok(reply.includes('Which letter matches'), 's4q02 answer template should ask for the matching letter');
+  assert.equal(/answer is C/i.test(reply), false, 's4q02 answer template should not announce the correct option');
+}
 const s4q03PerfectSquareEn = s4q03.concepts.understands_perfect_square.evidence_keywords.en;
 const s4q03ConditionEn = s4q03.concepts.knows_test_condition.evidence_keywords.en;
 const s4q03TestsOptionsEn = s4q03.concepts.tests_options.evidence_keywords.en;

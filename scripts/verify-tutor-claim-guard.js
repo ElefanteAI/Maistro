@@ -42,6 +42,21 @@ function main() {
   if (g2.allow) { console.error('FAIL s3q05 volume confusion should block'); fails++; }
   else console.log('OK s3q05 blocks volume-as-SA');
 
+  const s4q02 = byId.s4q02;
+  const g2a1 = evaluateTutorReply(
+    'Which correlation is STRONGER: -0.9 or +0.3? Which one tells you the variables are more closely related?',
+    { cart: s4q02, activeStepId: 'understands_correlation_strength', locale: 'en' },
+  );
+  if (!g2a1.allow) { console.error('FAIL s4q02 opener should not count as premature answer-choice prompt'); fails++; }
+  else console.log('OK s4q02 allows correlation which-one opener');
+
+  const g2a2 = evaluateTutorReply(
+    'Which answer choice matches your result?',
+    { cart: s4q02, activeStepId: 'understands_correlation_strength', locale: 'en' },
+  );
+  if (g2a2.allow) { console.error('FAIL s4q02 early answer-choice prompt should block'); fails++; }
+  else console.log('OK s4q02 blocks early answer-choice prompt');
+
   const s4q18 = byId.s4q18;
   const g2b = evaluateTutorReply(
     'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',

@@ -161,7 +161,21 @@
         "en": [
           "absolute value",
           "sign doesn't matter",
-          "strength"
+          "strength",
+          "distance from 0",
+          "farthest from 0",
+          "farther from 0",
+          "closer to 1 or -1",
+          "closer to -1",
+          "closer to 0",
+          "farther away from 0",
+          "farthest away from 0",
+          "absolute value is 0.9",
+          "absolute value 0.9",
+          "ignore the sign",
+          "ignoring the sign",
+          "0.9 > 0.3",
+          "0.9 is bigger than 0.3"
         ],
         "fr": [
           "valeur absolue",
@@ -172,6 +186,12 @@
       },
       "depends_on": [],
       "state": "UNLIT",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "Compare distance from 0, not the sign.\n\nFor the warm-up, |-0.9| = 0.9 and |+0.3| = 0.3.\n\nWhich one is farther from 0, and what does that tell you about strength?",
+        "fr": "Compare la distance par rapport à 0, pas le signe.\n\nPour l'exemple, |-0,9| = 0,9 et |+0,3| = 0,3.\n\nLequel est le plus loin de 0, et qu'est-ce que cela indique sur la force?"
+      },
       "formula_explanation": {
         "en": "The correlation coefficient r ranges from -1 to +1.\n\n• r = 0 → NO linear relationship (weakest)\n• r = +1 or r = -1 → PERFECT linear relationship (strongest)\n\nStrength = how far from 0, regardless of sign.\nSo r = -0.88 is STRONGER than r = 0.52 because 0.88 > 0.52.",
         "fr": "Le coefficient de corrélation r varie de -1 à +1.\n\n• r = 0 → AUCUNE relation linéaire (la plus faible)\n• r = +1 ou r = -1 → relation linéaire PARFAITE (la plus forte)\n\nLa force = la distance par rapport à 0, peu importe le signe.\nDonc r = -0,88 est PLUS FORT que r = 0,52 parce que 0,88 > 0,52."
@@ -187,7 +207,12 @@
           "0.56",
           "0.52",
           "0.88",
-          "absolute"
+          "absolute",
+          "absolute values are 0.56",
+          "0.56, 0.52, and 0.88",
+          "0.56, 0.52, 0.88",
+          "ignore the minus signs",
+          "numbers without the minus signs"
         ],
         "fr": [
           "0,56",
@@ -200,6 +225,12 @@
         "understands_correlation_strength"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "Now write the absolute value for each distribution:\n\nDistribution 1: |-0.56| = ?\nDistribution 2: |0.52| = ?\nDistribution 3: |-0.88| = ?",
+        "fr": "Écris maintenant la valeur absolue de chaque distribution :\n\nDistribution 1 : |-0,56| = ?\nDistribution 2 : |0,52| = ?\nDistribution 3 : |-0,88| = ?"
+      },
       "formula_explanation": {
         "en": "Take the absolute value of each:\n\n• Distribution 1: |−0.56| = 0.56\n• Distribution 2: |0.52| = 0.52\n• Distribution 3: |−0.88| = 0.88\n\nNow compare these positive numbers.",
         "fr": "Prends la valeur absolue de chacun :\n\n• Distribution 1 : |−0,56| = 0,56\n• Distribution 2 : |0,52| = 0,52\n• Distribution 3 : |−0,88| = 0,88\n\nCompare maintenant ces nombres positifs."
@@ -213,6 +244,17 @@
       "evidence_keywords": {
         "en": [
           "2, 1, 3",
+          "2 then 1 then 3",
+          "distribution 2, then 1, then 3",
+          "0.52, then 0.56, then 0.88",
+          "0.52 < 0.56 < 0.88",
+          "0.52 is weakest",
+          "0.52 is the weakest",
+          "distribution 2 is weakest",
+          "-0.56 is weaker than -0.88",
+          "distribution 1 is weaker than distribution 3",
+          "-0.88 is strongest",
+          "distribution 3 is strongest",
           "weakest",
           "strongest",
           "order"
@@ -228,6 +270,12 @@
         "computes_absolute_values"
       ],
       "state": "BLOCKED",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "Use the absolute values to order from weakest to strongest.\n\nSmallest |r| comes first; largest |r| comes last.\n\nWrite the distribution numbers in order.",
+        "fr": "Utilise les valeurs absolues pour ordonner de la plus faible à la plus forte.\n\nLe plus petit |r| vient en premier; le plus grand |r| vient en dernier.\n\nÉcris les numéros des distributions dans l'ordre."
+      },
       "misconceptions": {
         "3, 2, 1": {
           "en": "That's strongest to weakest — the question asks for weakest to strongest! Flip the order.",
@@ -263,6 +311,12 @@
         ]
       },
       "validation_pattern": "\\b[Cc]\\b",
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "Match your order to the actual answer choices:\n\nA) 3, 2 and 1\nB) 3, 1, and 2\nC) 2, 1, and 3\nD) 2, 3 and 1\n\nWhich letter matches the order you found?",
+        "fr": "Associe ton ordre aux vrais choix de réponse :\n\nA) 3, 2 et 1\nB) 3, 1 et 2\nC) 2, 1 et 3\nD) 2, 3 et 1\n\nQuelle lettre correspond à l'ordre que tu as trouvé?"
+      },
       "auto_celebrate": {
         "en": "Correct! The order from weakest to strongest is 2, 1, and 3. You understood that strength depends on absolute value, not sign!",
         "fr": "Correct! L'ordre de la plus faible à la plus forte est 2, 1 et 3. Tu as compris que la force dépend de la valeur absolue, pas du signe!"
