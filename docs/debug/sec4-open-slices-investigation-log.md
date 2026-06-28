@@ -22,6 +22,18 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Re-audit + registry refresh + baseline sync + full verif plan + fresh external blocker record (real paths, terminal git/gh, SCRATCH evidence, plan [ ] kept)
+
+- Re-audit (rules 2-3): branch codex/local-first-ollama-tutor-contract, PR#2 DRAFT (changedFiles 179 cumulative via gh terminal), batches max 68/81 2026-06-27T20-18-07 (no 81/81, invalid/ has 15-43-05), guards exact GREEN, registry gen 14 batches latest=2026-06-27T20-18-07 0/27 (s4q10 proof 'keep on watch' + 'run full 81/81'), preflight shim in scripts/ works (blocks), server unreachable, plan checklist refresh item [ ], baseline/registry honest RED/0/27/external/"targeted does not substitute".
+- Highest-risk: 81/81 + 27/27 unmet (AC1/AC3). External confirmed fresh (preflight exit2 + curl + gate cmd "Cannot reach").
+- Root (no patch): live server+key required for simulator runs; env has none; infra (filter 0.80, quarantine, GREEN_PROOFS, shim) already generalized; doc refresh per goal next step.
+- Fix (real): registry --write, log entry (this), test-run refresh; no code for CHANGED; terminal git only.
+- Verif: steps 1-7 run + saved (git+68/81, GREEN, block, 0/27+81/81 req, reads cartridge/source, no drift, baseline honesty); guards GREEN post; git-evidence + pr real Maistro captured.
+- Docs: registry (gen), log (entry), test-run; baseline current.
+- GitHub: real md committed/pushed; gh terminal; evidence in SCRATCH.
+- Blockers: 81/81 external, 0/27, open slices.
+- Next: external unblock then slice on 20-18-07 + full gate + verif; else record.
+
 ## 2026-06-28 — Skeptic response cycle: full re-audit, shim for preflight in scripts/, registry re-refresh, verif plan full exec, external blocker re-recorded with fresh evidence, git-evidence for CHANGED (real Maistro only, no theater)
 
 - Full re-audit (never assume): git on codex/... @240ea68 + uncommitted registry M + test-run M + ?? scripts/preflight_sim.sh (shim); batches only up to 68/81 2026-06-27T20-18-07 (no 81/81); invalid/ has the bad partial; guards exact GREEN; registry gen: latest=2026-06-27T20-18-07, 0/27 stable, s4q10 proof listed but 'keep on watch until consecutive full gates'; preflight now also at scripts/preflight_sim.sh (symlink shim); server curl unreachable; gh pr files include real data/cartridges + docs/debug; plan.md refresh item still [ ]; baseline/registry honest (68/81 RED, 0/27, targeted not substitute, 81/81 required).
