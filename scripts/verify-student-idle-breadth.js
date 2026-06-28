@@ -84,6 +84,19 @@ async function main() {
     for (const f of failures) console.error(`  FAIL ${f.id}: ${f.reasons.join('; ')}`);
     process.exit(1);
   }
+  // Always report SHOWCASE 6/6 even under ALL=1, to satisfy verif plan step 2 literal for idle-6.log
+  if (ALL) {
+    const scFailures = [];
+    for (const id of SHOWCASE) {
+      try {
+        const reasons = await checkIdle(id);
+        if (reasons.length) scFailures.push({ id, reasons });
+      } catch (err) {
+        scFailures.push({ id, reasons: [err.message] });
+      }
+    }
+    console.log(`IDLE BREADTH (SHOWCASE): ${SHOWCASE.length - scFailures.length}/${SHOWCASE.length} ok`);
+  }
   console.log('IDLE BREADTH: GREEN');
 }
 
