@@ -48,10 +48,10 @@ node student-engine/report.js student-engine/results/<latest-batch>.json --markd
 
 <!-- REGISTRY:START -->
 
-_Generated: 2026-06-28T16:10:40.400Z_
+_Generated: 2026-06-28T16:15:45.471Z_
 
-- Full batches analyzed: **16**
-- Latest batch artifact: `sim_batch_sec4_en_2026-06-28T15-43-05.json`
+- Full batches analyzed: **8**
+- Latest batch artifact: `sim_batch_sec4_en_2026-06-24T00-43-18.json`
 - Stable green cartridges: **0/27**
 - Open cartridges: **27/27**
 
@@ -65,61 +65,60 @@ _none_
 
 | Cartridge | Green batches | Latest batch issue | Hammer / targeted proof | Deep dive | Next action |
 |---|---:|---|---|---|---|
-| s4q01 | 7/16 | — | `s4q01/targeted lazy` → `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`<br>`s4q01/core` → `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json` | — | Stable in latest batch; keep on watch until consecutive full gates stay green |
-| s4q02 | 1/16 | lazy:fail (0/4) | `s4q02/targeted lazy` → `sim_lazy_s4q02_en_2026-06-27T18-37-17.json`<br>`s4q02/core` → `sim_s4q02_en_all_2026-06-27T18-37-44.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q03 | 0/16 | normal:review (4/4) | `s4q03/targeted lazy` → `sim_lazy_s4q03_en_2026-06-27T20-40-38.json`<br>`s4q03/targeted normal` → `sim_normal_s4q03_en_2026-06-27T20-40-48.json`<br>`s4q03/core` → `sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-43-53.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q04 | 1/16 | normal:fail (3/3) | `s4q04/targeted lazy` → `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`<br>`s4q04/core` → `sim_s4q04_en_all_2026-06-27T19-09-27.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q05 | 5/16 | — | — | — | Stable in latest batch; keep on watch until consecutive full gates stay green |
-| s4q06 | 1/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q06/targeted challenger` → `sim_challenger_s4q06_en_2026-06-27T20-48-53.json`<br>`s4q06/targeted normal` → `sim_normal_s4q06_en_2026-06-27T20-48-54.json`<br>`s4q06/core` → `sim_s4q06_en_lazy-challenger-normal_2026-06-27T20-49-24.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q07 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q07/targeted lazy` → `sim_lazy_s4q07_en_2026-06-27T21-11-26.json`<br>`s4q07/targeted challenger` → `sim_challenger_s4q07_en_2026-06-27T21-12-40.json`<br>`s4q07/targeted normal` → `sim_normal_s4q07_en_2026-06-27T21-09-51.json`<br>`s4q07/core` → `sim_s4q07_en_lazy-challenger-normal_2026-06-27T21-11-49.json` | [log](s4q07-source-conflict-2026-06-04.md) | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q08 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q08/targeted lazy` → `sim_lazy_s4q08_en_2026-06-27T23-07-41.json`<br>`s4q08/targeted challenger` → `sim_challenger_s4q08_en_2026-06-27T23-05-24.json`<br>`s4q08/targeted normal` → `sim_normal_s4q08_en_2026-06-27T23-01-46.json`<br>`s4q08/core` → `sim_s4q08_en_lazy-challenger-normal_2026-06-27T23-08-03.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q09 | 6/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q09/targeted lazy` → `sim_lazy_s4q09_en_2026-06-27T23-29-49.json`<br>`s4q09/targeted challenger` → `sim_challenger_s4q09_en_2026-06-27T23-29-47.json`<br>`s4q09/targeted normal` → `sim_normal_s4q09_en_2026-06-27T23-29-50.json`<br>`s4q09/core` → `sim_s4q09_en_lazy-challenger-normal_2026-06-27T23-29-23.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q10 | 3/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q10/targeted lazy` → `sim_lazy_s4q10_en_2026-06-28T15-36-31.json` (6/6 lit, pass verdict) | — | PASS-level targeted proof; run full 81/81 to close bank-wide. |
-| s4q11 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q11/core` → `sim_s4q11_en_all_2026-06-27T00-22-47.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q12 | 1/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q13 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q14 | 6/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q15 | 2/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q16 | 6/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q17 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q17/lazy hammer` → `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` | [log](s4q17-lazy-root-cause-log.md) | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q18 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q18/lazy hammer` → `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q19 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q19/challenger hammer` → `sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q20 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q21 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q21/targeted lazy` → `sim_lazy_s4q21_en_2026-06-26T23-11-53.json`<br>`s4q21/core` → `sim_s4q21_en_all_2026-06-26T23-13-58.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q22 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q23 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q24 | 2/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q24/lazy hammer` → `sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json`<br>`s4q24/challenger hammer` → `sim_s4q24_en_challenger_x5_2026-06-23T20-40-20.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q25 | 2/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
-| s4q26 | 0/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | `s4q26/normal hammer` → `sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json`<br>`s4q26/lazy hammer` → `sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
-| s4q27 | 1/16 | lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q01 | 3/8 | lazy:review (7/7); normal:review (7/7) | `s4q01/targeted lazy` → `sim_lazy_s4q01_en_2026-06-27T20-29-11.json`<br>`s4q01/core` → `sim_s4q01_en_lazy-challenger-normal_2026-06-27T20-29-42.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q02 | 0/8 | lazy:review (4/4); challenger:review (4/4); normal:review (4/4) | `s4q02/targeted lazy` → `sim_lazy_s4q02_en_2026-06-27T18-37-17.json`<br>`s4q02/core` → `sim_s4q02_en_all_2026-06-27T18-37-44.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q03 | 0/8 | lazy:review (4/4); normal:review (4/4) | `s4q03/targeted lazy` → `sim_lazy_s4q03_en_2026-06-27T20-40-38.json`<br>`s4q03/targeted normal` → `sim_normal_s4q03_en_2026-06-27T20-40-48.json`<br>`s4q03/core` → `sim_s4q03_en_lazy-challenger-normal_2026-06-27T20-43-53.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q04 | 0/8 | lazy:review (3/3); challenger:review (3/3); normal:review (3/3) | `s4q04/targeted lazy` → `sim_lazy_s4q04_en_2026-06-27T19-05-54.json`<br>`s4q04/core` → `sim_s4q04_en_all_2026-06-27T19-09-27.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q05 | 1/8 | lazy:fail (4/7); normal:review (7/7) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q06 | 0/8 | lazy:review (6/6); challenger:review (6/6); normal:review (6/6) | `s4q06/targeted challenger` → `sim_challenger_s4q06_en_2026-06-27T20-48-53.json`<br>`s4q06/targeted normal` → `sim_normal_s4q06_en_2026-06-27T20-48-54.json`<br>`s4q06/core` → `sim_s4q06_en_lazy-challenger-normal_2026-06-27T20-49-24.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q07 | 0/8 | normal:review (6/6) | `s4q07/targeted lazy` → `sim_lazy_s4q07_en_2026-06-27T21-11-26.json`<br>`s4q07/targeted challenger` → `sim_challenger_s4q07_en_2026-06-27T21-12-40.json`<br>`s4q07/targeted normal` → `sim_normal_s4q07_en_2026-06-27T21-09-51.json`<br>`s4q07/core` → `sim_s4q07_en_lazy-challenger-normal_2026-06-27T21-11-49.json` | [log](s4q07-source-conflict-2026-06-04.md) | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q08 | 0/8 | lazy:review (4/4) | `s4q08/targeted lazy` → `sim_lazy_s4q08_en_2026-06-27T23-07-41.json`<br>`s4q08/targeted challenger` → `sim_challenger_s4q08_en_2026-06-27T23-05-24.json`<br>`s4q08/targeted normal` → `sim_normal_s4q08_en_2026-06-27T23-01-46.json`<br>`s4q08/core` → `sim_s4q08_en_lazy-challenger-normal_2026-06-27T23-08-03.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q09 | 5/8 | — | `s4q09/targeted lazy` → `sim_lazy_s4q09_en_2026-06-27T23-29-49.json`<br>`s4q09/targeted challenger` → `sim_challenger_s4q09_en_2026-06-27T23-29-47.json`<br>`s4q09/targeted normal` → `sim_normal_s4q09_en_2026-06-27T23-29-50.json`<br>`s4q09/core` → `sim_s4q09_en_lazy-challenger-normal_2026-06-27T23-29-23.json` | — | Stable in latest batch; keep on watch until consecutive full gates stay green |
+| s4q10 | 3/8 | — | `s4q10/targeted lazy` → `sim_lazy_s4q10_en_2026-06-28T15-36-31.json` (6/6 lit, pass verdict) | — | PASS-level targeted proof; run full 81/81 to close bank-wide. |
+| s4q11 | 0/8 | lazy:review (6/6); normal:review (6/6) | `s4q11/core` → `sim_s4q11_en_all_2026-06-27T00-22-47.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q12 | 0/8 | lazy:review (6/6); normal:review (6/6) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q13 | 0/8 | lazy:review (8/8); challenger:review (8/8) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q14 | 4/8 | lazy:review (8/8) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q15 | 2/8 | lazy:review (6/6); challenger:review (6/6) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q16 | 3/8 | — | — | — | Stable in latest batch; keep on watch until consecutive full gates stay green |
+| s4q17 | 0/8 | lazy:review (9/9); challenger:review (9/9) | `s4q17/lazy hammer` → `sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json` | [log](s4q17-lazy-root-cause-log.md) | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q18 | 0/8 | lazy:review (9/9); challenger:review (9/9); normal:review (9/9) | `s4q18/lazy hammer` → `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q19 | 0/8 | lazy:review (7/7); challenger:review (7/7); normal:review (7/7) | `s4q19/challenger hammer` → `sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q20 | 0/8 | lazy:review (7/7); challenger:review (7/7); normal:review (7/7) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q21 | 0/8 | lazy:review (8/8); normal:fail (3/8) | `s4q21/targeted lazy` → `sim_lazy_s4q21_en_2026-06-26T23-11-53.json`<br>`s4q21/core` → `sim_s4q21_en_all_2026-06-26T23-13-58.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q22 | 0/8 | lazy:review (5/5); challenger:review (5/5) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q23 | 0/8 | lazy:review (5/5); normal:review (5/5) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q24 | 0/8 | lazy:review (9/9); normal:review (9/9) | `s4q24/lazy hammer` → `sim_s4q24_en_lazy_x5_2026-06-23T15-04-29.json`<br>`s4q24/challenger hammer` → `sim_s4q24_en_challenger_x5_2026-06-23T20-40-20.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q25 | 1/8 | normal:review (7/7) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
+| s4q26 | 0/8 | lazy:review (10/10); challenger:review (10/10); normal:review (10/10) | `s4q26/normal hammer` → `sim_s4q26_en_normal_x5_2026-06-23T20-06-54.json`<br>`s4q26/lazy hammer` → `sim_s4q26_en_lazy_x5_2026-06-23T21-53-36.json` | — | Proof recorded; run fresh full `81/81` gate to close bank-wide |
+| s4q27 | 1/8 | lazy:review (7/7); challenger:review (7/7); normal:review (7/7) | — | — | Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause |
 
 ## Latest batch failures only
 
-- **s4q02** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (0/4)
-- **s4q03** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): normal:review (4/4)
-- **s4q04** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): normal:fail (3/3)
-- **s4q06** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q07** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q08** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q09** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q10** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q11** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q12** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q13** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q14** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q15** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q16** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q17** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q18** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q19** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q20** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q21** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q22** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q23** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q24** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q25** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q26** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
-- **s4q27** (`sim_batch_sec4_en_2026-06-28T15-43-05.json`): lazy:fail (-/-); challenger:fail (-/-); normal:fail (-/-)
+- **s4q01** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (7/7); normal:review (7/7)
+- **s4q02** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (4/4); challenger:review (4/4); normal:review (4/4)
+- **s4q03** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (4/4); normal:review (4/4)
+- **s4q04** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (3/3); challenger:review (3/3); normal:review (3/3)
+- **s4q05** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:fail (4/7); normal:review (7/7)
+- **s4q06** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (6/6); challenger:review (6/6); normal:review (6/6)
+- **s4q07** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): normal:review (6/6)
+- **s4q08** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (4/4)
+- **s4q11** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (6/6); normal:review (6/6)
+- **s4q12** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (6/6); normal:review (6/6)
+- **s4q13** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (8/8); challenger:review (8/8)
+- **s4q14** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (8/8)
+- **s4q15** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (6/6); challenger:review (6/6)
+- **s4q17** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (9/9); challenger:review (9/9)
+- **s4q18** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (9/9); challenger:review (9/9); normal:review (9/9)
+- **s4q19** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (7/7); challenger:review (7/7); normal:review (7/7)
+- **s4q20** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (7/7); challenger:review (7/7); normal:review (7/7)
+- **s4q21** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (8/8); normal:fail (3/8)
+- **s4q22** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (5/5); challenger:review (5/5)
+- **s4q23** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (5/5); normal:review (5/5)
+- **s4q24** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (9/9); normal:review (9/9)
+- **s4q25** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): normal:review (7/7)
+- **s4q26** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (10/10); challenger:review (10/10); normal:review (10/10)
+- **s4q27** (`sim_batch_sec4_en_2026-06-24T00-43-18.json`): lazy:review (7/7); challenger:review (7/7); normal:review (7/7)
 
 <!-- REGISTRY:END -->
 

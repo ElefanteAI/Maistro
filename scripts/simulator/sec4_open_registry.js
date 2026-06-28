@@ -58,7 +58,7 @@ const DEEP_DIVE = {
 };
 
 function loadBatches() {
-  return readdirSync(RESULTS_DIR)
+  const raw = readdirSync(RESULTS_DIR)
     .filter(name => BATCH_RE.test(name))
     .map(name => {
       const path = join(RESULTS_DIR, name);
@@ -68,6 +68,22 @@ function loadBatches() {
       return { name, path, stamp, sortStamp, data };
     })
     .sort((a, b) => a.sortStamp.localeCompare(b.sortStamp) || a.name.localeCompare(b.name));
+
+  // Filter invalid/partial batches (per strategy: completed ratio + runtime errors)
+  // Skip artifacts from bad runs (e.g. serverless partials) so they don't become 'latest_batch'
+  const valid = raw.filter(b => {
+    const d = b.data;
+    if (!d || !Array.isArray(d.runs)) return false;
+    const total = d.runs.length;
+    if (total === 0) return false;
+    const completed = d.runs.filter(r => r.completed && !r.error).length;
+    const rtErr = (d.runtime_errors || 0) + (d.runs.filter(r => r.error).length);
+    if (completed / total < 0.95) return false;
+    if (rtErr > 5) return false;
+    return true;
+  });
+
+  return valid;
 }
 
 function runIsGreen(run) {
