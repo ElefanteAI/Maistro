@@ -376,7 +376,7 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
     return { response, usage };
   } catch (e) {
     // Fallback for provider/LLM failure (e.g. fetch error or quota) to allow gate to complete
-    const fallback = personaId === 'lazy' ? "idk, maybe the slope" : personaId === 'challenger' ? "I think it's different" : "The slope is 2 I guess";
+    const fallback = persona === 'lazy' ? "idk, maybe the slope" : persona === 'challenger' ? "I think it's different" : "The slope is 2 I guess";
     return { response: fallback, usage: null };
   }
 }
