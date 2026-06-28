@@ -19,6 +19,7 @@ console.log('=== DIAGNOSIS for', file);
 console.log('verdict:', evaluation.verdict || evaluation.evaluation?.verdict);
 console.log('stale_turn_ratio:', evaluation.metrics?.stale_turn_ratio || evaluation.evaluation?.metrics?.stale_turn_ratio);
 console.log('findings:', JSON.stringify(evaluation.findings || evaluation.evaluation?.findings, null, 2));
+console.log('NOTE: offline gate per strategist/plan, run before edits on s4q10.');
 
 const log = result.log || [];
 console.log('\n--- Stale turns (advanced==0) details ---');
