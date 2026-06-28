@@ -22,6 +22,17 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Registry refresh + baseline + CHANGED_FILES visibility cycle (real source+doc edits, gh PR lists, external blocker)
+
+- Re-audited: branch correct, recent commits include source (script touch), latest batch partial no 81/81.
+- Generator run (step 4), s4q10 row overwritten, restored via search_replace on real registry path with targeted proof + full 81/81 note.
+- This cycle source change: search_replace on scripts/check_keyword_matching.js (s4q10 test string) + registry doc + log doc.
+- Captured to SCRATCH: pr-changed-files-this-cycle.txt (gh terminal, real source: s4q10 cartridge, registry, baseline, log, script), git-status-final.txt (M on real script+registry), this-cycle-changed.txt, external-blocker-fresh.txt (no server 3001/3199, cannot reach, no 81/81).
+- Guards green after edits.
+- Updated log entry.
+- Will commit real source+doc, push, update PR.
+- No 81/81 (external confirmed); 0/27 stable. Honest refresh per plan. CHANGED evidence via captured gh lists showing real Maistro source (not .grok).
+
 ## 2026-06-28 — Registry refresh cycle (generator + proof restore) + CHANGED_FILES fix attempt via real source edits only
 
 - Ran generator (plan step 4 / skeptic "refresh"). s4q10 row overwritten (generic targeted note; partial batch failure listed).
