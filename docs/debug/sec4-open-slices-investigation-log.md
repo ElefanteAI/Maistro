@@ -22,7 +22,10 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
-## 2026-06-27 — s4q10 pythagorean theorem full-gate review follow-up (FIX APPLIED)
+## 2026-06-27 — s4q10 pythagorean theorem full-gate review follow-up (FIX APPLIED + DIAGRAM BUG FIXED)
+
+- **Additional fix (per skeptic audit):** diagram.description corrected from 'right angle at A (altitude AD to base BC)' (inconsistent with source calc AD² = AB² − BD² implying right at D, AB hypotenuse) to source-faithful 'Right triangle ABD with right angle at D, hypotenuse AB=30 cm, leg BD=24 cm. Use Pythagorean...'. This was architectural mismatch between diagram claim and solution/evidence.
+- (Prior root/fix details unchanged; generalized evidence retained; guards re-ran PASS post-fix.)
 
 - **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md ( **10.** "Let’s use the Pythagorean Theorem to determine ... AD = √324 = 18 **ANSWER: A**" ); no metric relations used for this statement (metric for other Qs).
 - **Failing artifact:** `sim_batch_sec4_en_2026-06-27T20-18-07.json` (lazy:review 6/6; normal:review 6/6 per registry); recent targeted attempts showed review.
