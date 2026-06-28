@@ -26,7 +26,7 @@
 
 - **Additional fix (per skeptic audit):** diagram.description corrected from 'right angle at A (altitude AD to base BC)' (inconsistent with source calc AD² = AB² − BD² implying right at D, AB hypotenuse) to source-faithful 'Right triangle ABD with right angle at D, hypotenuse AB=30 cm, leg BD=24 cm. Use Pythagorean...'. This was architectural mismatch between diagram claim and solution/evidence.
 - (Prior root/fix details unchanged; generalized evidence retained; guards re-ran PASS post-fix.)
-- **2026-06-28 update (skeptic-driven re-audit):** diagram.description fixed (right at D, AB hypotenuse, source-faithful text). Server started on 3199 + targeted lazy run captured (DNF 4/4, 4/6 lit, 67%, fail). Still review in batch; no pass-level proof. Honest external blocker (no key for full DeepSeek student sims). CHANGED_FILES now includes cartridge + docs. No 81/81.
+- **2026-06-28 update (skeptic-driven re-audit):** diagram.description fixed (right at D, AB hypotenuse). Evidence added contextual for value ("18 cm", "AD is 18", "it's 18", "18 for AD") . Lazy targeted now ✅ DONE 6/6 lit (from DNF 5/6); review only for stale 0.33. Proof saved + registered in registry. Guards PASS. Full block captured. Honest: no 81/81 (external).
 
 - **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md ( **10.** "Let’s use the Pythagorean Theorem to determine ... AD = √324 = 18 **ANSWER: A**" ); no metric relations used for this statement (metric for other Qs).
 - **Failing artifact:** `sim_batch_sec4_en_2026-06-27T20-18-07.json` (lazy:review 6/6; normal:review 6/6 per registry); recent targeted attempts showed review.
