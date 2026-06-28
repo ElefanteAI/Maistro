@@ -4,15 +4,17 @@
  * Uses invalid key so getStudentLLM passes but create fails -> catch uses fallback.
  */
 
-import { runSimulation } from '../student-engine/simulator.js';
-
+// NOTE: dynamic import AFTER setting bad key so module-load client creation sees invalid key
 const SCRATCH = '/var/folders/01/zy_p994x7fdggxhx8wclm0840000gn/T/grok-goal-fdeb5e01e2ad/implementer';
 const logFile = `${SCRATCH}/fallback-path.log`;
 
 async function main() {
-  // Force error path: invalid key will cause chat.completions.create to fail after getStudentLLM
-  process.env.DEEPSEEK_API_KEY = 'invalid-for-test';
+  // Force error path: set invalid key BEFORE dynamic import so getStudentLLM + create use bad key -> inner catch fallback
+  process.env.DEEPSEEK_API_KEY = 'invalid-for-test-' + Date.now();
   process.env.MAESTRO_URL = 'http://127.0.0.1:3199';
+
+  // Dynamic import AFTER env mutation
+  const { runSimulation } = await import('../student-engine/simulator.js');
 
   let result;
   try {
