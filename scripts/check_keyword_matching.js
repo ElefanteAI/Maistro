@@ -4094,7 +4094,7 @@ const s4q10FindsEn = s4q10.concepts.finds_ad.evidence_keywords.en;
 const s4q10FindsFr = s4q10.concepts.finds_ad.evidence_keywords.fr;
 assert.ok(
   s4q10FindsEn.some((keyword) => keywordMatch("that's... 324 i think", keyword) || keywordMatch('AD² = 324', keyword) || keywordMatch('equals 324', keyword)),
-  's4q10 finds_ad must credit bare 324 / AD²=324 as the squared result (generalized for value confirmation before sqrt)'
+  's4q10 finds_ad must credit bare 324 / AD²=324 as the squared result (generalized for value confirmation before sqrt; verified pass 2026-06-28)'
 );
 assert.ok(
   s4q10FindsFr.some((keyword) => keywordMatch('c\'est 324', keyword) || keywordMatch('AD² = 324', keyword)),
