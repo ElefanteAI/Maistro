@@ -40,6 +40,7 @@ const GREEN_PROOFS = {
   's4q09/targeted challenger': 'sim_challenger_s4q09_en_2026-06-27T23-29-47.json',
   's4q09/targeted normal': 'sim_normal_s4q09_en_2026-06-27T23-29-50.json',
   's4q09/core': 'sim_s4q09_en_lazy-challenger-normal_2026-06-27T23-29-23.json',
+  's4q10/targeted lazy': 'sim_lazy_s4q10_en_2026-06-28T15-36-31.json',
   's4q11/core': 'sim_s4q11_en_all_2026-06-27T00-22-47.json',
   's4q17/lazy hammer': 'sim_s4q17_en_lazy_x5_2026-06-23T15-27-26.json',
   's4q18/lazy hammer': 'sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json',
