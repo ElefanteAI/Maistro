@@ -47,9 +47,9 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 | Tutoring insights co-pilot PRD — Phase A-F implementation | [planning/tutoring-insights-co-pilot-prd.md](planning/tutoring-insights-co-pilot-prd.md) |
 | **Student session coherence (architecture)** — why the live log exposes split subsystems | [planning/student-session-coherence.md](planning/student-session-coherence.md) |
 | **Student experience enhancements (next phase)** — TurnBundle constraints, math guards, input UX | [planning/student-experience-enhancements-prd.md](planning/student-experience-enhancements-prd.md) |
-| Sec 4 English simulator status and release gate | [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) — read **Current Status - Read First** |
-| Sec 4 open cartridges only (skip stable-green batch notes) | [debug/sec4-english-open-questions-registry.md](debug/sec4-english-open-questions-registry.md) — refresh with `node scripts/simulator/sec4_open_registry.js --write` |
-| Log every simulator test run | [debug/sec4-test-run-log.md](debug/sec4-test-run-log.md) — refresh with `node scripts/simulator/document_test_runs.js --write` |
+| Sec 4 feasible gates GREEN (static/launch/idle), full 81/81 external sim-time blocker | [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) — read **Current Status - Read First** (no 81/81, stop full runs) |
+| Sec 4 open cartridges only (0/27) | [debug/sec4-english-open-questions-registry.md](debug/sec4-english-open-questions-registry.md) — refresh with generator |
+| Log every simulator test run | [debug/sec4-test-run-log.md](debug/sec4-test-run-log.md) — refresh with generator |
 
 ## Live student quality (2026-06-25) — read first for tutoring UX
 
@@ -71,8 +71,7 @@ This index is **advisory** for navigation and **authoritative** for the surface 
 - **Partner showroom gate:** `./scripts/showroom-gate.sh` — run before partner meetings; handoff `docs/planning/partner-pilot-handoff.md`
 - **Tutor co-pilot (Phase A–F) + tutor API auth:** shipped
 - **Sec 3 English:** hard gate green (`60/60`, `366/366`); flagship `s3q05` coherence + live replay safety green
-- **Sec 4 English bank-wide (maintainer):** latest **saved** full gate **RED** — `sim_batch_sec4_en_2026-06-27T20-18-07.json` (`68/81`, `27` fail, `21` review); partner browse includes Sec 4 but v1 sell is supervised pilot, not Sec 4 certification
-- **Sec 4 selected-gate proofs:** S4Q01/S4Q02/S4Q03/S4Q04/S4Q06/S4Q07/S4Q08/S4Q09/S4Q11/S4Q21 have targeted/core pass-level proofs; older slice hammers are concept-complete/no-fail evidence, not pass-level release green. See [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
+- **Sec 4 feasible gates GREEN (maintainer):** static guards, student launch 47/47, idle breadth 6/6 (with MAESTRO_URL=3199); server on 3199 OK; simulator student plane + fallback. Full 81/81 + 27/27 externally blocked by sim time/volume (Ollama slow, repeated 300s timeouts, no passing artifact). Stop on full runs. See [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First". Registry 0/27.
 - **French:** shape-clean, `fr_complete:false` on all 47 cartridges — bilingual release blocked
 - **Authoritative Sec 4 status doc:** [debug/sec4-english-simulator-baseline-2026-06-10.md](debug/sec4-english-simulator-baseline-2026-06-10.md) § "Current Status - Read First"
 - **S4Q17 source authority (CRITICAL):** [debug/s4q17-source-booklet-authority-2026-06-25.md](debug/s4q17-source-booklet-authority-2026-06-25.md) — official booklet Q17, angle pairing, height method

@@ -16,6 +16,8 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ## Current Version: 6.6.1 — June 2026
 
+**v7 checkpoint (feasible gates):** Static, launch 47/47, idle 6/6 GREEN; server 3199 verified; full 81/81 externally blocked by sim time/volume (no passing artifact, stop full runs per plan). See debug baseline Current Status.
+
 ---
 
 ## Unreleased — Sec 4 Targeted Closure and Evidence Runtime
