@@ -4299,3 +4299,24 @@ assert.ok(
 );
 
 console.log(`Keyword matching probe passed (${cases.length} cases).`);
+
+// Wire fixtures + snapshot per strategy (exercises ACs without .grok only)
+import { snapshotEvidenceTurn } from '../lib/evidence-routing-snapshot.js';
+const fixturesPath = 'scripts/fixtures/structural-evidence-cases.json';
+if (fs.existsSync(fixturesPath)) {
+  const cases = JSON.parse(fs.readFileSync(fixturesPath, 'utf8'));
+  for (const c of cases) {
+    const cart = JSON.parse(fs.readFileSync(c.cartridge, 'utf8'));
+    const snap = snapshotEvidenceTurn(cart, c.conceptId, c.message, c.locale);
+    if (snap) {
+      console.assert(snap.classify && snap.classify.kind === c.expected.kind, `snapshot ${c.id} kind`);
+      console.assert(snap.preferComputeNudge === c.expected.preferComputeNudge, `snapshot ${c.id} nudge`);
+      console.assert(snap.preferTemplate === c.expected.preferTemplate, `snapshot ${c.id} template`);
+      if (snap.microGapReply || snap.computeNudgeReply) {
+        const txt = ((snap.microGapReply || '') + ' ' + (snap.computeNudgeReply || '')).toLowerCase();
+        console.assert(txt.includes(c.expected.microGapReplyContains), `snapshot ${c.id} contains ${c.expected.microGapReplyContains}`);
+      }
+      console.assert(snap.preferTemplate === false || ! (snap.microGapReply || '').toLowerCase().includes('stay on this step'), `snapshot ${c.id} no stay`);
+    }
+  }
+}
