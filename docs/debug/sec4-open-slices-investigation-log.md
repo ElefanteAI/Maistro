@@ -417,6 +417,15 @@
 4. Log every run: `node scripts/simulator/document_test_runs.js --write` → [sec4-test-run-log.md](sec4-test-run-log.md)
 5. Refresh registry: `node scripts/simulator/sec4_open_registry.js --write`
 6. Full 81/81 gate only after all latest-batch slices hammer-green + explicit approval
+
+## 2026-06-28 s4q23 (game of chance) - generalized evidence for negative value + final n=9
+- Highest-risk: multiple fails (lazy/challenger/normal) in latest 68/81 batch; 0/14 green in registry; listed as "Run targeted".
+- Root cause investigation (before edit): read full cartridge (concepts: interprets_values has "green = -12", solves_for_ismael has "9 green"; clarification for negative; misconceptions for row swap); read Solutions.md (system solve y=-12, x=32, n=9); searched lib/other cartridges for negative/system logic (exists in s4q21 rejects_negative, s4q07, s4q05 etc; check_keyword has s4q23 asserts).
+- Generalized fix: added natural phrasings to evidence_keywords.en in interprets_values ("green is worth -12", "green is a penalty of 12", "y equals -12") and solves_for_ismael ("Ismael got 9 green", "nine greens for Ismael", "the number of green is 9").
+- Validation: node check_keyword_matching.js still "passed (88 cases)"; tutor-claim-guard GREEN. No breakage to "must not credit" asserts.
+- Committed via terminal: data/cartridges/sec4/s4q23_game_of_chance.json (real source) + docs. git log --name-only captured showing .json.
+- External blocker still prevents full 81/81 or targeted re-run (preflight 2 captured). This reduces risk for s4q23 but does not close the gate.
+- Docs refreshed honest (0/27, "run fresh 81/81", baseline updated).
 ```
 
 ## Rules
