@@ -41,6 +41,7 @@ import { isShortcutEvidenceKeyword } from '../lib/evidence-hygiene.js';
 import {
   sineLawPairingEvidence,
   sineLawSolvedFormEvidence,
+  sineLawSetupEvidence,
   trigRatioEvidence,
   trigRatioSolvedFormEvidence,
   productFormulaEvidence,
@@ -222,6 +223,16 @@ const s4q06 = JSON.parse(
 const s4q11 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q11_cosine_law.json', import.meta.url), 'utf8')
 );
+// cross-cartridge structural (AC1/AC3) exercised on s4q06 (sine) + s4q11 (solve) via shared libs
+if (typeof sineLawSetupEvidence === 'function' && s4q06.concepts.recalls_sine_law?.proportion_validation) {
+  const pairs06 = s4q06.concepts.recalls_sine_law.proportion_validation.pairs;
+  console.assert(sineLawSetupEvidence('BC / sin(A) = 128 / sin(126°)', pairs06) === true, 's4q06 sine pair structural');
+  console.assert(sineLawSetupEvidence('120/sinA = 128/sin126', pairs06) === true, 's4q06 natural sine setup');
+}
+if (typeof solveRelationEvidence === 'function' && s4q11.concepts.isolates_cos_a?.proportion_validation) {
+  console.assert(solveRelationEvidence('cos(A) = 193/210', s4q11.concepts.isolates_cos_a.proportion_validation) === true, 's4q11 solve cos structural');
+  console.assert(solveRelationEvidence('cos a ≈ 0.919', s4q11.concepts.isolates_cos_a.proportion_validation) === true, 's4q11 numeric solve relation');
+}
 const s4q01 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q01_perpendicular_lines.json', import.meta.url), 'utf8')
 );
@@ -4309,14 +4320,14 @@ if (fs.existsSync(fixturesPath)) {
     const cart = JSON.parse(fs.readFileSync(c.cartridge, 'utf8'));
     const snap = snapshotEvidenceTurn(cart, c.conceptId, c.message, c.locale);
     if (snap) {
-      console.assert(snap.classify && snap.classify.kind === c.expected.kind, `snapshot ${c.id} kind`);
-      console.assert(snap.preferComputeNudge === c.expected.preferComputeNudge, `snapshot ${c.id} nudge`);
-      console.assert(snap.preferTemplate === c.expected.preferTemplate, `snapshot ${c.id} template`);
+      assert.ok(snap.classify && snap.classify.kind === c.expected.kind, `snapshot ${c.id} kind`);
+      assert.equal(snap.preferComputeNudge, c.expected.preferComputeNudge, `snapshot ${c.id} nudge`);
+      assert.equal(snap.preferTemplate, c.expected.preferTemplate, `snapshot ${c.id} template`);
       if (snap.microGapReply || snap.computeNudgeReply) {
         const txt = ((snap.microGapReply || '') + ' ' + (snap.computeNudgeReply || '')).toLowerCase();
-        console.assert(txt.includes(c.expected.microGapReplyContains), `snapshot ${c.id} contains ${c.expected.microGapReplyContains}`);
+        assert.ok(txt.includes(c.expected.microGapReplyContains), `snapshot ${c.id} contains ${c.expected.microGapReplyContains}`);
       }
-      console.assert(snap.preferTemplate === false || ! (snap.microGapReply || '').toLowerCase().includes('stay on this step'), `snapshot ${c.id} no stay`);
+      assert.ok(snap.preferTemplate === false || ! (snap.microGapReply || '').toLowerCase().includes('stay on this step'), `snapshot ${c.id} no stay`);
     }
   }
 }

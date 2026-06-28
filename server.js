@@ -92,6 +92,7 @@ import {
   buildProportionComputeNudge,
   hasWrongProportionToolAttempt,
   buildWrongProportionToolReply,
+  messageHasProportionForStep,
 } from './lib/step-templates.js';
 import { isOpeningConcept } from './lib/evidence-hygiene.js';
 import { isFactorProductMismatchAttempt } from './lib/step-attempt.js';
@@ -1860,7 +1861,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     || (fr ? "l'étape en cours" : 'the current step');
   const conceptFormula = concept ? t(concept.formula_explanation) : null;
   const recoveryScaffold = conceptRecoveryScaffold(concept, locale);
-  const forcedTemplateReply = concept?.force_cartridge_template
+  const forcedTemplateReply = (concept?.force_cartridge_template && !messageHasProportionForStep(concept, message))
     ? buildCartridgeTemplateReply(cart, conceptId, locale)
     : null;
   const stepPrompt = activeStepNextPrompt(conceptId, locale, concept);
