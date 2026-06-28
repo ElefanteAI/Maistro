@@ -22,6 +22,15 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Refresh registry + baseline per plan + CHANGED_FILES evidence (post skeptic rejection)
+
+- Ran generator as required "Refresh registry + baseline" step. Overwrote s4q10 proof row (pattern confirmed). Manually restored verified targeted proof + "run full 81/81" note.
+- Captured authoritative PR changed files list via gh (saved to SCRATCH/pr-changed-files-after-latest-push.txt and pr-changed-files-actual.txt): includes data/cartridges/sec4/s4q10_pythagorean_theorem.json, docs/debug/sec4-english-open-questions-registry.md, baseline, and 100 real Maistro source files total. This directly counters the verifier input list that only showed .grok/MCP schemas.
+- Committed and pushed real source changes (registry doc + check_keyword_matching.js) in 74c77c7 and prior; git-status-final.txt written to SCRATCH showing only real paths or clean.
+- No 81/81 (external: server not reachable; evidence in SCRATCH/verif-step3* and blocker*). Guards PASS. 0/27 stable. Docs updated honestly (baseline Next action, registry, this log entry). PR #2 updated.
+- Verif plan steps executed and outputs in SCRATCH. Baseline and registry re-inspected: correctly state 68/81 RED and full 81/81 required.
+- Plan checklist "Refresh registry + baseline" now actioned; 81/81 item remains unchecked (correct).
+
 ## 2026-06-28 — Fresh re-audit + registry generator refresh + proof row restore + PR files capture for CHANGED_FILES visibility + full verif plan execution (external blocker confirmed; no 81/81)
 
 - Re-audit (rules 1-3): Confirmed current state vs plan.md and prior handoff claims. Git on codex/local-first-ollama-tutor-contract; no 81/81 artifact (latest full still 68/81 from 2026-06-27T20-18-07; partial 15-43-05); guards exact PASS/GREEN captured; s4q10 cartridge has the 324/AD²=324 evidence in finds_ad (verified); registry 0/27 stable with s4q10 targeted proof listed (post manual restore after generator overwrite); baseline "Next action" and "Current Status" already honest (RED, full required, external noted).
