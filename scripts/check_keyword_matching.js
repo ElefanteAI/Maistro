@@ -1690,14 +1690,44 @@ assert.equal(
   'BC solved form should parse as setup intent bank-wide',
 );
 assert.equal(
+  trigRatioSolvedFormEvidence('BC=SIN(55)*86', s4q17.concepts.finds_bc_and_ab.proportion_validation),
+  true,
+  'BC solved form should parse compact student syntax through shared trig_ratio evidence',
+);
+assert.equal(
+  trigRatioSolvedFormEvidence('BC = sin of 55 times 86', s4q17.concepts.finds_bc_and_ab.proportion_validation),
+  true,
+  'BC solved form should parse natural trig language through shared trig_ratio evidence',
+);
+assert.equal(
+  trigRatioSolvedFormEvidence('sin(55)*86 = BC', s4q17.concepts.finds_bc_and_ab.proportion_validation),
+  true,
+  'BC solved form should parse commuted product form through shared trig_ratio evidence',
+);
+assert.deepEqual(
+  classifyStepAttempt(s4q17, 'finds_bc_and_ab', 'BC=SIN(55)*86', 'en'),
+  { level: 'partial', kind: 'proportion_setup' },
+  'BC solved form should classify as setup intent, not complete numeric evidence',
+);
+assert.equal(
   shouldPreferCartridgeTemplate(s4q17.concepts.finds_bc_and_ab, 'BC = 86 × sin(55°)'),
   false,
   'BC solved form should not repeat proportion template',
 );
 assert.equal(
+  shouldPreferCartridgeTemplate(s4q17.concepts.finds_bc_and_ab, 'BC=SIN(55)*86'),
+  false,
+  'BC compact solved form should not repeat proportion template',
+);
+assert.equal(
   shouldPreferComputeNudge(s4q17.concepts.finds_bc_and_ab, 'BC = 86 × sin(55°)'),
   true,
   'BC solved form without decimal should nudge compute not re-template',
+);
+assert.equal(
+  shouldPreferComputeNudge(s4q17.concepts.finds_bc_and_ab, 'BC=SIN(55)*86'),
+  true,
+  'BC compact solved form without decimal should nudge compute not re-template',
 );
 assert.equal(
   hasWrongProportionToolAttempt(s4q17.concepts.sets_angle_d_sine_law, 'AD = 73 × cos(135°)'),
@@ -4181,12 +4211,28 @@ assert.equal(
   's4q18 JNP numeric-gated setup should credit declarative trig_ratio evidence'
 );
 assert.equal(
-  trigRatioEvidence(
+  trigRatioSolvedFormEvidence(
     'JP = 64/sin70',
     s4q18.concepts.sets_up_jnp_sine_ratio.proportion_validation,
   ),
   true,
-  'trig_ratio parser should accept denominator-isolated solved form JP = 64/sin70',
+  'trig_ratio solved-form parser should accept denominator-isolated form JP = 64/sin70',
+);
+assert.equal(
+  trigRatioSolvedFormEvidence(
+    '64 = JP*sin70',
+    s4q18.concepts.sets_up_jnp_sine_ratio.proportion_validation,
+  ),
+  true,
+  'trig_ratio solved-form parser should accept equivalent denominator-product form',
+);
+assert.equal(
+  trigRatioSolvedFormEvidence(
+    'JP = sin70*64',
+    s4q18.concepts.sets_up_jnp_sine_ratio.proportion_validation,
+  ),
+  false,
+  'trig_ratio solved-form parser must reject product form that solves for the wrong side',
 );
 assert.ok(
   s4q18JpvPathMisconceptions.some((keyword) => keywordMatch('VP² = VS² + SP², so PV = sqrt(13000) ≈ 114', keyword)),
