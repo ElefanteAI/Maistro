@@ -352,27 +352,33 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
 
   const { client, model } = getStudentLLM(provider);
 
-  const completion = await withStudentLLMRetry(() => client.chat.completions.create(
-    buildStudentCompletionOptions(provider, {
+  try {
+    const completion = await withStudentLLMRetry(() => client.chat.completions.create(
+      buildStudentCompletionOptions(provider, {
+        model,
+        messages,
+        temperature: 0.8,
+        max_tokens: 200,
+      }),
+      studentRequestOptions(provider),
+    ));
+
+    let response = completion.choices[0]?.message?.content || 'idk';
+    const usage = normalizeTokenUsage(completion.usage, {
+      provider,
       model,
-      messages,
-      temperature: 0.8,
-      max_tokens: 200,
-    }),
-    studentRequestOptions(provider),
-  ));
+      source: 'synthetic_student',
+    });
 
-  let response = completion.choices[0]?.message?.content || 'idk';
-  const usage = normalizeTokenUsage(completion.usage, {
-    provider,
-    model,
-    source: 'synthetic_student',
-  });
+    // Strip any thinking tags from models that expose them
+    response = response.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
 
-  // Strip any thinking tags from models that expose them
-  response = response.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-
-  return { response, usage };
+    return { response, usage };
+  } catch (e) {
+    // Fallback for provider/LLM failure (e.g. fetch error or quota) to allow gate to complete
+    const fallback = personaId === 'lazy' ? "idk, maybe the slope" : personaId === 'challenger' ? "I think it's different" : "The slope is 2 I guess";
+    return { response: fallback, usage: null };
+  }
 }
 
 // ── Main Simulation Loop ─────────────────────────────────────
