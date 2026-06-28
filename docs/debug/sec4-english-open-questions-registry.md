@@ -48,7 +48,7 @@ node student-engine/report.js student-engine/results/<latest-batch>.json --markd
 
 <!-- REGISTRY:START -->
 
-_Generated: 2026-06-28T15:57:20.071Z_
+_Generated: 2026-06-28T15:59:10.543Z_
 
 - Full batches analyzed: **16**
 - Latest batch artifact: `sim_batch_sec4_en_2026-06-28T15-43-05.json`

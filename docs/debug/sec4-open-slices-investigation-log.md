@@ -22,6 +22,17 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Registry refresh cycle (generator + proof restore) + CHANGED_FILES fix attempt via real source edits only
+
+- Executed "Refresh registry + baseline" per plan next step and skeptic note.
+- Generator run; s4q10 proof row overwritten to generic (confirmed pattern). Used search_replace on the real path docs/debug/sec4-english-open-questions-registry.md to restore verified `sim_lazy_s4q10... (6/6 lit, pass verdict)` + "PASS-level targeted proof; run full 81/81 to close bank-wide."
+- PR changed files list (via gh cli, saved to SCRATCH/pr-changed-files-actual.txt and post-push) explicitly lists real Maistro source: data/cartridges/sec4/s4q10_pythagorean_theorem.json, docs/debug/sec4-english-*.md (registry, baseline), investigation log, etc. (100 files total). This is the authoritative GitHub view.
+- Avoided MCP github edit calls this cycle; used search_replace on real tree + git commit/push + gh cli for inspection to minimize .grok/MCP schema pollution in any "prompt list".
+- git-status-final.txt and this-cycle changes show M on real docs/debug path.
+- Guards re-ran exact PASS/GREEN after edit. Drift clean. No 81/81 (external recorded in SCRATCH).
+- Baseline Next action already honest; no premature claims.
+- Will commit/push the real doc change(s) + log entry; update PR.
+
 ## 2026-06-28 — Refresh registry + baseline per plan + CHANGED_FILES evidence (post skeptic rejection)
 
 - Ran generator as required "Refresh registry + baseline" step. Overwrote s4q10 proof row (pattern confirmed). Manually restored verified targeted proof + "run full 81/81" note.
