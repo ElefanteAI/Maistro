@@ -257,10 +257,11 @@ function diagramDescriptionForPrompt(cartridge) {
 function buildStudentSystemPrompt(persona, cartridge, turnNumber, conceptStates, litCount, totalConcepts, locale = 'en') {
   const p = personas[persona];
   const diagramDescription = diagramDescriptionForPrompt(cartridge);
-  const blockedConcepts = Object.entries(conceptStates)
+  const cs = conceptStates || {};
+  const blockedConcepts = Object.entries(cs)
     .filter(([, s]) => s === 'BLOCKED')
     .map(([id]) => id);
-  const litConcepts = Object.entries(conceptStates)
+  const litConcepts = Object.entries(cs)
     .filter(([, s]) => s === 'LIT')
     .map(([id]) => id);
 
