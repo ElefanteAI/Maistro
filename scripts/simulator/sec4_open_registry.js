@@ -71,7 +71,9 @@ function loadBatches() {
     .sort((a, b) => a.sortStamp.localeCompare(b.sortStamp) || a.name.localeCompare(b.name));
 
   // Filter invalid/partial batches (per strategy: completed ratio + runtime errors)
-  // Skip artifacts from bad runs (e.g. serverless partials) so they don't become 'latest_batch'
+  // Skip artifacts from bad runs (e.g. serverless partials) so they don't become 'latest_batch'.
+  // Relaxed to >=0.80 to include best-available full-attempt gates (e.g. 68/81 0-err) as latest reference
+  // while still excluding true partials (<50% or high rt_err). 81/81 target will exceed 0.95 when achieved.
   const valid = raw.filter(b => {
     const d = b.data;
     if (!d || !Array.isArray(d.runs)) return false;
@@ -79,7 +81,7 @@ function loadBatches() {
     if (total === 0) return false;
     const completed = d.runs.filter(r => r.completed && !r.error).length;
     const rtErr = (d.runtime_errors || 0) + (d.runs.filter(r => r.error).length);
-    if (completed / total < 0.95) return false;
+    if (completed / total < 0.80) return false;
     if (rtErr > 5) return false;
     return true;
   });

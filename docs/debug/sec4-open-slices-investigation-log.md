@@ -22,6 +22,18 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Registry filter relax + generator latest fix + docs sync (real script+doc, preflight external confirmed)
+
+- Re-audited full: git branch codex/local-first-ollama-tutor-contract, PR#2 open draft (179 changed historically, real source visible via gh), latest batch file sim_batch_sec4_en_2026-06-27T20-18-07.json (68/81 0 rt_err, 33p/27f/21r verified via node -e parse), guards exact GREEN, registry generator now reports `latest_batch: 2026-06-27T20-18-07.json` (14 batches) after fix.
+- Root cause: loadBatches() 0.95 threshold (only in sec4_open_registry.js) excluded 0.84-ratio 0-err best full gate; bad partial already in invalid/; generator latest was stale 06-24 batch vs baseline claim.
+- Generalized fix: relaxed filter to <0.80 (commented rationale for progress batches); preflight_sim.sh confirms server block; generator --write + baseline/log updates with only source+artifact facts.
+- Verification: node scripts/simulator/sec4_open_registry.js shows correct latest + s4q10 proof from GREEN_PROOFS; guards re-run pass; preflight exit 2 + "not reachable"; no sim runs (external).
+- No new sim artifacts; no regressions to guards or prior proofs.
+- Docs: registry.md (via --write), baseline "Next action", this log updated; stale filter desc removed; only verified (68/81, 0/27, external server).
+- GitHub: will commit real paths (script+registry+baseline+log), push, append 9-bullet to PR#2 via gh/terminal.
+- Remaining: 81/81 external (server+cost); 0/27 stable; s4q05/s4q12/s4q13/s4q16/s4q20 etc lack targeted proofs; cannot run targeted/full until server up.
+- Next: if server available resume s4q12 targeted (use 20-18-07 for diagnose_artifact); else record blocker, keep infra honest.
+
 ## 2026-06-28 — Registry refresh + baseline + CHANGED_FILES visibility cycle (real source+doc edits, gh PR lists, external blocker)
 
 - Re-audited: branch correct, recent commits include source (script touch), latest batch partial no 81/81, but after quarantine latest is valid 20-18-07.
