@@ -4312,7 +4312,8 @@ assert.ok(
 console.log(`Keyword matching probe passed (${cases.length} cases).`);
 
 // Wire fixtures + snapshot per strategy (exercises ACs without .grok only)
-import { snapshotEvidenceTurn } from '../lib/evidence-routing-snapshot.js';
+import { snapshotEvidenceTurn, snapshotBlockedStepTurn } from '../lib/evidence-routing-snapshot.js';
+import { buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
 const fixturesPath = 'scripts/fixtures/structural-evidence-cases.json';
 if (fs.existsSync(fixturesPath)) {
   const cases = JSON.parse(fs.readFileSync(fixturesPath, 'utf8'));
@@ -4328,6 +4329,17 @@ if (fs.existsSync(fixturesPath)) {
         assert.ok(txt.includes(c.expected.microGapReplyContains), `snapshot ${c.id} contains ${c.expected.microGapReplyContains}`);
       }
       assert.ok(snap.preferTemplate === false || ! (snap.microGapReply || '').toLowerCase().includes('stay on this step'), `snapshot ${c.id} no stay`);
+    }
+
+    // Blocked-step snapshot using shipped getNextBlockedConcept (seeded session)
+    if (c.sessionAt || c.conceptId !== (cart.concept_order?.[0] || Object.keys(cart.concepts||{})[0])) {
+      const sess = buildSessionAtBlockedConcept(cart, c.sessionAt || c.conceptId);
+      const bSnap = snapshotBlockedStepTurn(cart, sess, c.message, c.locale);
+      if (bSnap && bSnap.reply) {
+        const r = bSnap.reply.toLowerCase();
+        assert.ok(r.includes(c.expected.microGapReplyContains || 'compute'), `blocked ${c.id} contains compute`);
+        assert.ok(!r.includes('stay on this step'), `blocked ${c.id} no stay`);
+      }
     }
   }
 }
