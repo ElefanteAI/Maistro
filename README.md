@@ -4,7 +4,7 @@
 
 MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges · 309 concepts · 447 solution steps · Sec 3 + Sec 4 CST**
+**47 cartridges · 312 concepts · 445 solution_path steps · Sec 3 + Sec 4 CST** (counts derived from data/cartridges/*/*.json)
 
 ---
 
@@ -24,7 +24,7 @@ Use `bash start.sh` for later launches.
 **Windows** — after cloning or downloading the ZIP:
 1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
 2. Wait for the installer to finish and open your browser
-3. Use the in-app key modal if you want a cloud provider
+3. For cloud providers, set the corresponding MAESTRO_*_API_KEY in .env (or use the UI after launch in supported modes). The launcher uses an embedded pilot path for DeepSeek during pilot/development.
 4. Double-click **`start.bat`** anytime to launch again
 
 First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windows-first-run.md)

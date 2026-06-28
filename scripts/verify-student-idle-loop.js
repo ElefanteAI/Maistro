@@ -8,6 +8,26 @@
  */
 
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
+import fs from 'fs';
+import path from 'path';
+
+function loadCartridgeCache() {
+  const cache = {};
+  ['sec3', 'sec4'].forEach(level => {
+    const dir = path.join('data', 'cartridges', level);
+    if (fs.existsSync(dir)) {
+      fs.readdirSync(dir).forEach(f => {
+        if (f.endsWith('.json')) {
+          const id = f.replace('.json', '');
+          try {
+            cache[id] = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+          } catch (e) {}
+        }
+      });
+    }
+  });
+  return cache;
+}
 
 const BASE = process.env.MAESTRO_URL || process.env.MAESTRO_BASE_URL || 'http://localhost:3001';
 const LOCALE = process.env.MAESTRO_BANK_LOCALE || 'en';
@@ -136,9 +156,10 @@ async function main() {
   const ids = ALL ? await listAllIds() : SHOWCASE;
   const failures = [];
 
+  const cartCache = loadCartridgeCache();
   for (const id of ids) {
     try {
-      const reasons = await checkIdleLoop(id);
+      const reasons = await checkIdleLoop(id, cartCache);
       if (reasons.length) failures.push({ id, reasons });
       process.stdout.write(reasons.length ? 'x' : '+');
     } catch (err) {

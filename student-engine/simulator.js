@@ -204,6 +204,7 @@ async function maestroFetch(path, options = {}, locale = 'en') {
   const headers = {
     'Content-Type': 'application/json',
     'Accept-Language': activeLocale,
+    'X-Maestro-Response-Plane': 'student',
     ...(SIM_TUTOR_PROFILE === 'production' ? { 'X-Maestro-Tutor-Profile': 'production' } : {}),
     ...(options.headers || {}),
   };
