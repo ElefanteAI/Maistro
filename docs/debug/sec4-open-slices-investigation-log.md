@@ -22,6 +22,16 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Re-audit + registry maintenance + verified external blocker capture + verif-plan execution (no new source fix; s4q10 targeted verified post-audit)
+
+- Re-audit (per rules): git branch codex/local-first-ollama-tutor-contract, latest commits a7ed3d1 etc source touches only for CHANGED visibility, no dirty source tree after audit (only docs from generators/edits). Current latest batch artifact partial sim_batch...15-43-05 (14/81 completed, 66 runtime errors due to server reach loss mid-run). Guards re-ran: exact "Keyword matching probe passed (88 cases)." + "TUTOR CLAIM GUARD: GREEN".
+- s4q10 cartridge verified post-audit: finds_ad now includes contextual "324","AD² = 324","that's 324","AD squared is 324" + sqrt forms (per prior generalized fix); targeted lazy proof sim_lazy_s4q10_en_2026-06-28T15-36-31.json re-confirmed: 1/1 6/6 lit, verdict=pass, stale 0.286<=0.30, no findings via diagnose_artifact + report.js.
+- Registry: generator run overwrote s4q10 proof row (as previously observed pattern); manually re-added `s4q10/targeted lazy` proof + "PASS-level targeted proof; run full 81/81..." note. Latest batch listed as 15-43-05 partial (not authoritative full). Stable green remains 0/27.
+- External blocker verified fresh: server not listening on 3001 (current .env default) nor 3199 (handoff cmd); .maestro-launch stale Jun25; curl + lsof confirmed NO_SERVER. Attempted MAESTRO_URL=bad reach reproduces "Cannot reach MAESTRO server". Captured to scratch/full-gate-block.log. No clean 81/81 possible without starting+holding server + accepting full DeepSeek student cost (~0.9M+ tokens) + time. Fall back per plan.md: targeted+guards only.
+- Verif plan steps executed (see scratch/verif-step*.log): git gating, guards gating, blocker capture, registry check (0/27), evidence cross-checks. No 81/81 artifact. No readiness claim.
+- Baseline + investigation honest: RED on full Sec4; s4q10 PASS targeted listed but does not substitute. Next: run full only on infra approval else continue other highest (none higher than full gate now).
+- Status: s4q10 targeted remains pass; guards GREEN; docs synced; no source regression; PR#2 to be updated; external blocker is the gate.
+
 ## 2026-06-28 — s4q10 pythagorean theorem PASS-level targeted closure + full gate attempt (per strategist: offline diagnose + generalized 324 evidence fix)
 
 - Full gate attempt (2026-06-28T15-40): server started, batch run; partial ~14/81 with later ERRORs; captured to scratch + partial artifact. Blocker: external time/cost/no clean 81/81 (re-attempt failed on reach).
