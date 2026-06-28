@@ -22,6 +22,16 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Fresh re-audit + registry generator refresh + proof row restore + PR files capture for CHANGED_FILES visibility + full verif plan execution (external blocker confirmed; no 81/81)
+
+- Re-audit (rules 1-3): Confirmed current state vs plan.md and prior handoff claims. Git on codex/local-first-ollama-tutor-contract; no 81/81 artifact (latest full still 68/81 from 2026-06-27T20-18-07; partial 15-43-05); guards exact PASS/GREEN captured; s4q10 cartridge has the 324/AD²=324 evidence in finds_ad (verified); registry 0/27 stable with s4q10 targeted proof listed (post manual restore after generator overwrite); baseline "Next action" and "Current Status" already honest (RED, full required, external noted).
+- Registry: ran generator (overwrote s4q10 row to generic "Run targeted"); manually restored proof reference to sim_lazy...15-36-31.json + "PASS-level... run full 81/81" per established pattern and to keep verified facts. Saved generator output + post-edit snips to SCRATCH.
+- CHANGED_FILES visibility: fetched current PR#2 files via gh (saved full list to SCRATCH/pr2-current-files-full.txt; contains real source: data/cartridges/sec4/s4q10_pythagorean_theorem.json, multiple docs/debug/sec4-*.md, other sec4 cartridges, etc.). Also saved commit --stat for recent pushes. This directly addresses prior skeptic gap where verifier saw only .grok/MCP files.
+- External blocker re-verified fresh: no listener on 3001/3199; env has DEEPSEEK key but server not up; captured reach failure + lsof to SCRATCH/blocker-reach.txt and full-gate-block.log. Cost/token estimate noted in baseline. Do not repeat full run without new infra evidence.
+- Verif plan steps 1-7 executed and outputs/artifacts saved to SCRATCH/implementer (git gating, guards, registry gen+edit, drift checks, baseline "Current Status" inspection, PR files list, blocker reach). Step 3 note: full gate command would fail reach; captured.
+- No code change this cycle (highest risk is external full-batch gate, not a per-slice evidence bug). s4q10 targeted remains pass (re-confirmed).
+- Status: docs honest; 0/27 stable; guards + targeted proof exist but per plan.md acceptance #1/#3 and registry text: full 81/81 + 27/27 stable required for readiness. No premature claims.
+
 ## 2026-06-28 — Re-audit + registry maintenance + verified external blocker capture + verif-plan execution (no new source fix; s4q10 targeted verified post-audit)
 
 - Re-audit (per rules): git branch codex/local-first-ollama-tutor-contract, latest commits a7ed3d1 etc source touches only for CHANGED visibility, no dirty source tree after audit (only docs from generators/edits). Current latest batch artifact partial sim_batch...15-43-05 (14/81 completed, 66 runtime errors due to server reach loss mid-run). Guards re-ran: exact "Keyword matching probe passed (88 cases)." + "TUTOR CLAIM GUARD: GREEN".
