@@ -2165,7 +2165,7 @@
         </div>
       </main>
 
-      <aside class="panel test-insights" id="test-insights" aria-label="Testing insights">
+      <aside class="panel test-insights" id="test-insights">
         <span class="test-insights-title" id="test-insights-title"></span>
         <div class="test-insights-card">
           <h4 id="test-focus-title"></h4>
@@ -3251,6 +3251,7 @@
         set('#chat-title', t('main_panel.chat_title'));
         set('#chat-hint', t('main_panel.chat_hint'));
         set('#test-insights-title', t('session_bar.test_insights_title'));
+        setAttr('#test-insights', 'aria-label', t('session_bar.test_insights_title'));
         set('#test-kpi-title', t('session_bar.test_kpi_title'));
         setAttr('#message-input', 'placeholder', t('main_panel.chat_placeholder'));
         setAttr('#affordance-row', 'aria-label', t('main_panel.affordance_label'));
