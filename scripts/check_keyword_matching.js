@@ -4089,7 +4089,7 @@ assert.equal(
   's4q10 answer must not credit distractor statements with wrong segment or value as the true one'
 );
 
-// s4q10 finds_ad: generalized credit for the squared value "324" / "AD²=324" as setup for sqrt (diagnosed from artifact where student said "324 i think" while active on finds_ad)
+// s4q10 finds_ad: generalized credit for the squared value "324" / "AD²=324" as setup for sqrt (diagnosed from artifact where student said "324 i think" while active on finds_ad). Added per strategist offline gate + pass-level requirement.
 const s4q10FindsEn = s4q10.concepts.finds_ad.evidence_keywords.en;
 const s4q10FindsFr = s4q10.concepts.finds_ad.evidence_keywords.fr;
 assert.ok(
