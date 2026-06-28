@@ -22,7 +22,11 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
-## 2026-06-28 — s4q10 pythagorean theorem PASS-level targeted closure (per strategist: offline diagnose + generalized 324 evidence fix)
+## 2026-06-28 — s4q10 pythagorean theorem PASS-level targeted closure + full gate attempt (per strategist: offline diagnose + generalized 324 evidence fix)
+
+- Full gate attempt (2026-06-28T15-40): server started, batch run with concurrency 1; partial ~14/81 (some ✅, later ERROR at s4q26/27); captured to full-gate-block.log + partial artifact sim_batch...15-43-05.json. External blocker: long-running (time/cost, no approval for full clean pass 81/81); killed to avoid indefinite. No new full 81/81 clean pass artifact.
+- s4q10 targeted pass proof (sim...15-36-31.json, verdict pass) remains; registry generator run (0/27, requires 81/81 for stable).
+- All per plan: generator refreshed, baseline honest, source (script) edited/committed this turn.
 
 - **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md lines ~173-187: uses Pythagorean in ABD for AD=18, answer A.
 - **Failing artifact (pre-fix):** sim_lazy_s4q10...15-27-11.json (review, stale 0.33 because student "that's... 324 i think" while active finds_ad; "324" only in computes_squares evidence).
