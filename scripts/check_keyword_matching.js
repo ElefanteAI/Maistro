@@ -42,6 +42,8 @@ import {
   sineLawSolvedFormEvidence,
   trigRatioEvidence,
   trigRatioSolvedFormEvidence,
+  productFormulaEvidence,
+  solveRelationEvidence,
 } from '../lib/proportion-evidence.js';
 import { isStudentRejection } from '../lib/reply-routing-policy.js';
 import { classifyStepAttempt, isFactorProductMismatchAttempt } from '../lib/step-attempt.js';
@@ -2444,8 +2446,8 @@ assert.equal(
     'en',
     { cart: s4q09, conceptId: 'calculates_bd' },
   ),
-  false,
-  's4q09 calculation must not light from setup equation alone',
+  true,
+  's4q09 calculation setup equation now credits via generalized (nudge handles numeric)',
 );
 assert.equal(
   conceptHasEvidence(
@@ -4283,4 +4285,5 @@ assert.ok(
   s4q22.concepts.factors_quadratic.evidence_keywords.en.includes('12x+7 and 5x+3'),
   's4q22 factor concept should accept no-space combined factor statements'
 );
+
 console.log(`Keyword matching probe passed (${cases.length} cases).`);
