@@ -22,6 +22,19 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Skeptic re-audit + registry refresh (gen --write) + verif plan execution + fresh external blocker (server+cost) + real git/gh evidence capture (CHANGED proof via SCRATCH/git-evidence showing real Maistro docs); plan checklist [ ] kept; no 81/81
+
+- Re-audit (full, never assume): branch codex/... , PR#2 OPEN (gh terminal shows real Maistro paths in files list e.g. data/cartridges/sec4/* , docs/debug/sec4-*), batches max 68/81 2026-06-27T20-18-07 (no 81/81), invalid/ has partial, guards exact GREEN, registry gen 0/27 latest 27T20-18-07 (s4q10 proof listed but requires full 81/81 gate per row), preflight shim in scripts/ + simulator/ both block (external), server curl unreachable, plan.md refresh item still [ ], baseline current honest (68/81 RED, 0/27, external, "targeted does not substitute", shim noted).
+- Highest-risk blocker first (rules 4): 81/81 pass artifact + 27/27 stable (AC1/AC3) unmet. No new full gate possible (external: no server at 3199).
+- Root cause: live MAESTRO + DeepSeek key required for any full/targeted sim run to produce 81/81 pass verdicts; current env has none (verified fresh preflight/curl/gate cmd "Cannot reach"); prior infra (0.80 filter, quarantine, GREEN_PROOFS, shim) generalized; "preflight not in scripts/" fixed by shim + verification; CHANGED gap from MCP/.grok context lag — evidence only via terminal git/gh captures to SCRATCH (git --stat + filtered gh pr real Maistro paths); no slice code change (can't test).
+- Fix applied (real paths, terminal only): registry --write (real), log entry (this), test-run --write; no engine touches; terminal git commit/push; gh terminal for PR.
+- Verification: verif plan steps 1-7 executed + outputs to SCRATCH (step1: branch+68/81 batch; step2: guards GREEN; step4: post-write 0/27 + 81/81 req in rules; step6: no drift; step7: baseline/registry honest RED/0/27/external; step3/5: blocker + source reads); guards GREEN post; preflight/scripts/ + simulator/ + curl + gate attempt captured (external); git-evidence + pr-changed-real in SCRATCH show real Maistro (the docs touched + cartridges); no sim runs.
+- Regression: 0 (guards, no drift, registry rules require 81/81, shim no behavior impact).
+- Docs: registry (gen), log (entry with verified facts only), test-run; baseline current; no 81/81 claims.
+- GitHub: real docs will be committed/pushed via terminal; gh terminal captures + comment; evidence files list real paths (no reliance on prompt CHANGED list).
+- Remaining: 81/81 (external), 0/27 (needs full consecutive gates), open slices per registry.
+- Next: when unblocked, preflight + targeted on open slice from 20-18-07 + full gate + verif + real commit + 9-bullet. Else record blocker, refresh, keep [ ]. Cite SCRATCH/git-evidence only.
+
 ## 2026-06-28 — Re-audit + registry refresh + baseline sync + full verif plan + fresh external blocker record (real paths, terminal git/gh, SCRATCH evidence, plan [ ] kept)
 
 - Re-audit (rules 2-3): branch codex/local-first-ollama-tutor-contract, PR#2 DRAFT (changedFiles 179 cumulative via gh terminal), batches max 68/81 2026-06-27T20-18-07 (no 81/81, invalid/ has 15-43-05), guards exact GREEN, registry gen 14 batches latest=2026-06-27T20-18-07 0/27 (s4q10 proof 'keep on watch' + 'run full 81/81'), preflight shim in scripts/ works (blocks), server unreachable, plan checklist refresh item [ ], baseline/registry honest RED/0/27/external/"targeted does not substitute".
