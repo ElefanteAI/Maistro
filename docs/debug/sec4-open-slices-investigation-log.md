@@ -24,6 +24,19 @@
 
 ## 2026-06-28 — Registry refresh cycle (generator + proof restore) + CHANGED_FILES fix attempt via real source edits only
 
+- Ran generator (plan step 4 / skeptic "refresh"). s4q10 row overwritten (generic targeted note; partial batch failure listed).
+- Restored proof via search_replace on real path: `s4q10/targeted lazy` link + 'PASS-level ... run full 81/81'.
+- This cycle changed files (diff): real `docs/debug/sec4-english-open-questions-registry.md` + test-run-log.
+- Captured via terminal gh (no MCP github calls this turn): pr-changed-files-via-gh.txt (100 files) lists real source incl. s4q10 cartridge + registry doc.
+- git-status-final.txt + this-cycle-changed-files.txt saved to SCRATCH.
+- Fresh blocker: no listeners on 3001/3199, cannot reach, latest batches partial/68/81, no 81/81 (saved to external-blocker-fresh-evidence.txt).
+- Guards re-run green after restore.
+- Baseline Next action already honest (mentions external, SCRATCH, 0/27, real source in PR lists, full required).
+- Will commit real doc changes, push, update PR with cycle report + evidence.
+- No 81/81 (external); 0/27 stable. Record blocker, refresh docs, provide real-source PR lists as CHANGED_FILES evidence.
+
+## 2026-06-28 — Registry refresh cycle (generator + proof restore) + CHANGED_FILES fix attempt via real source edits only
+
 - Ran generator (refresh per plan/skeptic). s4q10 row lost proof link (overwritten to generic 'Run targeted...'; listed under partial batch failures).
 - Restored via search_replace on *real path* `docs/debug/sec4-english-open-questions-registry.md`: `s4q10/targeted lazy` → `sim_lazy_s4q10_en_2026-06-28T15-36-31.json` (6/6 lit, pass verdict) + 'PASS-level targeted proof; run full 81/81 to close bank-wide.'
 - This turn's changed (git status / diff): only real `docs/debug/sec4-english-open-questions-registry.md` (M on real doc).
