@@ -268,6 +268,16 @@ if (typeof trigRatioSolvedFormEvidence === 'function' && s4q09.concepts.calculat
     's4q09 tan solved should match via structural'
   );
 }
+if (typeof solveRelationEvidence === 'function' && s4q24.concepts.solves_equation.proportion_validation) {
+  console.assert( solveRelationEvidence("x = 5 / sin(30)", s4q24.concepts.solves_equation.proportion_validation) === true , "s4q24 solve_relation exercised" );
+}
+
+// varied natural wording tests for product (AC1, no keyword bloat)
+if (typeof productFormulaEvidence === 'function' && s4q18.concepts.area_JNP.proportion_validation) {
+  console.assert( productFormulaEvidence('the area of JNP is half of jp times np times sine of 20 degrees', s4q18.concepts.area_JNP.proportion_validation) === true , 'natural phrasing half * sin of' );
+  console.assert( productFormulaEvidence('area JNP = 0.5 * JP * NP * sin(20)', s4q18.concepts.area_JNP.proportion_validation) === true , '0.5 variant' );
+  console.assert( productFormulaEvidence('area is 1/2 jp np sin20 for JNP', s4q18.concepts.area_JNP.proportion_validation) === true , 'commuted natural' );
+}
 const s4q18AreaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
 const s4q18AreaVtsMisconceptions = Object.keys(s4q18.concepts.area_VTS.misconceptions || {});
 const s4q18SumGroup1En = s4q18.concepts.sum_group_1.evidence_keywords.en;
