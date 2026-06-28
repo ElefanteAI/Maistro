@@ -28,6 +28,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 | FC-05 Valid work not advancing | 47/47 | **OPEN** |
 | FC-06 Unvalidated tutor output | diagram + geometry carts | **PARTIAL** |
 | FC-07–FC-09 Affect, leaks, progress chip | 47/47 | **PARTIAL** / **OPEN** |
+
+**v7 feasible-gates checkpoint (2026-06-28):** Static guards GREEN, student launch 47/47 GREEN, idle breadth 6/6 GREEN, server on 3199 verified OK; simulator student plane header + LLM fallback. Full 81/81 + 27/27 externally blocked by sim time/volume (Ollama tutor slow for 81 runs; repeated 300s timeouts; latest artifact 2026-06-28T20-58-35.json at 0/81, no passing artifact). Stop on full runs. No v7 readiness claim. Feasible gates only verified GREEN per plan. See debug baseline Current Status - Read First and ACs.
 | FC-10 Wrong verification plane | release process | **OPEN** |
 
 **Exemplar incidents:** INC-001 `s3q05` PARTIAL · INC-002/003 `s4q17` PARTIAL (L3 replay GREEN); partner UI manual bar remains.

@@ -16,7 +16,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 
 ## Current Version: 6.6.1 — June 2026
 
-**v7 checkpoint (feasible gates):** Static, launch 47/47, idle 6/6 GREEN; server 3199 verified; full 81/81 externally blocked by sim time/volume (no passing artifact, stop full runs per plan). See debug baseline Current Status.
+**v7 checkpoint (feasible gates):** Static guards pass, with MAESTRO_URL=3199 student launch 47/47 GREEN and idle breadth 6/6 GREEN; server health OK on 3199; simulator.js uses X-Maestro-Response-Plane: 'student' + LLM-failure fallback. Latest artifact 2026-06-28T20-58-35.json at 0/81 (timeouts); open registry 0/27; docs explicitly record: feasible gates (static/launch/idle/server) GREEN, full 81/81 + 27/27 externally blocked by sim time/volume (Ollama slow, 300s timeouts, no passing artifact), stop on full runs, v7 contract items feasible now verified without declaring readiness. See debug/sec4-english-simulator-baseline-2026-06-10.md § "Current Status - Read First".
 
 ---
 
