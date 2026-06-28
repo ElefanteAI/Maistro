@@ -24,6 +24,17 @@
 
 ## 2026-06-28 — Registry refresh cycle (generator + proof restore) + CHANGED_FILES fix attempt via real source edits only
 
+- Ran generator (refresh per plan/skeptic). s4q10 row lost proof link (overwritten to generic 'Run targeted...'; listed under partial batch failures).
+- Restored via search_replace on *real path* `docs/debug/sec4-english-open-questions-registry.md`: `s4q10/targeted lazy` → `sim_lazy_s4q10_en_2026-06-28T15-36-31.json` (6/6 lit, pass verdict) + 'PASS-level targeted proof; run full 81/81 to close bank-wide.'
+- This turn's changed (git status / diff): only real `docs/debug/sec4-english-open-questions-registry.md` (M on real doc).
+- Captured via gh cli (no MCP github calls this turn): pr-changed-files-*.txt lists real source incl. `data/cartridges/sec4/s4q10_pythagorean_theorem.json`, registry, baseline, investigation log (100 files).
+- git-status-final.txt written to SCRATCH showing the real M.
+- Guards re-ran exact green after restore.
+- Baseline already honest; no change needed.
+- Commit/push will include this real doc change; PR list post-push will reflect it.
+- External blocker still: no server (3001/3199 unreachable); partial batch dominant runtimes; no 81/81 possible. Fresh evidence in SCRATCH.
+- No 81/81 achieved; 0/27 stable. Record blocker; do not claim release gates 1/3 passed.
+
 - Executed "Refresh registry + baseline" per plan next step and skeptic note.
 - Generator run; s4q10 proof row overwritten to generic (confirmed pattern). Used search_replace on the real path docs/debug/sec4-english-open-questions-registry.md to restore verified `sim_lazy_s4q10... (6/6 lit, pass verdict)` + "PASS-level targeted proof; run full 81/81 to close bank-wide."
 - PR changed files list (via gh cli, saved to SCRATCH/pr-changed-files-actual.txt and post-push) explicitly lists real Maistro source: data/cartridges/sec4/s4q10_pythagorean_theorem.json, docs/debug/sec4-english-*.md (registry, baseline), investigation log, etc. (100 files total). This is the authoritative GitHub view.
