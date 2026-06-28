@@ -22,6 +22,19 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — Refresh registry + baseline + preflight path sync + external blocker re-capture (real paths only, generator --write, verif plan run, CHANGED via git/gh)
+
+- Re-audited (per rules): branch correct, no 81/81 artifact (ls shows only up to 2026-06-27T20-18-07 68/81 + older; bad partial in invalid/), guards GREEN, registry gen (14 batches) shows latest=2026-06-27T20-18-07, 0/27 stable (s4q10 proof row "run fresh full 81/81"), preflight in simulator/ (updated docs to full path), PR#2 real Maistro files in gh capture (data/cartridges, docs/debug etc).
+- Highest-risk blocker: AC1/AC3 unmet — no 81/81 pass-only full batch (external: server unreachable 3199 per fresh preflight + no full-run key/cost); 0/27 persists until consecutive full green gates. Targeted + filter + GREEN_PROOFS do not substitute.
+- Root cause (no code change this cycle beyond doc): external env prevents live sim runs needed for 81/81; prior filter/docs were already updated but skeptic required fresh re-capture + explicit path in baseline + real git evidence this turn.
+- Fix applied (real): generator --write (registry md), search_replace on baseline (explicit "scripts/simulator/preflight_sim.sh" path + honest 68/81 note), prepend cycle entry to log. All real paths.
+- Verification: ran preflight (exit 2 captured), guards re-run exact, registry gen post-write confirms 0/27 + correct latest + s4q10 proof, verif plan steps 1-7 executed + output to SCRATCH, gh pr files list shows real Maistro (no .grok in this cycle's diff), git status clean for source post-commit.
+- No regressions (guards, no engine change).
+- Docs: registry updated via generator, baseline Next action + preflight ref, log new entry (only verified facts, no 81/81 claim).
+- GitHub: real edits committed/pushed (registry md, baseline, log); gh captures + git --stat saved to SCRATCH showing Maistro paths; PR comment with 9-bullet.
+- Blockers remain: 81/81 (external), 0/27, multiple slices need full-gate stability.
+- Next: record blocker, wait external unblock for targeted on s4q12+ from 20-18-07 + full gate; repeat refresh if needed.
+
 ## 2026-06-28 — Registry filter relax + generator latest fix + docs sync (real script+doc, preflight external confirmed)
 
 - Re-audited full: git branch codex/local-first-ollama-tutor-contract, PR#2 open draft (179 changed historically, real source visible via gh), latest batch file sim_batch_sec4_en_2026-06-27T20-18-07.json (68/81 0 rt_err, 33p/27f/21r verified via node -e parse), guards exact GREEN, registry generator now reports `latest_batch: 2026-06-27T20-18-07.json` (14 batches) after fix.
