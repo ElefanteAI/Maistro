@@ -226,12 +226,12 @@ const s4q11 = JSON.parse(
 // cross-cartridge structural (AC1/AC3) exercised on s4q06 (sine) + s4q11 (solve) via shared libs
 if (typeof sineLawSetupEvidence === 'function' && s4q06.concepts.recalls_sine_law?.proportion_validation) {
   const pairs06 = s4q06.concepts.recalls_sine_law.proportion_validation.pairs;
-  console.assert(sineLawSetupEvidence('BC / sin(A) = 128 / sin(126°)', pairs06) === true, 's4q06 sine pair structural');
-  console.assert(sineLawSetupEvidence('120/sinA = 128/sin126', pairs06) === true, 's4q06 natural sine setup');
+  assert.equal(sineLawSetupEvidence('BC / sin(A) = 128 / sin(126°)', pairs06), true, 's4q06 sine pair structural');
+  assert.equal(sineLawSetupEvidence('120/sinA = 128/sin126', pairs06), true, 's4q06 natural sine setup');
 }
 if (typeof solveRelationEvidence === 'function' && s4q11.concepts.isolates_cos_a?.proportion_validation) {
-  console.assert(solveRelationEvidence('cos(A) = 193/210', s4q11.concepts.isolates_cos_a.proportion_validation) === true, 's4q11 solve cos structural');
-  console.assert(solveRelationEvidence('cos a ≈ 0.919', s4q11.concepts.isolates_cos_a.proportion_validation) === true, 's4q11 numeric solve relation');
+  assert.equal(solveRelationEvidence('cos(A) = 193/210', s4q11.concepts.isolates_cos_a.proportion_validation), true, 's4q11 solve cos structural');
+  assert.equal(solveRelationEvidence('cos a ≈ 0.919', s4q11.concepts.isolates_cos_a.proportion_validation), true, 's4q11 numeric solve relation');
 }
 const s4q01 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q01_perpendicular_lines.json', import.meta.url), 'utf8')
@@ -280,14 +280,14 @@ if (typeof trigRatioSolvedFormEvidence === 'function' && s4q09.concepts.calculat
   );
 }
 if (typeof solveRelationEvidence === 'function' && s4q24.concepts.solves_equation.proportion_validation) {
-  console.assert( solveRelationEvidence("x = 5 / sin(30)", s4q24.concepts.solves_equation.proportion_validation) === true , "s4q24 solve_relation exercised" );
+  assert.equal( solveRelationEvidence("x = 5 / sin(30)", s4q24.concepts.solves_equation.proportion_validation) , true , "s4q24 solve_relation exercised" );
 }
 
 // varied natural wording tests for product (AC1, no keyword bloat)
 if (typeof productFormulaEvidence === 'function' && s4q18.concepts.area_JNP.proportion_validation) {
-  console.assert( productFormulaEvidence('the area of JNP is half of jp times np times sine of 20 degrees', s4q18.concepts.area_JNP.proportion_validation) === true , 'natural phrasing half * sin of' );
-  console.assert( productFormulaEvidence('area JNP = 0.5 * JP * NP * sin(20)', s4q18.concepts.area_JNP.proportion_validation) === true , '0.5 variant' );
-  console.assert( productFormulaEvidence('area is 1/2 jp np sin20 for JNP', s4q18.concepts.area_JNP.proportion_validation) === true , 'commuted natural' );
+  assert.equal( productFormulaEvidence('the area of JNP is half of jp times np times sine of 20 degrees', s4q18.concepts.area_JNP.proportion_validation) , true , 'natural phrasing half * sin of' );
+  assert.equal( productFormulaEvidence('area JNP = 0.5 * JP * NP * sin(20)', s4q18.concepts.area_JNP.proportion_validation) , true , '0.5 variant' );
+  assert.equal( productFormulaEvidence('area is 1/2 jp np sin20 for JNP', s4q18.concepts.area_JNP.proportion_validation) , true , 'commuted natural' );
 }
 const s4q18AreaVtsEn = s4q18.concepts.area_VTS.evidence_keywords.en;
 const s4q18AreaVtsMisconceptions = Object.keys(s4q18.concepts.area_VTS.misconceptions || {});

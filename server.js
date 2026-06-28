@@ -1854,6 +1854,10 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   const [conceptId, concept] = getNextBlockedConcept(cart, session);
+  if (conceptId && concept && shouldPreferComputeNudge(concept, message, cart, conceptId)) {
+    const n = buildProportionComputeNudge(cart, conceptId, locale);
+    if (n) return n;
+  }
   const lowerMessage = message.toLowerCase();
   const anchors = cart.conversation_anchors || {};
   const conceptDesc = concept ? (t(concept.description) || conceptId || '') : '';
