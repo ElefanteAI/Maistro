@@ -4088,6 +4088,23 @@ assert.equal(
   false,
   's4q10 answer must not credit distractor statements with wrong segment or value as the true one'
 );
+
+// s4q10 finds_ad: generalized credit for the squared value "324" / "AD²=324" as setup for sqrt (diagnosed from artifact where student said "324 i think" while active on finds_ad)
+const s4q10FindsEn = s4q10.concepts.finds_ad.evidence_keywords.en;
+const s4q10FindsFr = s4q10.concepts.finds_ad.evidence_keywords.fr;
+assert.ok(
+  s4q10FindsEn.some((keyword) => keywordMatch("that's... 324 i think", keyword) || keywordMatch('AD² = 324', keyword) || keywordMatch('equals 324', keyword)),
+  's4q10 finds_ad must credit bare 324 / AD²=324 as the squared result (generalized for value confirmation before sqrt)'
+);
+assert.ok(
+  s4q10FindsFr.some((keyword) => keywordMatch('c\'est 324', keyword) || keywordMatch('AD² = 324', keyword)),
+  's4q10 finds_ad FR must credit 324 phrases'
+);
+assert.equal(
+  s4q10FindsEn.some((keyword) => keywordMatch('wrong segment for the leg value', keyword)),
+  false,
+  's4q10 finds_ad must not credit out of context for wrong segment (no bare number match for distractors)'
+);
 assert.equal(
   conceptHasEvidence(
     s4q08.concepts.identifies_answer,

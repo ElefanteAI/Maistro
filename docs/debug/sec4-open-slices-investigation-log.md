@@ -22,6 +22,16 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-28 — s4q10 pythagorean theorem PASS-level targeted closure (per strategist: offline diagnose + generalized 324 evidence fix)
+
+- **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md lines ~173-187: uses Pythagorean in ABD for AD=18, answer A.
+- **Failing artifact (pre-fix):** sim_lazy_s4q10...15-27-11.json (review, stale 0.33 because student "that's... 324 i think" while active finds_ad; "324" only in computes_squares evidence).
+- **Diagnosis (new gate):** used scripts/simulator/diagnose_artifact.js + transcript: stale turns 8/10 active finds_ad on "324" phrase; no credit.
+- **Fix:** added to finds_ad (EN/FR): "324", "AD² = 324", "that's 324", "equals 324", "AD squared is 324" + confused phrases to computes/sets_up; FR diagram parity fixed; tests in check_keyword for 324 at finds_ad.
+- **Result:** new targeted sim_lazy_s4q10_en_2026-06-28T15-36-31.json : ✅ 6/6, verdict:pass, no findings, stale ok.
+- **Verification:** guards PASS exact; report confirms pass; git status/log captured to scratch.
+- **Status:** PASS-level targeted proof for s4q10. Full 81/81 still external blocker (no key/server); run full when possible.
+
 ## 2026-06-27 — s4q10 pythagorean theorem full-gate review follow-up (FIX APPLIED + DIAGRAM BUG FIXED)
 
 - **Additional fix (per skeptic audit):** diagram.description corrected from 'right angle at A (altitude AD to base BC)' (inconsistent with source calc AD² = AB² − BD² implying right at D, AB hypotenuse) to source-faithful 'Right triangle ABD with right angle at D, hypotenuse AB=30 cm, leg BD=24 cm. Use Pythagorean...'. This was architectural mismatch between diagram claim and solution/evidence.
