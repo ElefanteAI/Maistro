@@ -11,8 +11,8 @@
     "fr": "10. Le diagramme suivant est donné.\n\nLequel des énoncés suivants est vrai?\n\nA) m AD = 18 cm\nB) m AC = 13,5 cm\nC) m AC = 18 cm\nD) m CD = 22,5 cm"
   },
   "strategy_overview": {
-    "en": "Use the Pythagorean theorem to find AD, then apply metric relations (altitude to hypotenuse) to find AC and CD. Evaluate each statement to find the one that is true.",
-    "fr": "Utilise le théorème de Pythagore pour trouver AD, puis applique les relations métriques (hauteur relative à l'hypoténuse) pour trouver AC et CD. Évalue chaque énoncé pour déterminer lequel est vrai."
+    "en": "Use the Pythagorean theorem in right triangle ABD to find AD, then match AD = 18 cm to the true statement.",
+    "fr": "Utilise le théorème de Pythagore dans le triangle rectangle ABD pour trouver AD, puis associe AD = 18 cm à l'énoncé vrai."
   },
   "final_answer": "A",
   "solution_path": [
@@ -29,16 +29,8 @@
       "fr": "Étape 3 : AD = √324 = 18 cm → L'énoncé A est VRAI"
     },
     {
-      "en": "Step 4: Check B and C: Using metric relations, AC = AD²/AB = 324/30 = 10.8 cm (neither 13.5 nor 18)",
-      "fr": "Étape 4 : Vérifier B et C : À l'aide des relations métriques, AC = AD²/AB = 324/30 = 10,8 cm (ni 13,5 ni 18)"
-    },
-    {
-      "en": "Step 5: Check D: CD = BD²/AB = 576/30 = 19.2 cm (not 22.5)",
-      "fr": "Étape 5 : Vérifier D : CD = BD²/AB = 576/30 = 19,2 cm (pas 22,5)"
-    },
-    {
-      "en": "Step 6: Only statement A is true",
-      "fr": "Étape 6 : Seul l'énoncé A est vrai"
+      "en": "Step 4: Only statement A matches AD = 18 cm",
+      "fr": "Étape 4 : Seul l'énoncé A correspond à AD = 18 cm"
     }
   ],
   "global_config": {
@@ -47,8 +39,8 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Welcome! Look at the diagram carefully.\n\n**Task**: Determine which measurement statement about the triangle is TRUE.\n\n**Strategy**: Use the Pythagorean theorem and metric relations to find missing sides, then check each option.\n\nFirst question: Which side is the hypotenuse?",
-      "fr": "Bienvenue! Examine le diagramme attentivement.\n\n**Tâche** : Détermine quel énoncé de mesure à propos du triangle est VRAI.\n\n**Stratégie** : Utilise la relation de Pythagore et les relations métriques pour trouver les côtés manquants, puis vérifie chaque option.\n\nPremière question : Quel côté est l'hypoténuse?"
+      "en": "Welcome! Look at the diagram carefully.\n\n**Task**: Determine which measurement statement about the triangle is TRUE.\n\n**Strategy**: Use the Pythagorean theorem in right triangle ABD to find AD, then match that result to the answer choices.\n\nFirst question: In triangle ABD, which side is the hypotenuse?",
+      "fr": "Bienvenue! Examine le diagramme attentivement.\n\n**Tâche** : Détermine quel énoncé de mesure à propos du triangle est VRAI.\n\n**Stratégie** : Utilise la relation de Pythagore dans le triangle rectangle ABD pour trouver AD, puis associe ce résultat aux choix de réponse.\n\nPremière question : Dans le triangle ABD, quel côté est l'hypoténuse?"
     },
     "novice_scaffold": {
       "opening": {
@@ -56,8 +48,8 @@
         "fr": "Une application de la relation de Pythagore résout ce problème."
       },
       "first_question": {
-        "en": "**AB = 30 is the hypotenuse, BD = 24 is one leg. Write: AD² = 30² − 24². What is 30²?**",
-        "fr": "**AB = 30 est l'hypoténuse, BD = 24 est une cathète. Écris : AD² = 30² − 24². Que vaut 30²?**"
+        "en": "**In right triangle ABD, the right angle is at D. Which side is opposite that right angle: AB, BD, or AD?**",
+        "fr": "**Dans le triangle rectangle ABD, l'angle droit est en D. Quel côté est opposé à cet angle droit : AB, BD ou AD?**"
       },
       "options": {
         "en": "Compute 30 × 30, then 24 × 24, then subtract.",
@@ -225,7 +217,13 @@
           "biggest",
           "ab is",
           "longest one",
-          "ab looks"
+          "ab looks",
+          "opposite the right angle",
+          "opposite D",
+          "opposite d is ab",
+          "ab is opposite",
+          "side opposite d",
+          "across from d"
         ],
         "fr": [
           "hypoténuse",
@@ -238,7 +236,11 @@
           "le plus grand",
           "ab est",
           "le plus long",
-          "ab semble"
+          "ab semble",
+          "opposé à l'angle droit",
+          "opposé à D",
+          "opposé à d est ab",
+          "ab est opposé"
         ]
       },
       "depends_on": [],
@@ -413,29 +415,49 @@
           "option a",
           "statement a",
           "answer a",
-          "18",
           "ad = 18",
           "ad is 18",
           "thats it",
           "that's it",
           "choice a",
-          "m ad = 18"
+          "m ad = 18",
+          "a is true",
+          "a is the true",
+          "the true statement is a",
+          "a matches",
+          "a) m ad",
+          "statement a says ad"
         ],
         "fr": [
           "a",
           "choix a",
           "énoncé a",
           "réponse a",
-          "18",
           "ad = 18",
           "ad est 18",
           "c'est ça",
           "c'est ça",
           "choix a",
-          "m ad = 18"
+          "m ad = 18",
+          "a est vrai",
+          "l'énoncé vrai est a"
         ]
       },
       "validation_pattern": "\\b[Aa]\\b",
+      "misconceptions": {
+        "option_b_ac_13_5": {
+          "en": "B is about AC, not AD. Our calculation gives AD = 18 cm, which matches A.",
+          "fr": "B concerne AC, pas AD. Notre calcul donne AD = 18 cm, ce qui correspond à A."
+        },
+        "option_c_ac_18": {
+          "en": "C claims AC = 18 cm, but the result from Pythagorean on ABD is AD = 18 cm. Choose A.",
+          "fr": "C dit AC = 18 cm, mais le résultat du théorème sur ABD est AD = 18 cm. Choisis A."
+        },
+        "option_d_cd_22_5": {
+          "en": "D claims CD = 22.5 cm. The matching true statement for AD = 18 cm is A.",
+          "fr": "D dit CD = 22,5 cm. L'énoncé vrai correspondant à AD = 18 cm est A."
+        }
+      },
       "auto_celebrate": {
         "en": "Correct! m AD = 18 cm. Fun fact: 18-24-30 is the 3-4-5 triple multiplied by 6!",
         "fr": "Correct! m AD = 18 cm. Fait amusant : 18-24-30, c'est le triplet 3-4-5 multiplié par 6!"

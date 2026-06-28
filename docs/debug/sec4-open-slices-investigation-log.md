@@ -22,6 +22,19 @@
 | `normal×s4q26` | passed in `00-43-18` | hammer `20-06-54` | CLOSED |
 | `lazy×s4q26` | passed in `00-43-18` | hammer `21-53-36` | CLOSED |
 
+## 2026-06-27 — s4q10 pythagorean theorem full-gate review follow-up (FIX APPLIED)
+
+- **Source artifact:** Documentation/Secondary4/Sec 4 Math SO Solutions.md ( **10.** "Let’s use the Pythagorean Theorem to determine ... AD = √324 = 18 **ANSWER: A**" ); no metric relations used for this statement (metric for other Qs).
+- **Failing artifact:** `sim_batch_sec4_en_2026-06-27T20-18-07.json` (lazy:review 6/6; normal:review 6/6 per registry); recent targeted attempts showed review.
+- **Root-cause categories:** SOURCE_DRIFT (cartridge strategy included metric relations/altitude not present in this Q's source); EVIDENCE_OVER_CREDIT (bare "18", "AD" could match distractors "m AC =18"); EVIDENCE_EXTRACTION_MISS (hypotenuse evidence missed "opposite right angle at D / opposite D"); STALE_ACTIVE_STEP / GENERIC_FALLBACK_LOOP (review verdicts from distractor explanations or non-matching).
+- **Exact failing behavior:** tutor brought metric for AC/CD or loose "18" credit led to review despite concept lit on AD=18; distractors not blocked as false.
+- **Logic-level fix:** Made strategy/solution source-faithful (pythag in ABD for AD only); generalized hypotenuse evidence with "opposite the right angle at D", "opposite D"; strengthened answer evidence for "A is the true statement", "statement a says ad =18", "m AD =18"; added misconceptions for B/C/D distractors. Used existing supported fields where appropriate. Added pos/neg tests.
+- **Positive regressions:** hypot "opposite D" matches; "A is the true" / "ad=18" for answer.
+- **Negative regressions:** distractor "C m AC =18 is true" does not light answer.
+- **Verification:** node scripts/check_keyword_matching.js → "Keyword matching probe passed (88 cases)."; node scripts/verify-tutor-claim-guard.js → "TUTOR CLAIM GUARD: GREEN"; git diff --check clean; local unit on evidence.
+- **Status:** Fix applied. s4q10 now has targeted proof intent; run full targeted when server+key. Full Sec4 RED. Does not declare v7 ready.
+- **Files:** data/cartridges/sec4/s4q10_pythagorean_theorem.json , scripts/check_keyword_matching.js , investigation-log.md
+
 ## 2026-06-27 — s4q09 tangent-ratio full-gate review/fail follow-up (CLOSED)
 
 - **Source artifact:** `Documentation/Secondary4/Sec 4 Math SO Solutions.md` lines 151-164. Source route: use triangle ABD, `tan 31 = x/5`, so `x ≈ 3`; option B (`m BD ≈ 3 cm`) is true.

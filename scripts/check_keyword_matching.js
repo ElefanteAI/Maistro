@@ -4068,6 +4068,26 @@ assert.equal(
   false,
   's4q08 identifies_answer must not credit a neutral answer-choice listing'
 );
+
+// s4q10 pythagorean (generalized): hypotenuse evidence accepts "opposite right angle at D"; answer credits A as true statement for AD=18; does not credit distractors "AC=18" or B/C/D
+const s4q10 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec4/s4q10_pythagorean_theorem.json', import.meta.url), 'utf8')
+);
+const s4q10HypEn = s4q10.concepts.identifies_hypotenuse.evidence_keywords.en;
+assert.ok(
+  s4q10HypEn.some((keyword) => keywordMatch('side opposite the right angle at D is AB', keyword) || keywordMatch('opposite D is AB', keyword)),
+  's4q10 hypotenuse evidence should accept opposite right angle / D phrasing (generalized pythagorean)'
+);
+const s4q10AnsEn = s4q10.concepts.identifies_answer.evidence_keywords.en;
+assert.ok(
+  s4q10AnsEn.some((keyword) => keywordMatch('A is the true statement', keyword) || keywordMatch('statement a says ad = 18', keyword)),
+  's4q10 answer evidence should credit A as the true matching statement'
+);
+assert.equal(
+  s4q10AnsEn.some((keyword) => keywordMatch('C m AC = 18 is true', keyword) || keywordMatch('B is correct AC', keyword)),
+  false,
+  's4q10 answer must not credit distractor statements with wrong segment or value as the true one'
+);
 assert.equal(
   conceptHasEvidence(
     s4q08.concepts.identifies_answer,
