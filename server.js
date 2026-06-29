@@ -1811,8 +1811,9 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
         return `You calculated ${finalExpr}. You said option ${said}, but let's carefully compare your result to the options. Which one matches?`;
       }
       // Prompt for option if not yet identified
-      if (!session.conceptStates?.identifies_answer || session.conceptStates.identifies_answer !== 'LIT') {
-        return `You calculated ${finalExpr}. Now, which of the options A, B, C or D matches your result?`;
+      const answerConceptId = Object.keys(cart?.concepts || {}).find(id => isAnswerConceptId(id));
+      if (answerConceptId && (!session.conceptStates?.[answerConceptId] || session.conceptStates[answerConceptId] !== 'LIT')) {
+        return `You calculated ${finalExpr}. Now, which option matches your result?`;
       }
     }
   }
