@@ -108,6 +108,8 @@ The redactor must never emit vague/orphaned placeholders such as "that result" f
 
 This rule applies across all procedural math (trig setups, proportions, equations, perimeters, areas, etc.). It is enforced in lib/leakage-redaction.js + session-orchestrator + server paths, with regression coverage in scripts/check_keyword_matching.js. Bank-wide audits confirm zero earned-expression redaction failures.
 
+For multiple-choice questions, the "identifies_answer" (or similar) concept requires the student to match their computed result to the correct option letter (via validation_pattern or letter affirmation without contradiction). The tutor explicitly compares the student's result (using earned values from prior steps) to the options A/B/C/D and corrects misidentifications (e.g. "you got 10x² + 18x + 4, which matches B not D"). Only credits on correct match; uses misconceptions for wrong choices. Added guard in server.js to force comparison prompt when final expression is produced. Prevents premature mastery or unhelpful repeats. See server.js MC logic and concept-evidence studentMatchesFinalAnswer + messageContradicts.
+
 This addresses the root cause of shallow tutor responses: treating all guardrail strings as static bans instead of respecting earned state from the concept tracker.
 
 ---

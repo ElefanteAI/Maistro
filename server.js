@@ -22,7 +22,7 @@ import {
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
-import { normalizeUnicode, keywordMatch, numericValueMatch, stripInternalTrackerLanguage } from './lib/matching.js';
+import { normalizeUnicode, keywordMatch, numericValueMatch, stripInternalTrackerLanguage, leakagePhraseMatch } from './lib/matching.js';
 import {
   conceptHasEvidence,
   downstreamImplicationParentIds,
@@ -58,6 +58,13 @@ import { studentProgressLabel, defaultInputAffordances, humanizeConceptId } from
 import { buildStudentOpening } from './lib/student-opening.js';
 import { buildTutorPrompt } from './lib/tutor-prompt.js';
 import { redactPreMasteryLeakage } from './lib/leakage-redaction.js';
+import {
+  extractFinalAnswerExpression,
+  finalAnswerLetter,
+  messageContradictsCartFinalOption,
+  affirmedMcOptionLetters,
+  studentMatchesFinalAnswer,
+} from './lib/concept-evidence.js';
 
 import {
   buildDistressReply,
@@ -1782,6 +1789,32 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       COPY.allUnlocked(session.totalConcepts),
       COPY.sessionDone,
     ].join('\n\n');
+  }
+
+  // For questions with multiple choice options (final answer letter), if the student has produced the correct final expression,
+  // carefully compare to the options and correct if they name the wrong one. Use the student's own result.
+  // This ensures we point out mismatches (e.g. "you said D but your result matches B") and guide comparison.
+  const mcLetter = finalAnswerLetter(cart, locale);
+  if (mcLetter) {
+    const finalExpr = extractFinalAnswerExpression(cart, locale);
+    const hasCorrectExpr = finalExpr && (studentMatchesFinalAnswer(cart, message, locale) || keywordMatch(message, finalExpr) || leakagePhraseMatch(message, finalExpr));
+    if (hasCorrectExpr) {
+      if (messageContradictsCartFinalOption(cart, message, locale)) {
+        const affirmed = affirmedMcOptionLetters(message);
+        const said = affirmed.length ? affirmed[affirmed.length - 1].letter : '';
+        const answerNode = Object.entries(cart?.concepts || {}).find(([id]) => isAnswerConceptId(id))?.[1];
+        const mis = answerNode?.misconceptions?.[said?.toUpperCase()];
+        if (mis) {
+          const fb = pick(mis, locale).value || pick(mis, 'en').value || '';
+          return fb + `\n\nYou calculated ${finalExpr}. That matches option ${mcLetter}.`;
+        }
+        return `You calculated ${finalExpr}. You said option ${said}, but let's carefully compare your result to the options. Which one matches?`;
+      }
+      // Prompt for option if not yet identified
+      if (!session.conceptStates?.identifies_answer || session.conceptStates.identifies_answer !== 'LIT') {
+        return `You calculated ${finalExpr}. Now, which of the options A, B, C or D matches your result?`;
+      }
+    }
   }
 
   const [conceptId, concept] = getNextBlockedConcept(cart, session);

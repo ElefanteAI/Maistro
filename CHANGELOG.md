@@ -22,6 +22,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - **Documentation consolidation**: Evidence system docs centralized in architecture.md (structural first, stateful leakage, spec-driven). Other docs (PRDs, planning) now reference it to eliminate redundancy. Updated examples, removed outdated "that result" phrasing in cartridges and internal strings where tutor-facing.
 - **Tests & invariants**: Added/updated regression in `scripts/check_keyword_matching.js` for earned-intermediate protection and "no vague placeholders". `node scripts/check_keyword_matching.js` green.
 - **Student feedback addressed (from live logs)**: Fixed confusing redaction in algebra/trig setups (s3q05 etc.). Once mastered, use the value; remain agnostic on unearned. Shallow keyword reliance reduced in favor of structural verification for production scale.
+- **MC option identification now compares results properly**: For questions like S3Q05, when student produces the final expression, tutor now carefully compares to A/B/C/D options and points out mismatches (e.g. "you got 10x²+18x+4 which is B, not D"). Added logic to prompt comparison using earned result, correct wrong letters via misconceptions, and only credit "identifies_answer" on correct option. Prevents premature mastery or unhelpful repeats. Updated cartridge to require choice letter. Documented in architecture.md.
 
 See `lib/leakage-redaction.js`, `lib/proportion-evidence.js`, `lib/concept-evidence.js`, `server.js`, `session-orchestrator.js`.
 
