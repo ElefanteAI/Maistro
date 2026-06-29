@@ -3,7 +3,7 @@
 > **Question answered:** What is this repo, current shipped facts, rules for agents, and where to look next?
 > **Primary consumer:** AI coding assistants (Hermes, Claude Code, Copilot) and humans loading it as context.
 > **Loading model:** trigger-first (loaded in agent context/prompt).
-> **Authority + Verify:** This file + cross-refs. Canonical rules and truth in `.github/skills/maestro-v6/SKILL.md`. Routing map: `docs/README.md`. Overview: `README.md`. Static guards: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`. Evidence facts below reflect structural math understanding.
+> **Authority + Verify:** This file + cross-refs. See SKILL.md (rules/truth), docs/README.md (map), README.md (overview). Guards: node scripts/check_keyword_matching.js + verify-tutor-claim-guard.js. Evidence: structural (hasProportionSetupEvidence, snapshotBlockedStepTurn).
 
 If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this repo, read this first. It is the smallest sufficient brief to avoid re-deriving decisions.
 

@@ -8,7 +8,7 @@ description: 'Use when creating, editing, auditing, or debugging MAESTRO cartrid
 > **Question answered:** Exact rules, current truth, and procedures for editing/auditing MAESTRO (cartridges, docs, launchers).
 > **Primary consumer:** Loaded agents (Copilot etc.) and developers.
 > **Loading model:** trigger-first (via skill file).
-> **Authority + Verify:** This file owns rules/protocols/current truth. Cross-ref docs/README.md for placement; AGENTS.md for agent brief; architecture.md/cartridges.md for evidence (structural via hasProportionSetupEvidence, snapshotBlockedStepTurn, lib/proportion-evidence.js etc; declarative primary). Run `node scripts/check_keyword_matching.js` + `verify-tutor-claim-guard.js`.
+> **Authority + Verify:** This file owns rules/current truth. See docs/README.md (placement), AGENTS.md (brief), architecture.md/cartridges.md (structural: hasProportionSetupEvidence + snapshotBlockedStepTurn + libs; declarative primary). Guards: node scripts/check_keyword_matching.js + verify-tutor-claim-guard.js.
 
 Purpose: canonical rules for editing MAESTRO.
 

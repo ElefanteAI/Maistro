@@ -3,7 +3,7 @@
 > **Question answered:** High-level overview, quick start, and routing to details for MAESTRO (Socratic math tutor).
 > **Primary consumer:** Any entrant (users, devs, agents).
 > **Loading model:** route-first (first doc read).
-> **Authority + Verify:** High-level door. Detailed rules and current truth in .github/skills/maestro-v6/SKILL.md; map in docs/README.md; evidence (structural) in docs/technical/architecture.md + cartridges.md (shared libs primary: hasProportionSetupEvidence, snapshotBlockedStepTurn etc.). Guards and install docs linked below.
+> **Authority + Verify:** High-level door. Rules/truth: .github/skills/maestro-v6/SKILL.md. Map: docs/README.md. Structural evidence: docs/technical/architecture.md + cartridges.md (hasProportionSetupEvidence, snapshotBlockedStepTurn; declarative primary). Guards linked below.
 
 **Math Assistive Engine for Socratic Tutoring and Reasoning Orchestration**
 

@@ -3,7 +3,7 @@
 > **Question answered:** Where is the authoritative doc for any MAESTRO question (agent or human)?
 > **Primary consumer:** Agents and developers needing the map.
 > **Loading model:** browse-first (read the index).
-> **Authority + Verify:** This file is authoritative for placement. Cross-ref to SKILL.md for rules, README.md for overview, architecture.md/cartridges.md for current structural evidence (shared-lib detectors: hasProportionSetupEvidence, snapshotBlockedStepTurn etc; declarative specs primary). Run guards for static health.
+> **Authority + Verify:** This file is authoritative for placement. See SKILL.md (rules), README.md (overview), architecture.md/cartridges.md (structural: hasProportionSetupEvidence + snapshotBlockedStepTurn; declarative primary). Run guards.
 
 This index is the **route-first surface** for MAESTRO documentation. It does not contain protocol or specification text — it routes the reader (or agent) to the smallest sufficient surface for their current need.
 
