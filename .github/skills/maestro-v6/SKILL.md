@@ -152,7 +152,7 @@ Rules:
 - Short keywords need boundary-safe matching.
 - Single factors or short math fragments are only valid evidence when boundary-safe and not reused by another step; prefer full source-valid factored forms.
 - Each concept should have multiple robust evidence phrases, not one brittle substring.
-- Prefer declarative validators over keyword expansion: `proportion_validation` (`sine_law`, `trig_ratio`), `rational_form_validation` (`factored_fraction`), `reject_bands`, `evidence_requires_numeric`, `evidence_implications`. Extend parsers in `lib/proportion-evidence.js` / `lib/concept-evidence.js`, not phrase lists.
+- Prefer declarative validators over keyword expansion for core math: `proportion_validation` (sine_law/trig_ratio/product_formula/solve_relation), `rational_form_validation`, `evidence_requires_numeric`. Shared lib: `hasProportionSetupEvidence`, `productFormulaEvidence`, `snapshotBlockedStepTurn` (tests real getNextBlocked + builders). Extend `lib/proportion-evidence.js` + `lib/concept-evidence.js`. Keywords secondary.
 - Known misconception keys are deterministic gates for blocked concepts. If a cloud tutor accepts a matched wrong route, fix the misconception routing or key before adding prompt prose.
 - Misconception keys must be phrase-specific wrong assertions. Do not use bare values or fragments if correct reasoning can mention them as givens, intermediates, or rejected alternatives.
 - For cancellation or simplification synthesis concepts, factorization-only work is not enough. Require explicit cancelled factors or the resulting simplified expression before crediting the synthesis.

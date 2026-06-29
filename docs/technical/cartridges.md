@@ -79,30 +79,18 @@ finds_option2_rule ──→ identifies_option2_cost
 
 The tutor cannot ask about costs until the student understands the rental rules. The comparison question comes last, only after both costs are understood. This sequencing is enforced automatically.
 
-### How Understanding is Detected
+### How Understanding is Detected (structural first)
 
-Several checks run in parallel -- **whichever fires first** advances the concept:
+Checks run in parallel; first valid wins. **Core math uses declarative + shared lib** (see architecture.md):
 
-1. **Keyword matching** -- the server checks the student's message against a curated list of evidence keywords. Works fully offline, always deterministic. Numbers use digit-boundary checks (so "16" won't accidentally match inside "160").
+- Setup without keyword lists: `proportion_validation` (sine_law, trig_ratio, product_formula, solve_relation) → `hasProportionSetupEvidence` / parsers in lib/proportion-evidence.js.
+- Numeric-required: setup → partial (clean nudge via shouldPreferComputeNudge + buildProportionComputeNudge); value completes.
+- Other: numeric_validation, rational_form_validation, validation_pattern, evidence_implications.
+- Test the shipped getNext + classify + nudge path: `snapshotBlockedStepTurn` (with buildSessionAtBlockedConcept).
 
-2. **Numeric validation** -- concepts can define `numeric_validation.expected` and `numeric_validation.tolerance` for computed intermediate values. The matcher reads localized number formats (`1 754`, `1,754`, `1754ish`) and advances the concept only when a number in the student's message is within tolerance. Optional `reject_bands` reject specific wrong-value bands even inside tolerance (lazy rounding). Set `evidence_requires_numeric: true` when only a computed value should light the concept.
+LLM judge is additive. Keywords are secondary fallback.
 
-3. **Proportion validation** -- declarative setup matchers in `lib/proportion-evidence.js`, configured per concept:
-   - `proportion_validation.type: "sine_law"` with `pairs` for side-angle pairing (S4Q17 sine-law setup).
-   - `proportion_validation.type: "trig_ratio"` with `fn`, `angle`, `numerator`, `denominator` for SOH-CAH-TOA setup (S4Q17 `finds_bc_and_ab` / `finds_ab`).
-   - Prefer extending these parsers over adding keyword phrases for proportion notation.
-
-4. **Rational form validation** -- `rational_form_validation.type: "factored_fraction"` for equivalent factored rational expressions (S4Q24).
-
-5. **Validation pattern** -- final-answer or tightly formatted concepts can use `validation_pattern` when regex evidence is safer than keyword evidence.
-
-6. **LLM-as-Judge** -- the AI evaluates the student's reasoning and appends a hidden structured judgment to its response. The server parses this and strips it before the student sees anything.
-
-7. **Evidence implications** -- cartridge-level `evidence_implications` can credit a parent setup concept when downstream child evidence appears in the same message (skip-ahead credit without engine hardcoding).
-
-**Evaluation rules baked into the AI**: A question ("is it inverse?") is not evidence. Repeating the tutor's words without adding reasoning does not count. Paraphrasing counts. Partial reasoning with correct direction counts.
-
-Numeric validation is evidence, so author it carefully. Do not set a tolerance so wide that nearby source givens, angles, option numbers, or common wrong paths can accidentally light the concept. For setup concepts, prefer formula/relationship evidence plus a narrow numeric tolerance, or require explicit keyword evidence with `llm_judge_requires_evidence` when over-credit is risky.
+Author declarative specs; extend lib/ parsers, not per-cartridge keyword bloat for core procedures. Numeric tolerances tight; setup evidence separate from result.
 
 ### Checkpoint Recovery
 

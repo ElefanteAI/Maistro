@@ -66,9 +66,7 @@ For direct Node development, `npm start` is still available, but it assumes the 
 | Provider | Model | Setup | Cost |
 |---|---|---|---|
 | **Ollama** (recommended local default) | `llama3.1:8b` | Installer installs/starts Ollama and blocks until the model is available | Free |
-| **DeepSeek** (development proof) | `deepseek-v4-flash` only | Add key in the UI after first launch, or set `MAESTRO_DEEPSEEK_API_KEY` before install | Provider pricing |
-| **OpenAI** (developer option) | `gpt-5.4-nano-2026-03-17` | Add key in the UI after first launch, or set `MAESTRO_OPENAI_API_KEY` before install | Provider pricing |
-| **xAI Grok** (developer option) | `grok-4.20-0309-non-reasoning`; `.env.example` sets `XAI_REASONING_EFFORT=none` | Add key in the UI after first launch, or set `MAESTRO_XAI_API_KEY` before install | Provider pricing |
+Provider details and current defaults: see [.github/skills/maestro-v6/SKILL.md § Current Repo Truth](.github/skills/maestro-v6/SKILL.md).
 | **OpenRouter** (legacy/optional router) | `deepseek/deepseek-v4-flash` | Set `MAESTRO_OPENROUTER_API_KEY` before install or in `.env` | Model/provider pricing |
 
 Switch providers at runtime via the UI dropdown — no restart needed.

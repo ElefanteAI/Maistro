@@ -39,21 +39,7 @@ Browser (SPA)              Express.js (server.js)                  LLM Provider
 
 Full endpoint contract: [docs/technical/api.md](../technical/api.md) (20 REST routes).
 
-### 1.1 LLM Providers (switchable at runtime via `/api/provider`)
-
-| Provider | Model | Use Case | Cost |
-|----------|-------|----------|------|
-| **Ollama** | `llama3.1:8b` (configurable) | Recommended local default, offline, cost control | Free |
-| **DeepSeek** | `deepseek-v4-flash` | Development proof / comparison while local models are benchmarked | Provider pricing |
-| **OpenAI** | `gpt-5.4-nano-2026-03-17` | Developer cloud option | Provider pricing |
-| **xAI Grok** | `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none` | Developer cloud option | Provider pricing |
-| **OpenRouter** | `deepseek/deepseek-v4-flash` | Legacy/optional cloud routing | Model/provider pricing |
-
-All providers are wired through the `openai` npm package with different `baseURL` values. Provider metadata lives in `data/providers/llm.json`; the active provider is stored in `let activeProvider` and switchable at runtime.
-
-**Circuit breaker**: After 3 consecutive cloud API failures, that provider is disabled → requests fall back to `buildLocalTutorReply()` until the provider is explicitly reset.
-
-**Thinking token cleanup**: Some models (e.g., Qwen3 via Ollama) emit `<think>...</think>` blocks. `cleanLLMResponse()` strips these before any downstream processing.
+LLM providers / current truth / circuit-breaker / cleanup: see [.github/skills/maestro-v6/SKILL.md § 1. Current Repo Truth](.github/skills/maestro-v6/SKILL.md) (canonical).
 
 ### 1.2 Session Management
 

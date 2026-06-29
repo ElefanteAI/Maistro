@@ -45,18 +45,18 @@ When a concept lights up, its dependents immediately become active. If a student
 
 MAESTRO uses deterministic evidence checks plus optional LLM judging to detect understanding. **All eligible checks run on every message. Any valid path can advance a concept unless that concept requires deterministic evidence.**
 
-### 1. Keyword Matching *(always on)*
+### Evidence (structural/shared-lib first)
 
-The server checks the student's message against a curated list of evidence keywords for each active concept. This works fully offline with no AI required. Key behaviors:
+Core math uses declarative specs + shared lib (not keyword bloat):
 
-- Numbers use digit-boundary matching — "16" won't accidentally match inside "160"
-- Short words (≤2 characters) use word-boundary matching
-- Unicode superscripts (x², x³) are normalized before matching
-- Ordinary-language `-ing` evidence accepts bounded common inflections, such as `increases` for `increasing`, without matching inside longer words
+- `hasProportionSetupEvidence` / `messageHasProportionForStep` for setup (trig_ratio, sine_law, product_formula, solve_relation).
+- `conceptHasEvidence` prioritizes structural; `evidence_requires_numeric` separates setup (partial/nudge) from numeric completion.
+- Test shipped path: `snapshotBlockedStepTurn` (getNextBlocked + classify + nudge builders).
+- Parsers live in `lib/proportion-evidence.js` (productFormulaEvidence etc), `lib/concept-evidence.js`, `lib/step-templates.js`.
 
-### Misconception Matching *(deterministic before cloud)*
+Keywords are legacy fallback. Cartridges declare `proportion_validation` etc. Extend lib parsers, not lists per Q.
 
-If the student's message matches a known misconception for a currently blocked concept, the server returns the cartridge's correction before calling the cloud LLM. This keeps known wrong routes deterministic across providers. The same misconception matching is also used by the local fallback response path.
+Misconceptions and numeric/validation patterns are deterministic. LLM is additive.
 
 ### 2. Numeric Validation and Validation Patterns *(always on when configured)*
 
