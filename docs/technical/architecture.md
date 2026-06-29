@@ -54,7 +54,9 @@ Core math uses declarative specs + shared lib (not keyword bloat):
 - Test shipped path: `snapshotBlockedStepTurn` (getNextBlocked + classify + nudge builders).
 - Parsers live in `lib/proportion-evidence.js` (productFormulaEvidence etc), `lib/concept-evidence.js`, `lib/step-templates.js`.
 
-Keywords are legacy fallback. Cartridges declare `proportion_validation` etc. Extend lib parsers, not lists per Q.
+Keywords are legacy fallback only. The production direction is spec-driven structural verification: cartridges declare `proportion_validation`, `numeric_validation`, `rational_form_validation` etc.; the shared libs (proportion-evidence.js, concept-evidence.js) parse student claims and verify the mathematical relationship against the spec + diagram facts. This avoids per-question text arms races and scales to the bank.
+
+See "Earned Evidence Rule" below for how lit concepts make their values/expressions available to the tutor without redaction.
 
 Misconceptions and numeric/validation patterns are deterministic. LLM is additive.
 
@@ -96,7 +98,17 @@ MAESTRO enforces strict **anti-leakage** rules across every surface:
 | **Tutor opening** | Topic orientation + one question | Solving strategy, measurements, answer |
 | **API responses** | Concept descriptions | Keywords, solutions, guardrails, answers |
 
-The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly. Before all concepts are mastered, the server also redacts configured leakage phrases and obvious final-answer option references from visible tutor text as a deterministic safety net. Numeric intermediate phrases tied to a `numeric_validation` concept are no longer treated as leakage after that concept is already lit; this keeps earned work from being counted as an answer leak while still catching premature numeric reveals.
+The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly. Before all concepts are mastered, the server also redacts configured leakage phrases and obvious final-answer option references from visible tutor text as a deterministic safety net.
+
+Leakage is **stateful**, not a static string ban. Once the student has lit the concept that owns an intermediate value, expression, or setup, that expression is no longer leakage; it is earned evidence and the tutor may use it to guide the next step. This applies to numeric validations, evidence keywords, and formula snippets attached to lit concepts. Example: before `finds_base_perimeter` is lit, `6x + 4` may be a protected intermediate; after that concept is lit, MAESTRO can say "use `(6x + 4)(x + 1)`" instead of hiding it. The redactor protects earned expressions as atomic chunks before applying future-answer redaction, so a forbidden substring inside earned work does not become a vague placeholder.
+
+**Earned Evidence Rule (core invariant):** Leakage redaction is stateful and concept-owned. Once a student has LIT the concept that produced an intermediate value, expression, setup, or numeric result, that expression is earned evidence. It must be preserved in tutor replies (the redactor protects it before pre-mastery redaction runs). The tutor can and should name and use it to guide the next step. It is no longer "leakage."
+
+The redactor must never emit vague/orphaned placeholders such as "that result" for earned work. Unearned future answers redact to pedagogically usable agnostic language such as "the expression to check" or "the statement to check." The system remains agnostic about unearned answers while using earned student work.
+
+This rule applies across all procedural math (trig setups, proportions, equations, perimeters, areas, etc.). It is enforced in lib/leakage-redaction.js + session-orchestrator + server paths, with regression coverage in scripts/check_keyword_matching.js. Bank-wide audits confirm zero earned-expression redaction failures.
+
+This addresses the root cause of shallow tutor responses: treating all guardrail strings as static bans instead of respecting earned state from the concept tracker.
 
 ---
 

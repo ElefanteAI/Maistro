@@ -22,7 +22,7 @@ import {
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
-import { normalizeUnicode, keywordMatch, numericValueMatch, leakagePhraseSource, leakagePhraseRegExp, stripInternalTrackerLanguage } from './lib/matching.js';
+import { normalizeUnicode, keywordMatch, numericValueMatch, stripInternalTrackerLanguage } from './lib/matching.js';
 import {
   conceptHasEvidence,
   downstreamImplicationParentIds,
@@ -57,6 +57,7 @@ import {
 import { studentProgressLabel, defaultInputAffordances, humanizeConceptId } from './lib/session-progress.js';
 import { buildStudentOpening } from './lib/student-opening.js';
 import { buildTutorPrompt } from './lib/tutor-prompt.js';
+import { redactPreMasteryLeakage } from './lib/leakage-redaction.js';
 
 import {
   buildDistressReply,
@@ -488,76 +489,6 @@ function isUnusableTutorReply(reply, options = {}) {
 // Strip concept_eval blocks from text (for non-chat responses like /api/start)
 function stripConceptEval(text) {
   return text.replace(/\n*```concept_eval\n[\s\S]*?```\s*/g, '').trim();
-}
-
-function buildPreMasteryLeakagePhrases(cart, locale = DEFAULT_LOCALE) {
-  const localized = pickArray(cart.guardrails?.leakage_patterns, locale).value;
-  const canonical = pickArray(cart.guardrails?.leakage_patterns, DEFAULT_LOCALE).value;
-  const phrases = [...(localized || []), ...(canonical || [])];
-  const answer = String(cart.final_answer || '').trim();
-  if (/^[A-Za-z]$/.test(answer)) {
-    phrases.push(`option ${answer}`, `choice ${answer}`, `statement ${answer}`);
-    phrases.push(`answer is ${answer}`, `answer ${answer}`, `correct answer is ${answer}`);
-    phrases.push(`${answer} is correct`, `${answer} is true`, `only ${answer}`, `letter ${answer}`);
-    phrases.push(`réponse ${answer}`, `la réponse est ${answer}`, `bonne réponse est ${answer}`);
-    phrases.push(`${answer} est correct`, `${answer} est correcte`, `${answer} est vrai`, `${answer} est vraie`, `seulement ${answer}`);
-  }
-  return Array.from(new Set(phrases.map(p => String(p || '').trim()).filter(p => p.length >= 2)))
-    .sort((a, b) => b.length - a.length);
-}
-
-function numericPhraseVariants(value, locale = DEFAULT_LOCALE) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) return [];
-  const variants = new Set([
-    String(number),
-    number.toFixed(2),
-    number.toFixed(1),
-    String(Math.round(number)),
-  ]);
-  if (locale === 'fr') {
-    for (const variant of [...variants]) variants.add(variant.replace('.', ','));
-  }
-  return [...variants];
-}
-
-function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT_LOCALE) {
-  if (!cart?.concepts || !session?.conceptStates) return new Set();
-  const phrases = new Set();
-  for (const [id, state] of Object.entries(session.conceptStates)) {
-    if (state !== 'LIT') continue;
-    const expected = cart.concepts[id]?.numeric_validation?.expected;
-    for (const phrase of numericPhraseVariants(expected, locale)) {
-      if (phrase.length >= 2) phrases.add(phrase);
-    }
-  }
-  return phrases;
-}
-
-function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE) {
-  if (!reply || !cart || !session || session.litCount >= session.totalConcepts) return reply;
-  const activeBlockedId = (cart.concept_order || Object.keys(cart.concepts || {}))
-    .find(id => session.conceptStates?.[id] === 'BLOCKED');
-  if (activeBlockedId && isAnswerConceptId(activeBlockedId)) return reply;
-  let redacted = reply;
-  const quotedReplacement = locale === 'fr' ? '"cet énoncé"' : '"that statement"';
-  const inlineReplacement = locale === 'fr' ? 'ce résultat' : 'that result';
-  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale);
-
-  for (const phrase of buildPreMasteryLeakagePhrases(cart, locale)) {
-    if (litExceptions.has(String(phrase || '').trim())) continue;
-    const source = leakagePhraseSource(phrase);
-    const phraseRegex = leakagePhraseRegExp(phrase, 'gi');
-    if (!source || !phraseRegex) continue;
-    redacted = redacted.replace(new RegExp(`"[^"]*${source}[^"]*"`, 'gi'), quotedReplacement);
-    redacted = redacted.replace(new RegExp(`“[^”]*${source}[^”]*”`, 'gi'), quotedReplacement);
-    redacted = redacted.replace(
-      new RegExp(`\\b(?:statement|option|choice)\\s+[A-Za-z]\\s*[:\\-]?\\s*[^.?!\\n]*${source}[^.?!\\n]*`, 'gi'),
-      locale === 'fr' ? 'cet énoncé' : 'that statement'
-    );
-    redacted = redacted.replace(phraseRegex, inlineReplacement);
-  }
-  return redacted;
 }
 
 // ── Cartridge cache ──────────────────────────────────────────

@@ -107,7 +107,7 @@ Per turn (POST /api/chat):
 
 ┌──────────────────────────────────────────────────────────────────────────┐
 │ J. REPLY SANITIZER — finalizeReply()                                      │
-│    stripInternalTrackerLanguage → redactPreMasteryLeakage → boundary        │
+│    stripInternalTrackerLanguage → redactPreMasteryLeakage (with earned protection) → boundary (see architecture.md Earned Evidence Rule)        │
 │    Operates on text chosen in I — does not rewrite pedagogy               │
 └──────────────────────────────────────────────────────────────────────────┘
 

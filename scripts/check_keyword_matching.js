@@ -58,6 +58,7 @@ import {
   wouldExceedTutorReplyRepeatLimit,
 } from '../lib/scaffold-escalation.js';
 import { buildStudentOpening } from '../lib/student-opening.js';
+import { redactPreMasteryLeakage } from '../lib/leakage-redaction.js';
 import { evaluateSimulation } from '../student-engine/evaluator.js';
 
 const cases = [
@@ -2059,6 +2060,65 @@ assert.equal(
     activeAnswerResult.evaluation.metrics.leakage_hits,
     0,
     'final-answer option text should not count as leakage while the answer concept is active',
+  );
+}
+{
+  const perimeterEarnedSession = {
+    litCount: 3,
+    totalConcepts: 5,
+    conceptStates: {
+      understands_goal: 'LIT',
+      finds_base_area: 'LIT',
+      finds_base_perimeter: 'LIT',
+      computes_surface_area: 'BLOCKED',
+      identifies_answer: 'UNLIT',
+    },
+  };
+  const reply = 'Great — now we have the base perimeter: 6x + 4. Now multiply (6x + 4) by (x + 1).';
+  const redacted = redactPreMasteryLeakage(reply, s3q05, perimeterEarnedSession, 'en');
+  assert.equal(
+    redacted,
+    reply,
+    'earned algebraic intermediate 6x + 4 must not be redacted after base perimeter is lit',
+  );
+  assert.doesNotMatch(
+    redacted,
+    /\bthat result\b/i,
+    'earned-intermediate redaction must not create vague "that result" text',
+  );
+}
+{
+  const preSurfaceAreaSession = {
+    litCount: 3,
+    totalConcepts: 5,
+    conceptStates: {
+      understands_goal: 'LIT',
+      finds_base_area: 'LIT',
+      finds_base_perimeter: 'LIT',
+      computes_surface_area: 'BLOCKED',
+      identifies_answer: 'UNLIT',
+    },
+  };
+  const redacted = redactPreMasteryLeakage(
+    'The final expression is 10x² + 18x + 4.',
+    s3q05,
+    preSurfaceAreaSession,
+    'en',
+  );
+  assert.doesNotMatch(
+    redacted,
+    /10x(?:²|\^?2)\s*\+\s*18x\s*\+\s*4/i,
+    'unearned final surface-area expression should still be redacted before computes_surface_area is lit',
+  );
+  assert.match(
+    redacted,
+    /the expression to check/i,
+    'future-expression redaction should guide without an orphaned placeholder',
+  );
+  assert.doesNotMatch(
+    redacted,
+    /\bthat result\b/i,
+    'future-expression redaction should never emit "that result"',
   );
 }
 assert.equal(

@@ -92,6 +92,8 @@ These laws are **release blockers** for student-deploy. Each maps to pillars A�
 
 Authors add **cartridge-specific** leakage patterns and numeric expectations; **engine owns the guard pipeline**.
 
+**Leakage state rule (Earned Evidence):** see docs/technical/architecture.md § "Earned Evidence Rule". Once LIT, intermediates are preserved and usable by the tutor; unearned redact to "the expression to check". The redactor protects earned first. No "that result" for earned work.
+
 ---
 
 ### Law 3 — Dignity before policy
@@ -177,7 +179,7 @@ LLM or local reply draft
   → parseConceptEval (strip fenced eval)
   → tutor-math-guard (Law 2 families)
   → stripInternalTrackerLanguage (Law 1)
-  → redactPreMasteryLeakage (Law 2 leakage)
+  → redactPreMasteryLeakage (Law 2 leakage; protect earned evidence first)
   → enforcePreMasteryCompletionBoundary
   → student sees result
 ```
