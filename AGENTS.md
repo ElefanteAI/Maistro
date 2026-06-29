@@ -3,7 +3,7 @@
 > **Question answered:** What is this repo, current shipped facts, rules for agents, and where to look next?
 > **Primary consumer:** AI coding assistants (Hermes, Claude Code, Copilot) and humans loading it as context.
 > **Loading model:** trigger-first (loaded in agent context/prompt).
-> **Authority + Verify:** This file + cross-refs. Canonical rules: `.github/skills/maestro-v6/SKILL.md`. Routing map: `docs/README.md`. Overview: `README.md`. Static guards: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`. Evidence facts below reflect structural math understanding.
+> **Authority + Verify:** This file + cross-refs. Canonical rules and truth in `.github/skills/maestro-v6/SKILL.md`. Routing map: `docs/README.md`. Overview: `README.md`. Static guards: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`. Evidence facts below reflect structural math understanding.
 
 If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this repo, read this first. It is the smallest sufficient brief to avoid re-deriving decisions.
 
@@ -102,7 +102,7 @@ Translation runs through `scripts/i18n/translate.js` with Hermes or a configured
 ## Don't re-derive
 
 - New resolver / locale prompt prefix / `pick()` helper → read `lib/i18n.js` first.
-- DeepSeek direct provider → use `deepseek-v4-flash` only, with thinking disabled. Never use DeepSeek Pro/thinking/reasoner models for translation or runtime.
+- DeepSeek policy and allowed models: see canonical details in [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md).
 - New versioning script → add a target to `scripts/release/version-targets.json` instead.
 - Rewriting CHANGELOG paths to fix the docs restructure → don't. Add an explanatory note in the new doc.
 - New top-level `docs/<area>.md` file → first see if `docs/README.md` already routes the question elsewhere.

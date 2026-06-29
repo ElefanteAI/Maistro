@@ -3,7 +3,7 @@
 > **Question answered:** High-level overview, quick start, and routing to details for MAESTRO (Socratic math tutor).
 > **Primary consumer:** Any entrant (users, devs, agents).
 > **Loading model:** route-first (first doc read).
-> **Authority + Verify:** High-level door. Detailed rules in .github/skills/maestro-v6/SKILL.md; map in docs/README.md; evidence (structural) in docs/technical/architecture.md + cartridges.md (shared libs primary: hasProportionSetupEvidence, snapshotBlockedStepTurn etc.). Guards and install docs linked below.
+> **Authority + Verify:** High-level door. Detailed rules and current truth in .github/skills/maestro-v6/SKILL.md; map in docs/README.md; evidence (structural) in docs/technical/architecture.md + cartridges.md (shared libs primary: hasProportionSetupEvidence, snapshotBlockedStepTurn etc.). Guards and install docs linked below.
 
 **Math Assistive Engine for Socratic Tutoring and Reasoning Orchestration**
 
@@ -68,14 +68,9 @@ For direct Node development, `npm start` is still available, but it assumes the 
 
 **Partner showroom** → [docs/planning/partner-pilot-handoff.md](docs/planning/partner-pilot-handoff.md) · pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`
 
-| Provider | Model | Setup | Cost |
-|---|---|---|---|
-| **Ollama** (recommended local default) | `llama3.1:8b` | Installer installs/starts Ollama and blocks until the model is available | Free |
-Provider details and current defaults: see [.github/skills/maestro-v6/SKILL.md § Current Repo Truth](.github/skills/maestro-v6/SKILL.md).
-| **OpenRouter** (legacy/optional router) | `deepseek/deepseek-v4-flash` | Set `MAESTRO_OPENROUTER_API_KEY` before install or in `.env` | Model/provider pricing |
+Provider details, models, setup, costs: see the single canonical source [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md). Provider metadata is in `data/providers/llm.json`.
 
-Switch providers at runtime via the UI dropdown — no restart needed.
-Provider defaults and UI metadata are centralized in `data/providers/llm.json`. Adding a provider still requires the matching `.env.example`, installer, i18n, documentation, and validation updates.
+Switch providers at runtime via the UI dropdown — no restart needed. Adding a provider requires the matching env, installer, i18n, docs, and validation updates.
 
 ---
 
@@ -142,7 +137,7 @@ Every problem models understanding as a dependency graph. The tutor can't ask ab
 → [docs/technical/architecture.md#the-concept-tracker](docs/technical/architecture.md#the-concept-tracker)
 
 ### Multi-Provider LLM Runtime
-See [.github/skills/maestro-v6/SKILL.md § 1. Current Repo Truth](.github/skills/maestro-v6/SKILL.md) for canonical provider list, models, circuit breaker, and DeepSeek policy. Provider metadata in `data/providers/llm.json`.
+See [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) for canonical provider list, models, circuit breaker, and DeepSeek policy. Provider metadata in `data/providers/llm.json`.
 
 → [docs/user/installation.md](docs/user/installation.md)
 
