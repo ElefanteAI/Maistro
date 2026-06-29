@@ -1,5 +1,10 @@
 # MAESTRO
 
+> **Question answered:** High-level overview, quick start, and routing to details for MAESTRO (Socratic math tutor).
+> **Primary consumer:** Any entrant (users, devs, agents).
+> **Loading model:** route-first (first doc read).
+> **Authority + Verify:** High-level door. Detailed rules in .github/skills/maestro-v6/SKILL.md; map in docs/README.md; evidence (structural) in docs/technical/architecture.md + cartridges.md (shared libs primary: hasProportionSetupEvidence, snapshotBlockedStepTurn etc.). Guards and install docs linked below.
+
 **Math Assistive Engine for Socratic Tutoring and Reasoning Orchestration**
 
 MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
@@ -137,7 +142,7 @@ Every problem models understanding as a dependency graph. The tutor can't ask ab
 → [docs/technical/architecture.md#the-concept-tracker](docs/technical/architecture.md#the-concept-tracker)
 
 ### Multi-Provider LLM Runtime
-Ollama (`llama3.1:8b`) is the recommended default. DeepSeek Flash remains configured for development proof runs while local-model quality is benchmarked. OpenAI, xAI, and OpenRouter are optional cloud providers. All providers use the same OpenAI-compatible runtime and are switchable at runtime. Provider metadata lives in `data/providers/llm.json`; the circuit breaker auto-disables a failing cloud provider after repeated failures.
+See [.github/skills/maestro-v6/SKILL.md § 1. Current Repo Truth](.github/skills/maestro-v6/SKILL.md) for canonical provider list, models, circuit breaker, and DeepSeek policy. Provider metadata in `data/providers/llm.json`.
 
 → [docs/user/installation.md](docs/user/installation.md)
 

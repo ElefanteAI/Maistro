@@ -1,5 +1,10 @@
 # MAESTRO Documentation Map
 
+> **Question answered:** Where is the authoritative doc for any MAESTRO question (agent or human)?
+> **Primary consumer:** Agents and developers needing the map.
+> **Loading model:** browse-first (read the index).
+> **Authority + Verify:** This file is authoritative for placement. Cross-ref to SKILL.md for rules, README.md for overview, architecture.md/cartridges.md for current structural evidence (hasProportionSetupEvidence, snapshotBlockedStepTurn, declarative specs primary). Run guards for static health.
+
 This index is the **route-first surface** for MAESTRO documentation. It does not contain protocol or specification text — it routes the reader (or agent) to the smallest sufficient surface for their current need.
 
 The strategy that produced this layout: [docs/planning/documentation-strategy.md](planning/documentation-strategy.md) (skill: `elefante/documentation-strategy`).

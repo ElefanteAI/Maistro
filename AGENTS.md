@@ -1,10 +1,15 @@
 # MAESTRO — Agent Brief
 
+> **Question answered:** What is this repo, current shipped facts, rules for agents, and where to look next?
+> **Primary consumer:** AI coding assistants (Hermes, Claude Code, Copilot) and humans loading it as context.
+> **Loading model:** trigger-first (loaded in agent context/prompt).
+> **Authority + Verify:** This file + cross-refs. Canonical rules: `.github/skills/maestro-v6/SKILL.md`. Routing map: `docs/README.md`. Overview: `README.md`. Static guards: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`. Evidence facts below reflect structural math understanding.
+
 If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this repo, read this first. It is the smallest sufficient brief to avoid re-deriving decisions.
 
 ## What this repo is
 
-MAESTRO — Quebec CST Socratic math tutor. Node/Express + vanilla SPA, 47 JSON cartridges (sec3 + sec4), multi-provider LLM runtime (xAI, DeepSeek, OpenAI, OpenRouter, local Ollama), no database. Live cartridge-driven Socratic tutoring with concept dependency graph and Tutor View co-pilot (Phase A–F shipped).
+See [README.md](../README.md) for high-level description. Live cartridge-driven Socratic tutor for Quebec CST, 47 JSON cartridges (20 Sec 3 + 27 Sec 4), multi-provider LLM (xAI/DeepSeek/OpenAI/OpenRouter/Ollama), concept dependency graph, Tutor View co-pilot. No database. Phase A–F shipped.
 
 **Partner showroom (2026-06-24):** `./scripts/showroom-gate.sh` GREEN — supervised pilot demo (s3q05 safety + adversary + 47 launch + coach plane). Handoff: `docs/planning/partner-pilot-handoff.md`.
 
@@ -15,7 +20,7 @@ MAESTRO — Quebec CST Socratic math tutor. Node/Express + vanilla SPA, 47 JSON 
 1. Static guards pass: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`.
 2. Every selected Sec 4 gate has a green targeted failing persona, green core personas (`lazy`, `normal`, `challenger`), pass-level evaluation rather than concept completion only, and a saved artifact path recorded.
 3. For each fixed failure, the status report records root-cause category, source artifact, exact failing behavior, logic-level fix, positive regression test, negative regression test, verification command, and result.
-4. Before release, explicitly check these failure classes: stale active step, repeated completed scaffold, source drift, evidence over-credit, missing equivalent-form evidence, wrong final-answer matching, stale pending evidence, legacy advancement conflict, wrong hint depth, and generic fallback loop.
+4. Before release, explicitly check these failure classes: stale active step, repeated completed scaffold, source drift, evidence over-credit (or under-credit of structural setup), missing equivalent-form evidence, wrong final-answer matching, stale pending evidence, legacy advancement conflict, wrong hint depth, and generic fallback loop. Current evidence system uses shared-lib structural detectors (hasProportionSetupEvidence, productFormulaEvidence, solveRelationEvidence, sineLaw* in lib/proportion-evidence.js + concept-evidence.js; snapshotBlockedStepTurn for shipped getNextBlocked routing tests) with declarative cartridge specs (proportion_validation etc.) as primary. No core-math evidence_keywords additions. Keywords are secondary fallback only. See docs/technical/architecture.md, docs/technical/cartridges.md and SKILL.md §3.
 5. If a gate completes concepts but receives a `fail` or `review` evaluation, it is not green.
 6. Final release output must include green gates, remaining red/review gates, files changed, tests added, known risks, and the next release blocker if any.
 
