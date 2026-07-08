@@ -200,7 +200,8 @@ assert.equal(/^target /.test(zeroQuadraticBrief.next_operation), false);
 const defaultPrompt = buildTutorPrompt(s4q17, heightSession, 'en', 'finds_height', {
   latestMessage: 'h^2 = 473.4',
 });
-assert.equal(defaultPrompt.includes('TUTOR BRIEF'), false);
+assert.ok(defaultPrompt.includes('TUTOR BRIEF'));
+assert.ok(defaultPrompt.includes('Next operation: take the square root of h^2 to get h'));
 
 const briefPrompt = buildTutorPrompt(s4q17, heightSession, 'en', 'finds_height', {
   latestMessage: 'h^2 = 473.4',

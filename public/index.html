@@ -3370,7 +3370,6 @@
         const myToken = ++_activeRequestToken;
         state.currentId = id;
         state.selectedChoiceLetter = null;
-        state.masteryShown = false;
         state.nextQuestionShown = false;
         state._prevConceptStates = {};
         const savedSessionId = options.forceNew ? null : getSavedSessionId(id);
@@ -3532,11 +3531,6 @@
             desync: state.lastTurnDesync,
           });
 
-          // Celebration on full mastery + next question button
-          if (data.all_lit && !state.masteryShown) {
-            state.masteryShown = true;
-            appendMessage('tip', `🎉 **${t('session_complete.mastery_tip')}**`);
-          }
           // Show next-question button when session is truly complete (reflections done)
           if (data.session_complete && !state.nextQuestionShown) {
             state.nextQuestionShown = true;

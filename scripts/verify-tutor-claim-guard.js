@@ -42,6 +42,12 @@ function main() {
   const g2 = evaluateTutorReply('multiply all three dimensions for surface area', { cart: s3, activeStepId: 'computes_base_area', locale: 'en' });
   if (g2.allow) { console.error('FAIL s3q05 volume confusion should block'); fails++; }
   else console.log('OK s3q05 blocks volume-as-SA');
+  const gV7Close = evaluateTutorReply("Excellent work! You have unlocked **all 7 concepts** for this problem.\n\nGreat job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.", { cart: s3, activeStepId: null, locale: 'en' });
+  if (gV7Close.allow) { console.error('FAIL v7 student contract should block internal all-lit close'); fails++; }
+  else console.log('OK v7 blocks internal all-lit close');
+  const gV7Math = evaluateTutorReply('The result of dividing 234 by 15 is indeed 15.8, not 15.6.', { cart: byId.s3q01, activeStepId: null, locale: 'en' });
+  if (gV7Math.allow) { console.error('FAIL v7 student contract should block false arithmetic'); fails++; }
+  else console.log('OK v7 blocks false arithmetic');
 
   const s4q02 = byId.s4q02;
   const g2a1 = evaluateTutorReply(

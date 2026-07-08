@@ -399,7 +399,7 @@ All configuration lives in `.env` at the repository root.
 | `MAESTRO_TUTOR_PROFILE` | `local` in `.env.example` | No | `local` → Ollama Llama 3.1 · `test` → Ollama · `production` → DeepSeek (coach/sim; student plane still uses `local` when LLM-primary) |
 | `MAESTRO_IDLE_ROUTE_LLM` | unset (inherits LLM-primary default) | No | Force idle/stuck turns to Llama (`true`) or cartridge scaffold (`false`) |
 | `MAESTRO_ORCHESTRATOR` | `phase` | No | `phase` = evaluate-before-prompt orchestrator · `legacy` = pre-overhaul path |
-| `MAESTRO_TUTOR_BRIEF` | `off` | No | Enables the shadow TutorBrief prompt block for gated cartridge-guided LLM testing. |
+| `MAESTRO_TUTOR_BRIEF` | `on` | No | Keeps the TutorBrief prompt block enabled for v7 LLM-primary tutoring. Set `off` only for legacy comparison. |
 | `MAESTRO_TUTOR_TOKEN` | auto-generated on first boot if omitted | Yes for Tutor View | Shared secret for tutor-only APIs (`X-Maestro-Tutor-Token`). Share only with coaches/tutors. |
 | `PORT` | `3001` | No | Server port |
 

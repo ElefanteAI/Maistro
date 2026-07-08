@@ -1277,7 +1277,7 @@ function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
 - Use encouraging, conversational tone. Use "you" and "we".
 - Bold key mathematical terms with **double asterisks**.
 - When the student is stuck, escalate hints gradually (rephrase → sub-example → partial reveal → walk-through).
-- When ALL concepts are LIT, congratulate, say the question is complete, and invite the student to move on.
+- When the graph is complete, use the natural key-idea close below. Do not mention the tracker or the next-question button.
 - NEVER restate the problem text or answer options — the student already sees them in the UI.
 - NEVER announce or assume the correct answer in your wording (e.g., do NOT say "these lines are perpendicular" when that is one of the answer choices).
 - NEVER tell the student which formula, law, or theorem to use. Guide them to identify it themselves.
@@ -1355,11 +1355,11 @@ ${(cart.concept_order || [])
 ## FINAL ANSWER (reveal ONLY after ALL concepts are LIT)
 ${cart.final_answer}
 
-## WHEN ALL CONCEPTS ARE LIT:
-1. Congratulate the student briefly.
-2. Summarize what they mastered in 1-2 sentences.
-3. Say: "You're done with this question! Click **Next Question** when you're ready to continue."
-4. Do NOT keep the conversation going after the closing message. Reflection is optional, not required for completion.
+## WHEN THE GRAPH IS COMPLETE:
+Say exactly: "Nice work. You reasoned through the problem.
+
+Before we move on, can you say the key idea of this problem in **one sentence**?"
+Do not mention tracker state, completion counts, or the next-question button.
 
 Progress: ${session.litCount}/${session.totalConcepts} concepts mastered.
 
@@ -1737,13 +1737,12 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       fr: "Oui, ça fait avancer le raisonnement.",
     },
     nextFocusLabel: {
-      en: 'Next focus',
-      fr: 'Prochaine étape',
+      en: 'Now try',
+      fr: 'Maintenant, essaie',
     },
   };
   const COPY = fr ? {
-    sessionDone: "Bravo ! Tu as maîtrisé tous les concepts clés de ce problème. Clique sur **Question suivante** quand tu es prêt à continuer.",
-    allUnlocked: (n) => `Excellent travail ! Tu as débloqué **les ${n} concepts** de ce problème.`,
+    allCompleteClose: 'Beau travail. Tu as raisonné jusqu\'au bout du problème.\n\nAvant de continuer, peux-tu dire l\'idée clé de ce problème en **une phrase** ?',
     fallbackPrompt: 'Bonne réflexion. Quelle est la prochaine étape selon toi ?',
     noWorries: "Pas de souci — allons-y une étape à la fois.",
     workingOn: (d) => `Nous travaillons sur : **${d}**.`,
@@ -1762,8 +1761,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     useWhatYouHave: 'Utilise ce que tu as jusqu\'ici pour trouver la prochaine étape.',
     nextValue: 'Quelle est la prochaine valeur, équation ou relation que tu peux identifier ?',
   } : {
-    sessionDone: "Great job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.",
-    allUnlocked: (n) => `Excellent work! You have unlocked **all ${n} concepts** for this problem.`,
+    allCompleteClose: 'Nice work. You reasoned through the problem.\n\nBefore we move on, can you say the key idea of this problem in **one sentence**?',
     fallbackPrompt: 'Good thinking. What do you think the next move should be?',
     noWorries: "No worries — let's take it step by step.",
     workingOn: (d) => `We are working on: **${d}**.`,
@@ -1783,12 +1781,9 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     nextValue: 'What is the next value, equation, or relationship you can identify?',
   };
 
-  // All concepts mastered — close the question immediately.
+  // Natural completion close; the UI owns the next-question button.
   if (session.litCount === session.totalConcepts) {
-    return [
-      COPY.allUnlocked(session.totalConcepts),
-      COPY.sessionDone,
-    ].join('\n\n');
+    return COPY.allCompleteClose;
   }
 
   // For questions with multiple choice options (final answer letter), if the student has produced the correct final expression,
