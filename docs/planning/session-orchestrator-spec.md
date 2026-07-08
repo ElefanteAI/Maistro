@@ -92,8 +92,8 @@ const progressLabel = studentProgressLabel(cart, session, locale);
 2. misconception on post-apply active step — **rare cartridge**
 3. mastery close — **rare cartridge**
 4. wrong MC pick — **rare cartridge**
-5. active numeric-required `proportion_setup` — deterministic `micro_gap`
-6. active source-backed `proportion_template` when no valid proportion is set — deterministic cartridge prompt
+5. active numeric-required `proportion_setup` — `buildTutorPrompt` + Llama (`validated_llm`) with TutorBrief rails
+6. active source-backed `proportion_template` when no valid proportion is set — `buildTutorPrompt` + Llama (`validated_llm`) with TutorBrief rails
 7. `buildTutorPrompt` + Llama (`validated_llm`) — **default** for productive, partial, graph-advanced, idle
 8. cartridge fallback — LLM unavailable, guard reject, repeat limit
 

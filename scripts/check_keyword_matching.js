@@ -2301,13 +2301,13 @@ assert.equal(
       attempt: classifyStepAttempt(s4q17, 'finds_bc_and_ab', 'BC = 86 × sin(55°)', 'en'),
     },
   }).route,
-  'micro_gap',
-  'LLM-primary should still use deterministic micro-gap for numeric-required active proportion setup',
+  'tutor_llm',
+  'LLM-primary should route active proportion setup through tutor LLM',
 );
 assert.equal(
   cartridgeFallbackAllowed(studentReq, 'proportion_setup'),
-  true,
-  'LLM-primary should allow the active proportion_setup micro-gap fallback',
+  false,
+  'LLM-primary should not allow active proportion_setup as a cartridge fallback',
 );
 assert.ok(
   buildMicroGapReply(s4q17, 'finds_bc_and_ab', 'en', { kind: 'proportion_setup' })?.includes('compute the numeric value'),
@@ -2344,13 +2344,25 @@ assert.ok(
       turnContext,
     }).reason,
     'proportion_template',
-    'LLM-primary should allow source-backed active proportion template before LLM drift',
+    'LLM-primary should preserve proportion_template reason for TutorBrief context',
+  );
+  assert.equal(
+    resolvePedagogyRoute({
+      studentMove: classifyStudentMove(message, 'en'),
+      message,
+      locale: 'en',
+      req: studentReq,
+      session,
+      turnContext,
+    }).route,
+    'tutor_llm',
+    'LLM-primary should route source-backed proportion templates through tutor LLM',
   );
 }
 assert.equal(
   cartridgeFallbackAllowed(studentReq, 'proportion_template'),
-  true,
-  'LLM-primary should allow active proportion template fallback',
+  false,
+  'LLM-primary should not allow active proportion_template as a cartridge fallback',
 );
 assert.equal(
   s4q18.concepts.sets_up_jpv_path.force_cartridge_template,

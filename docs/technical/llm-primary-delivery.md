@@ -86,7 +86,7 @@ skipCartridgeShortCircuit =
   || (llmPrimary && !cartridgeFallbackAllowed(req, pedagogyRoute.reason));
 ```
 
-Post-advance interceptors still emit **misconception** cartridge replies in LLM-primary mode; scaffold/template interceptors are skipped except active numeric-required `proportion_setup` compute nudges and active source-backed `proportion_template` setup prompts.
+Post-advance interceptors still emit **misconception** cartridge replies in LLM-primary mode; active numeric-required `proportion_setup` and source-backed `proportion_template` steps route through TutorBrief/LLM with the cartridge used only as rail context.
 
 ---
 
