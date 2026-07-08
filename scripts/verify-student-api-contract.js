@@ -52,4 +52,15 @@ const cartridge = shapeStudentCartridgeResponse({
 });
 assert.equal(Object.hasOwn(cartridge, 'concept_order'), false, 'student cartridge leaked concept_order');
 
+const diagnosticCartridge = shapeStudentCartridgeResponse({
+  question_id: 's3q05',
+  question_title: 'Surface Area',
+  question_type: 'geometry',
+  level: 'sec3',
+  problem_text: 'Find the surface area.',
+  concept_order: ['internal_step'],
+  meta: { locale_fallback: false },
+}, { includeDiagnostics: true });
+assert.deepEqual(diagnosticCartridge.concept_order, ['internal_step']);
+
 console.log('STUDENT API CONTRACT: GREEN');

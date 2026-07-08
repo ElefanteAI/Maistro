@@ -78,6 +78,7 @@ import {
   providerForProfile,
   resolveTutorProvider,
   isStudentResponsePlane,
+  isTestInsightsPlane,
   productionFailClosedEnabled,
   productionTutorUnavailableResponse,
 } from './lib/tutor-profile.js';
@@ -2418,7 +2419,9 @@ app.get('/api/cartridge/:id', (req, res) => {
     },
   };
   if (isStudentResponsePlane(req)) {
-    return res.json(shapeStudentCartridgeResponse(payload));
+    return res.json(shapeStudentCartridgeResponse(payload, {
+      includeDiagnostics: isTestInsightsPlane(req),
+    }));
   }
   res.json(payload);
 });
