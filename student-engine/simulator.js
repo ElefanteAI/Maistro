@@ -184,6 +184,27 @@ function withLocale(path, locale) {
 const SIM_TUTOR_PROFILE = String(process.env.MAESTRO_SIM_TUTOR_PROFILE || process.env.MAESTRO_TUTOR_PROFILE || 'test')
   .trim()
   .toLowerCase();
+const SIM_REQUIRE_LLM_TUTOR = !/^(?:0|false|off)$/i.test(String(process.env.MAESTRO_SIM_REQUIRE_LLM_TUTOR ?? 'true'));
+const ALLOWED_V7_LOCAL_FALLBACK_SOURCES = new Set(['misconception', 'engagement', 'affect']);
+const ALLOWED_V7_LOCAL_FALLBACK_KINDS = new Set(['mastery_close']);
+
+export function tutorFallbackViolatesV7Contract(chatResult) {
+  if (String(chatResult?.mode || '') !== 'local-fallback') return false;
+  if (chatResult?.all_lit) return false;
+  if (ALLOWED_V7_LOCAL_FALLBACK_KINDS.has(String(chatResult?.kind || ''))) return false;
+  return !ALLOWED_V7_LOCAL_FALLBACK_SOURCES.has(String(chatResult?.pedagogy_source || ''));
+}
+
+function assertV7TutorPlane(chatResult, { personaId, cartridgeId, turnNumber, sessionId }) {
+  if (!SIM_REQUIRE_LLM_TUTOR || !tutorFallbackViolatesV7Contract(chatResult)) return;
+  const provider = chatResult?.meta?.tutor_provider || chatResult?.meta?.tutor_provider_required || 'unknown';
+  const source = chatResult?.pedagogy_source || 'unknown';
+  throw new Error(
+    `V7_TUTOR_FALLBACK: ${personaId} ${cartridgeId} turn ${turnNumber} session ${sessionId} `
+    + `emitted mode=local-fallback source=${source} provider=${provider}; `
+    + 'start the tutor LLM or set MAESTRO_SIM_REQUIRE_LLM_TUTOR=false only for explicit fallback probes.',
+  );
+}
 
 function stripMultipleChoiceFromProblem(problemText) {
   const text = String(problemText || '');
@@ -206,7 +227,7 @@ async function maestroFetch(path, options = {}, locale = 'en') {
     'Accept-Language': activeLocale,
     'X-Maestro-Response-Plane': 'student',
     'X-Maestro-Test-Insights': '1',
-    ...(SIM_TUTOR_PROFILE === 'production' ? { 'X-Maestro-Tutor-Profile': 'production' } : {}),
+    ...(SIM_TUTOR_PROFILE ? { 'X-Maestro-Tutor-Profile': SIM_TUTOR_PROFILE } : {}),
     ...(options.headers || {}),
   };
   const res = await fetch(url, {
@@ -499,6 +520,7 @@ export async function runSimulation({
 
     // Send to MAESTRO tutor
     const chatResult = await maestroChat(cartridgeId, studentMsg, sessionId, locale);
+    assertV7TutorPlane(chatResult, { personaId, cartridgeId, turnNumber, sessionId });
 
     // Track concept advancement
     const prevLit = litCount;
