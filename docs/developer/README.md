@@ -20,3 +20,9 @@ This folder contains materials for developers building and maintaining MAESTRO. 
 The canonical development rules, cartridge authoring protocol, SVG standards, and lessons learned are in **[.github/skills/maestro-v6/SKILL.md](../../.github/skills/maestro-v6/SKILL.md)**.
 
 That file lives in the standard Copilot skill location so it validates cleanly and remains discoverable by tooling.
+
+## Workspace Hygiene
+
+- Canonical repo: `ElefanteAI/Maistro`; canonical checkout folder: `Maistro`.
+- Do not use a sibling folder named `Maestro` as project truth. That spelling is not the canonical repository name.
+- If a similarly named local folder appears, verify whether it is a Git repo with `git -C <path> rev-parse --show-toplevel`, compare any files against `Maistro`, promote only verified useful changes through normal patches, then remove the stray folder.

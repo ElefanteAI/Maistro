@@ -11,6 +11,8 @@ If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this
 
 See [README.md](../README.md) for high-level description. Live cartridge-driven Socratic tutor for Quebec CST, 47 JSON cartridges (20 Sec 3 + 27 Sec 4), multi-provider LLM (xAI/DeepSeek/OpenAI/OpenRouter/Ollama), concept dependency graph, Tutor View co-pilot. No database. Phase A–F shipped.
 
+**Repository identity:** the canonical repository and checkout name is `Maistro` (`ElefanteAI/Maistro`). Do not work from, recreate, or trust a sibling typo folder named `Maestro`; verify with `git rev-parse --show-toplevel` before using any similarly named local path.
+
 **Partner showroom (2026-06-24):** `./scripts/showroom-gate.sh` GREEN — supervised pilot demo (s3q05 safety + adversary + 47 launch + coach plane). Handoff: `docs/planning/partner-pilot-handoff.md`.
 
 **Maintainer gates (not partner blockers):** Sec 3 English sim GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`68/81`, `sim_batch_sec4_en_2026-06-27T20-18-07.json`) — see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". French release-blocked (`fr_complete:false` on all 47).
