@@ -138,6 +138,7 @@ function verifyBankWideBriefContracts() {
 }
 
 const s4q17 = readJson('data/cartridges/sec4/s4q17_trapezoid_area.json');
+const s4q18 = readJson('data/cartridges/sec4/s4q18_triangle_areas.json');
 const s4q21 = readJson('data/cartridges/sec4/s4q21_equivalent_figures.json');
 const s3q05 = readJson('data/cartridges/sec3/s3q05_rectangular_prism.json');
 
@@ -196,6 +197,41 @@ const zeroQuadraticBrief = buildTutorBrief(s4q21, zeroQuadraticSession, zeroQuad
 });
 assert.match(zeroQuadraticBrief.next_operation, /^form the equation/);
 assert.equal(/^target /.test(zeroQuadraticBrief.next_operation), false);
+
+const s4q18JnpSession = makeSession(s4q18, 'sets_up_jnp_sine_ratio');
+const s4q18JnpBrief = buildTutorBrief(s4q18, s4q18JnpSession, {}, {
+  locale: 'en',
+  activeStepId: 'sets_up_jnp_sine_ratio',
+});
+assert.match(s4q18JnpBrief.next_operation, /opposite\/hypotenuse/);
+assert.match(s4q18JnpBrief.next_operation, /numeric value/);
+assert.equal(/opposite\/adjacent/.test(s4q18JnpBrief.next_operation), false);
+
+const s4q18SumSession = makeSession(s4q18, 'sum_group_1', [
+  'sets_up_jnp_sine_ratio',
+  'area_JNP',
+  'area_VTS',
+]);
+const s4q18SumBrief = buildTutorBrief(s4q18, s4q18SumSession, {}, {
+  locale: 'en',
+  activeStepId: 'sum_group_1',
+});
+assert.match(s4q18SumBrief.strategy_slice.join('\n'), /Sum Group 1/);
+assert.equal(/Area VPS/.test(s4q18SumBrief.strategy_slice.join('\n')), false);
+
+const s4q18JpvPathSession = makeSession(s4q18, 'sets_up_jpv_path', [
+  'sets_up_jnp_sine_ratio',
+  'area_JNP',
+  'area_VTS',
+  'sum_group_1',
+  'area_VPS',
+]);
+const s4q18JpvPathBrief = buildTutorBrief(s4q18, s4q18JpvPathSession, {}, {
+  locale: 'en',
+  activeStepId: 'sets_up_jpv_path',
+});
+assert.match(s4q18JpvPathBrief.strategy_slice.join('\n'), /Phase D/);
+assert.match(s4q18JpvPathBrief.strategy_slice.join('\n'), /cosine law/);
 
 const defaultPrompt = buildTutorPrompt(s4q17, heightSession, 'en', 'finds_height', {
   latestMessage: 'h^2 = 473.4',

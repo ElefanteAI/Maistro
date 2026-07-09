@@ -199,9 +199,15 @@ function assertV7TutorPlane(chatResult, { personaId, cartridgeId, turnNumber, se
   if (!SIM_REQUIRE_LLM_TUTOR || !tutorFallbackViolatesV7Contract(chatResult)) return;
   const provider = chatResult?.meta?.tutor_provider || chatResult?.meta?.tutor_provider_required || 'unknown';
   const source = chatResult?.pedagogy_source || 'unknown';
+  const failures = Array.isArray(chatResult?.guard_failures) && chatResult.guard_failures.length
+    ? ` guard=${chatResult.guard_failures.join(',')}`
+    : '';
+  const preview = chatResult?.guard_reply_preview
+    ? ` preview="${String(chatResult.guard_reply_preview).replace(/"/g, "'")}"`
+    : '';
   throw new Error(
     `V7_TUTOR_FALLBACK: ${personaId} ${cartridgeId} turn ${turnNumber} session ${sessionId} `
-    + `emitted mode=local-fallback source=${source} provider=${provider}; `
+    + `emitted mode=local-fallback source=${source} provider=${provider}${failures}${preview}; `
     + 'start the tutor LLM or set MAESTRO_SIM_REQUIRE_LLM_TUTOR=false only for explicit fallback probes.',
   );
 }

@@ -24,12 +24,16 @@ const turnPayload = {
   meta: { provider: 'ollama' },
   coherence: { post_active_step_id: 'internal_step' },
   graph_delta: [{ concept_id: 'internal_step' }],
+  guard_failures: ['BAD_MATH'],
+  guard_stage: 'final',
+  guard_reply_preview: 'Rejected draft preview.',
+  guard_reply_previews: ['Rejected draft preview.'],
   analytics: { mastery: { lit: 2 } },
   usage: { provider: 'ollama', model: 'llama3.1:8b', source: 'maestro_tutor_chat' },
 };
 
 const studentTurn = shapeStudentTurnResponse(turnPayload);
-for (const key of ['active_step_id', 'move_class', 'pedagogy_source', 'kind', 'concept_states', 'mode', 'meta', 'coherence', 'graph_delta', 'analytics', 'usage']) {
+for (const key of ['active_step_id', 'move_class', 'pedagogy_source', 'kind', 'concept_states', 'mode', 'meta', 'coherence', 'graph_delta', 'guard_failures', 'guard_stage', 'guard_reply_preview', 'guard_reply_previews', 'analytics', 'usage']) {
   assert.equal(Object.hasOwn(studentTurn, key), false, `student turn leaked ${key}`);
 }
 assert.equal(studentTurn.response, turnPayload.response);
@@ -40,6 +44,10 @@ const insightsTurn = shapeStudentTestInsightsResponse(turnPayload);
 for (const key of ['active_step_id', 'move_class', 'pedagogy_source', 'concept_states', 'analytics', 'coherence']) {
   assert.equal(Object.hasOwn(insightsTurn, key), true, `test insights missing ${key}`);
 }
+assert.deepEqual(insightsTurn.guard_failures, ['BAD_MATH']);
+assert.equal(insightsTurn.guard_stage, 'final');
+assert.equal(insightsTurn.guard_reply_preview, 'Rejected draft preview.');
+assert.deepEqual(insightsTurn.guard_reply_previews, ['Rejected draft preview.']);
 
 const cartridge = shapeStudentCartridgeResponse({
   question_id: 's3q05',

@@ -1890,6 +1890,16 @@ assert.equal(
   'idle',
   'bare help should classify as idle, not productive LLM',
 );
+assert.equal(
+  classifyStudentMove('ok bye!', 'en').class,
+  'quit',
+  'natural goodbye should classify as quit',
+);
+assert.equal(
+  classifyStudentMove('you too! see ya', 'en').class,
+  'quit',
+  'see-ya close should classify as quit',
+);
 {
   const uncertainFactor = "ummm so it's like (3x+1)(x+5)? idk if thats right";
   assert.equal(
@@ -2251,8 +2261,8 @@ assert.equal(
       attempt: { level: 'complete' },
     },
   }).route,
-  'progress_ack',
-  'factor-step graph advance should use deterministic progress prompt under LLM-primary',
+  'tutor_llm',
+  'factor-step graph advance should route through TutorBrief under LLM-primary',
 );
 assert.equal(
   resolvePedagogyRoute({
@@ -2269,8 +2279,8 @@ assert.equal(
       attempt: { level: 'none' },
     },
   }).route,
-  'progress_ack',
-  'factor-step graph advance should not reopen factor work when post-active step is simplification',
+  'tutor_llm',
+  'factor-step graph advance should stay LLM-primary when post-active step is simplification',
 );
 assert.equal(
   resolvePedagogyRoute({
@@ -2407,8 +2417,8 @@ assert.equal(
       session,
       turnContext,
     }),
-    { route: 'cartridge_probe', reason: 'forced_template' },
-    'LLM-primary should route unresolved forced source steps to cartridge template',
+    { route: 'tutor_llm', reason: 'forced_template' },
+    'LLM-primary should route unresolved forced source steps through TutorBrief',
   );
   assert.deepEqual(
     resolvePedagogyRoute({
@@ -2423,8 +2433,8 @@ assert.equal(
         litDelta: 1,
       },
     }),
-    { route: 'progress_ack', reason: 'forced_template_after_advance' },
-    'LLM-primary should use deterministic progress after advancing into a forced source step',
+    { route: 'tutor_llm', reason: 'forced_template_after_advance' },
+    'LLM-primary should route graph advance into a forced source step through TutorBrief',
   );
 }
 assert.equal(

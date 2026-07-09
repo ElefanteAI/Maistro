@@ -42,9 +42,9 @@ Student tutoring runs **primarily on local Llama 3.1** (Ollama), guided by a **s
 | Student signal | Route | Provider |
 |----------------|-------|----------|
 | Graph advanced this turn | `tutor_llm` | Ollama Llama |
-| Productive (partial/complete/math signal) | `tutor_llm`; active proportion setup without a valid proportion may use `cartridge_probe` | Ollama Llama or cartridge proportion template |
+| Productive (partial/complete/math signal) | `tutor_llm` | Ollama Llama |
 | Idle / affordance (`I'm stuck`, `Hint`, …) | `tutor_llm` (default) | Ollama Llama |
-| Partial attempt (no graph advance) | `tutor_llm`; active numeric-required proportion setup uses `micro_gap` | Ollama Llama or cartridge compute nudge |
+| Partial attempt (no graph advance) | `tutor_llm` | Ollama Llama |
 | Misconception (active step) | `interceptor` → cartridge | Rare |
 | Affect (distress, quit, epistemic) | pre-LLM affect path | Rare |
 | Mastery (all steps LIT) | `mastery_close` cartridge | Rare |

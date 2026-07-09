@@ -19,6 +19,19 @@
 3. **Purpose** — `full_gate` (batch), `hammer` (`--trials N`), `multi_persona` (several personas, one trial each), `targeted` (single slice).
 4. **Investigation** — structural root causes go in [sec4-open-slices-investigation-log.md](sec4-open-slices-investigation-log.md); this log records *what ran*, not *why*.
 
+## 2026-07-09 v7 tutor-contract status
+
+Scope: targeted v7 tutor-contract probes only. No full Sec4 registry refresh has been run.
+
+Verified:
+- Zero-cost contract gates cover forbidden student-visible internals, generic fallback language, arithmetic/claim errors, student API shaping, simulator fail-fast behavior, and the four historical replay failures.
+- Productive LLM-primary routing now keeps graph-advanced and forced-template turns on `tutor_llm`; guard-rejected productive replies emit `guardrail` / `contract_guard` instead of cartridge `local-fallback`.
+- Targeted `normal` x `s4q18` probes converted repeated runtime failures into guard invariants: numeric-gated trig prompts, strategy-slice selection, `PV = 90` side-value hallucinations, wrong opposite-side claims, hypotenuse-as-base/height misuse, and wrong numeric affirmations.
+
+Current status:
+- `s4q18` is not release-proven after the latest wrong-numeric-affirmation guard; a fresh targeted rerun is pending.
+- The Sec4 manifest below remains historical/generated. Do not update any 81/81 claim from this note.
+
 ## Manifest
 
 <!-- TEST_RUNS:START -->

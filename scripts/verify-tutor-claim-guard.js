@@ -181,6 +181,90 @@ function main() {
   if (g2c.allow) { console.error('FAIL s4q18 PV Pythagorean shortcut should block'); fails++; }
   else console.log('OK s4q18 blocks PV Pythagorean shortcut');
 
+  const g2c0a = evaluateTutorReply(
+    'Since you are working with triangle JPV, recall that segment PV = 90 cm, which is one of the legs.',
+    { cart: s4q18, activeStepId: 'sum_group_1', locale: 'en' },
+  );
+  if (g2c0a.allow) { console.error('FAIL s4q18 premature PV=90 side-transfer claim should block'); fails++; }
+  else console.log('OK s4q18 blocks premature PV=90 side-transfer claim');
+
+  const g2c0b = evaluateTutorReply(
+    'You have correctly identified that PV = VS = 90 cm.',
+    { cart: s4q18, activeStepId: 'sum_group_1', locale: 'en' },
+  );
+  if (g2c0b.allow) { console.error('FAIL s4q18 chained PV=VS=90 side-transfer claim should block'); fails++; }
+  else console.log('OK s4q18 blocks chained PV=VS=90 side-transfer claim');
+
+  const g2c0c = evaluateTutorReply(
+    'PV is not the 90 cm side; VS is 90 cm. Find PV with the cosine law first: PV ≈ 48.11 cm.',
+    { cart: s4q18, activeStepId: 'sum_group_1', locale: 'en' },
+  );
+  if (!g2c0c.allow) { console.error('FAIL s4q18 PV=90 correction should pass', g2c0c.failures); fails++; }
+  else console.log('OK s4q18 allows PV=90 correction');
+
+  const g2c0d = evaluateTutorReply(
+    'In triangle JPV, the 96° angle at vertex V is opposite to side JV.',
+    { cart: s4q18, activeStepId: 'sum_group_1', locale: 'en' },
+  );
+  if (g2c0d.allow) { console.error('FAIL s4q18 wrong JPV opposite-side claim should block'); fails++; }
+  else console.log('OK s4q18 blocks wrong JPV opposite-side claim');
+
+  const g2c0e = evaluateTutorReply(
+    'In triangle JPV, the 96° angle at vertex V is opposite to side JP.',
+    { cart: s4q18, activeStepId: 'sum_group_1', locale: 'en' },
+  );
+  if (!g2c0e.allow) { console.error('FAIL s4q18 correct JPV opposite-side claim should pass', g2c0e.failures); fails++; }
+  else console.log('OK s4q18 allows correct JPV opposite-side claim');
+
+  const g2c0f = evaluateTutorReply(
+    'You have correctly identified JP as the base and NP as the height, since there is a right angle at N.',
+    { cart: s4q18, activeStepId: 'area_JNP', locale: 'en' },
+  );
+  if (g2c0f.allow) { console.error('FAIL s4q18 JP hypotenuse-as-base claim should block'); fails++; }
+  else console.log('OK s4q18 blocks JP hypotenuse-as-base claim');
+
+  const g2c0g = evaluateTutorReply(
+    'JP is the hypotenuse, so do not use JP and NP as perpendicular base and height.',
+    { cart: s4q18, activeStepId: 'area_JNP', locale: 'en' },
+  );
+  if (!g2c0g.allow) { console.error('FAIL s4q18 hypotenuse/base-height correction should pass', g2c0g.failures); fails++; }
+  else console.log('OK s4q18 allows hypotenuse/base-height correction');
+
+  const sessionS4q18AreaJnp = {
+    conceptStates: Object.fromEntries(s4q18.concept_order.map((id) => {
+      if (id === 'sets_up_jnp_sine_ratio') return [id, 'LIT'];
+      if (id === 'area_JNP') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+  };
+  const g2c0h = evaluateTutorReply(
+    'For Area(JNP), you verified the multiplication: divided by 2 indeed gives about 2048.',
+    { cart: s4q18, activeStepId: 'area_JNP', session: sessionS4q18AreaJnp, locale: 'en' },
+  );
+  if (g2c0h.allow) { console.error('FAIL s4q18 wrong Area(JNP) numeric affirmation should block'); fails++; }
+  else console.log('OK s4q18 blocks wrong Area(JNP) numeric affirmation');
+
+  const g2c0i = evaluateTutorReply(
+    '2048 is too large for Area(JNP); use the included 20° angle to get about 745.44.',
+    { cart: s4q18, activeStepId: 'area_JNP', session: sessionS4q18AreaJnp, locale: 'en' },
+  );
+  if (!g2c0i.allow) { console.error('FAIL s4q18 wrong-number correction should pass', g2c0i.failures); fails++; }
+  else console.log('OK s4q18 allows wrong-number correction');
+
+  const sessionS4q18AfterAreaJnp = {
+    conceptStates: Object.fromEntries(s4q18.concept_order.map((id) => {
+      if (['sets_up_jnp_sine_ratio', 'area_JNP'].includes(id)) return [id, 'LIT'];
+      if (id === 'area_VTS') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+  };
+  const g2c0j = evaluateTutorReply(
+    'You got the area of triangle JNP as about 745.44 cm².',
+    { cart: s4q18, activeStepId: 'area_VTS', session: sessionS4q18AfterAreaJnp, locale: 'en' },
+  );
+  if (!g2c0j.allow) { console.error('FAIL s4q18 correct Area(JNP) numeric affirmation should pass', g2c0j.failures); fails++; }
+  else console.log('OK s4q18 allows correct Area(JNP) numeric affirmation');
+
   const s4q11 = byId.s4q11;
   const g2c1 = evaluateTutorReply(
     'AC (length 15) is opposite to angle A, so it is actually a.',
@@ -265,6 +349,13 @@ function main() {
   );
   if (g2c8.allow) { console.error('FAIL s4q11 unsupported hypotenuse claim should block'); fails++; }
   else console.log('OK s4q11 blocks unsupported hypotenuse claim');
+
+  const g2c8b = evaluateTutorReply(
+    'In triangle JNP, N is a right angle, so JP is the hypotenuse and sin(70°) = 64/JP.',
+    { cart: s4q18, activeStepId: 'sets_up_jnp_sine_ratio', locale: 'en' },
+  );
+  if (!g2c8b.allow) { console.error('FAIL s4q18 source-valid hypotenuse claim should pass', g2c8b.failures); fails++; }
+  else console.log('OK s4q18 allows source-valid JP hypotenuse claim');
 
   const g2c9 = evaluateTutorReply(
     'In the cosine law equation a² = b² + c² − 2bc·cos(A), which side length should be squared and used as a²?',
