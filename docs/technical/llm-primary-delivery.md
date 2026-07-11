@@ -1,14 +1,14 @@
 # LLM-Primary Student Delivery
 
 > **Status:** shipped 2026-06-26 (student plane default)  
-> **Authority:** Supersedes conflicting **current-behavior** claims in pre-2026-06-26 forensics (`s4q17-live-student-failure-*`, `swarm-plan-audit-*`). Those docs remain valid for **historical** sessions only.  
+> **Authority:** Canonical detailed contract for shipped LLM-primary delivery; [architecture.md](architecture.md) owns the product overview. Archived forensics remain historical evidence only.
 > **Owner modules:** `lib/llm-primary-policy.js`, `lib/pedagogy-contract.js`, `lib/session-orchestrator.js`, `lib/tutor-prompt.js`, `lib/tutor-profile.js`, `lib/scaffold-escalation.js`
 
 ## Goal
 
 Student tutoring runs **primarily on local Llama 3.1** (Ollama), guided by a **structured system prompt** so the model stays on the current step and does not drift into cartridge-style repetition.
 
-**Subordinate to:** [math-state-tutoring-architecture.md](../planning/math-state-tutoring-architecture.md) (cartridge-guided LLM brief + evidence ledger). Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
+Design rationale and future refinements live in [math-state-tutoring-architecture.md](../planning/math-state-tutoring-architecture.md), but planning cannot override this shipped contract. Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
 
 `MAESTRO_LLM_PRIMARY=false` restores the prior scaffold-first model (`progress_ack`, `micro_gap`, `idle_scaffold`, proportion templates).
 
@@ -117,5 +117,5 @@ Post-advance interceptors still emit **misconception** cartridge replies in LLM-
 ## Related docs
 
 - [session-orchestrator-spec.md](../planning/session-orchestrator-spec.md) — phase machine (updated § LLM-primary)
-- [bank-wide-delivery-failure-classes-2026-06-25.md](../debug/bank-wide-delivery-failure-classes-2026-06-25.md) — FC-02 **PARTIAL** on student plane
-- [s4q17-live-student-failure-multi-agent-2026-06-25.md](../debug/s4q17-live-student-failure-multi-agent-2026-06-25.md) — prior DeepSeek/cartridge mix forensics
+- [delivery-failure-classes.md](../debug/delivery-failure-classes.md) — reusable failure taxonomy and verification routes
+- [s4q17-live-student-failure-multi-agent-2026-06-25.md](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) — prior DeepSeek/cartridge mix forensics

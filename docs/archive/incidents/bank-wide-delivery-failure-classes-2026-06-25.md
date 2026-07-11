@@ -86,7 +86,7 @@ evaluate → apply(graph') → target(active_step_id) → select(reply) → vali
 - `classifyStepAttempt` = complete/partial → route to **tutor LLM**, cartridge as fallback
 - Interceptors only for true misconception or empty attempt
 
-**Bank-wide modules (partial today):** `pedagogy-contract.js`, `pedagogy-selector.js`, `interceptor-reply.js`, `step-attempt.js` — see [swarm-plan-audit-2026-06-25.md](swarm-plan-audit-2026-06-25.md)
+**Bank-wide modules (partial today):** `pedagogy-contract.js`, `pedagogy-selector.js`, `interceptor-reply.js`, `step-attempt.js` — see [swarm-plan-audit-2026-06-25.md](../archive/incidents/swarm-plan-audit-2026-06-25.md)
 
 **Proof required:** `IDLE_LOOP_ALL=1 node scripts/verify-student-idle-loop.js` — **47/47**, not showcase 5.
 
@@ -164,7 +164,7 @@ evaluate → apply(graph') → target(active_step_id) → select(reply) → vali
 | `trigonometry` (3) | Wrong ratio pairing | `proportion_validation` |
 | SA subclasses | Volume taught as area | `tutor-claim-guard` volume-as-SA |
 
-**Scalable fix (P1):** Extend `lib/tutor-claim-guard.js` + `evaluateTutorReply()` with declarative validators (spec in [s4q17-live-student-failure-multi-agent-2026-06-25.md](s4q17-live-student-failure-multi-agent-2026-06-25.md) § P1 table) — wired for **all** cartridges with `diagram` or `misconceptions`, not geometry guard if `cart.id === 's4q17'`.
+**Scalable fix (P1):** Extend `lib/tutor-claim-guard.js` + `evaluateTutorReply()` with declarative validators (spec in [s4q17-live-student-failure-multi-agent-2026-06-25.md](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) § P1 table) — wired for **all** cartridges with `diagram` or `misconceptions`, not geometry guard if `cart.id === 's4q17'`.
 
 **Partial today:** `verify-tutor-claim-guard.js` runs bank-wide samples — but live arcs not replayed.
 

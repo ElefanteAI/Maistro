@@ -22,15 +22,17 @@ Browse-first (humans planning or onboarding). Not loaded by agents at runtime.
 | [fr-review-report-2026-06-07.md](fr-review-report-2026-06-07.md) | Human-review briefing for draft French cartridge translations |
 | [survey-fr-reviewer-2026-06-07.md](survey-fr-reviewer-2026-06-07.md) | Quebec-French reviewer questionnaire for cartridge translation review |
 | [tutoring-insights-research-2026-06-20.md](tutoring-insights-research-2026-06-20.md) | Deep research: Tutor View, session analytics, Hydro alignment, gap map (adopted-with-implementation) |
-| [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) | Adopted PRD: Phase A–F shipped 2026-06-21; tutor API auth; Sec 4 bank-wide gate tracked in `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` (selected gates targeted/core GREEN; full gate RED) |
+| [tutoring-insights-co-pilot-prd.md](tutoring-insights-co-pilot-prd.md) | Adopted Tutor View and co-pilot design; current engineering status is owned by [current-work.md](../development/current-work.md) |
 | [student-session-coherence.md](student-session-coherence.md) | **Architectural foundation (adopted 2026-06-24):** 13 agents, 16 desync points, simulator gap — multi-agent forensic pass |
 | [session-orchestrator-spec.md](session-orchestrator-spec.md) | **Implementation spec (adopted 2026-06-24):** TurnBundle, phase machine, split LLM, feature flags, S1–S9 refactor |
 | [production-overhaul-2026-06-24.md](production-overhaul-2026-06-24.md) | **Production rollout:** Ollama test / DeepSeek prod, gates, Sec3+Sec4 UX overhaul |
 | [student-experience-enhancements-prd.md](student-experience-enhancements-prd.md) | **Next phase (adopted 2026-06-24):** student plane — laws as bundle constraints; evidence S3Q05 live session |
 
-## Adding a planning doc
+## Changing planning documentation
 
-Use the template:
+Update an existing owner whenever possible. A new planning file requires the approval and routing policy in [docs/README.md](../README.md).
+
+For an approved new owner, use the template:
 
 ```markdown
 > **Status**: <draft | adopted | shipped — date>

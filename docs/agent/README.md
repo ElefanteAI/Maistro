@@ -20,7 +20,8 @@ Trigger-first: an agent loads this only when a condition fires (a development ta
 
 | Surface | Purpose |
 |---|---|
-| `.github/skills/maestro-v6/SKILL.md` | Copilot-loaded development skill — full build/debug/release rules |
+| [MAESTRO development skill](../../.github/skills/maestro-v6/SKILL.md) | Copilot-loaded development skill — full build/debug/release rules |
+| [Current work](../development/current-work.md) | Sole active priority and resume context |
 | `~/.hermes/skills/elefante/github-release-versioning/SKILL.md` | Release governance protocol |
 | `~/.hermes/skills/elefante/documentation-strategy/SKILL.md` | Documentation routing protocol |
 | `~/.hermes/skills/elefante/bilingual-i18n/SKILL.md` | EN/FR translation protocol |
@@ -35,3 +36,4 @@ Required shape:
 4. **Token budget** — keep it short enough to load cheaply. If it grows past ~500 lines, split.
 
 Do not paste narrative documentation here. If the content is browse-first or explanatory, it belongs in `docs/technical/` or `docs/developer/`.
+Do not create per-question continuation protocols. Update [current-work.md](../development/current-work.md) instead.

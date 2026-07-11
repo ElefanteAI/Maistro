@@ -2,6 +2,54 @@
 
 > Append-only. Newest entry at top. Documents only cartridges/slices that are **not** stable-green across all saved full batches. Stable-green list: [sec4-english-open-questions-registry.md](sec4-english-open-questions-registry.md).
 
+## 2026-07-10 - S4Q18 numeric claim invariant (cycle 5)
+
+- KPI delta: completion 4/5 -> 2/5; survey pass 2/5 -> 1/5
+- Failure signature: `identifies_jpv_included_angle`
+- Change: explicit wrong numeric tutor claims are validated without depending on praise wording.
+- Proof: `student-engine/results/sim_s4q18_en_normal_x5_2026-07-10T20-01-28.json`
+- Decision: escalate — the guard exposed that the included-angle concept lacks numeric validation, allowing wrong `44.6°` identity evidence while missing valid `39.3°` rounding.
+
+## 2026-07-10 - S4Q18 attempt/acknowledgement split (cycle 4)
+
+- KPI delta: completion 3/5 -> 4/5; survey pass 0/5 -> 2/5
+- Failure signature: `area_JPV`
+- Change: active attempts now prevent stale exits, while only validated partial/complete evidence supports positive acknowledgement.
+- Proof: `student-engine/results/sim_s4q18_en_normal_x5_2026-07-10T19-51-21.json`
+- Decision: continue — one DNF remains after the tutor swaps VJP/JPV and explicitly claims the wrong `1151 cm²` area without triggering the numeric guard.
+
+## 2026-07-10 - S4Q18 cognitive-progress metadata (cycle 3)
+
+- KPI delta: completion 3/5 -> 5/5; survey pass 0/5 -> 0/5
+- Failure signature: `progress_reply_desync`
+- Change: active-step partial/complete attempt metadata now controls simulator stale and acknowledgement alignment without mutating mastery.
+- Proof: `student-engine/results/sim_s4q18_en_normal_x5_2026-07-10T14-41-09.json`
+- Decision: continue — completion is stable, but valid intermediate work is still frequently classified as numeric misconception, so survey coherence remains red.
+
+## 2026-07-10 - S4Q18 zero-delta acknowledgement rejection (cycle 2, rolled back)
+
+- KPI delta: completion 5/5 -> 0/5; survey pass 0/5 -> 0/5
+- Failure signature: `progress_reply_desync`
+- Change: zero-delta positive acknowledgement was rejected even when the tutor continued with an active-step question.
+- Proof: `student-engine/results/sim_s4q18_en_normal_x5_2026-07-10T14-31-06.json`
+- Decision: escalate — valid partial work was misclassified as no progress, producing generic guardrail loops; roll back this invariant and model validated partial attempts as cognitive progress.
+
+## 2026-07-10 - S4Q18 pre-mastery question invariant (cycle 1)
+
+- KPI delta: completion 3/5 -> 5/5; survey pass 0/5 -> 0/5
+- Failure signature: `progress_reply_desync`
+- Change: productive pre-mastery replies without a Socratic question are rejected into active-step repair before emission.
+- Proof: `scripts/verify-simulator-v7-contract.js`; `student-engine/results/sim_s4q18_en_normal_x5_2026-07-10T14-23-53.json`
+- Decision: continue — completion improved; survey remains red because 4/5 trials still contain zero-delta positive acknowledgement.
+
+## 2026-07-10 - S4Q18 escalation handoff (loop-break required)
+
+- Canonical handoff for next agent: [sec4-s4q18-handoff-2026-07-10.md](sec4-s4q18-handoff-2026-07-10.md).
+- User-level escalation captured: repeated non-root-cause cycles are unacceptable; docs must carry the constraints and discoveries.
+- Current KPI snapshot from production-profile hammer: completion 3/5, survey pass 0/5, DNF clustering at identifies_jpv_included_angle.
+- Geometry-label corruption fix was validated; remaining blocker is fragmented pre-mastery completion/desync enforcement.
+- Continuation rule: read coherence architecture first, then implement unified enforcement invariant plus contract tests before another patch loop.
+
 ## Quick status (2026-06-27)
 
 | Slice | Latest full-batch failure | Retest / hammer | Status |

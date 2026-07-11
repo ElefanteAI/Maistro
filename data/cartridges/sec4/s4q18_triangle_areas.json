@@ -767,6 +767,18 @@
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
       "force_cartridge_template": true,
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "VPS",
+            "JPV"
+          ],
+          "fr": [
+            "VPS",
+            "JPV"
+          ]
+        }
+      },
       "formula_explanation": {
         "en": "Group 1 total: 745.44 + 1753.70 = 2499.14 cm².",
         "fr": "Total du groupe 1 : 745,44 + 1753,70 = 2499,14 cm²."
@@ -1242,6 +1254,26 @@
           "on ne connait pas angle jpv"
         ]
       },
+      "numeric_validation": {
+        "expected": 39.37,
+        "tolerance": 0.7,
+        "required_keywords": {
+          "en": [
+            "angle JPV",
+            "angle at P",
+            "included angle",
+            "JPV"
+          ],
+          "fr": [
+            "angle JPV",
+            "angle en P",
+            "angle compris",
+            "JPV"
+          ]
+        },
+        "feedback_if_wrong": "The 44.63° angle is VJP at J. The included angle is JPV at P: 180° - 96° - 44.63° ≈ 39.37°."
+      },
+      "llm_judge_requires_evidence": true,
       "depends_on": [
         "sets_up_jpv_path"
       ],

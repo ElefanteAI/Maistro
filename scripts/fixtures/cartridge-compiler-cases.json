@@ -1,0 +1,133 @@
+{
+  "valid": {
+    "question_id": "fixture_valid",
+    "concept_order": ["start", "finish"],
+    "concepts": {
+      "start": {
+        "depends_on": [],
+        "prompt_boundary": {
+          "blocked_terms": {
+            "en": ["finish step"],
+            "fr": ["etape finale"]
+          }
+        }
+      },
+      "finish": { "depends_on": ["start"] }
+    }
+  },
+  "invalid_cartridges": [
+    {
+      "name": "duplicate concept order entry",
+      "error": "duplicate concept_order entry: start",
+      "cartridge": {
+        "question_id": "fixture_duplicate_order",
+        "concept_order": ["start", "start"],
+        "concepts": {
+          "start": { "depends_on": [] }
+        }
+      }
+    },
+    {
+      "name": "order references missing concept",
+      "error": "concept_order references missing concept: finish",
+      "cartridge": {
+        "question_id": "fixture_missing_concept",
+        "concept_order": ["start", "finish"],
+        "concepts": {
+          "start": { "depends_on": [] }
+        }
+      }
+    },
+    {
+      "name": "missing dependency reference",
+      "error": "finish depends on missing concept: middle",
+      "cartridge": {
+        "question_id": "fixture_missing_dependency",
+        "concept_order": ["start", "finish"],
+        "concepts": {
+          "start": { "depends_on": [] },
+          "finish": { "depends_on": ["middle"] }
+        }
+      }
+    },
+    {
+      "name": "dependency cycle",
+      "error": "dependency cycle: start -> finish -> start",
+      "cartridge": {
+        "question_id": "fixture_cycle",
+        "concept_order": ["start", "finish"],
+        "concepts": {
+          "start": { "depends_on": ["finish"] },
+          "finish": { "depends_on": ["start"] }
+        }
+      }
+    },
+    {
+      "name": "concept omitted from order",
+      "error": "concept is unreachable because it is absent from concept_order: orphan",
+      "cartridge": {
+        "question_id": "fixture_unreachable",
+        "concept_order": ["start"],
+        "concepts": {
+          "start": { "depends_on": [] },
+          "orphan": { "depends_on": [] }
+        }
+      }
+    },
+    {
+      "name": "empty prompt boundary terms",
+      "error": "start.prompt_boundary.blocked_terms.en must be a non-empty array",
+      "cartridge": {
+        "question_id": "fixture_empty_prompt_boundary",
+        "concept_order": ["start", "finish"],
+        "concepts": {
+          "start": {
+            "depends_on": [],
+            "prompt_boundary": {
+              "blocked_terms": {
+                "en": [],
+                "fr": ["etape finale"]
+              }
+            }
+          },
+          "finish": { "depends_on": ["start"] }
+        }
+      }
+    },
+    {
+      "name": "missing prompt boundary locale",
+      "error": "start.prompt_boundary.blocked_terms.fr must be a non-empty array",
+      "cartridge": {
+        "question_id": "fixture_missing_prompt_boundary_locale",
+        "concept_order": ["start", "finish"],
+        "concepts": {
+          "start": {
+            "depends_on": [],
+            "prompt_boundary": {
+              "blocked_terms": {
+                "en": ["finish step"]
+              }
+            }
+          },
+          "finish": { "depends_on": ["start"] }
+        }
+      }
+    }
+  ],
+  "duplicate_identity": [
+    {
+      "question_id": "fixture_duplicate_id",
+      "concept_order": ["start"],
+      "concepts": {
+        "start": { "depends_on": [] }
+      }
+    },
+    {
+      "question_id": "fixture_duplicate_id",
+      "concept_order": ["start"],
+      "concepts": {
+        "start": { "depends_on": [] }
+      }
+    }
+  ]
+}

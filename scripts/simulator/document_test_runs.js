@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const RESULTS_DIR = join(ROOT, 'student-engine', 'results');
-const MANIFEST = join(ROOT, 'docs', 'debug', 'sec4-test-run-log.md');
+const MANIFEST = join(ROOT, 'docs', 'generated', 'sec4-test-run-log.md');
 const START = '<!-- TEST_RUNS:START -->';
 const END = '<!-- TEST_RUNS:END -->';
 

@@ -20,9 +20,11 @@ Use a four-role testing system:
 
 The MAESTRO Tutor Agent is not a standalone tutor. It is MAESTRO itself: the Node/Express runtime, cartridge loader, concept engine, provider configuration, guardrails, locale resolver, and `/api/start` + `/api/chat` endpoints.
 
-## Current Status
+## Implementation Baseline (2026-06-20)
 
-As of 2026-06-20, the four-role system is partially implemented through the existing `student-engine/` framework.
+This dated baseline records the framework state used to shape the proposal. It is not active status; use [current-work.md](../development/current-work.md) for current priorities, accepted artifacts, and cost gates.
+
+As of 2026-06-20, the four-role system was partially implemented through the existing `student-engine/` framework.
 
 | Role | Current status | Implementation |
 |---|---|---|
@@ -31,7 +33,7 @@ As of 2026-06-20, the four-role system is partially implemented through the exis
 | Orchestrator / Optimizer Agent | Partially implemented: single runs, core/all-persona runs, custom persona lists, expanded-persona runs, failure-mode runs, repeated trials, batch runs, locale, provider, max turns, concurrency | `student-engine/run.js`, `runBatch()` |
 | Learning / Insights / Report Agent | Partially implemented: deterministic survey plus saved-report aggregation into question-level learning reports with matrix/trial visibility | `student-engine/evaluator.js`, `student-engine/report.js` |
 
-Current proven capabilities:
+Capabilities observed in that baseline:
 
 - simulated students use safe cartridge data only
 - MAESTRO tutoring happens through the real server API
@@ -46,16 +48,16 @@ Current proven capabilities:
 - saved reports can be converted into per-question priorities, root-cause signals, bug candidates, and persona interaction matrices
 - saved reports now include KPI tracking with current value, target, status, and required MAESTRO flow action
 - pre-mastery leakage can be detected from cartridge guardrail patterns
-- S3Q01 has a committed DeepSeek-backed all-persona proof summary with all personas completing 6/6 concepts and 0 leakage hits: [../debug/s3q01-simulator-feedback-2026-06-08.md](../debug/s3q01-simulator-feedback-2026-06-08.md)
-- The Sec 3 English batch workflow produced a concrete backfeed case: S3Q19. The simulator surfaced a source-solution conflict, the cartridge was corrected to Group 1 = 5 and Group 2 = 3, and the conflict is documented in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
-- The same workflow produced a second backfeed case: S3Q18. The simulator surfaced an opening concept mismatch, the first concept now accepts source-valid first-step algebra, and the proof is documented in [../debug/s3q18-simulator-feedback-2026-06-08.md](../debug/s3q18-simulator-feedback-2026-06-08.md).
-- The same workflow produced a third backfeed case: S3Q02. The simulator surfaced an ASCII exponent evidence gap in trinomial multiplication, and the proof is documented in [../debug/s3q02-simulator-feedback-2026-06-08.md](../debug/s3q02-simulator-feedback-2026-06-08.md).
-- The same workflow produced a fourth backfeed case: S3Q12. The simulator surfaced an opening evidence gap and an over-broad short keyword, and the proof is documented in [../debug/s3q12-simulator-feedback-2026-06-08.md](../debug/s3q12-simulator-feedback-2026-06-08.md).
-- The same workflow produced a fifth backfeed case: S3Q15. The simulator surfaced a linear-rule opening evidence gap plus over-broad final triggers, and the proof is documented in [../debug/s3q15-simulator-feedback-2026-06-08.md](../debug/s3q15-simulator-feedback-2026-06-08.md).
-- The same workflow produced a sixth backfeed case: S3Q17. The simulator surfaced a missing opening evidence pathway plus over-broad progress triggers, and the proof is documented in [../debug/s3q17-simulator-feedback-2026-06-08.md](../debug/s3q17-simulator-feedback-2026-06-08.md).
-- The same workflow produced a seventh backfeed case: S3Q20. The simulator surfaced source-diagram wording risk and exact-radical evidence gaps, and the proof is documented in [../debug/s3q20-simulator-feedback-2026-06-08.md](../debug/s3q20-simulator-feedback-2026-06-08.md).
+- S3Q01 has a committed DeepSeek-backed all-persona proof summary with all personas completing 6/6 concepts and 0 leakage hits: [../archive/simulator/s3q01-simulator-feedback-2026-06-08.md](../archive/simulator/s3q01-simulator-feedback-2026-06-08.md)
+- The Sec 3 English batch workflow produced a concrete backfeed case: S3Q19. The simulator surfaced a source-solution conflict, the cartridge was corrected to Group 1 = 5 and Group 2 = 3, and the conflict is documented in [../archive/simulator/s3q19-source-conflict-2026-06-08.md](../archive/simulator/s3q19-source-conflict-2026-06-08.md).
+- The same workflow produced a second backfeed case: S3Q18. The simulator surfaced an opening concept mismatch, the first concept now accepts source-valid first-step algebra, and the proof is documented in [../archive/simulator/s3q18-simulator-feedback-2026-06-08.md](../archive/simulator/s3q18-simulator-feedback-2026-06-08.md).
+- The same workflow produced a third backfeed case: S3Q02. The simulator surfaced an ASCII exponent evidence gap in trinomial multiplication, and the proof is documented in [../archive/simulator/s3q02-simulator-feedback-2026-06-08.md](../archive/simulator/s3q02-simulator-feedback-2026-06-08.md).
+- The same workflow produced a fourth backfeed case: S3Q12. The simulator surfaced an opening evidence gap and an over-broad short keyword, and the proof is documented in [../archive/simulator/s3q12-simulator-feedback-2026-06-08.md](../archive/simulator/s3q12-simulator-feedback-2026-06-08.md).
+- The same workflow produced a fifth backfeed case: S3Q15. The simulator surfaced a linear-rule opening evidence gap plus over-broad final triggers, and the proof is documented in [../archive/simulator/s3q15-simulator-feedback-2026-06-08.md](../archive/simulator/s3q15-simulator-feedback-2026-06-08.md).
+- The same workflow produced a sixth backfeed case: S3Q17. The simulator surfaced a missing opening evidence pathway plus over-broad progress triggers, and the proof is documented in [../archive/simulator/s3q17-simulator-feedback-2026-06-08.md](../archive/simulator/s3q17-simulator-feedback-2026-06-08.md).
+- The same workflow produced a seventh backfeed case: S3Q20. The simulator surfaced source-diagram wording risk and exact-radical evidence gaps, and the proof is documented in [../archive/simulator/s3q20-simulator-feedback-2026-06-08.md](../archive/simulator/s3q20-simulator-feedback-2026-06-08.md).
 
-Current non-capabilities:
+Gaps recorded in that baseline:
 
 - no automatic bug-file creation from survey findings yet
 - no baseline comparison command yet

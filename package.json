@@ -7,7 +7,18 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "replay:failures-v7": "node scripts/replay_failures_v7.js"
+    "replay:failures-v7": "node scripts/replay_failures_v7.js",
+    "verify:docs": "node scripts/verify-documentation-policy.js",
+    "verify:cartridges": "node scripts/verify-cartridge-compiler.js",
+    "verify:capabilities": "node scripts/verify-capability-coverage.js",
+    "write:capabilities": "node scripts/verify-capability-coverage.js --write",
+    "verify:l1": "node scripts/verify-l1-certification.js",
+    "write:l1": "node scripts/verify-l1-certification.js --write",
+    "verify:l2": "node scripts/verify-l2-replays.js",
+    "write:l2": "node scripts/verify-l2-replays.js --write",
+    "verify:certifications": "node scripts/verify-cartridge-certification.js",
+    "write:certifications": "node scripts/verify-cartridge-certification.js --write",
+    "gate:certifications": "node scripts/verify-cartridge-certification.js --require-green"
   },
   "dependencies": {
     "cors": "^2.8.5",

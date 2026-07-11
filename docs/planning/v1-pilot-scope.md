@@ -32,7 +32,7 @@ Three checks — graph-only sim green is **not** sufficient.
 
 | # | Check | Pass criteria |
 |---|--------|----------------|
-| 1 | **Live transcript replay (safety)** | `node scripts/replay_s3q05_live.js` — fixed lines from [postmortem](../debug/s3q05-live-ux-postmortem-2026-06-24.md); **safety** = `coherence.pass` (no leak, no policy refusal, no cubic); exact transcript may quit early — that is OK |
+| 1 | **Live transcript replay (safety)** | `node scripts/replay_s3q05_live.js` — fixed lines from [postmortem](../archive/incidents/s3q05-live-ux-postmortem-2026-06-24.md); **safety** = `coherence.pass` (no leak, no policy refusal, no cubic); exact transcript may quit early — that is OK |
 | 2 | **Adversary sim (outcome)** | **All 3** coherence personas on `s3q05`: graph **5/5** + `coherence.pass === true` (proves confused students can reach B) |
 | 3 | **Shame test** | Coach/PO reads replay log: binary — “Would I let my kid open the next question tomorrow?” |
 

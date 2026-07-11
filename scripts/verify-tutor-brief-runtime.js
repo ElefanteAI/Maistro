@@ -176,7 +176,6 @@ async function main() {
         PORT: String(maestroPort),
         MAESTRO_TUTOR_BRIEF: 'on',
         MAESTRO_LLM_PRIMARY: 'true',
-        MAESTRO_ORCHESTRATOR: 'phase',
         MAESTRO_AFFECT: 'on',
         MAESTRO_STUDENT_OPENING: 'deterministic',
         MAESTRO_TUTOR_PROFILE: 'production',

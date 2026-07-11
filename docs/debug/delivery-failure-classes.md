@@ -1,0 +1,41 @@
+# Delivery Failure Classes
+
+> **Type:** Reusable debugging taxonomy
+> **Authority:** Canonical failure signatures, structural correction rules, and verification routes
+> **Not authority for:** Active status, release readiness, or next simulator work
+> **Current owner:** [current-work.md](../development/current-work.md)
+> **Historical evidence:** [June 25 class report](../archive/incidents/bank-wide-delivery-failure-classes-2026-06-25.md) and [incident registry](../archive/incidents/live-student-incident-registry-2026-06-25.md)
+
+Use these classes to map a visible tutoring defect to a shared owner. A fix must enforce an invariant across the applicable cartridge shape or runtime path. Do not close a class with one stochastic run or a question-specific phrase patch.
+
+| Class | Failure signature | Shared owner | Cheapest relevant verification |
+|---|---|---|---|
+| **FC-01** | Tutor reply and concept graph disagree about progress | `lib/session-orchestrator.js`, `lib/turn-bundle.js` | `node scripts/verify-live-coherence-breadth.js` |
+| **FC-02** | Productive work is answered by a cartridge short circuit | `lib/pedagogy-contract.js`, `lib/llm-primary-policy.js` | `node scripts/check_keyword_matching.js` |
+| **FC-03** | Static recovery scaffold repeats without adapting | `lib/scaffold-escalation.js`, `lib/reply-routing-policy.js` | `node scripts/verify-student-idle-loop.js` |
+| **FC-04** | Different help affordances produce the same response | `lib/student-move-classifier.js`, `lib/reply-selector.js` | `node scripts/verify-student-idle-breadth.js` |
+| **FC-05** | Valid student math fails to advance, or invalid math advances | `lib/concept-evidence.js`, `lib/concept-evaluator.js` | `node scripts/verify-notation-grammar-grid.js` |
+| **FC-06** | Tutor emits an unsupported mathematical claim | `lib/tutor-math-guard.js`, `lib/tutor-claim-guard.js` | `node scripts/verify-tutor-claim-guard.js` |
+| **FC-07** | Distress, quitting, or epistemic challenge routes as ordinary math | `lib/student-move-classifier.js`, `lib/epistemic-repair.js` | focused classifier and coherence probes |
+| **FC-08** | Internal state, answer-bearing text, or control syntax reaches the student | `lib/matching.js`, `lib/leakage-redaction.js`, `lib/turn-bundle.js` | `node scripts/verify-student-api-contract.js` |
+| **FC-09** | Student-facing progress or tutor analytics misrepresent the turn | `lib/session-metrics.js`, `lib/session-analytics.js` | `node scripts/verify-coach-plane.js` |
+| **FC-10** | A test certifies a different provider, plane, or behavior than production | simulator/gate configuration and accepted artifact policy | compare artifact metadata with [current-work.md](../development/current-work.md) |
+
+## Correction Protocol
+
+1. Name one class and one falsifiable invariant.
+2. Confirm the defect at the shared owner, not only in a cartridge or transcript.
+3. Add positive and negative deterministic coverage.
+4. Run the cheapest class-specific verifier before any simulation.
+5. Use paid simulator work only when [current-work.md](../development/current-work.md) explicitly requires it and its stop conditions permit it.
+6. Replace the current snapshot with the accepted result; archive incident narrative only when it adds durable evidence.
+
+## Non-Closing Evidence
+
+These signals can inform diagnosis but cannot by themselves close a class or support a release claim:
+
+- one targeted or hammer run
+- concept completion with a `review` or `fail` survey
+- a simulator using a different tutor profile or response plane
+- a cartridge-only wording change for a shared runtime failure
+- generated manifests without inspection of the named artifact

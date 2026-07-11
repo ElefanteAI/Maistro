@@ -59,13 +59,13 @@ Expected:
 0.5 1 false
 ```
 
-## Current Status
+## Resolution Record
 
 Resolved as of 2026-06-18 by correcting the source-facing inequality to `2x² + 3x − 1 ≥ 1` and proving S4Q07 with the core simulator personas.
 
 Historical 2026-06-10 decision: S4Q07 was excluded from simulator cleanup until the source was corrected. At that point, the source re-check still showed strict `> 1` with source answer `B`, and the endpoint check still rejected the closed endpoints in `B`.
 
-Current simulator evidence:
+Simulator evidence at diagnosis time:
 
 - Batch: `student-engine/results/sim_batch_sec4_en_2026-06-10T17-57-02.json`
 - Result: `1/3` students completed, `8/18` concept instances lit, `2` fail verdicts

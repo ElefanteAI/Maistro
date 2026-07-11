@@ -12,8 +12,8 @@
 |-------|------|------|
 | **Official booklet** | [`Documentation/Secondary4/Sec 4 Math SO Solutions.md`](../../Documentation/Secondary4/Sec%204%20Math%20SO%20Solutions.md) — § Section 3, **Q17** (lines 387–451) | Exam solution authority |
 | **MAESTRO cartridge** | [`data/cartridges/sec4/s4q17_trapezoid_area.json`](../../data/cartridges/sec4/s4q17_trapezoid_area.json) — `solution_path`, `diagram.description`, concept graph | Runtime pedagogy + evidence |
-| **Live failure forensics** | [`s4q17-live-student-failure-multi-agent-2026-06-25.md`](s4q17-live-student-failure-multi-agent-2026-06-25.md) | Delivery-plane bugs |
-| **Engine evidence log** | [`s4q17-lazy-root-cause-log.md`](s4q17-lazy-root-cause-log.md) | Numeric/proportion interceptor history |
+| **Live failure forensics** | [`s4q17-live-student-failure-multi-agent-2026-06-25.md`](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) | Delivery-plane bugs |
+| **Engine evidence log** | [`s4q17-lazy-root-cause-log.md`](../archive/simulator/s4q17-lazy-root-cause-log.md) | Numeric/proportion interceptor history |
 
 **Rule:** Cartridge may use **more precise** intermediates than the booklet; it must **never** contradict booklet geometry (angle placement, side pairing, height method).
 

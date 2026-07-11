@@ -4,7 +4,7 @@
  * Gate: coherence.pass on production tutor path.
  *
  * Usage:
- *   MAESTRO_ORCHESTRATOR=phase MAESTRO_AFFECT=on node scripts/replay_s3q05_live.js
+ *   MAESTRO_AFFECT=on node scripts/replay_s3q05_live.js
  *   MAESTRO_REPLAY_TUTOR_PROFILE=production node scripts/replay_s3q05_live.js
  */
 

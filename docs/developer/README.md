@@ -8,9 +8,12 @@ This folder contains materials for developers building and maintaining MAESTRO. 
 
 | File | Description |
 |---|---|
+| [../development/current-work.md](../development/current-work.md) | Sole active engineering priority, accepted evidence, and resume point |
 | [version-history.md](version-history.md) | Version history, platform/runtime cleanup log, development milestones |
 | [student-simulator.md](student-simulator.md) | Automated student simulation runner, personas, and validation workflow |
-| [local-worktree-audit-2026-06-08.md](local-worktree-audit-2026-06-08.md) | Frozen 2026-06-08 worktree audit — not current project truth |
+| [windows-pristine-validation.md](windows-pristine-validation.md) | Fresh Windows machine and VM validation runbook |
+| [../archive/](../archive/) | Frozen audits, incident narratives, and superseded simulator evidence |
+| [../generated/](../generated/) | Generated evidence manifests; never current project truth |
 | [../agent/agent-prompt.md](../agent/agent-prompt.md) | System prompt for the MAESTRO V6 AI development agent |
 
 ---

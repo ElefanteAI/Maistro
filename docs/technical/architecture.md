@@ -1,8 +1,10 @@
 # How MAESTRO Works
 
-> **Staleness notice (2026-06-25):** Pre-overhaul model. Current delivery: [llm-primary-delivery.md](llm-primary-delivery.md) · orchestrator: [session-orchestrator-spec.md](../planning/session-orchestrator-spec.md) · failure classes: [bank-wide-delivery-failure-classes-2026-06-25.md](../debug/bank-wide-delivery-failure-classes-2026-06-25.md).
+> **Authority:** Canonical overview of shipped product architecture
+> **Owner modules:** `server.js`, `lib/session-orchestrator.js`, `lib/pedagogy-contract.js`, `lib/concept-evaluator.js`, `lib/tutor-prompt.js`, `lib/tutor-math-guard.js`, `lib/turn-bundle.js`
+> **Verification:** `node scripts/check_keyword_matching.js`, `node scripts/verify-tutor-claim-guard.js`, and the API contract checks
 
-MAESTRO is a **Socratic math tutor**. It never gives students the answer — it guides them to discover it through targeted questions. This document explains the key mechanisms that make that work.
+MAESTRO is a **Socratic math tutor**. It guides students through a cartridge-defined concept graph while a locally hosted LLM normally writes the visible tutoring turn. Deterministic evidence, routing, math validation, and leakage guards remain server-owned.
 
 ---
 
@@ -24,6 +26,26 @@ Introduction  →  Guided Exploration  →  All Concepts Mastered  →  Reflecti
 3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, marks the session complete, and invites the student to move on. If a cloud LLM reply was drafted from the old blocked state but the student's latest message lights every concept, the server replaces that stale reply with the deterministic completion response.
 
 4. **Complete** — The student can move to the next question.
+
+---
+
+## Turn Pipeline and Delivery
+
+`POST /api/chat` delegates each student turn to `runChatTurn()` in `lib/session-orchestrator.js`. The orchestrator owns one ordered pipeline:
+
+```text
+classify → evaluate → apply → target → route → validate → emit
+```
+
+1. Classify the student move and extract deterministic evidence.
+2. Apply valid evidence to the concept graph before choosing a reply.
+3. Select the next blocked concept and build a bounded tutor brief.
+4. Route normal student-plane tutoring to the LLM, which defaults to local Ollama Llama 3.1.
+5. Use cartridge-authored replies only for bounded cases such as opening, misconception interception, mastery close, answer-choice repair, guard rejection, or LLM unavailability.
+6. Validate visible text with math, repetition, internal-language, completion, and leakage guards.
+7. Emit one `TurnBundle` containing reply text, graph delta, mode, pedagogy source, analytics, and input affordances.
+
+The cartridge defines the problem, diagram, concept graph, validations, source-backed facts, and fallback pedagogy. It guides the LLM; it is not the normal visible reply engine. See [llm-primary-delivery.md](llm-primary-delivery.md) for activation and routing details.
 
 ---
 
@@ -108,7 +130,7 @@ The redactor must never emit vague/orphaned placeholders such as "that result" f
 
 **Scope across the question bank**:
 - The Earned Evidence Rule + stateful redaction (protect earned before redacting, use actual student values post-LIT, never "that result" for earned) is implemented in the shared `lib/leakage-redaction.js` and called on **all** reply paths. It applies to **every** cartridge/problem (47 total).
-- Structural evidence (proportion/trig setups via specs + shared parsers in `proportion-evidence.js` / `concept-evidence.js`, setup vs numeric separation) applies to all problems that declare `proportion_validation`, `numeric_validation`, etc. This covers the majority of Sec 3/4 math procedure questions. Keywords remain as fallback only.
+- Deterministic evidence covers all 312 concepts in both locales. The generated capability matrix currently records 80 concepts with structural, numeric, pattern, or final-answer validation and 232 concepts explicitly using language/manual keyword evidence. Keywords are therefore still the primary channel for much of the bank, not merely a rare fallback; individual behavioral certification remains required.
 - Multiple-choice option identification + result comparison: The core `studentMatchesFinalAnswer` / `messageContradictsFinalOption` logic in `concept-evidence.js` is general for any cart with lettered `final_answer`. The explicit tutor guidance (prompt comparison using earned result, correct wrong-letter claims) was added to the main reply flow in `server.js` and applies to **all** lettered MC questions (~20+ in the bank that use "identifies_answer" or equivalent). The S3Q05 example was used for testing; the code is not S3Q05-specific.
 - Not every problem is MC (some are pure numerical open-response or diagram-only). For those, the earned redaction and structural evidence still apply to procedural steps.
 
@@ -141,16 +163,16 @@ This addresses the root cause of shallow tutor responses: treating all guardrail
 │  Cartridge Loader ─── Auto-discovers data/cartridges/{level}/   │
 │  Session Store ────── In-memory Map (ephemeral, no DB)          │
 │  Concept Engine ───── DAG: UNLIT → BLOCKED → LIT               │
-│  Evaluator ─────────── Deterministic evidence + LLM-as-Judge    │
-│  System Prompt ────── Rebuilt per-turn with live concept states  │
-│  Guardrails ─────── Anti-leakage pattern injection              │
+│  Orchestrator ─────── Classify → evaluate → route → validate    │
+│  Tutor Brief ──────── Rebuilt per turn from live graph state    │
+│  Guardrails ───────── Math, leakage, repetition, completion     │
 └─────────────────────────┬───────────────────────────────────────┘
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  LLM: xAI / DeepSeek / OpenAI / OpenRouter (cloud) or Ollama    │
-│       (local)                                                    │
-│  Circuit breaker: auto-disables failing cloud providers         │
+│  Student default: local Ollama Llama 3.1                         │
+│  Explicit profiles: DeepSeek or other configured cloud clients  │
+│  Failure path: bounded cartridge response                        │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -162,9 +184,10 @@ This addresses the root cause of shallow tutor responses: treating all guardrail
 |---|---|
 | **Single HTML file, no build step** | Opens in any browser — no Node.js or build tools needed for the frontend |
 | **In-memory live sessions + counter-only snapshots** | Live chat state stays in memory; completed sessions may persist local insight snapshots without transcript text |
-| **Cartridge JSON = single source of truth** | Content, diagrams, solutions, pedagogy in one auditable file |
+| **Cartridge JSON = problem source of truth** | Content, diagrams, concepts, validations, solutions, and fallback pedagogy remain auditable without scripting normal replies |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
-| **Multi-provider LLM runtime** | Local Ollama default for cost control, with cloud providers for development comparison and proof |
+| **LLM-primary, server-governed delivery** | Local Ollama writes normal tutoring turns; deterministic graph updates and guards decide what is valid and visible |
+| **Multi-provider runtime** | Explicit tutor profiles support cloud providers for development comparison and controlled proof |
 | **Guarded additive evaluation** | Deterministic evidence and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
 
 ---
@@ -188,9 +211,9 @@ The analytics object tracks only counters: turns, productive turns, idle turns/s
 
 ## The Circuit Breaker
 
-If a cloud provider fails 3 consecutive times, MAESTRO automatically disables that provider and switches to a local response engine (keyword-based hints, misconception matching, 3-level escalation). The badge in the UI shows `local-fallback` when this happens.
+Provider failures never bypass the tutoring contract. When the selected tutor LLM is unavailable or a generated reply cannot pass repair and validation, the orchestrator emits a bounded cartridge response with `mode: local-fallback` and `pedagogy_source: cartridge`. Explicit production profiles can instead reject startup or turn handling when their required provider is unavailable.
 
-To re-enable a cloud provider: switch provider via the UI dropdown or `POST /api/provider`. Switching back to that provider resets its failure counter.
+Cloud providers retain per-provider failure counters. Switching provider via the UI or `POST /api/provider` resets the selected provider's counter. The student-plane default remains the local tutor profile unless a valid request header explicitly selects another profile.
 
 ---
 

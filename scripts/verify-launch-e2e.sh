@@ -73,7 +73,6 @@ log ""
 if ! curl -sf "${BASE}/api/health" >/dev/null 2>&1; then
   if [[ "${START_SERVER:-}" == "1" ]]; then
     log "## Starting server (production env)"
-    export MAESTRO_ORCHESTRATOR="${MAESTRO_ORCHESTRATOR:-phase}"
     export MAESTRO_AFFECT="${MAESTRO_AFFECT:-on}"
     export MAESTRO_TUTOR_PROFILE="${MAESTRO_TUTOR_PROFILE:-production}"
     export MAESTRO_PRODUCTION_FAIL_CLOSED="${MAESTRO_PRODUCTION_FAIL_CLOSED:-true}"

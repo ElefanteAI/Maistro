@@ -38,10 +38,10 @@ These are **instances** of bank-wide classes — not the scope of engineering.
 
 | ID | Cartridge | Classes surfaced | Detail | Status |
 |----|-----------|------------------|--------|--------|
-| **INC-001** | `s3q05` | FC-03, FC-06, FC-07, FC-08, FC-09 | [s3q05-live-ux-postmortem](s3q05-live-ux-postmortem-2026-06-24.md) | **PARTIAL** |
-| **INC-002** | `s4q17` | FC-01, FC-06, FC-07, FC-10 | [s4q17 forensic](s4q17-live-student-failure-multi-agent-2026-06-25.md) § Session A | **PARTIAL** — L3 replay GREEN; partner UI unconfirmed |
-| **INC-003** | `s4q17` | FC-02, FC-03, FC-04, FC-05 | [s4q17 forensic](s4q17-live-student-failure-multi-agent-2026-06-25.md) § Session B | **PARTIAL** — `verify-partner-inc003.js` API GREEN @ 3/9; **browser sign-off pending** |
-| **INC-004** | `s4q17` | FC-01, FC-03, FC-05, FC-06 | [INC-004 evolution](s4q17-inc004-evolution-and-discovery-2026-06-25.md) · [forensic](s4q17-live-student-failure-multi-agent-2026-06-25.md) § Session C | **PARTIAL** — `verify-partner-s4q17-student-card.js` API GREEN @ 6/9 `finds_bd`; RC5 LLM guards open |
+| **INC-001** | `s3q05` | FC-03, FC-06, FC-07, FC-08, FC-09 | [s3q05-live-ux-postmortem](../archive/incidents/s3q05-live-ux-postmortem-2026-06-24.md) | **PARTIAL** |
+| **INC-002** | `s4q17` | FC-01, FC-06, FC-07, FC-10 | [s4q17 forensic](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) § Session A | **PARTIAL** — L3 replay GREEN; partner UI unconfirmed |
+| **INC-003** | `s4q17` | FC-02, FC-03, FC-04, FC-05 | [s4q17 forensic](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) § Session B | **PARTIAL** — `verify-partner-inc003.js` API GREEN @ 3/9; **browser sign-off pending** |
+| **INC-004** | `s4q17` | FC-01, FC-03, FC-05, FC-06 | [INC-004 evolution](../archive/incidents/s4q17-inc004-evolution-and-discovery-2026-06-25.md) · [forensic](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) § Session C | **PARTIAL** — `verify-partner-s4q17-student-card.js` API GREEN @ 6/9 `finds_bd`; RC5 LLM guards open |
 
 **Note:** INC-002, INC-003, and INC-004 share a cartridge but prove **different** failure surfaces. Fixing INC-003 compact `X` notation does **not** close INC-004 natural algebra; neither closes INC-002 wrong-geometry delivery.
 
@@ -111,7 +111,7 @@ These are **instances** of bank-wide classes — not the scope of engineering.
 | "I'm stuck" → sine-law setup again | FC-03 | Same symptom, **new cause** — no history rescan |
 | `119.867` "very close"; obtuse D | FC-06 | **Yes** — LLM calculator/geometry |
 
-**Discovery doc:** [s4q17-inc004-evolution-and-discovery-2026-06-25.md](s4q17-inc004-evolution-and-discovery-2026-06-25.md)
+**Discovery doc:** [s4q17-inc004-evolution-and-discovery-2026-06-25.md](../archive/incidents/s4q17-inc004-evolution-and-discovery-2026-06-25.md)
 
 **Status:** **PARTIAL** — `verify-partner-s4q17-student-card.js` API GREEN; browser + RC5 guards pending.
 
@@ -185,6 +185,6 @@ node scripts/replay_s3q05_live.js
 ## References
 
 - **[bank-wide-delivery-failure-classes-2026-06-25.md](bank-wide-delivery-failure-classes-2026-06-25.md)** — scalability authority
-- [s3q05-live-ux-postmortem-2026-06-24.md](s3q05-live-ux-postmortem-2026-06-24.md)
-- [s4q17-live-student-failure-multi-agent-2026-06-25.md](s4q17-live-student-failure-multi-agent-2026-06-25.md)
-- [s4q17-lazy-root-cause-log.md](s4q17-lazy-root-cause-log.md) — sim only, not live
+- [s3q05-live-ux-postmortem-2026-06-24.md](../archive/incidents/s3q05-live-ux-postmortem-2026-06-24.md)
+- [s4q17-live-student-failure-multi-agent-2026-06-25.md](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md)
+- [s4q17-lazy-root-cause-log.md](../archive/simulator/s4q17-lazy-root-cause-log.md) — sim only, not live

@@ -5,7 +5,7 @@
 > **Loading model**: browse-first / route-first when scoping **any** student-facing work
 > **Scope**: **All 47 cartridges · Sec 3 + Sec 4 · EN + FR student paths** — not one question
 > **Verification path**: universal contract tests + stratified cartridge sample (see § Bank-wide gate)
-> **Evidence instance (not spec):** S3Q05 live session — [debug/s3q05-swarm-analysis-2026-06-24.md](../debug/s3q05-swarm-analysis-2026-06-24.md)
+> **Evidence instance (not spec):** S3Q05 live session — [debug/s3q05-swarm-analysis-2026-06-24.md](../archive/incidents/s3q05-swarm-analysis-2026-06-24.md)
 > **Architectural foundation (read first):** [student-session-coherence.md](student-session-coherence.md) — why parallel subsystems break the student log; TurnBundle + phase machine
 
 ---
@@ -317,7 +317,7 @@ Priority unchanged: **A + B + C** (P0) → **E + F + D** (P1) → **G + H** (P2)
 
 ## Evidence appendix (instance, not scope)
 
-S3Q05 live session demonstrated **multiple law violations at once** — see [swarm analysis](../debug/s3q05-swarm-analysis-2026-06-24.md). Any single violation on any high-traffic cartridge is sufficient to block partner handoff.
+S3Q05 live session demonstrated **multiple law violations at once** — see [swarm analysis](../archive/incidents/s3q05-swarm-analysis-2026-06-24.md). Any single violation on any high-traffic cartridge is sufficient to block partner handoff.
 
 **Simulator gap (universal):** synthetic students do not exhaust human affect or epistemic “none match” reasoning — bank-wide gates require **human checklist** + simulator.
 
@@ -419,7 +419,7 @@ Universal chips require **no** cartridge change. Optional:
 
 | Artifact | Role |
 |----------|------|
-| [debug/s3q05-swarm-analysis-2026-06-24.md](../debug/s3q05-swarm-analysis-2026-06-24.md) | Evidence **instance** |
+| [debug/s3q05-swarm-analysis-2026-06-24.md](../archive/incidents/s3q05-swarm-analysis-2026-06-24.md) | Evidence **instance** |
 | [planning/v1-pilot-scope.md](v1-pilot-scope.md) | Pilot boundaries |
 | [technical/architecture.md](../technical/architecture.md) | Shipped engine (migrate laws here) |
 | [technical/cartridges.md](../technical/cartridges.md) | Per-cartridge **configuration** surface |

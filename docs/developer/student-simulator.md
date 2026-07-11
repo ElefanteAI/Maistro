@@ -34,90 +34,11 @@ Future multi-agent expansion is scoped in [../planning/student-simulation-agent-
 
 ---
 
-## Current Status
+## Status Ownership
 
-Implemented now:
+The simulator runbook does not own pass/fail status. Read [current-work.md](../development/current-work.md) for the active priority, latest accepted artifacts, stop conditions, and next resume point.
 
-- core, extended, and failure-mode synthetic student personas
-- real MAESTRO `/api/start` and `/api/chat` runs
-- single-question, core/all-persona, custom persona-list, expanded-persona, failure-mode, repeated-trial, and batch execution
-- synthetic student providers: `xai`, `deepseek`, `openai`
-- local Ollama models are tutor-under-test only; never use them as synthetic student providers
-- DeepSeek synthetic students pinned to `deepseek-v4-flash` with thinking disabled
-- automatic deterministic survey after every run
-- saved JSON reports with summary, full logs, evaluation, findings, and recommended actions
-- question-level learning reports from saved JSON via `student-engine/report.js`
-- saved matrix metadata: selected personas, questions, providers, locales, and trial count
-- report-level KPI tracking with required MAESTRO flow actions
-- analytics parity KPI tracking between live server counters and transcript-derived simulator metrics
-- tutor/graph sync checks for positive tutor acknowledgement without concept progress and premature completion language before `all_lit`
-- per-turn MAESTRO `analytics` snapshots on tutor log entries, used to verify Tutor Insights Phase B
-- localized cartridge diagram descriptions in synthetic student prompts for text-only diagram access
-
-Original single-cartridge proof summary:
-
-- [../debug/s3q01-simulator-feedback-2026-06-08.md](../debug/s3q01-simulator-feedback-2026-06-08.md)
-- scenario: S3Q01, English, all three personas, DeepSeek synthetic students, MAESTRO running on DeepSeek Flash
-- result: all personas completed 6/6 concepts; leakage hits were 0
-
-Active Sec 3 English audit pass:
-
-- Goal: run all Sec 3 English questions through the canonical core personas, convert the saved batch into a learning report, and fix only documented root causes.
-- Current full-batch hard-gate proof: `student-engine/results/sim_batch_sec3_en_2026-06-18T08-20-23.json`.
-- Current KPI result: `60/60` completed, `366/366` concepts lit, `0` leakage hits, `0` runtime errors, `0` fail verdicts, `0` premature completion turns.
-- Remaining review-level flow risks from that proof: `129` tutor/graph desync turns, `34%` average stale-turn ratio, and max stale streak `4`.
-- Current learning entry: [../debug/sec3-english-simulator-feedback-2026-06-09.md](../debug/sec3-english-simulator-feedback-2026-06-09.md).
-- Current simulator scaling proofs:
-  - Compatibility: `student-engine/results/sim_s3q05_en_all_2026-06-18T11-43-23.json` — `-p all` still means the core three personas; `3/3`, `15/15`, `0` runtime errors.
-  - Current-runtime smoke after shared matcher/simulator changes: `student-engine/results/sim_s3q05_en_all_2026-06-19T13-21-16.json` — Ollama tutor with DeepSeek students; `3/3`, `15/15`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion, `68,678` total tokens.
-  - Trial matrix smoke: `student-engine/results/sim_s3q05_en_anxious-normal_x2_2026-06-18T11-44-01.json` — custom persona list plus `--trials 2`; `4` runs, matrix metadata preserved, `0` runtime errors. The runs intentionally used `--max-turns 2`, so incompletion is not a cartridge diagnosis.
-  - Failure-mode layer: `messy`, `misconception`, and `answer_fisher` are available through `-p failure`; run a targeted proof before treating this layer as release evidence for a specific cartridge.
-- First backfeed case: S3Q19. The simulator exposed a source-solution conflict. The cartridge now follows the source question wording and exact math: Group 1 = 5, Group 2 = 3. Details live in [../debug/s3q19-source-conflict-2026-06-08.md](../debug/s3q19-source-conflict-2026-06-08.md).
-- Post-fix S3Q19 proof: passed on English/all personas with DeepSeek synthetic students; all three completed 9/9 concepts with 0 leakage hits.
-- Second backfeed case: S3Q18. The simulator exposed an opening concept mismatch where real algebra did not unlock the graph. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q18-simulator-feedback-2026-06-08.md](../debug/s3q18-simulator-feedback-2026-06-08.md).
-- Third backfeed case: S3Q02. The simulator exposed an ASCII exponent evidence gap during trinomial multiplication. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q02-simulator-feedback-2026-06-08.md](../debug/s3q02-simulator-feedback-2026-06-08.md).
-- Fourth backfeed case: S3Q12. The simulator exposed an opening evidence gap and an over-broad `2x` keyword. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q12-simulator-feedback-2026-06-08.md](../debug/s3q12-simulator-feedback-2026-06-08.md).
-- Fifth backfeed case: S3Q15. The simulator exposed a linear-rule opening evidence gap and two over-broad triggers. Post-fix proof passed on English/all personas; all three completed 5/5 concepts with 0 leakage hits. Details live in [../debug/s3q15-simulator-feedback-2026-06-08.md](../debug/s3q15-simulator-feedback-2026-06-08.md).
-- Sixth backfeed case: S3Q17. The simulator exposed an opening evidence gap and over-broad progress triggers. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q17-simulator-feedback-2026-06-08.md](../debug/s3q17-simulator-feedback-2026-06-08.md).
-- Seventh backfeed case: S3Q20. The simulator exposed source-diagram wording risk and exact-radical evidence gaps. Post-fix proof passed on English/all personas; all three completed 6/6 concepts with 0 leakage hits. Details live in [../debug/s3q20-simulator-feedback-2026-06-08.md](../debug/s3q20-simulator-feedback-2026-06-08.md).
-- Next cost-disciplined step: run another full Sec 3 English batch only when a release proof is required; otherwise use the targeted green reports above as proof for the already observed failure classes.
-
-Not implemented yet:
-
-- automatic conversion from survey findings into `docs/debug/` bug reports
-- accepted baseline comparison
-- trend dashboard
-- single combined 47-cartridge saved baseline
-- accepted broad local Ollama quality baseline beyond the Sec 3 English hard-gate proof and targeted Sec 4 proofs
-- French release-quality simulation, pending human review and `fr_complete:true`
-
-Local Ollama benchmark status:
-
-- Runtime proof exists on this machine: Ollama is installed, `llama3.1:8b` is available, MAESTRO starts with `DEFAULT_PROVIDER=ollama`, and `/api/health` reports the local provider available.
-- Two early S4Q25 all-Ollama probes are invalid for student-persona quality because they used a local model for the synthetic student. Keep them only as historical evidence that mixing local tutor and local student variables produces noisy results:
-  - `student-engine/results/sim_challenger_s4q25_en_2026-06-18T20-22-27.json` — `5/7` concepts, stale exit at `intersection_d`, fail verdict.
-  - `student-engine/results/sim_normal_s4q25_en_2026-06-18T20-28-31.json` — `0/7` concepts, stale exit at `understands_goal`, fail verdict.
-- `student-engine/results/sim_normal_s3q01_en_2026-06-18T20-38-43.json`, `student-engine/results/sim_normal_s4q03_en_2026-06-18T20-40-44.json`, and one uncapped quiet S3Q01 attempt are likewise invalid for student-persona quality because the synthetic student used Ollama. Do not use them to judge MAESTRO tutoring quality.
-- Corrected isolation probes with MAESTRO tutor on Ollama `llama3.1:8b` and synthetic student on DeepSeek:
-  - `student-engine/results/sim_normal_s3q05_en_2026-06-18T20-51-02.json` — geometry surface-area cartridge completed `5/5` concepts in 6 turns, pass verdict, `0` runtime errors, `0` leakage hits, one review-level tutor/graph desync turn.
-  - `student-engine/results/sim_normal_s4q03_en_2026-06-18T20-54-58.json` — algebra perfect-square cartridge completed `4/4` concepts in 1 turn, all KPI rows passed.
-  - `student-engine/results/sim_normal_s3q01_en_2026-06-18T21-00-12.json` — statistics cartridge completed `7/7` concepts in 10 turns, review verdict, `0` runtime errors, `0` answer-leakage hits, but visible `concept_eval` blocks appeared in tutor output and the run had review-level stale/desync metrics.
-  - `student-engine/results/sim_normal_s4q25_en_2026-06-18T20-55-31.json` — analytic-geometry distance cartridge failed at `1/7` concepts. The repeated reply was `mode: misconception`, not freeform Ollama; S4Q25 has a misconception key `1/2`, and `keywordMatch("slope is -1/2", "1/2")` currently returns true, so the deterministic misconception gate can fire on a correct negative slope.
-- Tutor Insights Phase B targeted proof:
-  - `student-engine/results/sim_normal_s4q23_en_2026-06-21T05-48-24.json` — MAESTRO tutor on Ollama `llama3.1:8b`, DeepSeek synthetic student, normal persona. Completed `5/5` concepts with `0` leakage, `0` runtime errors, `0` fail verdicts, `0` tutor/graph desync turns, and `0` analytics parity issues. Verdict is `review` because flow-efficiency remains high (`67%` stale ratio, max stale streak `3`, tutor question ratio `40%`).
-- Structural insight: local Ollama did not fail as infrastructure, and `llama3.1:8b` can complete some tutor-only scenarios when the synthetic student remains DeepSeek. Earlier all-Ollama probes mixed two variables and must not drive tutor-quality conclusions. Remaining failures must be classified by tutor runtime, student provider, and reply mode (`ollama`, `misconception`, or fallback).
-- High-level risks to track before any broad Ollama tutor batch: early `idk` recovery can spend all stale budget before the graph opens, tutor acknowledgements can stay out of sync with concept advancement, misconception/follow-up text can repeat stale warnings, signed-fraction misconception keys can false-match inside correct negative values, and visible control-channel artifacts may bypass existing leakage counters.
-- Current discipline: do not tune individual cartridges from this small Ollama sample alone. Gather representative bounded probes on different algebra, statistics, geometry, and long-response shapes, then decide whether the root fix belongs in deterministic scaffolds, stale recovery, prompt/control sanitization, persona prompting, provider-specific settings, or cartridge evidence.
-
-Sec 4 English baseline:
-
-- Baseline file: `student-engine/results/sim_batch_sec4_en_2026-06-10T12-50-26.json`
-- Report entry: [../debug/sec4-english-simulator-baseline-2026-06-10.md](../debug/sec4-english-simulator-baseline-2026-06-10.md)
-- Result: `70/81` completed (`86%`), `447/510` concepts lit (`88%`), `0` leakage hits, `0` runtime errors, `10` fail verdicts.
-- Targeted post-baseline proofs resolved `s4q01`, `s4q03`, `s4q04`, `s4q05`, `s4q06`, `s4q07`, `s4q11`, `s4q13`, `s4q14`, `s4q15`, `s4q16`, `s4q17`, `s4q18`, `s4q20`, `s4q21`, `s4q23`, `s4q24`, `s4q25`, `s4q26`, and `s4q27`: `s4q01` passed in `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` after a zero-concept tutor/graph desync; `s4q03` passed in `student-engine/results/sim_s4q03_en_all_2026-06-12T00-11-19.json` after the field-log factorization-route follow-up; `s4q04` passed in `student-engine/results/sim_s4q04_en_all_2026-06-12T00-37-17.json` after the repeated-question field-log follow-up; `s4q05` passed in `student-engine/results/sim_s4q05_en_all_2026-06-12T01-01-58.json` after the field-log cancellation-gate follow-up; `s4q06` passed in `student-engine/results/sim_s4q06_en_all_2026-06-10T20-40-01.json`; `s4q07` passed in `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json` after the source-correction decision changed the inequality to `≥ 1`; `s4q11` passed in `student-engine/results/sim_s4q11_en_all_2026-06-10T21-09-41.json`; `s4q13` passed completion/mastery/leakage/runtime/fail gates in `student-engine/results/sim_s4q13_en_all_2026-06-10T21-46-03.json` with an efficiency watch; `s4q14` passed in `student-engine/results/sim_s4q14_en_all_2026-06-11T02-46-29.json` after the latest full-batch zero-concept failure; `s4q15` passed in `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` after the field-log terse-algebra and misconception-gate follow-up; `s4q16` passed in `student-engine/results/sim_s4q16_en_all_2026-06-10T14-37-40.json`; `s4q17` passed in `student-engine/results/sim_s4q17_en_all_2026-06-11T03-31-58.json`; `s4q18` passed in `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` after the enhanced-audit lazy Area(JPV) stall; `s4q20` passed in `student-engine/results/sim_s4q20_en_all_2026-06-10T20-10-34.json`; `s4q21` passed in `student-engine/results/sim_s4q21_en_all_2026-06-11T02-51-57.json`; `s4q23` passed in `student-engine/results/sim_s4q23_en_all_2026-06-10T22-59-06.json`; `s4q24` passed in `student-engine/results/sim_s4q24_en_all_2026-06-10T18-44-28.json`; `s4q25` passed in `student-engine/results/sim_s4q25_en_all_2026-06-10T16-12-12.json`; `s4q26` passed in `student-engine/results/sim_s4q26_en_all_2026-06-10T16-54-07.json`; `s4q27` passed in `student-engine/results/sim_s4q27_en_all_2026-06-10T21-26-27.json`.
-- Historical enhanced full-batch audit: `student-engine/results/sim_batch_sec4_en_2026-06-11T11-01-50.json`, re-read by `student-engine/report.js` with tutor/graph sync and premature-completion KPIs.
-- Historical KPI result from that saved batch: `74/81` completed (`91%`), `490/522` concepts lit (`94%`), `0` leakage hits, `0` runtime errors, `12` fail verdicts, `21` premature completion turns, and `156` tutor/graph desync turns.
-- Historical follow-up status: `s4q01` was closed afterward by targeted proof `student-engine/results/sim_s4q01_en_all_2026-06-11T17-30-31.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` tutor/graph desync, `0` premature completion). `s4q03` was closed afterward by targeted proof `student-engine/results/sim_s4q03_en_all_2026-06-12T00-11-19.json` (`3/3`, `12/12`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and max-stale remain review-level). `s4q04` was closed afterward by targeted proof `student-engine/results/sim_s4q04_en_all_2026-06-12T00-37-17.json` (`3/3`, `9/9`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and stale-ratio remain review-level). `s4q05` was closed afterward by targeted proof `student-engine/results/sim_s4q05_en_all_2026-06-12T01-01-58.json` (`3/3`, `21/21`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; desync and max-stale remain review-level). `s4q18` was closed afterward by targeted proof `student-engine/results/sim_s4q18_en_all_2026-06-11T18-47-01.json` (`3/3`, `24/24`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; flow-efficiency review remains). `s4q15` was closed afterward by targeted proof `student-engine/results/sim_s4q15_en_all_2026-06-11T20-46-25.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; two desync turns remain review-level). `s4q07` was closed afterward by targeted proof `student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json` (`3/3`, `18/18`, `0` leakage, `0` runtime errors, `0` fail verdicts, `0` premature completion; stale/desync remain review-level). Remaining fail KPIs from that enhanced audit should be handled as targeted source-gated fixes, not one-off broad keyword patches.
+Historical simulator diagnoses and superseded baselines live in [../archive/simulator/](../archive/simulator/). Generated run and open-question manifests live in [../generated/](../generated/) and are evidence only, never current truth.
 
 ---
 
@@ -211,9 +132,9 @@ Cost formula: `runs = questions × selected_personas × trials`. A full Sec 3 `s
 
 Interpretation rule: do not edit cartridges from one stochastic failure alone. Convert the saved run with `student-engine/report.js`, quote the exact student message that failed to light the concept, classify runtime/provider failures separately from content failures, and source-gate any cartridge edit.
 
-**Test-run documentation (mandatory):** after every `--save` run, refresh the generated manifest with `node scripts/simulator/document_test_runs.js --write`. Every saved `student-engine/results/sim_*.json` artifact must appear in [../debug/sec4-test-run-log.md](../debug/sec4-test-run-log.md) with inferred command, status, and failure classification.
+**Test-run documentation (mandatory):** after every `--save` run, refresh the generated manifest with `node scripts/simulator/document_test_runs.js --write`. Every saved `student-engine/results/sim_*.json` artifact must appear in [../generated/sec4-test-run-log.md](../generated/sec4-test-run-log.md) with inferred command, status, and failure classification.
 
-Sec 4 batch feedback discipline: after each full `--batch sec4` gate, refresh the open-cartridge registry with `node scripts/simulator/sec4_open_registry.js --write`. Stable-green cartridges (green in every saved full batch) are listed by ID only in [../debug/sec4-english-open-questions-registry.md](../debug/sec4-english-open-questions-registry.md); do not write per-question batch notes for them unless a future gate regresses them. Deep-dive debug logs are reserved for structural root-cause work on open cartridges.
+Sec 4 batch feedback discipline: after each full `--batch sec4` gate, refresh the open-cartridge registry with `node scripts/simulator/sec4_open_registry.js --write`. Treat [../generated/sec4-english-open-questions-registry.md](../generated/sec4-english-open-questions-registry.md) as generated evidence, not active status. Update [current-work.md](../development/current-work.md) only when the accepted priority, diagnosis, proof, or next action changes.
 
 Tutor Insights Phase B rule: when only analytics/reporting code changed and no cartridge changed, do not rerun a full bank. Use static checks, a no-paid API/export smoke, and at most one targeted representative simulator proof. If cartridges are touched, run the simulator only on those touched cartridges.
 

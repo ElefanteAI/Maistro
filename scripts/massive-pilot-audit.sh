@@ -17,7 +17,6 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-export MAESTRO_ORCHESTRATOR="${MAESTRO_ORCHESTRATOR:-phase}"
 export MAESTRO_AFFECT="${MAESTRO_AFFECT:-on}"
 export MAESTRO_URL="${MAESTRO_URL:-http://localhost:3001}"
 ARTIFACT="${PILOT_SIM_ARTIFACT:-student-engine/results/sim_s3q05_en_coherence_2026-06-24T16-35-19.json}"

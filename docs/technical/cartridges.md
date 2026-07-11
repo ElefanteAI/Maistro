@@ -19,10 +19,36 @@ Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDE
 
 | Source | Secondary 3 | Secondary 4 | Used for |
 |---|---|---|---|
-| Exam booklet | `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx` | `Documentation/Secondary4/Sec 4 Math SO.docx` | Problem text, MC options, diagrams, given values, tips |
-| Official solutions | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.docx` / `.md` | Final answer, solution path, formula explanations, known source conflicts |
+| Exam booklet | `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx` | **Missing from this checkout**; expected at `Documentation/Secondary4/Sec 4 Math SO.docx` | Problem text, MC options, diagrams, given values, tips |
+| Official solutions | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.md` | Final answer, solution path, formula explanations, known source conflicts |
 
-Before editing any cartridge, check the exact source question and exact source solution. If the source and exact math disagree, record the conflict in `docs/debug/` before changing tutoring behavior.
+Before editing any cartridge, check the exact source question and exact source solution. Sec 4 prompt, option, and diagram certification is blocked until its booklet is restored; do not infer those surfaces from the cartridge or solution file. If the source and exact math disagree, record the conflict in `docs/debug/` before changing tutoring behavior.
+
+---
+
+## Compilation Gate
+
+Every cartridge is compiled before the server mutates its runtime cache. Compilation fails startup and pull-request CI when any of these invariants is violated:
+
+- `question_id` is missing or duplicated across the bank
+- `concept_order` is missing, empty, or contains a duplicate
+- `concept_order` references a missing concept
+- a concept is absent from `concept_order` and therefore unreachable at runtime
+- `depends_on` is malformed, duplicated, or references a missing concept
+- the dependency graph contains a cycle
+- an optional `prompt_boundary.blocked_terms` declaration lacks non-empty `en` and `fr` arrays
+
+Run the deterministic gate with:
+
+```bash
+npm run verify:cartridges
+npm run verify:capabilities
+npm run verify:certifications
+```
+
+The compiler intentionally permits multiple dependency roots because some shipped question graphs expose independent observations before convergence.
+
+The capability gate executes each concept's declared positive evidence through the canonical dispatcher in English and French, rejects unrelated evidence in both locales, validates supported validator contracts, and checks the generated 312-concept matrix for drift. Regenerate the matrix after an intentional cartridge capability change with `npm run write:capabilities`.
 
 ---
 
@@ -38,6 +64,7 @@ Before editing any cartridge, check the exact source question and exact source s
 - **Concept graph** — a dependency chain of everything the student needs to understand (see below)
 - **Escalating hints** — 3-level scaffold per concept: redirect → simplified question → direct walkthrough
 - **Recovery scaffold** — optional concept-level checkpoint correction for wrong, drifting, or no-progress replies when no exact misconception trigger matches
+- **Prompt boundary** — optional concept-level terms that the tutor must not prompt while the current checkpoint remains active
 - **Misconceptions** — known wrong answers sourced from the exam's distractors, with targeted corrections
 - **Intro hook** — the tutor's opening message, written in the Socratic style
 - **Engagement response** — how to handle "I'm bored" / "skip this" / "just give me the answer"
@@ -92,11 +119,25 @@ LLM judge is additive. Keywords are secondary fallback.
 
 Author declarative specs; extend lib/ parsers, not per-cartridge keyword bloat for core procedures. Numeric tolerances tight; setup evidence separate from result.
 
+The generated capability matrix lives at `docs/generated/capability-coverage.md` with a full-fidelity JSON companion. It records validator, accepted positive evidence, negative behavior, contradiction and equivalent-form handling, boundary/tolerance behavior, reply guards, dependents, and deterministic/behavioral status for every concept.
+
+The executable L1 gate lives at `scripts/verify-l1-certification.js`, with generated JSON and Markdown evidence under `docs/generated/l1-certification.*`. It exercises two authored accepted forms and an unrelated negative in both locales for every concept, plus keyword, numeric, and regex boundaries and one contradictory final answer per cartridge. Run `npm run verify:l1`; regenerate intentional evidence changes with `npm run write:l1`.
+
+The L2 replay gate lives at `scripts/verify-l2-replays.js`, with generated transcripts under `docs/generated/l2-replays.*`. It initializes the production graph shape, classifies authored student evidence, advances through `applyOrchestratorAdvancement`, and requires complete, byte-identical two-pass replays in English and French. Run `npm run verify:l2`; regenerate intentional transcript changes with `npm run write:l2`.
+
+The generated per-cartridge L0-L4 registry lives at `docs/generated/cartridge-certification.md`, also with a JSON companion. `npm run verify:certifications` proves that registry matches current source availability and capability evidence; it does not grant release clearance. `npm run gate:certifications` is the blocking release command and fails until every discovered cartridge is certified. Regenerate intentional registry changes with `npm run write:certifications`.
+
 ### Checkpoint Recovery
 
 Complex concepts can define `recovery_scaffold` as a bilingual `{en, fr}` field. MAESTRO uses it when the active concept is still blocked and the student reply does not advance the graph or match a specific misconception. Keep this scaffold short: name the current checkpoint, correct the direction, and ask for one next micro-action. Do not use it as a keyword bucket or as a final-answer reveal.
 
 Do not substitute `formula_explanation` as a generic student-visible recovery message. Formula explanations often contain answer-bearing solution math; recovery scaffolds must be authored separately when a concept needs flow help.
+
+### Prompt Boundaries
+
+A concept may declare `prompt_boundary.blocked_terms` as bilingual non-empty `en` and `fr` arrays. While that concept is active, the shared tutor claim guard rejects questions or action prompts that mention those terms. Explicit redirects that defer the blocked topic and return the student to the active checkpoint remain valid.
+
+Use this field for progression ordering, not factual correctness. Keep question names, geometry labels, and other cartridge-specific terms in cartridge data; do not add question IDs or those terms to the shared guard.
 
 ---
 

@@ -3,7 +3,6 @@
 # Partner / sales release: ./scripts/pilot-gate.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export MAESTRO_ORCHESTRATOR="${MAESTRO_ORCHESTRATOR:-phase}"
 export MAESTRO_AFFECT="${MAESTRO_AFFECT:-on}"
 export MAESTRO_TUTOR_PROFILE="${MAESTRO_TUTOR_PROFILE:-test}"
 export DEFAULT_PROVIDER="${DEFAULT_PROVIDER:-ollama}"

@@ -1,21 +1,32 @@
-# MAESTRO — Agent Brief
+# MAESTRO — Mandatory Agent Entry Point
 
-> **Question answered:** What is this repo, current shipped facts, rules for agents, and where to look next?
+> **Question answered:** What must an agent read, verify, and prioritize before changing MAESTRO?
 > **Primary consumer:** AI coding assistants (Hermes, Claude Code, Copilot) and humans loading it as context.
-> **Loading model:** trigger-first (loaded in agent context/prompt).
-> **Authority + Verify:** This file + cross-refs. See SKILL.md (rules/truth), docs/README.md (map), README.md (overview). Guards: node scripts/check_keyword_matching.js + verify-tutor-claim-guard.js. Evidence: structural (hasProportionSetupEvidence, snapshotBlockedStepTurn).
+> **Loading model:** always-first for every repository task.
+> **Authority + Verify:** This is the sole agent entrypoint. The development skill owns engineering rules; `docs/README.md` owns documentation routing; product contracts own shipped behavior; `docs/development/current-work.md` owns active priorities.
 
-If you are an AI coding assistant (Hermes, Claude Code, Copilot) working on this repo, read this first. It is the smallest sufficient brief to avoid re-deriving decisions.
+If you are an AI coding assistant working on this repository, read this file first. Do not begin with a debug log, dated handoff, generated registry, or historical audit.
+
+## Mandatory startup protocol
+
+1. Verify repository identity and inspect the dirty worktree. Preserve changes you did not make.
+2. Classify the task as **product use**, **development**, **release**, **active incident**, or **historical research**.
+3. Follow exactly one route from [docs/README.md](docs/README.md).
+4. For development or active incidents, read [docs/development/current-work.md](docs/development/current-work.md) before editing.
+5. Load at most one product contract and one development guide or reusable lesson unless evidence forces another read.
+6. Never use `docs/archive/` or `docs/generated/` as current truth. Load them only for a named artifact, incident, or historical question.
+7. Before editing, state one falsifiable hypothesis, the owning code path, and one focused check.
+8. Update the existing owner document. Do not create a documentation file unless the user explicitly approves it and the routing map has no owner for that question.
+
+## Current priority
+
+Read [docs/development/current-work.md](docs/development/current-work.md). This entrypoint intentionally does not duplicate its mutable status, accepted artifacts, diagnosis, stop conditions, or next action.
 
 ## What this repo is
 
-See [README.md](../README.md) for high-level description. Live cartridge-driven Socratic tutor for Quebec CST, 47 JSON cartridges (20 Sec 3 + 27 Sec 4), multi-provider LLM (xAI/DeepSeek/OpenAI/OpenRouter/Ollama), concept dependency graph, Tutor View co-pilot. No database. Phase A–F shipped.
+See [README.md](README.md) for high-level description. Live cartridge-driven Socratic tutor for Quebec CST, 47 JSON cartridges (20 Sec 3 + 27 Sec 4), multi-provider LLM (xAI/DeepSeek/OpenAI/OpenRouter/Ollama), concept dependency graph, Tutor View co-pilot. No database. Phase A–F shipped.
 
 **Repository identity:** the canonical repository and checkout name is `Maistro` (`ElefanteAI/Maistro`). Do not work from, recreate, or trust a sibling typo folder named `Maestro`; verify with `git rev-parse --show-toplevel` before using any similarly named local path.
-
-**Partner showroom (2026-06-24):** `./scripts/showroom-gate.sh` GREEN — supervised pilot demo (s3q05 safety + adversary + 47 launch + coach plane). Handoff: `docs/planning/partner-pilot-handoff.md`.
-
-**Maintainer gates (not partner blockers):** Sec 3 English sim GREEN (`60/60`); Sec 4 English latest saved **full gate** RED (`68/81`, `sim_batch_sec4_en_2026-06-27T20-18-07.json`) — see `docs/debug/sec4-english-simulator-baseline-2026-06-10.md` § "Current Status - Read First". French release-blocked (`fr_complete:false` on all 47).
 
 **MAESTRO v7 release acceptance contract (2026-06-26):** Do not call v7 ready until all conditions are true:
 
@@ -64,6 +75,7 @@ These are non-negotiable. Each has caused a regression at least once (see `maist
 ## Verification — run these before claiming "done"
 
 ```bash
+node scripts/verify-documentation-policy.js     # authority, routing, active-link integrity
 node scripts/release/bump_version.js --check    # version drift
 node scripts/i18n/audit.js                      # i18n shape (release: --strict / --release)
 ```
@@ -71,7 +83,7 @@ node scripts/i18n/audit.js                      # i18n shape (release: --strict 
 After any simulator run with `--save`, log it:
 
 ```bash
-node scripts/simulator/document_test_runs.js --write   # → docs/debug/sec4-test-run-log.md
+node scripts/simulator/document_test_runs.js --write   # → docs/generated/sec4-test-run-log.md
 ```
 
 ## Where things live (cheat sheet)

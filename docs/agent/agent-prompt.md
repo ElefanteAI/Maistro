@@ -44,7 +44,7 @@ Browser (SPA)              Express.js (server.js)                  LLM Provider
 
 Full endpoint contract: [docs/technical/api.md](../technical/api.md) (20 REST routes).
 
-LLM providers, current truth, circuit-breaker, cleanup: see [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) (canonical).
+LLM providers, engineering rules, circuit-breaker, and cleanup: see [SKILL.md](../../.github/skills/maestro-v6/SKILL.md) (canonical). Active priorities live only in [current-work.md](../development/current-work.md).
 
 ### 1.2 Session Management
 

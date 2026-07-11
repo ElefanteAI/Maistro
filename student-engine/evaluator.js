@@ -9,6 +9,8 @@ import {
   MAX_IDLE_STREAK_PASS,
   POSITIVE_ACKNOWLEDGEMENT_RE,
   TUTOR_QUESTION_RATIO_PASS,
+  turnHasCognitiveProgress,
+  turnSupportsAcknowledgement,
   tutorReplyHasQuestion,
 } from '../lib/session-metrics.js';
 import { evaluateCoherence } from '../lib/coherence-evaluator.js';
@@ -112,8 +114,7 @@ function countStaleMetrics(tutorTurns) {
   let currentStale = 0;
 
   for (const turn of tutorTurns) {
-    const advanced = Number(turn.concepts_advanced || 0);
-    if (advanced > 0) {
+    if (turnHasCognitiveProgress(turn)) {
       currentStale = 0;
       continue;
     }
@@ -170,11 +171,10 @@ function countSyncMetrics(tutorChatTurns) {
 
   for (const turn of tutorChatTurns) {
     const content = String(turn.content || '');
-    const advanced = Number(turn.concepts_advanced || 0);
     const beforeMastery = turn.all_lit !== true;
     if (!beforeMastery) continue;
 
-    if (advanced === 0 && POSITIVE_ACKNOWLEDGEMENT_RE.test(content)) {
+    if (!turnSupportsAcknowledgement(turn) && POSITIVE_ACKNOWLEDGEMENT_RE.test(content)) {
       acknowledgedNoProgressTurns++;
     }
     if (PREMATURE_COMPLETION_RE.test(content)) {

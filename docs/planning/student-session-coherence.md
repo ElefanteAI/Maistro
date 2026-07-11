@@ -4,7 +4,7 @@
 > **Audience**: maintainer, AI coding agent, pilot stakeholders
 > **Loading model**: browse-first — read **before** implementing [student-experience-enhancements-prd.md](student-experience-enhancements-prd.md)
 > **Verification path**: S3Q05 live replay + simulator desync metrics + per-turn bundle contract tests
-> **Evidence instance:** user-pasted S3Q05 student log — [debug/s3q05-swarm-analysis-2026-06-24.md](../debug/s3q05-swarm-analysis-2026-06-24.md)
+> **Evidence instance:** user-pasted S3Q05 student log — [debug/s3q05-swarm-analysis-2026-06-24.md](../archive/incidents/s3q05-swarm-analysis-2026-06-24.md)
 
 ---
 
@@ -438,7 +438,7 @@ Replay `http://localhost:3001/?q=s3q05` with a human-frustration script (idk ×3
 |----------|------|
 | **This file** | **Why** the process is broken — orchestration diagnosis |
 | [student-experience-enhancements-prd.md](student-experience-enhancements-prd.md) | **What** to ship — laws as bundle constraints |
-| [debug/s3q05-swarm-analysis-2026-06-24.md](../debug/s3q05-swarm-analysis-2026-06-24.md) | Evidence instance — psychology + pedagogy + Quebec |
+| [debug/s3q05-swarm-analysis-2026-06-24.md](../archive/incidents/s3q05-swarm-analysis-2026-06-24.md) | Evidence instance — psychology + pedagogy + Quebec |
 | [technical/architecture.md](../technical/architecture.md) | Update after Phase 2 with new turn machine |
 | [agent/agent-prompt.md](../agent/agent-prompt.md) | Dual-eval section superseded for **student path** after Phase 3 |
 

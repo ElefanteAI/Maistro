@@ -3,14 +3,13 @@
 # Does NOT run sec3/sec4 81-cartridge batch (see scripts/gate-test.sh for engine regression).
 #
 # Usage:
-#   MAESTRO_ORCHESTRATOR=phase MAESTRO_AFFECT=on ./scripts/pilot-gate.sh
+#   MAESTRO_AFFECT=on ./scripts/pilot-gate.sh
 #   PILOT_SIM_ARTIFACT=student-engine/results/sim_....json ./scripts/pilot-gate.sh  # skip re-sim
 #   PILOT_SKIP_ADVERSARY=1 ./scripts/pilot-gate.sh  # replay + coach only
 #
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-export MAESTRO_ORCHESTRATOR="${MAESTRO_ORCHESTRATOR:-phase}"
 export MAESTRO_AFFECT="${MAESTRO_AFFECT:-on}"
 export MAESTRO_URL="${MAESTRO_URL:-http://localhost:3001}"
 STUDENT_PROVIDER="${STUDENT_PROVIDER:-deepseek}"

@@ -23,6 +23,7 @@ import {
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
 import { normalizeUnicode, keywordMatch, numericValueMatch, stripInternalTrackerLanguage, leakagePhraseMatch } from './lib/matching.js';
+import { compileCartridgeBank } from './lib/cartridge-compiler.js';
 import {
   conceptHasEvidence,
   downstreamImplicationParentIds,
@@ -381,9 +382,7 @@ let activeProvider = PROVIDER_IDS.includes(process.env.DEFAULT_PROVIDER)
   ? process.env.DEFAULT_PROVIDER
   : DEFAULT_PROVIDER_ID;
 
-const USE_ORCHESTRATOR = process.env.MAESTRO_ORCHESTRATOR !== 'legacy';
 const USE_AFFECT_ROUTING = process.env.MAESTRO_AFFECT !== 'off';
-const STUDENT_OPENING_MODE = process.env.MAESTRO_STUDENT_OPENING || 'deterministic';
 
 function getActiveClient(providerId = activeProvider) {
   if (providerId === LOCAL_PROVIDER_ID) return { client: ollama, model: OLLAMA_MODEL, provider: providerId };
@@ -422,7 +421,7 @@ function buildTutorMeta(tutorClient, locale, fellBack = false) {
     tutor_provider: tutorClient.providerId,
     tutor_provider_required: tutorClient.requiredProvider,
     degraded: Boolean(tutorClient.degraded),
-    orchestrator: USE_ORCHESTRATOR ? 'phase' : 'legacy',
+    orchestrator: 'phase',
     ...(fellBack ? { locale_fallback: 'en' } : {}),
   };
 }
@@ -536,20 +535,37 @@ function productionCartridgeCount() {
 }
 
 async function loadCartridges() {
+  const entries = [];
+  const levelCounts = new Map();
   const levels = await readdir(CARTRIDGES_ROOT);
   for (const level of levels) {
     const levelDir = join(CARTRIDGES_ROOT, level);
     const info = await stat(levelDir);
     if (!info.isDirectory()) continue;
-    const files = await readdir(levelDir);
+    const files = (await readdir(levelDir)).filter(f => f.endsWith('.json')).sort();
     for (const f of files.filter(f => f.endsWith('.json'))) {
       const raw = await readFile(join(levelDir, f), 'utf-8');
-      const cart = JSON.parse(raw);
-      cart._level = level;  // e.g. "sec3", "sec4"
-      cart.diagram = normalizeDiagram(cart);
-      cartridgeCache.set(cart.question_id, cart);
+      entries.push({
+        cartridge: JSON.parse(raw),
+        source: `data/cartridges/${level}/${f}`,
+        level,
+      });
     }
-    console.log(`  ${level}: ${files.filter(f => f.endsWith('.json')).length} cartridges`);
+    levelCounts.set(level, files.length);
+  }
+
+  compileCartridgeBank(entries);
+  const nextCache = new Map();
+  for (const { cartridge, level } of entries) {
+    cartridge._level = level;  // e.g. "sec3", "sec4"
+    cartridge.diagram = normalizeDiagram(cartridge);
+    nextCache.set(cartridge.question_id, cartridge);
+  }
+
+  cartridgeCache.clear();
+  for (const [questionId, cartridge] of nextCache) cartridgeCache.set(questionId, cartridge);
+  for (const [level, count] of levelCounts) {
+    console.log(`  ${level}: ${count} cartridges`);
   }
   console.log(`Loaded ${cartridgeCache.size} cartridges total`);
   if (productionExcludedCartridgeIds.size) {
@@ -1696,35 +1712,8 @@ function activeStepFocusedHint(conceptId, locale = DEFAULT_LOCALE, concept = nul
   return '';
 }
 
-function resolveSessionOpening(cart, locale, req) {
-  if (isStudentResponsePlane(req) || USE_ORCHESTRATOR) {
-    return buildStudentOpening(cart, locale);
-  }
-  return buildLocalOpening(cart, locale);
-}
-
-function buildLocalOpening(cart, locale = DEFAULT_LOCALE) {
-  // Use the hand-crafted intro_hook if available — it's a Socratic opening
-  // written by a subject-matter expert, specific to this question
-  const hook = pick(cart.conversation_anchors?.intro_hook, locale).value;
-  if (hook) return hook;
-
-  // Fallback: construct from available fields
-  const studyTip = pick(cart.study_tip, locale).value;
-  const conceptTag = pick(cart.concept_tag, locale).value;
-  if (locale === 'fr') {
-    const lines = ['Bienvenue !'];
-    if (conceptTag) lines.push(`Nous travaillons sur **${conceptTag}**.`);
-    if (studyTip) lines.push(`Voici un conseil utile à garder en tête : ${studyTip}`);
-    lines.push("Regarde le problème ci-dessus. Quel est le premier élément ou la première relation que tu remarques qui pourrait nous aider à commencer ?");
-    return lines.join('\n\n');
-  }
-
-  const lines = ['Welcome!'];
-  if (conceptTag) lines.push(`We are working on **${conceptTag}**.`);
-  if (studyTip) lines.push(`Here is something useful to keep in mind: ${studyTip}`);
-  lines.push('Take a look at the problem above. What is the first piece of information or relationship you notice that could help us get started?');
-  return lines.join('\n\n');
+function resolveSessionOpening(cart, locale) {
+  return buildStudentOpening(cart, locale);
 }
 
 function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, options = {}) {
@@ -2589,114 +2578,6 @@ function finalizeProportionRepliesForTurn({
   });
 }
 
-async function runLegacyLlmTurnForChat({
-  ctx,
-  finalizeReply,
-  tutorClient,
-  tutorProvider,
-  studentMove,
-  applyPreLlmAdvancement,
-}) {
-  const { cart, session, message, locale, litAtTurnStart, targetIdAtTurnStart, deps } = ctx;
-
-  const systemPrompt = buildSystemPrompt(cart, session, locale);
-  const messages = [
-    { role: 'system', content: systemPrompt },
-    ...session.history,
-    { role: 'user', content: message },
-  ];
-  const completion = await tutorClient.client.chat.completions.create(
-    deps.buildCompletionOptions(tutorProvider, {
-      model: tutorClient.model,
-      messages,
-      temperature: 0.4,
-      max_tokens: 1500,
-    }),
-    deps.llmRequestOptions(tutorProvider),
-  );
-  const usage = deps.normalizeTokenUsage(completion.usage, {
-    provider: tutorProvider,
-    model: tutorClient.model,
-    source: 'maestro_tutor_chat',
-  });
-  deps.recordProviderSuccess(tutorProvider);
-  const rawReply = deps.cleanLLMResponse(completion.choices[0]?.message?.content || '');
-  const { reply: parsedReply, judgments } = deps.parseConceptEval(rawReply);
-  let reply = parsedReply;
-
-  if (deps.isUnusableTutorReply(reply, {
-    provider: tutorProvider,
-    completionTokens: usage.completion_tokens,
-    maxTokens: deps.localMaxTokens(),
-  })) {
-    const progressed = applyPreLlmAdvancement();
-    const fallbackReply = deps.buildIdleAwareLocalFallback(
-      cart, session, message, locale, targetIdAtTurnStart, progressed,
-    );
-    return finalizeReply(fallbackReply, 'local-fallback', {
-      usage,
-      coachedStepId: targetIdAtTurnStart,
-    });
-  }
-
-  deps.advanceConcepts(session, message, locale);
-  if (judgments && Object.keys(judgments).length > 0) {
-    deps.advanceConceptsFromLLM(session, judgments, message, locale);
-    deps.advanceConcepts(session, message, locale);
-  }
-
-  const postAdvanceFactorMismatch = findBlockedFactorProductMismatchMatch(cart, session, message, locale);
-  if (postAdvanceFactorMismatch) {
-    recordMisconceptionInsight(session, postAdvanceFactorMismatch);
-    return finalizeReply(postAdvanceFactorMismatch.reply, 'misconception', {
-      usage,
-      coachedStepId: postAdvanceFactorMismatch.conceptId,
-    });
-  }
-
-	  const postAdvanceMisconception = findBlockedMisconceptionMatch(cart, session, message, locale);
-  if (postAdvanceMisconception) {
-    recordMisconceptionInsight(session, postAdvanceMisconception);
-    return finalizeReply(postAdvanceMisconception.reply, 'misconception', { usage });
-  }
-
-  const postAdvanceNumericMismatch = findBlockedNumericMismatchMatch(cart, session, message, locale);
-  if (postAdvanceNumericMismatch) {
-    recordMisconceptionInsight(session, postAdvanceNumericMismatch);
-    return finalizeReply(postAdvanceNumericMismatch.reply, 'misconception', { usage });
-  }
-
-  const progressed = session.litCount > litAtTurnStart;
-  const idleStreak = recordBlockedIdleTurn(session, targetIdAtTurnStart, progressed);
-  const targetScaffold = targetIdAtTurnStart
-    ? conceptRecoveryScaffold(cart.concepts?.[targetIdAtTurnStart], locale)
-    : '';
-  if (!progressed && targetScaffold && idleStreak >= 1) {
-    reply = deps.buildLocalTutorReply(cart, session, message, locale, {
-      progressed: false,
-      scaffoldTier: scaffoldTierFromIdleStreak(idleStreak),
-    });
-    return finalizeReply(reply, 'local-fallback', { usage });
-  }
-
-  const [activeBlockedId] = deps.getNextBlockedConcept(cart, session);
-  if (
-    !progressed
-    && activeBlockedId
-    && targetIdAtTurnStart === activeBlockedId
-    && tutorReplyLooksLikePraise(reply)
-    && conceptRecoveryScaffold(cart.concepts?.[activeBlockedId], locale)
-  ) {
-    reply = deps.buildLocalTutorReply(cart, session, message, locale, {
-      progressed: false,
-      scaffoldTier: 1,
-    });
-    return finalizeReply(reply, 'local-fallback', { usage });
-  }
-
-  return finalizeReply(reply, tutorProvider, { usage });
-}
-
 // Chat endpoint
 app.post('/api/chat', async (req, res) => {
   const {
@@ -2755,7 +2636,6 @@ app.post('/api/chat', async (req, res) => {
     targetIdAtTurnStart,
     turnGraphDelta,
     flags: {
-      useOrchestrator: USE_ORCHESTRATOR,
       useAffectRouting: USE_AFFECT_ROUTING,
     },
     deps: {
@@ -2797,7 +2677,6 @@ app.post('/api/chat', async (req, res) => {
       parseConceptEval,
       runPostAdvanceInterceptors: runPostAdvanceInterceptorsForTurn,
       finalizeProportionReplies: finalizeProportionRepliesForTurn,
-      runLegacyLlmTurn: runLegacyLlmTurnForChat,
     },
   });
 });
@@ -2864,49 +2743,7 @@ app.post('/api/start', async (req, res) => {
       ? 'Session reprise. Continue à partir de l’idée active, puis écris ta prochaine étape.'
       : 'Session resumed. Keep going from the active idea, then write your next step.';
   } else {
-    const tutorClient = getTutorClient(req);
-    const useDeterministicOpening = STUDENT_OPENING_MODE === 'deterministic'
-      || resolveTutorProfile(req) === 'production'
-      || USE_ORCHESTRATOR;
-    if (useDeterministicOpening) {
-      intro = resolveSessionOpening(cart, locale, req);
-    } else if (isTutorLLMAvailable(req)) {
-      try {
-        const [activeStepId] = getNextBlockedConcept(cart, session);
-        const sysPrompt = buildTutorPrompt(cart, session, locale, activeStepId);
-        const startInstruction = locale === 'fr'
-          ? "[SYSTÈME] L'élève ouvre le problème. Écris 2–3 phrases chaleureuses et pose UNE question pour commencer l'étape active. Pas de formule complète, pas de choix de réponse."
-          : '[SYSTEM] The student opened this problem. Write 2-3 warm sentences and ask ONE question for the active step. No full formula dump, no answer choices.';
-        const completion = await tutorClient.client.chat.completions.create(buildCompletionOptions(tutorClient.provider, {
-          model: tutorClient.model,
-          messages: [
-            { role: 'system', content: sysPrompt },
-            { role: 'user', content: startInstruction },
-          ],
-          temperature: 0.5,
-          max_tokens: 280,
-        }), llmRequestOptions(tutorClient.provider));
-        usage = normalizeTokenUsage(completion.usage, {
-          provider: tutorClient.provider,
-          model: tutorClient.model,
-          source: 'maestro_tutor_start',
-        });
-        recordProviderSuccess(tutorClient.provider);
-        intro = stripConceptEval(cleanLLMResponse(completion.choices[0]?.message?.content || '')) || resolveSessionOpening(cart, locale, req);
-        if (isUnusableTutorReply(intro, {
-          provider: tutorClient.provider,
-          completionTokens: usage.completion_tokens,
-          maxTokens: Math.min(280, localMaxTokens()),
-        })) intro = resolveSessionOpening(cart, locale, req);
-      } catch (err) {
-        console.error(`${tutorClient.provider} intro error:`, err.message);
-        recordProviderFailure(tutorClient.provider);
-        intro = resolveSessionOpening(cart, locale, req);
-        usage = null;
-      }
-    } else {
-      intro = resolveSessionOpening(cart, locale, req);
-    }
+    intro = resolveSessionOpening(cart, locale);
   }
 
   intro = redactPreMasteryLeakage(stripInternalTrackerLanguage(intro), cart, session, locale);

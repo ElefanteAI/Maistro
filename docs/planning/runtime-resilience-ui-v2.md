@@ -29,9 +29,11 @@ Anything that fails one of those gates is not positive work yet. It is either mo
 
 ## Authority
 
-This document is planning authority for future intent only. Shipped behavior remains in `docs/technical/`, current development rules remain in `.github/skills/maestro-v6/SKILL.md`, and current workspace triage remains in `docs/developer/local-worktree-audit-2026-06-08.md`.
+This document is planning authority for future intent only. Shipped behavior remains in `docs/technical/`, engineering rules remain in `.github/skills/maestro-v6/SKILL.md`, and active workspace triage remains in [current-work.md](../development/current-work.md).
 
-## Current Status
+## Implementation Baseline (2026-06-18)
+
+This dated baseline explains the proposal's starting point. It is not active status; use [current-work.md](../development/current-work.md) for current priorities and accepted evidence.
 
 Already in the root project:
 

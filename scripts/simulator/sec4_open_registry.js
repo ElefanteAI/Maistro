@@ -10,7 +10,7 @@ import { fileURLToPath } from 'url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const RESULTS_DIR = join(ROOT, 'student-engine', 'results');
-const REGISTRY_DOC = join(ROOT, 'docs', 'debug', 'sec4-english-open-questions-registry.md');
+const REGISTRY_DOC = join(ROOT, 'docs', 'generated', 'sec4-english-open-questions-registry.md');
 const BATCH_RE = /^sim_batch_sec4_en_.+\.json$/;
 const BATCH_STAMP_RE = /(\d{4}-\d{2}-\d{2}T\d{2}-\d{2}-\d{2})/;
 const CORE_PERSONAS = ['lazy', 'challenger', 'normal'];
@@ -54,8 +54,8 @@ const GREEN_PROOFS = {
 };
 
 const DEEP_DIVE = {
-  s4q07: 'docs/debug/s4q07-source-conflict-2026-06-04.md',
-  s4q17: 'docs/debug/s4q17-lazy-root-cause-log.md',
+  s4q07: '../debug/s4q07-source-conflict-2026-06-04.md',
+  s4q17: '../archive/simulator/s4q17-lazy-root-cause-log.md',
 };
 
 function loadBatches() {
@@ -210,7 +210,7 @@ function renderMarkdown(registry) {
   lines.push('');
   lines.push('## Open registry — batch feedback per question');
   lines.push('');
-  lines.push('| Cartridge | Green batches | Latest batch issue | Hammer / targeted proof | Deep dive | Next action |');
+  lines.push('| Cartridge | Green batches | Latest batch issue | Hammer / targeted proof | Historical evidence | Evidence note |');
   lines.push('|---|---:|---|---|---|---|');
 
   for (const q of registry.open) {
@@ -218,14 +218,14 @@ function renderMarkdown(registry) {
       ? q.proof_slices.map(s => `\`${s.slice}\` → \`${s.artifact}\``).join('<br>')
       : '—';
     const deep = q.deep_dive
-      ? `[log](${q.deep_dive.replace(/^docs\/debug\//, '')})`
+      ? `[evidence](${q.deep_dive})`
       : '—';
-    const next = q.latest.green
-      ? 'Stable in latest batch; keep on watch until consecutive full gates stay green'
+    const evidenceNote = q.latest.green
+      ? 'Green in latest saved batch; not stable across all indexed batches'
       : (q.proof_slices.length
-        ? 'Proof recorded; run fresh full `81/81` gate to close bank-wide'
-        : 'Run targeted `-p <persona> -q <id> --trials 5 --save`; append debug entry on structural root cause');
-    lines.push(`| ${q.cartridge_id} | ${q.green_batches}/${q.total_batches} | ${formatIssueList(q.latest.issues)} | ${proof} | ${deep} | ${next} |`);
+        ? 'Targeted proof exists; it is not a bank-wide release proof'
+        : 'No targeted proof indexed');
+    lines.push(`| ${q.cartridge_id} | ${q.green_batches}/${q.total_batches} | ${formatIssueList(q.latest.issues)} | ${proof} | ${deep} | ${evidenceNote} |`);
   }
 
   lines.push('');

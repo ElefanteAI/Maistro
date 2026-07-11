@@ -11,6 +11,7 @@ applyPilotDeepSeekDefault();
 import OpenAI from 'openai';
 import { personas } from './personas.js';
 import { normalizeTokenUsage, summarizeTokenUsage } from '../lib/usage.js';
+import { turnHasCognitiveProgress } from '../lib/session-metrics.js';
 
 // ── LLM Client ──────────────────────────────────────────────
 // Synthetic students must stay on capable cloud/dev models. Ollama/local
@@ -557,7 +558,7 @@ export async function runSimulation({
     }
 
     // Stale conversation detection
-    if (conceptsAdvanced > 0) {
+    if (turnHasCognitiveProgress(chatResult, conceptsAdvanced)) {
       staleTurns = 0;
     } else {
       staleTurns++;

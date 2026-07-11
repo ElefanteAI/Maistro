@@ -8,7 +8,7 @@ description: 'Use when creating, editing, auditing, or debugging MAESTRO cartrid
 > **Question answered:** Exact rules, current truth, and procedures for editing/auditing MAESTRO (cartridges, docs, launchers).
 > **Primary consumer:** Loaded agents (Copilot etc.) and developers.
 > **Loading model:** trigger-first (via skill file).
-> **Authority + Verify:** This file owns rules/current truth. See docs/README.md (placement), AGENTS.md (brief), architecture.md/cartridges.md (structural: hasProportionSetupEvidence + snapshotBlockedStepTurn + libs; declarative primary). Guards: node scripts/check_keyword_matching.js + verify-tutor-claim-guard.js.
+> **Authority + Verify:** This file owns engineering rules. `AGENTS.md` is the mandatory entrypoint, `docs/README.md` owns routing, product contracts own shipped behavior, and `docs/development/current-work.md` owns active priorities. Guards: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`.
 
 Purpose: canonical rules for editing MAESTRO.
 
@@ -19,11 +19,12 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - System version: `6.6.1`
 - Active development branch: `codex/local-first-ollama-tutor-contract`
 - Cartridge schema still in production: `6.1.0`
-- Question bank: `47` cartridges, `309` concepts, `447` solution steps
+- Question bank: `47` cartridges, `312` concepts, `445` solution steps
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
 - Sec 3 English release gate: GREEN — `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`)
-- Sec 4 English latest saved full gate: RED — `sim_batch_sec4_en_2026-06-22T13-50-59.json` (`79/81`, `517/525`, `1` fail). Problematic-slice hammer (6×5): GREEN as of `2026-06-23` (see sec4 baseline § "Current Status - Read First"). Bank-wide GREEN needs one post-`2026-06-23`-fixes full `81/81` gate with explicit approval. S4Q17 lazy log: `docs/debug/s4q17-lazy-root-cause-log.md`
+- Sec 4 English remains RED. Latest saved full gate: `sim_batch_sec4_en_2026-07-08T03-49-02.json`; no `81/81` pass-level release artifact exists.
+- Active exemplar: `normal x s4q18` is `2/5` completion and `1/5` survey pass in `sim_s4q18_en_normal_x5_2026-07-10T20-01-28.json`. Resume only from `docs/development/current-work.md`.
 - French rollout: shape-clean; all `47` cartridges `fr_complete:false` — release blocked
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
@@ -78,6 +79,9 @@ Severity scale:
 | Development rules and lessons learned | `.github/skills/maestro-v6/SKILL.md` |
 | Change log | `CHANGELOG.md` and `docs/developer/version-history.md` |
 | Documentation routing protocol | `docs/README.md` |
+| Active engineering priorities and resume context | `docs/development/current-work.md` |
+| Generated documentation evidence | `docs/generated/` (never current truth) |
+| Frozen investigations and audits | `docs/archive/` (load only for named evidence) |
 | Bilingual EN/FR rollout plan | `docs/planning/i18n-bilingual-en-fr.md` |
 | Release-versioning adoption plan | `docs/planning/release-versioning-adoption.md` |
 
@@ -85,6 +89,10 @@ Rules:
 
 - Do not duplicate protocol text across multiple docs.
 - Do not keep stale references to deleted entry points.
+- Do not append old status beneath new status in an active document. Replace it; Git owns history.
+- Do not create per-question handoffs or agent protocols. Consolidate active context in `docs/development/current-work.md`.
+- Do not load `docs/archive/` or `docs/generated/` by default.
+- Run `node scripts/verify-documentation-policy.js` after changing documentation routes, authority, indexes, generators, or status ownership.
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
 - Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics, but must not invent learning-health metrics from browser-local counters.
@@ -208,9 +216,8 @@ After saving a run, execute `node student-engine/report.js <saved-json> --markdo
 Before pausing, switching targets, or declaring an iteration done:
 
 - Update the existing owner document; do not create a new doc unless `docs/README.md` has no owner for the question.
-- Record the active saved report used for prioritization.
-- Record source gate evidence, failed transcript signal, root cause, narrow change, proof file, hard-gate result, review risks, assumptions, and next resume point.
-- Keep older proof files historical. Add a follow-up entry when a newer enhanced audit exposes a narrower failure.
+- Replace the current snapshot in `docs/development/current-work.md` with the active saved report, failed signal, root cause, proof, risks, and next resume point.
+- Keep older proof files historical in artifact storage or `docs/archive/`; do not copy their narratives into active docs.
 - If a systemic rule changed, update this skill and `docs/developer/version-history.md` in the same change.
 
 ## 5. SVG Protocol — HALT, INVENTORY, BUILD, VERIFY

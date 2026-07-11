@@ -34,7 +34,7 @@ Use `bash start.sh` for later launches.
 
 First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windows-first-run.md)
 
-Pristine Windows validation runbook: [docs/debug/windows-pristine-validation.md](docs/debug/windows-pristine-validation.md)
+Pristine Windows validation runbook: [docs/developer/windows-pristine-validation.md](docs/developer/windows-pristine-validation.md)
 
 > **Disk space**: Local mode uses about 12 GB total for Ollama plus the default `llama3.1:8b` model. The installer waits until Ollama and the model are available before the install is considered complete.
 
@@ -62,7 +62,7 @@ For direct Node development, `npm start` is still available, but it assumes the 
 
 **Windows first-run guide** → [docs/user/windows-first-run.md](docs/user/windows-first-run.md)
 
-**Pristine Windows validation runbook** → [docs/debug/windows-pristine-validation.md](docs/debug/windows-pristine-validation.md)
+**Pristine Windows validation runbook** → [docs/developer/windows-pristine-validation.md](docs/developer/windows-pristine-validation.md)
 
 **Documentation map** → [docs/README.md](docs/README.md)
 

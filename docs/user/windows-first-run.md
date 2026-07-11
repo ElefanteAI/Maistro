@@ -81,7 +81,7 @@ Read these files first:
 3. `.maestro-launch-status.txt`
 4. `.maestro-launch.log`
 
-For a clean validation on a fresh Windows machine or VM, use [docs/debug/windows-pristine-validation.md](../debug/windows-pristine-validation.md).
+For a clean validation on a fresh Windows machine or VM, use [docs/developer/windows-pristine-validation.md](../developer/windows-pristine-validation.md).
 
 If the installer does not continue past UAC, close it and try again by right-clicking `install.bat` and choosing `Run as administrator`.
 

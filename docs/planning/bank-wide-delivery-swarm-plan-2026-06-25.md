@@ -1,9 +1,10 @@
 # Bank-Wide Delivery Swarm Plan (2026-06-25)
 
 > **Mission:** Close FC-01–FC-10 across **all 47 cartridges** with agile, intelligent tutoring — not checkpoint spam, not S4Q17 patches, not simulator-only GREEN.  
-> **Authority:** [bank-wide-delivery-failure-classes-2026-06-25.md](../debug/bank-wide-delivery-failure-classes-2026-06-25.md) · [live-student-incident-registry-2026-06-25.md](../debug/live-student-incident-registry-2026-06-25.md)  
+> **Failure taxonomy:** [delivery-failure-classes.md](../debug/delivery-failure-classes.md)
+> **Historical evidence:** [June 25 class report](../archive/incidents/bank-wide-delivery-failure-classes-2026-06-25.md) · [incident registry](../archive/incidents/live-student-incident-registry-2026-06-25.md)
 > **Spec:** [session-orchestrator-spec.md](session-orchestrator-spec.md)  
-> **Audit:** [swarm-plan-audit-2026-06-25.md](../debug/swarm-plan-audit-2026-06-25.md) — codebase verification; duplicate vs gap map
+> **Audit:** [swarm-plan-audit-2026-06-25.md](../archive/incidents/swarm-plan-audit-2026-06-25.md) — codebase verification; duplicate vs gap map
 
 ---
 
@@ -22,7 +23,7 @@ This plan **completes** work started 2026-06-24 — it does not replace prior sp
 
 ## Already shipped (do not re-implement)
 
-Verified 2026-06-25 — full table in [swarm-plan-audit-2026-06-25.md](../debug/swarm-plan-audit-2026-06-25.md).
+Verified 2026-06-25 — full table in [swarm-plan-audit-2026-06-25.md](../archive/incidents/swarm-plan-audit-2026-06-25.md).
 
 | Shipped | Gap swarm closes |
 |---------|------------------|
@@ -334,8 +335,8 @@ node scripts/check_keyword_matching.js
 
 | Doc | Role |
 |-----|------|
-| [bank-wide-delivery-failure-classes-2026-06-25.md](../debug/bank-wide-delivery-failure-classes-2026-06-25.md) | FC-01–FC-10 definitions |
-| [live-student-incident-registry-2026-06-25.md](../debug/live-student-incident-registry-2026-06-25.md) | Exemplar sessions |
+| [delivery-failure-classes.md](../debug/delivery-failure-classes.md) | Active FC-01–FC-10 taxonomy and verification routes |
+| [live-student-incident-registry-2026-06-25.md](../archive/incidents/live-student-incident-registry-2026-06-25.md) | Historical exemplar sessions |
 | [session-orchestrator-spec.md](session-orchestrator-spec.md) | Phase machine spec |
 | [student-session-coherence.md](student-session-coherence.md) | Two-plane diagnosis |
 | [student-experience-enhancements-prd.md](student-experience-enhancements-prd.md) | TurnBundle constraints |

@@ -230,6 +230,49 @@ function main() {
   if (!g2c0g.allow) { console.error('FAIL s4q18 hypotenuse/base-height correction should pass', g2c0g.failures); fails++; }
   else console.log('OK s4q18 allows hypotenuse/base-height correction');
 
+  const g2c0g2 = evaluateTutorReply(
+    "Since you have a right angle at T, one of the legs is VT = 45 cm. To find the other leg (VS), use the 30° angle at S.",
+    { cart: s4q18, activeStepId: 'area_VTS', locale: 'en' },
+  );
+  if (g2c0g2.allow) { console.error('FAIL s4q18 VS hypotenuse-as-leg claim should block'); fails++; }
+  else console.log('OK s4q18 blocks VS hypotenuse-as-leg claim');
+
+  const g2c0g3 = evaluateTutorReply(
+    'VS is the hypotenuse, not the other leg. Since VT = 45 is opposite 30°, VS = 90.',
+    { cart: s4q18, activeStepId: 'area_VTS', locale: 'en' },
+  );
+  if (!g2c0g3.allow) { console.error('FAIL s4q18 VS hypotenuse correction should pass', g2c0g3.failures); fails++; }
+  else console.log('OK s4q18 allows VS hypotenuse correction');
+
+  const s4q18BadVtsStudent = 'So sin(60°) = VT/VS. So VS = 45 / sin(60°). Sin(60°) is about 0.8660, so VS ≈ 51.96 cm.';
+  const g2c0g3b = evaluateTutorReply(
+    "You've correctly set up the sine ratio to find VS. Now, what's the next step in calculating the area of triangle VTS?",
+    { cart: s4q18, activeStepId: 'area_VTS', studentMessage: s4q18BadVtsStudent, locale: 'en' },
+  );
+  if (g2c0g3b.allow) { console.error('FAIL s4q18 affirmed student VTS misconception should block'); fails++; }
+  else console.log('OK s4q18 blocks affirmed student VTS misconception');
+
+  const g2c0g3c = evaluateTutorReply(
+    'Careful: the 60° angle is at V, so VT is not opposite 60°. Use the 30° angle at S: sin(30°) = VT/VS.',
+    { cart: s4q18, activeStepId: 'area_VTS', studentMessage: s4q18BadVtsStudent, locale: 'en' },
+  );
+  if (!g2c0g3c.allow) { console.error('FAIL s4q18 corrected student VTS misconception should pass', g2c0g3c.failures); fails++; }
+  else console.log('OK s4q18 allows corrected student VTS misconception');
+
+  const g2c0g4 = evaluateTutorReply(
+    "You've correctly identified the included angle between NP and JP as 90°, which means sin(90°) is indeed 1.",
+    { cart: s4q18, activeStepId: 'area_JNP', locale: 'en' },
+  );
+  if (g2c0g4.allow) { console.error('FAIL s4q18 wrong JNP product-formula angle should block'); fails++; }
+  else console.log('OK s4q18 blocks wrong JNP product-formula angle');
+
+  const g2c0g5 = evaluateTutorReply(
+    'The included angle between JP and NP is 20°, not 90°, so use (64)(68.11)sin(20°)/2.',
+    { cart: s4q18, activeStepId: 'area_JNP', locale: 'en' },
+  );
+  if (!g2c0g5.allow) { console.error('FAIL s4q18 JNP product-angle correction should pass', g2c0g5.failures); fails++; }
+  else console.log('OK s4q18 allows JNP product-angle correction');
+
   const sessionS4q18AreaJnp = {
     conceptStates: Object.fromEntries(s4q18.concept_order.map((id) => {
       if (id === 'sets_up_jnp_sine_ratio') return [id, 'LIT'];
@@ -264,6 +307,57 @@ function main() {
   );
   if (!g2c0j.allow) { console.error('FAIL s4q18 correct Area(JNP) numeric affirmation should pass', g2c0j.failures); fails++; }
   else console.log('OK s4q18 allows correct Area(JNP) numeric affirmation');
+
+  const sessionS4q18Group1 = {
+    conceptStates: Object.fromEntries(s4q18.concept_order.map((id) => {
+      if (['sets_up_jnp_sine_ratio', 'area_JNP', 'area_VTS'].includes(id)) return [id, 'LIT'];
+      if (id === 'sum_group_1') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+  };
+  const g2c0k = evaluateTutorReply(
+    "You're thinking about finding the area of triangle VPS next. Since you have PS = 70 cm and angle V is 96°, what's the relationship between this angle and another side VS?",
+    { cart: s4q18, activeStepId: 'sum_group_1', session: sessionS4q18Group1, locale: 'en' },
+  );
+  if (g2c0k.allow) { console.error('FAIL s4q18 downstream VPS prompt should block while sum_group_1 active'); fails++; }
+  else console.log('OK s4q18 blocks downstream VPS prompt while sum_group_1 active');
+
+  const g2c0l = evaluateTutorReply(
+    "Don't start triangle VPS yet. First, what is Area(JNP) + Area(VTS) for group 1?",
+    { cart: s4q18, activeStepId: 'sum_group_1', session: sessionS4q18Group1, locale: 'en' },
+  );
+  if (!g2c0l.allow) { console.error('FAIL s4q18 group-1 redirect should pass', g2c0l.failures); fails++; }
+  else console.log('OK s4q18 allows group-1 redirect before VPS');
+
+  const genericPromptBoundaryCart = {
+    ...s4q18,
+    question_id: 'fixture_prompt_boundary',
+    concepts: {
+      ...s4q18.concepts,
+      sum_group_1: {
+        ...s4q18.concepts.sum_group_1,
+        prompt_boundary: {
+          blocked_terms: {
+            en: ['future region'],
+            fr: ['étape différée'],
+          },
+        },
+      },
+    },
+  };
+  const g2c0m = evaluateTutorReply(
+    'What is the area of the future region?',
+    { cart: genericPromptBoundaryCart, activeStepId: 'sum_group_1', session: sessionS4q18Group1, locale: 'en' },
+  );
+  if (g2c0m.allow) { console.error('FAIL declarative prompt boundary should block for any cartridge ID'); fails++; }
+  else console.log('OK declarative prompt boundary is cartridge-ID agnostic');
+
+  const g2c0n = evaluateTutorReply(
+    "Peux-tu commencer l'étape différée?",
+    { cart: genericPromptBoundaryCart, activeStepId: 'sum_group_1', session: sessionS4q18Group1, locale: 'fr' },
+  );
+  if (g2c0n.allow) { console.error('FAIL French prompt boundary should match accented terms'); fails++; }
+  else console.log('OK declarative prompt boundary matches French accented terms');
 
   const s4q11 = byId.s4q11;
   const g2c1 = evaluateTutorReply(
@@ -454,6 +548,20 @@ function main() {
   );
   if (g2j.allow) { console.error('FAIL s4q18 Area JPV 1150 affirmation should block'); fails++; }
   else console.log('OK s4q18 blocks Area JPV 1150 affirmation');
+
+  const g2j2 = evaluateTutorReply(
+    'The area of triangle JPV is indeed ≈ 1151 cm². Now, can you add it to Area(VPS)?',
+    { cart: s4q18, activeStepId: 'area_JPV', locale: 'en' },
+  );
+  if (g2j2.allow) { console.error('FAIL s4q18 explicit wrong Area JPV claim should block without praise keyword'); fails++; }
+  else console.log('OK s4q18 blocks explicit wrong Area JPV claim without praise keyword');
+
+  const g2j3 = evaluateTutorReply(
+    'The area of triangle JPV is not 1151 cm². Recheck the included angle at P; what angle should you use?',
+    { cart: s4q18, activeStepId: 'area_JPV', locale: 'en' },
+  );
+  if (!g2j3.allow) { console.error('FAIL s4q18 wrong-area correction should pass', g2j3.failures); fails++; }
+  else console.log('OK s4q18 allows explicit wrong-area correction');
 
   const g2k = evaluateTutorReply(
     'There is another angle given for triangle JPV: 60° at V.',

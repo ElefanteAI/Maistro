@@ -156,6 +156,9 @@ const cases = [
   ['internal concept id is stripped from tutor reply', stripInternalTrackerLanguage('You successfully lit up the concept of finding point F (finds_point_f)!'), 'worked on finding point F!'],
   ['tracker states are stripped from tutor reply', stripInternalTrackerLanguage('This concept is LIT, but the next one is BLOCKED.'), 'This step is complete, but the next one is not ready yet.'],
   ['trig angle notation is preserved in tutor reply cleanup', stripInternalTrackerLanguage('Compute sin(D) from the proportion for angle D.'), 'Compute sin(D) from the proportion for angle D.'],
+  ['multi-letter geometry angle labels are preserved in tutor reply cleanup', stripInternalTrackerLanguage('Use the sine law: sin(VJP) / PV = sin(96) / JP.'), 'Use the sine law: sin(VJP) / PV = sin(96) / JP.'],
+  ['multi-letter triangle area labels are preserved in tutor reply cleanup', stripInternalTrackerLanguage('Area(VPS) = (90)(70)sin(32)/2.'), 'Area(VPS) = (90)(70)sin(32)/2.'],
+  ['mixed-case concept ids with underscores are still stripped', stripInternalTrackerLanguage('You lit area_VPS (area_VPS) already.'), 'You lit area_VPS already.'],
   ['concept ids with underscores are still stripped', stripInternalTrackerLanguage('You lit finds_angle_d (finds_angle_d) already.'), 'You lit finds_angle_d already.'],
   ['trig tan keyword rejects idle phrase substring', keywordMatch("I don't understand", 'tan'), false],
   ['trig tan keyword accepts explicit ratio setup', keywordMatch('use tan(31) = BD/AB', 'tan'), true],
@@ -3362,6 +3365,31 @@ assert.ok(
 assert.ok(
   s4q18JpvIncludedEn.some((keyword) => keywordMatch('angle JPV is 39.4 degrees', keyword)),
   's4q18 JPV included-angle concept should accept common rounded angle-JPV wording'
+);
+assert.equal(
+  conceptHasEvidence(s4q18.concepts.identifies_jpv_included_angle, 'angle JPV is 39.3 degrees', 'en'),
+  true,
+  's4q18 JPV included-angle concept should accept tolerance-based 39.3 rounding'
+);
+assert.equal(
+  conceptHasEvidence(s4q18.concepts.identifies_jpv_included_angle, 'the included angle is angle JPV', 'en'),
+  false,
+  's4q18 JPV included-angle concept must not complete from identity without the value'
+);
+assert.equal(
+  conceptHasEvidence(s4q18.concepts.identifies_jpv_included_angle, 'angle JPV is 44.6 degrees', 'en'),
+  false,
+  's4q18 JPV included-angle concept must reject the VJP value assigned to JPV'
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s4q18.concepts.identifies_jpv_included_angle,
+    'angle JPV is 44.6 degrees',
+    'en',
+    { cart: s4q18, targetId: 'identifies_jpv_included_angle' },
+  ),
+  s4q18.concepts.identifies_jpv_included_angle.numeric_validation.feedback_if_wrong,
+  's4q18 JPV included-angle mismatch should return the source-backed angle correction'
 );
 assert.ok(
   s4q18JpvIncludedMisconceptions.some((keyword) => keywordMatch('we use JP and PV, and the angle between them is at V, which is 96', keyword)),
