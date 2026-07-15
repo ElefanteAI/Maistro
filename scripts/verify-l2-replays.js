@@ -87,11 +87,28 @@ function replay(cartridge, locale) {
     Object.values(session.conceptStates).every(state => state === 'LIT'),
     `${cartridge.question_id}:${locale} replay left non-LIT concepts`,
   );
+  const staleTurns = transcript.filter(turn => turn.graph_delta <= 0 || turn.lit_after <= turn.lit_before);
+  const evidenceMismatches = transcript.filter(turn => turn.active_concept !== turn.evidence_concept);
+  assert.equal(staleTurns.length, 0, `${cartridge.question_id}:${locale} canonical path contains a stale turn`);
+  assert.equal(
+    evidenceMismatches.length,
+    0,
+    `${cartridge.question_id}:${locale} advanced an active concept using another concept's evidence`,
+  );
+  assert.ok(
+    transcript.length <= session.totalConcepts,
+    `${cartridge.question_id}:${locale} canonical path exceeds one turn per concept`,
+  );
   return {
     locale,
     turns: transcript.length,
     final_lit: session.litCount,
     total_concepts: session.totalConcepts,
+    progression_quality: {
+      stale_turns: staleTurns.length,
+      active_evidence_mismatches: evidenceMismatches.length,
+      concepts_per_turn: Number((session.totalConcepts / transcript.length).toFixed(3)),
+    },
     transcript,
   };
 }
@@ -115,6 +132,7 @@ function analyzeCartridge(entry) {
 
 function buildReport(entries) {
   const cartridges = entries.map(analyzeCartridge);
+  const replays = cartridges.flatMap(row => row.replays);
   return {
     summary: {
       cartridges: cartridges.length,
@@ -125,6 +143,14 @@ function buildReport(entries) {
         (total, row) => total + row.replays.reduce((sum, replayRow) => sum + replayRow.turns, 0),
         0,
       ),
+      progression_quality: {
+        stale_turns: replays.reduce((sum, row) => sum + row.progression_quality.stale_turns, 0),
+        active_evidence_mismatches: replays.reduce(
+          (sum, row) => sum + row.progression_quality.active_evidence_mismatches,
+          0,
+        ),
+        minimum_concepts_per_turn: Math.min(...replays.map(row => row.progression_quality.concepts_per_turn)),
+      },
     },
     cartridges,
   };
@@ -139,6 +165,9 @@ function renderMarkdown(report) {
     `- Passed: ${report.summary.passed}/${report.summary.cartridges}`,
     `- Replay executions: ${report.summary.replay_runs}`,
     `- Canonical transcript turns: ${report.summary.canonical_turns}`,
+    `- Stale canonical turns: ${report.summary.progression_quality.stale_turns}`,
+    `- Active/evidence mismatches: ${report.summary.progression_quality.active_evidence_mismatches}`,
+    `- Minimum concepts per turn: ${report.summary.progression_quality.minimum_concepts_per_turn}`,
     '',
     '| Cartridge | Concepts | EN turns | FR turns | Status |',
     '|---|---:|---:|---:|---|',

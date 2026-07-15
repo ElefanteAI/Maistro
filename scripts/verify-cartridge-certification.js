@@ -94,6 +94,16 @@ function l2ByCartridge(entries) {
       assert.equal(replay.total_concepts, row.concept_count, `${row.cartridge_id}:${replay.locale} L2 total is stale`);
       assert.equal(replay.final_lit, row.concept_count, `${row.cartridge_id}:${replay.locale} L2 graph is incomplete`);
       assert.equal(replay.turns, replay.transcript?.length, `${row.cartridge_id}:${replay.locale} L2 transcript is incomplete`);
+      assert.equal(replay.progression_quality?.stale_turns, 0, `${row.cartridge_id}:${replay.locale} L2 contains stale turns`);
+      assert.equal(
+        replay.progression_quality?.active_evidence_mismatches,
+        0,
+        `${row.cartridge_id}:${replay.locale} L2 contains active/evidence mismatches`,
+      );
+      assert.ok(
+        replay.progression_quality?.concepts_per_turn >= 1,
+        `${row.cartridge_id}:${replay.locale} L2 progression is below one concept per turn`,
+      );
     }
     grouped.set(row.cartridge_id, row);
   }
@@ -102,6 +112,13 @@ function l2ByCartridge(entries) {
   assert.equal(report.summary?.passed, entries.length, 'L2 replays must pass every cartridge');
   assert.equal(report.summary?.locales, 2, 'L2 replays must declare two locales');
   assert.equal(report.summary?.replay_runs, entries.length * 4, 'L2 replays must execute each locale twice');
+  assert.equal(report.summary?.progression_quality?.stale_turns, 0, 'L2 summary contains stale turns');
+  assert.equal(
+    report.summary?.progression_quality?.active_evidence_mismatches,
+    0,
+    'L2 summary contains active/evidence mismatches',
+  );
+  assert.ok(report.summary?.progression_quality?.minimum_concepts_per_turn >= 1, 'L2 summary progression is inefficient');
   return grouped;
 }
 

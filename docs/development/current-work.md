@@ -2,7 +2,7 @@
 
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified:** 2026-07-14
+> **Last verified:** 2026-07-15
 > **Branch:** `codex/local-first-ollama-tutor-contract`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `docs/developer/version-history.md` hold history.
 
@@ -20,12 +20,11 @@ MAESTRO is a cartridge-driven Socratic math tutor. The server owns evidence, gra
 | Compiler | `47/47` green under strict bilingual/validator contract |
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
-| L2 | `47/47` green; `188` executions, `583` canonical turns |
+| L2 | `47/47` green; `188` executions, `583` canonical turns; `0` stale turns; `0` active/evidence mismatches |
 | Release registry | `0/47` certified, `47` pending, `0` source-blocked |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs (`47` L3 + `141` L4), with L4 conditional on L3 pass |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
-| Worktree | Dirty; preserve all existing/user changes |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -57,11 +56,12 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 ## Active priority
 
-Stop legacy question-by-question certification and migration. The next work must improve the generic insertion/intelligence path.
+Drive Sec3 and Sec4 through shared tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
 
-1. Exercise the complete workflow on the next genuinely new source-backed cartridge; do not manufacture a production cartridge from synthetic data.
-2. Add new reusable evidence validators only when a real incoming concept exposes a semantic validation gap.
-3. Keep runtime and release checks current, but do not run paid/provider-backed L3/L4 without explicit authorization.
+1. Treat a failure class affecting multiple cartridges as the unit of work; fix progression, evidence, orchestration, or guarding once in shared code.
+2. Keep the bilingual bank-wide deterministic path strict: every canonical turn must advance its active concept using that concept's evidence, with no stale turns and completion in at most one turn per concept.
+3. Add reusable validators only for demonstrated semantic gaps; do not add question IDs or question-specific mathematics to shared production modules.
+4. Keep runtime and release checks current, but do not claim behavioral evidence is current without a runtime-bound artifact.
 
 The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s lazy case improved from 6/9 DNF to 9/9 pass. Adding live-server runtime proof then intentionally changed the runtime contract, so those artifacts are now stale too; they remain diagnostic proof, not release certification. Future reports cannot be registered unless they prove the live server and worktree hashes matched before provider use.
 

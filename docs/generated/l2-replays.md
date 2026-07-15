@@ -5,6 +5,9 @@
 - Passed: 47/47
 - Replay executions: 188
 - Canonical transcript turns: 583
+- Stale canonical turns: 0
+- Active/evidence mismatches: 0
+- Minimum concepts per turn: 1
 
 | Cartridge | Concepts | EN turns | FR turns | Status |
 |---|---:|---:|---:|---|
