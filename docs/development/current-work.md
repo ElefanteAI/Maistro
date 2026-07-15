@@ -65,6 +65,8 @@ Drive Sec3 and Sec4 through shared tutoring-system improvements. Do not optimize
 
 Current shared precedence is explicit: a bare authored wrong claim cannot advance mastery; valid corrective evidence routes as complete; other recognized misconception language routes to correction. L2 enforces both sides across the bank so broad evidence and correction text cannot silently reverse this order.
 
+All `575` curated misconception keys also execute through the hidden LLM concept-evaluation protocol. The model must return `NONE` or an exact curated key for each judgment; any reported key fails closed and cannot advance mastery. The parser retains legacy YES/NO compatibility while current prompts require the semantic field.
+
 The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s lazy case improved from 6/9 DNF to 9/9 pass. Adding live-server runtime proof then intentionally changed the runtime contract, so those artifacts are now stale too; they remain diagnostic proof, not release certification. Future reports cannot be registered unless they prove the live server and worktree hashes matched before provider use.
 
 ## Live blockers

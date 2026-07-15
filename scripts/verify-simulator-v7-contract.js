@@ -15,6 +15,8 @@ import { selectPreLlmReply } from '../lib/reply-selector.js';
 import { earnedConceptLeakagePhrases } from '../student-engine/evaluator.js';
 import { graphStallForStep, recordGraphStall } from '../lib/scaffold-escalation.js';
 import { messageContradictsCartFinalOption, studentMatchesFinalAnswer } from '../lib/concept-evidence.js';
+import { judgmentBlocksMasteryForMisconception, parseConceptEval } from '../lib/concept-eval.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
 const serverSource = fs.readFileSync('server.js', 'utf8');
 const orchestratorSource = fs.readFileSync('lib/session-orchestrator.js', 'utf8');
@@ -29,6 +31,41 @@ assert.match(simulatorSource, /err\.partialLog = \[\.\.\.log\]/);
 assert.match(runnerSource, /Array\.isArray\(err\?\.partialLog\) \? err\.partialLog : \[\]/);
 assert.match(orchestratorSource, /graphStall >= 3 && recoveryScaffold/);
 assert.match(turnBundleSource, /acknowledgementSupported = conceptDelta > 0/);
+assert.match(serverSource, /misconception field must be NONE or an exact key/);
+assert.match(serverSource, /judgmentBlocksMasteryForMisconception\(cart\.concepts\[id\], judgment\)/);
+
+const parsedMisconception = parseConceptEval('Try checking the sign.\n```concept_eval\nstep_one: NO | misconception: sign_error | reason: sign was reversed\n```');
+assert.equal(parsedMisconception.reply, 'Try checking the sign.');
+assert.deepEqual(parsedMisconception.judgments.step_one, {
+  demonstrated: false,
+  misconception_key: 'sign_error',
+  reason: 'sign was reversed',
+});
+assert.equal(judgmentBlocksMasteryForMisconception({ misconceptions: { sign_error: {} } }, {
+  misconception_key: 'sign_error',
+}), true);
+assert.equal(judgmentBlocksMasteryForMisconception({ misconceptions: { sign_error: {} } }, {
+  misconception_key: 'invented_key',
+}), true);
+const parsedLegacyEval = parseConceptEval('Continue.\n```concept_eval\nstep_one: YES | reason: valid legacy response\n```');
+assert.equal(parsedLegacyEval.judgments.step_one.demonstrated, true);
+assert.equal(parsedLegacyEval.judgments.step_one.misconception_key, null);
+
+let curatedMisconceptionJudgments = 0;
+for (const { cartridge } of discoverCartridgeEntries()) {
+  for (const [conceptId, concept] of Object.entries(cartridge.concepts || {})) {
+    for (const key of Object.keys(concept.misconceptions || {})) {
+      assert.doesNotMatch(key, /[|\r\n]/, `${cartridge.question_id}:${conceptId} misconception key is not protocol-safe`);
+      const parsed = parseConceptEval(
+        `Guide.\n\`\`\`concept_eval\n${conceptId}: NO | misconception: ${key} | reason: curated misconception detected\n\`\`\``,
+      );
+      assert.equal(parsed.judgments?.[conceptId]?.misconception_key, key);
+      assert.equal(judgmentBlocksMasteryForMisconception(concept, parsed.judgments[conceptId]), true);
+      curatedMisconceptionJudgments++;
+    }
+  }
+}
+assert.equal(curatedMisconceptionJudgments, 575, 'all curated misconception keys must execute through concept_eval');
 
 const graphStallSession = {};
 assert.equal(recordGraphStall(graphStallSession, 'solve_step', false), 1);

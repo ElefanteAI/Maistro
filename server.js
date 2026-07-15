@@ -88,6 +88,7 @@ import {
 import { shapeStudentTurnResponse, shapeStudentCartridgeResponse } from './lib/student-api.js';
 
 import { misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
+import { judgmentBlocksMasteryForMisconception, parseConceptEval } from './lib/concept-eval.js';
 
 import { shapeResponseForPlane } from './lib/turn-bundle.js';
 import { runChatTurn } from './lib/session-orchestrator.js';
@@ -1347,11 +1348,11 @@ Rules for judging:
 Format your evaluation as a fenced block at the very end of your response:
 
 \`\`\`concept_eval
-concept_id_1: YES | reason: student computed slope=12 and stated it
-concept_id_2: NO | reason: student asked about inverse but didn't demonstrate it
+concept_id_1: YES | misconception: NONE | reason: student computed slope=12 and stated it
+concept_id_2: NO | misconception: inverse_rule_error | reason: student used the listed inverse-rule misconception
 \`\`\`
 
-Only evaluate concepts that are BLOCKED or UNLIT. Use exactly YES or NO. The reason is mandatory.
+Only evaluate concepts that are BLOCKED or UNLIT. Use exactly YES or NO. The misconception field must be NONE or an exact key listed below for that concept. If a listed misconception applies, use NO. The reason is mandatory.
 
 ## GUARDRAILS — NEVER say these phrases directly:
 ${guardrailLines}
@@ -2169,30 +2170,6 @@ function enforcePreMasteryCompletionBoundary(reply, cart, session, locale = DEFA
   return buildPrematureCompletionRedirect(cart, session, locale);
 }
 
-// ── LLM Concept Evaluation Parser ─────────────────────────────
-function parseConceptEval(rawReply) {
-  // Extract the concept_eval fenced block from LLM response
-  const evalMatch = rawReply.match(/```concept_eval\n([\s\S]*?)```/);
-  if (!evalMatch) return { reply: rawReply, judgments: null };
-
-  // Strip the eval block from the student-facing reply
-  const reply = rawReply.replace(/\n*```concept_eval\n[\s\S]*?```\s*$/, '').trim();
-
-  // Parse each line: "concept_id: YES | reason: ..."
-  const judgments = {};
-  for (const line of evalMatch[1].trim().split('\n')) {
-    const match = line.match(/^(\S+):\s*(YES|NO)\s*\|\s*reason:\s*(.+)$/i);
-    if (match) {
-      judgments[match[1]] = {
-        demonstrated: match[2].toUpperCase() === 'YES',
-        reason: match[3].trim(),
-      };
-    }
-  }
-
-  return { reply, judgments };
-}
-
 function llmJudgmentAllowedForConcept(id, node, message, locale = DEFAULT_LOCALE) {
   if (node?.llm_judge_requires_evidence === true || id === 'cancels_common_factors') {
     return conceptHasEvidence(node, message, locale);
@@ -2210,6 +2187,7 @@ function advanceConceptsFromLLM(session, judgments, message, locale = DEFAULT_LO
   for (const [id, judgment] of Object.entries(judgments)) {
     if (!cart.concepts[id] || session.conceptStates[id] === 'LIT') continue;
     if (!judgment.demonstrated) continue;
+    if (judgmentBlocksMasteryForMisconception(cart.concepts[id], judgment)) continue;
     if (!llmJudgmentAllowedForConcept(id, cart.concepts[id], message, locale)) continue;
     if (conceptHasMisconception(cart.concepts[id], message, locale)) continue;
     if (session.conceptStates[id] === 'BLOCKED') {
