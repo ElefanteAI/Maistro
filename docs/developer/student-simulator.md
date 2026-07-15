@@ -304,7 +304,7 @@ Current cheap validation stack: `node scripts/check_keyword_matching.js`, `node 
 
 Latest source/config consistency audit:
 
-- Source inventory from `data/cartridges/`: `47` cartridges, `309` concepts, `447` solution steps; Sec 3 = `20/134/161`, Sec 4 = `27/175/286`.
+- Historical source-inventory counts are intentionally omitted here. Use cartridge discovery and the current generated capability/L1/L2 reports; active totals live only in `docs/development/current-work.md`.
 - Provider catalog defaults match the development contract: Ollama `llama3.1:8b`, DeepSeek `deepseek-v4-flash`, OpenAI `gpt-5.4-nano-2026-03-17`, xAI `grok-4.20-0309-non-reasoning` with `XAI_REASONING_EFFORT=none`, and OpenRouter `deepseek/deepseek-v4-flash`.
 - Local model note: `llama3.1:8b` is the production default local tutor model. `gemma4:e4b-mlx` remains a valid alternate local model via `OLLAMA_MODEL`.
 - Installer check: `install.py` still requires Ollama and the configured local model even when a cloud provider is selected, so cloud development machines keep the local tutor baseline.

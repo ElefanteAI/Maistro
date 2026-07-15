@@ -126,6 +126,14 @@ for (const startupPath of ['AGENTS.md', '.github/skills/maestro-v6/SKILL.md']) {
 const currentWork = read('docs/development/current-work.md');
 const certification = JSON.parse(read('docs/generated/cartridge-certification.json'));
 const capability = JSON.parse(read('docs/generated/capability-coverage.json'));
+const architecturePolicyText = read('docs/technical/architecture.md');
+if (/generated capability matrix currently records\s+\d+\s+concepts/i.test(architecturePolicyText)) {
+  fail('docs/technical/architecture.md embeds mutable capability counts instead of routing to generated evidence');
+}
+const simulatorGuidePolicyText = read('docs/developer/student-simulator.md');
+if (/Source inventory from `data\/cartridges\/`:\s*`?\d+`? cartridges,\s*`?\d+`? concepts/i.test(simulatorGuidePolicyText)) {
+  fail('docs/developer/student-simulator.md embeds a mutable source inventory instead of routing to current-work');
+}
 const expectedCurrentFacts = [
   `| Bank | \`${certification.summary.cartridges}\` cartridges, \`${capability.summary.concepts}\` concepts |`,
   `| Source/L0 | \`${certification.summary.l0_cleared}/${certification.summary.cartridges}\` cleared: \`${certification.summary.l0_source_verified}\` verified, \`${certification.summary.l0_source_adjudicated}\` adjudicated |`,
