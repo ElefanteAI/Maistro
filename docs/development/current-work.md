@@ -11,6 +11,31 @@
 
 MAESTRO is a cartridge-driven Socratic math tutor. The server owns evidence, graph progression, safety, and completion; the LLM writes bounded tutoring language. The active objective is a scalable path where a new cartridge or level can be authored, compiled, validated, certified, and served without question-specific production code.
 
+## Takeover from GitHub only
+
+This file is the handoff. The prior machine, working folder, terminal sessions, conversation, `.env`, provider credentials, live server, and `student-engine/results/` artifacts are not available to the next agent. Reconstruct state only from tracked GitHub content and freshly generated evidence.
+
+Repository and working branch:
+
+```bash
+git clone https://github.com/ElefanteAI/Maistro.git
+cd Maistro
+git switch codex/local-first-ollama-tutor-contract
+git pull --ff-only origin codex/local-first-ollama-tutor-contract
+git status --short
+```
+
+The branch tip containing this file is the resume authority. Do not resume from `main`, an old commit, an archived handoff, conversation memory, or a sibling folder named `Maestro`.
+
+Mandatory reading order:
+
+1. `AGENTS.md`
+2. `.github/skills/maestro-v6/SKILL.md`
+3. this file
+4. exactly one owner selected through `docs/README.md`
+
+Bootstrap a new machine from `.env.example`; never commit secrets. `student-engine/results/` and `.env` are intentionally gitignored, so old behavioral artifact paths in the registry provide provenance but not reusable local files. Before changing code, run `npm ci` and `npm run verify:all` to establish the new checkout's deterministic baseline.
+
 ## Current verified state
 
 | Area | Current evidence |
@@ -71,6 +96,31 @@ Current shared precedence is explicit: a bare authored wrong claim cannot advanc
 All `575` curated misconception keys also execute through the hidden LLM concept-evaluation protocol. The model must return `NONE` or an exact curated key for each judgment; any reported key fails closed and cannot advance mastery. Legacy YES/NO lines remain parseable for diagnostics but are contract-invalid and cannot grant mastery.
 
 The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s lazy case improved from 6/9 DNF to 9/9 pass. Adding live-server runtime proof then intentionally changed the runtime contract, so those artifacts are now stale too; they remain diagnostic proof, not release certification. Future reports cannot be registered unless they prove the live server and worktree hashes matched before provider use.
+
+## Exact resume point
+
+The deterministic product is green; production release is not. The next evidence-producing step is the current-runtime L3/L4 certification queue, not more speculative refactoring and not replaying old artifacts.
+
+Authorization preserved for takeover: execute the missing Sec3 and Sec4 L3/L4 work sequentially at concurrency `1`, including S3Q17 L3. This authorizes the defined certification workflow; it does not authorize weaker gates, parallel runs, unrelated product scope, secret disclosure, or publishing a release while release gates remain red.
+
+On the new machine:
+
+1. Run `npm run certify:queue` without `--execute`; confirm the queue is still derived from the checked-out registry and runtime.
+2. Configure a valid tutor provider and synthetic-student provider locally from `.env.example` and [the simulator runbook](../developer/student-simulator.md). Credentials do not exist in GitHub.
+3. Start the intended tutor with `npm start` in a dedicated terminal.
+4. Compare `npm run hash:runtime` with `/api/health`. Do not spend provider calls unless they match exactly.
+5. Execute one queue item at a time:
+
+   ```bash
+   QUESTION_ID=s3q01 # replace with the first ID in the freshly derived queue
+   npm run certify:queue -- --execute --question "$QUESTION_ID" --provider deepseek --locale en
+   ```
+
+6. The command runs L3 first, registers its immutable result, runs L4 only after L3 passes, regenerates the certification registry, and stops on failure. Re-run `npm run certify:queue` after each item; follow its derived next item rather than a copied list.
+7. On a failure, stop paid execution. Confirm the artifact is current, diagnose the first shared failure class through `docs/debug/delivery-failure-classes.md`, make a high-level fix only if the evidence shows a reusable defect, run the focused regression plus `npm run verify:all`, then resume from the regenerated queue.
+8. After every accepted state change, replace stale facts in this file, update `CHANGELOG.md` for systemic changes, run `npm run verify:docs` and `git diff --check`, then commit and push the same branch. Do not accumulate an undocumented local-only batch.
+
+Completion means all discovered cartridges pass L0-L4, `npm run gate:certifications` is green, qualified human French review is complete, `node scripts/i18n/audit.js --strict --release` is green, `npm run verify:all` is green, the current state is documented, and the branch is pushed with a clean worktree. Until then, state the precise remaining blocker; never call the project production-green.
 
 ## Live blockers
 
