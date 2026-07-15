@@ -9,6 +9,7 @@
 - Active/evidence mismatches: 0
 - Minimum concepts per turn: 1
 - Wrong-claim advancement probes blocked: 434
+- Corrective evidence routing probes accepted: 618
 
 | Cartridge | Concepts | EN turns | FR turns | Status |
 |---|---:|---:|---:|---|

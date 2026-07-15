@@ -6,11 +6,13 @@ import fs from 'node:fs';
 import { compileCartridgeBank } from '../lib/cartridge-compiler.js';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
+import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { pickArray } from '../lib/i18n.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { getNextBlockedConcept } from '../lib/session-progress.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
 import { misconceptionWrongClaimTriggers } from '../lib/misconception-triggers.js';
+import { classifyStepAttempt } from '../lib/step-attempt.js';
 
 const OUTPUT_JSON = 'docs/generated/l2-replays.json';
 const OUTPUT_MARKDOWN = 'docs/generated/l2-replays.md';
@@ -133,6 +135,7 @@ function analyzeCartridge(entry) {
 
 function misconceptionProbes(entry) {
   let probes = 0;
+  let correctionEvidenceProbes = 0;
   for (const [conceptId, concept] of Object.entries(entry.cartridge.concepts || {})) {
     for (const key of Object.keys(concept.misconceptions || {})) {
       for (const message of misconceptionWrongClaimTriggers(key)) {
@@ -162,14 +165,32 @@ function misconceptionProbes(entry) {
         );
       }
     }
+    for (const correction of Object.values(concept.misconceptions || {})) {
+      for (const locale of ['en', 'fr']) {
+        const message = typeof correction === 'string' ? correction : (correction[locale] || correction.en || '');
+        if (!message || !conceptHasEvidence(concept, message, locale, { cart: entry.cartridge, conceptId })) continue;
+        correctionEvidenceProbes++;
+        assert.equal(
+          classifyStepAttempt(entry.cartridge, conceptId, message, locale).level,
+          'complete',
+          `${entry.cartridge.question_id}:${conceptId}:${locale} treats corrective evidence as a misconception`,
+        );
+      }
+    }
   }
-  return probes;
+  return { probes, correctionEvidenceProbes };
 }
 
 function buildReport(entries) {
   const cartridges = entries.map(analyzeCartridge);
   const replays = cartridges.flatMap(row => row.replays);
-  const misconceptionProbeCount = entries.reduce((sum, entry) => sum + misconceptionProbes(entry), 0);
+  const misconceptionCoverage = entries.map(misconceptionProbes).reduce(
+    (sum, row) => ({
+      probes: sum.probes + row.probes,
+      correctionEvidenceProbes: sum.correctionEvidenceProbes + row.correctionEvidenceProbes,
+    }),
+    { probes: 0, correctionEvidenceProbes: 0 },
+  );
   return {
     summary: {
       cartridges: cartridges.length,
@@ -187,7 +208,8 @@ function buildReport(entries) {
           0,
         ),
         minimum_concepts_per_turn: Math.min(...replays.map(row => row.progression_quality.concepts_per_turn)),
-        blocked_misconception_probes: misconceptionProbeCount,
+        blocked_misconception_probes: misconceptionCoverage.probes,
+        accepted_correction_evidence_probes: misconceptionCoverage.correctionEvidenceProbes,
       },
     },
     cartridges,
@@ -207,6 +229,7 @@ function renderMarkdown(report) {
     `- Active/evidence mismatches: ${report.summary.progression_quality.active_evidence_mismatches}`,
     `- Minimum concepts per turn: ${report.summary.progression_quality.minimum_concepts_per_turn}`,
     `- Wrong-claim advancement probes blocked: ${report.summary.progression_quality.blocked_misconception_probes}`,
+    `- Corrective evidence routing probes accepted: ${report.summary.progression_quality.accepted_correction_evidence_probes}`,
     '',
     '| Cartridge | Concepts | EN turns | FR turns | Status |',
     '|---|---:|---:|---:|---|',

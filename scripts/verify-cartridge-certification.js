@@ -120,6 +120,10 @@ function l2ByCartridge(entries) {
   );
   assert.ok(report.summary?.progression_quality?.minimum_concepts_per_turn >= 1, 'L2 summary progression is inefficient');
   assert.ok(report.summary?.progression_quality?.blocked_misconception_probes > 0, 'L2 misconception probes are missing');
+  assert.ok(
+    report.summary?.progression_quality?.accepted_correction_evidence_probes > 0,
+    'L2 corrective-evidence routing probes are missing',
+  );
   return grouped;
 }
 
