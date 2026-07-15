@@ -38,6 +38,7 @@ const parsedMisconception = parseConceptEval('Try checking the sign.\n```concept
 assert.equal(parsedMisconception.reply, 'Try checking the sign.');
 assert.deepEqual(parsedMisconception.judgments.step_one, {
   demonstrated: false,
+  contract_valid: true,
   misconception_key: 'sign_error',
   reason: 'sign was reversed',
 });
@@ -49,7 +50,9 @@ assert.equal(judgmentBlocksMasteryForMisconception({ misconceptions: { sign_erro
 }), true);
 const parsedLegacyEval = parseConceptEval('Continue.\n```concept_eval\nstep_one: YES | reason: valid legacy response\n```');
 assert.equal(parsedLegacyEval.judgments.step_one.demonstrated, true);
+assert.equal(parsedLegacyEval.judgments.step_one.contract_valid, false);
 assert.equal(parsedLegacyEval.judgments.step_one.misconception_key, null);
+assert.equal(judgmentBlocksMasteryForMisconception({}, parsedLegacyEval.judgments.step_one), true);
 
 let curatedMisconceptionJudgments = 0;
 for (const { cartridge } of discoverCartridgeEntries()) {
