@@ -10,6 +10,7 @@ import { pickArray } from '../lib/i18n.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { getNextBlockedConcept } from '../lib/session-progress.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
+import { misconceptionWrongClaimTriggers } from '../lib/misconception-triggers.js';
 
 const OUTPUT_JSON = 'docs/generated/l2-replays.json';
 const OUTPUT_MARKDOWN = 'docs/generated/l2-replays.md';
@@ -130,9 +131,45 @@ function analyzeCartridge(entry) {
   };
 }
 
+function misconceptionProbes(entry) {
+  let probes = 0;
+  for (const [conceptId, concept] of Object.entries(entry.cartridge.concepts || {})) {
+    for (const key of Object.keys(concept.misconceptions || {})) {
+      for (const message of misconceptionWrongClaimTriggers(key)) {
+        probes++;
+        const session = buildInitialSession(entry.cartridge);
+        for (const priorId of entry.cartridge.concept_order) {
+          if (priorId === conceptId) break;
+          if (session.conceptStates[priorId] !== 'LIT') {
+            session.conceptStates[priorId] = 'LIT';
+            session.litCount++;
+          }
+        }
+        session.conceptStates[conceptId] = 'BLOCKED';
+        const litBefore = session.litCount;
+        applyOrchestratorAdvancement({
+          cart: entry.cartridge,
+          session,
+          message,
+          locale: 'en',
+          studentMove: { class: 'productive' },
+          activeStepId: conceptId,
+        });
+        assert.equal(
+          session.litCount,
+          litBefore,
+          `${entry.cartridge.question_id}:${conceptId} advanced on misconception: ${message}`,
+        );
+      }
+    }
+  }
+  return probes;
+}
+
 function buildReport(entries) {
   const cartridges = entries.map(analyzeCartridge);
   const replays = cartridges.flatMap(row => row.replays);
+  const misconceptionProbeCount = entries.reduce((sum, entry) => sum + misconceptionProbes(entry), 0);
   return {
     summary: {
       cartridges: cartridges.length,
@@ -150,6 +187,7 @@ function buildReport(entries) {
           0,
         ),
         minimum_concepts_per_turn: Math.min(...replays.map(row => row.progression_quality.concepts_per_turn)),
+        blocked_misconception_probes: misconceptionProbeCount,
       },
     },
     cartridges,
@@ -168,6 +206,7 @@ function renderMarkdown(report) {
     `- Stale canonical turns: ${report.summary.progression_quality.stale_turns}`,
     `- Active/evidence mismatches: ${report.summary.progression_quality.active_evidence_mismatches}`,
     `- Minimum concepts per turn: ${report.summary.progression_quality.minimum_concepts_per_turn}`,
+    `- Wrong-claim advancement probes blocked: ${report.summary.progression_quality.blocked_misconception_probes}`,
     '',
     '| Cartridge | Concepts | EN turns | FR turns | Status |',
     '|---|---:|---:|---:|---|',

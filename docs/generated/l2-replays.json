@@ -4,11 +4,12 @@
     "passed": 47,
     "locales": 2,
     "replay_runs": 188,
-    "canonical_turns": 583,
+    "canonical_turns": 584,
     "progression_quality": {
       "stale_turns": 0,
       "active_evidence_mismatches": 0,
-      "minimum_concepts_per_turn": 1
+      "minimum_concepts_per_turn": 1,
+      "blocked_misconception_probes": 434
     }
   },
   "cartridges": [
@@ -7676,13 +7677,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 5,
+          "turns": 6,
           "final_lit": 6,
           "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.2
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -7709,16 +7710,10 @@
               "message": "negative",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 3,
+              "lit_after": 2,
               "graph_delta": [
                 {
                   "concept_id": "identifies_direction",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                },
-                {
-                  "concept_id": "assigns_sign",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
@@ -7731,8 +7726,8 @@
               "evidence_concept": "measures_short_axis",
               "message": "1.6",
               "move_class": "productive",
-              "lit_before": 3,
-              "lit_after": 4,
+              "lit_before": 2,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "measures_short_axis",
@@ -7748,8 +7743,8 @@
               "evidence_concept": "measures_long_axis",
               "message": "5.8",
               "move_class": "productive",
-              "lit_before": 4,
-              "lit_after": 5,
+              "lit_before": 3,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "measures_long_axis",
@@ -7765,11 +7760,28 @@
               "evidence_concept": "applies_formula",
               "message": "0.72",
               "move_class": "productive",
+              "lit_before": 4,
+              "lit_after": 5,
+              "graph_delta": [
+                {
+                  "concept_id": "applies_formula",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "active_concept": "assigns_sign",
+              "evidence_concept": "assigns_sign",
+              "message": "-0.72",
+              "move_class": "productive",
               "lit_before": 5,
               "lit_after": 6,
               "graph_delta": [
                 {
-                  "concept_id": "applies_formula",
+                  "concept_id": "assigns_sign",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"

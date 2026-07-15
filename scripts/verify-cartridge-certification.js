@@ -119,6 +119,7 @@ function l2ByCartridge(entries) {
     'L2 summary contains active/evidence mismatches',
   );
   assert.ok(report.summary?.progression_quality?.minimum_concepts_per_turn >= 1, 'L2 summary progression is inefficient');
+  assert.ok(report.summary?.progression_quality?.blocked_misconception_probes > 0, 'L2 misconception probes are missing');
   return grouped;
 }
 

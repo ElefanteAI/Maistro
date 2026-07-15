@@ -20,7 +20,7 @@ MAESTRO is a cartridge-driven Socratic math tutor. The server owns evidence, gra
 | Compiler | `47/47` green under strict bilingual/validator contract |
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
-| L2 | `47/47` green; `188` executions, `583` canonical turns; `0` stale turns; `0` active/evidence mismatches |
+| L2 | `47/47` green; `188` executions, `584` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim advancement probes blocked |
 | Release registry | `0/47` certified, `47` pending, `0` source-blocked |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs (`47` L3 + `141` L4), with L4 conditional on L3 pass |
