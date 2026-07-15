@@ -1,4 +1,6 @@
-# Development Resources
+# Developer Runbooks
+
+> **Question answered:** Which executable maintenance runbook owns my development operation?
 
 This folder contains materials for developers building and maintaining MAESTRO. Not required for installation or use.
 
@@ -9,20 +11,20 @@ This folder contains materials for developers building and maintaining MAESTRO. 
 | File | Description |
 |---|---|
 | [../development/current-work.md](../development/current-work.md) | Sole active engineering priority, accepted evidence, and resume point |
-| [version-history.md](version-history.md) | Version history, platform/runtime cleanup log, development milestones |
 | [student-simulator.md](student-simulator.md) | Automated student simulation runner, personas, and validation workflow |
+| [french-review.md](french-review.md) | Human Quebec-French review and evidence registration |
 | [windows-pristine-validation.md](windows-pristine-validation.md) | Fresh Windows machine and VM validation runbook |
 | [../archive/](../archive/) | Frozen audits, incident narratives, and superseded simulator evidence |
 | [../generated/](../generated/) | Generated evidence manifests; never current project truth |
-| [../agent/agent-prompt.md](../agent/agent-prompt.md) | System prompt for the MAESTRO V6 AI development agent |
+| [../../CHANGELOG.md](../../CHANGELOG.md) | Release history |
 
 ---
 
-## Build Rules & Cartridge Schema
+## Development protocol
 
 The canonical development rules, cartridge authoring protocol, SVG standards, and lessons learned are in **[.github/skills/maestro-v6/SKILL.md](../../.github/skills/maestro-v6/SKILL.md)**.
 
-That file lives in the standard Copilot skill location so it validates cleanly and remains discoverable by tooling.
+That file is the sole agent execution protocol. Retired prompts and historical runbooks live in `docs/archive/`.
 
 ## Workspace Hygiene
 

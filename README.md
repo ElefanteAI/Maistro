@@ -66,7 +66,7 @@ For direct Node development, `npm start` is still available, but it assumes the 
 
 **Documentation map** → [docs/README.md](docs/README.md)
 
-**Partner showroom** → [docs/planning/partner-pilot-handoff.md](docs/planning/partner-pilot-handoff.md) · pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`
+**Partner showroom** → pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`
 
 Provider details, models, setup, costs: see the single canonical source [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md). Provider metadata is in `data/providers/llm.json`.
 
@@ -178,7 +178,7 @@ MAESTRO/
 │   ├── developer/                    # Build, debug, simulator, version history
 │   ├── technical/                    # Shipped behavior contracts (architecture, API, cartridge format)
 │   ├── debug/                        # Failure runbooks, post-mortems, validation routines
-│   ├── planning/                     # PRDs and in-flight design (i18n, release governance, doc strategy)
+│   ├── development/                  # Sole current state and concise future roadmap
 │   └── agent/                        # Agent-loaded protocols (system prompts, etc.)
 │
 ├── Documentation/                     # Source reference materials (exam PDFs/DOCX)
@@ -211,9 +211,9 @@ MAESTRO/
 | [docs/technical/architecture.md](docs/technical/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
 | [docs/technical/api.md](docs/technical/api.md) | All 20 REST endpoints (student + tutor planes) with typed request/response examples |
 | [docs/developer/student-simulator.md](docs/developer/student-simulator.md) | Automated testing with core, extended, failure-mode, and repeated-trial matrices |
-| [docs/developer/version-history.md](docs/developer/version-history.md) | Version history, platform cleanup log, and major fix summaries |
-| [docs/agent/agent-prompt.md](docs/agent/agent-prompt.md) | AI development agent system prompt |
-| [docs/planning/](docs/planning/) | PRDs, in-flight design (i18n, release governance, doc strategy) |
+| [CHANGELOG.md](CHANGELOG.md) | Release history and major shipped changes |
+| [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) | AI development execution protocol |
+| [docs/development/roadmap.md](docs/development/roadmap.md) | Accepted non-active future outcomes |
 | [docs/debug/](docs/debug/) | Failure runbooks, post-mortems, validation routines |
 
 ---

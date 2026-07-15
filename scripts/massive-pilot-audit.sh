@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Massive pilot audit — all angles we sell + engine hygiene (not full 81-matrix).
 #
-# Objective (from docs/planning/v1-pilot-scope.md + partner-pilot-handoff.md):
+# Objective: verify the shipped pilot contract; current status belongs to docs/development/current-work.md.
 #   Prove supervised Sec 3/4 EN pilot is safe to demo/sell:
 #   - Engine truth on flagship s3q05 (replay + adversary coherence)
 #   - Coach plane packaging (roster, export, topic CSV)
@@ -21,7 +21,7 @@ export MAESTRO_AFFECT="${MAESTRO_AFFECT:-on}"
 export MAESTRO_URL="${MAESTRO_URL:-http://localhost:3001}"
 ARTIFACT="${PILOT_SIM_ARTIFACT:-student-engine/results/sim_s3q05_en_coherence_2026-06-24T16-35-19.json}"
 STAMP="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
-REPORT="docs/debug/massive-pilot-audit-${STAMP}.md"
+REPORT="docs/generated/massive-pilot-audit-${STAMP}.md"
 
 RED=0
 PASS=0
@@ -47,7 +47,7 @@ run_step() {
   fi
 }
 
-mkdir -p docs/debug
+mkdir -p docs/generated
 : > "$REPORT"
 
 log "# MAESTRO Massive Pilot Audit"

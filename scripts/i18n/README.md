@@ -1,6 +1,6 @@
 # i18n scripts
 
-Implements the `bilingual-i18n` skill. See [docs/planning/i18n-bilingual-en-fr.md](../../docs/planning/i18n-bilingual-en-fr.md) for the adoption record.
+Implements the bilingual cartridge audit. See [docs/developer/french-review.md](../../docs/developer/french-review.md) for the human review and release workflow.
 
 ## The three scripts
 

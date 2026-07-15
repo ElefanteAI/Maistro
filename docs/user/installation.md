@@ -1,5 +1,8 @@
 # Installation Guide
 
+> **Question answered:** How does a user install, configure, start, and troubleshoot MAESTRO?
+> **Authority:** Canonical cross-platform installation instructions
+
 MAESTRO supports two installation paths.
 
 | Method | Best for | Result |

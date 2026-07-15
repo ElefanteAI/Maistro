@@ -1,4 +1,6 @@
-# Debug
+# Debug Runbooks
+
+> **Question answered:** Where does a recurring failure class route for diagnosis and proof?
 
 Failure runbooks, post-mortems, and validation routines. This surface is **proof-first** — entries route quickly to verification (a script, a test, a manual check), not to narrative explanation.
 
@@ -17,15 +19,13 @@ Proof-first: a failure or verifier points here as the next step. Also browse-fir
 | File | Class |
 |---|---|
 | [delivery-failure-classes.md](delivery-failure-classes.md) | Reusable delivery failure taxonomy, shared owners, and deterministic correction protocol |
-| [s4q07-source-conflict-2026-06-04.md](s4q07-source-conflict-2026-06-04.md) | Resolved source-authority decision for S4Q07 |
-| [s4q17-source-booklet-authority-2026-06-25.md](s4q17-source-booklet-authority-2026-06-25.md) | Official S4Q17 source and mathematical invariants |
 | [llm-primary-delivery.md](../technical/llm-primary-delivery.md) | LLM-primary routing contract and verification |
 | `scripts/verify-tutor-claim-guard.js` | Bank-wide tutor-output validation smoke |
 | `scripts/verify-live-coherence-breadth.js` | Reusable live coherence gate |
 
 ## Evidence routes
 
-- Dated audits, incident narratives, and simulator investigations: [../archive/](../archive/)
+- Dated audits, adjudications, incident narratives, and simulator investigations: [../archive/](../archive/)
 - Generated simulator manifests: [../generated/](../generated/)
 - Active priority and latest accepted proof: [../development/current-work.md](../development/current-work.md)
 

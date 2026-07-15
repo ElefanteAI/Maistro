@@ -50,4 +50,4 @@ node scripts/verify-showroom-demo.js
 echo ""
 echo "PILOT GATE: GREEN (replay + adversary + coach + bank + launch + showroom demo)"
 echo "Full partner prep: ./scripts/showroom-gate.sh"
-echo "Shame test remains human — see docs/planning/partner-pilot-handoff.md"
+echo "Human product review remains required; active release status belongs to docs/development/current-work.md"

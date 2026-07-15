@@ -15,6 +15,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Documentation architecture
+
+- Replaced the mixed active planning, dated adjudication, duplicate agent prompt, historical version narrative, and simulator-history surfaces with a single indexed ownership model. Active documentation now separates current state, future outcomes, shipped contracts, executable runbooks, reusable debugging, immutable archives, and generated evidence.
+- Expanded `npm run verify:docs` to reject unindexed or unclassified active documents, duplicate document purposes, dated active filenames, retired planning/agent references, missing canonical owners, and broken local links.
+- Made `.github/skills/maestro-v6/SKILL.md` the sole agent execution protocol, `docs/development/current-work.md` the sole current-state owner, and `CHANGELOG.md` the sole maintained change history.
+
 ### Evidence architecture & redaction (structural, earned state)
 
 - **Earned evidence exits leakage set (root cause fix for "that result")**: `redactPreMasteryLeakage` + `buildLitConceptLeakageExceptions` now protect expressions/values from LIT concepts *before* pre-mastery redaction. Tutor uses actual earned student work (e.g., "6x + 4") once the owning concept is lit; unearned redact to "the expression to check". No more orphaned placeholders. Enforced across all paths. Bank audit: 0 failures. See `docs/technical/architecture.md` "Earned Evidence Rule".

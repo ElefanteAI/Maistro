@@ -1,5 +1,6 @@
 # LLM-Primary Student Delivery
 
+> **Question answered:** Which decisions belong to deterministic tutoring logic and which language may the LLM generate?
 > **Status:** shipped 2026-06-26 (student plane default)  
 > **Authority:** Canonical detailed contract for shipped LLM-primary delivery; [architecture.md](architecture.md) owns the product overview. Archived forensics remain historical evidence only.
 > **Owner modules:** `lib/llm-primary-policy.js`, `lib/pedagogy-contract.js`, `lib/session-orchestrator.js`, `lib/tutor-prompt.js`, `lib/tutor-profile.js`, `lib/scaffold-escalation.js`
@@ -8,7 +9,7 @@
 
 Student tutoring runs **primarily on local Llama 3.1** (Ollama), guided by a **structured system prompt** so the model stays on the current step and does not drift into cartridge-style repetition.
 
-Design rationale and future refinements live in [math-state-tutoring-architecture.md](../planning/math-state-tutoring-architecture.md), but planning cannot override this shipped contract. Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
+This file owns the shipped contract. Historical rationale is archived and cannot override it. Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
 
 `MAESTRO_LLM_PRIMARY=false` restores the prior scaffold-first model (`progress_ack`, `micro_gap`, `idle_scaffold`, proportion templates).
 
@@ -116,6 +117,5 @@ Post-advance interceptors still emit **misconception** cartridge replies in LLM-
 
 ## Related docs
 
-- [session-orchestrator-spec.md](../planning/session-orchestrator-spec.md) — phase machine (updated § LLM-primary)
 - [delivery-failure-classes.md](../debug/delivery-failure-classes.md) — reusable failure taxonomy and verification routes
 - [s4q17-live-student-failure-multi-agent-2026-06-25.md](../archive/incidents/s4q17-live-student-failure-multi-agent-2026-06-25.md) — prior DeepSeek/cartridge mix forensics

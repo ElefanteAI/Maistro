@@ -1,10 +1,11 @@
 # Current Development Work
 
+> **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
 > **Last verified:** 2026-07-15
 > **Branch:** `codex/local-first-ollama-tutor-contract`
-> **Rule:** Replace stale facts; never append cycle history here. Git and `docs/developer/version-history.md` hold history.
+> **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
 ## Product direction
 
@@ -54,6 +55,7 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 - `npm run register:behavior -- ...` validates and atomically registers L3/L4 reports with artifact, cartridge, and runtime hashes; failed evidence cannot be registered without an explicit failure summary.
 - `npm run certify:queue` derives a current-runtime resume plan without provider use. `--execute --question <id>` runs L3 then L4 sequentially at concurrency 1, registers each immutable artifact, stops on failure, and resumes from registry state.
 - `npm run review:fr:plan` derives exact French field/review counts. `register:fr-review` accepts only a matching hash-bound human approval covering every provenance path, then atomically marks the cartridge reviewed.
+- Documentation has one retrieval map, one current-state owner, one future-outcome owner, shipped-contract and runbook surfaces, and isolated archive/generated evidence. `npm run verify:docs` rejects unindexed active files, ambiguous purposes, stale retired paths, dated active documents, and unauthorized surface growth.
 
 ## Active priority
 

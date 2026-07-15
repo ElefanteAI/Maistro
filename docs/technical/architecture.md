@@ -1,5 +1,6 @@
 # How MAESTRO Works
 
+> **Question answered:** How does the shipped product turn student evidence into a safe tutoring response?
 > **Authority:** Canonical overview of shipped product architecture
 > **Owner modules:** `server.js`, `lib/session-orchestrator.js`, `lib/pedagogy-contract.js`, `lib/concept-evaluator.js`, `lib/tutor-prompt.js`, `lib/tutor-math-guard.js`, `lib/turn-bundle.js`
 > **Verification:** `node scripts/check_keyword_matching.js`, `node scripts/verify-tutor-claim-guard.js`, and the API contract checks

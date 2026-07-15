@@ -54,7 +54,7 @@ const GREEN_PROOFS = {
 };
 
 const DEEP_DIVE = {
-  s4q07: '../debug/s4q07-source-conflict-2026-06-04.md',
+  s4q07: '../archive/adjudications/s4q07-source-conflict-2026-06-04.md',
   s4q17: '../archive/simulator/s4q17-lazy-root-cause-log.md',
 };
 

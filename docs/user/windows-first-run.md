@@ -1,5 +1,8 @@
 # Windows First-Run Guide
 
+> **Question answered:** What does a first-time Windows user do from download through first launch?
+> **Authority:** Canonical Windows first-run instructions
+
 This guide is for a new Windows user who wants the simplest possible MAESTRO install.
 
 ## What you do

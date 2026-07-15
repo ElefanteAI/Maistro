@@ -74,13 +74,13 @@ Severity scale:
 | API details | `docs/technical/api.md` |
 | Cartridge format reference | `docs/technical/cartridges.md` |
 | Development rules and lessons learned | `.github/skills/maestro-v6/SKILL.md` |
-| Change log | `CHANGELOG.md` and `docs/developer/version-history.md` |
+| Change log | `CHANGELOG.md` |
 | Documentation routing protocol | `docs/README.md` |
 | Active engineering priorities and resume context | `docs/development/current-work.md` |
 | Generated documentation evidence | `docs/generated/` (never current truth) |
 | Frozen investigations and audits | `docs/archive/` (load only for named evidence) |
-| Bilingual EN/FR rollout plan | `docs/planning/i18n-bilingual-en-fr.md` |
-| Release-versioning adoption plan | `docs/planning/release-versioning-adoption.md` |
+| Bilingual EN/FR operation | `docs/developer/french-review.md` |
+| Release/version operation | `scripts/release/README.md` |
 
 Rules:
 
@@ -228,7 +228,7 @@ Before pausing, switching targets, or declaring an iteration done:
 - Update the existing owner document; do not create a new doc unless `docs/README.md` has no owner for the question.
 - Replace the current snapshot in `docs/development/current-work.md` with the active saved report, failed signal, root cause, proof, risks, and next resume point.
 - Keep older proof files historical in artifact storage or `docs/archive/`; do not copy their narratives into active docs.
-- If a systemic rule changed, update this skill and `docs/developer/version-history.md` in the same change.
+- If a systemic rule changed, update this skill and `CHANGELOG.md` in the same change.
 
 ## 5. SVG Protocol — HALT, INVENTORY, BUILD, VERIFY
 
@@ -377,7 +377,7 @@ Before closing work, verify all of the following.
 - `README.md` reflects file structure and entry points
 - `docs/user/installation.md` reflects the current install and start flow
 - `CHANGELOG.md` reflects the change
-- `docs/developer/version-history.md` reflects the change if it is systemic
+- `CHANGELOG.md` reflects the change if it is systemic
 
 ### Rule capture
 

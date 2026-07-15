@@ -13,8 +13,12 @@ Agents must not load this folder by default. Current product truth lives in `doc
 ## Contents
 
 - `agent/`: retired task-specific prompts and continuation protocols
+- `adjudications/`: dated source-authority decisions
 - `audits/`: frozen repository and installation audits
+- `history/`: retired changelogs and long-form version narratives
 - `incidents/`: dated incident analyses and superseded handoffs
+- `planning/`: superseded proposals, research, rollout plans, and handoffs
+- `runbooks/`: retired operational guides preserved with their historical results
 - `simulator/`: superseded baselines, feedback, and investigation logs
 
 Archive files are immutable evidence. Correct current owners instead of revising archived narratives.

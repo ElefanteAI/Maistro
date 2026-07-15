@@ -1,6 +1,6 @@
 # Release Scripts
 
-Implements the `github-release-versioning` skill. See [docs/planning/release-versioning-adoption.md](../../docs/planning/release-versioning-adoption.md) for the adoption record.
+Owns MAESTRO version propagation and release checks. Historical adoption rationale is archived; this runbook and the scripts are current authority.
 
 ## The three scripts
 

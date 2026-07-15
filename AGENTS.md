@@ -90,9 +90,9 @@ node scripts/simulator/document_test_runs.js --write   # → docs/generated/sec4
 
 | If you want to... | Look at |
 |---|---|
-| Add a feature requiring a release | [docs/planning/release-versioning-adoption.md](docs/planning/release-versioning-adoption.md) |
-| Translate cartridges or add locale support | [docs/planning/i18n-bilingual-en-fr.md](docs/planning/i18n-bilingual-en-fr.md) |
-| Place a new doc | [docs/planning/documentation-strategy.md](docs/planning/documentation-strategy.md) |
+| Add a feature requiring a release | [scripts/release/README.md](scripts/release/README.md) |
+| Review French cartridges or add locale support | [docs/developer/french-review.md](docs/developer/french-review.md) |
+| Place or maintain documentation | [docs/documentation.md](docs/documentation.md) |
 | Modify the cartridge schema | [docs/technical/cartridges.md](docs/technical/cartridges.md) |
 | Change the Socratic engine | [docs/technical/architecture.md](docs/technical/architecture.md) |
 | Add an API endpoint | [docs/technical/api.md](docs/technical/api.md) |

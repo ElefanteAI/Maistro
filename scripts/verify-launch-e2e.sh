@@ -13,7 +13,7 @@ PORT="${PORT:-3001}"
 BASE="http://127.0.0.1:${PORT}"
 LAUNCH_URL="${BASE}/?partner=1&q=s3q05"
 STUDENT_URL="${BASE}/?q=s3q05"
-REPORT_DIR="docs/debug"
+REPORT_DIR="docs/generated"
 STAMP="$(date -u +%Y-%m-%dT%H-%M-%SZ)"
 REPORT="${REPORT_DIR}/launch-e2e-${STAMP}.md"
 

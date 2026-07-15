@@ -1,66 +1,49 @@
 # MAESTRO Documentation Map
 
-> **Question answered:** Which single document owns the answer I need?
-> **Primary consumer:** Humans and agents routing into MAESTRO documentation
-> **Loading model:** route-first; choose one lane and load only the named owner
-> **Authority:** Sole documentation placement and retrieval map
+> **Question answered:** Which single current document should I read?
+> **Authority:** Sole retrieval and placement map
+> **Maintenance:** [documentation.md](documentation.md)
 
-MAESTRO documentation has two non-overlapping lanes:
+## Agent fast path
 
-1. **Product documentation** explains how to install, use, integrate, and understand shipped behavior.
-2. **Development documentation** explains what is being changed, why, how it is tested, and what remains blocked.
+For repository work, read only:
 
-Do not use development history to infer shipped behavior. Do not place active development status in product documentation.
+1. [AGENTS.md](../AGENTS.md) and the MAESTRO skill;
+2. [development/current-work.md](development/current-work.md);
+3. one owner from the table below.
 
-## Mandatory agent route
+Do not scan folders. Do not load `archive/` or `generated/` unless a current owner names a specific artifact.
 
-Agents always begin at [AGENTS.md](../AGENTS.md), then follow one route below. The active priority and resume point is [development/current-work.md](development/current-work.md). Dated audits, incident transcripts, and generated manifests are never default context.
+## Canonical owners
 
-## Product lane
-
-| Need | Canonical owner |
-|---|---|---|---|
-| Product overview and quick start | [README.md](../README.md) |
-| Installation, configuration, and troubleshooting | [user/installation.md](user/installation.md) |
-| Windows first run | [user/windows-first-run.md](user/windows-first-run.md) |
-| Shipped tutoring architecture and concept engine | [technical/architecture.md](technical/architecture.md) |
-| REST API and tutor authentication | [technical/api.md](technical/api.md) |
-| Cartridge schema and source references | [technical/cartridges.md](technical/cartridges.md) |
-| LLM-primary delivery details | [technical/llm-primary-delivery.md](technical/llm-primary-delivery.md) |
-
-## Development lane
-
-| Need | Canonical owner |
+| Question | Owner |
 |---|---|
-| Active priority, status, and resume context | [development/current-work.md](development/current-work.md) |
-| Engineering rules and source-first workflow | [.github skill](../.github/skills/maestro-v6/SKILL.md) |
-| Simulator commands and interpretation | [developer/student-simulator.md](developer/student-simulator.md) |
-| Release/version history | [developer/version-history.md](developer/version-history.md) |
-| Future product intent and adopted design decisions | [planning/README.md](planning/README.md) |
-| Current pedagogy design | [planning/math-state-tutoring-architecture.md](planning/math-state-tutoring-architecture.md) |
-| Session coherence diagnosis | [planning/student-session-coherence.md](planning/student-session-coherence.md) |
-| Reusable tutoring failure classes | [debug/delivery-failure-classes.md](debug/delivery-failure-classes.md) |
-| Historical or generated evidence | Load only from `archive/` or `generated/` for a named question |
+| What is MAESTRO and how do I start? | [Project README](../README.md) |
+| How do users install and troubleshoot it? | [user/installation.md](user/installation.md) |
+| How does first-run Windows setup work? | [user/windows-first-run.md](user/windows-first-run.md) |
+| How does the shipped tutor work? | [technical/architecture.md](technical/architecture.md) |
+| What is the REST/API contract? | [technical/api.md](technical/api.md) |
+| How are cartridges authored, validated, and certified? | [technical/cartridges.md](technical/cartridges.md) |
+| How does LLM-primary delivery work? | [technical/llm-primary-delivery.md](technical/llm-primary-delivery.md) |
+| What is active now? | [development/current-work.md](development/current-work.md) |
+| What accepted outcomes may happen later? | [development/roadmap.md](development/roadmap.md) |
+| How do I run and interpret simulations? | [developer/student-simulator.md](developer/student-simulator.md) |
+| Which developer runbook owns an operation? | [developer/README.md](developer/README.md) |
+| How do I complete French review? | [developer/french-review.md](developer/french-review.md) |
+| How do I validate a pristine Windows install? | [developer/windows-pristine-validation.md](developer/windows-pristine-validation.md) |
+| How do I diagnose recurring tutoring failures? | [debug/delivery-failure-classes.md](debug/delivery-failure-classes.md) |
+| Which debug runbook owns a failure? | [debug/README.md](debug/README.md) |
+| How is documentation maintained? | [documentation.md](documentation.md) |
+| Where is historical evidence? | [archive/README.md](archive/README.md) |
+| Where is machine-generated evidence? | [generated/README.md](generated/README.md) |
 
-## Retrieval rules
+## Authority rules
 
-1. Read [AGENTS.md](../AGENTS.md) first for repository work.
-2. Read one route owner, not an entire folder.
-3. Product facts come only from `README.md`, `docs/user/`, and `docs/technical/`.
-4. Active development status comes only from [development/current-work.md](development/current-work.md).
-5. Planning explains intent; it cannot override shipped product contracts.
-6. Debug knowledge explains reusable failure classes; incident history is evidence, not current truth.
-7. `archive/` and `generated/` are excluded from default agent context.
+- Shipped behavior: `README.md`, `docs/user/`, and `docs/technical/`.
+- Active status: only `docs/development/current-work.md`.
+- Future outcomes: only `docs/development/roadmap.md`.
+- Execution rules: `.github/skills/maestro-v6/SKILL.md`.
+- Runbooks: `docs/developer/`.
+- Historical rationale and evidence: `docs/archive/`, never current authority.
 
-## Documentation change policy
-
-Do not create a new documentation file by default. Update the existing owner above.
-
-A new file requires all of the following:
-
-1. Explicit user approval
-2. No existing owner for the question
-3. Declared type, authority, owner, verification path, and supersession relationship
-4. A route added here in the same change
-
-Active current-state files are mutable snapshots. Replace stale status; Git preserves history. Append-only narration belongs in archived evidence, not active documentation.
+Do not create a new active file when an owner above can answer the question. A new owner requires explicit approval and the protocol in [documentation.md](documentation.md).

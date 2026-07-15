@@ -1,5 +1,6 @@
 # Delivery Failure Classes
 
+> **Question answered:** Which shared owner and proof route applies to a recurring tutoring failure?
 > **Type:** Reusable debugging taxonomy
 > **Authority:** Canonical failure signatures, structural correction rules, and verification routes
 > **Not authority for:** Active status, release readiness, or next simulator work

@@ -1,5 +1,8 @@
 # Cartridges
 
+> **Question answered:** How is a cartridge structured, authored, compiled, validated, and admitted to production?
+> **Authority:** Canonical shipped cartridge contract
+
 A **cartridge** is a JSON file that contains everything MAESTRO needs to tutor one exam question. It is the single source of truth — the problem, the diagram, the solution path, the concept graph, the hints, the misconceptions, and the guardrails are all in one place.
 
 **MAESTRO ships with 47 cartridges** built from real Quebec CST exam materials:

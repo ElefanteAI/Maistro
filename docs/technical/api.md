@@ -1,5 +1,8 @@
 # API Reference
 
+> **Question answered:** What request and response contract does the shipped MAESTRO server expose?
+> **Authority:** Canonical shipped API contract
+
 Base URL: `http://localhost:3001`
 
 All responses include `Cache-Control: no-store, no-cache, must-revalidate`.
@@ -78,7 +81,7 @@ Live analytics are tied to `session_id + cartridge_id` and reset by `/api/start`
 
 ### Intervention and quality counters (shipped)
 
-Phase B of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) adds deterministic intervention and quality counters. Keys are downward-compatible additions to the same `analytics` object on `POST /api/start` and `POST /api/chat`. No student message text is included.
+Deterministic intervention and quality counters are downward-compatible additions to the same `analytics` object on `POST /api/start` and `POST /api/chat`. No student message text is included.
 
 ```json
 {
@@ -118,13 +121,13 @@ Definitions are shared with `lib/session-metrics.js` and `student-engine/evaluat
 
 ### Session export
 
-`GET /api/session/export?session_id=&cartridge_id=&locale=` returns a tutor-safe JSON snapshot: final `analytics`, `concept_states`, `events[]` (counter-only), and mode totals. No `history` or student message text. See [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) for the response schema.
+`GET /api/session/export?session_id=&cartridge_id=&locale=` returns a tutor-safe JSON snapshot: final `analytics`, `concept_states`, `events[]` (counter-only), and mode totals. No `history` or student message text.
 
 Missing sessions return `404`; the export endpoint does not create a new session.
 
 ### Persisted session insight reports
 
-Phase C of [tutoring-insights-co-pilot-prd.md](../planning/tutoring-insights-co-pilot-prd.md) persists the latest counter-only snapshot on start, progress, resume, and completion. Completed sessions include `completed_at`.
+The server persists the latest counter-only snapshot on start, progress, resume, and completion. Completed sessions include `completed_at`.
 
 Storage defaults:
 

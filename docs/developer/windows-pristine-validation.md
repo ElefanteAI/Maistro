@@ -1,5 +1,8 @@
 # Pristine Windows Validation Runbook
 
+> **Question answered:** How is a first-time Windows installation proven on a genuinely clean machine?
+> **Authority:** Executable pristine-Windows validation workflow
+
 Use this runbook to validate the MAESTRO one-click installer on a truly new Windows environment.
 
 ## Goal

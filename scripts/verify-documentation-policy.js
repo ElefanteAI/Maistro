@@ -79,7 +79,9 @@ function validateLocalLinks(files) {
 const requiredFiles = [
   'AGENTS.md',
   'docs/README.md',
+  'docs/documentation.md',
   'docs/development/current-work.md',
+  'docs/development/roadmap.md',
   'docs/technical/architecture.md',
   'docs/technical/llm-primary-delivery.md',
   'docs/debug/delivery-failure-classes.md',
@@ -97,10 +99,15 @@ requireText('AGENTS.md', [
   'Never use `docs/archive/` or `docs/generated/` as current truth',
 ]);
 requireText('docs/README.md', [
-  '## Product lane',
-  '## Development lane',
+  '## Agent fast path',
+  '## Canonical owners',
   'development/current-work.md',
-  'Explicit user approval',
+  'documentation.md',
+]);
+requireText('docs/documentation.md', [
+  '## Active surfaces',
+  '## Change protocol',
+  '## Prohibited patterns',
 ]);
 requireText('docs/development/current-work.md', [
   '**Type:** Mutable current-state snapshot',
@@ -208,6 +215,11 @@ validateLocalLinks([
 
 const duplicateStatusPattern = /^#{1,3}\s+.*Current (?:project )?Status\b|Current Status - Read First/im;
 const forbiddenActiveReferences = [
+  'docs/planning/',
+  'docs/agent/',
+  '../planning/',
+  '../agent/',
+  'docs/developer/version-history.md',
   'docs/debug/sec4-test-run-log.md',
   'docs/debug/sec4-english-open-questions-registry.md',
   'docs/debug/sec4-english-simulator-baseline-2026-06-10.md',
@@ -235,6 +247,8 @@ if (activeStatusAuthorityCount !== 1) {
 }
 
 const forbiddenActiveFiles = [
+  'docs/planning',
+  'docs/agent',
   'docs/debug/sec4-test-run-log.md',
   'docs/debug/sec4-english-open-questions-registry.md',
   'docs/debug/sec4-english-simulator-baseline-2026-06-10.md',
@@ -246,8 +260,55 @@ for (const file of forbiddenActiveFiles) {
 }
 
 const developmentDocs = collectMarkdown('docs/development').map(repoPath).sort();
-if (developmentDocs.join(',') !== 'docs/development/current-work.md') {
-  fail(`docs/development must contain only current-work.md; found: ${developmentDocs.join(', ')}`);
+if (developmentDocs.join(',') !== 'docs/development/current-work.md,docs/development/roadmap.md') {
+  fail(`docs/development must contain only current-work.md and roadmap.md; found: ${developmentDocs.join(', ')}`);
+}
+
+const allowedActiveDocs = new Set([
+  'docs/README.md',
+  'docs/documentation.md',
+  'docs/development/current-work.md',
+  'docs/development/roadmap.md',
+  'docs/technical/api.md',
+  'docs/technical/architecture.md',
+  'docs/technical/cartridges.md',
+  'docs/technical/llm-primary-delivery.md',
+  'docs/developer/README.md',
+  'docs/developer/french-review.md',
+  'docs/developer/student-simulator.md',
+  'docs/developer/windows-pristine-validation.md',
+  'docs/user/installation.md',
+  'docs/user/windows-first-run.md',
+  'docs/debug/README.md',
+  'docs/debug/delivery-failure-classes.md',
+]);
+const activeDocs = collectMarkdown('docs', { excludeEvidence: true }).map(repoPath).sort();
+for (const path of activeDocs) {
+  if (!allowedActiveDocs.has(path)) fail(`Unclassified active document; index it or archive it: ${path}`);
+  if (/20\d\d/.test(path)) fail(`Dated document must live under docs/archive/ or docs/generated/: ${path}`);
+}
+for (const path of allowedActiveDocs) {
+  if (!activeDocs.includes(path)) fail(`Canonical active document is missing: ${path}`);
+}
+
+const docsIndex = read('docs/README.md');
+for (const path of activeDocs) {
+  if (path === 'docs/README.md') continue;
+  const target = path.slice('docs/'.length);
+  if (!docsIndex.includes(`](${target})`)) fail(`docs/README.md does not index active document: ${path}`);
+}
+
+const questionOwners = new Map();
+for (const path of activeDocs) {
+  if (path === 'docs/README.md') continue;
+  const text = read(path);
+  const question = text.match(/^> \*\*Question answered:\*\* (.+)$/m)?.[1];
+  if (!question) {
+    fail(`${path} is missing a Question answered declaration`);
+    continue;
+  }
+  if (questionOwners.has(question)) fail(`${path} duplicates the question owned by ${questionOwners.get(question)}`);
+  questionOwners.set(question, path);
 }
 
 const openRegistrySource = read('scripts/simulator/sec4_open_registry.js');
@@ -258,6 +319,10 @@ for (const [file, source] of [
 ]) {
   if (!source.includes("'docs', 'generated'")) fail(`${file} must write under docs/generated/`);
   if (source.includes("'docs', 'debug'")) fail(`${file} still writes generated evidence under docs/debug/`);
+}
+for (const path of ['scripts/massive-pilot-audit.sh', 'scripts/verify-launch-e2e.sh']) {
+  const source = read(path);
+  if (source.includes('docs/debug')) fail(`${path} must write dated evidence under docs/generated/`);
 }
 
 const architecture = read('docs/technical/architecture.md');
