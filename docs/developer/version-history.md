@@ -1,5 +1,40 @@
 # Version History
 
+## 2026-07-14 — Level-agnostic cartridge ingestion and unified evidence validators
+
+- Centralized cartridge discovery so runtime-critical compiler, capability, L1, L2, and certification gates automatically include new level directories.
+- Strengthened production compilation to reject incomplete bilingual pedagogy, unresolved draft placeholders, unknown validator types, invalid numeric contracts, and invalid regular expressions.
+- Added a safe cartridge scaffolder and a temporary Sec 5 insertion proof.
+- Added the extensible `evidence_validations` registry while retaining legacy declaration adapters.
+- Added restricted deterministic algebraic-equivalence validation for reordered, expanded, factored, and Unicode expression forms without executing student input.
+- Added a versioned blueprint compiler that derives strict cartridge graph/order/state boilerplate and supports dry-run and generated-file drift checks.
+- Added blueprint-time bilingual evidence execution and SHA-256-bound prompt/solution provenance.
+- Added atomic, duplicate-safe generation of pending L0 source-review records from embedded cartridge provenance.
+- Added `check:onboarding`, a single read-only insertion gate for compilation, bilingual evidence, provenance, and collision readiness.
+- Added deterministic PDF/DOCX/Markdown/text source-packet extraction with bounded locator context and SHA-256 provenance.
+- Added rollback-safe transactional insertion with pending L0 registration, deterministic evidence regeneration, full gate verification, and restoration of every affected file on failure.
+- Added an explicit reviewed-packet boundary that produces provenance-bound blueprint drafts whose unresolved judgments remain compiler-blocking.
+- Removed mutable simulator/count/certification claims from mandatory startup documents and made the documentation gate compare the sole current snapshot against generated registries.
+- Added CI coverage for the complete non-writing cartridge onboarding pipeline, including source extraction, intentional draft blocking, provenance, pending L0 generation, and collision rejection.
+- Closed a release-control gap: pull requests now run documentation and tutor-safety contracts, while tag publication requires the full deterministic suite, green cartridge certification, and the French release audit.
+- Added a reusable `equation_equivalence.required_form: zero_side` constraint so algebraically equivalent equations cannot prematurely satisfy a standard-form checkpoint.
+- Added an authored-factorization constraint that distinguishes algebraic equivalence from completion of a fully factored-form learning claim.
+- Extended generic final-choice recognition to natural confidence wording such as “it is obviously A then,” without weakening wrong-option contradiction checks.
+- Compiler-validated downstream evidence implications now allow a correct combined result to prove an omitted intermediate step; S4Q24 uses this for product evidence that necessarily proves the B simplification.
+- L3/L4 currency now binds artifacts to a deterministic shared-runtime hash as well as cartridge content, preventing old simulations from appearing current after tutor or evaluator changes.
+- Added atomic L3/L4 artifact registration that derives pass/fail status and binds report, cartridge, and runtime hashes instead of relying on manual manifest edits.
+- Closed the stale-process loophole: server health exposes its startup runtime hash, simulator preflight rejects mismatched processes before provider use, and saved reports must carry the matching hash into registration.
+- Added a provider-free certification planner and explicit per-cartridge sequential executor that resumes from current L3/L4 state, registers artifacts automatically, and stops before L4 when L3 fails.
+- Split behavioral cartridge hashing from review metadata so French approval records do not stale simulations while any actual tutoring-content change still does.
+- Added a resumable French review plan and hash-bound human approval registration; `fr_complete:true` now fails audit unless every provenance entry and its immutable review artifact verify.
+- Refined runtime hashing to the transitive server/simulator dependency graph so certification stales on behavioral changes, not unrelated authoring tooling.
+- Migrated five S3Q12 polynomial checkpoints to structural equivalence and made behavioral certification evidence automatically become stale when its cartridge hash changes instead of crashing registry generation.
+- Migrated S3Q18 and S3Q14 algebra families, added equation-residual equivalence, migrated five S3Q09 checkpoints, and required bilingual executable samples before structural coverage is granted.
+- Added compound labeled-quantity validation and migrated S3Q19’s final two-group statistics conclusion.
+- Migrated weighted-average, composite-surface, and analytic-geometry claim families; added French decimal-comma support to equation equivalence.
+- Migrated applicable factoring, rational-expression, and area/perimeter system checkpoints across six pending cartridges; preserved semantic procedure nodes as explicit language evidence.
+- Added boundary-aware inequality equivalence, migrated S4Q07 relation setup, and made already-stale behavioral evidence survive subsequent cartridge evolution.
+
 ---
 
 ## Versioning Policy
@@ -33,6 +68,23 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | Tutor Insights ownership | `lib/session-analytics.js` is the single owner for live analytics counters, event append, and session snapshots; `server.js` only wires runtime context into that module |
 | Tutor View turn tags | Productive turns show `+N concepts` and current desync turns show amber tutor-only tags derived from server analytics |
 | Simulator analytics parity | Reports now include an `Analytics Parity` KPI comparing saved live counters with transcript-derived desync and misconception metrics |
+| Simulator failure evidence | Strict tutor-fallback aborts now retain the partial transcript, aborting tutor reply, and session ID in saved single and batch results |
+| Wrong-option routing | Affirmed wrong MC letters now trigger the blocked answer concept's declarative correction before tutor generation |
+| Earned MC confirmation | Exact correct final expressions now receive the matching source option before required letter confirmation, preventing hidden-choice loops |
+| Claim-guard recovery | Rejected tutor drafts now fall back to a safe active-step prompt instead of a repeated context-free question |
+| Factor fallback | Final contract recovery now asks for complete factorization on factor steps, matching the guard's focused-factor requirement instead of emitting a guard-invalid generic proof prompt |
+| Desync analytics | Diagnostic “correctly checked” acknowledgements no longer count as false mastery praise when the active concept remains blocked; ordinary calculated/found correctness praise remains progress-bearing |
+| Graph-stall recovery | Three consecutive no-advancement turns now deterministically deploy an authored concept recovery scaffold even when the student move looks productive; tier-3 recovery overrides generic `solves_*` focus prompts and resets after graph progress |
+| Cognitive-progress metrics | Productive intermediate reasoning now counts as cognitive progress before a complete concept lights, avoiding false stale-turn penalties while independent graph-stall recovery remains active |
+| Evidence-bound acknowledgement | Tutor praise now requires graph progress or validated partial/complete evidence; productive move classification remains flow-only and cannot authorize affirmation of unvalidated math |
+| Praise neutralization | Unsupported leading praise is removed at a sentence boundary even when the next instructional question is in the same paragraph |
+| Acknowledgement detection | `correct` counts as praise only when it stands alone; corrective verbs and noun phrases such as “correct exponent” no longer create false desync |
+| Option-token parsing | A–D choices must be standalone option tokens; ordinary articles such as “that’s a cleaner way” can no longer be misread as choosing option A |
+| Analytics parity | Live desync counters and emitted coherence metadata share the same evidence-bound acknowledgement rule |
+| Certification aggregation | Overall cartridge status now becomes `CERTIFIED` only when L0, L1, L2, L3, and L4 all pass; blocked source status still takes precedence |
+| Dependency security | Lockfile now resolves `form-data` 4.0.6, clearing the high-severity multipart field-name/filename injection advisory |
+| Simulator recovery contract | Explicit three-turn `graph_stall_recovery` safety scaffolds are accepted without weakening strict rejection of generic cartridge fallbacks |
+| Answer-choice guard | Premature-choice detection now scopes choice language to the interrogative clause, allowing neutral orientation prose followed by a prerequisite question while preserving direct early-choice blocking |
 | Local tutor runtime | Added first-blocked-concept targeting to the tutor prompt, bounded local tutor output, and deterministic fallback for empty/generic local tutor replies |
 | S4Q03 | Added source-valid natural perfect-square and positive-constant evidence so lazy wording advances before the final answer |
 | S4Q04 | Tightened interval/final-answer evidence, added contradictory MC-option rejection, source-faithful final-choice scaffolding, and positive/negative regressions after concept-complete review/fail full-gate slices |
@@ -41,7 +93,7 @@ This project uses **Semantic Versioning**: `X.Y.Z` — Major.Minor.Patch.
 | Local fallback | Stopped surfacing solution-rich concept descriptions, delayed formula walk-throughs until repeated stuck behavior, raised the local cap to `360`, and added token-cap fragment fallback |
 | Recovery scaffolds | Added source-valid flow checkpoints for repeated generic fallback in S4Q07, S4Q17, and S4Q23 without changing evidence or answer validation |
 | S4Q18 | Tightened Area(VTS) evidence, accepted tangent-equivalent forms, narrowed over-broad misconception traps, added checkpoint recovery scaffolds for the VPS/JPV failure zone, wired `numeric_validation` into concept evidence, and tightened JNP setup evidence so vague angle mentions cannot over-credit the source-valid sine setup |
-| Simulator evaluator | Matched the deterministic leakage survey to runtime earned-intermediate behavior so numeric guardrail phrases from already-lit `numeric_validation` concepts do not create false pre-mastery leakage failures |
+| Simulator evaluator | Matched the deterministic leakage survey to runtime earned-intermediate behavior so evidence phrases from already-lit concepts, including numeric variants, do not create false leakage failures |
 | S4Q22 | Added combined no-space factor evidence such as `12x+7 and 5x+3` so natural dimension statements advance the factor concept |
 | S4Q08 | Added source-solution-backed natural opener evidence, source-faithful direction/strength/final scaffolds, strict C-context final-answer matching, wrong-letter negatives, and targeted/core pass-level proof artifacts |
 | S4Q09 | Added source-faithful tangent-ratio scaffolds, strict segment-role/final-answer evidence, equivalent-form trig setup and numeric BD calculation evidence, source-drift claim guards, and targeted/core pass-level proof artifacts |

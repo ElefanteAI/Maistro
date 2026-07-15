@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { compileCartridgeBank } from '../lib/cartridge-compiler.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import {
   conceptHasEvidence,
   finalAnswerLetter,
@@ -20,17 +21,7 @@ const NEGATIVE_SAMPLES = {
 };
 
 function productionEntries() {
-  return ['sec3', 'sec4'].flatMap((level) => fs.readdirSync(`data/cartridges/${level}`)
-    .filter(name => name.endsWith('.json'))
-    .sort()
-    .map((name) => {
-      const source = `data/cartridges/${level}/${name}`;
-      return {
-        cartridge: JSON.parse(fs.readFileSync(source, 'utf8')),
-        source,
-        level,
-      };
-    }));
+  return discoverCartridgeEntries();
 }
 
 function acceptedSamples(concept, cartridge, conceptId, locale) {
@@ -184,9 +175,37 @@ function analyzeCartridge(entry, issues) {
   };
 }
 
+function verifyKnownEvidenceRegressions(entries, issues) {
+  const s3q01 = entries.find(entry => entry.cartridge.question_id === 's3q01')?.cartridge;
+  const meanSum = s3q01?.concepts?.computes_mean_sum;
+  if (!meanSum || conceptHasEvidence(
+    meanSum,
+    'I can do the whole sum if you want.',
+    'en',
+    { cart: s3q01, conceptId: 'computes_mean_sum' },
+  )) {
+    issues.push('s3q01:computes_mean_sum accepts a plan to add as completed numeric evidence');
+  }
+  const regressions = [
+    ['computes_mean_sum', "I got 238. Are you sure it's 234?"],
+    ['checks_mean_median', 'The mean is 15.6.'],
+    ['checks_mean_median', 'The mean and median are both 15.'],
+    ['checks_iqr', 'The IQR is 4.'],
+    ['checks_iqr', 'Q3 is 15, so the IQR is 1.'],
+    ['checks_range', 'The range is the difference between the maximum and minimum.'],
+  ];
+  for (const [conceptId, message] of regressions) {
+    const concept = s3q01?.concepts?.[conceptId];
+    if (!concept || conceptHasEvidence(concept, message, 'en', { cart: s3q01, conceptId })) {
+      issues.push(`s3q01:${conceptId} accepts wrong or incomplete numeric evidence: ${message}`);
+    }
+  }
+}
+
 function buildReport(entries) {
   const issues = [];
   const cartridges = entries.map(entry => analyzeCartridge(entry, issues));
+  verifyKnownEvidenceRegressions(entries, issues);
   assert.deepEqual(issues, [], `L1 certification failed:\n${issues.slice(0, 40).join('\n')}`);
   return {
     summary: {

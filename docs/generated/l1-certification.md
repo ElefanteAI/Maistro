@@ -7,7 +7,7 @@
 
 | Cartridge | Concepts | Positive/negative | Equivalent forms | Keyword boundaries | Numeric boundaries | Regex boundaries | Contradiction | Status |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| s3q01 | 7 | 14/14 | 14/14 | 14/14 | 0 | 1 | Option A is the answer. | PASS |
+| s3q01 | 7 | 14/14 | 14/14 | 14/14 | 4 | 1 | Option A is the answer. | PASS |
 | s3q02 | 9 | 18/18 | 18/18 | 18/18 | 0 | 1 | Option A is the answer. | PASS |
 | s3q03 | 5 | 10/10 | 10/10 | 10/10 | 0 | 1 | Option A is the answer. | PASS |
 | s3q04 | 5 | 10/10 | 10/10 | 10/10 | 2 | 1 | Option B is the answer. | PASS |

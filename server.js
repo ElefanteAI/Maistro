@@ -1,7 +1,9 @@
 import 'dotenv/config';
 import { applyPilotDeepSeekDefault } from './lib/pilot-deepseek-key.js';
+import { runtimeContractSha256 } from './lib/runtime-contract-hash.js';
 
 applyPilotDeepSeekDefault();
+const RUNTIME_CONTRACT_SHA256 = runtimeContractSha256();
 
 import express from 'express';
 import cors from 'cors';
@@ -1533,6 +1535,24 @@ function buildIdleAwareLocalFallback(cart, session, message, locale, targetIdAtT
 function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_LOCALE) {
   const lowerMessage = String(message || '').toLowerCase();
   const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
+  const correctLetter = String(finalAnswerLetter(cart, locale) || '').toUpperCase();
+  const affirmedOptions = affirmedMcOptionLetters(message);
+  const affirmedWrong = affirmedOptions.length
+    ? affirmedOptions[affirmedOptions.length - 1].letter
+    : '';
+  if (correctLetter && affirmedWrong && affirmedWrong !== correctLetter) {
+    const answerId = conceptIds.find(id => isAnswerConceptId(id));
+    const answerNode = cart.concepts?.[answerId];
+    const correction = answerNode?.misconceptions?.[affirmedWrong];
+    if (answerId && session.conceptStates[answerId] === 'BLOCKED' && correction) {
+      const rawReply = pick(correction, locale).value || pick(correction, 'en').value || '';
+      return {
+        reply: formatInterceptorReply(cart, answerNode, answerId, rawReply, locale, { kind: 'misconception' }),
+        conceptId: answerId,
+        misconceptionKey: affirmedWrong,
+      };
+    }
+  }
   for (const id of conceptIds) {
     const node = cart.concepts?.[id];
     if (session.conceptStates[id] !== 'BLOCKED' || !node?.misconceptions) continue;
@@ -1798,7 +1818,9 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       // Prompt for option if not yet identified
       const answerConceptId = Object.keys(cart?.concepts || {}).find(id => isAnswerConceptId(id));
       if (answerConceptId && (!session.conceptStates?.[answerConceptId] || session.conceptStates[answerConceptId] !== 'LIT')) {
-        return `You calculated ${finalExpr}. Now, which option matches your result?`;
+        return locale === 'fr'
+          ? `Tu as calculé ${finalExpr}. Cela correspond à l'option ${mcLetter}. Peux-tu confirmer l'option ${mcLetter} ?`
+          : `You calculated ${finalExpr}. That matches option ${mcLetter}. Can you confirm option ${mcLetter}?`;
       }
     }
   }
@@ -1902,7 +1924,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
 
   if (soundsStuck) {
     const tier = idleScaffoldTier(session, conceptId, Math.max(scaffoldTier, stuckCount));
-    if (focusOnlyPrompt) {
+    if (focusOnlyPrompt && tier < 3) {
       recordScaffoldInsight(session, conceptId, Math.max(1, tier));
       return [
         COPY.noWorries,
@@ -1960,7 +1982,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   if (messageWantsGuidedStep(message) && recoveryScaffold) {
     const tier = idleScaffoldTier(session, conceptId, scaffoldTier);
     recordScaffoldInsight(session, conceptId, Math.max(1, tier));
-    if (focusOnlyPrompt) {
+    if (focusOnlyPrompt && tier < 3) {
       return [
         COPY.noWorries,
         COPY.workingOn(visibleConceptFocus),
@@ -2020,7 +2042,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
 
   if (recoveryScaffold) {
     const tier = idleScaffoldTier(session, conceptId, scaffoldTier);
-    if (focusOnlyPrompt) {
+    if (focusOnlyPrompt && tier < 3) {
       recordScaffoldInsight(session, conceptId, Math.max(1, tier));
       return [
         COPY.workingOn(visibleConceptFocus),
@@ -2220,6 +2242,7 @@ app.get('/api/health', async (_req, res) => {
     llm_available: isConfiguredProviderAvailable(ollamaAvailable),
     providerOllamaAvailable: ollamaAvailable,
     tutor_auth_required: true,
+    runtime_contract_sha256: RUNTIME_CONTRACT_SHA256,
   });
 });
 

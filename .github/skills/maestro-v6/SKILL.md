@@ -19,23 +19,20 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - System version: `6.6.1`
 - Active development branch: `codex/local-first-ollama-tutor-contract`
 - Cartridge schema still in production: `6.1.0`
-- Question bank: `47` cartridges, `312` concepts, `445` solution steps
+- Question bank and concept counts are dynamically discovered; read `docs/development/current-work.md` and run the current verifiers for mutable totals.
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
-- Sec 3 English release gate: GREEN — `sim_batch_sec3_en_2026-06-18T08-20-23.json` (`60/60`, `366/366`)
-- Sec 4 English remains RED. Latest saved full gate: `sim_batch_sec4_en_2026-07-08T03-49-02.json`; no `81/81` pass-level release artifact exists.
-- Active exemplar: `normal x s4q18` is `2/5` completion and `1/5` survey pass in `sim_s4q18_en_normal_x5_2026-07-10T20-01-28.json`. Resume only from `docs/development/current-work.md`.
-- French rollout: shape-clean; all `47` cartridges `fr_complete:false` — release blocked
+- Mutable simulator, certification, and French-release status exists only in `docs/development/current-work.md`; generated registries are evidence inputs, never resume instructions.
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
-- Bilingual rollout status: locale plumbing and `{en, fr}` cartridge content are shape-complete; `node scripts/i18n/audit.js --strict` passes; all cartridges remain `fr_complete:false` pending human review
-- Sec 3 IDs: `s3q01` to `s3q20`
-- Sec 4 IDs: `s4q01` to `s4q27`
+- Bilingual and certification status must be established from the current audits and certification verifier, then recorded only in `docs/development/current-work.md`.
+- Shipped source-bank IDs currently span Sec 3 and Sec 4; tooling must discover levels and IDs rather than encode those ranges.
 - Original source documents live under `Documentation/` and must be checked before cartridge edits:
   - Sec 3 booklet: `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx`
   - Sec 3 solutions: `Documentation/Secondary3/Sec 3 Math Solutions.docx`
-  - Sec 4 booklet: not present in the current checkout; restore before source-sensitive prompt or diagram edits
-  - Sec 4 solutions: `Documentation/Secondary4/Sec 4 Math SO Solutions.md`
+  - Sec 4 booklet: `Documentation/Secondary4/Sec 4 Math SO.docx`
+  - Sec 4 solutions: `Documentation/Secondary4/Sec 4 Math SO Solutions.docx`; the `.md` conversion is navigation aid, not formula authority
+- Source/evidence hash manifest: `data/certification/source-certification.json`
 - Shared installer gate: `install.py`
 - Thin installer shims: `install.bat`, `install.sh`
 - Shared launcher gate: `start.py`
@@ -97,6 +94,11 @@ Rules:
 - When a systemic rule changes, update this skill and the version history in the same change.
 - Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics, but must not invent learning-health metrics from browser-local counters.
 - Saved simulator evidence must preserve tutor and synthetic-student token usage so batch cost analysis is based on provider `usage`, not transcript estimates.
+- Strict simulator runtime aborts must preserve the partial transcript, including the aborting tutor reply and session ID; never replace accumulated evidence with an empty log.
+- Consecutive graph stalls must escalate an authored concept `recovery_scaffold` even when the student's text is classified as productive; at tier 3, an explicit recovery scaffold outranks generic `solves_*`/factor-step focus prompts.
+- A `productive` student move is cognitive progress for live/simulator stale-turn metrics even when it does not yet light a complete concept. Graph-stall escalation remains independently based on graph advancement, so productive substeps avoid false stale penalties without disabling authored recovery.
+- Productive text may count as cognitive progress for flow metrics, but positive acknowledgement requires graph progress or validated partial/complete evidence; move classification alone never authorizes praise.
+- The explicit `graph_stall_recovery` kind is an allowed V7 safety scaffold after three no-delta turns; generic cartridge fallbacks remain strict runtime failures.
 
 ## 4. Mandatory Audit Order
 
@@ -107,6 +109,8 @@ Run cartridge work in this order.
 Before editing a cartridge, locate the exact source question and the exact source solution.
 
 Use the original source documents listed in Section 1. Do not infer source text, diagrams, choices, or answer keys from the cartridge alone, old notes, simulator output, or memory.
+
+For DOCX sources, inspect OMML formula tokens in `word/document.xml` and resolve embedded diagrams through `word/_rels/document.xml.rels`. Flattened Markdown or plain-text extraction may locate a question, but it cannot overrule the original formula object or media attachment.
 
 Verify against source:
 - `question_id`
@@ -151,7 +155,7 @@ Hard rules:
 - SVGs must not show derived quantities, solving hints, or answer-bearing coordinates.
 - `guardrails.leakage_patterns` must cover direct spoilers.
 - If the final answer is also a required intermediate factor or expression, guard only final-answer contexts (for example "answer is ..." or "final denominator is ..."), not the bare intermediate.
-- If a leakage pattern is a numeric intermediate tied to a `numeric_validation` concept, the simulator evaluator must not count it as leakage after that concept is already `LIT`; earned intermediate work is not answer leakage.
+- If a leakage pattern is deterministic evidence for an already-`LIT` concept, the simulator evaluator must not count its later repetition as leakage; earned intermediate work is not answer leakage.
 
 ### Phase 3 — Concept Graph Audit
 
@@ -167,6 +171,12 @@ Rules:
 - Each concept should have multiple robust evidence phrases, not one brittle substring.
 - Prefer declarative validators over keyword expansion for core math: `proportion_validation` (sine_law/trig_ratio/product_formula/solve_relation), `rational_form_validation`, `evidence_requires_numeric`. Shared lib: `hasProportionSetupEvidence`, `productFormulaEvidence`, `snapshotBlockedStepTurn` (tests real getNextBlocked + builders). Extend `lib/proportion-evidence.js` + `lib/concept-evidence.js`. Keywords secondary.
 - Known misconception keys are deterministic gates for blocked concepts. If a cloud tutor accepts a matched wrong route, fix the misconception routing or key before adding prompt prose.
+- An affirmed wrong multiple-choice option must route through the blocked answer concept's declarative letter correction before any tutor LLM call.
+- After a student earns the exact final expression, the tutor may name its matching source option and request letter confirmation; do not loop on hidden simulator choices.
+- Neutral orientation that mentions reading answer choices is not a premature choice prompt when the actual interrogative clause asks only about prerequisite content; choice blocking must inspect the question clause, not unrelated preceding prose.
+- A claim-guard rejection must retain the active concept in its safe fallback prompt; never replace it with a context-free repeated question.
+- Factor-step contract fallbacks must ask for the complete factorization of the current expression; a generic “what math line proves it?” prompt is intentionally rejected as unfocused.
+- A tutor may neutrally acknowledge that a student correctly checked whether a candidate satisfies a condition without claiming graph progress; this diagnostic-check wording is not mastery praise, while “correctly calculated/found” remains progress-bearing acknowledgement.
 - Misconception keys must be phrase-specific wrong assertions. Do not use bare values or fragments if correct reasoning can mention them as givens, intermediates, or rejected alternatives.
 - For cancellation or simplification synthesis concepts, factorization-only work is not enough. Require explicit cancelled factors or the resulting simplified expression before crediting the synthesis.
 

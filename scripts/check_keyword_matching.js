@@ -902,6 +902,14 @@ assert.equal(
     true,
     's4q24 difference-of-squares missing-common-factor product should route to generic factor mismatch',
   );
+  const implicationSession = {
+    conceptStates: Object.fromEntries(s4q24.concept_order.map(id => [id, id === 'simplifies_b' ? 'BLOCKED' : 'UNLIT'])),
+  };
+  assert.deepEqual(
+    downstreamImplicationParentIds(s4q24, implicationSession, 'A × B = 4(x - 5) / x', 'en'),
+    ['simplifies_b'],
+    's4q24 correct downstream product must imply the omitted intermediate B simplification',
+  );
   const s4q24UnfactoredProductCorrection = formatInterceptorReply(
     s4q24,
     s4q24.concepts.factors_a_numerator,

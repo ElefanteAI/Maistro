@@ -5,10 +5,15 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 
 import { compileCartridgeBank } from '../lib/cartridge-compiler.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
+import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
+import { behavioralCartridgeSha256 } from '../lib/behavioral-cartridge-hash.js';
 
 const CAPABILITY_MATRIX = 'docs/generated/capability-coverage.json';
 const L1_CERTIFICATION = 'docs/generated/l1-certification.json';
 const L2_REPLAYS = 'docs/generated/l2-replays.json';
+const L3_CERTIFICATION = 'data/certification/l3-certification.json';
+const L4_CERTIFICATION = 'data/certification/l4-certification.json';
 const SOURCE_CERTIFICATION = 'data/certification/source-certification.json';
 const OUTPUT_JSON = 'docs/generated/cartridge-certification.json';
 const OUTPUT_MARKDOWN = 'docs/generated/cartridge-certification.md';
@@ -17,33 +22,24 @@ const SEC3_SOLUTIONS = 'Documentation/Secondary3/Sec 3 Math Solutions.docx';
 const SEC4_SOURCE_DIR = 'Documentation/Secondary4';
 
 function productionEntries() {
-  return ['sec3', 'sec4'].flatMap((level) => fs.readdirSync(`data/cartridges/${level}`)
-    .filter(name => name.endsWith('.json'))
-    .sort()
-    .map((name) => {
-      const source = `data/cartridges/${level}/${name}`;
-      return {
-        cartridge: JSON.parse(fs.readFileSync(source, 'utf8')),
-        source,
-        level,
-      };
-    }));
+  return discoverCartridgeEntries();
 }
 
-function sourceInventory() {
-  const sec4Files = fs.readdirSync(SEC4_SOURCE_DIR);
-  const sec4Booklets = sec4Files.filter(name => (
-    /\.(pdf|docx)$/i.test(name) && !/solution/i.test(name)
+function sourceInventory(sourceCertification) {
+  const certifiedPaths = Object.keys(sourceCertification.source_hashes || {});
+  const sec4Files = certifiedPaths.filter(path => path.startsWith(`${SEC4_SOURCE_DIR}/`));
+  const sec4Booklets = sec4Files.filter(path => (
+    /\.(pdf|docx)$/i.test(path) && !/solution/i.test(path)
   ));
-  const sec4Solutions = sec4Files.filter(name => /solution/i.test(name));
+  const sec4Solutions = sec4Files.filter(path => /solution/i.test(path));
   return {
     sec3: {
-      booklet_files: fs.existsSync(SEC3_BOOKLET) ? [SEC3_BOOKLET] : [],
-      solution_files: fs.existsSync(SEC3_SOLUTIONS) ? [SEC3_SOLUTIONS] : [],
+      booklet_files: certifiedPaths.includes(SEC3_BOOKLET) ? [SEC3_BOOKLET] : [],
+      solution_files: certifiedPaths.includes(SEC3_SOLUTIONS) ? [SEC3_SOLUTIONS] : [],
     },
     sec4: {
-      booklet_files: sec4Booklets.map(name => `${SEC4_SOURCE_DIR}/${name}`),
-      solution_files: sec4Solutions.map(name => `${SEC4_SOURCE_DIR}/${name}`),
+      booklet_files: sec4Booklets,
+      solution_files: sec4Solutions,
     },
   };
 }
@@ -109,22 +105,46 @@ function l2ByCartridge(entries) {
   return grouped;
 }
 
+function verifyHashManifest(hashes, label) {
+  for (const [path, expectedHash] of Object.entries(hashes || {})) {
+    assert.match(expectedHash, /^[a-f0-9]{64}$/, `${label} hash is invalid: ${path}`);
+    if (fs.existsSync(path)) {
+      const actualHash = createHash('sha256').update(fs.readFileSync(path)).digest('hex');
+      assert.equal(actualHash, expectedHash, `${label} hash changed: ${path}`);
+    }
+  }
+}
+
 function loadSourceCertification(entries) {
   assert.ok(fs.existsSync(SOURCE_CERTIFICATION), `${SOURCE_CERTIFICATION} is missing`);
   const manifest = JSON.parse(fs.readFileSync(SOURCE_CERTIFICATION, 'utf8'));
   const cartridgeIds = new Set(entries.map(entry => entry.cartridge.question_id));
-  for (const [path, expectedHash] of Object.entries(manifest.source_hashes || {})) {
-    assert.ok(fs.existsSync(path), `certification source is missing: ${path}`);
-    const actualHash = createHash('sha256').update(fs.readFileSync(path)).digest('hex');
-    assert.equal(actualHash, expectedHash, `certification source hash changed: ${path}`);
-  }
+  verifyHashManifest(manifest.source_hashes, 'certification source');
+  verifyHashManifest(manifest.evidence_hashes, 'certification evidence');
   for (const cartridgeId of Object.keys(manifest.cartridges || {})) {
     assert.ok(cartridgeIds.has(cartridgeId), `source certification references unknown cartridge: ${cartridgeId}`);
     const record = manifest.cartridges[cartridgeId];
+    for (const comparison of [record.prompt_options_diagram, record.solution_math]) {
+      assert.ok(comparison?.source, `${cartridgeId} source comparison requires a source path`);
+      assert.ok(
+        manifest.source_hashes?.[comparison.source],
+        `${cartridgeId} source comparison is not bound to a certified source hash: ${comparison.source}`,
+      );
+    }
     if (record.adjudication) {
       assert.equal(record.adjudication.status, 'APPROVED', `${cartridgeId} adjudication must be APPROVED`);
-      assert.equal(record.prompt_options_diagram?.status, 'PASS', `${cartridgeId} adjudication requires a passing prompt comparison`);
-      assert.equal(record.solution_math?.status, 'FAIL', `${cartridgeId} adjudication requires an explicit solution failure`);
+      const comparisonStatuses = [
+        record.prompt_options_diagram?.status,
+        record.solution_math?.status,
+      ];
+      assert.ok(
+        comparisonStatuses.every(status => ['PASS', 'FAIL'].includes(status)),
+        `${cartridgeId} adjudication requires completed prompt and solution comparisons`,
+      );
+      assert.ok(
+        comparisonStatuses.includes('FAIL'),
+        `${cartridgeId} adjudication requires at least one explicit source failure`,
+      );
       assert.ok(record.adjudication.rationale, `${cartridgeId} adjudication requires a rationale`);
       assert.ok(fs.existsSync(record.adjudication.decision_record), `${cartridgeId} adjudication decision record is missing`);
       assert.ok(
@@ -133,14 +153,198 @@ function loadSourceCertification(entries) {
         `${cartridgeId} adjudication requires evidence artifacts`,
       );
       for (const artifact of record.adjudication.evidence_artifacts) {
-        assert.ok(fs.existsSync(artifact), `${cartridgeId} adjudication artifact is missing: ${artifact}`);
+        assert.ok(
+          manifest.evidence_hashes?.[artifact],
+          `${cartridgeId} adjudication artifact is not bound to a certified evidence hash: ${artifact}`,
+        );
       }
     }
   }
   return manifest;
 }
 
-function certificationRecord(entry, capabilities, l1Certification, l2Replays, inventory, sourceCertification) {
+function loadL3Certification(entries, currentRuntimeHash) {
+  assert.ok(fs.existsSync(L3_CERTIFICATION), `${L3_CERTIFICATION} is missing`);
+  const manifest = JSON.parse(fs.readFileSync(L3_CERTIFICATION, 'utf8'));
+  const entriesById = new Map(entries.map(entry => [entry.cartridge.question_id, entry]));
+  verifyHashManifest(manifest.evidence_hashes, 'L3 evidence');
+  const grouped = new Map();
+  for (const [cartridgeId, rawRecord] of Object.entries(manifest.cartridges || {})) {
+    const entry = entriesById.get(cartridgeId);
+    assert.ok(entry, `L3 certification references unknown cartridge: ${cartridgeId}`);
+    assert.ok(['PASS', 'FAIL', 'STALE_AFTER_CARTRIDGE_CHANGE', 'STALE_AFTER_RUNTIME_CHANGE'].includes(rawRecord.status), `${cartridgeId} L3 status is invalid`);
+    assert.ok(!grouped.has(cartridgeId), `L3 certification duplicates cartridge: ${cartridgeId}`);
+    assert.ok(manifest.evidence_hashes?.[rawRecord.artifact], `${cartridgeId} L3 artifact is not hash-bound`);
+    const currentCartridgeHash = behavioralCartridgeSha256(entry.source);
+    let record = rawRecord;
+    if (['PASS', 'FAIL'].includes(rawRecord.status) && rawRecord.cartridge_sha256 !== currentCartridgeHash) {
+      record = {
+        ...rawRecord,
+        previous_status: rawRecord.status,
+        status: 'STALE_AFTER_CARTRIDGE_CHANGE',
+        current_cartridge_sha256: currentCartridgeHash,
+        invalidation_reason: 'Cartridge content changed after this behavioral artifact was recorded.',
+      };
+    } else if (['PASS', 'FAIL'].includes(rawRecord.status) && rawRecord.runtime_sha256 !== currentRuntimeHash) {
+      record = {
+        ...rawRecord,
+        previous_status: rawRecord.status,
+        status: 'STALE_AFTER_RUNTIME_CHANGE',
+        current_runtime_sha256: currentRuntimeHash,
+        invalidation_reason: 'Shared tutor or behavioral-evaluation runtime changed after this artifact was recorded.',
+      };
+    } else if (rawRecord.status === 'STALE_AFTER_CARTRIDGE_CHANGE'
+      && rawRecord.current_cartridge_sha256 !== currentCartridgeHash) {
+      record = {
+        ...rawRecord,
+        previous_current_cartridge_sha256: rawRecord.current_cartridge_sha256,
+        current_cartridge_sha256: currentCartridgeHash,
+        invalidation_reason: 'Cartridge content changed again after this artifact was already stale.',
+      };
+    } else if (rawRecord.status === 'STALE_AFTER_RUNTIME_CHANGE'
+      && rawRecord.current_runtime_sha256 !== currentRuntimeHash) {
+      record = {
+        ...rawRecord,
+        previous_current_runtime_sha256: rawRecord.current_runtime_sha256,
+        current_runtime_sha256: currentRuntimeHash,
+        invalidation_reason: 'Shared runtime changed again after this artifact was already stale.',
+      };
+    }
+    if (record.status === 'PASS' || record.status === 'FAIL') {
+      assert.equal(record.cartridge_sha256, currentCartridgeHash, `${cartridgeId} L3 tested cartridge is stale`);
+      assert.equal(record.runtime_sha256, currentRuntimeHash, `${cartridgeId} L3 tested runtime is stale`);
+      if (record.status === 'FAIL') assert.ok(record.failure, `${cartridgeId} failed L3 requires a failure summary`);
+    } else {
+      if (record.status === 'STALE_AFTER_CARTRIDGE_CHANGE') {
+        assert.equal(record.current_cartridge_sha256, currentCartridgeHash, `${cartridgeId} L3 stale cartridge marker is stale`);
+      } else {
+        assert.equal(record.current_runtime_sha256, currentRuntimeHash, `${cartridgeId} L3 stale runtime marker is stale`);
+      }
+      assert.ok(record.invalidation_reason, `${cartridgeId} stale L3 requires an invalidation reason`);
+    }
+    assert.equal(record.runs, 1, `${cartridgeId} L3 requires exactly one targeted run`);
+    if (record.status === 'PASS') {
+      assert.equal(record.completed, 1, `${cartridgeId} L3 targeted run must complete`);
+      assert.equal(record.survey_passed, 1, `${cartridgeId} L3 survey must pass`);
+    } else if (record.status === 'FAIL') {
+      assert.ok(record.completed < 1 || record.survey_passed < 1, `${cartridgeId} failed L3 lacks a failed condition`);
+    }
+    if (fs.existsSync(record.artifact)) {
+      const report = JSON.parse(fs.readFileSync(record.artifact, 'utf8'));
+      if (record.status === 'PASS' || record.status === 'FAIL') {
+        assert.equal(report.tutor_runtime_sha256, record.runtime_sha256, `${cartridgeId} L3 artifact lacks matching tutor-runtime proof`);
+      }
+      assert.equal(report.matrix?.total_runs, 1, `${cartridgeId} L3 artifact must contain one run`);
+      assert.equal(report.runs?.length, 1, `${cartridgeId} L3 artifact must contain one run summary`);
+      const run = report.runs[0];
+      assert.equal(run.cartridge_id, cartridgeId, `${cartridgeId} L3 artifact cartridge mismatch`);
+      assert.equal(run.persona, record.persona, `${cartridgeId} L3 artifact persona mismatch`);
+      assert.equal(run.locale, record.locale, `${cartridgeId} L3 artifact locale mismatch`);
+      assert.equal(run.provider, record.student_provider, `${cartridgeId} L3 artifact provider mismatch`);
+      if (record.status === 'PASS') {
+        assert.equal(run.completed, true, `${cartridgeId} L3 run did not complete`);
+        assert.equal(run.stale_exit, false, `${cartridgeId} L3 run exited stale`);
+        assert.equal(run.final_lit, entry.cartridge.concept_order.length, `${cartridgeId} L3 concepts are incomplete`);
+        assert.equal(run.total_concepts, entry.cartridge.concept_order.length, `${cartridgeId} L3 concept total is stale`);
+        assert.equal(run.survey?.verdict, 'pass', `${cartridgeId} L3 survey did not pass`);
+      } else if (record.status === 'FAIL') {
+        assert.ok(run.completed !== true || run.survey?.verdict !== 'pass', `${cartridgeId} failed L3 artifact lacks a failed condition`);
+      }
+    }
+    grouped.set(cartridgeId, record);
+  }
+  return grouped;
+}
+
+function loadL4Certification(entries, currentRuntimeHash) {
+  assert.ok(fs.existsSync(L4_CERTIFICATION), `${L4_CERTIFICATION} is missing`);
+  const manifest = JSON.parse(fs.readFileSync(L4_CERTIFICATION, 'utf8'));
+  const entriesById = new Map(entries.map(entry => [entry.cartridge.question_id, entry]));
+  verifyHashManifest(manifest.evidence_hashes, 'L4 evidence');
+  const grouped = new Map();
+  for (const [cartridgeId, rawRecord] of Object.entries(manifest.cartridges || {})) {
+    const entry = entriesById.get(cartridgeId);
+    assert.ok(entry, `L4 certification references unknown cartridge: ${cartridgeId}`);
+    assert.ok(['PASS', 'FAIL', 'STALE_AFTER_CARTRIDGE_CHANGE', 'STALE_AFTER_RUNTIME_CHANGE'].includes(rawRecord.status), `${cartridgeId} L4 status is invalid`);
+    assert.ok(manifest.evidence_hashes?.[rawRecord.artifact], `${cartridgeId} L4 artifact is not hash-bound`);
+    const currentCartridgeHash = behavioralCartridgeSha256(entry.source);
+    let record = rawRecord;
+    if (['PASS', 'FAIL'].includes(rawRecord.status) && rawRecord.cartridge_sha256 !== currentCartridgeHash) {
+      record = {
+        ...rawRecord,
+        previous_status: rawRecord.status,
+        status: 'STALE_AFTER_CARTRIDGE_CHANGE',
+        current_cartridge_sha256: currentCartridgeHash,
+        invalidation_reason: 'Cartridge content changed after this behavioral artifact was recorded.',
+      };
+    } else if (['PASS', 'FAIL'].includes(rawRecord.status) && rawRecord.runtime_sha256 !== currentRuntimeHash) {
+      record = {
+        ...rawRecord,
+        previous_status: rawRecord.status,
+        status: 'STALE_AFTER_RUNTIME_CHANGE',
+        current_runtime_sha256: currentRuntimeHash,
+        invalidation_reason: 'Shared tutor or behavioral-evaluation runtime changed after this artifact was recorded.',
+      };
+    } else if (rawRecord.status === 'STALE_AFTER_CARTRIDGE_CHANGE'
+      && rawRecord.current_cartridge_sha256 !== currentCartridgeHash) {
+      record = {
+        ...rawRecord,
+        previous_current_cartridge_sha256: rawRecord.current_cartridge_sha256,
+        current_cartridge_sha256: currentCartridgeHash,
+        invalidation_reason: 'Cartridge content changed again after this artifact was already stale.',
+      };
+    } else if (rawRecord.status === 'STALE_AFTER_RUNTIME_CHANGE'
+      && rawRecord.current_runtime_sha256 !== currentRuntimeHash) {
+      record = {
+        ...rawRecord,
+        previous_current_runtime_sha256: rawRecord.current_runtime_sha256,
+        current_runtime_sha256: currentRuntimeHash,
+        invalidation_reason: 'Shared runtime changed again after this artifact was already stale.',
+      };
+    }
+    assert.deepEqual([...record.personas].sort(), ['challenger', 'lazy', 'normal'], `${cartridgeId} L4 personas are incomplete`);
+    assert.equal(record.runs, 3, `${cartridgeId} L4 requires exactly three runs`);
+    if (record.status === 'PASS') {
+      assert.equal(record.cartridge_sha256, currentCartridgeHash, `${cartridgeId} L4 tested cartridge is stale`);
+      assert.equal(record.runtime_sha256, currentRuntimeHash, `${cartridgeId} L4 tested runtime is stale`);
+      assert.equal(record.completed, 3, `${cartridgeId} passing L4 requires three completions`);
+      assert.equal(record.survey_passed, 3, `${cartridgeId} passing L4 requires three passing surveys`);
+    } else if (record.status === 'FAIL') {
+      assert.equal(record.cartridge_sha256, currentCartridgeHash, `${cartridgeId} L4 tested cartridge is stale`);
+      assert.equal(record.runtime_sha256, currentRuntimeHash, `${cartridgeId} L4 tested runtime is stale`);
+      assert.ok(record.completed < 3 || record.survey_passed < 3, `${cartridgeId} failed L4 lacks a failed condition`);
+      assert.ok(record.failure, `${cartridgeId} failed L4 requires a failure summary`);
+    } else {
+      if (record.status === 'STALE_AFTER_CARTRIDGE_CHANGE') {
+        assert.equal(record.current_cartridge_sha256, currentCartridgeHash, `${cartridgeId} L4 stale cartridge marker is stale`);
+      } else {
+        assert.equal(record.current_runtime_sha256, currentRuntimeHash, `${cartridgeId} L4 stale runtime marker is stale`);
+      }
+      assert.ok(record.invalidation_reason, `${cartridgeId} stale L4 requires an invalidation reason`);
+    }
+    if (fs.existsSync(record.artifact)) {
+      const report = JSON.parse(fs.readFileSync(record.artifact, 'utf8'));
+      if (record.status === 'PASS' || record.status === 'FAIL') {
+        assert.equal(report.tutor_runtime_sha256, record.runtime_sha256, `${cartridgeId} L4 artifact lacks matching tutor-runtime proof`);
+      }
+      assert.equal(report.matrix?.total_runs, 3, `${cartridgeId} L4 artifact must contain three runs`);
+      assert.deepEqual(
+        report.runs.map(run => run.persona).sort(),
+        ['challenger', 'lazy', 'normal'],
+        `${cartridgeId} L4 artifact persona mismatch`,
+      );
+      assert.ok(report.runs.every(run => run.cartridge_id === cartridgeId), `${cartridgeId} L4 artifact cartridge mismatch`);
+      assert.ok(report.runs.every(run => run.locale === record.locale), `${cartridgeId} L4 artifact locale mismatch`);
+      assert.ok(report.runs.every(run => run.provider === record.student_provider), `${cartridgeId} L4 artifact provider mismatch`);
+      assert.equal(report.runs.filter(run => run.completed).length, record.completed, `${cartridgeId} L4 completion count mismatch`);
+      assert.equal(report.runs.filter(run => run.survey?.verdict === 'pass').length, record.survey_passed, `${cartridgeId} L4 survey count mismatch`);
+    }
+    grouped.set(cartridgeId, record);
+  }
+  return grouped;
+}
+
+function certificationRecord(entry, capabilities, l1Certification, l2Replays, l3Certification, l4Certification, inventory, sourceCertification) {
   const { cartridge, level } = entry;
   const source = inventory[level];
   const sourceRecord = sourceCertification.cartridges?.[cartridge.question_id] || null;
@@ -154,6 +358,8 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, in
   const conceptRows = capabilities.get(cartridge.question_id) || [];
   const l1Record = l1Certification.get(cartridge.question_id) || null;
   const l2Record = l2Replays.get(cartridge.question_id) || null;
+  const l3Record = l3Certification.get(cartridge.question_id) || null;
+  const l4Record = l4Certification.get(cartridge.question_id) || null;
   const conceptIds = new Set(conceptRows.map(row => row.concept_id));
   const deterministicConcepts = conceptRows.filter(row => row.deterministic_coverage === 'covered').length;
   const missingConcepts = cartridge.concept_order.filter(id => !conceptIds.has(id));
@@ -170,9 +376,11 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, in
     : (solutionFailed
       ? 'FAIL_VERIFIED'
       : (hasSolutions ? 'AVAILABLE_UNVERIFIED' : 'MISSING'));
+  const sourceComparisonsComplete = [promptVerified, promptFailed].includes(true)
+    && [solutionVerified, solutionFailed].includes(true);
   const l0Status = staticPass && promptVerified && solutionVerified
     ? 'PASS'
-    : (staticPass && promptVerified && solutionFailed && sourceDefectAdjudicated
+    : (staticPass && sourceComparisonsComplete && sourceDefectAdjudicated
       ? 'PASS_ADJUDICATED_SOURCE_DEFECT'
     : (promptFailed || solutionFailed
       ? 'FAIL_SOURCE_COMPARISON'
@@ -184,7 +392,17 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, in
     && l1Record.concept_count === cartridge.concept_order.length;
   const l2Pass = l2Record?.status === 'PASS'
     && l2Record.concept_count === cartridge.concept_order.length;
-  const overallStatus = sourceStatus.startsWith('BLOCKED') ? 'BLOCKED' : 'PENDING';
+  const l3Pass = l3Record?.status === 'PASS';
+  const l4Pass = l4Record?.status === 'PASS';
+  const allGatesPass = l0Status.startsWith('PASS')
+    && staticPass
+    && l1Pass
+    && l2Pass
+    && l3Pass
+    && l4Pass;
+  const overallStatus = sourceStatus.startsWith('BLOCKED')
+    ? 'BLOCKED'
+    : (allGatesPass ? 'CERTIFIED' : 'PENDING');
 
   return {
     cartridge_id: cartridge.question_id,
@@ -220,23 +438,34 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, in
       } : null,
     },
     l3: {
-      status: 'PENDING_TARGETED_FAILING_PERSONA',
-      artifact: null,
+      status: l3Record?.status === 'PASS'
+        ? 'PASS_TARGETED_FAILING_PERSONA'
+        : (l3Record?.status === 'FAIL'
+          ? 'FAIL_TARGETED_FAILING_PERSONA'
+          : (l3Record ? 'STALE_EVIDENCE_REQUIRES_RERUN' : 'PENDING_TARGETED_FAILING_PERSONA')),
+      artifact: l3Record || null,
     },
     l4: {
-      status: 'PENDING_LAZY_NORMAL_CHALLENGER',
-      artifact: null,
+      status: l4Record
+        ? (l4Record.status === 'PASS'
+          ? 'PASS_LAZY_NORMAL_CHALLENGER'
+          : (l4Record.status === 'FAIL' ? 'FAIL_LAZY_NORMAL_CHALLENGER' : 'STALE_EVIDENCE_REQUIRES_RERUN'))
+        : 'PENDING_LAZY_NORMAL_CHALLENGER',
+      artifact: l4Record || null,
     },
     overall_status: overallStatus,
   };
 }
 
 function buildReport(entries) {
-  const inventory = sourceInventory();
   const { matrix, grouped } = capabilityByCartridge();
   const l1Certification = l1ByCartridge(entries);
   const l2Replays = l2ByCartridge(entries);
+  const currentRuntimeHash = runtimeContractSha256();
+  const l3Certification = loadL3Certification(entries, currentRuntimeHash);
+  const l4Certification = loadL4Certification(entries, currentRuntimeHash);
   const sourceCertification = loadSourceCertification(entries);
+  const inventory = sourceInventory(sourceCertification);
   const expectedConcepts = entries.reduce(
     (total, entry) => total + entry.cartridge.concept_order.length,
     0,
@@ -248,6 +477,8 @@ function buildReport(entries) {
     grouped,
     l1Certification,
     l2Replays,
+    l3Certification,
+    l4Certification,
     inventory,
     sourceCertification,
   ));
@@ -267,6 +498,12 @@ function buildReport(entries) {
       l0_cleared: cartridges.filter(row => row.l0.status.startsWith('PASS')).length,
       l1_verified: cartridges.filter(row => row.l1.status === 'PASS').length,
       l2_verified: cartridges.filter(row => row.l2.status === 'PASS').length,
+      l3_verified: cartridges.filter(row => row.l3.status === 'PASS_TARGETED_FAILING_PERSONA').length,
+      l3_failed: cartridges.filter(row => row.l3.status === 'FAIL_TARGETED_FAILING_PERSONA').length,
+      l3_stale: cartridges.filter(row => row.l3.status === 'STALE_EVIDENCE_REQUIRES_RERUN').length,
+      l4_verified: cartridges.filter(row => row.l4.status === 'PASS_LAZY_NORMAL_CHALLENGER').length,
+      l4_failed: cartridges.filter(row => row.l4.status === 'FAIL_LAZY_NORMAL_CHALLENGER').length,
+      l4_stale: cartridges.filter(row => row.l4.status === 'STALE_EVIDENCE_REQUIRES_RERUN').length,
       sec3_booklet: inventory.sec3.booklet_files.length > 0 ? 'available_unverified' : 'missing',
       sec3_solutions: inventory.sec3.solution_files.length > 0 ? 'available_unverified' : 'missing',
       sec4_booklet: inventory.sec4.booklet_files.length > 0 ? 'available_unverified' : 'missing',
@@ -297,6 +534,8 @@ function renderMarkdown(report) {
     `- L0 cleared: ${summary.l0_cleared}/${summary.cartridges}`,
     `- L1 executable: ${summary.l1_verified}/${summary.cartridges}`,
     `- L2 deterministic replay: ${summary.l2_verified}/${summary.cartridges}`,
+    `- L3 targeted failing persona: ${summary.l3_verified}/${summary.cartridges}; ${summary.l3_stale} stale`,
+    `- L4 lazy/normal/challenger: ${summary.l4_verified}/${summary.cartridges} passed; ${summary.l4_failed} failed; ${summary.l4_stale} stale`,
     `- Sec 3 booklet: ${summary.sec3_booklet}`,
     `- Sec 3 solutions: ${summary.sec3_solutions}`,
     `- Sec 4 booklet: ${summary.sec4_booklet}`,

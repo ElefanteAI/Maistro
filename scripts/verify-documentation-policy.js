@@ -107,6 +107,61 @@ requireText('docs/development/current-work.md', [
   '**Authority:** Sole documentation authority for active engineering priorities and resume context',
   '## Stop conditions',
 ]);
+
+// Startup documents define stable protocol only. Mutable artifacts and counts belong
+// in current-work, where the generated registries below can verify them.
+for (const startupPath of ['AGENTS.md', '.github/skills/maestro-v6/SKILL.md']) {
+  const startupText = read(startupPath);
+  if (/sim_(?:batch_)?[a-z0-9_-]+_20\d\d-/i.test(startupText)) {
+    fail(`${startupPath} embeds a dated simulator artifact instead of routing to current-work`);
+  }
+  if (/Question bank:\s*`?\d+`? cartridges/i.test(startupText)) {
+    fail(`${startupPath} embeds a mutable cartridge count instead of using discovery`);
+  }
+  if (/all cartridges remain pending provider-backed L3\/L4/i.test(startupText)) {
+    fail(`${startupPath} embeds mutable certification status`);
+  }
+}
+
+const currentWork = read('docs/development/current-work.md');
+const certification = JSON.parse(read('docs/generated/cartridge-certification.json'));
+const capability = JSON.parse(read('docs/generated/capability-coverage.json'));
+const expectedCurrentFacts = [
+  `| Bank | \`${certification.summary.cartridges}\` cartridges, \`${capability.summary.concepts}\` concepts |`,
+  `| Source/L0 | \`${certification.summary.l0_cleared}/${certification.summary.cartridges}\` cleared: \`${certification.summary.l0_source_verified}\` verified, \`${certification.summary.l0_source_adjudicated}\` adjudicated |`,
+  `| L1 | \`${certification.summary.l1_verified}/${certification.summary.cartridges}\` green |`,
+  `| L2 | \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` green;`,
+  `| Release registry | \`${certification.summary.certified}/${certification.summary.cartridges}\` certified, \`${certification.summary.pending}\` pending, \`${certification.summary.blocked}\` source-blocked |`,
+  `L3: \`${certification.summary.l3_verified}\` pass, \`${certification.summary.l3_failed}\` fail, \`${certification.summary.l3_stale}\` stale; L4: \`${certification.summary.l4_verified}\` pass, \`${certification.summary.l4_failed}\` fail, \`${certification.summary.l4_stale}\` stale`,
+];
+const certificationRuns = certification.cartridges.reduce((sum, row) => {
+  if (row.l3.status !== 'PASS_TARGETED_FAILING_PERSONA') return sum + 4;
+  if (row.l4.status !== 'PASS_LAZY_NORMAL_CHALLENGER') return sum + 3;
+  return sum;
+}, 0);
+const cartridgeFiles = [];
+for (const level of readdirSync(join(root, 'data/cartridges'))) {
+  const levelPath = join(root, 'data/cartridges', level);
+  if (!statSync(levelPath).isDirectory()) continue;
+  for (const name of readdirSync(levelPath)) if (name.endsWith('.json')) cartridgeFiles.push(join(levelPath, name));
+}
+let frenchFields = 0;
+let frenchReviewed = 0;
+let frenchComplete = 0;
+for (const file of cartridgeFiles) {
+  const cart = JSON.parse(readFileSync(file, 'utf8'));
+  const records = Object.values(cart.i18n?.translation_provenance || {});
+  frenchFields += records.length;
+  frenchReviewed += records.filter(record => record?.reviewed === true).length;
+  if (cart.i18n?.fr_complete === true) frenchComplete += 1;
+}
+expectedCurrentFacts.push(
+  `| Current certification workload | \`${certificationRuns}\` sequential runs`,
+  `| French review | \`${frenchReviewed}/${frenchFields.toLocaleString('en-US')}\` provenance fields reviewed across \`${frenchComplete}/${cartridgeFiles.length}\` complete cartridges |`,
+);
+for (const fact of expectedCurrentFacts) {
+  if (!currentWork.includes(fact)) fail(`docs/development/current-work.md is stale relative to generated evidence: ${fact}`);
+}
 requireText('docs/archive/README.md', [
   '**Type:** Frozen historical evidence',
   'Agents must not load this folder by default',

@@ -331,6 +331,16 @@
         "checks_mode"
       ],
       "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 234,
+        "tolerance": 0,
+        "required_keywords": {
+          "en": ["sum", "total", "= 234"],
+          "fr": ["somme", "total", "= 234"]
+        },
+        "feedback_if_wrong": "The total of all 15 values is 234."
+      },
+      "evidence_requires_numeric": true,
       "formula_explanation": {
         "en": "One organized way to add the data is by chunks:\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal: 64+76+94 = 234",
         "fr": "Une façon organisée d'additionner les données est par groupes :\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal : 64+76+94 = 234"
@@ -343,6 +353,8 @@
       },
       "evidence_keywords": {
         "en": [
+          "mean is 15.6 and median is 15",
+          "median is 15 while mean is 15.6",
           "15.6",
           "mean is 15.6",
           "234 divided by 15",
@@ -354,6 +366,8 @@
           "not the same"
         ],
         "fr": [
+          "moyenne est 15,6 et médiane est 15",
+          "médiane est 15 tandis que moyenne est 15,6",
           "15,6",
           "moyenne est 15,6",
           "234 divisé par 15",
@@ -369,6 +383,16 @@
         "computes_mean_sum"
       ],
       "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 15.6,
+        "tolerance": 0,
+        "required_keyword_groups": [
+          ["mean", "moyenne"],
+          ["median is 15", "median = 15", "médiane est 15", "médiane = 15"]
+        ],
+        "feedback_if_wrong": "The mean is 234 ÷ 15 = 15.6; the median is 15."
+      },
+      "evidence_requires_numeric": true,
       "formula_explanation": {
         "en": "Mean = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15.6\n\nMedian = 8th value (middle of 15 values) = 15\n\n15.6 ≠ 15 → Statement B is false.",
         "fr": "Moyenne = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15,6\n\nMédiane = 8ᵉ valeur (milieu de 15 valeurs) = 15\n\n15,6 ≠ 15 → L'affirmation B est fausse."
@@ -377,6 +401,14 @@
         "mean_equals_median": {
           "en": "The mean is 234 ÷ 15 = 15.6, but the median (8th value in order) is 15. They look close but are not equal.",
           "fr": "La moyenne est 234 ÷ 15 = 15,6, mais la médiane (8ᵉ valeur en ordre) est 15. Elles semblent proches mais ne sont pas égales."
+        },
+        "mean and median are equal": {
+          "en": "The mean is 15.6 and the median is 15, so they are not equal.",
+          "fr": "La moyenne est 15,6 et la médiane est 15; elles ne sont donc pas égales."
+        },
+        "both are 15": {
+          "en": "Only the median is 15. The mean is 15.6.",
+          "fr": "Seule la médiane vaut 15. La moyenne vaut 15,6."
         },
         "wrong_sum": {
           "en": "Double-check your addition: 10+12+14+14+14+15+15+15+15+16+18+18+19+19+20 = 234, not 225 or 240.",
@@ -391,6 +423,8 @@
       },
       "evidence_keywords": {
         "en": [
+          "Q1 is 14, Q3 is 18, and IQR is 4",
+          "Q1 = 14, Q3 = 18, so interquartile range is 4",
           "Q1 is 14",
           "Q1 = 14",
           "Q3 is 18",
@@ -410,6 +444,8 @@
           "C is false"
         ],
         "fr": [
+          "Q1 est 14, Q3 est 18 et ÉIQ est 4",
+          "Q1 = 14, Q3 = 18, donc ÉIQ = 4",
           "Q1 est 14",
           "Q1 = 14",
           "Q3 est 18",
@@ -433,6 +469,20 @@
         "checks_mean_median"
       ],
       "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 4,
+        "tolerance": 0,
+        "required_keywords": {
+          "en": ["IQR", "interquartile range"],
+          "fr": ["ÉIQ", "écart interquartile"]
+        },
+        "required_keyword_groups": [
+          ["Q1 is 14", "Q1 = 14", "Q1 est 14"],
+          ["Q3 is 18", "Q3 = 18", "Q3 est 18"]
+        ],
+        "feedback_if_wrong": "Q1 = 14 and Q3 = 18, so the IQR is 4."
+      },
+      "evidence_requires_numeric": true,
       "formula_explanation": {
         "en": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 15 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false.",
         "fr": "Moitié inférieure (positions 1–7) : 10 12 14 14 14 15 15 → Q1 = 14 (4ᵉ valeur)\nMoitié supérieure (positions 9–15) : 15 16 18 18 19 19 20 → Q3 = 18 (4ᵉ valeur de cette moitié, position 12)\n\nÉIQ = Q3 − Q1 = 18 − 14 = 4\n\nL'affirmation C dit que l'ÉIQ = 10. C'est faux."
@@ -445,6 +495,14 @@
         "wrong_quartiles": {
           "en": "Make sure you split the 15 values correctly: the lower half is the first 7 values, the upper half is the last 7. Q1 is the median of the lower half (14), Q3 is the median of the upper half (18).",
           "fr": "Assure-toi de bien séparer les 15 valeurs : la moitié inférieure est les 7 premières valeurs, la moitié supérieure est les 7 dernières. Q1 est la médiane de la moitié inférieure (14), Q3 est la médiane de la moitié supérieure (18)."
+        },
+        "Q3 is 15": {
+          "en": "The upper half excludes the overall median: 15, 16, 18, 18, 19, 19, 20, so Q3 is 18.",
+          "fr": "La moitié supérieure exclut la médiane globale : 15, 16, 18, 18, 19, 19, 20; Q3 vaut donc 18."
+        },
+        "IQR is 1": {
+          "en": "Q3 is 18, not 15, so the IQR is 18 − 14 = 4.",
+          "fr": "Q3 vaut 18, pas 15; l'ÉIQ vaut donc 18 − 14 = 4."
         }
       }
     },
@@ -491,6 +549,16 @@
         "checks_iqr"
       ],
       "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 10,
+        "tolerance": 0,
+        "required_keywords": {
+          "en": ["range"],
+          "fr": ["étendue"]
+        },
+        "feedback_if_wrong": "The range is 20 − 10 = 10."
+      },
+      "evidence_requires_numeric": true,
       "formula_explanation": {
         "en": "Range = maximum − minimum = 20 − 10 = 10\n\nStatement D says the range is 10. That's TRUE!",
         "fr": "Étendue = maximum − minimum = 20 − 10 = 10\n\nL'affirmation D dit que l'étendue est 10. C'est VRAI !"

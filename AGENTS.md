@@ -24,7 +24,7 @@ Read [docs/development/current-work.md](docs/development/current-work.md). This 
 
 ## What this repo is
 
-See [README.md](README.md) for high-level description. Live cartridge-driven Socratic tutor for Quebec CST, 47 JSON cartridges (20 Sec 3 + 27 Sec 4), multi-provider LLM (xAI/DeepSeek/OpenAI/OpenRouter/Ollama), concept dependency graph, Tutor View co-pilot. No database. Phase A–F shipped.
+See [README.md](README.md) for high-level description. MAESTRO is a live cartridge-driven Socratic tutor for Quebec CST with multi-provider LLM support, a concept dependency graph, and Tutor View co-pilot. Cartridges and levels are discovered dynamically; use [current work](docs/development/current-work.md) and current verifiers for mutable counts and release status.
 
 **Repository identity:** the canonical repository and checkout name is `Maistro` (`ElefanteAI/Maistro`). Do not work from, recreate, or trust a sibling typo folder named `Maestro`; verify with `git rev-parse --show-toplevel` before using any similarly named local path.
 

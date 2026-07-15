@@ -19,10 +19,12 @@ Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDE
 
 | Source | Secondary 3 | Secondary 4 | Used for |
 |---|---|---|---|
-| Exam booklet | `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx` | **Missing from this checkout**; expected at `Documentation/Secondary4/Sec 4 Math SO.docx` | Problem text, MC options, diagrams, given values, tips |
-| Official solutions | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.md` | Final answer, solution path, formula explanations, known source conflicts |
+| Exam booklet | `Documentation/Secondary3/Sec 3 Math Booklet.pdf` / `.docx` | `Documentation/Secondary4/Sec 4 Math SO.docx` | Problem text, MC options, diagrams, given values, tips |
+| Official solutions | `Documentation/Secondary3/Sec 3 Math Solutions.docx` | `Documentation/Secondary4/Sec 4 Math SO Solutions.docx` (`.md` conversion retained for navigation) | Final answer, solution path, formula explanations, known source conflicts |
 
-Before editing any cartridge, check the exact source question and exact source solution. Sec 4 prompt, option, and diagram certification is blocked until its booklet is restored; do not infer those surfaces from the cartridge or solution file. If the source and exact math disagree, record the conflict in `docs/debug/` before changing tutoring behavior.
+Before editing any cartridge, check the exact source question and exact source solution. Word formulas are authoritative OMML objects in `word/document.xml`; flattened text is only a locator. Embedded diagrams must be traced through `word/_rels/document.xml.rels` to `word/media`. If the source and exact math disagree, record the conflict in `docs/debug/` before changing tutoring behavior.
+
+Portable source provenance lives in `data/certification/source-certification.json`. Every cited source and ignored simulator artifact is SHA-256-bound. Current L0 status is `47/47` cleared: `41` exact source matches and `6` approved source-defect adjudications. This does not grant L3/L4 or release clearance.
 
 ---
 
@@ -127,6 +129,29 @@ The L2 replay gate lives at `scripts/verify-l2-replays.js`, with generated trans
 
 The generated per-cartridge L0-L4 registry lives at `docs/generated/cartridge-certification.md`, also with a JSON companion. `npm run verify:certifications` proves that registry matches current source availability and capability evidence; it does not grant release clearance. `npm run gate:certifications` is the blocking release command and fails until every discovered cartridge is certified. Regenerate intentional registry changes with `npm run write:certifications`.
 
+L3/L4 evidence is bound to both a behavioral cartridge SHA-256 and `npm run hash:runtime`. The cartridge hash covers tutoring content but excludes review-only `i18n.fr_complete`, provenance, and review-evidence metadata; changing actual English/French content still invalidates it. The runtime hash follows the transitive local-import graph from the server and simulator/report entrypoints, plus provider configuration and dependency lock state. Unrelated authoring-tool changes do not stale behavioral evidence; any reachable runtime/evaluator change does.
+
+The server publishes its startup runtime hash at `/api/health`. Before any provider call, the simulator compares that value with its worktree hash and refuses a missing or mismatched server. Saved reports carry `tutor_runtime_sha256`, and registration rejects reports without an exact current match. Restart the server after every runtime change.
+
+Register a saved simulator report without hand-editing certification manifests:
+
+```bash
+npm run register:behavior -- --level l3 --artifact student-engine/results/<targeted>.json
+npm run register:behavior -- --level l4 --artifact student-engine/results/<core>.json
+```
+
+The command validates run count, cartridge, locale, provider, and canonical L4 personas; derives completion/survey status; and binds artifact, cartridge, and runtime hashes atomically. A failing artifact requires an explicit `--failure` summary. Use `--dry-run` to inspect the resulting manifest.
+
+Plan the current certification queue without using a provider:
+
+```bash
+npm run certify:queue
+```
+
+For an explicitly authorized cartridge, run its resumable sequential cycle with `npm run certify:queue -- --execute --question <id>`. It runs targeted challenger L3 first, registers and regenerates the registry, then runs core-persona L4 only after L3 passes. Concurrency is fixed at 1; bank-wide execution remains an explicit outer-loop decision.
+
+French release completion is evidence-based, not a boolean flip. `npm run review:fr:plan` reports every provenance field still awaiting review. A human approval JSON must name the cartridge, current behavioral SHA-256, reviewer/date, `APPROVED` decision, and every reviewed provenance path. Store it under `data/certification/french-review/`, then register it with `npm run register:fr-review -- --cartridge <id> --evidence <review.json>`. The release audit requires all provenance records reviewed and verifies the repository-backed approval artifact hash.
+
 ### Checkpoint Recovery
 
 Complex concepts can define `recovery_scaffold` as a bilingual `{en, fr}` field. MAESTRO uses it when the active concept is still blocked and the student reply does not advance the graph or match a specific misconception. Keep this scaffold short: name the current checkpoint, correct the direction, and ask for one next micro-action. Do not use it as a keyword bucket or as a final-answer reveal.
@@ -149,9 +174,9 @@ Each cartridge has one of three diagram configurations:
 |---|---|---|
 | **Crafted SVG** | Geometry, charts, data tables | Inline vector diagram traced from the source exam |
 | **Source image** | Complex figures that are not practical to trace | PNG extracted directly from the official exam booklet |
-| **Formula mode** | Algebra-only questions (13 total) | No diagram panel — enhanced formula rendering instead |
+| **Formula mode** | Questions where no source-faithful visual is needed (14 total) | No diagram panel — prompt-focused rendering instead |
 
-MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagram would add nothing — the problem is a pure algebraic expression. These questions display the formula at a larger size with generous spacing.
+MAESTRO has 14 **formula-mode** questions (5 in Sec 3, 9 in Sec 4) where a diagram would add nothing or where the source contains only formula/table content. These questions display the prompt without a diagram panel.
 
 ---
 
@@ -161,8 +186,8 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 
 | ID | Title | Topic | Format | Concepts |
 |---|---|---|---|:---:|
-| s3q01 | Statistical Distribution | Statistics | MC | 6 |
-| s3q02 | Polynomial Expansion | Algebra | MC | 6 |
+| s3q01 | Statistical Distribution | Statistics | MC | 7 |
+| s3q02 | Polynomial Expansion | Algebra | MC | 9 |
 | s3q03 | Exponent Simplification | Algebra | MC | 5 |
 | s3q04 | Two Triangles — Pythagorean | Geometry | MC | 5 |
 | s3q05 | Rectangular Prism Surface Area | Geometry | MC | 5 |
@@ -178,7 +203,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s3q15 | The Water Tank | Linear Relations | Short | 5 |
 | s3q16 | Birdhouse Painting | Geometry | Long | 6 |
 | s3q17 | Renting a School Bus | Linear Relations | Long | 6 |
-| s3q18 | Algebraic Expressions A−B+2C | Algebra | Long | 5 |
+| s3q18 | Algebraic Expressions A−B+2C | Algebra | Long | 13 |
 | s3q19 | Statistical Choices | Statistics | Long | 16 |
 | s3q20 | Trapezoidal Park — Grass Cost | Geometry | Long | 6 |
 
@@ -189,7 +214,7 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s4q01 | Perpendicular Lines | Linear Relations | MC | 7 |
 | s4q02 | Correlation Ordering | Statistics | MC | 4 |
 | s4q03 | Binomial Square | Algebra | MC | 4 |
-| s4q04 | Interval of Increase | Algebra | MC | 4 |
+| s4q04 | Interval of Increase | Algebra | MC | 3 |
 | s4q05 | Rational Expression | Algebra | MC | 7 |
 | s4q06 | Sine Law — Angle | Trigonometry | MC | 6 |
 | s4q07 | Quadratic Inequality | Algebra | MC | 6 |
@@ -202,11 +227,11 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 | s4q14 | Quadratic from Constraints | Algebra | Short | 8 |
 | s4q15 | Slope Perpendicular | Geometry | Short | 6 |
 | s4q16 | Semi-Linear System | Composite | Short | 7 |
-| s4q17 | Trapezoid Area | Geometry | Long | 6 |
-| s4q18 | Comparing Triangle Areas | Geometry | Long | 7 |
+| s4q17 | Trapezoid Area | Geometry | Long | 9 |
+| s4q18 | Comparing Triangle Areas | Geometry | Long | 9 |
 | s4q19 | Series of Quadratics | Algebra | Long | 7 |
 | s4q20 | Area + Perimeter System | Algebra | Long | 7 |
-| s4q21 | Equivalent Figures | Algebra | Long | 7 |
+| s4q21 | Equivalent Figures | Algebra | Long | 10 |
 | s4q22 | Perimeter From Area | Algebra | Long | 5 |
 | s4q23 | Game of Chance | Algebra | Long | 5 |
 | s4q24 | Rational Equation | Algebra | Long | 9 |
@@ -220,19 +245,138 @@ MAESTRO has 13 **formula-mode** questions (5 in Sec 3, 8 in Sec 4) where a diagr
 |---|---|
 | Total cartridges | 47 |
 | Production-visible cartridges | 47 by default |
-| Total concepts | 309 |
+| Total concepts | 312 |
 | Average concepts per question | 6.6 |
 | Min / Max concepts | 3 / 16 (s4q04 / s3q19) |
-| Total solution steps | 447 |
+| Total solution steps | 445 |
 | Average solution steps | 9.5 |
-| Formula-mode questions | 13 (5 Sec 3, 8 Sec 4) |
-| Questions with SVG diagrams | 34 |
+| Formula-mode questions | 14 (5 Sec 3, 9 Sec 4) |
+| Questions with SVG diagrams | 33 |
 | Questions with source images | 0 |
 
 ---
 
 ## Adding a New Cartridge
 
-Drop a valid JSON cartridge file into `data/cartridges/sec3/` or `data/cartridges/sec4/` and restart the server. MAESTRO auto-discovers all cartridges at startup.
+Drop a valid JSON cartridge file into a level directory and restart the server. MAESTRO auto-discovers all cartridges at startup. Release-critical compiler, capability, L1, L2, and certification gates use the same level-agnostic discovery contract.
 
 Adding a new level (e.g., Sec 5) is just creating the folder `data/cartridges/sec5/` and dropping JSON files inside — no code changes needed.
+
+The strict ingestion compiler rejects incomplete tutoring content before the runtime cache changes. In addition to graph integrity, every production cartridge must provide:
+
+- a version, stable question ID/type, final answer, and non-empty solution path;
+- English and French title, problem, strategy, solution steps, and intro hook;
+- English and French leakage patterns;
+- for every concept: bilingual description, accepted evidence, and formula explanation.
+
+Declared validators are also compiled, not trusted blindly. Unknown structural/rational validator types, non-numeric expected values, negative/invalid tolerances, and invalid regular expressions fail ingestion. This prevents a misspelled or cartridge-specific validator from silently falling back to weak language matching.
+
+Then run the insertion pipeline:
+
+```bash
+npm run verify:cartridges
+npm run verify:capabilities
+npm run verify:l1
+npm run verify:l2
+npm run write:certifications
+npm run gate:certifications
+```
+
+The first five commands prove structure and deterministic tutoring behavior and update the evidence registry. The final release gate remains red until source evidence plus required L3/L4 behavioral evidence exists for the new cartridge.
+
+Start a draft without copying an old question:
+
+```bash
+npm run create:cartridge -- --level sec5 --id s5q01
+```
+
+The command refuses overwrites and paths outside `data/cartridges/`. Its `TODO` markers intentionally fail strict compilation, so a draft cannot become production-visible by accident. Replace them with source-backed content and complete the graph before running the pipeline. Use `--dry-run` to preview JSON without writing.
+
+For normal authoring, prefer the smaller versioned blueprint format over editing runtime JSON. A blueprint contains problem metadata plus an ordered `steps` array. Each step supplies its bilingual learning claim, accepted evidence, explanation, optional dependencies, and declarative validators. Missing `depends_on` defaults to the previous step; roots become `BLOCKED` and dependent steps become `UNLIT` automatically.
+
+First extract a reproducible review packet from PDF, DOCX, Markdown, or text sources:
+
+```bash
+npm run extract:sources -- \
+  --prompt path/to/booklet.pdf --prompt-page 14 --prompt-locator "question text" \
+  --solution path/to/solutions.docx --solution-locator "question heading"
+```
+
+The command emits bounded source text, paths, locators, and SHA-256 hashes without interpreting the mathematics. Review the packet, then author the bilingual pedagogy and solution steps in the blueprint. A source packet is explicitly `UNREVIEWED_SOURCE_PACKET`; extraction never grants L0.
+
+After reviewing the extracted text, create a provenance-bound blueprint draft:
+
+```bash
+npm run create:blueprint -- --from packet.json --id s5q01 --level sec5 --reviewed --output s5q01.blueprint.json
+```
+
+The explicit `--reviewed` boundary prevents an unattended extraction from being treated as authored content. The generated draft intentionally contains `TODO` pedagogy, translation, evidence, and answer fields, so strict compilation rejects it until those judgments are completed.
+
+```bash
+npm run build:cartridge -- \
+  --from path/to/blueprint.json \
+  --output data/cartridges/sec5/s5q01.json
+```
+
+The builder compiles the generated cartridge under the strict production contract before writing, refuses path escapes and overwrites, supports `--dry-run`, and supports `--check` for source/generated drift. It also executes authored evidence through the canonical dispatcher in English and French and rejects unrelated evidence before writing.
+
+Run the complete read-only readiness gate before writing:
+
+```bash
+npm run check:onboarding -- --from path/to/blueprint.json
+```
+
+It repeats strict compilation and bilingual evidence execution, verifies both source bindings, and rejects cartridge ID, target-path, source-hash, or L0 manifest collisions. `READY_FOR_INSERTION` means the input is safe to insert; it does not claim human source review or L3/L4 certification.
+
+After review, insert the compiled cartridge and its pending L0 registration as one rollback-safe transaction:
+
+```bash
+npm run insert:cartridge -- --from path/to/blueprint.json --dry-run
+npm run insert:cartridge -- --from path/to/blueprint.json
+```
+
+The command reruns readiness, stages both outputs, regenerates capability/L1/L2/certification evidence, runs every deterministic cartridge gate, and restores the cartridge, manifest, and generated evidence if any step fails. It never marks source review or behavioral certification as passed.
+
+Blueprints require `source_provenance.prompt` and `source_provenance.solution`, each with a repository path and precise locator. The builder requires both files to exist, computes their SHA-256 digests, and embeds the bindings in generated JSON. `--allow-unbound-source` exists only for synthetic fixtures. See `scripts/fixtures/cartridge-blueprint-example.json` for an executable Sec 5 example.
+
+Register the generated cartridge for L0 review without duplicating paths, locators, or hashes:
+
+```bash
+npm run register:source -- --cartridge data/cartridges/sec5/s5q01.json
+```
+
+This verifies the embedded hashes, refuses duplicate IDs or conflicting source hashes, and atomically adds `PENDING_REVIEW` prompt and solution records to `data/certification/source-certification.json`. Use `--dry-run` to inspect the complete resulting manifest first. Human/source-aware comparison still changes those records to `PASS` or adjudicated `FAIL`; registration does not pretend review occurred.
+
+For reusable mathematical reasoning, prefer the unified array contract:
+
+```json
+"evidence_validations": [
+  { "type": "product_formula", "factors": ["1/2", "base", "height"], "result": "area" }
+]
+```
+
+Supported types currently are `sine_law`, `trig_ratio`, `product_formula`, `solve_relation`, `factored_fraction`, `expression_equivalence`, `equation_equivalence`, `relation_equivalence`, and `quantity_claims`. The canonical dispatcher executes them; the compiler rejects unknown types. Multiple declarations are allowed. Legacy `proportion_validation` and `rational_form_validation` fields remain compatibility adapters for shipped cartridges, not the preferred authoring shape.
+
+`equation_equivalence` proves mathematical equivalence by default. If the learning claim specifically requires standard zero form, add `"required_form": "zero_side"`; an equivalent equation with neither side equal to zero then remains insufficient.
+
+For a checkpoint requiring a fully reduced authored factorization, use `expression_equivalence` with `"required_form": "authored_factorization"` and `accepted_forms`. Algebraic equivalence still applies, but a partially factored equivalent form cannot complete the step.
+
+Use `evidence_implications` when correct downstream evidence logically proves an omitted prerequisite. Each `{child, parent}` is compiler-checked: both concepts must exist and the child must depend on the parent. This lets a student who validly combines steps advance without weakening either concept’s direct evidence contract.
+
+Use algebraic equivalence for expansion, factoring, simplification, and rearrangement checkpoints:
+
+```json
+{
+  "type": "expression_equivalence",
+  "expected": "x^2 + 2x + 1",
+  "variables": ["x"]
+}
+```
+
+The validator compares the student expression at several deterministic assignments. It accepts reordered terms, factored/expanded equivalents, implicit multiplication, and Unicode powers while rejecting unsupported tokens and non-equivalent expressions. If the message contains `=`, the rightmost expression is checked. Keep the student checkpoint to one equation/expression; prose-heavy semantic claims belong to another validator family.
+
+Use `equation_equivalence` for equation setup, simplification, and solving checkpoints. It compares `left − right` residuals at deterministic assignments and accepts nonzero scalar multiples, so `x + 2 = 5` is recognized as equivalent to `2x + 4 = 10`. It rejects changed solution sets and requires exactly one equation without prose.
+
+Use `relation_equivalence` for one-variable inequalities. It compares truth values across fixed probes plus every declared numeric boundary and nearby points. Equivalent rearrangements pass; reversed direction and strict/non-strict boundary drift fail.
+
+Use `quantity_claims` when one concept requires several labeled values. Each claim declares bilingual aliases, an expected number, and optional tolerance. Every claim must be present and correct; a partial list does not advance the graph. This is appropriate for quartiles, grouped results, coordinates, dimensions, and other compound numeric conclusions.

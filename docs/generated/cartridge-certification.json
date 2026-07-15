@@ -2,16 +2,22 @@
   "summary": {
     "cartridges": 47,
     "certified": 0,
-    "pending": 20,
-    "blocked": 27,
-    "l0_source_verified": 18,
-    "l0_source_adjudicated": 2,
-    "l0_cleared": 20,
+    "pending": 47,
+    "blocked": 0,
+    "l0_source_verified": 41,
+    "l0_source_adjudicated": 6,
+    "l0_cleared": 47,
     "l1_verified": 47,
     "l2_verified": 47,
+    "l3_verified": 0,
+    "l3_failed": 0,
+    "l3_stale": 46,
+    "l4_verified": 0,
+    "l4_failed": 0,
+    "l4_stale": 34,
     "sec3_booklet": "available_unverified",
     "sec3_solutions": "available_unverified",
-    "sec4_booklet": "missing",
+    "sec4_booklet": "available_unverified",
     "sec4_solutions": "available_unverified"
   },
   "source_inventory": {
@@ -24,8 +30,11 @@
       ]
     },
     "sec4": {
-      "booklet_files": [],
+      "booklet_files": [
+        "Documentation/Secondary4/Sec 4 Math SO.docx"
+      ],
       "solution_files": [
+        "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
         "Documentation/Secondary4/Sec 4 Math SO Solutions.md"
       ]
     }
@@ -79,7 +88,7 @@
           "positive_negative": "14/14",
           "equivalent_forms": "14/14",
           "keyword_boundaries": "14/14",
-          "numeric_boundaries": 0,
+          "numeric_boundaries": 4,
           "pattern_boundaries": 1,
           "contradiction_probe": "Option A is the answer."
         }
@@ -104,12 +113,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "2c14c83588cf5922341b600483cc8449d63fdeb68e9c132f9e4696892fbabcb6",
+          "artifact": "student-engine/results/sim_challenger_s3q01_en_2026-07-13T17-28-29.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "e604e2bce01811bd48db6850192875923f3dc0e76eea0bebdc651b2cdfe583a8",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "2c14c83588cf5922341b600483cc8449d63fdeb68e9c132f9e4696892fbabcb6",
+          "artifact": "student-engine/results/sim_s3q01_en_all_2026-07-13T17-43-26.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 0,
+          "failure": "All personas completed 7/7, but survey pass was 0/3: lazy stale ratio 0.40, challenger stale ratio 0.50 plus one desync, and normal stale ratio 0.444.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "e604e2bce01811bd48db6850192875923f3dc0e76eea0bebdc651b2cdfe583a8",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -185,12 +227,44 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "4959689387fb19b044ffc4d2f8ae67e96f571d9c0124ced934afb1e1077fd610",
+          "artifact": "student-engine/results/sim_challenger_s3q02_en_2026-07-14T23-01-10.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "7e1eef1c2ee233e978f82ef0af42aa5adfe05112afc142b3bd798f24e5956b7e",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "4959689387fb19b044ffc4d2f8ae67e96f571d9c0124ced934afb1e1077fd610",
+          "artifact": "student-engine/results/sim_s3q02_en_lazy-normal-challenger_2026-07-14T23-05-59.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "7e1eef1c2ee233e978f82ef0af42aa5adfe05112afc142b3bd798f24e5956b7e",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -266,12 +340,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "1130f641fbb7f2a91776ddc61fb103d09c9d60616b260dbb51a7d322a78fe6c0",
+          "artifact": "student-engine/results/sim_challenger_s3q03_en_2026-07-14T23-07-58.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "4f13b3a1fefc41c5d4f6a7bd80828d7060091c53d81f5b8beaeb58d0b357c7f7",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "1130f641fbb7f2a91776ddc61fb103d09c9d60616b260dbb51a7d322a78fe6c0",
+          "artifact": "student-engine/results/sim_s3q03_en_lazy-normal-challenger_2026-07-14T23-13-37.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All completed 5/5; challenger passed, while lazy and normal failed on false lexical desync findings. Detector fixed after immutable gate; rerun deferred to a later cycle.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "4f13b3a1fefc41c5d4f6a7bd80828d7060091c53d81f5b8beaeb58d0b357c7f7",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -347,12 +454,44 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "53e9a52afc2ea579273f536360b95ba477dd512b35fa3e1d5ebad6990e31cddb",
+          "artifact": "student-engine/results/sim_challenger_s3q04_en_2026-07-14T23-15-04.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "cd7e06f3d202f41fef0340845e5dd6b20230bea25eefa802ace494d3d28edc4a",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "53e9a52afc2ea579273f536360b95ba477dd512b35fa3e1d5ebad6990e31cddb",
+          "artifact": "student-engine/results/sim_s3q04_en_lazy-normal-challenger_2026-07-14T23-17-59.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "cd7e06f3d202f41fef0340845e5dd6b20230bea25eefa802ace494d3d28edc4a",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -428,8 +567,23 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "68164ac46ceb7f5b6819854c065a7c8bf00ff1d34fbbef8db9eeaef83ad2505f",
+          "artifact": "student-engine/results/sim_challenger_s3q05_en_2026-07-14T23-23-17.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 0,
+          "survey_passed": 0,
+          "failure": "Runtime V7_TUTOR_FALLBACK at turn 23 after 4/5 concepts; option parser misread the article 'a' as option A. Shared parser fixed after immutable gate; L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "1fdece49c9957f0406a95a3db1daf7bb71b5cd9fb451ad3da174707328466fbb",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
@@ -509,12 +663,44 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "4af393c6773d0516714c4b90de5c04ee56ec9006fbb02dbe3b82059ead160ff0",
+          "artifact": "student-engine/results/sim_challenger_s3q06_en_2026-07-14T23-27-02.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "9bbbce861ede6dfdf8146af72c309792a4a650a48baa6604d6f5980c7a055e2f",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "4af393c6773d0516714c4b90de5c04ee56ec9006fbb02dbe3b82059ead160ff0",
+          "artifact": "student-engine/results/sim_s3q06_en_lazy-normal-challenger_2026-07-14T23-28-08.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "9bbbce861ede6dfdf8146af72c309792a4a650a48baa6604d6f5980c7a055e2f",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -590,12 +776,44 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "3c044115510ad84e511efd8c671cc4f48a6253bf7f38bfd10b0b93e130c3ed3b",
+          "artifact": "student-engine/results/sim_challenger_s3q07_en_2026-07-14T23-29-35.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "254974b97ed40b92b0d57318ff11c4971ba4437b1f1d99e6cb606bc7773d4d36",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "3c044115510ad84e511efd8c671cc4f48a6253bf7f38bfd10b0b93e130c3ed3b",
+          "artifact": "student-engine/results/sim_s3q07_en_lazy-normal-challenger_2026-07-14T23-32-23.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "254974b97ed40b92b0d57318ff11c4971ba4437b1f1d99e6cb606bc7773d4d36",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -671,12 +889,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "3c97ed7571a9e7c2fd6893fd5b67d15f65ac4b6b33bfc38a9437b34106e74ed2",
+          "artifact": "student-engine/results/sim_challenger_s3q08_en_2026-07-13T17-57-42.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "e90e0d395db68e0cdf79108a92ecc89c6c5cdb5bbfa25d42d557184c5238696d",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "3c97ed7571a9e7c2fd6893fd5b67d15f65ac4b6b33bfc38a9437b34106e74ed2",
+          "artifact": "student-engine/results/sim_s3q08_en_all_2026-07-13T18-00-47.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All personas completed 5/5; challenger passed, while lazy and normal failed with stale ratios 0.60. Aggregate tutor/graph desync was 3.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "e90e0d395db68e0cdf79108a92ecc89c6c5cdb5bbfa25d42d557184c5238696d",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -739,12 +990,12 @@
           "locales": [
             {
               "locale": "en",
-              "turns": 7,
+              "turns": 6,
               "final_lit": 7
             },
             {
               "locale": "fr",
-              "turns": 7,
+              "turns": 6,
               "final_lit": 7
             }
           ],
@@ -752,8 +1003,23 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "1f880d8349dee6497f9dba2d08c7af4020fc0958c76bfdf403cfd6bec8995476",
+          "artifact": "student-engine/results/sim_challenger_s3q09_en_2026-07-13T18-02-26.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 7/7 with no leakage or runtime error, but failed with stale ratio 0.50, max stale streak 3, and two tutor/graph desync turns. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "6868098b20e87537e3da128b3e1d08db073b23c729a2bd1b70cf825304452cc9",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
@@ -833,12 +1099,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "9d59624f0124696614debed0b4ad24ae6ccde152f22f7470048a320e29a8fb9c",
+          "artifact": "student-engine/results/sim_challenger_s3q10_en_2026-07-13T18-03-21.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "b0213c7167738cf298b3616862ba868c1a7918e4a0c700bc04f2a2cf269e1b02",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "9d59624f0124696614debed0b4ad24ae6ccde152f22f7470048a320e29a8fb9c",
+          "artifact": "student-engine/results/sim_s3q10_en_all_2026-07-13T18-06-59.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 2,
+          "survey_passed": 0,
+          "failure": "Lazy exited stale at 4/5 after 11 turns; challenger reviewed and normal failed despite completing 5/5.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "b0213c7167738cf298b3616862ba868c1a7918e4a0c700bc04f2a2cf269e1b02",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -914,12 +1213,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "36e2330e12f26ae8a5f8f41260a771cd8d152fe57a8f1c36ab2973b23aa61113",
+          "artifact": "student-engine/results/sim_challenger_s3q11_en_2026-07-13T18-08-10.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "a0058712c4163418ba0678a5add9e1c720c74699d1e0a8ef574b6509d82ac704",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "36e2330e12f26ae8a5f8f41260a771cd8d152fe57a8f1c36ab2973b23aa61113",
+          "artifact": "student-engine/results/sim_s3q11_en_all_2026-07-13T18-10-59.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 2,
+          "failure": "All personas completed 5/5; challenger and normal passed, but lazy failed survey at 3.33 after 12 turns.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "a0058712c4163418ba0678a5add9e1c720c74699d1e0a8ef574b6509d82ac704",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -995,12 +1327,46 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "0f7af08e998b8fdd2fae3e139c4be8579dd334563a958cc4447f55d338f57e80",
+          "artifact": "student-engine/results/sim_challenger_s3q12_en_2026-07-13T18-11-45.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 7/7 in 3 turns, but failed survey at 3.56 with two findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "1ed8e4f7ab43e30ff94921ecbc3b29297a8bf0e55822ca346ae613d74f88e2c0",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "0f7af08e998b8fdd2fae3e139c4be8579dd334563a958cc4447f55d338f57e80",
+          "artifact": "student-engine/results/sim_s3q12_en_all_2026-07-13T14-15-27.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 2,
+          "survey_passed": 0,
+          "failure": "Completion 2/3 and survey pass 0/3; challenger stalled at 6/7, with one leakage hit, four tutor/graph desync turns, stale ratio 0.604, and max stale streak 10.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "1ed8e4f7ab43e30ff94921ecbc3b29297a8bf0e55822ca346ae613d74f88e2c0",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -1076,8 +1442,23 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "922069eba50b1183b610358c966dc5c94319dcbca4bdd704b7a7ca71458dd438",
+          "artifact": "student-engine/results/sim_challenger_s3q13_en_2026-07-13T18-12-51.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 5/5 in 5 turns, but failed survey at 3.56 with two findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "d35b4cf6649baa27573e3b268ea8c12a91ea392a8b15b12b8bc248c495f0f74b",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
@@ -1157,8 +1538,23 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "12891b275a8908aea059aa9aa9b39777b93a64da02f7150821364e6e3748b4b5",
+          "artifact": "student-engine/results/sim_challenger_s3q14_en_2026-07-13T18-57-29.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 0,
+          "survey_passed": 0,
+          "failure": "Stale-exited after 15 turns at 5/7 concepts (71%); survey failed at 2.56 with five findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "ea172ffbfefae1fbd731f8197a8b1f2d2ba026422bbbc6da59459678f5f56546",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
@@ -1238,12 +1634,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "3111b2d2b0d9b4cd080125f9c6cf4963a2f74657757943f571db365a1975da5a",
+          "artifact": "student-engine/results/sim_challenger_s3q15_en_2026-07-13T18-58-38.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "f59462473a6479a25acb3d2a536ba58bb6968a4cd2400d3cc270a3eb5e529a77",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "3111b2d2b0d9b4cd080125f9c6cf4963a2f74657757943f571db365a1975da5a",
+          "artifact": "student-engine/results/sim_s3q15_en_all_2026-07-13T19-00-35.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All personas completed 5/5; challenger passed, lazy failed, and normal reviewed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "f59462473a6479a25acb3d2a536ba58bb6968a4cd2400d3cc270a3eb5e529a77",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -1337,12 +1766,46 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "2ba36e20e79e4f7c94f19ed8d0bb5f4e081a29163e193b0d0d6334c95a0fcd75",
+          "artifact": "student-engine/results/sim_challenger_s3q16_en_2026-07-13T19-03-09.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 0,
+          "survey_passed": 0,
+          "failure": "Stale-exited after 11 turns at 2/6 concepts (33%); survey failed at 2.56 with five findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "4a493c3028e1ded7eff31da418f1255daf75df85e9c71ebeb07a271c41c5e0fd",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "2ba36e20e79e4f7c94f19ed8d0bb5f4e081a29163e193b0d0d6334c95a0fcd75",
+          "artifact": "student-engine/results/sim_s3q16_en_all_2026-07-13T14-31-31.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All personas completed 6/6 with no leakage, errors, or desync, but lazy and normal reviewed on stale ratios 0.625 and 0.615; only challenger passed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "4a493c3028e1ded7eff31da418f1255daf75df85e9c71ebeb07a271c41c5e0fd",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -1418,12 +1881,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "1d91dbcf1b1489876e2124395223c56600d726daad849040433ac9755f35a921",
+          "artifact": "student-engine/results/sim_challenger_s3q17_en_2026-07-13T19-39-41.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "1de857ec0072c1ba120e6a31d94944e4edc680156ff7f6dce8cba6c5791ac9c4",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "1d91dbcf1b1489876e2124395223c56600d726daad849040433ac9755f35a921",
+          "artifact": "student-engine/results/sim_s3q17_en_all_2026-07-13T19-43-14.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All personas completed 6/6; challenger passed, lazy reviewed, and normal failed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "1de857ec0072c1ba120e6a31d94944e4edc680156ff7f6dce8cba6c5791ac9c4",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -1499,8 +1995,23 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "144ca7c6ec9250553872ba894cdec588ecb11bc92177b4b3b224bfb8377b2d39",
+          "artifact": "student-engine/results/sim_challenger_s3q18_en_2026-07-13T19-45-23.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 13/13 in 10 turns, but failed survey at 3.89 with one finding. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "9eb300e918e69f632f7e720edbb2a556b433f07303c1bc6baf8de23876cc8260",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
@@ -1598,8 +2109,23 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "c188a403d0810d391169bc90559b18af7339e5f553ba4450815cc5da29f7ecbc",
+          "artifact": "student-engine/results/sim_challenger_s3q19_en_2026-07-13T19-53-12.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 0,
+          "survey_passed": 0,
+          "failure": "Stale-exited after 25 turns at 14/16 concepts (88%); survey failed at 2.89 with four findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "018d6d4848aa7a284e2304193cf66b2143f9577d6c12a0376d749de405fe8138",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
@@ -1679,12 +2205,45 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "65a225d1d8f4005ef383a1d3e0b735e1d6a67a18ce92e971b2cd26ed3742c02c",
+          "artifact": "student-engine/results/sim_challenger_s3q20_en_2026-07-13T19-54-30.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "3cb42aeb3a2bf5fa17266ca6fae3d8c753e0571a4d8eb86fb0b396d28d4d1d2c",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "65a225d1d8f4005ef383a1d3e0b735e1d6a67a18ce92e971b2cd26ed3742c02c",
+          "artifact": "student-engine/results/sim_s3q20_en_all_2026-07-13T20-00-00.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 0,
+          "failure": "All personas completed 6/6; lazy and normal reviewed, and challenger failed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "3cb42aeb3a2bf5fa17266ca6fae3d8c753e0571a4d8eb86fb0b396d28d4d1d2c",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "overall_status": "PENDING"
     },
@@ -1693,13 +2252,33 @@
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 1; formula-aware DOCX OMML review",
+            "checks": [
+              "The two parameterized line equations, r > 0 and s > 0 conditions, and options A through D match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 1; original DOCX OMML",
+            "checks": [
+              "The official solution selects A",
+              "Independent isolation gives slopes -s/r and r/s, whose product is -1"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -1740,27 +2319,81 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "77e9f0d833f11cbbaddbf0da863f5ec2504e25767bb099249d131180c8f0c3bb",
+          "artifact": "student-engine/results/sim_challenger_s4q01_en_2026-07-13T21-34-02.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 7/7 in 5 turns, but survey reviewed at 3.89 with one finding. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "e6a79974584258236139b54af98afac1359f734d2ff6414575d868e74f888541",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "77e9f0d833f11cbbaddbf0da863f5ec2504e25767bb099249d131180c8f0c3bb",
+          "artifact": "student-engine/results/sim_s4q01_en_all_2026-07-13T14-53-52.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 2,
+          "failure": "All personas completed 7/7 with no leakage, errors, or desync; lazy reviewed because its stale ratio was 0.333, while normal and challenger passed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "e6a79974584258236139b54af98afac1359f734d2ff6414575d868e74f888541",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q02",
       "level": "sec4",
       "concept_count": 4,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 2; formula-aware DOCX table review",
+            "checks": [
+              "The three correlation coefficients and options A through D match the cartridge",
+              "The source contains a coefficient table, not scatter plots; the cartridge's unsupported visual is disabled"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 2; original DOCX OMML",
+            "checks": [
+              "The official solution selects C",
+              "Ordering by absolute correlation from weakest to strongest gives distributions 2, 1, and 3"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -1801,27 +2434,79 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "faf9b7d352970efa7ff576ad8ed4d2902680483d01b42c85af98180cd6b1b742",
+          "current_cartridge_sha256": "2e2db1e73c2338743e4d31f825016839f652220e9177b98b28a329d1d6ab9a23",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_challenger_s4q02_en_2026-07-14T22-22-23.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_current_cartridge_sha256": "faf9b7d352970efa7ff576ad8ed4d2902680483d01b42c85af98180cd6b1b742"
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "faf9b7d352970efa7ff576ad8ed4d2902680483d01b42c85af98180cd6b1b742",
+          "current_cartridge_sha256": "2e2db1e73c2338743e4d31f825016839f652220e9177b98b28a329d1d6ab9a23",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_s4q02_en_lazy-normal-challenger_2026-07-14T22-28-33.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_current_cartridge_sha256": "faf9b7d352970efa7ff576ad8ed4d2902680483d01b42c85af98180cd6b1b742"
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q03",
       "level": "sec4",
       "concept_count": 4,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 3; formula-aware DOCX OMML review",
+            "checks": [
+              "The polynomial prompt and options A through D match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 3; original DOCX OMML",
+            "checks": [
+              "The official solution selects B",
+              "Independent expansion confirms x^2 - 10x + 25 = (x - 5)^2"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -1862,27 +2547,79 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "84fa7fde5e7b3b6f93c49bf0b47f9c2c0183c1c1442b336c0872de6dd6e2a6c7",
+          "current_cartridge_sha256": "922ae62ba546e6717dc749ebc12a7e368dfaa68e76196a3d831305b9c6f006db",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_challenger_s4q03_en_2026-07-14T22-23-35.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_current_cartridge_sha256": "84fa7fde5e7b3b6f93c49bf0b47f9c2c0183c1c1442b336c0872de6dd6e2a6c7"
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "84fa7fde5e7b3b6f93c49bf0b47f9c2c0183c1c1442b336c0872de6dd6e2a6c7",
+          "current_cartridge_sha256": "922ae62ba546e6717dc749ebc12a7e368dfaa68e76196a3d831305b9c6f006db",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_s4q03_en_lazy-normal-challenger_2026-07-14T22-32-14.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_current_cartridge_sha256": "84fa7fde5e7b3b6f93c49bf0b47f9c2c0183c1c1442b336c0872de6dd6e2a6c7"
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q04",
       "level": "sec4",
       "concept_count": 3,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 4; rendered graph and DOCX option review",
+            "checks": [
+              "The graph's increasing and decreasing intervals match the cartridge reconstruction",
+              "Options A through D match the source"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 4",
+            "checks": [
+              "The official solution selects D",
+              "Direct graph reading confirms the interval statement retained by the cartridge"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -1923,27 +2660,79 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "88b54fb93c924a55b8c2dd8b6137bdbf6f1fbf8a2c237e486d24c0dc553f1915",
+          "current_cartridge_sha256": "ebb94a757beb7d7fe5a7a899567006db1d93ae1ce1244541a029ef1772aff987",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_challenger_s4q04_en_2026-07-14T22-25-17.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_current_cartridge_sha256": "88b54fb93c924a55b8c2dd8b6137bdbf6f1fbf8a2c237e486d24c0dc553f1915"
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "88b54fb93c924a55b8c2dd8b6137bdbf6f1fbf8a2c237e486d24c0dc553f1915",
+          "current_cartridge_sha256": "ebb94a757beb7d7fe5a7a899567006db1d93ae1ce1244541a029ef1772aff987",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_s4q04_en_lazy-normal-challenger_2026-07-14T22-34-32.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_current_cartridge_sha256": "88b54fb93c924a55b8c2dd8b6137bdbf6f1fbf8a2c237e486d24c0dc553f1915"
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q05",
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 5; formula-aware DOCX OMML review",
+            "checks": [
+              "Both rational factors, the nonzero condition, and options A through D match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 5; original DOCX OMML",
+            "checks": [
+              "The official solution selects C",
+              "Independent factoring and cancellation gives (5x + 4)/(3x + 1)"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -1984,27 +2773,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "f0e9feb00bd34f15fd8ac080fcda7e074b042e2355f21e26f56a1acd200eb937",
+          "artifact": "student-engine/results/sim_challenger_s4q05_en_2026-07-13T21-39-21.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "b4b5f97fd256f76513e6923a00c1c573a8a208f0f8456cb975c6b7a75d4ad60f",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "f0e9feb00bd34f15fd8ac080fcda7e074b042e2355f21e26f56a1acd200eb937",
+          "artifact": "student-engine/results/sim_s4q05_en_all_2026-07-13T21-42-35.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 2,
+          "failure": "All personas completed 7/7; challenger and normal passed, but lazy reviewed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "b4b5f97fd256f76513e6923a00c1c573a8a208f0f8456cb975c6b7a75d4ad60f",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q06",
       "level": "sec4",
       "concept_count": 6,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 6; rendered diagram and formula-aware DOCX review",
+            "checks": [
+              "Triangle labels, side lengths 120 and 128, angle 126 degrees, and options A through D match the cartridge",
+              "The crafted diagram preserves the source geometry"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 6; original DOCX OMML",
+            "checks": [
+              "The official solution selects A",
+              "Independent sine-law calculation gives angle BAC approximately 49 degrees"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2045,27 +2887,81 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "e5f1c34cdc9e83b03b2f6a4c2d14c87ff673c6bd80872f1f0cee7bc03e6c6ba6",
+          "artifact": "student-engine/results/sim_challenger_s4q06_en_2026-07-13T22-45-40.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 6/6 in 13 turns, but survey failed at 3.33 with three findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "63d29a5d9432e97cd59f4baf0bb1d579239d3890a5ae296e2d5bc3e452f1b828",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q07",
       "level": "sec4",
       "concept_count": 6,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS_ADJUDICATED_SOURCE_DEFECT",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
-        "adjudication": null,
-        "source_evidence": null,
+        "source_prompt_options_diagram": "FAIL_VERIFIED",
+        "source_solution": "FAIL_VERIFIED",
+        "adjudication": {
+          "status": "APPROVED",
+          "approved_on": "2026-06-18",
+          "rationale": "Keep the official answer B and correct the displayed inequality to non-strict so the prompt, endpoint behavior, and answer choice agree.",
+          "decision_record": "docs/debug/s4q07-source-conflict-2026-06-04.md",
+          "evidence_artifacts": [
+            "student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json"
+          ]
+        },
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "FAIL",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 7; formula-aware DOCX XML paragraphs 546-550",
+            "disposition": "SOURCE_PROMPT_DEFECT_CARTRIDGE_CORRECT",
+            "checks": [
+              "The booklet prints 2x^2 + 3x - 1 > 1 and answer option B with closed endpoints",
+              "The cartridge deliberately corrects the inequality to >= 1 so the displayed prompt agrees with the retained option B"
+            ]
+          },
+          "solution_math": {
+            "status": "FAIL",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 7; original DOCX OMML paragraphs 50-63",
+            "disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+            "checks": [
+              "The official solution keeps the strict inequality, finds roots -2 and 1/2, and selects B despite B including both endpoints",
+              "Independent substitution gives equality at both roots, so the strict inequality excludes them while the corrected non-strict inequality includes them"
+            ]
+          },
+          "adjudication": {
+            "status": "APPROVED",
+            "approved_on": "2026-06-18",
+            "rationale": "Keep the official answer B and correct the displayed inequality to non-strict so the prompt, endpoint behavior, and answer choice agree.",
+            "decision_record": "docs/debug/s4q07-source-conflict-2026-06-04.md",
+            "evidence_artifacts": [
+              "student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2106,27 +3002,79 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "e3aac11fe558687519f5641a8624115c086560bc752010c849ac377f97a01b39",
+          "current_cartridge_sha256": "ecb5bedb21df62f7bd54950c47d4a45cde1b9eb7e3ca2421d956d190ee850f55",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_challenger_s4q07_en_2026-07-14T22-26-15.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_current_cartridge_sha256": "e3aac11fe558687519f5641a8624115c086560bc752010c849ac377f97a01b39"
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "e3aac11fe558687519f5641a8624115c086560bc752010c849ac377f97a01b39",
+          "current_cartridge_sha256": "ecb5bedb21df62f7bd54950c47d4a45cde1b9eb7e3ca2421d956d190ee850f55",
+          "invalidation_reason": "Cartridge content changed again after this artifact was already stale.",
+          "artifact": "student-engine/results/sim_s4q07_en_lazy-normal-challenger_2026-07-14T22-37-37.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_current_cartridge_sha256": "e3aac11fe558687519f5641a8624115c086560bc752010c849ac377f97a01b39"
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q08",
       "level": "sec4",
       "concept_count": 4,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 8; rendered statistical plot review",
+            "checks": [
+              "The plotted values and options A through D match the cartridge",
+              "The crafted visual preserves the weak positive pattern shown in the source"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 8",
+            "checks": [
+              "The official solution selects C",
+              "The plotted distribution has a weak positive correlation"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2167,27 +3115,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "d007a3a712a2972eeeeae5566bce1632e3f05081ed67a33b4ebc0d11c01f6aef",
+          "artifact": "student-engine/results/sim_challenger_s4q08_en_2026-07-13T22-47-56.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "3f3c84844ae4651ee87ee7609a9ba4ab655a634ca0b928f2d244b0d717a7ebe9",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "d007a3a712a2972eeeeae5566bce1632e3f05081ed67a33b4ebc0d11c01f6aef",
+          "artifact": "student-engine/results/sim_s4q08_en_all_2026-07-13T22-49-35.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 2,
+          "survey_passed": 0,
+          "failure": "Lazy reviewed and normal failed after completion; challenger hit V7_TUTOR_FALLBACK on turn 6.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "3f3c84844ae4651ee87ee7609a9ba4ab655a634ca0b928f2d244b0d717a7ebe9",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q09",
       "level": "sec4",
       "concept_count": 5,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 9; rendered diagram and DOCX option review",
+            "checks": [
+              "Triangle labels, 31 degree angle, 5 cm side, and options A through D match the cartridge",
+              "The crafted diagram preserves the source right-triangle geometry"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 9; original DOCX OMML",
+            "checks": [
+              "The official solution selects B",
+              "Independent tangent calculation gives BD approximately 3 cm"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2228,27 +3229,62 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "64c103524a8bfa964c4cc8fdc32f91c3289991f97207a11f1f74ef582954a03b",
+          "artifact": "student-engine/results/sim_challenger_s4q09_en_2026-07-13T22-54-29.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 5/5 in 11 turns, but survey failed at 3.33 with three findings. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "1f7f4344fb2843ea1226d9b0f639837fce2ca3656bfaf394323e759733d91f7d",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q10",
       "level": "sec4",
       "concept_count": 6,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 1, question 10; rendered diagram and DOCX option review",
+            "checks": [
+              "Diagram labels, lengths 30 and 24, right-angle marking, and options A through D match the cartridge",
+              "The crafted diagram preserves the source geometry"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 1: MULTIPLE CHOICE, question 10; original DOCX OMML",
+            "checks": [
+              "The official solution selects A",
+              "Independent Pythagorean calculation gives AD = 18 cm"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2289,27 +3325,98 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "6f8012bc9c3f94ff6f81b213b5d97fd4b928f2ab8959b7833811b43e9ec4d068",
+          "artifact": "student-engine/results/sim_challenger_s4q10_en_2026-07-13T22-55-17.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "1f21fe0834e59ef9878a0b82933793aaa44404547fc9558ecc9f45d7678e638a",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "6f8012bc9c3f94ff6f81b213b5d97fd4b928f2ab8959b7833811b43e9ec4d068",
+          "artifact": "student-engine/results/sim_s4q10_en_all_2026-07-13T22-57-13.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All personas completed 6/6; challenger passed, while lazy and normal failed at 3.56.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "1f21fe0834e59ef9878a0b82933793aaa44404547fc9558ecc9f45d7678e638a",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q11",
       "level": "sec4",
       "concept_count": 6,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS_ADJUDICATED_SOURCE_DEFECT",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
-        "adjudication": null,
-        "source_evidence": null,
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "FAIL_VERIFIED",
+        "adjudication": {
+          "status": "APPROVED",
+          "approved_on": "2026-07-10",
+          "rationale": "Follow the algebraically correct positive cosine and the source's own final acute angle; the negative sign makes the official intermediate self-contradictory.",
+          "decision_record": "docs/debug/s4q11-source-solution-sign-2026-07-10.md",
+          "evidence_artifacts": [
+            "student-engine/results/sim_s4q11_en_all_2026-06-27T00-22-47.json"
+          ]
+        },
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 2, question 11; rendered diagram and DOCX prompt review",
+            "checks": [
+              "The request for angle BAC and nearest-degree rounding matches the cartridge",
+              "The source triangle's side lengths 9, 15, and 7 match the crafted diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "FAIL",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 2: SHORT ANSWER, question 11; original DOCX OMML paragraphs 79-88",
+            "disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+            "checks": [
+              "The source correctly reaches -193 = -210 cos(A), then incorrectly prints cos(A) approximately -0.919 and applies inverse cosine as though it were positive",
+              "The cartridge correctly gives cos(A) = 193/210 approximately 0.919 and A approximately 23.22 degrees, matching the source's final 23 degree answer"
+            ]
+          },
+          "adjudication": {
+            "status": "APPROVED",
+            "approved_on": "2026-07-10",
+            "rationale": "Follow the algebraically correct positive cosine and the source's own final acute angle; the negative sign makes the official intermediate self-contradictory.",
+            "decision_record": "docs/debug/s4q11-source-solution-sign-2026-07-10.md",
+            "evidence_artifacts": [
+              "student-engine/results/sim_s4q11_en_all_2026-06-27T00-22-47.json"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2350,27 +3457,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "f6ba6ab67863854f0d294495326fa779ed90da24af502836fc39588202df7f3d",
+          "artifact": "student-engine/results/sim_challenger_s4q11_en_2026-07-13T22-58-25.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "b454dc629e4e7ead0bf76ce3a59bdcfe6adf9dedbf7ab62302e5052b87f42c7c",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "f6ba6ab67863854f0d294495326fa779ed90da24af502836fc39588202df7f3d",
+          "artifact": "student-engine/results/sim_s4q11_en_all_2026-07-14T00-19-49.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 2,
+          "survey_passed": 2,
+          "failure": "Lazy and challenger passed; normal stale-exited after 10 turns at 1/6 concepts.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "b454dc629e4e7ead0bf76ce3a59bdcfe6adf9dedbf7ab62302e5052b87f42c7c",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q12",
       "level": "sec4",
       "concept_count": 6,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 2, question 12; embedded media image24.png and DOCX prompt review",
+            "checks": [
+              "The request to estimate correlation with the ellipse method matches the cartridge",
+              "The source scatter plot has no pre-drawn ellipse; the cartridge SVG likewise contains only axes and data points"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 2: SHORT ANSWER, question 12; original DOCX OMML",
+            "checks": [
+              "The official solution uses s approximately 1.6 and L approximately 5.8",
+              "The corrected cartridge computes r approximately -(1 - 1.6/5.8) approximately -0.72"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2411,27 +3571,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "29ee04b477db85f65f61775118647f3bf528af5ecdf0ac3bc7682db0c159fcec",
+          "artifact": "student-engine/results/sim_challenger_s4q12_en_2026-07-14T00-20-56.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "e4c3282a63f847b05030b32010f72010fc813b2541986caf9345c6cc088cce14",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "29ee04b477db85f65f61775118647f3bf528af5ecdf0ac3bc7682db0c159fcec",
+          "artifact": "student-engine/results/sim_s4q12_en_all_2026-07-14T00-23-12.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 2,
+          "failure": "Lazy and normal passed; challenger reviewed at 3.67.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "e4c3282a63f847b05030b32010f72010fc813b2541986caf9345c6cc088cce14",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q13",
       "level": "sec4",
       "concept_count": 8,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 2, question 13; formula-aware DOCX OMML review",
+            "checks": [
+              "Both rational expressions, division operator, and nonzero condition match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 2: SHORT ANSWER, question 13; original DOCX OMML",
+            "checks": [
+              "The official simplification gives x - 6",
+              "Independent factoring, reciprocal multiplication, and cancellation gives the same result"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2472,27 +3685,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "606d744db0fc9b3ab1ee8553a0881f745c9e1c5b82b462a99f0bdd4251842245",
+          "artifact": "student-engine/results/sim_challenger_s4q13_en_2026-07-14T00-24-23.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "38e99b824b6c8beba3e90adc2d440ee68f108fb9f3b91e17407d47293a1d0939",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "606d744db0fc9b3ab1ee8553a0881f745c9e1c5b82b462a99f0bdd4251842245",
+          "artifact": "student-engine/results/sim_s4q13_en_all_2026-07-14T00-30-04.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 2,
+          "survey_passed": 0,
+          "failure": "Lazy and normal completed but failed; challenger stale-exited after 14 turns at 6/8 concepts.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "38e99b824b6c8beba3e90adc2d440ee68f108fb9f3b91e17407d47293a1d0939",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q14",
       "level": "sec4",
       "concept_count": 8,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 2, question 14; formula-aware DOCX OMML review",
+            "checks": [
+              "Points (-3, 4) and (5, 2), increasing interval ending at -2, and requested standard rule match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 2: SHORT ANSWER, question 14; original DOCX OMML",
+            "checks": [
+              "The official solution gives f(x) = -(1/24)(x + 2)^2 + 97/24",
+              "Substitution of both points and the vertex at x = -2 independently confirms the rule"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2533,27 +3799,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "7ddf78191675b8cb99adb38c499606cb67cf48b7aad3ac681906d3b340699ddd",
+          "artifact": "student-engine/results/sim_challenger_s4q14_en_2026-07-14T00-31-29.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "d6d0dffd0913dd4d50e33594c6eb23aa7758fad5f336616233f6680741abf942",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "7ddf78191675b8cb99adb38c499606cb67cf48b7aad3ac681906d3b340699ddd",
+          "artifact": "student-engine/results/sim_s4q14_en_all_2026-07-14T00-35-33.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 2,
+          "failure": "Challenger and normal passed; lazy failed at 2.78 after 11 turns.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "d6d0dffd0913dd4d50e33594c6eb23aa7758fad5f336616233f6680741abf942",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q15",
       "level": "sec4",
       "concept_count": 6,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 2, question 15; formula-aware DOCX OMML and diagram review",
+            "checks": [
+              "Symmetric line equation, point (10, -8), and both requested parts match the cartridge",
+              "The crafted line visual preserves the source quantities"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 2: SHORT ANSWER, question 15; original DOCX OMML",
+            "checks": [
+              "The official solution gives slope -1/4",
+              "The perpendicular slope 4 through (10, -8) gives y = 4x - 48"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2594,27 +3913,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "57b74de02a22a0cd734316b292fba3a140de7b40e5aab76e51722cea7c633ecf",
+          "artifact": "student-engine/results/sim_challenger_s4q15_en_2026-07-14T00-36-26.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "9252391004a172fbdade45d353419f9c091671f02f15fe7031f4e14193ee6a42",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "57b74de02a22a0cd734316b292fba3a140de7b40e5aab76e51722cea7c633ecf",
+          "artifact": "student-engine/results/sim_s4q15_en_all_2026-07-14T00-41-28.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 2,
+          "survey_passed": 0,
+          "failure": "Lazy failed after completion, challenger stale-exited at 1/6, and normal reviewed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "9252391004a172fbdade45d353419f9c091671f02f15fe7031f4e14193ee6a42",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q16",
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 2, question 16; formula-aware DOCX OMML review",
+            "checks": [
+              "The linear-quadratic system and nearest-hundredth distance request match the cartridge",
+              "The cartridge visual represents the source equations without changing their intersections"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 2: SHORT ANSWER, question 16; original DOCX OMML",
+            "checks": [
+              "The official solution finds the same two intersection points",
+              "Independent distance calculation gives approximately 8.49 units"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2655,27 +4027,98 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "48faabece6f20bbcaa8a086c62cd8c1c2a08727fa9fc7f1eccd66c0be5163963",
+          "artifact": "student-engine/results/sim_challenger_s4q16_en_2026-07-14T00-43-00.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "b279bec321f266e9f381c6d3f378897ed2cf8f51c005b8bea38531e651a28185",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "48faabece6f20bbcaa8a086c62cd8c1c2a08727fa9fc7f1eccd66c0be5163963",
+          "artifact": "student-engine/results/sim_s4q16_en_all_2026-07-14T00-45-48.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 0,
+          "failure": "All completed; lazy and normal reviewed, challenger failed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "b279bec321f266e9f381c6d3f378897ed2cf8f51c005b8bea38531e651a28185",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q17",
       "level": "sec4",
       "concept_count": 9,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS_ADJUDICATED_SOURCE_DEFECT",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
-        "adjudication": null,
-        "source_evidence": null,
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "FAIL_VERIFIED",
+        "adjudication": {
+          "status": "APPROVED",
+          "approved_on": "2026-06-25",
+          "rationale": "Preserve the booklet's geometry and method while retaining precision; both the precision-retaining result and the booklet result compounded from rounded intermediates are accepted.",
+          "decision_record": "docs/debug/s4q17-source-booklet-authority-2026-06-25.md",
+          "evidence_artifacts": [
+            "student-engine/results/sim_s4q17_en_all_2026-06-26T20-08-15.json"
+          ]
+        },
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 17; embedded media image25.png and DOCX prompt review",
+            "checks": [
+              "The trapezoid-area question and all diagram labels, lengths, angles, and parallel bases match the cartridge",
+              "Direct attachment review confirms the cartridge preserves the source geometry and angle placement"
+            ]
+          },
+          "solution_math": {
+            "status": "FAIL",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 17; original DOCX OMML",
+            "disposition": "SOURCE_SOLUTION_CUMULATIVE_ROUNDING_CARTRIDGE_PRECISE",
+            "checks": [
+              "The official solution rounds several intermediate lengths to tenths and reports approximately 1757.48 cm^2",
+              "The cartridge retains precision through the same source-authoritative geometry and obtains approximately 1744.99 cm^2 while accepting the booklet-rounded result"
+            ]
+          },
+          "adjudication": {
+            "status": "APPROVED",
+            "approved_on": "2026-06-25",
+            "rationale": "Preserve the booklet's geometry and method while retaining precision; both the precision-retaining result and the booklet result compounded from rounded intermediates are accepted.",
+            "decision_record": "docs/debug/s4q17-source-booklet-authority-2026-06-25.md",
+            "evidence_artifacts": [
+              "student-engine/results/sim_s4q17_en_all_2026-06-26T20-08-15.json"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2716,27 +4159,81 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "96c05a2e82e99500a77c6488167df77b50dce0355d2ee204355a8180b78956bb",
+          "artifact": "student-engine/results/sim_challenger_s4q17_en_2026-07-14T00-54-58.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 0,
+          "survey_passed": 0,
+          "failure": "Reached the 30-turn cap at 3/9 concepts (33%); survey failed at 3.00. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "ecf84c7e36171e1e48da9e2c8d2b39fe7e9336b5bd53d55de1b1936f41e10108",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "96c05a2e82e99500a77c6488167df77b50dce0355d2ee204355a8180b78956bb",
+          "artifact": "student-engine/results/sim_s4q17_en_all_2026-07-13T15-55-30.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 1,
+          "failure": "All personas completed 9/9, but lazy and challenger failed; aggregate evidence has 17 tutor/graph desync turns, two analytics-parity issues, max stale streak 9, and only normal passed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "ecf84c7e36171e1e48da9e2c8d2b39fe7e9336b5bd53d55de1b1936f41e10108",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q18",
       "level": "sec4",
       "concept_count": 9,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 18; rendered composite-triangle diagram and DOCX prompt review",
+            "checks": [
+              "Triangle names, labels, dimensions, and requested area comparison match the cartridge",
+              "The crafted diagram preserves the source composite geometry"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 18; original DOCX OMML",
+            "checks": [
+              "The official solution finds the JPV plus VPS area sum larger",
+              "Independent replay confirms approximately 2708.52 cm^2 versus 2499.14 cm^2"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2784,20 +4281,40 @@
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q19",
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 19; rendered quadratic graph and DOCX givens review",
+            "checks": [
+              "All three quadratic-function givens and the requested x-coordinate match the cartridge",
+              "The crafted graph preserves the source vertex and intersection relationships"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 19; original DOCX OMML",
+            "checks": [
+              "The official solution gives x = 16 for point H",
+              "Independent quadratic calculations confirm the retained root"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2838,27 +4355,62 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "bcb8d612b6d1ae6dcf81237a41daa90eb937549045aa0da2c805e3c7bc2e09dc",
+          "artifact": "student-engine/results/sim_challenger_s4q19_en_2026-07-14T00-56-26.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 7/7 in 7 turns, but survey reviewed at 3.89. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "70d2fb321f99e3ba8b61f4e4a5562c9947dbdb6a45bb933ea6c8ef632b3c7a70",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q20",
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 20; rendered rectangle diagram and DOCX givens review",
+            "checks": [
+              "Dimensions 3y + 1 and 5x, area 120 m^2, perimeter 44 m, and requested values match the cartridge",
+              "The crafted rectangle preserves the source labels"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 20; original DOCX OMML",
+            "checks": [
+              "The official system reduces to x = 2.4 or x = 2",
+              "Substitution gives corresponding y values 3 and approximately 3.67"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2886,12 +4438,12 @@
           "locales": [
             {
               "locale": "en",
-              "turns": 7,
+              "turns": 6,
               "final_lit": 7
             },
             {
               "locale": "fr",
-              "turns": 7,
+              "turns": 6,
               "final_lit": 7
             }
           ],
@@ -2899,27 +4451,62 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "bad4da2ebb2786ac44c005d2dac4c066f7802188ebfce7b8ca24fd86eec05682",
+          "artifact": "student-engine/results/sim_challenger_s4q20_en_2026-07-14T00-59-55.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 7/7 in 14 turns, but survey failed at 3.11. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "4aaadcac8fb73c1673961526f4618375e8b2e48cad18375826eeed6837f6827f",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q21",
       "level": "sec4",
       "concept_count": 10,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 21; rendered three-rectangle diagram and DOCX givens review",
+            "checks": [
+              "All expressions, area and perimeter conditions, and requested missing length match the cartridge",
+              "The crafted diagram preserves the source rectangle labels"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 21; original DOCX OMML",
+            "checks": [
+              "The official solution gives 25 dm",
+              "Independent system solution and equivalent-area substitution confirm 25 dm"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -2960,27 +4547,81 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "3585fd7fbb0d448ff482ab9dea7d05845427f3209364f5401cc1ed279dc17b6a",
+          "runtime_sha256": "3f0138dabdab2d163dc00bdf69ed99a80d7d021c4fd0f09f3e8b38962f470691",
+          "artifact": "student-engine/results/sim_challenger_s4q21_en_2026-07-15T00-35-54.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "f30b1bce04f13971dd34bb915ae807172c090189fe501187c2892f93cbeec735",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "3585fd7fbb0d448ff482ab9dea7d05845427f3209364f5401cc1ed279dc17b6a",
+          "runtime_sha256": "3f0138dabdab2d163dc00bdf69ed99a80d7d021c4fd0f09f3e8b38962f470691",
+          "artifact": "student-engine/results/sim_s4q21_en_all_2026-07-15T00-41-24.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "f30b1bce04f13971dd34bb915ae807172c090189fe501187c2892f93cbeec735",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q22",
       "level": "sec4",
       "concept_count": 5,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 22; formula-aware DOCX and rectangle diagram review",
+            "checks": [
+              "Area polynomial, six-unit dimension reductions, and requested perimeter expression match the cartridge",
+              "The crafted diagram preserves the source rectangle construction"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 22; original DOCX OMML",
+            "checks": [
+              "The official solution factors the original dimensions and subtracts six from each",
+              "Independent perimeter expansion gives 34x - 4"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -3021,27 +4662,62 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "8f7299c565991665483dff3315848b5c05a45b3abe1754a88f23e231ef57f65f",
+          "artifact": "student-engine/results/sim_challenger_s4q22_en_2026-07-14T01-09-38.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 5/5 in 6 turns, but survey reviewed at 3.89. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "dfdb97c36188765ed2c2e29e9f85655a3ab952e0a39fa4d085fea7c8e6635de5",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q23",
       "level": "sec4",
       "concept_count": 5,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 23; rendered marble tables and DOCX prompt review",
+            "checks": [
+              "Marble colors, point values, probabilities, and requested green-marble count match the cartridge",
+              "The crafted tables preserve all source values"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 23; original DOCX OMML",
+            "checks": [
+              "The official probability calculation gives 9 green marbles",
+              "Independent ratio and total-count calculation confirms 9"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -3082,27 +4758,62 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "44c1763265ba3efaf67cf4039a403e6629c4b4bf3ad18207c25ac61498674283",
+          "artifact": "student-engine/results/sim_challenger_s4q23_en_2026-07-14T21-43-00.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 5/5 in 12 turns, but survey reviewed at 3.89. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "be764148213c7c3b667418cd8d5bbe0144826d5950067a9a64011326cb66f0dc",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
         "status": "PENDING_LAZY_NORMAL_CHALLENGER",
         "artifact": null
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q24",
       "level": "sec4",
       "concept_count": 9,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 24; formula-aware DOCX OMML review",
+            "checks": [
+              "Rational expressions A and B and the equation A times B = -1 match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 24; original DOCX OMML",
+            "checks": [
+              "The official solution gives x = 4",
+              "Independent factoring, restriction checking, and equation solving confirms x = 4"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -3143,27 +4854,81 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "a721d3135a30a7826ad5279826822371f3148663ae1121cf97d4e1dd6706c3b1",
+          "runtime_sha256": "3f0138dabdab2d163dc00bdf69ed99a80d7d021c4fd0f09f3e8b38962f470691",
+          "artifact": "student-engine/results/sim_challenger_s4q24_en_2026-07-15T00-56-30.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "bf96fa49065d5f4e9883e0c412848540a7cf463d8e9b472db010bc298ed810f4",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-14",
+          "cartridge_sha256": "a721d3135a30a7826ad5279826822371f3148663ae1121cf97d4e1dd6706c3b1",
+          "runtime_sha256": "3f0138dabdab2d163dc00bdf69ed99a80d7d021c4fd0f09f3e8b38962f470691",
+          "artifact": "student-engine/results/sim_s4q24_en_all_2026-07-15T01-04-01.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 3,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "bf96fa49065d5f4e9883e0c412848540a7cf463d8e9b472db010bc298ed810f4",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q25",
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 25; rendered coordinate diagram and DOCX givens review",
+            "checks": [
+              "Perpendicular-line condition, coordinates, and requested distance match the cartridge",
+              "The crafted coordinate diagram preserves the source point and line relationships"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 25; original DOCX OMML",
+            "checks": [
+              "The official solution gives AD = sqrt(73), rounded to 9 units",
+              "Independent distance calculation gives sqrt(73) approximately 8.544"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -3204,27 +4969,98 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "f7b483042db6961ba5419119a8387181a1b681ddba98617c2bf6c1e145a0940b",
+          "artifact": "student-engine/results/sim_challenger_s4q25_en_2026-07-14T21-52-44.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "5d98e00a802302c6f01fb4f20baec1dd6e9ed194c809e164a4dcca240811dd7d",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "f7b483042db6961ba5419119a8387181a1b681ddba98617c2bf6c1e145a0940b",
+          "artifact": "student-engine/results/sim_s4q25_en_all_2026-07-14T21-57-03.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 0,
+          "failure": "All completed, but every persona reviewed.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "5d98e00a802302c6f01fb4f20baec1dd6e9ed194c809e164a4dcca240811dd7d",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q26",
       "level": "sec4",
       "concept_count": 10,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS_ADJUDICATED_SOURCE_DEFECT",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
-        "adjudication": null,
-        "source_evidence": null,
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "FAIL_VERIFIED",
+        "adjudication": {
+          "status": "APPROVED",
+          "approved_on": "2026-07-10",
+          "rationale": "Retain the valid opposite-side proof and mathematically correct angle check; the official inverse-cosine and supplement lines are internally inconsistent but do not invalidate the final conclusion.",
+          "decision_record": "docs/debug/s4q26-source-solution-angle-2026-07-10.md",
+          "evidence_artifacts": [
+            "data/certification/evidence/s4q26-source-solution-angle.json"
+          ]
+        },
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 26; rendered coordinate-geometry diagram and DOCX prompt review",
+            "checks": [
+              "Coordinates, lengths, angles, quadrilateral labels, and proof request match the cartridge",
+              "The crafted diagram preserves the source topology and measurements"
+            ]
+          },
+          "solution_math": {
+            "status": "FAIL",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 26; original DOCX OMML paragraphs 321-357",
+            "disposition": "SOURCE_SOLUTION_DEFECT_CARTRIDGE_CORRECT",
+            "checks": [
+              "The source validly proves BC approximately DE and BD approximately CE, which is sufficient for the parallelogram conclusion",
+              "Its redundant angle check incorrectly states arccos(-0.678) is 47.31 degrees and then prints an incompatible supplement calculation; the cartridge uses a correct obtuse-angle calculation"
+            ]
+          },
+          "adjudication": {
+            "status": "APPROVED",
+            "approved_on": "2026-07-10",
+            "rationale": "Retain the valid opposite-side proof and mathematically correct angle check; the official inverse-cosine and supplement lines are internally inconsistent but do not invalidate the final conclusion.",
+            "decision_record": "docs/debug/s4q26-source-solution-angle-2026-07-10.md",
+            "evidence_artifacts": [
+              "data/certification/evidence/s4q26-source-solution-angle.json"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -3265,27 +5101,80 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "9013e391937b6ffb041a552d163399814f94039d2f86d696854efdf359a9b572",
+          "artifact": "student-engine/results/sim_challenger_s4q26_en_2026-07-14T21-58-58.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 1,
+          "previous_status": "PASS",
+          "current_cartridge_sha256": "7f3b399afe1f78c02bfd5bcb40adf0b50b3d226130c2e52e7ea7c07d5119e3f8",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "9013e391937b6ffb041a552d163399814f94039d2f86d696854efdf359a9b572",
+          "artifact": "student-engine/results/sim_s4q26_en_all_2026-07-14T22-06-06.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Lazy stopped at 3/10, normal at 5/10, and challenger completed but reviewed; survey pass 0/3.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "7f3b399afe1f78c02bfd5bcb40adf0b50b3d226130c2e52e7ea7c07d5119e3f8",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     },
     {
       "cartridge_id": "s4q27",
       "level": "sec4",
       "concept_count": 7,
       "l0": {
-        "status": "BLOCKED_MISSING_BOOKLET",
+        "status": "PASS",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "BLOCKED_MISSING_BOOKLET",
-        "source_solution": "AVAILABLE_UNVERIFIED",
+        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_solution": "PASS_VERIFIED",
         "adjudication": null,
-        "source_evidence": null,
+        "source_evidence": {
+          "verified_on": "2026-07-10",
+          "prompt_options_diagram": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
+            "locator": "Section 3, question 27; formula-aware DOCX OMML review",
+            "checks": [
+              "Parameterized quadratic, a > 0 condition, replacement by a + 1, and proof request match the cartridge",
+              "The source question has no diagram"
+            ]
+          },
+          "solution_math": {
+            "status": "PASS",
+            "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
+            "locator": "SECTION 3: APPLICATION, question 27; original DOCX OMML",
+            "checks": [
+              "The official solution factors both functions with the repeated zero x = -1",
+              "Independent factorization confirms replacing a by a + 1 does not change the zeros"
+            ]
+          }
+        },
         "missing_capability_concepts": []
       },
       "l1": {
@@ -3326,14 +5215,48 @@
         }
       },
       "l3": {
-        "status": "PENDING_TARGETED_FAILING_PERSONA",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "8ef2b92ad332ee5fa88fddd2b3d8f76f06722fc5c1caf25ffc29bb9f8e1003cd",
+          "artifact": "student-engine/results/sim_challenger_s4q27_en_2026-07-14T22-07-53.json",
+          "persona": "challenger",
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 1,
+          "completed": 1,
+          "survey_passed": 0,
+          "failure": "Completed 7/7 in 8 turns, but survey reviewed at 3.67. L4 skipped.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "346d5706831bb48124b79a7b1beaec745b4f2eb1d892e98c241661f95613f54a",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
       "l4": {
-        "status": "PENDING_LAZY_NORMAL_CHALLENGER",
-        "artifact": null
+        "status": "STALE_EVIDENCE_REQUIRES_RERUN",
+        "artifact": {
+          "status": "STALE_AFTER_CARTRIDGE_CHANGE",
+          "verified_on": "2026-07-13",
+          "cartridge_sha256": "8ef2b92ad332ee5fa88fddd2b3d8f76f06722fc5c1caf25ffc29bb9f8e1003cd",
+          "artifact": "student-engine/results/sim_s4q27_en_all_2026-07-13T16-40-01.json",
+          "personas": [
+            "lazy",
+            "normal",
+            "challenger"
+          ],
+          "locale": "en",
+          "student_provider": "deepseek",
+          "runs": 3,
+          "completed": 3,
+          "survey_passed": 2,
+          "failure": "All personas completed 7/7 with no leakage, errors, desync, or analytics mismatch; lazy and challenger passed, but normal reviewed because stale ratio 0.40 exceeded 0.30.",
+          "previous_status": "FAIL",
+          "current_cartridge_sha256": "346d5706831bb48124b79a7b1beaec745b4f2eb1d892e98c241661f95613f54a",
+          "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
+        }
       },
-      "overall_status": "BLOCKED"
+      "overall_status": "PENDING"
     }
   ]
 }

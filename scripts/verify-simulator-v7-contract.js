@@ -4,27 +4,112 @@ import fs from 'node:fs';
 
 import { prepareVisibleReply } from '../lib/session-orchestrator.js';
 import {
+  cognitiveProgressForMove,
   isDesyncReply,
+  neutralizeDesyncPraise,
   turnHasCognitiveProgress,
   turnSupportsAcknowledgement,
 } from '../lib/session-metrics.js';
 import { tutorFallbackViolatesV7Contract } from '../student-engine/simulator.js';
+import { selectPreLlmReply } from '../lib/reply-selector.js';
+import { earnedConceptLeakagePhrases } from '../student-engine/evaluator.js';
+import { graphStallForStep, recordGraphStall } from '../lib/scaffold-escalation.js';
+import { messageContradictsCartFinalOption, studentMatchesFinalAnswer } from '../lib/concept-evidence.js';
 
 const serverSource = fs.readFileSync('server.js', 'utf8');
 const orchestratorSource = fs.readFileSync('lib/session-orchestrator.js', 'utf8');
+const simulatorSource = fs.readFileSync('student-engine/simulator.js', 'utf8');
+const runnerSource = fs.readFileSync('student-engine/run.js', 'utf8');
+const turnBundleSource = fs.readFileSync('lib/turn-bundle.js', 'utf8');
 assert.doesNotMatch(serverSource, /MAESTRO_ORCHESTRATOR|USE_ORCHESTRATOR|runLegacyLlmTurn/);
+assert.match(serverSource, /affirmedWrong !== correctLetter/);
+assert.match(serverSource, /That matches option \$\{mcLetter\}\. Can you confirm option/);
 assert.doesNotMatch(orchestratorSource, /flags\.useOrchestrator|runLegacyLlmTurn/);
+assert.match(simulatorSource, /err\.partialLog = \[\.\.\.log\]/);
+assert.match(runnerSource, /Array\.isArray\(err\?\.partialLog\) \? err\.partialLog : \[\]/);
+assert.match(orchestratorSource, /graphStall >= 3 && recoveryScaffold/);
+assert.match(turnBundleSource, /acknowledgementSupported = conceptDelta > 0/);
+
+const graphStallSession = {};
+assert.equal(recordGraphStall(graphStallSession, 'solve_step', false), 1);
+assert.equal(recordGraphStall(graphStallSession, 'solve_step', false), 2);
+assert.equal(recordGraphStall(graphStallSession, 'solve_step', false), 3);
+assert.equal(graphStallForStep(graphStallSession, 'solve_step'), 3);
+assert.equal(recordGraphStall(graphStallSession, 'solve_step', true), 0);
+assert.equal(graphStallForStep(graphStallSession, 'solve_step'), 0);
+
+const optionTokenCart = {
+  final_answer: 'B) 10x² + 18x + 4',
+  concepts: {
+    identifies_answer: {
+      validation_pattern: '^[Bb]$',
+      description: { en: 'matches 10x² + 18x + 4 to option B' },
+    },
+  },
+};
+const ordinaryArticleMessage = "That's a cleaner way. My answer is 10x² + 18x + 4.";
+assert.equal(messageContradictsCartFinalOption(optionTokenCart, ordinaryArticleMessage, 'en'), false);
+assert.equal(studentMatchesFinalAnswer(optionTokenCart, ordinaryArticleMessage, 'en'), true);
 
 assert.equal(tutorFallbackViolatesV7Contract({
   mode: 'ollama',
   pedagogy_source: 'validated_llm',
 }), false);
 
+assert.equal(isDesyncReply("You've correctly checked if the point lies on your equation. What did you miss?", 0, false), false);
+assert.equal(isDesyncReply("You've correctly calculated the final equation. What comes next?", 0, false), true);
+
+const affectRouteDeps = {
+  useAffectRouting: true,
+  getNextBlockedConcept: () => ['step', {}],
+  buildEpistemicRepairReply: () => 'repair',
+  buildDistressScaffoldReply: () => 'scaffold',
+  recordEngagementInsight: () => {},
+};
+for (const studentMove of [
+  { class: 'epistemic_challenge', meta: {} },
+  { class: 'distress', meta: {} },
+]) {
+  const route = selectPreLlmReply({
+    cart: { concepts: { step: {} } },
+    session: { conceptStates: { step: 'BLOCKED' } },
+    message: 'help',
+    studentMove,
+    flags: {},
+    deps: affectRouteDeps,
+  });
+  assert.equal(route.pedagogy_source, 'affect');
+  assert.equal(tutorFallbackViolatesV7Contract(route), false);
+}
+
+const earnedEquationCart = {
+  concepts: {
+    equation: {
+      evidence_keywords: { en: ['y = 2x + 8'], fr: ['y = 2x + 8'] },
+    },
+  },
+};
+assert.equal(
+  earnedConceptLeakagePhrases(earnedEquationCart, { equation: 'LIT' }, 'en').has('y = 2x + 8'),
+  true,
+);
+assert.equal(
+  earnedConceptLeakagePhrases(earnedEquationCart, { equation: 'BLOCKED' }, 'en').has('y = 2x + 8'),
+  false,
+);
+
 assert.equal(tutorFallbackViolatesV7Contract({
   mode: 'local-fallback',
   pedagogy_source: 'cartridge',
   all_lit: false,
 }), true);
+
+assert.equal(tutorFallbackViolatesV7Contract({
+  mode: 'local-fallback',
+  pedagogy_source: 'cartridge',
+  kind: 'graph_stall_recovery',
+  all_lit: false,
+}), false);
 
 assert.equal(tutorFallbackViolatesV7Contract({
   mode: 'local-fallback',
@@ -123,7 +208,29 @@ const misconceptionTurn = {
 };
 assert.equal(turnHasCognitiveProgress(misconceptionTurn), true);
 assert.equal(turnSupportsAcknowledgement(misconceptionTurn), false);
+assert.equal(cognitiveProgressForMove('productive', 'none', 0), true);
+assert.equal(cognitiveProgressForMove('answer_pick', 'none', 0), false);
+assert.equal(cognitiveProgressForMove('idle', 'partial', 0), true);
+assert.equal(cognitiveProgressForMove('productive', 'none', 1), true);
+assert.equal(turnSupportsAcknowledgement({ coherence: { acknowledgement_supported: false } }, 0), false);
 assert.equal(isDesyncReply('Exactly right. What value do you get?', 0, false, true), false);
 assert.equal(isDesyncReply('Exactly right. What value do you get?', 0, false, false), true);
+assert.equal(isDesyncReply('Which letter corresponds to the correct statement?', 0, false, false), false);
+assert.equal(isDesyncReply("Let's correct this: what exponent should b have?", 0, false, false), false);
+assert.equal(isDesyncReply("What's the correct exponent for b?", 0, false, false), false);
+assert.equal(isDesyncReply('Now that we have the correct total, divide by 15.', 0, false, false), false);
+assert.equal(isDesyncReply("That's correct. What comes next?", 0, false, false), true);
+assert.doesNotMatch(
+  neutralizeDesyncPraise("You've correctly combined the x² terms: 160x².\n\nWhat comes next?", 0, false, false),
+  /correctly combined/i,
+);
+assert.equal(
+  neutralizeDesyncPraise("You've correctly distributed the constant term. Now combine the terms: What is the sum?", 0, false, false),
+  'Now combine the terms: What is the sum?',
+);
+assert.equal(
+  neutralizeDesyncPraise("You're being careful! You've added the x² terms correctly. Now, did we miss another term?", 0, false, false),
+  'Now, did we miss another term?',
+);
 
 console.log('SIMULATOR V7 CONTRACT: GREEN');

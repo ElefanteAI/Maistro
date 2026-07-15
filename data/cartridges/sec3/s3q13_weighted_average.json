@@ -246,6 +246,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74",
           "equation",
           "82 times 0.2",
           "82 times 0.20",
@@ -263,6 +264,7 @@
           "= 74"
         ],
         "fr": [
+          "0,20(82) + 0,15(78) + 0,40(64) + 0,25x = 74",
           "équation",
           "0,20×82",
           "0,20 × 82",
@@ -298,6 +300,7 @@
         "understands_weighted_average"
       ],
       "state": "UNLIT",
+      "evidence_validations": [{ "type": "equation_equivalence", "expected": "0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74", "variables": ["x"] }],
       "formula_explanation": {
         "en": "Plug in the known values with their weights:\n0.20(82) + 0.15(78) + 0.40(64) + 0.25(x) = 74\n\nThe unknown x is the test 4 mark.",
         "fr": "On remplace les valeurs connues avec leurs poids :\n0,20(82) + 0,15(78) + 0,40(64) + 0,25(x) = 74\n\nL'inconnu x est la note du test 4."
@@ -324,12 +327,14 @@
       },
       "evidence_keywords": {
         "en": [
+          "first term = 16.4, second term = 11.7, third term = 25.6, sum = 53.7",
           "16.4",
           "11.7",
           "25.6",
           "53.7"
         ],
         "fr": [
+          "premier terme = 16,4, deuxième terme = 11,7, troisième terme = 25,6, somme = 53,7",
           "16,4",
           "11,7",
           "25,6",
@@ -340,6 +345,15 @@
         "sets_up_equation"
       ],
       "state": "UNLIT",
+      "evidence_validations": [{
+        "type": "quantity_claims",
+        "claims": [
+          { "aliases": ["first term", "premier terme"], "expected": 16.4 },
+          { "aliases": ["second term", "deuxième terme"], "expected": 11.7 },
+          { "aliases": ["third term", "troisième terme"], "expected": 25.6 },
+          { "aliases": ["sum", "somme"], "expected": 53.7 }
+        ]
+      }],
       "formula_explanation": {
         "en": "0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7",
         "fr": "0,20 × 82 = 16,4\n0,15 × 78 = 11,7\n0,40 × 64 = 25,6\n\nSomme : 16,4 + 11,7 + 25,6 = 53,7"
@@ -409,11 +423,13 @@
       },
       "evidence_keywords": {
         "en": [
+          "test 4 = 81.2",
           "81.2",
           "test 4",
           "mark"
         ],
         "fr": [
+          "examen 4 = 81,2",
           "81,2",
           "examen 4",
           "note"
@@ -423,6 +439,10 @@
         "solves_for_unknown"
       ],
       "state": "UNLIT",
+      "evidence_validations": [{
+        "type": "quantity_claims",
+        "claims": [{ "aliases": ["test 4", "examen 4"], "expected": 81.2 }]
+      }],
       "auto_celebrate": {
         "en": "Correct! The student obtained 81.2 on test 4. Great application of weighted averages!",
         "fr": "Bravo! L'élève a obtenu 81,2 à l'examen 4. Belle application des moyennes pondérées!"

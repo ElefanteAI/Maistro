@@ -1,0 +1,45 @@
+{
+  "blueprint_version": 1,
+  "level": "sec5",
+  "question_id": "s5q01_blueprint_fixture",
+  "question_type": "algebra",
+  "title": { "en": "Solve a Linear Equation", "fr": "Résoudre une équation linéaire" },
+  "problem": { "en": "Solve x + 2 = 5.", "fr": "Résous x + 2 = 5." },
+  "strategy": { "en": "Isolate x with an equivalent equation.", "fr": "Isole x avec une équation équivalente." },
+  "final_answer": "x = 3",
+  "solution_path": [
+    { "en": "Subtract 2 from both sides: x = 3.", "fr": "Soustrais 2 des deux côtés : x = 3." }
+  ],
+  "intro_hook": { "en": "What operation will isolate x?", "fr": "Quelle opération isolera x?" },
+  "leakage_patterns": { "en": ["x = 3"], "fr": ["x = 3"] },
+  "source_provenance": {
+    "prompt": {
+      "path": "scripts/fixtures/cartridge-blueprint-example.json",
+      "locator": "Synthetic fixture problem field"
+    },
+    "solution": {
+      "path": "scripts/fixtures/cartridge-blueprint-example.json",
+      "locator": "Synthetic fixture solution_path field"
+    }
+  },
+  "steps": [
+    {
+      "id": "sets_equation",
+      "description": { "en": "identifies x + 2 = 5", "fr": "identifie x + 2 = 5" },
+      "evidence": { "en": ["x + 2 = 5"], "fr": ["x + 2 = 5"] },
+      "explanation": { "en": "Keep both sides equivalent.", "fr": "Garde les deux côtés équivalents." },
+      "evidence_validations": [
+        { "type": "equation_equivalence", "expected": "x + 2 = 5", "variables": ["x"] }
+      ]
+    },
+    {
+      "id": "solves_x",
+      "description": { "en": "solves x = 3", "fr": "résout x = 3" },
+      "evidence": { "en": ["x = 3"], "fr": ["x = 3"] },
+      "explanation": { "en": "Subtract 2 from both sides.", "fr": "Soustrais 2 des deux côtés." },
+      "evidence_validations": [
+        { "type": "equation_equivalence", "expected": "x = 3", "variables": ["x"] }
+      ]
+    }
+  ]
+}

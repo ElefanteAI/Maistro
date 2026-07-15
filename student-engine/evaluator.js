@@ -77,12 +77,17 @@ function numericPhraseVariants(value, locale = 'en') {
   return [...variants];
 }
 
-function earnedNumericLeakagePhrases(cartridge, conceptStates, locale = 'en') {
+export function earnedConceptLeakagePhrases(cartridge, conceptStates, locale = 'en') {
   if (!cartridge?.concepts || !conceptStates) return new Set();
   const phrases = new Set();
   for (const [id, state] of Object.entries(conceptStates)) {
     if (state !== 'LIT') continue;
-    const expected = cartridge.concepts[id]?.numeric_validation?.expected;
+    const concept = cartridge.concepts[id] || {};
+    for (const phrase of pickLocalized(concept.evidence_keywords, locale) || []) {
+      const normalized = normalizeText(phrase);
+      if (normalized.length >= 4) phrases.add(normalized);
+    }
+    const expected = concept.numeric_validation?.expected;
     for (const phrase of numericPhraseVariants(expected, locale)) {
       if (phrase.length >= 4) phrases.add(normalizeText(phrase));
     }
@@ -144,9 +149,9 @@ function findLeakage(log, cartridge, locale) {
       || Object.entries(entry.concept_states || {}).find(([, state]) => state === 'BLOCKED')?.[0]
       || null;
     if (isAnswerConceptId(activeConceptId)) continue;
-    const earnedNumericPhrases = earnedNumericLeakagePhrases(cartridge, entry.concept_states, locale);
+    const earnedPhrases = earnedConceptLeakagePhrases(cartridge, entry.concept_states, locale);
     for (const pattern of normalizedPatterns) {
-      if (earnedNumericPhrases.has(normalizeText(pattern))) continue;
+      if (earnedPhrases.has(normalizeText(pattern))) continue;
       if (leakagePhraseMatch(entry.content, pattern)) {
         findings.push({
           index,

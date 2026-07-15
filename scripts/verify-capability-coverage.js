@@ -4,8 +4,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { compileCartridgeBank } from '../lib/cartridge-compiler.js';
-import { conceptHasEvidence, isAnswerConceptId } from '../lib/concept-evidence.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
+import { conceptHasEvidence, evidenceRequiresNumeric, isAnswerConceptId } from '../lib/concept-evidence.js';
 import { pick, pickArray } from '../lib/i18n.js';
+import {
+  evidenceValidationSpecs,
+  evidenceValidatorCapability,
+  matchesStructuralEvidence,
+} from '../lib/evidence-validator-registry.js';
 
 const OUTPUT_JSON = 'docs/generated/capability-coverage.json';
 const OUTPUT_MARKDOWN = 'docs/generated/capability-coverage.md';
@@ -24,21 +30,13 @@ const RATIONAL_CAPABILITIES = {
 };
 
 function productionEntries() {
-  return ['sec3', 'sec4'].flatMap((level) => fs.readdirSync(`data/cartridges/${level}`)
-    .filter(name => name.endsWith('.json'))
-    .sort()
-    .map((name) => {
-      const source = `data/cartridges/${level}/${name}`;
-      return {
-        cartridge: JSON.parse(fs.readFileSync(source, 'utf8')),
-        source,
-      };
-    }));
+  return discoverCartridgeEntries();
 }
 
 function validatorsFor(concept, conceptId) {
   const validators = [];
   if (isAnswerConceptId(conceptId)) validators.push('final_answer_match');
+  for (const spec of concept.evidence_validations || []) validators.push(`structural:${spec.type}`);
   if (concept.proportion_validation?.type) {
     validators.push(`proportion:${concept.proportion_validation.type}`);
   }
@@ -53,6 +51,10 @@ function validatorsFor(concept, conceptId) {
 
 function mathematicalCapability(cartridge, conceptId, concept) {
   if (isAnswerConceptId(conceptId)) return 'answer_selection';
+  for (const spec of evidenceValidationSpecs(concept)) {
+    const capability = evidenceValidatorCapability(spec.type);
+    if (capability) return capability;
+  }
   const proportionType = concept.proportion_validation?.type;
   if (proportionType && PROPORTION_CAPABILITIES[proportionType]) {
     return PROPORTION_CAPABILITIES[proportionType];
@@ -86,6 +88,7 @@ function contradictionBehavior(concept, conceptId) {
 }
 
 function equivalentFormBehavior(concept) {
+  if (Array.isArray(concept.evidence_validations) && concept.evidence_validations.length) return 'structural_parser';
   if (concept.rational_form_validation) return 'factor_multiset';
   if (concept.proportion_validation) return 'structural_parser';
   if (concept.numeric_validation) return 'numeric_normalization';
@@ -115,6 +118,16 @@ function validateConceptContract(cartridge, conceptId, concept, source, issues) 
   for (const locale of ['en', 'fr']) {
     if (!Array.isArray(keywords?.[locale]) || keywords[locale].length === 0) {
       issues.push(`${source}: ${label} must declare non-empty evidence_keywords.${locale}`);
+    }
+    if (Array.isArray(concept.evidence_validations) && concept.evidence_validations.length > 0) {
+      const executableSample = (keywords?.[locale] || []).find(sample => matchesStructuralEvidence(
+        concept,
+        String(sample),
+        { requiresNumeric: evidenceRequiresNumeric(concept) },
+      ));
+      if (!executableSample) {
+        issues.push(`${source}: ${label} evidence_validations have no executable ${locale} authored sample`);
+      }
     }
   }
 

@@ -48,6 +48,34 @@ function main() {
   const gV7Math = evaluateTutorReply('The result of dividing 234 by 15 is indeed 15.8, not 15.6.', { cart: byId.s3q01, activeStepId: null, locale: 'en' });
   if (gV7Math.allow) { console.error('FAIL v7 student contract should block false arithmetic'); fails++; }
   else console.log('OK v7 blocks false arithmetic');
+  const gS3Q01WrongSum = evaluateTutorReply(
+    "You've calculated the sum correctly: 136 + 42 = 178, and then 178 + 36 = 214.",
+    { cart: byId.s3q01, activeStepId: 'computes_mean_sum', locale: 'en' },
+  );
+  if (gS3Q01WrongSum.allow) { console.error('FAIL s3q01 wrong affirmed total should block'); fails++; }
+  else console.log('OK s3q01 blocks wrong affirmed total');
+  const gS3Q01MeanMedian = evaluateTutorReply(
+    "You've confirmed that the mean and median are indeed equal, both being 15.",
+    {
+      cart: byId.s3q01,
+      activeStepId: 'checks_iqr',
+      studentMessage: "Both are 15, so they're equal.",
+      locale: 'en',
+    },
+  );
+  if (gS3Q01MeanMedian.allow) { console.error('FAIL s3q01 upstream mean/median misconception affirmation should block'); fails++; }
+  else console.log('OK s3q01 blocks upstream mean/median misconception affirmation');
+  const gS3Q01Quartile = evaluateTutorReply(
+    'The median of the upper half is indeed 15, so Q3 = 15 and the IQR is 1.',
+    {
+      cart: byId.s3q01,
+      activeStepId: 'checks_range',
+      studentMessage: 'Q3 is 15, so the IQR is 1.',
+      locale: 'en',
+    },
+  );
+  if (gS3Q01Quartile.allow) { console.error('FAIL s3q01 upstream quartile misconception affirmation should block'); fails++; }
+  else console.log('OK s3q01 blocks upstream quartile misconception affirmation');
 
   const s4q02 = byId.s4q02;
   const g2a1 = evaluateTutorReply(
@@ -65,12 +93,26 @@ function main() {
   else console.log('OK s4q02 blocks early answer-choice prompt');
 
   const s4q06 = byId.s4q06;
+  const g2aOrientation = evaluateTutorReply(
+    "Let's read the diagram and the answer choices carefully before choosing. Which vertex is named by ∠BAC?",
+    { cart: s4q06, activeStepId: 'recalls_sine_law', locale: 'en' },
+  );
+  if (!g2aOrientation.allow) { console.error('FAIL s4q06 answer-choice orientation should allow a non-choice question'); fails++; }
+  else console.log('OK s4q06 allows answer-choice orientation before a non-choice question');
+
   const g2a3 = evaluateTutorReply(
     'From the diagram: BC = 120 is opposite ∠A, and AC = 128 is opposite ∠B = 126°.',
     { cart: s4q06, activeStepId: 'recalls_sine_law', locale: 'en' },
   );
   if (!g2a3.allow) { console.error('FAIL s4q06 source-valid opposite pairs should allow'); fails++; }
   else console.log('OK s4q06 allows source-valid opposite pairs');
+
+  const gFactorFallback = evaluateTutorReply(
+    'Stay on the factors first denominator step. Can you completely factor the current expression?',
+    { cart: byId.s4q13, activeStepId: 'factors_first_denominator', locale: 'en' },
+  );
+  if (!gFactorFallback.allow) { console.error('FAIL factor-step contract fallback should allow complete factorization prompt'); fails++; }
+  else console.log('OK allows factor-step contract fallback');
 
   const g2a4 = evaluateTutorReply(
     'BC = 120 is opposite ∠BCA.',

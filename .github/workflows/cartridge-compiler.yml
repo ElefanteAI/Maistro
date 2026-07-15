@@ -12,8 +12,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify documentation and tutor safety contracts
+        run: npm run verify:docs && npm run verify:static
       - name: Compile cartridge bank
         run: npm run verify:cartridges
+      - name: Verify cartridge onboarding pipeline
+        run: npm run verify:onboarding
       - name: Verify capability coverage
         run: npm run verify:capabilities
       - name: Verify L1 certification

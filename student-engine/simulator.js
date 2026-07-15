@@ -187,7 +187,7 @@ const SIM_TUTOR_PROFILE = String(process.env.MAESTRO_SIM_TUTOR_PROFILE || proces
   .toLowerCase();
 const SIM_REQUIRE_LLM_TUTOR = !/^(?:0|false|off)$/i.test(String(process.env.MAESTRO_SIM_REQUIRE_LLM_TUTOR ?? 'true'));
 const ALLOWED_V7_LOCAL_FALLBACK_SOURCES = new Set(['misconception', 'engagement', 'affect']);
-const ALLOWED_V7_LOCAL_FALLBACK_KINDS = new Set(['mastery_close']);
+const ALLOWED_V7_LOCAL_FALLBACK_KINDS = new Set(['mastery_close', 'graph_stall_recovery']);
 
 export function tutorFallbackViolatesV7Contract(chatResult) {
   if (String(chatResult?.mode || '') !== 'local-fallback') return false;
@@ -527,7 +527,22 @@ export async function runSimulation({
 
     // Send to MAESTRO tutor
     const chatResult = await maestroChat(cartridgeId, studentMsg, sessionId, locale);
-    assertV7TutorPlane(chatResult, { personaId, cartridgeId, turnNumber, sessionId });
+    try {
+      assertV7TutorPlane(chatResult, { personaId, cartridgeId, turnNumber, sessionId });
+    } catch (err) {
+      await logEntry('tutor', chatResult.response, {
+        concept_states: chatResult.concept_states,
+        lit_count: chatResult.lit_count,
+        all_lit: chatResult.all_lit,
+        mode: chatResult.mode,
+        pedagogy_source: chatResult.pedagogy_source,
+        usage: chatResult.usage || null,
+        runtime_abort: true,
+      });
+      err.partialLog = [...log];
+      err.partialRunMeta = { ...runMeta };
+      throw err;
+    }
 
     // Track concept advancement
     const prevLit = litCount;
@@ -731,8 +746,9 @@ export async function runBatch({
           max_turns: maxTurns,
           provider,
           locale,
+          session_id: err?.partialRunMeta?.session_id || null,
         },
-        log: [],
+        log: Array.isArray(err?.partialLog) ? err.partialLog : [],
       };
       if (onRunComplete) {
         await onRunComplete({

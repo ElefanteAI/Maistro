@@ -22,6 +22,8 @@ import {
   PER_LOCALE_ARRAYS,
   SUPPORTED_LOCALES,
 } from './lib.js';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
 
 function checkPair(node) {
   if (!isTranslationPair(node)) return { ok: false, reason: 'not a {en,fr} pair' };
@@ -115,6 +117,22 @@ function auditCartridge(cart, file) {
   else {
     if (!Array.isArray(cart.i18n.supported_locales)) issues.push('i18n.supported_locales not an array');
     if (typeof cart.i18n.fr_complete !== 'boolean') issues.push('i18n.fr_complete missing');
+    if (cart.i18n.fr_complete === true) {
+      const provenance = Object.entries(cart.i18n.translation_provenance || {});
+      if (provenance.length === 0) issues.push('i18n.fr_complete requires translation provenance');
+      for (const [path, record] of provenance) {
+        if (record?.reviewed !== true) issues.push(`i18n.translation_provenance.${path}: not reviewed`);
+      }
+      const evidence = cart.i18n.review_evidence;
+      if (!evidence?.path || !evidence?.sha256 || !evidence?.reviewer || !evidence?.reviewed_on) {
+        issues.push('i18n.fr_complete requires hash-bound human review_evidence');
+      } else if (!fs.existsSync(evidence.path)) {
+        issues.push(`i18n.review_evidence missing: ${evidence.path}`);
+      } else {
+        const digest = createHash('sha256').update(fs.readFileSync(evidence.path)).digest('hex');
+        if (digest !== evidence.sha256) issues.push(`i18n.review_evidence hash changed: ${evidence.path}`);
+      }
+    }
   }
 
   return issues;

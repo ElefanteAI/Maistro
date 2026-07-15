@@ -252,6 +252,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "slope = -0.5",
           "-1/2",
           "−1/2",
           "(2-6)/(6-(-2))",
@@ -270,6 +271,7 @@
           "bc has slope −1/2"
         ],
         "fr": [
+          "pente = -0,5",
           "-1/2",
           "−1/2",
           "(2-6)/(6-(-2))",
@@ -292,6 +294,7 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
+      "evidence_validations": [{ "type": "quantity_claims", "claims": [{ "aliases": ["slope", "pente"], "expected": -0.5 }] }],
       "formula_explanation": {
         "en": "slope = (y₂ − y₁)/(x₂ − x₁)\n= (2 − 6)/(6 − (−2))\n= −4/8\n= −1/2",
         "fr": "pente = (y₂ − y₁)/(x₂ − x₁)\n= (2 − 6)/(6 − (−2))\n= −4/8\n= −1/2"
@@ -362,6 +365,7 @@
         "slope_of_bc"
       ],
       "state": "BLOCKED",
+      "evidence_validations": [{ "type": "equation_equivalence", "expected": "y = -1/2x + 5", "variables": ["x", "y"] }],
       "formula_explanation": {
         "en": "y = −(1/2)x + b\nUsing C(6,2): 2 = −(1/2)(6) + b\n2 = −3 + b\nb = 5\n\nBC: y = −(1/2)x + 5",
         "fr": "y = −(1/2)x + b\nEn utilisant C(6,2) : 2 = −(1/2)(6) + b\n2 = −3 + b\nb = 5\n\nBC : y = −(1/2)x + 5"
@@ -404,6 +408,7 @@
         "slope_of_bc"
       ],
       "state": "BLOCKED",
+      "evidence_validations": [{ "type": "quantity_claims", "claims": [{ "aliases": ["slope", "pente"], "expected": 2 }] }],
       "formula_explanation": {
         "en": "Perpendicular slopes satisfy: m₁ × m₂ = −1\n(−1/2) × m₂ = −1\nm₂ = 2",
         "fr": "Les pentes perpendiculaires satisfont : m₁ × m₂ = −1\n(−1/2) × m₂ = −1\nm₂ = 2"
@@ -446,6 +451,7 @@
         "perpendicular_slope"
       ],
       "state": "BLOCKED",
+      "evidence_validations": [{ "type": "equation_equivalence", "expected": "y = 2x", "variables": ["x", "y"] }],
       "formula_explanation": {
         "en": "y = 2x + b\nUsing (−1, −2): −2 = 2(−1) + b → b = 0\n\nDE: y = 2x",
         "fr": "y = 2x + b\nEn utilisant (−1, −2) : −2 = 2(−1) + b → b = 0\n\nDE : y = 2x"
@@ -458,6 +464,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "x = 2 and y = 4",
           "(2, 4)",
           "d(2,4)",
           "x = 2",
@@ -465,6 +472,7 @@
           "2.5x = 5"
         ],
         "fr": [
+          "x = 2 et y = 4",
           "(2, 4)",
           "d(2,4)",
           "x = 2",
@@ -477,6 +485,7 @@
         "equation_of_de"
       ],
       "state": "BLOCKED",
+      "evidence_validations": [{ "type": "quantity_claims", "claims": [{ "aliases": ["x"], "expected": 2 }, { "aliases": ["y"], "expected": 4 }] }],
       "formula_explanation": {
         "en": "Set equal: 2x = −(1/2)x + 5\n2x + 0.5x = 5\n2.5x = 5\nx = 2\ny = 2(2) = 4\n\nD = (2, 4)",
         "fr": "Égaliser : 2x = −(1/2)x + 5\n2x + 0.5x = 5\n2.5x = 5\nx = 2\ny = 2(2) = 4\n\nD = (2, 4)"

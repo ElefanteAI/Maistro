@@ -15,6 +15,7 @@ import { STUDENT_PROVIDERS, runSimulation, runBatch } from './simulator.js';
 import { evaluateResults } from './evaluator.js';
 import { personas, getPersonaIds, PERSONA_GROUPS } from './personas.js';
 import { summarizeTokenUsage } from '../lib/usage.js';
+import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 import { writeFile, mkdir, rename } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -27,6 +28,8 @@ const MAESTRO_BASE = process.env.MAESTRO_URL || 'http://localhost:3001';
 
 let activeCheckpoint = null;
 let handlingSignal = false;
+const LOCAL_RUNTIME_SHA256 = runtimeContractSha256();
+let tutorRuntimeSha256 = null;
 
 // ── Arg parsing ──────────────────────────────────────────────
 function parseArgs() {
@@ -399,6 +402,7 @@ async function saveResults(results, label) {
   const report = {
     generated: new Date().toISOString(),
     label,
+    tutor_runtime_sha256: tutorRuntimeSha256,
     matrix: reportMatrix(runs),
     runs,
     full_logs: Array.isArray(results) ? results : [results],
@@ -495,8 +499,9 @@ async function runSingleSafely(options) {
         max_turns: options.maxTurns,
         provider: options.provider,
         locale: options.locale,
+        session_id: err?.partialRunMeta?.session_id || null,
       },
-      log: [],
+      log: Array.isArray(err?.partialLog) ? err.partialLog : [],
     };
     if (options.onRunComplete) {
       await options.onRunComplete({
@@ -520,10 +525,15 @@ async function checkHealth() {
     const res = await fetch(`${MAESTRO_BASE}/api/health`);
     const data = await res.json();
     if (!data.ok) throw new Error('Server not healthy');
+    if (data.runtime_contract_sha256 !== LOCAL_RUNTIME_SHA256) {
+      throw new Error(`Tutor runtime mismatch: server=${data.runtime_contract_sha256 || 'missing'} worktree=${LOCAL_RUNTIME_SHA256}`);
+    }
+    tutorRuntimeSha256 = data.runtime_contract_sha256;
     return data;
-  } catch {
+  } catch (error) {
     console.error(`\n❌ Cannot reach MAESTRO server at ${MAESTRO_BASE}`);
-    console.error('   Start it first: npm start (or npm run dev)\n');
+    console.error(`   ${error.message}`);
+    console.error('   Restart it from the current worktree: npm start (or npm run dev)\n');
     process.exit(1);
   }
 }

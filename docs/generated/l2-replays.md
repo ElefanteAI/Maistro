@@ -4,7 +4,7 @@
 
 - Passed: 47/47
 - Replay executions: 188
-- Canonical transcript turns: 587
+- Canonical transcript turns: 583
 
 | Cartridge | Concepts | EN turns | FR turns | Status |
 |---|---:|---:|---:|---|
@@ -16,7 +16,7 @@
 | s3q06 | 4 | 4 | 4 | PASS |
 | s3q07 | 6 | 5 | 5 | PASS |
 | s3q08 | 5 | 4 | 4 | PASS |
-| s3q09 | 7 | 7 | 7 | PASS |
+| s3q09 | 7 | 6 | 6 | PASS |
 | s3q10 | 5 | 5 | 5 | PASS |
 | s3q11 | 5 | 3 | 3 | PASS |
 | s3q12 | 7 | 6 | 6 | PASS |
@@ -47,7 +47,7 @@
 | s4q17 | 9 | 9 | 9 | PASS |
 | s4q18 | 9 | 9 | 9 | PASS |
 | s4q19 | 7 | 6 | 6 | PASS |
-| s4q20 | 7 | 7 | 7 | PASS |
+| s4q20 | 7 | 6 | 6 | PASS |
 | s4q21 | 10 | 10 | 10 | PASS |
 | s4q22 | 5 | 4 | 4 | PASS |
 | s4q23 | 5 | 5 | 5 | PASS |

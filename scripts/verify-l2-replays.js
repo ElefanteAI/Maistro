@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { compileCartridgeBank } from '../lib/cartridge-compiler.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { pickArray } from '../lib/i18n.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
@@ -14,17 +15,7 @@ const OUTPUT_JSON = 'docs/generated/l2-replays.json';
 const OUTPUT_MARKDOWN = 'docs/generated/l2-replays.md';
 
 function productionEntries() {
-  return ['sec3', 'sec4'].flatMap((level) => fs.readdirSync(`data/cartridges/${level}`)
-    .filter(name => name.endsWith('.json'))
-    .sort()
-    .map((name) => {
-      const source = `data/cartridges/${level}/${name}`;
-      return {
-        cartridge: JSON.parse(fs.readFileSync(source, 'utf8')),
-        source,
-        level,
-      };
-    }));
+  return discoverCartridgeEntries();
 }
 
 function candidateMessages(cartridge, activeId, locale) {
