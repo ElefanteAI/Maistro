@@ -24,6 +24,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Replaced the mixed active planning, dated adjudication, duplicate agent prompt, historical version narrative, and simulator-history surfaces with a single indexed ownership model. Active documentation now separates current state, future outcomes, shipped contracts, executable runbooks, reusable debugging, immutable archives, and generated evidence.
 - Expanded `npm run verify:docs` to reject unindexed or unclassified active documents, duplicate document purposes, dated active filenames, retired planning/agent references, missing canonical owners, and broken local links.
 - Made `.github/skills/maestro-v6/SKILL.md` the sole agent execution protocol, `docs/development/current-work.md` the sole current-state owner, and `CHANGELOG.md` the sole maintained change history.
+- Defined the local-model selection gate around MAESTRO-native tutoring compliance rather than generic math scores. Documentation now distinguishes shipped LLM generation and additive semantic judging from the accepted deterministic-state target, records the three-candidate bilingual comparison, and forbids naming a winner before comparable artifacts exist.
 
 ### Evidence architecture & redaction (structural, earned state)
 

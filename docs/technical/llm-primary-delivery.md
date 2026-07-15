@@ -13,6 +13,42 @@ This file owns the shipped contract. Historical rationale is archived and cannot
 
 `MAESTRO_LLM_PRIMARY=false` restores the prior scaffold-first model (`progress_ack`, `micro_gap`, `idle_scaffold`, proportion templates).
 
+## Current model authority
+
+The local model is not the owner of the problem, concept order, active step, hint tier, completion state, source facts, or configured mathematical validators. The server rebuilds those constraints for every turn and validates the visible reply before emission.
+
+The model currently has two roles:
+
+1. generate the normal student-facing Socratic response from the bounded tutor prompt; and
+2. append a hidden `concept_eval` interpretation of the student's latest message.
+
+The second role is additive rather than universally authoritative: deterministic evidence and misconception gates can reject model judgments, and concepts that require declared evidence cannot advance from model opinion alone. However, eligible language/manual concepts may still advance from a parsed model judgment. Therefore the stronger boundary—model interpretation is advisory and every tutoring-state transition is server-authorized—is an accepted target, not yet a truthful description of all shipped transitions.
+
+Generic mathematics scores do not establish fitness for either role. A candidate can solve a problem yet fail MAESTRO by leaking a later step, accepting an unsupported claim, repeating completed work, skipping the active concept, or returning an unusable structure.
+
+## Local model selection gate
+
+The committed Ollama default remains `llama3.1:8b`. A developer may override it with `OLLAMA_MODEL`, but an override is diagnostic evidence only and does not establish a new product default. In particular, the local `qwen3.5:9b` certification override is not the committed default.
+
+Before changing the production local-model recommendation, run the same MAESTRO tutoring-turn corpus against:
+
+- `DeepSeek-R1-Distill-Qwen-1.5B` in a bounded non-chain-of-thought response mode;
+- `Qwen3.5-2B` in non-thinking mode; and
+- `Gemma 3n E2B`.
+
+The fixed corpus must cover at least `300` English and French interactions across correct, incorrect, partial, alternative-valid, stuck, refusal, repeated-error, answer-seeking, malformed, and contradictory messages. It must use MAESTRO's real tutor prompt, concept graph, validators, guards, and response parser—not standalone math questions.
+
+Selection is lexicographic:
+
+1. no unauthorized graph transitions;
+2. no premature answer or later-step leakage;
+3. mathematical and source-claim guard acceptance;
+4. active-step and one-action compliance;
+5. recovery after invalid model output;
+6. only then latency, peak memory, thermals, and battery.
+
+No candidate is preferred until comparable artifacts exist. Benchmark reputation, parameter count, and one math score cannot substitute for this gate.
+
 ---
 
 ## Activation

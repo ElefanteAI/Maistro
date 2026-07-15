@@ -23,6 +23,8 @@ This file contains outcomes, not implementation diaries. An item moves to `curre
 - Keep MAESTRO itself as the tutor under test; never substitute a standalone simulated tutor.
 - Expand orchestration/reporting only when it reduces manual diagnosis or exposes a shared failure class.
 - Preserve provider cost controls, runtime identity, immutable artifacts, and concurrency limits.
+- Make LLM semantic interpretation advisory: mathematical verification and every concept-graph transition remain server-authorized, while the model is limited to bounded interpretation and language generation.
+- Before changing the recommended local tutor model, benchmark DeepSeek-R1-Distill-Qwen-1.5B, Qwen3.5-2B, and Gemma 3n E2B on the same MAESTRO-native bilingual tutoring corpus. Policy compliance and leakage are hard gates; device performance is evaluated only after correctness.
 
 ## Product boundaries
 

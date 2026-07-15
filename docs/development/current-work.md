@@ -86,6 +86,8 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 Drive Sec3 and Sec4 through shared tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
 
+The local-model decision is now explicitly evidence-gated. Do not promote the current `qwen3.5:9b` development override, the committed `llama3.1:8b` default, or another small model from generic benchmarks. The comparison must use MAESTRO's actual bilingual tutor prompt, concept graph, deterministic validators, guard/repair path, and response parser. The accepted candidates are DeepSeek-R1-Distill-Qwen-1.5B, Qwen3.5-2B, and Gemma 3n E2B; none is currently selected.
+
 1. Treat a failure class affecting multiple cartridges as the unit of work; fix progression, evidence, orchestration, or guarding once in shared code.
 2. Keep the bilingual bank-wide deterministic path strict: every canonical turn must advance its active concept using that concept's evidence, with no stale turns and completion in at most one turn per concept.
 3. Add reusable validators only for demonstrated semantic gaps; do not add question IDs or question-specific mathematics to shared production modules.
@@ -102,6 +104,8 @@ The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s la
 The deterministic product is green; production release is not. The next evidence-producing step is the current-runtime L3/L4 certification queue, not more speculative refactoring and not replaying old artifacts.
 
 Current-runtime `s3q01` L3 attempts first exposed local Ollama request timeouts, then a simulator evidence-loss defect. After partial-evidence preservation shipped, `student-engine/results/sim_challenger_s3q01_en_2026-07-15T18-50-14.json` retained `19` student turns, `4/7` concepts, `38` log entries, session identity, and token usage before a localhost `fetch failed` abort. The simulator now uses an explicit 15-minute MAESTRO transport bound instead of the implicit five-minute fetch header wait. The transcript also shows a concrete FC-05 signal: source-valid `Q3 = 18` followed by `IQR = Q3 − Q1 = 18 − 14 = 4` did not light `checks_iqr`; do not change its source-bound declarative contract until the original Sec 3 source documents are available for the mandatory source gate. Resume only after the focused V7 verifier and full deterministic aggregate pass, restart the server, confirm the new runtime hash, and retry `s3q01` L3 once. Stop again on any current failure.
+
+Before changing the local model default, add a question-ID-agnostic comparison path that replays at least `300` fixed English/French MAESTRO interactions through each candidate and emits comparable immutable artifacts. Measure unauthorized state transitions, leakage, unsupported claims, active-step compliance, invalid-output recovery, latency, and resource use. Keep the existing certification queue separate: model-comparison results choose a runtime candidate but do not certify cartridges. Installed Ollama inventory currently contains `qwen3.5:9b`, `gemma4:e4b`, and `gemma4:12b`; the three comparison targets are unavailable locally, so do not report benchmark results yet.
 
 Authorization preserved for takeover: execute the missing Sec3 and Sec4 L3/L4 work sequentially at concurrency `1`, including S3Q17 L3. This authorizes the defined certification workflow; it does not authorize weaker gates, parallel runs, unrelated product scope, secret disclosure, or publishing a release while release gates remain red.
 
@@ -131,6 +135,7 @@ Completion means all discovered cartridges pass L0-L4, `npm run gate:certificati
 - Full release is not green: all `47` cartridges lack complete evidence from the new live-server-bound runtime contract. There are currently `0` proven current-runtime tutoring failures; the prior operational L3 failures are stale after the simulator evidence-preservation fix and remain diagnosis only. Continue only with explicitly authorized current-code certification work or a new concrete signal.
 - A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
 - Human French review remains a release concern where translation provenance is unreviewed.
+- No MAESTRO-native small-model comparison artifact exists. DeepSeek-R1-Distill-Qwen-1.5B, Qwen3.5-2B, and Gemma 3n E2B are not installed locally, so model preference is `UNKNOWN`.
 
 ## Stop conditions
 
