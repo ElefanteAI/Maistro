@@ -6,6 +6,8 @@
 import 'dotenv/config';
 
 import OpenAI from 'openai';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { personas } from './personas.js';
 import { normalizeTokenUsage, summarizeTokenUsage } from '../lib/usage.js';
 import { turnHasCognitiveProgress } from '../lib/session-metrics.js';
@@ -18,6 +20,7 @@ const DEFAULT_STALE_LIMIT = 10;
 const DEFAULT_STUDENT_LLM_TIMEOUT_MS = 120000;
 const DEFAULT_STUDENT_MAX_RETRIES = 2;
 const DEFAULT_STUDENT_APP_RETRIES = 3;
+const DEFAULT_MAESTRO_REQUEST_TIMEOUT_MS = 900000;
 const RETRYABLE_STUDENT_ERROR_RE = /connection error|premature close|etimedout|econnreset|socket hang up|fetch failed|network|timeout/i;
 
 function resolveStaleLimit(maxTurns) {
@@ -59,6 +62,11 @@ function studentAppRetryAttempts() {
 
 function studentRetryBaseDelayMs() {
   return positiveIntegerEnv('STUDENT_ENGINE_RETRY_BASE_MS') || 500;
+}
+
+export function maestroRequestTimeoutMs(value = process.env.STUDENT_ENGINE_MAESTRO_TIMEOUT_MS) {
+  const parsed = Number(value);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : DEFAULT_MAESTRO_REQUEST_TIMEOUT_MS;
 }
 
 function isRetryableStudentProviderError(err) {
@@ -266,6 +274,35 @@ function stripMultipleChoiceFromProblem(problemText) {
   return text;
 }
 
+function maestroHttpRequest(url, options, headers) {
+  const target = new URL(url);
+  const requestImpl = target.protocol === 'https:' ? httpsRequest : httpRequest;
+  const body = options.body == null ? null : String(options.body);
+  const timeout = maestroRequestTimeoutMs();
+  return new Promise((resolve, reject) => {
+    const req = requestImpl(target, {
+      method: options.method || 'GET',
+      headers: {
+        ...headers,
+        ...(body == null ? {} : { 'Content-Length': Buffer.byteLength(body) }),
+      },
+    }, (res) => {
+      const chunks = [];
+      res.on('data', chunk => chunks.push(chunk));
+      res.on('end', () => resolve({
+        status: Number(res.statusCode || 0),
+        body: Buffer.concat(chunks).toString('utf8'),
+      }));
+    });
+    req.setTimeout(timeout, () => {
+      req.destroy(new Error(`request timed out after ${timeout} ms`));
+    });
+    req.on('error', reject);
+    if (body != null) req.write(body);
+    req.end();
+  });
+}
+
 async function maestroFetch(path, options = {}, locale = 'en') {
   const activeLocale = normalizeLocale(locale);
   const url = `${MAESTRO_BASE}${withLocale(path, activeLocale)}`;
@@ -279,18 +316,18 @@ async function maestroFetch(path, options = {}, locale = 'en') {
   };
   let res;
   try {
-    res = await fetch(url, {
-      ...options,
-      headers,
-    });
+    res = await maestroHttpRequest(url, options, headers);
   } catch (err) {
     throw new Error(`MAESTRO ${path} network: ${String(err?.message || err)}`, { cause: err });
   }
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`MAESTRO ${path} ${res.status}: ${text}`);
+  if (res.status < 200 || res.status >= 300) {
+    throw new Error(`MAESTRO ${path} ${res.status}: ${res.body}`);
   }
-  return res.json();
+  try {
+    return JSON.parse(res.body);
+  } catch (err) {
+    throw new Error(`MAESTRO ${path} invalid JSON: ${String(err?.message || err)}`, { cause: err });
+  }
 }
 
 async function maestroStart(cartridgeId, sessionId, locale) {

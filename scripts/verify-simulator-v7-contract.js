@@ -13,6 +13,7 @@ import {
 import {
   attachPartialRunState,
   buildRuntimeErrorResult,
+  maestroRequestTimeoutMs,
   tutorFallbackViolatesV7Contract,
 } from '../student-engine/simulator.js';
 import { selectPreLlmReply } from '../lib/reply-selector.js';
@@ -33,6 +34,11 @@ assert.match(serverSource, /That matches option \$\{mcLetter\}\. Can you confirm
 assert.doesNotMatch(orchestratorSource, /flags\.useOrchestrator|runLegacyLlmTurn/);
 assert.match(simulatorSource, /attachPartialRunState\(err, log, runMeta\)/);
 assert.match(runnerSource, /buildRuntimeErrorResult\(err/);
+assert.doesNotMatch(simulatorSource, /await fetch\(url/);
+assert.match(simulatorSource, /requestImpl\(target/);
+assert.equal(maestroRequestTimeoutMs(undefined), 900000);
+assert.equal(maestroRequestTimeoutMs('1200000'), 1200000);
+assert.equal(maestroRequestTimeoutMs('invalid'), 900000);
 assert.match(orchestratorSource, /graphStall >= 3 && recoveryScaffold/);
 assert.match(turnBundleSource, /acknowledgementSupported = conceptDelta > 0/);
 assert.match(serverSource, /misconception field must be NONE or an exact key/);
