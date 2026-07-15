@@ -101,6 +101,8 @@ The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s la
 
 The deterministic product is green; production release is not. The next evidence-producing step is the current-runtime L3/L4 certification queue, not more speculative refactoring and not replaying old artifacts.
 
+Two current-runtime `s3q01` L3 attempts stopped on strict-contract fallback after the local Ollama tutor exceeded its default `120000` ms request timeout. A third attempt with `OLLAMA_TIMEOUT_MS=300000` reached turn `6` and `3/7` concepts without desync before a localhost `fetch failed` abort. The latest registered artifact is `student-engine/results/sim_challenger_s3q01_en_2026-07-15T17-26-50.json`. It exposed a shared evidence defect: final runtime-error artifacts discarded the checkpointed transcript and misclassified MAESTRO network failures as synthetic-student failures. The simulator now preserves partial session, transcript, concept, turn, and usage state through one shared error-result path. Resume only after the focused V7 verifier and full deterministic aggregate pass, restart the server, confirm the new runtime hash, and retry `s3q01` L3 once. Stop again on any current failure.
+
 Authorization preserved for takeover: execute the missing Sec3 and Sec4 L3/L4 work sequentially at concurrency `1`, including S3Q17 L3. This authorizes the defined certification workflow; it does not authorize weaker gates, parallel runs, unrelated product scope, secret disclosure, or publishing a release while release gates remain red.
 
 On the new machine:
@@ -126,7 +128,7 @@ Completion means all discovered cartridges pass L0-L4, `npm run gate:certificati
 
 - Blueprint authoring, pedagogy preflight, and source registration are automated; extracting source content from PDF/DOCX remains manual.
 - `157` concepts intentionally remain language/manual. This is not automatically a defect: semantic strategy, explanation, comparison, and misconception concepts need justified language or a new reusable validator family. Do not chase the count blindly.
-- Full release is not green: all `47` cartridges lack complete evidence from the new live-server-bound runtime contract. There are currently `0` proven current-runtime behavioral failures; stale artifacts must not be used as present diagnosis. Continue only with explicitly authorized current-code certification work or a new concrete signal.
+- Full release is not green: all `47` cartridges lack complete evidence from the new live-server-bound runtime contract. There are currently `0` proven current-runtime tutoring failures; the prior operational L3 failures are stale after the simulator evidence-preservation fix and remain diagnosis only. Continue only with explicitly authorized current-code certification work or a new concrete signal.
 - A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
 - Human French review remains a release concern where translation provenance is unreviewed.
 

@@ -10,7 +10,11 @@ import {
   turnHasCognitiveProgress,
   turnSupportsAcknowledgement,
 } from '../lib/session-metrics.js';
-import { tutorFallbackViolatesV7Contract } from '../student-engine/simulator.js';
+import {
+  attachPartialRunState,
+  buildRuntimeErrorResult,
+  tutorFallbackViolatesV7Contract,
+} from '../student-engine/simulator.js';
 import { selectPreLlmReply } from '../lib/reply-selector.js';
 import { earnedConceptLeakagePhrases } from '../student-engine/evaluator.js';
 import { graphStallForStep, recordGraphStall } from '../lib/scaffold-escalation.js';
@@ -27,12 +31,65 @@ assert.doesNotMatch(serverSource, /MAESTRO_ORCHESTRATOR|USE_ORCHESTRATOR|runLega
 assert.match(serverSource, /affirmedWrong !== correctLetter/);
 assert.match(serverSource, /That matches option \$\{mcLetter\}\. Can you confirm option/);
 assert.doesNotMatch(orchestratorSource, /flags\.useOrchestrator|runLegacyLlmTurn/);
-assert.match(simulatorSource, /err\.partialLog = \[\.\.\.log\]/);
-assert.match(runnerSource, /Array\.isArray\(err\?\.partialLog\) \? err\.partialLog : \[\]/);
+assert.match(simulatorSource, /attachPartialRunState\(err, log, runMeta\)/);
+assert.match(runnerSource, /buildRuntimeErrorResult\(err/);
 assert.match(orchestratorSource, /graphStall >= 3 && recoveryScaffold/);
 assert.match(turnBundleSource, /acknowledgementSupported = conceptDelta > 0/);
 assert.match(serverSource, /misconception field must be NONE or an exact key/);
 assert.match(serverSource, /judgmentBlocksMasteryForMisconception\(cart\.concepts\[id\], judgment\)/);
+
+const partialRuntimeLog = [
+  {
+    turn: 0,
+    role: 'tutor',
+    content: 'Start here?',
+    concept_states: { first: 'BLOCKED', second: 'UNLIT' },
+    lit_count: 0,
+    total_concepts: 2,
+    usage: { provider: 'ollama', prompt_tokens: 10, completion_tokens: 4, total_tokens: 14 },
+  },
+  {
+    turn: 1,
+    role: 'student',
+    content: 'I can do the first step.',
+    usage: { provider: 'deepseek', prompt_tokens: 8, completion_tokens: 6, total_tokens: 14 },
+  },
+  {
+    turn: 2,
+    role: 'tutor',
+    content: 'Now continue?',
+    concept_states: { first: 'LIT', second: 'BLOCKED' },
+    lit_count: 1,
+    concepts_advanced: 1,
+    usage: { provider: 'ollama', prompt_tokens: 12, completion_tokens: 5, total_tokens: 17 },
+  },
+  {
+    turn: 2,
+    role: 'student',
+    content: 'The provider fails after this line.',
+    usage: { provider: 'deepseek', prompt_tokens: 9, completion_tokens: 7, total_tokens: 16 },
+  },
+];
+const partialRuntimeError = attachPartialRunState(
+  new Error('MAESTRO /api/chat network: fetch failed'),
+  partialRuntimeLog,
+  { session_id: 'partial-session', total_concepts: 2, cartridge_id: 'probe' },
+);
+const partialRuntimeResult = buildRuntimeErrorResult(partialRuntimeError, {
+  persona: 'challenger',
+  provider: 'deepseek',
+  locale: 'en',
+  max_turns: 30,
+});
+assert.equal(partialRuntimeResult.summary.error_source, 'maestro_tutor');
+assert.equal(partialRuntimeResult.summary.session_id, 'partial-session');
+assert.equal(partialRuntimeResult.summary.turns_used, 2);
+assert.equal(partialRuntimeResult.summary.final_lit, 1);
+assert.equal(partialRuntimeResult.summary.total_concepts, 2);
+assert.deepEqual(partialRuntimeResult.summary.final_concept_states, { first: 'LIT', second: 'BLOCKED' });
+assert.equal(partialRuntimeResult.summary.usage.total.total_tokens, 61);
+assert.deepEqual(partialRuntimeResult.log, partialRuntimeLog);
+assert.notStrictEqual(partialRuntimeResult.log, partialRuntimeLog);
 
 const parsedMisconception = parseConceptEval('Try checking the sign.\n```concept_eval\nstep_one: NO | misconception: sign_error | reason: sign was reversed\n```');
 assert.equal(parsedMisconception.reply, 'Try checking the sign.');

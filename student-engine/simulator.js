@@ -77,6 +77,49 @@ function classifySimulatorError(err) {
   return { error_source: 'simulator', error_kind: 'runtime' };
 }
 
+export function attachPartialRunState(err, log, runMeta) {
+  const error = err instanceof Error ? err : new Error(String(err || 'Unknown simulator error'));
+  error.partialLog = Array.isArray(log) ? [...log] : [];
+  error.partialRunMeta = { ...(runMeta || {}) };
+  return error;
+}
+
+export function buildRuntimeErrorResult(err, baseSummary = {}) {
+  const log = Array.isArray(err?.partialLog) ? err.partialLog : [];
+  const runMeta = err?.partialRunMeta || {};
+  const latestTutor = [...log].reverse().find(entry => entry?.role === 'tutor') || {};
+  const finalConceptStates = latestTutor.concept_states || null;
+  const finalLit = Number(latestTutor.lit_count ?? 0);
+  const totalConcepts = Number(
+    latestTutor.total_concepts
+    ?? runMeta.total_concepts
+    ?? baseSummary.total_concepts
+    ?? 0,
+  );
+  const turnsUsed = log.filter(entry => entry?.role === 'student').length;
+  return {
+    summary: {
+      ...baseSummary,
+      ...runMeta,
+      completed: false,
+      error: String(err?.message || err || 'Unknown simulator error'),
+      ...classifySimulatorError(err),
+      session_id: runMeta.session_id || baseSummary.session_id || null,
+      turns_used: turnsUsed,
+      final_lit: finalLit,
+      total_concepts: totalConcepts,
+      completion_rate: totalConcepts ? Math.round((finalLit / totalConcepts) * 100) : 0,
+      final_concept_states: finalConceptStates,
+      usage: {
+        tutor: summarizeTokenUsage(log.filter(entry => entry.role === 'tutor').map(entry => entry.usage)),
+        student: summarizeTokenUsage(log.filter(entry => entry.role === 'student').map(entry => entry.usage)),
+        total: summarizeTokenUsage(log.map(entry => entry.usage)),
+      },
+    },
+    log,
+  };
+}
+
 async function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -234,10 +277,15 @@ async function maestroFetch(path, options = {}, locale = 'en') {
     ...(SIM_TUTOR_PROFILE ? { 'X-Maestro-Tutor-Profile': SIM_TUTOR_PROFILE } : {}),
     ...(options.headers || {}),
   };
-  const res = await fetch(url, {
-    ...options,
-    headers,
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      ...options,
+      headers,
+    });
+  } catch (err) {
+    throw new Error(`MAESTRO ${path} network: ${String(err?.message || err)}`, { cause: err });
+  }
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`MAESTRO ${path} ${res.status}: ${text}`);
@@ -523,7 +571,12 @@ export async function runSimulation({
     }
 
     // Send to MAESTRO tutor
-    const chatResult = await maestroChat(cartridgeId, studentMsg, sessionId, locale);
+    let chatResult;
+    try {
+      chatResult = await maestroChat(cartridgeId, studentMsg, sessionId, locale);
+    } catch (err) {
+      throw attachPartialRunState(err, log, runMeta);
+    }
     try {
       assertV7TutorPlane(chatResult, { personaId, cartridgeId, turnNumber, sessionId });
     } catch (err) {
@@ -536,9 +589,7 @@ export async function runSimulation({
         usage: chatResult.usage || null,
         runtime_abort: true,
       });
-      err.partialLog = [...log];
-      err.partialRunMeta = { ...runMeta };
-      throw err;
+      throw attachPartialRunState(err, log, runMeta);
     }
 
     // Track concept advancement
@@ -729,23 +780,19 @@ export async function runBatch({
       return result;
     } catch (err) {
       done++;
-      const errMeta = classifySimulatorError(err);
-      const errResult = {
-        summary: {
-          job_index: jobIndex,
-          persona: personaId,
-          cartridge_id: cartridgeId,
-          trial,
-          trial_count: trialCount,
-          completed: false,
-          error: err.message,
-          ...errMeta,
-          max_turns: maxTurns,
-          provider,
-          locale,
-          session_id: err?.partialRunMeta?.session_id || null,
-        },
-        log: Array.isArray(err?.partialLog) ? err.partialLog : [],
+      const errResult = buildRuntimeErrorResult(err, {
+        job_index: jobIndex,
+        persona: personaId,
+        cartridge_id: cartridgeId,
+        trial,
+        trial_count: trialCount,
+        max_turns: maxTurns,
+        provider,
+        locale,
+      });
+      const errMeta = {
+        error_source: errResult.summary.error_source,
+        error_kind: errResult.summary.error_kind,
       };
       if (onRunComplete) {
         await onRunComplete({
@@ -756,7 +803,7 @@ export async function runBatch({
           trial_count: trialCount,
           provider,
           locale,
-          session_id: null,
+          session_id: errResult.summary.session_id,
         }, errResult);
       }
       const sourceLabel = errMeta.error_source === 'student_provider'

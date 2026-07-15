@@ -11,7 +11,7 @@
 //   node student-engine/run.js --persona lazy --question s3q01 --max-turns 15
 //   node student-engine/run.js --persona normal --question s3q01 --locale fr
 
-import { STUDENT_PROVIDERS, runSimulation, runBatch } from './simulator.js';
+import { STUDENT_PROVIDERS, buildRuntimeErrorResult, runSimulation, runBatch } from './simulator.js';
 import { evaluateResults } from './evaluator.js';
 import { personas, getPersonaIds, PERSONA_GROUPS } from './personas.js';
 import { summarizeTokenUsage } from '../lib/usage.js';
@@ -479,30 +479,16 @@ async function runSingleSafely(options) {
     }
     return result;
   } catch (err) {
-    const message = String(err?.message || err || '');
-    const error_source = message.startsWith('MAESTRO ')
-      ? 'maestro_tutor'
-      : /connection error|premature close|etimedout|econnreset|socket hang up|fetch failed|network|timeout/i.test(message)
-        ? 'student_provider'
-        : 'simulator';
-    const errResult = {
-      summary: {
-        job_index: options.jobIndex ?? 0,
-        persona: options.personaId,
-        cartridge_id: options.cartridgeId,
-        trial: options.trial || 1,
-        trial_count: options.trialCount || 1,
-        completed: false,
-        error: err.message,
-        error_source,
-        error_kind: 'runtime',
-        max_turns: options.maxTurns,
-        provider: options.provider,
-        locale: options.locale,
-        session_id: err?.partialRunMeta?.session_id || null,
-      },
-      log: Array.isArray(err?.partialLog) ? err.partialLog : [],
-    };
+    const errResult = buildRuntimeErrorResult(err, {
+      job_index: options.jobIndex ?? 0,
+      persona: options.personaId,
+      cartridge_id: options.cartridgeId,
+      trial: options.trial || 1,
+      trial_count: options.trialCount || 1,
+      max_turns: options.maxTurns,
+      provider: options.provider,
+      locale: options.locale,
+    });
     if (options.onRunComplete) {
       await options.onRunComplete({
         job_index: options.jobIndex ?? 0,
@@ -512,7 +498,7 @@ async function runSingleSafely(options) {
         trial_count: options.trialCount || 1,
         provider: options.provider,
         locale: options.locale,
-        session_id: null,
+        session_id: errResult.summary.session_id,
       }, errResult);
     }
     return errResult;
