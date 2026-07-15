@@ -22,6 +22,7 @@
     "verify:docs": "node scripts/verify-documentation-policy.js",
     "hash:runtime": "node scripts/runtime-contract-hash.js",
     "verify:static": "node scripts/check_keyword_matching.js && node scripts/verify-tutor-claim-guard.js && node scripts/verify-simulator-v7-contract.js",
+    "verify:runtime": "node scripts/verify-runtime-contracts.js",
     "verify:cartridges": "node scripts/verify-cartridge-compiler.js",
     "verify:onboarding": "node scripts/verify-cartridge-onboarding.js",
     "verify:capabilities": "node scripts/verify-capability-coverage.js",
@@ -33,7 +34,7 @@
     "verify:certifications": "node scripts/verify-cartridge-certification.js",
     "write:certifications": "node scripts/verify-cartridge-certification.js --write",
     "gate:certifications": "node scripts/verify-cartridge-certification.js --require-green",
-    "verify:all": "npm run verify:docs && npm run verify:static && npm run verify:cartridges && npm run verify:onboarding && npm run verify:capabilities && npm run verify:l1 && npm run verify:l2 && npm run verify:certifications && node scripts/i18n/audit.js --strict && node scripts/i18n/audit_ui.js && node scripts/release/bump_version.js --check"
+    "verify:all": "npm run verify:docs && npm run verify:static && npm run verify:cartridges && npm run verify:onboarding && npm run verify:capabilities && npm run verify:l1 && npm run verify:l2 && npm run verify:certifications && npm run verify:runtime && node scripts/i18n/audit.js --strict && node scripts/i18n/audit_ui.js && node scripts/release/bump_version.js --check"
   },
   "dependencies": {
     "cors": "^2.8.5",

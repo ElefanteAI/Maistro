@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Verify full production question bank loads for partner browse (no LLM).
- * Exit 0 when every cartridge has problem_text + concept graph.
+ * Exit 0 when every cartridge has complete student-facing browse data and
+ * does not leak private mastery or answer-bearing fields.
  */
 
 const BASE = process.env.MAESTRO_URL || process.env.MAESTRO_BASE_URL || 'http://localhost:3001';
@@ -26,11 +27,16 @@ async function main() {
       total++;
       try {
         const cart = await fetchJson(`/api/cartridge/${item.id}`);
-        const order = Array.isArray(cart.concept_order) ? cart.concept_order : [];
         const problem = String(cart.problem_text || '').trim();
         if (!problem) failures.push({ id: item.id, reason: 'missing problem_text' });
-        else if (order.length < 1) failures.push({ id: item.id, reason: 'missing concept_order' });
         else if (!cart.question_title) failures.push({ id: item.id, reason: 'missing question_title' });
+        else if (cart.question_id !== item.id) failures.push({ id: item.id, reason: 'question_id mismatch' });
+        else if (cart.meta?.locale !== LOCALE) failures.push({ id: item.id, reason: 'locale mismatch' });
+        else {
+          const leaked = ['concept_order', 'concepts', 'final_answer', 'solution_path', 'guardrails']
+            .filter(field => Object.prototype.hasOwnProperty.call(cart, field));
+          if (leaked.length) failures.push({ id: item.id, reason: `private fields leaked: ${leaked.join(', ')}` });
+        }
       } catch (err) {
         failures.push({ id: item.id, reason: err.message });
       }

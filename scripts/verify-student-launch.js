@@ -46,9 +46,11 @@ function validateStartPayload(id, payload) {
   if (GENERIC_RE.test(response)) reasons.push('generic opening');
   if (!payload.total_concepts || payload.total_concepts < 1) reasons.push('missing total_concepts');
   if (!payload.progress_label) reasons.push('missing progress_label');
-  if (!payload.active_step_id) reasons.push('missing active_step_id');
-  if (payload.kind !== 'opening') reasons.push(`kind=${payload.kind || 'none'}`);
   if (!String(payload.problem_text || '').trim()) reasons.push('missing problem_text');
+  if (payload.session_complete !== false || payload.all_lit !== false) reasons.push('opening incorrectly complete');
+  const leaked = ['active_step_id', 'concept_order', 'concept_states', 'concepts', 'final_answer', 'solution_path']
+    .filter(field => Object.prototype.hasOwnProperty.call(payload, field));
+  if (leaked.length) reasons.push(`private fields leaked: ${leaked.join(', ')}`);
   return reasons;
 }
 
@@ -64,12 +66,11 @@ async function main() {
       const sessionId = `verify-launch-${item.id}`;
       try {
         const cart = await fetchJson(`/api/cartridge/${item.id}`);
-        const order = Array.isArray(cart.concept_order) ? cart.concept_order : [];
         const problem = String(cart.problem_text || '').trim();
         const reasons = [];
         if (!problem) reasons.push('missing problem_text on cartridge');
-        if (order.length < 1) reasons.push('missing concept_order');
         if (!cart.question_title) reasons.push('missing question_title');
+        if (Object.prototype.hasOwnProperty.call(cart, 'concept_order')) reasons.push('cartridge leaks concept_order');
 
         const start = await fetchJson('/api/start', {
           method: 'POST',
