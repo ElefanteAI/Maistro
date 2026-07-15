@@ -24,7 +24,6 @@ PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
 VERSION = "6.6.1"
 DEFAULT_PORT = 3001
-PILOT_DEEPSEEK_API_KEY = "sk-f149c966620747c8b1eee3732bbe562c"
 DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {
@@ -147,60 +146,6 @@ def load_env() -> Dict[str, str]:
 def has_real_key(value: str) -> bool:
     key = value.strip()
     return bool(key and key.lower() != "placeholder")
-
-
-def is_missing_deepseek_key(value: str) -> bool:
-    key = value.strip()
-    lowered = key.lower()
-    return not key or lowered == "placeholder" or "placeholder" in lowered
-
-
-def normalize_api_key(value: str) -> str:
-    key = value.strip()
-    if ":" in key and not key.lower().startswith("sk-"):
-        prefix, _, remainder = key.partition(":")
-        if remainder and prefix.lower() in {"deepseek", "xai", "openai", "openrouter"}:
-            key = remainder.strip()
-    return key
-
-
-def cloud_key_from_process(env_name: str) -> str:
-    return normalize_api_key(
-        os.environ.get(f"MAESTRO_{env_name}", "").strip()
-        or os.environ.get(env_name, "").strip()
-    )
-
-
-def upsert_env_line(content: str, key: str, value: str) -> str:
-    line = f"{key}={value}"
-    if not content.endswith("\n") and content:
-        content += "\n"
-    if re.search(rf"^{re.escape(key)}=", content, flags=re.MULTILINE):
-        return re.sub(rf"^{re.escape(key)}=.*$", line, content, count=1, flags=re.MULTILINE)
-    return f"{content}{line}\n"
-
-
-def ensure_deepseek_key(env_values: Dict[str, str]) -> Dict[str, str]:
-    current = normalize_api_key(env_values.get("DEEPSEEK_API_KEY", ""))
-    if not is_missing_deepseek_key(current):
-        return env_values
-
-    discovered = cloud_key_from_process("DEEPSEEK_API_KEY")
-    if is_missing_deepseek_key(discovered):
-        discovered = PILOT_DEEPSEEK_API_KEY
-
-    if ENV_PATH.exists():
-        content = ENV_PATH.read_text(encoding="utf-8")
-    else:
-        content = ""
-    ENV_PATH.write_text(
-        upsert_env_line(content, "DEEPSEEK_API_KEY", discovered),
-        encoding="utf-8",
-    )
-    updated = dict(env_values)
-    updated["DEEPSEEK_API_KEY"] = discovered
-    ok("DeepSeek API key ensured in .env (pilot default)")
-    return updated
 
 
 def is_cloud_provider(provider: str) -> bool:
@@ -504,7 +449,7 @@ def main() -> int:
     if setup_result is not None:
         return setup_result
 
-    env_values = ensure_deepseek_key(load_env())
+    env_values = load_env()
     provider = env_values.get("DEFAULT_PROVIDER", DEFAULT_PROVIDER_ID).strip().lower() or DEFAULT_PROVIDER_ID
     if provider not in VALID_PROVIDERS:
         provider = next(

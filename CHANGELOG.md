@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Security
+
+- Removed the tracked pilot DeepSeek credential and its automatic runtime/simulator injection. Cloud providers now require explicit local environment configuration, and the deterministic static gate rejects tracked OpenAI-compatible or xAI credential patterns without printing secret values.
+
 ### Documentation architecture
 
 - Replaced the mixed active planning, dated adjudication, duplicate agent prompt, historical version narrative, and simulator-history surfaces with a single indexed ownership model. Active documentation now separates current state, future outcomes, shipped contracts, executable runbooks, reusable debugging, immutable archives, and generated evidence.

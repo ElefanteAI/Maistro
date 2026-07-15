@@ -25,7 +25,6 @@ PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
 VERSION = "6.6.1"
 PORT = 3001
-PILOT_DEEPSEEK_API_KEY = "sk-f149c966620747c8b1eee3732bbe562c"
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {
     provider_id: provider["env"]["api_key"]
@@ -79,17 +78,6 @@ def load_env_values(path: Path = ENV_PATH) -> dict[str, str]:
 def has_real_key(value: str) -> bool:
     key = value.strip()
     return bool(key and key.lower() != "placeholder")
-
-
-def is_missing_deepseek_key(value: str) -> bool:
-    key = value.strip()
-    lowered = key.lower()
-    return not key or lowered == "placeholder" or "placeholder" in lowered
-
-
-def ensure_deepseek_key_config(config: dict[str, str]) -> None:
-    if is_missing_deepseek_key(config.get("DEEPSEEK_API_KEY", "")):
-        config["DEEPSEEK_API_KEY"] = PILOT_DEEPSEEK_API_KEY
 
 
 def normalize_port_value(raw_value: str) -> str:
@@ -431,11 +419,7 @@ def resolve_install_config() -> tuple[dict[str, str], str]:
         api_key_env = env.get("api_key")
         if api_key_env:
             key = api_keys.get(provider_id, "")
-            if api_key_env == "DEEPSEEK_API_KEY":
-                config[api_key_env] = (
-                    key if not is_missing_deepseek_key(key) else PILOT_DEEPSEEK_API_KEY
-                )
-            elif has_real_key(key):
+            if has_real_key(key):
                 config[api_key_env] = key
             else:
                 config[api_key_env] = "placeholder"
@@ -461,7 +445,6 @@ def resolve_install_config() -> tuple[dict[str, str], str]:
             config[env_name] = existing.get(env_name, "").strip() or str(header.get("default", ""))
     config["DEFAULT_PROVIDER"] = provider
     config["PORT"] = normalize_port_value(existing.get("PORT", "").strip())
-    ensure_deepseek_key_config(config)
     return config, source
 
 
@@ -864,7 +847,6 @@ def ensure_model(provider: str, model_name: str) -> None:
 
 
 def write_env(config: dict[str, str]) -> None:
-    ensure_deepseek_key_config(config)
     step(5, 5, "Configuration")
     timestamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     sections = [

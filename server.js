@@ -1,8 +1,6 @@
 import 'dotenv/config';
-import { applyPilotDeepSeekDefault } from './lib/pilot-deepseek-key.js';
 import { runtimeContractSha256 } from './lib/runtime-contract-hash.js';
 
-applyPilotDeepSeekDefault();
 const RUNTIME_CONTRACT_SHA256 = runtimeContractSha256();
 
 import express from 'express';

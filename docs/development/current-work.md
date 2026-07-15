@@ -127,6 +127,7 @@ Completion means all discovered cartridges pass L0-L4, `npm run gate:certificati
 - Blueprint authoring, pedagogy preflight, and source registration are automated; extracting source content from PDF/DOCX remains manual.
 - `157` concepts intentionally remain language/manual. This is not automatically a defect: semantic strategy, explanation, comparison, and misconception concepts need justified language or a new reusable validator family. Do not chase the count blindly.
 - Full release is not green: all `47` cartridges lack complete evidence from the new live-server-bound runtime contract. There are currently `0` proven current-runtime behavioral failures; stale artifacts must not be used as present diagnosis. Continue only with explicitly authorized current-code certification work or a new concrete signal.
+- A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
 - Human French review remains a release concern where translation provenance is unreviewed.
 
 ## Stop conditions

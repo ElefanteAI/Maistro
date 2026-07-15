@@ -21,7 +21,7 @@
     "replay:failures-v7": "node scripts/replay_failures_v7.js",
     "verify:docs": "node scripts/verify-documentation-policy.js",
     "hash:runtime": "node scripts/runtime-contract-hash.js",
-    "verify:static": "node scripts/check_keyword_matching.js && node scripts/verify-tutor-claim-guard.js && node scripts/verify-simulator-v7-contract.js",
+    "verify:static": "node scripts/verify-no-hardcoded-secrets.js && node scripts/check_keyword_matching.js && node scripts/verify-tutor-claim-guard.js && node scripts/verify-simulator-v7-contract.js",
     "verify:runtime": "node scripts/verify-runtime-contracts.js",
     "verify:cartridges": "node scripts/verify-cartridge-compiler.js",
     "verify:onboarding": "node scripts/verify-cartridge-onboarding.js",
