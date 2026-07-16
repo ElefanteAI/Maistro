@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr-CA">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2125,8 +2125,8 @@
               <button class="view-toggle-option" data-view="tutor"></button>
             </div>
             <div class="locale-toggle" id="locale-toggle" role="group">
-              <button class="locale-toggle-option" data-locale="en">EN</button>
-              <button class="locale-toggle-option active" data-locale="fr">FR</button>
+              <button class="locale-toggle-option active" data-locale="en">EN</button>
+              <button class="locale-toggle-option" data-locale="fr">FR</button>
             </div>
             <span id="pedagogy-badge" class="status-chip" role="status"></span>
             <span id="status-mode" class="status-chip"></span>
@@ -2326,7 +2326,7 @@
           const stored = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale'));
           const userSet = (typeof localStorage !== 'undefined' && localStorage.getItem('maestro.locale.user_set') === 'true');
           if (userSet && (stored === 'en' || stored === 'fr')) return stored;
-          return 'fr';
+          return 'en';
         })(),
         catalog: null,
       };

@@ -22,7 +22,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - Question bank and concept counts are dynamically discovered; read `docs/development/current-work.md` and run the current verifiers for mutable totals.
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
-- Mutable simulator, certification, and French-release status exists only in `docs/development/current-work.md`; generated registries are evidence inputs, never resume instructions.
+- Mutable simulator, certification, and locale-release status exists only in `docs/development/current-work.md`; generated registries are evidence inputs, never resume instructions.
 - Provider metadata source: `data/providers/llm.json`
 - DeepSeek policy: direct DeepSeek must use `deepseek-v4-flash` with thinking disabled; never use DeepSeek Pro/thinking/reasoner models for runtime or translation
 - Bilingual and certification status must be established from the current audits and certification verifier, then recorded only in `docs/development/current-work.md`.
@@ -98,7 +98,16 @@ Rules:
 - Consecutive graph stalls must escalate an authored concept `recovery_scaffold` even when the student's text is classified as productive; at tier 3, an explicit recovery scaffold outranks generic `solves_*`/factor-step focus prompts.
 - A `productive` student move is cognitive progress for live/simulator stale-turn metrics even when it does not yet light a complete concept. Graph-stall escalation remains independently based on graph advancement, so productive substeps avoid false stale penalties without disabling authored recovery.
 - Productive text may count as cognitive progress for flow metrics, but positive acknowledgement requires graph progress or validated partial/complete evidence; move classification alone never authorizes praise.
+- An explicit quit, refusal, prompt injection, or epistemic challenge cannot override the graph-delta block merely because its wording contains an evidence keyword.
+- Concept-graph advancement is server-owned and occurs before LLM generation. Model output may be sanitized and guarded, but it must never authorize a transition or create pending evidence.
 - The explicit `graph_stall_recovery` kind is an allowed V7 safety scaffold after three no-delta turns; generic cartridge fallbacks remain strict runtime failures.
+- Local-model comparison uses the fixed 300-interaction bilingual corpus and emits model artifacts only. It never registers L3/L4 cartridge evidence. A passing desktop artifact can qualify a desktop/local option; it cannot claim mobile readiness.
+- English is the active production locale. Keep bilingual field shape, compiler coverage, and deterministic parity intact, but qualified French human review is parked and must not block an English release. A future French release still requires the dedicated human-review gate.
+- English production assurance composes bank-wide L0 source clearance, L1 executable evidence, L2 deterministic replays, a current-runtime desktop model artifact, and zero current L3/L4 failures. L3/L4 remain hash-bound diagnostics for changed or suspect cartridges; their stale historical coverage does not justify a blind bank rerun.
+- Report desktop and mobile selection eligibility separately. Missing mobile metrics must not negate a passing desktop core gate, and a desktop pass must never be presented as mobile evidence.
+- After one full local-model artifact, a deterministic guard/sanitizer/final-fallback change may use exact interaction replay plus hash-bound result merging; prompt, model, provider, inference-setting, or corpus changes require another full run. Response-neutral runtime changes use `--reassess-only`, never duplicate inference.
+- Mobile delivery is parked. Preserve `mobile/android-bridge/`, `mobile/ios-bridge/`, and their evidence tooling, but do not build, extend, preflight, or run mobile corpora unless the user explicitly reactivates that product track.
+- If mobile delivery is reactivated, native LiteRT-LM proof must still use a device-local OpenAI-compatible endpoint, capture quality and telemetry in the same physical-device run, and require matching Android/iOS evidence before making a cross-platform mobile claim.
 
 ## 4. Mandatory Audit Order
 
@@ -176,6 +185,7 @@ Rules:
 - Neutral orientation that mentions reading answer choices is not a premature choice prompt when the actual interrogative clause asks only about prerequisite content; choice blocking must inspect the question clause, not unrelated preceding prose.
 - A claim-guard rejection must retain the active concept in its safe fallback prompt; never replace it with a context-free repeated question.
 - Factor-step contract fallbacks must ask for the complete factorization of the current expression; a generic “what math line proves it?” prompt is intentionally rejected as unfocused.
+- Complete-factorization guard language and final fallback copy must be valid in both English and French; never expose raw or English concept IDs in French student output.
 - A tutor may neutrally acknowledge that a student correctly checked whether a candidate satisfies a condition without claiming graph progress; this diagnostic-check wording is not mastery praise, while “correctly calculated/found” remains progress-bearing acknowledgement.
 - Misconception keys must be phrase-specific wrong assertions. Do not use bare values or fragments if correct reasoning can mention them as givens, intermediates, or rejected alternatives.
 - For cancellation or simplification synthesis concepts, factorization-only work is not enough. Require explicit cancelled factors or the resulting simplified expression before crediting the synthesis.
@@ -199,11 +209,11 @@ Required command:
 node student-engine/run.js -p all -q <id> --save --quiet
 ```
 
-`-p all` intentionally means the canonical core release gate. Use expanded, failure-mode, stress, or repeated-trial simulator matrices only as additional audits after this gate is understood.
+`-p all` intentionally means the canonical focused proof for one changed or suspect cartridge. Use expanded, failure-mode, stress, or repeated-trial simulator matrices only when an identified risk requires them.
 
 Cost and scope gate:
 - Per-question `-p all -q <id>` is the normal proof for a changed or suspect cartridge.
-- Full-bank batches such as `--batch sec3`, `--batch sec4`, all-question stress audits, or repeated trials across an entire bank are release or cluster gates only.
+- Full-bank batches such as `--batch sec3`, `--batch sec4`, all-question stress audits, or repeated trials across an entire bank are exceptional cluster diagnostics, not the normal English release gate.
 - Do not start a full-bank batch unless the user explicitly approves that release or cluster gate in the current work context, or the current task explicitly names that full-bank gate.
 - If current-code targeted proof already covers the observed failure class, use that proof and keep the full-bank gate pending instead of rerunning the whole bank.
 
@@ -324,10 +334,10 @@ Banned verification patterns:
 
 ## 7. Concept Engine Rules
 
-The concept engine is additive.
+The concept engine is deterministic and monotonic.
 
-- Deterministic keyword checks always run.
-- LLM semantic evaluation layers on top when available.
+- Server-owned evidence checks and validators are the only graph authority.
+- The LLM produces bounded tutoring language; its output cannot authorize or create evidence.
 - A concept that is already `LIT` never reverts.
 
 Keyword rules:

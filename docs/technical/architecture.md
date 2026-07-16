@@ -41,7 +41,7 @@ classify → evaluate → apply → target → route → validate → emit
 1. Classify the student move and extract deterministic evidence.
 2. Apply valid evidence to the concept graph before choosing a reply.
 3. Select the next blocked concept and build a bounded tutor brief.
-4. Route normal student-plane tutoring to the LLM, which defaults to local Ollama Llama 3.1.
+4. Route normal student-plane tutoring to the LLM, which defaults to local Ollama Gemma 3n E2B on new installs.
 5. Use cartridge-authored replies only for bounded cases such as opening, misconception interception, mastery close, answer-choice repair, guard rejection, or LLM unavailability.
 6. Validate visible text with math, repetition, internal-language, completion, and leakage guards.
 7. Emit one `TurnBundle` containing reply text, graph delta, mode, pedagogy source, analytics, and input affordances.
@@ -96,17 +96,13 @@ Concepts may also declare **`proportion_validation`** for setup work that should
 
 When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
 
-### 3. LLM-as-Judge *(when AI is available)*
+### 3. Server-owned advancement
 
-The AI evaluates the student's reasoning semantically and appends a hidden judgment block to its tutoring response. The server parses this judgment, uses it to advance concepts, and strips the block before the student sees anything.
+The phase orchestrator evaluates and applies student evidence before it asks the LLM for tutoring language. Every graph transition comes from server-owned evidence, validators, misconception rules, and dependency checks. Model output cannot light a concept or create pending evidence.
 
-**Rules baked into the AI's evaluation:**
+Language-heavy concepts use authored bilingual evidence phrases with boundary-safe matching. Mathematical concepts use numeric, equivalence, relation, or structural validators where available. Valid downstream evidence may be retained until its prerequisites unlock, but that pending state comes from the student's message—not from a model opinion.
 
-- A question ("is it inverse?") is NOT evidence — the student is asking, not asserting
-- Repeating the tutor's words without adding reasoning does NOT count
-- Paraphrasing counts — exact keyword matches are not required
-- Partial reasoning with the right direction counts
-- Imperfect Secondary-student wording counts when the core idea is correct; the tutor should tighten language in the visible reply instead of blocking progress
+The visible reply path defensively strips any accidental legacy `concept_eval` block before validation and emission. This sanitizer does not parse or authorize the block.
 
 ---
 
@@ -171,7 +167,7 @@ This addresses the root cause of shallow tutor responses: treating all guardrail
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  Student default: local Ollama Llama 3.1                         │
+│  Student default: local Ollama Gemma 3n E2B                     │
 │  Explicit profiles: DeepSeek or other configured cloud clients  │
 │  Failure path: bounded cartridge response                        │
 └─────────────────────────────────────────────────────────────────┘

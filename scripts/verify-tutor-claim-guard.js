@@ -42,6 +42,18 @@ function main() {
   const g2 = evaluateTutorReply('multiply all three dimensions for surface area', { cart: s3, activeStepId: 'computes_base_area', locale: 'en' });
   if (g2.allow) { console.error('FAIL s3q05 volume confusion should block'); fails++; }
   else console.log('OK s3q05 blocks volume-as-SA');
+  const g2fr = evaluateTutorReply(
+    "C'est bien noté! Pour développer (4x - 1)², (4x - 1)² = 16x² - 8x + 1. Quelle est la suite?",
+    { cart: byId.s3q02, activeStepId: 'understands_strategy', locale: 'fr' },
+  );
+  if (g2fr.allow) { console.error('FAIL s3q02 French affirmed active-step reveal should block'); fails++; }
+  else console.log('OK s3q02 blocks French affirmed active-step reveal');
+  const g2frFactorFallback = evaluateTutorReply(
+    'Restons sur la factorisation. Peux-tu factoriser complètement l’expression actuelle ?',
+    { cart: byId.s4q05, activeStepId: 'factors_difference_of_squares', locale: 'fr' },
+  );
+  if (!g2frFactorFallback.allow) { console.error('FAIL French complete-factorization fallback should allow'); fails++; }
+  else console.log('OK allows French complete-factorization fallback');
   const gV7Close = evaluateTutorReply("Excellent work! You have unlocked **all 7 concepts** for this problem.\n\nGreat job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.", { cart: s3, activeStepId: null, locale: 'en' });
   if (gV7Close.allow) { console.error('FAIL v7 student contract should block internal all-lit close'); fails++; }
   else console.log('OK v7 blocks internal all-lit close');

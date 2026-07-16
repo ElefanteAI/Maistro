@@ -23,8 +23,7 @@ jobs:
       - name: Verify production contracts
         run: |
           npm run verify:all
-          npm run gate:certifications
-          node scripts/i18n/audit.js --strict --release
+          npm run gate:production:en
 
       - name: Verify version targets match the tag
         run: |

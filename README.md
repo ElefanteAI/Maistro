@@ -36,7 +36,7 @@ First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windo
 
 Pristine Windows validation runbook: [docs/developer/windows-pristine-validation.md](docs/developer/windows-pristine-validation.md)
 
-> **Disk space**: Local mode uses about 12 GB total for Ollama plus the default `llama3.1:8b` model. The installer waits until Ollama and the model are available before the install is considered complete.
+> **Disk space**: Local mode uses about 12 GB total for Ollama plus the recommended `gemma3n:e2b` model. The installer waits until Ollama and the model are available before the install is considered complete.
 
 The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENAI_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install. Ollama and the local baseline model are still installed for cloud-mode development machines.
 
@@ -54,7 +54,7 @@ cp .env.example .env   # then edit .env if you want a cloud provider
 bash start.sh          # verifies local Ollama/model readiness, then opens http://localhost:3001
 ```
 
-For direct Node development, `npm start` is still available, but it assumes the configured provider is already ready. In local mode, that means Ollama is running and `llama3.1:8b` is installed.
+For direct Node development, `npm start` is still available, but it assumes the configured provider is already ready. In local mode, that means Ollama is running and the configured model is installed (`gemma3n:e2b` on new installs).
 
 ---
 
@@ -107,7 +107,7 @@ Switch providers at runtime via the UI dropdown — no restart needed. Adding a 
 │  Cartridge Loader ─── Auto-discovers data/cartridges/{level}/   │
 │  Session Store ────── In-memory Map (ephemeral, no DB)          │
 │  Concept Engine ───── DAG: UNLIT → BLOCKED → LIT               │
-│  Evaluator ─────────── Deterministic evidence + LLM-as-Judge    │
+│  Evaluator ─────────── Server-owned deterministic evidence      │
 │  System Prompt ────── Rebuilt per-turn with live concept states  │
 │  Guardrails ─────── Anti-leakage pattern injection              │
 └─────────────────────────┬───────────────────────────────────────┘
@@ -132,7 +132,7 @@ Each of the 47 questions is a self-contained JSON file — problem, diagram, sol
 → [docs/technical/cartridges.md](docs/technical/cartridges.md) — full question bank, concept graph explained, diagram types
 
 ### Concept Engine
-Every problem models understanding as a dependency graph. The tutor can't ask about costs until the student understands the rules. Concepts unlock sequentially. Understanding is detected by deterministic evidence checks (keywords, numeric validation, and validation patterns) plus LLM-as-Judge. These paths are additive; any valid path can light a concept, while guarded concepts can require deterministic evidence before credit.
+Every problem models understanding as a dependency graph. The tutor can't ask about costs until the student understands the rules. Concepts unlock sequentially. Understanding is detected by server-owned evidence checks: boundary-safe language evidence, numeric validation, equivalent forms, and structural validators. The LLM writes tutoring language but cannot light a concept from its own judgment.
 
 → [docs/technical/architecture.md#the-concept-tracker](docs/technical/architecture.md#the-concept-tracker)
 
@@ -183,6 +183,10 @@ MAESTRO/
 │
 ├── Documentation/                     # Source reference materials (exam PDFs/DOCX)
 │
+├── mobile/
+│   ├── android-bridge/                # Native LiteRT-LM loopback runtime + device telemetry
+│   └── ios-bridge/                    # Swift loopback protocol package; iPhone host pending Xcode
+│
 └── .github/skills/maestro-v6/SKILL.md # Agent build rules (Copilot skill)
 ```
 
@@ -195,6 +199,7 @@ MAESTRO/
 | **Backend** | Node.js / Express (ESM) |
 | **Frontend** | Vanilla HTML/CSS/JS — single file, zero build tools |
 | **LLM** | xAI, DeepSeek, OpenAI, OpenRouter, or Ollama via OpenAI-compatible API |
+| **Mobile LLM** | LiteRT-LM 0.14.0 Android bridge; Gemma 3n E2B candidate |
 | **Math rendering** | KaTeX (CDN) |
 | **Data format** | JSON cartridges; optional local JSON session-insight snapshots, no database |
 | **Dependencies** | 4 npm packages: `express`, `cors`, `dotenv`, `openai` |

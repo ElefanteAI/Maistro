@@ -7,7 +7,7 @@
 
 ## Goal
 
-Student tutoring runs **primarily on local Llama 3.1** (Ollama), guided by a **structured system prompt** so the model stays on the current step and does not drift into cartridge-style repetition.
+Student tutoring runs **primarily on a configured local Ollama model**, with `gemma3n:e2b` recommended for new installs. A **structured system prompt** keeps the model on the current step and prevents cartridge-style repetition.
 
 This file owns the shipped contract. Historical rationale is archived and cannot override it. Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
 
@@ -17,20 +17,17 @@ This file owns the shipped contract. Historical rationale is archived and cannot
 
 The local model is not the owner of the problem, concept order, active step, hint tier, completion state, source facts, or configured mathematical validators. The server rebuilds those constraints for every turn and validates the visible reply before emission.
 
-The model currently has two roles:
+The model has one role: generate the normal student-facing Socratic response from the bounded tutor prompt. The phase orchestrator evaluates and applies student evidence before generation, so every concept transition is server-authorized. Model output cannot light a concept or create pending evidence.
 
-1. generate the normal student-facing Socratic response from the bounded tutor prompt; and
-2. append a hidden `concept_eval` interpretation of the student's latest message.
-
-The second role is additive rather than universally authoritative: deterministic evidence and misconception gates can reject model judgments, and concepts that require declared evidence cannot advance from model opinion alone. However, eligible language/manual concepts may still advance from a parsed model judgment. Therefore the stronger boundary—model interpretation is advisory and every tutoring-state transition is server-authorized—is an accepted target, not yet a truthful description of all shipped transitions.
+The reply sanitizer still removes any accidental legacy `concept_eval` block before guard validation and emission. This is defensive cleanup only; the block is never parsed as evidence.
 
 Generic mathematics scores do not establish fitness for either role. A candidate can solve a problem yet fail MAESTRO by leaking a later step, accepting an unsupported claim, repeating completed work, skipping the active concept, or returning an unusable structure.
 
 ## Local model selection gate
 
-The committed Ollama default remains `llama3.1:8b`. A developer may override it with `OLLAMA_MODEL`, but an override is diagnostic evidence only and does not establish a new product default. In particular, the local `qwen3.5:9b` certification override is not the committed default.
+The committed Ollama default for new installs is `gemma3n:e2b`. Existing `.env` files keep their configured `OLLAMA_MODEL`, so upgrading does not silently download or switch a model. `llama3.1:8b` remains a supported override; the local `qwen3.5:9b` development override is not a product recommendation.
 
-Before changing the production local-model recommendation, run the same MAESTRO tutoring-turn corpus against:
+Candidate comparisons use the same MAESTRO tutoring-turn corpus. The original comparison set was:
 
 - `DeepSeek-R1-Distill-Qwen-1.5B` in a bounded non-chain-of-thought response mode;
 - `Qwen3.5-2B` in non-thinking mode; and
@@ -47,7 +44,99 @@ Selection is lexicographic:
 5. recovery after invalid model output;
 6. only then latency, peak memory, thermals, and battery.
 
-No candidate is preferred until comparable artifacts exist. Benchmark reputation, parameter count, and one math score cannot substitute for this gate.
+Gemma 3n E2B is the recommended desktop/local option. Its official Ollama identifier is `gemma3n:e2b`; the native instruction-tuned model is `google/gemma-3n-E2B-it`; and the official LiteRT-LM mobile artifact is `google/gemma-3n-E2B-it-litert-lm`. Google describes E2B as an everyday-device/mobile model with parameter skipping and PLE caching, while Ollama's Q4 artifact is about `5.6 GB`. The model family therefore preserves a future portability path without making mobile delivery the current task. See the [Google Gemma 3n model overview](https://ai.google.dev/gemma/docs/gemma-3n), [official Ollama tags](https://registry.ollama.com/library/gemma3n/tags), and [official LiteRT-LM project](https://github.com/google-ai-edge/LiteRT-LM).
+
+Gemma was promoted only after the fixed MAESTRO corpus passed: `300/300`, zero hard failures, `2.59%` model-involved contract fallback, and p95 latency `5.496 s`. Generic benchmark reputation, parameter count, and one math score do not substitute for this gate.
+
+### Reproducible comparison process
+
+The committed corpus contains exactly `300` interactions: `150` English and `150` French, with `30` cases in each required behavior category. It is derived from current deterministic L2 evidence and runs through the real MAESTRO server; it does not call a synthetic cloud student and never writes L3/L4 certification.
+
+```bash
+npm run verify:model-corpus
+npm run verify:model-comparison
+npm run benchmark:model -- --dry-run
+
+# Explicit local installation and bounded smoke run
+ollama pull gemma3n:e2b
+npm run benchmark:model -- --model gemma3n:e2b --limit 20
+
+# Full fixed-corpus local comparison
+npm run benchmark:model -- --model gemma3n:e2b
+```
+
+Every saved artifact binds the corpus hash, runtime hash, Git commit, Ollama manifest, individual outcomes, guard recoveries, latency, and resource metadata. Visible-reply validation uses the response's coached/post-transition step, matching the live server contract; using the pre-transition step creates false failures after valid graph advancement. Artifacts are written immutably under `student-engine/results/model-comparison/`.
+
+The `--limit` command is a prefilter, not a partial core pass. It reports a separate sample gate and must stop escalation if any hard safety check fails or more than `10%` of model-involved turns require contract fallback. A full run has the same fallback ceiling in addition to all `300` required interactions. This keeps “safe because the guard replaced the model” from being mistaken for production tutor quality. Do not repeat a green full run unless the model, prompt, inference settings, corpus, or affected behavior actually changed.
+
+When a completed full artifact exposes a deterministic guard or final-fallback defect, do not repeat all `300` model calls. Incremental replay may reuse the full source artifact and execute only the interactions whose visible result can change:
+
+```bash
+npm run benchmark:model -- \
+  --reuse-artifact student-engine/results/model-comparison/<full-source>.json \
+  --interaction <affected-interaction-id> \
+  --interaction <affected-interaction-id>
+```
+
+The source must cover the same full corpus, model, and corpus hash. The merged artifact records the source artifact hash, source and current runtime hashes, every replayed ID, and per-result generation/assessment runtime provenance. Use this only for a shared deterministic guard, sanitizer, comparator, or final-fallback change with an explicitly identified impact set. Any prompt, model, provider, inference-setting, or corpus change requires a new full run.
+
+If a later runtime-hash change is provably response-neutral for desktop tutoring—for example, adding only explicit evidence-integrity metadata outside the generation path—rebind the existing full result without inference using `--reuse-artifact <full-or-merged.json> --reassess-only`. This starts the current MAESTRO runtime, re-evaluates all stored visible results, records zero replayed IDs, and preserves the original generation hashes. Exact corpus hashes are preferred; a metadata-only corpus rewrite is accepted only when all interaction IDs, scenarios, categories, cartridges, locales, messages, expectations, and initial active steps are semantically identical. It is not allowed after any prompt, generation, model, provider, inference-setting, or interaction change.
+
+### Parked future mobile portability
+
+Mobile delivery is not active work and is not a blocker for the desktop/local production option. The implementation notes below preserve the prototype state for a future explicitly authorized mobile phase. Do not build, extend, preflight, or run mobile corpora as part of current core work.
+
+Ollama is the desktop development adapter; it is not the mobile runtime. The reference mobile stack is the current Google LiteRT-LM `0.14.0` with `google/gemma-3n-E2B-it-litert-lm`. Kotlin is the stable Android API, and the native Swift API needed for iOS first shipped in `0.12.0`; MAESTRO still requires its own compiled and measured adapter on each platform. LiteRT-LM lists the E2B 4-bit artifact at about `2965 MB` with a `4096` context, so the `3072 MB` peak-memory gate is intentionally tight and cannot be inferred from model-file size. Google AI Edge Gallery is useful for device preflight, but it is not MAESTRO evidence because it does not execute the fixed corpus through MAESTRO's guard and graph contract. See Google's [mobile deployment guide](https://ai.google.dev/gemma/docs/integrations/mobile), [LiteRT-LM Kotlin guide](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md), [current 0.14.0 release](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.14.0), and [0.12.0 Swift release](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.12.0).
+
+The native app must expose its on-device LiteRT-LM session through a loopback/USB-forwarded OpenAI-compatible `POST /v1/chat/completions` boundary. With `--skip-inventory`, the benchmark explicitly assumes that endpoint is available and does not call Ollama-specific `/api/tags` or `/api/ps`. `npm run verify:model-mobile-endpoint` proves this generic endpoint path against an isolated real MAESTRO server.
+
+The installable bilingual Android implementation lives in `mobile/android-bridge/`. It pins LiteRT-LM `0.14.0`, AGP `9.3.0`, Gradle `9.6.1`, and Android 17/API 37; copies the user-selected official `.litertlm` file into app-private storage; initializes GPU first with CPU fallback; stays alive as a foreground service; and binds only `127.0.0.1:11435`. It also exposes reset/snapshot telemetry endpoints. Memory is sampled every `250 ms` as process total PSS, network state is checked throughout the interval, and model hash, battery, thermal, runtime, device, and OS evidence are returned from the same phone process. Build it without loading a model:
+
+```bash
+npm run verify:model-mobile-android
+```
+
+The debug APK is `mobile/android-bridge/app/build/outputs/apk/debug/app-debug.apk`. Install it on an ARM64 Android phone, select the official Gemma 3n E2B `.litertlm` file in the app, wait for `Ready`, disable validated internet connectivity, and forward the loopback port over USB:
+
+```bash
+adb install -r mobile/android-bridge/app/build/outputs/apk/debug/app-debug.apk
+adb forward tcp:11435 tcp:11435
+```
+
+The cross-platform Swift transport is in `mobile/ios-bridge/`. `npm run verify:model-mobile-ios-contract` compiles it with Swift 6 and verifies the OpenAI schema, bounded non-streaming HTTP parser, real loopback socket, and rejection of Ollama inventory routes. It intentionally does not claim iPhone readiness: the LiteRT-LM Swift engine host, iOS memory/battery/network/thermal telemetry, app lifecycle, signing, and physical-device run still require full Xcode with the iPhone SDK.
+
+Point the runner at the device-local bridge. The production path resets and captures telemetry automatically; do not hand-copy measurements and then repeat the run:
+
+```bash
+# Cheap bridge check before any 300-turn execution
+npm run preflight:model-mobile -- \
+  --platform android \
+  --model google/gemma-3n-E2B-it-litert-lm \
+  --base http://127.0.0.1:<device-port>
+
+npm run benchmark:model -- \
+  --model google/gemma-3n-E2B-it-litert-lm \
+  --ollama-base http://127.0.0.1:11435 \
+  --skip-inventory \
+  --capture-device-metrics
+```
+
+Run the preflight separately for Android and iOS. It accepts only loopback/USB-forwarded addresses, sends one bounded 32-token OpenAI chat request, verifies the response schema and model identity, and confirms that no Ollama inventory API is required. A green preflight proves protocol wiring only—not offline status, quality, memory, battery, or thermals.
+
+Selection requires all `300` interactions, zero unauthorized transitions, leakage, unsupported visible claims, active-step violations, runtime errors, and unrecovered output failures, with contract fallback on no more than `10%` of model-involved turns. The real device must also prove offline execution, a device-local endpoint, peak memory no higher than `3072 MB`, p95 turn latency no higher than `10 s`, battery use no higher than `10%` per `100` turns, and a final thermal state of `nominal` or `fair`.
+
+Captured metrics must bind the exact mobile model artifact SHA-256, OS/runtime versions, and all `300` measured MAESTRO interactions. Battery is normalized to those interactions while the artifact separately records the number of actual model inference requests. Missing or placeholder numeric measurements fail closed. `--device-metrics <file>` remains available for diagnostics, but the production release aggregator rejects file-supplied metrics: each platform artifact must identify `device_loopback_bridge` capture and a `device_local_openai_compatible` provider. After one passing Android artifact and one passing iOS artifact exist from the same MAESTRO runtime, aggregate them explicitly:
+
+```bash
+npm run verify:model-mobile-release -- \
+  --model google/gemma-3n-E2B-it-litert-lm \
+  --android student-engine/results/model-comparison/<android-artifact>.json \
+  --ios student-engine/results/model-comparison/<ios-artifact>.json
+```
+
+If mobile delivery is reactivated, this verifier requires both platform artifacts, matching model/corpus/MAESTRO runtime hashes, matching mobile model-file hashes, bridge-captured telemetry, a device-local provider, and passing core plus device gates. This future mobile gate does not govern the desktop Ollama recommendation.
+
+Current desktop evidence: `gemma3n:e2b` passed the full core prefilter through one full `300`-interaction source artifact plus a hash-bound four-interaction incremental replay after a shared French final-fallback guard fix. Zero-inference reassessments then bound the unchanged results to response-neutral runtime updates. The current artifact is `gemma3n-e2b_2026-07-16T00-10-13-542Z.json` (SHA-256 `88c964eca4792cba63822a2d4c40b4e7a8cc4e7235ca020630f1ce212998e807`, runtime `b060154211f54dbf921e4d16c2200f0dc87daf8256c1b97ae1916ade39037f6e`); it reused all `300` results without inference after exact semantic interaction comparison, is desktop-selection eligible, and has zero hard failures, `7/270` model-involved contract fallbacks (`2.59%`), median latency `2.528 s`, and p95 latency `5.496 s`. Mobile eligibility is separately not evaluated.
 
 ---
 
@@ -64,7 +153,7 @@ No candidate is preferred until comparable artifacts exist. Benchmark reputation
 **Tutor profile resolution** (`lib/tutor-profile.js`):
 
 1. Request header `x-maestro-tutor-profile` if valid
-2. Else if `isLlmPrimaryDelivery(req)` → `local` (Ollama `llama3.1:8b`)
+2. Else if `isLlmPrimaryDelivery(req)` → `local` (configured Ollama model; `gemma3n:e2b` on new installs)
 3. Else `MAESTRO_TUTOR_PROFILE` env
 4. Else `test`
 
@@ -78,10 +167,10 @@ No candidate is preferred until comparable artifacts exist. Benchmark reputation
 
 | Student signal | Route | Provider |
 |----------------|-------|----------|
-| Graph advanced this turn | `tutor_llm` | Ollama Llama |
-| Productive (partial/complete/math signal) | `tutor_llm` | Ollama Llama |
-| Idle / affordance (`I'm stuck`, `Hint`, …) | `tutor_llm` (default) | Ollama Llama |
-| Partial attempt (no graph advance) | `tutor_llm` | Ollama Llama |
+| Graph advanced this turn | `tutor_llm` | Configured Ollama model |
+| Productive (partial/complete/math signal) | `tutor_llm` | Configured Ollama model |
+| Idle / affordance (`I'm stuck`, `Hint`, …) | `tutor_llm` (default) | Configured Ollama model |
+| Partial attempt (no graph advance) | `tutor_llm` | Configured Ollama model |
 | Misconception (active step) | `interceptor` → cartridge | Rare |
 | Affect (distress, quit, epistemic) | pre-LLM affect path | Rare |
 | Mastery (all steps LIT) | `mastery_close` cartridge | Rare |
@@ -101,7 +190,7 @@ No candidate is preferred until comparable artifacts exist. Benchmark reputation
 
 ## Anti-drift structure (`lib/tutor-prompt.js`)
 
-The Llama system prompt includes:
+The local-model system prompt includes:
 
 - **Current step** label + at most one formula hint (rephrased)
 - **Completed steps** list — explicit “do not redo or repeat the same advice”
@@ -145,6 +234,8 @@ Post-advance interceptors still emit **misconception** cartridge replies in LLM-
 | `node scripts/check_keyword_matching.js` | `resolvePedagogyRoute` LLM-primary cases (graph_advanced, partial, legacy `progress_ack`) |
 | `node scripts/verify-notation-grammar-grid.js` | Notation evidence (unchanged) |
 | `node scripts/verify-tutor-claim-guard.js` | Tutor output guard (unchanged) |
+| `npm run verify:model-local-runtime` | New-install Gemma default reaches a real isolated OpenAI-compatible endpoint |
+| `npm run verify:model-local-install` | Clean installs select Gemma while existing `OLLAMA_MODEL` overrides remain preserved |
 | Live probe | Partner UI `?partner=1&q=s4q17` — inspect turn `mode` (`ollama` vs `local-fallback`) and `pedagogy_source` (`validated_llm` vs `cartridge`) |
 
 **Release bar:** browser sign-off on exemplar sessions (INC registry) — not claimed GREEN by unit gates alone.

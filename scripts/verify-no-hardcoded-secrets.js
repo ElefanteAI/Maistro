@@ -3,7 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
-const trackedFiles = execFileSync('git', ['ls-files', '-z'])
+const repositoryFiles = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard', '-z'])
   .toString('utf8')
   .split('\0')
   .filter(Boolean);
@@ -14,7 +14,7 @@ const secretPatterns = [
 ];
 
 const findings = [];
-for (const file of trackedFiles) {
+for (const file of repositoryFiles) {
   let content;
   try {
     content = readFileSync(file, 'utf8');
@@ -38,4 +38,4 @@ if (findings.length) {
   process.exit(1);
 }
 
-console.log(`HARDCODED SECRET GUARD: GREEN (${trackedFiles.length} tracked files scanned)`);
+console.log(`HARDCODED SECRET GUARD: GREEN (${repositoryFiles.length} tracked/untracked release files scanned)`);

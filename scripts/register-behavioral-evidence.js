@@ -33,6 +33,10 @@ if (!runs.every(run => run.locale === runs[0].locale && run.provider === runs[0]
 }
 const entry = discoverCartridgeEntries().find(item => item.cartridge.question_id === cartridgeId);
 if (!entry) throw new Error(`artifact references unknown cartridge: ${cartridgeId}`);
+const currentCartridgeHash = behavioralCartridgeSha256(entry.source);
+if (report.cartridge_sha256?.[cartridgeId] !== currentCartridgeHash) {
+  throw new Error(`artifact cartridge content is stale or missing: ${report.cartridge_sha256?.[cartridgeId] || 'missing'}; current=${currentCartridgeHash}`);
+}
 const personas = runs.map(run => run.persona);
 if (level === 'l4' && JSON.stringify([...personas].sort()) !== JSON.stringify(['challenger', 'lazy', 'normal'])) {
   throw new Error('L4 artifact must contain lazy, normal, and challenger exactly once');
@@ -52,7 +56,7 @@ manifest.evidence_hashes[artifact] = digest;
 manifest.cartridges[cartridgeId] = {
   status: passed ? 'PASS' : 'FAIL',
   verified_on: new Date().toISOString().slice(0, 10),
-  cartridge_sha256: behavioralCartridgeSha256(entry.source),
+  cartridge_sha256: currentCartridgeHash,
   runtime_sha256: currentRuntimeHash,
   artifact,
   ...(level === 'l3' ? { persona: personas[0] } : { personas }),

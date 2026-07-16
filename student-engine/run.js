@@ -16,6 +16,8 @@ import { evaluateResults } from './evaluator.js';
 import { personas, getPersonaIds, PERSONA_GROUPS } from './personas.js';
 import { summarizeTokenUsage } from '../lib/usage.js';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
+import { behavioralCartridgeSha256 } from '../lib/behavioral-cartridge-hash.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { writeFile, mkdir, rename } from 'fs/promises';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -30,6 +32,7 @@ let activeCheckpoint = null;
 let handlingSignal = false;
 const LOCAL_RUNTIME_SHA256 = runtimeContractSha256();
 let tutorRuntimeSha256 = null;
+let tutorCartridgeSha256 = null;
 
 // ── Arg parsing ──────────────────────────────────────────────
 function parseArgs() {
@@ -150,6 +153,28 @@ function reportMatrix(summaries) {
       total: summarizeTokenUsage(summaries.map(s => s.usage?.total)),
     },
   };
+}
+
+function cartridgeHashManifest(summaries) {
+  const entries = new Map(discoverCartridgeEntries()
+    .map(entry => [entry.cartridge.question_id, entry]));
+  return Object.fromEntries([...new Set(summaries.map(summary => summary.cartridge_id))]
+    .sort()
+    .map(cartridgeId => {
+      const entry = entries.get(cartridgeId);
+      if (!entry) throw new Error(`Cannot hash unknown cartridge in simulator report: ${cartridgeId}`);
+      return [cartridgeId, behavioralCartridgeSha256(entry.source)];
+    }));
+}
+
+function assertServerCartridgeHashes(cartridgeIds) {
+  const local = cartridgeHashManifest(cartridgeIds.map(cartridge_id => ({ cartridge_id })));
+  for (const cartridgeId of cartridgeIds) {
+    const serverHash = tutorCartridgeSha256?.[cartridgeId];
+    if (serverHash !== local[cartridgeId]) {
+      throw new Error(`Tutor cartridge mismatch for ${cartridgeId}: server=${serverHash || 'missing'} worktree=${local[cartridgeId]}`);
+    }
+  }
 }
 
 function plannedRuns({ cartridgeIds, personaIds, trials, maxTurns, provider, locale }) {
@@ -403,6 +428,7 @@ async function saveResults(results, label) {
     generated: new Date().toISOString(),
     label,
     tutor_runtime_sha256: tutorRuntimeSha256,
+    cartridge_sha256: cartridgeHashManifest(runs),
     matrix: reportMatrix(runs),
     runs,
     full_logs: Array.isArray(results) ? results : [results],
@@ -514,7 +540,11 @@ async function checkHealth() {
     if (data.runtime_contract_sha256 !== LOCAL_RUNTIME_SHA256) {
       throw new Error(`Tutor runtime mismatch: server=${data.runtime_contract_sha256 || 'missing'} worktree=${LOCAL_RUNTIME_SHA256}`);
     }
+    if (!data.cartridge_behavior_sha256 || typeof data.cartridge_behavior_sha256 !== 'object') {
+      throw new Error('Tutor health lacks cartridge-content hash proof');
+    }
     tutorRuntimeSha256 = data.runtime_contract_sha256;
+    tutorCartridgeSha256 = data.cartridge_behavior_sha256;
     return data;
   } catch (error) {
     console.error(`\n❌ Cannot reach MAESTRO server at ${MAESTRO_BASE}`);
@@ -639,6 +669,7 @@ async function main() {
       console.error(`No cartridges found for level: ${level}`);
       process.exit(1);
     }
+    assertServerCartridgeHashes(cartridgeIds);
     const totalSims = personaIds.length * cartridgeIds.length * args.trials;
     const effectiveConcurrency = args.concurrency;
     console.log(`\n🚀 Batch: ${personaIds.length} personas × ${cartridgeIds.length} questions × ${args.trials} trial(s) = ${totalSims} simulations (locale: ${args.locale}, concurrency: ${effectiveConcurrency})`);
@@ -706,6 +737,7 @@ async function main() {
 
   const personaIds = resolvePersonaIds(args.persona);
   validatePersonaIds(personaIds);
+  assertServerCartridgeHashes([args.question]);
 
   if (personaIds.length > 1 || args.trials > 1) {
     const label = resultLabel({

@@ -130,7 +130,9 @@ The executable L1 gate lives at `scripts/verify-l1-certification.js`, with gener
 
 The L2 replay gate lives at `scripts/verify-l2-replays.js`, with generated transcripts under `docs/generated/l2-replays.*`. It initializes the production graph shape, classifies authored student evidence, advances through `applyOrchestratorAdvancement`, and requires complete, byte-identical two-pass replays in English and French. Run `npm run verify:l2`; regenerate intentional transcript changes with `npm run write:l2`.
 
-The generated per-cartridge L0-L4 registry lives at `docs/generated/cartridge-certification.md`, also with a JSON companion. `npm run verify:certifications` proves that registry matches current source availability and capability evidence; it does not grant release clearance. `npm run gate:certifications` is the blocking release command and fails until every discovered cartridge is certified. Regenerate intentional registry changes with `npm run write:certifications`.
+The generated per-cartridge L0-L4 registry lives at `docs/generated/cartridge-certification.md`, also with a JSON companion. `npm run verify:certifications` proves that registry matches current source availability and capability evidence. `npm run gate:certifications` is the exhaustive L0-L4 diagnostic gate and fails until every discovered cartridge has current L3/L4 evidence; it is not the English tag-release gate. Regenerate intentional registry changes with `npm run write:certifications`.
+
+The active English release gate is `npm run gate:production:en`. It composes L0 source clearance, L1 executable evidence, L2 bank-wide deterministic replay, the current-runtime `gemma3n:e2b` desktop evidence attestation, and zero current L3/L4 failures. This keeps stochastic L3/L4 reports useful for changed or suspect cartridges without turning every shared runtime identity change into an automatic 188-run sweep.
 
 L3/L4 evidence is bound to both a behavioral cartridge SHA-256 and `npm run hash:runtime`. The cartridge hash covers tutoring content but excludes review-only `i18n.fr_complete`, provenance, and review-evidence metadata; changing actual English/French content still invalidates it. The runtime hash follows the transitive local-import graph from the server and simulator/report entrypoints, plus provider configuration and dependency lock state. Unrelated authoring-tool changes do not stale behavioral evidence; any reachable runtime/evaluator change does.
 
@@ -153,7 +155,7 @@ npm run certify:queue
 
 For an explicitly authorized cartridge, run its resumable sequential cycle with `npm run certify:queue -- --execute --question <id>`. It runs targeted challenger L3 first, registers and regenerates the registry, then runs core-persona L4 only after L3 passes. Concurrency is fixed at 1; bank-wide execution remains an explicit outer-loop decision.
 
-French release completion is evidence-based, not a boolean flip. `npm run review:fr:plan` reports every provenance field still awaiting review. A human approval JSON must name the cartridge, current behavioral SHA-256, reviewer/date, `APPROVED` decision, and every reviewed provenance path. Store it under `data/certification/french-review/`, then register it with `npm run register:fr-review -- --cartridge <id> --evidence <review.json>`. The release audit requires all provenance records reviewed and verifies the repository-backed approval artifact hash.
+French release completion is evidence-based, not a boolean flip. It is parked and does not block the active English release. When French production is reactivated, `npm run review:fr:plan` reports every provenance field still awaiting review. A human approval JSON must name the cartridge, current behavioral SHA-256, reviewer/date, `APPROVED` decision, and every reviewed provenance path. Store it under `data/certification/french-review/`, then register it with `npm run register:fr-review -- --cartridge <id> --evidence <review.json>`. `npm run gate:production:fr` requires exhaustive certification plus the human-review audit.
 
 ### Checkpoint Recovery
 
@@ -282,10 +284,10 @@ npm run verify:capabilities
 npm run verify:l1
 npm run verify:l2
 npm run write:certifications
-npm run gate:certifications
+npm run gate:production:en
 ```
 
-The first five commands prove structure and deterministic tutoring behavior and update the evidence registry. The final release gate remains red until source evidence plus required L3/L4 behavioral evidence exists for the new cartridge.
+The first five commands prove structure and deterministic tutoring behavior and update the evidence registry. The English production gate also requires current desktop-model evidence and no current L3/L4 failure. A new or behaviorally changed cartridge still needs focused simulator proof before its change is considered complete; use exhaustive `gate:certifications` only when exhaustive L3/L4 currency is actually the requested outcome.
 
 Start a draft without copying an old question:
 

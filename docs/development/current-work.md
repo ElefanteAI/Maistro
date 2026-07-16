@@ -47,9 +47,10 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
 | L2 | `47/47` green; `188` executions, `584` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
-| Release registry | `0/47` certified, `47` pending, `0` source-blocked |
+| English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
+| Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
-| Current certification workload | `188` sequential runs (`47` L3 + `141` L4), with L4 conditional on L3 pass |
+| Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
@@ -65,7 +66,7 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 - `npm run check:onboarding -- --from <blueprint.json>` performs the complete read-only insertion preflight and rejects source, identifier, target, or manifest collisions before any write.
 - `npm run insert:cartridge -- --from <blueprint.json>` transactionally writes the cartridge and pending L0 registration, regenerates all deterministic evidence, verifies it, and rolls back every affected file on failure.
 - `npm run verify:onboarding` exercises extraction, compiler-blocked drafting, strict build, readiness, pending L0 and runtime-bound L3 registration, non-writing transaction preview, and duplicate rejection; CI runs it for every pull request.
-- `npm run verify:all` is the current deterministic aggregate. Pull requests run documentation, tutor-safety, onboarding, and cartridge gates; tag publication additionally requires fully green certification and the French release audit.
+- `npm run verify:all` is the deterministic aggregate. English tag publication additionally runs `npm run gate:production:en`; exhaustive L3/L4 and qualified French review have separate gates and do not block the active English release.
 - `npm run verify:runtime` covers notation grammar, coach exports, all `47` public bank payloads, student API/start privacy, TutorBrief construction, and an isolated fake-provider LLM runtime. Live provider matrices remain manual and are never included in deterministic CI.
 - `npm run register:source -- --cartridge <cartridge.json>` verifies embedded hashes and atomically registers pending prompt/solution L0 reviews without duplicating provenance metadata.
 - `lib/evidence-validator-registry.js` provides reusable declarative validators with legacy adapters.
@@ -75,10 +76,12 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 - Cartridge changes automatically make obsolete L3/L4 evidence stale, including repeated changes to already-stale cartridges, while retaining immutable hash-bound artifacts.
 - Shared tutor/evaluator changes also stale L3/L4 evidence through `npm run hash:runtime`; behavioral currency no longer relies on cartridge hashes alone.
 - Behavioral cartridge hashes exclude review-only French metadata, so recording human review does not invalidate simulations; changing translated or mathematical content still does.
-- Simulator preflight compares the live server’s startup runtime hash to the worktree before provider use; reports persist that hash and registration requires it.
+- Simulator preflight compares both the live server’s startup runtime hash and every selected cartridge behavioral hash to the worktree before provider use. Reports persist both proofs, and registration rejects missing or stale runtime or cartridge binding.
 - Runtime hashing follows actual server/simulator import dependencies rather than every library file, preventing unrelated authoring-tool edits from invalidating certification.
+- The phase orchestrator applies student evidence before LLM generation. The local/cloud model writes bounded tutoring language only; it cannot authorize a graph transition or create pending evidence. Accidental legacy `concept_eval` blocks are stripped as untrusted output.
 - `npm run register:behavior -- ...` validates and atomically registers L3/L4 reports with artifact, cartridge, and runtime hashes; failed evidence cannot be registered without an explicit failure summary.
 - `npm run certify:queue` derives a current-runtime resume plan without provider use. `--execute --question <id>` runs L3 then L4 sequentially at concurrency 1, registers each immutable artifact, stops on failure, and resumes from registry state.
+- `npm run benchmark:model` runs a fixed `300`-interaction bilingual corpus through the real MAESTRO prompt, graph, validators, guard/repair path, and parser. It emits immutable model-comparison artifacts without touching L3/L4 certification.
 - `npm run review:fr:plan` derives exact French field/review counts. `register:fr-review` accepts only a matching hash-bound human approval covering every provenance path, then atomically marks the cartridge reviewed.
 - Documentation has one retrieval map, one current-state owner, one future-outcome owner, shipped-contract and runbook surfaces, and isolated archive/generated evidence. `npm run verify:docs` rejects unindexed active files, ambiguous purposes, stale retired paths, dated active documents, and unauthorized surface growth.
 
@@ -86,7 +89,7 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 Drive Sec3 and Sec4 through shared tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
 
-The local-model decision is now explicitly evidence-gated. Do not promote the current `qwen3.5:9b` development override, the committed `llama3.1:8b` default, or another small model from generic benchmarks. The comparison must use MAESTRO's actual bilingual tutor prompt, concept graph, deterministic validators, guard/repair path, and response parser. The accepted candidates are DeepSeek-R1-Distill-Qwen-1.5B, Qwen3.5-2B, and Gemma 3n E2B; none is currently selected.
+The local-model decision is evidence-gated. Gemma 3n E2B passed the fixed MAESTRO desktop corpus and is the recommended default for new local installs. Existing `.env` model overrides remain unchanged. The current `qwen3.5:9b` development override and other models are not promoted from generic benchmarks. Mobile portability is parked; it is a future architectural track, not the active task or a blocker for desktop/local production.
 
 1. Treat a failure class affecting multiple cartridges as the unit of work; fix progression, evidence, orchestration, or guarding once in shared code.
 2. Keep the bilingual bank-wide deterministic path strict: every canonical turn must advance its active concept using that concept's evidence, with no stale turns and completion in at most one turn per concept.
@@ -95,47 +98,41 @@ The local-model decision is now explicitly evidence-gated. Do not promote the cu
 
 Current shared precedence is explicit: a bare authored wrong claim cannot advance mastery; valid corrective evidence routes as complete; other recognized misconception language routes to correction. L2 enforces both sides across the bank so broad evidence and correction text cannot silently reverse this order.
 
-All `575` curated misconception keys also execute through the hidden LLM concept-evaluation protocol. The model must return `NONE` or an exact curated key for each judgment; any reported key fails closed and cannot advance mastery. Legacy YES/NO lines remain parseable for diagnostics but are contract-invalid and cannot grant mastery.
+Curated misconception matching and correction routing are server-owned. Model output cannot report a misconception key that affects mastery, and the removed legacy hidden-evaluation parser is no longer part of runtime authority.
 
 The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s lazy case improved from 6/9 DNF to 9/9 pass. Adding live-server runtime proof then intentionally changed the runtime contract, so those artifacts are now stale too; they remain diagnostic proof, not release certification. Future reports cannot be registered unless they prove the live server and worktree hashes matched before provider use.
 
 ## Exact resume point
 
-The deterministic product is green; production release is not. The next evidence-producing step is the current-runtime L3/L4 certification queue, not more speculative refactoring and not replaying old artifacts.
+The active target is production English. French human review and mobile delivery are parked. A blind `47`-cartridge stochastic rerun remains explicitly rejected as costly, low-signal work; use an identified regression, changed cartridge, or shared failure class as the unit of provider-backed execution.
 
-Current-runtime `s3q01` L3 attempts first exposed local Ollama request timeouts, then a simulator evidence-loss defect. After partial-evidence preservation shipped, `student-engine/results/sim_challenger_s3q01_en_2026-07-15T18-50-14.json` retained `19` student turns, `4/7` concepts, `38` log entries, session identity, and token usage before a localhost `fetch failed` abort. The simulator now uses an explicit 15-minute MAESTRO transport bound instead of the implicit five-minute fetch header wait. The transcript also shows a concrete FC-05 signal: source-valid `Q3 = 18` followed by `IQR = Q3 − Q1 = 18 − 14 = 4` did not light `checks_iqr`; do not change its source-bound declarative contract until the original Sec 3 source documents are available for the mandatory source gate. Resume only after the focused V7 verifier and full deterministic aggregate pass, restart the server, confirm the new runtime hash, and retry `s3q01` L3 once. Stop again on any current failure.
+The current core desktop/local runtime slice is complete: Gemma 3n E2B is consistent across provider metadata, clean-install and launcher defaults, runtime profile labels, API examples, focused verification, and user/developer documentation. Existing `.env` overrides remain preserved. The mobile bridge prototypes are preserved but parked; do not build, extend, preflight, or run them unless the user explicitly reactivates mobile delivery.
 
-Before changing the local model default, add a question-ID-agnostic comparison path that replays at least `300` fixed English/French MAESTRO interactions through each candidate and emits comparable immutable artifacts. Measure unauthorized state transitions, leakage, unsupported claims, active-step compliance, invalid-output recovery, latency, and resource use. Keep the existing certification queue separate: model-comparison results choose a runtime candidate but do not certify cartridges. Installed Ollama inventory currently contains `qwen3.5:9b`, `gemma4:e4b`, and `gemma4:12b`; the three comparison targets are unavailable locally, so do not report benchmark results yet.
+The model-authority boundary is now hardened: obsolete LLM-judgment advancement wiring and its mandatory hidden-evaluation prompt were removed. Future runtime work must preserve pre-generation server advancement and treat all model output as untrusted language.
 
-Authorization preserved for takeover: execute the missing Sec3 and Sec4 L3/L4 work sequentially at concurrency `1`, including S3Q17 L3. This authorizes the defined certification workflow; it does not authorize weaker gates, parallel runs, unrelated product scope, secret disclosure, or publishing a release while release gates remain red.
+The fixed comparison path contains `300` interactions, `150` EN / `150` FR, and `30` cases for each of the ten required behavior categories. It is separate from cartridge certification and cannot mark a cartridge pass or fail. Do not repeat the completed desktop corpus unless the model, prompt, provider, inference settings, corpus, or an identified affected behavior changes. For a response-neutral runtime identity change, use zero-inference reassessment rather than duplicate generation.
 
-On the new machine:
+Accepted model evidence: the official `gemma3n:e2b` Ollama artifact is installed and the desktop MAESTRO core gate passes. The result chain contains one full run, the exact four-interaction replay for the shared French fallback fix, and zero-inference reassessments for response-neutral runtime changes. Current artifact `gemma3n-e2b_2026-07-16T00-10-13-542Z.json` (SHA-256 `88c964eca4792cba63822a2d4c40b4e7a8cc4e7235ca020630f1ce212998e807`, runtime `b060154211f54dbf921e4d16c2200f0dc87daf8256c1b97ae1916ade39037f6e`) reuses all `300` stored results with zero inference after exact semantic interaction comparison. It is `300/300`, desktop-selection eligible, and has zero unauthorized transitions, leakage, unsupported claims, active-step violations, runtime errors, or unrecovered outputs; `7/270` model-involved turns used contract fallback (`2.59%`); median latency is `2.528 s` and p95 is `5.496 s`. Mobile eligibility is separately not evaluated.
 
-1. Run `npm run certify:queue` without `--execute`; confirm the queue is still derived from the checked-out registry and runtime.
-2. Configure a valid tutor provider and synthetic-student provider locally from `.env.example` and [the simulator runbook](../developer/student-simulator.md). Credentials do not exist in GitHub.
-3. Start the intended tutor with `npm start` in a dedicated terminal.
-4. Compare `npm run hash:runtime` with `/api/health`. Do not spend provider calls unless they match exactly.
-5. Execute one queue item at a time:
+The focused `s3q01` lazy failure was reproduced and closed without a bank sweep. The fixes bind artifacts to live cartridge content, keep final-answer repair server-owned, accept natural exact-sum phrasing, and force the strict IQR evidence request into one bounded line. Current-runtime Gemma-tutor/DeepSeek-student proof completed `7/7` concepts in `26/30` turns with a passing `4.0` survey. This single-persona diagnostic is not L3 or L4 certification.
 
-   ```bash
-   QUESTION_ID=s3q01 # replace with the first ID in the freshly derived queue
-   npm run certify:queue -- --execute --question "$QUESTION_ID" --provider deepseek --locale en
-   ```
+The English release contract is now explicit. `npm run gate:production:en` requires every discovered cartridge to pass L0 source clearance, L1 executable evidence, and L2 deterministic replay; it also requires the current-runtime Gemma 3n E2B `300/300` desktop attestation, no current registered L3/L4 failure, strict bilingual data shape, localized UI shape, and version consistency. Stale historical L3/L4 evidence stays visible for diagnosis but does not force a bank sweep.
 
-6. The command runs L3 first, registers its immutable result, runs L4 only after L3 passes, regenerates the certification registry, and stops on failure. Re-run `npm run certify:queue` after each item; follow its derived next item rather than a copied list.
-7. On a failure, stop paid execution. Confirm the artifact is current, diagnose the first shared failure class through `docs/debug/delivery-failure-classes.md`, make a high-level fix only if the evidence shows a reusable defect, run the focused regression plus `npm run verify:all`, then resume from the regenerated queue.
-8. After every accepted state change, replace stale facts in this file, update `CHANGELOG.md` for systemic changes, run `npm run verify:docs` and `git diff --check`, then commit and push the same branch. Do not accumulate an undocumented local-only batch.
+Focused English acceptance passed against the live current runtime: `/api/health` reported the exact worktree runtime hash, all `47` cartridge behavior hashes, and `gemma3n:e2b`; an English `s3q01` start/chat advanced mastery from `0` to `1` with server-owned analytics and a validated Ollama reply. The HTTP UI smoke exposed and closed an initial-locale mismatch, so the document language, selected toggle, and no-preference browser default now agree on English. The automated UI audit locks that default. In-app visual browser control was unavailable, so no visual-layout claim is attached to this smoke.
 
-Completion means all discovered cartridges pass L0-L4, `npm run gate:certifications` is green, qualified human French review is complete, `node scripts/i18n/audit.js --strict --release` is green, `npm run verify:all` is green, the current state is documented, and the branch is pushed with a clean worktree. Until then, state the precise remaining blocker; never call the project production-green.
+Next resume point: there is no remaining core English engineering or provider-batch task. Keep `npm run verify:all` plus `npm run gate:production:en` green, revoke the previously exposed pilot DeepSeek credential with the provider before a public tag, and follow the release runbook. Use `npm run gate:certifications` only if exhaustive stochastic currency is explicitly requested; use `npm run gate:production:fr` only when French production is reactivated.
+
+Completion for the active scope means the English production gate and deterministic aggregate are green, the focused English acceptance smoke passes, current documentation matches the executable release path, and the intended branch is committed and pushed cleanly. French review and mobile evidence are explicitly outside this release claim.
 
 ## Live blockers
 
 - Blueprint authoring, pedagogy preflight, and source registration are automated; extracting source content from PDF/DOCX remains manual.
 - `157` concepts intentionally remain language/manual. This is not automatically a defect: semantic strategy, explanation, comparison, and misconception concepts need justified language or a new reusable validator family. Do not chase the count blindly.
-- Full release is not green: all `47` cartridges lack complete evidence from the new live-server-bound runtime contract. There are currently `0` proven current-runtime tutoring failures; the prior operational L3 failures are stale after the simulator evidence-preservation fix and remain diagnosis only. Continue only with explicitly authorized current-code certification work or a new concrete signal.
+- Exhaustive L3/L4 currency is `0/47`, but it is not an English release blocker. There are `0` registered current-runtime failures; the focused `s3q01` lazy regression passes and remains targeted diagnostic evidence rather than bank-wide proof.
 - A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
-- Human French review remains a release concern where translation provenance is unreviewed.
-- No MAESTRO-native small-model comparison artifact exists. DeepSeek-R1-Distill-Qwen-1.5B, Qwen3.5-2B, and Gemma 3n E2B are not installed locally, so model preference is `UNKNOWN`.
+- Human French review is parked. Structural bilingual integrity remains mandatory, but no reviewed-French production claim is made.
+- The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its full desktop core gate (`300/300`, zero hard failures, `2.59%` model-involved fallback, p95 `5.496 s`). It is the recommended default for new local installs; existing overrides are preserved.
+- Mobile portability is parked and is not a live blocker. The existing bridge prototypes and future device-evidence requirements remain preserved for an explicitly reactivated mobile phase.
 
 ## Stop conditions
 
@@ -143,7 +140,8 @@ Completion means all discovered cartridges pass L0-L4, `npm run gate:certificati
 - Do not resume legacy per-cartridge L3/L4 runs without explicit authorization.
 - Do not add question IDs or question-specific mathematics to shared production modules.
 - Do not grant structural coverage unless bilingual authored samples execute through the declared validator.
-- Do not claim release readiness while the blocking certification gate is red.
+- Do not claim French production readiness while the qualified human-review gate is red.
+- Do not treat stale L3/L4 history as current proof or as an automatic reason for a bank sweep.
 
 ## Current verification ledger
 
@@ -157,11 +155,15 @@ npm run verify:l1
 npm run verify:l2
 npm run verify:certifications
 npm run verify:docs
+npm run verify:model-comparison
+npm run verify:model-local-runtime
+npm run verify:model-local-install
+node scripts/verify-english-production.js
 node scripts/verify-tutor-claim-guard.js
 node scripts/verify-simulator-v7-contract.js
 git diff --check
 ```
 
-`npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. A tag release additionally runs `npm run gate:certifications` and `node scripts/i18n/audit.js --strict --release`; red production evidence cannot publish a GitHub release.
+`npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.

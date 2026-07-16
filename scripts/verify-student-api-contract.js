@@ -29,7 +29,7 @@ const turnPayload = {
   guard_reply_preview: 'Rejected draft preview.',
   guard_reply_previews: ['Rejected draft preview.'],
   analytics: { mastery: { lit: 2 } },
-  usage: { provider: 'ollama', model: 'llama3.1:8b', source: 'maestro_tutor_chat' },
+  usage: { provider: 'ollama', model: 'gemma3n:e2b', source: 'maestro_tutor_chat' },
 };
 
 const studentTurn = shapeStudentTurnResponse(turnPayload);

@@ -8,9 +8,9 @@ This file contains outcomes, not implementation diaries. An item moves to `curre
 
 ## Release completion
 
-- Obtain current-runtime behavioral evidence required by the certification registry.
-- Complete human Quebec-French review using the hash-bound review workflow.
-- Publish only after both release gates pass.
+- Keep the English production gate current as the runtime, model, or cartridge bank changes.
+- Use focused runtime-bound L3/L4 evidence for changed or suspect cartridges; exhaustive certification remains an optional audit outcome.
+- Complete human Quebec-French review only when French production is explicitly reactivated.
 
 ## Runtime resilience and interface
 
@@ -23,8 +23,12 @@ This file contains outcomes, not implementation diaries. An item moves to `curre
 - Keep MAESTRO itself as the tutor under test; never substitute a standalone simulated tutor.
 - Expand orchestration/reporting only when it reduces manual diagnosis or exposes a shared failure class.
 - Preserve provider cost controls, runtime identity, immutable artifacts, and concurrency limits.
-- Make LLM semantic interpretation advisory: mathematical verification and every concept-graph transition remain server-authorized, while the model is limited to bounded interpretation and language generation.
-- Before changing the recommended local tutor model, benchmark DeepSeek-R1-Distill-Qwen-1.5B, Qwen3.5-2B, and Gemma 3n E2B on the same MAESTRO-native bilingual tutoring corpus. Policy compliance and leakage are hard gates; device performance is evaluated only after correctness.
+- Keep future candidate comparisons on the same MAESTRO-native bilingual tutoring corpus. Policy compliance and leakage remain hard gates; do not rerun a green model or the cartridge bank without an identified affected behavior.
+
+## Future portability
+
+- Preserve Gemma 3n E2B as the model-family path toward eventual mobile portability.
+- Mobile delivery remains parked until explicitly selected as active work. When reactivated, require native offline Android and iOS evidence; do not infer device readiness from the desktop Ollama pass.
 
 ## Product boundaries
 

@@ -17,14 +17,30 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Security
 
-- Removed the tracked pilot DeepSeek credential and its automatic runtime/simulator injection. Cloud providers now require explicit local environment configuration, and the deterministic static gate rejects tracked OpenAI-compatible or xAI credential patterns without printing secret values.
+- Removed the tracked pilot DeepSeek credential and its automatic runtime/simulator injection. Cloud providers now require explicit local environment configuration, and the deterministic static gate rejects OpenAI-compatible or xAI credential patterns in both tracked and untracked non-ignored release files without printing secret values.
 
 ### Documentation architecture
 
 - Replaced the mixed active planning, dated adjudication, duplicate agent prompt, historical version narrative, and simulator-history surfaces with a single indexed ownership model. Active documentation now separates current state, future outcomes, shipped contracts, executable runbooks, reusable debugging, immutable archives, and generated evidence.
 - Expanded `npm run verify:docs` to reject unindexed or unclassified active documents, duplicate document purposes, dated active filenames, retired planning/agent references, missing canonical owners, and broken local links.
 - Made `.github/skills/maestro-v6/SKILL.md` the sole agent execution protocol, `docs/development/current-work.md` the sole current-state owner, and `CHANGELOG.md` the sole maintained change history.
-- Defined the local-model selection gate around MAESTRO-native tutoring compliance rather than generic math scores. Documentation now distinguishes shipped LLM generation and additive semantic judging from the accepted deterministic-state target, records the three-candidate bilingual comparison, and forbids naming a winner before comparable artifacts exist.
+- Defined the local-model selection gate around MAESTRO-native tutoring compliance rather than generic math scores. Documentation now distinguishes bounded LLM language generation from server-owned deterministic state, records the three-candidate bilingual comparison, and forbids naming a winner before comparable artifacts exist.
+
+### Local model runtime
+
+- Promoted `gemma3n:e2b` to the recommended default for new local Ollama installs after its fixed bilingual MAESTRO desktop gate passed `300/300` with zero hard failures. Existing `.env` model selections remain preserved, `llama3.1:8b` remains a supported override, and a focused fake-endpoint runtime contract verifies that MAESTRO sends the Gemma default.
+- Parked mobile delivery as a future portability track. Mobile bridge prototypes and evidence rules remain preserved, but mobile builds and device corpora are removed from the active core verification path and no longer block the desktop/local recommendation.
+- Hardened the model-authority boundary: the phase orchestrator remains the sole pre-generation advancement path, obsolete LLM-judgment advancement dependencies and the mandatory hidden-evaluation prompt were removed, and accidental legacy `concept_eval` output is now sanitizer-only input that cannot affect graph state.
+- Split local-model selection evidence into desktop and mobile eligibility. A green desktop core artifact can support the local Ollama recommendation, while the parked mobile gate remains independently fail-closed until real device evidence exists.
+- Reassessed the unchanged `300` stored Gemma interactions without inference after evidence-integrity-only runtime and corpus-metadata changes. Metadata-only corpus drift is now reusable only after exact semantic comparison of every interaction input and expectation.
+
+### Certification integrity and focused tutoring fixes
+
+- Replaced the unconditional all-cartridge L3/L4 and French tag blockers with an explicit English production gate. The gate composes bank-wide L0-L2 proof, the current-runtime Gemma 3n E2B 300-interaction desktop attestation, zero current L3/L4 failures, strict locale shape, UI localization, and version consistency. Exhaustive L3/L4 remains available for targeted diagnostics, while qualified French review is parked until French production is reactivated.
+- Aligned the browser's initial locale with the English production scope: the document language, selected locale toggle, and no-preference runtime default are now English. The UI localization audit locks this contract while preserving an explicit saved French choice.
+- Saved simulator reports now bind both the live runtime and exact cartridge content. `/api/health` publishes startup cartridge hashes, simulator preflight rejects a live-server/worktree cartridge mismatch before provider use, and behavioral registration rejects missing or stale cartridge proof.
+- Final-answer steps remain cartridge-owned even when affect routing would otherwise select the LLM. Exact source choices and wrong-pick corrections therefore stay deterministic; the simulator recognizes this bounded `answer_step` route without weakening its general local-fallback failure detector.
+- Closed the current `s3q01` lazy regression without a bank sweep: natural exact-sum phrasing is accepted, the strict Q1/Q3/IQR mastery rule is preserved, and a deterministic one-line IQR scaffold prevents the small model from wandering into unrelated distribution discussion. Focused Gemma-tutor/DeepSeek-student proof completed `7/7` concepts in `26/30` turns with a passing survey.
 
 ### Evidence architecture & redaction (structural, earned state)
 
@@ -81,6 +97,15 @@ See `lib/leakage-redaction.js`, `lib/proportion-evidence.js`, `lib/concept-evide
 
 ### Changed
 
+- **Gemma 3n E2B now has a mobile-first comparison path.** A fixed `300`-interaction EN/fr corpus covers correct, incorrect, partial, alternative-valid, stuck, refusal, repeated-error, answer-seeking, malformed, and contradictory messages through the real MAESTRO server contract. The runner emits hash-bound model artifacts without touching cartridge certification and requires real offline iOS/Android memory, latency, battery, and thermal evidence before selection.
+- **Local-model smoke results can no longer masquerade as full passes.** Limited runs report a separate sample gate, and both sample and full selection reject candidates when more than `10%` of model-involved turns require contract fallback. An initial Gemma sample at `6/18` (`33.3%`) correctly stopped escalation; the compact shared repair then reduced model-involved fallback to zero in the next bounded sample before the one full run was allowed.
+- **Gemma 3n E2B passes the desktop MAESTRO core prefilter.** A compact locale-pinned guard repair, contradiction-free French plain-math prompt, and shared French factor-fallback fix produced a hash-bound `300/300` merged artifact with zero hard failures, `7/270` model-involved fallbacks (`2.59%`), and p95 `5.496 s`. This is desktop evidence only; native offline mobile proof remains required.
+- **Model comparison supports exact incremental replay.** A full source artifact can be reassessed under a deterministic guard/sanitizer/fallback change while rerunning only explicitly affected interaction IDs. The merged artifact preserves source hashes and per-result generation/assessment runtime provenance; prompt, model, provider, inference-setting, and corpus changes still require a full run.
+- **The mobile gate now targets the concrete LiteRT-LM stack.** The reference artifact is `google/gemma-3n-E2B-it-litert-lm`; explicit external-endpoint mode no longer probes Ollama `/api/tags`; device metrics fail closed on missing memory, battery, model hash, OS, or measured-turn data; and a release verifier requires matching passing Android and iOS artifacts.
+- **Mobile bridges have a one-request preflight.** `preflight:model-mobile` accepts only loopback/USB-forwarded endpoints, sends one bounded OpenAI-compatible chat request, and checks response shape plus model identity before any 300-turn device run.
+- **Android now has a compiled native LiteRT-LM bridge.** The installable bilingual foreground app pins the current LiteRT-LM `0.14.0`, AGP `9.3.0`, Gradle `9.6.1`, and Android 17/API 37 toolchain; imports the official Gemma 3n E2B model into private storage; initializes GPU with CPU fallback; and exposes only a loopback OpenAI chat boundary. JVM socket tests cover valid completions, telemetry, unsupported streaming, and rejection of Ollama inventory routes.
+- **Mobile evidence is captured in the same run.** The Android bridge samples process PSS every `250 ms` and records offline continuity, battery, thermals, model hash, runtime, OS, and device identity. `--capture-device-metrics` resets and snapshots that evidence around the one fixed-corpus run; the release aggregator rejects manually supplied metrics and non-device-local providers.
+- **The iOS bridge protocol is no longer hypothetical.** A Swift 6 package now implements the same loopback-only OpenAI chat and telemetry routes with a bounded HTTP parser and serialized generation gate. Its standalone verifier compiles and exercises a real loopback socket without Xcode; LiteRT-LM engine integration, native iOS telemetry, signing, and physical-iPhone evidence remain explicit blockers.
 - **Student tutor profile precedence (2026-06-26).** When `isLlmPrimaryDelivery(req)`, `resolveTutorProfile()` returns `local` (Llama) before `MAESTRO_TUTOR_PROFILE=production` — cloud production profile applies to coach/test planes unless header overrides.
 - **Pedagogy routing under LLM-primary (2026-06-26).** `graph_advanced` and `partial` attempts route to `tutor_llm` instead of `progress_ack` / `micro_gap` on the student plane. Keyword-matching probe adds three regression cases.
 - **Local Ollama default is now `llama3.1:8b`.** Provider catalog, `.env.example`, installer docs, and operational README sections updated. `gemma4:e4b-mlx` remains a valid alternate via `OLLAMA_MODEL`.
@@ -89,6 +114,12 @@ See `lib/leakage-redaction.js`, `lib/proportion-evidence.js`, `lib/concept-evide
 
 ### Fixed
 
+- **Small-model output and French tutor guards are stricter.** Provider cleanup removes surfaced SentencePiece boundary markers, French positive acknowledgements participate in desynchronized-praise and answer-reveal checks, and affirmed evidence from a later blocked concept is rejected by shared runtime logic.
+- **Model-comparison visible guards now use the coached post-transition step.** Valid replies after graph advancement are no longer misclassified by checking them against the already-completed pre-transition step.
+- **French complete-factorization fallbacks satisfy the same guard as English.** The shared factor prompt validator recognizes complete French factorization requests, and the final fallback no longer exposes an English concept label in French student output.
+
+- **Explicit refusal cannot advance the graph.** English and French refusal language now classifies as `quit`, and quit/injection/epistemic moves cannot override the graph-delta block through an incidental evidence keyword such as “solve.”
+- **Synthetic-student provider failures now fail closed.** Certification no longer substitutes a canned student reply when its cloud provider is unavailable or rejects a request. It records a `student_provider` runtime error with the partial session evidence instead, preventing a provider outage from being misreported as a tutoring-quality failure.
 - **Strict simulator aborts retain diagnostic evidence.** Shared runtime-error result construction now preserves the session ID, partial transcript, latest concept states, turn count, and token usage for both single and batch runs. MAESTRO network failures are classified as tutor-plane failures instead of synthetic-student failures, and deterministic V7 coverage prevents checkpointed progress from collapsing to an empty final artifact.
 - **Slow local tutor turns no longer hit an implicit transport timeout.** Simulator calls to MAESTRO now use a shared HTTP/HTTPS client with an explicit `STUDENT_ENGINE_MAESTRO_TIMEOUT_MS` bound (15 minutes by default), allowing multi-pass guarded Ollama replies to finish while retaining a finite operational stop.
 - **Earned evidence is no longer redacted as leakage.** Root cause: `redactPreMasteryLeakage()` treated guardrail strings as static bans, so an intermediate like `6x + 4` could be hidden even after the student had lit the concept that produced it, yielding vague tutor text such as `that result`. Leakage is now stateful: expressions from lit concepts are protected before future-answer redaction runs, and unearned future expressions redact to useful agnostic language (`the expression to check`) instead of orphaned placeholders. Proof: `node scripts/check_keyword_matching.js`; bank audit over all `47` cartridges found `0` earned-expression redaction failures.
@@ -231,9 +262,9 @@ See `lib/leakage-redaction.js`, `lib/proportion-evidence.js`, `lib/concept-evide
 - **S4Q17 official solution arithmetic is internally inconsistent.** The source solution rounds intermediate values and reports about `1757.48 cm²`, but exact math from the source diagram givens gives about `1744.99 cm²`. The cartridge keeps the exact-math answer and documents the conflict in the Sec 4 simulator debug tracker instead of tuning evidence to hide it.
 - **S4Q07 is excluded from simulator cleanup pending source correction.** The source prompt uses strict `2x² + 3x − 1 > 1`, but official answer `B` includes closed endpoints where the expression equals `1`, so the displayed inequality and answer key cannot both be correct.
 
-### Known blocker
+### Parked locale work
 
-- **French review is still incomplete.** `node scripts/i18n/audit.js --strict` reports 0 French-shape issues, but all 47 cartridges still have `fr_complete:false` pending human review.
+- **French human review is incomplete and intentionally parked.** Structural bilingual checks remain green and mandatory, but unreviewed French quality is not part of the active English production claim.
 
 ---
 

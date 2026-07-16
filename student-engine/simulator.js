@@ -79,10 +79,18 @@ function classifySimulatorError(err) {
   if (message.startsWith('MAESTRO ')) {
     return { error_source: 'maestro_tutor', error_kind: 'runtime' };
   }
+  if (message.startsWith('STUDENT_PROVIDER ')) {
+    return { error_source: 'student_provider', error_kind: 'runtime' };
+  }
   if (isRetryableStudentProviderError(err)) {
     return { error_source: 'student_provider', error_kind: 'runtime' };
   }
   return { error_source: 'simulator', error_kind: 'runtime' };
+}
+
+export function studentProviderRuntimeError(provider, err) {
+  const message = String(err?.message || err || 'Unknown student-provider error');
+  return new Error(`STUDENT_PROVIDER ${provider}: ${message}`, { cause: err });
 }
 
 export function attachPartialRunState(err, log, runMeta) {
@@ -235,7 +243,7 @@ const SIM_TUTOR_PROFILE = String(process.env.MAESTRO_SIM_TUTOR_PROFILE || proces
   .toLowerCase();
 const SIM_REQUIRE_LLM_TUTOR = !/^(?:0|false|off)$/i.test(String(process.env.MAESTRO_SIM_REQUIRE_LLM_TUTOR ?? 'true'));
 const ALLOWED_V7_LOCAL_FALLBACK_SOURCES = new Set(['misconception', 'engagement', 'affect']);
-const ALLOWED_V7_LOCAL_FALLBACK_KINDS = new Set(['mastery_close', 'graph_stall_recovery']);
+const ALLOWED_V7_LOCAL_FALLBACK_KINDS = new Set(['mastery_close', 'graph_stall_recovery', 'answer_step']);
 
 export function tutorFallbackViolatesV7Contract(chatResult) {
   if (String(chatResult?.mode || '') !== 'local-fallback') return false;
@@ -461,9 +469,8 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
     ...flippedHistory,
   ];
 
-  const { client, model } = getStudentLLM(provider);
-
   try {
+    const { client, model } = getStudentLLM(provider);
     const completion = await withStudentLLMRetry(() => client.chat.completions.create(
       buildStudentCompletionOptions(provider, {
         model,
@@ -486,9 +493,7 @@ async function generateStudentResponse(persona, cartridge, conversationHistory, 
 
     return { response, usage };
   } catch (e) {
-    // Fallback for provider/LLM failure (e.g. fetch error or quota) to allow gate to complete
-    const fallback = persona === 'lazy' ? "idk, maybe the slope" : persona === 'challenger' ? "I think it's different" : "The slope is 2 I guess";
-    return { response: fallback, usage: null };
+    throw studentProviderRuntimeError(provider, e);
   }
 }
 
@@ -589,10 +594,15 @@ export async function runSimulation({
   // ── Simulation loop
   while (turnNumber <= maxTurns && !allLit) {
     // Generate student response
-    const studentResult = await generateStudentResponse(
-      personaId, cartridge, conversationHistory, turnNumber,
-      conceptStates, litCount, totalConcepts, provider, locale
-    );
+    let studentResult;
+    try {
+      studentResult = await generateStudentResponse(
+        personaId, cartridge, conversationHistory, turnNumber,
+        conceptStates, litCount, totalConcepts, provider, locale
+      );
+    } catch (err) {
+      throw attachPartialRunState(err, log, runMeta);
+    }
     const studentMsg = studentResult.response;
 
     await logEntry('student', studentMsg, {

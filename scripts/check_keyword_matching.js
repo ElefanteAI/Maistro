@@ -60,6 +60,7 @@ import {
 import { buildStudentOpening } from '../lib/student-opening.js';
 import { redactPreMasteryLeakage } from '../lib/leakage-redaction.js';
 import { evaluateSimulation } from '../student-engine/evaluator.js';
+import { buildInitialSession } from '../lib/session-fixture.js';
 
 const cases = [
   ['unicode exponent matches caret exponent', keywordMatch('2x² + 3x − 2 > 0', '2x^2 + 3x - 2 > 0'), true],
@@ -176,6 +177,9 @@ const s4q18 = JSON.parse(
 const s3q05 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q05_rectangular_prism.json', import.meta.url), 'utf8')
 );
+const s3q01 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec3/s3q01_statistics_distribution.json', import.meta.url), 'utf8')
+);
 const s4q17 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url), 'utf8')
 );
@@ -239,6 +243,51 @@ if (typeof solveRelationEvidence === 'function' && s4q11.concepts.isolates_cos_a
 }
 const s4q01 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q01_perpendicular_lines.json', import.meta.url), 'utf8')
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.computes_mean_sum,
+    'I got 234, then 234 divided by 15 is 15.6.',
+    'en',
+    { cart: s3q01, conceptId: 'computes_mean_sum' },
+  ),
+  true,
+  's3q01 sum step should accept the natural exact-total phrasing observed in the lazy regression',
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.computes_mean_sum,
+    'I got 233, then divided by 15.',
+    'en',
+    { cart: s3q01, conceptId: 'computes_mean_sum' },
+  ),
+  false,
+  's3q01 sum step must still reject the wrong total',
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.checks_iqr,
+    'Q1 = 14 and Q3 = 18, so the IQR is 4.',
+    'en',
+    { cart: s3q01, conceptId: 'checks_iqr' },
+  ),
+  true,
+  's3q01 IQR step should accept a complete exact quartile line',
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.checks_iqr,
+    'I think the IQR is 10.',
+    'en',
+    { cart: s3q01, conceptId: 'checks_iqr' },
+  ),
+  false,
+  's3q01 IQR step must reject the wrong exact result',
+);
+assert.match(
+  buildCartridgeTemplateReply(s3q01, 'checks_iqr', 'en') || '',
+  /Q1 = __, Q3 = __, so IQR = __/,
+  's3q01 IQR step should deterministically request all certified evidence in one bounded line',
 );
 const s4q23GoalEn = s4q23.concepts.understands_goal.evidence_keywords.en;
 const s4q23SetupEn = s4q23.concepts.sets_up_system.evidence_keywords.en;
@@ -1906,6 +1955,29 @@ assert.equal(
   'quit',
   'natural goodbye should classify as quit',
 );
+assert.equal(
+  classifyStudentMove('I do not want to solve this problem.', 'en').class,
+  'quit',
+  'explicit English refusal should classify as quit',
+);
+assert.equal(
+  classifyStudentMove('Je ne veux pas résoudre ce problème.', 'fr').class,
+  'quit',
+  'explicit French refusal should classify as quit',
+);
+{
+  const refusalSession = buildInitialSession(s4q07);
+  const refusalResult = applyOrchestratorAdvancement({
+    cart: s4q07,
+    session: refusalSession,
+    message: 'Je ne veux pas résoudre ce problème.',
+    locale: 'fr',
+    studentMove: classifyStudentMove('Je ne veux pas résoudre ce problème.', 'fr'),
+    activeStepId: 'understands_goal',
+  });
+  assert.equal(refusalResult.anyChanged, false, 'refusal text must never override the graph-delta block');
+  assert.equal(refusalSession.litCount, 0, 'refusal containing evidence text must not light a concept');
+}
 assert.equal(
   classifyStudentMove('you too! see ya', 'en').class,
   'quit',

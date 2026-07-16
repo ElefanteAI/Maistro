@@ -14,14 +14,14 @@ import {
   attachPartialRunState,
   buildRuntimeErrorResult,
   maestroRequestTimeoutMs,
+  studentProviderRuntimeError,
   tutorFallbackViolatesV7Contract,
 } from '../student-engine/simulator.js';
 import { selectPreLlmReply } from '../lib/reply-selector.js';
 import { earnedConceptLeakagePhrases } from '../student-engine/evaluator.js';
 import { graphStallForStep, recordGraphStall } from '../lib/scaffold-escalation.js';
 import { messageContradictsCartFinalOption, studentMatchesFinalAnswer } from '../lib/concept-evidence.js';
-import { judgmentBlocksMasteryForMisconception, parseConceptEval } from '../lib/concept-eval.js';
-import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
+import { buildMcPickRepair } from '../lib/epistemic-repair.js';
 
 const serverSource = fs.readFileSync('server.js', 'utf8');
 const orchestratorSource = fs.readFileSync('lib/session-orchestrator.js', 'utf8');
@@ -34,15 +34,26 @@ assert.match(serverSource, /That matches option \$\{mcLetter\}\. Can you confirm
 assert.doesNotMatch(orchestratorSource, /flags\.useOrchestrator|runLegacyLlmTurn/);
 assert.match(simulatorSource, /attachPartialRunState\(err, log, runMeta\)/);
 assert.match(runnerSource, /buildRuntimeErrorResult\(err/);
+assert.match(serverSource, /cartridge_behavior_sha256: Object\.fromEntries\(cartridgeBehaviorSha256Cache\)/);
+assert.match(runnerSource, /Tutor cartridge mismatch for \$\{cartridgeId\}/);
 assert.doesNotMatch(simulatorSource, /await fetch\(url/);
 assert.match(simulatorSource, /requestImpl\(target/);
 assert.equal(maestroRequestTimeoutMs(undefined), 900000);
 assert.equal(maestroRequestTimeoutMs('1200000'), 1200000);
 assert.equal(maestroRequestTimeoutMs('invalid'), 900000);
+assert.doesNotMatch(simulatorSource, /Fallback for provider\/LLM failure/);
 assert.match(orchestratorSource, /graphStall >= 3 && recoveryScaffold/);
 assert.match(turnBundleSource, /acknowledgementSupported = conceptDelta > 0/);
-assert.match(serverSource, /misconception field must be NONE or an exact key/);
-assert.match(serverSource, /judgmentBlocksMasteryForMisconception\(cart\.concepts\[id\], judgment\)/);
+assert.doesNotMatch(serverSource, /function advanceConceptsFromLLM|llmJudgmentAllowedForConcept/);
+assert.doesNotMatch(serverSource, /CONCEPT EVALUATION \(MANDATORY\)|MUST end your response with the concept_eval block/);
+assert.doesNotMatch(orchestratorSource, /advanceConceptsFromLLM|parseConceptEval/);
+assert.match(orchestratorSource, /applyOrchestratorAdvancement\(/);
+assert.match(orchestratorSource, /stripConceptEval/);
+assert.match(
+  orchestratorSource,
+  /if \(postActiveId && isAnswerConceptId\(postActiveId\)\)/,
+  'final-answer repair must remain deterministic even when affect routing selects the LLM',
+);
 
 const partialRuntimeLog = [
   {
@@ -97,41 +108,17 @@ assert.equal(partialRuntimeResult.summary.usage.total.total_tokens, 61);
 assert.deepEqual(partialRuntimeResult.log, partialRuntimeLog);
 assert.notStrictEqual(partialRuntimeResult.log, partialRuntimeLog);
 
-const parsedMisconception = parseConceptEval('Try checking the sign.\n```concept_eval\nstep_one: NO | misconception: sign_error | reason: sign was reversed\n```');
-assert.equal(parsedMisconception.reply, 'Try checking the sign.');
-assert.deepEqual(parsedMisconception.judgments.step_one, {
-  demonstrated: false,
-  contract_valid: true,
-  misconception_key: 'sign_error',
-  reason: 'sign was reversed',
-});
-assert.equal(judgmentBlocksMasteryForMisconception({ misconceptions: { sign_error: {} } }, {
-  misconception_key: 'sign_error',
-}), true);
-assert.equal(judgmentBlocksMasteryForMisconception({ misconceptions: { sign_error: {} } }, {
-  misconception_key: 'invented_key',
-}), true);
-const parsedLegacyEval = parseConceptEval('Continue.\n```concept_eval\nstep_one: YES | reason: valid legacy response\n```');
-assert.equal(parsedLegacyEval.judgments.step_one.demonstrated, true);
-assert.equal(parsedLegacyEval.judgments.step_one.contract_valid, false);
-assert.equal(parsedLegacyEval.judgments.step_one.misconception_key, null);
-assert.equal(judgmentBlocksMasteryForMisconception({}, parsedLegacyEval.judgments.step_one), true);
-
-let curatedMisconceptionJudgments = 0;
-for (const { cartridge } of discoverCartridgeEntries()) {
-  for (const [conceptId, concept] of Object.entries(cartridge.concepts || {})) {
-    for (const key of Object.keys(concept.misconceptions || {})) {
-      assert.doesNotMatch(key, /[|\r\n]/, `${cartridge.question_id}:${conceptId} misconception key is not protocol-safe`);
-      const parsed = parseConceptEval(
-        `Guide.\n\`\`\`concept_eval\n${conceptId}: NO | misconception: ${key} | reason: curated misconception detected\n\`\`\``,
-      );
-      assert.equal(parsed.judgments?.[conceptId]?.misconception_key, key);
-      assert.equal(judgmentBlocksMasteryForMisconception(concept, parsed.judgments[conceptId]), true);
-      curatedMisconceptionJudgments++;
-    }
-  }
-}
-assert.equal(curatedMisconceptionJudgments, 575, 'all curated misconception keys must execute through concept_eval');
+const studentProviderRuntimeResult = buildRuntimeErrorResult(
+  attachPartialRunState(
+    studentProviderRuntimeError('deepseek', new Error('HTTP 401 Unauthorized')),
+    partialRuntimeLog.slice(0, 1),
+    { session_id: 'student-provider-session', total_concepts: 2, cartridge_id: 'probe' },
+  ),
+  { persona: 'challenger', provider: 'deepseek', locale: 'en', max_turns: 30 },
+);
+assert.equal(studentProviderRuntimeResult.summary.error_source, 'student_provider');
+assert.equal(studentProviderRuntimeResult.summary.session_id, 'student-provider-session');
+assert.equal(studentProviderRuntimeResult.log.length, 1);
 
 const graphStallSession = {};
 assert.equal(recordGraphStall(graphStallSession, 'solve_step', false), 1);
@@ -153,6 +140,11 @@ const optionTokenCart = {
 const ordinaryArticleMessage = "That's a cleaner way. My answer is 10x² + 18x + 4.";
 assert.equal(messageContradictsCartFinalOption(optionTokenCart, ordinaryArticleMessage, 'en'), false);
 assert.equal(studentMatchesFinalAnswer(optionTokenCart, ordinaryArticleMessage, 'en'), true);
+
+const s3q01 = JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q01_statistics_distribution.json', 'utf8'));
+const s3q01AnswerRepair = buildMcPickRepair(s3q01, 'en');
+assert.match(s3q01AnswerRepair, /C\) The interquartile range is 10\./);
+assert.match(s3q01AnswerRepair, /D\) The range is 10\./);
 
 assert.equal(tutorFallbackViolatesV7Contract({
   mode: 'ollama',
@@ -211,6 +203,13 @@ assert.equal(tutorFallbackViolatesV7Contract({
   mode: 'local-fallback',
   pedagogy_source: 'cartridge',
   kind: 'graph_stall_recovery',
+  all_lit: false,
+}), false);
+
+assert.equal(tutorFallbackViolatesV7Contract({
+  mode: 'local-fallback',
+  pedagogy_source: 'cartridge',
+  kind: 'answer_step',
   all_lit: false,
 }), false);
 
@@ -323,6 +322,7 @@ assert.equal(isDesyncReply("Let's correct this: what exponent should b have?", 0
 assert.equal(isDesyncReply("What's the correct exponent for b?", 0, false, false), false);
 assert.equal(isDesyncReply('Now that we have the correct total, divide by 15.', 0, false, false), false);
 assert.equal(isDesyncReply("That's correct. What comes next?", 0, false, false), true);
+assert.equal(isDesyncReply("Parfait! Quelle est l'étape suivante?", 0, false, false), true);
 assert.doesNotMatch(
   neutralizeDesyncPraise("You've correctly combined the x² terms: 160x².\n\nWhat comes next?", 0, false, false),
   /correctly combined/i,
@@ -334,6 +334,10 @@ assert.equal(
 assert.equal(
   neutralizeDesyncPraise("You're being careful! You've added the x² terms correctly. Now, did we miss another term?", 0, false, false),
   'Now, did we miss another term?',
+);
+assert.equal(
+  neutralizeDesyncPraise("Parfait! Quelle est l'étape suivante?", 0, false, false),
+  "Quelle est l'étape suivante?",
 );
 
 console.log('SIMULATOR V7 CONTRACT: GREEN');

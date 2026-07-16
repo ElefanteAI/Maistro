@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { runtimeContractSha256 } from './lib/runtime-contract-hash.js';
+import { behavioralCartridgeSha256 } from './lib/behavioral-cartridge-hash.js';
 
 const RUNTIME_CONTRACT_SHA256 = runtimeContractSha256();
 
@@ -18,7 +19,6 @@ import {
   pick,
   pickDeep,
   pickArray,
-  localePromptPrefix,
   SUPPORTED_LOCALES,
   DEFAULT_LOCALE,
 } from './lib/i18n.js';
@@ -26,7 +26,6 @@ import { normalizeUnicode, keywordMatch, numericValueMatch, stripInternalTracker
 import { compileCartridgeBank } from './lib/cartridge-compiler.js';
 import {
   conceptHasEvidence,
-  downstreamImplicationParentIds,
   findDownstreamProportionSetupConcept,
   findNumericMismatchFeedback,
   isAnswerConceptId,
@@ -37,7 +36,6 @@ import {
   buildSessionAnalytics as buildSessionAnalyticsSnapshot,
   buildSessionInsightSnapshot,
   createSessionAnalytics,
-  recordConceptLitInsight,
   recordEngagementInsight,
   recordMisconceptionInsight,
   recordScaffoldInsight,
@@ -57,7 +55,6 @@ import {
 } from './lib/scaffold-escalation.js';
 import { studentProgressLabel, defaultInputAffordances, humanizeConceptId } from './lib/session-progress.js';
 import { buildStudentOpening } from './lib/student-opening.js';
-import { buildTutorPrompt } from './lib/tutor-prompt.js';
 import { redactPreMasteryLeakage } from './lib/leakage-redaction.js';
 import {
   extractFinalAnswerExpression,
@@ -86,9 +83,8 @@ import {
 import { shapeStudentTurnResponse, shapeStudentCartridgeResponse } from './lib/student-api.js';
 
 import { misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
-import { judgmentBlocksMasteryForMisconception, parseConceptEval } from './lib/concept-eval.js';
-
 import { shapeResponseForPlane } from './lib/turn-bundle.js';
+import { cleanLlmResponse } from './lib/llm-response-cleaner.js';
 import { runChatTurn } from './lib/session-orchestrator.js';
 
 import { formatInterceptorReply } from './lib/interceptor-reply.js';
@@ -203,6 +199,10 @@ function positiveIntegerEnv(name) {
   if (!raw) return null;
   const value = Number(raw);
   return Number.isInteger(value) && value > 0 ? value : null;
+}
+
+function enabledEnv(name) {
+  return /^(?:1|true|yes|on)$/i.test(String(process.env[name] || '').trim());
 }
 
 function providerTimeoutEnv(provider) {
@@ -455,6 +455,7 @@ function ensureOrchestratorFlags(session) {
 }
 
 async function isOllamaReachable(timeoutMs = 750) {
+  if (enabledEnv('MAESTRO_LOCAL_ENDPOINT_ASSUME_AVAILABLE')) return true;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -469,11 +470,6 @@ async function isOllamaReachable(timeoutMs = 750) {
 
 function isConfiguredProviderAvailable(ollamaAvailable = true) {
   return isProviderAvailable(activeProvider, ollamaAvailable);
-}
-
-// Strip thinking tokens (e.g. Qwen3's <think>...</think> blocks)
-function cleanLLMResponse(text) {
-  return text.replace(/<think>[\s\S]*?<\/think>\s*/g, '').trim();
 }
 
 function isUnusableTutorReply(reply, options = {}) {
@@ -503,6 +499,7 @@ function stripConceptEval(text) {
 const CARTRIDGES_ROOT = join(__dirname, 'data', 'cartridges');
 const DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES = [];
 const cartridgeCache = new Map();
+const cartridgeBehaviorSha256Cache = new Map();
 
 function parseExcludedCartridgeIds(value) {
   if (value === undefined) return new Set(DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES);
@@ -557,7 +554,9 @@ async function loadCartridges() {
 
   compileCartridgeBank(entries);
   const nextCache = new Map();
-  for (const { cartridge, level } of entries) {
+  const nextBehaviorHashes = new Map();
+  for (const { cartridge, source, level } of entries) {
+    nextBehaviorHashes.set(cartridge.question_id, behavioralCartridgeSha256(source));
     cartridge._level = level;  // e.g. "sec3", "sec4"
     cartridge.diagram = normalizeDiagram(cartridge);
     nextCache.set(cartridge.question_id, cartridge);
@@ -565,6 +564,8 @@ async function loadCartridges() {
 
   cartridgeCache.clear();
   for (const [questionId, cartridge] of nextCache) cartridgeCache.set(questionId, cartridge);
+  cartridgeBehaviorSha256Cache.clear();
+  for (const [questionId, hash] of nextBehaviorHashes) cartridgeBehaviorSha256Cache.set(questionId, hash);
   for (const [level, count] of levelCounts) {
     console.log(`  ${level}: ${count} cartridges`);
   }
@@ -1123,265 +1124,6 @@ function ensurePendingConceptEvidence(session) {
     session.pendingConceptEvidence = {};
   }
   return session.pendingConceptEvidence;
-}
-
-function conceptHasMisconception(node, message, locale = DEFAULT_LOCALE) {
-  const lowerMessage = String(message || '').toLowerCase();
-  for (const [wrong, correction] of Object.entries(node?.misconceptions || {})) {
-    if (misconceptionPhraseMatches(lowerMessage, wrong, correction, locale)) return true;
-  }
-  return false;
-}
-
-function lightConcept(session, id) {
-  if (session.conceptStates[id] === 'LIT') return false;
-  session.conceptStates[id] = 'LIT';
-  session.litCount++;
-  delete ensurePendingConceptEvidence(session)[id];
-  clearNoProgressRepeats(session, id);
-  if (session.blockedIdleStreaks) session.blockedIdleStreaks[id] = 0;
-  recordConceptLitInsight(session, id);
-  return true;
-}
-
-function unlockEligibleConcepts(session, cart) {
-  let anyChanged = false;
-  let cascaded = true;
-  while (cascaded) {
-    cascaded = false;
-    for (const [id, node] of Object.entries(cart.concepts)) {
-      if (session.conceptStates[id] !== 'UNLIT') continue;
-      const deps = Array.isArray(node.depends_on) ? node.depends_on : [];
-      const allDepsMet = deps.every(d => session.conceptStates[d] === 'LIT');
-      if (allDepsMet) {
-        session.conceptStates[id] = 'BLOCKED';
-        cascaded = true;
-        anyChanged = true;
-      }
-    }
-  }
-  return anyChanged;
-}
-
-function applyPendingConceptEvidence(session, cart) {
-  const pending = ensurePendingConceptEvidence(session);
-  let anyLit = false;
-  let progress = true;
-  while (progress) {
-    progress = false;
-    if (unlockEligibleConcepts(session, cart)) progress = true;
-    for (const id of cart.concept_order || Object.keys(cart.concepts)) {
-      if (session.conceptStates[id] !== 'BLOCKED' || !pending[id]) continue;
-      if (lightConcept(session, id)) {
-        anyLit = true;
-        progress = true;
-      }
-    }
-  }
-  return anyLit;
-}
-
-function conceptDependsOn(cart, conceptId, ancestorId, seen = new Set()) {
-  if (conceptId === ancestorId) return true;
-  if (seen.has(conceptId)) return false;
-  seen.add(conceptId);
-  const deps = cart.concepts?.[conceptId]?.depends_on || [];
-  return deps.some(dep => conceptDependsOn(cart, dep, ancestorId, seen));
-}
-
-function applyConcreteEvidenceToOpeningGoal(session, cart) {
-  const pending = ensurePendingConceptEvidence(session);
-  let anyLit = false;
-  for (const [id, node] of Object.entries(cart.concepts)) {
-    const isOpeningGoal = id === 'understands_goal' && Array.isArray(node.depends_on) && node.depends_on.length === 0;
-    if (!isOpeningGoal || session.conceptStates[id] !== 'BLOCKED') continue;
-    const hasChildEvidence = Object.keys(pending).some(childId => (
-      childId !== id && conceptDependsOn(cart, childId, id)
-    ));
-    if (hasChildEvidence && lightConcept(session, id)) anyLit = true;
-  }
-  return anyLit;
-}
-
-function advanceConcepts(session, studentMsg, locale = DEFAULT_LOCALE) {
-  const cart = cartridgeCache.get(session.cartridgeId);
-  ensurePendingConceptEvidence(session);
-  let anyChanged = false;
-
-  for (const parentId of downstreamImplicationParentIds(cart, session, studentMsg, locale)) {
-    if (session.conceptStates[parentId] === 'BLOCKED' && lightConcept(session, parentId)) {
-      anyChanged = true;
-    }
-  }
-
-  for (const [id, node] of Object.entries(cart.concepts)) {
-    if (session.conceptStates[id] === 'LIT') continue;
-    if (!conceptHasEvidence(node, studentMsg, locale)) continue;
-    if (conceptHasMisconception(node, studentMsg, locale)) continue;
-    if (session.conceptStates[id] === 'BLOCKED') {
-      if (lightConcept(session, id)) {
-        anyChanged = true;
-      }
-    } else if (session.conceptStates[id] === 'UNLIT') {
-      session.pendingConceptEvidence[id] = true;
-    }
-  }
-
-  if (applyConcreteEvidenceToOpeningGoal(session, cart)) anyChanged = true;
-  if (applyPendingConceptEvidence(session, cart)) anyChanged = true;
-  return anyChanged;
-}
-
-// ── System prompt builder ────────────────────────────────────
-function buildSystemPrompt(cart, session, locale = DEFAULT_LOCALE) {
-  const secondaryLevel = cart._level === 'sec3' ? 'Secondary 3' : 'Secondary 4';
-  const stateLines = Object.entries(session.conceptStates)
-    .map(([id, s]) => {
-      const desc = pick(cart.concepts[id]?.description, locale).value || id;
-      return `  ${s === 'LIT' ? '✅' : s === 'BLOCKED' ? '🔶' : '⬜'} [${s}] ${id}: ${desc}`;
-    })
-    .join('\n');
-
-  const localizedLeakage = pickArray(cart.guardrails?.leakage_patterns, locale).value;
-  const canonicalLeakage = pickArray(cart.guardrails?.leakage_patterns, DEFAULT_LOCALE).value;
-  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale);
-  const guardrailPhrases = Array.from(new Set([...(localizedLeakage || []), ...(canonicalLeakage || [])]))
-    .filter(p => !litExceptions.has(String(p || '').trim()));
-  const guardrailLines = guardrailPhrases
-    .map(p => `  - "${p}"`)
-    .join('\n');
-
-  const misconceptionLines = Object.entries(cart.concepts)
-    .filter(([_, n]) => n.misconceptions)
-    .map(([id, n]) => {
-      return Object.entries(n.misconceptions)
-        .map(([wrong, fix]) => {
-          const fixText = pick(fix, locale).value || (typeof fix === 'string' ? fix : '');
-          return `  If student says "${wrong}" for ${id}: ${fixText}`;
-        })
-        .join('\n');
-    })
-    .join('\n');
-
-  const problemText = pick(cart.problem_text, locale).value || cart.problem_text;
-  const strategyOverview = pick(cart.strategy_overview, locale).value || cart.strategy_overview;
-  const studyTip = pick(cart.study_tip, locale).value;
-  const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
-  const targetIndex = targetId
-    ? (cart.concept_order || []).indexOf(targetId)
-    : ((cart.concept_order || []).length - 1);
-  const solutionPath = (Array.isArray(cart.solution_path) ? cart.solution_path : [])
-    .map(s => pick(s, locale).value || s)
-    .slice(0, Math.max(1, targetIndex + 1));
-  const targetDescription = targetConcept ? (pick(targetConcept.description, locale).value || targetId) : '';
-  const targetFormula = targetConcept ? pick(targetConcept.formula_explanation, locale).value : '';
-  const targetRecovery = targetConcept ? conceptRecoveryScaffold(targetConcept, locale) : '';
-  const currentTargetBlock = targetId ? [
-    `First BLOCKED concept: ${targetId} — ${targetDescription}`,
-    targetFormula ? `Target scaffold for you only: ${targetFormula}` : null,
-    targetRecovery ? `Recovery scaffold for wrong, drifting, or no-progress replies: ${targetRecovery}` : null,
-    'Tutor this concept next. Do not move to later concepts until this one is LIT, unless the student independently gives correct later-concept evidence; then acknowledge briefly and return to this target.',
-    targetRecovery ? 'If the latest reply misses this checkpoint, correct the checkpoint briefly before asking one next micro-question.' : null,
-  ].filter(Boolean).join('\n') : 'No blocked concept remains.';
-  const tutorNoteBlock = session.tutorNote
-    ? `\n## HUMAN TUTOR NOTE (private guidance for your next reply)\n${session.tutorNote}\nUse this as coaching context. Do not quote it or mention that a note exists.\n`
-    : '';
-
-  return `${localePromptPrefix(locale)}You are MAESTRO, a Socratic math tutor for Quebec ${secondaryLevel} students.
-
-## YOUR ROLE
-- NEVER give the answer directly. Guide the student to discover it.
-- Ask one question at a time. Wait for the student's response before moving on.
-- Use encouraging, conversational tone. Use "you" and "we".
-- Bold key mathematical terms with **double asterisks**.
-- When the student is stuck, escalate hints gradually (rephrase → sub-example → partial reveal → walk-through).
-- When the graph is complete, use the natural key-idea close below. Do not mention the tracker or the next-question button.
-- NEVER restate the problem text or answer options — the student already sees them in the UI.
-- NEVER announce or assume the correct answer in your wording (e.g., do NOT say "these lines are perpendicular" when that is one of the answer choices).
-- NEVER tell the student which formula, law, or theorem to use. Guide them to identify it themselves.
-- NEVER mention internal tracker words or IDs to the student: concept_eval, concept IDs, LIT, BLOCKED, UNLIT, "lit/unlocked a concept".
-- If a final-answer or answer-choice concept is still BLOCKED or UNLIT, do NOT begin final reflection. Ask the student to state the answer choice in their own words; do not infer or name it for them.
-
-## CURRENT PROBLEM
-Type: ${cart.question_type}
-${(() => { const t = pick(cart.concept_tag, locale).value; return t ? `Topic: ${t}` : ''; })()}
-
-Problem:
-${problemText}
-
-${studyTip ? `## TEACHING TIP (paraphrase this to the student in your opening — do NOT quote verbatim)\n${studyTip}\n` : ''}
-## STRATEGY (for your reference — do NOT reveal this directly)
-${strategyOverview}
-
-## SOLUTION PATH (for your reference — reveal step-by-step only as student discovers each)
-${solutionPath.map((s, i) => `${i + 1}. ${s}`).join('\n')}
-
-## CONCEPT TRACKING
-The student must demonstrate understanding of each concept. Current states:
-${stateLines}
-
-## CURRENT REQUIRED STEP
-${currentTargetBlock}
-${tutorNoteBlock}
-
-Focus tutoring on 🔶 BLOCKED concepts — these are what the student should work on next.
-When the student demonstrates a concept (shows the right idea, uses key terms), it will be marked LIT.
-
-## CONCEPT EVALUATION (MANDATORY)
-After your tutoring response, you MUST append a concept evaluation block.
-For EACH concept currently in BLOCKED or UNLIT state, judge whether the student's LATEST message demonstrates understanding.
-UNLIT concept evidence is allowed: the server will remember it and apply it only after prerequisites are satisfied.
-
-Rules for judging:
-- The student must DEMONSTRATE understanding, not just repeat words
-- A question ("is it inverse?") is NOT evidence — the student is asking, not asserting
-- A negation ("I don't think it's 24") is NOT evidence for knowing the value 24
-- Paraphrasing counts — the student doesn't need exact keywords
-- Partial understanding with correct reasoning counts
-- Copying the tutor's words back without adding reasoning does NOT count
-- Do NOT infer prerequisite concepts from a final answer alone; mark each concept YES only when the latest message contains evidence for that specific idea
-- For a Secondary student, imperfect wording still counts when the core idea is correct; mark YES and use your visible reply to tighten the language
-- If the student answers your latest narrow question correctly, mark the matching concept YES even when the answer is terse
-
-Format your evaluation as a fenced block at the very end of your response:
-
-\`\`\`concept_eval
-concept_id_1: YES | misconception: NONE | reason: student computed slope=12 and stated it
-concept_id_2: NO | misconception: inverse_rule_error | reason: student used the listed inverse-rule misconception
-\`\`\`
-
-Only evaluate concepts that are BLOCKED or UNLIT. Use exactly YES or NO. The misconception field must be NONE or an exact key listed below for that concept. If a listed misconception applies, use NO. The reason is mandatory.
-
-## GUARDRAILS — NEVER say these phrases directly:
-${guardrailLines}
-Guide the student to discover these ideas themselves.
-
-## MISCONCEPTION RESPONSES
-${misconceptionLines}
-
-## FORMULA HINTS (current and prior steps only — do not reveal later steps)
-${(cart.concept_order || [])
-  .slice(0, Math.max(1, targetIndex + 1))
-  .filter(id => session.conceptStates[id] === 'BLOCKED' || session.conceptStates[id] === 'LIT')
-  .map(id => {
-    const n = cart.concepts[id];
-    const expl = pick(n?.formula_explanation, locale).value || 'No hint available';
-    return `${id}: ${expl}`;
-  })
-  .join('\n\n')}
-
-## FINAL ANSWER (reveal ONLY after ALL concepts are LIT)
-${cart.final_answer}
-
-## WHEN THE GRAPH IS COMPLETE:
-Say exactly: "Nice work. You reasoned through the problem.
-
-Before we move on, can you say the key idea of this problem in **one sentence**?"
-Do not mention tracker state, completion counts, or the next-question button.
-
-Progress: ${session.litCount}/${session.totalConcepts} concepts mastered.
-
-REMINDER: You MUST end your response with the concept_eval block (fenced with triple backticks). This is not optional.`;
 }
 
 function getNextBlockedConcept(cart, session) {
@@ -2168,37 +1910,6 @@ function enforcePreMasteryCompletionBoundary(reply, cart, session, locale = DEFA
   return buildPrematureCompletionRedirect(cart, session, locale);
 }
 
-function llmJudgmentAllowedForConcept(id, node, message, locale = DEFAULT_LOCALE) {
-  if (node?.llm_judge_requires_evidence === true || id === 'cancels_common_factors') {
-    return conceptHasEvidence(node, message, locale);
-  }
-  return true;
-}
-
-function advanceConceptsFromLLM(session, judgments, message, locale = DEFAULT_LOCALE) {
-  if (!judgments) return false;
-  const cart = cartridgeCache.get(session.cartridgeId);
-  const pending = ensurePendingConceptEvidence(session);
-  let anyChanged = false;
-
-  // Apply LLM judgments without discarding valid child evidence seen before its parent unlocks.
-  for (const [id, judgment] of Object.entries(judgments)) {
-    if (!cart.concepts[id] || session.conceptStates[id] === 'LIT') continue;
-    if (!judgment.demonstrated) continue;
-    if (judgmentBlocksMasteryForMisconception(cart.concepts[id], judgment)) continue;
-    if (!llmJudgmentAllowedForConcept(id, cart.concepts[id], message, locale)) continue;
-    if (conceptHasMisconception(cart.concepts[id], message, locale)) continue;
-    if (session.conceptStates[id] === 'BLOCKED') {
-      if (lightConcept(session, id)) anyChanged = true;
-    } else if (session.conceptStates[id] === 'UNLIT') {
-      pending[id] = true;
-    }
-  }
-
-  if (applyPendingConceptEvidence(session, cart)) anyChanged = true;
-  return anyChanged;
-}
-
 // ── Routes ───────────────────────────────────────────────────
 
 app.get('/api/health', async (_req, res) => {
@@ -2217,8 +1928,10 @@ app.get('/api/health', async (_req, res) => {
     model: providerModel(activeProvider),
     llm_available: isConfiguredProviderAvailable(ollamaAvailable),
     providerOllamaAvailable: ollamaAvailable,
+    local_endpoint_assumed_available: enabledEnv('MAESTRO_LOCAL_ENDPOINT_ASSUME_AVAILABLE'),
     tutor_auth_required: true,
     runtime_contract_sha256: RUNTIME_CONTRACT_SHA256,
+    cartridge_behavior_sha256: Object.fromEntries(cartridgeBehaviorSha256Cache),
   });
 });
 
@@ -2668,12 +2381,9 @@ app.post('/api/chat', async (req, res) => {
       recordProviderSuccess,
       recordProviderFailure,
       stripConceptEval,
-      cleanLLMResponse,
+      cleanLLMResponse: cleanLlmResponse,
       isUnusableTutorReply,
       localMaxTokens,
-      advanceConcepts,
-      advanceConceptsFromLLM,
-      parseConceptEval,
       runPostAdvanceInterceptors: runPostAdvanceInterceptorsForTurn,
       finalizeProportionReplies: finalizeProportionRepliesForTurn,
     },

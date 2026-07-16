@@ -2,7 +2,8 @@
 
 > **Question answered:** How does a human reviewer complete and register Quebec-French cartridge review?
 > **Authority:** Executable French-review workflow
-> **Release gate:** `node scripts/i18n/audit.js --strict --release`
+> **French release gate:** `npm run gate:production:fr`
+> **Current scope:** Parked; this workflow does not block the active English production release.
 
 ## Boundary
 
@@ -54,6 +55,6 @@ node scripts/i18n/audit.js --strict
 node scripts/i18n/audit.js --strict --release
 ```
 
-The release audit must remain red until every cartridge has valid human evidence. Do not set `fr_complete:true` manually.
+The French release audit must remain red until every cartridge has valid human evidence. Do not set `fr_complete:true` manually. English releases use `npm run gate:production:en`, which preserves structural EN/FR parity but does not claim reviewed French production quality.
 
 Historical reviewer questionnaires and translation rollout reports are preserved in `docs/archive/planning/`.

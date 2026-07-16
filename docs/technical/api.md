@@ -293,12 +293,19 @@ Server status check.
   "grok_configured": false,
   "cloud_configured": false,
   "provider": "ollama",
-  "provider_label": "Ollama (llama3.1:8b)",
-  "model": "llama3.1:8b",
+  "provider_label": "Ollama (gemma3n:e2b)",
+  "model": "gemma3n:e2b",
   "llm_available": true,
-  "providerOllamaAvailable": true
+  "providerOllamaAvailable": true,
+  "runtime_contract_sha256": "<sha256>",
+  "cartridge_behavior_sha256": {
+    "s3q01": "<sha256>",
+    "...": "one entry per loaded cartridge"
+  }
 }
 ```
+
+The simulator uses both hash surfaces as a fail-closed preflight: its worktree runtime and every selected cartridge must match what this server loaded at startup before any provider call begins.
 
 ---
 
@@ -604,8 +611,8 @@ Get the current AI provider status.
     },
     {
       "id": "ollama",
-      "label": "Ollama (llama3.1:8b)",
-      "model": "llama3.1:8b",
+      "label": "Ollama (gemma3n:e2b)",
+      "model": "gemma3n:e2b",
       "cloud": false,
       "key_required": false,
       "configured": true,
@@ -634,8 +641,8 @@ Switching to a cloud provider resets that provider's circuit breaker.
 ```json
 {
   "active": "ollama",
-  "model": "llama3.1:8b",
-  "label": "Ollama (llama3.1:8b)",
+  "model": "gemma3n:e2b",
+  "label": "Ollama (gemma3n:e2b)",
   "cloud": false,
   "configured": true
 }

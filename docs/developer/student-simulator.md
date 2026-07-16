@@ -7,7 +7,7 @@
 ## Preconditions
 
 1. Start MAESTRO with the intended tutor profile.
-2. Confirm `/api/health` reports the same runtime hash as `npm run hash:runtime`.
+2. Confirm `/api/health` reports the same runtime hash as `npm run hash:runtime`. The simulator also fail-closes unless every selected cartridge's live-server behavioral hash matches the current worktree.
 3. Confirm provider, locale, cartridge, persona, run count, cost, and authorization.
 4. Use concurrency `1` unless a current explicit decision states otherwise.
 
@@ -53,7 +53,7 @@ Use `node student-engine/run.js --help` for the current option surface. Do not c
 | L3 | One current-runtime targeted challenger run |
 | L4 | Current-runtime lazy, normal, and challenger matrix |
 
-L3/L4 artifacts are valid only when their cartridge behavioral hash and tutor runtime hash remain current.
+L3/L4 artifacts are valid only when the saved report proves both the exact cartridge behavioral hash and tutor runtime hash remain current. Registration rejects missing or stale proof for either hash.
 
 ## Interpret a run
 

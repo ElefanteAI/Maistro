@@ -48,4 +48,10 @@ Headings use em-dash (`—`) between version and date, matching existing entries
 
 ## Release on tag
 
-`.github/workflows/release.yml` runs `render_release_notes.js` on tag push and creates the GitHub Release.
+`.github/workflows/release.yml` runs the deterministic aggregate plus `npm run gate:production:en`, checks the tag/version match, renders release notes, and creates the GitHub Release.
+
+## Locale gates
+
+- `npm run gate:production:en` is the active production gate. It requires bank-wide L0-L2 evidence, a current-runtime Gemma 3n E2B desktop attestation, zero current L3/L4 failures, strict bilingual data shape, localized UI shape, and version consistency.
+- `npm run gate:certifications` is an exhaustive L0-L4 diagnostic gate. It is intentionally not run on every English tag because shared runtime changes would otherwise force a low-signal 188-run stochastic sweep.
+- `npm run gate:production:fr` is parked. When French production is reactivated, it additionally requires exhaustive behavioral certification and qualified human French review.

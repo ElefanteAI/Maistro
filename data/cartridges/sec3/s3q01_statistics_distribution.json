@@ -335,8 +335,8 @@
         "expected": 234,
         "tolerance": 0,
         "required_keywords": {
-          "en": ["sum", "total", "= 234"],
-          "fr": ["somme", "total", "= 234"]
+          "en": ["sum", "total", "= 234", "got 234", "add to 234", "adds to 234", "equals 234", "234 divided by"],
+          "fr": ["somme", "total", "= 234", "obtiens 234", "donne 234", "donnent 234", "égale 234", "234 divisé par"]
         },
         "feedback_if_wrong": "The total of all 15 values is 234."
       },
@@ -483,6 +483,12 @@
         "feedback_if_wrong": "Q1 = 14 and Q3 = 18, so the IQR is 4."
       },
       "evidence_requires_numeric": true,
+      "force_cartridge_template": true,
+      "template_include_formula": false,
+      "recovery_scaffold": {
+        "en": "Write one complete line in this form: Q1 = __, Q3 = __, so IQR = __.",
+        "fr": "Écris une ligne complète sous cette forme : Q1 = __, Q3 = __, donc ÉIQ = __."
+      },
       "formula_explanation": {
         "en": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 15 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false.",
         "fr": "Moitié inférieure (positions 1–7) : 10 12 14 14 14 15 15 → Q1 = 14 (4ᵉ valeur)\nMoitié supérieure (positions 9–15) : 15 16 18 18 19 19 20 → Q3 = 18 (4ᵉ valeur de cette moitié, position 12)\n\nÉIQ = Q3 − Q1 = 18 − 14 = 4\n\nL'affirmation C dit que l'ÉIQ = 10. C'est faux."

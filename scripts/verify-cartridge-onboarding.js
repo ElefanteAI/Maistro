@@ -66,8 +66,10 @@ try {
   assert.match(duplicate.stderr, /already exists/);
 
   const behavioralArtifact = path.join(temporary, 'behavioral.json');
+  const behavioralEntry = discoverCartridgeEntries().find(item => item.cartridge.question_id === 's3q01');
   fs.writeFileSync(behavioralArtifact, JSON.stringify({
     tutor_runtime_sha256: runtimeContractSha256(),
+    cartridge_sha256: { s3q01: behavioralCartridgeSha256(behavioralEntry.source) },
     matrix: { total_runs: 1 },
     runs: [{
       cartridge_id: 's3q01', persona: 'challenger', locale: 'en', provider: 'deepseek',

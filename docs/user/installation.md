@@ -21,7 +21,7 @@ Important facts:
 
 - New installs default to local Ollama mode.
 - Rerunning the installer preserves an existing `.env` unless you provide a valid environment override.
-- Local mode needs about 12 GB total for Ollama plus the default `llama3.1:8b` model.
+- Local mode needs about 12 GB total for Ollama plus the recommended `gemma3n:e2b` model.
 - The installer verifies that Ollama and the configured local model are installed and available before it marks setup complete.
 - On Windows, the installer still requires Administrator approval for first-run prerequisite repair.
 
@@ -217,12 +217,12 @@ cp .env.example .env
 Option A: Ollama local default
 
 ```bash
-ollama pull llama3.1:8b
+ollama pull gemma3n:e2b
 ```
 
 ```dotenv
 DEFAULT_PROVIDER=ollama
-OLLAMA_MODEL=llama3.1:8b
+OLLAMA_MODEL=gemma3n:e2b
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
@@ -303,7 +303,7 @@ If you are using a cloud provider, `provider` is `xai`, `deepseek`, `openai`, or
 Local model check:
 
 ```bash
-ollama show llama3.1:8b
+ollama show gemma3n:e2b
 ```
 
 ## Troubleshooting
@@ -315,13 +315,13 @@ Root cause: the configured Ollama model is missing or was removed after installa
 Check:
 
 ```bash
-ollama show llama3.1:8b
+ollama show gemma3n:e2b
 ```
 
 If needed, run:
 
 ```bash
-ollama pull llama3.1:8b
+ollama pull gemma3n:e2b
 ```
 
 ### `.env` is missing or wrong
@@ -396,11 +396,11 @@ All configuration lives in `.env` at the repository root.
 | `OPENROUTER_HTTP_REFERER` | empty | No | Optional OpenRouter ranking header |
 | `OPENROUTER_TITLE` | `MAESTRO` | No | Optional OpenRouter ranking title |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
-| `OLLAMA_MODEL` | `llama3.1:8b` | No | Local model name |
+| `OLLAMA_MODEL` | `gemma3n:e2b` | No | Local model name. Existing installs preserve their configured override. |
 | `DEFAULT_PROVIDER` | `ollama` on new installs | Yes | Active provider |
-| `MAESTRO_LLM_PRIMARY` | `true` in `.env.example`; implicit `true` on student plane when unset | No | Llama teaches on student UI; cartridge scripts are rare fallback. Set `false` for scaffold-first legacy routing. |
-| `MAESTRO_TUTOR_PROFILE` | `local` in `.env.example` | No | `local` → Ollama Llama 3.1 · `test` → Ollama · `production` → DeepSeek (coach/sim; student plane still uses `local` when LLM-primary) |
-| `MAESTRO_IDLE_ROUTE_LLM` | unset (inherits LLM-primary default) | No | Force idle/stuck turns to Llama (`true`) or cartridge scaffold (`false`) |
+| `MAESTRO_LLM_PRIMARY` | `true` in `.env.example`; implicit `true` on student plane when unset | No | The configured local model teaches on student UI; cartridge scripts are rare fallback. Set `false` for scaffold-first legacy routing. |
+| `MAESTRO_TUTOR_PROFILE` | `local` in `.env.example` | No | `local` → configured Ollama model · `test` → Ollama · `production` → DeepSeek (coach/sim; student plane still uses `local` when LLM-primary) |
+| `MAESTRO_IDLE_ROUTE_LLM` | unset (inherits LLM-primary default) | No | Force idle/stuck turns to the configured LLM (`true`) or cartridge scaffold (`false`) |
 | `MAESTRO_TUTOR_BRIEF` | `on` | No | Keeps the TutorBrief prompt block enabled for v7 LLM-primary tutoring. Set `off` only for legacy comparison. |
 | `MAESTRO_TUTOR_TOKEN` | auto-generated on first boot if omitted | Yes for Tutor View | Shared secret for tutor-only APIs (`X-Maestro-Tutor-Token`). Share only with coaches/tutors. |
 | `PORT` | `3001` | No | Server port |

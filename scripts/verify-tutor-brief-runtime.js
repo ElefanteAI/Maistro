@@ -51,11 +51,11 @@ async function startFakeProvider(port, requests) {
       const body = await readJsonBody(req);
       requests.push(body);
       const systemPrompt = String(body.messages?.[0]?.content || '');
-      const isGuardRepair = systemPrompt.includes('GUARD REPAIR:');
+      const isGuardRepair = systemPrompt.includes('MAESTRO GUARD REPAIR:');
       const isS4Q17 = systemPrompt.includes('Question: s4q17');
       const content = isS4Q17 && !isGuardRepair
         ? 'Use cos(35\u00b0) = BC/86 to find BC. What value do you get?'
-        : isS4Q17 && isGuardRepair
+        : isGuardRepair
           ? 'Use sin(55\u00b0) = BC/86 for BC. What value do you get for BC?'
           : 'Good start. You are focusing on total surface area. For this step, what expression do you get when you multiply the base dimensions 2x and (x + 2)?';
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -241,9 +241,12 @@ async function main() {
     assert.doesNotMatch(String(repairChat.response || ''), /cos\(35/i, 'guard-rejected response leaked');
     assert.ok(providerRequests.length >= beforeRepairCount + 2, 'guard repair did not make a second LLM call');
     const repairSystem = String(providerRequests.at(-1)?.messages?.[0]?.content || '');
-    assert.match(repairSystem, /GUARD REPAIR:/, 'repair prompt missing guard repair block');
+    assert.match(repairSystem, /MAESTRO GUARD REPAIR:/, 'repair prompt missing guard repair block');
     assert.match(repairSystem, /diagram_angle_contradiction/, 'repair prompt missing guard reason');
-    assert.match(repairSystem, /TUTOR BRIEF \(hidden from student\):/, 'repair prompt missing TutorBrief block');
+    assert.match(repairSystem, /ONLY ONE short Socratic question/, 'repair prompt missing compact one-question contract');
+    assert.doesNotMatch(repairSystem, /TUTOR BRIEF \(hidden from student\):/, 'repair prompt should not repeat the full TutorBrief');
+    assert.equal(providerRequests.at(-1)?.messages?.length, 2, 'repair request should contain only system plus current user message');
+    assert.equal(providerRequests.at(-1)?.max_tokens, 120, 'repair request should use the bounded small-model token cap');
 
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {

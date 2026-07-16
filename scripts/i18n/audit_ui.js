@@ -11,6 +11,20 @@ const root = join(here, '..', '..');
 const html = await readFile(join(root, 'public', 'index.html'), 'utf8');
 
 const issues = [];
+
+if (!/<html\s+lang="en">/i.test(html)) {
+  issues.push('initial document language must be English');
+}
+if (!/<button class="locale-toggle-option active" data-locale="en">EN<\/button>/.test(html)) {
+  issues.push('initial locale toggle must select English');
+}
+if (/<button class="locale-toggle-option active" data-locale="fr">FR<\/button>/.test(html)) {
+  issues.push('French locale toggle must not be initially active');
+}
+if (!/return 'en';\s*\}\)\(\),\s*catalog:/m.test(html)) {
+  issues.push('browser locale state must default to English when the user has no saved choice');
+}
+
 const body = html
   .replace(/<script[\s\S]*?<\/script>/gi, '')
   .replace(/<style[\s\S]*?<\/style>/gi, '');

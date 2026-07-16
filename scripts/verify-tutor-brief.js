@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
 import { reconcileEvidenceLedger } from '../lib/evidence-ledger.js';
-import { buildTutorPrompt } from '../lib/tutor-prompt.js';
+import { buildTutorGuardRepairPrompt, buildTutorPrompt } from '../lib/tutor-prompt.js';
 import { buildTutorBrief, formatTutorBriefForPrompt } from '../lib/tutor-brief.js';
 
 function readJson(path) {
@@ -238,6 +238,9 @@ const defaultPrompt = buildTutorPrompt(s4q17, heightSession, 'en', 'finds_height
 });
 assert.ok(defaultPrompt.includes('TUTOR BRIEF'));
 assert.ok(defaultPrompt.includes('Next operation: take the square root of h^2 to get h'));
+assert.ok(defaultPrompt.includes('FINAL RESPONSE CONTRACT (mandatory)'));
+assert.ok(defaultPrompt.includes('at most 60 words'));
+assert.ok(defaultPrompt.includes('exactly one student-facing question'));
 
 const briefPrompt = buildTutorPrompt(s4q17, heightSession, 'en', 'finds_height', {
   latestMessage: 'h^2 = 473.4',
@@ -245,6 +248,23 @@ const briefPrompt = buildTutorPrompt(s4q17, heightSession, 'en', 'finds_height',
 });
 assert.ok(briefPrompt.includes('TUTOR BRIEF'));
 assert.ok(briefPrompt.includes('Next operation: take the square root of h^2 to get h'));
+
+const frenchPrompt = buildTutorPrompt(s4q17, heightSession, 'fr', 'finds_height', {
+  latestMessage: 'h² = 473,4',
+});
+assert.match(frenchPrompt, /aucun délimiteur LaTeX/i);
+assert.doesNotMatch(frenchPrompt, /Préserve les expressions LaTeX/i);
+
+const compactFrenchRepair = buildTutorGuardRepairPrompt({
+  locale: 'fr',
+  activeStepId: 'expands_first_square',
+  failureCodes: ['premastery_reply_without_question', 'latex_in_reply', 'blocked_future_step_answer_reveal'],
+});
+assert.match(compactFrenchRepair, /UNIQUEMENT UNE courte question socratique/i);
+assert.match(compactFrenchRepair, /24 mots ou moins/);
+assert.match(compactFrenchRepair, /aucun LaTeX/);
+assert.match(compactFrenchRepair, /étape ultérieure/);
+assert.doesNotMatch(compactFrenchRepair, /PROBLEM \(reference only\)/);
 
 const s3Session = makeSession(s3q05, 'computes_surface_area', [
   'understands_goal',
