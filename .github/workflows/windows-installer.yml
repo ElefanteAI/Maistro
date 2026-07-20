@@ -101,12 +101,13 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           Remove-Item $env:MAESTRO_SELF_TEST -Force -ErrorAction SilentlyContinue
-          & $env:MAESTRO_SETUP --self-test $env:MAESTRO_SELF_TEST
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $arguments = @("--self-test", "`"$env:MAESTRO_SELF_TEST`"")
+          $process = Start-Process -FilePath $env:MAESTRO_SETUP -ArgumentList $arguments -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Packaged installer self-test exited with code $($process.ExitCode)" }
           if (-not (Test-Path $env:MAESTRO_SELF_TEST -PathType Leaf)) { throw "Packaged installer did not write its self-test report" }
           $report = Get-Content $env:MAESTRO_SELF_TEST -ErrorAction Stop | ConvertFrom-Json
           if (-not $report.ok) { throw "Packaged installer self-test failed" }
-          Write-Host ($report | ConvertTo-Json -Compress)
+          Write-Host "PACKAGED SELF-TEST: $($report | ConvertTo-Json -Compress)"
 
       - name: Write checksum
         shell: pwsh
