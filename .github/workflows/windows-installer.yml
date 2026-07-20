@@ -83,6 +83,8 @@ jobs:
             --add-data "installer/windows/assets;assets" `
             installer/windows/maestro_installer.py
           "MAESTRO_SETUP=dist/$name.exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $selfTest = [IO.Path]::GetFullPath((Join-Path $PWD "dist/$name-self-test.json"))
+          "MAESTRO_SELF_TEST=$selfTest" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Sign graphical setup
         shell: pwsh
@@ -97,11 +99,14 @@ jobs:
       - name: Execute packaged self-test
         shell: pwsh
         run: |
-          & $env:MAESTRO_SETUP --self-test build/windows/self-test.json
+          $ErrorActionPreference = "Stop"
+          Remove-Item $env:MAESTRO_SELF_TEST -Force -ErrorAction SilentlyContinue
+          & $env:MAESTRO_SETUP --self-test $env:MAESTRO_SELF_TEST
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $report = Get-Content build/windows/self-test.json | ConvertFrom-Json
+          if (-not (Test-Path $env:MAESTRO_SELF_TEST -PathType Leaf)) { throw "Packaged installer did not write its self-test report" }
+          $report = Get-Content $env:MAESTRO_SELF_TEST -ErrorAction Stop | ConvertFrom-Json
           if (-not $report.ok) { throw "Packaged installer self-test failed" }
-          Get-Content build/windows/self-test.json
+          Write-Host ($report | ConvertTo-Json -Compress)
 
       - name: Write checksum
         shell: pwsh
@@ -115,7 +120,7 @@ jobs:
           path: |
             ${{ env.MAESTRO_SETUP }}
             ${{ env.MAESTRO_SETUP }}.sha256
-            build/windows/self-test.json
+            ${{ env.MAESTRO_SELF_TEST }}
           if-no-files-found: error
 
       - name: Attach installers to tagged release

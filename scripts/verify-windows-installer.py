@@ -56,6 +56,7 @@ def main() -> int:
     require("47 cartridges" not in installer_source, "graphical installer must derive the cartridge count from its payload")
     require("windows-11-arm" in workflow and "windows-2022" in workflow, "native x64/ARM64 build matrix missing")
     require("--uac-admin" in workflow and "--self-test" in workflow, "Windows setup elevation/self-test missing")
+    require("MAESTRO_SELF_TEST" in workflow and "Test-Path" in workflow, "packaged self-test report is not fail-closed")
     require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")
     signing = (WINDOWS / "sign.ps1").read_text(encoding="utf-8")
     require("RequireSignature" in signing and "signtool" in signing, "tagged release signing must fail closed")
