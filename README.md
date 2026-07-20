@@ -29,7 +29,7 @@ Use `bash start.sh` for later launches.
 **Windows** — after cloning or downloading the ZIP:
 1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
 2. Wait for the installer to finish and open your browser
-3. For cloud providers, set the corresponding MAESTRO_*_API_KEY in .env (or use the UI after launch in supported modes). The launcher uses an embedded pilot path for DeepSeek during pilot/development.
+3. For cloud providers, set the corresponding provider key in `.env` before launch. MAESTRO does not embed or auto-fill cloud credentials.
 4. Double-click **`start.bat`** anytime to launch again
 
 First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windows-first-run.md)

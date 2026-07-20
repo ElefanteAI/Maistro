@@ -115,6 +115,19 @@ requireText('docs/development/current-work.md', [
   '## Stop conditions',
 ]);
 
+const credentialMessagingFiles = ['README.md', '.env.example', 'public/index.html'];
+const forbiddenCredentialClaims = [
+  /embedded pilot path/i,
+  /auto-fill(?:s)? a pilot key/i,
+  /DeepSeek key is server default/i,
+];
+for (const path of credentialMessagingFiles) {
+  const text = read(path);
+  for (const pattern of forbiddenCredentialClaims) {
+    if (pattern.test(text)) fail(`${path} contains a retired embedded-credential claim: ${pattern}`);
+  }
+}
+
 // Startup documents define stable protocol only. Mutable artifacts and counts belong
 // in current-work, where the generated registries below can verify them.
 for (const startupPath of ['AGENTS.md', '.github/skills/maestro-v6/SKILL.md']) {

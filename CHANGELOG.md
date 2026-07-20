@@ -18,9 +18,11 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ### Security
 
 - Removed the tracked pilot DeepSeek credential and its automatic runtime/simulator injection. Cloud providers now require explicit local environment configuration, and the deterministic static gate rejects OpenAI-compatible or xAI credential patterns in both tracked and untracked non-ignored release files without printing secret values.
+- Removed stale installer and UI claims that implied a DeepSeek credential was still embedded, and added a documentation guard that rejects those retired claims.
 
 ### Documentation architecture
 
+- Made tag release-note generation fail closed while `CHANGELOG.md` still contains unversioned changes, preventing a tag from publishing an older section while omitting current work.
 - Replaced the mixed active planning, dated adjudication, duplicate agent prompt, historical version narrative, and simulator-history surfaces with a single indexed ownership model. Active documentation now separates current state, future outcomes, shipped contracts, executable runbooks, reusable debugging, immutable archives, and generated evidence.
 - Expanded `npm run verify:docs` to reject unindexed or unclassified active documents, duplicate document purposes, dated active filenames, retired planning/agent references, missing canonical owners, and broken local links.
 - Made `.github/skills/maestro-v6/SKILL.md` the sole agent execution protocol, `docs/development/current-work.md` the sole current-state owner, and `CHANGELOG.md` the sole maintained change history.
@@ -28,6 +30,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Local model runtime
 
+- Made the English production gate fail closed when its hash-bound raw Gemma benchmark artifact is unavailable, so a clean release checkout cannot pass on summary metadata alone.
 - Promoted `gemma3n:e2b` to the recommended default for new local Ollama installs after its fixed bilingual MAESTRO desktop gate passed `300/300` with zero hard failures. Existing `.env` model selections remain preserved, `llama3.1:8b` remains a supported override, and a focused fake-endpoint runtime contract verifies that MAESTRO sends the Gemma default.
 - Parked mobile delivery as a future portability track. Mobile bridge prototypes and evidence rules remain preserved, but mobile builds and device corpora are removed from the active core verification path and no longer block the desktop/local recommendation.
 - Hardened the model-authority boundary: the phase orchestrator remains the sole pre-generation advancement path, obsolete LLM-judgment advancement dependencies and the mandatory hidden-evaluation prompt were removed, and accidental legacy `concept_eval` output is now sanitizer-only input that cannot affect graph state.

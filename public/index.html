@@ -619,7 +619,7 @@
         display: none;
       }
 
-      /* Pilot: API key UI removed — DeepSeek key is server default */
+      /* Provider credentials are configured outside the student-facing UI. */
       .apikey-modal-backdrop,
       .apikey-modal-backdrop.open,
       #api-key-btn {
@@ -2066,7 +2066,7 @@
         if (new URLSearchParams(window.location.search).get('dev') !== '1') {
           document.body.classList.add('student-deploy');
         }
-        // Pilot: strip API key modal before any app script can open it (cached JS guard).
+        // Strip the obsolete API key modal before any app script can open it.
         function purgeApiKeyUi() {
           document.getElementById('apikey-modal-backdrop')?.remove();
           document.getElementById('api-key-btn')?.remove();

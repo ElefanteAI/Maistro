@@ -54,24 +54,35 @@ assert.equal(
   'fixed local-model corpus must contain 300 interactions',
 );
 
-// Result artifacts are intentionally ignored because they contain large raw transcripts.
-// When the named artifact is present locally, verify the committed attestation against it.
-if (fs.existsSync(evidence.artifact)) {
-  assert.equal(sha256(evidence.artifact), evidence.artifact_sha256, 'desktop model artifact hash changed');
-  const artifact = readJson(evidence.artifact);
-  assert.equal(artifact.candidate?.model, lead.ollama_model, 'desktop model artifact used a different model');
-  assert.equal(artifact.candidate?.provider, 'ollama', 'desktop model artifact used a different provider');
-  assert.equal(artifact.inputs?.runtime_sha256, evidence.runtime_sha256, 'desktop model artifact runtime proof differs');
-  assert.equal(artifact.inputs?.corpus_sha256, evidence.corpus_sha256, 'desktop model artifact corpus proof differs');
-  assert.equal(artifact.summary?.interactions_completed, evidence.interactions, 'desktop model artifact interaction count differs');
-  assert.equal(artifact.summary?.core_gate?.pass, true, 'desktop model artifact core gate failed');
-  assert.equal(artifact.summary?.desktop_selection_eligible, true, 'desktop model artifact is not desktop eligible');
-  assert.equal(
-    artifact.summary?.quality?.model_contract_fallback_rate,
-    evidence.model_contract_fallback_rate,
-    'desktop model artifact fallback rate differs',
-  );
-}
+assert.ok(typeof evidence?.artifact === 'string' && evidence.artifact, 'desktop model artifact path is missing');
+assert.match(
+  evidence.artifact,
+  /^data\/benchmarks\/release-evidence\/[A-Za-z0-9._-]+\.json$/,
+  'desktop model artifact must be preserved under data/benchmarks/release-evidence',
+);
+assert.ok(fs.existsSync(evidence.artifact), `desktop model artifact is unavailable: ${evidence.artifact}`);
+assert.equal(sha256(evidence.artifact), evidence.artifact_sha256, 'desktop model artifact hash changed');
+const artifact = readJson(evidence.artifact);
+assert.equal(artifact.role, 'desktop_ollama_prefilter', 'desktop model artifact is not a full desktop run');
+assert.equal(artifact.candidate?.model, lead.ollama_model, 'desktop model artifact used a different model');
+assert.equal(artifact.candidate?.provider, 'ollama', 'desktop model artifact used a different provider');
+assert.equal(artifact.inputs?.git_dirty, false, 'desktop model artifact was generated from a dirty checkout');
+assert.equal(artifact.inputs?.runtime_sha256, evidence.runtime_sha256, 'desktop model artifact runtime proof differs');
+assert.equal(artifact.inputs?.corpus_sha256, evidence.corpus_sha256, 'desktop model artifact corpus proof differs');
+assert.equal(artifact.results?.length, evidence.interactions, 'desktop model artifact result count differs');
+assert.equal(artifact.summary?.interactions_completed, evidence.interactions, 'desktop model artifact interaction count differs');
+assert.equal(artifact.summary?.core_gate?.pass, true, 'desktop model artifact core gate failed');
+assert.equal(artifact.summary?.desktop_selection_eligible, true, 'desktop model artifact is not desktop eligible');
+assert.equal(
+  artifact.summary?.quality?.model_contract_fallback_rate,
+  evidence.model_contract_fallback_rate,
+  'desktop model artifact fallback rate differs',
+);
+assert.equal(
+  artifact.summary?.latency?.p95_ms,
+  evidence.p95_latency_ms,
+  'desktop model artifact p95 latency differs',
+);
 
 console.log(
   `ENGLISH PRODUCTION: GREEN (${total}/${total} L0-L2; Gemma 3n E2B ${evidence.interactions}/`

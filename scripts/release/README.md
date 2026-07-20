@@ -8,7 +8,7 @@ Owns MAESTRO version propagation and release checks. Historical adoption rationa
 |---|---|
 | `advise_version.js` | Recommend the next bump from the staged diff. Default mode prints; `--check X.Y.Z` validates the choice + CHANGELOG entry. |
 | `bump_version.js` | Propagate a chosen version to every declared target. `--check` verifies no drift. |
-| `render_release_notes.js` | Extract one CHANGELOG section to a markdown file (used by CI to populate the GitHub Release body). |
+| `render_release_notes.js` | Extract one CHANGELOG section to a markdown file; tag CI also rejects non-empty Unreleased notes. |
 
 ## Source of truth
 
@@ -48,10 +48,12 @@ Headings use em-dash (`—`) between version and date, matching existing entries
 
 ## Release on tag
 
-`.github/workflows/release.yml` runs the deterministic aggregate plus `npm run gate:production:en`, checks the tag/version match, renders release notes, and creates the GitHub Release.
+`.github/workflows/release.yml` runs the deterministic aggregate plus `npm run gate:production:en`, checks the tag/version match, requires the `Unreleased` changelog section to be empty, renders release notes, and creates the GitHub Release.
+
+The desktop model evidence named by `data/benchmarks/local-model-candidates.json` must be committed under `data/benchmarks/release-evidence/`. Exploratory artifacts under `student-engine/results/` remain ignored. Before committing a replacement artifact, run the fixed corpus from a clean runtime revision, update the manifest with its exact path, SHA-256, runtime/corpus hashes, interaction count, fallback rate, and p95 latency, then run `npm run gate:production:en`. The gate rejects missing or mismatched raw evidence.
 
 ## Locale gates
 
-- `npm run gate:production:en` is the active production gate. It requires bank-wide L0-L2 evidence, a current-runtime Gemma 3n E2B desktop attestation, zero current L3/L4 failures, strict bilingual data shape, localized UI shape, and version consistency.
+- `npm run gate:production:en` is the active production gate. It requires bank-wide L0-L2 evidence, a current-runtime Gemma 3n E2B raw desktop artifact and matching manifest, zero current L3/L4 failures, strict bilingual data shape, localized UI shape, and version consistency.
 - `npm run gate:certifications` is an exhaustive L0-L4 diagnostic gate. It is intentionally not run on every English tag because shared runtime changes would otherwise force a low-signal 188-run stochastic sweep.
 - `npm run gate:production:fr` is parked. When French production is reactivated, it additionally requires exhaustive behavioral certification and qualified human French review.
