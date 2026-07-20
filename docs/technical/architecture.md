@@ -73,6 +73,7 @@ MAESTRO uses deterministic evidence checks plus optional LLM judging to detect u
 Core math uses declarative specs + shared lib (not keyword bloat):
 
 - `hasProportionSetupEvidence` / `messageHasProportionForStep` for setup (trig_ratio, sine_law, product_formula, solve_relation).
+- `arithmetic_relation` for explicit numeric proof such as `18 − 14 = 4`, with declared operands, operation, result, tolerance, and concept aliases.
 - `conceptHasEvidence` prioritizes structural; `evidence_requires_numeric` separates setup (partial/nudge) from numeric completion.
 - Test shipped path: `snapshotBlockedStepTurn` (getNextBlocked + classify + nudge builders).
 - Parsers live in `lib/proportion-evidence.js` (productFormulaEvidence etc), `lib/concept-evidence.js`, `lib/step-templates.js`.
@@ -93,6 +94,7 @@ Concepts may also declare **`proportion_validation`** for setup work that should
 |---|---|---|
 | `sine_law` | Side-angle pairing in sine-law proportions | `lib/proportion-evidence.js` |
 | `trig_ratio` | SOH-CAH-TOA setup such as `sin(55°) = BC/86` | `lib/proportion-evidence.js` |
+| `arithmetic_relation` | A numeric operation that proves a result, including Unicode and localized operation forms | `lib/arithmetic-relation-evidence.js` |
 
 When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
 
@@ -101,6 +103,8 @@ When `evidence_requires_numeric` is set, proportion setup can still credit the c
 The phase orchestrator evaluates and applies student evidence before it asks the LLM for tutoring language. Every graph transition comes from server-owned evidence, validators, misconception rules, and dependency checks. Model output cannot light a concept or create pending evidence.
 
 Language-heavy concepts use authored bilingual evidence phrases with boundary-safe matching. Mathematical concepts use numeric, equivalence, relation, or structural validators where available. Valid downstream evidence may be retained until its prerequisites unlock, but that pending state comes from the student's message—not from a model opinion.
+
+An `arithmetic_relation` is result-bearing structural evidence. When it matches, it satisfies numeric proof even if a legacy `required_keyword_groups` list would otherwise demand redundant labels. Dependency ordering still applies: valid downstream relations and answer choices are retained as pending evidence and released in the same turn when the active prerequisite becomes LIT.
 
 The visible reply path defensively strips any accidental legacy `concept_eval` block before validation and emission. This sanitizer does not parse or authorize the block.
 

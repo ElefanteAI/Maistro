@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s3q13",
   "question_type": "statistics",
   "question_title": {
@@ -300,7 +300,15 @@
         "understands_weighted_average"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Plug in the known values with their weights:\n0.20(82) + 0.15(78) + 0.40(64) + 0.25(x) = 74\n\nThe unknown x is the test 4 mark.",
         "fr": "On remplace les valeurs connues avec leurs poids :\n0,20(82) + 0,15(78) + 0,40(64) + 0,25(x) = 74\n\nL'inconnu x est la note du test 4."
@@ -345,15 +353,41 @@
         "sets_up_equation"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{
-        "type": "quantity_claims",
-        "claims": [
-          { "aliases": ["first term", "premier terme"], "expected": 16.4 },
-          { "aliases": ["second term", "deuxième terme"], "expected": 11.7 },
-          { "aliases": ["third term", "troisième terme"], "expected": 25.6 },
-          { "aliases": ["sum", "somme"], "expected": 53.7 }
-        ]
-      }],
+      "evidence_validations": [
+        {
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": [
+                "first term",
+                "premier terme"
+              ],
+              "expected": 16.4
+            },
+            {
+              "aliases": [
+                "second term",
+                "deuxième terme"
+              ],
+              "expected": 11.7
+            },
+            {
+              "aliases": [
+                "third term",
+                "troisième terme"
+              ],
+              "expected": 25.6
+            },
+            {
+              "aliases": [
+                "sum",
+                "somme"
+              ],
+              "expected": 53.7
+            }
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7",
         "fr": "0,20 × 82 = 16,4\n0,15 × 78 = 11,7\n0,40 × 64 = 25,6\n\nSomme : 16,4 + 11,7 + 25,6 = 53,7"
@@ -376,6 +410,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "x = 20.3 / 0.25 = 81.2",
           "20.3",
           "81.2",
           "0.25x = 20.3",
@@ -384,6 +419,7 @@
           "20.3 times 4"
         ],
         "fr": [
+          "x = 20,3 / 0,25 = 81,2",
           "20,3",
           "81,2",
           "0,25x = 20,3",
@@ -396,6 +432,21 @@
         "computes_known_terms"
       ],
       "state": "UNLIT",
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "divide",
+          "operands": [
+            20.3,
+            0.25
+          ],
+          "result": 81.2,
+          "tolerance": 0.1,
+          "context_aliases": [
+            "x"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 81.2,
         "tolerance": 0.1,
@@ -439,10 +490,20 @@
         "solves_for_unknown"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{
-        "type": "quantity_claims",
-        "claims": [{ "aliases": ["test 4", "examen 4"], "expected": 81.2 }]
-      }],
+      "evidence_validations": [
+        {
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": [
+                "test 4",
+                "examen 4"
+              ],
+              "expected": 81.2
+            }
+          ]
+        }
+      ],
       "auto_celebrate": {
         "en": "Correct! The student obtained 81.2 on test 4. Great application of weighted averages!",
         "fr": "Bravo! L'élève a obtenu 81,2 à l'examen 4. Belle application des moyennes pondérées!"

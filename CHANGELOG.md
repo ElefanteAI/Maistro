@@ -15,6 +15,16 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+## [6.8.0] — 2026-07-20
+
+### Fixed
+
+- Kept localhost student sessions on the documented local Ollama tutor profile instead of silently forcing the DeepSeek production profile.
+- Accepted an exact bare numeric response for the active single-result step while preserving compound-evidence requirements, and added S3Q01 prompt boundaries so the tutor cannot skip ahead or backtrack after the tracked prerequisite changes.
+- Prevented compact guard-repair prompts from exposing internal guard-code labels in student-facing replies.
+- Added bank-wide structural arithmetic-relation evidence and registered it on every clearly applicable audited concept, so explicit calculations can satisfy numeric proof without redundant wording while dependency-ordered evidence still reconciles in the same turn.
+- Kept deterministic numeric corrections intact through the visible-reply guard and replaced the redundant reflection question with the bank-wide mastery close owned by the UI transition.
+
 ## [6.7.0] — 2026-07-20
 
 ### Security

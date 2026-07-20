@@ -24,6 +24,9 @@ if (/<button class="locale-toggle-option active" data-locale="fr">FR<\/button>/.
 if (!/return 'en';\s*\}\)\(\),\s*catalog:/m.test(html)) {
   issues.push('browser locale state must default to English when the user has no saved choice');
 }
+if (!/headers\.set\('X-Maestro-Tutor-Profile', isLocalStudentHost \? 'local' : 'production'\)/.test(html)) {
+  issues.push('student UI must route localhost tutoring to the local Ollama profile');
+}
 
 const body = html
   .replace(/<script[\s\S]*?<\/script>/gi, '')

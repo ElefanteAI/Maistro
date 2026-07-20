@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s4q09",
   "question_type": "trigonometry",
   "question_title": {
@@ -359,6 +359,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "BD = 5 * 0.6009 = 3.005",
           "3.00",
           "5 times tan",
           "5 tan",
@@ -373,6 +374,7 @@
           "bd equals 3"
         ],
         "fr": [
+          "BD = 5 * 0,6009 = 3,005",
           "3,00",
           "5 fois tan",
           "5 tan",
@@ -393,6 +395,22 @@
       "force_cartridge_template": true,
       "template_include_formula": false,
       "llm_judge_requires_evidence": true,
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "multiply",
+          "operands": [
+            5,
+            0.6009
+          ],
+          "result": 3.005,
+          "tolerance": 0.1,
+          "operand_tolerance": 0.001,
+          "context_aliases": [
+            "BD"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 3,
         "tolerance": 0.1,

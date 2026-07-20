@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s3q20",
   "question_type": "geometry",
   "question_title": {
@@ -259,14 +259,6 @@
         "fr": "La diagonale intérieure marquée (120), le côté horizontal supérieur du triangle blanc (80) et la hauteur h forment un triangle rectangle. La cathète horizontale est le côté étiqueté 80 m, pas 40 m ni 20 m.\n\nh² + 80² = 120²\nh² = 14 400 − 6 400 = 8 000\nh = √8000 ≈ 89,44 m"
       },
       "misconceptions": {
-        "40 m": {
-          "en": "Careful: 40 m is the difference between 120 m and 80 m, but it is not the horizontal leg used for the white right triangle in the source diagram. The horizontal leg is the labeled 80 m top side, so use h² + 80² = 120².",
-          "fr": "Attention : 40 m est la différence entre 120 m et 80 m, mais ce n'est pas la cathète horizontale utilisée pour le triangle blanc rectangle dans le diagramme source. La cathète horizontale est le côté supérieur étiqueté 80 m; utilise donc h² + 80² = 120²."
-        },
-        "20 m": {
-          "en": "Do not split the 40 m difference in half. The source says the shaded triangle is isosceles, not that the trapezoid is symmetric. The white right triangle uses the labeled 80 m side.",
-          "fr": "Ne divise pas la différence de 40 m en deux. La source dit que le triangle ombré est isocèle, pas que le trapèze est symétrique. Le triangle blanc rectangle utilise le côté étiqueté 80 m."
-        },
         "12800": {
           "en": "The 12800 setup comes from using 40 m as the horizontal leg. In the source diagram, the white triangle's horizontal leg is 80 m, so h² = 120² − 80² = 8000.",
           "fr": "Le résultat 12800 vient de l'utilisation de 40 m comme cathète horizontale. Dans le diagramme source, la cathète horizontale du triangle blanc est 80 m; donc h² = 120² − 80² = 8000."
@@ -274,6 +266,14 @@
         "14000": {
           "en": "The 14000 setup comes from using 20 m as the horizontal leg. The diagram does not split the base difference; it labels the white triangle's horizontal leg as 80 m.",
           "fr": "Le résultat 14000 vient de l'utilisation de 20 m comme cathète horizontale. Le diagramme ne divise pas la différence des bases; il étiquette la cathète horizontale du triangle blanc comme 80 m."
+        },
+        "40 m": {
+          "en": "Careful: 40 m is the difference between 120 m and 80 m, but it is not the horizontal leg used for the white right triangle in the source diagram. The horizontal leg is the labeled 80 m top side, so use h² + 80² = 120².",
+          "fr": "Attention : 40 m est la différence entre 120 m et 80 m, mais ce n'est pas la cathète horizontale utilisée pour le triangle blanc rectangle dans le diagramme source. La cathète horizontale est le côté supérieur étiqueté 80 m; utilise donc h² + 80² = 120²."
+        },
+        "20 m": {
+          "en": "Do not split the 40 m difference in half. The source says the shaded triangle is isosceles, not that the trapezoid is symmetric. The white right triangle uses the labeled 80 m side.",
+          "fr": "Ne divise pas la différence de 40 m en deux. La source dit que le triangle ombré est isocèle, pas que le trapèze est symétrique. Le triangle blanc rectangle utilise le côté étiqueté 80 m."
         },
         "wrong_pythagorean_setup": {
           "en": "The height of the trapezoid is found from the white right triangle formed by the marked interior diagonal (120 m), the top horizontal side (80 m), and the height. Use h = √(120² − 80²) = √8000 ≈ 89.44.",
@@ -353,6 +353,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "shaded = 8944 - 3577.6 = 5366.4",
           "5366",
           "5366.4",
           "8944 - 3577",
@@ -377,6 +378,7 @@
           "60 times 89.44"
         ],
         "fr": [
+          "ombrée = 8944 - 3577,6 = 5366,4",
           "5366",
           "5366,4",
           "8944 - 3577",
@@ -403,6 +405,23 @@
         "computes_trapezoid_area"
       ],
       "state": "UNLIT",
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "subtract",
+          "operands": [
+            8944,
+            3577.6
+          ],
+          "result": 5366.4,
+          "tolerance": 5,
+          "operand_tolerance": 5,
+          "context_aliases": [
+            "shaded",
+            "ombrée"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 5366.4,
         "tolerance": 5,

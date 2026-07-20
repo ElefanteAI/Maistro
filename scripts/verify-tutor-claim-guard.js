@@ -66,6 +66,87 @@ function main() {
   );
   if (gS3Q01WrongSum.allow) { console.error('FAIL s3q01 wrong affirmed total should block'); fails++; }
   else console.log('OK s3q01 blocks wrong affirmed total');
+  const sessionS3Q01Sum = {
+    conceptStates: Object.fromEntries(
+      byId.s3q01.concept_order.map(id => [id, id === 'computes_mean_sum' ? 'BLOCKED' : (
+        ['understands_goal', 'checks_mode'].includes(id) ? 'LIT' : 'UNLIT'
+      )]),
+    ),
+  };
+  const sessionS3Q01Mode = {
+    conceptStates: Object.fromEntries(
+      byId.s3q01.concept_order.map(id => [id, id === 'checks_mode' ? 'BLOCKED' : (
+        id === 'understands_goal' ? 'LIT' : 'UNLIT'
+      )]),
+    ),
+  };
+  const gS3Q01ModeToRange = evaluateTutorReply(
+    "That's a smart approach! Let's start with the range. What is the difference between the highest and lowest values?",
+    { cart: byId.s3q01, activeStepId: 'checks_mode', session: sessionS3Q01Mode, locale: 'en' },
+  );
+  if (gS3Q01ModeToRange.allow) { console.error('FAIL s3q01 range prompt should block during mode'); fails++; }
+  else console.log('OK s3q01 blocks range prompt during mode step');
+  const gS3Q01VagueMode = evaluateTutorReply(
+    'Are you certain that a comprehensive calculation of all statistics is necessary for this step?',
+    { cart: byId.s3q01, activeStepId: 'checks_mode', session: sessionS3Q01Mode, locale: 'en' },
+  );
+  if (gS3Q01VagueMode.allow) { console.error('FAIL s3q01 vague mode prompt should block'); fails++; }
+  else console.log('OK s3q01 blocks vague mode prompt');
+  const gS3Q01DownstreamMedian = evaluateTutorReply(
+    'Now, what is the median of this ordered list of 15 numbers?',
+    { cart: byId.s3q01, activeStepId: 'computes_mean_sum', session: sessionS3Q01Sum, locale: 'en' },
+  );
+  if (gS3Q01DownstreamMedian.allow) { console.error('FAIL s3q01 downstream median prompt should block during sum'); fails++; }
+  else console.log('OK s3q01 blocks median prompt during mean-sum step');
+  const gS3Q01BacktracksToMode = evaluateTutorReply(
+    'What does the frequency of an item in a dataset signify about the distribution?',
+    { cart: byId.s3q01, activeStepId: 'computes_mean_sum', session: sessionS3Q01Sum, locale: 'en' },
+  );
+  if (gS3Q01BacktracksToMode.allow) { console.error('FAIL s3q01 mode backtrack should block during sum'); fails++; }
+  else console.log('OK s3q01 blocks mode backtrack during mean-sum step');
+  const gInternalGuardCodes = evaluateTutorReply(
+    'What do the guard codes mean here?',
+    { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
+  );
+  if (gInternalGuardCodes.allow) { console.error('FAIL internal guard-code language should block'); fails++; }
+  else console.log('OK blocks internal guard-code language');
+  const gS3Q01ActiveSum = evaluateTutorReply(
+    'Add the three chunk totals. What total do all 15 values make?',
+    { cart: byId.s3q01, activeStepId: 'computes_mean_sum', session: sessionS3Q01Sum, locale: 'en' },
+  );
+  if (!gS3Q01ActiveSum.allow) { console.error('FAIL s3q01 active sum prompt should remain allowed', gS3Q01ActiveSum.failures); fails++; }
+  else console.log('OK s3q01 allows active mean-sum prompt');
+  const gS3Q01VagueMeanMedian = evaluateTutorReply(
+    'What do mean and median represent in this context?',
+    { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
+  );
+  if (gS3Q01VagueMeanMedian.allow) { console.error('FAIL s3q01 vague mean-median prompt should block'); fails++; }
+  else console.log('OK s3q01 blocks vague mean-median prompt');
+  const gS3Q01WrongMeanOperation = evaluateTutorReply(
+    'How does dividing the values by 15 relate to the mean and median being equal?',
+    { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
+  );
+  if (gS3Q01WrongMeanOperation.allow) { console.error('FAIL s3q01 imprecise mean operation should block'); fails++; }
+  else console.log('OK s3q01 blocks imprecise mean operation');
+  const gS3Q01FocusedMeanMedian = evaluateTutorReply(
+    'After dividing 234 by 15, what are the mean and median, and are they equal?',
+    { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
+  );
+  if (!gS3Q01FocusedMeanMedian.allow) { console.error('FAIL s3q01 focused mean-median prompt should allow', gS3Q01FocusedMeanMedian.failures); fails++; }
+  else console.log('OK s3q01 allows focused mean-median prompt');
+  const gNumericCorrection = evaluateTutorReply(
+    'The mean is 234 ÷ 15 = 15.6; the median is 15. Using that correction, what complete result can you write for this step?',
+    {
+      cart: byId.s3q01,
+      activeStepId: 'checks_mean_median',
+      studentMessage: '15.4 around...ish',
+      locale: 'en',
+      requireActiveQuestion: true,
+      enforcePromptFocus: false,
+    },
+  );
+  if (!gNumericCorrection.allow) { console.error('FAIL deterministic numeric correction should bypass LLM wording focus only', gNumericCorrection.failures); fails++; }
+  else console.log('OK allows deterministic numeric correction while retaining math guards');
   const gS3Q01MeanMedian = evaluateTutorReply(
     "You've confirmed that the mean and median are indeed equal, both being 15.",
     {

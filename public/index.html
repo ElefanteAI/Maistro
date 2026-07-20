@@ -3077,11 +3077,12 @@
         headers.set('Accept-Language', state.locale);
         const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
         const isPartnerDev = state.isPartner && new URLSearchParams(window.location.search).get('dev') === '1';
+        const isLocalStudentHost = ['127.0.0.1', 'localhost', '::1'].includes(window.location.hostname);
         if (isPartnerDev && (url === '/api/chat' || url === '/api/start')) {
           headers.set('X-Maestro-Tutor-Profile', 'test');
           headers.set('X-Maestro-Response-Plane', 'student');
         } else if (isStudentDeploy && (url === '/api/chat' || url === '/api/start')) {
-          headers.set('X-Maestro-Tutor-Profile', 'production');
+          headers.set('X-Maestro-Tutor-Profile', isLocalStudentHost ? 'local' : 'production');
           headers.set('X-Maestro-Response-Plane', 'student');
         }
         if (state.isPartner && (url === '/api/chat' || url === '/api/start')) {

@@ -130,6 +130,25 @@ const quantityNode = {
 };
 assert.equal(conceptHasEvidence(quantityNode, 'Q1 = 14, Q3 = 18, so IQR = 4'), true, 'complete quantity claim set accepted');
 assert.equal(conceptHasEvidence(quantityNode, 'Q1 = 14 and Q3 = 18'), false, 'incomplete quantity claim set rejected');
+const arithmeticNode = {
+  ...strictBase.concepts.start,
+  numeric_validation: {
+    expected: 4,
+    tolerance: 0,
+    required_keyword_groups: [['q1'], ['q3']],
+  },
+  evidence_requires_numeric: true,
+  evidence_validations: [{
+    type: 'arithmetic_relation',
+    operator: 'subtract',
+    operands: [18, 14],
+    result: 4,
+    context_aliases: ['iqr', 'éiq'],
+  }],
+};
+assert.equal(conceptHasEvidence(arithmeticNode, 'IQR = 18 − 14 = 4'), true, 'arithmetic relation supplies structural numeric proof');
+assert.equal(conceptHasEvidence(arithmeticNode, 'IQR = 14 − 18 = 4'), false, 'subtraction operand order is enforced');
+assert.equal(conceptHasEvidence(arithmeticNode, 'range = 18 − 14 = 4'), false, 'arithmetic relation requires declared context');
 const relationNode = {
   ...strictBase.concepts.start,
   evidence_validations: [{ type: 'relation_equivalence', expected: '2x + 4 >= 10', variables: ['x'] }],

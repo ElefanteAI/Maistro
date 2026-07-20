@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s4q14",
   "question_type": "algebra",
   "question_title": {
@@ -295,7 +295,21 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "quantity_claims", "claims": [{ "aliases": ["h", "vertex x", "sommet x"], "expected": -2 }] }],
+      "evidence_validations": [
+        {
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": [
+                "h",
+                "vertex x",
+                "sommet x"
+              ],
+              "expected": -2
+            }
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "The function increases on ]−∞, −2], meaning it goes up until x = −2 then goes down.\n→ The vertex is at x = −2 (the turning point)\n→ h = −2\n→ The parabola opens downward (a < 0)",
         "fr": "La fonction croît sur ]−∞, −2], ce qui signifie qu’elle monte jusqu’à x = −2 puis descend.\n→ Le sommet est à x = −2 (le point tournant)\n→ h = −2\n→ La parabole ouvre vers le bas (a < 0)"
@@ -360,7 +374,17 @@
         "determines_vertex_x"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "expression_equivalence", "expected": "a(x+2)^2+k", "variables": ["a", "x", "k"] }],
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "a(x+2)^2+k",
+          "variables": [
+            "a",
+            "x",
+            "k"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "f(x) = a(x − h)² + k with h = −2:\nf(x) = a(x − (−2))² + k = a(x + 2)² + k",
         "fr": "f(x) = a(x − h)² + k avec h = −2 :\nf(x) = a(x − (−2))² + k = a(x + 2)² + k"
@@ -399,7 +423,16 @@
         "writes_standard_form"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "4 = a + k", "variables": ["a", "k"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "4 = a + k",
+          "variables": [
+            "a",
+            "k"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Point (−3, 4): f(−3) = 4\n4 = a(−3 + 2)² + k\n4 = a(−1)² + k\n4 = a + k  ← Equation 1",
         "fr": "Point (−3, 4) : f(−3) = 4\n4 = a(−3 + 2)² + k\n4 = a(−1)² + k\n4 = a + k  ← Équation 1"
@@ -436,7 +469,16 @@
         "writes_standard_form"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "2 = 49a + k", "variables": ["a", "k"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "2 = 49a + k",
+          "variables": [
+            "a",
+            "k"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Point (5, 2): f(5) = 2\n2 = a(5 + 2)² + k\n2 = a(7)² + k\n2 = 49a + k  ← Equation 2",
         "fr": "Point (5, 2) : f(5) = 2\n2 = a(5 + 2)² + k\n2 = a(7)² + k\n2 = 49a + k  ← Équation 2"
@@ -560,7 +602,15 @@
         "solves_for_k"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "expression_equivalence", "expected": "-1/24(x+2)^2 + 97/24", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "-1/24(x+2)^2 + 97/24",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "auto_celebrate": {
         "en": "Excellent! f(x) = −1/24(x+2)² + 97/24. You extracted the vertex from the interval of increase, built a system, and solved it — brilliant!",
         "fr": "Excellent! f(x) = −1/24(x+2)² + 97/24. Tu as extrait le sommet de l'intervalle de croissance, construit un système et l'as résolu — brillant!"

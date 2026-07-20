@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s3q09",
   "question_type": "algebra",
   "question_title": {
@@ -236,7 +236,15 @@
         "understands_goal"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{ "type": "expression_equivalence", "expected": "4x + 9", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "4x + 9",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Other side = (20x² + 45x) / 5x\n= 20x²/5x + 45x/5x\n= 4x + 9",
         "fr": "Autre côté = (20x² + 45x) / 5x\n= 20x²/5x + 45x/5x\n= 4x + 9"
@@ -301,7 +309,15 @@
         "finds_other_side"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "2(4x + 9) + 2(5x) = 50", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "2(4x + 9) + 2(5x) = 50",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "P = 2(length) + 2(width)\n50 = 2(4x + 9) + 2(5x)",
         "fr": "P = 2(base) + 2(hauteur)\n50 = 2(4x + 9) + 2(5x)"
@@ -342,7 +358,15 @@
         "sets_up_perimeter_equation"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "18x + 18 = 50", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "18x + 18 = 50",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18",
         "fr": "50 = 2(4x + 9) + 2(5x)\n50 = 8x + 18 + 10x\n50 = 18x + 18"
@@ -388,7 +412,15 @@
         "simplifies_perimeter_equation"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "x = 16/9", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "x = 16/9",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "18x + 18 = 50\n18x = 32\nx = 32/18 = 16/9 ≈ 1.78",
         "fr": "18x + 18 = 50\n18x = 32\nx = 32/18 = 16/9 ≈ 1,78"
@@ -434,7 +466,15 @@
         "solves_for_x"
       ],
       "state": "UNLIT",
-      "evidence_validations": [{ "type": "expression_equivalence", "expected": "11600/81", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "11600/81",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Area = 20(16/9)² + 45(16/9)\n= 20(256/81) + 720/9\n= 5120/81 + 80",
         "fr": "Aire = 20(16/9)² + 45(16/9)\n= 20(256/81) + 720/9\n= 5120/81 + 80"
@@ -447,11 +487,13 @@
       },
       "evidence_keywords": {
         "en": [
+          "area = 63.21 + 80 = 143.21",
           "143.21",
           "143.2",
           "11600/81"
         ],
         "fr": [
+          "aire = 63,21 + 80 = 143,21",
           "143,21",
           "143,2",
           "143.21",
@@ -467,6 +509,23 @@
         "en": "That's it! Approximately 143.21 cm². You divided a polynomial, set up a perimeter equation, solved for x, and computed the final area. Complete!",
         "fr": "C’est ça ! Environ 143,21 cm². Tu as divisé un polynôme, établi une équation de périmètre, résolu pour x et calculé l’aire finale. Bravo!"
       },
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "add",
+          "operands": [
+            63.21,
+            80
+          ],
+          "result": 143.21,
+          "tolerance": 0.5,
+          "operand_tolerance": 0.5,
+          "context_aliases": [
+            "area",
+            "aire"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 143.21,
         "tolerance": 0.5,

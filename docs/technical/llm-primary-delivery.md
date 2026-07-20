@@ -173,7 +173,7 @@ Current desktop evidence: `gemma3n:e2b` passed a fresh full core prefilter from 
 | Partial attempt (no graph advance) | `tutor_llm` | Configured Ollama model |
 | Misconception (active step) | `interceptor` → cartridge | Rare |
 | Affect (distress, quit, epistemic) | pre-LLM affect path | Rare |
-| Mastery (all steps LIT) | `mastery_close` cartridge | Rare |
+| Mastery (all steps LIT) | `mastery_close` cartridge; declarative close with no follow-up question | Rare |
 | Wrong MC polynomial pick | `mc_wrong_pick` cartridge | Rare |
 | LLM unavailable / guard reject / repeat limit | `local-fallback` cartridge | Degrade |
 

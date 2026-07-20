@@ -242,7 +242,8 @@ async function main() {
     assert.ok(providerRequests.length >= beforeRepairCount + 2, 'guard repair did not make a second LLM call');
     const repairSystem = String(providerRequests.at(-1)?.messages?.[0]?.content || '');
     assert.match(repairSystem, /MAESTRO GUARD REPAIR:/, 'repair prompt missing guard repair block');
-    assert.match(repairSystem, /diagram_angle_contradiction/, 'repair prompt missing guard reason');
+    assert.match(repairSystem, /diagram angle contradiction/, 'repair prompt missing guard reason');
+    assert.doesNotMatch(repairSystem, /guard codes?|guard_reject/i, 'repair prompt exposed internal guard labels');
     assert.match(repairSystem, /ONLY ONE short Socratic question/, 'repair prompt missing compact one-question contract');
     assert.doesNotMatch(repairSystem, /TUTOR BRIEF \(hidden from student\):/, 'repair prompt should not repeat the full TutorBrief');
     assert.equal(providerRequests.at(-1)?.messages?.length, 2, 'repair request should contain only system plus current user message');

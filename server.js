@@ -1493,7 +1493,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     },
   };
   const COPY = fr ? {
-    allCompleteClose: 'Beau travail. Tu as raisonné jusqu\'au bout du problème.\n\nAvant de continuer, peux-tu dire l\'idée clé de ce problème en **une phrase** ?',
+    allCompleteClose: 'Terminé. Tu as raisonné jusqu\'au bout du problème.',
     fallbackPrompt: 'Bonne réflexion. Quelle est la prochaine étape selon toi ?',
     noWorries: "Pas de souci — allons-y une étape à la fois.",
     workingOn: (d) => `Nous travaillons sur : **${d}**.`,
@@ -1512,7 +1512,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     useWhatYouHave: 'Utilise ce que tu as jusqu\'ici pour trouver la prochaine étape.',
     nextValue: 'Quelle est la prochaine valeur, équation ou relation que tu peux identifier ?',
   } : {
-    allCompleteClose: 'Nice work. You reasoned through the problem.\n\nBefore we move on, can you say the key idea of this problem in **one sentence**?',
+    allCompleteClose: 'Complete. You reasoned through the full problem.',
     fallbackPrompt: 'Good thinking. What do you think the next move should be?',
     noWorries: "No worries — let's take it step by step.",
     workingOn: (d) => `We are working on: **${d}**.`,
