@@ -37,7 +37,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Parked mobile delivery as a future portability track. Mobile bridge prototypes and evidence rules remain preserved, but mobile builds and device corpora are removed from the active core verification path and no longer block the desktop/local recommendation.
 - Hardened the model-authority boundary: the phase orchestrator remains the sole pre-generation advancement path, obsolete LLM-judgment advancement dependencies and the mandatory hidden-evaluation prompt were removed, and accidental legacy `concept_eval` output is now sanitizer-only input that cannot affect graph state.
 - Split local-model selection evidence into desktop and mobile eligibility. A green desktop core artifact can support the local Ollama recommendation, while the parked mobile gate remains independently fail-closed until real device evidence exists.
-- Reassessed the unchanged `300` stored Gemma interactions without inference after evidence-integrity-only runtime and corpus-metadata changes. Metadata-only corpus drift is now reusable only after exact semantic comparison of every interaction input and expectation.
+- Reassessed the unchanged `300` stored Gemma interactions without inference after response-neutral evidence-integrity, corpus-metadata, and release-version metadata changes. Metadata-only corpus drift is now reusable only after exact semantic comparison of every interaction input and expectation, and the production gate verifies the preserved full-run provenance chain.
 
 ### Certification integrity and focused tutoring fixes
 
