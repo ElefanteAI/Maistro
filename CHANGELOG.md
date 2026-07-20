@@ -15,6 +15,14 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Added
+
+- Added branded one-click Windows x64 and ARM64 setup executables with a MAESTRO logo, phase-aware progress, native portable Node.js payloads, checksum-pinned Ollama/model installation, desktop and Start shortcuts, repair, uninstall, Authenticode release signing, and packaged self-tests on native GitHub runners.
+
+### Changed
+
+- Kept `install.py` and `start.py` as the shared installation and launch authorities while allowing the graphical Windows wrappers to package runtimes, defer first launch, preserve local state on repair, and track the server for clean uninstall.
+
 ## [6.8.0] — 2026-07-20
 
 ### Fixed

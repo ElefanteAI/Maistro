@@ -7,14 +7,13 @@ This guide is for a new Windows user who wants the simplest possible MAESTRO ins
 
 ## What you do
 
-1. Download or clone the MAESTRO folder.
-2. Open the MAESTRO folder in File Explorer.
-3. Double-click `install.bat`.
+1. Open the MAESTRO page on [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases).
+2. Download the x64 setup for an Intel/AMD computer, or the ARM64 setup for Windows on ARM. Windows Settings > System > About shows the system type.
+3. Double-click the downloaded setup.
 4. When Windows shows the User Account Control prompt, click `Yes`.
-5. Keep the installer window open.
-6. Wait for the five install steps to finish.
-7. Let MAESTRO open in your browser.
-8. If you want cloud mode, use the in-app provider/key modal after launch.
+5. Keep the MAESTRO progress window open. The model download is the longest stage.
+6. MAESTRO opens in your browser when installation is complete.
+7. If you want cloud mode, use the in-app provider/key modal after launch.
 
 That is the full first-run process.
 
@@ -22,10 +21,9 @@ That is the full first-run process.
 
 On Windows, the installer may need to install or repair:
 
-- Python
-- Node.js
+- the bundled Node.js runtime
 - Ollama
-- PATH updates needed for those tools to work immediately
+- local application and shortcut registration
 
 For that reason, the installer must run with Administrator privileges.
 
@@ -33,16 +31,16 @@ For that reason, the installer must run with Administrator privileges.
 
 The one-click installer can install or configure:
 
-- Python 3.8+
-- Node.js 18+
-- npm dependencies
-- Ollama for local mode
-- the recommended local model `gemma3n:e2b` if it is missing
+- a private MAESTRO application folder with every current cartridge
+- a bundled, architecture-matched Node.js runtime and production dependencies
+- an architecture-matched, checksum-verified Ollama runtime
+- the checksum-verified `gemma3n:e2b` local model
 - the project `.env` configuration
+- desktop and Start menu shortcuts
 
 ## What you will see on screen
 
-The installer window shows five numbered steps:
+The graphical progress window reports these engine phases:
 
 1. Node.js
 2. Project dependencies
@@ -50,12 +48,12 @@ The installer window shows five numbered steps:
 4. AI model
 5. Configuration
 
-If the local model is missing, the installer downloads and verifies it before setup is considered complete.
+If the local model is missing or differs from the release digest, the installer downloads and verifies it before setup is considered complete.
 The launcher also blocks local mode until the configured model is ready.
 
 ## Files that show progress
 
-The installer writes these files in the MAESTRO folder:
+The installer writes these files under `%LOCALAPPDATA%\Programs\Maestro`:
 
 - `.maestro-install-status.txt`
 - `.maestro-install-summary.txt`
@@ -86,10 +84,14 @@ Read these files first:
 
 For a clean validation on a fresh Windows machine or VM, use [docs/developer/windows-pristine-validation.md](../developer/windows-pristine-validation.md).
 
-If the installer does not continue past UAC, close it and try again by right-clicking `install.bat` and choosing `Run as administrator`.
+If setup does not continue past UAC, close it, right-click the downloaded setup, and choose `Run as administrator`.
 
 ## Future launches
 
-After the first install, launch MAESTRO by double-clicking `start.bat`.
+After the first install, launch MAESTRO from the desktop shortcut or the Start menu.
 
-You only need the installer again if you want to repair or rebuild the setup.
+Rerun the same setup to repair the installation. Uninstall through Windows Settings > Apps > Installed apps; uninstall keeps the downloaded Ollama model so it is not downloaded again unnecessarily.
+
+## Source-install fallback
+
+Developers can still clone or unzip the repository and run `install.bat`. That wrapper bootstraps Python and delegates to the same `install.py` engine used by the graphical setup.

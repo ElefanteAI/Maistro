@@ -26,11 +26,12 @@ bash install.sh      # installs prerequisites, writes or repairs .env, and launc
 The installer launches MAESTRO automatically on first run.
 Use `bash start.sh` for later launches.
 
-**Windows** — after cloning or downloading the ZIP:
-1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
-2. Wait for the installer to finish and open your browser
-3. For cloud providers, set the corresponding provider key in `.env` before launch. MAESTRO does not embed or auto-fill cloud credentials.
-4. Double-click **`start.bat`** anytime to launch again
+**Windows** — download the matching setup from [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases):
+1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
+2. Double-click the setup, approve UAC, and keep the progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges.
+3. MAESTRO opens automatically. Use the desktop or Start menu shortcut later.
+
+The repository `install.bat` path remains available for developers and source installs.
 
 First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windows-first-run.md)
 
@@ -40,7 +41,7 @@ Pristine Windows validation runbook: [docs/developer/windows-pristine-validation
 
 The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENAI_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install. Ollama and the local baseline model are still installed for cloud-mode development machines.
 
-The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
+The launcher is shared too: the installed `Maestro.exe`, `start.bat`, and `start.sh` all delegate to `start.py`.
 
 ---
 
@@ -159,6 +160,7 @@ MAESTRO/
 ├── start.bat                          # Windows launcher (thin Python bootstrap)
 ├── start.sh                           # macOS/Linux launcher (thin Python bootstrap)
 ├── start.py                           # Shared launch engine (Windows / macOS / Linux)
+├── installer/windows/                 # Branded x64/ARM64 executable build and payload tooling
 │
 ├── data/
 │   ├── cartridges/                    # JSON cartridges — SOLE SOURCE OF TRUTH

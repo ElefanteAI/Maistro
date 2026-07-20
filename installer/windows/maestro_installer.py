@@ -1,0 +1,570 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import importlib.util
+import json
+import os
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import traceback
+from pathlib import Path
+
+import tkinter as tk
+from tkinter import messagebox, ttk
+
+
+PRODUCT = "MAESTRO"
+PUBLISHER = "ElefanteAI"
+INK = "#1A201A"
+MUTED = "#5C665C"
+TEAL = "#146B62"
+TERRACOTTA = "#C4623A"
+GOLD = "#C79A2B"
+PAPER = "#FFFDF8"
+SOFT = "#E8EEEA"
+PHASE_PROGRESS = {
+    "install": 4,
+    "Provider selection": 8,
+    "Node.js": 20,
+    "Project dependencies": 34,
+    "Ollama": 56,
+    "AI model": 82,
+    "Configuration": 95,
+    "Launch": 100,
+}
+PHASE_END_PROGRESS = {
+    "install": 7,
+    "Provider selection": 19,
+    "Node.js": 33,
+    "Project dependencies": 55,
+    "Ollama": 80,
+    "Configuration": 99,
+    "Launch": 100,
+}
+
+
+def bundled_root() -> Path:
+    return Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+
+
+def payload_root() -> Path:
+    return bundled_root() / "payload"
+
+
+def asset_path(name: str) -> Path:
+    return bundled_root() / "assets" / name
+
+
+def default_install_root() -> Path:
+    local = os.environ.get("LOCALAPPDATA") or str(Path.home() / "AppData" / "Local")
+    return Path(local) / "Programs" / "Maestro"
+
+
+def host_architecture() -> str:
+    return "arm64" if platform.machine().lower() in {"arm64", "aarch64"} else "x64"
+
+
+def load_payload_manifest() -> dict:
+    return json.loads((payload_root() / "payload-manifest.json").read_text(encoding="utf-8"))
+
+
+def prepend_runtime_paths(root: Path) -> None:
+    ollama_root = root / "runtime" / "ollama"
+    ollama_dirs = [path.parent for path in ollama_root.rglob("ollama.exe")] if ollama_root.exists() else []
+    paths = [root / "runtime" / "node", ollama_root, *ollama_dirs]
+    os.environ["PATH"] = os.pathsep.join([
+        *(str(path) for path in paths if path.exists()),
+        os.environ.get("PATH", ""),
+    ])
+
+
+def copy_payload(source: Path, target: Path) -> None:
+    target.mkdir(parents=True, exist_ok=True)
+    preserved = {
+        target / ".env",
+        target / "data" / "session-insights",
+    }
+    for path in source.rglob("*"):
+        relative = path.relative_to(source)
+        destination = target / relative
+        if any(destination == keep or keep in destination.parents for keep in preserved):
+            continue
+        if path.is_dir():
+            destination.mkdir(parents=True, exist_ok=True)
+        else:
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, destination)
+
+
+def sha256_file(path: Path) -> str:
+    import hashlib
+
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_payload(root: Path, manifest: dict) -> None:
+    failures = []
+    for entry in manifest.get("files", []):
+        path = root / entry["path"]
+        if not path.is_file():
+            failures.append(f"missing {entry['path']}")
+            continue
+        if path.stat().st_size != entry["bytes"] or sha256_file(path) != entry["sha256"]:
+            failures.append(f"damaged {entry['path']}")
+        if len(failures) >= 5:
+            break
+    if failures:
+        raise RuntimeError("Installer payload verification failed: " + ", ".join(failures))
+
+
+def load_install_engine(target: Path):
+    path = target / "install.py"
+    spec = importlib.util.spec_from_file_location("maestro_packaged_install", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def run_engine(target: Path) -> int:
+    target.mkdir(parents=True, exist_ok=True)
+    log_path = target / ".maestro-installer-engine.log"
+    with log_path.open("a", encoding="utf-8") as log:
+        sys.stdout = log
+        sys.stderr = log
+        module = None
+        try:
+            prepend_runtime_paths(target)
+            os.environ["MAESTRO_PACKAGED_INSTALL"] = "1"
+            os.environ["MAESTRO_DEFER_LAUNCH"] = "1"
+            os.chdir(target)
+            module = load_install_engine(target)
+            module.main()
+            return 0
+        except SystemExit as exc:
+            return int(exc.code or 0)
+        except BaseException as exc:
+            traceback.print_exc(file=log)
+            if module is not None:
+                module.write_status("install", "blocked", f"Unexpected installer error: {type(exc).__name__}")
+            return 1
+
+
+def powershell_quote(value: Path | str) -> str:
+    return str(value).replace("'", "''")
+
+
+def create_shortcut(path: Path, target: Path, working_dir: Path, description: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    script = (
+        "$w=New-Object -ComObject WScript.Shell;"
+        f"$s=$w.CreateShortcut('{powershell_quote(path)}');"
+        f"$s.TargetPath='{powershell_quote(target)}';"
+        f"$s.WorkingDirectory='{powershell_quote(working_dir)}';"
+        f"$s.IconLocation='{powershell_quote(target)},0';"
+        f"$s.Description='{description}';$s.Save()"
+    )
+    subprocess.run(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+        check=True,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+
+
+def shortcut_paths() -> list[Path]:
+    desktop = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop" / "MAESTRO.lnk"
+    programs = Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "MAESTRO.lnk"
+    return [desktop, programs]
+
+
+def register_uninstaller(target: Path, version: str) -> None:
+    import winreg
+
+    key_path = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Maestro"
+    with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key_path) as key:
+        values = {
+            "DisplayName": "MAESTRO",
+            "DisplayVersion": version,
+            "Publisher": PUBLISHER,
+            "InstallLocation": str(target),
+            "DisplayIcon": f"{target / 'Maestro.exe'},0",
+            "UninstallString": f'"{target / "Maestro Setup.exe"}" --uninstall --target "{target}"',
+        }
+        for name, value in values.items():
+            winreg.SetValueEx(key, name, 0, winreg.REG_SZ, value)
+        winreg.SetValueEx(key, "NoModify", 0, winreg.REG_DWORD, 1)
+        winreg.SetValueEx(key, "NoRepair", 0, winreg.REG_DWORD, 0)
+
+
+def unregister_uninstaller() -> None:
+    try:
+        import winreg
+
+        winreg.DeleteKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Maestro",
+        )
+    except OSError:
+        pass
+
+
+def finish_windows_install(target: Path, version: str) -> None:
+    launcher = target / "Maestro.exe"
+    for shortcut in shortcut_paths():
+        create_shortcut(shortcut, launcher, target, "Launch MAESTRO")
+    setup_copy = target / "Maestro Setup.exe"
+    if Path(sys.executable).resolve() != setup_copy.resolve():
+        shutil.copy2(sys.executable, setup_copy)
+    register_uninstaller(target, version)
+
+
+def uninstall(target: Path) -> int:
+    root = tk.Tk()
+    root.withdraw()
+    if not messagebox.askyesno("Uninstall MAESTRO", "Remove MAESTRO from this computer?\n\nThe Ollama model will be kept."):
+        return 0
+    pid_path = target / ".maestro-server.pid"
+    if pid_path.exists():
+        try:
+            subprocess.run(
+                ["taskkill", "/PID", pid_path.read_text().strip(), "/T", "/F"],
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        except Exception:
+            pass
+    for shortcut in shortcut_paths():
+        shortcut.unlink(missing_ok=True)
+    unregister_uninstaller()
+    command = f'Start-Sleep -Seconds 2; Remove-Item -LiteralPath \'{powershell_quote(target)}\' -Recurse -Force'
+    subprocess.Popen(
+        ["powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-Command", command],
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    messagebox.showinfo("MAESTRO", "MAESTRO was removed. The Ollama model was kept.")
+    return 0
+
+
+def self_test(report: Path) -> int:
+    manifest = load_payload_manifest()
+    required = ["server.js", "install.py", "start.py", "Maestro.exe", "runtime/node/node.exe"]
+    missing = [name for name in required if not (payload_root() / name).exists()]
+    expected = manifest.get("architecture")
+    actual = host_architecture()
+    integrity_error = ""
+    try:
+        verify_payload(payload_root(), manifest)
+    except Exception as exc:
+        integrity_error = str(exc)
+    result = {
+        "ok": not missing and expected == actual and not integrity_error and manifest.get("cartridge_count", 0) > 0,
+        "version": manifest.get("maestro_version"),
+        "expected_architecture": expected,
+        "actual_architecture": actual,
+        "payload_files": len(manifest.get("files", [])),
+        "cartridge_count": manifest.get("cartridge_count"),
+        "missing": missing,
+        "integrity_error": integrity_error,
+    }
+    report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return 0 if result["ok"] else 1
+
+
+class InstallerUI:
+    def __init__(self) -> None:
+        self.manifest = load_payload_manifest()
+        self.version = self.manifest["maestro_version"]
+        self.target = default_install_root()
+        self.engine: subprocess.Popen | None = None
+        self.installing = False
+        self.last_phase = ""
+
+        self.root = tk.Tk()
+        self.root.title(f"MAESTRO {self.version} Setup")
+        self.root.geometry("780x520")
+        self.root.resizable(False, False)
+        self.root.configure(bg=PAPER)
+        try:
+            self.root.iconbitmap(str(asset_path("maestro.ico")))
+        except Exception:
+            pass
+        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+        self.logo = tk.PhotoImage(file=str(asset_path("maestro-mark.png"))).subsample(5, 5)
+        self._build()
+
+    def _build(self) -> None:
+        left = tk.Frame(self.root, width=236, height=520, bg=TEAL)
+        left.pack(side="left", fill="y")
+        left.pack_propagate(False)
+        tk.Label(left, image=self.logo, bg=TEAL).pack(pady=(48, 22))
+        tk.Label(left, text="MAESTRO", bg=TEAL, fg=PAPER, font=("Segoe UI", 23, "bold")).pack()
+        tk.Label(left, text="Local mathematics tutor", bg=TEAL, fg="#DDEBE7", font=("Segoe UI", 10)).pack(pady=(6, 0))
+        tk.Frame(left, bg=GOLD, width=48, height=4).pack(pady=(28, 0))
+        tk.Label(
+            left,
+            text="Private by default\nPowered by Ollama",
+            justify="center",
+            bg=TEAL,
+            fg="#DDEBE7",
+            font=("Segoe UI", 9),
+        ).pack(side="bottom", pady=42)
+
+        right = tk.Frame(self.root, bg=PAPER, padx=38, pady=34)
+        right.pack(side="left", fill="both", expand=True)
+        self.title = tk.Label(right, text="Ready to install", bg=PAPER, fg=INK, anchor="w", font=("Segoe UI", 22, "bold"))
+        self.title.pack(fill="x")
+        self.subtitle = tk.Label(
+            right,
+            text=f"MAESTRO {self.version} for Windows {self.manifest['architecture'].upper()}",
+            bg=PAPER,
+            fg=TEAL,
+            anchor="w",
+            font=("Segoe UI", 10, "bold"),
+        )
+        self.subtitle.pack(fill="x", pady=(5, 24))
+        self.status = tk.Label(
+            right,
+            text=f"This installs MAESTRO, Node.js, Ollama, Gemma 3n E2B, and all {self.manifest['cartridge_count']} cartridges.",
+            bg=PAPER,
+            fg=INK,
+            justify="left",
+            anchor="nw",
+            wraplength=445,
+            font=("Segoe UI", 11),
+        )
+        self.status.pack(fill="x")
+        self.detail = tk.Label(
+            right,
+            text="Internet connection and approximately 12 GB of free disk space are required.",
+            bg=PAPER,
+            fg=MUTED,
+            justify="left",
+            anchor="nw",
+            wraplength=445,
+            font=("Segoe UI", 9),
+        )
+        self.detail.pack(fill="x", pady=(10, 24))
+
+        style = ttk.Style(self.root)
+        style.theme_use("clam")
+        style.configure("Maestro.Horizontal.TProgressbar", troughcolor=SOFT, background=TERRACOTTA, borderwidth=0, thickness=14)
+        self.progress = ttk.Progressbar(right, style="Maestro.Horizontal.TProgressbar", maximum=100, mode="determinate")
+        self.progress.pack(fill="x", pady=(4, 10))
+        self.percent = tk.Label(right, text="", bg=PAPER, fg=MUTED, anchor="e", font=("Segoe UI", 9, "bold"))
+        self.percent.pack(fill="x")
+
+        tk.Frame(right, bg="#D9E1DC", height=1).pack(fill="x", pady=(28, 18))
+        self.path_label = tk.Label(right, text=f"Install location\n{self.target}", bg=PAPER, fg=MUTED, justify="left", anchor="w", font=("Segoe UI", 8))
+        self.path_label.pack(fill="x")
+        buttons = tk.Frame(right, bg=PAPER)
+        buttons.pack(side="bottom", fill="x")
+        self.cancel_button = tk.Button(
+            buttons,
+            text="Cancel",
+            command=self.on_close,
+            bg="#EEF1ED",
+            fg=INK,
+            relief="flat",
+            padx=22,
+            pady=9,
+            font=("Segoe UI", 10),
+        )
+        self.cancel_button.pack(side="right")
+        self.install_button = tk.Button(
+            buttons,
+            text="Install MAESTRO",
+            command=self.start_install,
+            bg=TERRACOTTA,
+            fg="white",
+            activebackground="#A94E2D",
+            activeforeground="white",
+            relief="flat",
+            padx=24,
+            pady=9,
+            font=("Segoe UI", 10, "bold"),
+        )
+        self.install_button.pack(side="right", padx=(0, 10))
+
+    def start_install(self) -> None:
+        if self.installing:
+            return
+        self.installing = True
+        self.install_button.configure(state="disabled")
+        self.title.configure(text="Installing MAESTRO")
+        self.status.configure(text="Preparing application files...")
+        self.progress["value"] = 2
+        self.percent.configure(text="2%")
+        threading.Thread(target=self._prepare_and_start, daemon=True).start()
+
+    def _prepare_and_start(self) -> None:
+        try:
+            verify_payload(payload_root(), self.manifest)
+            copy_payload(payload_root(), self.target)
+            command = [sys.executable, "--engine", "--target", str(self.target)]
+            self.engine = subprocess.Popen(
+                command,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            self.root.after(250, self.poll)
+        except Exception as exc:
+            self.root.after(0, lambda: self.fail(str(exc)))
+
+    def parse_status(self) -> tuple[str, str, str]:
+        path = self.target / ".maestro-install-status.txt"
+        if not path.exists():
+            return "install", "in-progress", "Preparing files"
+        values = {}
+        for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if "=" in line:
+                key, value = line.split("=", 1)
+                values[key] = value
+        return values.get("phase", "install"), values.get("state", "in-progress"), values.get("details", "")
+
+    def poll(self) -> None:
+        if self.engine is None:
+            return
+        phase, state, details = self.parse_status()
+        base = PHASE_PROGRESS.get(phase, PHASE_PROGRESS.get(self.last_phase, 4))
+        match = re.search(r"(\d{1,3})%", details)
+        if match:
+            phase_percent = min(100, int(match.group(1)))
+            end = PHASE_END_PROGRESS.get(phase, base)
+            value = min(99, base + int((end - base) * phase_percent / 100))
+        else:
+            value = base
+        if phase != self.last_phase:
+            self.last_phase = phase
+            if phase == "AI model" and state != "done":
+                self.progress.configure(mode="indeterminate")
+                self.progress.start(12)
+            else:
+                self.progress.stop()
+                self.progress.configure(mode="determinate")
+        self.status.configure(text=self.phase_text(phase, state))
+        self.detail.configure(text=details or "Please keep this window open.")
+        if str(self.progress["mode"]) == "determinate":
+            self.progress["value"] = value
+            self.percent.configure(text=f"{value}%")
+        else:
+            self.percent.configure(text="Downloading model...")
+
+        result = self.engine.poll()
+        if result is None:
+            self.root.after(500, self.poll)
+            return
+        self.progress.stop()
+        self.progress.configure(mode="determinate")
+        if result == 0:
+            try:
+                finish_windows_install(self.target, self.version)
+                self.complete()
+            except Exception as exc:
+                self.fail(str(exc))
+        else:
+            self.fail(details if state == "blocked" and details else "The installer engine reported a failure.")
+
+    @staticmethod
+    def phase_text(phase: str, state: str) -> str:
+        labels = {
+            "install": "Preparing MAESTRO...",
+            "Provider selection": "Configuring private local tutoring...",
+            "Node.js": "Verifying the application runtime...",
+            "Project dependencies": "Installing MAESTRO logic and cartridges...",
+            "Ollama": "Installing the local AI service...",
+            "AI model": "Downloading Gemma 3n E2B...",
+            "Configuration": "Writing local configuration...",
+            "Launch": "Finishing installation...",
+        }
+        suffix = " Complete." if state == "done" else ""
+        return labels.get(phase, f"{phase}...") + suffix
+
+    def complete(self) -> None:
+        self.progress["value"] = 100
+        self.percent.configure(text="100%")
+        self.title.configure(text="MAESTRO is ready")
+        self.status.configure(text="Installation completed successfully.")
+        self.detail.configure(text="MAESTRO will open in your browser. Use the desktop shortcut for future launches.")
+        self.install_button.configure(text="Launch MAESTRO", state="normal", command=self.launch)
+        self.cancel_button.configure(text="Close")
+        self.launch()
+
+    def launch(self) -> None:
+        subprocess.Popen(
+            [str(self.target / "Maestro.exe")],
+            cwd=self.target,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+
+    def fail(self, message: str) -> None:
+        self.progress.stop()
+        self.progress.configure(mode="determinate")
+        self.title.configure(text="Installation needs attention")
+        self.status.configure(text=message)
+        self.detail.configure(text=f"Rerun this setup to repair the installation. Logs are in {self.target}.")
+        self.install_button.configure(text="Retry", state="normal", command=self.start_install)
+        self.cancel_button.configure(text="Close")
+        self.installing = False
+
+    def on_close(self) -> None:
+        if self.engine and self.engine.poll() is None:
+            if not messagebox.askyesno("Cancel installation?", "Stop now? You can rerun setup to continue the installation."):
+                return
+            subprocess.run(
+                ["taskkill", "/PID", str(self.engine.pid), "/T", "/F"],
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
+        self.root.destroy()
+
+    def run(self) -> int:
+        self.root.mainloop()
+        return 0
+
+
+def argument_value(name: str) -> str | None:
+    try:
+        index = sys.argv.index(name)
+    except ValueError:
+        return None
+    return sys.argv[index + 1] if index + 1 < len(sys.argv) else None
+
+
+def main() -> int:
+    target_value = argument_value("--target")
+    target = Path(target_value).resolve() if target_value else default_install_root()
+    if "--engine" in sys.argv:
+        return run_engine(target)
+    if "--uninstall" in sys.argv:
+        return uninstall(target)
+    report_value = argument_value("--self-test")
+    if report_value:
+        return self_test(Path(report_value).resolve())
+    expected = load_payload_manifest().get("architecture")
+    actual = host_architecture()
+    if expected != actual:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showerror(
+            "Wrong MAESTRO installer",
+            f"This setup is for Windows {str(expected).upper()}, but this computer is {actual.upper()}.\n\nDownload the {actual.upper()} setup instead.",
+        )
+        root.destroy()
+        return 2
+    return InstallerUI().run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -19,6 +19,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 ENV_PATH = SCRIPT_DIR / ".env"
 LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
 LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
+SERVER_PID_PATH = SCRIPT_DIR / ".maestro-server.pid"
+PACKAGED_SETUP_PATH = SCRIPT_DIR / "Maestro Setup.exe"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
@@ -199,6 +201,9 @@ def parse_port(raw_value: Optional[str]) -> int:
 
 def run_installer() -> int:
     info("Launching the shared installer...")
+    if IS_WINDOWS and PACKAGED_SETUP_PATH.exists():
+        write_launch_status("installer handoff", "in-progress", "launching MAESTRO Setup repair")
+        return subprocess.run([str(PACKAGED_SETUP_PATH)], cwd=str(SCRIPT_DIR)).returncode
     write_launch_status("installer handoff", "in-progress", "launching install.py")
     return subprocess.run([sys.executable, "install.py"], cwd=str(SCRIPT_DIR)).returncode
 
@@ -399,44 +404,56 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
     if profile == "production":
         ok("Production tutor: DeepSeek (student URLs use production profile automatically)")
     write_launch_status("server", "in-progress", f"starting on port {port} profile={profile}")
+    popen_kwargs: Dict[str, int] = {}
+    if IS_WINDOWS:
+        popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
         process = subprocess.Popen(
             ["node", "server.js"],
             cwd=str(SCRIPT_DIR),
             env=server_env,
+            **popen_kwargs,
         )
     except OSError as exc:
         warn(f"Could not start Node.js: {exc}")
         write_launch_status("server", "blocked", str(exc))
         return 1
 
-    url = launch_url(port, env_values)
-    if wait_for_server(port):
-        open_browser(url)
-        print()
-        ok(f"MAESTRO is running at {url}")
-        write_launch_status("server", "running", url)
-        print("  Your browser should open automatically.")
-        print("  Keep this window open while using MAESTRO.")
-        print("  Press Ctrl+C to stop the server.")
-    else:
-        warn(f"The server took too long to answer on {url}.")
-        warn("Open the URL manually and check the server output below if needed.")
-        write_launch_status("server", "blocked", f"timeout waiting for {url}")
-
-    print()
+    SERVER_PID_PATH.write_text(f"{process.pid}\n", encoding="utf-8")
     try:
-        return process.wait()
-    except KeyboardInterrupt:
+        url = launch_url(port, env_values)
+        if wait_for_server(port):
+            open_browser(url)
+            print()
+            ok(f"MAESTRO is running at {url}")
+            write_launch_status("server", "running", url)
+            print("  Your browser should open automatically.")
+            print("  Keep this window open while using MAESTRO.")
+            print("  Press Ctrl+C to stop the server.")
+        else:
+            warn(f"The server took too long to answer on {url}.")
+            warn("Open the URL manually and check the server output below if needed.")
+            write_launch_status("server", "blocked", f"timeout waiting for {url}")
+
         print()
-        warn("Stopping MAESTRO...")
-        write_launch_status("server", "stopping", "keyboard interrupt")
         try:
-            process.terminate()
-            return process.wait(timeout=10)
-        except Exception:
-            process.kill()
-            return 0
+            return process.wait()
+        except KeyboardInterrupt:
+            print()
+            warn("Stopping MAESTRO...")
+            write_launch_status("server", "stopping", "keyboard interrupt")
+            try:
+                process.terminate()
+                return process.wait(timeout=10)
+            except Exception:
+                process.kill()
+                return 0
+    finally:
+        try:
+            if SERVER_PID_PATH.read_text(encoding="utf-8").strip() == str(process.pid):
+                SERVER_PID_PATH.unlink(missing_ok=True)
+        except OSError:
+            pass
 
 
 def main() -> int:

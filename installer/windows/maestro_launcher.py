@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import importlib.util
+import os
+import subprocess
+import sys
+import traceback
+from pathlib import Path
+
+
+def application_root() -> Path:
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parents[2]
+
+
+def prepend_runtime_paths(root: Path) -> None:
+    ollama_root = root / "runtime" / "ollama"
+    ollama_dirs = [path.parent for path in ollama_root.rglob("ollama.exe")] if ollama_root.exists() else []
+    paths = [root / "runtime" / "node", ollama_root, *ollama_dirs]
+    current = os.environ.get("PATH", "")
+    os.environ["PATH"] = os.pathsep.join([*(str(path) for path in paths if path.exists()), current])
+
+
+def load_start(root: Path):
+    path = root / "start.py"
+    spec = importlib.util.spec_from_file_location("maestro_packaged_start", path)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Cannot load {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def show_error(message: str) -> None:
+    try:
+        import tkinter.messagebox as messagebox
+
+        messagebox.showerror("MAESTRO", message)
+    except Exception:
+        pass
+
+
+def main() -> int:
+    root = application_root()
+    root.mkdir(parents=True, exist_ok=True)
+    log_path = root / ".maestro-launcher-wrapper.log"
+    with log_path.open("a", encoding="utf-8") as log:
+        sys.stdout = log
+        sys.stderr = log
+        try:
+            prepend_runtime_paths(root)
+            os.chdir(root)
+            result = int(load_start(root).main())
+            if result:
+                show_error(f"MAESTRO could not start.\n\nSee {root / '.maestro-launch.log'}")
+            return result
+        except Exception:
+            traceback.print_exc(file=log)
+            show_error(f"MAESTRO could not start.\n\nSee {log_path}")
+            return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

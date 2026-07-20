@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import ast
+import hashlib
+import importlib.util
+import json
+import re
+import struct
+import sys
+import tempfile
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WINDOWS = ROOT / "installer" / "windows"
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+
+def main() -> int:
+    package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    runtime = json.loads((WINDOWS / "runtime-manifest.json").read_text(encoding="utf-8"))
+    require(runtime["schema_version"] == "maestro-windows-runtime-v1", "runtime schema changed")
+    require(set(runtime["node"]["assets"]) == {"x64", "arm64"}, "Node assets must cover x64 and ARM64")
+    require(set(runtime["ollama"]["assets"]) == {"x64", "arm64"}, "Ollama assets must cover x64 and ARM64")
+    require(runtime["model"]["name"] == "gemma3n:e2b", "installer model differs from release baseline")
+
+    sha_pattern = re.compile(r"^[0-9a-f]{64}$")
+    for family in ("node", "ollama"):
+        for arch, asset in runtime[family]["assets"].items():
+            require(asset["url"].startswith("https://"), f"{family}/{arch} URL must use HTTPS")
+            require(bool(sha_pattern.fullmatch(asset["sha256"])), f"{family}/{arch} SHA-256 is invalid")
+    require(bool(sha_pattern.fullmatch(runtime["model"]["expected_digest"])), "model digest is invalid")
+
+    for relative in (
+        "maestro_installer.py",
+        "maestro_launcher.py",
+        "build_payload.py",
+        "write_version_info.py",
+        "generate_brand_assets.py",
+    ):
+        ast.parse((WINDOWS / relative).read_text(encoding="utf-8"), filename=relative)
+
+    installer_source = (WINDOWS / "maestro_installer.py").read_text(encoding="utf-8")
+    engine_source = (ROOT / "install.py").read_text(encoding="utf-8")
+    workflow = (ROOT / ".github" / "workflows" / "windows-installer.yml").read_text(encoding="utf-8")
+    for phase in ("Node.js", "Project dependencies", "Ollama", "AI model", "Configuration", "Launch"):
+        require(f'"{phase}"' in installer_source, f"GUI has no progress mapping for {phase}")
+    require("MAESTRO_PACKAGED_INSTALL" in installer_source and "MAESTRO_PACKAGED_INSTALL" in engine_source, "packaged engine contract missing")
+    require("MAESTRO_DEFER_LAUNCH" in installer_source and "MAESTRO_DEFER_LAUNCH" in engine_source, "launch handoff contract missing")
+    require("if PACKAGED_INSTALL:" in engine_source and "return _PlainConsole" in engine_source, "packaged engine must not bootstrap Python packages")
+    require("47 cartridges" not in installer_source, "graphical installer must derive the cartridge count from its payload")
+    require("windows-11-arm" in workflow and "windows-2022" in workflow, "native x64/ARM64 build matrix missing")
+    require("--uac-admin" in workflow and "--self-test" in workflow, "Windows setup elevation/self-test missing")
+    require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")
+    signing = (WINDOWS / "sign.ps1").read_text(encoding="utf-8")
+    require("RequireSignature" in signing and "signtool" in signing, "tagged release signing must fail closed")
+
+    def png_dimensions(path: Path) -> tuple[int, int]:
+        data = path.read_bytes()[:24]
+        require(data[:8] == b"\x89PNG\r\n\x1a\n", f"{path.name} is not a PNG")
+        return struct.unpack(">II", data[16:24])
+
+    mark_width, mark_height = png_dimensions(WINDOWS / "assets" / "maestro-mark.png")
+    banner_width, banner_height = png_dimensions(WINDOWS / "assets" / "maestro-banner.png")
+    require(mark_width == mark_height and mark_width >= 512, "installer mark must be square and high resolution")
+    require(banner_width >= 760 and banner_height >= 220, "installer banner is too small")
+    icon_hash = hashlib.sha256((WINDOWS / "assets" / "maestro.ico").read_bytes()).hexdigest()
+    require(bool(sha_pattern.fullmatch(icon_hash)), "installer icon missing")
+
+    spec = importlib.util.spec_from_file_location("maestro_installer_contract", WINDOWS / "maestro_installer.py")
+    require(spec is not None and spec.loader is not None, "cannot load installer module")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    with tempfile.TemporaryDirectory(prefix="maestro-installer-contract-") as temp_value:
+        temp = Path(temp_value)
+        source = temp / "source"
+        target = temp / "target"
+        (source / "data" / "session-insights").mkdir(parents=True)
+        (source / ".env").write_text("new=true\n", encoding="utf-8")
+        (source / "server.js").write_text("new server\n", encoding="utf-8")
+        (source / "data" / "session-insights" / "new.json").write_text("{}\n", encoding="utf-8")
+        (target / "data" / "session-insights").mkdir(parents=True)
+        (target / ".env").write_text("preserved=true\n", encoding="utf-8")
+        (target / "data" / "session-insights" / "existing.json").write_text("{}\n", encoding="utf-8")
+        module.copy_payload(source, target)
+        require((target / ".env").read_text(encoding="utf-8") == "preserved=true\n", "repair replaced .env")
+        require((target / "data" / "session-insights" / "existing.json").exists(), "repair removed session insights")
+        require(not (target / "data" / "session-insights" / "new.json").exists(), "payload overwrote session insights")
+        require((target / "server.js").read_text(encoding="utf-8") == "new server\n", "repair did not update runtime files")
+
+        checked = temp / "checked.txt"
+        checked.write_text("verified\n", encoding="utf-8")
+        manifest = {"files": [{"path": "checked.txt", "bytes": checked.stat().st_size, "sha256": module.sha256_file(checked)}]}
+        module.verify_payload(temp, manifest)
+        checked.write_text("tampered\n", encoding="utf-8")
+        try:
+            module.verify_payload(temp, manifest)
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("payload tampering was not rejected")
+
+    print(f"WINDOWS INSTALLER CONTRACT: GREEN (MAESTRO {package['version']}; x64 + ARM64)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"WINDOWS INSTALLER CONTRACT: RED ({exc})", file=sys.stderr)
+        raise

@@ -46,7 +46,7 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Compiler | `47/47` green under strict bilingual/validator contract |
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
-| L2 | `47/47` green; `188` executions, `584` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
+| L2 | `47/47` green; `188` executions, `582` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
 | English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
 | Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
@@ -87,7 +87,9 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 ## Active priority
 
-Drive Sec3 and Sec4 through shared tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
+Complete and prove the branded v6.8.0 Windows x64/ARM64 distribution without changing cartridge behavior. The installer must package every discovered runtime cartridge, delegate policy to `install.py`/`start.py`, verify downloaded runtimes and the model, and pass native packaged self-tests before release assets are published.
+
+After Windows distribution is proven, return to shared Sec3 and Sec4 tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
 
 The local-model decision is evidence-gated. Gemma 3n E2B passed the fixed MAESTRO desktop corpus and is the recommended default for new local installs. Existing `.env` model overrides remain unchanged. The current `qwen3.5:9b` development override and other models are not promoted from generic benchmarks. Mobile portability is parked; it is a future architectural track, not the active task or a blocker for desktop/local production.
 
@@ -120,7 +122,7 @@ The English release contract is now explicit. `npm run gate:production:en` requi
 
 Focused English acceptance passed again on 2026-07-20 against the clean current runtime: `/api/health` reported the exact worktree runtime hash, all `47` cartridge behavior hashes, Ollama availability, and `gemma3n:e2b`; an English `s3q01` start/chat advanced mastery from `0` to `1` and returned `mode: ollama` with `pedagogy_source: validated_llm`. The earlier HTTP UI smoke exposed and closed an initial-locale mismatch, so the document language, selected toggle, and no-preference browser default agree on English. The automated UI audit locks that default. No new visual-layout claim is attached to the 2026-07-20 HTTP smoke.
 
-Next resume point: v6.8.0 owns the current verified tutoring corrections, reusable arithmetic-relation capability, and fresh `300/300` clean-runtime Gemma evidence. Keep `main` as the sole maintained branch and keep `npm run verify:all`, `npm run gate:production:en`, and tag-mode release-note rendering green. The previously exposed pilot DeepSeek credential has been confirmed revoked. Use `npm run gate:certifications` only if exhaustive stochastic currency is explicitly requested; use `npm run gate:production:fr` only when French production is reactivated.
+Next resume point: finish local installer gates, build both native Windows artifacts in `.github/workflows/windows-installer.yml`, inspect their packaged self-test reports and checksums, then run one pristine first-install/repair/uninstall pass per architecture. Publish assets only after those gates are green. The v6.8.0 tutoring release evidence remains unchanged, and the previously exposed pilot DeepSeek credential has been confirmed revoked.
 
 Completion for the active scope means the English production gate and deterministic aggregate are green, the focused English acceptance smoke passes, current documentation matches the executable release path, and the intended branch is committed and pushed cleanly. French review and mobile evidence are explicitly outside this release claim.
 
@@ -129,10 +131,10 @@ Completion for the active scope means the English production gate and determinis
 - Blueprint authoring, pedagogy preflight, and source registration are automated; extracting source content from PDF/DOCX remains manual.
 - `157` concepts intentionally remain language/manual. This is not automatically a defect: semantic strategy, explanation, comparison, and misconception concepts need justified language or a new reusable validator family. Do not chase the count blindly.
 - Exhaustive L3/L4 currency is `0/47`, but it is not an English release blocker. There are `0` registered current-runtime failures; the focused `s3q01` lazy regression passes and remains targeted diagnostic evidence rather than bank-wide proof.
-- A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
+- The pilot DeepSeek credential was removed and confirmed revoked. Replacement credentials must remain local and are not an installer input.
 - Human French review is parked. Structural bilingual integrity remains mandatory, but no reviewed-French production claim is made.
 - The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its fresh full desktop core gate (`300/300`, zero hard failures, `3.33%` model-involved fallback). English model-backed latency is accepted at median `5.359 s`, p95 `9.507 s`, and max `20.745 s`; French p95 `20.811 s` remains parked future performance work. The model remains the recommended default for new local installs; existing overrides are preserved.
-- v6.7.0 version assignment is complete. Public tagging remains blocked until the previously exposed DeepSeek credential is confirmed revoked with the provider.
+- Windows x64/ARM64 setup source exists locally, but native CI artifacts and pristine-machine evidence are not yet complete; no Windows executable release claim is valid until both architecture gates pass.
 - Mobile portability is parked and is not a live blocker. The existing bridge prototypes and future device-evidence requirements remain preserved for an explicitly reactivated mobile phase.
 
 ## Stop conditions

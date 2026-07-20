@@ -12,8 +12,9 @@ MAESTRO supports two installation paths.
 
 This guide matches the current shared scripts:
 
+- the Windows `Maestro-<version>-Windows-<arch>-Setup.exe` provides the branded graphical path
 - `install.bat` and `install.sh` call `install.py`
-- `start.bat` and `start.sh` call `start.py`
+- the installed `Maestro.exe`, `start.bat`, and `start.sh` call `start.py`
 
 ## Before You Start
 
@@ -46,7 +47,7 @@ The one-click installer runs these checkpoints:
 
 | Stage | What happens |
 |---|---|
-| Python bootstrap | Shell wrapper finds Python 3.8+ or installs it first |
+| Runtime bootstrap | The Windows executable includes Python and portable Node.js; source wrappers find or install Python and Node.js |
 | Step 1 | Verifies or installs Node.js 18+ |
 | Step 2 | Runs `npm install` |
 | Step 3 | Verifies or installs Ollama |
@@ -76,14 +77,14 @@ If this is your first time on Windows, start here:
 
 Recommended workflow:
 
-1. Clone the repository or download the ZIP.
-2. Open the project folder in File Explorer.
-3. Double-click `install.bat`.
-4. Approve the UAC prompt.
-5. Wait for the five install steps to complete.
-6. Let the launcher open MAESTRO in your browser.
-7. If you want a cloud provider, add the provider key in the in-app key modal after launch, or preset the matching `MAESTRO_*_API_KEY` before install.
-8. Use `start.bat` for later launches.
+1. Download the x64 or ARM64 setup matching the computer from GitHub Releases.
+2. Double-click it and approve the UAC prompt.
+3. Wait for the progress window to complete all phases, including the large local model download.
+4. Let the launcher open MAESTRO in your browser.
+5. If you want a cloud provider, add the provider key in the in-app key modal after launch.
+6. Use the desktop or Start menu shortcut for later launches.
+
+For source-based development, clone or unzip the repository and run `install.bat`; use `start.bat` later.
 
 What you should see:
 
@@ -443,7 +444,8 @@ DEFAULT_PROVIDER=ollama
 
 Use the platform launcher instead of reinstalling:
 
-- Windows: `start.bat`
+- Windows executable install: desktop or Start menu `MAESTRO` shortcut
+- Windows source install: `start.bat`
 - macOS and Linux: `bash start.sh`
 
 The launcher checks `.env`, checks Node.js, checks Ollama, verifies the configured local model, and starts MAESTRO only after local-mode readiness passes.
@@ -452,12 +454,12 @@ The launcher checks `.env`, checks Node.js, checks Ollama, verifies the configur
 
 Windows:
 
-1. Clone or unzip the repo.
-2. Run `install.bat`.
+1. Download the native x64 or ARM64 setup.
+2. Run the setup.
 3. Approve UAC.
-4. Wait for the five install steps.
+4. Wait for the progress window and model download.
 5. Let the browser open.
-6. Use `start.bat` later.
+6. Use the MAESTRO shortcut later.
 
 macOS and Linux:
 
