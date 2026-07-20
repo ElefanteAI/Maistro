@@ -113,7 +113,8 @@ jobs:
         shell: pwsh
         run: |
           $hash = (Get-FileHash $env:MAESTRO_SETUP -Algorithm SHA256).Hash.ToLower()
-          "$hash  $([IO.Path]::GetFileName($env:MAESTRO_SETUP))" | Set-Content "$env:MAESTRO_SETUP.sha256"
+          $line = "$hash  $([IO.Path]::GetFileName($env:MAESTRO_SETUP))`n"
+          [IO.File]::WriteAllText("$env:MAESTRO_SETUP.sha256", $line, [Text.UTF8Encoding]::new($false))
 
       - uses: actions/upload-artifact@v4
         with:
