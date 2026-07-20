@@ -4,7 +4,7 @@
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
 > **Last verified:** 2026-07-20
-> **Branch:** `codex/local-first-ollama-tutor-contract`
+> **Branch:** `main`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
 ## Product direction
@@ -20,12 +20,12 @@ Repository and working branch:
 ```bash
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
-git switch codex/local-first-ollama-tutor-contract
-git pull --ff-only origin codex/local-first-ollama-tutor-contract
+git switch main
+git pull --ff-only origin main
 git status --short
 ```
 
-The branch tip containing this file is the resume authority. Do not resume from `main`, an old commit, an archived handoff, conversation memory, or a sibling folder named `Maestro`.
+The `main` tip containing this file is the resume authority. Do not resume from an old development branch, an old commit, an archived handoff, conversation memory, or a sibling folder named `Maestro`.
 
 Mandatory reading order:
 
@@ -112,7 +112,7 @@ The model-authority boundary is now hardened: obsolete LLM-judgment advancement 
 
 The fixed comparison path contains `300` interactions, `150` EN / `150` FR, and `30` cases for each of the ten required behavior categories. It is separate from cartridge certification and cannot mark a cartridge pass or fail. Do not repeat the completed desktop corpus unless the model, prompt, provider, inference settings, corpus, an identified affected behavior, or missing release evidence requires a new full run. For a response-neutral runtime identity change with its source artifact available, use zero-inference reassessment rather than duplicate generation.
 
-Accepted model evidence: the official `gemma3n:e2b` Ollama artifact is installed and the desktop MAESTRO core gate passes. Because the prior raw artifact was absent from GitHub, a clean detached checkout of `c54caf1cc6cae598bcb71b82736621b93f3ec2ce` ran the full corpus again without reuse. The tracked artifact is `data/benchmarks/release-evidence/gemma3n-e2b_2026-07-20T15-48-26-046Z.json` (SHA-256 `1612d664ef7d4e9d7cd3fdc85550241d5e2365f71b576c02d1b3b48c34b0bb7c`, runtime `b060154211f54dbf921e4d16c2200f0dc87daf8256c1b97ae1916ade39037f6e`). It is `300/300`, desktop-selection eligible, and has zero unauthorized transitions, leakage, unsupported claims, active-step violations, runtime errors, or unrecovered outputs; `9/270` model-involved turns used contract fallback (`3.33%`); median latency is `5.537 s`, p95 is `16.440 s`, and max is `38.013 s`. Quality remains inside the defined core gate, but the higher observed latency versus the missing attestation is an explicit release risk, not a hidden or overwritten metric. Mobile eligibility is separately not evaluated.
+Accepted model evidence: the official `gemma3n:e2b` Ollama artifact is installed and the desktop MAESTRO core gate passes. Because the prior raw artifact was absent from GitHub, a clean detached checkout of `c54caf1cc6cae598bcb71b82736621b93f3ec2ce` ran the full corpus again without reuse. The tracked artifact is `data/benchmarks/release-evidence/gemma3n-e2b_2026-07-20T15-48-26-046Z.json` (SHA-256 `1612d664ef7d4e9d7cd3fdc85550241d5e2365f71b576c02d1b3b48c34b0bb7c`, runtime `b060154211f54dbf921e4d16c2200f0dc87daf8256c1b97ae1916ade39037f6e`). It is `300/300`, desktop-selection eligible, and has zero unauthorized transitions, leakage, unsupported claims, active-step violations, runtime errors, or unrecovered outputs; `9/270` model-involved turns used contract fallback (`3.33%`). Across all interactions, median latency is `5.537 s`, p95 is `16.440 s`, and max is `38.013 s`. The active English slice has `135` model-backed turns with median `5.359 s`, p95 `9.507 s`, max `20.745 s`, and only `5` turns over `10 s`; this is accepted for the v6.7.0 English release. The parked French slice accounts for `34/39` turns over `10 s`, has p95 `20.811 s`, and remains explicit future performance work. Run-order quarters show no progressive slowdown, so the evidence does not indicate thermal throttling. Mobile eligibility is separately not evaluated.
 
 The focused `s3q01` lazy failure was reproduced and closed without a bank sweep. The fixes bind artifacts to live cartridge content, keep final-answer repair server-owned, accept natural exact-sum phrasing, and force the strict IQR evidence request into one bounded line. Current-runtime Gemma-tutor/DeepSeek-student proof completed `7/7` concepts in `26/30` turns with a passing `4.0` survey. This single-persona diagnostic is not L3 or L4 certification.
 
@@ -120,7 +120,7 @@ The English release contract is now explicit. `npm run gate:production:en` requi
 
 Focused English acceptance passed again on 2026-07-20 against the clean current runtime: `/api/health` reported the exact worktree runtime hash, all `47` cartridge behavior hashes, Ollama availability, and `gemma3n:e2b`; an English `s3q01` start/chat advanced mastery from `0` to `1` and returned `mode: ollama` with `pedagogy_source: validated_llm`. The earlier HTTP UI smoke exposed and closed an initial-locale mismatch, so the document language, selected toggle, and no-preference browser default agree on English. The automated UI audit locks that default. No new visual-layout claim is attached to the 2026-07-20 HTTP smoke.
 
-Next resume point: finish the release-integrity verification, then make two explicit pre-tag decisions. First, assign the non-empty `Unreleased` changelog to an intentional version; v6.6.1 already has an older 2026-06-19 section, and tag CI now refuses to omit current work. Second, investigate or explicitly accept the fresh desktop p95 latency of `16.440 s`. Revoke the previously exposed pilot DeepSeek credential with the provider before any public tag, then follow the release runbook. Use `npm run gate:certifications` only if exhaustive stochastic currency is explicitly requested; use `npm run gate:production:fr` only when French production is reactivated.
+Next resume point: v6.7.0 owns the complete current changelog and English latency is explicitly accepted. Keep `main` as the sole maintained branch and keep `npm run verify:all`, `npm run gate:production:en`, and tag-mode release-note rendering green. Do not create or push the public v6.7.0 tag until the previously exposed pilot DeepSeek credential is confirmed revoked with the provider. Use `npm run gate:certifications` only if exhaustive stochastic currency is explicitly requested; use `npm run gate:production:fr` only when French production is reactivated.
 
 Completion for the active scope means the English production gate and deterministic aggregate are green, the focused English acceptance smoke passes, current documentation matches the executable release path, and the intended branch is committed and pushed cleanly. French review and mobile evidence are explicitly outside this release claim.
 
@@ -131,8 +131,8 @@ Completion for the active scope means the English production gate and determinis
 - Exhaustive L3/L4 currency is `0/47`, but it is not an English release blocker. There are `0` registered current-runtime failures; the focused `s3q01` lazy regression passes and remains targeted diagnostic evidence rather than bank-wide proof.
 - A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
 - Human French review is parked. Structural bilingual integrity remains mandatory, but no reviewed-French production claim is made.
-- The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its fresh full desktop core gate (`300/300`, zero hard failures, `3.33%` model-involved fallback). Fresh p95 latency is `16.440 s` with a `38.013 s` maximum; this performance delta must be investigated or explicitly accepted before tagging. The model remains the recommended default for new local installs; existing overrides are preserved.
-- Release version assignment is open: v6.6.1 already owns an older dated changelog section while current work remains under `Unreleased`; tag CI now fails closed until that is resolved.
+- The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its fresh full desktop core gate (`300/300`, zero hard failures, `3.33%` model-involved fallback). English model-backed latency is accepted at median `5.359 s`, p95 `9.507 s`, and max `20.745 s`; French p95 `20.811 s` remains parked future performance work. The model remains the recommended default for new local installs; existing overrides are preserved.
+- v6.7.0 version assignment is complete. Public tagging remains blocked until the previously exposed DeepSeek credential is confirmed revoked with the provider.
 - Mobile portability is parked and is not a live blocker. The existing bridge prototypes and future device-evidence requirements remain preserved for an explicitly reactivated mobile phase.
 
 ## Stop conditions

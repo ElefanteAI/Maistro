@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+## [6.7.0] — 2026-07-20
+
 ### Security
 
 - Removed the tracked pilot DeepSeek credential and its automatic runtime/simulator injection. Cloud providers now require explicit local environment configuration, and the deterministic static gate rejects OpenAI-compatible or xAI credential patterns in both tracked and untracked non-ignored release files without printing secret values.

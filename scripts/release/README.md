@@ -50,7 +50,7 @@ Headings use em-dash (`—`) between version and date, matching existing entries
 
 `.github/workflows/release.yml` runs the deterministic aggregate plus `npm run gate:production:en`, checks the tag/version match, requires the `Unreleased` changelog section to be empty, renders release notes, and creates the GitHub Release.
 
-The desktop model evidence named by `data/benchmarks/local-model-candidates.json` must be committed under `data/benchmarks/release-evidence/`. Exploratory artifacts under `student-engine/results/` remain ignored. Before committing a replacement artifact, run the fixed corpus from a clean runtime revision, update the manifest with its exact path, SHA-256, runtime/corpus hashes, interaction count, fallback rate, and p95 latency, then run `npm run gate:production:en`. The gate rejects missing or mismatched raw evidence.
+The desktop model evidence named by `data/benchmarks/local-model-candidates.json` must be committed under `data/benchmarks/release-evidence/`. Exploratory artifacts under `student-engine/results/` remain ignored. Before committing a replacement artifact, run the fixed corpus from a clean runtime revision, update the manifest with its exact path, SHA-256, runtime/corpus hashes, interaction count, fallback rate, and p95 latency, then run `npm run gate:production:en`. A response-neutral runtime-hash change may instead use the documented clean-checkout `--reuse-artifact ... --reassess-only` path; the original full artifact must remain tracked so the production gate can verify the no-inference provenance chain. The gate rejects missing or mismatched raw evidence.
 
 ## Locale gates
 

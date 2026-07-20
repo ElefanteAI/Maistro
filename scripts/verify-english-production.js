@@ -9,6 +9,8 @@ import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 const CERTIFICATION_PATH = 'docs/generated/cartridge-certification.json';
 const CANDIDATES_PATH = 'data/benchmarks/local-model-candidates.json';
 const CORPUS_PATH = 'data/benchmarks/local-tutor-corpus.json';
+const FULL_ARTIFACT_ROLE = 'desktop_ollama_prefilter';
+const REASSESSMENT_ARTIFACT_ROLE = 'desktop_ollama_prefilter_reassessment';
 
 function sha256(path) {
   return createHash('sha256').update(fs.readFileSync(path)).digest('hex');
@@ -63,7 +65,10 @@ assert.match(
 assert.ok(fs.existsSync(evidence.artifact), `desktop model artifact is unavailable: ${evidence.artifact}`);
 assert.equal(sha256(evidence.artifact), evidence.artifact_sha256, 'desktop model artifact hash changed');
 const artifact = readJson(evidence.artifact);
-assert.equal(artifact.role, 'desktop_ollama_prefilter', 'desktop model artifact is not a full desktop run');
+assert.ok(
+  [FULL_ARTIFACT_ROLE, REASSESSMENT_ARTIFACT_ROLE].includes(artifact.role),
+  'desktop model artifact is neither a full desktop run nor a reassessment of one',
+);
 assert.equal(artifact.candidate?.model, lead.ollama_model, 'desktop model artifact used a different model');
 assert.equal(artifact.candidate?.provider, 'ollama', 'desktop model artifact used a different provider');
 assert.equal(artifact.inputs?.git_dirty, false, 'desktop model artifact was generated from a dirty checkout');
@@ -83,6 +88,36 @@ assert.equal(
   evidence.p95_latency_ms,
   'desktop model artifact p95 latency differs',
 );
+
+if (artifact.role === REASSESSMENT_ARTIFACT_ROLE) {
+  const sourcePath = artifact.inputs?.source_artifact_path;
+  assert.match(
+    sourcePath || '',
+    /^data\/benchmarks\/release-evidence\/[A-Za-z0-9._-]+\.json$/,
+    'desktop reassessment source must be preserved under data/benchmarks/release-evidence',
+  );
+  assert.ok(fs.existsSync(sourcePath), `desktop reassessment source is unavailable: ${sourcePath}`);
+  assert.equal(sha256(sourcePath), artifact.inputs?.source_artifact_sha256, 'desktop reassessment source hash changed');
+  assert.equal(artifact.inputs?.source_corpus_compatibility, 'exact_hash', 'desktop reassessment must use the exact corpus');
+  assert.deepEqual(artifact.inputs?.replayed_interaction_ids, [], 'desktop reassessment must not replay model interactions');
+  assert.equal(artifact.inputs?.reused_interactions, evidence.interactions, 'desktop reassessment did not reuse every interaction');
+
+  const source = readJson(sourcePath);
+  assert.equal(source.role, FULL_ARTIFACT_ROLE, 'desktop reassessment source is not a full desktop run');
+  assert.equal(source.candidate?.model, lead.ollama_model, 'desktop reassessment source used a different model');
+  assert.equal(source.inputs?.git_dirty, false, 'desktop reassessment source was generated from a dirty checkout');
+  assert.equal(source.inputs?.runtime_sha256, artifact.inputs?.source_runtime_sha256, 'desktop reassessment source runtime differs');
+  assert.equal(source.inputs?.corpus_sha256, artifact.inputs?.corpus_sha256, 'desktop reassessment source corpus differs');
+  assert.equal(source.results?.length, evidence.interactions, 'desktop reassessment source result count differs');
+  assert.ok(
+    artifact.results.every(row => (
+      row.replayed === false
+      && row.generation_runtime_sha256 === artifact.inputs.source_runtime_sha256
+      && row.assessment_runtime_sha256 === artifact.inputs.runtime_sha256
+    )),
+    'desktop reassessment result provenance is invalid',
+  );
+}
 
 console.log(
   `ENGLISH PRODUCTION: GREEN (${total}/${total} L0-L2; Gemma 3n E2B ${evidence.interactions}/`
