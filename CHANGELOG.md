@@ -26,6 +26,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Kept `install.py` and `start.py` as the shared installation and launch authorities while allowing the graphical Windows wrappers to package runtimes, defer first launch, preserve local state on repair, and track the server for clean uninstall.
 - Added a fail-closed signing option for pre-release Windows candidates, allowing the exact signed x64 and ARM64 artifacts to undergo pristine-machine validation before publication.
 - Run cartridge, English production, localization, and version-drift checks automatically on direct pushes to the sole maintained `main` branch as well as pull requests.
+- Rebound the unchanged 300-interaction Gemma desktop evidence to the response-neutral v6.9.0 runtime using the hash-verified zero-inference reassessment path.
 
 ## [6.8.0] — 2026-07-20
 
