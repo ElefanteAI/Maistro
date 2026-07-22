@@ -9,6 +9,7 @@ import re
 import struct
 import sys
 import tempfile
+import types
 from pathlib import Path
 
 
@@ -19,6 +20,24 @@ WINDOWS = ROOT / "installer" / "windows"
 def require(condition: bool, message: str) -> None:
     if not condition:
         raise AssertionError(message)
+
+
+def load_installer_contract_module():
+    # This verifier exercises non-GUI payload functions on Linux CI. Native
+    # Windows packaging remains responsible for proving the real Tk runtime.
+    tkinter = types.ModuleType("tkinter")
+    tkinter.Tk = type("Tk", (), {})
+    tkinter.messagebox = types.ModuleType("tkinter.messagebox")
+    tkinter.ttk = types.ModuleType("tkinter.ttk")
+    sys.modules["tkinter"] = tkinter
+    sys.modules["tkinter.messagebox"] = tkinter.messagebox
+    sys.modules["tkinter.ttk"] = tkinter.ttk
+
+    spec = importlib.util.spec_from_file_location("maestro_installer_contract", WINDOWS / "maestro_installer.py")
+    require(spec is not None and spec.loader is not None, "cannot load installer module")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def main() -> int:
@@ -59,6 +78,7 @@ def main() -> int:
     require("MAESTRO_SELF_TEST" in workflow and "Test-Path" in workflow, "packaged self-test report is not fail-closed")
     require("WriteAllText" in workflow and "UTF8Encoding" in workflow, "checksum output must be portable UTF-8/LF")
     require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")
+    require("require_signing" in workflow and "REQUIRE_SIGNING_INPUT" in workflow, "signed candidate gate missing")
     signing = (WINDOWS / "sign.ps1").read_text(encoding="utf-8")
     require("RequireSignature" in signing and "signtool" in signing, "tagged release signing must fail closed")
 
@@ -74,10 +94,7 @@ def main() -> int:
     icon_hash = hashlib.sha256((WINDOWS / "assets" / "maestro.ico").read_bytes()).hexdigest()
     require(bool(sha_pattern.fullmatch(icon_hash)), "installer icon missing")
 
-    spec = importlib.util.spec_from_file_location("maestro_installer_contract", WINDOWS / "maestro_installer.py")
-    require(spec is not None and spec.loader is not None, "cannot load installer module")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    module = load_installer_contract_module()
     with tempfile.TemporaryDirectory(prefix="maestro-installer-contract-") as temp_value:
         temp = Path(temp_value)
         source = temp / "source"

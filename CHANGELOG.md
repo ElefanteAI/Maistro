@@ -28,6 +28,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Run cartridge, English production, localization, and version-drift checks automatically on direct pushes to the sole maintained `main` branch as well as pull requests.
 - Rebound the unchanged 300-interaction Gemma desktop evidence to the response-neutral v6.9.0 runtime using the hash-verified zero-inference reassessment path.
 - Ignored the launcher's runtime PID file so running MAESTRO does not dirty a checkout.
+- Made the cross-platform Windows installer contract test independent of a Linux Tk installation while keeping native Windows packaging as the GUI-runtime proof.
 
 ## [6.8.0] — 2026-07-20
 
