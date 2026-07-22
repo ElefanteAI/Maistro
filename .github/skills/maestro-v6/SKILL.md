@@ -16,7 +16,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 
 ## 1. Current Repo Truth
 
-- System version: `6.8.0`
+- System version: `6.9.0`
 - Sole maintained branch: `main`
 - Cartridge schema still in production: `6.1.0`
 - Question bank and concept counts are dynamically discovered; read `docs/development/current-work.md` and run the current verifiers for mutable totals.

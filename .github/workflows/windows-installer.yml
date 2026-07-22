@@ -3,6 +3,11 @@ name: Windows installers
 on:
   workflow_dispatch:
     inputs:
+      require_signing:
+        description: "Fail unless Authenticode signing succeeds (use for release candidates)"
+        required: true
+        default: false
+        type: boolean
       release_tag:
         description: "Existing release tag to receive signed installers (leave blank for test artifacts only)"
         required: false
@@ -64,8 +69,9 @@ jobs:
           WINDOWS_SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
           WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
           RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+          REQUIRE_SIGNING_INPUT: ${{ inputs.require_signing }}
         run: |
-          $required = ($env:GITHUB_REF -like 'refs/tags/*') -or (-not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT))
+          $required = ($env:GITHUB_REF -like 'refs/tags/*') -or (-not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)) -or ($env:REQUIRE_SIGNING_INPUT -eq 'true')
           ./installer/windows/sign.ps1 -Path dist/Maestro.exe -RequireSignature:$required
 
       - name: Assemble architecture payload
@@ -92,8 +98,9 @@ jobs:
           WINDOWS_SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
           WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
           RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+          REQUIRE_SIGNING_INPUT: ${{ inputs.require_signing }}
         run: |
-          $required = ($env:GITHUB_REF -like 'refs/tags/*') -or (-not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT))
+          $required = ($env:GITHUB_REF -like 'refs/tags/*') -or (-not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)) -or ($env:REQUIRE_SIGNING_INPUT -eq 'true')
           ./installer/windows/sign.ps1 -Path $env:MAESTRO_SETUP -RequireSignature:$required
 
       - name: Execute packaged self-test

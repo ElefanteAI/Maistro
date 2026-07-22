@@ -42,9 +42,9 @@ Never `git push --tags`. Always push only the intended tag.
 
 Headings use em-dash (`—`) between version and date, matching existing entries. The parser also accepts hyphen (`-`). Both work; pick em-dash for new entries to match history.
 
-## Drift check on PR
+## Main and pull-request checks
 
-`.github/workflows/version-check.yml` runs `bump_version.js --check` on every PR.
+The cartridge/compiler, i18n, and version workflows run on every pull request and every direct push to `main`. This keeps the sole maintained branch observable even when no development branch is used. A failed push check does not undo the pushed commit, so do not tag from a red `main` revision.
 
 ## Release on tag
 

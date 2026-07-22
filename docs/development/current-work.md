@@ -3,7 +3,7 @@
 > **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified:** 2026-07-20
+> **Last verified:** 2026-07-22
 > **Branch:** `main`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
@@ -87,7 +87,7 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 ## Active priority
 
-Complete the remaining release proof for the branded v6.8.0 Windows x64/ARM64 distribution without changing cartridge behavior. Native packaged builds and self-tests are green; Authenticode signing and one pristine full-install/repair/uninstall pass per architecture remain before release publication.
+Prepare the branded Windows x64/ARM64 distribution as v6.9.0. The installer is a backward-compatible feature added after the immutable v6.8.0 tag, so it cannot be attached retroactively to that release. Native packaged builds and self-tests are green; automatic `main` checks, Authenticode signing, and one pristine full-install/repair/uninstall pass per architecture remain before publication.
 
 After Windows distribution is proven, return to shared Sec3 and Sec4 tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
 
@@ -122,7 +122,7 @@ The English release contract is now explicit. `npm run gate:production:en` requi
 
 Focused English acceptance passed again on 2026-07-20 against the clean current runtime: `/api/health` reported the exact worktree runtime hash, all `47` cartridge behavior hashes, Ollama availability, and `gemma3n:e2b`; an English `s3q01` start/chat advanced mastery from `0` to `1` and returned `mode: ollama` with `pedagogy_source: validated_llm`. The earlier HTTP UI smoke exposed and closed an initial-locale mismatch, so the document language, selected toggle, and no-preference browser default agree on English. The automated UI audit locks that default. No new visual-layout claim is attached to the 2026-07-20 HTTP smoke.
 
-Next resume point: configure the Windows signing secrets, produce signed builds, then run one pristine first-install/repair/uninstall pass per architecture before publishing to `v6.8.0`. Native test run `29778574231` is green at commit `339a870`: both payloads report `4,610` verified files, all `47` cartridges, matching x64/ARM64 host architecture, no missing files, and no integrity error. The downloaded test setup SHA-256 values are `f592aa293e57c5f4798ea22c383b6ad5d7727b073e4abd4699af322d42150f6c` (x64) and `08436f99eb6bbb3cd10588b2b7c04d5570ef33d6a1e26d3a93b04d5cfa3e6709` (ARM64). These test artifacts are intentionally unsigned and are not release assets.
+Next resume point: finish and verify the v6.9.0 candidate, configure the Windows signing secrets, produce signed candidate builds with `require_signing`, then run one pristine first-install/repair/uninstall pass per architecture before tagging or publishing. Native test run `29778574231` is green at commit `339a870`: both payloads report `4,610` verified files, all `47` cartridges, matching x64/ARM64 host architecture, no missing files, and no integrity error. The downloaded test setup SHA-256 values are `f592aa293e57c5f4798ea22c383b6ad5d7727b073e4abd4699af322d42150f6c` (x64) and `08436f99eb6bbb3cd10588b2b7c04d5570ef33d6a1e26d3a93b04d5cfa3e6709` (ARM64). These test artifacts are intentionally unsigned and are not release assets.
 
 Completion for the active scope means the English production gate and deterministic aggregate are green, the focused English acceptance smoke passes, current documentation matches the executable release path, and the intended branch is committed and pushed cleanly. French review and mobile evidence are explicitly outside this release claim.
 
@@ -133,7 +133,7 @@ Completion for the active scope means the English production gate and determinis
 - Exhaustive L3/L4 currency is `0/47`, but it is not an English release blocker. There are `0` registered current-runtime failures; the focused `s3q01` lazy regression passes and remains targeted diagnostic evidence rather than bank-wide proof.
 - The pilot DeepSeek credential was removed and confirmed revoked. Replacement credentials must remain local and are not an installer input.
 - Human French review is parked. Structural bilingual integrity remains mandatory, but no reviewed-French production claim is made.
-- The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its fresh full desktop core gate (`300/300`, zero hard failures, `3.33%` model-involved fallback). English model-backed latency is accepted at median `5.359 s`, p95 `9.507 s`, and max `20.745 s`; French p95 `20.811 s` remains parked future performance work. The model remains the recommended default for new local installs; existing overrides are preserved.
+- The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its fresh full desktop core gate (`300/300`, zero hard failures, `5.93%` model-involved fallback). English model-backed latency is accepted at median `5.951 s`, p95 `12.654 s`, and max `15.840 s`; French p95 `25.366 s` remains parked future performance work. The model remains the recommended default for new local installs; existing overrides are preserved.
 - Native Windows x64/ARM64 setup builds, payload integrity checks, and packaged self-tests are green. Authenticode signing secrets and pristine-machine first-install/repair/uninstall evidence are still missing, so no Windows executable release claim is valid yet.
 - Mobile portability is parked and is not a live blocker. The existing bridge prototypes and future device-evidence requirements remain preserved for an explicitly reactivated mobile phase.
 

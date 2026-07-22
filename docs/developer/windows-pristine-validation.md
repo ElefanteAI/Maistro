@@ -29,7 +29,7 @@ Run the procedure separately on native x64 and native ARM64 Windows environments
 
 ## Native CI Build Gate
 
-Run the `Windows installers` workflow manually on `main`. It builds one artifact on `windows-2022` x64 and one on `windows-11-arm` ARM64, executes the embedded `--self-test`, and emits a SHA-256 file beside each setup executable. Leave `release_tag` blank to create test artifacts only; those may be unsigned when signing secrets are unavailable. Set `release_tag` to an existing release such as `v6.8.0`, or trigger the workflow with a new tag, to require `WINDOWS_SIGNING_PFX_BASE64` and `WINDOWS_SIGNING_PFX_PASSWORD`, verify both Authenticode signatures, and attach the signed executables to that release.
+Run the `Windows installers` workflow manually on `main`. It builds one artifact on `windows-2022` x64 and one on `windows-11-arm` ARM64, executes the embedded `--self-test`, and emits a SHA-256 file beside each setup executable. For release-candidate proof, enable `require_signing` and leave `release_tag` blank. The workflow then requires `WINDOWS_SIGNING_PFX_BASE64` and `WINDOWS_SIGNING_PFX_PASSWORD`, verifies both Authenticode signatures, and produces signed artifacts without publishing them. Use those exact artifacts for the pristine-machine checks below. Supplying an existing `release_tag`, or triggering the workflow from a tag, also requires signing and attaches the builds to that release.
 
 ## Validation Steps
 
