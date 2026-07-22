@@ -29,14 +29,18 @@ Run the procedure separately on native x64 and native ARM64 Windows environments
 
 ## Native CI Build Gate
 
-Run the `Windows installers` workflow manually on `main`. It builds one artifact on `windows-2022` x64 and one on `windows-11-arm` ARM64, executes the embedded `--self-test`, and emits a SHA-256 file beside each setup executable. For release-candidate proof, enable `require_signing` and leave `release_tag` blank. The workflow then requires `WINDOWS_SIGNING_PFX_BASE64` and `WINDOWS_SIGNING_PFX_PASSWORD`, verifies both Authenticode signatures, and produces signed artifacts without publishing them. Use those exact artifacts for the pristine-machine checks below. Supplying an existing `release_tag`, or triggering the workflow from a tag, also requires signing and attaches the builds to that release.
+Run the `Windows installers` workflow manually on `main`. It builds one artifact on `windows-2022` x64 and one on `windows-11-arm` ARM64, executes the embedded `--self-test`, and emits a SHA-256 file beside each setup executable.
+
+- For a private partner test, leave `require_signing` disabled and `release_tag` blank. The artifacts are intentionally unsigned and Windows may require `More info` > `Run anyway`. This can prove first-install behavior, but it is not public-release evidence.
+- For public-release proof, enable `require_signing` and leave `release_tag` blank. The workflow then requires `WINDOWS_SIGNING_PFX_BASE64` and `WINDOWS_SIGNING_PFX_PASSWORD`, verifies both Authenticode signatures, and produces signed artifacts without publishing them. Use those exact signed artifacts for the final pristine-machine checks.
+- Supplying an existing `release_tag`, or triggering the workflow from a tag, also requires signing and attaches the builds to that release.
 
 ## Validation Steps
 
 1. Boot a pristine Windows VM.
 2. Download the x64 or ARM64 release asset matching the VM architecture and its `.sha256` file.
 3. Verify the setup SHA-256 with `Get-FileHash`.
-4. Start the graphical setup.
+4. Start the graphical setup. For an authorized unsigned partner build, use `More info` > `Run anyway` if SmartScreen blocks the first launch.
 5. Approve the UAC prompt.
 6. Wait for the five install steps to finish.
 7. Confirm the browser opens or the launcher reports `MAESTRO is running`.
@@ -87,6 +91,8 @@ Include:
 - Windows edition and version
 - whether UAC prompt appeared
 - whether UAC was approved
+- whether the build was unsigned partner-test evidence or a signed public-release candidate
+- whether SmartScreen required `More info` > `Run anyway`
 - the last completed checkpoint from `.maestro-install-summary.txt`
 - the full contents of `.maestro-launch-status.txt`
 - the last 100 lines of `.maestro-install.log`

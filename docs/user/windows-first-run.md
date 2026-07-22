@@ -7,6 +7,8 @@ This guide is for a new Windows user who wants the simplest possible MAESTRO ins
 
 ## What you do
 
+For a public signed release:
+
 1. Open the MAESTRO page on [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases).
 2. Download the x64 setup for an Intel/AMD computer, or the ARM64 setup for Windows on ARM. Windows Settings > System > About shows the system type.
 3. Double-click the downloaded setup.
@@ -16,6 +18,17 @@ This guide is for a new Windows user who wants the simplest possible MAESTRO ins
 7. If you want cloud mode, use the in-app provider/key modal after launch.
 
 That is the full first-run process.
+
+## Private partner test
+
+The current v6.9.0 partner-test installer is intentionally unsigned. Receive the setup directly from the MAESTRO maintainer. Most Intel/AMD Windows laptops use `Maestro-6.9.0-Windows-x64-Setup.exe`; Snapdragon Windows laptops use the ARM64 setup.
+
+1. Double-click the setup.
+2. If Windows displays `Windows protected your PC`, click `More info`, then `Run anyway`.
+3. When User Account Control asks for permission, click `Yes`.
+4. Keep the progress window open until MAESTRO opens in the browser.
+
+The extra Windows warning is expected for this private unsigned test. It is not acceptable for the later public release, which still requires trusted code signing. The first installation needs a reliable internet connection for Ollama and the approximately 5.6 GB local model, plus at least 15 GB of free disk space.
 
 ## Why Administrator access is required
 

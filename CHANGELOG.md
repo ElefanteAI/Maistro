@@ -29,6 +29,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Rebound the unchanged 300-interaction Gemma desktop evidence to the response-neutral v6.9.0 runtime using the hash-verified zero-inference reassessment path.
 - Ignored the launcher's runtime PID file so running MAESTRO does not dirty a checkout.
 - Made the cross-platform Windows installer contract test independent of a Linux Tk installation while keeping native Windows packaging as the GUI-runtime proof.
+- Documented the authorized unsigned partner-test path, including the expected SmartScreen override, while preserving trusted signing as a public-release requirement.
 
 ## [6.8.0] — 2026-07-20
 
