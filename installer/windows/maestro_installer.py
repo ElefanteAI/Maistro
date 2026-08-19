@@ -263,12 +263,26 @@ def self_test(report: Path) -> int:
     expected = manifest.get("architecture")
     actual = host_architecture()
     integrity_error = ""
+    engine_import_error = ""
     try:
         verify_payload(payload_root(), manifest)
     except Exception as exc:
         integrity_error = str(exc)
+    try:
+        os.environ["MAESTRO_PACKAGED_INSTALL"] = "1"
+        engine = load_install_engine(payload_root())
+        if not callable(getattr(engine, "main", None)):
+            raise RuntimeError("install.py does not expose main()")
+    except Exception as exc:
+        engine_import_error = f"{type(exc).__name__}: {exc}"
     result = {
-        "ok": not missing and expected == actual and not integrity_error and manifest.get("cartridge_count", 0) > 0,
+        "ok": (
+            not missing
+            and expected == actual
+            and not integrity_error
+            and not engine_import_error
+            and manifest.get("cartridge_count", 0) > 0
+        ),
         "version": manifest.get("maestro_version"),
         "expected_architecture": expected,
         "actual_architecture": actual,
@@ -276,6 +290,7 @@ def self_test(report: Path) -> int:
         "cartridge_count": manifest.get("cartridge_count"),
         "missing": missing,
         "integrity_error": integrity_error,
+        "engine_import_error": engine_import_error,
     }
     report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return 0 if result["ok"] else 1

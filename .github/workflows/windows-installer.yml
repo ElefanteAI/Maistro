@@ -85,6 +85,7 @@ jobs:
           pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --name $name `
             --icon installer/windows/assets/maestro.ico `
             --version-file build/windows/setup-version.txt `
+            --hidden-import urllib.request `
             --add-data "build/windows/payload;payload" `
             --add-data "installer/windows/assets;assets" `
             installer/windows/maestro_installer.py
