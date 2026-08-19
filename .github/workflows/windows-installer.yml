@@ -12,6 +12,10 @@ on:
         description: "Existing release tag to receive signed installers (leave blank for test artifacts only)"
         required: false
         type: string
+      partner_draft_tag:
+        description: "Existing private draft release to receive unsigned partner-test installers"
+        required: false
+        type: string
   push:
     tags:
       - "v*"
@@ -124,7 +128,19 @@ jobs:
           $line = "$hash  $([IO.Path]::GetFileName($env:MAESTRO_SETUP))`n"
           [IO.File]::WriteAllText("$env:MAESTRO_SETUP.sha256", $line, [Text.UTF8Encoding]::new($false))
 
+      - name: Attach unsigned installers to private draft
+        if: github.event_name == 'workflow_dispatch' && inputs.partner_draft_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARTNER_DRAFT_TAG: ${{ inputs.partner_draft_tag }}
+        run: |
+          $isDraft = gh release view $env:PARTNER_DRAFT_TAG --json isDraft --jq '.isDraft'
+          if ($isDraft -ne 'true') { throw "Unsigned installers may only be attached to a private draft release" }
+          gh release upload $env:PARTNER_DRAFT_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" --clobber
+
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'workflow_dispatch' || inputs.partner_draft_tag == ''
         with:
           name: Maestro-Windows-${{ matrix.arch }}
           path: |

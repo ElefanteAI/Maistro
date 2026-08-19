@@ -81,6 +81,9 @@ def main() -> int:
     require("WriteAllText" in workflow and "UTF8Encoding" in workflow, "checksum output must be portable UTF-8/LF")
     require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")
     require("require_signing" in workflow and "REQUIRE_SIGNING_INPUT" in workflow, "signed candidate gate missing")
+    require("partner_draft_tag" in workflow, "private partner draft delivery input missing")
+    require("Unsigned installers may only be attached to a private draft release" in workflow, "unsigned partner delivery must fail closed outside draft releases")
+    require("inputs.partner_draft_tag == ''" in workflow, "private partner delivery must bypass temporary artifact storage")
     signing = (WINDOWS / "sign.ps1").read_text(encoding="utf-8")
     require("RequireSignature" in signing and "signtool" in signing, "tagged release signing must fail closed")
 
