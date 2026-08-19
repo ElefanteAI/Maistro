@@ -88,6 +88,10 @@ def main() -> int:
     start_source = (ROOT / "start.py").read_text(encoding="utf-8")
     engine_source = (ROOT / "install.py").read_text(encoding="utf-8")
     workflow = (ROOT / ".github" / "workflows" / "windows-installer.yml").read_text(encoding="utf-8")
+    payload_builder = (WINDOWS / "build_payload.py").read_text(encoding="utf-8")
+    require('"student-engine",' in payload_builder, "Windows payload omits student-engine runtime")
+    require((ROOT / "student-engine" / "run.js").is_file(), "student-engine/run.js is missing from source")
+    require((ROOT / "student-engine" / "report.js").is_file(), "student-engine/report.js is missing from source")
     for phase in ("Node.js", "Project dependencies", "Ollama", "AI model", "Configuration", "Launch"):
         require(f'"{phase}"' in installer_source, f"GUI has no progress mapping for {phase}")
     require("MAESTRO_PACKAGED_INSTALL" in installer_source and "MAESTRO_PACKAGED_INSTALL" in engine_source, "packaged engine contract missing")
