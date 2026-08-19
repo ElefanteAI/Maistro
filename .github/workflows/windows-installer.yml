@@ -16,6 +16,20 @@ on:
         description: "Existing private draft release to receive unsigned partner-test installers"
         required: false
         type: string
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/windows-installer.yml"
+      - "installer/windows/**"
+      - "student-engine/**"
+      - "lib/runtime-contract-hash.js"
+      - "scripts/verify-windows-installer.py"
+      - "install.py"
+      - "start.py"
+      - "server.js"
+      - "package.json"
+      - "package-lock.json"
   push:
     branches:
       - main
