@@ -17,8 +17,21 @@ on:
         required: false
         type: string
   push:
+    branches:
+      - main
     tags:
       - "v*"
+    paths:
+      - ".github/workflows/windows-installer.yml"
+      - "installer/windows/**"
+      - "student-engine/**"
+      - "lib/runtime-contract-hash.js"
+      - "scripts/verify-windows-installer.py"
+      - "install.py"
+      - "start.py"
+      - "server.js"
+      - "package.json"
+      - "package-lock.json"
 
 permissions:
   contents: write

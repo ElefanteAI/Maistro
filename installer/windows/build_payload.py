@@ -26,6 +26,7 @@ PAYLOAD_FILES = [
 ]
 PAYLOAD_DIRS = [
     "lib",
+    "student-engine",
     "public",
     "data/cartridges",
     "data/certification",
