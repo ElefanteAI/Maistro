@@ -92,6 +92,16 @@ def main() -> int:
     require('"student-engine",' in payload_builder, "Windows payload omits student-engine runtime")
     require((ROOT / "student-engine" / "run.js").is_file(), "student-engine/run.js is missing from source")
     require((ROOT / "student-engine" / "report.js").is_file(), "student-engine/report.js is missing from source")
+
+    payload_spec = importlib.util.spec_from_file_location("maestro_payload_contract", WINDOWS / "build_payload.py")
+    require(payload_spec is not None and payload_spec.loader is not None, "cannot load payload builder")
+    payload_module = importlib.util.module_from_spec(payload_spec)
+    payload_spec.loader.exec_module(payload_module)
+    with tempfile.TemporaryDirectory(prefix="maestro-payload-contract-") as payload_temp:
+        payload_root = Path(payload_temp)
+        payload_module.copy_runtime_source(payload_root)
+        require((payload_root / "student-engine" / "run.js").is_file(), "Windows payload omits student-engine/run.js")
+        require((payload_root / "student-engine" / "report.js").is_file(), "Windows payload omits student-engine/report.js")
     for phase in ("Node.js", "Project dependencies", "Ollama", "AI model", "Configuration", "Launch"):
         require(f'"{phase}"' in installer_source, f"GUI has no progress mapping for {phase}")
     require("MAESTRO_PACKAGED_INSTALL" in installer_source and "MAESTRO_PACKAGED_INSTALL" in engine_source, "packaged engine contract missing")
