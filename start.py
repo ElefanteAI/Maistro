@@ -20,6 +20,7 @@ ENV_PATH = SCRIPT_DIR / ".env"
 LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
 LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
 SERVER_PID_PATH = SCRIPT_DIR / ".maestro-server.pid"
+SERVER_LOG_PATH = SCRIPT_DIR / ".maestro-server.log"
 PACKAGED_SETUP_PATH = SCRIPT_DIR / "Maestro Setup.exe"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
@@ -49,6 +50,24 @@ DEFAULT_PROVIDER_ID = (
 
 IS_WINDOWS = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
+
+
+def prepend_windows_tool_paths() -> None:
+    """Expose per-user tools installed during setup to a fresh launcher process."""
+    if not IS_WINDOWS:
+        return
+    local_app_data = Path(os.environ.get("LOCALAPPDATA", ""))
+    candidates = [
+        local_app_data / "Programs" / "Ollama",
+        SCRIPT_DIR / "runtime" / "ollama",
+    ]
+    runtime_root = SCRIPT_DIR / "runtime" / "ollama"
+    if runtime_root.exists():
+        candidates.extend(path.parent for path in runtime_root.rglob("ollama.exe"))
+    existing = os.environ.get("PATH", "")
+    os.environ["PATH"] = os.pathsep.join(
+        [*(str(path) for path in candidates if path.is_dir()), existing]
+    )
 
 
 def append_log(message: str) -> None:
@@ -381,20 +400,65 @@ def stop_existing_server(port: int) -> None:
     time.sleep(1)
 
 
-def wait_for_server(port: int, timeout_seconds: int = 15) -> bool:
+def tail_file(path: Path, lines: int = 30) -> str:
+    try:
+        return "\n".join(path.read_text(encoding="utf-8", errors="replace").splitlines()[-lines:])
+    except OSError:
+        return ""
+
+
+def wait_for_server(
+    port: int,
+    process: subprocess.Popen,
+    timeout_seconds: int = 45,
+) -> tuple[bool, str]:
     url = f"http://127.0.0.1:{port}/api/health"
-    for _ in range(timeout_seconds):
-        time.sleep(1)
-        if http_ok(url, timeout=2):
+    deadline = time.monotonic() + timeout_seconds
+    while time.monotonic() < deadline:
+        if http_ok(url, timeout=1):
+            return True, ""
+        return_code = process.poll()
+        if return_code is not None:
+            output = tail_file(SERVER_LOG_PATH)
+            details = f"server exited with code {return_code}"
+            if output:
+                details += f": {output[-1200:]}"
+            return False, details
+        time.sleep(0.25)
+    return False, f"timeout waiting for {url}"
+
+
+def open_browser(url: str) -> bool:
+    if os.environ.get("MAESTRO_SUPPRESS_BROWSER") == "1":
+        append_log(f"Browser launch suppressed for automated verification: {url}")
+        return True
+    try:
+        if webbrowser.open(url, new=2):
             return True
+    except Exception as exc:
+        append_log(f"Primary browser launch failed: {exc}")
+    if IS_WINDOWS:
+        try:
+            os.startfile(url)
+            return True
+        except Exception as exc:
+            append_log(f"Windows browser fallback failed: {exc}")
+    warn(f"Could not open the browser automatically. Open {url} yourself.")
     return False
 
 
-def open_browser(url: str) -> None:
+def stop_process(process: subprocess.Popen) -> None:
+    if process.poll() is not None:
+        return
     try:
-        webbrowser.open(url)
+        process.terminate()
+        process.wait(timeout=10)
     except Exception:
-        warn(f"Could not open the browser automatically. Open {url} yourself.")
+        try:
+            process.kill()
+            process.wait(timeout=5)
+        except Exception:
+            pass
 
 
 def start_server(port: int, env_values: Dict[str, str]) -> int:
@@ -408,12 +472,16 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
     if IS_WINDOWS:
         popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     try:
+        server_log = SERVER_LOG_PATH.open("w", encoding="utf-8")
         process = subprocess.Popen(
             ["node", "server.js"],
             cwd=str(SCRIPT_DIR),
             env=server_env,
+            stdout=server_log,
+            stderr=subprocess.STDOUT,
             **popen_kwargs,
         )
+        server_log.close()
     except OSError as exc:
         warn(f"Could not start Node.js: {exc}")
         write_launch_status("server", "blocked", str(exc))
@@ -422,19 +490,31 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
     SERVER_PID_PATH.write_text(f"{process.pid}\n", encoding="utf-8")
     try:
         url = launch_url(port, env_values)
-        if wait_for_server(port):
-            open_browser(url)
-            print()
-            ok(f"MAESTRO is running at {url}")
-            write_launch_status("server", "running", url)
-            print("  Your browser should open automatically.")
-            print("  Keep this window open while using MAESTRO.")
-            print("  Press Ctrl+C to stop the server.")
-        else:
-            warn(f"The server took too long to answer on {url}.")
-            warn("Open the URL manually and check the server output below if needed.")
-            write_launch_status("server", "blocked", f"timeout waiting for {url}")
+        ready, failure = wait_for_server(port, process)
+        if not ready:
+            warn("MAESTRO server did not start.")
+            if failure:
+                warn(failure)
+            write_launch_status("server", "blocked", failure or f"could not start {url}")
+            stop_process(process)
+            return process.returncode if process.returncode not in (None, 0) else 1
 
+        if not open_browser(url):
+            details = f"browser did not open automatically; open {url}"
+            write_launch_status("browser", "blocked", details)
+            stop_process(process)
+            return 1
+
+        print()
+        ok(f"MAESTRO is running at {url}")
+        write_launch_status("server", "running", url)
+        if os.environ.get("MAESTRO_EXIT_AFTER_READY") == "1":
+            stop_process(process)
+            return 0
+
+        print("  Your browser should open automatically.")
+        print("  Keep this window open while using MAESTRO.")
+        print("  Press Ctrl+C to stop the server.")
         print()
         try:
             return process.wait()
@@ -442,12 +522,8 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
             print()
             warn("Stopping MAESTRO...")
             write_launch_status("server", "stopping", "keyboard interrupt")
-            try:
-                process.terminate()
-                return process.wait(timeout=10)
-            except Exception:
-                process.kill()
-                return 0
+            stop_process(process)
+            return 0
     finally:
         try:
             if SERVER_PID_PATH.read_text(encoding="utf-8").strip() == str(process.pid):
@@ -461,6 +537,14 @@ def main() -> int:
     log_environment_snapshot()
     write_launch_status("launcher", "in-progress", "starting launcher")
     banner()
+    prepend_windows_tool_paths()
+
+    if os.environ.get("MAESTRO_LAUNCH_SELF_TEST") == "1":
+        env_values = {"PORT": os.environ.get("PORT", str(DEFAULT_PORT))}
+        port = parse_port(env_values["PORT"])
+        write_launch_status("launcher", "in-progress", "installed launch self-test")
+        stop_existing_server(port)
+        return start_server(port, env_values)
 
     setup_result = ensure_setup()
     if setup_result is not None:
