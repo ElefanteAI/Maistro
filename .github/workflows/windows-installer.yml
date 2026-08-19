@@ -149,7 +149,10 @@ jobs:
           if (-not $report.ok) { throw "Packaged installer self-test failed" }
           if ($report.install_scope -ne 'current-user') { throw "Packaged installer unexpectedly requires machine-wide scope" }
           if (-not [string]::IsNullOrWhiteSpace($report.launcher_import_error)) { throw "Packaged launcher self-test failed: $($report.launcher_import_error)" }
-          Write-Host "PACKAGED SELF-TEST: $($report | ConvertTo-Json -Compress)"
+          if (-not [string]::IsNullOrWhiteSpace($report.installed_launch_error)) { throw "Installed launch test failed: $($report.installed_launch_error)" }
+          if ($report.installed_launch_state -ne 'running') { throw "Installed launcher never reached running state" }
+          if ($report.installed_files -ne $report.payload_files) { throw "Installed payload file count does not match the embedded manifest" }
+          Write-Host "PACKAGED INSTALL + LAUNCH SELF-TEST: $($report | ConvertTo-Json -Compress)"
 
       - name: Write checksum
         shell: pwsh
@@ -179,7 +182,7 @@ jobs:
         run: |
           gh release view $env:DELIVERY_TAG *> $null
           if ($LASTEXITCODE -ne 0) {
-            gh release create $env:DELIVERY_TAG --draft --target $env:DELIVERY_TARGET --title "Verified Windows installer PR #${{ github.event.pull_request.number }}" --notes "Automated unsigned installer build. Both architectures run the packaged self-test before upload."
+            gh release create $env:DELIVERY_TAG --draft --target $env:DELIVERY_TARGET --title "Verified Windows installer PR #${{ github.event.pull_request.number }}" --notes "Automated unsigned installer build. Both architectures install to a clean target, start the bundled server, pass /api/health, and verify automatic browser handoff before upload."
             if ($LASTEXITCODE -ne 0) {
               Start-Sleep -Seconds 5
               gh release view $env:DELIVERY_TAG *> $null

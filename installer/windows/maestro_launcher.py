@@ -80,7 +80,7 @@ def main() -> int:
             prepend_runtime_paths(root)
             os.chdir(root)
             result = int(load_start(root).main())
-            if result:
+            if result and os.environ.get("MAESTRO_LAUNCH_SELF_TEST") != "1":
                 show_error(f"MAESTRO could not start.\n\nSee {root / '.maestro-launch.log'}")
             return result
         except Exception:
