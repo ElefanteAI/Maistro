@@ -121,6 +121,7 @@ jobs:
           $report = Get-Content $env:MAESTRO_SELF_TEST -ErrorAction Stop | ConvertFrom-Json
           if (-not $report.ok) { throw "Packaged installer self-test failed" }
           if ($report.install_scope -ne 'current-user') { throw "Packaged installer unexpectedly requires machine-wide scope" }
+          if (-not [string]::IsNullOrWhiteSpace($report.launcher_import_error)) { throw "Packaged launcher self-test failed: $($report.launcher_import_error)" }
           Write-Host "PACKAGED SELF-TEST: $($report | ConvertTo-Json -Compress)"
 
       - name: Write checksum

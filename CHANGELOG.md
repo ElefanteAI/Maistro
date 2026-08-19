@@ -34,6 +34,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Changed the graphical Windows setup to a current-user installation with no Administrator elevation, matching its Local AppData, per-user registry, shortcut, portable Node.js, and Ollama paths; the installer contract now rejects any return of the elevated build flag.
 - Prevented a successful x64 Ollama installation from being reported as failed when Windows temporarily locks the downloaded setup executable: runtime downloads now use collision-free temporary directories, cleanup retries and then defers harmlessly, and the contract reproduces both transient and persistent file locks.
 - Preserved the active installation phase and complete local Windows error text when the packaged engine fails, replacing the generic error that previously forced a separate log-transfer round trip.
+- Fixed the frozen Windows launcher omitting modules required by dynamically loaded `start.py`, which prevented `Maestro.exe` from starting with `ModuleNotFoundError: json`; the packaging contract now covers every launch-engine import and the native setup self-test executes the real packaged launcher before distribution.
 
 ## [6.8.0] — 2026-07-20
 

@@ -2,10 +2,18 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
+import re
+import shutil
 import subprocess
 import sys
+import time
 import traceback
+import typing
+import urllib.parse
+import urllib.request
+import webbrowser
 from pathlib import Path
 
 
@@ -42,9 +50,28 @@ def show_error(message: str) -> None:
         pass
 
 
+def self_test(root: Path, report: Path) -> int:
+    engine_import_error = ""
+    try:
+        engine = load_start(root)
+        if not callable(getattr(engine, "main", None)):
+            raise RuntimeError("start.py does not expose main()")
+    except Exception as exc:
+        engine_import_error = f"{type(exc).__name__}: {exc}"
+    result = {
+        "ok": not engine_import_error,
+        "engine_import_error": engine_import_error,
+    }
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    return 0 if result["ok"] else 1
+
+
 def main() -> int:
     root = application_root()
     root.mkdir(parents=True, exist_ok=True)
+    if len(sys.argv) == 3 and sys.argv[1] == "--self-test":
+        return self_test(root, Path(sys.argv[2]).resolve())
     log_path = root / ".maestro-launcher-wrapper.log"
     with log_path.open("a", encoding="utf-8") as log:
         sys.stdout = log

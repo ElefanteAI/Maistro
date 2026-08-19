@@ -84,6 +84,8 @@ def main() -> int:
         ast.parse((WINDOWS / relative).read_text(encoding="utf-8"), filename=relative)
 
     installer_source = (WINDOWS / "maestro_installer.py").read_text(encoding="utf-8")
+    launcher_source = (WINDOWS / "maestro_launcher.py").read_text(encoding="utf-8")
+    start_source = (ROOT / "start.py").read_text(encoding="utf-8")
     engine_source = (ROOT / "install.py").read_text(encoding="utf-8")
     workflow = (ROOT / ".github" / "workflows" / "windows-installer.yml").read_text(encoding="utf-8")
     for phase in ("Node.js", "Project dependencies", "Ollama", "AI model", "Configuration", "Launch"):
@@ -105,6 +107,8 @@ def main() -> int:
     require("MAESTRO_SELF_TEST" in workflow and "Test-Path" in workflow, "packaged self-test report is not fail-closed")
     require("report.install_scope -ne 'current-user'" in workflow, "native packaged self-test does not enforce current-user scope")
     require("engine_import_error" in installer_source, "packaged self-test does not import the real install engine")
+    require("launcher_import_error" in installer_source, "packaged self-test does not execute the real launcher")
+    require("PYINSTALLER_RESET_ENVIRONMENT" in installer_source, "nested frozen launcher must start with an independent PyInstaller runtime")
     require('message = f"{type(exc).__name__}: {details}"' in installer_source, "graphical installer must expose actionable engine errors")
     require("WriteAllText" in workflow and "UTF8Encoding" in workflow, "checksum output must be portable UTF-8/LF")
     require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")
@@ -114,6 +118,21 @@ def main() -> int:
     require("inputs.partner_draft_tag == ''" in workflow, "private partner delivery must bypass temporary artifact storage")
     signing = (WINDOWS / "sign.ps1").read_text(encoding="utf-8")
     require("RequireSignature" in signing and "signtool" in signing, "tagged release signing must fail closed")
+
+    def imported_modules(source: str) -> set[str]:
+        modules: set[str] = set()
+        for node in ast.walk(ast.parse(source)):
+            if isinstance(node, ast.Import):
+                modules.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                modules.add(node.module)
+        return modules
+
+    start_imports = imported_modules(start_source) - {"__future__"}
+    launcher_imports = imported_modules(launcher_source)
+    missing_launcher_imports = sorted(start_imports - launcher_imports)
+    require(not missing_launcher_imports, f"frozen launcher omits start.py imports: {', '.join(missing_launcher_imports)}")
+    require("--self-test" in launcher_source, "packaged launcher import self-test is missing")
 
     def png_dimensions(path: Path) -> tuple[int, int]:
         data = path.read_bytes()[:24]

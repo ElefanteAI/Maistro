@@ -84,6 +84,12 @@ def prepend_runtime_paths(root: Path) -> None:
     ])
 
 
+def frozen_child_environment() -> dict[str, str]:
+    environment = os.environ.copy()
+    environment["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
+    return environment
+
+
 def copy_payload(source: Path, target: Path) -> None:
     target.mkdir(parents=True, exist_ok=True)
     preserved = {
@@ -276,6 +282,7 @@ def self_test(report: Path) -> int:
     actual = host_architecture()
     integrity_error = ""
     engine_import_error = ""
+    launcher_import_error = ""
     try:
         verify_payload(payload_root(), manifest)
     except Exception as exc:
@@ -287,12 +294,34 @@ def self_test(report: Path) -> int:
             raise RuntimeError("install.py does not expose main()")
     except Exception as exc:
         engine_import_error = f"{type(exc).__name__}: {exc}"
+    launcher_report = report.with_name(f"{report.stem}-launcher.json")
+    try:
+        completed = subprocess.run(
+            [str(payload_root() / "Maestro.exe"), "--self-test", str(launcher_report)],
+            env=frozen_child_environment(),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=60,
+            check=False,
+        )
+        if completed.returncode != 0:
+            raise RuntimeError(f"Maestro.exe self-test exited with code {completed.returncode}")
+        if not launcher_report.is_file():
+            raise RuntimeError("Maestro.exe did not write its self-test report")
+        launcher_result = json.loads(launcher_report.read_text(encoding="utf-8"))
+        if not launcher_result.get("ok"):
+            raise RuntimeError(launcher_result.get("engine_import_error") or "launcher engine import failed")
+    except Exception as exc:
+        launcher_import_error = f"{type(exc).__name__}: {exc}"
+    finally:
+        launcher_report.unlink(missing_ok=True)
     result = {
         "ok": (
             not missing
             and expected == actual
             and not integrity_error
             and not engine_import_error
+            and not launcher_import_error
             and manifest.get("cartridge_count", 0) > 0
         ),
         "version": manifest.get("maestro_version"),
@@ -304,6 +333,7 @@ def self_test(report: Path) -> int:
         "missing": missing,
         "integrity_error": integrity_error,
         "engine_import_error": engine_import_error,
+        "launcher_import_error": launcher_import_error,
     }
     report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return 0 if result["ok"] else 1
@@ -531,6 +561,7 @@ class InstallerUI:
         subprocess.Popen(
             [str(self.target / "Maestro.exe")],
             cwd=self.target,
+            env=frozen_child_environment(),
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
 
