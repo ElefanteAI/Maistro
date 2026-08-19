@@ -5,6 +5,7 @@ import ast
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import struct
 import sys
@@ -38,6 +39,22 @@ def load_installer_contract_module():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def load_install_engine_contract_module():
+    previous = os.environ.get("MAESTRO_PACKAGED_INSTALL")
+    os.environ["MAESTRO_PACKAGED_INSTALL"] = "1"
+    try:
+        spec = importlib.util.spec_from_file_location("maestro_install_engine_contract", ROOT / "install.py")
+        require(spec is not None and spec.loader is not None, "cannot load shared install engine")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+    finally:
+        if previous is None:
+            os.environ.pop("MAESTRO_PACKAGED_INSTALL", None)
+        else:
+            os.environ["MAESTRO_PACKAGED_INSTALL"] = previous
 
 
 def main() -> int:
@@ -82,10 +99,13 @@ def main() -> int:
     require("LOCALAPPDATA" in installer_source and "HKEY_CURRENT_USER" in installer_source, "Windows installer must use user-owned paths and registration")
     require("if IS_WINDOWS and not PACKAGED_INSTALL and not is_windows_admin():" in engine_source, "packaged install engine must allow standard Windows users")
     require('asset.get("install_scope") not in {"current-user", "embedded"}' in engine_source, "Ollama runtime scope is not enforced")
+    require("tempfile.mkdtemp" in engine_source, "Ollama downloads must use a collision-free temporary directory")
+    require('wait_for_command("ollama")' in engine_source, "x64 Ollama installation must wait for the per-user command to become available")
     require("--hidden-import urllib.request" in workflow, "packaged engine urllib.request import is not bundled")
     require("MAESTRO_SELF_TEST" in workflow and "Test-Path" in workflow, "packaged self-test report is not fail-closed")
     require("report.install_scope -ne 'current-user'" in workflow, "native packaged self-test does not enforce current-user scope")
     require("engine_import_error" in installer_source, "packaged self-test does not import the real install engine")
+    require('message = f"{type(exc).__name__}: {details}"' in installer_source, "graphical installer must expose actionable engine errors")
     require("WriteAllText" in workflow and "UTF8Encoding" in workflow, "checksum output must be portable UTF-8/LF")
     require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")
     require("require_signing" in workflow and "REQUIRE_SIGNING_INPUT" in workflow, "signed candidate gate missing")
@@ -136,6 +156,29 @@ def main() -> int:
             pass
         else:
             raise AssertionError("payload tampering was not rejected")
+
+    engine = load_install_engine_contract_module()
+    engine.time.sleep = lambda _: None
+
+    class LockedDownload:
+        name = "ollama-test.exe"
+
+        def __init__(self, locked_attempts: int) -> None:
+            self.locked_attempts = locked_attempts
+            self.calls = 0
+
+        def unlink(self, missing_ok: bool = False) -> None:
+            self.calls += 1
+            if self.calls <= self.locked_attempts:
+                raise PermissionError("file is still in use")
+
+    released = LockedDownload(locked_attempts=1)
+    require(engine.remove_temporary_download(released, attempts=2, delay=0), "temporary Ollama cleanup did not retry a transient Windows lock")
+    warnings: list[str] = []
+    engine.warn = warnings.append
+    locked = LockedDownload(locked_attempts=2)
+    require(not engine.remove_temporary_download(locked, attempts=2, delay=0), "persistent temporary-file lock must be deferred")
+    require(bool(warnings), "deferred temporary-file cleanup must be logged as a warning")
 
     print(f"WINDOWS INSTALLER CONTRACT: GREEN (MAESTRO {package['version']}; x64 + ARM64)")
     return 0

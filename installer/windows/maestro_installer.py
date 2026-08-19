@@ -157,7 +157,18 @@ def run_engine(target: Path) -> int:
         except BaseException as exc:
             traceback.print_exc(file=log)
             if module is not None:
-                module.write_status("install", "blocked", f"Unexpected installer error: {type(exc).__name__}")
+                phase = next(
+                    (
+                        name
+                        for name in reversed(module.PHASE_ORDER)
+                        if module.PHASE_STATE.get(name, ("pending", ""))[0] == "in-progress"
+                    ),
+                    "install",
+                )
+                details = str(exc).strip() or "No error details were provided."
+                message = f"{type(exc).__name__}: {details}"
+                module.write_status(phase, "blocked", message)
+                module.set_phase_state(phase, "blocked", message)
             return 1
 
 

@@ -69,6 +69,7 @@ The installer writes these files under `%LOCALAPPDATA%\Programs\Maestro`:
 - `.maestro-install-status.txt`
 - `.maestro-install-summary.txt`
 - `.maestro-install.log`
+- `.maestro-installer-engine.log`
 - `.maestro-launch-status.txt`
 - `.maestro-launch.log`
 
@@ -89,9 +90,10 @@ The install succeeded when:
 Read these files first:
 
 1. `.maestro-install-summary.txt`
-2. `.maestro-install.log`
-3. `.maestro-launch-status.txt`
-4. `.maestro-launch.log`
+2. `.maestro-installer-engine.log`
+3. `.maestro-install.log`
+4. `.maestro-launch-status.txt`
+5. `.maestro-launch.log`
 
 For a clean validation on a fresh Windows machine or VM, use [docs/developer/windows-pristine-validation.md](../developer/windows-pristine-validation.md).
 

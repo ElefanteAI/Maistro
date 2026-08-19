@@ -459,6 +459,16 @@ def command_exists(name: str) -> bool:
     return shutil.which(name) is not None
 
 
+def wait_for_command(name: str, timeout: int = 60) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        refresh_windows_path()
+        if command_exists(name):
+            return True
+        time.sleep(1)
+    return False
+
+
 def is_windows_admin() -> bool:
     if not IS_WINDOWS:
         return True
@@ -552,6 +562,21 @@ def download_verified_asset(asset: dict, destination: Path, phase: str) -> None:
             f"Downloaded {destination.name} failed its integrity check.",
             f"Expected SHA-256 {expected}; received {actual}.",
         )
+
+
+def remove_temporary_download(path: Path, attempts: int = 8, delay: float = 0.5) -> bool:
+    for attempt in range(attempts):
+        try:
+            path.unlink(missing_ok=True)
+            return True
+        except PermissionError:
+            if attempt + 1 < attempts:
+                time.sleep(delay)
+        except OSError as exc:
+            warn(f"Temporary installer cleanup was deferred: {exc}")
+            return False
+    warn(f"Windows is still using temporary installer {path.name}; cleanup was deferred.")
+    return False
 
 
 def windows_architecture() -> str:
@@ -811,7 +836,7 @@ def ensure_ollama(provider: str) -> None:
             asset = runtime["ollama"]["assets"][arch]
             if asset.get("install_scope") not in {"current-user", "embedded"}:
                 fail("The selected Ollama runtime is not approved for a standard-user installation.")
-            temp_root = Path(tempfile.gettempdir()) / "maestro-runtime"
+            temp_root = Path(tempfile.mkdtemp(prefix=f"maestro-ollama-{arch}-"))
             suffix = ".exe" if asset["kind"] == "installer" else ".zip"
             download_path = temp_root / f"ollama-{runtime['ollama']['version']}-{arch}{suffix}"
             info(f"Downloading Ollama {runtime['ollama']['version']} for Windows {arch}...")
@@ -822,9 +847,8 @@ def ensure_ollama(provider: str) -> None:
                     [str(download_path), "/VERYSILENT", "/NORESTART", "/SUPPRESSMSGBOXES"],
                     "Installing Ollama for the current user",
                 )
-                download_path.unlink(missing_ok=True)
-                refresh_windows_path()
-                if not success or not command_exists("ollama"):
+                remove_temporary_download(download_path)
+                if not success or not wait_for_command("ollama"):
                     fail("Ollama installation failed.", "Rerun MAESTRO Setup to repair the installation.")
             else:
                 runtime_root = SCRIPT_DIR / "runtime" / "ollama"
@@ -833,7 +857,7 @@ def ensure_ollama(provider: str) -> None:
                 runtime_root.mkdir(parents=True)
                 with zipfile.ZipFile(download_path) as archive:
                     archive.extractall(runtime_root)
-                download_path.unlink(missing_ok=True)
+                remove_temporary_download(download_path)
                 candidates = list(runtime_root.rglob("ollama.exe"))
                 if not candidates:
                     fail("The Ollama ARM64 archive has an unexpected layout.")

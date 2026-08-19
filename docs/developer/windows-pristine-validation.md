@@ -56,6 +56,7 @@ Collect these files from `%LOCALAPPDATA%\Programs\Maestro` after the run:
 - `.maestro-install-status.txt`
 - `.maestro-install-summary.txt`
 - `.maestro-install.log`
+- `.maestro-installer-engine.log`
 - `.maestro-launch-status.txt`
 - `.maestro-launch.log`
 - `.env`
@@ -82,9 +83,10 @@ The run passes if all of these are true:
 If the run fails, inspect in this order:
 
 1. `.maestro-install-summary.txt`
-2. `.maestro-install.log`
-3. `.maestro-launch-status.txt`
-4. `.maestro-launch.log`
+2. `.maestro-installer-engine.log`
+3. `.maestro-install.log`
+4. `.maestro-launch-status.txt`
+5. `.maestro-launch.log`
 
 ## What To Record In A Bug Report
 
