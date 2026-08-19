@@ -53,6 +53,8 @@ def main() -> int:
         for arch, asset in runtime[family]["assets"].items():
             require(asset["url"].startswith("https://"), f"{family}/{arch} URL must use HTTPS")
             require(bool(sha_pattern.fullmatch(asset["sha256"])), f"{family}/{arch} SHA-256 is invalid")
+    for arch, asset in runtime["ollama"]["assets"].items():
+        require(asset.get("install_scope") in {"current-user", "embedded"}, f"ollama/{arch} is not approved for standard-user installation")
     require(bool(sha_pattern.fullmatch(runtime["model"]["expected_digest"])), "model digest is invalid")
 
     for relative in (
@@ -74,9 +76,15 @@ def main() -> int:
     require("if PACKAGED_INSTALL:" in engine_source and "return _PlainConsole" in engine_source, "packaged engine must not bootstrap Python packages")
     require("47 cartridges" not in installer_source, "graphical installer must derive the cartridge count from its payload")
     require("windows-11-arm" in workflow and "windows-2022" in workflow, "native x64/ARM64 build matrix missing")
-    require("--uac-admin" in workflow and "--self-test" in workflow, "Windows setup elevation/self-test missing")
+    require("--uac-admin" not in workflow, "per-user Windows setup must not request Administrator elevation")
+    require("--self-test" in workflow, "Windows setup self-test missing")
+    require('INSTALL_SCOPE = "current-user"' in installer_source, "Windows installer scope must remain per-user")
+    require("LOCALAPPDATA" in installer_source and "HKEY_CURRENT_USER" in installer_source, "Windows installer must use user-owned paths and registration")
+    require("if IS_WINDOWS and not PACKAGED_INSTALL and not is_windows_admin():" in engine_source, "packaged install engine must allow standard Windows users")
+    require('asset.get("install_scope") not in {"current-user", "embedded"}' in engine_source, "Ollama runtime scope is not enforced")
     require("--hidden-import urllib.request" in workflow, "packaged engine urllib.request import is not bundled")
     require("MAESTRO_SELF_TEST" in workflow and "Test-Path" in workflow, "packaged self-test report is not fail-closed")
+    require("report.install_scope -ne 'current-user'" in workflow, "native packaged self-test does not enforce current-user scope")
     require("engine_import_error" in installer_source, "packaged self-test does not import the real install engine")
     require("WriteAllText" in workflow and "UTF8Encoding" in workflow, "checksum output must be portable UTF-8/LF")
     require("WINDOWS_SIGNING_PFX_BASE64" in workflow and "sign.ps1" in workflow, "Authenticode signing gate missing")

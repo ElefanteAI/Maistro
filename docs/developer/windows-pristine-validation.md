@@ -11,7 +11,7 @@ Prove that a first-time Windows user can:
 
 - download the correct native MAESTRO setup
 - run the graphical installer
-- approve UAC
+- complete setup from a standard non-admin account without elevation
 - complete the install without manual repair
 - launch MAESTRO successfully
 
@@ -26,6 +26,7 @@ Run the procedure separately on native x64 and native ARM64 Windows environments
 - no MAESTRO-specific environment variables
 - default PowerShell execution policy
 - standard Windows Defender and UAC enabled
+- a standard user account with no Administrator credentials available
 
 ## Native CI Build Gate
 
@@ -41,7 +42,7 @@ Run the `Windows installers` workflow manually on `main`. It builds one artifact
 2. Download the x64 or ARM64 release asset matching the VM architecture and its `.sha256` file.
 3. Verify the setup SHA-256 with `Get-FileHash`.
 4. Start the graphical setup. For an authorized unsigned partner build, use `More info` > `Run anyway` if SmartScreen blocks the first launch.
-5. Approve the UAC prompt.
+5. Confirm no Administrator credential or elevation prompt appears.
 6. Wait for the five install steps to finish.
 7. Confirm the browser opens or the launcher reports `MAESTRO is running`.
 8. Confirm the desktop and Start menu shortcuts launch the installed app.
@@ -66,6 +67,7 @@ If the install fails before launch, the first four files are still required.
 The run passes if all of these are true:
 
 - the native graphical setup completed without manual repair steps
+- installation, repair, and uninstall completed as the standard user without elevation
 - `.maestro-install-summary.txt` shows the installer checkpoints completed
 - `.maestro-launch-status.txt` shows `state=running`
 - MAESTRO is reachable at `http://localhost:3001`
@@ -89,8 +91,7 @@ If the run fails, inspect in this order:
 Include:
 
 - Windows edition and version
-- whether UAC prompt appeared
-- whether UAC was approved
+- whether an unexpected Administrator or UAC prompt appeared
 - whether the build was unsigned partner-test evidence or a signed public-release candidate
 - whether SmartScreen required `More info` > `Run anyway`
 - the last completed checkpoint from `.maestro-install-summary.txt`

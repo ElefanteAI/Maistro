@@ -809,6 +809,8 @@ def ensure_ollama(provider: str) -> None:
             runtime = load_windows_runtime_manifest()
             arch = windows_architecture()
             asset = runtime["ollama"]["assets"][arch]
+            if asset.get("install_scope") not in {"current-user", "embedded"}:
+                fail("The selected Ollama runtime is not approved for a standard-user installation.")
             temp_root = Path(tempfile.gettempdir()) / "maestro-runtime"
             suffix = ".exe" if asset["kind"] == "installer" else ".zip"
             download_path = temp_root / f"ollama-{runtime['ollama']['version']}-{arch}{suffix}"
@@ -816,7 +818,10 @@ def ensure_ollama(provider: str) -> None:
             download_verified_asset(asset, download_path, "Ollama")
 
             if asset["kind"] == "installer":
-                success = run_live([str(download_path), "/SILENT"], "Installing Ollama")
+                success = run_live(
+                    [str(download_path), "/VERYSILENT", "/NORESTART", "/SUPPRESSMSGBOXES"],
+                    "Installing Ollama for the current user",
+                )
                 download_path.unlink(missing_ok=True)
                 refresh_windows_path()
                 if not success or not command_exists("ollama"):
@@ -1075,7 +1080,7 @@ def main() -> None:
     if sys.version_info < MIN_PYTHON:
         fail(f"Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]}+ is required.")
 
-    if IS_WINDOWS and not is_windows_admin():
+    if IS_WINDOWS and not PACKAGED_INSTALL and not is_windows_admin():
         fail(
             "Administrator privileges are required on Windows for the one-click installer.",
             'Run install.bat and approve the UAC prompt, or right-click install.bat and choose "Run as administrator".',

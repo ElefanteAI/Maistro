@@ -20,6 +20,7 @@ from tkinter import messagebox, ttk
 
 PRODUCT = "MAESTRO"
 PUBLISHER = "ElefanteAI"
+INSTALL_SCOPE = "current-user"
 INK = "#1A201A"
 MUTED = "#5C665C"
 TEAL = "#146B62"
@@ -284,6 +285,7 @@ def self_test(report: Path) -> int:
             and manifest.get("cartridge_count", 0) > 0
         ),
         "version": manifest.get("maestro_version"),
+        "install_scope": INSTALL_SCOPE,
         "expected_architecture": expected,
         "actual_architecture": actual,
         "payload_files": len(manifest.get("files", [])),
@@ -361,7 +363,7 @@ class InstallerUI:
         self.status.pack(fill="x")
         self.detail = tk.Label(
             right,
-            text="Internet connection and approximately 12 GB of free disk space are required.",
+            text="Installs for your Windows account only. No administrator password is required. Internet and approximately 12 GB of free space are required.",
             bg=PAPER,
             fg=MUTED,
             justify="left",

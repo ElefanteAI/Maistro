@@ -12,10 +12,9 @@ For a public signed release:
 1. Open the MAESTRO page on [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases).
 2. Download the x64 setup for an Intel/AMD computer, or the ARM64 setup for Windows on ARM. Windows Settings > System > About shows the system type.
 3. Double-click the downloaded setup.
-4. When Windows shows the User Account Control prompt, click `Yes`.
-5. Keep the MAESTRO progress window open. The model download is the longest stage.
-6. MAESTRO opens in your browser when installation is complete.
-7. If you want cloud mode, use the in-app provider/key modal after launch.
+4. Keep the MAESTRO progress window open. The model download is the longest stage.
+5. MAESTRO opens in your browser when installation is complete.
+6. If you want cloud mode, use the in-app provider/key modal after launch.
 
 That is the full first-run process.
 
@@ -25,20 +24,19 @@ The current v6.9.0 partner-test installer is intentionally unsigned. Receive the
 
 1. Double-click the setup.
 2. If Windows displays `Windows protected your PC`, click `More info`, then `Run anyway`.
-3. When User Account Control asks for permission, click `Yes`.
-4. Keep the progress window open until MAESTRO opens in the browser.
+3. Keep the progress window open until MAESTRO opens in the browser.
 
 The extra Windows warning is expected for this private unsigned test. It is not acceptable for the later public release, which still requires trusted code signing. The first installation needs a reliable internet connection for Ollama and the approximately 5.6 GB local model, plus at least 15 GB of free disk space.
 
-## Why Administrator access is required
+## No Administrator access required
 
-On Windows, the installer may need to install or repair:
+The graphical setup installs only for the current Windows account:
 
-- the bundled Node.js runtime
-- Ollama
-- local application and shortcut registration
+- MAESTRO and its bundled Node.js runtime go under `%LOCALAPPDATA%\Programs\Maestro`
+- Ollama uses its supported per-user Windows installation
+- shortcuts and uninstall registration belong to the current user
 
-For that reason, the installer must run with Administrator privileges.
+The supported setup must not request an Administrator password. SmartScreen approval for an unsigned private test is separate from Administrator access.
 
 ## What MAESTRO installs for you
 
@@ -97,7 +95,7 @@ Read these files first:
 
 For a clean validation on a fresh Windows machine or VM, use [docs/developer/windows-pristine-validation.md](../developer/windows-pristine-validation.md).
 
-If setup does not continue past UAC, close it, right-click the downloaded setup, and choose `Run as administrator`.
+If setup asks for an Administrator password, stop and report the installer filename. The supported per-user setup should not request elevation.
 
 ## Future launches
 

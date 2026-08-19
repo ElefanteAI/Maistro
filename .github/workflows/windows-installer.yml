@@ -86,7 +86,8 @@ jobs:
         run: |
           $version = (Get-Content package.json | ConvertFrom-Json).version
           $name = "Maestro-$version-Windows-${{ matrix.arch }}-Setup"
-          pyinstaller --noconfirm --clean --onefile --windowed --uac-admin --name $name `
+          # Keep PyInstaller's default asInvoker manifest: MAESTRO is a per-user install.
+          pyinstaller --noconfirm --clean --onefile --windowed --name $name `
             --icon installer/windows/assets/maestro.ico `
             --version-file build/windows/setup-version.txt `
             --hidden-import urllib.request `
@@ -119,6 +120,7 @@ jobs:
           if (-not (Test-Path $env:MAESTRO_SELF_TEST -PathType Leaf)) { throw "Packaged installer did not write its self-test report" }
           $report = Get-Content $env:MAESTRO_SELF_TEST -ErrorAction Stop | ConvertFrom-Json
           if (-not $report.ok) { throw "Packaged installer self-test failed" }
+          if ($report.install_scope -ne 'current-user') { throw "Packaged installer unexpectedly requires machine-wide scope" }
           Write-Host "PACKAGED SELF-TEST: $($report | ConvertTo-Json -Compress)"
 
       - name: Write checksum
