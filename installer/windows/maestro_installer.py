@@ -7,8 +7,10 @@ import os
 import platform
 import re
 import shutil
+import socket
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import traceback
@@ -274,15 +276,37 @@ def uninstall(target: Path) -> int:
     return 0
 
 
+def read_status_file(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            values[key] = value
+    return values
+
+
 def self_test(report: Path) -> int:
     manifest = load_payload_manifest()
-    required = ["server.js", "install.py", "start.py", "Maestro.exe", "runtime/node/node.exe"]
+    required = [
+        "server.js",
+        "install.py",
+        "start.py",
+        "Maestro.exe",
+        "runtime/node/node.exe",
+        "student-engine/run.js",
+        "student-engine/report.js",
+    ]
     missing = [name for name in required if not (payload_root() / name).exists()]
     expected = manifest.get("architecture")
     actual = host_architecture()
     integrity_error = ""
     engine_import_error = ""
     launcher_import_error = ""
+    installed_launch_error = ""
+    installed_launch_state = ""
+    installed_files = 0
     try:
         verify_payload(payload_root(), manifest)
     except Exception as exc:
@@ -315,6 +339,60 @@ def self_test(report: Path) -> int:
         launcher_import_error = f"{type(exc).__name__}: {exc}"
     finally:
         launcher_report.unlink(missing_ok=True)
+
+    try:
+        with tempfile.TemporaryDirectory(
+            prefix="maestro-installed-launch-",
+            ignore_cleanup_errors=True,
+        ) as temp_value:
+            installed_root = Path(temp_value) / "Maestro"
+            copy_payload(payload_root(), installed_root)
+            verify_payload(installed_root, manifest)
+            installed_files = sum(
+                1 for entry in manifest.get("files", [])
+                if (installed_root / entry["path"]).is_file()
+            )
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as reservation:
+                reservation.bind(("127.0.0.1", 0))
+                port = reservation.getsockname()[1]
+            launch_environment = frozen_child_environment()
+            launch_environment.update({
+                "MAESTRO_LAUNCH_SELF_TEST": "1",
+                "MAESTRO_SUPPRESS_BROWSER": "1",
+                "MAESTRO_EXIT_AFTER_READY": "1",
+                "PORT": str(port),
+            })
+            completed = subprocess.run(
+                [str(installed_root / "Maestro.exe")],
+                cwd=str(installed_root),
+                env=launch_environment,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=120,
+                check=False,
+            )
+            status = read_status_file(installed_root / ".maestro-launch-status.txt")
+            installed_launch_state = status.get("state", "")
+            if completed.returncode != 0:
+                details = status.get("details", "")
+                server_log = installed_root / ".maestro-server.log"
+                tail = ""
+                if server_log.is_file():
+                    tail = "\n".join(
+                        server_log.read_text(encoding="utf-8", errors="replace").splitlines()[-20:]
+                    )
+                raise RuntimeError(
+                    f"installed Maestro.exe exited with code {completed.returncode}: "
+                    f"{details or tail or 'no launch details'}"
+                )
+            if installed_launch_state != "running":
+                raise RuntimeError(
+                    "installed launcher never reached running state: "
+                    + (status.get("details") or installed_launch_state or "no status")
+                )
+    except Exception as exc:
+        installed_launch_error = f"{type(exc).__name__}: {exc}"
+
     result = {
         "ok": (
             not missing
@@ -322,6 +400,7 @@ def self_test(report: Path) -> int:
             and not integrity_error
             and not engine_import_error
             and not launcher_import_error
+            and not installed_launch_error
             and manifest.get("cartridge_count", 0) > 0
         ),
         "version": manifest.get("maestro_version"),
@@ -329,11 +408,14 @@ def self_test(report: Path) -> int:
         "expected_architecture": expected,
         "actual_architecture": actual,
         "payload_files": len(manifest.get("files", [])),
+        "installed_files": installed_files,
         "cartridge_count": manifest.get("cartridge_count"),
         "missing": missing,
         "integrity_error": integrity_error,
         "engine_import_error": engine_import_error,
         "launcher_import_error": launcher_import_error,
+        "installed_launch_state": installed_launch_state,
+        "installed_launch_error": installed_launch_error,
     }
     report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return 0 if result["ok"] else 1
@@ -345,6 +427,8 @@ class InstallerUI:
         self.version = self.manifest["maestro_version"]
         self.target = default_install_root()
         self.engine: subprocess.Popen | None = None
+        self.launch_process: subprocess.Popen | None = None
+        self.launch_started = 0.0
         self.installing = False
         self.last_phase = ""
 
@@ -469,6 +553,7 @@ class InstallerUI:
         try:
             verify_payload(payload_root(), self.manifest)
             copy_payload(payload_root(), self.target)
+            verify_payload(self.target, self.manifest)
             command = [sys.executable, "--engine", "--target", str(self.target)]
             self.engine = subprocess.Popen(
                 command,
@@ -550,20 +635,76 @@ class InstallerUI:
     def complete(self) -> None:
         self.progress["value"] = 100
         self.percent.configure(text="100%")
-        self.title.configure(text="MAESTRO is ready")
-        self.status.configure(text="Installation completed successfully.")
-        self.detail.configure(text="MAESTRO will open in your browser. Use the desktop shortcut for future launches.")
-        self.install_button.configure(text="Launch MAESTRO", state="normal", command=self.launch)
+        self.title.configure(text="Starting MAESTRO")
+        self.status.configure(text="Installation completed. Starting the local server...")
+        self.detail.configure(text="Your browser will open automatically when MAESTRO is ready.")
+        self.install_button.configure(text="Starting...", state="disabled")
         self.cancel_button.configure(text="Close")
         self.launch()
 
     def launch(self) -> None:
-        subprocess.Popen(
-            [str(self.target / "Maestro.exe")],
-            cwd=self.target,
-            env=frozen_child_environment(),
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        if self.launch_process is not None and self.launch_process.poll() is None:
+            return
+        try:
+            self.launch_started = time.time()
+            self.launch_process = subprocess.Popen(
+                [str(self.target / "Maestro.exe")],
+                cwd=self.target,
+                env=frozen_child_environment(),
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            threading.Thread(target=self._monitor_launch, daemon=True).start()
+        except Exception as exc:
+            self.fail(f"MAESTRO was installed but could not be launched: {exc}")
+
+    def _monitor_launch(self) -> None:
+        status_path = self.target / ".maestro-launch-status.txt"
+        for _ in range(240):
+            time.sleep(0.5)
+            status = {}
+            try:
+                if status_path.is_file() and status_path.stat().st_mtime >= self.launch_started:
+                    status = read_status_file(status_path)
+            except OSError:
+                status = {}
+            state = status.get("state", "")
+            if state == "running":
+                url = status.get("details", "MAESTRO is ready.")
+                self.root.after(0, lambda value=url: self._launch_succeeded(value))
+                return
+            if state == "blocked":
+                details = status.get("details", "No launch details were provided.")
+                self.root.after(
+                    0,
+                    lambda value=details: self.fail(f"MAESTRO was installed but did not start: {value}"),
+                )
+                return
+            if self.launch_process is not None:
+                result = self.launch_process.poll()
+                if result is not None:
+                    self.root.after(
+                        0,
+                        lambda value=result: self.fail(
+                            f"MAESTRO was installed but its launcher exited with code {value}. "
+                            f"See {self.target / '.maestro-launch.log'}"
+                        ),
+                    )
+                    return
+        self.root.after(
+            0,
+            lambda: self.fail(
+                f"MAESTRO was installed but did not become ready. "
+                f"See {self.target / '.maestro-launch.log'}"
+            ),
         )
+
+    def _launch_succeeded(self, url: str) -> None:
+        self.installing = False
+        self.title.configure(text="MAESTRO is open")
+        self.status.configure(text="The local server is running and your browser has opened.")
+        self.detail.configure(text=url)
+        self.install_button.configure(text="Running", state="disabled")
+        self.root.after(1800, self.root.destroy)
 
     def fail(self, message: str) -> None:
         self.progress.stop()
