@@ -169,8 +169,27 @@ jobs:
           if ($isDraft -ne 'true') { throw "Unsigned installers may only be attached to a private draft release" }
           gh release upload $env:PARTNER_DRAFT_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" --clobber
 
+      - name: Publish verified PR installer to draft release
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELIVERY_TAG: windows-installer-pr-${{ github.event.pull_request.number }}
+          DELIVERY_TARGET: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh release view $env:DELIVERY_TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:DELIVERY_TAG --draft --target $env:DELIVERY_TARGET --title "Verified Windows installer PR #${{ github.event.pull_request.number }}" --notes "Automated unsigned installer build. Both architectures run the packaged self-test before upload."
+            if ($LASTEXITCODE -ne 0) {
+              Start-Sleep -Seconds 5
+              gh release view $env:DELIVERY_TAG *> $null
+              if ($LASTEXITCODE -ne 0) { throw "Could not create or find draft delivery release" }
+            }
+          }
+          gh release upload $env:DELIVERY_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" $env:MAESTRO_SELF_TEST --clobber
+
       - uses: actions/upload-artifact@v4
-        if: github.event_name != 'workflow_dispatch' || inputs.partner_draft_tag == ''
+        if: github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.partner_draft_tag == '')
         with:
           name: Maestro-Windows-${{ matrix.arch }}
           path: |
