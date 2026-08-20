@@ -7,7 +7,7 @@ const RUNTIME_CONTRACT_SHA256 = runtimeContractSha256();
 import express from 'express';
 import cors from 'cors';
 import { randomBytes, timingSafeEqual } from 'crypto';
-import { mkdir, readdir, readFile, rename, unlink, writeFile, stat } from 'fs/promises';
+import { mkdir, readdir, readFile, rename, writeFile, stat } from 'fs/promises';
 import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
@@ -916,17 +916,6 @@ async function writeInsightSnapshot(snapshot) {
 async function readInsightSnapshot(sessionId, cartridgeId) {
   const raw = await readFile(insightSnapshotPath(sessionId, cartridgeId), 'utf-8');
   return JSON.parse(raw);
-}
-
-async function deleteInsightSnapshot(sessionId, cartridgeId) {
-  if (!SESSION_INSIGHTS_ENABLED) return false;
-  try {
-    await unlink(insightSnapshotPath(sessionId, cartridgeId));
-    return true;
-  } catch (err) {
-    if (err.code === 'ENOENT') return false;
-    throw err;
-  }
 }
 
 function summarizeInsightSnapshot(snapshot) {
@@ -2493,13 +2482,6 @@ app.post('/api/start', async (req, res) => {
     session_complete: session.litCount === session.totalConcepts,
     resumed,
     resumed_from_snapshot: resumedFromSnapshot,
-    session_started: Boolean(
-      resumed
-      && (
-        Number(session.analytics?.turns) > 0
-        || session.history.some(entry => entry.role === 'user')
-      )
-    ),
     diagram: diagram.value,
     diagram_visible: cart.diagram_visible ?? true,
     concept_tag: r(cart.concept_tag),
@@ -2520,20 +2502,11 @@ app.post('/api/start', async (req, res) => {
   sendStudentTurnResponse(req, res, startPayload);
 });
 
-// Reset session. With purge=1 the matching counter-only snapshot is removed too.
-app.post('/api/reset/:id', async (req, res) => {
+// Reset session
+app.post('/api/reset/:id', (req, res) => {
   const sid = req.query.session_id || 'default';
   sessions.delete(sessionKey(sid, req.params.id));
-  let purged = false;
-  if (req.query.purge === '1' || req.query.purge === 'true') {
-    try {
-      purged = await deleteInsightSnapshot(sid, req.params.id);
-    } catch (err) {
-      console.error('Session snapshot purge failed:', err.message);
-      return res.status(500).json({ error: 'Session snapshot purge failed' });
-    }
-  }
-  res.json({ ok: true, purged });
+  res.json({ ok: true });
 });
 
 // Tutor action plane: pause/resume a live session.
