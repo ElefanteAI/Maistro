@@ -19,10 +19,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 - Added a bilingual local welcome guide and FAQ covering privacy boundaries, the cartridge/graph core, current release evidence, diagnostic personas, tutor support signals, and the independent use of public Québec mathematics resources.
 - Added the MAESTRO Lens to Tutor View. It uses authenticated, transcript-free server insights to explain what the student evidenced, why the teaching move fits, what to watch next, and the four-step observe–verify–respond–re-check recipe.
+- Expanded the product guide with the exact turn loop, repair and phantom-session recovery, shipped capability boundaries, and a navigable installer-side guide grounded in current evidence.
 
 ### Changed
 
 - Reworked the Windows setup into a phase-aware guided experience with useful explanations, visible help, model-download context, and restrained Italian humour.
+- Replaced the ornamental Windows branding with a minimalist geometric MAESTRO mark, warm-paper single-canvas setup, compact six-stage rail, and `© 2026 LUMIA&SUBIABRE` product identity.
 - Exposed the Student / Tutor switch for an authenticated local owner launch while keeping tutor-only APIs protected.
 - Made repairs upgrade-safe: detect prior registered install roots, stop only MAESTRO-owned launcher/Python/Node processes, archive transient runtime traces, and preserve `.env` plus meaningful session summaries.
 

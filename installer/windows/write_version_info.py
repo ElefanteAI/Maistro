@@ -37,11 +37,11 @@ def main() -> None:
     text = f"""VSVersionInfo(
   ffi=FixedFileInfo(filevers={numeric}, prodvers={numeric}, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),
   kids=[StringFileInfo([StringTable('040904B0', [
-    StringStruct('CompanyName', 'ElefanteAI'),
+    StringStruct('CompanyName', 'LUMIA&SUBIABRE'),
     StringStruct('FileDescription', '{description}'),
     StringStruct('FileVersion', '{version}'),
     StringStruct('InternalName', '{internal_name}'),
-    StringStruct('LegalCopyright', 'Copyright ElefanteAI. All rights reserved.'),
+    StringStruct('LegalCopyright', 'Copyright © 2026 LUMIA&SUBIABRE. All rights reserved.'),
     StringStruct('OriginalFilename', '{original_name}'),
     StringStruct('ProductName', 'MAESTRO'),
     StringStruct('ProductVersion', '{version}')

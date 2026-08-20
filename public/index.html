@@ -2202,41 +2202,28 @@
         display: none;
         place-items: center;
         padding: 24px;
-        background:
-          radial-gradient(circle at 16% 12%, rgba(199,154,43,0.18), transparent 30%),
-          radial-gradient(circle at 82% 88%, rgba(20,107,98,0.24), transparent 34%),
-          rgba(21, 29, 24, 0.72);
-        backdrop-filter: blur(10px);
+        background: rgba(18, 29, 24, 0.72);
+        backdrop-filter: blur(6px);
       }
       .onboarding-backdrop.open { display: grid; }
       .onboarding-dialog {
         width: min(980px, 96vw);
         max-height: min(820px, 92vh);
         overflow: auto;
-        border: 1px solid rgba(255,255,255,0.36);
-        border-radius: 26px;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 14px;
         background: #fffdf8;
-        box-shadow: 0 30px 90px rgba(11, 22, 16, 0.34);
+        box-shadow: 0 28px 72px rgba(11, 22, 16, 0.30);
       }
       .onboarding-hero {
         position: relative;
         overflow: hidden;
         padding: 32px 36px 28px;
         color: #fffdf8;
-        background:
-          linear-gradient(120deg, rgba(20,107,98,0.98), rgba(13,75,70,0.95)),
-          var(--accent-2);
-      }
-      .onboarding-hero::after {
-        content: "M";
-        position: absolute;
-        right: 24px;
-        top: -48px;
-        color: rgba(255,255,255,0.08);
-        font: 700 190px/1 Georgia, serif;
+        background: #0d5c4c;
       }
       .onboarding-kicker {
-        color: #f3cf75;
+        color: rgba(255,255,255,0.66);
         font: 800 11px/1.2 "Segoe UI", sans-serif;
         letter-spacing: 0.12em;
       }
@@ -2265,15 +2252,15 @@
       }
       .onboarding-card {
         border: 1px solid rgba(31,36,31,0.09);
-        border-radius: 16px;
+        border-radius: 8px;
         padding: 16px 17px;
-        background: rgba(241,245,241,0.66);
+        background: #ffffff;
       }
       .onboarding-card.wide { grid-column: 1 / -1; }
       .onboarding-card h3 {
         margin: 0 0 7px;
         color: var(--accent-2);
-        font: 700 15px/1.25 Georgia, serif;
+        font: 700 15px/1.25 "Segoe UI", sans-serif;
       }
       .onboarding-card p {
         margin: 0;
@@ -2290,15 +2277,15 @@
       }
       .onboarding-action {
         border: 0;
-        border-radius: 11px;
+        border-radius: 7px;
         padding: 11px 16px;
-        background: var(--accent);
+        background: #0d5c4c;
         color: white;
         font: 700 12px/1 "Segoe UI", sans-serif;
         cursor: pointer;
       }
       .onboarding-action.secondary {
-        background: var(--accent-2);
+        background: #17211d;
       }
       .onboarding-link {
         color: var(--accent-2);
@@ -2590,6 +2577,10 @@
               <h3 id="onboarding-core-title"></h3>
               <p id="onboarding-core-body"></p>
             </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-loop-title"></h3>
+              <p id="onboarding-loop-body"></p>
+            </article>
             <article class="onboarding-card">
               <h3 id="onboarding-evidence-title"></h3>
               <p id="onboarding-evidence-body"></p>
@@ -2607,8 +2598,16 @@
               <p id="onboarding-views-body"></p>
             </article>
             <article class="onboarding-card wide">
+              <h3 id="onboarding-repair-title"></h3>
+              <p id="onboarding-repair-body"></p>
+            </article>
+            <article class="onboarding-card wide">
               <h3 id="onboarding-quebec-title"></h3>
               <p id="onboarding-quebec-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-limits-title"></h3>
+              <p id="onboarding-limits-body"></p>
             </article>
           </div>
           <div class="onboarding-actions">
@@ -3615,7 +3614,7 @@
         renderProviderControls();
         set('[data-view="student"]', `🎓 ${t('session_bar.view_student')}`);
         set('[data-view="tutor"]', `📊 ${t('session_bar.view_tutor')}`);
-        set('#faq-btn', `✦ ${t('onboarding.faq_button')}`);
+        set('#faq-btn', t('onboarding.faq_button'));
         set('#onboarding-kicker', t('onboarding.welcome_kicker'));
         set('#onboarding-title', t('onboarding.welcome_title'));
         set('#onboarding-intro', t('onboarding.welcome_intro'));
@@ -3627,6 +3626,8 @@
         set('#onboarding-model-body', t('onboarding.model_body'));
         set('#onboarding-core-title', t('onboarding.core_title'));
         set('#onboarding-core-body', t('onboarding.core_body'));
+        set('#onboarding-loop-title', t('onboarding.loop_title'));
+        set('#onboarding-loop-body', t('onboarding.loop_body'));
         set('#onboarding-evidence-title', t('onboarding.evidence_title'));
         set('#onboarding-evidence-body', t('onboarding.evidence_body'));
         set('#onboarding-personas-title', t('onboarding.personas_title'));
@@ -3635,8 +3636,12 @@
         set('#onboarding-kpi-body', t('onboarding.kpi_body'));
         set('#onboarding-views-title', t('onboarding.views_title'));
         set('#onboarding-views-body', t('onboarding.views_body'));
+        set('#onboarding-repair-title', t('onboarding.repair_title'));
+        set('#onboarding-repair-body', t('onboarding.repair_body'));
         set('#onboarding-quebec-title', t('onboarding.quebec_title'));
         set('#onboarding-quebec-body', t('onboarding.quebec_body'));
+        set('#onboarding-limits-title', t('onboarding.limits_title'));
+        set('#onboarding-limits-body', t('onboarding.limits_body'));
         set('#onboarding-quebec-link', t('onboarding.quebec_link'));
         set('#onboarding-docs-link', t('onboarding.documentation_link'));
         set('#onboarding-disclosure', t('onboarding.disclosure'));

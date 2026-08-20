@@ -69,7 +69,9 @@ The installer pairs every technical phase with a short explanation of what is ha
 
 When an older MAESTRO is present, setup checks the registered install location and the current payload folder, stops only the previous MAESTRO launcher/server processes, then repairs the same user-owned installation. It preserves `.env` and counter-only session summaries. No Administrator password is required.
 
-After launch, the bilingual Guide & FAQ explains local privacy, the cartridge/graph architecture, current test evidence, persona probes, the Québec education context, and how Student View, Tutor View, and report export fit together.
+After launch, the bilingual product guide explains the disciplined turn loop, local privacy, the cartridge/graph architecture, current test evidence, persona probes, repair and phantom-session recovery, the Québec education context, product limits, and how Student View, Tutor View, and report export fit together.
+
+The setup itself uses a minimalist MAESTRO design: a small geometric mark, a six-stage rail, precise status copy, and one calm content area. The footer identifies `© 2026 LUMIA&SUBIABRE`.
 
 Tutor View is designed for professional interpretation. Its MAESTRO Lens explains the latest turn as:
 
