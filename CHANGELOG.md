@@ -31,6 +31,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 - Prevented hidden `Maestro.exe`, Node.js, duplicate launcher, and MAESTRO-started Ollama processes from surviving shutdown, repair, or uninstall.
 - Added a native packaged launch-then-stop self-test so x64 and ARM64 installer candidates fail unless the server reaches healthy state, shuts down cleanly, releases its port, and removes its PID record.
+- Reassessed the 300-interaction desktop evidence against the clean 6.9.1 runtime hash; the published candidate pointer now names that exact artifact.
 
 
 ## [6.9.0] — 2026-08-19
