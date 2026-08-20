@@ -12,9 +12,10 @@ For a public signed release:
 1. Open the MAESTRO page on [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases).
 2. Download the x64 setup for an Intel/AMD computer, or the ARM64 setup for Windows on ARM. Windows Settings > System > About shows the system type.
 3. Double-click the downloaded setup.
-4. Keep the MAESTRO progress window open. The model download is the longest stage.
-5. MAESTRO opens in your browser when installation is complete.
-6. If you want cloud mode, use the in-app provider/key modal after launch.
+4. Keep the MAESTRO progress window open. It explains each phase; the approximately 5.6 GB model download is the longest stage.
+5. MAESTRO opens in your browser when installation is complete—no separate launch step.
+6. Read the welcome guide, begin in Student View, then use the Student / Tutor switch to open the MAESTRO Lens.
+7. If you want cloud mode, use the in-app provider/key modal after launch.
 
 That is the full first-run process.
 
@@ -62,6 +63,20 @@ The graphical progress window reports these engine phases:
 If the local model is missing or differs from the release digest, the installer downloads and verifies it before setup is considered complete.
 The launcher also blocks local mode until the configured model is ready.
 
+## The guided first experience
+
+The installer pairs every technical phase with a short explanation of what is happening: preparing the private classroom, installing the local AI runtime, downloading the model, verifying the payload, and opening MAESTRO. The longest download includes light Italian humour, but the status and logs remain exact.
+
+After launch, the bilingual Guide & FAQ explains local privacy, the cartridge/graph architecture, current test evidence, persona probes, the Québec education context, and how Student View, Tutor View, and report export fit together.
+
+Tutor View is designed for professional interpretation. Its MAESTRO Lens explains the latest turn as:
+
+- what the student demonstrated
+- why MAESTRO chose the teaching move
+- what evidence or behaviour to watch next
+
+The Lens comes from the authenticated, transcript-free session snapshot. It never converts its counters into a school mark.
+
 ## Files that show progress
 
 The installer writes these files under `%LOCALAPPDATA%\Programs\Maestro`:
@@ -80,7 +95,7 @@ If the window disappears or closes, these files are the source of truth.
 The install succeeded when:
 
 - the browser opens to `http://localhost:3001`
-- the launcher says MAESTRO is running
+- the browser opens automatically and the launcher says MAESTRO is running
 - `.env` exists in the project root
 - `.maestro-install-summary.txt` shows the installer phases completed
 - `.maestro-launch-status.txt` shows `state=running`
@@ -98,6 +113,10 @@ Read these files first:
 For a clean validation on a fresh Windows machine or VM, use [docs/developer/windows-pristine-validation.md](../developer/windows-pristine-validation.md).
 
 If setup asks for an Administrator password, stop and report the installer filename. The supported per-user setup should not request elevation.
+
+## If MAESTRO is already open
+
+Using the shortcut again replaces the existing local server cleanly. The earlier launcher recognizes the healthy replacement and exits without showing a false crash message.
 
 ## Future launches
 
