@@ -132,6 +132,8 @@ def main() -> int:
     require("MAESTRO_SUPPRESS_BROWSER" in installer_source and "MAESTRO_SUPPRESS_BROWSER" in start_source, "browser handoff is not exercised by CI")
     require("MAESTRO_EXIT_AFTER_READY" in installer_source and "MAESTRO_EXIT_AFTER_READY" in start_source, "installed launch self-test cannot exit cleanly")
     require(".maestro-server.log" in start_source, "server failures are not captured for users")
+    require("wait_for_replacement_server" in start_source, "planned relaunch can still surface a false crash dialog")
+    require("handed off cleanly to replacement" in start_source, "planned relaunch is not recorded as a clean handoff")
     require('local_app_data / "Programs" / "Ollama"' in start_source, "fresh launcher cannot find per-user Ollama")
     require("PYINSTALLER_RESET_ENVIRONMENT" in installer_source, "nested frozen launcher must start with an independent PyInstaller runtime")
     require('message = f"{type(exc).__name__}: {details}"' in installer_source, "graphical installer must expose actionable engine errors")
