@@ -2058,6 +2058,152 @@
         transition: color 0.15s;
       }
       .session-key-btn:hover { color: var(--accent); }
+
+      body.student-deploy.local-owner .view-toggle {
+        display: flex !important;
+      }
+
+      .guide-button {
+        border: 1px solid rgba(20, 107, 98, 0.24);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--accent-2);
+        padding: 7px 12px;
+        font: 700 11px/1 "Segoe UI", sans-serif;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .guide-button:hover {
+        transform: translateY(-1px);
+        background: #fff;
+      }
+
+      .onboarding-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 4000;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 16% 12%, rgba(199,154,43,0.18), transparent 30%),
+          radial-gradient(circle at 82% 88%, rgba(20,107,98,0.24), transparent 34%),
+          rgba(21, 29, 24, 0.72);
+        backdrop-filter: blur(10px);
+      }
+      .onboarding-backdrop.open { display: grid; }
+      .onboarding-dialog {
+        width: min(980px, 96vw);
+        max-height: min(820px, 92vh);
+        overflow: auto;
+        border: 1px solid rgba(255,255,255,0.36);
+        border-radius: 26px;
+        background: #fffdf8;
+        box-shadow: 0 30px 90px rgba(11, 22, 16, 0.34);
+      }
+      .onboarding-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 32px 36px 28px;
+        color: #fffdf8;
+        background:
+          linear-gradient(120deg, rgba(20,107,98,0.98), rgba(13,75,70,0.95)),
+          var(--accent-2);
+      }
+      .onboarding-hero::after {
+        content: "M";
+        position: absolute;
+        right: 24px;
+        top: -48px;
+        color: rgba(255,255,255,0.08);
+        font: 700 190px/1 Georgia, serif;
+      }
+      .onboarding-kicker {
+        color: #f3cf75;
+        font: 800 11px/1.2 "Segoe UI", sans-serif;
+        letter-spacing: 0.12em;
+      }
+      .onboarding-title {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 9px 0 10px;
+        color: #fffdf8;
+        font: 700 clamp(26px, 4vw, 42px)/1.05 Georgia, serif;
+      }
+      .onboarding-intro {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0;
+        color: rgba(255,255,255,0.86);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .onboarding-content { padding: 24px 30px 28px; }
+      .onboarding-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .onboarding-card {
+        border: 1px solid rgba(31,36,31,0.09);
+        border-radius: 16px;
+        padding: 16px 17px;
+        background: rgba(241,245,241,0.66);
+      }
+      .onboarding-card.wide { grid-column: 1 / -1; }
+      .onboarding-card h3 {
+        margin: 0 0 7px;
+        color: var(--accent-2);
+        font: 700 15px/1.25 Georgia, serif;
+      }
+      .onboarding-card p {
+        margin: 0;
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .onboarding-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin-top: 18px;
+      }
+      .onboarding-action {
+        border: 0;
+        border-radius: 11px;
+        padding: 11px 16px;
+        background: var(--accent);
+        color: white;
+        font: 700 12px/1 "Segoe UI", sans-serif;
+        cursor: pointer;
+      }
+      .onboarding-action.secondary {
+        background: var(--accent-2);
+      }
+      .onboarding-link {
+        color: var(--accent-2);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 6px 3px;
+      }
+      .onboarding-link:hover { text-decoration: underline; }
+      .onboarding-disclosure {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      @media (max-width: 720px) {
+        .onboarding-backdrop { padding: 10px; }
+        .onboarding-hero { padding: 26px 22px 22px; }
+        .onboarding-content { padding: 18px; }
+        .onboarding-grid { grid-template-columns: 1fr; }
+        .onboarding-card.wide { grid-column: auto; }
+        .onboarding-disclosure { width: 100%; margin-left: 0; }
+      }
     </style>
   </head>
   <body class="i18n-pending">
@@ -2124,6 +2270,7 @@
               <button class="view-toggle-option active" data-view="student"></button>
               <button class="view-toggle-option" data-view="tutor"></button>
             </div>
+            <button type="button" id="faq-btn" class="guide-button"></button>
             <div class="locale-toggle" id="locale-toggle" role="group">
               <button class="locale-toggle-option active" data-locale="en">EN</button>
               <button class="locale-toggle-option" data-locale="fr">FR</button>
@@ -2270,6 +2417,61 @@
       </aside>
     </div>
 
+    <div id="onboarding-backdrop" class="onboarding-backdrop" aria-hidden="true">
+      <section class="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+        <header class="onboarding-hero">
+          <div id="onboarding-kicker" class="onboarding-kicker"></div>
+          <h2 id="onboarding-title" class="onboarding-title"></h2>
+          <p id="onboarding-intro" class="onboarding-intro"></p>
+        </header>
+        <div class="onboarding-content">
+          <div class="onboarding-grid" id="onboarding-grid">
+            <article class="onboarding-card">
+              <h3 id="onboarding-privacy-title"></h3>
+              <p id="onboarding-privacy-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-model-title"></h3>
+              <p id="onboarding-model-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-core-title"></h3>
+              <p id="onboarding-core-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-evidence-title"></h3>
+              <p id="onboarding-evidence-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-personas-title"></h3>
+              <p id="onboarding-personas-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-kpi-title"></h3>
+              <p id="onboarding-kpi-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-views-title"></h3>
+              <p id="onboarding-views-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-quebec-title"></h3>
+              <p id="onboarding-quebec-body"></p>
+            </article>
+          </div>
+          <div class="onboarding-actions">
+            <button type="button" id="onboarding-enter" class="onboarding-action"></button>
+            <button type="button" id="onboarding-close" class="onboarding-action secondary"></button>
+            <a id="onboarding-quebec-link" class="onboarding-link" target="_blank" rel="noopener"
+               href="https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/programs-training-evaluation/quebec-education-program/secondary/mathematics"></a>
+            <a id="onboarding-docs-link" class="onboarding-link" target="_blank" rel="noopener"
+               href="https://github.com/ElefanteAI/Maistro/blob/main/docs/user/installation.md"></a>
+            <span id="onboarding-disclosure" class="onboarding-disclosure"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
   <script>
       const state = {
         sessionId: `session-${Date.now()}`,
@@ -2385,6 +2587,11 @@
         tutorPauseBtn: document.getElementById('tutor-pause-btn'),
         tutorSupportCopy: document.getElementById('tutor-support-copy'),
         engineToggle: document.getElementById('engine-toggle'),
+        faqButton: document.getElementById('faq-btn'),
+        onboardingBackdrop: document.getElementById('onboarding-backdrop'),
+        onboardingGrid: document.getElementById('onboarding-grid'),
+        onboardingEnter: document.getElementById('onboarding-enter'),
+        onboardingClose: document.getElementById('onboarding-close'),
       };
 
       function openPartnerDrawer() {
@@ -3246,6 +3453,31 @@
         renderProviderControls();
         set('[data-view="student"]', `🎓 ${t('session_bar.view_student')}`);
         set('[data-view="tutor"]', `📊 ${t('session_bar.view_tutor')}`);
+        set('#faq-btn', `✦ ${t('onboarding.faq_button')}`);
+        set('#onboarding-kicker', t('onboarding.welcome_kicker'));
+        set('#onboarding-title', t('onboarding.welcome_title'));
+        set('#onboarding-intro', t('onboarding.welcome_intro'));
+        set('#onboarding-enter', t('onboarding.enter_student'));
+        set('#onboarding-close', t('onboarding.close'));
+        set('#onboarding-privacy-title', t('onboarding.privacy_title'));
+        set('#onboarding-privacy-body', t('onboarding.privacy_body'));
+        set('#onboarding-model-title', t('onboarding.model_title'));
+        set('#onboarding-model-body', t('onboarding.model_body'));
+        set('#onboarding-core-title', t('onboarding.core_title'));
+        set('#onboarding-core-body', t('onboarding.core_body'));
+        set('#onboarding-evidence-title', t('onboarding.evidence_title'));
+        set('#onboarding-evidence-body', t('onboarding.evidence_body'));
+        set('#onboarding-personas-title', t('onboarding.personas_title'));
+        set('#onboarding-personas-body', t('onboarding.personas_body'));
+        set('#onboarding-kpi-title', t('onboarding.kpi_title'));
+        set('#onboarding-kpi-body', t('onboarding.kpi_body'));
+        set('#onboarding-views-title', t('onboarding.views_title'));
+        set('#onboarding-views-body', t('onboarding.views_body'));
+        set('#onboarding-quebec-title', t('onboarding.quebec_title'));
+        set('#onboarding-quebec-body', t('onboarding.quebec_body'));
+        set('#onboarding-quebec-link', t('onboarding.quebec_link'));
+        set('#onboarding-docs-link', t('onboarding.documentation_link'));
+        set('#onboarding-disclosure', t('onboarding.disclosure'));
 
         setAttr('#locale-toggle', 'aria-label', t('locale_toggle.label'));
         set('#diagram-title', t('main_panel.diagram_title'));
@@ -4032,6 +4264,43 @@
         setTutorView(btn.dataset.view === 'tutor');
       });
 
+      function isLocalOwner() {
+        const host = String(window.location.hostname || '').toLowerCase();
+        const loopback = host === '127.0.0.1' || host === 'localhost' || host === '::1';
+        return loopback && Boolean(state.tutorToken);
+      }
+
+      function openOnboarding() {
+        if (!els.onboardingBackdrop) return;
+        els.onboardingBackdrop.classList.add('open');
+        els.onboardingBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(() => els.onboardingEnter?.focus(), 0);
+      }
+
+      function closeOnboarding() {
+        if (!els.onboardingBackdrop) return;
+        els.onboardingBackdrop.classList.remove('open');
+        els.onboardingBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        try { localStorage.setItem('maestro.welcome_seen', 'true'); } catch (_err) {}
+      }
+
+      els.faqButton?.addEventListener('click', openOnboarding);
+      els.onboardingEnter?.addEventListener('click', async () => {
+        await setTutorView(false);
+        closeOnboarding();
+      });
+      els.onboardingClose?.addEventListener('click', closeOnboarding);
+      els.onboardingBackdrop?.addEventListener('click', (event) => {
+        if (event.target === els.onboardingBackdrop) closeOnboarding();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && els.onboardingBackdrop?.classList.contains('open')) {
+          closeOnboarding();
+        }
+      });
+
       // Provider switch (pill toggle)
       els.engineToggle.addEventListener('click', async (e) => {
         const btn = e.target.closest('.engine-toggle-option');
@@ -4157,8 +4426,14 @@
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
         applyDeployModeFromUrl();
+        if (isLocalOwner()) document.body.classList.add('local-owner');
         // Load locale catalog FIRST so static chrome strings are correct.
         await loadLocaleCatalog(state.locale);
+        if (isLocalOwner()) {
+          let seen = false;
+          try { seen = localStorage.getItem('maestro.welcome_seen') === 'true'; } catch (_err) {}
+          if (!seen) window.setTimeout(openOnboarding, 350);
+        }
         try {
           await loadProviders();
           await loadHealth();
