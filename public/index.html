@@ -3849,7 +3849,9 @@
         // real lesson: rotate the session ID and purge only that empty snapshot.
         const recycledEmptySession = Boolean(
           intro.resumed === true
-          && intro.session_started === false
+          && intro.resumed_from_snapshot === true
+          && Number(intro.lit_count || 0) === 0
+          && Number(intro.analytics?.turns || 0) === 0
           && !options.recycledReset
         );
         if (recycledEmptySession) {
