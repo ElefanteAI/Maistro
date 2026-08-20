@@ -26,7 +26,7 @@ bash install.sh      # installs prerequisites, writes or repairs .env, and launc
 The installer launches MAESTRO automatically on first run.
 Use `bash start.sh` for later launches.
 
-**Windows — official release 6.9.1** — download the matching signed setup directly:
+**Windows — official release 6.9.1** — download the matching setup directly. This prototype is unsigned; Windows may show a SmartScreen warning before you choose **Run anyway**:
 [x64 installer](https://github.com/ElefanteAI/Maistro/releases/download/v6.9.1/Maestro-6.9.1-Windows-x64-Setup.exe) ·
 [ARM64 installer](https://github.com/ElefanteAI/Maistro/releases/download/v6.9.1/Maestro-6.9.1-Windows-arm64-Setup.exe) ·
 [release notes and checksums](https://github.com/ElefanteAI/Maistro/releases/tag/v6.9.1)

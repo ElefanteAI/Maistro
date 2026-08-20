@@ -207,7 +207,9 @@ jobs:
           gh release upload $env:DELIVERY_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" $env:MAESTRO_SELF_TEST --clobber
 
       - uses: actions/upload-artifact@v4
-        if: github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || inputs.partner_draft_tag == '')
+        # Release uploads do not need a second copy in Actions artifact storage.
+        # Skipping it keeps GitHub's quota from blocking the official release.
+        if: github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || (inputs.partner_draft_tag == '' && inputs.release_tag == ''))
         with:
           name: Maestro-Windows-${{ matrix.arch }}
           path: |
