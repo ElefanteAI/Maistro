@@ -8,6 +8,11 @@ on:
         required: true
         default: false
         type: boolean
+      allow_unsigned:
+        description: "Explicitly allow an unsigned prototype upload to an existing release"
+        required: true
+        default: false
+        type: boolean
       release_tag:
         description: "Existing release tag to receive signed installers (leave blank for test artifacts only)"
         required: false
@@ -101,8 +106,12 @@ jobs:
           WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
           RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
           REQUIRE_SIGNING_INPUT: ${{ inputs.require_signing }}
+          ALLOW_UNSIGNED_INPUT: ${{ inputs.allow_unsigned }}
         run: |
-          $required = ($env:GITHUB_REF -like 'refs/tags/*') -or (-not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)) -or ($env:REQUIRE_SIGNING_INPUT -eq 'true')
+          $tagPush = $env:GITHUB_REF -like 'refs/tags/*'
+          $releaseTag = -not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)
+          $allowUnsigned = $env:ALLOW_UNSIGNED_INPUT -eq 'true'
+          $required = $tagPush -or ($env:REQUIRE_SIGNING_INPUT -eq 'true') -or ($releaseTag -and -not $allowUnsigned)
           ./installer/windows/sign.ps1 -Path dist/Maestro.exe -RequireSignature:$required
 
       - name: Assemble architecture payload
@@ -132,8 +141,12 @@ jobs:
           WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
           RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
           REQUIRE_SIGNING_INPUT: ${{ inputs.require_signing }}
+          ALLOW_UNSIGNED_INPUT: ${{ inputs.allow_unsigned }}
         run: |
-          $required = ($env:GITHUB_REF -like 'refs/tags/*') -or (-not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)) -or ($env:REQUIRE_SIGNING_INPUT -eq 'true')
+          $tagPush = $env:GITHUB_REF -like 'refs/tags/*'
+          $releaseTag = -not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)
+          $allowUnsigned = $env:ALLOW_UNSIGNED_INPUT -eq 'true'
+          $required = $tagPush -or ($env:REQUIRE_SIGNING_INPUT -eq 'true') -or ($releaseTag -and -not $allowUnsigned)
           ./installer/windows/sign.ps1 -Path $env:MAESTRO_SETUP -RequireSignature:$required
 
       - name: Execute packaged self-test
