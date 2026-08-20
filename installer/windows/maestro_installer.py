@@ -196,15 +196,17 @@ def stop_pid(pid: int, label: str) -> bool:
     return False
 
 
-def previous_launcher_pids(root: Path) -> list[int]:
+def previous_runtime_pids(root: Path) -> list[int]:
     if os.name != "nt":
         return []
-    executable = str((root / "Maestro.exe").resolve()).replace("'", "''")
+    root_text = str(root.resolve()).replace("'", "''")
     script = (
-        "$target='"
-        + executable
-        + "'; Get-CimInstance Win32_Process | "
-        "Where-Object { $_.Name -eq 'Maestro.exe' -and $_.ExecutablePath -eq $target } | "
+        "$root='"
+        + root_text
+        + "'; $names=@('Maestro.exe','python.exe','pythonw.exe','node.exe'); "
+        "Get-CimInstance Win32_Process | "
+        "Where-Object { $_.Name -in $names -and $_.CommandLine -and "
+        "$_.CommandLine -like ('*' + $root + '*') } | "
         "Select-Object -ExpandProperty ProcessId"
     )
     result = subprocess.run(
@@ -218,14 +220,41 @@ def previous_launcher_pids(root: Path) -> list[int]:
     return sorted({int(line.strip()) for line in result.stdout.splitlines() if line.strip().isdigit()})
 
 
+UPGRADE_STATE_FILES = (
+    ".maestro-server.pid",
+    ".maestro-server.log",
+    ".maestro-launch-status.txt",
+    ".maestro-launch.log",
+    ".maestro-launcher-wrapper.log",
+    ".maestro-install-status.txt",
+    ".maestro-install-summary.txt",
+    ".maestro-install.log",
+    ".maestro-installer-engine.log",
+)
+
+
+def archive_previous_state(roots: list[Path]) -> None:
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    for root in roots:
+        existing = [root / name for name in UPGRADE_STATE_FILES if (root / name).is_file()]
+        if not existing:
+            continue
+        archive = root / ".maestro-previous-runs" / stamp
+        archive.mkdir(parents=True, exist_ok=True)
+        for path in existing:
+            shutil.copy2(path, archive / path.name)
+            path.unlink()
+        append_log(f"UPGRADE archived {len(existing)} runtime traces under {archive}")
+
+
 def stop_previous_install_processes(target: Path) -> list[Path]:
     if os.name != "nt":
         return []
     roots = install_roots(target)
     stopped = []
     for root in roots:
-        for pid in previous_launcher_pids(root):
-            if stop_pid(pid, f"launcher {root}"):
+        for pid in previous_runtime_pids(root):
+            if stop_pid(pid, f"runtime {root}"):
                 stopped.append(root)
         pid_path = root / ".maestro-server.pid"
         try:
@@ -234,13 +263,13 @@ def stop_previous_install_processes(target: Path) -> list[Path]:
             pid = 0
         if pid and stop_pid(pid, f"server {root}"):
             stopped.append(root)
+    archive_previous_state(roots)
     append_log(
         "UPGRADE scan complete: "
         + (", ".join(str(root) for root in roots) if roots else "no prior install")
         + (f"; stopped {len(stopped)} process group(s)" if stopped else "; no running prior process")
     )
     return roots
-
 
 def copy_payload(source: Path, target: Path) -> None:
     target.mkdir(parents=True, exist_ok=True)
