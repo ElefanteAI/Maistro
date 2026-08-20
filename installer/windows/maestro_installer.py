@@ -166,7 +166,8 @@ FAQ_SECTIONS = (
         "A clean classroom, even after an older build",
         "Setup installs for this Windows account, checks registered and previous install locations, stops only MAESTRO-owned "
         "launcher and server processes, and repairs files in place. It preserves .env and optional counter-only session summaries. "
-        "If an old empty session appears, choose New session; MAESTRO rotates away from that phantom snapshot and starts fresh.",
+        "If an old empty session appears, choose New session; MAESTRO rotates away from that phantom snapshot and starts fresh. "
+        "For diagnosis, read .maestro-setup.log first, then .maestro-installer-engine.log or .maestro-launch.log.",
     ),
     (
         "First model download",

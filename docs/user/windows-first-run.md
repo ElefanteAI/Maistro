@@ -87,6 +87,7 @@ If the browser is recycling an empty session from an earlier build, MAESTRO rota
 
 The installer writes these files under `%LOCALAPPDATA%\Programs\Maestro`:
 
+- `.maestro-setup.log`
 - `.maestro-install-status.txt`
 - `.maestro-install-summary.txt`
 - `.maestro-install.log`
@@ -110,11 +111,12 @@ The install succeeded when:
 
 Read these files first:
 
-1. `.maestro-install-summary.txt`
-2. `.maestro-installer-engine.log`
-3. `.maestro-install.log`
-4. `.maestro-launch-status.txt`
-5. `.maestro-launch.log`
+1. `.maestro-setup.log`
+2. `.maestro-install-summary.txt`
+3. `.maestro-installer-engine.log`
+4. `.maestro-install.log`
+5. `.maestro-launch-status.txt`
+6. `.maestro-launch.log`
 
 For a clean validation on a fresh Windows machine or VM, use [docs/developer/windows-pristine-validation.md](../developer/windows-pristine-validation.md).
 

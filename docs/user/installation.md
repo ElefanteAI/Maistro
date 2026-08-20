@@ -434,10 +434,11 @@ Do not guess.
 
 Read these files in order:
 
-1. `.maestro-install-summary.txt`
-2. `.maestro-install.log`
-3. `.maestro-launch-status.txt`
-4. `.maestro-launch.log`
+1. `.maestro-setup.log`
+2. `.maestro-install-summary.txt`
+3. `.maestro-install.log`
+4. `.maestro-launch-status.txt`
+5. `.maestro-launch.log`
 
 ## Environment Variables Reference
 
