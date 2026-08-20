@@ -136,6 +136,17 @@ def default_install_root() -> Path:
     return Path(local) / "Programs" / "Maestro"
 
 
+def append_log(message: str) -> None:
+    path = default_install_root() / ".maestro-setup.log"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as handle:
+            handle.write(f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {message}\n")
+    except OSError:
+        # Diagnostics must never be able to stop installation or repair.
+        pass
+
+
 def host_architecture() -> str:
     return "arm64" if platform.machine().lower() in {"arm64", "aarch64"} else "x64"
 
@@ -230,6 +241,7 @@ UPGRADE_STATE_FILES = (
     ".maestro-install-summary.txt",
     ".maestro-install.log",
     ".maestro-installer-engine.log",
+    ".maestro-setup.log",
 )
 
 
@@ -610,6 +622,8 @@ class InstallerUI:
         self.launch_started = 0.0
         self.installing = False
         self.last_phase = ""
+        self.prepare_thread: threading.Thread | None = None
+        self.prepare_error = ""
 
         self.root = tk.Tk()
         self.root.title(f"MAESTRO {self.version} Setup")
@@ -865,10 +879,15 @@ class InstallerUI:
         self.status.configure(text="Preparing application files...")
         self.progress["value"] = 2
         self.percent.configure(text="2%")
-        threading.Thread(target=self._prepare_and_start, daemon=True).start()
+        self.engine = None
+        self.prepare_error = ""
+        self.prepare_thread = threading.Thread(target=self._prepare_and_start, daemon=True)
+        self.prepare_thread.start()
+        self.root.after(250, self.poll_prepare)
 
     def _prepare_and_start(self) -> None:
         try:
+            append_log("PREPARE started")
             self.target.mkdir(parents=True, exist_ok=True)
             stop_previous_install_processes(self.target)
             verify_payload(payload_root(), self.manifest)
@@ -879,9 +898,22 @@ class InstallerUI:
                 command,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
-            self.root.after(250, self.poll)
+            append_log(f"PREPARE engine started pid={self.engine.pid}")
         except Exception as exc:
-            self.root.after(0, lambda: self.fail(str(exc)))
+            self.prepare_error = f"{type(exc).__name__}: {exc}"
+            append_log(f"PREPARE failed: {self.prepare_error}")
+
+    def poll_prepare(self) -> None:
+        if self.prepare_error:
+            self.fail(self.prepare_error)
+            return
+        if self.engine is not None:
+            self.poll()
+            return
+        if self.prepare_thread is not None and self.prepare_thread.is_alive():
+            self.root.after(250, self.poll_prepare)
+            return
+        self.fail("The installer preparation worker stopped before the installation engine started.")
 
     def parse_status(self) -> tuple[str, str, str]:
         path = self.target / ".maestro-install-status.txt"
@@ -975,50 +1007,41 @@ class InstallerUI:
                 env=frozen_child_environment(),
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
-            threading.Thread(target=self._monitor_launch, daemon=True).start()
+            self.root.after(250, self.poll_launch)
         except Exception as exc:
             self.fail(f"MAESTRO was installed but could not be launched: {exc}")
 
-    def _monitor_launch(self) -> None:
+    def poll_launch(self) -> None:
         status_path = self.target / ".maestro-launch-status.txt"
-        for _ in range(240):
-            time.sleep(0.5)
+        status = {}
+        try:
+            if status_path.is_file() and status_path.stat().st_mtime >= self.launch_started:
+                status = read_status_file(status_path)
+        except OSError:
             status = {}
-            try:
-                if status_path.is_file() and status_path.stat().st_mtime >= self.launch_started:
-                    status = read_status_file(status_path)
-            except OSError:
-                status = {}
-            state = status.get("state", "")
-            if state == "running":
-                url = status.get("details", "MAESTRO is ready.")
-                self.root.after(0, lambda value=url: self._launch_succeeded(value))
-                return
-            if state == "blocked":
-                details = status.get("details", "No launch details were provided.")
-                self.root.after(
-                    0,
-                    lambda value=details: self.fail(f"MAESTRO was installed but did not start: {value}"),
+        state = status.get("state", "")
+        if state == "running":
+            self._launch_succeeded(status.get("details", "MAESTRO is ready."))
+            return
+        if state == "blocked":
+            details = status.get("details", "No launch details were provided.")
+            self.fail(f"MAESTRO was installed but did not start: {details}")
+            return
+        if self.launch_process is not None:
+            result = self.launch_process.poll()
+            if result is not None:
+                self.fail(
+                    f"MAESTRO was installed but its launcher exited with code {result}. "
+                    f"See {self.target / '.maestro-launch.log'}"
                 )
                 return
-            if self.launch_process is not None:
-                result = self.launch_process.poll()
-                if result is not None:
-                    self.root.after(
-                        0,
-                        lambda value=result: self.fail(
-                            f"MAESTRO was installed but its launcher exited with code {value}. "
-                            f"See {self.target / '.maestro-launch.log'}"
-                        ),
-                    )
-                    return
-        self.root.after(
-            0,
-            lambda: self.fail(
+        if time.time() - self.launch_started >= 120:
+            self.fail(
                 f"MAESTRO was installed but did not become ready. "
                 f"See {self.target / '.maestro-launch.log'}"
-            ),
-        )
+            )
+            return
+        self.root.after(500, self.poll_launch)
 
     def _launch_succeeded(self, url: str) -> None:
         self.installing = False
@@ -1029,6 +1052,7 @@ class InstallerUI:
         self.root.after(1800, self.root.destroy)
 
     def fail(self, message: str) -> None:
+        append_log(f"UI failure: {message}")
         self.progress.stop()
         self.progress.configure(mode="determinate")
         self.title.configure(text="Installation needs attention")

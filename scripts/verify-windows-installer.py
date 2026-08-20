@@ -138,6 +138,9 @@ def main() -> int:
     require("stop_previous_install_processes" in installer_source, "repair does not stop prior MAESTRO processes")
     require("previous_runtime_pids" in installer_source, "repair does not detect Python/Node MAESTRO runtimes")
     require("archive_previous_state" in installer_source and ".maestro-previous-runs" in installer_source, "repair does not preserve prior runtime traces")
+    require("def append_log" in installer_source and ".maestro-setup.log" in installer_source, "early installer diagnostics are undefined")
+    require("self.root.after(250, self.poll_prepare)" in installer_source, "preparation result is not polled from the Tk main thread")
+    require("def poll_launch" in installer_source and "def _monitor_launch" not in installer_source, "launch readiness still mutates Tk from a worker thread")
     require("resumed_from_snapshot" in server_source, "start payload does not expose resumable-session state")
     require('local_app_data / "Programs" / "Ollama"' in start_source, "fresh launcher cannot find per-user Ollama")
     require("PYINSTALLER_RESET_ENVIRONMENT" in installer_source, "nested frozen launcher must start with an independent PyInstaller runtime")
@@ -183,6 +186,9 @@ def main() -> int:
         temp = Path(temp_value)
         source = temp / "source"
         target = temp / "target"
+        module.default_install_root = lambda: target
+        module.append_log("contract probe")
+        require((target / ".maestro-setup.log").is_file(), "early installer diagnostic log was not created")
         (source / "data" / "session-insights").mkdir(parents=True)
         (source / ".env").write_text("new=true\n", encoding="utf-8")
         (source / "server.js").write_text("new server\n", encoding="utf-8")

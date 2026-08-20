@@ -28,6 +28,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Fixed
 
+- Prevent the graphical Windows setup from freezing at 2% by defining its early diagnostic logger and keeping all Tk status/error polling on the main UI thread.
 - Treat a planned local server replacement as a clean launcher handoff, preventing a false crash dialog when MAESTRO successfully opens after a second launch.
 - Refresh Tutor View from the tutor-authenticated session export so local student-plane privacy shaping no longer leaves the dashboard without analytics.
 - Include the complete `student-engine` runtime in Windows payloads and gate native x64/ARM64 candidates on an actual installed-server launch.
