@@ -138,7 +138,7 @@ def main() -> int:
     require("stop_previous_install_processes" in installer_source, "repair does not stop prior MAESTRO processes")
     require("previous_runtime_pids" in installer_source, "repair does not detect Python/Node MAESTRO runtimes")
     require("archive_previous_state" in installer_source and ".maestro-previous-runs" in installer_source, "repair does not preserve prior runtime traces")
-    require("session_started" in server_source, "start payload does not expose empty-session state")
+    require("resumed_from_snapshot" in server_source, "start payload does not expose resumable-session state")
     require('local_app_data / "Programs" / "Ollama"' in start_source, "fresh launcher cannot find per-user Ollama")
     require("PYINSTALLER_RESET_ENVIRONMENT" in installer_source, "nested frozen launcher must start with an independent PyInstaller runtime")
     require('message = f"{type(exc).__name__}: {details}"' in installer_source, "graphical installer must expose actionable engine errors")
