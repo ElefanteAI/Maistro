@@ -141,10 +141,11 @@ FAQ_SECTIONS = (
     (
         "Personas & recovery",
         "Test difficult behaviour without labelling students",
-        "Diagnostic simulations include lazy, normal, and challenger behaviours plus disengagement, notation pressure, "
-        "persistent misconceptions, and answer fishing. They test whether the tutor can re-open participation, escalate a "
-        "three-tier scaffold, correct a misconception, protect the answer, and avoid a repetition loop. A persona is a test "
-        "probe—not a description or prediction of a real student.",
+        "MAESTRO was iterated through repeated automated sessions that model low participation, typical progress, "
+        "challenge-seeking, disengagement, notation pressure, persistent misconceptions, and answer fishing. Each observed "
+        "pattern is used to strengthen how the tutor re-opens participation, escalates a three-tier scaffold, corrects a "
+        "misconception, protects the answer, and avoids repetition loops. These personas are test probes—not labels or "
+        "predictions about a real student.",
     ),
     (
         "Privacy",
@@ -166,6 +167,8 @@ FAQ_SECTIONS = (
         "A clean classroom, even after an older build",
         "Setup installs for this Windows account, checks registered and previous install locations, stops only MAESTRO-owned "
         "launcher and server processes, and repairs files in place. It preserves .env and optional counter-only session summaries. "
+        "To close MAESTRO completely at any time, open Windows Start and choose Stop MAESTRO; repair and uninstall run the same "
+        "shutdown automatically, including an Ollama service only when MAESTRO started it. "
         "If an old empty session appears, choose New session; MAESTRO rotates away from that phantom snapshot and starts fresh. "
         "For diagnosis, read .maestro-setup.log first, then .maestro-installer-engine.log or .maestro-launch.log.",
     ),
@@ -291,8 +294,62 @@ def previous_runtime_pids(root: Path) -> list[int]:
     return sorted({int(line.strip()) for line in result.stdout.splitlines() if line.strip().isdigit()})
 
 
+def request_installed_stop(root: Path) -> bool:
+    launcher = root / "Maestro.exe"
+    start_engine = root / "start.py"
+    if not launcher.is_file() or not start_engine.is_file():
+        return False
+    try:
+        if "def stop_maestro" not in start_engine.read_text(encoding="utf-8", errors="replace"):
+            append_log(f"UPGRADE found legacy launcher at {root}; using process-discovery shutdown")
+            return False
+    except OSError as exc:
+        append_log(f"UPGRADE could not inspect launcher engine at {root}: {exc}")
+        return False
+    environment = frozen_child_environment()
+    environment["MAESTRO_SUPPRESS_STOP_CONFIRMATION"] = "1"
+    try:
+        result = subprocess.run(
+            [str(launcher), "--stop"],
+            cwd=str(root),
+            env=environment,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=30,
+            check=False,
+        )
+        append_log(f"UPGRADE requested installed shutdown at {root}; exit={result.returncode}")
+        return result.returncode == 0
+    except (OSError, subprocess.SubprocessError) as exc:
+        append_log(f"UPGRADE installed shutdown request failed at {root}: {exc}")
+        return False
+
+
+def recorded_ollama_pid(root: Path) -> int:
+    try:
+        pid = int((root / ".maestro-ollama.pid").read_text(encoding="utf-8").strip())
+    except (FileNotFoundError, OSError, ValueError):
+        return 0
+    script = (
+        f"$p=Get-CimInstance Win32_Process -Filter \"ProcessId = {pid}\"; "
+        "if ($p -and $p.Name -eq 'ollama.exe' -and $p.CommandLine -match '(?i)(^|\\s)serve(\\s|$)') { $p.ProcessId }"
+    )
+    result = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+    )
+    return pid if str(pid) in {line.strip() for line in result.stdout.splitlines()} else 0
+
+
 UPGRADE_STATE_FILES = (
     ".maestro-server.pid",
+    ".maestro-ollama.pid",
+    ".maestro-stop-request",
     ".maestro-server.log",
     ".maestro-launch-status.txt",
     ".maestro-launch.log",
@@ -325,6 +382,7 @@ def stop_previous_install_processes(target: Path) -> list[Path]:
     roots = install_roots(target)
     stopped = []
     for root in roots:
+        request_installed_stop(root)
         for pid in previous_runtime_pids(root):
             if stop_pid(pid, f"runtime {root}"):
                 stopped.append(root)
@@ -334,6 +392,9 @@ def stop_previous_install_processes(target: Path) -> list[Path]:
         except (FileNotFoundError, ValueError, OSError):
             pid = 0
         if pid and stop_pid(pid, f"server {root}"):
+            stopped.append(root)
+        ollama_pid = recorded_ollama_pid(root)
+        if ollama_pid and stop_pid(ollama_pid, f"MAESTRO-owned Ollama {root}"):
             stopped.append(root)
     archive_previous_state(roots)
     append_log(
@@ -435,14 +496,22 @@ def powershell_quote(value: Path | str) -> str:
     return str(value).replace("'", "''")
 
 
-def create_shortcut(path: Path, target: Path, working_dir: Path, description: str) -> None:
+def create_shortcut(
+    path: Path,
+    target: Path,
+    working_dir: Path,
+    description: str,
+    arguments: str = "",
+) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    argument_text = arguments.replace("'", "''")
     script = (
         "$w=New-Object -ComObject WScript.Shell;"
         f"$s=$w.CreateShortcut('{powershell_quote(path)}');"
         f"$s.TargetPath='{powershell_quote(target)}';"
         f"$s.WorkingDirectory='{powershell_quote(working_dir)}';"
         f"$s.IconLocation='{powershell_quote(target)},0';"
+        f"$s.Arguments='{argument_text}';"
         f"$s.Description='{description}';$s.Save()"
     )
     subprocess.run(
@@ -456,6 +525,10 @@ def shortcut_paths() -> list[Path]:
     desktop = Path(os.environ.get("USERPROFILE", str(Path.home()))) / "Desktop" / "MAESTRO.lnk"
     programs = Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "MAESTRO.lnk"
     return [desktop, programs]
+
+
+def stop_shortcut_path() -> Path:
+    return Path(os.environ.get("APPDATA", "")) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Stop MAESTRO.lnk"
 
 
 def register_uninstaller(target: Path, version: str) -> None:
@@ -493,6 +566,13 @@ def finish_windows_install(target: Path, version: str) -> None:
     launcher = target / "Maestro.exe"
     for shortcut in shortcut_paths():
         create_shortcut(shortcut, launcher, target, "Launch MAESTRO")
+    create_shortcut(
+        stop_shortcut_path(),
+        launcher,
+        target,
+        "Stop MAESTRO background processes",
+        "--stop",
+    )
     setup_copy = target / "Maestro Setup.exe"
     if Path(sys.executable).resolve() != setup_copy.resolve():
         shutil.copy2(sys.executable, setup_copy)
@@ -504,26 +584,37 @@ def uninstall(target: Path) -> int:
     root.withdraw()
     if not messagebox.askyesno("Uninstall MAESTRO", "Remove MAESTRO from this computer?\n\nThe Ollama model will be kept."):
         return 0
-    pid_path = target / ".maestro-server.pid"
-    if pid_path.exists():
-        try:
-            subprocess.run(
-                ["taskkill", "/PID", pid_path.read_text().strip(), "/T", "/F"],
-                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-        except Exception:
-            pass
-    for shortcut in shortcut_paths():
+    stop_previous_install_processes(target)
+    deadline = time.monotonic() + 10
+    remaining = previous_runtime_pids(target)
+    while remaining and time.monotonic() < deadline:
+        time.sleep(0.25)
+        remaining = previous_runtime_pids(target)
+    if remaining:
+        messagebox.showerror(
+            "MAESTRO",
+            "MAESTRO could not close all of its background processes.\n\n"
+            "Use Windows Start > Stop MAESTRO, then run uninstall again.",
+        )
+        return 1
+    for shortcut in [*shortcut_paths(), stop_shortcut_path()]:
         shortcut.unlink(missing_ok=True)
     unregister_uninstaller()
-    command = f'Start-Sleep -Seconds 2; Remove-Item -LiteralPath \'{powershell_quote(target)}\' -Recurse -Force'
+    target_value = powershell_quote(target)
+    command = (
+        f"$target='{target_value}'; Start-Sleep -Seconds 2; "
+        "for ($i=0; $i -lt 20 -and (Test-Path -LiteralPath $target); $i++) { "
+        "Remove-Item -LiteralPath $target -Recurse -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 500 }"
+    )
     subprocess.Popen(
         ["powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-Command", command],
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
-    messagebox.showinfo("MAESTRO", "MAESTRO was removed. The Ollama model was kept.")
+    messagebox.showinfo(
+        "MAESTRO",
+        "MAESTRO is fully stopped and its application files are being removed.\n\n"
+        "The downloaded Ollama model is kept for a future install.",
+    )
     return 0
 
 
@@ -557,6 +648,8 @@ def self_test(report: Path) -> int:
     launcher_import_error = ""
     installed_launch_error = ""
     installed_launch_state = ""
+    installed_stop_error = ""
+    installed_stop_state = ""
     installed_files = 0
     try:
         verify_payload(payload_root(), manifest)
@@ -591,6 +684,7 @@ def self_test(report: Path) -> int:
     finally:
         launcher_report.unlink(missing_ok=True)
 
+    launch_reached_running = False
     try:
         with tempfile.TemporaryDirectory(
             prefix="maestro-installed-launch-",
@@ -610,39 +704,77 @@ def self_test(report: Path) -> int:
             launch_environment.update({
                 "MAESTRO_LAUNCH_SELF_TEST": "1",
                 "MAESTRO_SUPPRESS_BROWSER": "1",
-                "MAESTRO_EXIT_AFTER_READY": "1",
                 "PORT": str(port),
             })
-            completed = subprocess.run(
+            launch_process = subprocess.Popen(
                 [str(installed_root / "Maestro.exe")],
                 cwd=str(installed_root),
                 env=launch_environment,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                timeout=120,
-                check=False,
             )
-            status = read_status_file(installed_root / ".maestro-launch-status.txt")
-            installed_launch_state = status.get("state", "")
-            if completed.returncode != 0:
-                details = status.get("details", "")
-                server_log = installed_root / ".maestro-server.log"
-                tail = ""
-                if server_log.is_file():
-                    tail = "\n".join(
-                        server_log.read_text(encoding="utf-8", errors="replace").splitlines()[-20:]
+            try:
+                deadline = time.monotonic() + 120
+                status: dict[str, str] = {}
+                while time.monotonic() < deadline:
+                    status = read_status_file(installed_root / ".maestro-launch-status.txt")
+                    installed_launch_state = status.get("state", "")
+                    if installed_launch_state == "running":
+                        launch_reached_running = True
+                        break
+                    if installed_launch_state == "blocked":
+                        raise RuntimeError(status.get("details") or "installed launch was blocked")
+                    result = launch_process.poll()
+                    if result is not None:
+                        raise RuntimeError(f"installed Maestro.exe exited with code {result}")
+                    time.sleep(0.25)
+                else:
+                    raise RuntimeError("installed launcher did not reach running state within 120 seconds")
+
+                stop_environment = dict(launch_environment)
+                stop_environment["MAESTRO_SUPPRESS_STOP_CONFIRMATION"] = "1"
+                stopped = subprocess.run(
+                    [str(installed_root / "Maestro.exe"), "--stop"],
+                    cwd=str(installed_root),
+                    env=stop_environment,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    timeout=45,
+                    check=False,
+                )
+                stop_status = read_status_file(installed_root / ".maestro-launch-status.txt")
+                installed_stop_state = stop_status.get("state", "")
+                if stopped.returncode != 0:
+                    raise RuntimeError(
+                        f"Stop MAESTRO exited with code {stopped.returncode}: "
+                        + (stop_status.get("details") or "no shutdown details")
                     )
-                raise RuntimeError(
-                    f"installed Maestro.exe exited with code {completed.returncode}: "
-                    f"{details or tail or 'no launch details'}"
-                )
-            if installed_launch_state != "running":
-                raise RuntimeError(
-                    "installed launcher never reached running state: "
-                    + (status.get("details") or installed_launch_state or "no status")
-                )
+                if installed_stop_state != "stopped":
+                    raise RuntimeError(
+                        "Stop MAESTRO never reached stopped state: "
+                        + (stop_status.get("details") or installed_stop_state or "no status")
+                    )
+                launch_process.wait(timeout=30)
+                if (installed_root / ".maestro-server.pid").exists():
+                    raise RuntimeError("Stop MAESTRO left a server PID file behind")
+                with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+                    probe.settimeout(1)
+                    if probe.connect_ex(("127.0.0.1", port)) == 0:
+                        raise RuntimeError(f"Stop MAESTRO left port {port} open")
+            finally:
+                if launch_process.poll() is None:
+                    subprocess.run(
+                        ["taskkill", "/PID", str(launch_process.pid), "/T", "/F"],
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        check=False,
+                    )
     except Exception as exc:
-        installed_launch_error = f"{type(exc).__name__}: {exc}"
+        if launch_reached_running:
+            installed_stop_error = f"{type(exc).__name__}: {exc}"
+        else:
+            installed_launch_error = f"{type(exc).__name__}: {exc}"
 
     result = {
         "ok": (
@@ -652,6 +784,7 @@ def self_test(report: Path) -> int:
             and not engine_import_error
             and not launcher_import_error
             and not installed_launch_error
+            and not installed_stop_error
             and manifest.get("cartridge_count", 0) > 0
         ),
         "version": manifest.get("maestro_version"),
@@ -667,6 +800,8 @@ def self_test(report: Path) -> int:
         "launcher_import_error": launcher_import_error,
         "installed_launch_state": installed_launch_state,
         "installed_launch_error": installed_launch_error,
+        "installed_stop_state": installed_stop_state,
+        "installed_stop_error": installed_stop_error,
     }
     report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     return 0 if result["ok"] else 1

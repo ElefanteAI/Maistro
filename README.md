@@ -30,6 +30,7 @@ Use `bash start.sh` for later launches.
 1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
 2. Double-click the setup and keep its guided progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges. The supported setup is per-user and does not request Administrator elevation.
 3. MAESTRO opens automatically. Read the welcome guide, begin in Student View, and switch to Tutor View for the live MAESTRO Lens.
+4. When finished, choose **Stop MAESTRO** from the Windows Start menu. Repair and uninstall use the same complete shutdown automatically.
 
 The repository `install.bat` path remains available for developers and source installs.
 
@@ -42,6 +43,7 @@ Pristine Windows validation runbook: [docs/developer/windows-pristine-validation
 The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENAI_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install. Ollama and the local baseline model are still installed for cloud-mode development machines.
 
 The launcher is shared too: the installed `Maestro.exe`, `start.bat`, and `start.sh` all delegate to `start.py`.
+For a source install, `py start.py --stop` closes the MAESTRO server and its owned background processes.
 
 ---
 

@@ -21,7 +21,7 @@ That is the full first-run process.
 
 ## Private partner test
 
-The current v6.9.0 partner-test installer is intentionally unsigned. Receive the setup directly from the MAESTRO maintainer. Most Intel/AMD Windows laptops use `Maestro-6.9.0-Windows-x64-Setup.exe`; Snapdragon Windows laptops use the ARM64 setup.
+The current v6.9.1 partner-test installer is intentionally unsigned. Receive the setup directly from the MAESTRO maintainer. Most Intel/AMD Windows laptops use `Maestro-6.9.1-Windows-x64-Setup.exe`; Snapdragon Windows laptops use the ARM64 setup.
 
 1. Double-click the setup.
 2. If Windows displays `Windows protected your PC`, click `More info`, then `Run anyway`.
@@ -48,7 +48,7 @@ The one-click installer can install or configure:
 - an architecture-matched, checksum-verified Ollama runtime
 - the checksum-verified `gemma3n:e2b` local model
 - the project `.env` configuration
-- desktop and Start menu shortcuts
+- desktop and Start menu launch shortcuts, plus **Stop MAESTRO** in the Start menu
 
 ## What you will see on screen
 
@@ -67,7 +67,7 @@ The launcher also blocks local mode until the configured model is ready.
 
 The installer pairs every technical phase with a short explanation of what is happening: preparing the private classroom, installing the local AI runtime, downloading the model, verifying the payload, and opening MAESTRO. The longest download includes light Italian humour, but the status and logs remain exact.
 
-When an older MAESTRO is present, setup checks the registered install location and the current payload folder, stops only the previous MAESTRO launcher/server processes, then repairs the same user-owned installation. It preserves `.env` and counter-only session summaries. No Administrator password is required.
+When an older MAESTRO is present, setup checks the registered install location and the current payload folder, runs the same complete shutdown available to the user, then repairs the same user-owned installation. It closes the MAESTRO launcher and local server, plus the Ollama service only when MAESTRO started and recorded it. It preserves `.env` and counter-only session summaries. No Administrator password is required.
 
 After launch, the bilingual product guide explains the disciplined turn loop, local privacy, the cartridge/graph architecture, current test evidence, persona probes, repair and phantom-session recovery, the Québec education context, product limits, and how Student View, Tutor View, and report export fit together.
 
@@ -126,11 +126,23 @@ If setup asks for an Administrator password, stop and report the installer filen
 
 Using the shortcut again replaces the existing local server cleanly. The earlier launcher recognizes the healthy replacement and exits without showing a false crash message.
 
+## Stop MAESTRO completely
+
+Open the Windows Start menu and choose **Stop MAESTRO**. A confirmation appears only after the launcher, local Node.js server, and any duplicate MAESTRO processes have closed. If MAESTRO started the Ollama service itself, that owned service closes too; an Ollama service that was already running is left alone.
+
+Use **Stop MAESTRO** before manually deleting the install folder. Repair and uninstall call this same shutdown automatically. A successful stop writes `state=stopped` to `.maestro-launch-status.txt` and removes the runtime PID files.
+
+For a source install, run:
+
+```powershell
+py start.py --stop
+```
+
 ## Future launches
 
 After the first install, launch MAESTRO from the desktop shortcut or the Start menu.
 
-Rerun the same setup to repair the installation. Uninstall through Windows Settings > Apps > Installed apps; uninstall keeps the downloaded Ollama model so it is not downloaded again unnecessarily.
+Rerun the same setup to repair the installation. Uninstall through Windows Settings > Apps > Installed apps; uninstall stops MAESTRO automatically and keeps the downloaded Ollama model so it is not downloaded again unnecessarily.
 
 ## Source-install fallback
 

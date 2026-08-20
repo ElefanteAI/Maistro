@@ -83,6 +83,7 @@ Recommended workflow:
 4. Let the launcher open MAESTRO in your browser.
 5. If you want a cloud provider, add the provider key in the in-app key modal after launch.
 6. Use the desktop or Start menu shortcut for later launches.
+7. When you are finished, choose **Stop MAESTRO** from the Start menu to close its local server and background processes.
 
 For source-based development, clone or unzip the repository and run `install.bat`; use `start.bat` later.
 
@@ -188,7 +189,7 @@ The default local model is approximately 5.6 GB. The installer shows the current
 
 ### What happens if an older MAESTRO is still installed?
 
-Run the new setup over the existing installation. It checks the current-user uninstall record and the previous install folder, stops only MAESTRO launcher/server processes belonging to those folders, and repairs the files in place. It preserves `.env` and optional counter-only session summaries. You do not need to hunt down an old PID or manually kill random processes.
+Run the new setup over the existing installation. It checks the current-user uninstall record and previous install folder, invokes the shared **Stop MAESTRO** shutdown, then repairs the files in place. The shutdown closes the MAESTRO launcher, local Node.js server, duplicate MAESTRO processes, and an Ollama service only when MAESTRO started it. Repair preserves `.env` and optional counter-only session summaries. You do not need to hunt down a PID or manually kill random processes.
 
 If Windows still says a file is in use, close any open MAESTRO window and run the setup again. The installer records the upgrade scan in `.maestro-installer-engine.log`.
 
@@ -214,7 +215,7 @@ Tutor View also includes live support signals, private notes, pause/resume, hist
 
 ### How were the guardrails tested?
 
-Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored steps, 47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction corpus. Diagnostic personas include lazy, normal, and challenger behaviours, plus disengagement, persistent misconceptions, notation pressure, and answer fishing. Persona tests probe recovery behaviour; they do not simulate or label a real student.
+Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored steps, 47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction corpus. Across development, repeated automated sessions model low participation, typical progress, challenge-seeking, disengagement, persistent misconceptions, notation pressure, and answer fishing. Patterns found in those sessions are used to iterate the evidence rules, scaffolds, engagement recovery, and answer-protection guardrails. Personas are test probes; they never label or predict a real student.
 
 Historical L3/L4 persona artifacts that are stale are not presented as current certification.
 
@@ -515,6 +516,20 @@ Use the platform launcher instead of reinstalling:
 
 The launcher checks `.env`, checks Node.js, checks Ollama, verifies the configured local model, and starts MAESTRO only after local-mode readiness passes.
 
+## Stopping MAESTRO and Cleaning an Install
+
+For the Windows executable install, open Start and choose **Stop MAESTRO**. It closes the launcher, local Node.js server, duplicate MAESTRO processes, and only an Ollama service that MAESTRO itself started. Wait for the confirmation before deleting files.
+
+Repair and Windows uninstall run the same shutdown automatically. Uninstall is available under Windows Settings > Apps > Installed apps and retains the downloaded Ollama model.
+
+For a source install:
+
+```powershell
+py start.py --stop
+```
+
+Successful shutdown is recorded as `state=stopped` in `.maestro-launch-status.txt`. If an old empty browser session reappears after reinstall, choose **New session** once to rotate away from the phantom snapshot.
+
 ## Recommended Path Summary
 
 Windows:
@@ -524,7 +539,7 @@ Windows:
 3. For an unsigned private test, approve the SmartScreen warning. The supported setup does not request Administrator elevation.
 4. Wait for the progress window and model download.
 5. Let the browser open.
-6. Use the MAESTRO shortcut later.
+6. Use the MAESTRO shortcut later; use Start > **Stop MAESTRO** when finished.
 
 macOS and Linux:
 

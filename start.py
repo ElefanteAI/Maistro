@@ -21,11 +21,13 @@ LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
 LAUNCH_LOG_PATH = SCRIPT_DIR / ".maestro-launch.log"
 SERVER_PID_PATH = SCRIPT_DIR / ".maestro-server.pid"
 SERVER_LOG_PATH = SCRIPT_DIR / ".maestro-server.log"
+OLLAMA_PID_PATH = SCRIPT_DIR / ".maestro-ollama.pid"
+STOP_REQUEST_PATH = SCRIPT_DIR / ".maestro-stop-request"
 PACKAGED_SETUP_PATH = SCRIPT_DIR / "Maestro Setup.exe"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "6.9.0"
+VERSION = "6.9.1"
 DEFAULT_PORT = 3001
 DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
 VALID_PROVIDERS = set(PROVIDERS)
@@ -273,6 +275,7 @@ def ensure_ollama(provider: str) -> Optional[int]:
     if IS_WINDOWS:
         popen_kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
+    ollama_process: Optional[subprocess.Popen] = None
     try:
         if IS_MAC:
             subprocess.run(
@@ -281,7 +284,7 @@ def ensure_ollama(provider: str) -> Optional[int]:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
-        subprocess.Popen(
+        ollama_process = subprocess.Popen(
             ["ollama", "serve"],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
@@ -293,6 +296,9 @@ def ensure_ollama(provider: str) -> Optional[int]:
     for _ in range(20):
         time.sleep(1)
         if http_ok("http://127.0.0.1:11434/api/version", timeout=2):
+            if ollama_process is not None and ollama_process.poll() is None:
+                OLLAMA_PID_PATH.write_text(f"{ollama_process.pid}\n", encoding="utf-8")
+                append_log(f"MAESTRO owns Ollama service pid={ollama_process.pid}")
             ok("Ollama service started")
             return None
 
@@ -377,6 +383,175 @@ def find_listening_pids(port: int) -> List[int]:
     return sorted(set(pids))
 
 
+def read_pid(path: Path) -> int:
+    try:
+        return int(path.read_text(encoding="utf-8").strip())
+    except (FileNotFoundError, OSError, ValueError):
+        return 0
+
+
+def windows_process_details(pid: int) -> tuple[str, str]:
+    if not IS_WINDOWS or pid <= 0:
+        return "", ""
+    script = (
+        f"$p=Get-CimInstance Win32_Process -Filter \"ProcessId = {pid}\"; "
+        "if ($p) { $p.Name; $p.CommandLine }"
+    )
+    result = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+    )
+    lines = result.stdout.splitlines()
+    return (lines[0].strip(), " ".join(lines[1:]).strip()) if lines else ("", "")
+
+
+def process_command(pid: int) -> tuple[str, str]:
+    if IS_WINDOWS:
+        return windows_process_details(pid)
+    result = subprocess.run(
+        ["ps", "-p", str(pid), "-o", "comm=", "-o", "args="],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+    )
+    line = result.stdout.strip()
+    if not line:
+        return "", ""
+    fields = line.split(maxsplit=1)
+    return fields[0], fields[1] if len(fields) > 1 else fields[0]
+
+
+def process_is_maestro_server(pid: int) -> bool:
+    name, command_line = process_command(pid)
+    return name.lower() in {"node", "node.exe"} and "server.js" in command_line.lower()
+
+
+def process_is_owned_ollama(pid: int) -> bool:
+    name, command_line = process_command(pid)
+    return name.lower() in {"ollama", "ollama.exe"} and bool(
+        re.search(r"(^|\s)serve(?:\s|$)", command_line, re.IGNORECASE)
+    )
+
+
+def maestro_runtime_pids() -> List[int]:
+    current_pid = os.getpid()
+    root_text = str(SCRIPT_DIR.resolve())
+    if IS_WINDOWS:
+        quoted_root = root_text.replace("'", "''")
+        script = (
+            f"$root='{quoted_root}'; $current={current_pid}; "
+            "$names=@('Maestro.exe','python.exe','pythonw.exe','node.exe'); "
+            "Get-CimInstance Win32_Process | Where-Object { "
+            "$_.ProcessId -ne $current -and $_.Name -in $names -and $_.CommandLine -and "
+            "$_.CommandLine -like ('*' + $root + '*') } | Select-Object -ExpandProperty ProcessId"
+        )
+        result = subprocess.run(
+            ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            check=False,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        return sorted({int(line.strip()) for line in result.stdout.splitlines() if line.strip().isdigit()})
+
+    result = subprocess.run(
+        ["ps", "-eo", "pid=,args="],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+    )
+    pids: Set[int] = set()
+    for line in result.stdout.splitlines():
+        fields = line.strip().split(maxsplit=1)
+        if len(fields) == 2 and fields[0].isdigit() and root_text in fields[1]:
+            pid = int(fields[0])
+            if pid != current_pid:
+                pids.add(pid)
+    return sorted(pids)
+
+
+def stop_pid_tree(pid: int) -> bool:
+    if pid <= 0 or pid == os.getpid():
+        return False
+    try:
+        if IS_WINDOWS:
+            result = subprocess.run(
+                ["taskkill", "/PID", str(pid), "/T", "/F"],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            return result.returncode == 0
+        os.kill(pid, 15)
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def stop_maestro(port: int) -> int:
+    STOP_REQUEST_PATH.write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\n", encoding="utf-8")
+    write_launch_status("shutdown", "in-progress", "stopping MAESTRO-owned processes")
+    info("Stopping MAESTRO background processes...")
+
+    stopped: Set[int] = set()
+    server_pid = read_pid(SERVER_PID_PATH)
+    runtime_pids = set(maestro_runtime_pids())
+    server_pids = {
+        pid for pid in {server_pid, *(pid for pid in find_listening_pids(port) if pid in runtime_pids)}
+        if pid > 0 and pid != os.getpid() and process_is_maestro_server(pid)
+    }
+    for pid in sorted(server_pids):
+        if stop_pid_tree(pid):
+            stopped.add(pid)
+            append_log(f"Stopped MAESTRO server pid={pid}")
+
+    # Give a waiting launcher a moment to observe the deliberate server stop and
+    # exit cleanly. Any stale or duplicated wrappers are then terminated below.
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline and maestro_runtime_pids():
+        time.sleep(0.2)
+    for pid in maestro_runtime_pids():
+        if stop_pid_tree(pid):
+            stopped.add(pid)
+            append_log(f"Stopped MAESTRO runtime pid={pid}")
+
+    ollama_pid = read_pid(OLLAMA_PID_PATH)
+    if ollama_pid and process_is_owned_ollama(ollama_pid):
+        if stop_pid_tree(ollama_pid):
+            stopped.add(ollama_pid)
+            append_log(f"Stopped MAESTRO-owned Ollama pid={ollama_pid}")
+    elif ollama_pid:
+        append_log(f"Ignored stale Ollama ownership pid={ollama_pid}")
+
+    remaining = set(maestro_runtime_pids())
+    remaining.update(
+        pid for pid in find_listening_pids(port)
+        if pid != os.getpid() and process_is_maestro_server(pid)
+    )
+    if ollama_pid and process_is_owned_ollama(ollama_pid):
+        remaining.add(ollama_pid)
+    if remaining:
+        details = "could not stop process IDs " + ", ".join(str(pid) for pid in sorted(remaining))
+        warn(details)
+        write_launch_status("shutdown", "blocked", details)
+        return 1
+
+    SERVER_PID_PATH.unlink(missing_ok=True)
+    OLLAMA_PID_PATH.unlink(missing_ok=True)
+    details = f"stopped {len(stopped)} process(es)" if stopped else "no MAESTRO process was running"
+    ok("MAESTRO is fully stopped")
+    write_launch_status("shutdown", "stopped", details)
+    return 0
+
+
 def stop_existing_server(port: int) -> None:
     current_pid = os.getpid()
     pids = [pid for pid in find_listening_pids(port) if pid != current_pid]
@@ -388,7 +563,7 @@ def stop_existing_server(port: int) -> None:
         try:
             if IS_WINDOWS:
                 subprocess.run(
-                    ["taskkill", "/PID", str(pid), "/F"],
+                    ["taskkill", "/PID", str(pid), "/T", "/F"],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                     check=False,
@@ -540,6 +715,9 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
         print()
         try:
             return_code = process.wait()
+            if STOP_REQUEST_PATH.exists():
+                append_log(f"Server process {process.pid} stopped by an explicit shutdown request")
+                return 0
             if return_code and wait_for_replacement_server(port, process.pid):
                 return 0
             return return_code
@@ -558,12 +736,16 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
 
 
 def main() -> int:
+    prepend_windows_tool_paths()
+    if "--stop" in sys.argv[1:]:
+        env_values = load_env()
+        return stop_maestro(parse_port(env_values.get("PORT")))
+
+    STOP_REQUEST_PATH.unlink(missing_ok=True)
     LAUNCH_LOG_PATH.write_text("", encoding="utf-8")
     log_environment_snapshot()
     write_launch_status("launcher", "in-progress", "starting launcher")
     banner()
-    prepend_windows_tool_paths()
-
     if os.environ.get("MAESTRO_LAUNCH_SELF_TEST") == "1":
         env_values = {"PORT": os.environ.get("PORT", str(DEFAULT_PORT))}
         port = parse_port(env_values["PORT"])

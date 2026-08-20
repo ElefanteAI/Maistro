@@ -50,6 +50,15 @@ def show_error(message: str) -> None:
         pass
 
 
+def show_info(message: str) -> None:
+    try:
+        import tkinter.messagebox as messagebox
+
+        messagebox.showinfo("MAESTRO", message)
+    except Exception:
+        pass
+
+
 def self_test(root: Path, report: Path) -> int:
     engine_import_error = ""
     try:
@@ -80,6 +89,12 @@ def main() -> int:
             prepend_runtime_paths(root)
             os.chdir(root)
             result = int(load_start(root).main())
+            if (
+                "--stop" in sys.argv[1:]
+                and result == 0
+                and os.environ.get("MAESTRO_SUPPRESS_STOP_CONFIRMATION") != "1"
+            ):
+                show_info("MAESTRO is fully stopped.\n\nIts local server and MAESTRO-owned background processes are closed.")
             if result and os.environ.get("MAESTRO_LAUNCH_SELF_TEST") != "1":
                 show_error(f"MAESTRO could not start.\n\nSee {root / '.maestro-launch.log'}")
             return result
