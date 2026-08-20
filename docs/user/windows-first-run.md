@@ -67,6 +67,8 @@ The launcher also blocks local mode until the configured model is ready.
 
 The installer pairs every technical phase with a short explanation of what is happening: preparing the private classroom, installing the local AI runtime, downloading the model, verifying the payload, and opening MAESTRO. The longest download includes light Italian humour, but the status and logs remain exact.
 
+When an older MAESTRO is present, setup checks the registered install location and the current payload folder, stops only the previous MAESTRO launcher/server processes, then repairs the same user-owned installation. It preserves `.env` and counter-only session summaries. No Administrator password is required.
+
 After launch, the bilingual Guide & FAQ explains local privacy, the cartridge/graph architecture, current test evidence, persona probes, the Québec education context, and how Student View, Tutor View, and report export fit together.
 
 Tutor View is designed for professional interpretation. Its MAESTRO Lens explains the latest turn as:
@@ -76,6 +78,8 @@ Tutor View is designed for professional interpretation. Its MAESTRO Lens explain
 - what evidence or behaviour to watch next
 
 The Lens comes from the authenticated, transcript-free session snapshot. It never converts its counters into a school mark.
+
+If the browser is recycling an empty session from an earlier build, MAESTRO rotates to a fresh session and removes only that empty snapshot. A deliberate restart is always available through **New session**.
 
 ## Files that show progress
 

@@ -24,12 +24,14 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 - Reworked the Windows setup into a phase-aware guided experience with useful explanations, visible help, model-download context, and restrained Italian humour.
 - Exposed the Student / Tutor switch for an authenticated local owner launch while keeping tutor-only APIs protected.
+- Made repairs upgrade-safe: detect prior registered install roots, stop only MAESTRO-owned launcher/Python/Node processes, archive transient runtime traces, and preserve `.env` plus meaningful session summaries.
 
 ### Fixed
 
 - Treat a planned local server replacement as a clean launcher handoff, preventing a false crash dialog when MAESTRO successfully opens after a second launch.
 - Refresh Tutor View from the tutor-authenticated session export so local student-plane privacy shaping no longer leaves the dashboard without analytics.
 - Include the complete `student-engine` runtime in Windows payloads and gate native x64/ARM64 candidates on an actual installed-server launch.
+- Purge an empty recycled session snapshot and start a fresh session automatically, while keeping deliberate session history untouched.
 
 
 ## [6.9.0] — 2026-07-22

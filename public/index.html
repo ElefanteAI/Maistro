@@ -3844,6 +3844,37 @@
         });
 
         if (myToken !== _activeRequestToken) return; // user clicked another question
+
+        // A prior build can leave an empty resumable snapshot behind. It is not a
+        // real lesson: rotate the session ID and purge only that empty snapshot.
+        const recycledEmptySession = Boolean(
+          intro.resumed === true
+          && intro.resumed_from_snapshot === true
+          && Number(intro.lit_count || 0) === 0
+          && Number(intro.analytics?.turns || 0) === 0
+          && !options.recycledReset
+        );
+        if (recycledEmptySession) {
+          hideTypingIndicator();
+          const staleSessionId = state.sessionId;
+          try {
+            await fetchJson(
+              `/api/reset/${encodeURIComponent(id)}?session_id=${encodeURIComponent(staleSessionId)}&purge=1`,
+              { method: 'POST' }
+            );
+          } catch (error) {
+            console.warn('stale session purge failed', error);
+          }
+          const freshSessionId = `session-${Date.now()}-fresh`;
+          saveSessionId(id, freshSessionId);
+          return startQuestion(id, {
+            forceNew: true,
+            sessionId: freshSessionId,
+            recycledReset: true,
+            recycledFromPrevious: true,
+          });
+        }
+
         hideTypingIndicator();
 
         if (intro.concept_states) state.conceptStates = intro.concept_states;
@@ -3875,6 +3906,9 @@
           appendMessage('tip', `⚠️ **${t('main_panel.locale_fallback_title')}** ${t('main_panel.locale_fallback_body')}`);
         }
 
+        if (options.recycledFromPrevious) {
+          appendMessage('tip', t('main_panel.session_recycled_notice'));
+        }
         appendMessage('assistant', intro.response);
         } catch (error) {
           if (myToken !== _activeRequestToken) return;
