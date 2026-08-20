@@ -163,7 +163,7 @@ def frozen_child_environment() -> dict[str, str]:
 def install_roots(target: Path) -> list[Path]:
     roots = {target.resolve()}
     if os.name != "nt":
-        return sorted(roots)
+        return sorted(roots, key=lambda item: str(item).lower())
     try:
         import winreg
 
@@ -176,7 +176,7 @@ def install_roots(target: Path) -> list[Path]:
                 roots.add(Path(value).resolve())
     except (FileNotFoundError, OSError):
         pass
-    return sorted(roots)
+    return sorted(roots, key=lambda item: str(item).lower())
 
 
 def stop_pid(pid: int, label: str) -> bool:
