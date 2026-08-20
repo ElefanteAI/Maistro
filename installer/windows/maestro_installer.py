@@ -22,15 +22,17 @@ from tkinter import messagebox, ttk
 
 
 PRODUCT = "MAESTRO"
-PUBLISHER = "ElefanteAI"
+PUBLISHER = "LUMIA&SUBIABRE"
+COPYRIGHT = "© 2026 LUMIA&SUBIABRE"
 INSTALL_SCOPE = "current-user"
-INK = "#1A201A"
-MUTED = "#5C665C"
-TEAL = "#146B62"
-TERRACOTTA = "#C4623A"
-GOLD = "#C79A2B"
-PAPER = "#FFFDF8"
-SOFT = "#E8EEEA"
+INK = "#17211D"
+MUTED = "#65716B"
+FOREST = "#0D5C4C"
+FOREST_DARK = "#08483C"
+PAPER = "#FAF8F2"
+WHITE = "#FFFFFF"
+SOFT = "#EDF1EE"
+LINE = "#D9DFDB"
 PHASE_PROGRESS = {
     "install": 4,
     "Provider selection": 8,
@@ -50,73 +52,131 @@ PHASE_END_PROGRESS = {
     "Configuration": 99,
     "Launch": 100,
 }
+STAGE_PHASE_INDEX = {
+    "install": 0,
+    "Provider selection": 1,
+    "Node.js": 1,
+    "Project dependencies": 2,
+    "Ollama": 3,
+    "AI model": 4,
+    "Configuration": 5,
+    "Launch": 5,
+}
+STAGE_LABELS = (
+    "Prepare",
+    "Runtime",
+    "Lesson library",
+    "Local engine",
+    "AI model",
+    "Finish",
+)
 
 PHASE_STORIES = {
     "install": (
-        "Making room for a fresh classroom.",
-        "MAESTRO checks for an earlier install, closes only its own processes, and preserves your settings.",
+        "Preparing a clean desk",
+        "Checking for an earlier MAESTRO, closing only its own processes, and preserving your settings.",
     ),
     "Provider selection": (
-        "Choosing the quiet route.",
-        "Local Ollama is the default: the tutor and its conversations stay on this computer.",
+        "Choosing the private route",
+        "Local Ollama is the default. The tutoring model runs on this computer unless you later choose a cloud provider.",
     ),
     "Node.js": (
-        "Laying the rails.",
-        "The bundled runtime carries MAESTRO from the installer to your browser—no technical setup required.",
+        "Setting the foundation",
+        "The bundled runtime carries MAESTRO from setup to your browser. No technical configuration is required.",
     ),
     "Project dependencies": (
-        "Unpacking the lesson room.",
-        "Problems, diagrams, Socratic prompts, concept graphs, and safety checks are moving into place.",
+        "Placing the lesson library",
+        "Source-backed problems, diagrams, concept graphs, tutoring prompts, and safety checks are moving into place.",
     ),
     "Ollama": (
-        "Introducing MAESTRO to its local engine.",
-        "No cloud passport required. Ollama lets the prototype reason on this machine.",
+        "Starting the local engine",
+        "Ollama provides the private model service on this computer. No cloud account is required.",
     ),
     "AI model": (
-        "A caffè freddo in Rome.",
-        "This is the longest step: a compact local model is arriving. Rome was not built in a day; "
-        "your private tutor should take considerably less.",
+        "One caffè in Rome",
+        "The 5.6 GB local model is the longest download. Keep this window open; unlike Rome, it should be ready today.",
     ),
     "Configuration": (
-        "Locking the classroom door.",
-        "Local settings are written for this Windows account. Existing settings survive a repair.",
+        "Keeping the classroom yours",
+        "Local settings are written for this Windows account. A repair preserves your provider settings and local summaries.",
     ),
     "Launch": (
-        "Ecco fatto.",
-        "MAESTRO is checking the local server, then it will open the student workspace in your browser.",
+        "Ecco fatto",
+        "MAESTRO is verifying the local server. The Student View will open automatically when it is ready.",
     ),
 }
 
-INSTALL_FAQ_TEMPLATE = """WHY DOES THE MODEL TAKE TIME?
-The recommended local model is approximately 5.6 GB. It is intentionally compact for edge-class hardware, while this prototype targets modern Windows PCs and shared computer rooms. Think of this step as a caffè freddo in Rome: unhurried, local, and worth letting it finish.
-
-WHAT STAYS PRIVATE?
-New installs use Ollama locally. MAESTRO binds to this computer, keeps active sessions in memory, and does not store student message text in its optional session summaries. If a tutor deliberately selects a cloud provider later, prompts are sent to that provider under its own terms.
-
-WHAT IS THE MAESTRO CORE?
-The model writes the tutoring language, but it does not decide mastery. Server-owned evidence checks move the student through a cartridge-defined concept graph. Guardrails check answer leakage, unsupported claims, misconceptions, disengagement, and repeated stalls.
-
-HOW IS IT TESTED?
-The current bank contains {cartridge_count} source-cleared problems. Deterministic English/French checks probe correct and incorrect evidence, graph order, answer fishing, notation pressure, persistent misconceptions, and simulated lazy, normal, and challenger students. Persona runs are diagnostic evidence—not a grade or a promise that every student behaves the same way.
-
-WHAT DO THE TUTOR METRICS MEAN?
-Tutor View reports mastery evidence, productive and idle turns, stall streaks, interventions, leakage blocks, and tutor/graph desynchronization. These are session signals for reflection and support; they are not school marks.
-
-WHY QUÉBEC?
-Topic coverage and problem structure draw from public Québec secondary mathematics program and examination materials. MAESTRO is an independent prototype and is not affiliated with or endorsed by the Gouvernement du Québec.
-
-WHERE DO I START?
-Use Student View to work through a problem. The local owner can switch to Tutor View for live KPIs, session history, private notes, and a downloadable report. Open FAQ inside MAESTRO at any time.
-
-WHAT IF THIS COMPUTER HAD AN OLDER MAESTRO?
-The setup checks the current-user uninstall record and the previous install folder, stops only MAESTRO launcher/server processes that belong to those folders, then repairs the installation in place. Your .env and optional counter-only session summaries are preserved.
-
-WHAT IF THE SESSION LOOKS LIKE A PHANTOM?
-If a previous build left an empty resumable session, MAESTRO quietly rotates to a fresh session and purges only that empty snapshot. If you want a deliberate restart at any time, choose New session; Tutor View will then report only the new turn history.
-
-HOW DO I READ A FINISHED SESSION?
-Let the student finish the problem first. Then open Tutor View: read the MAESTRO Lens for evidence, teaching move, and next watchpoint; use the history and topic rollups for patterns; export the counter-only report for a local debrief. These signals support the tutor—they are not a grade.
-"""
+FAQ_SECTIONS = (
+    (
+        "Start here",
+        "A tutor for reasoning, not answer delivery",
+        "MAESTRO guides a student through source-backed Québec CST mathematics by asking one bounded question at a time. "
+        "The current bank contains {cartridge_count} Secondary 3 and 4 problems. It is a research prototype for testing "
+        "tutoring guardrails—not a gradebook, an answer generator, or a replacement for professional judgment.",
+    ),
+    (
+        "The learning loop",
+        "The model chooses the words. The graph owns the proof.",
+        "Each cartridge defines the problem, diagram, dependency-ordered concepts, accepted evidence, known misconceptions, "
+        "recovery scaffolds, and leakage rules. On every turn MAESTRO classifies the learner's move, verifies evidence, "
+        "advances only server-owned concept states, asks for one next action, and checks the graph again. Valid downstream "
+        "work is held until its prerequisite is ready, so a student is not asked to repeat sound reasoning.",
+    ),
+    (
+        "Tutor View",
+        "See the teaching decision—not merely a score",
+        "The MAESTRO Lens makes the live session legible to an experienced tutor: what the student demonstrated, why this "
+        "teaching move was chosen, and what to watch next. Tutor View also offers concept focus, interventions, private "
+        "notes, pause and resume, local session history, topic rollups, and a report export. The signals support a debrief; "
+        "they are not school marks or predictions about a learner.",
+    ),
+    (
+        "Evidence",
+        "What has actually been measured",
+        "Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored solution steps, "
+        "47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction "
+        "corpus. The checks exercise correct, incorrect, partial, contradictory, stuck, answer-seeking, and malformed turns. "
+        "Historical persona runs that are stale are not presented as current certification.",
+    ),
+    (
+        "Personas & recovery",
+        "Test difficult behaviour without labelling students",
+        "Diagnostic simulations include lazy, normal, and challenger behaviours plus disengagement, notation pressure, "
+        "persistent misconceptions, and answer fishing. They test whether the tutor can re-open participation, escalate a "
+        "three-tier scaffold, correct a misconception, protect the answer, and avoid a repetition loop. A persona is a test "
+        "probe—not a description or prediction of a real student.",
+    ),
+    (
+        "Privacy",
+        "Local means local by default",
+        "New installs use Ollama through 127.0.0.1. Active chat state stays in server memory. Optional history snapshots keep "
+        "counters, concept states, and content-free events—not student message text. Selecting a cloud provider later is an "
+        "explicit choice and sends prompts to that provider under its terms. Tutor-only views are protected by a local token.",
+    ),
+    (
+        "Québec context",
+        "Tailored to the mathematics context—independent of government",
+        "Problem structure and topic coverage draw from public Québec secondary mathematics programs and examination "
+        "materials. MAESTRO reinforces mathematical reasoning and competency-oriented practice for Secondary 3 and 4 CST. "
+        "It is independent and is not endorsed by the Gouvernement du Québec. English is the current production slice; "
+        "qualified human review is still required before a French production claim.",
+    ),
+    (
+        "Install & repair",
+        "A clean classroom, even after an older build",
+        "Setup installs for this Windows account, checks registered and previous install locations, stops only MAESTRO-owned "
+        "launcher and server processes, and repairs files in place. It preserves .env and optional counter-only session summaries. "
+        "If an old empty session appears, choose New session; MAESTRO rotates away from that phantom snapshot and starts fresh. "
+        "For diagnosis, read .maestro-setup.log first, then .maestro-installer-engine.log or .maestro-launch.log.",
+    ),
+    (
+        "First model download",
+        "Why the first install takes time",
+        "Gemma 3n E2B is approximately 5.6 GB. It is compact enough for edge-class hardware while this prototype targets "
+        "modern Windows PCs and shared computer rooms. The installer downloads and verifies it before launch. Consider it a "
+        "caffè freddo in Rome: a brief pause, and the model remains at your table for later sessions.",
+    ),
+)
 
 
 def bundled_root() -> Path:
@@ -627,7 +687,7 @@ class InstallerUI:
 
         self.root = tk.Tk()
         self.root.title(f"MAESTRO {self.version} Setup")
-        self.root.geometry("820x610")
+        self.root.geometry("900x640")
         self.root.resizable(False, False)
         self.root.configure(bg=PAPER)
         try:
@@ -635,111 +695,169 @@ class InstallerUI:
         except Exception:
             pass
         self.root.protocol("WM_DELETE_WINDOW", self.on_close)
-        self.logo = tk.PhotoImage(file=str(asset_path("maestro-mark.png"))).subsample(5, 5)
+        self.logo = tk.PhotoImage(file=str(asset_path("maestro-mark.png"))).subsample(16, 16)
+        self.guide_logo = tk.PhotoImage(file=str(asset_path("maestro-mark.png"))).subsample(20, 20)
+        self.stage_rows: list[tuple[tk.Label, tk.Label]] = []
         self._build()
 
     def _build(self) -> None:
-        left = tk.Frame(self.root, width=244, height=610, bg=TEAL)
-        left.pack(side="left", fill="y")
-        left.pack_propagate(False)
-        tk.Label(left, image=self.logo, bg=TEAL).pack(pady=(48, 22))
-        tk.Label(left, text="MAESTRO", bg=TEAL, fg=PAPER, font=("Segoe UI", 23, "bold")).pack()
-        tk.Label(left, text="Local mathematics tutor", bg=TEAL, fg="#DDEBE7", font=("Segoe UI", 10)).pack(pady=(6, 0))
-        tk.Frame(left, bg=GOLD, width=48, height=4).pack(pady=(28, 0))
+        header = tk.Frame(self.root, bg=WHITE, height=88, padx=28, pady=16, highlightthickness=1, highlightbackground=LINE)
+        header.pack(fill="x")
+        header.pack_propagate(False)
+        tk.Label(header, image=self.logo, bg=WHITE).pack(side="left")
+        brand = tk.Frame(header, bg=WHITE)
+        brand.pack(side="left", padx=(14, 0))
+        tk.Label(brand, text="MAESTRO", bg=WHITE, fg=INK, anchor="w", font=("Segoe UI", 18, "bold")).pack(fill="x")
         tk.Label(
-            left,
-            text="Private by default\nPowered by Ollama",
-            justify="center",
-            bg=TEAL,
-            fg="#DDEBE7",
-            font=("Segoe UI", 9),
-        ).pack(side="bottom", pady=42)
+            brand,
+            text="LOCAL SOCRATIC MATHEMATICS TUTOR",
+            bg=WHITE,
+            fg=MUTED,
+            anchor="w",
+            font=("Segoe UI", 8, "bold"),
+        ).pack(fill="x", pady=(2, 0))
+        tk.Label(
+            header,
+            text=f"VERSION {self.version}  ·  WINDOWS {self.manifest['architecture'].upper()}",
+            bg=WHITE,
+            fg=MUTED,
+            font=("Segoe UI", 8, "bold"),
+        ).pack(side="right")
 
-        right = tk.Frame(self.root, bg=PAPER, padx=38, pady=34)
+        body = tk.Frame(self.root, bg=PAPER)
+        body.pack(fill="both", expand=True)
+
+        rail = tk.Frame(body, width=220, bg=SOFT, padx=24, pady=28)
+        rail.pack(side="left", fill="y")
+        rail.pack_propagate(False)
+        tk.Label(
+            rail,
+            text="INSTALLATION",
+            bg=SOFT,
+            fg=MUTED,
+            anchor="w",
+            font=("Segoe UI", 8, "bold"),
+        ).pack(fill="x", pady=(0, 18))
+        for index, label in enumerate(STAGE_LABELS):
+            row = tk.Frame(rail, bg=SOFT)
+            row.pack(fill="x", pady=5)
+            marker = tk.Label(
+                row,
+                text=f"{index + 1:02d}",
+                width=3,
+                bg=SOFT,
+                fg=MUTED,
+                anchor="w",
+                font=("Segoe UI", 8, "bold"),
+            )
+            marker.pack(side="left")
+            name = tk.Label(row, text=label, bg=SOFT, fg=MUTED, anchor="w", font=("Segoe UI", 9))
+            name.pack(side="left", padx=(8, 0))
+            self.stage_rows.append((marker, name))
+        tk.Label(
+            rail,
+            text="LOCAL BY DEFAULT\nNO ADMINISTRATOR REQUIRED",
+            justify="left",
+            bg=SOFT,
+            fg=MUTED,
+            anchor="sw",
+            font=("Segoe UI", 7, "bold"),
+        ).pack(side="bottom", fill="x", pady=(0, 8))
+        tk.Label(
+            rail,
+            text=COPYRIGHT,
+            justify="left",
+            bg=SOFT,
+            fg=MUTED,
+            anchor="sw",
+            font=("Segoe UI", 7),
+        ).pack(side="bottom", fill="x")
+
+        right = tk.Frame(body, bg=PAPER, padx=42, pady=28)
         right.pack(side="left", fill="both", expand=True)
-        self.title = tk.Label(right, text="Ready to install", bg=PAPER, fg=INK, anchor="w", font=("Segoe UI", 22, "bold"))
+        self.title = tk.Label(right, text="Ready when you are", bg=PAPER, fg=INK, anchor="w", font=("Segoe UI", 25, "bold"))
         self.title.pack(fill="x")
         self.subtitle = tk.Label(
             right,
-            text=f"MAESTRO {self.version} for Windows {self.manifest['architecture'].upper()}",
+            text="PRIVATE WINDOWS SETUP",
             bg=PAPER,
-            fg=TEAL,
+            fg=FOREST,
             anchor="w",
-            font=("Segoe UI", 10, "bold"),
+            font=("Segoe UI", 8, "bold"),
         )
-        self.subtitle.pack(fill="x", pady=(5, 24))
+        self.subtitle.pack(fill="x", pady=(6, 22))
         self.status = tk.Label(
             right,
-            text=f"This installs MAESTRO, Node.js, Ollama, Gemma 3n E2B, and all {self.manifest['cartridge_count']} cartridges.",
+            text=f"Install MAESTRO, its local AI engine, and all {self.manifest['cartridge_count']} learning cartridges.",
             bg=PAPER,
             fg=INK,
             justify="left",
             anchor="nw",
-            wraplength=445,
-            font=("Segoe UI", 11),
+            wraplength=540,
+            font=("Segoe UI", 12),
         )
         self.status.pack(fill="x")
         self.detail = tk.Label(
             right,
-            text="Installs for your Windows account only. No administrator password is required. Internet and approximately 12 GB of free space are required.",
+            text="For this Windows account only. Internet and approximately 12 GB of free space are required; no administrator password is needed.",
             bg=PAPER,
             fg=MUTED,
             justify="left",
             anchor="nw",
-            wraplength=445,
+            wraplength=540,
             font=("Segoe UI", 9),
         )
-        self.detail.pack(fill="x", pady=(10, 14))
+        self.detail.pack(fill="x", pady=(9, 18))
 
-        story = tk.Frame(right, bg="#F2F6F3", padx=16, pady=13, highlightthickness=1, highlightbackground="#D7E4DE")
-        story.pack(fill="x", pady=(0, 14))
+        story = tk.Frame(right, bg=WHITE, padx=18, pady=15, highlightthickness=1, highlightbackground=LINE)
+        story.pack(fill="x", pady=(0, 17))
         self.story_title = tk.Label(
             story,
             text=PHASE_STORIES["install"][0],
-            bg="#F2F6F3",
-            fg=TEAL,
+            bg=WHITE,
+            fg=FOREST,
             anchor="w",
-            font=("Segoe UI", 10, "bold"),
+            font=("Segoe UI", 11, "bold"),
         )
         self.story_title.pack(fill="x")
         self.story_copy = tk.Label(
             story,
             text=PHASE_STORIES["install"][1],
-            bg="#F2F6F3",
+            bg=WHITE,
             fg=INK,
             justify="left",
             anchor="w",
-            wraplength=418,
+            wraplength=505,
             font=("Segoe UI", 9),
         )
         self.story_copy.pack(fill="x", pady=(5, 0))
         self.faq_button = tk.Button(
             story,
-            text="What is MAESTRO?  Read the local FAQ →",
+            text="Explore the MAESTRO product guide  →",
             command=self.show_faq,
-            bg="#F2F6F3",
-            fg=TERRACOTTA,
-            activebackground="#F2F6F3",
-            activeforeground="#A94E2D",
+            bg=WHITE,
+            fg=FOREST,
+            activebackground=WHITE,
+            activeforeground=FOREST_DARK,
             relief="flat",
             anchor="w",
             padx=0,
-            pady=4,
+            pady=3,
             font=("Segoe UI", 9, "bold"),
             cursor="hand2",
         )
-        self.faq_button.pack(fill="x", pady=(7, 0))
+        self.faq_button.pack(fill="x", pady=(9, 0))
 
         style = ttk.Style(self.root)
         style.theme_use("clam")
-        style.configure("Maestro.Horizontal.TProgressbar", troughcolor=SOFT, background=TERRACOTTA, borderwidth=0, thickness=14)
+        style.configure("Maestro.Horizontal.TProgressbar", troughcolor=SOFT, background=FOREST, borderwidth=0, thickness=8)
         self.progress = ttk.Progressbar(right, style="Maestro.Horizontal.TProgressbar", maximum=100, mode="determinate")
-        self.progress.pack(fill="x", pady=(4, 10))
+        self.progress.pack(fill="x", pady=(2, 7))
         self.percent = tk.Label(right, text="", bg=PAPER, fg=MUTED, anchor="e", font=("Segoe UI", 9, "bold"))
         self.percent.pack(fill="x")
 
-        tk.Frame(right, bg="#D9E1DC", height=1).pack(fill="x", pady=(28, 18))
-        self.path_label = tk.Label(right, text=f"Install location\n{self.target}", bg=PAPER, fg=MUTED, justify="left", anchor="w", font=("Segoe UI", 8))
+        tk.Frame(right, bg=LINE, height=1).pack(fill="x", pady=(18, 13))
+        self.path_label = tk.Label(right, text=f"INSTALL LOCATION\n{self.target}", bg=PAPER, fg=MUTED, justify="left", anchor="w", font=("Segoe UI", 8))
         self.path_label.pack(fill="x")
         buttons = tk.Frame(right, bg=PAPER)
         buttons.pack(side="bottom", fill="x")
@@ -747,8 +865,9 @@ class InstallerUI:
             buttons,
             text="Cancel",
             command=self.on_close,
-            bg="#EEF1ED",
+            bg=SOFT,
             fg=INK,
+            activebackground=LINE,
             relief="flat",
             padx=22,
             pady=9,
@@ -759,22 +878,23 @@ class InstallerUI:
             buttons,
             text="Begin local setup",
             command=self.start_install,
-            bg=TERRACOTTA,
+            bg=FOREST,
             fg="white",
-            activebackground="#A94E2D",
+            activebackground=FOREST_DARK,
             activeforeground="white",
             relief="flat",
-            padx=24,
+            padx=26,
             pady=9,
             font=("Segoe UI", 10, "bold"),
         )
         self.install_button.pack(side="right", padx=(0, 10))
+        self.update_stage_rail("install")
 
     def show_faq(self) -> None:
         dialog = tk.Toplevel(self.root)
-        dialog.title("MAESTRO · Local prototype FAQ")
-        dialog.geometry("720x560")
-        dialog.minsize(620, 460)
+        dialog.title("MAESTRO · Product guide")
+        dialog.geometry("900x640")
+        dialog.minsize(820, 580)
         dialog.configure(bg=PAPER)
         dialog.transient(self.root)
         try:
@@ -782,60 +902,108 @@ class InstallerUI:
         except Exception:
             pass
 
-        header = tk.Frame(dialog, bg=TEAL, padx=26, pady=20)
-        header.pack(fill="x")
+        nav = tk.Frame(dialog, width=250, bg=FOREST, padx=22, pady=24)
+        nav.pack(side="left", fill="y")
+        nav.pack_propagate(False)
+        tk.Label(nav, image=self.guide_logo, bg=FOREST).pack(anchor="w")
         tk.Label(
-            header,
-            text="Benvenuto. Your classroom is staying local.",
-            bg=TEAL,
+            nav,
+            text="MAESTRO",
+            bg=FOREST,
             fg=PAPER,
             anchor="w",
-            font=("Segoe UI", 17, "bold"),
-        ).pack(fill="x")
+            font=("Segoe UI", 16, "bold"),
+        ).pack(fill="x", pady=(12, 0))
         tk.Label(
-            header,
-            text="A plain-language guide to the model, privacy, evidence, and Tutor View.",
-            bg=TEAL,
-            fg="#DDEBE7",
+            nav,
+            text="LOCAL PRODUCT GUIDE",
+            bg=FOREST,
+            fg="#CDE0DA",
             anchor="w",
-            font=("Segoe UI", 9),
-        ).pack(fill="x", pady=(5, 0))
+            font=("Segoe UI", 8, "bold"),
+        ).pack(fill="x", pady=(2, 20))
 
-        content = tk.Frame(dialog, bg=PAPER, padx=24, pady=18)
-        content.pack(fill="both", expand=True)
-        text_widget = tk.Text(
+        content = tk.Frame(dialog, bg=PAPER, padx=38, pady=34)
+        content.pack(side="left", fill="both", expand=True)
+        guide_kicker = tk.Label(content, text="", bg=PAPER, fg=FOREST, anchor="w", font=("Segoe UI", 8, "bold"))
+        guide_kicker.pack(fill="x")
+        guide_title = tk.Label(
             content,
-            wrap="word",
+            text="",
             bg=PAPER,
             fg=INK,
-            relief="flat",
-            padx=4,
-            pady=4,
-            font=("Segoe UI", 10),
-            spacing1=2,
-            spacing3=7,
+            justify="left",
+            anchor="nw",
+            wraplength=545,
+            font=("Segoe UI", 23, "bold"),
         )
-        scrollbar = ttk.Scrollbar(content, orient="vertical", command=text_widget.yview)
-        text_widget.configure(yscrollcommand=scrollbar.set)
-        text_widget.pack(side="left", fill="both", expand=True)
-        scrollbar.pack(side="right", fill="y")
-        text_widget.insert(
-            "1.0",
-            INSTALL_FAQ_TEMPLATE.format(cartridge_count=self.manifest["cartridge_count"]),
+        guide_title.pack(fill="x", pady=(8, 18))
+        guide_body = tk.Label(
+            content,
+            text="",
+            bg=PAPER,
+            fg=INK,
+            justify="left",
+            anchor="nw",
+            wraplength=545,
+            font=("Segoe UI", 11),
         )
-        text_widget.configure(state="disabled")
+        guide_body.pack(fill="x")
 
-        actions = tk.Frame(dialog, bg=PAPER, padx=24, pady=16)
-        actions.pack(fill="x")
+        nav_buttons: list[tk.Button] = []
+
+        def select_section(index: int) -> None:
+            label, title, body = FAQ_SECTIONS[index]
+            guide_kicker.configure(text=label.upper())
+            guide_title.configure(text=title)
+            guide_body.configure(text=body.format(cartridge_count=self.manifest["cartridge_count"]))
+            for button_index, button in enumerate(nav_buttons):
+                selected = button_index == index
+                button.configure(
+                    bg="#F2EEE5" if selected else FOREST,
+                    fg=FOREST if selected else "#E6F0ED",
+                    activebackground="#F2EEE5" if selected else FOREST_DARK,
+                    activeforeground=FOREST if selected else WHITE,
+                )
+
+        for index, (label, _, _) in enumerate(FAQ_SECTIONS):
+            button = tk.Button(
+                nav,
+                text=label,
+                command=lambda section_index=index: select_section(section_index),
+                bg=FOREST,
+                fg="#E6F0ED",
+                activebackground=FOREST_DARK,
+                activeforeground=WHITE,
+                relief="flat",
+                anchor="w",
+                padx=10,
+                pady=6,
+                font=("Segoe UI", 9),
+                cursor="hand2",
+            )
+            button.pack(fill="x", pady=1)
+            nav_buttons.append(button)
+        tk.Label(
+            nav,
+            text=COPYRIGHT,
+            bg=FOREST,
+            fg="#B9D0C9",
+            anchor="w",
+            font=("Segoe UI", 7),
+        ).pack(side="bottom", fill="x")
+
+        actions = tk.Frame(content, bg=PAPER)
+        actions.pack(side="bottom", fill="x")
         tk.Button(
             actions,
-            text="Québec mathematics resources",
+            text="Québec resources",
             command=lambda: webbrowser.open(
                 "https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/"
                 "programs-training-evaluation/quebec-education-program/secondary/mathematics"
             ),
-            bg="#EEF1ED",
-            fg=TEAL,
+            bg=SOFT,
+            fg=FOREST,
             relief="flat",
             padx=14,
             pady=8,
@@ -847,8 +1015,8 @@ class InstallerUI:
             command=lambda: webbrowser.open(
                 "https://github.com/ElefanteAI/Maistro/blob/main/docs/user/installation.md"
             ),
-            bg="#EEF1ED",
-            fg=TEAL,
+            bg=SOFT,
+            fg=FOREST,
             relief="flat",
             padx=14,
             pady=8,
@@ -858,17 +1026,36 @@ class InstallerUI:
             actions,
             text="Close",
             command=dialog.destroy,
-            bg=TERRACOTTA,
+            bg=FOREST,
             fg="white",
+            activebackground=FOREST_DARK,
+            activeforeground=WHITE,
             relief="flat",
             padx=18,
             pady=8,
         ).pack(side="right")
+        select_section(0)
+
+    def update_stage_rail(self, phase: str) -> None:
+        active_index = STAGE_PHASE_INDEX.get(phase, 0)
+        for index, (marker, label) in enumerate(self.stage_rows):
+            complete = index < active_index
+            active = index == active_index
+            marker.configure(
+                text="✓" if complete else f"{index + 1:02d}",
+                fg=FOREST if complete or active else MUTED,
+                font=("Segoe UI", 8, "bold"),
+            )
+            label.configure(
+                fg=INK if active else (FOREST if complete else MUTED),
+                font=("Segoe UI", 9, "bold" if active else "normal"),
+            )
 
     def update_story(self, phase: str) -> None:
         title, copy = PHASE_STORIES.get(phase, PHASE_STORIES["install"])
         self.story_title.configure(text=title)
         self.story_copy.configure(text=copy)
+        self.update_stage_rail(phase)
 
     def start_install(self) -> None:
         if self.installing:

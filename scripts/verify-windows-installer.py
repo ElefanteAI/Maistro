@@ -84,6 +84,8 @@ def main() -> int:
         ast.parse((WINDOWS / relative).read_text(encoding="utf-8"), filename=relative)
 
     installer_source = (WINDOWS / "maestro_installer.py").read_text(encoding="utf-8")
+    brand_source = (WINDOWS / "generate_brand_assets.py").read_text(encoding="utf-8")
+    version_info_source = (WINDOWS / "write_version_info.py").read_text(encoding="utf-8")
     launcher_source = (WINDOWS / "maestro_launcher.py").read_text(encoding="utf-8")
     start_source = (ROOT / "start.py").read_text(encoding="utf-8")
     server_source = (ROOT / "server.js").read_text(encoding="utf-8")
@@ -113,6 +115,13 @@ def main() -> int:
     require("--uac-admin" not in workflow, "per-user Windows setup must not request Administrator elevation")
     require("--self-test" in workflow, "Windows setup self-test missing")
     require('INSTALL_SCOPE = "current-user"' in installer_source, "Windows installer scope must remain per-user")
+    require('PUBLISHER = "LUMIA&SUBIABRE"' in installer_source, "Windows installer publisher identity drifted")
+    require('COPYRIGHT = "© 2026 LUMIA&SUBIABRE"' in installer_source, "Windows installer copyright is missing")
+    require("STAGE_LABELS" in installer_source and "update_stage_rail" in installer_source, "minimalist installer stage rail is missing")
+    for guide_section in ("The learning loop", "Tutor View", "Evidence", "Personas & recovery", "Privacy", "Québec context", "Install & repair"):
+        require(guide_section in installer_source, f"installer product guide omits {guide_section}")
+    require("TERRACOTTA" not in brand_source and "GOLD" not in brand_source, "minimalist mark regained ornamental colors")
+    require("LUMIA&SUBIABRE" in version_info_source, "Windows version metadata publisher identity drifted")
     require("LOCALAPPDATA" in installer_source and "HKEY_CURRENT_USER" in installer_source, "Windows installer must use user-owned paths and registration")
     require("if IS_WINDOWS and not PACKAGED_INSTALL and not is_windows_admin():" in engine_source, "packaged install engine must allow standard Windows users")
     require('asset.get("install_scope") not in {"current-user", "embedded"}' in engine_source, "Ollama runtime scope is not enforced")

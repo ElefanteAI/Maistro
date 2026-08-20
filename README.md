@@ -227,4 +227,4 @@ MAESTRO/
 
 ## License
 
-Proprietary — ElefanteAI. All rights reserved.
+Proprietary — © 2026 LUMIA&SUBIABRE. All rights reserved.

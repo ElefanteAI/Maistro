@@ -15,35 +15,23 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
-### Added
 
-- Added a bilingual local welcome guide and FAQ covering privacy boundaries, the cartridge/graph core, current release evidence, diagnostic personas, tutor support signals, and the independent use of public Québec mathematics resources.
-- Added the MAESTRO Lens to Tutor View. It uses authenticated, transcript-free server insights to explain what the student evidenced, why the teaching move fits, what to watch next, and the four-step observe–verify–respond–re-check recipe.
-
-### Changed
-
-- Reworked the Windows setup into a phase-aware guided experience with useful explanations, visible help, model-download context, and restrained Italian humour.
-- Exposed the Student / Tutor switch for an authenticated local owner launch while keeping tutor-only APIs protected.
-- Made repairs upgrade-safe: detect prior registered install roots, stop only MAESTRO-owned launcher/Python/Node processes, archive transient runtime traces, and preserve `.env` plus meaningful session summaries.
-
-### Fixed
-
-- Prevent the graphical Windows setup from freezing at 2% by defining its early diagnostic logger and keeping all Tk status/error polling on the main UI thread.
-- Treat a planned local server replacement as a clean launcher handoff, preventing a false crash dialog when MAESTRO successfully opens after a second launch.
-- Refresh Tutor View from the tutor-authenticated session export so local student-plane privacy shaping no longer leaves the dashboard without analytics.
-- Include the complete `student-engine` runtime in Windows payloads and gate native x64/ARM64 candidates on an actual installed-server launch.
-- Purge an empty recycled session snapshot and start a fresh session automatically, while keeping deliberate session history untouched.
-
-
-## [6.9.0] — 2026-07-22
+## [6.9.0] — 2026-08-19
 
 ### Added
 
 - Added branded one-click Windows x64 and ARM64 setup executables with a MAESTRO logo, phase-aware progress, native portable Node.js payloads, checksum-pinned Ollama/model installation, desktop and Start shortcuts, repair, uninstall, Authenticode release signing, and packaged self-tests on native GitHub runners.
+- Added a bilingual local welcome guide and FAQ covering privacy boundaries, the cartridge/graph core, current release evidence, diagnostic personas, tutor support signals, and the independent use of public Québec mathematics resources.
+- Added the MAESTRO Lens to Tutor View. It uses authenticated, transcript-free server insights to explain what the student evidenced, why the teaching move fits, what to watch next, and the four-step observe–verify–respond–re-check recipe.
+- Expanded the product guide with the exact turn loop, repair and phantom-session recovery, shipped capability boundaries, and a navigable installer-side guide grounded in current evidence.
 
 ### Changed
 
 - Kept `install.py` and `start.py` as the shared installation and launch authorities while allowing the graphical Windows wrappers to package runtimes, defer first launch, preserve local state on repair, and track the server for clean uninstall.
+- Reworked the Windows setup into a phase-aware guided experience with useful explanations, visible help, model-download context, and restrained Italian humour.
+- Replaced the ornamental Windows branding with a minimalist geometric MAESTRO mark, warm-paper single-canvas setup, compact six-stage rail, and `© 2026 LUMIA&SUBIABRE` product identity.
+- Exposed the Student / Tutor switch for an authenticated local owner launch while keeping tutor-only APIs protected.
+- Made repairs upgrade-safe: detect prior registered install roots, stop only MAESTRO-owned launcher/Python/Node processes, archive transient runtime traces, and preserve `.env` plus meaningful session summaries.
 - Added a fail-closed signing option for pre-release Windows candidates, allowing the exact signed x64 and ARM64 artifacts to undergo pristine-machine validation before publication.
 - Run cartridge, English production, localization, and version-drift checks automatically on direct pushes to the sole maintained `main` branch as well as pull requests.
 - Rebound the unchanged 300-interaction Gemma desktop evidence to the response-neutral v6.9.0 runtime using the hash-verified zero-inference reassessment path.
@@ -55,6 +43,14 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Prevented a successful x64 Ollama installation from being reported as failed when Windows temporarily locks the downloaded setup executable: runtime downloads now use collision-free temporary directories, cleanup retries and then defers harmlessly, and the contract reproduces both transient and persistent file locks.
 - Preserved the active installation phase and complete local Windows error text when the packaged engine fails, replacing the generic error that previously forced a separate log-transfer round trip.
 - Fixed the frozen Windows launcher omitting modules required by dynamically loaded `start.py`, which prevented `Maestro.exe` from starting with `ModuleNotFoundError: json`; the packaging contract now covers every launch-engine import and the native setup self-test executes the real packaged launcher before distribution.
+
+### Fixed
+
+- Prevented the graphical Windows setup from freezing at 2% by defining its early diagnostic logger and keeping all Tk status/error polling on the main UI thread.
+- Treated a planned local server replacement as a clean launcher handoff, preventing a false crash dialog when MAESTRO successfully opens after a second launch.
+- Refreshed Tutor View from the tutor-authenticated session export so local student-plane privacy shaping no longer leaves the dashboard without analytics.
+- Included the complete `student-engine` runtime in Windows payloads and gated native x64/ARM64 candidates on an actual installed-server launch.
+- Purged an empty recycled session snapshot and started a fresh session automatically, while keeping deliberate session history untouched.
 
 ## [6.8.0] — 2026-07-20
 

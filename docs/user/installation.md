@@ -172,9 +172,9 @@ $env:MAESTRO_PROVIDER = 'ollama'
 install.bat
 ```
 
-## In-App Guide and FAQ
+## In-App Product Guide
 
-After a local Windows launch, MAESTRO opens in Student View and offers a bilingual Guide & FAQ. The same guide remains available from the session bar.
+After a local Windows launch, MAESTRO opens in Student View and offers a bilingual product guide. The same guide remains available from the session bar. It covers the learning loop, Tutor View, measured evidence, persona probes, privacy, repair, Québec context, and product boundaries.
 
 ### Is local mode private?
 
@@ -196,6 +196,10 @@ If Windows still says a file is in use, close any open MAESTRO window and run th
 
 Each cartridge defines a problem, dependency-ordered concept graph, authored evidence, known misconceptions, recovery scaffolds, and leakage rules. The language model chooses the tutoring words. Server-owned checks decide whether evidence is sufficient and when the graph advances.
 
+### What happens on each turn?
+
+MAESTRO classifies the learner's move, verifies it against authored evidence, advances only the server-owned graph, responds with one bounded teaching move, and checks again on the next turn. Correct downstream work can wait for an unmet prerequisite and apply later, so the student is not asked to repeat sound reasoning.
+
 ### What does Tutor View explain?
 
 On a local owner launch, use the Student / Tutor switch in the session bar. The MAESTRO Lens reads the authenticated, transcript-free session snapshot and explains three things:
@@ -213,6 +217,10 @@ Tutor View also includes live support signals, private notes, pause/resume, hist
 Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored steps, 47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction corpus. Diagnostic personas include lazy, normal, and challenger behaviours, plus disengagement, persistent misconceptions, notation pressure, and answer fishing. Persona tests probe recovery behaviour; they do not simulate or label a real student.
 
 Historical L3/L4 persona artifacts that are stale are not presented as current certification.
+
+### What does MAESTRO deliberately not do?
+
+MAESTRO does not assign school marks, archive chat transcripts, invent new exam problems, or replace a teacher. English is the current production slice. French requires qualified human review before a production claim, and mobile delivery remains future work.
 
 ### What is the Québec connection?
 
@@ -426,10 +434,11 @@ Do not guess.
 
 Read these files in order:
 
-1. `.maestro-install-summary.txt`
-2. `.maestro-install.log`
-3. `.maestro-launch-status.txt`
-4. `.maestro-launch.log`
+1. `.maestro-setup.log`
+2. `.maestro-install-summary.txt`
+3. `.maestro-install.log`
+4. `.maestro-launch-status.txt`
+5. `.maestro-launch.log`
 
 ## Environment Variables Reference
 
@@ -512,7 +521,7 @@ Windows:
 
 1. Download the native x64 or ARM64 setup.
 2. Run the setup.
-3. Approve UAC.
+3. For an unsigned private test, approve the SmartScreen warning. The supported setup does not request Administrator elevation.
 4. Wait for the progress window and model download.
 5. Let the browser open.
 6. Use the MAESTRO shortcut later.

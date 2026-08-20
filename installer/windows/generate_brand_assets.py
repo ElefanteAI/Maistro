@@ -8,15 +8,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 ASSET_DIR = ROOT / "assets"
-INK = "#1A201A"
-TEAL = "#146B62"
-TERRACOTTA = "#C4623A"
-GOLD = "#C79A2B"
-PAPER = "#FFFDF8"
+INK = "#17211D"
+FOREST = "#0D5C4C"
+MUTED = "#65716B"
+PAPER = "#FAF8F2"
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = [
+        Path("C:/Windows/Fonts/segoeuib.ttf" if bold else "C:/Windows/Fonts/segoeui.ttf"),
         Path("C:/Windows/Fonts/arialbd.ttf" if bold else "C:/Windows/Fonts/arial.ttf"),
         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf" if bold else "/System/Library/Fonts/Supplemental/Arial.ttf"),
         Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
@@ -30,14 +30,19 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.Im
 def draw_mark(size: int) -> Image.Image:
     image = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
-    radius = max(8, size // 8)
-    draw.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=TEAL)
+    inset = size * 0.04
+    radius = max(8, size // 5)
+    draw.rounded_rectangle(
+        (inset, inset, size - inset - 1, size - inset - 1),
+        radius=radius,
+        fill=FOREST,
+    )
 
-    margin = size * 0.22
-    top = size * 0.25
-    bottom = size * 0.76
-    center_y = size * 0.56
-    width = max(4, size // 13)
+    margin = size * 0.255
+    top = size * 0.285
+    bottom = size * 0.73
+    center_y = size * 0.555
+    width = max(4, int(size * 0.078))
     points = [
         (margin, bottom),
         (margin, top),
@@ -46,16 +51,12 @@ def draw_mark(size: int) -> Image.Image:
         (size - margin, bottom),
     ]
     draw.line(points, fill=PAPER, width=width, joint="curve")
-    dot = size * 0.055
-    draw.ellipse(
-        (size * 0.5 - dot, size * 0.17 - dot, size * 0.5 + dot, size * 0.17 + dot),
-        fill=GOLD,
-    )
-    draw.rounded_rectangle(
-        (size * 0.69, size * 0.69, size * 0.84, size * 0.78),
-        radius=max(2, size // 40),
-        fill=TERRACOTTA,
-    )
+    endpoint_radius = width / 2
+    for x, y in (points[0], points[-1]):
+        draw.ellipse(
+            (x - endpoint_radius, y - endpoint_radius, x + endpoint_radius, y + endpoint_radius),
+            fill=PAPER,
+        )
     return image
 
 
@@ -70,12 +71,11 @@ def generate() -> None:
     )
 
     banner = Image.new("RGBA", (760, 220), PAPER)
-    banner.paste(mark.resize((164, 164), Image.Resampling.LANCZOS), (28, 28), mark.resize((164, 164), Image.Resampling.LANCZOS))
+    small_mark = mark.resize((132, 132), Image.Resampling.LANCZOS)
+    banner.paste(small_mark, (34, 44), small_mark)
     draw = ImageDraw.Draw(banner)
-    draw.text((222, 48), "MAESTRO", fill=INK, font=font(58, bold=True))
-    draw.text((225, 119), "Local Socratic mathematics tutor", fill=TEAL, font=font(24))
-    draw.rectangle((225, 163, 488, 169), fill=TERRACOTTA)
-    draw.rectangle((496, 163, 572, 169), fill=GOLD)
+    draw.text((198, 55), "MAESTRO", fill=INK, font=font(54, bold=True))
+    draw.text((201, 124), "Local Socratic mathematics tutor", fill=MUTED, font=font(22))
     banner.save(ASSET_DIR / "maestro-banner.png")
 
 
