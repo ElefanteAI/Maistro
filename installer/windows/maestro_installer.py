@@ -53,8 +53,8 @@ PHASE_END_PROGRESS = {
 
 PHASE_STORIES = {
     "install": (
-        "A private classroom is taking shape.",
-        "Every application file is verified before it moves into your Windows account.",
+        "Making room for a fresh classroom.",
+        "MAESTRO checks for an earlier install, closes only its own processes, and preserves your settings.",
     ),
     "Provider selection": (
         "Choosing the quiet route.",
@@ -107,6 +107,15 @@ Topic coverage and problem structure draw from public Québec secondary mathemat
 
 WHERE DO I START?
 Use Student View to work through a problem. The local owner can switch to Tutor View for live KPIs, session history, private notes, and a downloadable report. Open FAQ inside MAESTRO at any time.
+
+WHAT IF THIS COMPUTER HAD AN OLDER MAESTRO?
+The setup checks the current-user uninstall record and the previous install folder, stops only MAESTRO launcher/server processes that belong to those folders, then repairs the installation in place. Your .env and optional counter-only session summaries are preserved.
+
+WHAT IF THE SESSION LOOKS LIKE A PHANTOM?
+If a previous build left an empty resumable session, MAESTRO quietly rotates to a fresh session and purges only that empty snapshot. If you want a deliberate restart at any time, choose New session; Tutor View will then report only the new turn history.
+
+HOW DO I READ A FINISHED SESSION?
+Let the student finish the problem first. Then open Tutor View: read the MAESTRO Lens for evidence, teaching move, and next watchpoint; use the history and topic rollups for patterns; export the counter-only report for a local debrief. These signals support the tutor—they are not a grade.
 """
 
 
@@ -149,6 +158,88 @@ def frozen_child_environment() -> dict[str, str]:
     environment = os.environ.copy()
     environment["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
     return environment
+
+
+def install_roots(target: Path) -> list[Path]:
+    roots = {target.resolve()}
+    if os.name != "nt":
+        return sorted(roots)
+    try:
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Maestro",
+        ) as key:
+            value, _ = winreg.QueryValueEx(key, "InstallLocation")
+            if value:
+                roots.add(Path(value).resolve())
+    except (FileNotFoundError, OSError):
+        pass
+    return sorted(roots)
+
+
+def stop_pid(pid: int, label: str) -> bool:
+    if pid <= 0 or pid == os.getpid():
+        return False
+    result = subprocess.run(
+        ["taskkill", "/PID", str(pid), "/T", "/F"],
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if result.returncode == 0:
+        append_log(f"UPGRADE stopped {label} pid={pid}")
+        return True
+    append_log(f"UPGRADE pid={pid} was already gone ({label})")
+    return False
+
+
+def previous_launcher_pids(root: Path) -> list[int]:
+    if os.name != "nt":
+        return []
+    executable = str((root / "Maestro.exe").resolve()).replace("'", "''")
+    script = (
+        "$target='"
+        + executable
+        + "'; Get-CimInstance Win32_Process | "
+        "Where-Object { $_.Name -eq 'Maestro.exe' -and $_.ExecutablePath -eq $target } | "
+        "Select-Object -ExpandProperty ProcessId"
+    )
+    result = subprocess.run(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", script],
+        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+        text=True,
+        check=False,
+    )
+    return sorted({int(line.strip()) for line in result.stdout.splitlines() if line.strip().isdigit()})
+
+
+def stop_previous_install_processes(target: Path) -> list[Path]:
+    if os.name != "nt":
+        return []
+    roots = install_roots(target)
+    stopped = []
+    for root in roots:
+        for pid in previous_launcher_pids(root):
+            if stop_pid(pid, f"launcher {root}"):
+                stopped.append(root)
+        pid_path = root / ".maestro-server.pid"
+        try:
+            pid = int(pid_path.read_text(encoding="utf-8").strip())
+        except (FileNotFoundError, ValueError, OSError):
+            pid = 0
+        if pid and stop_pid(pid, f"server {root}"):
+            stopped.append(root)
+    append_log(
+        "UPGRADE scan complete: "
+        + (", ".join(str(root) for root in roots) if roots else "no prior install")
+        + (f"; stopped {len(stopped)} process group(s)" if stopped else "; no running prior process")
+    )
+    return roots
 
 
 def copy_payload(source: Path, target: Path) -> None:
@@ -749,6 +840,8 @@ class InstallerUI:
 
     def _prepare_and_start(self) -> None:
         try:
+            self.target.mkdir(parents=True, exist_ok=True)
+            stop_previous_install_processes(self.target)
             verify_payload(payload_root(), self.manifest)
             copy_payload(payload_root(), self.target)
             verify_payload(self.target, self.manifest)
