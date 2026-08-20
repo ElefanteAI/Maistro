@@ -28,8 +28,8 @@ Use `bash start.sh` for later launches.
 
 **Windows** — download the matching setup from [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases):
 1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
-2. Double-click the setup, approve UAC, and keep the progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges.
-3. MAESTRO opens automatically. Use the desktop or Start menu shortcut later.
+2. Double-click the setup and keep its guided progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges. The supported setup is per-user and does not request Administrator elevation.
+3. MAESTRO opens automatically. Read the welcome guide, begin in Student View, and switch to Tutor View for the live MAESTRO Lens.
 
 The repository `install.bat` path remains available for developers and source installs.
 
@@ -81,7 +81,7 @@ Switch providers at runtime via the UI dropdown — no restart needed. Adding a 
 - **Guides** students through the Socratic method — asking questions, never giving answers directly → [How it works](docs/technical/architecture.md)
 - **Tracks** conceptual mastery via a live dependency graph (⬜ Unlit → 🔶 Blocked → ✅ Lit) → [Concept engine](docs/technical/architecture.md#the-concept-tracker)
 - **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
-- **Supports** human tutors with live analytics, session history, roster push signals, topic rollups, and pause/private-note controls
+- **Enlightens** human tutors with the MAESTRO Lens: what the student evidenced, why the teaching move was chosen, and what to watch next—plus live analytics, history, reports, roster signals, and pause/private-note controls
 
 **What it does NOT do**: calculate answers, grade work, store chat transcripts, or generate new problems. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. All 47 questions are hand-crafted from real exam materials.
 
