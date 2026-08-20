@@ -151,8 +151,10 @@ jobs:
           if (-not [string]::IsNullOrWhiteSpace($report.launcher_import_error)) { throw "Packaged launcher self-test failed: $($report.launcher_import_error)" }
           if (-not [string]::IsNullOrWhiteSpace($report.installed_launch_error)) { throw "Installed launch test failed: $($report.installed_launch_error)" }
           if ($report.installed_launch_state -ne 'running') { throw "Installed launcher never reached running state" }
+          if (-not [string]::IsNullOrWhiteSpace($report.installed_stop_error)) { throw "Installed shutdown test failed: $($report.installed_stop_error)" }
+          if ($report.installed_stop_state -ne 'stopped') { throw "Stop MAESTRO never reached stopped state" }
           if ($report.installed_files -ne $report.payload_files) { throw "Installed payload file count does not match the embedded manifest" }
-          Write-Host "PACKAGED INSTALL + LAUNCH SELF-TEST: $($report | ConvertTo-Json -Compress)"
+          Write-Host "PACKAGED INSTALL + LAUNCH + STOP SELF-TEST: $($report | ConvertTo-Json -Compress)"
 
       - name: Write checksum
         shell: pwsh

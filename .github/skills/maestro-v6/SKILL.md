@@ -16,7 +16,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 
 ## 1. Current Repo Truth
 
-- System version: `6.9.0`
+- System version: `6.9.1`
 - Sole maintained branch: `main`
 - Cartridge schema still in production: `6.1.0`
 - Question bank and concept counts are dynamically discovered; read `docs/development/current-work.md` and run the current verifiers for mutable totals.
@@ -365,6 +365,9 @@ MAESTRO should have one installer engine and one launcher engine.
 Current rule:
 - `install.py` is the only installer implementation.
 - `start.py` is the only launcher implementation.
+- `start.py --stop` is the only runtime-shutdown implementation. Windows repair, uninstall, and the Start-menu **Stop MAESTRO** shortcut must delegate to it, with process discovery only as a fail-safe.
+- Shutdown may stop the MAESTRO launcher, server, and duplicate runtimes rooted in the install directory. It may stop Ollama only when MAESTRO recorded ownership of the process it started; never kill a pre-existing Ollama service.
+- Native installer self-tests must prove both sides of the lifecycle: healthy installed launch and complete shutdown with the server port and PID record released.
 - `.bat` and `.sh` files are thin bootstraps only.
 - A planned replacement of the local server is a successful handoff when the new PID becomes healthy; never surface it as a launcher crash.
 - User-facing install phases must say what is happening and where local data goes. Privacy copy must distinguish default local Ollama from opt-in cloud providers.

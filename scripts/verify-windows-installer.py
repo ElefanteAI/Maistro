@@ -57,6 +57,14 @@ def load_install_engine_contract_module():
             os.environ["MAESTRO_PACKAGED_INSTALL"] = previous
 
 
+def load_start_contract_module():
+    spec = importlib.util.spec_from_file_location("maestro_start_contract", ROOT / "start.py")
+    require(spec is not None and spec.loader is not None, "cannot load shared start engine")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main() -> int:
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     runtime = json.loads((WINDOWS / "runtime-manifest.json").read_text(encoding="utf-8"))
@@ -131,6 +139,7 @@ def main() -> int:
     require("MAESTRO_SELF_TEST" in workflow and "Test-Path" in workflow, "packaged self-test report is not fail-closed")
     require("report.install_scope -ne 'current-user'" in workflow, "native packaged self-test does not enforce current-user scope")
     require("report.installed_launch_state -ne 'running'" in workflow, "native build is not gated on installed server health")
+    require("report.installed_stop_state -ne 'stopped'" in workflow, "native build is not gated on clean shutdown")
     require("report.installed_files -ne $report.payload_files" in workflow, "native build is not gated on installed payload completeness")
     require("engine_import_error" in installer_source, "packaged self-test does not import the real install engine")
     require("launcher_import_error" in installer_source, "packaged self-test does not execute the real launcher")
@@ -138,9 +147,14 @@ def main() -> int:
     require("verify_payload(self.target, self.manifest)" in installer_source, "installed payload is not verified after copy")
     require("installed_launch_error" in installer_source, "packaged self-test does not start the installed launcher")
     require("installed_launch_state" in installer_source, "installed launch state is not reported")
+    require("installed_stop_error" in installer_source, "packaged self-test does not exercise Stop MAESTRO")
+    require("installed_stop_state" in installer_source, "installed shutdown state is not reported")
     require("MAESTRO_LAUNCH_SELF_TEST" in installer_source and "MAESTRO_LAUNCH_SELF_TEST" in start_source, "installed launch self-test contract missing")
     require("MAESTRO_SUPPRESS_BROWSER" in installer_source and "MAESTRO_SUPPRESS_BROWSER" in start_source, "browser handoff is not exercised by CI")
-    require("MAESTRO_EXIT_AFTER_READY" in installer_source and "MAESTRO_EXIT_AFTER_READY" in start_source, "installed launch self-test cannot exit cleanly")
+    require('"--stop"' in installer_source and '"--stop"' in launcher_source and '"--stop"' in start_source, "shared Stop MAESTRO command is missing")
+    require("Stop MAESTRO.lnk" in installer_source and "stop_shortcut_path" in installer_source, "Start menu shutdown shortcut is missing")
+    require("request_installed_stop" in installer_source, "repair and uninstall do not reuse Stop MAESTRO")
+    require(".maestro-ollama.pid" in installer_source and ".maestro-ollama.pid" in start_source, "MAESTRO-owned Ollama lifecycle is not tracked")
     require(".maestro-server.log" in start_source, "server failures are not captured for users")
     require("wait_for_replacement_server" in start_source, "planned relaunch can still surface a false crash dialog")
     require("handed off cleanly to replacement" in start_source, "planned relaunch is not recorded as a clean handoff")
@@ -222,6 +236,37 @@ def main() -> int:
             pass
         else:
             raise AssertionError("payload tampering was not rejected")
+
+    start = load_start_contract_module()
+    with tempfile.TemporaryDirectory(prefix="maestro-stop-contract-") as temp_value:
+        stop_root = Path(temp_value)
+        start.LAUNCH_LOG_PATH = stop_root / ".maestro-launch.log"
+        start.LAUNCH_STATUS_PATH = stop_root / ".maestro-launch-status.txt"
+        start.SERVER_PID_PATH = stop_root / ".maestro-server.pid"
+        start.OLLAMA_PID_PATH = stop_root / ".maestro-ollama.pid"
+        start.STOP_REQUEST_PATH = stop_root / ".maestro-stop-request"
+        start.SERVER_PID_PATH.write_text("111\n", encoding="utf-8")
+        start.OLLAMA_PID_PATH.write_text("222\n", encoding="utf-8")
+        active_pids = {111, 222, 333}
+        start.find_listening_pids = lambda _port: [111] if 111 in active_pids else []
+        start.process_is_maestro_server = lambda pid: pid == 111 and pid in active_pids
+        start.process_is_owned_ollama = lambda pid: pid == 222 and pid in active_pids
+        start.maestro_runtime_pids = lambda: [333] if 333 in active_pids else []
+        monotonic_values = iter([0, 4])
+        start.time.monotonic = lambda: next(monotonic_values, 4)
+        stopped_pids: list[int] = []
+        def stop_test_pid(pid: int) -> bool:
+            stopped_pids.append(pid)
+            active_pids.discard(pid)
+            return True
+        start.stop_pid_tree = stop_test_pid
+        require(start.stop_maestro(3001) == 0, "shared Stop MAESTRO engine reported failure")
+        require(set(stopped_pids) == {111, 222, 333}, "shared shutdown omitted an owned process")
+        require(not start.SERVER_PID_PATH.exists(), "shared shutdown left the server PID file")
+        require(not start.OLLAMA_PID_PATH.exists(), "shared shutdown left the Ollama ownership PID file")
+        require(start.STOP_REQUEST_PATH.exists(), "shared shutdown did not signal the waiting launcher")
+        status = start.LAUNCH_STATUS_PATH.read_text(encoding="utf-8")
+        require("state=stopped" in status, "shared shutdown did not report stopped state")
 
     engine = load_install_engine_contract_module()
     engine.time.sleep = lambda _: None
