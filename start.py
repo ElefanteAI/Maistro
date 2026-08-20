@@ -461,6 +461,28 @@ def stop_process(process: subprocess.Popen) -> None:
             pass
 
 
+def wait_for_replacement_server(
+    port: int,
+    previous_pid: int,
+    timeout_seconds: int = 15,
+) -> bool:
+    """Treat a deliberate second launch as a clean handoff, not a crash."""
+    deadline = time.monotonic() + timeout_seconds
+    health_url = f"http://127.0.0.1:{port}/api/health"
+    while time.monotonic() < deadline:
+        try:
+            replacement_pid = int(SERVER_PID_PATH.read_text(encoding="utf-8").strip())
+        except (OSError, ValueError):
+            replacement_pid = previous_pid
+        if replacement_pid != previous_pid and http_ok(health_url, timeout=1):
+            append_log(
+                f"Server process {previous_pid} handed off cleanly to replacement {replacement_pid}"
+            )
+            return True
+        time.sleep(0.25)
+    return False
+
+
 def start_server(port: int, env_values: Dict[str, str]) -> int:
     info("Starting MAESTRO server...")
     server_env = build_server_env(env_values)
@@ -517,7 +539,10 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
         print("  Press Ctrl+C to stop the server.")
         print()
         try:
-            return process.wait()
+            return_code = process.wait()
+            if return_code and wait_for_replacement_server(port, process.pid):
+                return 0
+            return return_code
         except KeyboardInterrupt:
             print()
             warn("Stopping MAESTRO...")
