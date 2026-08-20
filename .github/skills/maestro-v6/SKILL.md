@@ -93,7 +93,7 @@ Rules:
 - Run `node scripts/verify-documentation-policy.js` after changing documentation routes, authority, indexes, generators, or status ownership.
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
-- Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics, but must not invent learning-health metrics from browser-local counters.
+- Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics; a privacy-shaped student plane must refresh Tutor View through an authenticated, transcript-free session endpoint. Never invent learning-health metrics from browser-local counters.
 - Saved simulator evidence must preserve tutor and synthetic-student token usage so batch cost analysis is based on provider `usage`, not transcript estimates.
 - Strict simulator runtime aborts must preserve the partial transcript, including the aborting tutor reply and session ID; never replace accumulated evidence with an empty log.
 - Consecutive graph stalls must escalate an authored concept `recovery_scaffold` even when the student's text is classified as productive; at tier 3, an explicit recovery scaffold outranks generic `solves_*`/factor-step focus prompts.
@@ -366,6 +366,8 @@ Current rule:
 - `install.py` is the only installer implementation.
 - `start.py` is the only launcher implementation.
 - `.bat` and `.sh` files are thin bootstraps only.
+- A planned replacement of the local server is a successful handoff when the new PID becomes healthy; never surface it as a launcher crash.
+- User-facing install phases must say what is happening and where local data goes. Privacy copy must distinguish default local Ollama from opt-in cloud providers.
 
 If you introduce a new entry point:
 - it must be a thin shim, not a second implementation
