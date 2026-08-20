@@ -15,6 +15,23 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Added
+
+- Added a bilingual local welcome guide and FAQ covering privacy boundaries, the cartridge/graph core, current release evidence, diagnostic personas, tutor support signals, and the independent use of public Québec mathematics resources.
+- Added the MAESTRO Lens to Tutor View. It uses authenticated, transcript-free server insights to explain what the student evidenced, why the teaching move fits, what to watch next, and the four-step observe–verify–respond–re-check recipe.
+
+### Changed
+
+- Reworked the Windows setup into a phase-aware guided experience with useful explanations, visible help, model-download context, and restrained Italian humour.
+- Exposed the Student / Tutor switch for an authenticated local owner launch while keeping tutor-only APIs protected.
+
+### Fixed
+
+- Treat a planned local server replacement as a clean launcher handoff, preventing a false crash dialog when MAESTRO successfully opens after a second launch.
+- Refresh Tutor View from the tutor-authenticated session export so local student-plane privacy shaping no longer leaves the dashboard without analytics.
+- Include the complete `student-engine` runtime in Windows payloads and gate native x64/ARM64 candidates on an actual installed-server launch.
+
+
 ## [6.9.0] — 2026-07-22
 
 ### Added
