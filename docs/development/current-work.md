@@ -3,7 +3,7 @@
 > **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified:** 2026-08-19
+> **Last verified:** 2026-09-03
 > **Branch:** `main`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
@@ -47,7 +47,7 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
 | L2 | `47/47` green; `188` executions, `582` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
-| English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
+| English production gate | **Blocked:** L0-L2 remain green, but current runtime `61f8dbbe31fd98fa95636a5446457b0cfa35afa33de4cc8ce7a553b222489767` has no matching Gemma attestation after active tutoring-control changes |
 | Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
@@ -88,7 +88,7 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 ## Active priority
 
-Close the Windows partner experience around the now-working local runtime. The installed x64 payload launches, loads all 47 cartridges, and starts a lesson. Ship the refined guided installer/onboarding candidate, then repeat same-machine repair and uninstall. Trusted signing remains a separate public-release gate.
+Close the S4Q18 tutoring-control blocker on the current local runtime before resuming Windows release work. The installed x64 payload launches, loads all 47 cartridges, and starts a lesson, but that path cannot be promoted while current tutoring evidence is stale and the focused S4Q18 flow is red. Trusted signing remains a separate public-release gate.
 
 The experience is now one path: phase-aware install, automatic browser launch, bilingual local/privacy guide, Student/Tutor switch, and the MAESTRO Lens. The Lens explains observed evidence, the reason for the teaching move, and what to watch next from server-owned, transcript-free session insights. Its signals are not grades.
 
@@ -100,14 +100,24 @@ Production English remains active. Current bank evidence remains 47/47 L0, 47/47
 
 The first real partner installation now succeeds. The payload contains `student-engine`; native packaging gates installed-file completeness and an actual installed launch; health reports all 47 cartridges; and a local lesson begins. A planned second launch now treats a healthy replacement server PID as a clean handoff, preventing the old false crash dialog.
 
-Next: use the newly generated private x64 setup, confirm guided phases, automatic launch, Student/Tutor switch, and MAESTRO Lens, then run repair and uninstall while preserving `.env` and optional counter-only session insights. Do not describe the unsigned candidate as a public release.
+The tutoring runtime now enforces direct numerical-completion questions, resets graph-stall recovery on validated partial evidence, blocks future graph entities, and reconnects the deterministic misconception interceptors to the phase orchestrator. Compute nudges now require the active step's own structured contract when one exists; upstream evidence cannot validate a conflicting active formula.
+
+The latest clean Gemma artifact is `300/300` with zero hard failures on intermediate runtime `647b4288e0a5c632a52cfb5857bd4ad4b1a5c31c14006478a8f34a4b05ecbced`: `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-03T17-11-48-848Z.json`. It is historical after the later control-flow changes; current runtime `61f8dbbe31fd98fa95636a5446457b0cfa35afa33de4cc8ce7a553b222489767` requires a fresh full attestation only after the focused blocker improves.
+
+The pre-merge DeepSeek-student S4Q18 hammer improved from `4/5` completion and `2/5` survey pass to `5/5` for both, but it does not certify the merged runtime. The merged production-profile rerun could not start because the required DeepSeek tutor credential is absent; `sim_s4q18_en_normal_x5_2026-09-03T17-14-12.json` is a `0/5` runtime-error artifact, not a tutoring KPI. Zero-cost same-model diagnostics then reached only `1/9` in three capped trials (`17-33-57`, `17-42-30`, `17-55-37`) and are not independent student-plane evidence.
+
+Stop-loop is active. The current systemic failure is that a structurally invalid trig attempt can be labelled `partial`, which sets `acknowledgement_supported=true` and permits false tutor praise while graph state correctly remains blocked. Do not add another S4Q18 phrase guard, rerun the 300-case model corpus, or launch five more simulations. First make `partial` require validator-supported active-step structure and route invalid structured attempts to deterministic misconception recovery; prove that contract in the fake-provider HTTP gate, then run one independent S4Q18 trial before any x5 hammer.
+
+After the S4Q18 blocker and current-runtime model attestation are green, resume the private x64 setup checks, repair, and uninstall while preserving `.env` and optional counter-only session insights. Do not describe the unsigned candidate as a public release.
 
 ## Live blockers
 
 - Same-machine repair/uninstall of the refined candidate is still required.
 - Authenticode signing remains mandatory before a public executable release claim.
+- S4Q18 is blocked on active-step attempt classification; current same-model diagnostics stop at `1/9` and cannot substitute for independent student-plane evidence.
+- The production profile requires DeepSeek, but no DeepSeek credential is configured in the verified environment; do not repeat the failed `0/5` start-only hammer unchanged.
 - French human review and mobile delivery remain parked.
-- Gemma 3n E2B remains the desktop default: 300/300, zero hard failures, 5.93% model-involved fallback; median English latency 5.951 s, p95 12.654 s.
+- Gemma 3n E2B remains the desktop default, but its latest `300/300` artifact is stale for current runtime `61f8dbbe31fd98fa95636a5446457b0cfa35afa33de4cc8ce7a553b222489767`.
 
 ## Stop conditions
 
