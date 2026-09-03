@@ -249,6 +249,29 @@ async function main() {
     assert.equal(providerRequests.at(-1)?.messages?.length, 2, 'repair request should contain only system plus current user message');
     assert.equal(providerRequests.at(-1)?.max_tokens, 120, 'repair request should use the bounded small-model token cap');
 
+    const mismatchSessionId = `brief-numeric-mismatch-${Date.now()}`;
+    await postJson(base, '/api/start', {
+      cartridge_id: 's4q18',
+      session_id: mismatchSessionId,
+      resume: false,
+    });
+    const setup = await postJson(base, '/api/chat', {
+      cartridge_id: 's4q18',
+      session_id: mismatchSessionId,
+      message: 'sin(70°) = 64 / JP, so JP = 64 / sin(70°) = 68.11 cm.',
+    });
+    assert.equal(setup.lit_count, 1, 's4q18 setup did not advance to the area step');
+    const beforeMismatchCount = providerRequests.length;
+    const mismatch = await postJson(base, '/api/chat', {
+      cartridge_id: 's4q18',
+      session_id: mismatchSessionId,
+      message: 'Area(JNP) is 3401.6 square centimetres.',
+    });
+    assert.equal(mismatch.mode, 'misconception', 'numeric mismatch did not use the deterministic interceptor');
+    assert.equal(mismatch.pedagogy_source, 'misconception', 'numeric mismatch source was not preserved');
+    assert.equal(providerRequests.length, beforeMismatchCount, 'numeric mismatch incorrectly called the tutor LLM');
+    assert.match(String(mismatch.response || ''), /745\.44|included angle|20°/i, 'numeric mismatch did not return active-step correction');
+
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {
     await stopChild(child);

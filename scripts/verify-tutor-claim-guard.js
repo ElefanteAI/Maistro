@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
-import { buildCartridgeTemplateReply } from '../lib/step-templates.js';
+import { buildCartridgeTemplateReply, shouldPreferComputeNudge } from '../lib/step-templates.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -313,6 +313,18 @@ function main() {
   );
   if (g2aNumericLoop.allow) { console.error('FAIL valid setup must route to the missing numeric value'); fails++; }
   else console.log('OK valid setup rejects a repeated non-numeric checkpoint');
+  for (const reply of [
+    'What value do you need to solve for JP?',
+    'Now that you have JP, what do you need to do to calculate the area of triangle JNP?',
+  ]) {
+    const guard = evaluateTutorReply(reply, {
+      cart: s4q18,
+      activeStepId: 'sets_up_jnp_sine_ratio',
+      studentMessage: 'sin(70°) = NP / JP, so JP = NP / sin(70°).',
+      locale: 'en',
+    });
+    if (guard.allow) { console.error('FAIL numeric completion must reject meta or downstream calculation prompts'); fails++; }
+  }
   const g2aNumericNudge = evaluateTutorReply(
     'Your setup is correct. What numerical value do you get when you calculate it?',
     {
@@ -324,6 +336,21 @@ function main() {
   );
   if (!g2aNumericNudge.allow) { console.error('FAIL numeric completion prompt should pass', g2aNumericNudge.failures); fails++; }
   else console.log('OK valid setup routes to numeric completion');
+  const wrongActiveAreaSetup = 'Area(JNP) = (1/2) * NP * JP = 2048 / sin(70°).';
+  if (shouldPreferComputeNudge(s4q18.concepts.area_JNP, wrongActiveAreaSetup, s4q18, 'area_JNP')) {
+    console.error('FAIL upstream proportion must not validate an incorrect active product formula'); fails++;
+  }
+  const validActiveAreaSetup = 'Area(JNP) = (1/2) * JP * NP * sin(20°).';
+  if (!shouldPreferComputeNudge(s4q18.concepts.area_JNP, validActiveAreaSetup, s4q18, 'area_JNP')) {
+    console.error('FAIL valid active product formula must route to numeric completion'); fails++;
+  }
+  for (const reply of [
+    'What is the numerical value of the area of triangle JPV?',
+    'What is the angle opposite JV in triangle JPV, and what is the length of its opposite side?',
+  ]) {
+    const guard = evaluateTutorReply(reply, { cart: s4q18, activeStepId: 'area_JNP', locale: 'en' });
+    if (guard.allow) { console.error('FAIL active step must reject future graph entity prompts'); fails++; }
+  }
   const g2b = evaluateTutorReply(
     'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',
     { cart: s4q18, activeStepId: 'sets_up_jpv_path', locale: 'en' },

@@ -15,6 +15,14 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Changed
+
+- Reconnected deterministic numeric-mismatch, misconception, guided-step, and volume interceptors to the phase orchestrator; tightened numeric-completion wording, blocked future graph entities, and prevented upstream setup evidence from validating a conflicting active formula.
+
+### Known blocker
+
+- The merged S4Q18 local-flow diagnostic remains red at `1/9`, and the independent production-profile hammer cannot start without an explicitly configured DeepSeek credential. Current runtime `61f8dbbe31fd98fa95636a5446457b0cfa35afa33de4cc8ce7a553b222489767` therefore has no current model attestation and is not release-qualified.
+
 
 ## [6.9.1] — 2026-08-19
 
