@@ -18,9 +18,9 @@ Regenerate with `node scripts/simulator/document_test_runs.js --write` after an 
 
 <!-- TEST_RUNS:START -->
 
-_Generated: 2026-07-14T23:30:04.904Z_
+_Generated: 2026-09-03T16:13:03.508Z_
 
-Rows: **853**
+Rows: **872**
 
 | UTC stamp | Purpose | Status | Runs | Concepts | Classification | Artifact | Fail detail |
 |---|---|---|---:|---|---|---|
@@ -877,6 +877,25 @@ Rows: **853**
 | 2026-07-14T23-27-02 | targeted | PASS | 1/1 | 4/4 | pass | `sim_challenger_s3q06_en_2026-07-14T23-27-02.json` | — |
 | 2026-07-14T23-28-08 | multi_persona | PASS | 3/3 | 12/12 | pass | `sim_s3q06_en_lazy-normal-challenger_2026-07-14T23-28-08.json` | — |
 | 2026-07-14T23-29-35 | targeted | PASS | 1/1 | 6/6 | pass | `sim_challenger_s3q07_en_2026-07-14T23-29-35.json` | — |
+| 2026-07-14T23-32-23 | multi_persona | PASS | 3/3 | 18/18 | pass | `sim_s3q07_en_lazy-normal-challenger_2026-07-14T23-32-23.json` | — |
+| 2026-07-15T00-34-15 | targeted | FAIL | 0/1 | 0/0 | student_provider | `sim_challenger_s4q21_en_2026-07-15T00-34-15.json` | challenger t1 -/- fail |
+| 2026-07-15T00-35-54 | targeted | PASS | 1/1 | 10/10 | pass | `sim_challenger_s4q21_en_2026-07-15T00-35-54.json` | — |
+| 2026-07-15T00-41-24 | multi_persona | PASS | 3/3 | 30/30 | pass | `sim_s4q21_en_all_2026-07-15T00-41-24.json` | — |
+| 2026-07-15T00-43-08 | targeted | PASS | 1/1 | 9/9 | pass | `sim_challenger_s4q24_en_2026-07-15T00-43-08.json` | — |
+| 2026-07-15T00-52-50 | multi_persona | FAIL | 2/3 | 24/27 | graph_or_flow | `sim_s4q24_en_all_2026-07-15T00-52-50.json` | lazy t1 6/9 fail |
+| 2026-07-15T00-56-30 | targeted | PASS | 1/1 | 9/9 | pass | `sim_challenger_s4q24_en_2026-07-15T00-56-30.json` | — |
+| 2026-07-15T01-04-01 | multi_persona | PASS | 3/3 | 27/27 | pass | `sim_s4q24_en_all_2026-07-15T01-04-01.json` | — |
+| 2026-07-15T19-53-28 | targeted | FAIL | 0/1 | 0/7 | graph_or_flow | `sim_challenger_s3q01_en_2026-07-15T19-53-28.json` | challenger t1 0/7 fail |
+| 2026-07-15T19-57-42 | targeted | FAIL | 0/1 | 0/7 | runtime | `sim_challenger_s3q01_en_2026-07-15T19-57-42.json` | challenger t1 0/7 fail |
+| 2026-07-15T23-41-12 | targeted | PASS | 1/1 | 7/7 | pass | `sim_challenger_s3q01_en_2026-07-15T23-41-12.json` | — |
+| 2026-07-15T23-48-09 | multi_persona | FAIL | 2/3 | 20/21 | graph_or_flow | `sim_s3q01_en_all_2026-07-15T23-48-09.json` | lazy t1 6/7 fail |
+| 2026-07-15T23-53-20 | targeted | FAIL | 0/1 | 2/7 | graph_or_flow | `sim_lazy_s3q01_en_2026-07-15T23-53-20.json` | lazy t1 2/7 fail |
+| 2026-07-15T23-58-43 | targeted | FAIL | 0/1 | 6/7 | runtime | `sim_lazy_s3q01_en_2026-07-15T23-58-43.json` | lazy t1 6/7 fail |
+| 2026-07-16T00-02-51 | targeted | FAIL | 0/1 | 4/7 | graph_or_flow | `sim_lazy_s3q01_en_2026-07-16T00-02-51.json` | lazy t1 4/7 fail |
+| 2026-07-16T00-07-24 | targeted | PASS | 1/1 | 7/7 | pass | `sim_lazy_s3q01_en_2026-07-16T00-07-24.json` | — |
+| 2026-09-03T15-52-43 | hammer | FAIL | 4/5 | 38/45 | graph_or_flow | `sim_s4q18_en_normal_x5_2026-09-03T15-52-43.json` | normal t1 9/9 fail; normal t2 2/9 fail; normal t4 9/9 fail |
+| 2026-09-03T16-04-22 | hammer | FAIL | 5/5 | 45/45 | graph_or_flow | `sim_s4q18_en_normal_x5_2026-09-03T16-04-22.json` | normal t1 9/9 fail; normal t4 9/9 fail |
+| 2026-09-03T16-12-32 | hammer | PASS | 5/5 | 45/45 | pass | `sim_s4q18_en_normal_x5_2026-09-03T16-12-32.json` | — |
 
 ### Commands (unique)
 
@@ -887,7 +906,7 @@ Rows: **853**
 - `node student-engine/run.js -p lazy -q s3q07 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s3q07_en_2026-06-24T01-47-25.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s3q19 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s3q19_en_2026-06-24T02-09-01.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s3q02 --locale en --provider deepseek --save --quiet` → latest `sim_s3q02_en_all_2026-06-18T05-53-30.json` (FAIL)
-- `node student-engine/run.js -p lazy -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s3q01_en_2026-06-23T19-10-15.json` (FAIL)
+- `node student-engine/run.js -p lazy -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s3q01_en_2026-07-16T00-07-24.json` (PASS)
 - `node student-engine/run.js -p lazy -q s3q08 --locale en --provider deepseek --save --quiet` → latest `sim_s3q08_en_all_2026-06-18T03-30-40.json` (PASS)
 - `node student-engine/run.js -p lazy -q s3q03 --locale en --provider deepseek --save --quiet` → latest `sim_s3q03_en_all_2026-06-18T03-27-58.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s3q06 --locale en --provider deepseek --save --quiet` → latest `sim_s3q06_en_all_2026-06-18T03-28-52.json` (FAIL)
@@ -971,7 +990,7 @@ Rows: **853**
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q17 --locale en --provider deepseek --save --quiet` → latest `sim_s4q17_en_all_2026-07-13T15-55-30.json` (FAIL)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q18 --locale en --provider deepseek --save --quiet` → latest `sim_s4q18_en_lazy-challenger-normal_2026-07-08T22-24-33.json` (FAIL)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q20 --locale en --provider deepseek --save --quiet` → latest `sim_s4q20_en_all_2026-06-19T01-12-58.json` (FAIL)
-- `node student-engine/run.js -p lazy,challenger,normal -q s4q21 --locale en --provider deepseek --save --quiet` → latest `sim_s4q21_en_all_2026-07-14T01-07-42.json` (FAIL)
+- `node student-engine/run.js -p lazy,challenger,normal -q s4q21 --locale en --provider deepseek --save --quiet` → latest `sim_s4q21_en_all_2026-07-15T00-41-24.json` (PASS)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q22 --locale en --provider deepseek --save --quiet` → latest `sim_s4q22_en_all_2026-06-19T09-33-39.json` (FAIL)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q23 --locale en --provider deepseek --save --quiet` → latest `sim_s4q23_en_all_2026-06-19T22-08-11.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s4q17 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s4q17_en_2026-06-29T15-06-31.json` (FAIL)
@@ -992,7 +1011,7 @@ Rows: **853**
 - `node student-engine/run.js -p lazy -q s4q18 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s4q18_en_2026-06-26T21-19-59.json` (PASS)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q06 --locale en --provider deepseek --save --quiet` → latest `sim_s4q06_en_all_2026-06-29T14-52-19.json` (FAIL)
 - `node student-engine/run.js -p normal -q s4q18 --locale en --provider deepseek --save --quiet` → latest `sim_normal_s4q18_en_2026-07-09T21-56-36.json` (FAIL)
-- `node student-engine/run.js -p lazy,challenger,normal -q s4q24 --locale en --provider deepseek --save --quiet` → latest `sim_s4q24_en_all_2026-07-14T21-51-13.json` (FAIL)
+- `node student-engine/run.js -p lazy,challenger,normal -q s4q24 --locale en --provider deepseek --save --quiet` → latest `sim_s4q24_en_all_2026-07-15T01-04-01.json` (PASS)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q26 --locale en --provider deepseek --save --quiet` → latest `sim_s4q26_en_all_2026-07-14T22-06-06.json` (FAIL)
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q27 --locale en --provider deepseek --save --quiet` → latest `sim_s4q27_en_all_2026-07-13T16-40-01.json` (FAIL)
 - `node student-engine/run.js -p normal -q s4q17 --locale en --provider deepseek --save --quiet` → latest `sim_normal_s4q17_en_2026-06-22T06-42-39.json` (PASS)
@@ -1017,7 +1036,7 @@ Rows: **853**
 - `node student-engine/run.js -p lazy,challenger -q s4q24 --locale en --provider deepseek --save --quiet` → latest `sim_s4q24_en_lazy-challenger_2026-06-22T06-55-18.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s4q17 --locale en --provider deepseek --save --quiet --trials 5` → latest `sim_s4q17_en_lazy_x5_2026-06-25T16-15-49.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s4q18 --locale en --provider deepseek --save --quiet --trials 5` → latest `sim_s4q18_en_lazy_x5_2026-06-23T14-48-38.json` (FAIL)
-- `node student-engine/run.js -p challenger -q s4q24 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q24_en_2026-07-14T21-45-02.json` (PASS)
+- `node student-engine/run.js -p challenger -q s4q24 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q24_en_2026-07-15T00-56-30.json` (PASS)
 - `node student-engine/run.js -p normal -q s4q26 --locale en --provider deepseek --save --quiet` → latest `sim_normal_s4q26_en_2026-06-29T15-20-17.json` (FAIL)
 - `node student-engine/run.js -p challenger -q s4q19 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q19_en_2026-07-14T00-56-26.json` (FAIL)
 - `node student-engine/run.js -p challenger -q s4q19 --locale en --provider deepseek --save --quiet --trials 5` → latest `sim_s4q19_en_challenger_x5_2026-06-23T20-29-21.json` (FAIL)
@@ -1068,15 +1087,15 @@ Rows: **853**
 - `node student-engine/run.js -p lazy,challenger,normal -q s4q10 --locale en --provider deepseek --save --quiet` → latest `sim_s4q10_en_all_2026-07-13T22-57-13.json` (FAIL)
 - `node student-engine/run.js -p lazy -q s4q10 --locale en --provider deepseek --save --quiet` → latest `sim_lazy_s4q10_en_2026-06-28T15-36-31.json` (PASS)
 - `node student-engine/run.js -p challenger -q s3q20 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s3q20_en_2026-07-13T19-54-30.json` (PASS)
-- `node student-engine/run.js -p lazy,challenger,normal -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_s3q01_en_all_2026-07-13T17-43-26.json` (FAIL)
+- `node student-engine/run.js -p lazy,challenger,normal -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_s3q01_en_all_2026-07-15T23-48-09.json` (FAIL)
 - `node student-engine/run.js -p volume_confused -q s4q06 --locale en --provider deepseek --save --quiet` → latest `sim_volume_confused_s4q06_en_2026-06-29T14-58-50.json` (FAIL)
 - `node student-engine/run.js -p volume_confused -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_volume_confused_s3q01_en_2026-06-29T14-58-32.json` (FAIL)
 - `node student-engine/run.js -p normal -q s3q20 --locale en --provider deepseek --save --quiet` → latest `sim_normal_s3q20_en_2026-06-29T14-50-44.json` (FAIL)
 - `node student-engine/run.js -p volume_confused -q s3q05 --locale en --provider deepseek --save --quiet` → latest `sim_volume_confused_s3q05_en_2026-06-29T15-19-48.json` (FAIL)
 - `node student-engine/run.js -p volume_confused -q s4q11 --locale en --provider deepseek --save --quiet` → latest `sim_volume_confused_s4q11_en_2026-06-29T15-05-42.json` (FAIL)
 - `node student-engine/run.js -p challenger -q s4q26 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q26_en_2026-07-14T21-58-58.json` (PASS)
-- `node student-engine/run.js -p normal -q s4q18 --locale en --provider deepseek --save --quiet --trials 5` → latest `sim_s4q18_en_normal_x5_2026-07-10T22-49-16.json` (FAIL)
-- `node student-engine/run.js -p challenger -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s3q01_en_2026-07-13T17-28-29.json` (PASS)
+- `node student-engine/run.js -p normal -q s4q18 --locale en --provider deepseek --save --quiet --trials 5` → latest `sim_s4q18_en_normal_x5_2026-09-03T16-12-32.json` (PASS)
+- `node student-engine/run.js -p challenger -q s3q01 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s3q01_en_2026-07-15T23-41-12.json` (PASS)
 - `node student-engine/run.js -p challenger -q s3q02 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s3q02_en_2026-07-14T23-01-10.json` (PASS)
 - `node student-engine/run.js -p challenger -q s3q03 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s3q03_en_2026-07-14T23-07-58.json` (PASS)
 - `node student-engine/run.js -p challenger -q s3q04 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s3q04_en_2026-07-14T23-15-04.json` (PASS)
@@ -1104,7 +1123,7 @@ Rows: **853**
 - `node student-engine/run.js -p challenger -q s4q15 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q15_en_2026-07-14T00-36-26.json` (PASS)
 - `node student-engine/run.js -p challenger -q s4q16 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q16_en_2026-07-14T00-43-00.json` (PASS)
 - `node student-engine/run.js -p challenger -q s4q20 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q20_en_2026-07-14T00-59-55.json` (FAIL)
-- `node student-engine/run.js -p challenger -q s4q21 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q21_en_2026-07-14T01-01-45.json` (PASS)
+- `node student-engine/run.js -p challenger -q s4q21 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q21_en_2026-07-15T00-35-54.json` (PASS)
 - `node student-engine/run.js -p challenger -q s4q22 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q22_en_2026-07-14T01-09-38.json` (FAIL)
 - `node student-engine/run.js -p challenger -q s4q23 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q23_en_2026-07-14T21-43-00.json` (FAIL)
 - `node student-engine/run.js -p challenger -q s4q27 --locale en --provider deepseek --save --quiet` → latest `sim_challenger_s4q27_en_2026-07-14T22-07-53.json` (FAIL)
@@ -1120,5 +1139,6 @@ Rows: **853**
 - `node student-engine/run.js -p lazy,normal,challenger -q s3q03 --locale en --provider deepseek --save --quiet` → latest `sim_s3q03_en_lazy-normal-challenger_2026-07-14T23-13-37.json` (FAIL)
 - `node student-engine/run.js -p lazy,normal,challenger -q s3q04 --locale en --provider deepseek --save --quiet` → latest `sim_s3q04_en_lazy-normal-challenger_2026-07-14T23-17-59.json` (PASS)
 - `node student-engine/run.js -p lazy,normal,challenger -q s3q06 --locale en --provider deepseek --save --quiet` → latest `sim_s3q06_en_lazy-normal-challenger_2026-07-14T23-28-08.json` (PASS)
+- `node student-engine/run.js -p lazy,normal,challenger -q s3q07 --locale en --provider deepseek --save --quiet` → latest `sim_s3q07_en_lazy-normal-challenger_2026-07-14T23-32-23.json` (PASS)
 
 <!-- TEST_RUNS:END -->

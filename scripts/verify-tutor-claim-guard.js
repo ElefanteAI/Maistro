@@ -221,6 +221,28 @@ function main() {
   else console.log('OK s4q09 allows final choice scaffold');
 
   const s4q18 = byId.s4q18;
+  const g2aNumericLoop = evaluateTutorReply(
+    'Exactly. Without solving it, what does that equation tell you about which side is the hypotenuse?',
+    {
+      cart: s4q18,
+      activeStepId: 'sets_up_jnp_sine_ratio',
+      studentMessage: 'sin(70°) = 64 / JP, so JP = 64 / sin(70°).',
+      locale: 'en',
+    },
+  );
+  if (g2aNumericLoop.allow) { console.error('FAIL valid setup must route to the missing numeric value'); fails++; }
+  else console.log('OK valid setup rejects a repeated non-numeric checkpoint');
+  const g2aNumericNudge = evaluateTutorReply(
+    'Your setup is correct. What numerical value do you get when you calculate it?',
+    {
+      cart: s4q18,
+      activeStepId: 'sets_up_jnp_sine_ratio',
+      studentMessage: 'sin(70°) = 64 / JP, so JP = 64 / sin(70°).',
+      locale: 'en',
+    },
+  );
+  if (!g2aNumericNudge.allow) { console.error('FAIL numeric completion prompt should pass', g2aNumericNudge.failures); fails++; }
+  else console.log('OK valid setup routes to numeric completion');
   const g2b = evaluateTutorReply(
     'We have PV ≈ 48.11 cm, JP ≈ 68.11 cm, and the included angle is VJP ≈ 44.63°.',
     { cart: s4q18, activeStepId: 'sets_up_jpv_path', locale: 'en' },
