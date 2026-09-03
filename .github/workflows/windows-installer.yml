@@ -1,0 +1,230 @@
+name: Windows installers
+
+on:
+  workflow_dispatch:
+    inputs:
+      require_signing:
+        description: "Fail unless Authenticode signing succeeds (use for release candidates)"
+        required: true
+        default: false
+        type: boolean
+      allow_unsigned:
+        description: "Explicitly allow an unsigned prototype upload to an existing release"
+        required: true
+        default: false
+        type: boolean
+      release_tag:
+        description: "Existing release tag to receive signed installers (leave blank for test artifacts only)"
+        required: false
+        type: string
+      partner_draft_tag:
+        description: "Existing private draft release to receive unsigned partner-test installers"
+        required: false
+        type: string
+  pull_request:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/windows-installer.yml"
+      - "installer/windows/**"
+      - "student-engine/**"
+      - "lib/runtime-contract-hash.js"
+      - "scripts/verify-windows-installer.py"
+      - "install.py"
+      - "start.py"
+      - "server.js"
+      - "package.json"
+      - "package-lock.json"
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+    paths:
+      - ".github/workflows/windows-installer.yml"
+      - "installer/windows/**"
+      - "student-engine/**"
+      - "lib/runtime-contract-hash.js"
+      - "scripts/verify-windows-installer.py"
+      - "install.py"
+      - "start.py"
+      - "server.js"
+      - "package.json"
+      - "package-lock.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Windows ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-2022
+          - arch: arm64
+            runner: windows-11-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20.11.1"
+          cache: npm
+
+      - name: Install build tools
+        run: python -m pip install --disable-pip-version-check "pyinstaller==6.21.0" "pillow==11.3.0"
+
+      - name: Verify installer source
+        run: python scripts/verify-windows-installer.py
+
+      - name: Generate Windows version metadata
+        shell: pwsh
+        run: |
+          python installer/windows/write_version_info.py --kind launcher --output build/windows/launcher-version.txt
+          python installer/windows/write_version_info.py --kind setup --output build/windows/setup-version.txt
+
+      - name: Build MAESTRO launcher
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --clean --onefile --windowed --name Maestro `
+            --icon installer/windows/assets/maestro.ico `
+            --version-file build/windows/launcher-version.txt `
+            installer/windows/maestro_launcher.py
+
+      - name: Sign MAESTRO launcher
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
+          WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+          REQUIRE_SIGNING_INPUT: ${{ inputs.require_signing }}
+          ALLOW_UNSIGNED_INPUT: ${{ inputs.allow_unsigned }}
+        run: |
+          $tagPush = $env:GITHUB_REF -like 'refs/tags/*'
+          $releaseTag = -not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)
+          $allowUnsigned = $env:ALLOW_UNSIGNED_INPUT -eq 'true'
+          $required = $tagPush -or ($env:REQUIRE_SIGNING_INPUT -eq 'true') -or ($releaseTag -and -not $allowUnsigned)
+          ./installer/windows/sign.ps1 -Path dist/Maestro.exe -RequireSignature:$required
+
+      - name: Assemble architecture payload
+        run: python installer/windows/build_payload.py --arch ${{ matrix.arch }} --output build/windows/payload --launcher dist/Maestro.exe
+
+      - name: Build graphical setup
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          $name = "Maestro-$version-Windows-${{ matrix.arch }}-Setup"
+          # Keep PyInstaller's default asInvoker manifest: MAESTRO is a per-user install.
+          pyinstaller --noconfirm --clean --onefile --windowed --name $name `
+            --icon installer/windows/assets/maestro.ico `
+            --version-file build/windows/setup-version.txt `
+            --hidden-import urllib.request `
+            --add-data "build/windows/payload;payload" `
+            --add-data "installer/windows/assets;assets" `
+            installer/windows/maestro_installer.py
+          "MAESTRO_SETUP=dist/$name.exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          $selfTest = [IO.Path]::GetFullPath((Join-Path $PWD "dist/$name-self-test.json"))
+          "MAESTRO_SELF_TEST=$selfTest" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Sign graphical setup
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
+          WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+          REQUIRE_SIGNING_INPUT: ${{ inputs.require_signing }}
+          ALLOW_UNSIGNED_INPUT: ${{ inputs.allow_unsigned }}
+        run: |
+          $tagPush = $env:GITHUB_REF -like 'refs/tags/*'
+          $releaseTag = -not [string]::IsNullOrWhiteSpace($env:RELEASE_TAG_INPUT)
+          $allowUnsigned = $env:ALLOW_UNSIGNED_INPUT -eq 'true'
+          $required = $tagPush -or ($env:REQUIRE_SIGNING_INPUT -eq 'true') -or ($releaseTag -and -not $allowUnsigned)
+          ./installer/windows/sign.ps1 -Path $env:MAESTRO_SETUP -RequireSignature:$required
+
+      - name: Execute packaged self-test
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Remove-Item $env:MAESTRO_SELF_TEST -Force -ErrorAction SilentlyContinue
+          $arguments = @("--self-test", "`"$env:MAESTRO_SELF_TEST`"")
+          $process = Start-Process -FilePath $env:MAESTRO_SETUP -ArgumentList $arguments -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Packaged installer self-test exited with code $($process.ExitCode)" }
+          if (-not (Test-Path $env:MAESTRO_SELF_TEST -PathType Leaf)) { throw "Packaged installer did not write its self-test report" }
+          $report = Get-Content $env:MAESTRO_SELF_TEST -ErrorAction Stop | ConvertFrom-Json
+          if (-not $report.ok) { throw "Packaged installer self-test failed" }
+          if ($report.install_scope -ne 'current-user') { throw "Packaged installer unexpectedly requires machine-wide scope" }
+          if (-not [string]::IsNullOrWhiteSpace($report.launcher_import_error)) { throw "Packaged launcher self-test failed: $($report.launcher_import_error)" }
+          if (-not [string]::IsNullOrWhiteSpace($report.installed_launch_error)) { throw "Installed launch test failed: $($report.installed_launch_error)" }
+          if ($report.installed_launch_state -ne 'running') { throw "Installed launcher never reached running state" }
+          if (-not [string]::IsNullOrWhiteSpace($report.installed_stop_error)) { throw "Installed shutdown test failed: $($report.installed_stop_error)" }
+          if ($report.installed_stop_state -ne 'stopped') { throw "Stop MAESTRO never reached stopped state" }
+          if ($report.installed_files -ne $report.payload_files) { throw "Installed payload file count does not match the embedded manifest" }
+          Write-Host "PACKAGED INSTALL + LAUNCH + STOP SELF-TEST: $($report | ConvertTo-Json -Compress)"
+
+      - name: Write checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash $env:MAESTRO_SETUP -Algorithm SHA256).Hash.ToLower()
+          $line = "$hash  $([IO.Path]::GetFileName($env:MAESTRO_SETUP))`n"
+          [IO.File]::WriteAllText("$env:MAESTRO_SETUP.sha256", $line, [Text.UTF8Encoding]::new($false))
+
+      - name: Attach unsigned installers to private draft
+        if: github.event_name == 'workflow_dispatch' && inputs.partner_draft_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARTNER_DRAFT_TAG: ${{ inputs.partner_draft_tag }}
+        run: |
+          $isDraft = gh release view $env:PARTNER_DRAFT_TAG --json isDraft --jq '.isDraft'
+          if ($isDraft -ne 'true') { throw "Unsigned installers may only be attached to a private draft release" }
+          gh release upload $env:PARTNER_DRAFT_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" --clobber
+
+      - name: Publish verified PR installer to draft release
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DELIVERY_TAG: windows-installer-pr-${{ github.event.pull_request.number }}
+          DELIVERY_TARGET: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh release view $env:DELIVERY_TAG *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $env:DELIVERY_TAG --draft --target $env:DELIVERY_TARGET --title "Verified Windows installer PR #${{ github.event.pull_request.number }}" --notes "Automated unsigned installer build. Both architectures install to a clean target, start the bundled server, pass /api/health, and verify automatic browser handoff before upload."
+            if ($LASTEXITCODE -ne 0) {
+              Start-Sleep -Seconds 5
+              gh release view $env:DELIVERY_TAG *> $null
+              if ($LASTEXITCODE -ne 0) { throw "Could not create or find draft delivery release" }
+            }
+          }
+          gh release upload $env:DELIVERY_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" $env:MAESTRO_SELF_TEST --clobber
+
+      - uses: actions/upload-artifact@v4
+        # Release uploads do not need a second copy in Actions artifact storage.
+        # Skipping it keeps GitHub's quota from blocking the official release.
+        if: github.event_name != 'pull_request' && (github.event_name != 'workflow_dispatch' || (inputs.partner_draft_tag == '' && inputs.release_tag == ''))
+        with:
+          name: Maestro-Windows-${{ matrix.arch }}
+          path: |
+            ${{ env.MAESTRO_SETUP }}
+            ${{ env.MAESTRO_SETUP }}.sha256
+            ${{ env.MAESTRO_SELF_TEST }}
+          if-no-files-found: error
+
+      - name: Attach installers to tagged release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG_INPUT: ${{ inputs.release_tag }}
+        run: |
+          $tag = $env:RELEASE_TAG_INPUT
+          if ([string]::IsNullOrWhiteSpace($tag)) { $tag = '${{ github.ref_name }}' }
+          gh release upload $tag $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" --clobber

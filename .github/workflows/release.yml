@@ -36,7 +36,7 @@ jobs:
           node scripts/release/bump_version.js --check
 
       - name: Render release notes from CHANGELOG
-        run: node scripts/release/render_release_notes.js "$GITHUB_REF_NAME" --output release-notes.md
+        run: node scripts/release/render_release_notes.js "$GITHUB_REF_NAME" --output release-notes.md --require-unreleased-empty
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

@@ -136,7 +136,7 @@ npm run verify:model-mobile-release -- \
 
 If mobile delivery is reactivated, this verifier requires both platform artifacts, matching model/corpus/MAESTRO runtime hashes, matching mobile model-file hashes, bridge-captured telemetry, a device-local provider, and passing core plus device gates. This future mobile gate does not govern the desktop Ollama recommendation.
 
-Current desktop evidence: `gemma3n:e2b` passed a fresh full `300`-interaction core prefilter after the numeric-completion and graph-stall contract changes. The current artifact is `gemma3n-e2b_2026-09-03T16-32-32-676Z.json` (SHA-256 `679dde19032a19a6f824b05e85770cece0f6bed1344c7801614e334a9e775fb5`, runtime `de801b65d36792bfcc0d52c06f4b4f98f4e825f5eeab8b98753ee9f0a13c5547`); it is desktop-selection eligible and has zero hard failures, `10/270` model-involved contract fallbacks (`3.70%`), median latency `2.600 s`, and p95 latency `9.480 s`. Mobile eligibility is separately not evaluated.
+Current desktop evidence: `gemma3n:e2b` passed a fresh full core prefilter from clean v6.8.0 candidate commit `9ba0027af24ff28f0aed3fbbe906c9ea801fda32`; no prior interaction was reused because tutor generation and visible routing changed. The response-neutral v6.9.0 version and installer changes were reassessed without inference from clean commit `aa6d041b538fa7e1abb2261b94144e810e6e9417`. The active artifact is `data/benchmarks/release-evidence/gemma3n-e2b_2026-07-22T13-51-38-479Z.json` (SHA-256 `715fca43d91f57fc9daa3e98556ace75d77f8e27f7e067a864467ccebea16334`, runtime `87ec35cf92de0667705bc4752f959a0d20fe2cea13781bab90f32bc38bf11b05`, corpus `953fb61ded1cf0638eb97de0642c32a201ebd78aa972455332ad3f560cd294ed`, source artifact SHA-256 `ecd1c81f2a38c2892dea88e83bacb7d13b305ddc556a5359073a8e0941e75117`). It is `300/300`, desktop-selection eligible, has zero hard failures, and records `16/270` model-involved contract fallbacks (`5.93%`). Overall median latency is `6.260 s`, p95 is `18.205 s`, and maximum is `34.954 s`. The active English slice has median `5.951 s`, p95 `12.654 s`, max `15.840 s`, and `18/135` model-backed turns over `10 s`; v6.9.0 explicitly accepts that English profile. The parked French slice has median `8.378 s`, p95 `25.366 s`, max `34.954 s`, and `48/135` turns over `10 s`; it remains future performance work and is not evidence for French production. The production gate verifies the raw artifact, hashes, clean-checkout marker, model/provider, result count, core outcome, fallback rate, and overall p95 latency. Mobile eligibility is separately not evaluated.
 
 ---
 
@@ -173,7 +173,7 @@ Current desktop evidence: `gemma3n:e2b` passed a fresh full `300`-interaction co
 | Partial attempt (no graph advance) | `tutor_llm` | Configured Ollama model |
 | Misconception (active step) | `interceptor` → cartridge | Rare |
 | Affect (distress, quit, epistemic) | pre-LLM affect path | Rare |
-| Mastery (all steps LIT) | `mastery_close` cartridge | Rare |
+| Mastery (all steps LIT) | `mastery_close` cartridge; declarative close with no follow-up question | Rare |
 | Wrong MC polynomial pick | `mc_wrong_pick` cartridge | Rare |
 | LLM unavailable / guard reject / repeat limit | `local-fallback` cartridge | Degrade |
 

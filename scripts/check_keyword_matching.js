@@ -10,6 +10,7 @@ import {
   stripInternalTrackerLanguage,
 } from '../lib/matching.js';
 import {
+  activeBareNumericEvidence,
   conceptHasEvidence,
   downstreamImplicationParentIds,
   findNumericMismatchFeedback,
@@ -257,6 +258,49 @@ assert.equal(
 assert.equal(
   conceptHasEvidence(
     s3q01.concepts.computes_mean_sum,
+    '234',
+    'en',
+    { cart: s3q01, conceptId: 'computes_mean_sum' },
+  ),
+  false,
+  's3q01 bare total must not count without active-step context',
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.computes_mean_sum,
+    '234',
+    'en',
+    { cart: s3q01, conceptId: 'computes_mean_sum', allowBareActiveNumeric: true },
+  ),
+  true,
+  's3q01 exact bare total should count when it answers the active single-result step',
+);
+assert.equal(
+  activeBareNumericEvidence(s3q01.concepts.checks_mean_median, '15.6'),
+  false,
+  's3q01 bare mean must not bypass the compound mean-and-median evidence contract',
+);
+
+const s3q01ShortAnswerSession = buildInitialSession(s3q01);
+s3q01ShortAnswerSession.conceptStates.understands_goal = 'LIT';
+s3q01ShortAnswerSession.conceptStates.checks_mode = 'LIT';
+s3q01ShortAnswerSession.conceptStates.computes_mean_sum = 'BLOCKED';
+s3q01ShortAnswerSession.litCount = 2;
+const s3q01ShortAnswerResult = applyOrchestratorAdvancement({
+  cart: s3q01,
+  session: s3q01ShortAnswerSession,
+  message: '234',
+  locale: 'en',
+  studentMove: { class: 'productive' },
+  activeStepId: 'computes_mean_sum',
+  flags: {},
+});
+assert.equal(s3q01ShortAnswerResult.anyChanged, true, 's3q01 exact active total should advance the graph');
+assert.equal(s3q01ShortAnswerSession.conceptStates.computes_mean_sum, 'LIT', 's3q01 sum should light from exact active answer');
+assert.equal(s3q01ShortAnswerSession.conceptStates.checks_mean_median, 'BLOCKED', 's3q01 should unlock mean/median after the total');
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.computes_mean_sum,
     'I got 233, then divided by 15.',
     'en',
     { cart: s3q01, conceptId: 'computes_mean_sum' },
@@ -273,6 +317,37 @@ assert.equal(
   ),
   true,
   's3q01 IQR step should accept a complete exact quartile line',
+);
+assert.equal(
+  conceptHasEvidence(
+    s3q01.concepts.checks_iqr,
+    'IQR 18 - 14 = 4, and the range is 20 - 10 = 10. The answer is D.',
+    'en',
+    { cart: s3q01, conceptId: 'checks_iqr' },
+  ),
+  true,
+  'arithmetic IQR relation should prove the quartile difference without redundant Q1/Q3 labels',
+);
+const s3q01CombinedSession = buildInitialSession(s3q01);
+for (const id of ['understands_goal', 'checks_mode', 'computes_mean_sum', 'checks_mean_median']) {
+  s3q01CombinedSession.conceptStates[id] = 'LIT';
+}
+s3q01CombinedSession.conceptStates.checks_iqr = 'BLOCKED';
+s3q01CombinedSession.litCount = 4;
+const s3q01CombinedResult = applyOrchestratorAdvancement({
+  cart: s3q01,
+  session: s3q01CombinedSession,
+  message: 'IQR 18 - 14 = 4, and the range is 20 - 10 = 10. The answer is D.',
+  locale: 'en',
+  studentMove: { class: 'productive' },
+  activeStepId: 'checks_iqr',
+  flags: {},
+});
+assert.equal(s3q01CombinedResult.anyChanged, true, 'combined structural evidence should advance the graph');
+assert.equal(s3q01CombinedSession.litCount, 7, 'same-turn reconciliation should credit IQR, range, and answer together');
+assert.ok(
+  ['checks_iqr', 'checks_range', 'identifies_answer'].every(id => s3q01CombinedSession.conceptStates[id] === 'LIT'),
+  'same-turn reconciliation should release all dependency-ordered evidence',
 );
 assert.equal(
   conceptHasEvidence(
@@ -2290,6 +2365,26 @@ assert.deepEqual(
   classifyStepAttempt(s4q17, 'finds_height', wrongHeightWithUpstreamValues, 'en'),
   { level: 'misconception', kind: 'numeric_mismatch' },
   'wrong active height should route through numeric mismatch before tutor LLM praise',
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s3q01.concepts.checks_mean_median,
+    '15.4 around...ish',
+    'en',
+    { cart: s3q01, targetId: 'checks_mean_median' },
+  ),
+  s3q01.concepts.checks_mean_median.numeric_validation.feedback_if_wrong,
+  'approximate wrong answers near a diagram literal should still receive numeric correction',
+);
+assert.equal(
+  findNumericMismatchFeedback(
+    s3q01.concepts.checks_mean_median,
+    'the data value is 15',
+    'en',
+    { cart: s3q01, targetId: 'checks_mean_median' },
+  ),
+  null,
+  'explicit diagram-label replies should not be treated as wrong active answers',
 );
 assert.equal(
   classifyStepAttempt(s4q17, 'sets_angle_d_sine_law', 'SIN(D)=49.33X(SIN135/73').level,

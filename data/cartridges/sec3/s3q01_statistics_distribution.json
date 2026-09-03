@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s3q01",
   "question_type": "statistics",
   "question_title": {
@@ -273,6 +273,66 @@
         "understands_goal"
       ],
       "state": "UNLIT",
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "sum",
+            "total",
+            "mean",
+            "median",
+            "Q1",
+            "Q3",
+            "quartile",
+            "interquartile range",
+            "IQR",
+            "range",
+            "answer choice",
+            "option"
+          ],
+          "fr": [
+            "somme",
+            "total",
+            "moyenne",
+            "médiane",
+            "Q1",
+            "Q3",
+            "quartile",
+            "écart interquartile",
+            "ÉIQ",
+            "étendue",
+            "choix de réponse",
+            "option"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "mode",
+              "frequency",
+              "appears"
+            ],
+            [
+              "14",
+              "15"
+            ]
+          ],
+          "fr": [
+            [
+              "mode",
+              "fréquence",
+              "apparaît"
+            ],
+            [
+              "14",
+              "15"
+            ]
+          ]
+        }
+      },
+      "recovery_scaffold": {
+        "en": "How many times do 14 and 15 each appear, and which value is the mode?",
+        "fr": "Combien de fois 14 et 15 apparaissent-ils chacun, et quelle valeur est le mode?"
+      },
       "formula_explanation": {
         "en": "Count each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.",
         "fr": "Compte chaque valeur :\n• 14 apparaît 3 fois\n• 15 apparaît 4 fois\n\nLe mode est 15, pas 14. L'affirmation A est fausse."
@@ -335,12 +395,92 @@
         "expected": 234,
         "tolerance": 0,
         "required_keywords": {
-          "en": ["sum", "total", "= 234", "got 234", "add to 234", "adds to 234", "equals 234", "234 divided by"],
-          "fr": ["somme", "total", "= 234", "obtiens 234", "donne 234", "donnent 234", "égale 234", "234 divisé par"]
+          "en": [
+            "sum",
+            "total",
+            "= 234",
+            "got 234",
+            "add to 234",
+            "adds to 234",
+            "equals 234",
+            "234 divided by"
+          ],
+          "fr": [
+            "somme",
+            "total",
+            "= 234",
+            "obtiens 234",
+            "donne 234",
+            "donnent 234",
+            "égale 234",
+            "234 divisé par"
+          ]
         },
         "feedback_if_wrong": "The total of all 15 values is 234."
       },
       "evidence_requires_numeric": true,
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "mode",
+            "frequency",
+            "appears",
+            "mean",
+            "median",
+            "Q1",
+            "Q3",
+            "quartile",
+            "interquartile range",
+            "IQR",
+            "range"
+          ],
+          "fr": [
+            "mode",
+            "fréquence",
+            "apparaît",
+            "moyenne",
+            "médiane",
+            "Q1",
+            "Q3",
+            "quartile",
+            "écart interquartile",
+            "ÉIQ",
+            "étendue"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "sum",
+              "total",
+              "add"
+            ],
+            [
+              "values",
+              "numbers",
+              "data",
+              "chunks"
+            ]
+          ],
+          "fr": [
+            [
+              "somme",
+              "total",
+              "additionne"
+            ],
+            [
+              "valeurs",
+              "nombres",
+              "données",
+              "groupes"
+            ]
+          ]
+        }
+      },
+      "recovery_scaffold": {
+        "en": "What total do you get when you add all 15 data values?",
+        "fr": "Quel total obtiens-tu en additionnant les 15 données?"
+      },
       "formula_explanation": {
         "en": "One organized way to add the data is by chunks:\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal: 64+76+94 = 234",
         "fr": "Une façon organisée d'additionner les données est par groupes :\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal : 64+76+94 = 234"
@@ -387,12 +527,84 @@
         "expected": 15.6,
         "tolerance": 0,
         "required_keyword_groups": [
-          ["mean", "moyenne"],
-          ["median is 15", "median = 15", "médiane est 15", "médiane = 15"]
+          [
+            "mean",
+            "moyenne"
+          ],
+          [
+            "median is 15",
+            "median = 15",
+            "médiane est 15",
+            "médiane = 15"
+          ]
         ],
         "feedback_if_wrong": "The mean is 234 ÷ 15 = 15.6; the median is 15."
       },
       "evidence_requires_numeric": true,
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "Q1",
+            "Q3",
+            "quartile",
+            "interquartile range",
+            "IQR",
+            "range"
+          ],
+          "fr": [
+            "Q1",
+            "Q3",
+            "quartile",
+            "écart interquartile",
+            "ÉIQ",
+            "étendue"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "mean"
+            ],
+            [
+              "median"
+            ],
+            [
+              "234 by 15",
+              "234 ÷ 15",
+              "234 / 15"
+            ],
+            [
+              "equal",
+              "same",
+              "compare",
+              "different"
+            ]
+          ],
+          "fr": [
+            [
+              "moyenne"
+            ],
+            [
+              "médiane"
+            ],
+            [
+              "234 par 15",
+              "234 ÷ 15",
+              "234 / 15"
+            ],
+            [
+              "égales",
+              "même",
+              "compare",
+              "différentes"
+            ]
+          ]
+        }
+      },
+      "recovery_scaffold": {
+        "en": "After dividing 234 by 15, what are the mean and median, and are they equal?",
+        "fr": "Après avoir divisé 234 par 15, quelles sont la moyenne et la médiane, et sont-elles égales?"
+      },
       "formula_explanation": {
         "en": "Mean = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15.6\n\nMedian = 8th value (middle of 15 values) = 15\n\n15.6 ≠ 15 → Statement B is false.",
         "fr": "Moyenne = (10+12+14+14+14+15+15+15+15+16+18+18+19+19+20) / 15\n= 234 / 15 = 15,6\n\nMédiane = 8ᵉ valeur (milieu de 15 valeurs) = 15\n\n15,6 ≠ 15 → L'affirmation B est fausse."
@@ -423,6 +635,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "IQR = 18 - 14 = 4",
           "Q1 is 14, Q3 is 18, and IQR is 4",
           "Q1 = 14, Q3 = 18, so interquartile range is 4",
           "Q1 is 14",
@@ -444,6 +657,7 @@
           "C is false"
         ],
         "fr": [
+          "ÉIQ = 18 - 14 = 4",
           "Q1 est 14, Q3 est 18 et ÉIQ est 4",
           "Q1 = 14, Q3 = 18, donc ÉIQ = 4",
           "Q1 est 14",
@@ -469,25 +683,100 @@
         "checks_mean_median"
       ],
       "state": "UNLIT",
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "subtract",
+          "operands": [
+            18,
+            14
+          ],
+          "result": 4,
+          "context_aliases": [
+            "IQR",
+            "interquartile range",
+            "ÉIQ",
+            "écart interquartile"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 4,
         "tolerance": 0,
         "required_keywords": {
-          "en": ["IQR", "interquartile range"],
-          "fr": ["ÉIQ", "écart interquartile"]
+          "en": [
+            "IQR",
+            "interquartile range"
+          ],
+          "fr": [
+            "ÉIQ",
+            "écart interquartile"
+          ]
         },
         "required_keyword_groups": [
-          ["Q1 is 14", "Q1 = 14", "Q1 est 14"],
-          ["Q3 is 18", "Q3 = 18", "Q3 est 18"]
+          [
+            "Q1 is 14",
+            "Q1 = 14",
+            "Q1 est 14"
+          ],
+          [
+            "Q3 is 18",
+            "Q3 = 18",
+            "Q3 est 18"
+          ]
         ],
         "feedback_if_wrong": "Q1 = 14 and Q3 = 18, so the IQR is 4."
       },
       "evidence_requires_numeric": true,
       "force_cartridge_template": true,
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "range",
+            "answer choice",
+            "option"
+          ],
+          "fr": [
+            "étendue",
+            "choix de réponse",
+            "option"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "Q1",
+              "lower half"
+            ],
+            [
+              "Q3",
+              "upper half"
+            ],
+            [
+              "IQR",
+              "interquartile range"
+            ]
+          ],
+          "fr": [
+            [
+              "Q1",
+              "moitié inférieure"
+            ],
+            [
+              "Q3",
+              "moitié supérieure"
+            ],
+            [
+              "ÉIQ",
+              "écart interquartile"
+            ]
+          ]
+        }
+      },
       "template_include_formula": false,
       "recovery_scaffold": {
-        "en": "Write one complete line in this form: Q1 = __, Q3 = __, so IQR = __.",
-        "fr": "Écris une ligne complète sous cette forme : Q1 = __, Q3 = __, donc ÉIQ = __."
+        "en": "What complete line fills this form: Q1 = __, Q3 = __, so IQR = __?",
+        "fr": "Quelle ligne complète remplit cette forme : Q1 = __, Q3 = __, donc ÉIQ = __?"
       },
       "formula_explanation": {
         "en": "Lower half (positions 1–7): 10 12 14 14 14 15 15 → Q1 = 14 (4th value)\nUpper half (positions 9–15): 15 16 18 18 19 19 20 → Q3 = 18 (4th value from this half, position 12)\n\nIQR = Q3 − Q1 = 18 − 14 = 4\n\nStatement C claims IQR = 10. That's false.",
@@ -519,6 +808,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "range = 20 - 10 = 10",
           "20 − 10",
           "20 - 10",
           "20 minus 10",
@@ -535,6 +825,7 @@
           "minimum is 10"
         ],
         "fr": [
+          "étendue = 20 - 10 = 10",
           "20 − 10",
           "20 - 10",
           "20 moins 10",
@@ -555,16 +846,95 @@
         "checks_iqr"
       ],
       "state": "UNLIT",
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "subtract",
+          "operands": [
+            20,
+            10
+          ],
+          "result": 10,
+          "context_aliases": [
+            "range",
+            "étendue"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 10,
         "tolerance": 0,
         "required_keywords": {
-          "en": ["range"],
-          "fr": ["étendue"]
+          "en": [
+            "range"
+          ],
+          "fr": [
+            "étendue"
+          ]
         },
         "feedback_if_wrong": "The range is 20 − 10 = 10."
       },
       "evidence_requires_numeric": true,
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": [
+            "mode",
+            "mean",
+            "median",
+            "Q1",
+            "Q3",
+            "quartile",
+            "interquartile range",
+            "IQR",
+            "answer choice",
+            "option"
+          ],
+          "fr": [
+            "mode",
+            "moyenne",
+            "médiane",
+            "Q1",
+            "Q3",
+            "quartile",
+            "écart interquartile",
+            "ÉIQ",
+            "choix de réponse",
+            "option"
+          ]
+        },
+        "required_term_groups": {
+          "en": [
+            [
+              "range"
+            ],
+            [
+              "maximum",
+              "minimum",
+              "largest",
+              "smallest",
+              "20",
+              "10"
+            ]
+          ],
+          "fr": [
+            [
+              "étendue"
+            ],
+            [
+              "maximum",
+              "minimum",
+              "plus grande",
+              "plus petite",
+              "20",
+              "10"
+            ]
+          ]
+        }
+      },
+      "recovery_scaffold": {
+        "en": "Using the largest and smallest values, what is the range of the distribution?",
+        "fr": "En utilisant la plus grande et la plus petite valeur, quelle est l’étendue de la distribution?"
+      },
       "formula_explanation": {
         "en": "Range = maximum − minimum = 20 − 10 = 10\n\nStatement D says the range is 10. That's TRUE!",
         "fr": "Étendue = maximum − minimum = 20 − 10 = 10\n\nL'affirmation D dit que l'étendue est 10. C'est VRAI !"

@@ -3,8 +3,8 @@
 > **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified:** 2026-09-03
-> **Branch:** `codex/local-first-ollama-tutor-contract`
+> **Last verified:** 2026-08-19
+> **Branch:** `main`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
 ## Product direction
@@ -13,19 +13,19 @@ MAESTRO is a cartridge-driven Socratic math tutor. The server owns evidence, gra
 
 ## Takeover from GitHub only
 
-This file is the handoff. The prior machine, working folder, terminal sessions, conversation, `.env`, provider credentials, live server, and `student-engine/results/` artifacts are not available to the next agent. Reconstruct state only from tracked GitHub content and freshly generated evidence.
+This file is the handoff. The prior machine, working folder, terminal sessions, conversation, `.env`, provider credentials, live server, and ignored `student-engine/results/` artifacts are not available to the next agent. Reconstruct state from tracked GitHub content and freshly generated evidence. The raw desktop artifact named by the production manifest is preserved under `data/benchmarks/release-evidence/` and must be present in a clean checkout.
 
 Repository and working branch:
 
 ```bash
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
-git switch codex/local-first-ollama-tutor-contract
-git pull --ff-only origin codex/local-first-ollama-tutor-contract
+git switch main
+git pull --ff-only origin main
 git status --short
 ```
 
-The branch tip containing this file is the resume authority. Do not resume from `main`, an old commit, an archived handoff, conversation memory, or a sibling folder named `Maestro`.
+The `main` tip containing this file is the resume authority. Do not resume from an old development branch, an old commit, an archived handoff, conversation memory, or a sibling folder named `Maestro`.
 
 Mandatory reading order:
 
@@ -46,12 +46,13 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Compiler | `47/47` green under strict bilingual/validator contract |
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
-| L2 | `47/47` green; `188` executions, `584` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
+| L2 | `47/47` green; `188` executions, `582` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
 | English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
 | Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
+| Windows partner install | Native x64 installed payload launches on the partner machine; `/api/health` reports `47/47`, and a local lesson starts. Repair/uninstall and public signing remain unproven. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -87,54 +88,26 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 ## Active priority
 
-Drive Sec3 and Sec4 through shared tutoring-system improvements. Do not optimize the dashboard, rerun already-curated paths without a concrete reason, or patch questions individually.
+Close the Windows partner experience around the now-working local runtime. The installed x64 payload launches, loads all 47 cartridges, and starts a lesson. Ship the refined guided installer/onboarding candidate, then repeat same-machine repair and uninstall. Trusted signing remains a separate public-release gate.
 
-The local-model decision is evidence-gated. Gemma 3n E2B passed the fixed MAESTRO desktop corpus and is the recommended default for new local installs. Existing `.env` model overrides remain unchanged. The current `qwen3.5:9b` development override and other models are not promoted from generic benchmarks. Mobile portability is parked; it is a future architectural track, not the active task or a blocker for desktop/local production.
+The experience is now one path: phase-aware install, automatic browser launch, bilingual local/privacy guide, Student/Tutor switch, and the MAESTRO Lens. The Lens explains observed evidence, the reason for the teaching move, and what to watch next from server-owned, transcript-free session insights. Its signals are not grades.
 
-1. Treat a failure class affecting multiple cartridges as the unit of work; fix progression, evidence, orchestration, or guarding once in shared code.
-2. Keep the bilingual bank-wide deterministic path strict: every canonical turn must advance its active concept using that concept's evidence, with no stale turns and completion in at most one turn per concept.
-3. Add reusable validators only for demonstrated semantic gaps; do not add question IDs or question-specific mathematics to shared production modules.
-4. Keep runtime and release checks current, but do not claim behavioral evidence is current without a runtime-bound artifact.
-
-Current shared precedence is explicit: a bare authored wrong claim cannot advance mastery; valid corrective evidence routes as complete; other recognized misconception language routes to correction. L2 enforces both sides across the bank so broad evidence and correction text cannot silently reverse this order.
-
-Curated misconception matching and correction routing are server-owned. Model output cannot report a misconception key that affects mastery, and the removed legacy hidden-evaluation parser is no longer part of runtime authority.
-
-The authorized post-fix cycle proved the S4Q21 and S4Q24 fixes, and S4Q24’s lazy case improved from 6/9 DNF to 9/9 pass. Adding live-server runtime proof then intentionally changed the runtime contract, so those artifacts are now stale too; they remain diagnostic proof, not release certification. Future reports cannot be registered unless they prove the live server and worktree hashes matched before provider use.
+After Windows distribution is closed, return to shared Sec3/Sec4 tutoring-system work. Mobile remains parked.
 
 ## Exact resume point
 
-The active target is production English. French human review and mobile delivery are parked. A blind `47`-cartridge stochastic rerun remains explicitly rejected as costly, low-signal work; use an identified regression, changed cartridge, or shared failure class as the unit of provider-backed execution.
+Production English remains active. Current bank evidence remains 47/47 L0, 47/47 L1, 47/47 L2, and 300/300 fixed desktop-model interactions, with zero current L3/L4 failures. Stale persona history is diagnostic only.
 
-The current core desktop/local runtime slice is complete: Gemma 3n E2B is consistent across provider metadata, clean-install and launcher defaults, runtime profile labels, API examples, focused verification, and user/developer documentation. Existing `.env` overrides remain preserved. The mobile bridge prototypes are preserved but parked; do not build, extend, preflight, or run them unless the user explicitly reactivates mobile delivery.
+The first real partner installation now succeeds. The payload contains `student-engine`; native packaging gates installed-file completeness and an actual installed launch; health reports all 47 cartridges; and a local lesson begins. A planned second launch now treats a healthy replacement server PID as a clean handoff, preventing the old false crash dialog.
 
-The model-authority boundary is now hardened: obsolete LLM-judgment advancement wiring and its mandatory hidden-evaluation prompt were removed. Future runtime work must preserve pre-generation server advancement and treat all model output as untrusted language.
-
-The fixed comparison path contains `300` interactions, `150` EN / `150` FR, and `30` cases for each of the ten required behavior categories. It is separate from cartridge certification and cannot mark a cartridge pass or fail. Do not repeat the completed desktop corpus unless the model, prompt, provider, inference settings, corpus, or an identified affected behavior changes. For a response-neutral runtime identity change, use zero-inference reassessment rather than duplicate generation.
-
-Accepted model evidence: the official `gemma3n:e2b` Ollama artifact is installed and the desktop MAESTRO core gate passes. Current artifact `gemma3n-e2b_2026-09-03T16-32-32-676Z.json` (SHA-256 `679dde19032a19a6f824b05e85770cece0f6bed1344c7801614e334a9e775fb5`, runtime `de801b65d36792bfcc0d52c06f4b4f98f4e825f5eeab8b98753ee9f0a13c5547`) is a fresh full run after the numeric-completion and graph-stall contract changes. It is `300/300`, desktop-selection eligible, and has zero unauthorized transitions, leakage, unsupported claims, active-step violations, runtime errors, or unrecovered outputs; `10/270` model-involved turns used contract fallback (`3.70%`); median latency is `2.600 s` and p95 is `9.480 s`. Mobile eligibility is separately not evaluated.
-
-The focused `s3q01` lazy failure was reproduced and closed without a bank sweep. The fixes bind artifacts to live cartridge content, keep final-answer repair server-owned, accept natural exact-sum phrasing, and force the strict IQR evidence request into one bounded line. Its prior-runtime Gemma-tutor/DeepSeek-student proof completed `7/7` concepts in `26/30` turns with a passing `4.0` survey; the artifact is now historical diagnostic evidence, not current L3 or L4 certification.
-
-The focused `s4q18` normal-student failure was closed through shared contracts: a valid numeric setup now forces the missing numerical calculation, and graph-stall recovery no longer treats validated partial evidence as inactivity. Production-profile proof improved from `4/5` completion and `2/5` survey pass to `5/5` for both on runtime `de801b65d36792bfcc0d52c06f4b4f98f4e825f5eeab8b98753ee9f0a13c5547`; see `sim_s4q18_en_normal_x5_2026-09-03T16-12-32.json` in the generated run ledger. This targeted hammer is diagnostic evidence, not L3 or L4 certification.
-
-The English release contract is now explicit. `npm run gate:production:en` requires every discovered cartridge to pass L0 source clearance, L1 executable evidence, and L2 deterministic replay; it also requires the current-runtime Gemma 3n E2B `300/300` desktop attestation, no current registered L3/L4 failure, strict bilingual data shape, localized UI shape, and version consistency. Stale historical L3/L4 evidence stays visible for diagnosis but does not force a bank sweep.
-
-Focused English acceptance passed against the live current runtime through the `s4q18` production-profile hammer, and deterministic runtime/API verification passed on the same worktree hash. The earlier HTTP UI smoke exposed and closed an initial-locale mismatch; the automated UI audit still locks the English default, but no new visual-layout claim is attached to this runtime cycle.
-
-Next resume point: there is no remaining core English engineering or provider-batch task. Keep `npm run verify:all` plus `npm run gate:production:en` green, revoke the previously exposed pilot DeepSeek credential with the provider before a public tag, and follow the release runbook. Use `npm run gate:certifications` only if exhaustive stochastic currency is explicitly requested; use `npm run gate:production:fr` only when French production is reactivated.
-
-Completion for the active scope means the English production gate and deterministic aggregate are green, the focused English acceptance smoke passes, current documentation matches the executable release path, and the intended branch is committed and pushed cleanly. French review and mobile evidence are explicitly outside this release claim.
+Next: use the newly generated private x64 setup, confirm guided phases, automatic launch, Student/Tutor switch, and MAESTRO Lens, then run repair and uninstall while preserving `.env` and optional counter-only session insights. Do not describe the unsigned candidate as a public release.
 
 ## Live blockers
 
-- Blueprint authoring, pedagogy preflight, and source registration are automated; extracting source content from PDF/DOCX remains manual.
-- `157` concepts intentionally remain language/manual. This is not automatically a defect: semantic strategy, explanation, comparison, and misconception concepts need justified language or a new reusable validator family. Do not chase the count blindly.
-- Exhaustive L3/L4 currency is `0/47`, but it is not an English release blocker. There are `0` registered current-runtime failures; the focused `s3q01` lazy regression passes and remains targeted diagnostic evidence rather than bank-wide proof.
-- A tracked pilot DeepSeek credential was removed from the server and simulator on takeover. It must be revoked with DeepSeek before release, and a replacement credential must be configured only in the local environment before certification resumes.
-- Human French review is parked. Structural bilingual integrity remains mandatory, but no reviewed-French production claim is made.
-- The fixed MAESTRO-native model-comparison process exists, and `gemma3n:e2b` passes its full desktop core gate (`300/300`, zero hard failures, `3.70%` model-involved fallback, p95 `9.480 s`). It is the recommended default for new local installs; existing overrides are preserved.
-- Mobile portability is parked and is not a live blocker. The existing bridge prototypes and future device-evidence requirements remain preserved for an explicitly reactivated mobile phase.
+- Same-machine repair/uninstall of the refined candidate is still required.
+- Authenticode signing remains mandatory before a public executable release claim.
+- French human review and mobile delivery remain parked.
+- Gemma 3n E2B remains the desktop default: 300/300, zero hard failures, 5.93% model-involved fallback; median English latency 5.951 s, p95 12.654 s.
 
 ## Stop conditions
 

@@ -26,11 +26,17 @@ bash install.sh      # installs prerequisites, writes or repairs .env, and launc
 The installer launches MAESTRO automatically on first run.
 Use `bash start.sh` for later launches.
 
-**Windows** — after cloning or downloading the ZIP:
-1. Double-click **`install.bat`** and approve the UAC prompt — it runs with Administrator privileges, installs Python if needed, then runs the shared cross-platform installer
-2. Wait for the installer to finish and open your browser
-3. For cloud providers, set the corresponding MAESTRO_*_API_KEY in .env (or use the UI after launch in supported modes). The launcher uses an embedded pilot path for DeepSeek during pilot/development.
-4. Double-click **`start.bat`** anytime to launch again
+**Windows — official release 6.9.1** — download the matching setup directly. This prototype is unsigned; Windows may show a SmartScreen warning before you choose **Run anyway**:
+[x64 installer](https://github.com/ElefanteAI/Maistro/releases/download/v6.9.1/Maestro-6.9.1-Windows-x64-Setup.exe) ·
+[ARM64 installer](https://github.com/ElefanteAI/Maistro/releases/download/v6.9.1/Maestro-6.9.1-Windows-arm64-Setup.exe) ·
+[release notes and checksums](https://github.com/ElefanteAI/Maistro/releases/tag/v6.9.1)
+
+1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
+2. Double-click the setup and keep its guided progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges. The supported setup is per-user and does not request Administrator elevation.
+3. MAESTRO opens automatically. Read the welcome guide, begin in Student View, and switch to Tutor View for the live MAESTRO Lens.
+4. When finished, choose **Stop MAESTRO** from the Windows Start menu. Repair and uninstall use the same complete shutdown automatically.
+
+The repository `install.bat` path remains available for developers and source installs.
 
 First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windows-first-run.md)
 
@@ -40,7 +46,8 @@ Pristine Windows validation runbook: [docs/developer/windows-pristine-validation
 
 The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENAI_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install. Ollama and the local baseline model are still installed for cloud-mode development machines.
 
-The launcher is shared too: `start.bat` and `start.sh` both call `start.py`.
+The launcher is shared too: the installed `Maestro.exe`, `start.bat`, and `start.sh` all delegate to `start.py`.
+For a source install, `py start.py --stop` closes the MAESTRO server and its owned background processes.
 
 ---
 
@@ -80,7 +87,7 @@ Switch providers at runtime via the UI dropdown — no restart needed. Adding a 
 - **Guides** students through the Socratic method — asking questions, never giving answers directly → [How it works](docs/technical/architecture.md)
 - **Tracks** conceptual mastery via a live dependency graph (⬜ Unlit → 🔶 Blocked → ✅ Lit) → [Concept engine](docs/technical/architecture.md#the-concept-tracker)
 - **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
-- **Supports** human tutors with live analytics, session history, roster push signals, topic rollups, and pause/private-note controls
+- **Enlightens** human tutors with the MAESTRO Lens: what the student evidenced, why the teaching move was chosen, and what to watch next—plus live analytics, history, reports, roster signals, and pause/private-note controls
 
 **What it does NOT do**: calculate answers, grade work, store chat transcripts, or generate new problems. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. All 47 questions are hand-crafted from real exam materials.
 
@@ -159,6 +166,7 @@ MAESTRO/
 ├── start.bat                          # Windows launcher (thin Python bootstrap)
 ├── start.sh                           # macOS/Linux launcher (thin Python bootstrap)
 ├── start.py                           # Shared launch engine (Windows / macOS / Linux)
+├── installer/windows/                 # Branded x64/ARM64 executable build and payload tooling
 │
 ├── data/
 │   ├── cartridges/                    # JSON cartridges — SOLE SOURCE OF TRUTH
@@ -225,4 +233,4 @@ MAESTRO/
 
 ## License
 
-Proprietary — ElefanteAI. All rights reserved.
+Proprietary — © 2026 LUMIA&SUBIABRE. All rights reserved.

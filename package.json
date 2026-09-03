@@ -1,7 +1,7 @@
 {
   "name": "maestro-v6-tutor",
-  "version": "6.6.1",
-  "description": "MAESTRO V6.6.1 Socratic math tutor — Quebec CST exam prep",
+  "version": "6.9.1",
+  "description": "MAESTRO V6.9.1 Socratic math tutor — Quebec CST exam prep",
   "type": "module",
   "main": "server.js",
   "scripts": {
@@ -21,7 +21,8 @@
     "replay:failures-v7": "node scripts/replay_failures_v7.js",
     "verify:docs": "node scripts/verify-documentation-policy.js",
     "hash:runtime": "node scripts/runtime-contract-hash.js",
-    "verify:static": "node scripts/verify-no-hardcoded-secrets.js && node scripts/check_keyword_matching.js && node scripts/verify-tutor-claim-guard.js && node scripts/verify-simulator-v7-contract.js && node scripts/local-model-corpus.js && node scripts/verify-local-model-comparison.js && node scripts/verify-local-model-runtime.js && python3 scripts/verify-local-install-config.py",
+    "verify:windows-installer": "python3 scripts/verify-windows-installer.py",
+    "verify:static": "node scripts/verify-no-hardcoded-secrets.js && node scripts/check_keyword_matching.js && node scripts/verify-tutor-claim-guard.js && node scripts/verify-simulator-v7-contract.js && node scripts/local-model-corpus.js && node scripts/verify-local-model-comparison.js && node scripts/verify-local-model-runtime.js && python3 scripts/verify-local-install-config.py && npm run verify:windows-installer",
     "verify:runtime": "node scripts/verify-runtime-contracts.js",
     "verify:cartridges": "node scripts/verify-cartridge-compiler.js",
     "verify:onboarding": "node scripts/verify-cartridge-onboarding.js",

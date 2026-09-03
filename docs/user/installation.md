@@ -12,8 +12,9 @@ MAESTRO supports two installation paths.
 
 This guide matches the current shared scripts:
 
+- the Windows `Maestro-<version>-Windows-<arch>-Setup.exe` provides the branded graphical path
 - `install.bat` and `install.sh` call `install.py`
-- `start.bat` and `start.sh` call `start.py`
+- the installed `Maestro.exe`, `start.bat`, and `start.sh` call `start.py`
 
 ## Before You Start
 
@@ -23,7 +24,7 @@ Important facts:
 - Rerunning the installer preserves an existing `.env` unless you provide a valid environment override.
 - Local mode needs about 12 GB total for Ollama plus the recommended `gemma3n:e2b` model.
 - The installer verifies that Ollama and the configured local model are installed and available before it marks setup complete.
-- On Windows, the installer still requires Administrator approval for first-run prerequisite repair.
+- The Windows graphical setup is per-user and does not require an Administrator password. An unsigned private test can still show a SmartScreen warning.
 
 Provider selection rules:
 
@@ -46,7 +47,7 @@ The one-click installer runs these checkpoints:
 
 | Stage | What happens |
 |---|---|
-| Python bootstrap | Shell wrapper finds Python 3.8+ or installs it first |
+| Runtime bootstrap | The Windows executable includes Python and portable Node.js; source wrappers find or install Python and Node.js |
 | Step 1 | Verifies or installs Node.js 18+ |
 | Step 2 | Runs `npm install` |
 | Step 3 | Verifies or installs Ollama |
@@ -76,14 +77,15 @@ If this is your first time on Windows, start here:
 
 Recommended workflow:
 
-1. Clone the repository or download the ZIP.
-2. Open the project folder in File Explorer.
-3. Double-click `install.bat`.
-4. Approve the UAC prompt.
-5. Wait for the five install steps to complete.
-6. Let the launcher open MAESTRO in your browser.
-7. If you want a cloud provider, add the provider key in the in-app key modal after launch, or preset the matching `MAESTRO_*_API_KEY` before install.
-8. Use `start.bat` for later launches.
+1. Download the x64 or ARM64 setup matching the computer from GitHub Releases.
+2. Double-click it. For an unsigned private test, approve the SmartScreen warning; the supported setup does not request Administrator elevation.
+3. Wait for the progress window to complete all phases, including the large local model download.
+4. Let the launcher open MAESTRO in your browser.
+5. If you want a cloud provider, add the provider key in the in-app key modal after launch.
+6. Use the desktop or Start menu shortcut for later launches.
+7. When you are finished, choose **Stop MAESTRO** from the Start menu to close its local server and background processes.
+
+For source-based development, clone or unzip the repository and run `install.bat`; use `start.bat` later.
 
 What you should see:
 
@@ -170,6 +172,66 @@ install.bat
 $env:MAESTRO_PROVIDER = 'ollama'
 install.bat
 ```
+
+## In-App Product Guide
+
+After a local Windows launch, MAESTRO opens in Student View and offers a bilingual product guide. The same guide remains available from the session bar. It covers the learning loop, Tutor View, measured evidence, persona probes, privacy, repair, Québec context, and product boundaries.
+
+### Is local mode private?
+
+By default, the Ollama tutor runs on this computer through `127.0.0.1`. Active sessions live in server memory. Optional session-history snapshots contain counters, concept states, and content-free events; they do not contain student message text.
+
+If a tutor deliberately selects a cloud provider, prompts are sent to that provider under its terms. MAESTRO does not describe cloud mode as local.
+
+### Why does the first install take time?
+
+The default local model is approximately 5.6 GB. The installer shows the current phase and a plain-language explanation throughout the download. A Roman coffee joke may appear; the verification step is real. Keep the installer open until MAESTRO launches.
+
+### What happens if an older MAESTRO is still installed?
+
+Run the new setup over the existing installation. It checks the current-user uninstall record and previous install folder, invokes the shared **Stop MAESTRO** shutdown, then repairs the files in place. The shutdown closes the MAESTRO launcher, local Node.js server, duplicate MAESTRO processes, and an Ollama service only when MAESTRO started it. Repair preserves `.env` and optional counter-only session summaries. You do not need to hunt down a PID or manually kill random processes.
+
+If Windows still says a file is in use, close any open MAESTRO window and run the setup again. The installer records the upgrade scan in `.maestro-installer-engine.log`.
+
+### What is the MAESTRO core?
+
+Each cartridge defines a problem, dependency-ordered concept graph, authored evidence, known misconceptions, recovery scaffolds, and leakage rules. The language model chooses the tutoring words. Server-owned checks decide whether evidence is sufficient and when the graph advances.
+
+### What happens on each turn?
+
+MAESTRO classifies the learner's move, verifies it against authored evidence, advances only the server-owned graph, responds with one bounded teaching move, and checks again on the next turn. Correct downstream work can wait for an unmet prerequisite and apply later, so the student is not asked to repeat sound reasoning.
+
+### What does Tutor View explain?
+
+On a local owner launch, use the Student / Tutor switch in the session bar. The MAESTRO Lens reads the authenticated, transcript-free session snapshot and explains three things:
+
+1. what evidence the student showed in the latest turn
+2. why the current teaching move is appropriate
+3. what a tutor should watch for next
+
+Its operating recipe is deliberately simple: observe the learner's language, verify it against authored evidence, respond with one bounded move, and re-check the graph on the next turn. The model chooses the words; the concept graph owns the proof.
+
+Tutor View also includes live support signals, private notes, pause/resume, history, roster and topic rollups, and a local JSON report export. These signals support professional judgment; they are not grades or predictions about an individual student.
+
+### How were the guardrails tested?
+
+Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored steps, 47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction corpus. Across development, repeated automated sessions model low participation, typical progress, challenge-seeking, disengagement, persistent misconceptions, notation pressure, and answer fishing. Patterns found in those sessions are used to iterate the evidence rules, scaffolds, engagement recovery, and answer-protection guardrails. Personas are test probes; they never label or predict a real student.
+
+Historical L3/L4 persona artifacts that are stale are not presented as current certification.
+
+### What does MAESTRO deliberately not do?
+
+MAESTRO does not assign school marks, archive chat transcripts, invent new exam problems, or replace a teacher. English is the current production slice. French requires qualified human review before a production claim, and mobile delivery remains future work.
+
+### What is the Québec connection?
+
+Problem structure and topic coverage draw from public Québec secondary mathematics program and examination material. MAESTRO emphasizes mathematical reasoning and competency-oriented practice. It is an independent research prototype and is not endorsed by the Gouvernement du Québec.
+
+Official references:
+
+- [Québec secondary mathematics programs](https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/programs-training-evaluation/quebec-education-program/secondary/mathematics)
+- [Ministerial examinations and evaluation of learning](https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/programs-training-evaluation/ministerial-examinations-evaluation-learning/ministerial-examinations/about)
+- [Québec evaluation frameworks](https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/programs-training-evaluation/ministerial-examinations-evaluation-learning/evaluation-frameworks/elementary-secondary-school)
 
 ## Manual Installation
 
@@ -363,16 +425,21 @@ macOS and Linux:
 lsof -ti :3001 | xargs kill -9
 ```
 
+### MAESTRO opened, but an older launcher still showed an error
+
+A second launch can intentionally replace the existing local server. The shared launcher waits for the replacement server and treats a healthy handoff as success. If a current build still shows an error, read `.maestro-launch-status.txt` and `.maestro-launch.log`; do not reinstall when the status says `state=running`.
+
 ### The installer terminal is gone
 
 Do not guess.
 
 Read these files in order:
 
-1. `.maestro-install-summary.txt`
-2. `.maestro-install.log`
-3. `.maestro-launch-status.txt`
-4. `.maestro-launch.log`
+1. `.maestro-setup.log`
+2. `.maestro-install-summary.txt`
+3. `.maestro-install.log`
+4. `.maestro-launch-status.txt`
+5. `.maestro-launch.log`
 
 ## Environment Variables Reference
 
@@ -443,21 +510,36 @@ DEFAULT_PROVIDER=ollama
 
 Use the platform launcher instead of reinstalling:
 
-- Windows: `start.bat`
+- Windows executable install: desktop or Start menu `MAESTRO` shortcut
+- Windows source install: `start.bat`
 - macOS and Linux: `bash start.sh`
 
 The launcher checks `.env`, checks Node.js, checks Ollama, verifies the configured local model, and starts MAESTRO only after local-mode readiness passes.
+
+## Stopping MAESTRO and Cleaning an Install
+
+For the Windows executable install, open Start and choose **Stop MAESTRO**. It closes the launcher, local Node.js server, duplicate MAESTRO processes, and only an Ollama service that MAESTRO itself started. Wait for the confirmation before deleting files.
+
+Repair and Windows uninstall run the same shutdown automatically. Uninstall is available under Windows Settings > Apps > Installed apps and retains the downloaded Ollama model.
+
+For a source install:
+
+```powershell
+py start.py --stop
+```
+
+Successful shutdown is recorded as `state=stopped` in `.maestro-launch-status.txt`. If an old empty browser session reappears after reinstall, choose **New session** once to rotate away from the phantom snapshot.
 
 ## Recommended Path Summary
 
 Windows:
 
-1. Clone or unzip the repo.
-2. Run `install.bat`.
-3. Approve UAC.
-4. Wait for the five install steps.
+1. Download the native x64 or ARM64 setup.
+2. Run the setup.
+3. For an unsigned private test, approve the SmartScreen warning. The supported setup does not request Administrator elevation.
+4. Wait for the progress window and model download.
 5. Let the browser open.
-6. Use `start.bat` later.
+6. Use the MAESTRO shortcut later; use Start > **Stop MAESTRO** when finished.
 
 macOS and Linux:
 

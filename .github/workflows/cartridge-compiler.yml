@@ -1,6 +1,8 @@
 name: Cartridge compiler
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -30,3 +32,5 @@ jobs:
         run: npm run verify:certifications
       - name: Verify runtime and public API contracts
         run: npm run verify:runtime
+      - name: Verify English production contract
+        run: node scripts/verify-english-production.js

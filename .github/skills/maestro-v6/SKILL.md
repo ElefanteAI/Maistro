@@ -16,8 +16,8 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 
 ## 1. Current Repo Truth
 
-- System version: `6.6.1`
-- Active development branch: `codex/local-first-ollama-tutor-contract`
+- System version: `6.9.1`
+- Sole maintained branch: `main`
 - Cartridge schema still in production: `6.1.0`
 - Question bank and concept counts are dynamically discovered; read `docs/development/current-work.md` and run the current verifiers for mutable totals.
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
@@ -37,6 +37,7 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 - Thin installer shims: `install.bat`, `install.sh`
 - Shared launcher gate: `start.py`
 - Thin launcher shims: `start.bat`, `start.sh`
+- Thin packaged Windows wrappers: `installer/windows/maestro_installer.py`, `installer/windows/maestro_launcher.py`; neither may duplicate installation or launch policy
 - Sole source of truth for tutoring content: `data/cartridges/**/*.json`
 - Derived SVG exports and synced assets are downstream, never upstream
 
@@ -92,7 +93,7 @@ Rules:
 - Run `node scripts/verify-documentation-policy.js` after changing documentation routes, authority, indexes, generators, or status ownership.
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
-- Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics, but must not invent learning-health metrics from browser-local counters.
+- Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics; a privacy-shaped student plane must refresh Tutor View through an authenticated, transcript-free session endpoint. Never invent learning-health metrics from browser-local counters.
 - Saved simulator evidence must preserve tutor and synthetic-student token usage so batch cost analysis is based on provider `usage`, not transcript estimates.
 - Strict simulator runtime aborts must preserve the partial transcript, including the aborting tutor reply and session ID; never replace accumulated evidence with an empty log.
 - Consecutive graph stalls must escalate an authored concept `recovery_scaffold` even when the student's text is classified as productive; at tier 3, an explicit recovery scaffold outranks generic `solves_*`/factor-step focus prompts.
@@ -102,6 +103,7 @@ Rules:
 - Concept-graph advancement is server-owned and occurs before LLM generation. Model output may be sanitized and guarded, but it must never authorize a transition or create pending evidence.
 - The explicit `graph_stall_recovery` kind is an allowed V7 safety scaffold after three no-delta turns; generic cartridge fallbacks remain strict runtime failures.
 - Local-model comparison uses the fixed 300-interaction bilingual corpus and emits model artifacts only. It never registers L3/L4 cartridge evidence. A passing desktop artifact can qualify a desktop/local option; it cannot claim mobile readiness.
+- Exploratory model artifacts remain under ignored `student-engine/results/`. A desktop artifact referenced by the English production manifest must be preserved under tracked `data/benchmarks/release-evidence/`; the production gate fails when the raw artifact is absent or its hash, runtime, corpus, model, provider, result count, or summary differs.
 - English is the active production locale. Keep bilingual field shape, compiler coverage, and deterministic parity intact, but qualified French human review is parked and must not block an English release. A future French release still requires the dedicated human-review gate.
 - English production assurance composes bank-wide L0 source clearance, L1 executable evidence, L2 deterministic replays, a current-runtime desktop model artifact, and zero current L3/L4 failures. L3/L4 remain hash-bound diagnostics for changed or suspect cartridges; their stale historical coverage does not justify a blind bank rerun.
 - Report desktop and mobile selection eligibility separately. Missing mobile metrics must not negate a passing desktop core gate, and a desktop pass must never be presented as mobile evidence.
@@ -363,7 +365,12 @@ MAESTRO should have one installer engine and one launcher engine.
 Current rule:
 - `install.py` is the only installer implementation.
 - `start.py` is the only launcher implementation.
+- `start.py --stop` is the only runtime-shutdown implementation. Windows repair, uninstall, and the Start-menu **Stop MAESTRO** shortcut must delegate to it, with process discovery only as a fail-safe.
+- Shutdown may stop the MAESTRO launcher, server, and duplicate runtimes rooted in the install directory. It may stop Ollama only when MAESTRO recorded ownership of the process it started; never kill a pre-existing Ollama service.
+- Native installer self-tests must prove both sides of the lifecycle: healthy installed launch and complete shutdown with the server port and PID record released.
 - `.bat` and `.sh` files are thin bootstraps only.
+- A planned replacement of the local server is a successful handoff when the new PID becomes healthy; never surface it as a launcher crash.
+- User-facing install phases must say what is happening and where local data goes. Privacy copy must distinguish default local Ollama from opt-in cloud providers.
 
 If you introduce a new entry point:
 - it must be a thin shim, not a second implementation

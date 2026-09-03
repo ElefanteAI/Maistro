@@ -619,7 +619,7 @@
         display: none;
       }
 
-      /* Pilot: API key UI removed — DeepSeek key is server default */
+      /* Provider credentials are configured outside the student-facing UI. */
       .apikey-modal-backdrop,
       .apikey-modal-backdrop.open,
       #api-key-btn {
@@ -1081,6 +1081,122 @@
         border: 1px solid rgba(210, 167, 59, 0.18);
       }
       body.tutor-view .kpi-panel { display: block; }
+
+      /* ── MAESTRO Lens: live tutor interpretation ── */
+      .tutor-lens {
+        display: none;
+        overflow: hidden;
+        border-radius: 10px;
+        border: 1px solid rgba(210, 167, 59, 0.34);
+        background:
+          radial-gradient(circle at 96% 0%, rgba(210, 167, 59, 0.22), transparent 38%),
+          linear-gradient(145deg, rgba(14, 54, 50, 0.98), rgba(23, 104, 95, 0.93));
+        color: #f7f2e8;
+        box-shadow: 0 12px 30px rgba(14, 54, 50, 0.18);
+      }
+      body.tutor-view .tutor-lens { display: block; }
+      .lens-head { padding: 14px 15px 11px; }
+      .lens-kicker {
+        color: #e9c96d;
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.16em;
+      }
+      .lens-head h3 {
+        margin: 5px 0 4px;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 17px;
+        line-height: 1.15;
+      }
+      .lens-head p {
+        color: rgba(247, 242, 232, 0.76);
+        font-size: 10.5px;
+        line-height: 1.45;
+      }
+      .lens-decisions {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border-top: 1px solid rgba(255,255,255,0.12);
+        border-bottom: 1px solid rgba(255,255,255,0.12);
+      }
+      .lens-decision {
+        min-width: 0;
+        padding: 11px 12px;
+        border-right: 1px solid rgba(255,255,255,0.1);
+      }
+      .lens-decision:last-child { border-right: none; }
+      .lens-decision.warn { background: rgba(182,72,40,0.2); }
+      .lens-decision.good { background: rgba(233,201,109,0.08); }
+      .lens-label {
+        display: block;
+        margin-bottom: 6px;
+        color: #e9c96d;
+        font-size: 8px;
+        font-weight: 900;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+      }
+      .lens-decision strong {
+        display: block;
+        margin-bottom: 4px;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 12px;
+        line-height: 1.22;
+      }
+      .lens-decision p {
+        color: rgba(247, 242, 232, 0.76);
+        font-size: 9.5px;
+        line-height: 1.38;
+      }
+      .lens-recipe { padding: 11px 14px 12px; }
+      .lens-recipe-title {
+        display: block;
+        margin-bottom: 7px;
+        color: rgba(247, 242, 232, 0.72);
+        font-size: 8.5px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .lens-recipe-steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .lens-recipe-step {
+        position: relative;
+        padding: 6px 7px;
+        border-radius: 5px;
+        background: rgba(255,255,255,0.08);
+        color: #fffaf0;
+        font-size: 8.5px;
+        line-height: 1.25;
+      }
+      .lens-recipe-step b {
+        display: block;
+        margin-bottom: 2px;
+        color: #e9c96d;
+        font-size: 9px;
+      }
+      .lens-principle {
+        margin-top: 8px;
+        color: #fffaf0;
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 11px;
+        font-style: italic;
+      }
+      .lens-provenance {
+        margin-top: 4px;
+        color: rgba(247, 242, 232, 0.54);
+        font-size: 8px;
+      }
+      @media (max-width: 1100px) {
+        .lens-decisions { grid-template-columns: 1fr; }
+        .lens-decision { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .lens-decision:last-child { border-bottom: none; }
+        .lens-recipe-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
       .tracker-tabs {
         display: none;
         gap: 4px;
@@ -1114,9 +1230,10 @@
       }
       body.tutor-view .tracker-tab-panel.active {
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-rows: auto auto minmax(0, 1fr) auto;
         gap: 8px;
         min-height: 0;
+        overflow: auto;
       }
       body.tutor-view #tracker-history-panel.active {
         display: block;
@@ -2058,6 +2175,139 @@
         transition: color 0.15s;
       }
       .session-key-btn:hover { color: var(--accent); }
+
+      body.student-deploy.local-owner .view-toggle {
+        display: flex !important;
+      }
+
+      .guide-button {
+        border: 1px solid rgba(20, 107, 98, 0.24);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        color: var(--accent-2);
+        padding: 7px 12px;
+        font: 700 11px/1 "Segoe UI", sans-serif;
+        cursor: pointer;
+        transition: transform 0.15s ease, background 0.15s ease;
+      }
+      .guide-button:hover {
+        transform: translateY(-1px);
+        background: #fff;
+      }
+
+      .onboarding-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 4000;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background: rgba(18, 29, 24, 0.72);
+        backdrop-filter: blur(6px);
+      }
+      .onboarding-backdrop.open { display: grid; }
+      .onboarding-dialog {
+        width: min(980px, 96vw);
+        max-height: min(820px, 92vh);
+        overflow: auto;
+        border: 1px solid rgba(255,255,255,0.24);
+        border-radius: 14px;
+        background: #fffdf8;
+        box-shadow: 0 28px 72px rgba(11, 22, 16, 0.30);
+      }
+      .onboarding-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 32px 36px 28px;
+        color: #fffdf8;
+        background: #0d5c4c;
+      }
+      .onboarding-kicker {
+        color: rgba(255,255,255,0.66);
+        font: 800 11px/1.2 "Segoe UI", sans-serif;
+        letter-spacing: 0.12em;
+      }
+      .onboarding-title {
+        position: relative;
+        z-index: 1;
+        max-width: 720px;
+        margin: 9px 0 10px;
+        color: #fffdf8;
+        font: 700 clamp(26px, 4vw, 42px)/1.05 Georgia, serif;
+      }
+      .onboarding-intro {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0;
+        color: rgba(255,255,255,0.86);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .onboarding-content { padding: 24px 30px 28px; }
+      .onboarding-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .onboarding-card {
+        border: 1px solid rgba(31,36,31,0.09);
+        border-radius: 8px;
+        padding: 16px 17px;
+        background: #ffffff;
+      }
+      .onboarding-card.wide { grid-column: 1 / -1; }
+      .onboarding-card h3 {
+        margin: 0 0 7px;
+        color: var(--accent-2);
+        font: 700 15px/1.25 "Segoe UI", sans-serif;
+      }
+      .onboarding-card p {
+        margin: 0;
+        color: var(--ink);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .onboarding-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 9px;
+        margin-top: 18px;
+      }
+      .onboarding-action {
+        border: 0;
+        border-radius: 7px;
+        padding: 11px 16px;
+        background: #0d5c4c;
+        color: white;
+        font: 700 12px/1 "Segoe UI", sans-serif;
+        cursor: pointer;
+      }
+      .onboarding-action.secondary {
+        background: #17211d;
+      }
+      .onboarding-link {
+        color: var(--accent-2);
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 6px 3px;
+      }
+      .onboarding-link:hover { text-decoration: underline; }
+      .onboarding-disclosure {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 10px;
+      }
+      @media (max-width: 720px) {
+        .onboarding-backdrop { padding: 10px; }
+        .onboarding-hero { padding: 26px 22px 22px; }
+        .onboarding-content { padding: 18px; }
+        .onboarding-grid { grid-template-columns: 1fr; }
+        .onboarding-card.wide { grid-column: auto; }
+        .onboarding-disclosure { width: 100%; margin-left: 0; }
+      }
     </style>
   </head>
   <body class="i18n-pending">
@@ -2066,7 +2316,7 @@
         if (new URLSearchParams(window.location.search).get('dev') !== '1') {
           document.body.classList.add('student-deploy');
         }
-        // Pilot: strip API key modal before any app script can open it (cached JS guard).
+        // Strip the obsolete API key modal before any app script can open it.
         function purgeApiKeyUi() {
           document.getElementById('apikey-modal-backdrop')?.remove();
           document.getElementById('api-key-btn')?.remove();
@@ -2124,6 +2374,7 @@
               <button class="view-toggle-option active" data-view="student"></button>
               <button class="view-toggle-option" data-view="tutor"></button>
             </div>
+            <button type="button" id="faq-btn" class="guide-button"></button>
             <div class="locale-toggle" id="locale-toggle" role="group">
               <button class="locale-toggle-option active" data-locale="en">EN</button>
               <button class="locale-toggle-option" data-locale="fr">FR</button>
@@ -2185,6 +2436,41 @@
           <button class="tracker-tab-option" type="button" data-tracker-tab="history" id="tracker-tab-history"></button>
         </div>
         <div class="tracker-tab-panel active" id="tracker-current-panel">
+          <section class="tutor-lens" id="tutor-lens" aria-live="polite">
+            <div class="lens-head">
+              <div class="lens-kicker" id="lens-kicker"></div>
+              <h3 id="lens-title"></h3>
+              <p id="lens-intro"></p>
+            </div>
+            <div class="lens-decisions">
+              <article class="lens-decision" id="lens-evidence-card">
+                <span class="lens-label" id="lens-evidence-label"></span>
+                <strong id="lens-evidence-title"></strong>
+                <p id="lens-evidence-copy"></p>
+              </article>
+              <article class="lens-decision" id="lens-move-card">
+                <span class="lens-label" id="lens-move-label"></span>
+                <strong id="lens-move-title"></strong>
+                <p id="lens-move-copy"></p>
+              </article>
+              <article class="lens-decision" id="lens-watch-card">
+                <span class="lens-label" id="lens-watch-label"></span>
+                <strong id="lens-watch-title"></strong>
+                <p id="lens-watch-copy"></p>
+              </article>
+            </div>
+            <div class="lens-recipe">
+              <span class="lens-recipe-title" id="lens-recipe-title"></span>
+              <div class="lens-recipe-steps">
+                <span class="lens-recipe-step"><b>1</b><span id="lens-observe"></span></span>
+                <span class="lens-recipe-step"><b>2</b><span id="lens-verify"></span></span>
+                <span class="lens-recipe-step"><b>3</b><span id="lens-respond"></span></span>
+                <span class="lens-recipe-step"><b>4</b><span id="lens-recheck"></span></span>
+              </div>
+              <div class="lens-principle" id="lens-principle"></div>
+              <div class="lens-provenance" id="lens-provenance"></div>
+            </div>
+          </section>
           <div class="focus-card">
             <div id="focus-chip" class="focus-chip"></div>
             <h3 id="focus-title"></h3>
@@ -2270,6 +2556,73 @@
       </aside>
     </div>
 
+    <div id="onboarding-backdrop" class="onboarding-backdrop" aria-hidden="true">
+      <section class="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+        <header class="onboarding-hero">
+          <div id="onboarding-kicker" class="onboarding-kicker"></div>
+          <h2 id="onboarding-title" class="onboarding-title"></h2>
+          <p id="onboarding-intro" class="onboarding-intro"></p>
+        </header>
+        <div class="onboarding-content">
+          <div class="onboarding-grid" id="onboarding-grid">
+            <article class="onboarding-card">
+              <h3 id="onboarding-privacy-title"></h3>
+              <p id="onboarding-privacy-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-model-title"></h3>
+              <p id="onboarding-model-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-core-title"></h3>
+              <p id="onboarding-core-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-loop-title"></h3>
+              <p id="onboarding-loop-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-evidence-title"></h3>
+              <p id="onboarding-evidence-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-personas-title"></h3>
+              <p id="onboarding-personas-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-kpi-title"></h3>
+              <p id="onboarding-kpi-body"></p>
+            </article>
+            <article class="onboarding-card">
+              <h3 id="onboarding-views-title"></h3>
+              <p id="onboarding-views-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-repair-title"></h3>
+              <p id="onboarding-repair-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-quebec-title"></h3>
+              <p id="onboarding-quebec-body"></p>
+            </article>
+            <article class="onboarding-card wide">
+              <h3 id="onboarding-limits-title"></h3>
+              <p id="onboarding-limits-body"></p>
+            </article>
+          </div>
+          <div class="onboarding-actions">
+            <button type="button" id="onboarding-enter" class="onboarding-action"></button>
+            <button type="button" id="onboarding-close" class="onboarding-action secondary"></button>
+            <a id="onboarding-quebec-link" class="onboarding-link" target="_blank" rel="noopener"
+               href="https://www.quebec.ca/en/education/preschool-elementary-and-secondary-schools/programs-training-evaluation/quebec-education-program/secondary/mathematics"></a>
+            <a id="onboarding-docs-link" class="onboarding-link" target="_blank" rel="noopener"
+               href="https://github.com/ElefanteAI/Maistro/blob/main/docs/user/installation.md"></a>
+            <span id="onboarding-disclosure" class="onboarding-disclosure"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
   <script>
       const state = {
         sessionId: `session-${Date.now()}`,
@@ -2317,6 +2670,7 @@
         sessionTurns: 0,
         staleTurns: 0,
         sessionAnalytics: null,
+        sessionEvents: [],
         lastLitCount: 0,
         lastTurnDesync: false,
         trackerTab: 'current',
@@ -2385,6 +2739,20 @@
         tutorPauseBtn: document.getElementById('tutor-pause-btn'),
         tutorSupportCopy: document.getElementById('tutor-support-copy'),
         engineToggle: document.getElementById('engine-toggle'),
+        faqButton: document.getElementById('faq-btn'),
+        onboardingBackdrop: document.getElementById('onboarding-backdrop'),
+        onboardingGrid: document.getElementById('onboarding-grid'),
+        onboardingEnter: document.getElementById('onboarding-enter'),
+        onboardingClose: document.getElementById('onboarding-close'),
+        lensEvidenceCard: document.getElementById('lens-evidence-card'),
+        lensMoveCard: document.getElementById('lens-move-card'),
+        lensWatchCard: document.getElementById('lens-watch-card'),
+        lensEvidenceTitle: document.getElementById('lens-evidence-title'),
+        lensEvidenceCopy: document.getElementById('lens-evidence-copy'),
+        lensMoveTitle: document.getElementById('lens-move-title'),
+        lensMoveCopy: document.getElementById('lens-move-copy'),
+        lensWatchTitle: document.getElementById('lens-watch-title'),
+        lensWatchCopy: document.getElementById('lens-watch-copy'),
       };
 
       function openPartnerDrawer() {
@@ -3077,11 +3445,12 @@
         headers.set('Accept-Language', state.locale);
         const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
         const isPartnerDev = state.isPartner && new URLSearchParams(window.location.search).get('dev') === '1';
+        const isLocalStudentHost = ['127.0.0.1', 'localhost', '::1'].includes(window.location.hostname);
         if (isPartnerDev && (url === '/api/chat' || url === '/api/start')) {
           headers.set('X-Maestro-Tutor-Profile', 'test');
           headers.set('X-Maestro-Response-Plane', 'student');
         } else if (isStudentDeploy && (url === '/api/chat' || url === '/api/start')) {
-          headers.set('X-Maestro-Tutor-Profile', 'production');
+          headers.set('X-Maestro-Tutor-Profile', isLocalStudentHost ? 'local' : 'production');
           headers.set('X-Maestro-Response-Plane', 'student');
         }
         if (state.isPartner && (url === '/api/chat' || url === '/api/start')) {
@@ -3245,6 +3614,50 @@
         renderProviderControls();
         set('[data-view="student"]', `🎓 ${t('session_bar.view_student')}`);
         set('[data-view="tutor"]', `📊 ${t('session_bar.view_tutor')}`);
+        set('#faq-btn', t('onboarding.faq_button'));
+        set('#onboarding-kicker', t('onboarding.welcome_kicker'));
+        set('#onboarding-title', t('onboarding.welcome_title'));
+        set('#onboarding-intro', t('onboarding.welcome_intro'));
+        set('#onboarding-enter', t('onboarding.enter_student'));
+        set('#onboarding-close', t('onboarding.close'));
+        set('#onboarding-privacy-title', t('onboarding.privacy_title'));
+        set('#onboarding-privacy-body', t('onboarding.privacy_body'));
+        set('#onboarding-model-title', t('onboarding.model_title'));
+        set('#onboarding-model-body', t('onboarding.model_body'));
+        set('#onboarding-core-title', t('onboarding.core_title'));
+        set('#onboarding-core-body', t('onboarding.core_body'));
+        set('#onboarding-loop-title', t('onboarding.loop_title'));
+        set('#onboarding-loop-body', t('onboarding.loop_body'));
+        set('#onboarding-evidence-title', t('onboarding.evidence_title'));
+        set('#onboarding-evidence-body', t('onboarding.evidence_body'));
+        set('#onboarding-personas-title', t('onboarding.personas_title'));
+        set('#onboarding-personas-body', t('onboarding.personas_body'));
+        set('#onboarding-kpi-title', t('onboarding.kpi_title'));
+        set('#onboarding-kpi-body', t('onboarding.kpi_body'));
+        set('#onboarding-views-title', t('onboarding.views_title'));
+        set('#onboarding-views-body', t('onboarding.views_body'));
+        set('#onboarding-repair-title', t('onboarding.repair_title'));
+        set('#onboarding-repair-body', t('onboarding.repair_body'));
+        set('#onboarding-quebec-title', t('onboarding.quebec_title'));
+        set('#onboarding-quebec-body', t('onboarding.quebec_body'));
+        set('#onboarding-limits-title', t('onboarding.limits_title'));
+        set('#onboarding-limits-body', t('onboarding.limits_body'));
+        set('#onboarding-quebec-link', t('onboarding.quebec_link'));
+        set('#onboarding-docs-link', t('onboarding.documentation_link'));
+        set('#onboarding-disclosure', t('onboarding.disclosure'));
+        set('#lens-kicker', t('tutor_lens.kicker'));
+        set('#lens-title', t('tutor_lens.title'));
+        set('#lens-intro', t('tutor_lens.intro'));
+        set('#lens-evidence-label', t('tutor_lens.evidence_label'));
+        set('#lens-move-label', t('tutor_lens.move_label'));
+        set('#lens-watch-label', t('tutor_lens.watch_label'));
+        set('#lens-recipe-title', t('tutor_lens.recipe_title'));
+        set('#lens-observe', t('tutor_lens.observe'));
+        set('#lens-verify', t('tutor_lens.verify'));
+        set('#lens-respond', t('tutor_lens.respond'));
+        set('#lens-recheck', t('tutor_lens.recheck'));
+        set('#lens-principle', t('tutor_lens.principle'));
+        set('#lens-provenance', t('tutor_lens.provenance'));
 
         setAttr('#locale-toggle', 'aria-label', t('locale_toggle.label'));
         set('#diagram-title', t('main_panel.diagram_title'));
@@ -3436,6 +3849,37 @@
         });
 
         if (myToken !== _activeRequestToken) return; // user clicked another question
+
+        // A prior build can leave an empty resumable snapshot behind. It is not a
+        // real lesson: rotate the session ID and purge only that empty snapshot.
+        const recycledEmptySession = Boolean(
+          intro.resumed === true
+          && intro.resumed_from_snapshot === true
+          && Number(intro.lit_count || 0) === 0
+          && Number(intro.analytics?.turns || 0) === 0
+          && !options.recycledReset
+        );
+        if (recycledEmptySession) {
+          hideTypingIndicator();
+          const staleSessionId = state.sessionId;
+          try {
+            await fetchJson(
+              `/api/reset/${encodeURIComponent(id)}?session_id=${encodeURIComponent(staleSessionId)}&purge=1`,
+              { method: 'POST' }
+            );
+          } catch (error) {
+            console.warn('stale session purge failed', error);
+          }
+          const freshSessionId = `session-${Date.now()}-fresh`;
+          saveSessionId(id, freshSessionId);
+          return startQuestion(id, {
+            forceNew: true,
+            sessionId: freshSessionId,
+            recycledReset: true,
+            recycledFromPrevious: true,
+          });
+        }
+
         hideTypingIndicator();
 
         if (intro.concept_states) state.conceptStates = intro.concept_states;
@@ -3451,6 +3895,7 @@
         updatePauseUI();
         loadTutorSupport();
         loadTutorDashboard();
+        if (state.tutorView) loadCurrentSessionInsight();
 
         // Student-deploy: server owns opening — no client tip wall (coach/dev may still see tips)
         const isStudentDeploy = document.body.classList.contains('student-deploy') && !document.body.classList.contains('tutor-view');
@@ -3466,6 +3911,9 @@
           appendMessage('tip', `⚠️ **${t('main_panel.locale_fallback_title')}** ${t('main_panel.locale_fallback_body')}`);
         }
 
+        if (options.recycledFromPrevious) {
+          appendMessage('tip', t('main_panel.session_recycled_notice'));
+        }
         appendMessage('assistant', intro.response);
         } catch (error) {
           if (myToken !== _activeRequestToken) return;
@@ -3517,6 +3965,7 @@
           updatePedagogyBadge(data);
           updateTestInsightsPanel(data);
           loadTutorDashboard();
+          if (state.tutorView) loadCurrentSessionInsight();
           const modeLabel = data.mode === state.activeProvider
             ? state.providerLabel
             : data.mode === 'guardrail'
@@ -3862,6 +4311,122 @@
       }
 
       // View toggle (Student / Tutor)
+      function setLensDecision(card, titleEl, copyEl, title, copy, tone = '') {
+        if (card) card.className = `lens-decision ${tone}`.trim();
+        if (titleEl) titleEl.textContent = title;
+        if (copyEl) copyEl.textContent = copy;
+      }
+
+      function updateTutorLens() {
+        const analytics = state.sessionAnalytics;
+        const turns = analytics?.turns?.student || 0;
+        const lastDelta = analytics?.mastery?.last_concept_delta || 0;
+        const pending = analytics?.mastery?.pending_evidence_count || 0;
+        const idleStreak = analytics?.turns?.current_idle_streak || 0;
+        const completed = analytics?.mastery?.completed === true;
+        const desync = analytics?.last_turn_flags?.desync === true;
+        const activeConcept = analytics?.mastery?.active_concept_description
+          || state.currentCartridge?.concept_tag
+          || t('tracker.focus_start_title');
+        const currentEvents = (state.sessionEvents || []).filter(event => Number(event.turn) === Number(turns));
+        const hasEvent = (type) => currentEvents.some(event => event.type === type);
+        const scaffoldEvent = currentEvents.find(event => event.type === 'scaffold');
+        const scaffoldTier = scaffoldEvent?.scaffold_level
+          || analytics?.last_turn_flags?.scaffold_level
+          || 1;
+
+        let evidenceTitle;
+        let evidenceCopy;
+        let evidenceTone = '';
+        if (!turns) {
+          evidenceTitle = t('tutor_lens.waiting_title');
+          evidenceCopy = t('tutor_lens.waiting_body');
+        } else if (lastDelta > 0 || hasEvent('concept_progress')) {
+          evidenceTitle = t('tutor_lens.advanced_title');
+          evidenceCopy = t('tutor_lens.advanced_body', { count: Math.max(1, lastDelta) });
+          evidenceTone = 'good';
+        } else if (hasEvent('misconception')) {
+          evidenceTitle = t('tutor_lens.misconception_title');
+          evidenceCopy = t('tutor_lens.misconception_body');
+          evidenceTone = 'warn';
+        } else if (idleStreak > 0) {
+          evidenceTitle = t('tutor_lens.stalled_title');
+          evidenceCopy = t('tutor_lens.stalled_body', { count: idleStreak });
+          evidenceTone = 'warn';
+        } else {
+          evidenceTitle = t('tutor_lens.reasoning_title');
+          evidenceCopy = t('tutor_lens.reasoning_body');
+        }
+
+        let moveTitle;
+        let moveCopy;
+        let moveTone = '';
+        if (hasEvent('engagement')) {
+          moveTitle = t('tutor_lens.move_engagement_title');
+          moveCopy = t('tutor_lens.move_engagement_body');
+          moveTone = 'warn';
+        } else if (scaffoldEvent || analytics?.last_turn_flags?.scaffold_level) {
+          moveTitle = t('tutor_lens.move_scaffold_title', { tier: scaffoldTier });
+          moveCopy = t('tutor_lens.move_scaffold_body');
+        } else if (hasEvent('misconception')) {
+          moveTitle = t('tutor_lens.move_repair_title');
+          moveCopy = t('tutor_lens.move_repair_body');
+          moveTone = 'warn';
+        } else if (lastDelta > 0) {
+          moveTitle = t('tutor_lens.move_confirm_title');
+          moveCopy = t('tutor_lens.move_confirm_body');
+          moveTone = 'good';
+        } else {
+          moveTitle = t('tutor_lens.move_socratic_title');
+          moveCopy = t('tutor_lens.move_socratic_body');
+        }
+
+        let watchTitle;
+        let watchCopy;
+        let watchTone = '';
+        if (desync) {
+          watchTitle = t('tutor_lens.watch_alignment_title');
+          watchCopy = t('tutor_lens.watch_alignment_body');
+          watchTone = 'warn';
+        } else if (completed) {
+          watchTitle = t('tutor_lens.watch_complete_title');
+          watchCopy = t('tutor_lens.watch_complete_body');
+          watchTone = 'good';
+        } else if (idleStreak >= 2) {
+          watchTitle = t('tutor_lens.watch_stall_title');
+          watchCopy = t('tutor_lens.watch_stall_body', { count: idleStreak });
+          watchTone = 'warn';
+        } else if (pending > 0) {
+          watchTitle = t('tutor_lens.watch_pending_title');
+          watchCopy = t('tutor_lens.watch_pending_body', { count: pending, concept: activeConcept });
+        } else {
+          watchTitle = t('tutor_lens.watch_active_title');
+          watchCopy = t('tutor_lens.watch_active_body', { concept: activeConcept });
+        }
+
+        setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy, evidenceTitle, evidenceCopy, evidenceTone);
+        setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy, moveTitle, moveCopy, moveTone);
+        setLensDecision(els.lensWatchCard, els.lensWatchTitle, els.lensWatchCopy, watchTitle, watchCopy, watchTone);
+      }
+
+      async function loadCurrentSessionInsight() {
+        if (!state.tutorView || !state.currentId || !state.sessionId) {
+          updateTutorLens();
+          return;
+        }
+        try {
+          const insight = await fetchJson(
+            `/api/session/export?session_id=${encodeURIComponent(state.sessionId)}&cartridge_id=${encodeURIComponent(state.currentId)}`
+          );
+          if (insight.analytics) state.sessionAnalytics = insight.analytics;
+          if (Array.isArray(insight.events)) state.sessionEvents = insight.events;
+          if (insight.concept_states) state.conceptStates = insight.concept_states;
+        } catch (error) {
+          console.error('current session insight failed', error);
+        }
+        updateKPIs();
+      }
+
       function updateKPIs() {
         const analytics = state.sessionAnalytics;
         const total = analytics?.mastery?.total ?? (state.currentCartridge?.concept_order?.length || 0);
@@ -3978,6 +4543,7 @@
         desyncTag.textContent = desyncNow ? t('kpi.desync_now') : t('kpi.desync_total');
         desyncTag.className = `kpi-tag ${desyncNow || (quality.desync_events || 0) > 0 ? 'tag-warn' : 'tag-good'}`;
         desyncBox.className = `kpi-stat ${desyncNow ? 'warn' : ''}`;
+        updateTutorLens();
       }
 
       document.getElementById('kpi-export-btn').addEventListener('click', exportSessionReport);
@@ -4011,7 +4577,7 @@
           b.classList.toggle('active', b.dataset.view === (state.tutorView ? 'tutor' : 'student'));
         });
         if (state.tutorView) {
-          updateKPIs();
+          await loadCurrentSessionInsight();
           loadTutorDashboard();
           loadTutorSupport();
         }
@@ -4029,6 +4595,43 @@
           return;
         }
         setTutorView(btn.dataset.view === 'tutor');
+      });
+
+      function isLocalOwner() {
+        const host = String(window.location.hostname || '').toLowerCase();
+        const loopback = host === '127.0.0.1' || host === 'localhost' || host === '::1';
+        return loopback && Boolean(state.tutorToken);
+      }
+
+      function openOnboarding() {
+        if (!els.onboardingBackdrop) return;
+        els.onboardingBackdrop.classList.add('open');
+        els.onboardingBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        window.setTimeout(() => els.onboardingEnter?.focus(), 0);
+      }
+
+      function closeOnboarding() {
+        if (!els.onboardingBackdrop) return;
+        els.onboardingBackdrop.classList.remove('open');
+        els.onboardingBackdrop.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        try { localStorage.setItem('maestro.welcome_seen', 'true'); } catch (_err) {}
+      }
+
+      els.faqButton?.addEventListener('click', openOnboarding);
+      els.onboardingEnter?.addEventListener('click', async () => {
+        await setTutorView(false);
+        closeOnboarding();
+      });
+      els.onboardingClose?.addEventListener('click', closeOnboarding);
+      els.onboardingBackdrop?.addEventListener('click', (event) => {
+        if (event.target === els.onboardingBackdrop) closeOnboarding();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && els.onboardingBackdrop?.classList.contains('open')) {
+          closeOnboarding();
+        }
       });
 
       // Provider switch (pill toggle)
@@ -4156,8 +4759,14 @@
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
         applyDeployModeFromUrl();
+        if (isLocalOwner()) document.body.classList.add('local-owner');
         // Load locale catalog FIRST so static chrome strings are correct.
         await loadLocaleCatalog(state.locale);
+        if (isLocalOwner()) {
+          let seen = false;
+          try { seen = localStorage.getItem('maestro.welcome_seen') === 'true'; } catch (_err) {}
+          if (!seen) window.setTimeout(openOnboarding, 350);
+        }
         try {
           await loadProviders();
           await loadHealth();

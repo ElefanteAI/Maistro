@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.1.0",
+  "cartridge_version": "6.8.0",
   "question_id": "s4q21",
   "question_type": "algebra",
   "question_title": {
@@ -238,7 +238,16 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "(y+2)(x+4) = 612", "variables": ["x","y"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "(y+2)(x+4) = 612",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Size A area: (y+2)(x+4) = 612",
         "fr": "Aire de la taille A : (y+2)(x+4) = 612"
@@ -281,7 +290,16 @@
         "understands_goal"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "y = 2x - 44", "variables": ["x", "y"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "y = 2x - 44",
+          "variables": [
+            "x",
+            "y"
+          ]
+        }
+      ],
       "misconceptions": {
         "4x - 2y + 20 = 98": {
           "en": "Careful with the second term: 2(x+5) expands to 2x+10, not 2x+20. The perimeter simplifies to 4x - 2y + 10 = 98, so y = 2x - 44.",
@@ -341,7 +359,15 @@
         "simplifies_perimeter_b"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "(2x-42)(x+4) = 612", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "(2x-42)(x+4) = 612",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Substitute y = 2x − 44 into (y+2)(x+4) = 612:\n(2x − 44 + 2)(x+4) = 612\n(2x − 42)(x+4) = 612\n2x² − 34x − 168 = 612",
         "fr": "Substitue y = 2x − 44 dans (y+2)(x+4) = 612 :\n(2x − 44 + 2)(x+4) = 612\n(2x − 42)(x+4) = 612\n2x² − 34x − 168 = 612"
@@ -380,7 +406,16 @@
         "substitutes_into_area"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "equation_equivalence", "expected": "x^2 - 17x - 390 = 0", "required_form": "zero_side", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "x^2 - 17x - 390 = 0",
+          "required_form": "zero_side",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "2x² − 34x − 168 = 612\n2x² − 34x − 780 = 0\nx² − 17x − 390 = 0",
         "fr": "2x² − 34x − 168 = 612\n2x² − 34x − 780 = 0\nx² − 17x − 390 = 0"
@@ -421,7 +456,15 @@
         "forms_zero_quadratic"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "expression_equivalence", "expected": "(x-30)(x+13)", "variables": ["x"] }],
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "(x-30)(x+13)",
+          "variables": [
+            "x"
+          ]
+        }
+      ],
       "misconceptions": {
         "2x - 42 = 0": {
           "en": "Careful: (2x−42)(x+4) equals 612, not 0, so you cannot set 2x−42 and x+4 equal to zero there. Use the zero-form equation x² - 17x - 390 = 0, then factor it.",
@@ -532,7 +575,19 @@
         "rejects_negative"
       ],
       "state": "BLOCKED",
-      "evidence_validations": [{ "type": "quantity_claims", "claims": [{ "aliases": ["y"], "expected": 16 }] }],
+      "evidence_validations": [
+        {
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": [
+                "y"
+              ],
+              "expected": 16
+            }
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "Use y = 2x − 44 with x = 30:\ny = 2(30) − 44 = 60 − 44 = 16.",
         "fr": "Utilise y = 2x − 44 avec x = 30 :\ny = 2(30) − 44 = 60 − 44 = 16."
@@ -545,6 +600,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "area of B = 14 * 35 = 490",
           "490",
           "14 × 35",
           "area of b",
@@ -553,6 +609,7 @@
           "area of B"
         ],
         "fr": [
+          "aire de B = 14 * 35 = 490",
           "490",
           "14 × 35",
           "aire de b",
@@ -565,6 +622,23 @@
         "finds_y_value"
       ],
       "state": "BLOCKED",
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "multiply",
+          "operands": [
+            14,
+            35
+          ],
+          "result": 490,
+          "context_aliases": [
+            "area of B",
+            "B area",
+            "aire de B",
+            "aire B"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 490,
         "tolerance": 0,
@@ -582,6 +656,7 @@
       },
       "evidence_keywords": {
         "en": [
+          "dimension = 490 / 19.6 = 25",
           "25",
           "490/19.6",
           "missing dimension",
@@ -590,6 +665,7 @@
           "25 dm"
         ],
         "fr": [
+          "dimension = 490 / 19,6 = 25",
           "25",
           "490/19,6",
           "dimension manquante",
@@ -606,6 +682,22 @@
         "en": "The missing dimension is 25 dm! You solved a system, found B's area, and used equivalence to find C's dimension.",
         "fr": "La dimension manquante est 25 dm! T'as résolu un système, trouvé l'aire de B, puis utilisé l'équivalence pour trouver la dimension de C."
       },
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "divide",
+          "operands": [
+            490,
+            19.6
+          ],
+          "result": 25,
+          "context_aliases": [
+            "dimension",
+            "side",
+            "côté"
+          ]
+        }
+      ],
       "numeric_validation": {
         "expected": 25,
         "tolerance": 0,

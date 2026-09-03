@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime
+import hashlib
 import json
 import os
 import platform
@@ -12,6 +13,7 @@ import tempfile
 import time
 import traceback
 import urllib.request
+import zipfile
 from pathlib import Path
 from typing import Optional, Sequence, Tuple, Union
 
@@ -20,10 +22,11 @@ ENV_PATH = SCRIPT_DIR / ".env"
 STATUS_PATH = SCRIPT_DIR / ".maestro-install-status.txt"
 SUMMARY_PATH = SCRIPT_DIR / ".maestro-install-summary.txt"
 LOG_PATH = SCRIPT_DIR / ".maestro-install.log"
+WINDOWS_RUNTIME_MANIFEST_PATH = SCRIPT_DIR / "installer" / "windows" / "runtime-manifest.json"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "6.6.1"
+VERSION = "6.9.1"
 PORT = 3001
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {
@@ -44,6 +47,8 @@ MIN_PYTHON = (3, 8)
 IS_WINDOWS = os.name == "nt"
 IS_MAC = sys.platform == "darwin"
 IS_LINUX = sys.platform.startswith("linux")
+PACKAGED_INSTALL = os.environ.get("MAESTRO_PACKAGED_INSTALL") == "1"
+DEFER_LAUNCH = os.environ.get("MAESTRO_DEFER_LAUNCH") == "1"
 
 
 def _strip_markup(text: str) -> str:
@@ -165,6 +170,8 @@ class _PlainConsole:
 
 
 def _load_console_types():
+    if PACKAGED_INSTALL:
+        return _PlainConsole, _PlainPanel, _PlainText
     try:
         from rich.console import Console as RichConsole
         from rich.panel import Panel as RichPanel
@@ -452,6 +459,16 @@ def command_exists(name: str) -> bool:
     return shutil.which(name) is not None
 
 
+def wait_for_command(name: str, timeout: int = 60) -> bool:
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        refresh_windows_path()
+        if command_exists(name):
+            return True
+        time.sleep(1)
+    return False
+
+
 def is_windows_admin() -> bool:
     if not IS_WINDOWS:
         return True
@@ -495,7 +512,75 @@ def refresh_windows_path() -> None:
     except Exception:
         user_path = ""
 
-    os.environ["PATH"] = f"{machine_path};{user_path}"
+    existing_path = os.environ.get("PATH", "")
+    os.environ["PATH"] = ";".join(
+        path for path in (existing_path, machine_path, user_path) if path
+    )
+
+
+def load_windows_runtime_manifest() -> dict:
+    if not WINDOWS_RUNTIME_MANIFEST_PATH.exists():
+        fail(f"Windows runtime manifest is missing: {WINDOWS_RUNTIME_MANIFEST_PATH}")
+    return json.loads(WINDOWS_RUNTIME_MANIFEST_PATH.read_text(encoding="utf-8"))
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def download_verified_asset(asset: dict, destination: Path, phase: str) -> None:
+    expected = str(asset.get("sha256", "")).lower()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    request = urllib.request.Request(
+        str(asset["url"]),
+        headers={"User-Agent": f"MAESTRO/{VERSION} Windows installer"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=90) as response, destination.open("wb") as output:
+            total = int(response.headers.get("Content-Length", "0") or "0")
+            received = 0
+            while True:
+                chunk = response.read(1024 * 1024)
+                if not chunk:
+                    break
+                output.write(chunk)
+                received += len(chunk)
+                if total:
+                    percent = min(100, int(received * 100 / total))
+                    write_status(phase, "in-progress", f"Downloading runtime {percent}%")
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
+    actual = sha256_file(destination)
+    if actual != expected:
+        destination.unlink(missing_ok=True)
+        fail(
+            f"Downloaded {destination.name} failed its integrity check.",
+            f"Expected SHA-256 {expected}; received {actual}.",
+        )
+
+
+def remove_temporary_download(path: Path, attempts: int = 8, delay: float = 0.5) -> bool:
+    for attempt in range(attempts):
+        try:
+            path.unlink(missing_ok=True)
+            return True
+        except PermissionError:
+            if attempt + 1 < attempts:
+                time.sleep(delay)
+        except OSError as exc:
+            warn(f"Temporary installer cleanup was deferred: {exc}")
+            return False
+    warn(f"Windows is still using temporary installer {path.name}; cleanup was deferred.")
+    return False
+
+
+def windows_architecture() -> str:
+    return "arm64" if platform.machine().lower() in {"arm64", "aarch64"} else "x64"
 
 
 def run_capture(
@@ -550,6 +635,19 @@ def http_ok(url: str, timeout: int = 3) -> bool:
             return True
     except Exception:
         return False
+
+
+def ollama_model_digest(model_name: str) -> str:
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
+            payload = json.load(response)
+    except Exception:
+        return ""
+    for model in payload.get("models", []):
+        names = {str(model.get("name", "")), str(model.get("model", ""))}
+        if model_name in names:
+            return str(model.get("digest", "")).removeprefix("sha256:").lower()
+    return ""
 
 
 def ensure_node() -> None:
@@ -673,6 +771,12 @@ def ensure_node() -> None:
 
 def ensure_dependencies() -> None:
     step(2, 5, "Project dependencies")
+    if PACKAGED_INSTALL and (SCRIPT_DIR / "node_modules" / "express").is_dir():
+        details = "production dependencies included in installer"
+        ok("Packaged npm dependencies verified")
+        write_status("Project dependencies", "done", details)
+        set_phase_state("Project dependencies", "done", details)
+        return
     success, output = run_capture([*npm_command(), "install", "--silent"], "Running npm install", timeout=1800)
     if success:
         ok("npm dependencies installed")
@@ -726,6 +830,48 @@ def ensure_ollama(provider: str) -> None:
         fail("Ollama is installed but did not answer. Start Ollama manually and rerun the installer.")
 
     if IS_WINDOWS:
+        if PACKAGED_INSTALL:
+            runtime = load_windows_runtime_manifest()
+            arch = windows_architecture()
+            asset = runtime["ollama"]["assets"][arch]
+            if asset.get("install_scope") not in {"current-user", "embedded"}:
+                fail("The selected Ollama runtime is not approved for a standard-user installation.")
+            temp_root = Path(tempfile.mkdtemp(prefix=f"maestro-ollama-{arch}-"))
+            suffix = ".exe" if asset["kind"] == "installer" else ".zip"
+            download_path = temp_root / f"ollama-{runtime['ollama']['version']}-{arch}{suffix}"
+            info(f"Downloading Ollama {runtime['ollama']['version']} for Windows {arch}...")
+            download_verified_asset(asset, download_path, "Ollama")
+
+            if asset["kind"] == "installer":
+                success = run_live(
+                    [str(download_path), "/VERYSILENT", "/NORESTART", "/SUPPRESSMSGBOXES"],
+                    "Installing Ollama for the current user",
+                )
+                remove_temporary_download(download_path)
+                if not success or not wait_for_command("ollama"):
+                    fail("Ollama installation failed.", "Rerun MAESTRO Setup to repair the installation.")
+            else:
+                runtime_root = SCRIPT_DIR / "runtime" / "ollama"
+                if runtime_root.exists():
+                    shutil.rmtree(runtime_root)
+                runtime_root.mkdir(parents=True)
+                with zipfile.ZipFile(download_path) as archive:
+                    archive.extractall(runtime_root)
+                remove_temporary_download(download_path)
+                candidates = list(runtime_root.rglob("ollama.exe"))
+                if not candidates:
+                    fail("The Ollama ARM64 archive has an unexpected layout.")
+                executable_dir = candidates[0].parent
+                os.environ["PATH"] = f"{executable_dir};{os.environ.get('PATH', '')}"
+
+            if not ensure_ollama_running():
+                fail("Ollama was installed but its local service did not start.")
+            details = f"Ollama {runtime['ollama']['version']} installed for {arch}"
+            ok(details)
+            write_status("Ollama", "done", details)
+            set_phase_state("Ollama", "done", details)
+            return
+
         if command_exists("winget"):
             success, output = run_capture(
                 [
@@ -823,11 +969,17 @@ def ensure_model(provider: str, model_name: str) -> None:
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
-    if existing.returncode == 0:
+    expected_digest = ""
+    if PACKAGED_INSTALL:
+        expected_digest = str(load_windows_runtime_manifest()["model"].get("expected_digest", "")).lower()
+    installed_digest = ollama_model_digest(model_name)
+    if existing.returncode == 0 and (not expected_digest or installed_digest == expected_digest):
         ok(f"Model '{model_name}' is already installed")
         write_status("AI model", "done", f"{model_name} already installed")
         set_phase_state("AI model", "done", f"{model_name} already installed")
         return
+    if existing.returncode == 0 and expected_digest:
+        info(f"Updating local model '{model_name}' to the verified installer revision")
 
     if not run_live(["ollama", "pull", model_name], f"Downloading local model {model_name}"):
         fail(f"Could not download local model '{model_name}'. Run `ollama pull {model_name}` manually and rerun the installer.")
@@ -840,6 +992,13 @@ def ensure_model(provider: str, model_name: str) -> None:
     )
     if verified.returncode != 0:
         fail(f"Local model '{model_name}' was downloaded but is not available to Ollama.")
+    if expected_digest:
+        installed_digest = ollama_model_digest(model_name)
+        if installed_digest != expected_digest:
+            fail(
+                f"Local model '{model_name}' failed its integrity check.",
+                f"Expected digest {expected_digest}; received {installed_digest or 'unknown'}.",
+            )
 
     ok(f"Model '{model_name}' is installed and available")
     write_status("AI model", "done", f"{model_name} installed and available")
@@ -909,8 +1068,12 @@ def write_env(config: dict[str, str]) -> None:
 
 
 def launch_maestro() -> None:
-    write_status("Launch", "done", "handed off to start.py")
-    set_phase_state("Launch", "done", "handed off to start.py")
+    handoff = "ready for graphical installer launch" if DEFER_LAUNCH else "handed off to start.py"
+    write_status("Launch", "done", handoff)
+    set_phase_state("Launch", "done", handoff)
+    if DEFER_LAUNCH:
+        ok("Installation engine completed; graphical installer will launch MAESTRO")
+        return
     console.print()
     if not INTERACTIVE_OUTPUT:
         console.print(f"  {OK_MARK}  MAESTRO is installed and launching now")
@@ -941,7 +1104,7 @@ def main() -> None:
     if sys.version_info < MIN_PYTHON:
         fail(f"Python {MIN_PYTHON[0]}.{MIN_PYTHON[1]}+ is required.")
 
-    if IS_WINDOWS and not is_windows_admin():
+    if IS_WINDOWS and not PACKAGED_INSTALL and not is_windows_admin():
         fail(
             "Administrator privileges are required on Windows for the one-click installer.",
             'Run install.bat and approve the UAC prompt, or right-click install.bat and choose "Run as administrator".',

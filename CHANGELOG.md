@@ -15,12 +15,81 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+
+## [6.9.1] — 2026-08-19
+
+### Added
+
+- Added **Stop MAESTRO** to the Windows Start menu and `start.py --stop` for source installs, with a clear success confirmation after all MAESTRO-owned runtime processes close.
+
+### Changed
+
+- Reframed public persona guidance around observable participation and reasoning patterns, repeated diagnostic sessions, and guardrail iteration without labelling students.
+- Made repair and uninstall invoke the same shared shutdown engine before touching application files; uninstall now retries removal after its own executable exits.
+
+### Fixed
+
+- Prevented hidden `Maestro.exe`, Node.js, duplicate launcher, and MAESTRO-started Ollama processes from surviving shutdown, repair, or uninstall.
+- Added a native packaged launch-then-stop self-test so x64 and ARM64 installer candidates fail unless the server reaches healthy state, shuts down cleanly, releases its port, and removes its PID record.
+- Reassessed the 300-interaction desktop evidence against the clean 6.9.1 runtime hash; the published candidate pointer now names that exact artifact.
+
+
+## [6.9.0] — 2026-08-19
+
+### Added
+
+- Added branded one-click Windows x64 and ARM64 setup executables with a MAESTRO logo, phase-aware progress, native portable Node.js payloads, checksum-pinned Ollama/model installation, desktop and Start shortcuts, repair, uninstall, Authenticode release signing, and packaged self-tests on native GitHub runners.
+- Added a bilingual local welcome guide and FAQ covering privacy boundaries, the cartridge/graph core, current release evidence, diagnostic personas, tutor support signals, and the independent use of public Québec mathematics resources.
+- Added the MAESTRO Lens to Tutor View. It uses authenticated, transcript-free server insights to explain what the student evidenced, why the teaching move fits, what to watch next, and the four-step observe–verify–respond–re-check recipe.
+- Expanded the product guide with the exact turn loop, repair and phantom-session recovery, shipped capability boundaries, and a navigable installer-side guide grounded in current evidence.
+
+### Changed
+
+- Kept `install.py` and `start.py` as the shared installation and launch authorities while allowing the graphical Windows wrappers to package runtimes, defer first launch, preserve local state on repair, and track the server for clean uninstall.
+- Reworked the Windows setup into a phase-aware guided experience with useful explanations, visible help, model-download context, and restrained Italian humour.
+- Replaced the ornamental Windows branding with a minimalist geometric MAESTRO mark, warm-paper single-canvas setup, compact six-stage rail, and `© 2026 LUMIA&SUBIABRE` product identity.
+- Exposed the Student / Tutor switch for an authenticated local owner launch while keeping tutor-only APIs protected.
+- Made repairs upgrade-safe: detect prior registered install roots, stop only MAESTRO-owned launcher/Python/Node processes, archive transient runtime traces, and preserve `.env` plus meaningful session summaries.
+- Added a fail-closed signing option for pre-release Windows candidates, allowing the exact signed x64 and ARM64 artifacts to undergo pristine-machine validation before publication.
+- Run cartridge, English production, localization, and version-drift checks automatically on direct pushes to the sole maintained `main` branch as well as pull requests.
+- Rebound the unchanged 300-interaction Gemma desktop evidence to the response-neutral v6.9.0 runtime using the hash-verified zero-inference reassessment path.
+- Ignored the launcher's runtime PID file so running MAESTRO does not dirty a checkout.
+- Made the cross-platform Windows installer contract test independent of a Linux Tk installation while keeping native Windows packaging as the GUI-runtime proof.
+- Documented the authorized unsigned partner-test path, including the expected SmartScreen override, while preserving trusted signing as a public-release requirement.
+- Fixed the packaged Windows engine handoff by bundling `urllib.request`, and made native packaged self-tests import the real `install.py` engine so missing frozen-runtime modules fail before distribution.
+- Changed the graphical Windows setup to a current-user installation with no Administrator elevation, matching its Local AppData, per-user registry, shortcut, portable Node.js, and Ollama paths; the installer contract now rejects any return of the elevated build flag.
+- Prevented a successful x64 Ollama installation from being reported as failed when Windows temporarily locks the downloaded setup executable: runtime downloads now use collision-free temporary directories, cleanup retries and then defers harmlessly, and the contract reproduces both transient and persistent file locks.
+- Preserved the active installation phase and complete local Windows error text when the packaged engine fails, replacing the generic error that previously forced a separate log-transfer round trip.
+- Fixed the frozen Windows launcher omitting modules required by dynamically loaded `start.py`, which prevented `Maestro.exe` from starting with `ModuleNotFoundError: json`; the packaging contract now covers every launch-engine import and the native setup self-test executes the real packaged launcher before distribution.
+
+### Fixed
+
+- Prevented the graphical Windows setup from freezing at 2% by defining its early diagnostic logger and keeping all Tk status/error polling on the main UI thread.
+- Treated a planned local server replacement as a clean launcher handoff, preventing a false crash dialog when MAESTRO successfully opens after a second launch.
+- Refreshed Tutor View from the tutor-authenticated session export so local student-plane privacy shaping no longer leaves the dashboard without analytics.
+- Included the complete `student-engine` runtime in Windows payloads and gated native x64/ARM64 candidates on an actual installed-server launch.
+- Purged an empty recycled session snapshot and started a fresh session automatically, while keeping deliberate session history untouched.
+
+## [6.8.0] — 2026-07-20
+
+### Fixed
+
+- Kept localhost student sessions on the documented local Ollama tutor profile instead of silently forcing the DeepSeek production profile.
+- Accepted an exact bare numeric response for the active single-result step while preserving compound-evidence requirements, and added S3Q01 prompt boundaries so the tutor cannot skip ahead or backtrack after the tracked prerequisite changes.
+- Prevented compact guard-repair prompts from exposing internal guard-code labels in student-facing replies.
+- Added bank-wide structural arithmetic-relation evidence and registered it on every clearly applicable audited concept, so explicit calculations can satisfy numeric proof without redundant wording while dependency-ordered evidence still reconciles in the same turn.
+- Kept deterministic numeric corrections intact through the visible-reply guard and replaced the redundant reflection question with the bank-wide mastery close owned by the UI transition.
+
+## [6.7.0] — 2026-07-20
+
 ### Security
 
 - Removed the tracked pilot DeepSeek credential and its automatic runtime/simulator injection. Cloud providers now require explicit local environment configuration, and the deterministic static gate rejects OpenAI-compatible or xAI credential patterns in both tracked and untracked non-ignored release files without printing secret values.
+- Removed stale installer and UI claims that implied a DeepSeek credential was still embedded, and added a documentation guard that rejects those retired claims.
 
 ### Documentation architecture
 
+- Made tag release-note generation fail closed while `CHANGELOG.md` still contains unversioned changes, preventing a tag from publishing an older section while omitting current work.
 - Replaced the mixed active planning, dated adjudication, duplicate agent prompt, historical version narrative, and simulator-history surfaces with a single indexed ownership model. Active documentation now separates current state, future outcomes, shipped contracts, executable runbooks, reusable debugging, immutable archives, and generated evidence.
 - Expanded `npm run verify:docs` to reject unindexed or unclassified active documents, duplicate document purposes, dated active filenames, retired planning/agent references, missing canonical owners, and broken local links.
 - Made `.github/skills/maestro-v6/SKILL.md` the sole agent execution protocol, `docs/development/current-work.md` the sole current-state owner, and `CHANGELOG.md` the sole maintained change history.
@@ -28,11 +97,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Local model runtime
 
+- Made the English production gate fail closed when its hash-bound raw Gemma benchmark artifact is unavailable, so a clean release checkout cannot pass on summary metadata alone.
 - Promoted `gemma3n:e2b` to the recommended default for new local Ollama installs after its fixed bilingual MAESTRO desktop gate passed `300/300` with zero hard failures. Existing `.env` model selections remain preserved, `llama3.1:8b` remains a supported override, and a focused fake-endpoint runtime contract verifies that MAESTRO sends the Gemma default.
 - Parked mobile delivery as a future portability track. Mobile bridge prototypes and evidence rules remain preserved, but mobile builds and device corpora are removed from the active core verification path and no longer block the desktop/local recommendation.
 - Hardened the model-authority boundary: the phase orchestrator remains the sole pre-generation advancement path, obsolete LLM-judgment advancement dependencies and the mandatory hidden-evaluation prompt were removed, and accidental legacy `concept_eval` output is now sanitizer-only input that cannot affect graph state.
 - Split local-model selection evidence into desktop and mobile eligibility. A green desktop core artifact can support the local Ollama recommendation, while the parked mobile gate remains independently fail-closed until real device evidence exists.
-- Reassessed the unchanged `300` stored Gemma interactions without inference after evidence-integrity-only runtime and corpus-metadata changes. Metadata-only corpus drift is now reusable only after exact semantic comparison of every interaction input and expectation.
+- Reassessed the unchanged `300` stored Gemma interactions without inference after response-neutral evidence-integrity, corpus-metadata, and release-version metadata changes. Metadata-only corpus drift is now reusable only after exact semantic comparison of every interaction input and expectation, and the production gate verifies the preserved full-run provenance chain.
 
 ### Certification integrity and focused tutoring fixes
 

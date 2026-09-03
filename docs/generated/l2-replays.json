@@ -4,13 +4,13 @@
     "passed": 47,
     "locales": 2,
     "replay_runs": 188,
-    "canonical_turns": 584,
+    "canonical_turns": 582,
     "progression_quality": {
       "stale_turns": 0,
       "active_evidence_mismatches": 0,
       "minimum_concepts_per_turn": 1,
       "blocked_misconception_probes": 434,
-      "accepted_correction_evidence_probes": 618
+      "accepted_correction_evidence_probes": 621
     }
   },
   "cartridges": [
@@ -69,7 +69,7 @@
               "index": 3,
               "active_concept": "computes_mean_sum",
               "evidence_concept": "computes_mean_sum",
-              "message": "sum is 234",
+              "message": "234",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -103,7 +103,7 @@
               "index": 5,
               "active_concept": "checks_iqr",
               "evidence_concept": "checks_iqr",
-              "message": "Q1 is 14, Q3 is 18, and IQR is 4",
+              "message": "IQR = 18 - 14 = 4",
               "move_class": "productive",
               "lit_before": 4,
               "lit_after": 5,
@@ -120,7 +120,7 @@
               "index": 6,
               "active_concept": "checks_range",
               "evidence_concept": "checks_range",
-              "message": "range is 10",
+              "message": "range = 20 - 10 = 10",
               "move_class": "productive",
               "lit_before": 5,
               "lit_after": 6,
@@ -201,7 +201,7 @@
               "index": 3,
               "active_concept": "computes_mean_sum",
               "evidence_concept": "computes_mean_sum",
-              "message": "somme est 234",
+              "message": "234",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -235,7 +235,7 @@
               "index": 5,
               "active_concept": "checks_iqr",
               "evidence_concept": "checks_iqr",
-              "message": "Q1 est 14, Q3 est 18 et ÉIQ est 4",
+              "message": "ÉIQ = 18 - 14 = 4",
               "move_class": "productive",
               "lit_before": 4,
               "lit_after": 5,
@@ -252,7 +252,7 @@
               "index": 6,
               "active_concept": "checks_range",
               "evidence_concept": "checks_range",
-              "message": "étendue est 10",
+              "message": "étendue = 20 - 10 = 10",
               "move_class": "productive",
               "lit_before": 5,
               "lit_after": 6,
@@ -1988,7 +1988,7 @@
               "index": 6,
               "active_concept": "computes_numerical_area",
               "evidence_concept": "computes_numerical_area",
-              "message": "143.21",
+              "message": "area = 63.21 + 80 = 143.21",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -2115,7 +2115,7 @@
               "index": 6,
               "active_concept": "computes_numerical_area",
               "evidence_concept": "computes_numerical_area",
-              "message": "143,21",
+              "message": "aire = 63,21 + 80 = 143,21",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -2838,13 +2838,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 5,
+          "turns": 4,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.25
           },
           "transcript": [
             {
@@ -2902,33 +2902,28 @@
               "index": 4,
               "active_concept": "solves_for_unknown",
               "evidence_concept": "solves_for_unknown",
-              "message": "20.3",
+              "message": "x = 20.3 / 0.25 = 81.2",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 4,
+              "lit_after": 5,
               "graph_delta": [
                 {
                   "concept_id": "solves_for_unknown",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 5,
-              "active_concept": "states_answer",
-              "evidence_concept": "states_answer",
-              "message": "test 4 = 81.2",
-              "move_class": "productive",
-              "lit_before": 4,
-              "lit_after": 5,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "states_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "states_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -2936,13 +2931,13 @@
         },
         {
           "locale": "fr",
-          "turns": 5,
+          "turns": 4,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.25
           },
           "transcript": [
             {
@@ -3000,33 +2995,28 @@
               "index": 4,
               "active_concept": "solves_for_unknown",
               "evidence_concept": "solves_for_unknown",
-              "message": "20,3",
+              "message": "x = 20,3 / 0,25 = 81,2",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 4,
+              "lit_after": 5,
               "graph_delta": [
                 {
                   "concept_id": "solves_for_unknown",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 5,
-              "active_concept": "states_answer",
-              "evidence_concept": "states_answer",
-              "message": "examen 4 = 81,2",
-              "move_class": "productive",
-              "lit_before": 4,
-              "lit_after": 5,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "states_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "states_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -5183,7 +5173,7 @@
               "index": 4,
               "active_concept": "computes_shaded_area",
               "evidence_concept": "computes_shaded_area",
-              "message": "5366",
+              "message": "shaded = 8944 - 3577.6 = 5366.4",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -5298,7 +5288,7 @@
               "index": 4,
               "active_concept": "computes_shaded_area",
               "evidence_concept": "computes_shaded_area",
-              "message": "5366",
+              "message": "ombrée = 8944 - 3577,6 = 5366,4",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7072,7 +7062,7 @@
               "index": 4,
               "active_concept": "calculates_bd",
               "evidence_concept": "calculates_bd",
-              "message": "bd = 3",
+              "message": "BD = 5 * 0.6009 = 3.005",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7170,7 +7160,7 @@
               "index": 4,
               "active_concept": "calculates_bd",
               "evidence_concept": "calculates_bd",
-              "message": "bd = 3",
+              "message": "BD = 5 * 0,6009 = 3,005",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7276,7 +7266,7 @@
               "index": 4,
               "active_concept": "computes_squares",
               "evidence_concept": "computes_squares",
-              "message": "900",
+              "message": "AD^2 = 900 - 576 = 324",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7391,7 +7381,7 @@
               "index": 4,
               "active_concept": "computes_squares",
               "evidence_concept": "computes_squares",
-              "message": "900",
+              "message": "AD^2 = 900 - 576 = 324",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -9155,7 +9145,7 @@
               "index": 7,
               "active_concept": "finds_bd",
               "evidence_concept": "finds_bd",
-              "message": "BD = 29",
+              "message": "29.22",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -9321,7 +9311,7 @@
               "index": 7,
               "active_concept": "finds_bd",
               "evidence_concept": "finds_bd",
-              "message": "BD = 29",
+              "message": "29,22",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -9444,7 +9434,7 @@
               "index": 4,
               "active_concept": "sum_group_1",
               "evidence_concept": "sum_group_1",
-              "message": "2499",
+              "message": "group 1 = 745.44 + 1753.70 = 2499.14",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -9610,7 +9600,7 @@
               "index": 4,
               "active_concept": "sum_group_1",
               "evidence_concept": "sum_group_1",
-              "message": "2499",
+              "message": "groupe 1 = 745,44 + 1753,70 = 2499,14",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -10393,7 +10383,7 @@
               "index": 9,
               "active_concept": "finds_b_area",
               "evidence_concept": "finds_b_area",
-              "message": "490",
+              "message": "area of B = 14 * 35 = 490",
               "move_class": "productive",
               "lit_before": 8,
               "lit_after": 9,
@@ -10410,7 +10400,7 @@
               "index": 10,
               "active_concept": "finds_c_dimension",
               "evidence_concept": "finds_c_dimension",
-              "message": "25",
+              "message": "dimension = 490 / 19.6 = 25",
               "move_class": "productive",
               "lit_before": 9,
               "lit_after": 10,
@@ -10576,7 +10566,7 @@
               "index": 9,
               "active_concept": "finds_b_area",
               "evidence_concept": "finds_b_area",
-              "message": "490",
+              "message": "aire de B = 14 * 35 = 490",
               "move_class": "productive",
               "lit_before": 8,
               "lit_after": 9,
@@ -10593,7 +10583,7 @@
               "index": 10,
               "active_concept": "finds_c_dimension",
               "evidence_concept": "finds_c_dimension",
-              "message": "25",
+              "message": "dimension = 490 / 19,6 = 25",
               "move_class": "productive",
               "lit_before": 9,
               "lit_after": 10,
