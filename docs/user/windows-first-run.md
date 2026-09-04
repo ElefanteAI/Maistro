@@ -15,7 +15,7 @@ For a public signed release:
 4. Keep the MAESTRO progress window open. It explains each phase; the approximately 5.6 GB model download is the longest stage.
 5. MAESTRO opens in your browser when installation is complete—no separate launch step.
 6. On **Choose where to begin**, select a level, a topic, and an authored activity, then begin in Student View.
-7. If you were given authenticated Tutor access, review that same synthetic session in Tutor View after the student run.
+7. If you were given authenticated Tutor access, choose **Tutor**, enter the supplied password in the popup, and review that same synthetic session after the student run.
 
 That is the full first-run process.
 
@@ -90,6 +90,8 @@ Authenticated Tutor View is designed for professional interpretation after or al
 - what evidence or behaviour to watch next
 
 The Lens comes from the authenticated, transcript-free session snapshot. It never converts its counters into a school mark.
+
+The visible **Student / Tutor** switch appears only on an authenticated local-owner launch. Choosing Tutor opens the password popup; cancelling or entering a wrong password leaves the learner in Student View.
 
 Provider controls, answer-bearing data, the full concept graph, and Tutor analytics are not part of Student View.
 

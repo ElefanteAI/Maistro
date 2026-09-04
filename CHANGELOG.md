@@ -16,6 +16,15 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ## [Unreleased]
 
 
+## [6.10.1] — 2026-09-04
+
+### Fixed
+
+- Required the Tutor password popup every time an authenticated local owner chooses Tutor View, while keeping the server Tutor token as the underlying API authorization boundary.
+- Kept Student View active after a wrong password or cancellation, cleared the password field whenever the popup closes, and added keyboard-contained responsive English/French presentation.
+- Updated the tutoring-expert procedure with the exact partner password step.
+
+
 ## [6.10.0] — 2026-09-04
 
 ### Added

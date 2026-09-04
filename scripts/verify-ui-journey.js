@@ -128,6 +128,13 @@ async function verifyStaticJourney(html) {
     'breadcrumb-activity',
     'activity-library-toggle',
     'tutor-observer-note',
+    'tutor-password-backdrop',
+    'tutor-password-dialog',
+    'tutor-password-form',
+    'tutor-password-input',
+    'tutor-password-error',
+    'tutor-password-cancel',
+    'tutor-password-submit',
   ]);
 
   requireFunctions(html, [
@@ -142,6 +149,8 @@ async function verifyStaticJourney(html) {
     'startQuestion',
     'clearTutorAuthentication',
     'validateTutorToken',
+    'requestTutorPassword',
+    'closeTutorPasswordDialog',
   ]);
 
   requireMatch(html, /tutorAuthenticated:\s*false/, 'Tutor View authentication must default to false');
@@ -154,6 +163,31 @@ async function verifyStaticJourney(html) {
     html,
     /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,350}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,120}catch[\s\S]{0,80}return\s+false/,
     'Tutor View must validate authentication before it can be enabled',
+  );
+  requireMatch(
+    html,
+    /const\s+TUTOR_VIEW_PASSWORD\s*=\s*['"]1234['"]/,
+    'Tutor role choice must use the approved partner-test password',
+  );
+  requireMatch(
+    html,
+    /id=["']tutor-password-input["'][^>]*type=["']password["'][^>]*autocomplete=["']current-password["']/,
+    'Tutor password gate must use a real password input',
+  );
+  requireMatch(
+    html,
+    /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,450}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,220}await\s+requestTutorPassword\s*\(\s*\)[\s\S]{0,180}state\.tutorView\s*=\s*Boolean\(enabled\)/,
+    'Tutor role choice must require the password popup after token validation',
+  );
+  requireMatch(
+    html,
+    /tutorPasswordInput\.value\s*!==\s*TUTOR_VIEW_PASSWORD[\s\S]{0,450}tutor_access\.incorrect[\s\S]{0,500}closeTutorPasswordDialog\(true\)/,
+    'Tutor password popup must reject a wrong password and accept the approved one',
+  );
+  requireMatch(
+    html,
+    /function\s+closeTutorPasswordDialog[\s\S]{0,550}tutorPasswordInput\.value\s*=\s*['"]["']/,
+    'Tutor password must be cleared whenever the popup closes',
   );
   requireMatch(
     html,

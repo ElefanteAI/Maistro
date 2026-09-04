@@ -209,7 +209,7 @@ MAESTRO classifies the learner's move, verifies it against authored evidence, ad
 
 ### What does Tutor View explain?
 
-An authenticated local owner sees **Review as tutor**. Without a valid Tutor token, Tutor View is unavailable. The MAESTRO Lens observes the same transcript-free session snapshot and explains three things:
+An authenticated local owner sees the **Student / Tutor** switch and **Review as tutor**. Choosing Tutor opens a password popup; a wrong password or cancel keeps Student View unchanged. The server token remains the underlying authorization boundary, so without a valid Tutor token the switch is unavailable. The MAESTRO Lens observes the same transcript-free session snapshot and explains three things:
 
 1. what evidence the student showed in the latest turn
 2. why the current teaching move is appropriate
