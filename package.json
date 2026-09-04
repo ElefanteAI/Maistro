@@ -1,7 +1,7 @@
 {
   "name": "maestro-v6-tutor",
-  "version": "6.9.1",
-  "description": "MAESTRO V6.9.1 Socratic math tutor — Quebec CST exam prep",
+  "version": "6.10.0",
+  "description": "MAESTRO V6.10.0 Socratic math tutor — Quebec CST exam prep",
   "type": "module",
   "main": "server.js",
   "scripts": {
@@ -24,6 +24,7 @@
     "verify:windows-installer": "python3 scripts/verify-windows-installer.py",
     "verify:static": "node scripts/verify-no-hardcoded-secrets.js && node scripts/check_keyword_matching.js && node scripts/verify-tutor-claim-guard.js && node scripts/verify-simulator-v7-contract.js && node scripts/local-model-corpus.js && node scripts/verify-local-model-comparison.js && node scripts/verify-local-model-runtime.js && python3 scripts/verify-local-install-config.py && npm run verify:windows-installer",
     "verify:runtime": "node scripts/verify-runtime-contracts.js",
+    "verify:ui": "node scripts/i18n/audit_ui.js && node scripts/verify-ui-journey.js",
     "verify:cartridges": "node scripts/verify-cartridge-compiler.js",
     "verify:onboarding": "node scripts/verify-cartridge-onboarding.js",
     "verify:capabilities": "node scripts/verify-capability-coverage.js",
@@ -48,7 +49,7 @@
     "gate:certifications": "node scripts/verify-cartridge-certification.js --require-green",
     "gate:production:en": "node scripts/verify-english-production.js && node scripts/i18n/audit.js --strict && node scripts/i18n/audit_ui.js && node scripts/release/bump_version.js --check",
     "gate:production:fr": "npm run gate:certifications && node scripts/i18n/audit.js --strict --release",
-    "verify:all": "npm run verify:docs && npm run verify:static && npm run verify:cartridges && npm run verify:onboarding && npm run verify:capabilities && npm run verify:l1 && npm run verify:l2 && npm run verify:certifications && npm run verify:runtime && node scripts/verify-english-production.js && node scripts/i18n/audit.js --strict && node scripts/i18n/audit_ui.js && node scripts/release/bump_version.js --check"
+    "verify:all": "npm run verify:docs && npm run verify:static && npm run verify:cartridges && npm run verify:onboarding && npm run verify:capabilities && npm run verify:l1 && npm run verify:l2 && npm run verify:certifications && npm run verify:runtime && node scripts/verify-english-production.js && node scripts/i18n/audit.js --strict && npm run verify:ui && node scripts/release/bump_version.js --check"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -82,7 +82,7 @@ The capability gate executes each concept's declared positive evidence through t
 
 ## The Concept Graph
 
-Every problem is modeled as a **dependency graph** — a chain of concepts the student must demonstrate understanding of, in order. The concept tracker on the right side of the screen reflects this live.
+Every problem is modeled as a **dependency graph**—a chain of concepts the student must demonstrate understanding of, in order. Student View exposes simple progress; authenticated Tutor View and explicit Developer View can inspect the full tracker.
 
 ### Concept States
 

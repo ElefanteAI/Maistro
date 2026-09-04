@@ -7,9 +7,9 @@
 
 **Math Assistive Engine for Socratic Tutoring and Reasoning Orchestration**
 
-MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery using questions (never giving answers directly), and tracks conceptual understanding through a live dependency graph.
+MAESTRO is an AI-powered Socratic math tutor for Quebec secondary school students preparing for CST standardized exams. It presents real exam problems, guides students through discovery without revealing unearned answers, and tracks conceptual understanding through a live dependency graph.
 
-**47 cartridges · 312 concepts · 445 solution_path steps · Sec 3 + Sec 4 CST** (counts derived from data/cartridges/*/*.json)
+Cartridges, levels, and evidence totals are discovered from the installed bank. The exact verified release state lives in [Current Development Work](docs/development/current-work.md).
 
 ---
 
@@ -26,14 +26,14 @@ bash install.sh      # installs prerequisites, writes or repairs .env, and launc
 The installer launches MAESTRO automatically on first run.
 Use `bash start.sh` for later launches.
 
-**Windows — official release 6.9.1** — download the matching setup directly. This prototype is unsigned; Windows may show a SmartScreen warning before you choose **Run anyway**:
+**Windows — published 6.9.1 prototype** — download the matching setup directly. It predates the 6.10.0 guided Activity Library described below. Tutoring-expert partners should use only the exact candidate and checksum supplied by the maintainer with the [partner guide](docs/user/partner-expert-guide.md). The published 6.9.1 build is unsigned; Windows may show a SmartScreen warning before you choose **Run anyway**. Trusted signing remains required before MAESTRO describes a Windows executable as a public signed release:
 [x64 installer](https://github.com/ElefanteAI/Maistro/releases/download/v6.9.1/Maestro-6.9.1-Windows-x64-Setup.exe) ·
 [ARM64 installer](https://github.com/ElefanteAI/Maistro/releases/download/v6.9.1/Maestro-6.9.1-Windows-arm64-Setup.exe) ·
 [release notes and checksums](https://github.com/ElefanteAI/Maistro/releases/tag/v6.9.1)
 
 1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
 2. Double-click the setup and keep its guided progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges. The supported setup is per-user and does not request Administrator elevation.
-3. MAESTRO opens automatically. Read the welcome guide, begin in Student View, and switch to Tutor View for the live MAESTRO Lens.
+3. MAESTRO opens automatically. Choose Level → Topic → Activity, learn in the focused Student View, and—when authenticated—use **Review as tutor** for the MAESTRO Lens.
 4. When finished, choose **Stop MAESTRO** from the Windows Start menu. Repair and uninstall use the same complete shutdown automatically.
 
 The repository `install.bat` path remains available for developers and source installs.
@@ -58,7 +58,7 @@ git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
 npm install
 cp .env.example .env   # then edit .env if you want a cloud provider
-bash start.sh          # verifies local Ollama/model readiness, then opens http://localhost:3001
+bash start.sh          # verifies local Ollama/model readiness, then opens http://127.0.0.1:3001
 ```
 
 For direct Node development, `npm start` is still available, but it assumes the configured provider is already ready. In local mode, that means Ollama is running and the configured model is installed (`gemma3n:e2b` on new installs).
@@ -69,27 +69,29 @@ For direct Node development, `npm start` is still available, but it assumes the 
 
 **Windows first-run guide** → [docs/user/windows-first-run.md](docs/user/windows-first-run.md)
 
+**Partner tutoring-expert guide** → [docs/user/partner-expert-guide.md](docs/user/partner-expert-guide.md)
+
 **Pristine Windows validation runbook** → [docs/developer/windows-pristine-validation.md](docs/developer/windows-pristine-validation.md)
 
 **Documentation map** → [docs/README.md](docs/README.md)
 
-**Partner showroom** → pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`
+**Maintainer showroom shortcut** → pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`. This fixed-activity shortcut is not evidence that the Activity Library journey works; partner evaluation follows the guide above.
 
 Provider details, models, setup, costs: see the single canonical source [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md). Provider metadata is in `data/providers/llm.json`.
 
-Switch providers at runtime via the UI dropdown — no restart needed. Adding a provider requires the matching env, installer, i18n, docs, and validation updates.
+Explicit Developer/provider controls can switch a configured provider at runtime without a restart. Student View never requests keys or exposes provider controls. Adding a provider requires the matching env, installer, i18n, docs, and validation updates.
 
 ---
 
 ## What It Does
 
 - **Presents** real exam problems with SVG diagrams traced from official Quebec CST booklets
-- **Guides** students through the Socratic method — asking questions, never giving answers directly → [How it works](docs/technical/architecture.md)
+- **Guides** students through the Socratic method—asking bounded questions without revealing unearned answers → [How it works](docs/technical/architecture.md)
 - **Tracks** conceptual mastery via a live dependency graph (⬜ Unlit → 🔶 Blocked → ✅ Lit) → [Concept engine](docs/technical/architecture.md#the-concept-tracker)
 - **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
 - **Enlightens** human tutors with the MAESTRO Lens: what the student evidenced, why the teaching move was chosen, and what to watch next—plus live analytics, history, reports, roster signals, and pause/private-note controls
 
-**What it does NOT do**: calculate answers, grade work, store chat transcripts, or generate new problems. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. All 47 questions are hand-crafted from real exam materials.
+**What it does NOT do**: calculate answers for the learner, grade work, store chat transcripts, generate new problems, or organize learning as courses. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. Activities are authored from real exam materials.
 
 ---
 
@@ -98,13 +100,13 @@ Switch providers at runtime via the UI dropdown — no restart needed. Adding a 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                      BROWSER  (SPA)                             │
-│  ┌────────────┐  ┌─────────────────────┐  ┌─────────────────┐  │
-│  │  Question   │  │    Main Panel       │  │ Concept Tracker  │  │
-│  │  Picker     │  │  Diagram (SVG)      │  │                  │  │
-│  │  Sec 3 (20) │  │  Problem Text       │  │  ⬜ UNLIT        │  │
-│  │  Sec 4 (27) │  │  Chat (Socratic)    │  │  🔶 BLOCKED      │  │
-│  └────────────┘  └─────────────────────┘  │  ✅ LIT           │  │
-│                                            └─────────────────┘  │
+│  Activity Library: Level → Topic → Activity                    │
+│                         │                                       │
+│                         ▼                                       │
+│  Student: Problem · Diagram · Socratic chat · Progress          │
+│                         │                                       │
+│                         ▼                                       │
+│  Contextual completion → authenticated Tutor debrief            │
 └─────────────────────────┬───────────────────────────────────────┘
                           │ REST API (JSON)
                           ▼
@@ -134,7 +136,7 @@ Switch providers at runtime via the UI dropdown — no restart needed. Adding a 
 ## Key Concepts
 
 ### Cartridges
-Each of the 47 questions is a self-contained JSON file — problem, diagram, solution, concept graph, hints, and guardrails all in one place. Adding a new question is just dropping a file and restarting.
+Each authored question is a self-contained JSON file—problem, diagram, solution, concept graph, hints, and guardrails in one place. Adding a new level or question does not require hardcoding it into the Activity Library; discovery comes from the cartridge bank.
 
 → [docs/technical/cartridges.md](docs/technical/cartridges.md) — full question bank, concept graph explained, diagram types
 
@@ -156,7 +158,8 @@ See [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) for
 MAESTRO/
 ├── server.js                          # Express backend (all tutoring logic)
 ├── public/
-│   └── index.html                     # Frontend SPA (3-column layout)
+│   ├── index.html                     # Guided Activity Library, Student, Tutor, and Developer app logic
+│   └── vendor/                        # Bundled KaTeX/fonts plus their licenses; no presentation CDN
 ├── package.json                       # ESM, 4 dependencies
 ├── .env.example                       # Environment variable template
 │
@@ -170,8 +173,7 @@ MAESTRO/
 │
 ├── data/
 │   ├── cartridges/                    # JSON cartridges — SOLE SOURCE OF TRUTH
-│   │   ├── sec3/                      # 20 Sec 3 cartridges (s3q01–s3q20)
-│   │   └── sec4/                      # 27 Sec 4 cartridges (s4q01–s4q27)
+│   │   └── <level>/                   # Dynamically discovered level directories and activities
 │   ├── diagrams/                      # SVG reference exports (synced from cartridges)
 │   └── images/                        # Source exam images (PNG/JPEG/GIF/WDP)
 │
@@ -187,7 +189,8 @@ MAESTRO/
 │   ├── technical/                    # Shipped behavior contracts (architecture, API, cartridge format)
 │   ├── debug/                        # Failure runbooks, post-mortems, validation routines
 │   ├── development/                  # Sole current state and concise future roadmap
-│   └── agent/                        # Agent-loaded protocols (system prompts, etc.)
+│   ├── generated/                    # Script-owned evidence; never current direction
+│   └── archive/                      # Frozen investigations, plans, and history
 │
 ├── Documentation/                     # Source reference materials (exam PDFs/DOCX)
 │
@@ -205,10 +208,10 @@ MAESTRO/
 | Component | Technology |
 |---|---|
 | **Backend** | Node.js / Express (ESM) |
-| **Frontend** | Vanilla HTML/CSS/JS — single file, zero build tools |
+| **Frontend** | Vanilla HTML/CSS/JS app logic in one file; bundled static presentation assets; zero build tools |
 | **LLM** | xAI, DeepSeek, OpenAI, OpenRouter, or Ollama via OpenAI-compatible API |
 | **Mobile LLM** | LiteRT-LM 0.14.0 Android bridge; Gemma 3n E2B candidate |
-| **Math rendering** | KaTeX (CDN) |
+| **Math rendering** | Locally bundled KaTeX; bundled Fraunces and Manrope fonts keep the browser presentation offline |
 | **Data format** | JSON cartridges; optional local JSON session-insight snapshots, no database |
 | **Dependencies** | 4 npm packages: `express`, `cors`, `dotenv`, `openai` |
 
@@ -220,9 +223,10 @@ MAESTRO/
 |---|---|
 | [docs/README.md](docs/README.md) | Documentation map — audience × lifecycle routing |
 | [docs/user/installation.md](docs/user/installation.md) | Step-by-step setup — Node.js, cloud provider keys, Ollama local inference |
-| [docs/technical/cartridges.md](docs/technical/cartridges.md) | What cartridges are, the full 47-question bank, concept graph |
+| [docs/user/partner-expert-guide.md](docs/user/partner-expert-guide.md) | Partner usage, pedagogical evaluation scenarios, and safe finding template |
+| [docs/technical/cartridges.md](docs/technical/cartridges.md) | What cartridges are, how the discovered bank is structured, and the concept graph |
 | [docs/technical/architecture.md](docs/technical/architecture.md) | Socratic method, concept engine, dual evaluation, guardrails |
-| [docs/technical/api.md](docs/technical/api.md) | All 20 REST endpoints (student + tutor planes) with typed request/response examples |
+| [docs/technical/api.md](docs/technical/api.md) | Student and Tutor REST endpoints with typed request/response examples |
 | [docs/developer/student-simulator.md](docs/developer/student-simulator.md) | Automated testing with core, extended, failure-mode, and repeated-trial matrices |
 | [CHANGELOG.md](CHANGELOG.md) | Release history and major shipped changes |
 | [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) | AI development execution protocol |

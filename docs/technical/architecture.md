@@ -26,7 +26,7 @@ Introduction  →  Guided Exploration  →  All Concepts Mastered  →  Reflecti
 
 3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, marks the session complete, and invites the student to move on. If a cloud LLM reply was drafted from the old blocked state but the student's latest message lights every concept, the server replaces that stale reply with the deterministic completion response.
 
-4. **Complete** — The student can move to the next question.
+4. **Complete** — The student chooses a contextual next action: another activity, the next activity in the topic when available, or the next level only at its catalog boundary.
 
 ---
 
@@ -52,7 +52,7 @@ The cartridge defines the problem, diagram, concept graph, validations, source-b
 
 ## The Concept Tracker
 
-Every problem has a **concept graph** — a dependency chain of ideas the student must understand. The tracker on the right side of the screen reflects this live.
+Every problem has a **concept graph**—a dependency chain of ideas the student must understand. Student View shows only simple progress; authenticated Tutor View and explicit Developer View can inspect the full live tracker.
 
 | State | Icon | What it means |
 |---|---|---|
@@ -145,16 +145,26 @@ This addresses the root cause of shallow tutor responses: treating all guardrail
 
 ## Architecture
 
+The guided interface contract is shown below. Its current implementation and verification status is owned by [Current Development Work](../development/current-work.md); this contract alone is not a release-readiness claim.
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                      BROWSER  (SPA)                             │
-│  ┌────────────┐  ┌─────────────────────┐  ┌─────────────────┐  │
-│  │  Question   │  │    Main Panel       │  │ Concept Tracker  │  │
-│  │  Picker     │  │  Diagram (SVG)      │  │                  │  │
-│  │  Sec 3 (20) │  │  Problem Text       │  │  ⬜ UNLIT        │  │
-│  │  Sec 4 (27) │  │  Chat (Socratic)    │  │  🔶 BLOCKED      │  │
-│  └────────────┘  └─────────────────────┘  │  ✅ LIT           │  │
-│                                            └─────────────────┘  │
+│                                                                 │
+│  Activity Library                                               │
+│  Level → Topic → Activity                                       │
+│            │                                                    │
+│            ▼                                                    │
+│  Student learning workspace                                     │
+│  Problem · Diagram · Socratic chat · Progress · Change activity │
+│            │                                                    │
+│            ▼                                                    │
+│  Activity complete                                              │
+│  Choose another · Next in topic · Explicit next-level explore   │
+│            │                                                    │
+│            ▼ valid Tutor authentication                         │
+│  Tutor debrief                                                   │
+│  Observing Lens · Notes · Pause · History · Reports              │
 └─────────────────────────┬───────────────────────────────────────┘
                           │ REST API (JSON)
                           ▼
@@ -187,6 +197,8 @@ This addresses the root cause of shallow tutor responses: treating all guardrail
 | **In-memory live sessions + counter-only snapshots** | Live chat state stays in memory; completed sessions may persist local insight snapshots without transcript text |
 | **Cartridge JSON = problem source of truth** | Content, diagrams, concepts, validations, solutions, and fallback pedagogy remain auditable without scripting normal replies |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
+| **Dynamic student-safe navigation** | The Activity Library groups safe cartridge metadata by discovered level and topic; it does not hardcode IDs, invent a course schema, or expose answer-bearing fields |
+| **Isolated interaction planes** | Student controls, authenticated Tutor observation, and Developer/provider diagnostics remain separate even though the SPA hosts them |
 | **LLM-primary, server-governed delivery** | Local Ollama writes normal tutoring turns; deterministic graph updates and guards decide what is valid and visible |
 | **Multi-provider runtime** | Explicit tutor profiles support cloud providers for development comparison and controlled proof |
 | **Guarded additive evaluation** | Deterministic evidence and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
@@ -200,6 +212,9 @@ Live sessions are **ephemeral** — chat state lives in server memory and is los
 - Each session is keyed by `sessionId + cartridgeId`
 - Conversation history is capped at 30 messages (sliding window)
 - Restarting a question resets the session instantly
+- The browser keeps a per-activity session reference so the library can say **Start activity** or **Resume activity** truthfully; it does not infer a bank-wide completion record.
+- After a student turn, **Change activity** requires confirmation and leaves that activity ready to resume.
+- A completed or resumed-complete session returns the same contextual actions: **Choose another activity**, **Next in _topic_** when one exists, and an explicit **Explore _next level_** only at a catalog boundary.
 - Session analytics are server-owned counters returned from `/api/start` and `/api/chat`; the browser renders them but does not derive learning health from local UI counters.
 - Completed-session insight snapshots are written to `data/session-insights/` by default, can be redirected with `MAESTRO_SESSION_INSIGHT_DIR`, and can be disabled with `MAESTRO_SESSION_INSIGHTS_ENABLED=false`.
 - Tutor roster, topic rollups, and History are derived from those snapshots. Tutor pause and private notes are live session controls; private notes are prompt context, not student-visible chat text.
@@ -220,45 +235,56 @@ Cloud providers retain per-provider failure counters. Switching provider via the
 
 ## Student View vs Tutor View
 
-`public/index.html` hosts two planes toggled in the same SPA:
+`public/index.html` hosts distinct navigation and interaction planes in the same SPA:
 
 | Plane | Audience | APIs | What it shows |
 |---|---|---|---|
-| **Student View** | Student | Unauthenticated student routes (`/api/start`, `/api/chat`, `/api/cartridge/:id`, etc.) | Problem, diagram, chat, progress chip |
-| **Tutor View** | Human tutor / coach | Tutor-authenticated routes (see `docs/technical/api.md`) | Live analytics KPIs, concept focus, intervention strip, roster, history, topic rollups, pause/note controls |
+| **Activity Library** | Student | Safe cartridge index (`/api/cartridges`) plus browser-local session references | Dynamically discovered Level → Topic → Activity choices and truthful Start/Resume actions |
+| **Student View** | Student | Unauthenticated student routes (`/api/start`, `/api/chat`, `/api/cartridge/:id`, etc.) | Problem, diagram, Socratic chat, breadcrumb, progress chip, and persistent **Change activity** |
+| **Tutor View** | Authenticated human tutor / coach | Tutor-authenticated routes (see `docs/technical/api.md`) | Observation-only Lens, live analytics, concept focus, intervention strip, roster, history, topic rollups, pause/note controls |
+| **Developer diagnostics** | Maintainer | Explicit development/provider controls | Provider and runtime diagnostics; never part of Student View |
 
-Tutor-only endpoints require `MAESTRO_TUTOR_TOKEN` via header `X-Maestro-Tutor-Token` or query `?tutor_token=`. The token is set in `.env` or auto-generated on first boot. `GET /api/cartridge/:id/tutor` returns a tutor-safe cartridge subset with final-answer concepts redacted.
+Tutor-only endpoints require `MAESTRO_TUTOR_TOKEN` via header `X-Maestro-Tutor-Token` or query `?tutor_token=`. The token is set in `.env` or auto-generated on first boot. A local owner sees **Review as tutor** only when that authentication is valid; there is no permission-free role selector. Tutor View observes the current session with its student composer and quick prompts disabled. `GET /api/cartridge/:id/tutor` returns a tutor-safe cartridge subset with final-answer concepts redacted.
 
 Session analytics are server-owned in `lib/session-analytics.js`. The browser renders the `analytics` object from `/api/start` and `/api/chat`; it must not derive learning-health metrics from local UI counters. Completed sessions may persist counter-only insight snapshots (no transcript) for Tutor View history.
+
+MAESTRO navigation uses **levels**, **topics**, and authored **activities**. It does not model courses, enrollment, grades, or placement. Topic labels may be localized for navigation, but their source remains cartridge metadata rather than a second curriculum database.
 
 ---
 
 ## Frontend
 
-A single `public/index.html` file. No framework, no build step. Math equations are rendered by KaTeX (loaded from CDN).
+A single `public/index.html` file. No framework and no frontend build step.
 
-**Three-column layout:**
+The browser serves KaTeX, Fraunces, and Manrope from `public/vendor/`; it does not require a presentation CDN at runtime. KaTeX's license is preserved at `public/vendor/katex/LICENSE.txt`, and the font licenses are preserved beside the font files. Local Ollama tutoring, server state, cartridge data, and presentation assets therefore remain local by default. Selecting a configured cloud tutor is still an explicit exception governed by that provider's terms.
+
+**Student journey:**
 
 ```
-320px              1fr                  320px
-Question Bank  |  Main Panel       |  Concept Tracker
-               |  Diagram          |
-               |  Problem Text     |
-               |  Chat             |
+Choose where to begin
+Level → Topic → Activity
+          ↓
+Focused learning workspace
+          ↓
+Contextual completion choices
 ```
 
-Collapses to a single column below 1180px width, full-width stacked below 760px.
+The library and learning workspace are responsive rather than a desktop-only three-column shell. Student navigation remains available without keeping the full catalog beside the problem. Tutor View may use a denser analytical layout, but it remains visually and behaviorally distinct from Student View.
 
-**Visual design**: Warm paper background (`#f3efe6`), frosted-glass panels, Georgia serif font. Primary red `#b64828`, teal `#1a6b62`, gold `#d2a73b`.
+On a fresh launch without an explicit activity, **Choose where to begin** is the primary screen; MAESTRO does not start an unseen default question behind it. Activity cards say **Start activity** when no saved session exists and **Resume activity** when one does. They do not infer or display a bank-wide completion state.
 
-**Developer vs. student elements:**
+**Visual design**: Warm paper surfaces over a quiet sage field, Fraunces display type, Manrope interface type, terracotta (`#c4623a`), teal (`#146b62`), and brass (`#c79a2b`). Motion is brief and purposeful, and reduced-motion preferences must be respected.
+
+**Element ownership:**
 
 | Element | Audience | Notes |
 |---|---|---|
-| Diagram, Problem text, Chat | Student | Core tutoring experience |
+| Level, topic, activity library | Student | Safe metadata only; dynamic and question-ID agnostic |
+| Diagram, problem text, chat | Student | Core tutoring experience |
+| Breadcrumb, progress, Change activity | Student | Keeps location and exit visible without exposing the full bank |
 | Progress chip ("3 / 6 concepts") | Both | Visible during tutoring |
-| Question picker, Level tabs | Developer | For navigating all 47 questions |
-| Provider selector, Mode chip | Developer | Infrastructure diagnostics |
-| Concept tracker (right sidebar) | Developer | Full DAG view — students seeing this could game the system |
+| MAESTRO Lens, notes, pause, history, reports | Tutor | Authenticated observation and support; not grades |
+| Provider selector, mode chip | Developer | Infrastructure diagnostics |
+| Full concept tracker | Tutor, Developer | Authenticated Tutor evidence review and explicit Developer diagnostics; students seeing the full DAG could game the system |
 
-In a student-facing deployment, the left sidebar, right sidebar, and provider controls should be hidden.
+Student View never exposes provider controls, answer-bearing data, the full concept graph, Tutor analytics, or a permission-free Tutor switch.

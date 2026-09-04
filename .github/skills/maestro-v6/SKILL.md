@@ -93,6 +93,7 @@ Rules:
 - Run `node scripts/verify-documentation-policy.js` after changing documentation routes, authority, indexes, generators, or status ownership.
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
+- Student activity navigation is a safe, dynamic projection of cartridge metadata: discover levels, topics, and activities from the bank; never hardcode question IDs or invent a course/LMS schema. Keep provider controls, answer-bearing data, the full concept graph, and Tutor analytics outside Student View. **Review as tutor** requires valid Tutor authentication and is observation-only; a role selector must never bypass that boundary.
 - Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics; a privacy-shaped student plane must refresh Tutor View through an authenticated, transcript-free session endpoint. Never invent learning-health metrics from browser-local counters.
 - Saved simulator evidence must preserve tutor and synthetic-student token usage so batch cost analysis is based on provider `usage`, not transcript estimates.
 - Strict simulator runtime aborts must preserve the partial transcript, including the aborting tutor reply and session ID; never replace accumulated evidence with an empty log.

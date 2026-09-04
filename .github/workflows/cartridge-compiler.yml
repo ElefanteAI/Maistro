@@ -32,5 +32,7 @@ jobs:
         run: npm run verify:certifications
       - name: Verify runtime and public API contracts
         run: npm run verify:runtime
+      - name: Verify guided user journey contracts
+        run: npm run verify:ui
       - name: Verify English production contract
         run: node scripts/verify-english-production.js

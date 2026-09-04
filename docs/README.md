@@ -21,6 +21,7 @@ Do not scan folders. Do not load `archive/` or `generated/` unless a current own
 | What is MAESTRO and how do I start? | [Project README](../README.md) |
 | How do users install and troubleshoot it? | [user/installation.md](user/installation.md) |
 | How does first-run Windows setup work? | [user/windows-first-run.md](user/windows-first-run.md) |
+| How does a tutoring expert use and evaluate a partner build? | [user/partner-expert-guide.md](user/partner-expert-guide.md) |
 | How does the shipped tutor work? | [technical/architecture.md](technical/architecture.md) |
 | What is the REST/API contract? | [technical/api.md](technical/api.md) |
 | How are cartridges authored, validated, and certified? | [technical/cartridges.md](technical/cartridges.md) |
