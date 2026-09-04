@@ -3,7 +3,7 @@
 > **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified release evidence:** 2026-08-19
+> **Last verified release evidence:** 2026-09-04
 > **Last verified local candidate:** 2026-09-04
 > **Branch:** `main`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
@@ -48,7 +48,7 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
 | L2 | `47/47` green; `188` executions, `582` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
-| English production gate | Deterministic gates are green; the unchanged `300/300` Gemma responses still require a clean-runtime reassessment against the first committed v6.10.0 runtime before the production gate can turn green |
+| English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
 | Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
@@ -118,7 +118,7 @@ After Windows distribution is closed, return to shared Sec3/Sec4 tutoring-system
 
 The guided activity journey is implemented against the existing `/api/cartridges`, student session, and authenticated Tutor contracts. Focused automated and browser checks are green, and the partner procedure matches the tested source candidate.
 
-Next: commit the v6.10.0 runtime, perform the hash-only clean reassessment of the unchanged `300/300` Gemma responses, update the production pointer, rerun the complete gate, and push the exact source commit. Then build a private Windows candidate from that commit. On the exact candidate, complete install, launch, stop, relaunch, same-machine repair, uninstall, and partner expert evaluation. Do not describe an unsigned candidate as a public release.
+Next: rerun the complete gate, commit the hash-only reassessment and production pointer, and push the exact v6.10.0 source commit. Then build a private Windows candidate from that commit. On the exact candidate, complete install, launch, stop, relaunch, same-machine repair, uninstall, and partner expert evaluation. Do not describe an unsigned candidate as a public release.
 
 ## Live blockers
 
@@ -127,7 +127,6 @@ Next: commit the v6.10.0 runtime, perform the hash-only clean reassessment of th
 - Same-machine repair/uninstall of the refined candidate is still required.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
-- The unchanged `300/300` Gemma responses must be reassessed against the clean v6.10.0 runtime hash before publication.
 - Gemma 3n E2B remains the desktop default: 300/300, zero hard failures, 5.93% model-involved fallback; median latency 6.260 s, p95 18.205 s.
 
 ## Stop conditions
@@ -162,7 +161,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **LOCAL SOURCE GREEN; CLEAN MODEL REBIND + WINDOWS/PARTNER PENDING**.
+Guided-journey proof status: **LOCAL RELEASE GATES GREEN; WINDOWS/PARTNER PENDING**.
 
 - `npm run verify:ui`: `328` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -170,6 +169,7 @@ Guided-journey proof status: **LOCAL SOURCE GREEN; CLEAN MODEL REBIND + WINDOWS/
 - Completion procedure: an interior activity offered **Next in topic** plus **Choose another**; the final Secondary 3 activity offered **Explore Secondary 4** only at the level boundary; completed work resumed after reload.
 - Accessibility/offline procedure: initial dialog focus and required-dialog Escape behavior passed; controls remain native semantic buttons with a focus trap and visible focus styles; reduced-motion CSS disables transitions/animations; all `15` inspected page assets were local, with no third-party request.
 - Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
+- Model evidence: zero-inference reassessment reused all `300` responses with no replay from clean commit `ad7aabff9dac1dbac233a63750fec0bbd0aa6ca1`; runtime SHA-256 `16318f1db84fb537fbf61e85ed9a1bb7bd21dae115ba3358af9c96a2c1c47024`; artifact SHA-256 `a2ba9f2597498881e95136768ec50c453564d695fd424bc64ed21ff54b903d4d`.
 - Distribution proof remains pending until the exact v6.10.0 commit has a native Windows workflow URL or run identifier and the resulting candidate completes the partner procedure.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.
