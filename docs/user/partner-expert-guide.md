@@ -5,6 +5,15 @@
 
 Use this guide to evaluate the learning experience, not only whether the software opens. MAESTRO is a cartridge-driven Socratic tutor for authored Quebec CST activities. It is not a course platform, LMS, gradebook, or replacement for a human tutor.
 
+## Current Partner Candidate
+
+Use the authorized private v6.10.1 candidate from [Verified Windows installer PR #15](https://github.com/ElefanteAI/Maistro/releases/tag/untagged-aa401830f231ad5cdeb2). It is intentionally unsigned and remains a private test build, not a public release. Choose exactly one setup file:
+
+- `Maestro-6.10.1-Windows-x64-Setup.exe` for standard Intel/AMD Windows; SHA-256 `7fc2733fbabeae40638907bd8cc2f1cf91043a4182800fbcf09ff8cc51fb51b6`.
+- `Maestro-6.10.1-Windows-arm64-Setup.exe` only for Windows on ARM; SHA-256 `9e80f047d50944fd4ec02ec2bf56b55a82f7bd329432070fdf61846071ec71f6`.
+
+The associated `.sha256` and `self-test.json` files are part of the same private candidate. If the private GitHub draft is not visible, ask the maintainer to provide the matching file and checksum; do not substitute an older setup.
+
 ## Before the Session
 
 Ask the maintainer for:
