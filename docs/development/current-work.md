@@ -53,9 +53,9 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
-| Windows packaged lifecycle | The v6.9.1 native x64 and ARM64 workflow self-tests the packaged install, healthy launch, complete stop, payload count, port release, and PID cleanup. This is CI proof, not a full first-model-download, manual repair/uninstall, or signing result. |
-| Windows partner install | A native x64 payload previously launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. Same-machine repair/uninstall and trusted signing remain unproven. |
-| Guided activity journey | **Local source candidate green.** `47/47` activities across `2` discovered levels and `6` topics; UI, privacy, localization, runtime, responsive-browser, focus, reduced-motion, and offline-asset checks passed. Native Windows and partner proof remain pending. |
+| Windows packaged lifecycle | v6.10.0 PR #14 workflow run `33919485011` passed native x64 and ARM64 packaged install, healthy launch, complete stop, payload count, port release, and PID cleanup. Its private unsigned draft contains both setups, checksums, and self-test reports, all targeting product commit `8642789159d7aa29376d02cae3aecbe9e8215ccb`. This is CI proof, not a full first-model-download, manual repair/uninstall, or signing result. |
+| Windows partner install | A prior native x64 payload launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. The v6.10.0 expert pass, same-machine repair/uninstall, and trusted signing remain unproven. |
+| Guided activity journey | **Source and native candidate green.** `47/47` activities across `2` discovered levels and `6` topics; UI, privacy, localization, runtime, responsive-browser, focus, reduced-motion, offline-asset, and native x64/ARM64 workflow checks passed. Partner expert proof remains pending. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -118,11 +118,12 @@ After Windows distribution is closed, return to shared Sec3/Sec4 tutoring-system
 
 The guided activity journey is implemented against the existing `/api/cartridges`, student session, and authenticated Tutor contracts. Focused automated and browser checks are green, and the partner procedure matches the tested source candidate.
 
-Next: rerun the complete gate, commit the hash-only reassessment and production pointer, and push the exact v6.10.0 source commit. Then build a private Windows candidate from that commit. On the exact candidate, complete install, launch, stop, relaunch, same-machine repair, uninstall, and partner expert evaluation. Do not describe an unsigned candidate as a public release.
+The v6.10.0 source and partner guide are published on `main` through PR #14 at merge commit `3b06b9733b5e9548aff1d6466244cfad91e21e9d`. All PR checks passed. The private unsigned Windows draft `windows-installer-pr-14` contains six assets produced by workflow run `33919485011`; it targets product commit `8642789159d7aa29376d02cae3aecbe9e8215ccb`, whose tree is the published merge tree.
+
+Next: give the partner the matching x64 setup plus `.sha256` file and `docs/user/partner-expert-guide.md`. On that exact candidate, complete install, launch, stop, relaunch, same-machine repair, uninstall, and tutoring-expert evaluation. Do not describe the unsigned candidate as a public release.
 
 ## Live blockers
 
-- The updated packaged Windows x64/ARM64 candidate has not yet completed its native self-tests.
 - The tutoring-expert partner evaluation has not yet run against the exact candidate.
 - Same-machine repair/uninstall of the refined candidate is still required.
 - Authenticode signing remains mandatory before a public executable release claim.
@@ -161,7 +162,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **LOCAL RELEASE GATES GREEN; WINDOWS/PARTNER PENDING**.
+Guided-journey proof status: **SOURCE + NATIVE WINDOWS GREEN; PARTNER PENDING**.
 
 - `npm run verify:ui`: `328` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -170,6 +171,6 @@ Guided-journey proof status: **LOCAL RELEASE GATES GREEN; WINDOWS/PARTNER PENDIN
 - Accessibility/offline procedure: initial dialog focus and required-dialog Escape behavior passed; controls remain native semantic buttons with a focus trap and visible focus styles; reduced-motion CSS disables transitions/animations; all `15` inspected page assets were local, with no third-party request.
 - Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
 - Model evidence: zero-inference reassessment reused all `300` responses with no replay from clean commit `ad7aabff9dac1dbac233a63750fec0bbd0aa6ca1`; runtime SHA-256 `16318f1db84fb537fbf61e85ed9a1bb7bd21dae115ba3358af9c96a2c1c47024`; artifact SHA-256 `a2ba9f2597498881e95136768ec50c453564d695fd424bc64ed21ff54b903d4d`.
-- Distribution proof remains pending until the exact v6.10.0 commit has a native Windows workflow URL or run identifier and the resulting candidate completes the partner procedure.
+- Distribution proof: [Windows workflow run 33919485011](https://github.com/ElefanteAI/Maistro/actions/runs/33919485011) completed x64 and ARM64 successfully and created private draft `windows-installer-pr-14` with six assets targeting `8642789159d7aa29376d02cae3aecbe9e8215ccb`. The remaining proof is the partner procedure on that candidate.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.
