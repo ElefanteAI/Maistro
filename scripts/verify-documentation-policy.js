@@ -9,6 +9,8 @@ import {
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
+
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDir, '..');
 const failures = [];
@@ -146,6 +148,14 @@ for (const startupPath of ['AGENTS.md', '.github/skills/maestro-v6/SKILL.md']) {
 const currentWork = read('docs/development/current-work.md');
 const certification = JSON.parse(read('docs/generated/cartridge-certification.json'));
 const capability = JSON.parse(read('docs/generated/capability-coverage.json'));
+const modelCandidates = JSON.parse(read('data/benchmarks/local-model-candidates.json'));
+const packageVersion = JSON.parse(read('package.json')).version;
+const modelEvidenceIsCurrent = (
+  modelCandidates.lead_candidate?.desktop_evidence?.runtime_sha256 === runtimeContractSha256()
+);
+const expectedEnglishProductionFact = modelEvidenceIsCurrent
+  ? `| English production gate | Green: \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` L0-L2, current-runtime Gemma desktop evidence \`300/300\`, \`0\` current L3/L4 failures |`
+  : `| English production gate | Deterministic gates are green; the unchanged \`300/300\` Gemma responses still require a clean-runtime reassessment against the first committed v${packageVersion} runtime before the production gate can turn green |`;
 const architecturePolicyText = read('docs/technical/architecture.md');
 if (/generated capability matrix currently records\s+\d+\s+concepts/i.test(architecturePolicyText)) {
   fail('docs/technical/architecture.md embeds mutable capability counts instead of routing to generated evidence');
@@ -159,7 +169,7 @@ const expectedCurrentFacts = [
   `| Source/L0 | \`${certification.summary.l0_cleared}/${certification.summary.cartridges}\` cleared: \`${certification.summary.l0_source_verified}\` verified, \`${certification.summary.l0_source_adjudicated}\` adjudicated |`,
   `| L1 | \`${certification.summary.l1_verified}/${certification.summary.cartridges}\` green |`,
   `| L2 | \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` green;`,
-  `| English production gate | Green: \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` L0-L2, current-runtime Gemma desktop evidence \`300/300\`, \`0\` current L3/L4 failures |`,
+  expectedEnglishProductionFact,
   `| Exhaustive registry | \`${certification.summary.certified}/${certification.summary.cartridges}\` certified, \`${certification.summary.pending}\` pending, \`${certification.summary.blocked}\` source-blocked; diagnostic, not the English release gate |`,
   `L3: \`${certification.summary.l3_verified}\` pass, \`${certification.summary.l3_failed}\` fail, \`${certification.summary.l3_stale}\` stale; L4: \`${certification.summary.l4_verified}\` pass, \`${certification.summary.l4_failed}\` fail, \`${certification.summary.l4_stale}\` stale`,
 ];
@@ -292,6 +302,7 @@ const allowedActiveDocs = new Set([
   'docs/developer/student-simulator.md',
   'docs/developer/windows-pristine-validation.md',
   'docs/user/installation.md',
+  'docs/user/partner-expert-guide.md',
   'docs/user/windows-first-run.md',
   'docs/debug/README.md',
   'docs/debug/delivery-failure-classes.md',

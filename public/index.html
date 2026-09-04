@@ -5,11 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <title>MAESTRO</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+    <script defer src="/vendor/katex/katex.min.js"></script>
+    <script defer src="/vendor/katex/contrib/auto-render.min.js"></script>
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap');
+      @font-face {
+        font-family: "Fraunces";
+        src: url("/vendor/fonts/Fraunces.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Manrope";
+        src: url("/vendor/fonts/Manrope.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 100 900;
+        font-display: swap;
+      }
 
       :root {
         --bg: #e4e9e2;
@@ -613,9 +626,9 @@
         align-items: center;
       }
 
-      body:not(.tutor-view) .engine-toggle,
-      body:not(.tutor-view) #status-mode,
-      body:not(.tutor-view) #status-health {
+      body:not(.developer-mode) .engine-toggle,
+      body:not(.developer-mode) #status-mode,
+      body:not(.developer-mode) #status-health {
         display: none;
       }
 
@@ -1841,6 +1854,57 @@
         }
       }
 
+      /* Keep the three-plane Tutor workspace readable on compact laptops. */
+      @media (min-width: 901px) and (max-width: 1180px) {
+        body.tutor-view {
+          overflow-x: hidden;
+        }
+
+        body.tutor-view .shell {
+          grid-template-columns: minmax(156px, 18vw) minmax(0, 1fr) minmax(270px, 28vw);
+          width: 100%;
+        }
+
+        body.tutor-view .sidebar,
+        body.tutor-view .main,
+        body.tutor-view .tracker,
+        body.tutor-view .tracker-tab-panel,
+        body.tutor-view .tutor-lens,
+        body.tutor-view .focus-card,
+        body.tutor-view .concept-list,
+        body.tutor-view .kpi-panel {
+          min-width: 0;
+          max-width: 100%;
+        }
+
+        body.tutor-view .tracker {
+          overflow: hidden;
+          padding-inline: 10px;
+        }
+
+        body.tutor-view .tracker-tab-panel.active {
+          overflow-x: hidden;
+          overflow-y: auto;
+        }
+
+        body.tutor-view .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        body.tutor-view .kpi-stat,
+        body.tutor-view .kpi-stat .kpi-label,
+        body.tutor-view .kpi-stat .kpi-tag,
+        body.tutor-view .tutor-action-btn {
+          min-width: 0;
+          max-width: 100%;
+          overflow-wrap: anywhere;
+        }
+
+        body.tutor-view .kpi-stat .kpi-tag {
+          padding-inline: 4px;
+        }
+      }
+
       @media (max-width: 760px) {
         .shell {
           width: min(100vw - 18px, 100%);
@@ -2176,6 +2240,457 @@
       }
       .session-key-btn:hover { color: var(--accent); }
 
+      /* ── Guided activity journey ─────────────────────────────── */
+      .activity-breadcrumb {
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.2;
+      }
+      .activity-breadcrumb[hidden] { display: none; }
+      .activity-breadcrumb button {
+        max-width: 180px;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--accent-2);
+        font: inherit;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .activity-breadcrumb button:hover { text-decoration: underline; }
+      .activity-breadcrumb-separator { color: rgba(92, 102, 92, 0.55); }
+      #breadcrumb-activity {
+        max-width: min(36vw, 360px);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .activity-library-toggle {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 14px;
+        border: 1px solid rgba(20, 107, 98, 0.25);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.84);
+        color: var(--accent-2);
+        font: 700 11px/1 "Manrope", sans-serif;
+        box-shadow: var(--shadow-soft);
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+      .activity-library-toggle:hover {
+        transform: translateY(-1px);
+        border-color: rgba(20, 107, 98, 0.45);
+        background: #fff;
+      }
+      body.tutor-view .activity-library-toggle { display: none; }
+
+      .tutor-observer-note {
+        display: none;
+        margin: 0 0 10px;
+        padding: 10px 12px;
+        border: 1px solid rgba(20, 107, 98, 0.2);
+        border-radius: 9px;
+        background: rgba(20, 107, 98, 0.08);
+        color: var(--accent-2);
+        font-size: 12px;
+        font-weight: 650;
+        line-height: 1.45;
+      }
+      body.tutor-view .tutor-observer-note { display: block; }
+      body.tutor-view .chat-card .composer,
+      body.tutor-view .chat-card .affordance-row { display: none; }
+
+      .activity-library-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 3900;
+        display: none;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at 12% 12%, rgba(199, 154, 43, 0.2), transparent 30%),
+          radial-gradient(circle at 88% 84%, rgba(196, 98, 58, 0.2), transparent 32%),
+          rgba(13, 41, 35, 0.84);
+        backdrop-filter: blur(10px);
+      }
+      .activity-library-backdrop.open { display: grid; }
+      .activity-library-dialog {
+        width: min(1040px, 96vw);
+        max-height: min(860px, 94vh);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 24px;
+        background: #fbfaf5;
+        color: #1a201a;
+        box-shadow: 0 34px 100px rgba(4, 22, 17, 0.4);
+      }
+      .activity-library-hero {
+        position: relative;
+        min-height: 190px;
+        overflow: hidden;
+        padding: 34px 38px 30px;
+        color: #fffdf8;
+        background:
+          linear-gradient(122deg, rgba(6, 66, 57, 0.98), rgba(16, 91, 77, 0.95) 58%, rgba(22, 107, 92, 0.92));
+      }
+      .activity-library-hero::before,
+      .activity-library-hero::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        border-radius: 50%;
+      }
+      .activity-library-hero::before {
+        width: 340px;
+        height: 340px;
+        top: -188px;
+        right: 90px;
+      }
+      .activity-library-hero::after {
+        width: 190px;
+        height: 190px;
+        right: -42px;
+        bottom: -118px;
+      }
+      .activity-library-hero-copy { position: relative; z-index: 2; max-width: 690px; }
+      .activity-library-kicker {
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+      .activity-library-title {
+        margin: 10px 0 9px;
+        color: #fffdf8;
+        font: 650 clamp(30px, 4vw, 48px)/1.04 "Fraunces", Georgia, serif;
+        letter-spacing: -0.035em;
+      }
+      .activity-library-intro {
+        max-width: 640px;
+        color: rgba(255, 255, 255, 0.84);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+      .activity-library-close {
+        position: absolute;
+        z-index: 3;
+        top: 22px;
+        right: 24px;
+        min-width: 74px;
+        min-height: 40px;
+        padding: 8px 13px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+        font: 700 11px/1 "Manrope", sans-serif;
+        cursor: pointer;
+      }
+      .activity-library-close:hover { background: rgba(255, 255, 255, 0.17); }
+      .activity-orbit {
+        position: absolute;
+        right: 62px;
+        bottom: 26px;
+        width: 190px;
+        height: 64px;
+        opacity: 0.7;
+      }
+      .activity-orbit::before {
+        content: "";
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        top: 31px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(-9deg);
+      }
+      .activity-orbit span {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        border: 2px solid #efd078;
+        border-radius: 50%;
+        background: #0d5c4c;
+      }
+      .activity-orbit span:nth-child(1) { left: 8px; bottom: 12px; }
+      .activity-orbit span:nth-child(2) { left: 88px; top: 14px; }
+      .activity-orbit span:nth-child(3) { right: 8px; top: 2px; }
+
+      .activity-library-content {
+        min-height: 0;
+        overflow: auto;
+        padding: 24px 34px 28px;
+      }
+      .activity-path {
+        display: grid;
+        grid-template-columns: auto minmax(24px, 1fr) auto minmax(24px, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        max-width: 650px;
+        margin-bottom: 24px;
+      }
+      .activity-path button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #69736a;
+        font: 700 11px/1.2 "Manrope", sans-serif;
+        cursor: pointer;
+      }
+      .activity-path button:disabled { cursor: default; opacity: 0.42; }
+      .activity-path button span {
+        display: grid;
+        width: 26px;
+        height: 26px;
+        place-items: center;
+        border: 1px solid rgba(20, 107, 98, 0.25);
+        border-radius: 50%;
+        background: #fff;
+        color: #146b62;
+      }
+      .activity-path button.active { color: #173e36; }
+      .activity-path button.active span {
+        border-color: #146b62;
+        background: #146b62;
+        color: #fff;
+        box-shadow: 0 0 0 5px rgba(20, 107, 98, 0.1);
+      }
+      .activity-path button.complete span {
+        border-color: rgba(20, 107, 98, 0.35);
+        background: rgba(20, 107, 98, 0.1);
+      }
+      .activity-path i { height: 1px; background: rgba(20, 107, 98, 0.18); }
+
+      .activity-library-heading-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 16px;
+      }
+      .activity-library-step-label {
+        color: #a34f2e;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+      .activity-library-heading-row h3 {
+        margin: 5px 0 4px;
+        color: #19241f;
+        font: 650 clamp(22px, 2.6vw, 30px)/1.12 "Fraunces", Georgia, serif;
+        letter-spacing: -0.02em;
+      }
+      .activity-library-heading-row p {
+        color: #667067;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .activity-library-search {
+        display: none;
+        width: min(310px, 40vw);
+        min-height: 42px;
+        padding: 10px 14px;
+        border: 1px solid rgba(31, 36, 31, 0.14);
+        border-radius: 999px;
+        background: #fff;
+        color: #1a201a;
+        font: 500 12px/1.2 "Manrope", sans-serif;
+      }
+      .activity-library-search.visible { display: block; }
+
+      .activity-library-options {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .activity-choice-card,
+      .activity-card {
+        position: relative;
+        min-height: 124px;
+        overflow: hidden;
+        padding: 18px;
+        border: 1px solid rgba(22, 68, 57, 0.12);
+        border-radius: 14px;
+        background:
+          linear-gradient(150deg, rgba(255, 255, 255, 0.98), rgba(244, 246, 239, 0.96));
+        color: #1a201a;
+        text-align: left;
+        box-shadow: 0 7px 22px rgba(34, 54, 44, 0.06);
+        cursor: pointer;
+        transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .activity-choice-card::after,
+      .activity-card::after {
+        content: "";
+        position: absolute;
+        width: 70px;
+        height: 70px;
+        right: -32px;
+        bottom: -34px;
+        border: 1px solid rgba(20, 107, 98, 0.13);
+        border-radius: 50%;
+      }
+      .activity-choice-card:hover,
+      .activity-card:hover,
+      .activity-choice-card:focus-visible,
+      .activity-card:focus-visible {
+        transform: translateY(-3px);
+        border-color: rgba(20, 107, 98, 0.34);
+        box-shadow: 0 13px 32px rgba(28, 63, 51, 0.12);
+      }
+      .activity-choice-card.selected,
+      .activity-card.current {
+        border-color: rgba(20, 107, 98, 0.45);
+        background: linear-gradient(150deg, #ffffff, #eaf3ed);
+      }
+      .activity-card { min-height: 148px; display: grid; align-content: space-between; gap: 16px; }
+      .activity-card-header { display: grid; gap: 7px; }
+      .activity-card-eyebrow,
+      .activity-choice-count {
+        color: #8a5a40;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .activity-choice-card strong,
+      .activity-card-title {
+        display: block;
+        color: #173e36;
+        font: 650 17px/1.22 "Fraunces", Georgia, serif;
+      }
+      .activity-choice-card p,
+      .activity-card-meta {
+        margin-top: 7px;
+        color: #687168;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .activity-card-action {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        color: #146b62;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .activity-card-action::after { content: "→"; font-size: 17px; }
+      .activity-library-empty {
+        grid-column: 1 / -1;
+        padding: 28px;
+        border: 1px dashed rgba(31, 36, 31, 0.18);
+        border-radius: 14px;
+        color: #687168;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      .activity-library-footer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(31, 36, 31, 0.09);
+      }
+      .activity-library-back,
+      .activity-library-guide,
+      .activity-library-owner button {
+        min-height: 40px;
+        padding: 9px 14px;
+        border: 1px solid rgba(20, 107, 98, 0.2);
+        border-radius: 999px;
+        background: #fff;
+        color: #146b62;
+        font: 750 11px/1 "Manrope", sans-serif;
+        cursor: pointer;
+      }
+      .activity-library-back[hidden] { display: none; }
+      .activity-library-owner {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 520px;
+        padding: 10px 10px 10px 14px;
+        border: 1px solid rgba(199, 154, 43, 0.28);
+        border-radius: 12px;
+        background: rgba(199, 154, 43, 0.08);
+      }
+      .activity-library-owner[hidden] { display: none; }
+      .activity-library-owner div { display: grid; gap: 2px; }
+      .activity-library-owner span {
+        color: #956e18;
+        font-size: 8px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .activity-library-owner strong { color: #3a3527; font-size: 11px; }
+      .activity-library-owner p { color: #716b5d; font-size: 9px; line-height: 1.35; }
+      .activity-library-owner button {
+        flex: 0 0 auto;
+        border-color: #146b62;
+        background: #146b62;
+        color: #fff;
+      }
+
+      .session-complete-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .session-complete-actions .next-question-btn { margin-top: 0; }
+      .next-question-btn.secondary-completion {
+        border: 1px solid rgba(20, 107, 98, 0.25);
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--accent-2);
+      }
+
+      @media (max-width: 760px) {
+        .activity-library-backdrop { padding: 8px; }
+        .activity-library-dialog { width: 100%; max-height: 96vh; border-radius: 18px; }
+        .activity-library-hero { min-height: 174px; padding: 28px 22px 24px; }
+        .activity-library-title { padding-right: 68px; font-size: 31px; }
+        .activity-library-intro { padding-right: 10px; font-size: 12px; }
+        .activity-orbit { display: none; }
+        .activity-library-close { top: 16px; right: 16px; min-width: 62px; }
+        .activity-library-content { padding: 20px 18px 24px; }
+        .activity-path { grid-template-columns: auto 1fr auto 1fr auto; gap: 6px; }
+        .activity-path button { gap: 0; }
+        .activity-path button strong { display: none; }
+        .activity-library-heading-row { align-items: stretch; flex-direction: column; gap: 12px; }
+        .activity-library-search { width: 100%; }
+        .activity-library-options { grid-template-columns: 1fr; }
+        .activity-choice-card, .activity-card { min-height: 110px; }
+        .activity-library-owner { width: 100%; margin-left: 0; align-items: flex-start; flex-direction: column; }
+        .activity-library-owner button { width: 100%; }
+        #breadcrumb-activity { max-width: 42vw; }
+      }
+
       body.student-deploy.local-owner .view-toggle {
         display: flex !important;
       }
@@ -2313,7 +2828,9 @@
   <body class="i18n-pending">
     <script>
       (function () {
-        if (new URLSearchParams(window.location.search).get('dev') !== '1') {
+        if (new URLSearchParams(window.location.search).get('dev') === '1') {
+          document.body.classList.add('developer-mode');
+        } else {
           document.body.classList.add('student-deploy');
         }
         // Strip the obsolete API key modal before any app script can open it.
@@ -2331,10 +2848,7 @@
         <div class="partner-bank-header">
           <span class="partner-bank-title" id="partner-bank-title"></span>
         </div>
-        <div class="level-tabs" id="level-tabs">
-          <button class="level-tab active" data-level="sec3"></button>
-          <button class="level-tab" data-level="sec4"></button>
-        </div>
+        <div class="level-tabs" id="level-tabs"></div>
         <input type="search" id="question-search" class="question-search" autocomplete="off" />
         <select id="question-select" class="question-select"></select>
         <div class="question-nav">
@@ -2356,6 +2870,13 @@
       <main class="main">
         <section class="panel session-bar">
           <div class="session-primary">
+            <nav id="activity-breadcrumb" class="activity-breadcrumb" aria-label="" hidden>
+              <button type="button" id="breadcrumb-level" data-library-jump="level"></button>
+              <span class="activity-breadcrumb-separator" aria-hidden="true">/</span>
+              <button type="button" id="breadcrumb-topic" data-library-jump="topic"></button>
+              <span class="activity-breadcrumb-separator" aria-hidden="true">/</span>
+              <span id="breadcrumb-activity"></span>
+            </nav>
             <h1 id="session-title"></h1>
             <p id="session-meta" class="session-meta"></p>
           </div>
@@ -2367,6 +2888,7 @@
             </div>
           </div>
           <div class="session-controls">
+            <button type="button" id="activity-library-toggle" class="activity-library-toggle"></button>
             <button type="button" id="partner-bank-toggle" class="partner-bank-toggle" aria-expanded="false"></button>
             <div class="engine-toggle" id="engine-toggle">
             </div>
@@ -2404,6 +2926,7 @@
               <h2 id="chat-title"></h2>
               <span class="chat-card-hint" id="chat-hint"></span>
             </div>
+            <div id="tutor-observer-note" class="tutor-observer-note" role="status"></div>
             <div id="degraded-banner" class="degraded-banner" role="status"></div>
             <div id="chat-log" class="chat-log"></div>
             <div id="affordance-row" class="affordance-row"></div>
@@ -2556,8 +3079,64 @@
       </aside>
     </div>
 
+    <div id="activity-library-backdrop" class="activity-library-backdrop" aria-hidden="true">
+      <section id="activity-library-dialog" class="activity-library-dialog" role="dialog" aria-modal="true"
+               aria-labelledby="activity-library-title" tabindex="-1">
+        <header class="activity-library-hero">
+          <div class="activity-library-hero-copy">
+            <div id="activity-library-kicker" class="activity-library-kicker"></div>
+            <h2 id="activity-library-title" class="activity-library-title"></h2>
+            <p id="activity-library-intro" class="activity-library-intro"></p>
+          </div>
+          <button type="button" id="activity-library-close" class="activity-library-close"></button>
+          <div class="activity-orbit" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </header>
+        <div class="activity-library-content">
+          <div class="activity-path" id="activity-path" aria-label="">
+            <button type="button" data-library-jump="level" data-path-step="level">
+              <span>1</span><strong id="activity-path-level"></strong>
+            </button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-library-jump="topic" data-path-step="topic" disabled>
+              <span>2</span><strong id="activity-path-topic"></strong>
+            </button>
+            <i aria-hidden="true"></i>
+            <button type="button" data-library-jump="activity" data-path-step="activity" disabled>
+              <span>3</span><strong id="activity-path-activity"></strong>
+            </button>
+          </div>
+
+          <div class="activity-library-heading-row">
+            <div>
+              <div id="activity-library-step-label" class="activity-library-step-label"></div>
+              <h3 id="activity-library-step-title"></h3>
+              <p id="activity-library-step-intro"></p>
+            </div>
+            <input type="search" id="activity-library-search" class="activity-library-search" autocomplete="off" />
+          </div>
+
+          <div id="activity-library-options" class="activity-library-options" aria-live="polite"></div>
+
+          <footer class="activity-library-footer">
+            <button type="button" id="activity-library-back" class="activity-library-back"></button>
+            <button type="button" id="activity-library-guide" class="activity-library-guide"></button>
+            <aside id="activity-library-owner" class="activity-library-owner" hidden>
+              <div>
+                <span id="activity-library-owner-kicker"></span>
+                <strong id="activity-library-owner-title"></strong>
+                <p id="activity-library-owner-body"></p>
+              </div>
+              <button type="button" id="activity-library-tutor"></button>
+            </aside>
+          </footer>
+        </div>
+      </section>
+    </div>
+
     <div id="onboarding-backdrop" class="onboarding-backdrop" aria-hidden="true">
-      <section class="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+      <section class="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" tabindex="-1">
         <header class="onboarding-hero">
           <div id="onboarding-kicker" class="onboarding-kicker"></div>
           <h2 id="onboarding-title" class="onboarding-title"></h2>
@@ -2647,8 +3226,16 @@
         providerLabel: 'checking',
         activeProvider: 'xai',
         providerOptions: [],
-        currentLevel: 'sec3',
+        currentLevel: null,
+        currentTopic: null,
         questionIds: [],
+        allQuestions: [],
+        activityLibraryStep: 'level',
+        activityLibraryLevel: null,
+        activityLibraryTopic: null,
+        activityLibraryRequired: false,
+        activityLibraryReturnFocus: null,
+        returnToLibraryAfterGuide: false,
         tutorView: false,
         studentDeploy: (function () {
           return new URLSearchParams(window.location.search).get('dev') !== '1';
@@ -2661,13 +3248,22 @@
           const params = new URLSearchParams(window.location.search);
           const fromUrl = params.get('tutor_token');
           if (fromUrl) {
-            try { sessionStorage.setItem('maestro.tutor_token', fromUrl.trim()); } catch (_err) {}
-            return fromUrl.trim();
+            const token = fromUrl.trim();
+            try { sessionStorage.setItem('maestro.tutor_token', token); } catch (_err) {}
+            try {
+              const cleanUrl = new URL(window.location.href);
+              cleanUrl.searchParams.delete('tutor_token');
+              window.history.replaceState(null, '', `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+            } catch (_err) {}
+            return token;
           }
           try { return sessionStorage.getItem('maestro.tutor_token') || ''; } catch (_err) { return ''; }
         })(),
+        requestedTutor: new URLSearchParams(window.location.search).get('tutor') === '1',
+        tutorAuthenticated: false,
         tutorAuthRequired: false,
         sessionTurns: 0,
+        studentHasResponded: false,
         staleTurns: 0,
         sessionAnalytics: null,
         sessionEvents: [],
@@ -2694,6 +3290,11 @@
         partnerBankTitle: document.getElementById('partner-bank-title'),
         sidebarBackdrop: document.getElementById('sidebar-backdrop'),
         sessionBar: document.querySelector('.session-bar'),
+        activityBreadcrumb: document.getElementById('activity-breadcrumb'),
+        breadcrumbLevel: document.getElementById('breadcrumb-level'),
+        breadcrumbTopic: document.getElementById('breadcrumb-topic'),
+        breadcrumbActivity: document.getElementById('breadcrumb-activity'),
+        activityLibraryToggle: document.getElementById('activity-library-toggle'),
         prevQ: document.getElementById('prev-q'),
         nextQ: document.getElementById('next-q'),
         sidebarCount: document.getElementById('sidebar-count'),
@@ -2721,6 +3322,7 @@
         messageInput: document.getElementById('message-input'),
         affordanceRow: document.getElementById('affordance-row'),
         degradedBanner: document.getElementById('degraded-banner'),
+        tutorObserverNote: document.getElementById('tutor-observer-note'),
         sendBtn: document.getElementById('send-btn'),
         resetBtn: document.getElementById('reset-btn'),
         focusChip: document.getElementById('focus-chip'),
@@ -2744,6 +3346,15 @@
         onboardingGrid: document.getElementById('onboarding-grid'),
         onboardingEnter: document.getElementById('onboarding-enter'),
         onboardingClose: document.getElementById('onboarding-close'),
+        activityLibraryBackdrop: document.getElementById('activity-library-backdrop'),
+        activityLibraryDialog: document.getElementById('activity-library-dialog'),
+        activityLibraryOptions: document.getElementById('activity-library-options'),
+        activityLibrarySearch: document.getElementById('activity-library-search'),
+        activityLibraryBack: document.getElementById('activity-library-back'),
+        activityLibraryClose: document.getElementById('activity-library-close'),
+        activityLibraryGuide: document.getElementById('activity-library-guide'),
+        activityLibraryOwner: document.getElementById('activity-library-owner'),
+        activityLibraryTutor: document.getElementById('activity-library-tutor'),
         lensEvidenceCard: document.getElementById('lens-evidence-card'),
         lensMoveCard: document.getElementById('lens-move-card'),
         lensWatchCard: document.getElementById('lens-watch-card'),
@@ -2772,10 +3383,277 @@
         }
       }
 
-      function syncLevelToUrl(level) {
+      function activityLevels() {
+        return [...new Set((state.allQuestions || []).map(item => item.level).filter(Boolean))];
+      }
+
+      function activitiesForLevel(level) {
+        return (state.allQuestions || []).filter(item => item.level === level);
+      }
+
+      function activityTopics(level) {
+        return [...new Set(activitiesForLevel(level).map(item => item.type).filter(Boolean))];
+      }
+
+      function activitiesForTopic(level, topic) {
+        return activitiesForLevel(level).filter(item => item.type === topic);
+      }
+
+      function findActivity(id) {
+        return (state.allQuestions || []).find(item => item.id === id) || null;
+      }
+
+      function levelLabel(level) {
+        const numeric = String(level || '').match(/\d+/)?.[0];
+        return numeric
+          ? t('activity_library.level_template', { level: numeric })
+          : t('activity_library.level_fallback', { level: String(level || '') });
+      }
+
+      function topicLabel(topic) {
+        const key = `activity_library.topics.${topic}`;
+        const localized = t(key);
+        if (localized !== key) return localized;
+        return String(topic || '')
+          .replace(/[_-]+/g, ' ')
+          .replace(/\b\w/g, char => char.toUpperCase());
+      }
+
+      function renderLevelTabs() {
+        const container = document.getElementById('level-tabs');
+        if (!container) return;
+        container.innerHTML = '';
+        activityLevels().forEach(level => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'level-tab';
+          button.dataset.level = level;
+          button.classList.toggle('active', level === state.currentLevel);
+          button.textContent = levelLabel(level);
+          container.appendChild(button);
+        });
+      }
+
+      function updateActivityPath() {
+        const steps = ['level', 'topic', 'activity'];
+        const activeIndex = Math.max(0, steps.indexOf(state.activityLibraryStep));
+        document.querySelectorAll('[data-path-step]').forEach(button => {
+          const index = steps.indexOf(button.dataset.pathStep);
+          const available = index === 0
+            || (index === 1 && Boolean(state.activityLibraryLevel))
+            || (index === 2 && Boolean(state.activityLibraryLevel && state.activityLibraryTopic));
+          button.disabled = !available;
+          button.classList.toggle('active', index === activeIndex);
+          button.classList.toggle('complete', index < activeIndex && available);
+        });
+      }
+
+      function renderActivityLibrary() {
+        if (!els.activityLibraryOptions) return;
+        const step = state.activityLibraryStep;
+        const levels = activityLevels();
+        const level = state.activityLibraryLevel;
+        const topic = state.activityLibraryTopic;
+        const stepIndex = step === 'level' ? 1 : step === 'topic' ? 2 : 3;
+        const stepTitle = document.getElementById('activity-library-step-title');
+        const stepIntro = document.getElementById('activity-library-step-intro');
+        const stepLabel = document.getElementById('activity-library-step-label');
+
+        stepLabel.textContent = t('activity_library.step_label', { current: stepIndex, total: 3 });
+        if (step === 'level') {
+          stepTitle.textContent = t('activity_library.level_title');
+          stepIntro.textContent = t('activity_library.level_intro');
+        } else if (step === 'topic') {
+          stepTitle.textContent = t('activity_library.topic_title');
+          stepIntro.textContent = t('activity_library.topic_intro', { level: levelLabel(level) });
+        } else {
+          stepTitle.textContent = t('activity_library.activity_title');
+          stepIntro.textContent = t('activity_library.activity_intro', { topic: topicLabel(topic) });
+        }
+
+        els.activityLibrarySearch.classList.toggle('visible', step === 'activity');
+        if (step !== 'activity') els.activityLibrarySearch.value = '';
+        els.activityLibraryBack.hidden = step === 'level';
+        els.activityLibraryClose.hidden = state.activityLibraryRequired && !state.currentId;
+        els.activityLibraryOwner.hidden = !isLocalOwner();
+        updateActivityPath();
+        els.activityLibraryOptions.innerHTML = '';
+
+        if (!levels.length) {
+          const empty = document.createElement('div');
+          empty.className = 'activity-library-empty';
+          empty.textContent = t('activity_library.empty');
+          els.activityLibraryOptions.appendChild(empty);
+          return;
+        }
+
+        if (step === 'level') {
+          levels.forEach(itemLevel => {
+            const count = activitiesForLevel(itemLevel).length;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'activity-choice-card';
+            button.classList.toggle('selected', itemLevel === level);
+            button.dataset.libraryLevel = itemLevel;
+            const countNode = document.createElement('span');
+            countNode.className = 'activity-choice-count';
+            countNode.textContent = t('activity_library.activity_count', { count });
+            const titleNode = document.createElement('strong');
+            titleNode.textContent = levelLabel(itemLevel);
+            const copyNode = document.createElement('p');
+            copyNode.textContent = t('activity_library.level_card_body');
+            button.append(countNode, titleNode, copyNode);
+            els.activityLibraryOptions.appendChild(button);
+          });
+          return;
+        }
+
+        if (step === 'topic') {
+          activityTopics(level).forEach(itemTopic => {
+            const count = activitiesForTopic(level, itemTopic).length;
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'activity-choice-card';
+            button.classList.toggle('selected', itemTopic === topic);
+            button.dataset.libraryTopic = itemTopic;
+            const countNode = document.createElement('span');
+            countNode.className = 'activity-choice-count';
+            countNode.textContent = t('activity_library.activity_count', { count });
+            const titleNode = document.createElement('strong');
+            titleNode.textContent = topicLabel(itemTopic);
+            const copyNode = document.createElement('p');
+            copyNode.textContent = t('activity_library.topic_card_body');
+            button.append(countNode, titleNode, copyNode);
+            els.activityLibraryOptions.appendChild(button);
+          });
+          return;
+        }
+
+        const needle = String(els.activityLibrarySearch.value || '').trim().toLowerCase();
+        const activities = activitiesForTopic(level, topic).filter(item => !needle
+          || item.id.toLowerCase().includes(needle)
+          || String(item.title || '').toLowerCase().includes(needle));
+        if (!activities.length) {
+          const empty = document.createElement('div');
+          empty.className = 'activity-library-empty';
+          empty.textContent = t('activity_library.no_results');
+          els.activityLibraryOptions.appendChild(empty);
+          return;
+        }
+        activities.forEach(activity => {
+          const resumable = Boolean(getSavedSessionId(activity.id));
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'activity-card';
+          button.classList.toggle('current', activity.id === state.currentId);
+          button.dataset.activityId = activity.id;
+          const header = document.createElement('span');
+          header.className = 'activity-card-header';
+          const eyebrow = document.createElement('span');
+          eyebrow.className = 'activity-card-eyebrow';
+          eyebrow.textContent = `${activity.id.toUpperCase()} · ${topicLabel(activity.type)}`;
+          const titleNode = document.createElement('strong');
+          titleNode.className = 'activity-card-title';
+          titleNode.textContent = activity.title;
+          const meta = document.createElement('span');
+          meta.className = 'activity-card-meta';
+          meta.textContent = t('activity_library.learning_checkpoints', { count: activity.concepts });
+          header.append(eyebrow, titleNode, meta);
+          const action = document.createElement('span');
+          action.className = 'activity-card-action';
+          action.textContent = t(resumable ? 'activity_library.resume' : 'activity_library.start');
+          button.setAttribute('aria-label', `${action.textContent}: ${activity.title}`);
+          button.append(header, action);
+          els.activityLibraryOptions.appendChild(button);
+        });
+      }
+
+      function setActivityLibraryStep(step) {
+        if (step === 'topic' && !state.activityLibraryLevel) return;
+        if (step === 'activity' && (!state.activityLibraryLevel || !state.activityLibraryTopic)) return;
+        state.activityLibraryStep = ['level', 'topic', 'activity'].includes(step) ? step : 'level';
+        renderActivityLibrary();
+        const content = document.querySelector('.activity-library-content');
+        if (content) content.scrollTop = 0;
+      }
+
+      function openActivityLibrary(options = {}) {
+        if (!els.activityLibraryBackdrop || !els.activityLibraryDialog) return;
+        const current = findActivity(state.currentId);
+        state.activityLibraryReturnFocus = document.activeElement;
+        state.activityLibraryRequired = Boolean(options.required);
+        state.activityLibraryLevel = options.level || current?.level || state.currentLevel || activityLevels()[0] || null;
+        const availableTopics = activityTopics(state.activityLibraryLevel);
+        state.activityLibraryTopic = options.topic
+          || current?.type
+          || (availableTopics.includes(state.activityLibraryTopic) ? state.activityLibraryTopic : availableTopics[0])
+          || null;
+        const requestedStep = options.step || (current ? 'activity' : 'level');
+        state.activityLibraryStep = requestedStep === 'activity' && !state.activityLibraryTopic
+          ? 'topic'
+          : requestedStep;
+        closePartnerDrawer();
+        renderActivityLibrary();
+        els.activityLibraryBackdrop.classList.add('open');
+        els.activityLibraryBackdrop.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const content = document.querySelector('.activity-library-content');
+        if (content) content.scrollTop = 0;
+        window.setTimeout(() => {
+          els.activityLibraryDialog.scrollTop = 0;
+          els.activityLibraryDialog.focus({ preventScroll: true });
+        }, 0);
+      }
+
+      function closeActivityLibrary(options = {}) {
+        if (!els.activityLibraryBackdrop) return false;
+        if (state.activityLibraryRequired && !state.currentId && !options.force) return false;
+        els.activityLibraryBackdrop.classList.remove('open');
+        els.activityLibraryBackdrop.setAttribute('aria-hidden', 'true');
+        if (!options.preserveRequired) state.activityLibraryRequired = false;
+        if (!els.onboardingBackdrop?.classList.contains('open')) document.body.style.overflow = '';
+        if (options.restoreFocus !== false && state.activityLibraryReturnFocus?.focus) {
+          state.activityLibraryReturnFocus.focus({ preventScroll: true });
+        }
+        return true;
+      }
+
+      function hasActiveStudentWork() {
+        if (state.tutorView || state.isPartner) return false;
+        const turns = Number(state.sessionAnalytics?.turns?.student || 0);
+        return Boolean(state.currentId && (state.studentHasResponded || turns > 0) && !state.nextQuestionShown);
+      }
+
+      async function requestActivityChange(id) {
+        const activity = findActivity(id);
+        if (!activity) return;
+        if (activity.id === state.currentId) {
+          closeActivityLibrary({ force: true });
+          return;
+        }
+        if (hasActiveStudentWork() && !window.confirm(t('activity_library.switch_confirm'))) return;
+        await navigateToQuestion(activity.id, activity.level);
+      }
+
+      function updateActivityBreadcrumb() {
+        if (!els.activityBreadcrumb) return;
+        const activity = findActivity(state.currentId);
+        els.activityBreadcrumb.hidden = !activity;
+        if (!activity) return;
+        els.activityBreadcrumb.setAttribute('aria-label', t('activity_library.breadcrumb_label'));
+        els.breadcrumbLevel.textContent = levelLabel(activity.level);
+        els.breadcrumbTopic.textContent = topicLabel(activity.type);
+        els.breadcrumbActivity.textContent = activity.title;
+      }
+
+      function syncLevelToUrl(level, options = {}) {
         if (!window.history?.replaceState) return;
         const url = new URL(window.location.href);
         url.searchParams.set('level', level);
+        if (options.clearActivity) {
+          url.searchParams.delete('q');
+          url.searchParams.delete('session_id');
+        }
         if (state.isPartner) url.searchParams.set('partner', '1');
         window.history.replaceState(null, '', url);
       }
@@ -2832,42 +3710,40 @@
         if (idx >= 0 && idx < state.questionIds.length - 1) {
           return { id: state.questionIds[idx + 1], level: state.currentLevel };
         }
-        if (!state.isPartner || state.currentLevel !== 'sec3') return null;
-        try {
-          const questions = await fetchJson('/api/cartridges?level=sec4');
-          if (!questions.length) return null;
-          return { id: questions[0].id, level: 'sec4' };
-        } catch {
-          return null;
-        }
+        if (!state.isPartner && !state.tutorView) return null;
+        const levels = activityLevels();
+        const nextLevel = levels[levels.indexOf(state.currentLevel) + 1];
+        const questions = activitiesForLevel(nextLevel);
+        return questions.length ? { id: questions[0].id, level: nextLevel } : null;
       }
 
       async function resolvePrevQuestion() {
         const idx = state.questionIds.indexOf(state.currentId);
         if (idx > 0) return { id: state.questionIds[idx - 1], level: state.currentLevel };
-        if (!state.isPartner || state.currentLevel !== 'sec4') return null;
-        try {
-          const questions = await fetchJson('/api/cartridges?level=sec3');
-          if (!questions.length) return null;
-          return { id: questions[questions.length - 1].id, level: 'sec3' };
-        } catch {
-          return null;
-        }
+        if (!state.isPartner && !state.tutorView) return null;
+        const levels = activityLevels();
+        const previousLevel = levels[levels.indexOf(state.currentLevel) - 1];
+        const questions = activitiesForLevel(previousLevel);
+        return questions.length ? { id: questions[questions.length - 1].id, level: previousLevel } : null;
       }
 
       async function navigateToQuestion(id, level) {
         if (!id) return;
-        if (level && level !== state.currentLevel) {
-          state.currentLevel = level;
-          document.querySelectorAll('.level-tab').forEach(tab => {
-            tab.classList.toggle('active', tab.dataset.level === level);
-          });
-          syncLevelToUrl(level);
+        const activity = findActivity(id);
+        const targetLevel = activity?.level || level || state.currentLevel;
+        if (targetLevel && targetLevel !== state.currentLevel) {
+          state.currentLevel = targetLevel;
+          renderLevelTabs();
+          syncLevelToUrl(targetLevel);
           if (els.questionSearch) els.questionSearch.value = '';
           await loadQuestions({ autoStart: false, preferredId: id });
         }
+        state.currentTopic = activity?.type || state.currentTopic;
+        state.activityLibraryLevel = targetLevel;
+        state.activityLibraryTopic = state.currentTopic;
         await startQuestion(id);
         closePartnerDrawer();
+        closeActivityLibrary({ force: true });
       }
 
       function updatePartnerSessionMeta(cartridge, qLabel) {
@@ -2876,15 +3752,15 @@
         const position = idx >= 0
           ? t('sidebar.position', { current: idx + 1, total: state.questionIds.length })
           : '';
-        const levelLabel = state.currentLevel === 'sec4'
-          ? t('sidebar.level_sec4')
-          : t('sidebar.level_sec3');
+        const currentLevelLabel = levelLabel(state.currentLevel);
         const fallbackNotice = cartridge.meta?.locale_fallback
           ? ` · ${t('main_panel.locale_fallback_notice')}`
           : '';
-        const parts = [qLabel, levelLabel];
+        const parts = [qLabel, currentLevelLabel];
         if (position) parts.push(position);
-        parts.push(cartridge.question_type || t('main_panel.session_meta_fallback'));
+        parts.push(cartridge.question_type
+          ? topicLabel(cartridge.question_type)
+          : t('main_panel.session_meta_fallback'));
         els.sessionMeta.textContent = `${parts.join(' · ')}${fallbackNotice}`;
       }
 
@@ -3379,33 +4255,91 @@
         els.degradedBanner.classList.add('visible');
       }
 
-      async function showNextQuestionButton() {
-        const target = await resolveNextQuestion();
+      function resolveNextActivityContext() {
+        const current = findActivity(state.currentId);
+        if (!current) return { current: null, next: null, nextLevel: null, topicFinished: false };
+        const topicActivities = activitiesForTopic(current.level, current.type);
+        const topicIndex = topicActivities.findIndex(item => item.id === current.id);
+        const next = topicIndex >= 0 && topicIndex < topicActivities.length - 1
+          ? topicActivities[topicIndex + 1]
+          : null;
+        const levelActivities = activitiesForLevel(current.level);
+        const atLevelBoundary = levelActivities.length > 0
+          && levelActivities[levelActivities.length - 1].id === current.id;
+        const levels = activityLevels();
+        const nextLevel = atLevelBoundary ? levels[levels.indexOf(current.level) + 1] || null : null;
+        return {
+          current,
+          next,
+          nextLevel,
+          topicFinished: !next,
+          libraryFinished: atLevelBoundary && !nextLevel,
+        };
+      }
+
+      function showCompletionActions() {
+        const context = resolveNextActivityContext();
         const node = document.createElement('div');
         node.className = 'message tip session-complete-card';
-        if (target) {
-          const title = document.createElement('strong');
-          title.textContent = t('session_complete.title');
-          node.appendChild(title);
-          const subtitle = document.createElement('p');
-          subtitle.className = 'subtle';
-          subtitle.textContent = t('session_complete.subtitle');
-          node.appendChild(subtitle);
+        const title = document.createElement('strong');
+        title.textContent = t('session_complete.title');
+        node.appendChild(title);
+        const subtitle = document.createElement('p');
+        subtitle.className = 'subtle';
+        subtitle.textContent = t('session_complete.subtitle', {
+          activity: context.current?.title || state.currentId || '',
+        });
+        node.appendChild(subtitle);
+
+        if (context.topicFinished) {
+          const topicNote = document.createElement('p');
+          topicNote.className = 'subtle';
+          topicNote.textContent = context.libraryFinished
+            ? t('session_complete.library_boundary')
+            : t('session_complete.topic_boundary', { topic: topicLabel(context.current?.type) });
+          node.appendChild(topicNote);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'session-complete-actions';
+        if (context.next) {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'next-question-btn';
-          btn.textContent = target.level !== state.currentLevel
-            ? t('session_complete.next_level_button')
-            : t('session_complete.next_button');
-          btn.addEventListener('click', () => navigateToQuestion(target.id, target.level));
-          node.appendChild(btn);
-        } else {
-          const done = document.createElement('strong');
-          done.textContent = state.isPartner
-            ? t('session_complete.finished_all')
-            : t('session_complete.finished_section');
-          node.appendChild(done);
+          btn.dataset.completionAction = 'next';
+          btn.textContent = t('session_complete.next_topic_button', {
+            topic: topicLabel(context.current?.type),
+          });
+          btn.addEventListener('click', () => requestActivityChange(context.next.id));
+          actions.appendChild(btn);
         }
+        const choose = document.createElement('button');
+        choose.type = 'button';
+        choose.className = 'next-question-btn secondary-completion';
+        choose.dataset.completionAction = 'choose';
+        choose.textContent = t('session_complete.choose_button');
+        choose.addEventListener('click', () => openActivityLibrary({
+          step: context.next ? 'activity' : 'topic',
+          level: context.current?.level,
+          topic: context.current?.type,
+        }));
+        actions.appendChild(choose);
+        if (context.nextLevel) {
+          const level = document.createElement('button');
+          level.type = 'button';
+          level.className = 'next-question-btn secondary-completion';
+          level.dataset.completionAction = 'level';
+          level.textContent = t('session_complete.next_level_button', {
+            level: levelLabel(context.nextLevel),
+          });
+          level.addEventListener('click', () => openActivityLibrary({
+            step: 'topic',
+            level: context.nextLevel,
+            topic: activityTopics(context.nextLevel)[0],
+          }));
+          actions.appendChild(level);
+        }
+        node.appendChild(actions);
         els.chatLog.appendChild(node);
         els.chatLog.scrollTop = els.chatLog.scrollHeight;
       }
@@ -3418,23 +4352,61 @@
 
       function saveTutorToken(token) {
         state.tutorToken = String(token || '').trim();
+        state.tutorAuthenticated = false;
         try { sessionStorage.setItem('maestro.tutor_token', state.tutorToken); } catch (_err) {}
       }
 
-      async function ensureTutorToken() {
-        if (state.tutorToken) return state.tutorToken;
-        if (!state.tutorAuthRequired) return '';
-        // Pilot/local: auto-load from .env via server — never prompt on launch.
+      function clearTutorAuthentication() {
+        state.tutorToken = '';
+        state.tutorAuthenticated = false;
+        state.tutorView = false;
+        try { sessionStorage.removeItem('maestro.tutor_token'); } catch (_err) {}
+        document.body.classList.remove('local-owner', 'tutor-view');
+        document.querySelectorAll('.view-toggle-option').forEach(button => {
+          button.classList.toggle('active', button.dataset.view === 'student');
+        });
+        updatePauseUI();
+        renderActivityLibrary();
+      }
+
+      async function validateTutorToken() {
+        const token = String(state.tutorToken || '').trim();
+        if (!token) {
+          clearTutorAuthentication();
+          return false;
+        }
         try {
-          const boot = await fetch('/api/bootstrap/pilot');
-          if (boot.ok) {
-            const data = await boot.json();
-            if (data.tutor_token) {
-              saveTutorToken(data.tutor_token);
-              return state.tutorToken;
-            }
+          const response = await fetch('/api/settings/tutor-token', {
+            method: 'POST',
+            headers: {
+              'Accept-Language': state.locale,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ token }),
+          });
+          if (response.status === 401) {
+            clearTutorAuthentication();
+            return false;
           }
-        } catch (_err) { /* fall through */ }
+          if (!response.ok) {
+            state.tutorAuthenticated = false;
+            document.body.classList.remove('local-owner', 'tutor-view');
+            return false;
+          }
+          state.tutorAuthenticated = true;
+          document.body.classList.toggle('local-owner', isLocalOwner());
+          renderActivityLibrary();
+          return true;
+        } catch (_err) {
+          state.tutorAuthenticated = false;
+          document.body.classList.remove('local-owner', 'tutor-view');
+          return false;
+        }
+      }
+
+      async function ensureTutorToken() {
+        if (state.tutorAuthenticated && state.tutorToken) return state.tutorToken;
+        if (state.tutorToken && await validateTutorToken()) return state.tutorToken;
         throw new Error('Tutor authentication required');
       }
 
@@ -3460,10 +4432,8 @@
           headers.set('X-Maestro-Response-Plane', 'student');
         }
         if (isTutorApiUrl(url)) {
-          if (state.tutorAuthRequired && !state.tutorToken) {
-            await ensureTutorToken();
-          }
-          if (state.tutorToken) {
+          await ensureTutorToken();
+          if (state.tutorAuthenticated && state.tutorToken) {
             headers.set('X-Maestro-Tutor-Token', state.tutorToken);
           }
         }
@@ -3486,10 +4456,7 @@
         const response = await fetch(finalUrl, opts);
         const data = await response.json();
         if (response.status === 401 && retryAuth && isTutorApiUrl(url)) {
-          state.tutorToken = '';
-          try { sessionStorage.removeItem('maestro.tutor_token'); } catch (_err) {}
-          await ensureTutorToken();
-          return fetchJson(url, options, false);
+          clearTutorAuthentication();
         }
         if (!response.ok) {
           throw new Error(data.detail || data.error || 'Request failed');
@@ -3598,8 +4565,7 @@
         const appSubtitle = t('app.subtitle');
         document.title = appTitle && appSubtitle ? `${appTitle} · ${appSubtitle}` : 'MAESTRO';
         if (!state.currentCartridge) set('#session-title', t('session_bar.choose_question'));
-        set('[data-level="sec3"]', t('sidebar.level_sec3'));
-        set('[data-level="sec4"]', t('sidebar.level_sec4'));
+        renderLevelTabs();
         set('#partner-bank-title', t('sidebar.bank_title'));
         set('#partner-showroom-title', t('partner.showroom_title'));
         set('#partner-flagship-btn', t('partner.flagship_btn'));
@@ -3614,6 +4580,24 @@
         renderProviderControls();
         set('[data-view="student"]', `🎓 ${t('session_bar.view_student')}`);
         set('[data-view="tutor"]', `📊 ${t('session_bar.view_tutor')}`);
+        set('#activity-library-toggle', t('activity_library.open'));
+        set('#activity-library-kicker', t('activity_library.kicker'));
+        set('#activity-library-title', t('activity_library.title'));
+        set('#activity-library-intro', t('activity_library.intro'));
+        set('#activity-library-close', t('activity_library.close'));
+        set('#activity-library-back', t('activity_library.back'));
+        set('#activity-library-guide', t('activity_library.guide'));
+        set('#activity-path-level', t('activity_library.path_level'));
+        set('#activity-path-topic', t('activity_library.path_topic'));
+        set('#activity-path-activity', t('activity_library.path_activity'));
+        set('#activity-library-owner-kicker', t('activity_library.owner_kicker'));
+        set('#activity-library-owner-title', t('activity_library.owner_title'));
+        set('#activity-library-owner-body', t('activity_library.owner_body'));
+        set('#activity-library-tutor', t('activity_library.owner_action'));
+        set('#tutor-observer-note', t('activity_library.tutor_observer'));
+        setAttr('#activity-library-search', 'placeholder', t('activity_library.search_placeholder'));
+        setAttr('#activity-path', 'aria-label', t('activity_library.path_label'));
+        setAttr('#activity-library-toggle', 'aria-label', t('activity_library.open'));
         set('#faq-btn', t('onboarding.faq_button'));
         set('#onboarding-kicker', t('onboarding.welcome_kicker'));
         set('#onboarding-title', t('onboarding.welcome_title'));
@@ -3701,6 +4685,8 @@
         updateKPIs();
         updatePauseUI();
         renderTutorSupport();
+        if (state.allQuestions.length) renderActivityLibrary();
+        updateActivityBreadcrumb();
         // Locale toggle reflection
         document.querySelectorAll('.locale-toggle-option').forEach(b => {
           b.classList.toggle('active', b.dataset.locale === state.locale);
@@ -3717,6 +4703,7 @@
           localStorage.setItem('maestro.locale.user_set', 'true');
         } catch {}
         await loadLocaleCatalog(next);
+        await loadActivityCatalog();
         // Re-fetch the active cartridge in the new locale, restarting the session.
         if (state.currentId) {
           await startQuestion(state.currentId);
@@ -3737,9 +4724,34 @@
         }
       }
 
+      async function loadActivityCatalog() {
+        const questions = await fetchJson('/api/cartridges');
+        state.allQuestions = Array.isArray(questions) ? questions : [];
+        const levels = activityLevels();
+        const params = new URLSearchParams(window.location.search);
+        const requestedLevel = params.get('level');
+        const current = findActivity(state.currentId);
+        if (current) {
+          state.currentLevel = current.level;
+          state.currentTopic = current.type;
+        } else if (!levels.includes(state.currentLevel)) {
+          state.currentLevel = levels.includes(requestedLevel) ? requestedLevel : levels[0] || null;
+        }
+        if (!state.activityLibraryLevel || !levels.includes(state.activityLibraryLevel)) {
+          state.activityLibraryLevel = state.currentLevel;
+        }
+        const topics = activityTopics(state.activityLibraryLevel);
+        if (!topics.includes(state.activityLibraryTopic)) state.activityLibraryTopic = topics[0] || null;
+        renderLevelTabs();
+        await loadQuestions({ autoStart: false });
+        renderActivityLibrary();
+        updateActivityBreadcrumb();
+        return state.allQuestions;
+      }
+
       async function loadQuestions(options = {}) {
         const { autoStart = true, preferredId = null } = options;
-        const questions = await fetchJson(`/api/cartridges?level=${state.currentLevel}`);
+        const questions = activitiesForLevel(state.currentLevel);
         state.questionCatalog = questions;
         state.questionIds = questions.map(question => question.id);
         filterQuestionList(els.questionSearch?.value || '');
@@ -3748,8 +4760,9 @@
           const params = new URLSearchParams(window.location.search);
           const requestedId = preferredId || params.get('q');
           const requestedSessionId = params.get('session_id');
-          const initialId = state.questionIds.includes(requestedId) ? requestedId : questions[0].id;
-          if (requestedSessionId) saveSessionId(initialId, requestedSessionId);
+          const requestedIsValid = state.questionIds.includes(requestedId);
+          const initialId = requestedIsValid ? requestedId : questions[0].id;
+          if (requestedSessionId && requestedIsValid) saveSessionId(initialId, requestedSessionId);
           await startQuestion(initialId);
         }
       }
@@ -3760,7 +4773,7 @@
       }
 
       function updateNavButtons() {
-        if (state.isPartner) {
+        if (state.isPartner || state.tutorView) {
           updateNavButtonsAsync();
           return;
         }
@@ -3781,6 +4794,17 @@
 
       async function startQuestion(id, options = {}) {
         const myToken = ++_activeRequestToken;
+        const activity = findActivity(id);
+        if (activity) {
+          state.currentLevel = activity.level;
+          state.currentTopic = activity.type;
+          state.activityLibraryLevel = activity.level;
+          state.activityLibraryTopic = activity.type;
+          state.questionCatalog = activitiesForLevel(activity.level);
+          state.questionIds = state.questionCatalog.map(question => question.id);
+          filterQuestionList(els.questionSearch?.value || '');
+          renderLevelTabs();
+        }
         state.currentId = id;
         state.selectedChoiceLetter = null;
         state.nextQuestionShown = false;
@@ -3791,11 +4815,13 @@
         updateSessionUrl(id, state.sessionId);
         state.paused = false;
         state.sessionTurns = 0;
+        state.studentHasResponded = false;
         state.staleTurns = 0;
         state.sessionAnalytics = null;
         state.conceptsLitThisSession = 0;
         state.lastLitCount = 0;
         setActiveQuestion(id);
+        updateActivityBreadcrumb();
         els.chatLog.innerHTML = '';
         hideTypingIndicator();
         setQuestionLoading(true);
@@ -3830,7 +4856,10 @@
           const fallbackNotice = cartridge.meta?.locale_fallback
             ? ` · ${t('main_panel.locale_fallback_notice')}`
             : '';
-          els.sessionMeta.textContent = `${qLabel} · ${cartridge.question_type} · ${cartridge.concept_tag || t('main_panel.session_meta_fallback')}${fallbackNotice}`;
+          const topic = cartridge.question_type
+            ? topicLabel(cartridge.question_type)
+            : t('main_panel.session_meta_fallback');
+          els.sessionMeta.textContent = `${qLabel} · ${topic} · ${cartridge.concept_tag || t('main_panel.session_meta_fallback')}${fallbackNotice}`;
         }
 
         // Show thinking indicator
@@ -3915,6 +4944,12 @@
           appendMessage('tip', t('main_panel.session_recycled_notice'));
         }
         appendMessage('assistant', intro.response);
+        try { localStorage.setItem('maestro.welcome_seen', 'true'); } catch (_err) {}
+        renderActivityLibrary();
+        if (intro.session_complete && !state.nextQuestionShown) {
+          state.nextQuestionShown = true;
+          showCompletionActions();
+        }
         } catch (error) {
           if (myToken !== _activeRequestToken) return;
           appendMessage('assistant', t('errors.load_failed_with_reason', { reason: error.message }));
@@ -3926,10 +4961,11 @@
       async function sendMessage() {
         const text = els.messageInput.value.trim();
         if (!text || !state.currentId) return;
-        if (state.paused) return;
+        if (state.paused || state.tutorView) return;
         const previousLit = state.lastLitCount || 0;
 
         appendMessage('user', text);
+        state.studentHasResponded = true;
         els.messageInput.value = '';
         els.sendBtn.disabled = true;
         showTypingIndicator();
@@ -3983,20 +5019,21 @@
           // Show next-question button when session is truly complete (reflections done)
           if (data.session_complete && !state.nextQuestionShown) {
             state.nextQuestionShown = true;
-            showNextQuestionButton();
+            showCompletionActions();
             if (state.trackerTab === 'history') loadSessionHistory();
           }
         } catch (error) {
           hideTypingIndicator();
           appendMessage('assistant', t('errors.request_failed_with_reason', { reason: error.message }));
         } finally {
-          els.sendBtn.disabled = state.paused;
-          if (!state.paused) els.messageInput.focus();
+          els.sendBtn.disabled = state.paused || state.tutorView;
+          if (!state.paused && !state.tutorView) els.messageInput.focus();
         }
       }
 
       async function resetCurrent() {
-        if (!state.currentId) return;
+        if (!state.currentId || state.tutorView) return;
+        if (hasActiveStudentWork() && !window.confirm(t('activity_library.restart_confirm'))) return;
         const freshSessionId = `session-${Date.now()}`;
         saveSessionId(state.currentId, freshSessionId);
         await startQuestion(state.currentId, { forceNew: true, sessionId: freshSessionId });
@@ -4129,7 +5166,7 @@
         url.searchParams.set('q', cartridgeId);
         url.searchParams.set('session_id', sessionId);
         url.searchParams.set('tutor', '1');
-        if (state.tutorToken) url.searchParams.set('tutor_token', state.tutorToken);
+        url.searchParams.delete('tutor_token');
         return `${url.pathname}${url.search}`;
       }
 
@@ -4242,8 +5279,10 @@
         if (els.tutorPauseBtn) {
           els.tutorPauseBtn.textContent = state.paused ? t('tutor_actions.resume') : t('tutor_actions.pause');
         }
-        if (els.sendBtn) els.sendBtn.disabled = state.paused;
-        if (els.messageInput) els.messageInput.disabled = state.paused;
+        const interactionDisabled = state.paused || state.tutorView;
+        if (els.sendBtn) els.sendBtn.disabled = interactionDisabled;
+        if (els.resetBtn) els.resetBtn.disabled = interactionDisabled;
+        if (els.messageInput) els.messageInput.disabled = interactionDisabled;
       }
 
       async function saveTutorNote() {
@@ -4277,12 +5316,15 @@
 
       async function exportTopicCsv() {
         try {
-          if (state.tutorAuthRequired && !state.tutorToken) await ensureTutorToken();
+          await ensureTutorToken();
           const url = `/api/tutor/topics?format=csv&limit=200&locale=${encodeURIComponent(state.locale)}`;
           const headers = { 'Accept-Language': state.locale };
-          if (state.tutorToken) headers['X-Maestro-Tutor-Token'] = state.tutorToken;
+          if (state.tutorAuthenticated && state.tutorToken) headers['X-Maestro-Tutor-Token'] = state.tutorToken;
           const response = await fetch(url, { headers });
-          if (response.status === 401) throw new Error('Tutor authentication required');
+          if (response.status === 401) {
+            clearTutorAuthentication();
+            throw new Error('Tutor authentication required');
+          }
           if (!response.ok) throw new Error('Topic export failed');
           const blob = await response.blob();
           const objectUrl = URL.createObjectURL(blob);
@@ -4568,8 +5610,8 @@
       }
 
       async function setTutorView(enabled) {
-        if (enabled && state.studentDeploy) {
-          try { await ensureTutorToken(); } catch (_err) { return; }
+        if (enabled) {
+          try { await ensureTutorToken(); } catch (_err) { return false; }
         }
         state.tutorView = Boolean(enabled);
         document.body.classList.toggle('tutor-view', state.tutorView);
@@ -4581,6 +5623,8 @@
           loadTutorDashboard();
           loadTutorSupport();
         }
+        updatePauseUI();
+        return true;
       }
 
       document.getElementById('view-toggle').addEventListener('click', (e) => {
@@ -4600,7 +5644,7 @@
       function isLocalOwner() {
         const host = String(window.location.hostname || '').toLowerCase();
         const loopback = host === '127.0.0.1' || host === 'localhost' || host === '::1';
-        return loopback && Boolean(state.tutorToken);
+        return loopback && state.tutorAuthenticated === true && Boolean(state.tutorToken);
       }
 
       function openOnboarding() {
@@ -4608,15 +5652,27 @@
         els.onboardingBackdrop.classList.add('open');
         els.onboardingBackdrop.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        window.setTimeout(() => els.onboardingEnter?.focus(), 0);
+        const dialog = els.onboardingBackdrop.querySelector('.onboarding-dialog');
+        if (dialog) dialog.scrollTop = 0;
+        window.setTimeout(() => dialog?.focus({ preventScroll: true }), 0);
       }
 
       function closeOnboarding() {
         if (!els.onboardingBackdrop) return;
         els.onboardingBackdrop.classList.remove('open');
         els.onboardingBackdrop.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
         try { localStorage.setItem('maestro.welcome_seen', 'true'); } catch (_err) {}
+        if (state.returnToLibraryAfterGuide) {
+          state.returnToLibraryAfterGuide = false;
+          openActivityLibrary({
+            required: state.activityLibraryRequired,
+            step: state.activityLibraryStep,
+            level: state.activityLibraryLevel,
+            topic: state.activityLibraryTopic,
+          });
+        } else {
+          document.body.style.overflow = '';
+        }
       }
 
       els.faqButton?.addEventListener('click', openOnboarding);
@@ -4631,6 +5687,78 @@
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && els.onboardingBackdrop?.classList.contains('open')) {
           closeOnboarding();
+        }
+      });
+
+      els.activityLibraryToggle?.addEventListener('click', () => openActivityLibrary());
+      els.activityLibraryClose?.addEventListener('click', () => closeActivityLibrary());
+      els.activityLibraryBack?.addEventListener('click', () => {
+        setActivityLibraryStep(state.activityLibraryStep === 'activity' ? 'topic' : 'level');
+      });
+      els.activityLibrarySearch?.addEventListener('input', renderActivityLibrary);
+      els.activityLibraryOptions?.addEventListener('click', async (event) => {
+        const level = event.target.closest('[data-library-level]');
+        if (level) {
+          state.activityLibraryLevel = level.dataset.libraryLevel;
+          state.activityLibraryTopic = activityTopics(state.activityLibraryLevel)[0] || null;
+          setActivityLibraryStep('topic');
+          return;
+        }
+        const topic = event.target.closest('[data-library-topic]');
+        if (topic) {
+          state.activityLibraryTopic = topic.dataset.libraryTopic;
+          setActivityLibraryStep('activity');
+          return;
+        }
+        const activity = event.target.closest('[data-activity-id]');
+        if (activity) await requestActivityChange(activity.dataset.activityId);
+      });
+      document.querySelectorAll('[data-library-jump]').forEach(button => {
+        button.addEventListener('click', () => {
+          const current = findActivity(state.currentId);
+          if (!els.activityLibraryBackdrop?.classList.contains('open')) {
+            openActivityLibrary({
+              step: button.dataset.libraryJump,
+              level: current?.level,
+              topic: current?.type,
+            });
+            return;
+          }
+          setActivityLibraryStep(button.dataset.libraryJump);
+        });
+      });
+      els.activityLibraryGuide?.addEventListener('click', () => {
+        state.returnToLibraryAfterGuide = true;
+        closeActivityLibrary({ force: true, preserveRequired: true, restoreFocus: false });
+        openOnboarding();
+      });
+      els.activityLibraryTutor?.addEventListener('click', async () => {
+        if (!isLocalOwner()) return;
+        const enabled = await setTutorView(true);
+        if (enabled) closeActivityLibrary({ force: true });
+      });
+      els.activityLibraryBackdrop?.addEventListener('click', event => {
+        if (event.target === els.activityLibraryBackdrop) closeActivityLibrary();
+      });
+      els.activityLibraryDialog?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeActivityLibrary();
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = [...els.activityLibraryDialog.querySelectorAll(
+          'button:not([disabled]):not([hidden]), input:not([disabled]):not([hidden]), [href], [tabindex]:not([tabindex="-1"])'
+        )].filter(node => node.offsetParent !== null);
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
         }
       });
 
@@ -4660,10 +5788,10 @@
         const tab = e.target.closest('.level-tab');
         if (!tab || tab.dataset.level === state.currentLevel) return;
         state.currentLevel = tab.dataset.level;
-        document.querySelectorAll('.level-tab').forEach(t => t.classList.toggle('active', t === tab));
-        syncLevelToUrl(state.currentLevel);
+        renderLevelTabs();
+        syncLevelToUrl(state.currentLevel, { clearActivity: true });
         if (els.questionSearch) els.questionSearch.value = '';
-        await loadQuestions();
+        await loadQuestions({ autoStart: false });
       });
 
       // Locale toggle
@@ -4678,7 +5806,7 @@
 
       // Question selector
       els.questionSelect.addEventListener('change', () => {
-        startQuestion(els.questionSelect.value);
+        requestActivityChange(els.questionSelect.value);
       });
 
       // Question search
@@ -4698,27 +5826,15 @@
       document.getElementById('partner-flagship-btn')?.addEventListener('click', async (e) => {
         const id = e.currentTarget.dataset.q;
         if (!id) return;
-        state.currentLevel = 'sec3';
-        document.querySelectorAll('.level-tab').forEach(tab => {
-          tab.classList.toggle('active', tab.dataset.level === 'sec3');
-        });
-        syncLevelToUrl('sec3');
-        if (els.questionSearch) els.questionSearch.value = '';
-        await loadQuestions({ autoStart: false, preferredId: id });
-        await startQuestion(id);
+        const activity = findActivity(id);
+        if (activity) await navigateToQuestion(id, activity.level);
       });
 
       document.getElementById('partner-sec4-btn')?.addEventListener('click', async (e) => {
         const id = e.currentTarget.dataset.q;
         if (!id) return;
-        state.currentLevel = 'sec4';
-        document.querySelectorAll('.level-tab').forEach(tab => {
-          tab.classList.toggle('active', tab.dataset.level === 'sec4');
-        });
-        syncLevelToUrl('sec4');
-        if (els.questionSearch) els.questionSearch.value = '';
-        await loadQuestions({ autoStart: false, preferredId: id });
-        await startQuestion(id);
+        const activity = findActivity(id);
+        if (activity) await navigateToQuestion(id, activity.level);
       });
 
       if (els.sidebarBackdrop) {
@@ -4738,7 +5854,7 @@
       function applyDeployModeFromUrl() {
         const params = new URLSearchParams(window.location.search);
         const level = params.get('level');
-        if (level === 'sec3' || level === 'sec4') state.currentLevel = level;
+        if (level) state.currentLevel = level;
         if (params.get('partner') === '1') {
           state.isPartner = true;
           document.body.classList.add('partner-view');
@@ -4751,35 +5867,43 @@
             state.locale = 'en';
           }
         }
-        if (params.get('tutor') === '1') {
-          setTutorView(true);
-        }
       }
 
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
         applyDeployModeFromUrl();
-        if (isLocalOwner()) document.body.classList.add('local-owner');
         // Load locale catalog FIRST so static chrome strings are correct.
         await loadLocaleCatalog(state.locale);
-        if (isLocalOwner()) {
-          let seen = false;
-          try { seen = localStorage.getItem('maestro.welcome_seen') === 'true'; } catch (_err) {}
-          if (!seen) window.setTimeout(openOnboarding, 350);
-        }
         try {
           await loadProviders();
           await loadHealth();
         } catch { /* health errors already handled in loadHealth */ }
-        const requestedQuestion = new URLSearchParams(window.location.search).get('q');
-        if (/^s4q/i.test(requestedQuestion || '')) state.currentLevel = 'sec4';
-        if (/^s3q/i.test(requestedQuestion || '')) state.currentLevel = 'sec3';
-        document.querySelectorAll('.level-tab').forEach(tab => {
-          tab.classList.toggle('active', tab.dataset.level === state.currentLevel);
-        });
-        loadQuestions().catch(error => {
+        try {
+          await loadActivityCatalog();
+        } catch (error) {
           appendMessage('assistant', t('errors.startup_failed_with_reason', { reason: error.message }));
-        });
+        }
+
+        if (state.tutorToken) await validateTutorToken();
+
+        let tutorEnabled = false;
+        if (state.requestedTutor) tutorEnabled = await setTutorView(true);
+
+        const params = new URLSearchParams(window.location.search);
+        const requestedQuestion = params.get('q');
+        const requestedActivity = findActivity(requestedQuestion);
+        if (requestedActivity) {
+          state.currentLevel = requestedActivity.level;
+          state.currentTopic = requestedActivity.type;
+          await loadQuestions({ autoStart: false, preferredId: requestedActivity.id });
+          const requestedSessionId = params.get('session_id');
+          if (requestedSessionId) saveSessionId(requestedActivity.id, requestedSessionId);
+          await startQuestion(requestedActivity.id);
+          return;
+        }
+
+        if (tutorEnabled) return;
+        openActivityLibrary({ required: true, step: 'level' });
       }
 
       init();

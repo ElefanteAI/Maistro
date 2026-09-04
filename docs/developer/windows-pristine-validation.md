@@ -14,6 +14,8 @@ Prove that a first-time Windows user can:
 - complete setup from a standard non-admin account without elevation
 - complete the install without manual repair
 - launch MAESTRO successfully
+- find and start an authored activity through Level → Topic → Activity
+- keep Student, authenticated Tutor, and Developer/provider surfaces isolated
 
 with logs saved for debugging.
 
@@ -32,7 +34,9 @@ Run the procedure separately on native x64 and native ARM64 Windows environments
 
 Run the `Windows installers` workflow manually on `main`. It builds one artifact on `windows-2022` x64 and one on `windows-11-arm` ARM64, executes the embedded `--self-test`, and emits a SHA-256 file beside each setup executable.
 
-- For a private partner test, leave `require_signing` disabled and `release_tag` blank. The artifacts are intentionally unsigned and Windows may require `More info` > `Run anyway`. This can prove first-install behavior, but it is not public-release evidence.
+The packaged self-test proves payload completeness plus installed launch and stop behavior on the native runner. It does not download the full local model, judge the browser journey, prove same-machine repair/uninstall, or replace a tutoring expert's review.
+
+- For a private partner test, leave `require_signing` disabled and `release_tag` blank. Set `partner_draft_tag` only when uploading to an existing GitHub draft; otherwise download the workflow artifacts directly. The builds are intentionally unsigned and Windows may require `More info` > `Run anyway`. This can prove first-install behavior, but it is not public-release evidence.
 - For public-release proof, enable `require_signing` and leave `release_tag` blank. The workflow then requires `WINDOWS_SIGNING_PFX_BASE64` and `WINDOWS_SIGNING_PFX_PASSWORD`, verifies both Authenticode signatures, and produces signed artifacts without publishing them. Use those exact signed artifacts for the final pristine-machine checks.
 - Supplying an existing `release_tag`, or triggering the workflow from a tag, also requires signing and attaches the builds to that release.
 
@@ -46,8 +50,13 @@ Run the `Windows installers` workflow manually on `main`. It builds one artifact
 6. Wait for the five install steps to finish.
 7. Confirm the browser opens or the launcher reports `MAESTRO is running`.
 8. Confirm the desktop and Start menu shortcuts launch the installed app.
-9. Rerun setup and confirm repair preserves `.env` and local session insight data.
-10. Uninstall from Windows Settings and confirm the app and shortcuts are removed while the Ollama model remains.
+9. In the Activity Library, choose Level → Topic → Activity and confirm that Student View excludes provider controls, answer-bearing data, the full concept graph, and Tutor analytics.
+10. After one student turn, use **Change activity** and confirm that leaving requires an explicit choice and the original work remains available through **Resume activity**.
+11. Complete or reopen a completed synthetic session and confirm the contextual completion actions match `docs/user/partner-expert-guide.md`.
+12. With valid Tutor authentication, open **Review as tutor** and confirm Tutor View observes the same session with its student composer and quick prompts disabled.
+13. Follow the [partner tutoring-expert procedure](../user/partner-expert-guide.md) on the exact candidate selected for partner review.
+14. Rerun setup and confirm repair preserves `.env` and local session insight data.
+15. Uninstall from Windows Settings and confirm the app and shortcuts are removed while the Ollama model remains.
 
 ## Files To Collect
 
@@ -59,7 +68,8 @@ Collect these files from `%LOCALAPPDATA%\Programs\Maestro` after the run:
 - `.maestro-installer-engine.log`
 - `.maestro-launch-status.txt`
 - `.maestro-launch.log`
-- `.env`
+
+Confirm that `.env` exists, but do not collect or upload it. If configuration context is required, record only a redacted provider/model summary with all credentials and the Tutor token omitted.
 
 If the install fails before launch, the first four files are still required.
 
@@ -71,9 +81,12 @@ The run passes if all of these are true:
 - installation, repair, and uninstall completed as the standard user without elevation
 - `.maestro-install-summary.txt` shows the installer checkpoints completed
 - `.maestro-launch-status.txt` shows `state=running`
-- MAESTRO is reachable at `http://localhost:3001`
+- the shared launcher opens MAESTRO at `http://127.0.0.1:3001`
 - local mode only: Ollama is reachable at `127.0.0.1:11434`
 - local mode only: the configured Ollama model is installed and verified before the launcher reports readiness
+- the Activity Library discovers the installed levels, topics, and activities without hardcoded question IDs
+- a student can start, change, resume, and complete an activity without seeing Tutor/Developer data
+- authenticated Tutor View observes the same synthetic session and cannot submit student evidence
 - the wrong-architecture installer refuses to proceed with a clear error
 - repair preserves `.env`
 - uninstall removes MAESTRO registration and shortcuts
@@ -101,9 +114,14 @@ Include:
 - the last 100 lines of `.maestro-install.log`
 - the last 100 lines of `.maestro-launch.log`
 - whether the local model was already present, missing, or still downloading
+- the role, level, topic, activity, exact steps, expected result, and observed result for a browser-journey failure
+
+Never attach `.env`, provider credentials, the Tutor token, or real student information.
 
 ## Why This Matters
 
 Prepared-machine validation is useful, but it does not prove first-run reliability.
 
 GitHub Actions additionally builds and executes `--self-test` on `windows-2022` x64 and `windows-11-arm` ARM64. That packaged self-test is a release gate, but it does not replace this pristine first-run test because CI does not download and run the full Ollama model installation path.
+
+Record CI, pristine-machine lifecycle, and tutoring-expert evaluation as three separate evidence lines. Passing one does not imply that either of the others passed.

@@ -81,9 +81,11 @@ Recommended workflow:
 2. Double-click it. For an unsigned private test, approve the SmartScreen warning; the supported setup does not request Administrator elevation.
 3. Wait for the progress window to complete all phases, including the large local model download.
 4. Let the launcher open MAESTRO in your browser.
-5. If you want a cloud provider, add the provider key in the in-app key modal after launch.
+5. Choose a level, a topic, and an authored activity in the Activity Library, then begin in Student View.
 6. Use the desktop or Start menu shortcut for later launches.
 7. When you are finished, choose **Stop MAESTRO** from the Start menu to close its local server and background processes.
+
+New installations use local Ollama mode. Cloud-provider keys are configured through the local environment or `.env` by a maintainer/developer; Student View does not collect or display provider credentials.
 
 For source-based development, clone or unzip the repository and run `install.bat`; use `start.bat` later.
 
@@ -175,13 +177,17 @@ install.bat
 
 ## In-App Product Guide
 
-After a local Windows launch, MAESTRO opens in Student View and offers a bilingual product guide. The same guide remains available from the session bar. It covers the learning loop, Tutor View, measured evidence, persona probes, privacy, repair, Québec context, and product boundaries.
+After a local Windows launch without an explicit activity, **Choose where to begin** offers a short task-focused path through **Level → Topic → Activity**. It opens the selected activity in Student View without placing Tutor or Developer controls around the learner.
+
+The longer bilingual product guide is separate and remains available through **How Maestro works**. It covers the learning loop, Tutor View, measured evidence, persona probes, privacy, repair, Québec context, and product boundaries without blocking the first activity.
 
 ### Is local mode private?
 
 By default, the Ollama tutor runs on this computer through `127.0.0.1`. Active sessions live in server memory. Optional session-history snapshots contain counters, concept states, and content-free events; they do not contain student message text.
 
 If a tutor deliberately selects a cloud provider, prompts are sent to that provider under its terms. MAESTRO does not describe cloud mode as local.
+
+The browser presentation serves its bundled KaTeX, Fraunces, and Manrope assets from the local MAESTRO server; it does not contact a presentation CDN. Their license files are included with the installed assets. After the initial runtime/model installation, the default Ollama learning path can render its interface and tutor locally. Selecting a configured cloud provider remains an explicit networked mode governed by that provider's terms.
 
 ### Why does the first install take time?
 
@@ -203,7 +209,7 @@ MAESTRO classifies the learner's move, verifies it against authored evidence, ad
 
 ### What does Tutor View explain?
 
-On a local owner launch, use the Student / Tutor switch in the session bar. The MAESTRO Lens reads the authenticated, transcript-free session snapshot and explains three things:
+An authenticated local owner sees **Review as tutor**. Without a valid Tutor token, Tutor View is unavailable. The MAESTRO Lens observes the same transcript-free session snapshot and explains three things:
 
 1. what evidence the student showed in the latest turn
 2. why the current teaching move is appropriate
@@ -211,17 +217,17 @@ On a local owner launch, use the Student / Tutor switch in the session bar. The 
 
 Its operating recipe is deliberately simple: observe the learner's language, verify it against authored evidence, respond with one bounded move, and re-check the graph on the next turn. The model chooses the words; the concept graph owns the proof.
 
-Tutor View also includes live support signals, private notes, pause/resume, history, roster and topic rollups, and a local JSON report export. These signals support professional judgment; they are not grades or predictions about an individual student.
+Tutor View also includes live support signals, private notes, pause/resume, history, roster and topic rollups, and a local JSON report export. The learning composer and quick student prompts are disabled while observing as a tutor, so tutor actions cannot be mistaken for student evidence. These signals support professional judgment; they are not grades or predictions about an individual student.
 
 ### How were the guardrails tested?
 
-Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored steps, 47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction corpus. Across development, repeated automated sessions model low participation, typical progress, challenge-seeking, disengagement, persistent misconceptions, notation pressure, and answer fishing. Patterns found in those sessions are used to iterate the evidence rules, scaffolds, engagement recovery, and answer-protection guardrails. Personas are test probes; they never label or predict a real student.
+The exact current English release evidence is maintained in [Current Development Work](../development/current-work.md), where generated gates can verify it. Across development, repeated automated sessions model low participation, typical progress, challenge-seeking, disengagement, persistent misconceptions, notation pressure, and answer fishing. Patterns found in those sessions are used to iterate the evidence rules, scaffolds, engagement recovery, and answer-protection guardrails. Personas are test probes; they never label or predict a real student.
 
 Historical L3/L4 persona artifacts that are stale are not presented as current certification.
 
 ### What does MAESTRO deliberately not do?
 
-MAESTRO does not assign school marks, archive chat transcripts, invent new exam problems, or replace a teacher. English is the current production slice. French requires qualified human review before a production claim, and mobile delivery remains future work.
+MAESTRO does not assign school marks, archive chat transcripts, invent new exam problems, manage courses or enrollment, or replace a teacher. English is the current production slice. French requires qualified human review before a production claim, and mobile delivery remains future work.
 
 ### What is the Québec connection?
 
@@ -332,33 +338,29 @@ npm start
 Expected server output includes:
 
 ```text
-Loaded 47 cartridges total
-MAESTRO running on http://localhost:3001
+Loaded <discovered count> cartridges total
+MAESTRO running on http://127.0.0.1:3001
 ```
 
 ## Verifying A Successful Install
 
 Browser check:
 
-- left column with Sec 3 and Sec 4 questions
-- center tutoring panel with problem text and chat
-- right concept tracker panel
+- an Activity Library that discovers available levels, topics, and activities
+- a focused Student View with the selected problem, diagram when present, Socratic conversation, current activity context, progress, and **Change activity**
+- no provider controls, answer-bearing data, full concept graph, or Tutor analytics in Student View
+- after at least one student turn, changing activities asks for confirmation and preserves that activity for later resume
+- after mastery, **Activity complete** offers **Choose another activity**, **Next in _topic_** when available, or an explicit **Explore _next level_** only at the catalog boundary
+
+An authenticated local owner can additionally use **Review as tutor** to observe the same synthetic session. Tutor View is not part of the unauthenticated student success check.
 
 Health endpoint:
 
 ```bash
-curl http://localhost:3001/api/health
+curl http://127.0.0.1:3001/api/health
 ```
 
-Expected fields include:
-
-```json
-{
-  "ok": true,
-  "cartridges_loaded": 47,
-  "provider": "ollama"
-}
-```
+Expected fields include `ok: true`, a positive `cartridges_loaded` count discovered from the installed bank, and `provider: "ollama"` for the default local path.
 
 If you are using a cloud provider, `provider` is `xai`, `deepseek`, `openai`, or `openrouter` instead.
 
@@ -413,16 +415,20 @@ ollama serve
 
 ### Port 3001 is already in use
 
-Windows PowerShell:
+For an installed Windows copy, open Start and choose **Stop MAESTRO**, wait for the success confirmation, then launch it again. Repair and uninstall call the same shutdown engine.
+
+For a source install:
 
 ```powershell
-Get-NetTCPConnection -LocalPort 3001 | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+py start.py --stop
 ```
 
-macOS and Linux:
+Then use `start.bat` on Windows or the platform launcher below. Do not force-stop an arbitrary process merely because it owns port 3001; the shared launcher records which MAESTRO processes it owns and leaves a pre-existing Ollama service alone.
+
+macOS and Linux source install:
 
 ```bash
-lsof -ti :3001 | xargs kill -9
+python3 start.py --stop
 ```
 
 ### MAESTRO opened, but an older launcher still showed an error
@@ -528,7 +534,7 @@ For a source install:
 py start.py --stop
 ```
 
-Successful shutdown is recorded as `state=stopped` in `.maestro-launch-status.txt`. If an old empty browser session reappears after reinstall, choose **New session** once to rotate away from the phantom snapshot.
+Successful shutdown is recorded as `state=stopped` in `.maestro-launch-status.txt`. If an old empty browser session reappears after reinstall, choose **Restart activity** once to rotate away from the phantom snapshot.
 
 ## Recommended Path Summary
 
@@ -539,7 +545,8 @@ Windows:
 3. For an unsigned private test, approve the SmartScreen warning. The supported setup does not request Administrator elevation.
 4. Wait for the progress window and model download.
 5. Let the browser open.
-6. Use the MAESTRO shortcut later; use Start > **Stop MAESTRO** when finished.
+6. Choose Level → Topic → Activity and begin in Student View.
+7. Use the MAESTRO shortcut later; use Start > **Stop MAESTRO** when finished.
 
 macOS and Linux:
 

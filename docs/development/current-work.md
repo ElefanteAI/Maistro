@@ -3,7 +3,8 @@
 > **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified:** 2026-08-19
+> **Last verified release evidence:** 2026-09-04
+> **Last verified local candidate:** 2026-09-04
 > **Branch:** `main`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
@@ -52,7 +53,9 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
-| Windows partner install | Native x64 installed payload launches on the partner machine; `/api/health` reports `47/47`, and a local lesson starts. Repair/uninstall and public signing remain unproven. |
+| Windows packaged lifecycle | The v6.9.1 native x64 and ARM64 workflow self-tests the packaged install, healthy launch, complete stop, payload count, port release, and PID cleanup. This is CI proof, not a full first-model-download, manual repair/uninstall, or signing result. |
+| Windows partner install | A native x64 payload previously launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. Same-machine repair/uninstall and trusted signing remain unproven. |
+| Guided activity journey | **Local source candidate green.** `47/47` activities across `2` discovered levels and `6` topics; UI, privacy, localization, runtime, responsive-browser, focus, reduced-motion, and offline-asset checks passed. Native Windows and partner proof remain pending. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -88,26 +91,43 @@ These counts come from current generated JSON and verifiers. Do not copy older c
 
 ## Active priority
 
-Close the Windows partner experience around the now-working local runtime. The installed x64 payload launches, loads all 47 cartridges, and starts a lesson. Ship the refined guided installer/onboarding candidate, then repeat same-machine repair and uninstall. Trusted signing remains a separate public-release gate.
+Publish and evaluate one understandable path through the existing tutor:
 
-The experience is now one path: phase-aware install, automatic browser launch, bilingual local/privacy guide, Student/Tutor switch, and the MAESTRO Lens. The Lens explains observed evidence, the reason for the teaching move, and what to watch next from server-owned, transcript-free session insights. Its signals are not grades.
+```text
+Activity Library → Student learning → contextual completion → authenticated Tutor debrief
+```
+
+Falsifiable hypothesis: users fail to discover how to begin or change an activity because selection is structurally absent from Student View and the long first-run guide prioritizes explanation over the first task. A short, student-safe Activity Library plus an always-findable **Change activity** action will make selection evident without exposing Tutor/Developer data or changing the tutoring engine.
+
+The library must discover levels and topics from current cartridge metadata. MAESTRO has authored levels, topics, and activities—not courses. The change must not introduce an LMS, gradebook, placement system, generated problem bank, or question-specific production logic.
+
+Local source acceptance is recorded for all of these behaviors:
+
+- a fresh user can choose Level → Topic → Activity and start without technical help;
+- every installed activity remains reachable through dynamically discovered metadata;
+- Student View retains the problem, diagram, Socratic conversation, current location, simple progress, and **Change activity**, while provider controls, answer-bearing data, the full concept graph, and Tutor analytics remain absent;
+- after a student turn, leaving active work requires an explicit choice and keeps that work ready to resume; completion always offers **Choose another activity**, offers **Next in _topic_** when available, and offers **Explore _next level_** only at a catalog boundary;
+- Tutor View remains authenticated and explains the same session through transcript-free server evidence; Tutor actions never count as student evidence;
+- English and French UI structures remain paired, while only English may carry a production-readiness claim;
+- keyboard, focus, contrast, reduced-motion, responsive, and offline-asset checks pass;
+- the partner expert procedure in `docs/user/partner-expert-guide.md` matches the tested candidate.
 
 After Windows distribution is closed, return to shared Sec3/Sec4 tutoring-system work. Mobile remains parked.
 
 ## Exact resume point
 
-Production English remains active. Current bank evidence remains 47/47 L0, 47/47 L1, 47/47 L2, and 300/300 fixed desktop-model interactions, with zero current L3/L4 failures. Stale persona history is diagnostic only.
+The guided activity journey is implemented against the existing `/api/cartridges`, student session, and authenticated Tutor contracts. Focused automated and browser checks are green, and the partner procedure matches the tested source candidate.
 
-The first real partner installation now succeeds. The payload contains `student-engine`; native packaging gates installed-file completeness and an actual installed launch; health reports all 47 cartridges; and a local lesson begins. A planned second launch now treats a healthy replacement server PID as a clean handoff, preventing the old false crash dialog.
-
-Next: use the newly generated private x64 setup, confirm guided phases, automatic launch, Student/Tutor switch, and MAESTRO Lens, then run repair and uninstall while preserving `.env` and optional counter-only session insights. Do not describe the unsigned candidate as a public release.
+Next: rerun the complete gate, commit the hash-only reassessment and production pointer, and push the exact v6.10.0 source commit. Then build a private Windows candidate from that commit. On the exact candidate, complete install, launch, stop, relaunch, same-machine repair, uninstall, and partner expert evaluation. Do not describe an unsigned candidate as a public release.
 
 ## Live blockers
 
+- The updated packaged Windows x64/ARM64 candidate has not yet completed its native self-tests.
+- The tutoring-expert partner evaluation has not yet run against the exact candidate.
 - Same-machine repair/uninstall of the refined candidate is still required.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
-- Gemma 3n E2B remains the desktop default: 300/300, zero hard failures, 5.93% model-involved fallback; median English latency 5.951 s, p95 12.654 s.
+- Gemma 3n E2B remains the desktop default: 300/300, zero hard failures, 5.93% model-involved fallback; median latency 6.260 s, p95 18.205 s.
 
 ## Stop conditions
 
@@ -140,5 +160,16 @@ git diff --check
 ```
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
+
+Guided-journey proof status: **LOCAL RELEASE GATES GREEN; WINDOWS/PARTNER PENDING**.
+
+- `npm run verify:ui`: `328` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
+- `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
+- Browser procedure: inspected fresh Student, active Student, completion, reload/resume, authenticated Tutor, invalid-token Tutor, and Developer views at `1440×1000`, `1024×1000`, and `390×844`; no horizontal overflow or console errors were observed.
+- Completion procedure: an interior activity offered **Next in topic** plus **Choose another**; the final Secondary 3 activity offered **Explore Secondary 4** only at the level boundary; completed work resumed after reload.
+- Accessibility/offline procedure: initial dialog focus and required-dialog Escape behavior passed; controls remain native semantic buttons with a focus trap and visible focus styles; reduced-motion CSS disables transitions/animations; all `15` inspected page assets were local, with no third-party request.
+- Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
+- Model evidence: zero-inference reassessment reused all `300` responses with no replay from clean commit `ad7aabff9dac1dbac233a63750fec0bbd0aa6ca1`; runtime SHA-256 `16318f1db84fb537fbf61e85ed9a1bb7bd21dae115ba3358af9c96a2c1c47024`; artifact SHA-256 `a2ba9f2597498881e95136768ec50c453564d695fd424bc64ed21ff54b903d4d`.
+- Distribution proof remains pending until the exact v6.10.0 commit has a native Windows workflow URL or run identifier and the resulting candidate completes the partner procedure.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.

@@ -124,7 +124,8 @@ log ""
 log "## 2. index.html — API key modal must NOT appear"
 HTML_STUDENT="$(mktemp)"
 HTML_PARTNER_FILE="$(mktemp)"
-trap 'rm -f "$HTML_STUDENT" "$HTML_PARTNER_FILE"' EXIT
+BOOTSTRAP_BODY="$(mktemp)"
+trap 'rm -f "$HTML_STUDENT" "$HTML_PARTNER_FILE" "$BOOTSTRAP_BODY"' EXIT
 curl -sf "${STUDENT_URL}" -o "$HTML_STUDENT"
 curl -sf "${LAUNCH_URL}" -o "$HTML_PARTNER_FILE"
 log "Fetched student HTML: $(wc -c < "$HTML_STUDENT" | tr -d ' ') bytes"
@@ -178,11 +179,21 @@ else
   PROMPT_OK=1
 fi
 if html_has "$HTML_STUDENT" '/api/bootstrap/pilot'; then
-  echo "OK: pilot tutor bootstrap present" | tee -a "$REPORT"
-  BOOT_OK=1
-else
-  echo "FAIL: pilot bootstrap missing" | tee -a "$REPORT"
+  echo "FAIL: obsolete tutor bootstrap still present" | tee -a "$REPORT"
   BOOT_OK=0
+else
+  echo "OK: no tutor-token bootstrap in served HTML" | tee -a "$REPORT"
+  BOOT_OK=1
+fi
+BOOTSTRAP_STATUS="$(curl -sS -o "$BOOTSTRAP_BODY" -w '%{http_code}' "${BASE}/api/bootstrap/pilot" || true)"
+if [[ "$BOOTSTRAP_STATUS" != "404" ]]; then
+  echo "FAIL: obsolete tutor bootstrap returned HTTP ${BOOTSTRAP_STATUS}" | tee -a "$REPORT"
+  BOOT_OK=0
+elif rg -qi 'tutor[_-]?token' "$BOOTSTRAP_BODY"; then
+  echo "FAIL: removed tutor bootstrap response contains token material" | tee -a "$REPORT"
+  BOOT_OK=0
+else
+  echo "OK: tutor bootstrap returns 404 without token material" | tee -a "$REPORT"
 fi
 log '```'
 
@@ -211,7 +222,7 @@ log '```'
 if [[ "${MODAL_DOM_OK:-0}" -eq 1 && "${MODAL_BTN_OK:-0}" -eq 1 && "${MODAL_GUARD_OK:-0}" -eq 1 \
   && "${MODAL_JS_OK:-0}" -eq 1 && "${MODAL_AUTO_OK:-0}" -eq 1 && "${DEPLOY_OK:-0}" -eq 1 \
   && "${PROMPT_OK:-0}" -eq 1 && "${BOOT_OK:-0}" -eq 1 ]]; then
-  pass "API_KEY_MODAL" "No API key modal + no tutor prompt + pilot bootstrap"
+  pass "API_KEY_MODAL" "No API key modal + no tutor prompt + no token bootstrap"
 else
   fail "API_KEY_MODAL" "Startup popup may still appear"
 fi

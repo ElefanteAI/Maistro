@@ -16,6 +16,29 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ## [Unreleased]
 
 
+## [6.10.0] — 2026-09-04
+
+### Added
+
+- Added a guided Activity Library that lets a student choose Level → Topic → Activity from installed cartridge metadata, start deliberately, change activities without losing work, and resume an existing session.
+- Added contextual completion choices: continue with the next activity in the topic, choose another activity, or explore the next level only at a catalog boundary.
+- Added a focused UI/runtime journey gate and an expert partner guide covering Windows installation, student scenarios, authenticated Tutor review, privacy checks, and useful evaluation feedback.
+- Bundled KaTeX and the product fonts locally so the learning interface remains complete without third-party web assets.
+
+### Changed
+
+- Separated Student, authenticated Tutor, and opt-in Developer surfaces so provider controls and tutor analytics do not compete with the learning journey.
+- Replaced hard-coded level assumptions in journey verification with discovery from the current cartridge catalog.
+- Stopped the Windows launcher from silently selecting a diagnostic activity when a local provider is configured; a fresh learner now begins in the Activity Library.
+
+### Fixed
+
+- Made Tutor mode fail closed: the UI enters Tutor View only after server validation, invalid tokens return to Student View, and tutor actions cannot create student evidence.
+- Removed the legacy unauthenticated pilot bootstrap response and redacted tutor credentials from launcher output, status files, warnings, and logs.
+- Fixed Tutor View overflow at tablet widths and preserved an accessible, reduced-motion, responsive selection journey from narrow mobile through desktop.
+- Bound private Windows draft uploads to the exact GitHub target commit before candidate publication.
+
+
 ## [6.9.1] — 2026-08-19
 
 ### Added

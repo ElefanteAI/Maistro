@@ -54,6 +54,7 @@ const env = {
   MAESTRO_BASE_URL: base,
   MAESTRO_STUDENT_OPENING: 'deterministic',
   MAESTRO_SESSION_INSIGHTS_ENABLED: 'true',
+  MAESTRO_TUTOR_TOKEN: 'runtime-contract-tutor-token',
 };
 const server = spawn(process.execPath, ['server.js'], { env, stdio: ['ignore', 'ignore', 'inherit'] });
 

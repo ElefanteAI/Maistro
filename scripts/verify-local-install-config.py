@@ -36,6 +36,23 @@ start = load_module("maestro_start_contract", ROOT / "start.py")
 
 assert start.DEFAULT_OLLAMA_MODEL == "gemma3n:e2b"
 
+owner_url = start.launch_url(
+    3001,
+    {
+        "DEEPSEEK_API_KEY": "configured-cloud-provider",
+        "MAESTRO_TUTOR_TOKEN": "owner token",
+    },
+)
+assert owner_url.startswith("http://127.0.0.1:3001/?")
+assert "tutor_token=owner%20token" in owner_url
+assert "partner=1" not in owner_url
+assert "q=s3q05" not in owner_url
+safe_owner_url = start.redact_launch_url(owner_url)
+expected_safe_owner_url = f"http://127.0.0.1:3001/?v={start.VERSION.replace('.', '')}"
+assert safe_owner_url == expected_safe_owner_url
+assert "owner" not in safe_owner_url
+assert "tutor_token" not in safe_owner_url
+
 with tempfile.TemporaryDirectory(prefix="maestro-local-install-") as temp_dir:
     env_path = Path(temp_dir) / ".env"
     install.ENV_PATH = env_path
@@ -58,4 +75,4 @@ with tempfile.TemporaryDirectory(prefix="maestro-local-install-") as temp_dir:
     assert existing_source == "existing .env"
     assert existing_config["OLLAMA_MODEL"] == "llama3.1:8b"
 
-print("LOCAL INSTALL CONFIG: GREEN (clean install uses Gemma; existing model override preserved)")
+print("LOCAL INSTALL CONFIG: GREEN (clean install uses Gemma; existing model override preserved; provider does not select UI mode; status URLs redact Tutor credentials)")

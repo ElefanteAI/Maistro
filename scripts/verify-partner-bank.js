@@ -17,7 +17,9 @@ async function fetchJson(path) {
 }
 
 async function main() {
-  const levels = ['sec3', 'sec4'];
+  const catalog = await fetchJson('/api/cartridges');
+  const levels = [...new Set(catalog.map(item => item.level).filter(Boolean))];
+  if (!levels.length) throw new Error('unfiltered cartridge catalog has no levels');
   const failures = [];
   let total = 0;
 

@@ -3,7 +3,7 @@
 > **Question answered:** What request and response contract does the shipped MAESTRO server expose?
 > **Authority:** Canonical shipped API contract
 
-Base URL: `http://localhost:3001`
+Base URL: `http://127.0.0.1:3001`
 
 All responses include `Cache-Control: no-store, no-cache, must-revalidate`.
 
@@ -346,7 +346,7 @@ Return the UI string catalog for one locale. Invalid locale returns `400`.
 
 ## GET /api/cartridges
 
-List all cartridges. Optional query params: `?level=sec3|sec4&locale=fr`
+List all cartridges. Optional query params: `?level=<discovered-level>&locale=fr` (for example, `level=sec3`). Obtain level values from the unfiltered response; they are not a fixed API enum.
 
 Production-excluded cartridges are omitted from this list. There are no default exclusions after the S4Q07 source correction; set `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES` explicitly only for a known unresolved source or production-risk override.
 
@@ -541,7 +541,7 @@ Production-excluded cartridges return `404`.
 The response includes a celebration/completion message and `session_complete:true`. Reflection is optional, not a required extra turn.
 
 **When `session_complete: true`:**
-The session is finished. The "Next Question" button appears in the UI.
+The activity is finished. The UI offers contextual choices: another activity, the next activity in the same topic when one exists, and the next level only at the catalog boundary.
 
 ---
 

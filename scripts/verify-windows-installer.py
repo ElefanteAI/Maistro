@@ -173,6 +173,8 @@ def main() -> int:
     require("require_signing" in workflow and "REQUIRE_SIGNING_INPUT" in workflow, "signed candidate gate missing")
     require("partner_draft_tag" in workflow, "private partner draft delivery input missing")
     require("Unsigned installers may only be attached to a private draft release" in workflow, "unsigned partner delivery must fail closed outside draft releases")
+    require("EXPECTED_TARGET_SHA" in workflow and "release.targetCommitish" in workflow, "partner draft delivery is not bound to the exact workflow commit")
+    require("draftTargetSha -ne $env:EXPECTED_TARGET_SHA" in workflow, "partner draft target mismatch does not fail closed")
     require("inputs.partner_draft_tag == ''" in workflow, "private partner delivery must bypass temporary artifact storage")
     signing = (WINDOWS / "sign.ps1").read_text(encoding="utf-8")
     require("RequireSignature" in signing and "signtool" in signing, "tagged release signing must fail closed")

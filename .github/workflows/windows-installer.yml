@@ -33,6 +33,9 @@ on:
       - "install.py"
       - "start.py"
       - "server.js"
+      - "public/**"
+      - "data/i18n/ui/**"
+      - "scripts/verify-ui-journey.js"
       - "package.json"
       - "package-lock.json"
   push:
@@ -49,6 +52,9 @@ on:
       - "install.py"
       - "start.py"
       - "server.js"
+      - "public/**"
+      - "data/i18n/ui/**"
+      - "scripts/verify-ui-journey.js"
       - "package.json"
       - "package-lock.json"
 
@@ -182,9 +188,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PARTNER_DRAFT_TAG: ${{ inputs.partner_draft_tag }}
+          EXPECTED_TARGET_SHA: ${{ github.sha }}
         run: |
-          $isDraft = gh release view $env:PARTNER_DRAFT_TAG --json isDraft --jq '.isDraft'
-          if ($isDraft -ne 'true') { throw "Unsigned installers may only be attached to a private draft release" }
+          $release = gh release view $env:PARTNER_DRAFT_TAG --json isDraft,targetCommitish | ConvertFrom-Json
+          if (-not $release.isDraft) { throw "Unsigned installers may only be attached to a private draft release" }
+          $draftTargetSha = (git rev-parse "$($release.targetCommitish)^{commit}").Trim()
+          if ($LASTEXITCODE -ne 0) { throw "Could not resolve partner draft target $($release.targetCommitish)" }
+          if ($draftTargetSha -ne $env:EXPECTED_TARGET_SHA) {
+            throw "Partner draft targets $draftTargetSha, but this workflow is building $($env:EXPECTED_TARGET_SHA)"
+          }
           gh release upload $env:PARTNER_DRAFT_TAG $env:MAESTRO_SETUP "$env:MAESTRO_SETUP.sha256" --clobber
 
       - name: Publish verified PR installer to draft release

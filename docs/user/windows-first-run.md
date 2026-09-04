@@ -14,20 +14,24 @@ For a public signed release:
 3. Double-click the downloaded setup.
 4. Keep the MAESTRO progress window open. It explains each phase; the approximately 5.6 GB model download is the longest stage.
 5. MAESTRO opens in your browser when installation is complete—no separate launch step.
-6. Read the welcome guide, begin in Student View, then use the Student / Tutor switch to open the MAESTRO Lens.
-7. If you want cloud mode, use the in-app provider/key modal after launch.
+6. On **Choose where to begin**, select a level, a topic, and an authored activity, then begin in Student View.
+7. If you were given authenticated Tutor access, review that same synthetic session in Tutor View after the student run.
 
 That is the full first-run process.
 
-## Private partner test
+New installations use the local Ollama tutor by default. Cloud-provider configuration is a maintainer/developer operation through the local `.env`; Student View does not request or display provider keys.
 
-The current v6.9.1 partner-test installer is intentionally unsigned. Receive the setup directly from the MAESTRO maintainer. Most Intel/AMD Windows laptops use `Maestro-6.9.1-Windows-x64-Setup.exe`; Snapdragon Windows laptops use the ARM64 setup.
+## Private Partner Test
+
+Receive the exact candidate and SHA-256 checksum from the MAESTRO maintainer. Most Intel/AMD Windows laptops use the x64 setup; Snapdragon Windows laptops use the ARM64 setup. The filename identifies the candidate version and architecture.
 
 1. Double-click the setup.
 2. If Windows displays `Windows protected your PC`, click `More info`, then `Run anyway`.
 3. Keep the progress window open until MAESTRO opens in the browser.
 
 The extra Windows warning is expected for this private unsigned test. It is not acceptable for the later public release, which still requires trusted code signing. The first installation needs a reliable internet connection for Ollama and the approximately 5.6 GB local model, plus at least 15 GB of free disk space.
+
+Tutoring experts should continue with the [Partner Tutoring-Expert Guide](partner-expert-guide.md), which separates software checks from pedagogical evaluation and provides a safe report template.
 
 ## No Administrator access required
 
@@ -65,15 +69,21 @@ The launcher also blocks local mode until the configured model is ready.
 
 ## The guided first experience
 
-The installer pairs every technical phase with a short explanation of what is happening: preparing the private classroom, installing the local AI runtime, downloading the model, verifying the payload, and opening MAESTRO. The longest download includes light Italian humour, but the status and logs remain exact.
+The installer pairs every technical phase with a short explanation of what is happening: preparing the local tutoring runtime, installing the local AI runtime, downloading the model, verifying the payload, and opening MAESTRO. The longest download includes light Italian humour, but the status and logs remain exact.
+
+Local Ollama keeps tutoring prompts on this computer by default. The browser also serves its bundled KaTeX, Fraunces, and Manrope assets from the local MAESTRO server, with their license files included in the installation. After the first runtime/model installation, the default learning path does not require a presentation CDN. A deliberately configured cloud tutor remains a networked mode under that provider's terms.
 
 When an older MAESTRO is present, setup checks the registered install location and the current payload folder, runs the same complete shutdown available to the user, then repairs the same user-owned installation. It closes the MAESTRO launcher and local server, plus the Ollama service only when MAESTRO started and recorded it. It preserves `.env` and counter-only session summaries. No Administrator password is required.
 
-After launch, the bilingual product guide explains the disciplined turn loop, local privacy, the cartridge/graph architecture, current test evidence, persona probes, repair and phantom-session recovery, the Québec education context, product limits, and how Student View, Tutor View, and report export fit together.
+After launch, a short guided entry takes the learner through **Level → Topic → Activity**. Levels, topics, and activities come from the installed cartridge bank rather than a hardcoded course list. MAESTRO does not model courses, enrollment, grades, or placement.
+
+The Activity Library leads into a focused Student View containing the problem, source diagram when present, Socratic conversation, current activity context, simple progress, and an always-findable **Change activity** action. Changing active work requires an explicit choice. Completion offers contextual next actions rather than silently moving the learner to another level.
+
+Detailed material about the turn loop, local privacy, cartridge/graph architecture, evidence, repair, Québec context, and product limits remains available through the non-blocking product guide.
 
 The setup itself uses a minimalist MAESTRO design: a small geometric mark, a six-stage rail, precise status copy, and one calm content area. The footer identifies `© 2026 LUMIA&SUBIABRE`.
 
-Tutor View is designed for professional interpretation. Its MAESTRO Lens explains the latest turn as:
+Authenticated Tutor View is designed for professional interpretation after or alongside a learner session. Its MAESTRO Lens explains the latest turn as:
 
 - what the student demonstrated
 - why MAESTRO chose the teaching move
@@ -81,7 +91,9 @@ Tutor View is designed for professional interpretation. Its MAESTRO Lens explain
 
 The Lens comes from the authenticated, transcript-free session snapshot. It never converts its counters into a school mark.
 
-If the browser is recycling an empty session from an earlier build, MAESTRO rotates to a fresh session and removes only that empty snapshot. A deliberate restart is always available through **New session**.
+Provider controls, answer-bearing data, the full concept graph, and Tutor analytics are not part of Student View.
+
+If the browser is recycling an empty session from an earlier build, MAESTRO rotates to a fresh session and removes only that empty snapshot. A deliberate restart is always available through **Restart activity**.
 
 ## Files that show progress
 
@@ -101,11 +113,15 @@ If the window disappears or closes, these files are the source of truth.
 
 The install succeeded when:
 
-- the browser opens to `http://localhost:3001`
-- the browser opens automatically and the launcher says MAESTRO is running
+- the browser opens to `http://127.0.0.1:3001`
+- the launcher says MAESTRO is running
 - `.env` exists in the project root
 - `.maestro-install-summary.txt` shows the installer phases completed
 - `.maestro-launch-status.txt` shows `state=running`
+- the Activity Library can open an authored activity through Level → Topic → Activity
+- Student View shows the learning workspace without Tutor/Developer controls
+
+If authenticated Tutor access was supplied for the test, success also includes opening the MAESTRO Lens for the same synthetic session. This optional expert check is not required for an ordinary student installation.
 
 ## If something goes wrong
 

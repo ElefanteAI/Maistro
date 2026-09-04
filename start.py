@@ -27,7 +27,7 @@ PACKAGED_SETUP_PATH = SCRIPT_DIR / "Maestro Setup.exe"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "6.9.1"
+VERSION = "6.10.0"
 DEFAULT_PORT = 3001
 DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
 VALID_PROVIDERS = set(PROVIDERS)
@@ -205,9 +205,28 @@ def launch_url(port: int, env_values: Dict[str, str]) -> str:
     tutor_token = env_values.get("MAESTRO_TUTOR_TOKEN", "").strip()
     if tutor_token:
         params.append(f"tutor_token={urllib.parse.quote(tutor_token, safe='')}")
-    if has_real_key(env_values.get("DEEPSEEK_API_KEY", "")):
-        return f"{base}/?partner=1&q=s3q05&{'&'.join(params)}"
     return f"{base}/?{'&'.join(params)}"
+
+
+def redact_launch_url(url: str) -> str:
+    """Return a browser URL that is safe to print, log, or attach to a report."""
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        safe_query = urllib.parse.urlencode(
+            [
+                (key, value)
+                for key, value in urllib.parse.parse_qsl(
+                    parsed.query,
+                    keep_blank_values=True,
+                )
+                if key.lower() != "tutor_token"
+            ]
+        )
+        return urllib.parse.urlunsplit(
+            (parsed.scheme, parsed.netloc, parsed.path, safe_query, parsed.fragment)
+        )
+    except (TypeError, ValueError):
+        return re.sub(r"([?&])tutor_token=[^&#]*&?", r"\1", str(url)).rstrip("?&")
 
 
 def parse_port(raw_value: Optional[str]) -> int:
@@ -604,8 +623,9 @@ def wait_for_server(
 
 
 def open_browser(url: str) -> bool:
+    safe_url = redact_launch_url(url)
     if os.environ.get("MAESTRO_SUPPRESS_BROWSER") == "1":
-        append_log(f"Browser launch suppressed for automated verification: {url}")
+        append_log(f"Browser launch suppressed for automated verification: {safe_url}")
         return True
     try:
         if webbrowser.open(url, new=2):
@@ -618,7 +638,7 @@ def open_browser(url: str) -> bool:
             return True
         except Exception as exc:
             append_log(f"Windows browser fallback failed: {exc}")
-    warn(f"Could not open the browser automatically. Open {url} yourself.")
+    warn(f"Could not open the browser automatically. Open {safe_url} yourself.")
     return False
 
 
@@ -686,25 +706,33 @@ def start_server(port: int, env_values: Dict[str, str]) -> int:
 
     SERVER_PID_PATH.write_text(f"{process.pid}\n", encoding="utf-8")
     try:
-        url = launch_url(port, env_values)
         ready, failure = wait_for_server(port, process)
         if not ready:
             warn("MAESTRO server did not start.")
             if failure:
                 warn(failure)
-            write_launch_status("server", "blocked", failure or f"could not start {url}")
+            write_launch_status(
+                "server",
+                "blocked",
+                failure or f"could not start http://127.0.0.1:{port}",
+            )
             stop_process(process)
             return process.returncode if process.returncode not in (None, 0) else 1
 
+        # The server may generate and persist a tutor token during first boot.
+        # Reload .env only after readiness so the authenticated owner controls are
+        # available immediately without coupling provider choice to partner mode.
+        url = launch_url(port, load_env())
+        safe_url = redact_launch_url(url)
         if not open_browser(url):
-            details = f"browser did not open automatically; open {url}"
+            details = f"browser did not open automatically; open {safe_url}"
             write_launch_status("browser", "blocked", details)
             stop_process(process)
             return 1
 
         print()
-        ok(f"MAESTRO is running at {url}")
-        write_launch_status("server", "running", url)
+        ok(f"MAESTRO is running at {safe_url}")
+        write_launch_status("server", "running", safe_url)
         if os.environ.get("MAESTRO_EXIT_AFTER_READY") == "1":
             stop_process(process)
             return 0

@@ -2031,19 +2031,6 @@ app.post('/api/settings/apikey', async (req, res) => {
   res.json({ ok: true, provider, model: providerModel(provider), label: providerLabel(provider) });
 });
 
-function isLocalPilotRequest(req) {
-  const host = String(req.hostname || '').toLowerCase();
-  return host === '127.0.0.1' || host === 'localhost' || host === '::1';
-}
-
-// Local pilot only: supply tutor token from .env so the UI never prompts on launch.
-app.get('/api/bootstrap/pilot', (req, res) => {
-  if (!isLocalPilotRequest(req)) {
-    return res.status(404).json({ error: 'not_found' });
-  }
-  return res.json({ pilot: true, tutor_token: ensureTutorToken() });
-});
-
 // Validate tutor token for Tutor View (does not return the token).
 app.post('/api/settings/tutor-token', (req, res) => {
   const { token } = req.body || {};
