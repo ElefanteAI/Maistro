@@ -2695,6 +2695,154 @@
         display: flex !important;
       }
 
+      /* ── Tutor password gate ──────────────────────────────── */
+      .tutor-password-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 4300;
+        display: none;
+        place-items: center;
+        padding: 20px;
+        background:
+          radial-gradient(circle at 50% 22%, rgba(217, 177, 79, 0.18), transparent 34%),
+          rgba(8, 34, 29, 0.82);
+        backdrop-filter: blur(10px);
+      }
+      .tutor-password-backdrop.open { display: grid; }
+      .tutor-password-dialog {
+        width: min(430px, calc(100vw - 32px));
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 22px;
+        background: #fbfaf5;
+        color: #17211d;
+        box-shadow: 0 30px 90px rgba(2, 20, 16, 0.46);
+      }
+      .tutor-password-dialog.invalid {
+        animation: tutor-password-shake 0.28s ease both;
+      }
+      @keyframes tutor-password-shake {
+        0%, 100% { transform: translateX(0); }
+        30% { transform: translateX(-7px); }
+        65% { transform: translateX(6px); }
+      }
+      .tutor-password-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 28px 30px 25px;
+        color: #fffdf8;
+        background: linear-gradient(125deg, #0a594c, #117365);
+      }
+      .tutor-password-hero::after {
+        content: "";
+        position: absolute;
+        width: 155px;
+        height: 155px;
+        right: -66px;
+        bottom: -90px;
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        border-radius: 50%;
+      }
+      .tutor-password-mark {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 16px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 13px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #f0d47e;
+        font-size: 20px;
+        font-weight: 800;
+      }
+      .tutor-password-mark svg { width: 21px; height: 21px; }
+      .tutor-password-kicker {
+        color: rgba(255, 255, 255, 0.66);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .tutor-password-title {
+        margin: 7px 0 7px;
+        color: #fffdf8;
+        font: 650 30px/1.08 "Fraunces", Georgia, serif;
+        letter-spacing: -0.025em;
+      }
+      .tutor-password-intro {
+        max-width: 340px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .tutor-password-form {
+        display: grid;
+        gap: 12px;
+        padding: 25px 30px 28px;
+      }
+      .tutor-password-form label {
+        color: #3f4b44;
+        font-size: 11px;
+        font-weight: 800;
+      }
+      .tutor-password-input {
+        width: 100%;
+        min-height: 48px;
+        box-sizing: border-box;
+        padding: 11px 14px;
+        border: 1px solid rgba(20, 107, 98, 0.24);
+        border-radius: 11px;
+        outline: none;
+        background: #fff;
+        color: #17211d;
+        font: 700 17px/1 "Manrope", sans-serif;
+        letter-spacing: 0.16em;
+      }
+      .tutor-password-input:focus {
+        border-color: #146b62;
+        box-shadow: 0 0 0 4px rgba(20, 107, 98, 0.12);
+      }
+      .tutor-password-error {
+        min-height: 18px;
+        margin: 0;
+        color: #a34f2e;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+      }
+      .tutor-password-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 2px;
+      }
+      .tutor-password-actions button {
+        min-height: 42px;
+        padding: 10px 15px;
+        border: 1px solid rgba(20, 107, 98, 0.2);
+        border-radius: 999px;
+        background: #fff;
+        color: #146b62;
+        font: 750 11px/1 "Manrope", sans-serif;
+        cursor: pointer;
+      }
+      .tutor-password-actions button[type="submit"] {
+        border-color: #146b62;
+        background: #146b62;
+        color: #fff;
+      }
+      .tutor-password-actions button:hover { transform: translateY(-1px); }
+      @media (max-width: 520px) {
+        .tutor-password-backdrop { padding: 10px; }
+        .tutor-password-dialog { width: 100%; border-radius: 18px; }
+        .tutor-password-hero { padding: 24px 22px 22px; }
+        .tutor-password-form { padding: 22px; }
+        .tutor-password-actions { align-items: stretch; flex-direction: column-reverse; }
+        .tutor-password-actions button { width: 100%; }
+      }
+
       .guide-button {
         border: 1px solid rgba(20, 107, 98, 0.24);
         border-radius: 999px;
@@ -3135,6 +3283,34 @@
       </section>
     </div>
 
+    <div id="tutor-password-backdrop" class="tutor-password-backdrop" aria-hidden="true">
+      <section id="tutor-password-dialog" class="tutor-password-dialog" role="dialog" aria-modal="true"
+               aria-labelledby="tutor-password-title" aria-describedby="tutor-password-intro" tabindex="-1">
+        <header class="tutor-password-hero">
+          <div class="tutor-password-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="10" width="14" height="10" rx="3"></rect>
+              <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path>
+              <path d="M12 14v2.5"></path>
+            </svg>
+          </div>
+          <div id="tutor-password-kicker" class="tutor-password-kicker"></div>
+          <h2 id="tutor-password-title" class="tutor-password-title"></h2>
+          <p id="tutor-password-intro" class="tutor-password-intro"></p>
+        </header>
+        <form id="tutor-password-form" class="tutor-password-form" novalidate>
+          <label id="tutor-password-label" for="tutor-password-input"></label>
+          <input id="tutor-password-input" class="tutor-password-input" type="password"
+                 inputmode="numeric" autocomplete="current-password" required />
+          <p id="tutor-password-error" class="tutor-password-error" role="alert" aria-live="polite"></p>
+          <div class="tutor-password-actions">
+            <button type="button" id="tutor-password-cancel"></button>
+            <button type="submit" id="tutor-password-submit"></button>
+          </div>
+        </form>
+      </section>
+    </div>
+
     <div id="onboarding-backdrop" class="onboarding-backdrop" aria-hidden="true">
       <section class="onboarding-dialog" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" tabindex="-1">
         <header class="onboarding-hero">
@@ -3203,6 +3379,8 @@
     </div>
 
   <script>
+      const TUTOR_VIEW_PASSWORD = '1234';
+
       const state = {
         sessionId: `session-${Date.now()}`,
         studentId: (function () {
@@ -3355,6 +3533,13 @@
         activityLibraryGuide: document.getElementById('activity-library-guide'),
         activityLibraryOwner: document.getElementById('activity-library-owner'),
         activityLibraryTutor: document.getElementById('activity-library-tutor'),
+        tutorPasswordBackdrop: document.getElementById('tutor-password-backdrop'),
+        tutorPasswordDialog: document.getElementById('tutor-password-dialog'),
+        tutorPasswordForm: document.getElementById('tutor-password-form'),
+        tutorPasswordInput: document.getElementById('tutor-password-input'),
+        tutorPasswordError: document.getElementById('tutor-password-error'),
+        tutorPasswordCancel: document.getElementById('tutor-password-cancel'),
+        tutorPasswordSubmit: document.getElementById('tutor-password-submit'),
         lensEvidenceCard: document.getElementById('lens-evidence-card'),
         lensMoveCard: document.getElementById('lens-move-card'),
         lensWatchCard: document.getElementById('lens-watch-card'),
@@ -4595,6 +4780,13 @@
         set('#activity-library-owner-body', t('activity_library.owner_body'));
         set('#activity-library-tutor', t('activity_library.owner_action'));
         set('#tutor-observer-note', t('activity_library.tutor_observer'));
+        set('#tutor-password-kicker', t('tutor_access.kicker'));
+        set('#tutor-password-title', t('tutor_access.title'));
+        set('#tutor-password-intro', t('tutor_access.intro'));
+        set('#tutor-password-label', t('tutor_access.password_label'));
+        set('#tutor-password-cancel', t('tutor_access.cancel'));
+        set('#tutor-password-submit', t('tutor_access.submit'));
+        setAttr('#tutor-password-input', 'placeholder', t('tutor_access.password_placeholder'));
         setAttr('#activity-library-search', 'placeholder', t('activity_library.search_placeholder'));
         setAttr('#activity-path', 'aria-label', t('activity_library.path_label'));
         setAttr('#activity-library-toggle', 'aria-label', t('activity_library.open'));
@@ -5609,9 +5801,42 @@
         els.tutorPauseBtn.addEventListener('click', togglePause);
       }
 
+      let tutorPasswordResolver = null;
+      let tutorPasswordReturnFocus = null;
+
+      function closeTutorPasswordDialog(accepted = false) {
+        if (!els.tutorPasswordBackdrop?.classList.contains('open')) return;
+        els.tutorPasswordBackdrop.classList.remove('open');
+        els.tutorPasswordBackdrop.setAttribute('aria-hidden', 'true');
+        els.tutorPasswordDialog?.classList.remove('invalid');
+        if (els.tutorPasswordInput) els.tutorPasswordInput.value = '';
+        if (els.tutorPasswordError) els.tutorPasswordError.textContent = '';
+        const resolve = tutorPasswordResolver;
+        const returnFocus = tutorPasswordReturnFocus;
+        tutorPasswordResolver = null;
+        tutorPasswordReturnFocus = null;
+        resolve?.(accepted);
+        if (!accepted && returnFocus instanceof HTMLElement) returnFocus.focus({ preventScroll: true });
+      }
+
+      function requestTutorPassword() {
+        if (!els.tutorPasswordBackdrop || !els.tutorPasswordInput) return Promise.resolve(false);
+        if (tutorPasswordResolver) return Promise.resolve(false);
+        tutorPasswordReturnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        els.tutorPasswordBackdrop.classList.add('open');
+        els.tutorPasswordBackdrop.setAttribute('aria-hidden', 'false');
+        els.tutorPasswordError.textContent = '';
+        els.tutorPasswordInput.value = '';
+        return new Promise(resolve => {
+          tutorPasswordResolver = resolve;
+          requestAnimationFrame(() => els.tutorPasswordInput.focus({ preventScroll: true }));
+        });
+      }
+
       async function setTutorView(enabled) {
         if (enabled) {
           try { await ensureTutorToken(); } catch (_err) { return false; }
+          if (!await requestTutorPassword()) return false;
         }
         state.tutorView = Boolean(enabled);
         document.body.classList.toggle('tutor-view', state.tutorView);
@@ -5626,6 +5851,46 @@
         updatePauseUI();
         return true;
       }
+
+      els.tutorPasswordForm?.addEventListener('submit', event => {
+        event.preventDefault();
+        if (els.tutorPasswordInput.value !== TUTOR_VIEW_PASSWORD) {
+          els.tutorPasswordError.textContent = t('tutor_access.incorrect');
+          els.tutorPasswordDialog.classList.remove('invalid');
+          void els.tutorPasswordDialog.offsetWidth;
+          els.tutorPasswordDialog.classList.add('invalid');
+          els.tutorPasswordInput.select();
+          return;
+        }
+        closeTutorPasswordDialog(true);
+      });
+      els.tutorPasswordInput?.addEventListener('input', () => {
+        els.tutorPasswordError.textContent = '';
+        els.tutorPasswordDialog.classList.remove('invalid');
+      });
+      els.tutorPasswordCancel?.addEventListener('click', () => closeTutorPasswordDialog(false));
+      els.tutorPasswordBackdrop?.addEventListener('click', event => {
+        if (event.target === els.tutorPasswordBackdrop) closeTutorPasswordDialog(false);
+      });
+      els.tutorPasswordDialog?.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeTutorPasswordDialog(false);
+          return;
+        }
+        if (event.key !== 'Tab') return;
+        const focusable = [...els.tutorPasswordDialog.querySelectorAll('input, button:not([disabled])')];
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      });
 
       document.getElementById('view-toggle').addEventListener('click', (e) => {
         const btn = e.target.closest('.view-toggle-option');

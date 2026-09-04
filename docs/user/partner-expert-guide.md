@@ -12,7 +12,7 @@ Ask the maintainer for:
 - the exact Windows x64 or ARM64 setup file for the candidate;
 - its SHA-256 checksum;
 - confirmation that the build is signed or, for an authorized private prototype, that a SmartScreen warning is expected;
-- the Tutor View access method for this test.
+- the Tutor View access method for this test. For the authorized v6.10 partner flow, the Tutor password is `1234`.
 
 Use a standard Windows account, a reliable connection for the first local-model download, at least 15 GB of free disk space, and synthetic learner work rather than real student information. English is the active production slice. French may be checked for layout and navigation parity, but this test must not be reported as qualified French pedagogical review.
 
@@ -69,7 +69,7 @@ Use different activities where practical. Record the level, topic, and activity 
 
 ## Review as a Tutor
 
-Open the authenticated Tutor View for the synthetic session you just ran.
+Choose **Tutor** in the Student/Tutor switch, enter password `1234` in the popup, and open the authenticated Tutor View for the synthetic session you just ran. A wrong password or **Stay in Student View** must leave the student workspace unchanged.
 
 Check whether the MAESTRO Lens clearly explains:
 

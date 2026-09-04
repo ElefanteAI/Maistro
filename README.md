@@ -33,7 +33,7 @@ Use `bash start.sh` for later launches.
 
 1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
 2. Double-click the setup and keep its guided progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges. The supported setup is per-user and does not request Administrator elevation.
-3. MAESTRO opens automatically. Choose Level → Topic → Activity, learn in the focused Student View, and—when authenticated—use **Review as tutor** for the MAESTRO Lens.
+3. MAESTRO opens automatically. Choose Level → Topic → Activity and learn in Student View. On an authenticated local launch, choosing **Tutor** opens the password popup before the MAESTRO Lens.
 4. When finished, choose **Stop MAESTRO** from the Windows Start menu. Repair and uninstall use the same complete shutdown automatically.
 
 The repository `install.bat` path remains available for developers and source installs.

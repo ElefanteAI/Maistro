@@ -48,14 +48,14 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
 | L2 | `47/47` green; `188` executions, `582` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
-| English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
+| English production gate | Deterministic gates are green; the unchanged `300/300` Gemma responses still require a clean-runtime reassessment against the first committed v6.10.1 runtime before the production gate can turn green |
 | Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
 | Windows packaged lifecycle | v6.10.0 PR #14 workflow run `33919485011` passed native x64 and ARM64 packaged install, healthy launch, complete stop, payload count, port release, and PID cleanup. Its private unsigned draft contains both setups, checksums, and self-test reports, all targeting product commit `8642789159d7aa29376d02cae3aecbe9e8215ccb`. This is CI proof, not a full first-model-download, manual repair/uninstall, or signing result. |
 | Windows partner install | A prior native x64 payload launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. The v6.10.0 expert pass, same-machine repair/uninstall, and trusted signing remain unproven. |
-| Guided activity journey | **Source and native candidate green.** `47/47` activities across `2` discovered levels and `6` topics; UI, privacy, localization, runtime, responsive-browser, focus, reduced-motion, offline-asset, and native x64/ARM64 workflow checks passed. Partner expert proof remains pending. |
+| Guided activity journey | **v6.10.0 source and native candidate green; v6.10.1 correction under release verification.** The Tutor password popup passed focused English/French desktop and narrow-browser checks. Clean-runtime evidence and native Windows checks remain pending for the corrective candidate. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -118,13 +118,14 @@ After Windows distribution is closed, return to shared Sec3/Sec4 tutoring-system
 
 The guided activity journey is implemented against the existing `/api/cartridges`, student session, and authenticated Tutor contracts. Focused automated and browser checks are green, and the partner procedure matches the tested source candidate.
 
-The v6.10.0 source and partner guide are published on `main` through PR #14 at merge commit `3b06b9733b5e9548aff1d6466244cfad91e21e9d`. All PR checks passed. The private unsigned Windows draft `windows-installer-pr-14` contains six assets produced by workflow run `33919485011`; it targets product commit `8642789159d7aa29376d02cae3aecbe9e8215ccb`, whose tree is the published merge tree.
+The v6.10.0 source and partner guide are published on `main` through PR #14. A corrective v6.10.1 branch now adds only the requested Tutor-password interaction layer: choosing Tutor opens the popup, a wrong password or cancel stays in Student View, and a correct password opens the already token-authenticated Tutor View.
 
-Next: give the partner the matching x64 setup plus `.sha256` file and `docs/user/partner-expert-guide.md`. On that exact candidate, complete install, launch, stop, relaunch, same-machine repair, uninstall, and tutoring-expert evaluation. Do not describe the unsigned candidate as a public release.
+Next: commit the v6.10.1 runtime, perform the zero-inference clean reassessment of the unchanged `300/300` responses, rerun the complete gate, and publish a replacement private Windows candidate through a pull request. Only then give the partner the matching x64 setup, `.sha256` file, and guide. Do not describe an unsigned candidate as a public release.
 
 ## Live blockers
 
 - The tutoring-expert partner evaluation has not yet run against the exact candidate.
+- The v6.10.1 password-popup candidate has not yet completed clean-runtime evidence binding or native x64/ARM64 workflow checks.
 - Same-machine repair/uninstall of the refined candidate is still required.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
@@ -162,7 +163,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **SOURCE + NATIVE WINDOWS GREEN; PARTNER PENDING**.
+Guided-journey proof status: **V6.10.0 GREEN; V6.10.1 PASSWORD CORRECTION UNDER RELEASE VERIFICATION**.
 
 - `npm run verify:ui`: `328` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -170,6 +171,7 @@ Guided-journey proof status: **SOURCE + NATIVE WINDOWS GREEN; PARTNER PENDING**.
 - Completion procedure: an interior activity offered **Next in topic** plus **Choose another**; the final Secondary 3 activity offered **Explore Secondary 4** only at the level boundary; completed work resumed after reload.
 - Accessibility/offline procedure: initial dialog focus and required-dialog Escape behavior passed; controls remain native semantic buttons with a focus trap and visible focus styles; reduced-motion CSS disables transitions/animations; all `15` inspected page assets were local, with no third-party request.
 - Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
+- Password-popup procedure: on the v6.10.1 working branch, a wrong password left Tutor View false and showed the localized error; the approved password opened Tutor View and hid the student composer; switching back to Student and choosing Tutor prompted again; cancel stayed Student; the field cleared after every close. English, French, `1280×720`, and `390×844` checks passed without horizontal overflow.
 - Model evidence: zero-inference reassessment reused all `300` responses with no replay from clean commit `ad7aabff9dac1dbac233a63750fec0bbd0aa6ca1`; runtime SHA-256 `16318f1db84fb537fbf61e85ed9a1bb7bd21dae115ba3358af9c96a2c1c47024`; artifact SHA-256 `a2ba9f2597498881e95136768ec50c453564d695fd424bc64ed21ff54b903d4d`.
 - Distribution proof: [Windows workflow run 33919485011](https://github.com/ElefanteAI/Maistro/actions/runs/33919485011) completed x64 and ARM64 successfully and created private draft `windows-installer-pr-14` with six assets targeting `8642789159d7aa29376d02cae3aecbe9e8215ccb`. The remaining proof is the partner procedure on that candidate.
 
