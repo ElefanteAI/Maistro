@@ -60,6 +60,7 @@ import {
 } from '../lib/scaffold-escalation.js';
 import { buildStudentOpening } from '../lib/student-opening.js';
 import { redactPreMasteryLeakage } from '../lib/leakage-redaction.js';
+import { findDirectClarificationReply } from '../lib/clarification-routing.js';
 import { evaluateSimulation } from '../student-engine/evaluator.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 
@@ -177,6 +178,9 @@ const s4q18 = JSON.parse(
 );
 const s3q05 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q05_rectangular_prism.json', import.meta.url), 'utf8')
+);
+const s3q04 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec3/s3q04_two_triangles.json', import.meta.url), 'utf8')
 );
 const s3q01 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q01_statistics_distribution.json', import.meta.url), 'utf8')
@@ -2026,6 +2030,37 @@ assert.equal(
   'bare help should classify as idle, not productive LLM',
 );
 assert.equal(
+  classifyStudentMove('I am not sure.', 'en').class,
+  'idle',
+  'generic English uncertainty should route to scaffold support',
+);
+assert.equal(
+  classifyStudentMove('Je ne suis pas sûre.', 'fr').class,
+  'idle',
+  'generic French uncertainty should route to scaffold support',
+);
+assert.equal(
+  classifyStudentMove("I'm not sure, but the total is 234.", 'en').class,
+  'productive',
+  'uncertainty carrying math evidence should remain productive',
+);
+{
+  const clarification = findDirectClarificationReply(
+    s3q01,
+    'WHAT THE FUCK ARE YOU TALKING ABOUT? WHAT IS MODE?',
+    'en',
+    { frustrated: true },
+  );
+  assert.ok(clarification, 'explicit vocabulary question should use the authored clarification');
+  assert.match(clarification.reply, /mode is the value that appears MOST OFTEN/i);
+  assert.match(clarification.reply, /frustration/i);
+  assert.equal((clarification.reply.match(/\?/g) || []).length, 1, 'clarification should ask exactly one check question');
+  const frenchClarification = findDirectClarificationReply(s3q01, "C'est quoi le mode?", 'fr');
+  assert.ok(frenchClarification, 'explicit French vocabulary question should use the authored clarification');
+  assert.match(frenchClarification.reply, /valeur qui apparaît le PLUS SOUVENT/i);
+  assert.equal((frenchClarification.reply.match(/\?/g) || []).length, 1, 'French clarification should ask exactly one check question');
+}
+assert.equal(
   classifyStudentMove('ok bye!', 'en').class,
   'quit',
   'natural goodbye should classify as quit',
@@ -2146,6 +2181,18 @@ assert.equal(
     true,
     'third identical tutor reply should be blocked',
   );
+  const wrappedQuestion = 'You are right to pause. What total do you get when you add all 15 data values?';
+  const wrappedSession = {
+    history: [
+      { role: 'assistant', content: 'Let us try this carefully. What total do you get when you add all 15 data values?' },
+      { role: 'assistant', content: 'Use three groups. What total do you get when you add all 15 data values?' },
+    ],
+  };
+  assert.equal(
+    wouldExceedTutorReplyRepeatLimit(wrappedSession, wrappedQuestion),
+    true,
+    'same mathematical question wrapped in new prose should hit the repeat limit',
+  );
 }
 {
   const states = Object.fromEntries(
@@ -2253,6 +2300,30 @@ assert.equal(
     redacted,
     /\bthat result\b/i,
     'earned-intermediate redaction must not create vague "that result" text',
+  );
+}
+{
+  const goalOnlySession = {
+    litCount: 1,
+    totalConcepts: 5,
+    conceptStates: {
+      understands_goal: 'LIT',
+      finds_AD: 'BLOCKED',
+      finds_DC: 'UNLIT',
+      checks_statements: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+  };
+  const redacted = redactPreMasteryLeakage(
+    'Le triangle est rectangle, donc AD = 36 cm.',
+    s3q04,
+    goalOnlySession,
+    'fr',
+  );
+  assert.doesNotMatch(
+    redacted,
+    /AD\s*=\s*36/i,
+    'later-step evidence duplicated on an earlier concept must remain protected until its direct owner is lit',
   );
 }
 {
@@ -2365,6 +2436,26 @@ assert.deepEqual(
   classifyStepAttempt(s4q17, 'finds_height', wrongHeightWithUpstreamValues, 'en'),
   { level: 'misconception', kind: 'numeric_mismatch' },
   'wrong active height should route through numeric mismatch before tutor LLM praise',
+);
+assert.notEqual(
+  classifyStepAttempt(s4q17, 'computes_sin_d', 'sin(135°) = √2/2 ≈ 0.7071', 'en').kind,
+  'numeric_mismatch',
+  'a labeled supporting value must not become a wrong attempt at a differently labeled active result',
+);
+assert.notEqual(
+  classifyStepAttempt(s4q17, 'finds_bd', 'A ≈ 16.5°', 'en').kind,
+  'numeric_mismatch',
+  'a labeled auxiliary angle must not become a wrong attempt at BD',
+);
+assert.deepEqual(
+  classifyStepAttempt(s4q17, 'finds_bd', 'A ≈ 16.5°', 'en'),
+  { level: 'partial', kind: 'keyword_near' },
+  'the authored auxiliary angle should be recognized as partial progress toward BD',
+);
+assert.equal(
+  classifyStepAttempt(s4q17, 'finds_bd', '20', 'en').kind,
+  'numeric_mismatch',
+  'a bare numeric response to the active BD request must remain a wrong numeric attempt',
 );
 assert.equal(
   findNumericMismatchFeedback(

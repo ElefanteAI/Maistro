@@ -48,6 +48,8 @@ classify → evaluate → apply → target → route → validate → emit
 
 The cartridge defines the problem, diagram, concept graph, validations, source-backed facts, and fallback pedagogy. It guides the LLM; it is not the normal visible reply engine. See [llm-primary-delivery.md](llm-primary-delivery.md) for activation and routing details.
 
+Direct vocabulary questions are resolved from cartridge-authored clarification responses before affect routing and do not count as mastery evidence. When a learner remains unsure, repeats an incorrect value, or says the tutor already asked, the recovery contract requires a different teaching action—normally a smaller cartridge-derived calculation. The reply guard rejects unchanged full-step requests, false praise, unsupported numeric ranges, downstream-step prompts, and internal runtime language before anything reaches Student View.
+
 ---
 
 ## The Concept Tracker
@@ -96,7 +98,7 @@ Concepts may also declare **`proportion_validation`** for setup work that should
 | `trig_ratio` | SOH-CAH-TOA setup such as `sin(55°) = BC/86` | `lib/proportion-evidence.js` |
 | `arithmetic_relation` | A numeric operation that proves a result, including Unicode and localized operation forms | `lib/arithmetic-relation-evidence.js` |
 
-When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
+When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. If `numeric_validation.required_keywords` names the active quantity, a differently labelled equation or value is not an active-step error; cartridge evidence may classify it as partial supporting work instead. A bare numeric response still belongs to the active question and can receive correction. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
 
 ### 3. Server-owned advancement
 
@@ -123,9 +125,9 @@ MAESTRO enforces strict **anti-leakage** rules across every surface:
 
 The server injects a "forbidden phrases" list into the AI's system prompt — the final answer, key intermediate results, and overly specific method names. The AI is instructed never to output these directly. Before all concepts are mastered, the server also redacts configured leakage phrases and obvious final-answer option references from visible tutor text as a deterministic safety net.
 
-Leakage is **stateful**, not a static string ban. Once the student has lit the concept that owns an intermediate value, expression, or setup, that expression is no longer leakage; it is earned evidence and the tutor may use it to guide the next step. This applies to numeric validations, evidence keywords, and formula snippets attached to lit concepts. Example: before `finds_base_perimeter` is lit, `6x + 4` may be a protected intermediate; after that concept is lit, MAESTRO can say "use `(6x + 4)(x + 1)`" instead of hiding it. The redactor protects earned expressions as atomic chunks before applying future-answer redaction, so a forbidden substring inside earned work does not become a vague placeholder.
+Leakage is **stateful**, not a static string ban. Once the student has lit the direct concept that owns an intermediate value, expression, or setup, that expression is no longer leakage; it is earned evidence and the tutor may use it to guide the next step. This applies to numeric validations, evidence keywords, and formula snippets attached to lit concepts. When the same direct-evidence phrase appears on an earlier broad concept and a later specific concept, the later non-answer concept owns it; lighting the broad concept alone cannot reveal the later result. Example: before `finds_base_perimeter` is lit, `6x + 4` may be a protected intermediate; after that concept is lit, MAESTRO can say "use `(6x + 4)(x + 1)`" instead of hiding it. The redactor protects earned expressions as atomic chunks before applying future-answer redaction, so a forbidden substring inside earned work does not become a vague placeholder.
 
-**Earned Evidence Rule (core invariant):** Leakage redaction is stateful and concept-owned. Once a student has LIT the concept that produced an intermediate value, expression, setup, or numeric result, that expression is earned evidence. It must be preserved in tutor replies (the redactor protects it before pre-mastery redaction runs). The tutor can and should name and use it to guide the next step. It is no longer "leakage."
+**Earned Evidence Rule (core invariant):** Leakage redaction is stateful and direct-owner concept-owned. Once a student has LIT the concept that produced an intermediate value, expression, setup, or numeric result, that expression is earned evidence. It must be preserved in tutor replies (the redactor protects it before pre-mastery redaction runs). The tutor can and should name and use it to guide the next step. It is no longer "leakage." A duplicate shortcut keyword on a broader prerequisite does not transfer that ownership early.
 
 The redactor must never emit vague/orphaned placeholders such as "that result" for earned work. Unearned future answers redact to pedagogically usable agnostic language such as "the expression to check" or "the statement to check." The system remains agnostic about unearned answers while using earned student work.
 

@@ -17,6 +17,13 @@ import zipfile
 from pathlib import Path
 from typing import Optional, Sequence, Tuple, Union
 
+from maestro_model_ownership import (
+    model_digest,
+    model_is_owned,
+    record_owned_model,
+    record_preexisting_model,
+)
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 ENV_PATH = SCRIPT_DIR / ".env"
 STATUS_PATH = SCRIPT_DIR / ".maestro-install-status.txt"
@@ -26,7 +33,7 @@ WINDOWS_RUNTIME_MANIFEST_PATH = SCRIPT_DIR / "installer" / "windows" / "runtime-
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "6.10.1"
+VERSION = "6.10.2"
 PORT = 3001
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {
@@ -638,16 +645,7 @@ def http_ok(url: str, timeout: int = 3) -> bool:
 
 
 def ollama_model_digest(model_name: str) -> str:
-    try:
-        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
-            payload = json.load(response)
-    except Exception:
-        return ""
-    for model in payload.get("models", []):
-        names = {str(model.get("name", "")), str(model.get("model", ""))}
-        if model_name in names:
-            return str(model.get("digest", "")).removeprefix("sha256:").lower()
-    return ""
+    return model_digest(model_name)
 
 
 def ensure_node() -> None:
@@ -969,11 +967,17 @@ def ensure_model(provider: str, model_name: str) -> None:
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
+    was_present = existing.returncode == 0
+    was_owned = model_is_owned(SCRIPT_DIR, model_name)
     expected_digest = ""
     if PACKAGED_INSTALL:
         expected_digest = str(load_windows_runtime_manifest()["model"].get("expected_digest", "")).lower()
     installed_digest = ollama_model_digest(model_name)
     if existing.returncode == 0 and (not expected_digest or installed_digest == expected_digest):
+        if was_owned:
+            record_owned_model(SCRIPT_DIR, model_name, installed_digest)
+        else:
+            record_preexisting_model(SCRIPT_DIR, model_name, installed_digest)
         ok(f"Model '{model_name}' is already installed")
         write_status("AI model", "done", f"{model_name} already installed")
         set_phase_state("AI model", "done", f"{model_name} already installed")
@@ -999,6 +1003,11 @@ def ensure_model(provider: str, model_name: str) -> None:
                 f"Local model '{model_name}' failed its integrity check.",
                 f"Expected digest {expected_digest}; received {installed_digest or 'unknown'}.",
             )
+
+    if not was_present or was_owned:
+        record_owned_model(SCRIPT_DIR, model_name, installed_digest or ollama_model_digest(model_name))
+    else:
+        record_preexisting_model(SCRIPT_DIR, model_name, installed_digest or ollama_model_digest(model_name))
 
     ok(f"Model '{model_name}' is installed and available")
     write_status("AI model", "done", f"{model_name} installed and available")

@@ -160,7 +160,7 @@ py start.py --stop
 
 After the first install, launch MAESTRO from the desktop shortcut or the Start menu.
 
-Rerun the same setup to repair the installation. Uninstall through Windows Settings > Apps > Installed apps; uninstall stops MAESTRO automatically and keeps the downloaded Ollama model so it is not downloaded again unnecessarily.
+Rerun the same setup to repair or upgrade the installation; uninstalling first is not required. Uninstall through Windows Settings > Apps > Installed apps. It stops MAESTRO, removes the complete MAESTRO application folder, and removes only a matching model recorded as downloaded by MAESTRO. It preserves Ollama, unrelated models, and changed or pre-existing models unless you explicitly choose the named pre-existing model.
 
 ## Source-install fallback
 

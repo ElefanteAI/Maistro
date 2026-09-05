@@ -7,12 +7,14 @@ Use this guide to evaluate the learning experience, not only whether the softwar
 
 ## Current Partner Candidate
 
-Use the authorized private v6.10.1 candidate from [Verified Windows installer PR #15](https://github.com/ElefanteAI/Maistro/releases/tag/untagged-aa401830f231ad5cdeb2). It is intentionally unsigned and remains a private test build, not a public release. Choose exactly one setup file:
+Use the authorized private v6.10.2 candidate supplied by the maintainer. It is intentionally unsigned and remains a private test build, not a public release. Choose exactly one setup file:
 
-- `Maestro-6.10.1-Windows-x64-Setup.exe` for standard Intel/AMD Windows; SHA-256 `7fc2733fbabeae40638907bd8cc2f1cf91043a4182800fbcf09ff8cc51fb51b6`.
-- `Maestro-6.10.1-Windows-arm64-Setup.exe` only for Windows on ARM; SHA-256 `9e80f047d50944fd4ec02ec2bf56b55a82f7bd329432070fdf61846071ec71f6`.
+- [Maestro-6.10.2-Windows-x64-Setup.exe](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-x64-Setup.exe) for standard Intel/AMD Windows ([checksum](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-x64-Setup.exe.sha256)).
+- [Maestro-6.10.2-Windows-arm64-Setup.exe](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-arm64-Setup.exe) only for Windows on ARM ([checksum](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-arm64-Setup.exe.sha256)).
 
-The associated `.sha256` and `self-test.json` files are part of the same private candidate. If the private GitHub draft is not visible, ask the maintainer to provide the matching file and checksum; do not substitute an older setup.
+Sign in to GitHub with the collaborator account before opening these private-draft links.
+
+The matching `.sha256` and `self-test.json` files must come from the same private draft. Compare the setup with the supplied checksum before running it. If the draft is not visible, ask the maintainer for the exact candidate; do not substitute v6.10.1 or an older setup.
 
 ## Before the Session
 
@@ -136,3 +138,5 @@ Choose **Stop MAESTRO** from the Windows Start menu and wait for its success con
 - no answer leakage, grading language, or silent level progression.
 
 Repair and uninstall are separate Windows lifecycle checks described in the [pristine Windows validation runbook](../developer/windows-pristine-validation.md).
+
+Installing v6.10.2 over v6.10.1 is the supported upgrade path; uninstalling first is unnecessary. For a deliberate clean-removal check, use Windows Settings > Apps > Installed apps after the session. The new uninstaller removes MAESTRO's application folder and its matching owned model, while preserving Ollama and unrelated models. A model inherited from an older installation is named explicitly and removed only if you choose **Yes**.

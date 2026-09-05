@@ -13,12 +13,12 @@ Use these classes to map a visible tutoring defect to a shared owner. A fix must
 |---|---|---|---|
 | **FC-01** | Tutor reply and concept graph disagree about progress | `lib/session-orchestrator.js`, `lib/turn-bundle.js` | `node scripts/verify-live-coherence-breadth.js` |
 | **FC-02** | Productive work is answered by a cartridge short circuit | `lib/pedagogy-contract.js`, `lib/llm-primary-policy.js` | `node scripts/check_keyword_matching.js` |
-| **FC-03** | Static recovery scaffold repeats without adapting | `lib/scaffold-escalation.js`, `lib/reply-routing-policy.js` | `node scripts/verify-student-idle-loop.js` |
+| **FC-03** | Tutor repeats the same request after uncertainty, a wrong attempt, or an explicit repetition complaint | `lib/scaffold-escalation.js`, `lib/recovery-action.js`, `lib/session-orchestrator.js` | `node scripts/verify-s3q01-recovery.js` |
 | **FC-04** | Different help affordances produce the same response | `lib/student-move-classifier.js`, `lib/reply-selector.js` | `node scripts/verify-student-idle-breadth.js` |
-| **FC-05** | Valid student math fails to advance, or invalid math advances | `lib/concept-evidence.js`, `lib/concept-evaluator.js` | `node scripts/verify-notation-grammar-grid.js` |
-| **FC-06** | Tutor emits an unsupported mathematical claim | `lib/tutor-math-guard.js`, `lib/tutor-claim-guard.js` | `node scripts/verify-tutor-claim-guard.js` |
+| **FC-05** | Valid student math fails to advance, invalid math advances, or a labelled supporting value is misowned as an error on the active quantity | `lib/concept-evidence.js`, `lib/numeric-mismatch-policy.js`, `lib/concept-evaluator.js` | `node scripts/check_keyword_matching.js` and `node scripts/verify-notation-grammar-grid.js` |
+| **FC-06** | Tutor emits an unsupported mathematical claim or concludes the active numeric result before the learner earns it | `lib/tutor-math-guard.js`, `lib/tutor-claim-guard.js` | `node scripts/verify-tutor-claim-guard.js` |
 | **FC-07** | Distress, quitting, or epistemic challenge routes as ordinary math | `lib/student-move-classifier.js`, `lib/epistemic-repair.js` | focused classifier and coherence probes |
-| **FC-08** | Internal state, answer-bearing text, or control syntax reaches the student | `lib/matching.js`, `lib/leakage-redaction.js`, `lib/turn-bundle.js` | `node scripts/verify-student-api-contract.js` |
+| **FC-08** | Internal state, answer-bearing text, or control syntax reaches the student; broad evidence incorrectly claims a later result as earned | `lib/matching.js`, `lib/leakage-redaction.js`, `lib/turn-bundle.js` | `node scripts/check_keyword_matching.js` and `node scripts/verify-student-api-contract.js` |
 | **FC-09** | Student-facing progress or tutor analytics misrepresent the turn | `lib/session-metrics.js`, `lib/session-analytics.js` | `node scripts/verify-coach-plane.js` |
 | **FC-10** | A test certifies a different provider, plane, or behavior than production | simulator/gate configuration and accepted artifact policy | compare artifact metadata with [current-work.md](../development/current-work.md) |
 
@@ -30,6 +30,8 @@ Use these classes to map a visible tutoring defect to a shared owner. A fix must
 4. Run the cheapest class-specific verifier before any simulation.
 5. Use paid simulator work only when [current-work.md](../development/current-work.md) explicitly requires it and its stop conditions permit it.
 6. Replace the current snapshot with the accepted result; archive incident narrative only when it adds durable evidence.
+
+For FC-03, compare the mathematical action, not just the surface wording. A valid recovery must answer an explicit vocabulary question, correct a wrong numeric attempt without praise, or change representation by asking a genuinely smaller operation. Wrapping the same full-step request in empathy is still repetition.
 
 ## Non-Closing Evidence
 

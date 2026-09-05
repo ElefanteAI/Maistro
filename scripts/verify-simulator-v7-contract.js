@@ -177,6 +177,16 @@ for (const studentMove of [
   assert.equal(tutorFallbackViolatesV7Contract(route), false);
 }
 
+const repeatedDistressRoute = selectPreLlmReply({
+  cart: { concepts: { step: {} } },
+  session: { conceptStates: { step: 'BLOCKED' } },
+  message: 'YOU ALREADY ASKED THAT!',
+  studentMove: { class: 'distress', meta: { repetition_complaint: true } },
+  flags: {},
+  deps: affectRouteDeps,
+});
+assert.equal(repeatedDistressRoute, null, 'repetition complaints must reach adaptive tutor generation');
+
 const earnedEquationCart = {
   concepts: {
     equation: {

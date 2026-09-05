@@ -3,9 +3,9 @@
 > **Question answered:** What is the verified project state, blocker, priority, and exact resume point now?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Last verified release evidence:** 2026-09-04
-> **Last verified local candidate:** 2026-09-04
-> **Branch:** `main`
+> **Last verified release evidence:** 2026-09-05
+> **Last verified local candidate:** 2026-09-05
+> **Branch:** `fix/tutor-recovery-complete-uninstall`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
 ## Product direction
@@ -53,9 +53,9 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
-| Windows packaged lifecycle | v6.10.1 PR #15 [workflow run `33923130527`](https://github.com/ElefanteAI/Maistro/actions/runs/33923130527) passed native x64 and ARM64 packaged install, healthy launch, complete stop, payload count, port release, and PID cleanup. Its private unsigned draft `windows-installer-pr-15` contains both setups, checksums, and self-test reports, all targeting product commit `50aaed6a145d36d18b172e7e9d6e4c2bf6fe00af`. This is CI proof, not a full first-model-download, manual repair/uninstall, or signing result. |
+| Windows packaged lifecycle | v6.10.2 source contract green: exact-target uninstall, owned-model name/digest tracking, pre-existing/changed/unrelated-model preservation, process/port release, shortcut/registration cleanup, and verified deferred folder deletion. Native x64/ARM64 packaging is pending. |
 | Windows partner install | A prior native x64 payload launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. The v6.10.1 tutoring-expert pass, same-machine repair/uninstall, and trusted signing remain unproven. |
-| Guided activity journey | **v6.10.1 source and native candidate green; tutoring-expert evaluation pending.** The Tutor password popup passed focused English/French desktop and narrow-browser checks, the unchanged `300/300` model evidence is bound to its clean runtime, and the private x64/ARM64 candidate passed native lifecycle checks. |
+| Guided activity journey | **v6.10.2 source behavior and final desktop model green; native candidate and tutoring-expert evaluation pending.** Exact S3Q01 recovery and final held-out S4Q17 review are green. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -112,23 +112,27 @@ Local source acceptance is recorded for all of these behaviors:
 - keyboard, focus, contrast, reduced-motion, responsive, and offline-asset checks pass;
 - the partner expert procedure in `docs/user/partner-expert-guide.md` matches the tested candidate.
 
-After Windows distribution is closed, return to shared Sec3/Sec4 tutoring-system work. Mobile remains parked.
+The current patch closes the shared Sec3/Sec4 regression before partner distribution. Mobile remains parked.
 
 ## Exact resume point
 
-The guided activity journey is implemented against the existing `/api/cartridges`, student session, and authenticated Tutor contracts. Focused automated and browser checks are green, and the partner procedure matches the tested source candidate.
+The v6.10.2 patch repairs a shared recovery regression without changing cartridges or introducing question-specific production logic. The root cause was a compound routing failure: direct clarification was hidden behind recovery, generic uncertainty was treated as productive work, active-step labels caused false downstream guard rejection, and the final fallback could reuse the same full-step request. The repaired pipeline answers authored vocabulary questions without evidence, rejects false praise and unchanged requests, and derives a smaller active-step operation when the model does not adapt.
 
-The v6.10.1 corrective candidate is published on `main` through PR #15 at merge commit `5e68708e394820b028b64b80c91ee840f0860220`. It adds only the requested Tutor-password interaction layer: choosing Tutor opens the popup, a wrong password or cancel stays in Student View, and a correct password opens the already token-authenticated Tutor View.
+The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. The curated live breadth suite is `17/17` across 13 representative cartridges and four incident dialogues. Complete held-out S4Q17 inspection first found that the active angle-D step could ask for downstream BD and emit a wrong side-angle pairing; a later whole-sequence review then found that labelled supporting values such as `sin(135°) ≈ 0.7071` and `A ≈ 16.5°` were misowned as wrong active-step answers, allowing a full BD correction and later backtracking. Required numeric context now governs mismatch ownership, the authored BD concept recognizes angle A as partial work, and its prompt boundary keeps the tutor on BD plus angle A/sine law. A bank-wide geometry guard rejects segment-as-area and segment-as-point language. The final held-out sequence has zero automated issues and human review confirms progressive, concrete help through `BD/sin(A) = AD/sin(B)` and the smaller `sin(A)` calculation.
 
-The clean v6.10.1 runtime is committed at `c0396e7a1def54a839a23acdc093ed5871944cdb`; its zero-inference reassessment reused all `300` responses with no replay. PR #15 head `50aaed6a145d36d18b172e7e9d6e4c2bf6fe00af` passed the native x64/ARM64 workflow and produced the private unsigned draft `windows-installer-pr-15`. Next: give the authorized tutoring expert the matching setup, `.sha256` file, and [partner guide](../user/partner-expert-guide.md); record the result. Do not describe the unsigned candidate as a public release.
+The definitive desktop evidence is promoted at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-19-48-369Z.json`. It is a clean `300/300` reassessment bound to commit `6a13634`, runtime `05406012…d5aa`, corpus `6b29aa59…2998`, and exact Ollama digest `719372f8…f6fd`. It reuses all responses from the tracked full artifact `gemma3n-e2b_2026-09-05T18-13-00-259Z.json` (SHA-256 `f8023c38…0c70`) after a response-neutral generated source-hash refresh; the 30 scenario bodies are byte-for-byte identical, so no inference was repeated. All six hard-failure counts are zero, model contract fallback is `5.19%`, and p95 latency is `8.228 s`.
+
+The first v6.10.2 package jobs exposed two separate packaging regressions. The frozen Stop command classified its own PyInstaller parent as a removable MAESTRO runtime and terminated itself before recording `stopped`; the process scan now protects both the active Stop process and its frozen launcher parent. A local packaged launcher reproduced the original `exit=1`/`state=in-progress` failure, then passed with `exit=0`/`state=stopped`. GitHub's PyInstaller environment also omitted the repository root from its module search path, so the new shared model-ownership module could not load and the windowed executable waited at a hidden import-error dialog. Both frozen builds now receive the explicit root path, self-tests report bounded stage evidence, and package jobs have a 15-minute fail-closed timeout.
+
+The private unsigned v6.10.2 candidate is published in draft `windows-installer-pr-16`. Native x64 and ARM64 jobs both verified 4,646 payload files, 47 cartridges, installed launch state `running`, and installed stop state `stopped`; matching SHA-256 files are attached beside each setup. Do not reuse the v6.10.1 draft or describe this unsigned candidate as a public release.
 
 ## Live blockers
 
-- The tutoring-expert partner evaluation has not yet run against the exact candidate.
-- Same-machine repair/uninstall of the refined candidate is still required.
+- Same-machine partner repair/uninstall of the exact v6.10.2 candidate, including the chosen model-removal path, is still required.
+- The tutoring-expert partner evaluation has not yet run against the exact v6.10.2 candidate.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
-- Gemma 3n E2B remains the desktop default: 300/300, zero hard failures, 5.93% model-involved fallback; median latency 6.260 s, p95 18.205 s.
+- Gemma 3n E2B remains the desktop default; the final v6.10.2 desktop evidence is promoted and mobile eligibility remains parked.
 
 ## Stop conditions
 
@@ -162,7 +166,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **V6.10.1 SOURCE + NATIVE CANDIDATE GREEN; PARTNER EXPERT EVALUATION PENDING**.
+Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR, FINAL DESKTOP MODEL, AND NATIVE PACKAGES GREEN; PARTNER EVALUATION PENDING**.
 
 - `npm run verify:ui`: `336` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -171,7 +175,8 @@ Guided-journey proof status: **V6.10.1 SOURCE + NATIVE CANDIDATE GREEN; PARTNER 
 - Accessibility/offline procedure: initial dialog focus and required-dialog Escape behavior passed; controls remain native semantic buttons with a focus trap and visible focus styles; reduced-motion CSS disables transitions/animations; all `15` inspected page assets were local, with no third-party request.
 - Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
 - Password-popup procedure: on the v6.10.1 candidate, a wrong password left Tutor View false and showed the localized error; the approved password opened Tutor View and hid the student composer; switching back to Student and choosing Tutor prompted again; cancel stayed Student; the field cleared after every close. English, French, `1280×720`, and `390×844` checks passed without horizontal overflow.
-- Model evidence: zero-inference reassessment reused all `300` responses with no replay from clean commit `c0396e7a1def54a839a23acdc093ed5871944cdb`; runtime SHA-256 `ae0075fb3f2120353a126502a421e681edd92afaef4730c4ab9dab430f86621d`; artifact `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-04T21-37-59-166Z.json`, SHA-256 `e18c990a09e1c83b89bf3e2048d9cf7eff384443f2bd0fc38ecc9d7372b34016`.
-- Distribution proof: [Windows workflow run 33923130527](https://github.com/ElefanteAI/Maistro/actions/runs/33923130527) completed x64 and ARM64 successfully and created private draft `windows-installer-pr-15` with six assets targeting `50aaed6a145d36d18b172e7e9d6e4c2bf6fe00af`. Installer SHA-256: x64 `7fc2733fbabeae40638907bd8cc2f1cf91043a4182800fbcf09ff8cc51fb51b6`; ARM64 `9e80f047d50944fd4ec02ec2bf56b55a82f7bd329432070fdf61846071ec71f6`. The remaining proof is the partner procedure on that candidate.
+- Regression proof: `node scripts/verify-s3q01-recovery.js` passes the exact mode/mean-sum failure arc on the real local Student plane; `node scripts/verify-live-coherence-breadth.js` supplies the existing curated Sec3/Sec4 breadth check.
+- Model evidence: final clean `300/300` desktop reassessment promoted from the tracked full artifact after a response-neutral source-hash refresh; zero hard failures, `5.19%` model contract fallback, `8.228 s` p95, exact runtime/corpus/commit/model-digest binding.
+- Distribution proof: private v6.10.2 x64/ARM64 workflow draft published with matching checksums and green packaged install/launch/stop reports; partner acceptance remains pending.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.

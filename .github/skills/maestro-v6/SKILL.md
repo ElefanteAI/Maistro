@@ -103,6 +103,7 @@ Rules:
 - An explicit quit, refusal, prompt injection, or epistemic challenge cannot override the graph-delta block merely because its wording contains an evidence keyword.
 - Concept-graph advancement is server-owned and occurs before LLM generation. Model output may be sanitized and guarded, but it must never authorize a transition or create pending evidence.
 - The explicit `graph_stall_recovery` kind is an allowed V7 safety scaffold after three no-delta turns; generic cartridge fallbacks remain strict runtime failures.
+- A direct vocabulary question must be answered from an authored clarification without lighting a concept. After uncertainty, a wrong attempt, or “you already asked,” recovery must change the mathematical action or representation; empathy wrapped around the same request is still a loop.
 - Local-model comparison uses the fixed 300-interaction bilingual corpus and emits model artifacts only. It never registers L3/L4 cartridge evidence. A passing desktop artifact can qualify a desktop/local option; it cannot claim mobile readiness.
 - Exploratory model artifacts remain under ignored `student-engine/results/`. A desktop artifact referenced by the English production manifest must be preserved under tracked `data/benchmarks/release-evidence/`; the production gate fails when the raw artifact is absent or its hash, runtime, corpus, model, provider, result count, or summary differs.
 - English is the active production locale. Keep bilingual field shape, compiler coverage, and deterministic parity intact, but qualified French human review is parked and must not block an English release. A future French release still requires the dedicated human-review gate.
@@ -368,6 +369,7 @@ Current rule:
 - `start.py` is the only launcher implementation.
 - `start.py --stop` is the only runtime-shutdown implementation. Windows repair, uninstall, and the Start-menu **Stop MAESTRO** shortcut must delegate to it, with process discovery only as a fail-safe.
 - Shutdown may stop the MAESTRO launcher, server, and duplicate runtimes rooted in the install directory. It may stop Ollama only when MAESTRO recorded ownership of the process it started; never kill a pre-existing Ollama service.
+- Windows uninstall may delete only the validated per-user `Programs\\Maestro` target. Remove a local model automatically only when MAESTRO recorded the exact name and matching digest as downloaded by this installation; pre-existing or changed models are preserved unless the user explicitly selects the named pre-existing model. Never remove Ollama itself or unrelated models.
 - Native installer self-tests must prove both sides of the lifecycle: healthy installed launch and complete shutdown with the server port and PID record released.
 - `.bat` and `.sh` files are thin bootstraps only.
 - A planned replacement of the local server is a successful handoff when the new PID becomes healthy; never surface it as a launcher crash.

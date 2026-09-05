@@ -4,6 +4,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 
+import {
+  sourceResultsMatchCorpusInteractions,
+  validateCorpus,
+} from '../lib/local-model-benchmark.js';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 
 const CERTIFICATION_PATH = 'docs/generated/cartridge-certification.json';
@@ -24,6 +28,7 @@ function readJson(path) {
 const certification = readJson(CERTIFICATION_PATH);
 const candidates = readJson(CANDIDATES_PATH);
 const corpus = readJson(CORPUS_PATH);
+const corpusValidation = validateCorpus(corpus);
 const rows = certification.cartridges || [];
 const total = certification.summary?.cartridges;
 
@@ -50,6 +55,7 @@ assert.ok(evidence?.model_contract_fallback_rate <= 0.10, 'desktop model fallbac
 assert.match(evidence?.artifact_sha256 || '', /^[a-f0-9]{64}$/, 'desktop model artifact hash is missing or invalid');
 
 assert.equal(corpus.schema_version, 'maestro-local-tutor-corpus-v1');
+assert.equal(corpusValidation.pass, true, corpusValidation.issues.join(', '));
 assert.equal(
   corpus.scenarios?.reduce((count, scenario) => count + (scenario.interactions?.length || 0), 0),
   300,
@@ -98,7 +104,10 @@ if (artifact.role === REASSESSMENT_ARTIFACT_ROLE) {
   );
   assert.ok(fs.existsSync(sourcePath), `desktop reassessment source is unavailable: ${sourcePath}`);
   assert.equal(sha256(sourcePath), artifact.inputs?.source_artifact_sha256, 'desktop reassessment source hash changed');
-  assert.equal(artifact.inputs?.source_corpus_compatibility, 'exact_hash', 'desktop reassessment must use the exact corpus');
+  assert.ok(
+    ['exact_hash', 'semantic_interactions'].includes(artifact.inputs?.source_corpus_compatibility),
+    'desktop reassessment corpus compatibility is invalid',
+  );
   assert.deepEqual(artifact.inputs?.replayed_interaction_ids, [], 'desktop reassessment must not replay model interactions');
   assert.equal(artifact.inputs?.reused_interactions, evidence.interactions, 'desktop reassessment did not reuse every interaction');
 
@@ -107,7 +116,15 @@ if (artifact.role === REASSESSMENT_ARTIFACT_ROLE) {
   assert.equal(source.candidate?.model, lead.ollama_model, 'desktop reassessment source used a different model');
   assert.equal(source.inputs?.git_dirty, false, 'desktop reassessment source was generated from a dirty checkout');
   assert.equal(source.inputs?.runtime_sha256, artifact.inputs?.source_runtime_sha256, 'desktop reassessment source runtime differs');
-  assert.equal(source.inputs?.corpus_sha256, artifact.inputs?.corpus_sha256, 'desktop reassessment source corpus differs');
+  if (artifact.inputs.source_corpus_compatibility === 'exact_hash') {
+    assert.equal(source.inputs?.corpus_sha256, artifact.inputs?.corpus_sha256, 'desktop reassessment source corpus differs');
+  } else {
+    assert.equal(
+      sourceResultsMatchCorpusInteractions(corpusValidation.interactions, source.results),
+      true,
+      'desktop reassessment source interactions differ from the current corpus',
+    );
+  }
   assert.equal(source.results?.length, evidence.interactions, 'desktop reassessment source result count differs');
   assert.ok(
     artifact.results.every(row => (

@@ -48,12 +48,56 @@ function main() {
   );
   if (g2fr.allow) { console.error('FAIL s3q02 French affirmed active-step reveal should block'); fails++; }
   else console.log('OK s3q02 blocks French affirmed active-step reveal');
+  const sessionS3q04FindsAd = {
+    conceptStates: Object.fromEntries(byId.s3q04.concept_order.map((id) => {
+      if (id === 'understands_goal') return [id, 'LIT'];
+      if (id === 'finds_AD') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+    history: [{ role: 'user', content: 'triangle rectangle' }],
+  };
+  const g2frBareResult = evaluateTutorReply(
+    "Dans le triangle rectangle ABD, AD² = 60² - 48², donc AD = 36 cm. Peux-tu vérifier?",
+    {
+      cart: byId.s3q04,
+      activeStepId: 'finds_AD',
+      session: sessionS3q04FindsAd,
+      studentMessage: 'triangle rectangle',
+      locale: 'fr',
+    },
+  );
+  if (g2frBareResult.allow) { console.error('FAIL s3q04 French bare active result should block'); fails++; }
+  else console.log('OK s3q04 blocks French bare active result');
+  const g2frExpandedResult = evaluateTutorReply(
+    "AD² = 60² - 48² = 1296. Donc, AD = √1296 = 36 cm. Maintenant, peux-tu calculer CD?",
+    {
+      cart: byId.s3q04,
+      activeStepId: 'finds_AD',
+      session: sessionS3q04FindsAd,
+      studentMessage: 'triangle rectangle',
+      locale: 'fr',
+    },
+  );
+  if (g2frExpandedResult.allow) { console.error('FAIL s3q04 expanded concluded result should block'); fails++; }
+  else console.log('OK s3q04 blocks expanded concluded result');
   const g2frFactorFallback = evaluateTutorReply(
     'Restons sur la factorisation. Peux-tu factoriser complètement l’expression actuelle ?',
     { cart: byId.s4q05, activeStepId: 'factors_difference_of_squares', locale: 'fr' },
   );
   if (!g2frFactorFallback.allow) { console.error('FAIL French complete-factorization fallback should allow'); fails++; }
   else console.log('OK allows French complete-factorization fallback');
+  const invalidHypotenuseArea = evaluateTutorReply(
+    "What relationship does the hypotenuse's area determine?",
+    { cart: byId.s4q17, activeStepId: 'finds_angle_d', locale: 'en' },
+  );
+  if (invalidHypotenuseArea.allow) { console.error('FAIL a hypotenuse segment must not have area'); fails++; }
+  else console.log('OK blocks segment-as-area language');
+  const invalidBdPoint = evaluateTutorReply(
+    'How does this determine the position of the BD point?',
+    { cart: byId.s4q17, activeStepId: 'finds_bd', locale: 'en' },
+  );
+  if (invalidBdPoint.allow) { console.error('FAIL a two-letter segment must not be called a point'); fails++; }
+  else console.log('OK blocks segment-as-point language');
   const gV7Close = evaluateTutorReply("Excellent work! You have unlocked **all 7 concepts** for this problem.\n\nGreat job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.", { cart: s3, activeStepId: null, locale: 'en' });
   if (gV7Close.allow) { console.error('FAIL v7 student contract should block internal all-lit close'); fails++; }
   else console.log('OK v7 blocks internal all-lit close');
@@ -110,12 +154,119 @@ function main() {
   );
   if (gInternalGuardCodes.allow) { console.error('FAIL internal guard-code language should block'); fails++; }
   else console.log('OK blocks internal guard-code language');
+  const gInternalFailureLabel = evaluateTutorReply(
+    'What does "wrong mc option affirmation" imply about the intended outcome?',
+    { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
+  );
+  if (gInternalFailureLabel.allow) { console.error('FAIL exposed internal failure label should block'); fails++; }
+  else console.log('OK blocks exposed internal failure label');
   const gS3Q01ActiveSum = evaluateTutorReply(
     'Add the three chunk totals. What total do all 15 values make?',
     { cart: byId.s3q01, activeStepId: 'computes_mean_sum', session: sessionS3Q01Sum, locale: 'en' },
   );
   if (!gS3Q01ActiveSum.allow) { console.error('FAIL s3q01 active sum prompt should remain allowed', gS3Q01ActiveSum.failures); fails++; }
   else console.log('OK s3q01 allows active mean-sum prompt');
+  const gS3Q01ActiveLabelCorrection = evaluateTutorReply(
+    'We are working on: **Work out mean sum**. The total of all 15 values is 234. Using that correction, what complete sum can you write for the data?',
+    {
+      cart: byId.s3q01,
+      activeStepId: 'computes_mean_sum',
+      session: sessionS3Q01Sum,
+      studentMessage: '60',
+      locale: 'en',
+      requireActiveQuestion: true,
+    },
+  );
+  if (!gS3Q01ActiveLabelCorrection.allow) { console.error('FAIL active-step label must not trip its own prompt boundary', gS3Q01ActiveLabelCorrection.failures); fails++; }
+  else console.log('OK active-step label permits a valid sum correction');
+  const frenchLabelCart = {
+    concepts: {
+      computes_moyenne: {
+        prompt_boundary: {
+          blocked_terms: { en: ['mean'], fr: ['moyenne'] },
+          required_term_groups: { en: [['sum'], ['data']], fr: [['somme'], ['données']] },
+        },
+      },
+    },
+  };
+  const gS3Q01FrenchActiveLabelCorrection = evaluateTutorReply(
+    'Nous travaillons sur : **Calculer moyenne**. La somme des données est corrigée. Quelle somme peux-tu écrire pour les données?',
+    {
+      cart: frenchLabelCart,
+      activeStepId: 'computes_moyenne',
+      session: { conceptStates: { computes_moyenne: 'BLOCKED' } },
+      studentMessage: '60',
+      locale: 'fr',
+      requireActiveQuestion: true,
+    },
+  );
+  if (!gS3Q01FrenchActiveLabelCorrection.allow) { console.error('FAIL French active-step label must not trip its own prompt boundary', gS3Q01FrenchActiveLabelCorrection.failures); fails++; }
+  else console.log('OK French active-step label permits a valid sum correction');
+  const gS3Q01WrongAttemptPraise = evaluateTutorReply(
+    "You're on the right track! To find the total sum, add all the numbers. What total do you get?",
+    {
+      cart: byId.s3q01,
+      activeStepId: 'computes_mean_sum',
+      session: sessionS3Q01Sum,
+      studentMessage: '60',
+      locale: 'en',
+      requireActiveQuestion: true,
+    },
+  );
+  if (gS3Q01WrongAttemptPraise.allow) { console.error('FAIL wrong numeric attempt praise must be rejected'); fails++; }
+  else console.log('OK blocks praise for a wrong numeric attempt');
+  const gS3Q01InventedRange = evaluateTutorReply(
+    'Add the numbers from 10 to 16, then from 17 to 20. What is the sum of the numbers from 10 to 16?',
+    {
+      cart: byId.s3q01,
+      activeStepId: 'computes_mean_sum',
+      session: sessionS3Q01Sum,
+      studentMessage: 'i dont know',
+      locale: 'en',
+      requireActiveQuestion: true,
+    },
+  );
+  if (gS3Q01InventedRange.allow) { console.error('FAIL invented consecutive data range must be rejected'); fails++; }
+  else console.log('OK blocks an invented consecutive data range');
+  const repetitionSession = {
+    ...sessionS3Q01Sum,
+    history: [
+      { role: 'assistant', content: 'What total do you get when you add all 15 data values?' },
+      { role: 'user', content: 'i dont know' },
+    ],
+  };
+  const gS3Q01ComplaintRepeat = evaluateTutorReply(
+    'You are right. We need the sum of the values. Can you calculate the sum of the numbers?',
+    {
+      cart: byId.s3q01,
+      activeStepId: 'computes_mean_sum',
+      session: repetitionSession,
+      studentMessage: 'YOU ALREADY ASKED THAT!',
+      locale: 'en',
+      requireActiveQuestion: true,
+    },
+  );
+  if (gS3Q01ComplaintRepeat.allow) { console.error('FAIL complaint cannot receive the same full-step request in new prose'); fails++; }
+  else console.log('OK blocks the same teaching request after a repetition complaint');
+  const gS3Q01ComplaintSmaller = evaluateTutorReply(
+    'You are right; let us change approach. Try only 10 + 12 + 14 + 14 + 14. What total do these values give?',
+    {
+      cart: byId.s3q01,
+      activeStepId: 'computes_mean_sum',
+      session: repetitionSession,
+      studentMessage: 'YOU ALREADY ASKED THAT!',
+      locale: 'en',
+      requireActiveQuestion: true,
+    },
+  );
+  if (!gS3Q01ComplaintSmaller.allow) { console.error('FAIL smaller changed action after complaint should pass', gS3Q01ComplaintSmaller.failures); fails++; }
+  else console.log('OK allows a smaller changed teaching action after complaint');
+  const gS3Q01TrueDownstreamMean = evaluateTutorReply(
+    'Now calculate the mean by dividing 234 by 15. What mean do you get?',
+    { cart: byId.s3q01, activeStepId: 'computes_mean_sum', session: sessionS3Q01Sum, locale: 'en' },
+  );
+  if (gS3Q01TrueDownstreamMean.allow) { console.error('FAIL true downstream mean prompt must remain blocked'); fails++; }
+  else console.log('OK true downstream mean prompt remains blocked');
   const gS3Q01VagueMeanMedian = evaluateTutorReply(
     'What do mean and median represent in this context?',
     { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
@@ -199,6 +350,69 @@ function main() {
   );
   if (!g2a3.allow) { console.error('FAIL s4q06 source-valid opposite pairs should allow'); fails++; }
   else console.log('OK s4q06 allows source-valid opposite pairs');
+
+  const s4q17AngleSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map(id => [id, id === 'finds_angle_d' ? 'BLOCKED' : 'UNLIT'])),
+    history: [],
+  };
+  const s4q17DownstreamBd = evaluateTutorReply(
+    'Use the sine law now. Can you find the length of BD?',
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },
+  );
+  if (s4q17DownstreamBd.allow) { console.error('FAIL s4q17 angle-D step should block downstream BD prompt'); fails++; }
+  else console.log('OK s4q17 angle-D step blocks downstream BD prompt');
+
+  const s4q17WrongPairing = evaluateTutorReply(
+    'In triangle ABD, sin(D) / BD = sin(135°) / AD. Can you use this to find BD?',
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },
+  );
+  if (s4q17WrongPairing.allow) { console.error('FAIL s4q17 angle-D step should block downstream wrong sine-law pairing'); fails++; }
+  else console.log('OK s4q17 angle-D step blocks downstream wrong sine-law pairing');
+
+  const s4q17InverseSine = evaluateTutorReply(
+    'You have sin(D) ≈ 0.478. Which inverse-sine calculation gives angle D?',
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },
+  );
+  if (!s4q17InverseSine.allow) { console.error('FAIL s4q17 angle-D step should allow inverse-sine prompt', s4q17InverseSine.failures); fails++; }
+  else console.log('OK s4q17 angle-D step allows inverse-sine prompt');
+
+  const s4q17InverseSineFr = evaluateTutorReply(
+    "Tu as sin(D) ≈ 0,478. Quel calcul de sinus inverse donne l'angle D?",
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'fr' },
+  );
+  if (!s4q17InverseSineFr.allow) { console.error('FAIL s4q17 French angle-D step should allow inverse-sine prompt', s4q17InverseSineFr.failures); fails++; }
+  else console.log('OK s4q17 French angle-D step allows inverse-sine prompt');
+
+  const s4q17BdSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map((id) => {
+      if (id === 'finds_bd') return [id, 'BLOCKED'];
+      return [id, s4.concept_order.indexOf(id) < s4.concept_order.indexOf('finds_bd') ? 'LIT' : 'UNLIT'];
+    })),
+  };
+  const s4q17BdBacktrack = evaluateTutorReply(
+    'We are finding angle D. Does this involve inverse sine?',
+    { cart: s4, activeStepId: 'finds_bd', session: s4q17BdSession, locale: 'en' },
+  );
+  if (s4q17BdBacktrack.allow) { console.error('FAIL s4q17 BD step should block angle-D backtrack'); fails++; }
+  else console.log('OK s4q17 BD step blocks angle-D backtrack');
+  const s4q17BdFocused = evaluateTutorReply(
+    'Using angle A and the sine law, what expression gives BD?',
+    { cart: s4, activeStepId: 'finds_bd', session: s4q17BdSession, locale: 'en' },
+  );
+  if (!s4q17BdFocused.allow) { console.error('FAIL s4q17 focused BD prompt should allow', s4q17BdFocused.failures); fails++; }
+  else console.log('OK s4q17 BD step allows focused prompt');
+  const s4q17BdRevealAfterAngle = evaluateTutorReply(
+    'Angle A = 16.5°. Therefore BD ≈ 29.25 cm. What complete result do you get?',
+    {
+      cart: s4,
+      activeStepId: 'finds_bd',
+      session: s4q17BdSession,
+      studentMessage: 'A ≈ 16.5°',
+      locale: 'en',
+    },
+  );
+  if (s4q17BdRevealAfterAngle.allow) { console.error('FAIL s4q17 angle A must not authorize revealing BD'); fails++; }
+  else console.log('OK s4q17 angle A does not authorize revealing BD');
 
   const gFactorFallback = evaluateTutorReply(
     'Stay on the factors first denominator step. Can you completely factor the current expression?',

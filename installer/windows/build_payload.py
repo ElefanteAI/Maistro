@@ -18,6 +18,7 @@ RUNTIME_MANIFEST = WINDOWS_DIR / "runtime-manifest.json"
 PAYLOAD_FILES = [
     ".env.example",
     "install.py",
+    "maestro_model_ownership.py",
     "start.py",
     "start.bat",
     "server.js",
