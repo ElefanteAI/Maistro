@@ -102,6 +102,7 @@ jobs:
         shell: pwsh
         run: |
           pyinstaller --noconfirm --clean --onefile --windowed --name Maestro `
+            --paths . `
             --icon installer/windows/assets/maestro.ico `
             --version-file build/windows/launcher-version.txt `
             installer/windows/maestro_launcher.py
@@ -131,6 +132,7 @@ jobs:
           $name = "Maestro-$version-Windows-${{ matrix.arch }}-Setup"
           # Keep PyInstaller's default asInvoker manifest: MAESTRO is a per-user install.
           pyinstaller --noconfirm --clean --onefile --windowed --name $name `
+            --paths . `
             --icon installer/windows/assets/maestro.ico `
             --version-file build/windows/setup-version.txt `
             --hidden-import urllib.request `

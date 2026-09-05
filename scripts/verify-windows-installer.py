@@ -130,6 +130,7 @@ def main() -> int:
     require("windows-11-arm" in workflow and "windows-2022" in workflow, "native x64/ARM64 build matrix missing")
     require("--uac-admin" not in workflow, "per-user Windows setup must not request Administrator elevation")
     require("--self-test" in workflow, "Windows setup self-test missing")
+    require(workflow.count("--paths .") >= 2, "frozen Windows builds cannot import shared root modules")
     require("timeout-minutes: 15" in workflow, "Windows package jobs need a bounded timeout")
     require('INSTALL_SCOPE = "current-user"' in installer_source, "Windows installer scope must remain per-user")
     require('PUBLISHER = "LUMIA&SUBIABRE"' in installer_source, "Windows installer publisher identity drifted")
