@@ -863,6 +863,12 @@ def read_status_file(path: Path) -> dict[str, str]:
 
 
 def self_test(report: Path) -> int:
+    progress = report.with_name(f"{report.stem}-progress.txt")
+
+    def record_stage(stage: str) -> None:
+        progress.write_text(f"{stage}\n", encoding="utf-8")
+
+    record_stage("payload-integrity")
     manifest = load_payload_manifest()
     required = [
         "server.js",
@@ -889,6 +895,7 @@ def self_test(report: Path) -> int:
         verify_payload(payload_root(), manifest)
     except Exception as exc:
         integrity_error = str(exc)
+    record_stage("install-engine-import")
     try:
         os.environ["MAESTRO_PACKAGED_INSTALL"] = "1"
         engine = load_install_engine(payload_root())
@@ -897,6 +904,7 @@ def self_test(report: Path) -> int:
     except Exception as exc:
         engine_import_error = f"{type(exc).__name__}: {exc}"
     launcher_report = report.with_name(f"{report.stem}-launcher.json")
+    record_stage("launcher-import")
     try:
         completed = subprocess.run(
             [str(payload_root() / "Maestro.exe"), "--self-test", str(launcher_report)],
@@ -919,6 +927,7 @@ def self_test(report: Path) -> int:
         launcher_report.unlink(missing_ok=True)
 
     launch_reached_running = False
+    record_stage("installed-payload-copy")
     try:
         with tempfile.TemporaryDirectory(
             prefix="maestro-installed-launch-",
@@ -948,6 +957,7 @@ def self_test(report: Path) -> int:
                 stderr=subprocess.DEVNULL,
             )
             try:
+                record_stage("installed-launch")
                 deadline = time.monotonic() + 120
                 status: dict[str, str] = {}
                 while time.monotonic() < deadline:
@@ -967,6 +977,7 @@ def self_test(report: Path) -> int:
 
                 stop_environment = dict(launch_environment)
                 stop_environment["MAESTRO_SUPPRESS_STOP_CONFIRMATION"] = "1"
+                record_stage("installed-stop")
                 stopped = subprocess.run(
                     [str(installed_root / "Maestro.exe"), "--stop"],
                     cwd=str(installed_root),
@@ -1004,12 +1015,14 @@ def self_test(report: Path) -> int:
                         stderr=subprocess.DEVNULL,
                         check=False,
                     )
+            record_stage("installed-cleanup")
     except Exception as exc:
         if launch_reached_running:
             installed_stop_error = f"{type(exc).__name__}: {exc}"
         else:
             installed_launch_error = f"{type(exc).__name__}: {exc}"
 
+    record_stage("write-report")
     result = {
         "ok": (
             not missing
@@ -1038,6 +1051,7 @@ def self_test(report: Path) -> int:
         "installed_stop_error": installed_stop_error,
     }
     report.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    record_stage("complete")
     return 0 if result["ok"] else 1
 
 
