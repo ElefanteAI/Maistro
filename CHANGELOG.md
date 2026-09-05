@@ -29,6 +29,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Fixed the S3Q01 regression where uncertainty, wrong totals, repetition complaints, and renewed “What is mode?” questions could loop on “What total do you get when you add all 15 data values?”.
 - Prevented active-step labels from falsely tripping the downstream-step guard, wrong numeric answers from receiving praise, and internal guard terminology from reaching the student.
 - Prevented broad earlier-step evidence from prematurely making a later numeric result visible, and reject bare English/French conclusions that solve the still-active step before the learner does.
+- Made wrong-number routing respect authored quantity labels, so a valid supporting value is treated as partial work rather than a wrong answer to the active quantity; also reject impossible segment-as-area and segment-as-point language.
 - Added fail-closed uninstall target, model-digest, process, port, shortcut, registration, and final application-folder checks.
 
 

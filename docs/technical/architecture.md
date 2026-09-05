@@ -98,7 +98,7 @@ Concepts may also declare **`proportion_validation`** for setup work that should
 | `trig_ratio` | SOH-CAH-TOA setup such as `sin(55°) = BC/86` | `lib/proportion-evidence.js` |
 | `arithmetic_relation` | A numeric operation that proves a result, including Unicode and localized operation forms | `lib/arithmetic-relation-evidence.js` |
 
-When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
+When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. If `numeric_validation.required_keywords` names the active quantity, a differently labelled equation or value is not an active-step error; cartridge evidence may classify it as partial supporting work instead. A bare numeric response still belongs to the active question and can receive correction. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
 
 ### 3. Server-owned advancement
 

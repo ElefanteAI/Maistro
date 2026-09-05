@@ -601,6 +601,10 @@
       "numeric_validation": {
         "expected": 0.4778,
         "tolerance": 0.005,
+        "required_keywords": {
+          "en": ["sin(D)", "sin D"],
+          "fr": ["sin(D)", "sin D"]
+        },
         "feedback_if_wrong": "Use the sine law with AB opposite angle D and AD = 73 opposite 135°: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
         "reject_bands": [
           {
@@ -807,6 +811,10 @@
           "BD about 29",
           "BD = 30.1",
           "BD is about 30.1",
+          "angle A",
+          "A = 180 - 135",
+          "A = 16.5",
+          "A ≈ 16.5",
           "73 times sin16.5",
           "73 times sin(16.5",
           "73 times sin16.4",
@@ -832,6 +840,10 @@
           "BD environ 29",
           "BD = 30,1",
           "BD est environ 30,1",
+          "angle A",
+          "A = 180 - 135",
+          "A = 16,5",
+          "A ≈ 16,5",
           "73 fois sin16,5",
           "73 fois sin(16,5",
           "73 fois sin16,4",
@@ -883,6 +895,16 @@
       "recovery_scaffold": {
         "en": "Checkpoint: once angle D is known, find angle A from the triangle sum. Then pair BD with angle A and AD = 73 with the 135° angle in the sine law.",
         "fr": "Point de contrôle : une fois l'angle D connu, trouve l'angle A avec la somme des angles du triangle. Ensuite, associe BD à l'angle A et AD = 73 à l'angle de 135° dans la loi des sinus."
+      },
+      "prompt_boundary": {
+        "blocked_terms": {
+          "en": ["inverse sine", "arcsin"],
+          "fr": ["sinus inverse", "arcsin"]
+        },
+        "required_term_groups": {
+          "en": [["BD"], ["angle A", "sine law"]],
+          "fr": [["BD"], ["angle A", "loi des sinus"]]
+        }
       }
     },
     "finds_height": {

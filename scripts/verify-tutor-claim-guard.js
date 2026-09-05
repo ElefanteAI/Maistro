@@ -86,6 +86,18 @@ function main() {
   );
   if (!g2frFactorFallback.allow) { console.error('FAIL French complete-factorization fallback should allow'); fails++; }
   else console.log('OK allows French complete-factorization fallback');
+  const invalidHypotenuseArea = evaluateTutorReply(
+    "What relationship does the hypotenuse's area determine?",
+    { cart: byId.s4q17, activeStepId: 'finds_angle_d', locale: 'en' },
+  );
+  if (invalidHypotenuseArea.allow) { console.error('FAIL a hypotenuse segment must not have area'); fails++; }
+  else console.log('OK blocks segment-as-area language');
+  const invalidBdPoint = evaluateTutorReply(
+    'How does this determine the position of the BD point?',
+    { cart: byId.s4q17, activeStepId: 'finds_bd', locale: 'en' },
+  );
+  if (invalidBdPoint.allow) { console.error('FAIL a two-letter segment must not be called a point'); fails++; }
+  else console.log('OK blocks segment-as-point language');
   const gV7Close = evaluateTutorReply("Excellent work! You have unlocked **all 7 concepts** for this problem.\n\nGreat job! You've mastered all the key concepts for this problem. Click **Next Question** when you're ready to continue.", { cart: s3, activeStepId: null, locale: 'en' });
   if (gV7Close.allow) { console.error('FAIL v7 student contract should block internal all-lit close'); fails++; }
   else console.log('OK v7 blocks internal all-lit close');
@@ -370,6 +382,37 @@ function main() {
   );
   if (!s4q17InverseSineFr.allow) { console.error('FAIL s4q17 French angle-D step should allow inverse-sine prompt', s4q17InverseSineFr.failures); fails++; }
   else console.log('OK s4q17 French angle-D step allows inverse-sine prompt');
+
+  const s4q17BdSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map((id) => {
+      if (id === 'finds_bd') return [id, 'BLOCKED'];
+      return [id, s4.concept_order.indexOf(id) < s4.concept_order.indexOf('finds_bd') ? 'LIT' : 'UNLIT'];
+    })),
+  };
+  const s4q17BdBacktrack = evaluateTutorReply(
+    'We are finding angle D. Does this involve inverse sine?',
+    { cart: s4, activeStepId: 'finds_bd', session: s4q17BdSession, locale: 'en' },
+  );
+  if (s4q17BdBacktrack.allow) { console.error('FAIL s4q17 BD step should block angle-D backtrack'); fails++; }
+  else console.log('OK s4q17 BD step blocks angle-D backtrack');
+  const s4q17BdFocused = evaluateTutorReply(
+    'Using angle A and the sine law, what expression gives BD?',
+    { cart: s4, activeStepId: 'finds_bd', session: s4q17BdSession, locale: 'en' },
+  );
+  if (!s4q17BdFocused.allow) { console.error('FAIL s4q17 focused BD prompt should allow', s4q17BdFocused.failures); fails++; }
+  else console.log('OK s4q17 BD step allows focused prompt');
+  const s4q17BdRevealAfterAngle = evaluateTutorReply(
+    'Angle A = 16.5°. Therefore BD ≈ 29.25 cm. What complete result do you get?',
+    {
+      cart: s4,
+      activeStepId: 'finds_bd',
+      session: s4q17BdSession,
+      studentMessage: 'A ≈ 16.5°',
+      locale: 'en',
+    },
+  );
+  if (s4q17BdRevealAfterAngle.allow) { console.error('FAIL s4q17 angle A must not authorize revealing BD'); fails++; }
+  else console.log('OK s4q17 angle A does not authorize revealing BD');
 
   const gFactorFallback = evaluateTutorReply(
     'Stay on the factors first denominator step. Can you completely factor the current expression?',

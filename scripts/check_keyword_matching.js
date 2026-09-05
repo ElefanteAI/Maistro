@@ -2437,6 +2437,26 @@ assert.deepEqual(
   { level: 'misconception', kind: 'numeric_mismatch' },
   'wrong active height should route through numeric mismatch before tutor LLM praise',
 );
+assert.notEqual(
+  classifyStepAttempt(s4q17, 'computes_sin_d', 'sin(135°) = √2/2 ≈ 0.7071', 'en').kind,
+  'numeric_mismatch',
+  'a labeled supporting value must not become a wrong attempt at a differently labeled active result',
+);
+assert.notEqual(
+  classifyStepAttempt(s4q17, 'finds_bd', 'A ≈ 16.5°', 'en').kind,
+  'numeric_mismatch',
+  'a labeled auxiliary angle must not become a wrong attempt at BD',
+);
+assert.deepEqual(
+  classifyStepAttempt(s4q17, 'finds_bd', 'A ≈ 16.5°', 'en'),
+  { level: 'partial', kind: 'keyword_near' },
+  'the authored auxiliary angle should be recognized as partial progress toward BD',
+);
+assert.equal(
+  classifyStepAttempt(s4q17, 'finds_bd', '20', 'en').kind,
+  'numeric_mismatch',
+  'a bare numeric response to the active BD request must remain a wrong numeric attempt',
+);
 assert.equal(
   findNumericMismatchFeedback(
     s3q01.concepts.checks_mean_median,
