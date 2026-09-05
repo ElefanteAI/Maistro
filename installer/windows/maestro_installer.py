@@ -14,11 +14,14 @@ import tempfile
 import threading
 import time
 import traceback
+import urllib.request
 import webbrowser
 from pathlib import Path
 
 import tkinter as tk
 from tkinter import messagebox, ttk
+
+from maestro_model_ownership import model_digest, read_model_records, valid_model_name
 
 
 PRODUCT = "MAESTRO"
@@ -408,6 +411,7 @@ def copy_payload(source: Path, target: Path) -> None:
     target.mkdir(parents=True, exist_ok=True)
     preserved = {
         target / ".env",
+        target / ".maestro-model-ownership.json",
         target / "data" / "session-insights",
     }
     for path in source.rglob("*"):
@@ -562,6 +566,19 @@ def unregister_uninstaller() -> None:
         pass
 
 
+def uninstaller_is_registered() -> bool:
+    try:
+        import winreg
+
+        with winreg.OpenKey(
+            winreg.HKEY_CURRENT_USER,
+            r"Software\Microsoft\Windows\CurrentVersion\Uninstall\Maestro",
+        ):
+            return True
+    except OSError:
+        return False
+
+
 def finish_windows_install(target: Path, version: str) -> None:
     launcher = target / "Maestro.exe"
     for shortcut in shortcut_paths():
@@ -579,11 +596,178 @@ def finish_windows_install(target: Path, version: str) -> None:
     register_uninstaller(target, version)
 
 
-def uninstall(target: Path) -> int:
-    root = tk.Tk()
-    root.withdraw()
-    if not messagebox.askyesno("Uninstall MAESTRO", "Remove MAESTRO from this computer?\n\nThe Ollama model will be kept."):
+def validated_uninstall_target(target: Path) -> Path:
+    expected = default_install_root().resolve()
+    actual = Path(target).resolve()
+    if actual != expected:
+        raise RuntimeError(
+            f"Refusing to remove unexpected path. Expected {expected}; received {actual}."
+        )
+    if actual.name.lower() != "maestro" or actual.parent.name.lower() != "programs":
+        raise RuntimeError(f"Refusing unsafe MAESTRO uninstall target: {actual}")
+    return actual
+
+
+def configured_maestro_port(target: Path) -> int:
+    port = 3001
+    try:
+        for line in (target / ".env").read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith("PORT="):
+                port = int(line.split("=", 1)[1].strip())
+    except (OSError, ValueError):
+        pass
+    return port if 1 <= port <= 65535 else 3001
+
+
+def port_is_released(port: int) -> bool:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as probe:
+        probe.settimeout(1)
+        return probe.connect_ex(("127.0.0.1", port)) != 0
+
+
+def ollama_api_ready() -> bool:
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:11434/api/tags", timeout=2):
+            return True
+    except Exception:
+        return False
+
+
+def remove_selected_models(target: Path, records: list[dict[str, object]]) -> tuple[list[str], list[str]]:
+    selected = [record for record in records if valid_model_name(str(record.get("name", "")))]
+    if not selected:
+        return [], []
+    prepend_runtime_paths(target)
+    executable = shutil.which("ollama") or shutil.which("ollama.exe")
+    if not executable:
+        raise RuntimeError("Ollama was not found. Reinstall or start Ollama, then run MAESTRO uninstall again.")
+
+    temporary_server = None
+    if not ollama_api_ready():
+        temporary_server = subprocess.Popen(
+            [executable, "serve"],
+            cwd=str(target),
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        deadline = time.monotonic() + 20
+        while time.monotonic() < deadline and not ollama_api_ready():
+            if temporary_server.poll() is not None:
+                break
+            time.sleep(0.25)
+        if not ollama_api_ready():
+            if temporary_server.poll() is None:
+                temporary_server.terminate()
+            raise RuntimeError("Ollama could not start to remove MAESTRO's model. Start Ollama and retry uninstall.")
+
+    removed: list[str] = []
+    preserved: list[str] = []
+    try:
+        for record in selected:
+            name = str(record["name"])
+            expected_digest = str(record.get("digest", ""))
+            current_digest = model_digest(name)
+            if not expected_digest or not current_digest or current_digest != expected_digest:
+                preserved.append(name)
+                continue
+            present = subprocess.run(
+                [executable, "show", name],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+                check=False,
+            ).returncode == 0
+            if not present:
+                removed.append(name)
+                continue
+            result = subprocess.run(
+                [executable, "rm", name],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                timeout=180,
+                check=False,
+            )
+            still_present = subprocess.run(
+                [executable, "show", name],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+                check=False,
+            ).returncode == 0
+            if result.returncode != 0 or still_present:
+                details = (result.stdout or "").strip()
+                raise RuntimeError(f"Could not remove Ollama model {name}. {details}".strip())
+            removed.append(name)
+    finally:
+        if temporary_server is not None and temporary_server.poll() is None:
+            temporary_server.terminate()
+            try:
+                temporary_server.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                temporary_server.kill()
+                temporary_server.wait(timeout=5)
+    return removed, preserved
+
+
+def uninstall_cleanup_command(target: Path, parent_pid: int) -> str:
+    target_value = powershell_quote(target)
+    retry_message = powershell_quote(
+        f"MAESTRO could not remove all application files from {target}. Restart Windows and run uninstall again."
+    )
+    return (
+        f"$target='{target_value}'; $expected='{target_value}'; "
+        f"Wait-Process -Id {int(parent_pid)} -ErrorAction SilentlyContinue; "
+        "if ([IO.Path]::GetFullPath($target) -ne [IO.Path]::GetFullPath($expected)) { exit 3 }; "
+        "for ($i=0; $i -lt 30 -and (Test-Path -LiteralPath $target); $i++) { "
+        "Remove-Item -LiteralPath $target -Recurse -Force -ErrorAction SilentlyContinue; "
+        "Start-Sleep -Milliseconds 500 }; "
+        "if (Test-Path -LiteralPath $target) { "
+        "Add-Type -AssemblyName PresentationFramework; "
+        f"[System.Windows.MessageBox]::Show('{retry_message}','MAESTRO uninstall incomplete','OK','Error') | Out-Null; exit 1 }}; exit 0"
+    )
+
+
+def uninstall(target: Path, *, confirm: bool = True, remove_preexisting: bool | None = None) -> int:
+    try:
+        target = validated_uninstall_target(target)
+    except RuntimeError as exc:
+        if confirm:
+            root = tk.Tk()
+            root.withdraw()
+            messagebox.showerror("MAESTRO", str(exc))
+            root.destroy()
+        return 2
+
+    records = read_model_records(target)
+    owned = [record for record in records if record.get("downloaded_by_maestro")]
+    preexisting = [record for record in records if not record.get("downloaded_by_maestro")]
+    root = tk.Tk() if confirm else None
+    if root is not None:
+        root.withdraw()
+    owned_names = ", ".join(str(record["name"]) for record in owned)
+    model_line = (
+        f"The MAESTRO-downloaded local model ({owned_names}, approximately 5.6 GB) will also be removed."
+        if owned_names
+        else "No model marked as downloaded by this MAESTRO installation was found."
+    )
+    if confirm and not messagebox.askyesno(
+        "Uninstall MAESTRO",
+        f"Remove MAESTRO from this computer?\n\n{model_line}\n\nOther Ollama models and the Ollama application will be kept.",
+    ):
+        if root is not None:
+            root.destroy()
         return 0
+
+    if preexisting and remove_preexisting is None and confirm:
+        names = ", ".join(str(record["name"]) for record in preexisting)
+        remove_preexisting = messagebox.askyesno(
+            "Keep pre-existing model?",
+            f"MAESTRO found {names} already installed before it managed the model.\n\n"
+            "Remove this exact model too? Choose No to preserve it.",
+        )
+    selected_records = [*owned, *(preexisting if remove_preexisting else [])]
     stop_previous_install_processes(target)
     deadline = time.monotonic() + 10
     remaining = previous_runtime_pids(target)
@@ -591,30 +775,79 @@ def uninstall(target: Path) -> int:
         time.sleep(0.25)
         remaining = previous_runtime_pids(target)
     if remaining:
-        messagebox.showerror(
-            "MAESTRO",
-            "MAESTRO could not close all of its background processes.\n\n"
-            "Use Windows Start > Stop MAESTRO, then run uninstall again.",
-        )
+        if confirm:
+            messagebox.showerror(
+                "MAESTRO",
+                "MAESTRO could not close all of its background processes.\n\n"
+                "Use Windows Start > Stop MAESTRO, then run uninstall again.",
+            )
+        if root is not None:
+            root.destroy()
         return 1
-    for shortcut in [*shortcut_paths(), stop_shortcut_path()]:
-        shortcut.unlink(missing_ok=True)
-    unregister_uninstaller()
-    target_value = powershell_quote(target)
-    command = (
-        f"$target='{target_value}'; Start-Sleep -Seconds 2; "
-        "for ($i=0; $i -lt 20 -and (Test-Path -LiteralPath $target); $i++) { "
-        "Remove-Item -LiteralPath $target -Recurse -Force -ErrorAction SilentlyContinue; Start-Sleep -Milliseconds 500 }"
+    port = configured_maestro_port(target)
+    if not port_is_released(port):
+        if confirm:
+            messagebox.showerror(
+                "MAESTRO",
+                f"MAESTRO's port {port} is still in use. Use Windows Start > Stop MAESTRO, then run uninstall again.",
+            )
+        if root is not None:
+            root.destroy()
+        return 1
+    try:
+        removed_models, preserved_models = remove_selected_models(target, selected_records)
+    except (OSError, subprocess.SubprocessError, RuntimeError) as exc:
+        if confirm:
+            messagebox.showerror(
+                "MAESTRO uninstall incomplete",
+                f"Application files were kept so you can retry safely.\n\n{exc}",
+            )
+        if root is not None:
+            root.destroy()
+        return 1
+    preserved_models.extend(
+        str(record["name"]) for record in preexisting if not remove_preexisting
     )
+    shortcuts = [*shortcut_paths(), stop_shortcut_path()]
+    try:
+        for shortcut in shortcuts:
+            shortcut.unlink(missing_ok=True)
+    except OSError as exc:
+        if confirm:
+            messagebox.showerror(
+                "MAESTRO uninstall incomplete",
+                f"The local model step finished, but a shortcut could not be removed. Retry uninstall.\n\n{exc}",
+            )
+        if root is not None:
+            root.destroy()
+        return 1
+    unregister_uninstaller()
+    remaining_shortcuts = [str(shortcut) for shortcut in shortcuts if shortcut.exists()]
+    if remaining_shortcuts or uninstaller_is_registered():
+        details = ", ".join(remaining_shortcuts) or "Windows uninstall registration"
+        if confirm:
+            messagebox.showerror(
+                "MAESTRO uninstall incomplete",
+                f"Could not remove: {details}. Run MAESTRO uninstall again.",
+            )
+        if root is not None:
+            root.destroy()
+        return 1
+    command = uninstall_cleanup_command(target, os.getpid())
     subprocess.Popen(
         ["powershell.exe", "-NoProfile", "-WindowStyle", "Hidden", "-Command", command],
         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
     )
-    messagebox.showinfo(
-        "MAESTRO",
-        "MAESTRO is fully stopped and its application files are being removed.\n\n"
-        "The downloaded Ollama model is kept for a future install.",
-    )
+    if confirm:
+        messagebox.showinfo(
+            "MAESTRO",
+            "MAESTRO is stopped. Its shortcuts and registration are removed, and its application files will be deleted when this window closes.\n\n"
+            + (f"Removed local model: {', '.join(removed_models)}.\n" if removed_models else "")
+            + (f"Preserved changed or pre-existing model: {', '.join(preserved_models)}.\n" if preserved_models else "")
+            + "If file cleanup cannot finish, MAESTRO will show a retry message.",
+        )
+    if root is not None:
+        root.destroy()
     return 0
 
 
@@ -634,6 +867,7 @@ def self_test(report: Path) -> int:
     required = [
         "server.js",
         "install.py",
+        "maestro_model_ownership.py",
         "start.py",
         "Maestro.exe",
         "runtime/node/node.exe",
@@ -1420,7 +1654,11 @@ def main() -> int:
     if "--engine" in sys.argv:
         return run_engine(target)
     if "--uninstall" in sys.argv:
-        return uninstall(target)
+        return uninstall(
+            target,
+            confirm="--yes" not in sys.argv,
+            remove_preexisting=True if "--remove-preexisting-model" in sys.argv else None,
+        )
     report_value = argument_value("--self-test")
     if report_value:
         return self_test(Path(report_value).resolve())

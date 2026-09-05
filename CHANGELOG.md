@@ -16,6 +16,21 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ## [Unreleased]
 
 
+## [6.10.2] — 2026-09-05
+
+### Changed
+
+- Made direct vocabulary questions take priority over affect routing, using cartridge-authored explanations while keeping graph advancement and mathematical validation server-owned.
+- Made stalled tutoring change representation or reduce the current task to a smaller calculation instead of repeating the same question.
+- Made Windows uninstall remove the exact model downloaded by MAESTRO, while preserving pre-existing, changed, and unrelated Ollama models unless the user explicitly selects the pre-existing configured model.
+
+### Fixed
+
+- Fixed the S3Q01 regression where uncertainty, wrong totals, repetition complaints, and renewed “What is mode?” questions could loop on “What total do you get when you add all 15 data values?”.
+- Prevented active-step labels from falsely tripping the downstream-step guard, wrong numeric answers from receiving praise, and internal guard terminology from reaching the student.
+- Added fail-closed uninstall target, model-digest, process, port, shortcut, registration, and final application-folder checks.
+
+
 ## [6.10.1] — 2026-09-04
 
 ### Fixed

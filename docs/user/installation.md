@@ -526,7 +526,7 @@ The launcher checks `.env`, checks Node.js, checks Ollama, verifies the configur
 
 For the Windows executable install, open Start and choose **Stop MAESTRO**. It closes the launcher, local Node.js server, duplicate MAESTRO processes, and only an Ollama service that MAESTRO itself started. Wait for the confirmation before deleting files.
 
-Repair and Windows uninstall run the same shutdown automatically. Uninstall is available under Windows Settings > Apps > Installed apps and retains the downloaded Ollama model.
+Repair and Windows uninstall run the same shutdown automatically. Uninstall is available under Windows Settings > Apps > Installed apps. It removes the entire per-user MAESTRO application folder after its uninstaller exits. A model downloaded by this MAESTRO installation is removed only when its recorded name and digest still match; Ollama itself and unrelated models are kept. If the configured model existed before MAESTRO managed it, uninstall names that exact model and asks whether to remove it; **No** preserves it.
 
 For a source install:
 

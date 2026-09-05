@@ -48,6 +48,8 @@ classify → evaluate → apply → target → route → validate → emit
 
 The cartridge defines the problem, diagram, concept graph, validations, source-backed facts, and fallback pedagogy. It guides the LLM; it is not the normal visible reply engine. See [llm-primary-delivery.md](llm-primary-delivery.md) for activation and routing details.
 
+Direct vocabulary questions are resolved from cartridge-authored clarification responses before affect routing and do not count as mastery evidence. When a learner remains unsure, repeats an incorrect value, or says the tutor already asked, the recovery contract requires a different teaching action—normally a smaller cartridge-derived calculation. The reply guard rejects unchanged full-step requests, false praise, unsupported numeric ranges, downstream-step prompts, and internal runtime language before anything reaches Student View.
+
 ---
 
 ## The Concept Tracker

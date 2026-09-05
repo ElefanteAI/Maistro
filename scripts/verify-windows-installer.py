@@ -13,9 +13,16 @@ import tempfile
 import types
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWS = ROOT / "installer" / "windows"
+sys.path.insert(0, str(ROOT))
+
+from maestro_model_ownership import (  # noqa: E402
+    model_is_owned,
+    read_model_records,
+    record_owned_model,
+    record_preexisting_model,
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -111,6 +118,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="maestro-payload-contract-") as payload_temp:
         payload_root = Path(payload_temp)
         payload_module.copy_runtime_source(payload_root)
+        require((payload_root / "maestro_model_ownership.py").is_file(), "Windows payload omits model ownership contract")
         require((payload_root / "student-engine" / "run.js").is_file(), "Windows payload omits student-engine/run.js")
         require((payload_root / "student-engine" / "report.js").is_file(), "Windows payload omits student-engine/report.js")
     for phase in ("Node.js", "Project dependencies", "Ollama", "AI model", "Configuration", "Launch"):
@@ -155,6 +163,10 @@ def main() -> int:
     require("Stop MAESTRO.lnk" in installer_source and "stop_shortcut_path" in installer_source, "Start menu shutdown shortcut is missing")
     require("request_installed_stop" in installer_source, "repair and uninstall do not reuse Stop MAESTRO")
     require(".maestro-ollama.pid" in installer_source and ".maestro-ollama.pid" in start_source, "MAESTRO-owned Ollama lifecycle is not tracked")
+    require("validated_uninstall_target" in installer_source, "uninstall target is not fail-closed")
+    require('[executable, "rm", name]' in installer_source, "uninstaller does not remove one exact Ollama model safely")
+    require("read_model_records" in installer_source, "uninstaller does not use recorded model ownership")
+    require("uninstall_cleanup_command" in installer_source, "uninstaller has no verified self-delete helper")
     require(".maestro-server.log" in start_source, "server failures are not captured for users")
     require("wait_for_replacement_server" in start_source, "planned relaunch can still surface a false crash dialog")
     require("handed off cleanly to replacement" in start_source, "planned relaunch is not recorded as a clean handoff")
@@ -220,9 +232,11 @@ def main() -> int:
         (source / "data" / "session-insights" / "new.json").write_text("{}\n", encoding="utf-8")
         (target / "data" / "session-insights").mkdir(parents=True)
         (target / ".env").write_text("preserved=true\n", encoding="utf-8")
+        record_owned_model(target, "gemma3n:e2b", "a" * 64)
         (target / "data" / "session-insights" / "existing.json").write_text("{}\n", encoding="utf-8")
         module.copy_payload(source, target)
         require((target / ".env").read_text(encoding="utf-8") == "preserved=true\n", "repair replaced .env")
+        require(model_is_owned(target, "gemma3n:e2b"), "repair discarded model ownership")
         require((target / "data" / "session-insights" / "existing.json").exists(), "repair removed session insights")
         require(not (target / "data" / "session-insights" / "new.json").exists(), "payload overwrote session insights")
         require((target / "server.js").read_text(encoding="utf-8") == "new server\n", "repair did not update runtime files")
@@ -238,6 +252,100 @@ def main() -> int:
             pass
         else:
             raise AssertionError("payload tampering was not rejected")
+
+        spaced_programs = temp / "Local App Data" / "Programs"
+        spaced_target = spaced_programs / "Maestro"
+        spaced_target.mkdir(parents=True)
+        module.default_install_root = lambda: spaced_target
+        require(module.validated_uninstall_target(spaced_target) == spaced_target.resolve(), "valid spaced uninstall target rejected")
+        for unsafe in (spaced_programs, temp, spaced_programs / "Another App"):
+            try:
+                module.validated_uninstall_target(unsafe)
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError(f"unsafe uninstall target accepted: {unsafe}")
+        cleanup = module.uninstall_cleanup_command(spaced_target, 1234)
+        require("-LiteralPath $target -Recurse -Force" in cleanup, "cleanup does not delete the literal validated target")
+        require("Test-Path -LiteralPath $target" in cleanup, "cleanup does not verify target deletion")
+        require("Wait-Process -Id 1234" in cleanup, "cleanup does not wait for packaged self-exit")
+
+        ownership_root = temp / "ownership"
+        record_preexisting_model(ownership_root, "shared:model", "b" * 64)
+        record_owned_model(ownership_root, "maestro:model", "c" * 64)
+        ownership_records = read_model_records(ownership_root)
+        require(len(ownership_records) == 2, "ownership marker lost a model record")
+        require(not next(item for item in ownership_records if item["name"] == "shared:model")["downloaded_by_maestro"], "pre-existing model became MAESTRO-owned")
+        require(next(item for item in ownership_records if item["name"] == "maestro:model")["downloaded_by_maestro"], "downloaded model was not MAESTRO-owned")
+
+        original_which = module.shutil.which
+        original_ready = module.ollama_api_ready
+        original_digest = module.model_digest
+        original_run = module.subprocess.run
+        model_calls: list[list[str]] = []
+        class Completed:
+            def __init__(self, returncode: int, stdout: str = ""):
+                self.returncode = returncode
+                self.stdout = stdout
+        show_count = 0
+        def successful_model_run(args, **_kwargs):
+            nonlocal show_count
+            model_calls.append(list(args))
+            if args[1] == "show":
+                show_count += 1
+                return Completed(0 if show_count == 1 else 1)
+            return Completed(0, "deleted")
+        try:
+            module.shutil.which = lambda _name: "C:/Program Files/Ollama/ollama.exe"
+            module.ollama_api_ready = lambda: True
+            module.model_digest = lambda _name: "c" * 64
+            module.subprocess.run = successful_model_run
+            removed, preserved = module.remove_selected_models(
+                spaced_target,
+                [{"name": "maestro:model", "digest": "c" * 64, "downloaded_by_maestro": True}],
+            )
+            require(removed == ["maestro:model"] and not preserved, "owned model removal result is wrong")
+            require(["C:/Program Files/Ollama/ollama.exe", "rm", "maestro:model"] in model_calls, "exact argument-safe model removal was not used")
+            require(all("unrelated:model" not in call for call in model_calls), "unrelated model was touched")
+
+            model_calls.clear()
+            module.model_digest = lambda _name: "d" * 64
+            removed, preserved = module.remove_selected_models(
+                spaced_target,
+                [{"name": "maestro:model", "digest": "c" * 64, "downloaded_by_maestro": True}],
+            )
+            require(not removed and preserved == ["maestro:model"], "changed model should be preserved")
+            require(not any(call[1] == "rm" for call in model_calls), "changed model was removed")
+
+            model_calls.clear()
+            module.model_digest = lambda _name: ""
+            removed, preserved = module.remove_selected_models(
+                spaced_target,
+                [{"name": "maestro:model", "digest": "c" * 64, "downloaded_by_maestro": True}],
+            )
+            require(not removed and preserved == ["maestro:model"], "unverifiable model digest should fail closed")
+            require(not any(call[1] == "rm" for call in model_calls), "model with unverifiable digest was removed")
+
+            def failing_model_run(args, **_kwargs):
+                if args[1] == "show":
+                    return Completed(0)
+                return Completed(1, "model is busy")
+            module.model_digest = lambda _name: "c" * 64
+            module.subprocess.run = failing_model_run
+            try:
+                module.remove_selected_models(
+                    spaced_target,
+                    [{"name": "maestro:model", "digest": "c" * 64, "downloaded_by_maestro": True}],
+                )
+            except RuntimeError as exc:
+                require("model is busy" in str(exc), "model removal failure is not actionable")
+            else:
+                raise AssertionError("model removal failure was reported as success")
+        finally:
+            module.shutil.which = original_which
+            module.ollama_api_ready = original_ready
+            module.model_digest = original_digest
+            module.subprocess.run = original_run
 
     start = load_start_contract_module()
     with tempfile.TemporaryDirectory(prefix="maestro-stop-contract-") as temp_value:

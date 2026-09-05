@@ -16,6 +16,8 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
+import maestro_model_ownership
+
 
 def application_root() -> Path:
     if getattr(sys, "frozen", False):

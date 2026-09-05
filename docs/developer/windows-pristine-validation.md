@@ -56,7 +56,8 @@ The packaged self-test proves payload completeness plus installed launch and sto
 12. With valid Tutor authentication, open **Review as tutor** and confirm Tutor View observes the same session with its student composer and quick prompts disabled.
 13. Follow the [partner tutoring-expert procedure](../user/partner-expert-guide.md) on the exact candidate selected for partner review.
 14. Rerun setup and confirm repair preserves `.env` and local session insight data.
-15. Uninstall from Windows Settings and confirm the app and shortcuts are removed while the Ollama model remains.
+15. Uninstall from Windows Settings. Confirm the dialog names the MAESTRO-owned model, the model is removed, Ollama and an unrelated test model remain, and `%LOCALAPPDATA%\\Programs\\Maestro` plus its shortcuts and uninstall registration disappear after the uninstaller closes.
+16. For upgrade coverage, install over an older MAESTRO without uninstalling first. Confirm repair succeeds. If the model predates ownership tracking, confirm uninstall asks about that exact pre-existing model and that choosing **No** preserves it.
 
 ## Files To Collect
 
@@ -89,7 +90,8 @@ The run passes if all of these are true:
 - authenticated Tutor View observes the same synthetic session and cannot submit student evidence
 - the wrong-architecture installer refuses to proceed with a clear error
 - repair preserves `.env`
-- uninstall removes MAESTRO registration and shortcuts
+- uninstall removes MAESTRO registration, shortcuts, the exact application folder, and only the exact matching model owned by MAESTRO
+- uninstall fails closed and keeps application files available for retry when model removal or final cleanup cannot be verified
 
 ## Failure Triage Order
 

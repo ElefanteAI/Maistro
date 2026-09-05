@@ -15,6 +15,8 @@ import webbrowser
 from pathlib import Path
 from typing import Dict, List, Optional, Set
 
+from maestro_model_ownership import model_digest, record_owned_model
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 ENV_PATH = SCRIPT_DIR / ".env"
 LAUNCH_STATUS_PATH = SCRIPT_DIR / ".maestro-launch-status.txt"
@@ -27,7 +29,7 @@ PACKAGED_SETUP_PATH = SCRIPT_DIR / "Maestro Setup.exe"
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "6.10.1"
+VERSION = "6.10.2"
 DEFAULT_PORT = 3001
 DEFAULT_OLLAMA_MODEL = PROVIDERS["ollama"]["defaults"]["model"]
 VALID_PROVIDERS = set(PROVIDERS)
@@ -357,6 +359,7 @@ def ensure_local_model(provider: str, model_name: str) -> Optional[int]:
         warn(f"Could not install local model '{model_name}'.")
         write_launch_status("ollama-model", "blocked", f"{model_name} missing")
         return 1
+    record_owned_model(SCRIPT_DIR, model_name, model_digest(model_name))
     ok(f"Local model is ready: {model_name}")
     return None
 

@@ -23,6 +23,8 @@ The reply sanitizer still removes any accidental legacy `concept_eval` block bef
 
 Generic mathematics scores do not establish fitness for either role. A candidate can solve a problem yet fail MAESTRO by leaking a later step, accepting an unsupported claim, repeating completed work, skipping the active concept, or returning an unusable structure.
 
+Recovery is an output contract, not a canned sentence. Explicit cartridge-authored vocabulary clarification is served before affect routing and remains evidence-neutral. After uncertainty, an incorrect attempt, or a repetition complaint, the model must change the teaching action; if its guarded reply does not, the server selects a smaller operation derived from the active cartridge formula. Every candidate, including the final deterministic fallback, passes the same visible-reply guards.
+
 ## Local model selection gate
 
 The committed Ollama default for new installs is `gemma3n:e2b`. Existing `.env` files keep their configured `OLLAMA_MODEL`, so upgrading does not silently download or switch a model. `llama3.1:8b` remains a supported override; the local `qwen3.5:9b` development override is not a product recommendation.

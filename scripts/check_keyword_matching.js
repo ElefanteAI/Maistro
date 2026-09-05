@@ -60,6 +60,7 @@ import {
 } from '../lib/scaffold-escalation.js';
 import { buildStudentOpening } from '../lib/student-opening.js';
 import { redactPreMasteryLeakage } from '../lib/leakage-redaction.js';
+import { findDirectClarificationReply } from '../lib/clarification-routing.js';
 import { evaluateSimulation } from '../student-engine/evaluator.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 
@@ -2026,6 +2027,37 @@ assert.equal(
   'bare help should classify as idle, not productive LLM',
 );
 assert.equal(
+  classifyStudentMove('I am not sure.', 'en').class,
+  'idle',
+  'generic English uncertainty should route to scaffold support',
+);
+assert.equal(
+  classifyStudentMove('Je ne suis pas sûre.', 'fr').class,
+  'idle',
+  'generic French uncertainty should route to scaffold support',
+);
+assert.equal(
+  classifyStudentMove("I'm not sure, but the total is 234.", 'en').class,
+  'productive',
+  'uncertainty carrying math evidence should remain productive',
+);
+{
+  const clarification = findDirectClarificationReply(
+    s3q01,
+    'WHAT THE FUCK ARE YOU TALKING ABOUT? WHAT IS MODE?',
+    'en',
+    { frustrated: true },
+  );
+  assert.ok(clarification, 'explicit vocabulary question should use the authored clarification');
+  assert.match(clarification.reply, /mode is the value that appears MOST OFTEN/i);
+  assert.match(clarification.reply, /frustration/i);
+  assert.equal((clarification.reply.match(/\?/g) || []).length, 1, 'clarification should ask exactly one check question');
+  const frenchClarification = findDirectClarificationReply(s3q01, "C'est quoi le mode?", 'fr');
+  assert.ok(frenchClarification, 'explicit French vocabulary question should use the authored clarification');
+  assert.match(frenchClarification.reply, /valeur qui apparaît le PLUS SOUVENT/i);
+  assert.equal((frenchClarification.reply.match(/\?/g) || []).length, 1, 'French clarification should ask exactly one check question');
+}
+assert.equal(
   classifyStudentMove('ok bye!', 'en').class,
   'quit',
   'natural goodbye should classify as quit',
@@ -2145,6 +2177,18 @@ assert.equal(
     wouldExceedTutorReplyRepeatLimit(session, reply),
     true,
     'third identical tutor reply should be blocked',
+  );
+  const wrappedQuestion = 'You are right to pause. What total do you get when you add all 15 data values?';
+  const wrappedSession = {
+    history: [
+      { role: 'assistant', content: 'Let us try this carefully. What total do you get when you add all 15 data values?' },
+      { role: 'assistant', content: 'Use three groups. What total do you get when you add all 15 data values?' },
+    ],
+  };
+  assert.equal(
+    wouldExceedTutorReplyRepeatLimit(wrappedSession, wrappedQuestion),
+    true,
+    'same mathematical question wrapped in new prose should hit the repeat limit',
   );
 }
 {

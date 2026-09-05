@@ -86,6 +86,8 @@ import { misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misc
 import { shapeResponseForPlane } from './lib/turn-bundle.js';
 import { cleanLlmResponse } from './lib/llm-response-cleaner.js';
 import { runChatTurn } from './lib/session-orchestrator.js';
+import { findDirectClarificationReply } from './lib/clarification-routing.js';
+import { buildSmallerOperationReply } from './lib/recovery-action.js';
 
 import { formatInterceptorReply } from './lib/interceptor-reply.js';
 import {
@@ -1481,6 +1483,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const fr = locale === 'fr';
   const progressed = Boolean(options.progressed);
   const scaffoldTier = Number(options.scaffoldTier) || 0;
+  const contractFallback = options.contractFallback === true;
   const t = (field) => pick(field, locale).value;
   const progressCopy = {
     progressMade: {
@@ -1502,7 +1505,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     noviceFallbackOpen: "C'est tout à fait normal — simplifions.",
     noviceFallbackQ: (d) => `Concentre-toi sur : **${d}**`,
     noviceFallbackOpts: 'Réponds simplement à cette question.',
-    walkConcept: (d) => `Laisse-moi te guider sur ce concept : **${d}**.`,
+    walkConcept: (d) => `Travaillons cette étape ensemble : **${d}**.`,
     restateRelationship: 'Laisse-moi reformuler la relation dont nous avons besoin.',
     nowUsing: 'Maintenant, avec cette information — quelle valeur ou expression peux-tu écrire ?',
     engagementOptions: 'Voici tes options :',
@@ -1521,7 +1524,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     noviceFallbackOpen: "That's completely normal — let's simplify.",
     noviceFallbackQ: (d) => `Focus on: **${d}**`,
     noviceFallbackOpts: 'Just try answering that one thing.',
-    walkConcept: (d) => `Let me walk you through this concept: **${d}**.`,
+    walkConcept: (d) => `Let's work through this step together: **${d}**.`,
     restateRelationship: 'Let me restate the relationship we need.',
     nowUsing: 'Now, using that information — what value or expression can you write?',
     engagementOptions: 'Here are your options:',
@@ -1567,7 +1570,7 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   const [conceptId, concept] = getNextBlockedConcept(cart, session);
-  if (conceptId && concept && shouldPreferComputeNudge(concept, message, cart, conceptId)) {
+  if (!contractFallback && conceptId && concept && shouldPreferComputeNudge(concept, message, cart, conceptId)) {
     const n = buildProportionComputeNudge(cart, conceptId, locale);
     if (n) return n;
   }
@@ -1578,6 +1581,13 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     || (fr ? "l'étape en cours" : 'the current step');
   const conceptFormula = concept ? t(concept.formula_explanation) : null;
   const recoveryScaffold = conceptRecoveryScaffold(concept, locale);
+  const tierThreeExplanation = String(conceptFormula || '')
+    .split(/\n+/)
+    .map(line => line.trim())
+    .filter(line => line && !/[?？]/.test(line))
+    .slice(0, 3)
+    .join('\n');
+  const tierThreeOperation = buildSmallerOperationReply(cart, session, conceptId, locale);
   const forcedTemplateReply = (concept?.force_cartridge_template && !messageHasProportionForStep(concept, message))
     ? buildCartridgeTemplateReply(cart, conceptId, locale)
     : null;
@@ -1588,7 +1598,9 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     || concept?.rational_form_validation?.type === 'factored_fraction'
   );
 
-  const factorProductMismatch = findBlockedFactorProductMismatchMatch(cart, session, message, locale);
+  const factorProductMismatch = contractFallback
+    ? null
+    : findBlockedFactorProductMismatchMatch(cart, session, message, locale);
   if (factorProductMismatch) return factorProductMismatch.reply;
 
   if (progressed && conceptId && concept) {
@@ -1608,7 +1620,9 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   }
 
   // --- Misconception matching ---
-  const misconceptionReply = findBlockedMisconceptionReply(cart, session, message, locale);
+  const misconceptionReply = contractFallback
+    ? null
+    : findBlockedMisconceptionReply(cart, session, message, locale);
   if (misconceptionReply) return misconceptionReply;
 
   // --- Clarification matching ---
@@ -1710,9 +1724,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].join('\n\n');
     }
     recordScaffoldInsight(session, conceptId, 3);
-    const walk = recoveryScaffold
-      ? recoveryScaffold.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ')
-      : (conceptFormula || COPY.restateRelationship);
+    if (tierThreeOperation) return tierThreeOperation;
+    const walk = tierThreeExplanation || COPY.restateRelationship;
     return [
       COPY.walkConcept(visibleConceptFocus),
       walk,
@@ -1732,7 +1745,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
       ].filter(Boolean).join('\n\n');
     }
     if (tier >= 3) {
-      const walk = recoveryScaffold.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+      if (tierThreeOperation) return tierThreeOperation;
+      const walk = tierThreeExplanation || COPY.restateRelationship;
       return [
         COPY.walkConcept(visibleConceptFocus),
         walk,
@@ -1793,7 +1807,8 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     }
     if (tier >= 3) {
       recordScaffoldInsight(session, conceptId, 3);
-      const walk = recoveryScaffold.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+      if (tierThreeOperation) return tierThreeOperation;
+      const walk = tierThreeExplanation || COPY.restateRelationship;
       return [
         COPY.walkConcept(visibleConceptFocus),
         walk || conceptFormula || recoveryScaffold,
@@ -2355,6 +2370,7 @@ app.post('/api/chat', async (req, res) => {
       buildDistressReply,
       buildDistressScaffoldReply,
       buildEpistemicRepairReply,
+      findDirectClarificationReply,
       buildMcPickRepair,
       recordEngagementInsight,
       isPromptInjection,
