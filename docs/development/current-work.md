@@ -120,13 +120,15 @@ The v6.10.2 patch repairs a shared recovery regression without changing cartridg
 
 The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. The curated live breadth suite is `17/17` across 13 representative cartridges and four incident dialogues. Complete held-out S4Q17 inspection first found that the active angle-D step could ask for downstream BD and emit a wrong side-angle pairing; a later whole-sequence review then found that labelled supporting values such as `sin(135°) ≈ 0.7071` and `A ≈ 16.5°` were misowned as wrong active-step answers, allowing a full BD correction and later backtracking. Required numeric context now governs mismatch ownership, the authored BD concept recognizes angle A as partial work, and its prompt boundary keeps the tutor on BD plus angle A/sine law. A bank-wide geometry guard rejects segment-as-area and segment-as-point language. The final held-out sequence has zero automated issues and human review confirms progressive, concrete help through `BD/sin(A) = AD/sin(B)` and the smaller `sin(A)` calculation.
 
-The definitive desktop evidence is promoted at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-19-48-369Z.json`. It is a clean `300/300` reassessment bound to commit `6a13634`, runtime `05406012…d5aa`, corpus `6b29aa59…2998`, and exact Ollama digest `719372f8…f6fd`. It reuses all responses from the tracked full artifact `gemma3n-e2b_2026-09-05T18-13-00-259Z.json` (SHA-256 `f8023c38…0c70`) after a response-neutral generated source-hash refresh; the 30 scenario bodies are byte-for-byte identical, so no inference was repeated. All six hard-failure counts are zero, model contract fallback is `5.19%`, and p95 latency is `8.228 s`. Next: build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
+The definitive desktop evidence is promoted at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-19-48-369Z.json`. It is a clean `300/300` reassessment bound to commit `6a13634`, runtime `05406012…d5aa`, corpus `6b29aa59…2998`, and exact Ollama digest `719372f8…f6fd`. It reuses all responses from the tracked full artifact `gemma3n-e2b_2026-09-05T18-13-00-259Z.json` (SHA-256 `f8023c38…0c70`) after a response-neutral generated source-hash refresh; the 30 scenario bodies are byte-for-byte identical, so no inference was repeated. All six hard-failure counts are zero, model contract fallback is `5.19%`, and p95 latency is `8.228 s`.
 
 The first v6.10.2 package jobs exposed two separate packaging regressions. The frozen Stop command classified its own PyInstaller parent as a removable MAESTRO runtime and terminated itself before recording `stopped`; the process scan now protects both the active Stop process and its frozen launcher parent. A local packaged launcher reproduced the original `exit=1`/`state=in-progress` failure, then passed with `exit=0`/`state=stopped`. GitHub's PyInstaller environment also omitted the repository root from its module search path, so the new shared model-ownership module could not load and the windowed executable waited at a hidden import-error dialog. Both frozen builds now receive the explicit root path, self-tests report bounded stage evidence, and package jobs have a 15-minute fail-closed timeout.
 
+The private unsigned v6.10.2 candidate is published in draft `windows-installer-pr-16`, targeted to build commit `1c7a9e7`. Native x64 and ARM64 jobs both verified 4,646 payload files, 47 cartridges, installed launch state `running`, and installed stop state `stopped`. The x64 setup SHA-256 is `e4e118029db109ecf3f107620a6a9e1d0e03d135f7320cc8c5c963411e32f229`; ARM64 is `be3045e7fa5b285a0666c834c0d3c0fcdac0491ae46e4f984f725bf28e290d13`. Do not reuse the v6.10.1 draft or describe this unsigned candidate as a public release.
+
 ## Live blockers
 
-- Native x64/ARM64 packaging and same-machine repair/uninstall of the v6.10.2 candidate are still required.
+- Same-machine partner repair/uninstall of the exact v6.10.2 candidate, including the chosen model-removal path, is still required.
 - The tutoring-expert partner evaluation has not yet run against the exact v6.10.2 candidate.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
@@ -164,7 +166,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR AND FINAL DESKTOP MODEL GREEN; NATIVE PACKAGE AND PARTNER EVALUATION PENDING**.
+Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR, FINAL DESKTOP MODEL, AND NATIVE PACKAGES GREEN; PARTNER EVALUATION PENDING**.
 
 - `npm run verify:ui`: `336` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -175,6 +177,6 @@ Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR AND FINAL DESKTOP MODEL G
 - Password-popup procedure: on the v6.10.1 candidate, a wrong password left Tutor View false and showed the localized error; the approved password opened Tutor View and hid the student composer; switching back to Student and choosing Tutor prompted again; cancel stayed Student; the field cleared after every close. English, French, `1280×720`, and `390×844` checks passed without horizontal overflow.
 - Regression proof: `node scripts/verify-s3q01-recovery.js` passes the exact mode/mean-sum failure arc on the real local Student plane; `node scripts/verify-live-coherence-breadth.js` supplies the existing curated Sec3/Sec4 breadth check.
 - Model evidence: final clean `300/300` desktop reassessment promoted from the tracked full artifact after a response-neutral source-hash refresh; zero hard failures, `5.19%` model contract fallback, `8.228 s` p95, exact runtime/corpus/commit/model-digest binding.
-- Distribution proof: pending a new private v6.10.2 native x64/ARM64 workflow draft, checksums, and self-test reports.
+- Distribution proof: private v6.10.2 x64/ARM64 workflow draft published with matching checksums and green packaged install/launch/stop reports; partner acceptance remains pending.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.
