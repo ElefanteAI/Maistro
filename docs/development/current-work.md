@@ -122,6 +122,8 @@ The exact local S3Q01 transcript is green through the real Student API and `gemm
 
 The definitive desktop evidence is promoted at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-19-48-369Z.json`. It is a clean `300/300` reassessment bound to commit `6a13634`, runtime `05406012…d5aa`, corpus `6b29aa59…2998`, and exact Ollama digest `719372f8…f6fd`. It reuses all responses from the tracked full artifact `gemma3n-e2b_2026-09-05T18-13-00-259Z.json` (SHA-256 `f8023c38…0c70`) after a response-neutral generated source-hash refresh; the 30 scenario bodies are byte-for-byte identical, so no inference was repeated. All six hard-failure counts are zero, model contract fallback is `5.19%`, and p95 latency is `8.228 s`. Next: build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
 
+The first v6.10.2 package jobs exposed a separate shutdown regression: the frozen Stop command classified its own PyInstaller parent as a removable MAESTRO runtime and terminated itself before recording `stopped`. The process scan now protects both the active Stop process and its frozen launcher parent. A local packaged launcher reproduced the original `exit=1`/`state=in-progress` failure, then passed with `exit=0`/`state=stopped`; package jobs also have a 15-minute fail-closed timeout.
+
 ## Live blockers
 
 - Native x64/ARM64 packaging and same-machine repair/uninstall of the v6.10.2 candidate are still required.
