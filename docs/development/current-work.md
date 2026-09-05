@@ -5,7 +5,7 @@
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
 > **Last verified release evidence:** 2026-09-05
 > **Last verified local candidate:** 2026-09-05
-> **Branch:** `main`
+> **Branch:** `fix/tutor-recovery-complete-uninstall`
 > **Rule:** Replace stale facts; never append cycle history here. Git and `CHANGELOG.md` hold history.
 
 ## Product direction
@@ -118,11 +118,11 @@ The current patch closes the shared Sec3/Sec4 regression before partner distribu
 
 The v6.10.2 patch repairs a shared recovery regression without changing cartridges or introducing question-specific production logic. The root cause was a compound routing failure: direct clarification was hidden behind recovery, generic uncertainty was treated as productive work, active-step labels caused false downstream guard rejection, and the final fallback could reuse the same full-step request. The repaired pipeline answers authored vocabulary questions without evidence, rejects false praise and unchanged requests, and derives a smaller active-step operation when the model does not adapt.
 
-The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. The existing curated live breadth suite is `17/17` across 13 representative cartridges and four incident dialogues. Complete held-out S4Q17 inspection then found that the active angle-D step could ask for downstream BD and emit a wrong side-angle pairing; its authored prompt boundary was missing, and the replay did not enable tutor-guard evaluation. The boundary and replay gate are now corrected, with English/French positive and negative checks green. Next: commit this final prompt state, rerun the mandatory full `300` interactions, inspect the held-out transcript again, then build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
+The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. The existing curated live breadth suite is `17/17` across 13 representative cartridges and four incident dialogues. Complete held-out S4Q17 inspection then found that the active angle-D step could ask for downstream BD and emit a wrong side-angle pairing; its authored prompt boundary was missing, and the replay did not enable tutor-guard evaluation. The boundary and replay gate are now corrected, with English/French positive and negative checks green. A subsequent full `300`-interaction run exposed one French S3Q04 leak: broad goal evidence duplicated the later `AD = 36` result, so the redactor treated it as earned and a bare model conclusion escaped the claim guard. Direct evidence now remains protected until its latest specific non-answer owner is lit, and concluded active numeric results are rejected without blocking the approved instructional form or explicit wrong-attempt corrections. The exact failed interaction and focused contracts are green. Next: commit this final runtime state, run a fresh full `300`, inspect the held-out transcript again, then build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
 
 ## Live blockers
 
-- Fresh full Gemma evidence is required after the final S4Q17 prompt-boundary correction.
+- Fresh full Gemma evidence is required after the final S4Q17 and shared output-boundary corrections.
 - Native x64/ARM64 packaging and same-machine repair/uninstall of the v6.10.2 candidate are still required.
 - The tutoring-expert partner evaluation has not yet run against the exact v6.10.2 candidate.
 - Authenticode signing remains mandatory before a public executable release claim.

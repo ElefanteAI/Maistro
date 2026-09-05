@@ -48,6 +48,38 @@ function main() {
   );
   if (g2fr.allow) { console.error('FAIL s3q02 French affirmed active-step reveal should block'); fails++; }
   else console.log('OK s3q02 blocks French affirmed active-step reveal');
+  const sessionS3q04FindsAd = {
+    conceptStates: Object.fromEntries(byId.s3q04.concept_order.map((id) => {
+      if (id === 'understands_goal') return [id, 'LIT'];
+      if (id === 'finds_AD') return [id, 'BLOCKED'];
+      return [id, 'UNLIT'];
+    })),
+    history: [{ role: 'user', content: 'triangle rectangle' }],
+  };
+  const g2frBareResult = evaluateTutorReply(
+    "Dans le triangle rectangle ABD, AD² = 60² - 48², donc AD = 36 cm. Peux-tu vérifier?",
+    {
+      cart: byId.s3q04,
+      activeStepId: 'finds_AD',
+      session: sessionS3q04FindsAd,
+      studentMessage: 'triangle rectangle',
+      locale: 'fr',
+    },
+  );
+  if (g2frBareResult.allow) { console.error('FAIL s3q04 French bare active result should block'); fails++; }
+  else console.log('OK s3q04 blocks French bare active result');
+  const g2frExpandedResult = evaluateTutorReply(
+    "AD² = 60² - 48² = 1296. Donc, AD = √1296 = 36 cm. Maintenant, peux-tu calculer CD?",
+    {
+      cart: byId.s3q04,
+      activeStepId: 'finds_AD',
+      session: sessionS3q04FindsAd,
+      studentMessage: 'triangle rectangle',
+      locale: 'fr',
+    },
+  );
+  if (g2frExpandedResult.allow) { console.error('FAIL s3q04 expanded concluded result should block'); fails++; }
+  else console.log('OK s3q04 blocks expanded concluded result');
   const g2frFactorFallback = evaluateTutorReply(
     'Restons sur la factorisation. Peux-tu factoriser complètement l’expression actuelle ?',
     { cart: byId.s4q05, activeStepId: 'factors_difference_of_squares', locale: 'fr' },

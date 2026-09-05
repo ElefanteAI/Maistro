@@ -179,6 +179,9 @@ const s4q18 = JSON.parse(
 const s3q05 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q05_rectangular_prism.json', import.meta.url), 'utf8')
 );
+const s3q04 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec3/s3q04_two_triangles.json', import.meta.url), 'utf8')
+);
 const s3q01 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q01_statistics_distribution.json', import.meta.url), 'utf8')
 );
@@ -2297,6 +2300,30 @@ assert.equal(
     redacted,
     /\bthat result\b/i,
     'earned-intermediate redaction must not create vague "that result" text',
+  );
+}
+{
+  const goalOnlySession = {
+    litCount: 1,
+    totalConcepts: 5,
+    conceptStates: {
+      understands_goal: 'LIT',
+      finds_AD: 'BLOCKED',
+      finds_DC: 'UNLIT',
+      checks_statements: 'UNLIT',
+      identifies_answer: 'UNLIT',
+    },
+  };
+  const redacted = redactPreMasteryLeakage(
+    'Le triangle est rectangle, donc AD = 36 cm.',
+    s3q04,
+    goalOnlySession,
+    'fr',
+  );
+  assert.doesNotMatch(
+    redacted,
+    /AD\s*=\s*36/i,
+    'later-step evidence duplicated on an earlier concept must remain protected until its direct owner is lit',
   );
 }
 {
