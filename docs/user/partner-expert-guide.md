@@ -9,8 +9,10 @@ Use this guide to evaluate the learning experience, not only whether the softwar
 
 Use the authorized private v6.10.2 candidate supplied by the maintainer. It is intentionally unsigned and remains a private test build, not a public release. Choose exactly one setup file:
 
-- `Maestro-6.10.2-Windows-x64-Setup.exe` for standard Intel/AMD Windows.
-- `Maestro-6.10.2-Windows-arm64-Setup.exe` only for Windows on ARM.
+- [Maestro-6.10.2-Windows-x64-Setup.exe](https://github.com/ElefanteAI/Maistro/releases/download/windows-installer-pr-16/Maestro-6.10.2-Windows-x64-Setup.exe) for standard Intel/AMD Windows ([checksum](https://github.com/ElefanteAI/Maistro/releases/download/windows-installer-pr-16/Maestro-6.10.2-Windows-x64-Setup.exe.sha256)).
+- [Maestro-6.10.2-Windows-arm64-Setup.exe](https://github.com/ElefanteAI/Maistro/releases/download/windows-installer-pr-16/Maestro-6.10.2-Windows-arm64-Setup.exe) only for Windows on ARM ([checksum](https://github.com/ElefanteAI/Maistro/releases/download/windows-installer-pr-16/Maestro-6.10.2-Windows-arm64-Setup.exe.sha256)).
+
+Sign in to GitHub with the collaborator account before opening these private-draft links.
 
 The matching `.sha256` and `self-test.json` files must come from the same private draft. Compare the setup with the supplied checksum before running it. If the draft is not visible, ask the maintainer for the exact candidate; do not substitute v6.10.1 or an older setup.
 
