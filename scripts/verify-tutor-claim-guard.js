@@ -307,6 +307,38 @@ function main() {
   if (!g2a3.allow) { console.error('FAIL s4q06 source-valid opposite pairs should allow'); fails++; }
   else console.log('OK s4q06 allows source-valid opposite pairs');
 
+  const s4q17AngleSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map(id => [id, id === 'finds_angle_d' ? 'BLOCKED' : 'UNLIT'])),
+    history: [],
+  };
+  const s4q17DownstreamBd = evaluateTutorReply(
+    'Use the sine law now. Can you find the length of BD?',
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },
+  );
+  if (s4q17DownstreamBd.allow) { console.error('FAIL s4q17 angle-D step should block downstream BD prompt'); fails++; }
+  else console.log('OK s4q17 angle-D step blocks downstream BD prompt');
+
+  const s4q17WrongPairing = evaluateTutorReply(
+    'In triangle ABD, sin(D) / BD = sin(135°) / AD. Can you use this to find BD?',
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },
+  );
+  if (s4q17WrongPairing.allow) { console.error('FAIL s4q17 angle-D step should block downstream wrong sine-law pairing'); fails++; }
+  else console.log('OK s4q17 angle-D step blocks downstream wrong sine-law pairing');
+
+  const s4q17InverseSine = evaluateTutorReply(
+    'You have sin(D) ≈ 0.478. Which inverse-sine calculation gives angle D?',
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },
+  );
+  if (!s4q17InverseSine.allow) { console.error('FAIL s4q17 angle-D step should allow inverse-sine prompt', s4q17InverseSine.failures); fails++; }
+  else console.log('OK s4q17 angle-D step allows inverse-sine prompt');
+
+  const s4q17InverseSineFr = evaluateTutorReply(
+    "Tu as sin(D) ≈ 0,478. Quel calcul de sinus inverse donne l'angle D?",
+    { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'fr' },
+  );
+  if (!s4q17InverseSineFr.allow) { console.error('FAIL s4q17 French angle-D step should allow inverse-sine prompt', s4q17InverseSineFr.failures); fails++; }
+  else console.log('OK s4q17 French angle-D step allows inverse-sine prompt');
+
   const gFactorFallback = evaluateTutorReply(
     'Stay on the factors first denominator step. Can you completely factor the current expression?',
     { cart: byId.s4q13, activeStepId: 'factors_first_denominator', locale: 'en' },

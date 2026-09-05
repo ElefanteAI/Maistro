@@ -55,7 +55,7 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
 | Windows packaged lifecycle | v6.10.2 source contract green: exact-target uninstall, owned-model name/digest tracking, pre-existing/changed/unrelated-model preservation, process/port release, shortcut/registration cleanup, and verified deferred folder deletion. Native x64/ARM64 packaging is pending. |
 | Windows partner install | A prior native x64 payload launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. The v6.10.1 tutoring-expert pass, same-machine repair/uninstall, and trusted signing remain unproven. |
-| Guided activity journey | **v6.10.2 source behavior green; fresh model and native candidate evidence pending.** Exact S3Q01 multi-turn recovery is green on the local Student plane, including vocabulary help, uncertainty, wrong totals, repetition complaints, and changed teaching action. Existing curated Sec3/Sec4 deterministic evidence remains green. |
+| Guided activity journey | **v6.10.2 source behavior green; final model, native candidate, and tutoring-expert evaluation pending.** Exact S3Q01 recovery is green. Held-out S4Q17 review exposed and then closed a missing authored angle-step boundary; deterministic Sec3/Sec4 evidence remains green. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -118,16 +118,16 @@ The current patch closes the shared Sec3/Sec4 regression before partner distribu
 
 The v6.10.2 patch repairs a shared recovery regression without changing cartridges or introducing question-specific production logic. The root cause was a compound routing failure: direct clarification was hidden behind recovery, generic uncertainty was treated as productive work, active-step labels caused false downstream guard rejection, and the final fallback could reuse the same full-step request. The repaired pipeline answers authored vocabulary questions without evidence, rejects false praise and unchanged requests, and derives a smaller active-step operation when the model does not adapt.
 
-The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. Static, compiler, capability, L1, L2, runtime, UI, Tutor-auth, local-install, and Windows-uninstall contracts are green. Next: finish the curated live Sec4 breadth check, commit a clean candidate, run the mandatory fresh full `300`-interaction model gate, then build and publish one new private unsigned x64/ARM64 draft for expert evaluation. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
+The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. The existing curated live breadth suite is `17/17` across 13 representative cartridges and four incident dialogues. Complete held-out S4Q17 inspection then found that the active angle-D step could ask for downstream BD and emit a wrong side-angle pairing; its authored prompt boundary was missing, and the replay did not enable tutor-guard evaluation. The boundary and replay gate are now corrected, with English/French positive and negative checks green. Next: commit this final prompt state, rerun the mandatory full `300` interactions, inspect the held-out transcript again, then build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
 
 ## Live blockers
 
-- Fresh full Gemma evidence is required after the tutor-prompt change; the prior reassessment is intentionally stale.
+- Fresh full Gemma evidence is required after the final S4Q17 prompt-boundary correction.
 - Native x64/ARM64 packaging and same-machine repair/uninstall of the v6.10.2 candidate are still required.
 - The tutoring-expert partner evaluation has not yet run against the exact v6.10.2 candidate.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
-- Gemma 3n E2B remains the desktop default; do not publish v6.10.2 readiness until the new full-run artifact is recorded here.
+- Gemma 3n E2B remains the desktop default; the v6.10.1 evidence is historical until the final v6.10.2 full run passes.
 
 ## Stop conditions
 
@@ -161,7 +161,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR GREEN; FRESH MODEL, NATIVE PACKAGE, AND PARTNER EVALUATION PENDING**.
+Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR GREEN; FINAL MODEL, NATIVE PACKAGE, AND PARTNER EVALUATION PENDING**.
 
 - `npm run verify:ui`: `336` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -171,7 +171,7 @@ Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR GREEN; FRESH MODEL, NATIV
 - Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
 - Password-popup procedure: on the v6.10.1 candidate, a wrong password left Tutor View false and showed the localized error; the approved password opened Tutor View and hid the student composer; switching back to Student and choosing Tutor prompted again; cancel stayed Student; the field cleared after every close. English, French, `1280×720`, and `390×844` checks passed without horizontal overflow.
 - Regression proof: `node scripts/verify-s3q01-recovery.js` passes the exact mode/mean-sum failure arc on the real local Student plane; `node scripts/verify-live-coherence-breadth.js` supplies the existing curated Sec3/Sec4 breadth check.
-- Model evidence: pending a fresh full clean-checkout `300`-interaction run; the v6.10.1 reassessment is historical and cannot qualify this prompt change.
+- Model evidence: pending a fresh full clean-checkout run after the final S4Q17 prompt-boundary change; the earlier v6.10.2 run is diagnostic only and is not promoted.
 - Distribution proof: pending a new private v6.10.2 native x64/ARM64 workflow draft, checksums, and self-test reports.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.
