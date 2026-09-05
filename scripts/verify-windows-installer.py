@@ -130,6 +130,7 @@ def main() -> int:
     require("windows-11-arm" in workflow and "windows-2022" in workflow, "native x64/ARM64 build matrix missing")
     require("--uac-admin" not in workflow, "per-user Windows setup must not request Administrator elevation")
     require("--self-test" in workflow, "Windows setup self-test missing")
+    require("timeout-minutes: 15" in workflow, "Windows package jobs need a bounded timeout")
     require('INSTALL_SCOPE = "current-user"' in installer_source, "Windows installer scope must remain per-user")
     require('PUBLISHER = "LUMIA&SUBIABRE"' in installer_source, "Windows installer publisher identity drifted")
     require('COPYRIGHT = "© 2026 LUMIA&SUBIABRE"' in installer_source, "Windows installer copyright is missing")
@@ -348,6 +349,10 @@ def main() -> int:
             module.subprocess.run = original_run
 
     start = load_start_contract_module()
+    require(
+        {os.getpid(), os.getppid()}.issubset(start.protected_process_pids()),
+        "Stop MAESTRO does not protect its frozen launcher process family",
+    )
     with tempfile.TemporaryDirectory(prefix="maestro-stop-contract-") as temp_value:
         stop_root = Path(temp_value)
         start.LAUNCH_LOG_PATH = stop_root / ".maestro-launch.log"

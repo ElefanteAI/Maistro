@@ -460,16 +460,22 @@ def process_is_owned_ollama(pid: int) -> bool:
     )
 
 
+def protected_process_pids() -> Set[int]:
+    """Keep the active Stop command and its frozen launcher wrapper alive."""
+    return {pid for pid in (os.getpid(), os.getppid()) if pid > 0}
+
+
 def maestro_runtime_pids() -> List[int]:
-    current_pid = os.getpid()
+    protected_pids = protected_process_pids()
     root_text = str(SCRIPT_DIR.resolve())
     if IS_WINDOWS:
         quoted_root = root_text.replace("'", "''")
+        excluded = ",".join(str(pid) for pid in sorted(protected_pids))
         script = (
-            f"$root='{quoted_root}'; $current={current_pid}; "
+            f"$root='{quoted_root}'; $excluded=@({excluded}); "
             "$names=@('Maestro.exe','python.exe','pythonw.exe','node.exe'); "
             "Get-CimInstance Win32_Process | Where-Object { "
-            "$_.ProcessId -ne $current -and $_.Name -in $names -and $_.CommandLine -and "
+            "$_.ProcessId -notin $excluded -and $_.Name -in $names -and $_.CommandLine -and "
             "$_.CommandLine -like ('*' + $root + '*') } | Select-Object -ExpandProperty ProcessId"
         )
         result = subprocess.run(
@@ -494,13 +500,13 @@ def maestro_runtime_pids() -> List[int]:
         fields = line.strip().split(maxsplit=1)
         if len(fields) == 2 and fields[0].isdigit() and root_text in fields[1]:
             pid = int(fields[0])
-            if pid != current_pid:
+            if pid not in protected_pids:
                 pids.add(pid)
     return sorted(pids)
 
 
 def stop_pid_tree(pid: int) -> bool:
-    if pid <= 0 or pid == os.getpid():
+    if pid <= 0 or pid in protected_process_pids():
         return False
     try:
         if IS_WINDOWS:
