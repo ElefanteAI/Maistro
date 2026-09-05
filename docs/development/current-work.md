@@ -48,14 +48,14 @@ Bootstrap a new machine from `.env.example`; never commit secrets. `student-engi
 | Capability | `312/312` covered; `155` structured/answer, `157` justified language/manual, `0` unsupported |
 | L1 | `47/47` green |
 | L2 | `47/47` green; `188` executions, `582` canonical turns; `0` stale turns; `0` active/evidence mismatches; `434` wrong-claim probes blocked; `618` corrective-evidence routing probes accepted |
-| English production gate | Deterministic gates are green; current-runtime `300`-interaction Gemma evidence is required before the production gate can turn green. Prompt, generation, model, provider, inference, or corpus changes require a full run; only response-neutral changes may use reassessment |
+| English production gate | Green: `47/47` L0-L2, current-runtime Gemma desktop evidence `300/300`, `0` current L3/L4 failures |
 | Exhaustive registry | `0/47` certified, `47` pending, `0` source-blocked; diagnostic, not the English release gate |
 | Behavioral evidence | L3: `0` pass, `0` fail, `46` stale; L4: `0` pass, `0` fail, `34` stale |
 | Current certification workload | `188` sequential runs would be required for exhaustive L3/L4 currency; this low-signal bank sweep is not authorized or required for English production |
 | French review | `0/2,657` provenance fields reviewed across `0/47` complete cartridges |
 | Windows packaged lifecycle | v6.10.2 source contract green: exact-target uninstall, owned-model name/digest tracking, pre-existing/changed/unrelated-model preservation, process/port release, shortcut/registration cleanup, and verified deferred folder deletion. Native x64/ARM64 packaging is pending. |
 | Windows partner install | A prior native x64 payload launched on the partner machine; `/api/health` reported `47/47`, and a local lesson started. The v6.10.1 tutoring-expert pass, same-machine repair/uninstall, and trusted signing remain unproven. |
-| Guided activity journey | **v6.10.2 source behavior green; final model, native candidate, and tutoring-expert evaluation pending.** Exact S3Q01 recovery is green. Held-out S4Q17 review exposed and then closed a missing authored angle-step boundary; deterministic Sec3/Sec4 evidence remains green. |
+| Guided activity journey | **v6.10.2 source behavior and final desktop model green; native candidate and tutoring-expert evaluation pending.** Exact S3Q01 recovery and final held-out S4Q17 review are green. |
 
 These counts come from current generated JSON and verifiers. Do not copy older counts from logs or conversation.
 
@@ -120,16 +120,15 @@ The v6.10.2 patch repairs a shared recovery regression without changing cartridg
 
 The exact local S3Q01 transcript is green through the real Student API and `gemma3n:e2b`. The curated live breadth suite is `17/17` across 13 representative cartridges and four incident dialogues. Complete held-out S4Q17 inspection first found that the active angle-D step could ask for downstream BD and emit a wrong side-angle pairing; a later whole-sequence review then found that labelled supporting values such as `sin(135°) ≈ 0.7071` and `A ≈ 16.5°` were misowned as wrong active-step answers, allowing a full BD correction and later backtracking. Required numeric context now governs mismatch ownership, the authored BD concept recognizes angle A as partial work, and its prompt boundary keeps the tutor on BD plus angle A/sine law. A bank-wide geometry guard rejects segment-as-area and segment-as-point language. The final held-out sequence has zero automated issues and human review confirms progressive, concrete help through `BD/sin(A) = AD/sin(B)` and the smaller `sin(A)` calculation.
 
-A full clean `300`-interaction run on intermediate runtime `76eff0e` passed the desktop quality gate with zero hard failures and a `4.81%` model contract-fallback rate, but it intentionally remains unpromoted because the final held-out corrections changed the runtime and cartridge afterward. Next: commit the final state, run the definitive full `300` with Ollama inventory enabled, then build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
+The definitive clean `300/300` Gemma run is promoted at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-13-00-259Z.json`. It binds commit `19b1f2f`, runtime `05406012…d5aa`, corpus `953fb61d…4fed`, and exact Ollama digest `719372f8…f6fd`; all six hard-failure counts are zero, model contract fallback is `5.19%`, and p95 latency is `8.228 s`. Next: build and publish a private unsigned candidate. Do not reuse the v6.10.1 draft or describe an unsigned candidate as a public release.
 
 ## Live blockers
 
-- Fresh full Gemma evidence with exact Ollama inventory/digest is required after the final S4Q17 and shared output-boundary corrections.
 - Native x64/ARM64 packaging and same-machine repair/uninstall of the v6.10.2 candidate are still required.
 - The tutoring-expert partner evaluation has not yet run against the exact v6.10.2 candidate.
 - Authenticode signing remains mandatory before a public executable release claim.
 - French human review and mobile delivery remain parked.
-- Gemma 3n E2B remains the desktop default; the v6.10.1 evidence is historical until the final v6.10.2 full run passes.
+- Gemma 3n E2B remains the desktop default; the final v6.10.2 desktop evidence is promoted and mobile eligibility remains parked.
 
 ## Stop conditions
 
@@ -163,7 +162,7 @@ git diff --check
 
 `npm run verify:all` runs this deterministic stack plus keyword, i18n, UI-i18n, and version-drift checks. An English tag release additionally runs `npm run gate:production:en`. The parked French path remains fail-closed behind `npm run gate:production:fr`.
 
-Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR GREEN; FINAL MODEL, NATIVE PACKAGE, AND PARTNER EVALUATION PENDING**.
+Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR AND FINAL DESKTOP MODEL GREEN; NATIVE PACKAGE AND PARTNER EVALUATION PENDING**.
 
 - `npm run verify:ui`: `336` paired UI leaves; `47` activities, `2` discovered levels, `6` topics; invalid Tutor auth fails closed.
 - `npm run verify:runtime`: `47/47` Student launches, `47/47` partner-bank loads, Tutor endpoints reject missing/invalid tokens, and tutor note/pause/resume actions remain student-evidence neutral.
@@ -173,7 +172,7 @@ Guided-journey proof status: **V6.10.2 SOURCE BEHAVIOR GREEN; FINAL MODEL, NATIV
 - Isolation procedure: Student view had no provider or Tutor analytics; a valid server-checked token opened transcript-free Tutor evidence with no student composer; an invalid token was removed from the URL and returned to Student view; Developer controls required `?dev=1`.
 - Password-popup procedure: on the v6.10.1 candidate, a wrong password left Tutor View false and showed the localized error; the approved password opened Tutor View and hid the student composer; switching back to Student and choosing Tutor prompted again; cancel stayed Student; the field cleared after every close. English, French, `1280×720`, and `390×844` checks passed without horizontal overflow.
 - Regression proof: `node scripts/verify-s3q01-recovery.js` passes the exact mode/mean-sum failure arc on the real local Student plane; `node scripts/verify-live-coherence-breadth.js` supplies the existing curated Sec3/Sec4 breadth check.
-- Model evidence: pending a fresh full clean-checkout run after the final S4Q17 prompt-boundary change; the earlier v6.10.2 run is diagnostic only and is not promoted.
+- Model evidence: final clean `300/300` desktop artifact promoted; zero hard failures, `5.19%` model contract fallback, `8.228 s` p95, exact runtime/corpus/commit/model-digest binding.
 - Distribution proof: pending a new private v6.10.2 native x64/ARM64 workflow draft, checksums, and self-test reports.
 
 Regenerate only intentionally changed generated evidence with the matching `write:*` command before verification.

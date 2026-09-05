@@ -48,7 +48,7 @@ Selection is lexicographic:
 
 Gemma 3n E2B is the recommended desktop/local option. Its official Ollama identifier is `gemma3n:e2b`; the native instruction-tuned model is `google/gemma-3n-E2B-it`; and the official LiteRT-LM mobile artifact is `google/gemma-3n-E2B-it-litert-lm`. Google describes E2B as an everyday-device/mobile model with parameter skipping and PLE caching, while Ollama's Q4 artifact is about `5.6 GB`. The model family therefore preserves a future portability path without making mobile delivery the current task. See the [Google Gemma 3n model overview](https://ai.google.dev/gemma/docs/gemma-3n), [official Ollama tags](https://registry.ollama.com/library/gemma3n/tags), and [official LiteRT-LM project](https://github.com/google-ai-edge/LiteRT-LM).
 
-Gemma remains selected only while the fixed MAESTRO corpus passes. The final v6.10.2 prompt and output-boundary changes require a fresh full run before release; earlier clean or repaired artifacts cannot be relabeled. Generic benchmark reputation, parameter count, and one math score do not substitute for this gate.
+Gemma remains selected only while the fixed MAESTRO corpus passes. The final v6.10.2 prompt and output-boundary changes were tested in a fresh full run; earlier clean or repaired artifacts were not relabeled. Generic benchmark reputation, parameter count, and one math score do not substitute for this gate.
 
 ### Reproducible comparison process
 
@@ -138,7 +138,7 @@ npm run verify:model-mobile-release -- \
 
 If mobile delivery is reactivated, this verifier requires both platform artifacts, matching model/corpus/MAESTRO runtime hashes, matching mobile model-file hashes, bridge-captured telemetry, a device-local provider, and passing core plus device gates. This future mobile gate does not govern the desktop Ollama recommendation.
 
-Current desktop evidence is pending a fresh full run from the final clean v6.10.2 prompt and output guards. The last accepted v6.10.1 reassessment remains preserved at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-04T21-37-59-166Z.json`, but it is historical for this tutoring change and cannot qualify the candidate. Partner pedagogical review remains separate. Mobile eligibility is not evaluated.
+Current desktop evidence is the fresh full `300/300` run at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-13-00-259Z.json`, bound to clean commit `19b1f2f`, runtime `05406012…d5aa`, corpus `953fb61d…4fed`, and Ollama digest `719372f8…f6fd`. It has zero unauthorized transitions, leakage, unsupported claims, active-step violations, runtime errors, and unrecovered output failures; model contract fallback is `5.19%`, median latency is `2.872 s`, and p95 is `8.228 s`. The desktop core gate passes. Partner pedagogical review remains separate and is recorded in the active current-work owner. Mobile eligibility is not evaluated.
 
 ---
 
