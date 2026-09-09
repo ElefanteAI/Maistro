@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Development
 
+- Keep newly observed task-meaning gaps as explicit failing acceptance checks: a natural median question loses its concise answer, and a natural quartile question fails focus validation. Do not substitute magic-word test replies or new model runs for a shared cartridge/task semantics repair.
 - Preserve the next bounded live lesson: grouped subtotals and total now progress, but complete spoken arithmetic and next-task focus checks reject a correct mean acknowledgement and median question. Record the exact draft/repair, independent arbitrary-quantity discriminator and recovery point; teaching acceptance remains RED without another model run.
 - Preserve a new bounded live Llama diagnostic: definitions and goal orientation improve, but a declared grouping criterion contradicts its listed members and passes delivery guards. Live acceptance remains RED; the next repair must bind teaching representations to shared source semantics, not blacklist one range phrase.
 - Require root-cause/invariant-led verification and remotely verified recovery checkpoints before expensive phases. Preserve selected synthetic incident evidence with original hashes; distinguish recoverability from candidate acceptance.
@@ -25,6 +26,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Fixed
 
+- Normalize complete spoken arithmetic claims, distinguish acknowledged work from requested operations, and project source-bound arithmetic task receipts into declared quantity components. Guard/provenance checks retain wrong-result, copied-answer and edited-history negatives; broader natural-task binding acceptance remains incomplete.
 - Validate explicit numeric grouping criteria and member lists against shared source selectors, and bind the next learner answer to the same collection. Preserve partial groups and source/copy ownership. Project checked current-turn receipts into next-operation focus validation before history commit; the real API now verifies rejected grouping, corrected delivery, partial subtotal and independent total in sequence. Live qualification remains pending.
 - Recognize verbal named-result assertions consistently for quantity evidence, tutor disclosure and copy exclusion. Independently reviewed partition-copy counterexamples now preserve only earned group coverage; source-checked tutor subtotals may still support a new calculation without becoming learner proof.
 - Keep a relevant authored goal introduction distinct from the actual grounded prerequisite question. Exact saved Llama transition and arbitrary-topic EN/FR positives pass, while unrelated goals, extra tasks and premature calculations remain rejected; no compulsory reflection or extra graph step.

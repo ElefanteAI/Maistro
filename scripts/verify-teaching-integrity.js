@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { buildInitialSession, buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
 import { buildTutorPrompt, buildTutorGuardRepairPrompt } from '../lib/tutor-prompt.js';
 import { evaluateTutorReply, hasFalseArithmetic } from '../lib/tutor-math-guard.js';
-import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
+import { applyOrchestratorAdvancement, scopedQuantityComponents } from '../lib/concept-evaluator.js';
 import { classifyStudentMove, studentMoveNeedsSupport } from '../lib/student-move-classifier.js';
 import { authoredAdditiveTerms, answerTaskReceipt, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, hasGroundedOperation, sourceSubtaskAttempt, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
 import { sourceGroupingClaims } from '../lib/source-grouping-claims.js';
@@ -939,6 +939,76 @@ test('prompt and repair keep teaching context without presenting matcher alterna
   const repair = buildTutorGuardRepairPrompt({ activeStepId: comparison, focusTermGroups: cart.concepts[comparison].prompt_boundary.required_term_groups.en });
   assert.ok(!prompt.includes('[234 by 15 / 234 ÷ 15 / 234 / 15]'));
   assert.ok(!repair.includes('[234 by 15 / 234 ÷ 15 / 234 / 15]'));
+});
+
+test('focus validates requested operations, not arithmetic acknowledged before a different question', () => {
+  const id = 'interpret_result';
+  const cartridge = { concepts: { [id]: { prompt_boundary: {
+    required_term_groups: { en: [['rate'], ['28 by 7']], fr: [['taux'], ['28 ÷ 7']] },
+    blocked_terms: { en: ['volume'], fr: ['volume'] },
+  } } } };
+  const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+  for (const [locale, reply] of [
+    ['en', 'Earlier, we divided 28 by 7. Which units describe the rate?'],
+    ['fr', 'Nous avons divisé 28 par 7. Quelles unités décrivent le taux ?'],
+  ]) assert.equal(evaluateTutorReply(reply, { cart: cartridge, session, activeStepId: id, locale }).allow, true, reply);
+  for (const [locale, reply] of [
+    ['en', 'Divide 28 by 8. Which units describe the rate?'],
+    ['en', 'We should divide 28 by 8. Which units describe the rate?'],
+    ['fr', 'Divise 28 par 8. Quelles unités décrivent le taux ?'],
+    ['en', 'Earlier, we divided 28 by 7. What is the volume?'],
+  ]) assert.equal(evaluateTutorReply(reply, { cart: cartridge, session, activeStepId: id, locale }).allow, false, reply);
+});
+
+test('live earned mean acknowledgement can lead to the missing median without repeating the mean', () => {
+  const session = sessionAt(comparison);
+  const content = 'What is the result when you divide 234 by 15?';
+  session.history.push({ role: 'assistant', content, teachingTask: bindTutorQuestion(cart, session, comparison, content) });
+  const reply = "You correctly calculated the mean: 234 divided by 15 is indeed 15.6.\n\nNow, let's check the median. What is the middle value of the data set when it's arranged in order?";
+  const result = evaluateTutorReply(reply, { cart, session, activeStepId: comparison, studentMessage: '15.6' });
+  assert.equal(result.allow, true, JSON.stringify(result.failures));
+  assert.equal(session.conceptStates[comparison], 'BLOCKED');
+  for (const bad of [reply.replace('indeed 15.6', 'indeed 15.8'), reply.replace('indeed 15.6', 'indeed 15.6 = 16')]) {
+    assert.equal(evaluateTutorReply(bad, { cart, session, activeStepId: comparison, studentMessage: '15.6' }).allow, false);
+  }
+});
+
+test('natural component question must own its concise learner answer', () => {
+  const session = sessionAt(comparison);
+  const content = "Now, let's check the median. What is the middle value of the data set when it's arranged in order?";
+  session.history.push({ role: 'assistant', content, teachingTask: bindTutorQuestion(cart, session, comparison, content) });
+  assert.equal(sourceSubtaskAttempt(cart, session, comparison, '15')?.level, 'partial',
+    'a clear natural question cannot require the student to add a special quantity label');
+});
+
+test('arithmetic task receipts establish only source-linked quantity components with intact provenance', () => {
+  const id = 'combine_quantities';
+  const cartridge = { problem_text: { en: 'Use 28 and 7, with a threshold of 9.', fr: 'Utilise 28 et 7, avec un seuil de 9.' },
+    concepts: { [id]: { evidence_validations: [{ type: 'quantity_claims', claims: [
+      { aliases: ['rate', 'taux'], expected: 4 }, { aliases: ['threshold', 'seuil'], expected: 9 },
+    ] }], formula_explanation: { en: 'rate = 28 / 7 = 4', fr: 'taux = 28 / 7 = 4' } } } };
+  for (const locale of ['en', 'fr']) {
+    const content = locale === 'fr' ? 'Combien font 28 / 7 ?' : 'What is 28 / 7?';
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    session.history.push({ role: 'assistant', content, teachingTask: bindTutorQuestion(cartridge, session, id, content, locale) });
+    assert.deepEqual(scopedQuantityComponents(cartridge, session, id, '4', locale)[0].states, ['verified', 'missing']);
+    const attempt = sourceSubtaskAttempt(cartridge, session, id, '4', locale);
+    session.history.push({ role: 'user', content: '4', answerTask: answerTaskReceipt(attempt, id, '4', session.history, locale) });
+    assert.deepEqual(scopedQuantityComponents(cartridge, session, id, '', locale)[0].states, ['verified', 'missing']);
+    assert.deepEqual(scopedQuantityComponents(cartridge, session, id, locale === 'fr' ? 'Le seuil est 9.' : 'The threshold is 9.', locale)[0].states, ['verified', 'verified']);
+    for (const mutate of [
+      changed => { changed.history[0].content += ' changed'; },
+      changed => { changed.history[1].content = '5'; },
+      changed => { changed.history[0].teachingTask.operation = '28 / 4'; },
+    ]) {
+      const changed = structuredClone(session); mutate(changed);
+      assert.notEqual(scopedQuantityComponents(cartridge, changed, id, '', locale)[0].states[0], 'verified');
+    }
+    const copiedContent = (locale === 'fr' ? 'Le taux est 4. ' : 'The rate is 4. ') + content;
+    const copied = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    copied.history.push({ role: 'assistant', content: copiedContent, teachingTask: bindTutorQuestion(cartridge, copied, id, copiedContent, locale) });
+    assert.notEqual(scopedQuantityComponents(cartridge, copied, id, '4', locale)[0].states[0], 'verified');
+  }
 });
 
 test('the actionable brief does not present the answer key as the next learner operation', () => {

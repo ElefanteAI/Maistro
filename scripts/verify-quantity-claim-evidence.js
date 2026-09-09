@@ -17,6 +17,34 @@ const cart = file => JSON.parse(readFileSync(new URL(`../data/cartridges/${file}
 const node = (aliases, expected) => ({ evidence_validations: [{ type: 'quantity_claims', claims: [{ aliases, expected }] }] });
 const matches = (source, message) => quantityClaimsEvidence(message, source.evidence_validations[0], { node: source });
 
+test('spoken arithmetic claims evaluate complete EN/FR chains with arbitrary values', () => {
+  for (const fixture of [
+    { alias: 'rate', fr: 'taux', expected: 4, en: 'The rate: 28 divided by 7 is indeed 4.', frText: 'Le taux : 28 divisé par 7 est bien 4.' },
+    { alias: 'change', fr: 'variation', expected: -3.5, en: 'The change: -7 divided by 2 equals -3.5.', frText: 'La variation : moins 7 divisé par 2 égale -3,5.' },
+    { alias: 'total', fr: 'total', expected: 18.75, en: 'The total: 12.5 plus 6.25 is 18.75.', frText: 'Le total : 12,5 plus 6,25 est 18,75.' },
+    { alias: 'product', fr: 'produit', expected: -12, en: 'The product: -3 times 4 is -12.', frText: 'Le produit : moins 3 fois 4 est -12.' },
+    { alias: 'quotient', fr: 'quotient', expected: 0.25, en: 'The quotient: 1 / 4 = 0.25.', frText: 'Le quotient : 1 sur 4 = 0,25.' },
+  ]) {
+    assert.equal(matches(node([fixture.alias], fixture.expected), fixture.en), true, fixture.en);
+    assert.equal(matches(node([fixture.fr], fixture.expected), fixture.frText), true, fixture.frText);
+  }
+});
+
+test('spoken arithmetic rejects wrong final results, broken chains and unsupported trailing operands', () => {
+  const source = node(['rate', 'taux'], 4);
+  for (const message of [
+    'The rate: 28 divided by 7 is indeed 5.',
+    'The rate: 28 divided by 7 is 5.',
+    'The rate: 28 divided by 7 is 4 + 1.',
+    'The rate: 28 divided by 7 is indeed 4 / 2.',
+    'The rate: 28 divided by 7 is not 4.',
+    'The rate: "28 divided by 7 is indeed 4."',
+    'Le taux : 28 divisé par 7 est bien 5.',
+    'Le taux : 28 divisé par 7 est 5.',
+    'Le taux : 28 divisé par 7 est 4 + 1.',
+  ]) assert.equal(matches(source, message), false, message);
+});
+
 test('verbal result relations share named ownership across evidence, copy exclusion and disclosure', () => {
   for (const [locale, alias, verbs] of [
     ['en', 'subtotal', ['makes', 'totals', 'adds up to', 'sums to']],

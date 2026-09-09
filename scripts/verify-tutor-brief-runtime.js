@@ -26,6 +26,9 @@ const orientationDraft = "You've correctly counted the frequency of the values. 
 const selectionRequest = '10 + 12 = 22. Could we split the whole list into groups so I can keep track?';
 const selectionDraft = "10 + 12 = 22 is correct.\n\nSplitting the list into groups can be a great way to organize the data and make calculations easier. Let's try grouping the values by their tens: 10-19 and 20. What's the sum of the values in the first group, 10, 12, 14, 14, and 14?";
 const selectionRepair = "Let's group the values: 10-19 and 20. What is the sum of the first group, 10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19 and 19?";
+const meanTaskRequest = 'Could we do the division first?';
+const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
+const meanAcknowledgementDraft = "You correctly calculated the mean: 234 divided by 15 is indeed 15.6.\n\nNow, let's check the median. What is the middle value of the data set when it's arranged in order?";
 const modeMeaningDraft = "That's a very insightful question! While the middle number is important in the **median**, the **mode** is a different concept.\n\nThe **mode** is the value that occurs most frequently in a data set. Think of it as the most popular number. In this case, which number appears the most times in the given distribution?";
 const workedGroupingDraft = ` Absolutely! We can break it down to make the calculation easier.
 
@@ -101,6 +104,12 @@ async function startFakeProvider(port, requests) {
           ? isGuardRepair ? selectionRepair : selectionDraft
           : latest === '214'
           ? 'What is 214 + 20?'
+          : latest === meanTaskRequest
+          ? meanTaskDraft
+          : latest === '15.6'
+          ? meanAcknowledgementDraft
+          : latest === 'The median is 15, so they are different.'
+          ? 'Which values are the lower and upper quartiles?'
           : latest === workedGroupingRequest
           ? workedGroupingDraft
           : latest === '234'
@@ -470,6 +479,20 @@ async function main() {
     assert.equal(answered.pedagogy_source, 'validated_llm');
     assert.equal(providerRequests.length, beforeWorkedCount + 2);
     assert.equal(answered.active_step_id, 'checks_mean_median', 'the natural answer must use the worked source groups');
+
+    for (const [message, expectedReply, expectedStep] of [
+      [meanTaskRequest, "Now, let's use this total to find the mean. What is the result when you divide 234 by 15?", 'checks_mean_median'],
+      ['15.6', meanAcknowledgementDraft, 'checks_mean_median'],
+      ['The median is 15, so they are different.', 'Which values are the lower and upper quartiles?', 'checks_iqr'],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: groupingSessionId, message });
+      assert.equal(response.response, expectedReply, JSON.stringify(response));
+      assert.equal(response.pedagogy_source, 'validated_llm');
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(providerRequests.length, before + 1, 'valid arithmetic acknowledgement must not invoke repair');
+      assert.doesNotMatch(JSON.stringify(response), /calculationEvidence|sourceWitness|precedingTaskSha256/);
+    }
 
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {
