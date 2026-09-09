@@ -9,7 +9,7 @@ import { compileCartridge, compileCartridgeBank } from '../lib/cartridge-compile
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { buildCartridgeFromBlueprint } from '../lib/cartridge-blueprint.js';
-import { orderedSourceValues, sourceCollectionError } from '../lib/source-collection.js';
+import { orderedSourceValues, sourceCollectionError, sourceSumMatches } from '../lib/source-collection.js';
 
 const fixtures = JSON.parse(fs.readFileSync('scripts/fixtures/cartridge-compiler-cases.json', 'utf8'));
 
@@ -132,6 +132,36 @@ assert.deepEqual(orderedSourceValues(orderedCollection, orderedCollection.concep
 const frenchDecimalComma = sourceCollectionFixture([7, -2.5, 14], 'Données : 7, -2,5 et 14.');
 frenchDecimalComma.problem_text.en = 'Given 7, -2.5, and 14.';
 assert.doesNotThrow(() => compileCartridge(frenchDecimalComma, { source: 'fixture:source-collection-decimal-comma', strict: false }));
+const decimalRoundoff = sourceCollectionFixture([0.1, 0.2], 'Given 0.1 + 0.2.');
+decimalRoundoff.problem_text.fr = 'Données : 0,1 + 0,2.';
+assert.doesNotThrow(
+  () => compileCartridge(decimalRoundoff, { source: 'fixture:source-collection-decimal-roundoff', strict: false }),
+  'machine floating-point roundoff must not reject an authored decimal total',
+);
+assert.equal(sourceSumMatches([0.1, 0.2], 0.3), true, 'decimal roundoff is allowed by the shared sum predicate');
+assert.equal(sourceSumMatches([0.1, 0.2], 0.3001), false, 'materially wrong decimal totals remain rejected');
+assert.equal(sourceSumMatches([0.1, Number.NaN], 0.1), false, 'non-finite source values are rejected by the shared sum predicate');
+assert.equal(sourceSumMatches([1e-16, 0], 0), false, 'tiny nonzero sums are not rounded to zero');
+const unicodeMinus = sourceCollectionFixture([7, -2.5, 14], 'Given 7, −2.5, and 14.');
+unicodeMinus.problem_text.fr = 'Données : 7, −2,5 et 14.';
+assert.doesNotThrow(
+  () => compileCartridge(unicodeMinus, { source: 'fixture:source-collection-unicode-minus', strict: false }),
+  'Unicode minus must retain the authored negative sign',
+);
+const nearNegativeMismatch = structuredClone(orderedCollection);
+nearNegativeMismatch.concepts.start.source_collection.values = [7, -2.500000000000001, 14];
+assert.throws(
+  () => compileCartridge(nearNegativeMismatch, { source: 'fixture:source-collection-near-negative-mismatch', strict: false }),
+  /contiguous numerical sequence/,
+  'source identity must reject a near-but-different negative value',
+);
+const overflowingCollection = sourceCollectionFixture([Number.MAX_VALUE, Number.MAX_VALUE], 'Given 1.7976931348623157e308 and 1.7976931348623157e308.');
+overflowingCollection.concepts.start.numeric_validation.expected = 1;
+assert.throws(
+  () => compileCartridge(overflowingCollection, { source: 'fixture:source-collection-overflow', strict: false }),
+  /finite aggregate/,
+  'non-finite source collection aggregates must be rejected explicitly',
+);
 const diagramCollection = sourceCollectionFixture([2, 3.5], 'Problem text has no bound values.');
 diagramCollection.diagram = { description: { en: 'Diagram labels 2, 3.5.', fr: 'Étiquettes : 2, 3,5.' } };
 diagramCollection.concepts.start.source_collection = { operation: 'sum', source_field: 'diagram.description', values: [2, 3.5] };
@@ -161,6 +191,14 @@ multipleClaims.concepts.start.evidence_validations = [{ type: 'quantity_claims',
   { aliases: ['first'], expected: 7 }, { aliases: ['total'], expected: 18.5 },
 ] }];
 assert.throws(() => compileCartridge(multipleClaims, { source: 'fixture:source-collection-multiple-claims', strict: false }), /exactly one result claim/);
+const malformedEvidenceValidations = structuredClone(orderedCollection);
+malformedEvidenceValidations.concepts.start.evidence_validations = { type: 'quantity_claims' };
+assert.throws(
+  () => compileCartridge(malformedEvidenceValidations, { source: 'fixture:source-collection-malformed-evidence', strict: false }),
+  /evidence_validations must be an array/,
+  'malformed evidence_validations must produce a validation error instead of throwing from the accessor',
+);
+assert.equal(orderedSourceValues(malformedEvidenceValidations, malformedEvidenceValidations.concepts.start), null);
 
 const blueprintWithCollection = buildCartridgeFromBlueprint({
   blueprint_version: 1,

@@ -17,6 +17,10 @@ const groupingClarification = 'Do you mean 14 plus 15, or every copy of those tw
 const sourceGroupingRequest = 'Could we group the data, keeping every value?';
 const workedGroupingRequest = 'That is a lot to add. Can you show me how to group the numbers?';
 const modeMeaningRequest = 'I am not sure what mode means. Is it the middle number?';
+const partitionRequest = 'Could we split the list into groups that I can add?';
+const partitionDraft = "Let's group the numbers into three parts: the first 5, the next 5, and the last 5. What do you get when you add the numbers in each group separately?";
+const partitionAnswer = 'I get 64 for the first five, 76 for the next five, and 94 for the last five.';
+const partitionContinuation = "Now, let's add those three totals together: 64 + 76 + 94 =?";
 const modeMeaningDraft = "That's a very insightful question! While the middle number is important in the **median**, the **mode** is a different concept.\n\nThe **mode** is the value that occurs most frequently in a data set. Think of it as the most popular number. In this case, which number appears the most times in the given distribution?";
 const workedGroupingDraft = ` Absolutely! We can break it down to make the calculation easier.
 
@@ -82,6 +86,10 @@ async function startFakeProvider(port, requests) {
         : isS3Q01
         ? latest === modeMeaningRequest
           ? modeMeaningDraft
+          : latest === partitionRequest
+          ? partitionDraft
+          : latest === partitionAnswer
+          ? partitionContinuation
           : latest === workedGroupingRequest
           ? workedGroupingDraft
           : latest === '234'
@@ -359,6 +367,27 @@ async function main() {
     const clarificationPrompt = providerRequests.at(-1).messages[0].content;
     assert.doesNotMatch(clarificationPrompt, /INCORRECT ATTEMPT|SOURCE-BACKED OPERATIONS/);
     assert.match(clarificationPrompt, /asking what you mean, not asserting a mathematical answer/);
+
+    // Exact source-position grouping from the saved Llama trace, through the
+    // real commit/receipt path. No real model or installed app is used here.
+    const partitionSessionId = `brief-partition-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: partitionSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId, message: modeMeaningRequest });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId,
+      message: 'Three 14s and four 15s; the mode is 15 and A is false.' });
+    for (const [message, expectedReply, expectedStep] of [
+      [partitionRequest, partitionDraft, 'computes_mean_sum'],
+      [partitionAnswer, partitionContinuation, 'computes_mean_sum'],
+      ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median'],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId, message });
+      assert.equal(response.pedagogy_source, 'validated_llm', JSON.stringify(response));
+      assert.equal(response.response, expectedReply);
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(providerRequests.length, before + 1, 'valid partition/evidence cannot need repair');
+      assert.doesNotMatch(JSON.stringify(response), /partitionWitness|sourceCollectionSha256|tutorTextSha256/);
+    }
 
     const groupingSessionId = `brief-grouping-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: groupingSessionId, resume: false });

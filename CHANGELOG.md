@@ -18,7 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ### Development
 
 - Require root-cause/invariant-led verification and remotely verified recovery checkpoints before expensive phases. Preserve selected synthetic incident evidence with original hashes; distinguish recoverability from candidate acceptance.
-- Add initial source-grounded ordered collection declarations, compiler/blueprint validation and partition-evidence integration. The exact recorded subtotal-to-total regression passes; broader boundary and runtime qualification remain pending.
+- Add source-grounded ordered collection declarations, compiler/blueprint validation and partition-evidence integration. Exact source entries remain distinct from aggregate roundoff. Group witnesses retain task/copy provenance and checked positions through subsequent calculations and teaching context. Bilingual boundary tests and exact real-API subtotal-to-total replay pass; independent review and live qualification remain separate.
 - Add project-scoped explicit Astra/Luna/optional-Sol routing and a read-only installed-Codex configuration probe. Require bounded specification-linked work and canonical saved deliverables; automated quota/interruption control remains an unqualified separate milestone.
 
 ### Fixed

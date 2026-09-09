@@ -373,7 +373,9 @@ as `{ "operation": "sum", "source_field": "problem_text", "values": [7, 9, 14, 1
 `source_field` is either `problem_text` or `diagram.description`; it is an authoring
 binding, not student copy. The 2–128 finite numeric values must occur as one unique
 contiguous numerical sequence in each localized source field, in that exact order.
-The total must agree with the concept's single declared numeric result. Compilation
+Source entries match exact numeric values, including signs. Only the aggregate
+comparison permits bounded machine roundoff (no learner tolerance or unit-scale
+floor); nonfinite totals fail. The total must agree with the concept's single declared numeric result. Compilation
 rejects unsupported operations, malformed declarations, ambiguous/reordered source
 matches and inconsistent totals. Source-document review remains required: matching
 cartridge text is not independent source certification.
@@ -386,6 +388,17 @@ groups. Legacy concepts without this optional declaration retain existing arithm
 support, but have no positional-partition capability. This adds neither a graph
 checkpoint nor an instruction to require grouping. Blueprint steps carry the same
 declaration; identifiers and numeric values need no duplicated translated copy.
+
+The initial runtime grammar supports explicitly sized first/next/last groups with
+unique labels and a complete, disjoint source cover. It does not infer a subtotal's
+identity from an unlabelled list of answers or repeated ambiguous “next N” labels.
+Evidence parsing reuses quotation/hypothesis and copy exclusions before admitting
+labelled subtotal claims. Correct independent groups remain available when another
+group is missing or wrong; copied correct work is unverified, not a misconception.
+Frozen task/source bindings and receipts are revalidated before historical use.
+The same checked positions supply current-task coverage and conservative remaining
+source context; neither creates mastery. This bounded grammar is not general
+natural-language understanding or proof of live teaching quality.
 
 ### Unified evidence declarations
 

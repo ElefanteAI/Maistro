@@ -7,7 +7,8 @@ import { buildTutorPrompt, buildTutorGuardRepairPrompt } from '../lib/tutor-prom
 import { evaluateTutorReply, hasFalseArithmetic } from '../lib/tutor-math-guard.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { classifyStudentMove, studentMoveNeedsSupport } from '../lib/student-move-classifier.js';
-import { authoredAdditiveTerms, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, sourceSubtaskAttempt } from '../lib/recovery-action.js';
+import { authoredAdditiveTerms, answerTaskReceipt, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, sourceSubtaskAttempt, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
+import { bindCollectionPartition } from '../lib/collection-partition.js';
 import { directClarificationTopic } from '../lib/clarification-routing.js';
 import { buildTutorBrief } from '../lib/tutor-brief.js';
 import { classifyStepAttempt } from '../lib/step-attempt.js';
@@ -129,6 +130,143 @@ test('partitioned collection subtotals retain the meaning of the next natural to
   advance(session, '234');
   assert.equal(session.conceptStates[sum], 'LIT', 'do not require the learner to restate demonstrated calculations');
   assert.equal(session.conceptStates[comparison], 'BLOCKED');
+});
+
+function partitionFixture(locale = 'en', values = [2, 4, 9, 11, 14, 18]) {
+  const id = 'combine_source';
+  const source = values.join(' ');
+  const node = { numeric_validation: { expected: values.reduce((a, b) => a + b, 0), tolerance: 0 },
+    source_collection: { operation: 'sum', source_field: 'problem_text', values } };
+  const cartridge = { problem_text: { en: `Data: ${source}`, fr: `Données : ${source}` }, concepts: { [id]: node } };
+  const content = locale === 'fr'
+    ? 'Regroupons les nombres en trois groupes : les deux premiers, les trois suivants et le dernier. Quelle somme obtiens-tu pour chaque groupe ?'
+    : "Let's group the numbers into three parts: the first two, the next three, and the last one. What is the sum of each group?";
+  const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+  const teachingTask = bindTutorQuestion(cartridge, session, id, content, locale);
+  session.history.push({ role: 'assistant', content, teachingTask });
+  const message = locale === 'fr' ? "J'obtiens 6 pour les deux premiers, 34 pour les trois suivants et 18 pour le dernier."
+    : 'I get 6 for the first two, 34 for the next three, and 18 for the last one.';
+  return { cartridge, id, session, content, teachingTask, message, locale };
+}
+
+function commitPartitionAnswer(fixture, message = fixture.message) {
+  const { cartridge, id, session, locale } = fixture;
+  const attempt = sourceSubtaskAttempt(cartridge, session, id, message, locale);
+  session.history.push({ role: 'user', content: message,
+    answerTask: answerTaskReceipt(attempt, id, message, session.history, locale) });
+  return attempt;
+}
+
+test('partition receipt composes unequal source groups in both locales without whole mastery', () => {
+  for (const locale of ['en', 'fr']) {
+    const fixture = partitionFixture(locale);
+    const { cartridge, id, session, teachingTask } = fixture;
+    assert.equal(teachingTask?.kind, 'partition', locale);
+    const attempt = commitPartitionAnswer(fixture);
+    assert.equal(attempt.level, 'partial');
+    assert.equal(attempt.partitionClaims.filter(c => c.valid).length, 3);
+    assert.equal(session.conceptStates[id], 'BLOCKED');
+    assert.ok(session.history.at(-1).answerTask.partitionWitness);
+    const content = locale === 'fr' ? 'Combien font 6 + 34 + 18 ?' : 'What is 6 + 34 + 18?';
+    const nextTask = bindTutorQuestion(cartridge, session, id, content, locale);
+    assert.equal(nextTask?.scope, 'active_result');
+    session.history.push({ role: 'assistant', content, teachingTask: nextTask });
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, '58', locale).level, 'complete');
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, '57', locale).level, 'misconception');
+  }
+});
+
+test('partition task rejects incomplete, overlapping, ambiguous or altered source ownership', () => {
+  const f = partitionFixture();
+  for (const bad of [
+    f.content.replace('first two', 'first three'),
+    f.content.replace('last one', 'last two'),
+    f.content.replace(', and the last one', ''),
+    f.content.replace('three parts', 'four parts'),
+    f.content.replace('first two', 'first two and the next two'),
+    `Someone said "${f.content}"`,
+    f.content.replace('the first two', 'not the first two'),
+  ]) assert.equal(bindCollectionPartition(f.cartridge, f.id, bad), null, bad);
+  const legacy = structuredClone(f.cartridge);
+  delete legacy.concepts[f.id].source_collection;
+  assert.equal(bindCollectionPartition(legacy, f.id, f.content), null);
+  for (const mutate of [
+    task => { task.sourceCollectionSha256 = 'changed'; },
+    task => { task.conceptId = 'another_owner'; },
+    task => { task.groups[0].end++; },
+    task => { task.groups = null; },
+    task => { task.question = 'Another question?'; },
+  ]) {
+    const changed = partitionFixture();
+    mutate(changed.session.history[0].teachingTask);
+    assert.notEqual(sourceSubtaskAttempt(changed.cartridge, changed.session, changed.id, changed.message).level, 'partial');
+  }
+});
+
+test('partition receipts reject edited provenance and cannot infer a missing group from coincident totals', () => {
+  for (const change of [
+    f => { f.session.history[0].content = f.content.replace('first two', 'first three'); },
+    f => { f.session.history[0].teachingTask.groups[0].end++; },
+    f => { f.session.history[1].content = f.message.replace('6 for', '7 for'); },
+    f => { f.session.history[1].answerTask.partitionWitness.groups[0].valid = false; },
+    f => { f.cartridge.concepts[f.id].source_collection.values.reverse(); f.cartridge.problem_text.en = f.cartridge.problem_text.fr = '18 14 11 9 4 2'; },
+    f => { f.session.history.shift(); },
+  ]) {
+    const f = partitionFixture();
+    commitPartitionAnswer(f);
+    change(f);
+    assert.notEqual(bindTutorQuestion(f.cartridge, f.session, f.id, 'What is 6 + 34 + 18?')?.scope, 'active_result');
+  }
+  const f = partitionFixture();
+  commitPartitionAnswer(f, 'I get 6 for the first two.');
+  assert.equal(bindTutorQuestion(f.cartridge, f.session, f.id, 'What is 6 + 9?')?.scope, 'source_subtask');
+  assert.notEqual(bindTutorQuestion(f.cartridge, f.session, f.id, 'What is 6 + 34 + 18?')?.scope, 'active_result');
+});
+
+test('partition claims preserve valid work but exclude copies, hypotheticals and contradictions', () => {
+  for (const message of [
+    'If I get 6 for the first two, 34 for the next three, and 18 for the last one.',
+    '"6 for the first two, 34 for the next three, and 18 for the last one."',
+    '«6 for the first two, 34 for the next three, and 18 for the last one.»',
+  ]) {
+    const f = partitionFixture();
+    const attempt = sourceSubtaskAttempt(f.cartridge, f.session, f.id, message);
+    assert.equal(attempt?.partitionClaims?.filter(c => c.valid).length || 0, 0, message);
+  }
+  for (const message of [
+    '6 for the first two; 7 for the first two; 34 for the next three.',
+    '6 for the first two; the first two is not 6; 34 for the next three.',
+  ]) {
+    const f = partitionFixture();
+    const attempt = sourceSubtaskAttempt(f.cartridge, f.session, f.id, message);
+    assert.ok(attempt.partitionClaims.filter(c => c.start === 0).every(c => !c.valid), message);
+    assert.ok(attempt.partitionClaims.find(c => c.start === 2)?.valid, 'separately valid group survives');
+  }
+  for (const locale of ['en', 'fr']) {
+    const f = partitionFixture(locale);
+    f.session.history.unshift({ role: 'assistant', content: locale === 'fr'
+      ? 'La somme pour les deux premiers est 6.' : 'The sum for the first two is 6.' });
+    const attempt = sourceSubtaskAttempt(f.cartridge, f.session, f.id,
+      locale === 'fr' ? '6 pour les deux premiers.' : '6 for the first two.', locale);
+    assert.equal(attempt.partitionClaims[0].valid, false, 'group-size digit cannot launder a copied subtotal');
+    assert.equal(attempt.level, 'none', 'a copied correct result is not a mathematical misconception');
+  }
+});
+
+test('partition teaching context retains checked positions, signs and decimal subtotals', () => {
+  for (const locale of ['en', 'fr']) {
+    const f = partitionFixture(locale, [-2.5, 4, 9, 11, 14, 18]);
+    const message = locale === 'fr' ? '1,5 pour les deux premiers.' : '1.5 for the first two.';
+    const attempt = sourceSubtaskAttempt(f.cartridge, f.session, f.id, message, locale);
+    assert.equal(attempt.partitionClaims[0].valid, true);
+    assert.deepEqual(taskSourceCoverage(f.cartridge, f.session, f.id, attempt, locale),
+      { included: [-2.5, 4], outside: [9, 11, 14, 18] });
+    commitPartitionAnswer(f, message);
+    assert.deepEqual(verifiedAdditiveRemainder(f.cartridge, f.session, f.id, '', locale),
+      { used: [-2.5, 4], remaining: [9, 11, 14, 18] });
+    f.session.history[1].answerTask.partitionWitness.groups[0].result = 2.5;
+    assert.equal(verifiedAdditiveRemainder(f.cartridge, f.session, f.id, '', locale), null);
+  }
 });
 
 test('required equation form is checked within complete student reasoning, not raw surrounding prose', () => {
