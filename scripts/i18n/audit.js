@@ -21,6 +21,7 @@ import {
   TRANSLATABLE_FIELDS,
   PER_LOCALE_ARRAYS,
   SUPPORTED_LOCALES,
+  NON_TRANSLATABLE_CONTRACTS,
 } from './lib.js';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -49,6 +50,10 @@ function checkPerLocaleArray(node) {
 
 function auditCartridge(cart, file) {
   const issues = [];
+  for (const contract of NON_TRANSLATABLE_CONTRACTS) {
+    const error = contract.validate(cart);
+    if (error) issues.push(`${contract.field}: ${error}`);
+  }
 
   // Translatable string leaves
   for (const path of TRANSLATABLE_FIELDS) {

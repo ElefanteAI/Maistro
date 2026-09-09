@@ -17,6 +17,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Experimental mathematical delivery
 
+- Add an opt-in cartridge-declared affine-rectangle workspace: explicit quantity relationships, exact rational calculations, common-denominator steps and equivalent area routes. Validate capability/evidence consistency at compilation. A bounded read-only calculation tool supplies unchanged mathematical lines; a separate concise language pass explains the verified meaning without recalculating. This remains a local experimental capability until complete lesson verification.
+
 - Add opt-in server-calculated mathematical references and bounded written-number/source checks for natural local-pilot replies, including operations inside questions. Preserve rejected drafts and specific repair reasons; keep evidence/progression unchanged. Structured-slot experiments were abandoned after live failures. These checks do not establish semantic mathematical correctness or qualify a packaged release.
 
 ### Development

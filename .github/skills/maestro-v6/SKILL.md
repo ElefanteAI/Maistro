@@ -390,6 +390,8 @@ Banned verification patterns:
 
 ## 7. Concept Engine Rules
 
+- When a calculation service owns mathematical output, render its executed expressions unchanged and keep generated prose separate. Bind tool actions to declared quantity relationships and earned availability, not model-supplied replacement values. Validate the mathematical map against existing evidence owners. A language-only pass should receive the verified concept explanation instead of another formula-heavy solve prompt; test both useful references on meaning-only turns and rejected recalculation on numerical turns. Exact arithmetic does not independently certify the generated conceptual explanation.
+
 - A generated calculation can be wrong inside a question without asserting an equality. Reuse source expressions and the safe evaluator for bounded mathematical reference checks without granting learning evidence. Test incorrect operands as well as explicit false equations, and separately test meaning/quantity ownership: individually valid numbers do not make a reasoning chain valid. Rejecting a bad draft is insufficient if a valid explanation is also blocked; preserve both live negatives and positive counterexamples before deployment.
 
 - The opt-in expert-pilot clarification route is delivery-only: preserve mathematical/disclosure validation, bind clarification to the learner's actual message, never grant evidence from the generated reply, and label tutor uncertainty separately from student error. Pilot evidence is not production qualification.
