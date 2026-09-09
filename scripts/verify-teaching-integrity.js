@@ -9,6 +9,7 @@ import { applyOrchestratorAdvancement, scopedQuantityComponents } from '../lib/c
 import { classifyStudentMove, studentMoveNeedsSupport } from '../lib/student-move-classifier.js';
 import { authoredAdditiveTerms, answerTaskReceipt, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, hasGroundedOperation, sourceSubtaskAttempt, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
 import { sourceGroupingClaims } from '../lib/source-grouping-claims.js';
+import { resolveQuantityTaskSubject } from '../lib/quantity-task-subject.js';
 import { bindCollectionPartition } from '../lib/collection-partition.js';
 import { directClarificationTopic } from '../lib/clarification-routing.js';
 import { buildTutorBrief } from '../lib/tutor-brief.js';
@@ -979,6 +980,123 @@ test('natural component question must own its concise learner answer', () => {
   session.history.push({ role: 'assistant', content, teachingTask: bindTutorQuestion(cart, session, comparison, content) });
   assert.equal(sourceSubtaskAttempt(cart, session, comparison, '15')?.level, 'partial',
     'a clear natural question cannot require the student to add a special quantity label');
+});
+
+test('quantity subjects share declared aliases, coordinated target order and whole-source context', () => {
+  const source = partitionFixture('en', [2, 4, 9]);
+  const id = 'read_channels';
+  const context = { source_concept: source.id, view: 'whole_ordered_collection' };
+  source.cartridge.concepts[id] = { evidence_validations: [{ type: 'quantity_claims', claims: [
+    { aliases: ['lower reading', 'premier repère'], expected: 2, task_context: context },
+    { aliases: ['central reading', 'repère central'], expected: 4, task_context: context },
+    { aliases: ['upper reading', 'dernier repère'], expected: 9, task_context: context },
+  ] }] };
+  for (const [locale, question, order] of [
+    ['en', 'Which values are the lower and upper readings?', [0, 2]],
+    ['en', 'What are the upper reading and lower reading?', [2, 0]],
+    ['fr', 'Quels sont les premier et dernier repères ?', [0, 2]],
+    ['en', "What is the central reading of the data set when it's arranged in order?", [1]],
+    ['fr', 'Quelle est la valeur du repère central de la liste triée ?', [1]],
+  ]) {
+    const targets = resolveQuantityTaskSubject(source.cartridge, id, question, locale);
+    assert.deepEqual(targets?.map(target => target.claimIndex), order, question);
+    assert.ok(targets.every(target => target.context?.sourceCollectionSha256));
+  }
+  for (const question of [
+    'What is the central reading of the first half of the list?',
+    'What is the central reading of another list?',
+    'What is the central reading plus the lower reading?',
+    'What are the upper reading and upper reading?',
+    'What is the central reading? And the lower reading?',
+  ]) assert.equal(resolveQuantityTaskSubject(source.cartridge, id, question), null, question);
+  const changed = structuredClone(source.cartridge);
+  changed.concepts[id].evidence_validations[0].claims[0].aliases.push('central reading');
+  assert.equal(resolveQuantityTaskSubject(changed, id, 'What is the central reading?'), null);
+  delete changed.concepts[source.id];
+  assert.equal(resolveQuantityTaskSubject(changed, id, 'What is the upper reading?'), null);
+});
+
+test('ordered quantity answers retain scope, copy exclusions, contradictions and frozen ownership', () => {
+  const id = 'read_channels';
+  const source = partitionFixture('en', [2, 4, 9]);
+  const cartridge = source.cartridge;
+  const context = { source_concept: source.id, view: 'whole_ordered_collection' };
+  cartridge.concepts[id] = { evidence_validations: [{ type: 'quantity_claims', claims: [
+    { aliases: ['lower reading', 'premier repère'], expected: 2, task_context: context },
+    { aliases: ['central reading', 'repère central'], expected: 4, task_context: context },
+    { aliases: ['upper reading', 'dernier repère'], expected: 9, task_context: context },
+  ] }] };
+  for (const [locale, question, answer] of [
+    ['en', 'Which values are the lower and upper readings?', '2 and 9'],
+    ['en', 'What are the upper reading and lower reading?', '9, 2'],
+    ['fr', 'Quels sont les premier et dernier repères ?', '2 et 9'],
+  ]) {
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    session.history.push({ role: 'assistant', content: question,
+      teachingTask: bindTutorQuestion(cartridge, session, id, question, locale) });
+    const states = (cart, state, message = '') => scopedQuantityComponents(cart, state, id, message, locale)[0].states;
+    assert.deepEqual(states(cartridge, session, answer), ['verified', 'missing', 'verified']);
+    for (const incomplete of ['2', '2 and 4 and 9', 'Maybe 2 and 9?', 'not 2 and 9', '2 and 9 plus 3']) {
+      assert.notDeepEqual(states(cartridge, session, incomplete), ['verified', 'missing', 'verified'], incomplete);
+    }
+    const attempt = sourceSubtaskAttempt(cartridge, session, id, answer, locale);
+    session.history.push({ role: 'user', content: answer,
+      answerTask: answerTaskReceipt(attempt, id, answer, session.history, locale) });
+    assert.deepEqual(states(cartridge, session), ['verified', 'missing', 'verified']);
+    const conflict = locale === 'fr' ? 'Le premier repère est 3.' : 'The lower reading is 3.';
+    assert.equal(states(cartridge, session, conflict)[0], 'conflicted');
+    for (const mutate of [
+      changed => { changed.concepts[id].evidence_validations[0].claims[0].expected = 9; },
+      changed => { changed.concepts[id].evidence_validations[0].claims[0].aliases.push('new name'); },
+      changed => { changed.concepts[source.id].source_collection.values = [1, 5, 9]; },
+      changed => {
+        const field = changed.concepts[source.id].source_collection.source_field;
+        const sourceText = field === 'problem_text' ? changed.problem_text : changed.diagram.description;
+        sourceText.en += ' The same readings concern a different instrument.';
+      },
+      changed => {
+        const declaration = changed.concepts[source.id].source_collection;
+        const sourceText = declaration.source_field === 'problem_text' ? changed.problem_text : changed.diagram.description;
+        changed.problem_text = structuredClone(sourceText);
+        changed.diagram = { ...(changed.diagram || {}), description: structuredClone(sourceText) };
+        declaration.source_field = declaration.source_field === 'problem_text' ? 'diagram.description' : 'problem_text';
+      },
+    ]) {
+      const changed = structuredClone(cartridge); mutate(changed);
+      assert.notDeepEqual(states(changed, session), ['verified', 'missing', 'verified']);
+    }
+    const changedQuestion = structuredClone(session);
+    changedQuestion.history[0].content = locale === 'fr' ? 'Quelle est la valeur du repère central ?' : 'What is the central reading?';
+    assert.notDeepEqual(states(cartridge, changedQuestion), ['verified', 'missing', 'verified']);
+    const copied = structuredClone(session);
+    copied.history.unshift({ role: 'assistant', content: locale === 'fr'
+      ? 'Le premier repère est 2. Le dernier repère est 9.'
+      : 'The lower reading is 2. The upper reading is 9.' });
+    assert.notDeepEqual(states(cartridge, copied), ['verified', 'missing', 'verified']);
+  }
+});
+
+test('quartile component migration preserves the whole required conjunction and natural next answers', () => {
+  const id = 'checks_iqr';
+  const node = cart.concepts[id];
+  for (const message of ['4', 'IQR = 18 - 14 = 4', 'Q1 is 14 and Q3 is 18',
+    'Q1 is 15, Q3 is 18, IQR is 4', 'Q1 is 14, Q3 is 19, IQR is 4', 'Q1 is 14, Q3 is 18, IQR is 10']) {
+    assert.equal(conceptHasEvidence(node, message, 'en'), false, message);
+  }
+  for (const [locale, message] of [
+    ['en', 'Q1 is 14, Q3 is 18, and IQR is 4'],
+    ['en', 'The lower quartile is 14, the upper quartile is 18, and the interquartile range is 4'],
+    ['fr', 'Q1 est 14, Q3 est 18 et ÉIQ est 4'],
+  ]) assert.equal(conceptHasEvidence(node, message, locale), true, message);
+  const session = sessionAt(id);
+  const ask = content => session.history.push({ role: 'assistant', content,
+    teachingTask: bindTutorQuestion(cart, session, id, content) });
+  ask('Which values are the lower and upper quartiles?');
+  const attempt = sourceSubtaskAttempt(cart, session, id, '14 and 18');
+  session.history.push({ role: 'user', content: '14 and 18', answerTask: answerTaskReceipt(attempt, id, '14 and 18', session.history) });
+  assert.deepEqual(scopedQuantityComponents(cart, session, id)[0].states, ['verified', 'verified', 'missing']);
+  ask('What is 18 - 14?');
+  assert.deepEqual(scopedQuantityComponents(cart, session, id, '4')[0].states, ['verified', 'verified', 'verified']);
 });
 
 test('arithmetic task receipts establish only source-linked quantity components with intact provenance', () => {

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,6 +12,7 @@ import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { buildCartridgeFromBlueprint } from '../lib/cartridge-blueprint.js';
 import { orderedSourceValues, sourceCollectionError, sourceSumMatches } from '../lib/source-collection.js';
 import { resolveSourceSelection, validateSourceGrouping } from '../lib/source-selection.js';
+import { quantityTaskContextError, resolveQuantityTaskContext } from '../lib/quantity-task-context.js';
 
 const fixtures = JSON.parse(fs.readFileSync('scripts/fixtures/cartridge-compiler-cases.json', 'utf8'));
 
@@ -128,6 +130,63 @@ function sourceCollectionFixture(values, sourceText, overrides = {}) {
 const orderedCollection = sourceCollectionFixture([7, -2.5, 14], 'Given 7, -2.5, and 14.', {
   source_field: 'problem_text',
 });
+const contextClaim = { aliases: ['ordered values'], expected: 18.5,
+  task_context: { source_concept: 'start', view: 'whole_ordered_collection' } };
+assert.equal(quantityTaskContextError(orderedCollection, { aliases: ['total'], expected: 18.5 }), null);
+assert.deepEqual(resolveQuantityTaskContext(orderedCollection, contextClaim), {
+  source_concept: 'start', view: 'whole_ordered_collection',
+  sourceCollectionSha256: createHash('sha256').update(JSON.stringify([7, -2.5, 14])).digest('hex'),
+  sourceDeclarationSha256: createHash('sha256').update(JSON.stringify({
+    declaration: orderedCollection.concepts.start.source_collection,
+    text: orderedCollection.problem_text,
+  })).digest('hex'),
+});
+const arbitraryContextCart = structuredClone(orderedCollection);
+arbitraryContextCart.concepts.arbitrary_source_42 = arbitraryContextCart.concepts.start;
+delete arbitraryContextCart.concepts.start;
+arbitraryContextCart.concept_order = ['arbitrary_source_42'];
+const arbitraryContextClaim = { aliases: ['ordered values'], expected: 18.5,
+  task_context: { source_concept: 'arbitrary_source_42', view: 'whole_ordered_collection' } };
+assert.doesNotThrow(() => compileCartridge(arbitraryContextCart, { strict: false }));
+assert.doesNotThrow(() => compileCartridge(arbitraryContextCart, { strict: true }));
+assert.equal(resolveQuantityTaskContext(arbitraryContextCart, arbitraryContextClaim).source_concept, 'arbitrary_source_42');
+for (const [name, context, expected] of [
+  ['unknown concept', { source_concept: 'does_not_exist', view: 'whole_ordered_collection' }, /missing concept/],
+  ['missing source', { source_concept: 'start', view: 'whole_ordered_collection' }, /source concept start/],
+  ['unknown field', { source_concept: 'start', view: 'whole_ordered_collection', extra: true }, /unknown field/],
+  ['unknown view', { source_concept: 'start', view: 'subset' }, /view/],
+  ['missing fields', {}, /source_concept/],
+]) {
+  const invalid = structuredClone(orderedCollection);
+  if (name === 'missing source') delete invalid.concepts.start.source_collection;
+  const claim = { aliases: ['values'], expected: 18.5, task_context: context };
+  assert.match(quantityTaskContextError(invalid, claim), expected, name);
+  assert.equal(resolveQuantityTaskContext(invalid, claim), null, `${name}: invalid context resolved`);
+  for (const strict of [false, true]) {
+    const candidate = structuredClone(invalid);
+    candidate.concepts.start.evidence_validations = [{ type: 'quantity_claims', claims: [claim] }];
+    delete candidate.concepts.start.numeric_validation;
+    assert.throws(() => compileCartridge(candidate, { source: `fixture:task-context-${name}`, strict }), /task_context/,
+      `${name}: malformed context admitted in ${strict ? 'strict' : 'nonstrict'} mode`);
+  }
+}
+const changedContextSource = sourceCollectionFixture([7, -2.5, 15], 'Given 7, -2.5, and 15.');
+for (const strict of [false, true]) {
+  const ambiguous = structuredClone(orderedCollection);
+  delete ambiguous.concepts.start.numeric_validation;
+  delete ambiguous.concepts.start.source_collection;
+  ambiguous.concepts.start.evidence_validations = [{ type: 'quantity_claims', claims: [
+    { aliases: ['Reading', 'repère'], expected: 4 }, { aliases: [' reading '], expected: 7 },
+  ] }];
+  assert.throws(() => compileCartridge(ambiguous, { strict }), /alias.*multiple quantities/);
+  ambiguous.concepts.start.evidence_validations[0].claims[1].aliases = ['other reading', 'autre repère'];
+  assert.doesNotThrow(() => compileCartridge(ambiguous, { strict }));
+}
+changedContextSource.concepts.start.numeric_validation.expected = 19.5;
+const changedContext = resolveQuantityTaskContext(changedContextSource, contextClaim);
+assert.notEqual(changedContext.sourceCollectionSha256,
+  resolveQuantityTaskContext(orderedCollection, contextClaim).sourceCollectionSha256,
+  'changed source collection must produce a changed fingerprint');
 assert.doesNotThrow(() => compileCartridge(orderedCollection, { source: 'fixture:source-collection', strict: false }));
 assert.deepEqual(orderedSourceValues(orderedCollection, orderedCollection.concepts.start), [7, -2.5, 14]);
 const frenchDecimalComma = sourceCollectionFixture([7, -2.5, 14], 'Données : 7, -2,5 et 14.');

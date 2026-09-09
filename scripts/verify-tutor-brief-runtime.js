@@ -110,6 +110,10 @@ async function startFakeProvider(port, requests) {
           ? meanAcknowledgementDraft
           : latest === 'The median is 15, so they are different.'
           ? 'Which values are the lower and upper quartiles?'
+          : latest === '14 and 18'
+          ? 'What is 18 - 14?'
+          : latest === '4'
+          ? 'What is the difference between the largest and smallest values?'
           : latest === workedGroupingRequest
           ? workedGroupingDraft
           : latest === '234'
@@ -484,6 +488,8 @@ async function main() {
       [meanTaskRequest, "Now, let's use this total to find the mean. What is the result when you divide 234 by 15?", 'checks_mean_median'],
       ['15.6', meanAcknowledgementDraft, 'checks_mean_median'],
       ['The median is 15, so they are different.', 'Which values are the lower and upper quartiles?', 'checks_iqr'],
+      ['14 and 18', 'What is 18 - 14?', 'checks_iqr'],
+      ['4', 'What is the difference between the largest and smallest values?', 'checks_range'],
     ]) {
       const before = providerRequests.length;
       const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: groupingSessionId, message });

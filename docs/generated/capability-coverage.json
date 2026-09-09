@@ -95,9 +95,9 @@
     {
       "cartridge": "s3q01",
       "concept_id": "checks_mean_median",
-      "mathematical_capability": "numeric_identity",
+      "mathematical_capability": "multi_quantity_claims",
       "evidence_validators": [
-        "numeric",
+        "structural:quantity_claims",
         "keywords"
       ],
       "positive_evidence": {
@@ -109,9 +109,9 @@
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "numeric_normalization",
-      "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "15.6 +/- 0",
+      "equivalent_form_behavior": "structural_parser",
+      "boundary_behavior": "keyword_boundary",
+      "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
         "checks_iqr",
@@ -124,15 +124,14 @@
     {
       "cartridge": "s3q01",
       "concept_id": "checks_iqr",
-      "mathematical_capability": "arithmetic_relation",
+      "mathematical_capability": "multi_quantity_claims",
       "evidence_validators": [
-        "structural:arithmetic_relation",
-        "numeric",
+        "structural:quantity_claims",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "IQR = 18 - 14 = 4",
-        "fr": "ÉIQ = 18 - 14 = 4"
+        "en": "Q1 is 14, Q3 is 18, and IQR is 4",
+        "fr": "Q1 est 14, Q3 est 18 et ÉIQ est 4"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -140,8 +139,8 @@
       },
       "contradiction_behavior": "misconception_guard",
       "equivalent_form_behavior": "structural_parser",
-      "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "4 +/- 0",
+      "boundary_behavior": "keyword_boundary",
+      "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
         "checks_range",

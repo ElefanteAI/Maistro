@@ -146,8 +146,11 @@ function validateConceptContract(cartridge, conceptId, concept, source, issues) 
       issues.push(`${source}: ${label} numeric_validation requires finite expected and non-negative tolerance`);
     }
   }
-  if (concept.evidence_requires_numeric === true && !concept.numeric_validation) {
-    issues.push(`${source}: ${label} requires numeric evidence without numeric_validation`);
+  const typedQuantities = evidenceValidationSpecs(concept).some(spec => spec.type === 'quantity_claims'
+    && spec.claims?.length > 0 && spec.claims.every(claim => Number.isFinite(claim.expected)
+      && Number.isFinite(claim.tolerance ?? 0) && (claim.tolerance ?? 0) >= 0));
+  if (concept.evidence_requires_numeric === true && !concept.numeric_validation && !typedQuantities) {
+    issues.push(`${source}: ${label} requires numeric evidence without numeric_validation or typed quantity results`);
   }
   if (concept.validation_pattern) {
     try {
@@ -300,6 +303,21 @@ function verifyGenerated(path, expected) {
 }
 
 const entries = productionEntries();
+// Numeric capability is a semantic contract, not one legacy field name.
+// Keep keyword-only or malformed result declarations inadmissible.
+for (const [spec, accepted] of [
+  [{ type: 'quantity_claims', claims: [{ aliases: ['rate', 'taux'], expected: 4 }] }, true],
+  [{ type: 'quantity_claims', claims: [] }, false],
+  [{ type: 'quantity_claims', claims: [{ aliases: ['rate'], expected: 'unknown' }] }, false],
+  [null, false],
+]) {
+  const issues = [];
+  validateConceptContract({ question_id: 'numeric-contract' }, 'result', {
+    evidence_requires_numeric: true, evidence_keywords: { en: ['rate is 4'], fr: ['taux est 4'] },
+    ...(spec ? { evidence_validations: [spec] } : {}),
+  }, 'fixture', issues);
+  assert.equal(!issues.some(issue => issue.includes('requires numeric evidence')), accepted);
+}
 compileCartridgeBank(entries);
 const report = analyzeBank(entries);
 assert.ok(entries.length > 0, 'cartridge bank must not be empty');

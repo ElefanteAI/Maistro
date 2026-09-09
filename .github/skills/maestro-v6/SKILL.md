@@ -145,6 +145,7 @@ Rules:
 - If mobile delivery is reactivated, native LiteRT-LM proof must still use a device-local OpenAI-compatible endpoint, capture quality and telemetry in the same physical-device run, and require matching Android/iOS evidence before making a cross-platform mobile claim.
 
 - Keep a validated partial-work witness in the existing private answer-task receipt, bound to the original turn and copy provenance. Reuse that witness for composition instead of repeatedly interpreting old prose. Test the emitted task, natural answer, next calculation and remainder together, including changed history, copies, wrong claims and ambiguous overlap; a valid-looking reply alone does not prove an answerable task.
+- Resolve quantity question subjects and concise answers through the same cartridge declarations; freeze requested order and declaration/source identity. When migrating a compound gate, preserve source-bound relationship calculations as well as separately stated components. A passing new conversational route never authorizes deleting an older valid-reasoning assertion.
 
 ## 4. Mandatory Audit Order
 

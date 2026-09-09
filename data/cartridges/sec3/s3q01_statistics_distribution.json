@@ -533,7 +533,8 @@
           "type": "quantity_claims",
           "claims": [
             { "aliases": ["mean", "moyenne"], "expected": 15.6, "tolerance": 0 },
-            { "aliases": ["median", "médiane"], "expected": 15, "tolerance": 0 }
+            { "aliases": ["median", "médiane", "middle value", "valeur centrale"], "expected": 15, "tolerance": 0,
+              "task_context": { "source_concept": "computes_mean_sum", "view": "whole_ordered_collection" } }
           ]
         }
       ],
@@ -682,48 +683,16 @@
       "state": "UNLIT",
       "evidence_validations": [
         {
-          "type": "arithmetic_relation",
-          "operator": "subtract",
-          "operands": [
-            18,
-            14
-          ],
-          "result": 4,
-          "context_aliases": [
-            "IQR",
-            "interquartile range",
-            "ÉIQ",
-            "écart interquartile"
+          "type": "quantity_claims",
+          "claims": [
+            { "aliases": ["Q1", "lower quartile", "first quartile", "quartile inférieur", "premier quartile"], "expected": 14, "tolerance": 0,
+              "task_context": { "source_concept": "computes_mean_sum", "view": "whole_ordered_collection" } },
+            { "aliases": ["Q3", "upper quartile", "third quartile", "quartile supérieur", "troisième quartile"], "expected": 18, "tolerance": 0,
+              "task_context": { "source_concept": "computes_mean_sum", "view": "whole_ordered_collection" } },
+            { "aliases": ["IQR", "interquartile range", "ÉIQ", "écart interquartile"], "expected": 4, "tolerance": 0 }
           ]
         }
       ],
-      "numeric_validation": {
-        "expected": 4,
-        "tolerance": 0,
-        "required_keywords": {
-          "en": [
-            "IQR",
-            "interquartile range"
-          ],
-          "fr": [
-            "ÉIQ",
-            "écart interquartile"
-          ]
-        },
-        "required_keyword_groups": [
-          [
-            "Q1 is 14",
-            "Q1 = 14",
-            "Q1 est 14"
-          ],
-          [
-            "Q3 is 18",
-            "Q3 = 18",
-            "Q3 est 18"
-          ]
-        ],
-        "feedback_if_wrong": "Q1 = 14 and Q3 = 18, so the IQR is 4."
-      },
       "evidence_requires_numeric": true,
       "force_cartridge_template": true,
       "prompt_boundary": {
