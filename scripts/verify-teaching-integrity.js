@@ -638,6 +638,64 @@ test('a live arithmetic group task owns its naturally qualified answer without r
     'natural reference to the requested group must not erase correct mathematical work');
 });
 
+test('contextual scalar answers share task identity across arbitrary arithmetic and quantity subjects', () => {
+  for (const locale of ['en', 'fr']) {
+    const { cartridge, id } = partitionFixture(locale);
+    const question = locale === 'fr'
+      ? 'Séparons les valeurs en groupes. Combien font 2 + 4 + 9 ?'
+      : "Let's split the values into groups. What is 2 + 4 + 9?";
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    const task = bindTutorQuestion(cartridge, session, id, question, locale);
+    assert.equal(task?.answerReference?.index, 0, JSON.stringify(task));
+    session.history.push({ role: 'assistant', content: question, teachingTask: task });
+    const answers = locale === 'fr'
+      ? ['15', "J'obtiens 15 pour ce premier groupe.", '15 pour ce calcul.', '15 pour le groupe 1.', "J'obtiens 15.", "J'ai calculé 15 pour ce calcul."]
+      : ['15', 'I get 15 for that first group.', '15 for that calculation.', '15 for group 1.', 'I get 15.', 'I calculated 15 for that calculation.'];
+    for (const answer of answers) assert.equal(sourceSubtaskAttempt(cartridge, session, id, answer, locale)?.level, 'partial', answer);
+    const wrong = answers[1].replace('15', '16');
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, wrong, locale)?.kind, 'source_subtask_mismatch');
+    for (const answer of locale === 'fr'
+      ? ['15 pour le deuxième groupe.', '15 pour la moyenne.', '15 pour le groupe 0.', '15 pour ce calcul ou 16.', 'Pourquoi 15 pour ce calcul ?']
+      : ['15 for the second group.', '15 for the mean.', '15 for group 0.', '15 for that calculation or 16.', 'Why 15 for that calculation?']) {
+      assert.notEqual(sourceSubtaskAttempt(cartridge, session, id, answer, locale)?.level, 'partial', answer);
+    }
+    for (const mutate of [
+      changed => { delete changed.history[0].teachingTask.answerReference; },
+      changed => { changed.history[0].teachingTask.answerReference.index = 1; },
+      changed => { changed.history[0].content = locale === 'fr' ? 'Combien font 2 + 4 + 9 ?' : 'What is 2 + 4 + 9?'; },
+    ]) {
+      const changed = structuredClone(session); mutate(changed);
+      assert.notEqual(sourceSubtaskAttempt(cartridge, changed, id, answers[1], locale)?.level, 'partial');
+    }
+    const copied = structuredClone(session);
+    copied.history.unshift({ role: 'assistant', content: '2 + 4 + 9 = 15.' });
+    const copiedAttempt = sourceSubtaskAttempt(cartridge, copied, id, answers[1], locale);
+    assert.equal(answerTaskReceipt(copiedAttempt, id, answers[1], copied.history, locale)?.sourceWitness?.excluded,
+      'unverified_provenance', 'a contextual label must not launder a supplied result');
+    const acknowledgement = locale === 'fr'
+      ? 'Le premier groupe est correct. Maintenant, combien font 11 + 14 + 18 ?'
+      : "You've got the first group right. Now, what is 11 + 14 + 18?";
+    const nextTask = bindTutorQuestion(cartridge, session, id, acknowledgement, locale);
+    assert.equal(nextTask?.answerReference, undefined, 'past acknowledgement must not label the new operation');
+    const nextSession = { ...session, history: [...session.history, { role: 'assistant', content: acknowledgement, teachingTask: nextTask }] };
+    assert.equal(sourceSubtaskAttempt(cartridge, nextSession, id, '43', locale)?.level, 'partial');
+    assert.notEqual(sourceSubtaskAttempt(cartridge, nextSession, id, answers[1].replace('15', '43'), locale)?.level, 'partial');
+    const quantityId = 'read_pair';
+    cartridge.concepts[quantityId] = { evidence_validations: [{ type: 'quantity_claims', claims: [
+      { aliases: ['lower reading', 'repère inférieur'], expected: 2 },
+      { aliases: ['upper reading', 'repère supérieur'], expected: 9 },
+    ] }] };
+    const quantitySession = { conceptStates: { [quantityId]: 'BLOCKED' }, history: [] };
+    const quantityQuestion = locale === 'fr' ? 'Quelle est la valeur du repère inférieur ?' : 'What is the lower reading?';
+    const quantityTask = bindTutorQuestion(cartridge, quantitySession, quantityId, quantityQuestion, locale);
+    quantitySession.history.push({ role: 'assistant', content: quantityQuestion, teachingTask: quantityTask });
+    const quantityAnswer = locale === 'fr' ? "J'obtiens 2 pour le repère inférieur." : 'I get 2 for the lower reading.';
+    assert.equal(sourceSubtaskAttempt(cartridge, quantitySession, quantityId, quantityAnswer, locale)?.level, 'partial', quantityAnswer);
+    assert.notEqual(sourceSubtaskAttempt(cartridge, quantitySession, quantityId,
+      quantityAnswer.replace('lower', 'upper').replace('inférieur', 'supérieur'), locale)?.level, 'partial');
+  }
+});
+
 test('a numeric answer is checked against the complete asked subtask, never a matching prefix or whole goal', () => {
   for (const [question, answer] of [
     ['What is 15 + 15 + 15 + 15?', '60'],
@@ -1058,6 +1116,11 @@ test('adopted plans preserve arbitrary source groups through EN/FR continuation 
       assert.equal(evaluateTutorReply(invalid, { cart: cartridge, session, activeStepId: id, locale, studentMessage: answer }).allow, false, invalid);
     }
     const beforeNext = structuredClone(session);
+    const contradictoryArithmetic = locale === 'fr'
+      ? 'Calculons le deuxième groupe. Combien font 2 + 4 + 9 ?'
+      : "Let's add the second group. What is 2 + 4 + 9?";
+    assert.equal(evaluateTutorReply(contradictoryArithmetic, { cart: cartridge, session: beforeNext, activeStepId: id, locale }).allow,
+      false, 'a local arithmetic frame cannot redefine an already adopted group');
     const missingOwner = structuredClone(beforeNext);
     delete missingOwner.history[0].teachingTask.sourceSelection;
     assert.notEqual(sourceSubtaskAttempt(cartridge, missingOwner, id, '15', locale)?.level, 'partial');

@@ -30,6 +30,9 @@ const meanTaskRequest = 'Could we do the division first?';
 const adoptedPlanRequest = 'All of them except 20 are in the 10s, so that is still a big group. Could we use three shorter groups instead?';
 const adoptedPlanDraft = "Grouping by tens digit can be a bit tricky with this data.\n\nLet's try grouping the values into three smaller groups based on their actual values. We can group the values 10-14, 15-19, and 20 separately.\n\nCan you calculate the sum of the values in the first group, which are 10, 12, 14, 14, and 14?";
 const adoptedPlanAnswer = 'I get 64 for that first group.';
+const arithmeticGroupRequest = 'That is a long list and I lose track. Could we split it into three shorter groups?';
+const arithmeticGroupDraft = "Let's break it down into three groups. What's the sum of 10+12+14+14+14?";
+const arithmeticGroupContinuation = "You've got the first group right. Now, what's the sum of 15+15+15+15+16?";
 const changedNextGroupDraft = "You've correctly calculated the sum of the first group: 10 + 12 + 14 + 14 + 14 = 64.\n\nNow, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
 const consistentNextGroup = 'That subtotal is correct. The next group contains 15, 15, 15, 15, 16, 18, 18, 19 and 19. Can you calculate the sum of this group?';
 const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
@@ -91,6 +94,7 @@ async function startFakeProvider(port, requests) {
       const isS4Q17 = systemPrompt.includes('Question: s4q17');
       const isS3Q01 = systemPrompt.includes('Question: s3q01');
       const latest = body.messages?.at(-1)?.content;
+      const arithmeticGroupSession = body.messages?.some(message => message.role === 'assistant' && message.content === arithmeticGroupDraft);
       const content = isS3Q01
         && latest === 'I added them and got 246. Is that right?'
           ? isGuardRepair
@@ -113,6 +117,14 @@ async function startFakeProvider(port, requests) {
           ? meanTaskDraft
           : latest === adoptedPlanRequest
           ? adoptedPlanDraft
+          : latest === arithmeticGroupRequest
+          ? arithmeticGroupDraft
+          : arithmeticGroupSession && latest === adoptedPlanAnswer
+          ? arithmeticGroupContinuation
+          : arithmeticGroupSession && latest === '76'
+          ? 'That subtotal is correct. What is 18 + 18 + 19 + 19 + 20?'
+          : arithmeticGroupSession && latest === '94'
+          ? 'What is 64 + 76 + 94?'
           : latest === adoptedPlanAnswer
           ? isGuardRepair ? consistentNextGroup : changedNextGroupDraft
           : latest === '150'
@@ -527,6 +539,25 @@ async function main() {
       assert.equal(response.pedagogy_source, 'validated_llm');
       assert.equal(providerRequests.length, before + requests);
       assert.doesNotMatch(JSON.stringify(response), /groupingPlan|sourceSelection|originTutorSha256/);
+    }
+    const arithmeticSessionId = `brief-arithmetic-reference-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: arithmeticSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: arithmeticSessionId, message: 'The mode is 15' });
+    for (const [message, expectedReply, expectedStep] of [
+      [arithmeticGroupRequest, arithmeticGroupDraft, 'computes_mean_sum'],
+      [adoptedPlanAnswer, arithmeticGroupContinuation, 'computes_mean_sum'],
+      ['76', 'That subtotal is correct. What is 18 + 18 + 19 + 19 + 20?', 'computes_mean_sum'],
+      ['94', 'What is 64 + 76 + 94?', 'computes_mean_sum'],
+      ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median'],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: arithmeticSessionId, message });
+      assert.equal(response.response, expectedReply, JSON.stringify(response));
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(response.pedagogy_source, 'validated_llm');
+      assert.equal(providerRequests.length, before + 1, 'valid continuation needs no repair');
+      assert.doesNotMatch(JSON.stringify(response), /answerReference|sourceWitness|tutorTextSha256/);
+      assert.doesNotMatch(JSON.stringify(providerRequests.at(-1)), /answerReference|tutorTextSha256/);
     }
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {
