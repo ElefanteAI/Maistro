@@ -221,6 +221,29 @@ test('current learner subtotal supplies next operation before commit, without mu
   }
 });
 
+test('group membership validates complete copular and multiline statements, not prefixes', () => {
+  const { cartridge, id } = partitionFixture();
+  for (const [locale, prefix, question, relation] of [
+    ['en', 'Group the values: 2-9 and 10-18. The first group', 'What is the sum of the first group?', 'is'],
+    ['fr', 'Regroupons les valeurs : 2–9 et 10–18. Le premier groupe', 'Quelle est la somme du premier groupe ?', 'est'],
+  ]) {
+    const good = `${prefix} ${relation} 2, 4,\n9. ${question}`;
+    assert.equal(sourceGroupingClaims(cartridge, id, good)?.ok, true);
+    for (const content of [
+      `${prefix} ${relation} 2, 4 and 11. ${question}`,
+      `${prefix} ${locale === 'fr' ? 'contient' : 'contains'} 2, 4, 9\n, 11. ${question}`,
+    ]) {
+      const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+      assert.equal(sourceGroupingClaims(cartridge, id, content)?.ok, false);
+      assert.equal(evaluateTutorReply(content, { cart: cartridge, session, activeStepId: id, locale }).allow, false);
+      session.history.push({ role: 'assistant', content, teachingTask: bindTutorQuestion(cartridge, session, id, content, locale) });
+      assert.notEqual(sourceSubtaskAttempt(cartridge, session, id, '15', locale)?.level, 'partial');
+    }
+  }
+  const proposal = 'On pourrait regrouper les valeurs : 2–9 et 10–18. Quelle est la somme du premier groupe ?';
+  assert.ok(sourceGroupingClaims(cartridge, id, proposal)?.task, 'an adopted proposal is not an abandoned hypothetical');
+});
+
 test('partition receipt composes unequal source groups in both locales without whole mastery', () => {
   for (const locale of ['en', 'fr']) {
     const fixture = partitionFixture(locale);
