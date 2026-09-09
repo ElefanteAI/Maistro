@@ -207,7 +207,11 @@ test('an unsupported criterion is distinct from neutral source grouping and vali
     "Let's group the terms by exponent: 2x+3x and 5. What is 2x+3x?"), null,
   'collection criterion rules do not claim ownership of unrelated algebra teaching');
   for (const locale of ['en', 'fr']) {
-    const { cartridge, id } = partitionFixture(locale);
+    const { cartridge, id, content: positionalText } = partitionFixture(locale);
+    const namedPositions = positionalText.replace(/^[^:]+:/u, locale === 'en' ? "Let's group by position:" : 'Regroupons par position :');
+    assert.equal(sourceGroupingClaims(cartridge, id, namedPositions, [], null, locale).ok, true,
+      'a valid positional plan proves its own typed criterion');
+    assert.notEqual(bindTutorQuestion(cartridge, { conceptStates: { [id]: 'BLOCKED' }, history: [] }, id, namedPositions, locale).scope, 'unverified');
     const question = locale === 'en' ? 'What is the sum of the first group, 2+4?' : 'Quelle est la somme du premier groupe, 2+4 ?';
     const neutral = locale === 'en' ? "Let's group into chunks: 2+4, 9+11, and 14+18." : 'Regroupons en groupes : 2+4, 9+11 et 14+18.';
     const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
@@ -230,6 +234,7 @@ test('an unsupported criterion is distinct from neutral source grouping and vali
       "Let's group by their tens: 2-9 and 10-18.",
     ] : [
       'Regroupons selon leur parité : 2+4, 9+11 et 14+18.',
+      'Regroupons par parité, pas par position : 2+4, 9+11 et 14+18.',
       'Regroupons selon leur parité, pas leur position : 2+4, 9+11 et 14+18.',
       'Regroupons en fonction de leurs tailles : 2-9 et 10-18.',
     ]) {

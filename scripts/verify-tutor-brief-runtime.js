@@ -43,6 +43,7 @@ const parentSubsetRepair = "Let's work on the second group. What is 15 + 15 + 15
 const positionalRequest = '10 + 12 = 22. The whole list is long and I lose track. Could we split it into three shorter groups?';
 const positionalDraft = "Breaking it down into smaller groups can make it easier to manage. Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. We've already calculated the sum of the first two values, which is 22. What is the sum of the next 5 values: 14 + 14 + 14 + 15 + 15?";
 const positionalRepair = "Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. What is the sum of the first 5 values: 22 + 14 + 14 + 14?";
+const criterionRepair = positionalRepair.replace('three groups:', 'three groups by position:');
 const changedNextGroupDraft = "You've correctly calculated the sum of the first group: 10 + 12 + 14 + 14 + 14 = 64.\n\nNow, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
 const consistentNextGroup = 'That subtotal is correct. The next group contains 15, 15, 15, 15, 16, 18, 18, 19 and 19. Can you calculate the sum of this group?';
 const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
@@ -122,7 +123,7 @@ async function startFakeProvider(port, requests) {
           : latest === linkedOrientationAnswer
           ? linkedOrientationDraft
           : latest === criterionRequest
-          ? isGuardRepair ? positionalRepair : criterionDraft
+          ? isGuardRepair ? criterionRepair : criterionDraft
           : latest === selectionRequest
           ? isGuardRepair ? selectionRepair : selectionDraft
           : latest === '214'
@@ -623,7 +624,7 @@ async function main() {
     await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: positionalSessionId, message: orientationAnswer });
     for (const [sessionId, request] of [[positionalSessionId, positionalRequest], [linkedSessionId, criterionRequest]]) {
     for (const [message, expectedReply, expectedStep, calls] of [
-      [request, positionalRepair, 'computes_mean_sum', 2],
+      [request, request === criterionRequest ? criterionRepair : positionalRepair, 'computes_mean_sum', 2],
       ['I get 64 for the first five.', 'What is the sum of the next five values: 15 + 15 + 15 + 15 + 16?', 'computes_mean_sum', 1],
       ['76 for the next five.', 'What is the sum of the last five values: 18 + 18 + 19 + 19 + 20?', 'computes_mean_sum', 1],
       ['94 for the last five.', 'What is 64 + 76 + 94?', 'computes_mean_sum', 1],
