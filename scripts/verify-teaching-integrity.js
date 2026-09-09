@@ -28,6 +28,20 @@ function advance(session, message) {
   return applyOrchestratorAdvancement({ cart, session, message, locale: 'en', studentMove: classifyStudentMove(message), activeStepId: sum });
 }
 
+test('live mean orientation with an immediate prerequisite task remains useful teaching', () => {
+  const reply = "The mode is indeed 15 because it appears 4 times, which is more often than any other value. Now, let's move on to calculating the mean. To do that, we need to find the sum of all the values. What do you get when you add 10 and 12?";
+  const result = evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
+    studentMessage: 'Yes. I count 14 three times and 15 four times, so the mode is 15.' });
+  assert.equal(result.allow, true, JSON.stringify(result.failures));
+});
+
+test('live grouping criterion cannot escape validation through an otherwise valid small calculation', () => {
+  const reply = "Breaking it down into smaller groups can help. Let's group the values by their tens: 10+12, 14+14+14, 15+15+15+15+16, and 18+18+19+19+20. What's the sum of the first group, 10+12?";
+  const result = evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
+    studentMessage: 'The whole list is long and I lose track. Could we split it into three shorter groups?' });
+  assert.equal(result.allow, false, 'valid source operands do not verify the declared grouping criterion');
+});
+
 test('arithmetic guard checks complete numeric equalities, not binary suffixes', () => {
   for (const text of [
     '10 + 12 + 14 + 14 + 14 = 64', '2 * (3 + 4) = 14',
