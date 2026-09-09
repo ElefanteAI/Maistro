@@ -1079,7 +1079,7 @@ test('ordered quantity answers retain scope, copy exclusions, contradictions and
 test('quartile component migration preserves the whole required conjunction and natural next answers', () => {
   const id = 'checks_iqr';
   const node = cart.concepts[id];
-  for (const message of ['4', 'IQR = 18 - 14 = 4', 'Q1 is 14 and Q3 is 18',
+  for (const message of ['4', 'IQR = 4', 'Q1 is 14 and Q3 is 18',
     'Q1 is 15, Q3 is 18, IQR is 4', 'Q1 is 14, Q3 is 19, IQR is 4', 'Q1 is 14, Q3 is 18, IQR is 10']) {
     assert.equal(conceptHasEvidence(node, message, 'en'), false, message);
   }
@@ -1087,6 +1087,8 @@ test('quartile component migration preserves the whole required conjunction and 
     ['en', 'Q1 is 14, Q3 is 18, and IQR is 4'],
     ['en', 'The lower quartile is 14, the upper quartile is 18, and the interquartile range is 4'],
     ['fr', 'Q1 est 14, Q3 est 18 et ÉIQ est 4'],
+    ['en', 'IQR = 18 - 14 = 4'],
+    ['fr', 'ÉIQ = 18 moins 14 = 4'],
   ]) assert.equal(conceptHasEvidence(node, message, locale), true, message);
   const session = sessionAt(id);
   const ask = content => session.history.push({ role: 'assistant', content,

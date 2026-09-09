@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { quantityClaimsEvidence } from '../lib/quantity-claim-evidence.js';
+import { quantityClaimsEvidence, quantityClaimSequence } from '../lib/quantity-claim-evidence.js';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
@@ -16,6 +16,54 @@ import {
 const cart = file => JSON.parse(readFileSync(new URL(`../data/cartridges/${file}`, import.meta.url)));
 const node = (aliases, expected) => ({ evidence_validations: [{ type: 'quantity_claims', claims: [{ aliases, expected }] }] });
 const matches = (source, message) => quantityClaimsEvidence(message, source.evidence_validations[0], { node: source });
+
+test('declared relationships preserve implicit operand roles without redundant labels', () => {
+  for (const [operator, left, right, result, symbol] of [
+    ['subtract', 23, 8, 15, '-'], ['add', 2.5, 7.25, 9.75, '+'],
+    ['multiply', -3, 4, -12, '*'], ['divide', -7, 2, -3.5, '/'],
+  ]) {
+    const spec = { type: 'quantity_claims', claims: [
+      { aliases: ['first reading', 'premier repère'], expected: left },
+      { aliases: ['second reading', 'second repère'], expected: right },
+      { aliases: ['derived reading', 'repère calculé'], expected: result },
+    ], relations: [{ operator, operands: [0, 1], result: 2 }] };
+    for (const alias of ['derived reading', 'repère calculé']) {
+      for (const message of [`${alias} = ${left} ${symbol} ${right} = ${result}`,
+        `${alias} = ${result} = ${left} ${symbol} ${right}`]) {
+        assert.equal(quantityClaimsEvidence(message, spec), true, message);
+        assert.deepEqual(quantityClaimSequence([message], spec), ['verified', 'verified', 'verified']);
+      }
+      for (const message of [
+        `${alias} = ${result}`,
+        `${alias} = ${left} ${symbol} ${right}`,
+        `${alias} = ${left} ${symbol} ${right} = ${result + 1}`,
+        `${alias} = ${left} ${symbol} ${right} = ${result} = ${result + 1}`,
+        `${alias} = ${left} ${symbol} ${right} = ${result} + 1`,
+        `${alias} = ${left} ${symbol} ${right} = ${result}x`,
+        `${alias} = ${left} ${symbol} ${right} = ${result}?`,
+        `"${alias} = ${left} ${symbol} ${right} = ${result}"`,
+        `If ${alias} = ${left} ${symbol} ${right} = ${result}, then we are done.`,
+        `Si ${alias} = ${left} ${symbol} ${right} = ${result}, nous avons fini.`,
+        `${alias} is not ${left} ${symbol} ${right} = ${result}`,
+        `I don't think ${alias} = ${left} ${symbol} ${right} = ${result}`,
+        `${alias} = ${result}. Another quantity = ${left} ${symbol} ${right} = ${result}`,
+        `${alias} = ${left} ${symbol} ${right} + 0 = ${result}`,
+        `${alias} = ${left} ${symbol} ${right} = ${result}. The first reading is ${left + 1}.`,
+      ]) assert.equal(quantityClaimsEvidence(message, spec), false, message);
+    }
+    const reversed = `derived reading = ${right} ${symbol} ${left} = ${result}`;
+    assert.equal(quantityClaimsEvidence(reversed, spec), ['add', 'multiply'].includes(operator), reversed);
+    const wrongRoles = structuredClone(spec);
+    wrongRoles.relations[0].operands.reverse();
+    assert.equal(quantityClaimsEvidence(`derived reading = ${left} ${symbol} ${right} = ${result}`, wrongRoles),
+      ['add', 'multiply'].includes(operator));
+    const source = { evidence_validations: [spec] };
+    const proof = `derived reading = ${left} ${symbol} ${right} = ${result}`;
+    const independent = independentEvidenceText(source, proof, [{ role: 'assistant', content: proof }]);
+    assert.equal(quantityClaimsEvidence(independent, spec), false, 'copied relation must not establish operand roles');
+    assert.deepEqual(quantityClaimSequence([proof, `first reading is ${left + 1}`], spec), ['conflicted', 'verified', 'verified']);
+  }
+});
 
 test('spoken arithmetic claims evaluate complete EN/FR chains with arbitrary values', () => {
   for (const fixture of [

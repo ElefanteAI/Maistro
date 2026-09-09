@@ -13,6 +13,7 @@ import { buildCartridgeFromBlueprint } from '../lib/cartridge-blueprint.js';
 import { orderedSourceValues, sourceCollectionError, sourceSumMatches } from '../lib/source-collection.js';
 import { resolveSourceSelection, validateSourceGrouping } from '../lib/source-selection.js';
 import { quantityTaskContextError, resolveQuantityTaskContext } from '../lib/quantity-task-context.js';
+import { quantityRelationSpecError, resolveQuantityRelations } from '../lib/quantity-relations.js';
 
 const fixtures = JSON.parse(fs.readFileSync('scripts/fixtures/cartridge-compiler-cases.json', 'utf8'));
 
@@ -371,6 +372,36 @@ ambiguousQuantities.evidence_validations[0].claims = [
 ];
 assert.throws(() => compileCartridge({ ...strictBase, concepts: { start: ambiguousQuantities } }, { strict: true }),
   /alias.*multiple quantities/, 'one label must not prove two distinct components');
+const relationClaims = [
+  { aliases: ['alpha'], expected: -2.5 },
+  { aliases: ['beta'], expected: 0.2 },
+  { aliases: ['gamma'], expected: -2.3, tolerance: 0 },
+];
+const relationSpec = { type: 'quantity_claims', claims: relationClaims,
+  relations: [{ operator: 'add', operands: [0, 1], result: 2 }] };
+assert.equal(quantityRelationSpecError(relationSpec), null, 'bounded quantity relation accepts signed decimal arithmetic');
+assert.deepEqual(resolveQuantityRelations(relationSpec), [{ operator: 'add', operandIndices: [0, 1], resultIndex: 2,
+  operands: [-2.5, 0.2], result: -2.3, tolerance: 0 }]);
+for (const [name, mutate, expected] of [
+  ['unknown field', spec => { spec.relations[0].extra = true; }, /unknown field/],
+  ['invalid reference', spec => { spec.relations[0].operands = [0, 9]; }, /out-of-range/],
+  ['repeated index', spec => { spec.relations[0].result = 0; }, /distinct/],
+  ['wrong math', spec => { spec.claims[2].expected = 2.3; }, /inconsistent/],
+]) {
+  const invalid = structuredClone(relationSpec);
+  mutate(invalid);
+  assert.match(quantityRelationSpecError(invalid), expected, `${name}: relation helper rejects malformed declaration`);
+  assert.deepEqual(resolveQuantityRelations(invalid), [], `${name}: invalid relation does not resolve`);
+  for (const strict of [false, true]) {
+    const candidate = structuredClone(strictBase);
+    candidate.concepts.start.evidence_validations = [invalid];
+    assert.throws(() => compileCartridge(candidate, { strict }), /quantity_claims.*relations|relation/, `${name}: compiler rejects in ${strict ? 'strict' : 'nonstrict'} mode`);
+  }
+}
+const divideByZero = structuredClone(relationSpec);
+divideByZero.relations[0] = { operator: 'divide', operands: [0, 1], result: 2 };
+divideByZero.claims[1].expected = 0;
+assert.match(quantityRelationSpecError(divideByZero), /divide by zero/);
 const arithmeticNode = {
   ...strictBase.concepts.start,
   numeric_validation: {
