@@ -36,6 +36,9 @@ const arithmeticGroupContinuation = "You've got the first group right. Now, what
 const parentSubsetRequest = 'Could we use ranges, then work on a smaller part of each group?';
 const parentSubsetAnswer = 'I calculated 64 for the first group.';
 const parentSubsetRepair = "Let's work on the second group. What is 15 + 15 + 15 + 15 + 16?";
+const positionalRequest = '10 + 12 = 22. The whole list is long and I lose track. Could we split it into three shorter groups?';
+const positionalDraft = "Breaking it down into smaller groups can make it easier to manage. Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. We've already calculated the sum of the first two values, which is 22. What is the sum of the next 5 values: 14 + 14 + 14 + 15 + 15?";
+const positionalRepair = "Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. What is the sum of the first 5 values: 22 + 14 + 14 + 14?";
 const changedNextGroupDraft = "You've correctly calculated the sum of the first group: 10 + 12 + 14 + 14 + 14 = 64.\n\nNow, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
 const consistentNextGroup = 'That subtotal is correct. The next group contains 15, 15, 15, 15, 16, 18, 18, 19 and 19. Can you calculate the sum of this group?';
 const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
@@ -124,6 +127,14 @@ async function startFakeProvider(port, requests) {
           ? arithmeticGroupDraft
           : latest === parentSubsetRequest
           ? adoptedPlanDraft
+          : latest === positionalRequest
+          ? isGuardRepair ? positionalRepair : positionalDraft
+          : latest === 'I get 64 for the first five.'
+          ? 'What is the sum of the next five values: 15 + 15 + 15 + 15 + 16?'
+          : latest === '76 for the next five.'
+          ? 'What is the sum of the last five values: 18 + 18 + 19 + 19 + 20?'
+          : latest === '94 for the last five.'
+          ? 'What is 64 + 76 + 94?'
           : latest === parentSubsetAnswer
           ? isGuardRepair ? parentSubsetRepair : "Let's add the second group. What is 10 + 12?"
           : latest === '76 for the second group.'
@@ -585,6 +596,24 @@ async function main() {
       assert.equal(response.pedagogy_source, 'validated_llm');
       assert.equal(providerRequests.length, before + calls);
       assert.doesNotMatch(JSON.stringify(response), /selectionScope|sourceSelection|groupingPlan/);
+    }
+    const positionalSessionId = `brief-positional-convergence-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: positionalSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: positionalSessionId, message: orientationAnswer });
+    for (const [message, expectedReply, expectedStep, calls] of [
+      [positionalRequest, positionalRepair, 'computes_mean_sum', 2],
+      ['I get 64 for the first five.', 'What is the sum of the next five values: 15 + 15 + 15 + 15 + 16?', 'computes_mean_sum', 1],
+      ['76 for the next five.', 'What is the sum of the last five values: 18 + 18 + 19 + 19 + 20?', 'computes_mean_sum', 1],
+      ['94 for the last five.', 'What is 64 + 76 + 94?', 'computes_mean_sum', 1],
+      ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median', 1],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: positionalSessionId, message });
+      assert.equal(response.response, expectedReply, JSON.stringify(response));
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(response.pedagogy_source, 'validated_llm');
+      assert.equal(providerRequests.length, before + calls);
+      assert.doesNotMatch(JSON.stringify(response), /positionGroups|groupingPlan|sourceSelection/);
     }
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {

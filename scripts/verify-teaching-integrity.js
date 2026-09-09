@@ -1167,6 +1167,69 @@ test('adopted plans preserve arbitrary source groups through EN/FR continuation 
   }
 });
 
+test('positional declarations share full, smaller and next-reference task ownership in both locales', () => {
+  for (const locale of ['en', 'fr']) {
+    const { cartridge, id } = partitionFixture(locale);
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    const ask = content => {
+      const verdict = evaluateTutorReply(content, { cart: cartridge, session, activeStepId: id, locale });
+      assert.equal(verdict.allow, true, `${content}: ${JSON.stringify(verdict.failures)}`);
+      const task = bindTutorQuestion(cartridge, session, id, content, locale);
+      assert.ok(task?.sourceSelection, JSON.stringify(task));
+      session.history.push({ role: 'assistant', content, teachingTask: task });
+      return task;
+    };
+    const answer = content => {
+      const attempt = sourceSubtaskAttempt(cartridge, session, id, content, locale);
+      assert.equal(attempt?.level, 'partial', `${content}: ${JSON.stringify(attempt)}`);
+      session.history.push({ role: 'user', content, answerTask: answerTaskReceipt(attempt, id, content, session.history, locale) });
+    };
+    const declaration = locale === 'fr'
+      ? 'Regroupons les valeurs en trois groupes : les deux premiers, les trois suivants et le dernier. '
+      : "Let's split the values into three groups: the first two, the next three and the last one. ";
+    const first = locale === 'fr' ? 'Quelle est la somme des deux premiers nombres : 2 + 4 ?'
+      : 'What is the sum of the first two values: 2 + 4?';
+    const initial = ask(declaration + first);
+    assert.deepEqual(initial.sourceSelection.indices, [0, 1]);
+    assert.deepEqual(bindTutorQuestion(cartridge, { ...session, history: [] }, id,
+      declaration.replace(':', '—') + first, locale)?.sourceSelection?.indices, [0, 1],
+      'declaration meaning does not depend on a colon');
+    answer(locale === 'fr' ? '6 pour les deux premiers.' : 'I got 6 for the first two values.');
+    const beforeNext = structuredClone(session);
+    const regroup = locale === 'fr'
+      ? 'Regroupons plutôt les valeurs : 2–9 et 11–18. Quelle est la somme du premier groupe : 6 + 9 ?'
+      : 'Instead, group the values: 2-9 and 11-18. What is the sum of the first group: 6 + 9?';
+    assert.equal(evaluateTutorReply(regroup, { cart: cartridge, session: beforeNext, activeStepId: id, locale }).allow,
+      true, 'explicit interval regrouping may reuse work from a positional plan');
+    assert.deepEqual(bindTutorQuestion(cartridge, beforeNext, id, regroup, locale)?.sourceSelection?.indices, [0, 1, 2]);
+    const partial = ask(locale === 'fr' ? 'Calculons le groupe suivant. Combien font 9 + 11 ?'
+      : "Let's work on the next group. What is 9 + 11?");
+    assert.equal(partial.sourceSelection.groupIndex, 1);
+    assert.equal(partial.sourceSelection.selectionScope, 'within_group');
+    answer(locale === 'fr' ? '20 pour le deuxième groupe.' : '20 for the second group.');
+    const complete = ask(locale === 'fr' ? 'Calculons ce groupe. Combien font 20 + 14 ?'
+      : "Let's add this group. What is 20 + 14?");
+    assert.deepEqual(complete.sourceSelection.indices, [2, 3, 4]);
+    answer(locale === 'fr' ? '34 pour les trois suivants.' : '34 for the next three.');
+    const last = ask(locale === 'fr' ? 'Quelle est la somme du groupe suivant ?' : 'What is the sum of the next group?');
+    assert.deepEqual(last.sourceSelection.indices, [5]);
+    for (const expression of ['2 + 4 + 9', '9 + 11', '9 + 9 + 14']) {
+      const invalid = locale === 'fr' ? `Quelle est la somme des trois suivants : ${expression} ?`
+        : `What is the sum of the next three values: ${expression}?`;
+      assert.equal(evaluateTutorReply(invalid, { cart: cartridge, session: beforeNext, activeStepId: id, locale }).allow, false, invalid);
+      assert.equal(bindTutorQuestion(cartridge, beforeNext, id, invalid, locale)?.scope, 'unverified');
+    }
+    const withAcknowledgement = declaration + (locale === 'fr' ? 'Nous avons déjà ajouté les deux premières valeurs. ' : 'We already added the first two values. ')
+      + (locale === 'fr' ? 'Quelle somme obtiens-tu pour chaque groupe ?' : 'What is the sum of each group?');
+    assert.equal(bindTutorQuestion(cartridge, { ...session, history: [] }, id, withAcknowledgement, locale)?.kind, 'partition');
+    const oldEachGroup = partitionFixture(locale);
+    commitPartitionAnswer(oldEachGroup);
+    assert.equal(bindTutorQuestion(cartridge, oldEachGroup.session, id,
+      locale === 'fr' ? 'Quelle est la somme des trois suivants ?' : 'What is the sum of the next three values?', locale)?.sourceSelection?.groupIndex, 1,
+      'legacy each-group ownership feeds the same fixed positional aliases');
+  }
+});
+
 test('parent group scope permits verified smaller operations and retains next-reference ownership', () => {
   for (const [source, parent, requested, expected] of [
     [[-2, 4.5, 4.5, 9], [0, 1, 2], [4.5, -2], [1, 0]],
