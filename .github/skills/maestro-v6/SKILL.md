@@ -146,6 +146,7 @@ Rules:
 
 - Keep a validated partial-work witness in the existing private answer-task receipt, bound to the original turn and copy provenance. Reuse that witness for composition instead of repeatedly interpreting old prose. Test the emitted task, natural answer, next calculation and remainder together, including changed history, copies, wrong claims and ambiguous overlap; a valid-looking reply alone does not prove an answerable task.
 - Resolve quantity question subjects and concise answers through the same cartridge declarations; freeze requested order and declaration/source identity. When migrating a compound gate, preserve source-bound relationship calculations as well as separately stated components. A passing new conversational route never authorizes deleting an older valid-reasoning assertion.
+- An adopted mathematical plan must keep its source identity through the answer and next reference. Reuse frozen task ownership, reject silent membership drift, and invalidate stale ownership after an unbound replacement plan. Keep aggregate claims distinct from member lists. Compatibility with older arithmetic tasks requires independent rebinding, never permission to omit source-group metadata.
 
 ## 4. Mandatory Audit Order
 

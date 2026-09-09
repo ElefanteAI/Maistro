@@ -27,6 +27,11 @@ const selectionRequest = '10 + 12 = 22. Could we split the whole list into group
 const selectionDraft = "10 + 12 = 22 is correct.\n\nSplitting the list into groups can be a great way to organize the data and make calculations easier. Let's try grouping the values by their tens: 10-19 and 20. What's the sum of the values in the first group, 10, 12, 14, 14, and 14?";
 const selectionRepair = "Let's group the values: 10-19 and 20. What is the sum of the first group, 10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19 and 19?";
 const meanTaskRequest = 'Could we do the division first?';
+const adoptedPlanRequest = 'All of them except 20 are in the 10s, so that is still a big group. Could we use three shorter groups instead?';
+const adoptedPlanDraft = "Grouping by tens digit can be a bit tricky with this data.\n\nLet's try grouping the values into three smaller groups based on their actual values. We can group the values 10-14, 15-19, and 20 separately.\n\nCan you calculate the sum of the values in the first group, which are 10, 12, 14, 14, and 14?";
+const adoptedPlanAnswer = 'I get 64 for that first group.';
+const changedNextGroupDraft = "You've correctly calculated the sum of the first group: 10 + 12 + 14 + 14 + 14 = 64.\n\nNow, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
+const consistentNextGroup = 'That subtotal is correct. The next group contains 15, 15, 15, 15, 16, 18, 18, 19 and 19. Can you calculate the sum of this group?';
 const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
 const meanAcknowledgementDraft = "You correctly calculated the mean: 234 divided by 15 is indeed 15.6.\n\nNow, let's check the median. What is the middle value of the data set when it's arranged in order?";
 const modeMeaningDraft = "That's a very insightful question! While the middle number is important in the **median**, the **mode** is a different concept.\n\nThe **mode** is the value that occurs most frequently in a data set. Think of it as the most popular number. In this case, which number appears the most times in the given distribution?";
@@ -106,6 +111,12 @@ async function startFakeProvider(port, requests) {
           ? 'What is 214 + 20?'
           : latest === meanTaskRequest
           ? meanTaskDraft
+          : latest === adoptedPlanRequest
+          ? adoptedPlanDraft
+          : latest === adoptedPlanAnswer
+          ? isGuardRepair ? consistentNextGroup : changedNextGroupDraft
+          : latest === '150'
+          ? 'The last group contains the single value 20. What is 64 + 150 + 20?'
           : latest === '15.6'
           ? meanAcknowledgementDraft
           : latest === 'The median is 15, so they are different.'
@@ -500,6 +511,23 @@ async function main() {
       assert.doesNotMatch(JSON.stringify(response), /calculationEvidence|sourceWitness|precedingTaskSha256/);
     }
 
+    const continuitySessionId = `brief-continuity-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: continuitySessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: continuitySessionId, message: 'The mode is 15' });
+    for (const [message, expectedReply, expectedStep, requests] of [
+      [adoptedPlanRequest, adoptedPlanDraft, 'computes_mean_sum', 1],
+      [adoptedPlanAnswer, consistentNextGroup, 'computes_mean_sum', 2],
+      ['150', 'The last group contains the single value 20. What is 64 + 150 + 20?', 'computes_mean_sum', 1],
+      ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median', 1],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: continuitySessionId, message });
+      assert.equal(response.response, expectedReply, JSON.stringify(response));
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(response.pedagogy_source, 'validated_llm');
+      assert.equal(providerRequests.length, before + requests);
+      assert.doesNotMatch(JSON.stringify(response), /groupingPlan|sourceSelection|originTutorSha256/);
+    }
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {
     await stopChild(child);

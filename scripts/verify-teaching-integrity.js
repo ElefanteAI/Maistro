@@ -673,6 +673,14 @@ test('a numeric answer is checked against the complete asked subtask, never a ma
   const frozenAttempt = sourceSubtaskAttempt(cart, frozenTask, comparison, 'I got 22.');
   assert.equal(frozenAttempt?.level, 'partial');
   assert.equal(frozenAttempt?.conceptId, sum, 'a frozen task keeps its original concept ownership');
+  const changedFrozenQuestion = structuredClone(frozenTask);
+  changedFrozenQuestion.history[0].content = 'What is 14 + 14?';
+  assert.equal(sourceSubtaskAttempt(cart, changedFrozenQuestion, comparison, '22')?.level, 'none',
+    'legacy arithmetic metadata cannot override an edited visible task');
+  const changedFrozenOperation = structuredClone(frozenTask);
+  changedFrozenOperation.history[0].teachingTask.operation = '14 + 14';
+  assert.equal(sourceSubtaskAttempt(cart, changedFrozenOperation, comparison, '28')?.level, 'none',
+    'legacy arithmetic metadata must rebind every mathematical field');
 
   const compoundSession = { ...sessionAt(comparison), history: [{
     role: 'assistant', content: 'What is 234 / 15?',
@@ -1002,6 +1010,76 @@ test('a next-group reference cannot silently change the adopted grouping criteri
   const result = evaluateTutorReply(changedGroup, { cart, session, activeStepId: sum,
     studentMessage: 'I get 64 for that first group.' });
   assert.equal(result.allow, false, 'the declared second group also includes both 18s and both 19s');
+});
+
+test('adopted plans preserve arbitrary source groups through EN/FR continuation and regrouping', () => {
+  for (const locale of ['en', 'fr']) {
+    const { cartridge, id } = partitionFixture(locale);
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    const first = locale === 'fr'
+      ? 'Nous pouvons regrouper les valeurs 2–9 et 10–18 séparément. Peux-tu calculer la somme des valeurs du premier groupe, qui sont 2, 4 et 9 ?'
+      : 'We can group the values 2-9 and 10-18 separately. Can you calculate the sum of the values in the first group, which are 2, 4 and 9?';
+    const ask = (content, state = session) => {
+      const task = bindTutorQuestion(cartridge, state, id, content, locale);
+      state.history.push({ role: 'assistant', content, teachingTask: task });
+      return task;
+    };
+    assert.equal(evaluateTutorReply(first, { cart: cartridge, session, activeStepId: id, locale }).allow, true);
+    const firstTask = ask(first);
+    assert.equal(firstTask?.sourceSelection?.groupIndex, 0, `${locale}: ${JSON.stringify(firstTask)} / ${JSON.stringify(sourceGroupingClaims(cartridge, id, first))}`);
+    const answer = locale === 'fr' ? "J'obtiens 15 pour le premier groupe." : 'I get 15 for that first group.';
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, answer, locale)?.level, 'partial');
+    for (const wrongLabel of [locale === 'fr' ? "J'obtiens 15 pour le deuxième groupe." : 'I get 15 for the second group.',
+      locale === 'fr' ? "J'obtiens 15 pour le groupe suivant." : 'I get 15 for the next group.']) {
+      assert.notEqual(sourceSubtaskAttempt(cartridge, session, id, wrongLabel, locale)?.level, 'partial');
+    }
+    const attempt = sourceSubtaskAttempt(cartridge, session, id, answer, locale);
+    session.history.push({ role: 'user', content: answer, answerTask: answerTaskReceipt(attempt, id, answer, session.history, locale) });
+    const next = locale === 'fr'
+      ? 'Le groupe suivant comprend les valeurs 11, 14 et 18. Quelle est la somme du groupe suivant ?'
+      : "Now, the next group contains the values 11, 14 and 18. Can you calculate the sum of this group?";
+    assert.equal(evaluateTutorReply(next, { cart: cartridge, session, activeStepId: id, locale, studentMessage: answer }).allow, true, next);
+    const acknowledged = locale === 'fr' ? `La somme du premier groupe est 15. ${next}`
+      : `The sum of the first group is 15. ${next}`;
+    const acknowledgement = evaluateTutorReply(acknowledged, { cart: cartridge, session, activeStepId: id, locale, studentMessage: answer });
+    assert.equal(acknowledgement.allow, true, JSON.stringify(acknowledgement.failures));
+    for (const invalid of [acknowledged.replace('15.', '16.'), `${acknowledged} ${locale === 'fr' ? 'La somme de toutes les valeurs est 15.' : 'The sum of all values is 15.'}`]) {
+      assert.equal(evaluateTutorReply(invalid, { cart: cartridge, session, activeStepId: id, locale, studentMessage: answer }).allow, false, invalid);
+    }
+    const beforeNext = structuredClone(session);
+    const missingOwner = structuredClone(beforeNext);
+    delete missingOwner.history[0].teachingTask.sourceSelection;
+    assert.notEqual(sourceSubtaskAttempt(cartridge, missingOwner, id, '15', locale)?.level, 'partial');
+    const changedSource = partitionFixture(locale, [100, 200, 300, 400, 500, 600]).cartridge;
+    assert.notEqual(sourceSubtaskAttempt(changedSource, missingOwner, id, '15', locale)?.level, 'partial');
+    const unboundRegroup = structuredClone(beforeNext);
+    unboundRegroup.history.push({ role: 'assistant', content: locale === 'fr'
+      ? 'Regroupons les valeurs : 2–4 et 9–18.' : 'Now regroup the values: 2-4 and 9-18.' });
+    const staleQuestion = locale === 'fr' ? 'Quelle est la somme du premier groupe ?' : 'Now, what is the sum of this group?';
+    assert.equal(evaluateTutorReply(staleQuestion, { cart: cartridge, session: unboundRegroup, activeStepId: id, locale }).allow, false);
+    assert.equal(bindTutorQuestion(cartridge, unboundRegroup, id, staleQuestion, locale)?.scope, 'unverified');
+    assert.equal(ask(next)?.sourceSelection?.groupIndex, 1);
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, '43', locale)?.level, 'partial');
+    const second = sourceSubtaskAttempt(cartridge, session, id, '43', locale);
+    session.history.push({ role: 'user', content: '43', answerTask: answerTaskReceipt(second, id, '43', session.history, locale) });
+    const totalQuestion = locale === 'fr' ? 'Combien font 15 + 43 ?' : 'What is 15 + 43?';
+    assert.equal(bindTutorQuestion(cartridge, session, id, totalQuestion, locale)?.scope, 'active_result');
+    for (const mutate of [
+      changed => { delete changed.history[0].teachingTask; },
+      changed => { changed.history[0].content = changed.history[0].content.replace('2-9', '2-4').replace('2–9', '2–4'); },
+      changed => { changed.history[0].teachingTask.sourceSelection.groupIndex = 1; },
+      changed => { changed.history[0].teachingTask.sourceSelection.groupingPlan.groups.reverse(); },
+    ]) {
+      const changed = structuredClone(beforeNext); mutate(changed);
+      assert.equal(evaluateTutorReply(next, { cart: cartridge, session: changed, activeStepId: id, locale }).allow, false);
+    }
+    const regroup = locale === 'fr'
+      ? 'Regroupons plutôt les valeurs : 2–4 et 9–18. Quelle est la somme du premier groupe, 2 et 4 ?'
+      : 'Instead, group the values: 2-4 and 9-18. What is the sum of the first group, 2 and 4?';
+    assert.equal(evaluateTutorReply(regroup, { cart: cartridge, session: beforeNext, activeStepId: id, locale }).allow, true);
+    assert.equal(ask(regroup, beforeNext)?.sourceSelection?.values.reduce((a, b) => a + b, 0), 6);
+    assert.equal(sourceSubtaskAttempt(cartridge, beforeNext, id, '6', locale)?.level, 'partial');
+  }
 });
 
 test('quantity subjects share declared aliases, coordinated target order and whole-source context', () => {
