@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Development
 
+- Preserve a new bounded live Llama diagnostic: definitions and goal orientation improve, but a declared grouping criterion contradicts its listed members and passes delivery guards. Live acceptance remains RED; the next repair must bind teaching representations to shared source semantics, not blacklist one range phrase.
 - Require root-cause/invariant-led verification and remotely verified recovery checkpoints before expensive phases. Preserve selected synthetic incident evidence with original hashes; distinguish recoverability from candidate acceptance.
 - Add source-grounded ordered collection declarations, compiler/blueprint validation and partition-evidence integration. Exact source entries remain distinct from aggregate roundoff. Group witnesses retain task/copy provenance and checked positions through subsequent calculations and teaching context. Bilingual boundary tests and exact real-API subtotal-to-total replay pass; independent review and live qualification remain separate.
 - Add project-scoped explicit Astra/Luna/optional-Sol routing and a read-only installed-Codex configuration probe. Require bounded specification-linked work and canonical saved deliverables; automated quota/interruption control remains an unqualified separate milestone.
