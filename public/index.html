@@ -5277,6 +5277,9 @@
             conceptsAdvanced,
             desync: state.lastTurnDesync,
           });
+          if (data.assessment_notice === 'tutor_uncertain') {
+            appendMessage('tip', t('errors.tutor_uncertain'));
+          }
 
           // Show next-question button when session is truly complete (reflections done)
           if (data.session_complete && !state.nextQuestionShown) {

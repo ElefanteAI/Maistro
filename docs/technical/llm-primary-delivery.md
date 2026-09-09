@@ -15,6 +15,8 @@ This file owns the shipped contract. Historical rationale is archived and cannot
 
 ## Current model authority
 
+Experimental local expert pilot (`MAESTRO_EXPERT_PILOT=true`, off by default): after a rejected normal/repair exchange with no graph progress, the server may request one context-bound LLM clarification. The structured reply must cite an exact learner excerpt, pass mathematical/disclosure/internal-language checks and avoid repeating the previous question. Only arithmetic-task focus is relaxed for this clarification; the model still cannot create evidence. Delivery is labelled `tutor_uncertain`, not learner misconception. A clarification question carries unverified task scope so a subsequent scalar cannot acquire calculation ownership from it. Unsafe or unavailable generation still uses the existing containment boundary. This pilot is not semantic evidence extraction, assisted progression or all-bank qualification.
+
 The local model is not the owner of the problem, concept order, active step, hint tier, completion state, source facts, or configured mathematical validators. The server rebuilds those constraints for every turn and validates the visible reply before emission.
 
 The model has one role: generate the normal student-facing Socratic response from the bounded tutor prompt. The phase orchestrator evaluates and applies student evidence before generation, so every concept transition is server-authorized. Model output cannot light a concept or create pending evidence.

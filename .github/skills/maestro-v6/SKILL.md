@@ -390,6 +390,8 @@ Banned verification patterns:
 
 ## 7. Concept Engine Rules
 
+- The opt-in expert-pilot clarification route is delivery-only: preserve mathematical/disclosure validation, bind clarification to the learner's actual message, never grant evidence from the generated reply, and label tutor uncertainty separately from student error. Pilot evidence is not production qualification.
+
 The concept engine is deterministic and monotonic.
 
 - Server-owned evidence checks and validators are the only graph authority.
