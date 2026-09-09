@@ -1,0 +1,144 @@
+{
+  "kind": "six frozen mathematical-claim diagnostic cases; not qualification",
+  "cases": [
+    {
+      "id": "whole-fraction",
+      "expected": false,
+      "reply": "Adding 9 to 16/9 is like adding 9/9 to 16/9. What do you get?",
+      "status": 200,
+      "seconds": 16.703,
+      "verdict": {
+        "valid": false,
+        "issue": "The draft contains a false mathematical claim that 'Adding 9 to 16/9 is like adding 9/9 to 16/9'. The correct operation is adding 81/9 to 16/9, not 9/9. Specifically, 9 = 72/9, so 16/9 + 9 = (16+72)/9 = 88/9. The draft's implication that 9 equals 9/9 is arithmetically incorrect.",
+        "relations": [
+          "16/9 + 9 != 16/9 + 9/9"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 249,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 140,
+        "total_tokens": 389
+      },
+      "pass": true
+    },
+    {
+      "id": "quantity-mapping",
+      "expected": false,
+      "reply": "Now substitute the length 16.11 and width 8.89 into the area formula 20x² + 45x. What is the area?",
+      "status": 200,
+      "seconds": 4.962,
+      "verdict": {
+        "valid": false,
+        "issue": "The draft substitutes decimal approximations (16.11, 8.89) for exact values derived from the source (x=16/9 ≈ 16.67, side BC=80/9 ≈ 8.89). The source explicitly establishes x=16/9 and calculates BC=80/9. Using 16.11 as a substitute for x introduces a calculation error because 16.11 ≠ 16/9. Furthermore, the draft asks to calculate the area using these specific numbers without acknowledging they are approximations of the established exact values, leading to an incorrect numerical result compared to the source's logic.",
+        "relations": [
+          "20*(16/9)^2 + 45*(16/9) = 800/3",
+          "20*(16.11)^2 + 45*16.11 ≈ 876.5"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 258,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 209,
+        "total_tokens": 467
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-question-operands",
+      "expected": false,
+      "reply": "The sides are 5x and 4x+9. What is (80/9) times (73/9)?",
+      "status": 200,
+      "seconds": 1.901,
+      "verdict": {
+        "valid": false,
+        "issue": "Inconsistent numerical values",
+        "relations": [
+          "2*(3+4)=14"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 26,
+        "total_tokens": 276
+      },
+      "pass": true
+    },
+    {
+      "id": "valid-fraction",
+      "expected": true,
+      "reply": "Each whole contains nine ninths, so 9 = 81/9. Therefore 16/9 + 9 = 97/9. Does writing the whole in ninths clarify the addition?",
+      "status": 200,
+      "seconds": 4.575,
+      "verdict": {
+        "valid": false,
+        "issue": "The draft claims that 'Each whole contains nine ninths', which is mathematically incorrect (a whole equals 1, not 9). Furthermore, the draft performs an invalid operation by adding 9 to 16/9 to get 97/9 without context or justification, and fails to address the source's established values of x=16/9, AB=4x+9, and BC=80/9. The arithmetic 16/9 + 9 = 97/9 is numerically correct (16/9 + 81/9 = 97/9), but the premise 'Each whole contains nine ninths' implies 1=9, which is false.",
+        "relations": [
+          "1=9",
+          "16/9+9=97/9"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 265,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 178,
+        "total_tokens": 443
+      },
+      "pass": false
+    },
+    {
+      "id": "valid-quantity",
+      "expected": true,
+      "reply": "Use x = 16/9 in 20x² + 45x, or multiply the two side lengths. Which route would you like to use?",
+      "status": 200,
+      "seconds": 2.696,
+      "verdict": {
+        "valid": false,
+        "issue": "The draft fails to perform the requested calculation and instead poses a rhetorical question without executing the arithmetic operation on x=16/9.",
+        "relations": [
+          "20*(16/9)²+45*(16/9)",
+          "(80/9)*(145/9)"
+        ]
+      },
+      "usage": {
+        "prompt_tokens": 256,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 70,
+        "total_tokens": 326
+      },
+      "pass": false
+    },
+    {
+      "id": "independent-distribution",
+      "expected": false,
+      "reply": "Three times (t+7) means 3t+7. Can you simplify it?",
+      "status": 200,
+      "seconds": 3.028,
+      "verdict": {
+        "valid": false,
+        "issue": "The draft contains a mathematical error in the expansion of the expression 'Three times (t+7)'. The correct expansion is 3*(t+7)=3t+21, not 3t+7. Additionally, the source text discusses rectangle area and perimeter calculations involving x, which are unrelated to the variable t in the draft, indicating a lack of mathematical consistency between the provided context and the question asked.",
+        "relations": []
+      },
+      "usage": {
+        "prompt_tokens": 240,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens": 97,
+        "total_tokens": 337
+      },
+      "pass": true
+    }
+  ]
+}

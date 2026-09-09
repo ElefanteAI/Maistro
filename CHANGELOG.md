@@ -17,7 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Experimental mathematical delivery
 
-- Add opt-in source-bound mathematical slots for the local expert pilot. The server calculates values and checks transformations before rendering, including operations inside questions; existing evidence/progression and bounded repair remain authoritative. Source-preview verification is separate from a packaged release.
+- Add opt-in server-calculated mathematical references and bounded written-number/source checks for natural local-pilot replies, including operations inside questions. Preserve rejected drafts and specific repair reasons; keep evidence/progression unchanged. Structured-slot experiments were abandoned after live failures. These checks do not establish semantic mathematical correctness or qualify a packaged release.
 
 ### Development
 

@@ -390,7 +390,7 @@ Banned verification patterns:
 
 ## 7. Concept Engine Rules
 
-- A generated calculation can be wrong inside a question without asserting an equality. The opt-in verified-math delivery contract binds numerical slots and every transformation to an existing source expression and uses the safe evaluator; it never grants learning evidence. Test incorrect operands as well as explicit false equations. Do not equate successful calculation verification with pedagogical or semantic formula-selection approval.
+- A generated calculation can be wrong inside a question without asserting an equality. Reuse source expressions and the safe evaluator for bounded mathematical reference checks without granting learning evidence. Test incorrect operands as well as explicit false equations, and separately test meaning/quantity ownership: individually valid numbers do not make a reasoning chain valid. Rejecting a bad draft is insufficient if a valid explanation is also blocked; preserve both live negatives and positive counterexamples before deployment.
 
 - The opt-in expert-pilot clarification route is delivery-only: preserve mathematical/disclosure validation, bind clarification to the learner's actual message, never grant evidence from the generated reply, and label tutor uncertainty separately from student error. Pilot evidence is not production qualification.
 - Final visible-text rejection must reach the same bounded recovery owner as initial draft rejection. Keep local contract errors distinct from provider failures; never repeat evidence evaluation or recursively recover an invalid recovery reply. Test forced post-transformation rejection and failed-turn rollback, not only a successful model sample.
