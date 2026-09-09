@@ -13,6 +13,19 @@ For the eventual authorized private candidate, choose x64 for standard Intel/AMD
 
 ## Before the Session
 
+### Maintainer's local three-question preview — not a downloadable candidate
+
+On the development PC only, open **http://127.0.0.1:3002**. This runs source changes with **Qwen 3.5 4B**; the installed Start-menu app on port 3001 has not been updated. No reinstall is needed to inspect this running preview.
+
+1. Choose **Secondary 3 → Statistics → Statistical Distribution (S3 Q01)**, or **Secondary 3 → Algebra and functions → Rectangle Area and Perimeter (S3 Q9)**. The third selected activity is **S4Q17** in Secondary 4 trigonometry. Other activities remain visible but are outside this pilot's verification.
+2. Work in **Student** mode using your own reasoning. Ask for a definition, give partial work, or say which explanation did not help; do not follow a canned answer script.
+3. Choose **Tutor**, enter **1234**, and review evidence and **MAESTRO interpretation uncertainties**. Tutor actions do not count as learner answers. Switch back to **Student** to continue.
+4. Use **Change activity** to navigate; follow the save/leave choice shown. Copy a short problematic exchange and its activity ID for review. **Export session report** in Tutor View provides supporting session information.
+
+New in this preview: reachable first-time Tutor login, guarded context-specific clarification recovery, an explicit uncertainty notice/counter, and preservation of word-labelled mathematical operands during cleanup. These changes do not guarantee correct teaching. Remaining observed problems include answer over-help, generic fallbacks and incomplete evidence recognition. Gemma 4 E2B QAT is also downloaded for comparison but is not active. No model has earned an all-question teaching endorsement; do not use this preview with real student information or call it Joe-ready.
+
+The instructions below describe the eventual packaged candidate, not how to start or stop this temporary source server. See [current work](../development/current-work.md) for the maintainer's exact configuration and verification gaps.
+
 Ask the maintainer for:
 
 - the exact Windows x64 or ARM64 setup file for the candidate;

@@ -368,6 +368,10 @@ function buildCompletionOptions(provider, options) {
   if (provider === LOCAL_PROVIDER_ID && Number.isFinite(payload.max_tokens)) {
     payload.max_tokens = Math.min(payload.max_tokens, localMaxTokens());
   }
+  // Explicit local diagnostic configuration; leave installed/default sampling untouched.
+  if (provider === LOCAL_PROVIDER_ID && process.env.OLLAMA_REASONING_EFFORT === 'none') {
+    payload.reasoning_effort = 'none';
+  }
   return payload;
 }
 
@@ -857,6 +861,8 @@ function restoreAnalyticsFromSnapshot(snapshot = {}) {
   restored.modeCounts = { ...(modes.counts || {}) };
   restored.completionTurn = mastery.completion_turn ?? null;
   restored.misconceptions = Number(interventions.misconceptions) || 0;
+  restored.tutorUncertainty = Number(interventions.tutor_uncertainty) || 0;
+  restored.tutorUncertaintyStreak = Number(interventions.tutor_uncertainty_streak) || 0;
   restored.scaffolds = Number(interventions.scaffolds) || 0;
   restored.scaffoldMaxTier = Number(interventions.scaffold_max_tier) || 0;
   restored.engagementTriggers = Number(interventions.engagement_triggers) || 0;
@@ -2795,7 +2801,7 @@ loadCartridges().then(async () => {
       console.warn('Could not persist MAESTRO_TUTOR_TOKEN to .env:', err.message);
     }
   }
-  app.listen(PORT, () => {
+  app.listen(PORT, process.env.MAESTRO_EXPERT_PILOT === 'true' ? '127.0.0.1' : undefined, () => {
     console.log(`MAESTRO running on http://localhost:${PORT}`);
   });
 });

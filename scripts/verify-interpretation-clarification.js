@@ -4,16 +4,21 @@ import { spawn } from 'node:child_process';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { clarificationMessages, validateInterpretationClarification, expertPilotEnabled } from '../lib/interpretation-clarification.js';
 import { shapeStudentTurnResponse } from '../lib/student-api.js';
+import { recordSessionTurn, buildSessionAnalytics } from '../lib/session-analytics.js';
 
 const message = 'I meant the other one.';
 const reply = 'When you say the other one, which value or expression are you referring to?';
 const bank = discoverCartridgeEntries();
 const ids = ['s3q01', 's3q09', 's4q17'];
 const originalFlag = process.env.MAESTRO_EXPERT_PILOT;
+const originalScope = process.env.MAESTRO_EXPERT_PILOT_QUESTIONS;
+process.env.MAESTRO_EXPERT_PILOT_QUESTIONS = ids.join(',');
 delete process.env.MAESTRO_EXPERT_PILOT;
 assert.equal(expertPilotEnabled(), false);
 process.env.MAESTRO_EXPERT_PILOT = 'true';
-assert.equal(expertPilotEnabled(), true);
+assert.equal(expertPilotEnabled({ question_id:'s3q01' }), true);
+assert.equal(expertPilotEnabled({ question_id:'s3q02' }), false);
+if(originalScope === undefined) delete process.env.MAESTRO_EXPERT_PILOT_QUESTIONS; else process.env.MAESTRO_EXPERT_PILOT_QUESTIONS = originalScope;
 if (originalFlag === undefined) delete process.env.MAESTRO_EXPERT_PILOT; else process.env.MAESTRO_EXPERT_PILOT = originalFlag;
 for (const id of ids) {
   const cart = bank.find(row => row.cartridge.question_id === id).cartridge;
@@ -26,6 +31,9 @@ for (const id of ids) {
   for (const bad of ['not json', JSON.stringify({ learner_quote: 'invented', reply }),
     JSON.stringify({ learner_quote: 'the other one', reply: '2 + 2 = 5. Which value?' }),
     JSON.stringify({ learner_quote: 'the other one', reply: 'The active_step is BLOCKED. Which value?' }),
+    JSON.stringify({ learner_quote: 'the other one', reply: 'The answer is 234. What do you mean by the other one?' }),
+    JSON.stringify({ learner_quote: 'the other one', reply: 'What is your favorite number?' }),
+    JSON.stringify({ learner_quote: 'the other one', reply: 'Your answer is wrong. What do you mean by the other one?' }),
     JSON.stringify({ learner_quote: 'the other one', reply: 'Which value? Which operation?' })]) {
     assert.equal(validateInterpretationClarification(bad, ctx).allow, false, `${id}: ${bad}`);
   }
@@ -38,6 +46,14 @@ assert.match(prompt[0].content, /Quebec French/);
 assert.equal('secret' in prompt[1], false);
 assert.equal(shapeStudentTurnResponse({ assessment_notice: 'tutor_uncertain' }).assessment_notice, 'tutor_uncertain');
 assert.equal('assessment_notice' in shapeStudentTurnResponse({ assessment_notice: 'secret' }), false);
+const analyticsSession={conceptStates:{},litCount:0,totalConcepts:1};
+for(let i=0;i<2;i++) recordSessionTurn(analyticsSession,{mode:'interpretation_clarification',conceptDelta:0,visibleReply:reply,moveClass:'productive'});
+let analytics=buildSessionAnalytics(analyticsSession);
+assert.equal(analytics.interventions.tutor_uncertainty,2);
+assert.equal(analytics.interventions.tutor_uncertainty_streak,2);
+assert.equal(analytics.interventions.misconceptions,0);
+recordSessionTurn(analyticsSession,{mode:'ollama',conceptDelta:0,visibleReply:'Which quantity?',moveClass:'productive'});
+assert.equal(buildSessionAnalytics(analyticsSession).interventions.tutor_uncertainty_streak,0);
 
 const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
 let calls = 0;
@@ -53,6 +69,7 @@ const providerPort = await listen(provider);
 const reservation = http.createServer(); const port = await listen(reservation); await new Promise(r => reservation.close(r));
 const child = spawn(process.execPath, ['server.js'], { windowsHide: true, stdio: ['ignore','ignore','pipe'], env: {
   ...process.env, PORT: String(port), MAESTRO_EXPERT_PILOT: 'true', MAESTRO_STUDENT_OPENING: 'deterministic',
+  MAESTRO_EXPERT_PILOT_QUESTIONS: ids.join(','),
   MAESTRO_TUTOR_BRIEF: 'on', MAESTRO_LLM_PRIMARY: 'true', MAESTRO_TUTOR_PROFILE: 'production',
   MAESTRO_PRODUCTION_FAIL_CLOSED: 'true', MAESTRO_SESSION_INSIGHTS_ENABLED: 'false',
   DEEPSEEK_API_KEY: 'test-only-no-cloud', DEEPSEEK_BASE_URL: `http://127.0.0.1:${providerPort}/v1`, DEEPSEEK_MODEL: 'deepseek-v4-flash',

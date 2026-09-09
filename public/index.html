@@ -2706,7 +2706,7 @@
         #breadcrumb-activity { max-width: 42vw; }
       }
 
-      body.student-deploy.local-owner .view-toggle {
+      body.student-deploy.local-device .view-toggle {
         display: flex !important;
       }
 
@@ -2991,6 +2991,9 @@
   <body class="i18n-pending">
     <script>
       (function () {
+        if (['127.0.0.1', 'localhost', '::1', '[::1]'].includes(window.location.hostname.toLowerCase())) {
+          document.body.classList.add('local-device');
+        }
         if (new URLSearchParams(window.location.search).get('dev') === '1') {
           document.body.classList.add('developer-mode');
         } else {
@@ -3679,7 +3682,7 @@
         if (step !== 'activity') els.activityLibrarySearch.value = '';
         els.activityLibraryBack.hidden = step === 'level';
         els.activityLibraryClose.hidden = state.activityLibraryRequired && !state.currentId;
-        els.activityLibraryOwner.hidden = !isLocalOwner();
+        els.activityLibraryOwner.hidden = !isLocalDevice();
         updateActivityPath();
         els.activityLibraryOptions.innerHTML = '';
 
@@ -5850,6 +5853,7 @@
 
         document.getElementById('kpi-interventions').innerHTML = [
           `<strong>${t('kpi.interventions_title')}</strong>`,
+          t('kpi.tutor_uncertainty', { count: interventions.tutor_uncertainty || 0 }),
           t('kpi.interventions_line', {
             misconceptions: interventions.misconceptions || 0,
             scaffolds: interventions.scaffolds || 0,
@@ -5934,9 +5938,9 @@
       async function setTutorView(enabled) {
         const intent = state.tutorViewIntent = (state.tutorViewIntent || 0) + 1;
         if (enabled) {
-          try { await ensureTutorToken(); } catch (_err) { return false; }
-          if (state.tutorViewIntent !== intent) return false;
           if (!await requestTutorPassword()) return false;
+          if (state.tutorViewIntent !== intent) return false;
+          try { await ensureTutorToken(); } catch (_err) { return false; }
           if (state.tutorViewIntent !== intent) return false;
         }
         state.tutorView = Boolean(enabled);
@@ -5959,7 +5963,7 @@
         return true;
       }
 
-      els.tutorPasswordForm?.addEventListener('submit', event => {
+      els.tutorPasswordForm?.addEventListener('submit', async event => {
         event.preventDefault();
         if (els.tutorPasswordInput.value !== TUTOR_VIEW_PASSWORD) {
           els.tutorPasswordError.textContent = t('tutor_access.incorrect');
@@ -5968,6 +5972,13 @@
           els.tutorPasswordDialog.classList.add('invalid');
           els.tutorPasswordInput.select();
           return;
+        }
+        if (!state.tutorAuthenticated) {
+          saveTutorToken(els.tutorPasswordInput.value);
+          if (!await validateTutorToken()) {
+            els.tutorPasswordError.textContent = t('tutor_access.incorrect');
+            return;
+          }
         }
         closeTutorPasswordDialog(true);
       });
@@ -6014,9 +6025,12 @@
       });
 
       function isLocalOwner() {
+        return isLocalDevice() && state.tutorAuthenticated === true && Boolean(state.tutorToken);
+      }
+
+      function isLocalDevice() {
         const host = String(window.location.hostname || '').toLowerCase();
-        const loopback = host === '127.0.0.1' || host === 'localhost' || host === '::1';
-        return loopback && state.tutorAuthenticated === true && Boolean(state.tutorToken);
+        return ['127.0.0.1', 'localhost', '::1', '[::1]'].includes(host);
       }
 
       function openOnboarding() {
@@ -6105,7 +6119,7 @@
         openOnboarding();
       });
       els.activityLibraryTutor?.addEventListener('click', async () => {
-        if (!isLocalOwner()) return;
+        if (!isLocalDevice()) return;
         const enabled = await setTutorView(true);
         if (enabled) closeActivityLibrary({ force: true });
       });

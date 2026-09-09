@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Development
 
+- Tighten pilot clarification anchoring and repeated-output recovery; expose tutor uncertainty separately in analytics. Make local Tutor access reachable before login while retaining server authentication. Preserve word-labelled formula operands during reply cleanup (red-before regression reproduced). Add bounded frozen-model and authored-route diagnostics; these do not qualify a Windows candidate.
 - Add an opt-in expert-pilot interpretation-clarification route: context-bound LLM output, unchanged evidence authority, existing mathematical/safety validation and an explicit student notice distinguishing tutor uncertainty from a wrong answer. Verification and model selection remain pilot-scoped.
 
 - Preserve a further bounded live discriminator and correct cross-sentence teaching intent: a goal transition does not require a prescribed prerequisite sentence, and an adopted grouping criterion cannot escape validation by moving its operation after a period. Reuse typed position/value/interval selectors for supported criterion meaning and retain neutral discussion/rejected-idea boundaries. Complete deterministic/API continuation remains distinct from live lesson qualification.

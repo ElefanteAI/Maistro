@@ -186,13 +186,18 @@ async function verifyStaticJourney(html) {
   );
   requireMatch(
     html,
-    /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,450}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,220}await\s+requestTutorPassword\s*\(\s*\)[\s\S]{0,180}state\.tutorView\s*=\s*Boolean\(enabled\)/,
-    'Tutor role choice must require the password popup after token validation',
+    /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,250}await\s+requestTutorPassword\s*\(\s*\)[\s\S]{0,250}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,180}state\.tutorView\s*=\s*Boolean\(enabled\)/,
+    'Tutor role choice must collect the password before requiring authentication, and authenticate before entering Tutor View',
   );
   requireMatch(
     html,
-    /tutorPasswordInput\.value\s*!==\s*TUTOR_VIEW_PASSWORD[\s\S]{0,450}tutor_access\.incorrect[\s\S]{0,500}closeTutorPasswordDialog\(true\)/,
+    /tutorPasswordInput\.value\s*!==\s*TUTOR_VIEW_PASSWORD[\s\S]{0,450}tutor_access\.incorrect[\s\S]{0,850}closeTutorPasswordDialog\(true\)/,
     'Tutor password popup must reject a wrong password and accept the approved one',
+  );
+  requireMatch(
+    html,
+    /if\s*\(!state\.tutorAuthenticated\)[\s\S]{0,100}saveTutorToken\(els\.tutorPasswordInput\.value\)[\s\S]{0,100}if\s*\(!await validateTutorToken\(\)\)[\s\S]{0,120}return;/,
+    'A fresh local Tutor login must validate the supplied credential with the server, not only the client password check',
   );
   requireMatch(
     html,
