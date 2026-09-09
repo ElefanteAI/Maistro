@@ -57,6 +57,27 @@ test('live criterion ownership survives a sentence boundary before the requested
   assert.equal(bindTutorQuestion(cart, sessionAt(sum), sum, reply).scope, 'unverified');
 });
 
+test('a live multi-line calculation preserves intermediate work and the complete requested total', () => {
+  const reply = "One organized way to add the data is by chunks:\n\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nWhat's the total when you add 64, 76, and 94 together?";
+  const variants = ['234', '64 + 76 is 140, and 140 + 94 is 234.', '64 + 76 = 140, and 140 + 94 = 234.', '64 + 76 = 140\n140 + 94 = 234'];
+  const results = variants.map(message => {
+    const session = sessionAt(sum);
+    const teachingTask = bindTutorQuestion(cart, session, sum, reply);
+    session.history.push({ role: 'assistant', content: reply, teachingTask });
+    const attempt = classifyStepAttempt(cart, sum, message, 'en', { session });
+    advance(session, message);
+    return { message, scope: teachingTask?.scope, level: attempt.level, state: session.conceptStates[sum] };
+  });
+  assert.deepEqual(results.map(({ level, state }) => ({ level, state })),
+    variants.map(() => ({ level: 'complete', state: 'LIT' })), JSON.stringify(results));
+});
+
+test('a live goal orientation retains a nominal calculation as the authored topic', () => {
+  const reply = "You've correctly identified the mode as 15, since it appears 4 times, which is more than any other value. Now, let's focus on calculating the mean. What's the sum of all the values in the data set?";
+  assert.equal(evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
+    studentMessage: 'Yes. I count 14 three times and 15 four times, so the mode is 15.' }).allow, true);
+});
+
 test('arithmetic guard checks complete numeric equalities, not binary suffixes', () => {
   for (const text of [
     '10 + 12 + 14 + 14 + 14 = 64', '2 * (3 + 4) = 14',
