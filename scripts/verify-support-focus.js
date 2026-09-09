@@ -42,6 +42,21 @@ test('the selected calculation stays teachable with useful explanation and purpo
   }
 });
 
+test('authored goal orientation stays separate from the actual grounded learner task', () => {
+  const reply = "You've correctly counted the frequency of the values. Now, let's work on the mean. To find the mean, we need to add up all the values. What total do you get when you add 10 + 12?";
+  const request = context({ studentMessage: '15 appears four times; the mode is 15.', requireActiveQuestion: true });
+  const before = JSON.stringify(request.session);
+  assert.equal(evaluateTutorReply(reply, request).allow, true, JSON.stringify(evaluateTutorReply(reply, request).failures));
+  assert.equal(bindTutorQuestion(cart, request.session, activeStepId, reply)?.scope, 'source_subtask');
+  assert.equal(JSON.stringify(request.session), before);
+  for (const bad of [
+    reply.replace('work on the mean', 'work on the range'),
+    reply.replace('work on the mean', 'calculate the mean'),
+    reply.replace('work on the mean', 'work on the mean and the median'),
+    reply.replace('What total do you get when you add 10 + 12?', 'What is the mean?'),
+  ]) assert.equal(evaluateTutorReply(bad, request).allow, false, bad);
+});
+
 test('grammatical result assertions cannot affirm a wrong active numeric result', () => {
   const observed = 'You are absolutely right! Adding all the values together gives us 246. Now that we have the sum, what is the total number of values in the data set?';
   const observedResult = evaluateTutorReply(observed, context({
@@ -583,6 +598,16 @@ test('authored method permission is declarative, relevant, and concept-name agno
   assert.equal(evaluateTutorReply('Comment calcule-t-on l’aire?', { cart: authored, activeStepId: 'step_aurora', locale: 'fr', studentMessage: 'J’ai besoin d’aide', session }).allow, true);
   assert.equal(evaluateTutorReply('Nous allons voir comment calculer l’aire. Comment calcule-t-on l’aire?', { cart: authored, activeStepId: 'step_aurora', locale: 'fr', studentMessage: 'J’ai besoin d’aide', session }).allow, true);
   assert.equal(evaluateTutorReply("Now, let's think about area. What is the rectangle width?", { cart: authored, activeStepId: 'step_aurora', locale: 'en', studentMessage: 'I need help', session }).allow, true);
+  for (const [locale, text] of [
+    ['en', "Now, let's work on the area. What is the rectangle width?"],
+    ['en', "Let's focus on area. What is the rectangle width?"],
+    ['fr', 'Maintenant, travaillons sur l’aire. Quelle est la largeur du rectangle ?'],
+    ['fr', 'Nous allons travailler sur l’aire. Quelle est la largeur du rectangle ?'],
+  ]) {
+    const options = { cart: authored, activeStepId: 'step_aurora', locale, studentMessage: locale === 'fr' ? 'Aide-moi' : 'Help me', session };
+    assert.equal(evaluateTutorReply(text, options).allow, true, text);
+    assert.equal(evaluateTutorReply(text.replace(/area/g, 'perimeter').replace(/l’aire/g, 'le périmètre'), options).allow, false, `unrelated goal remains blocked: ${text}`);
+  }
   assert.equal(evaluateTutorReply('Maintenant, réfléchissons à l’aire. Quelle est la largeur du rectangle?', { cart: authored, activeStepId: 'step_aurora', locale: 'fr', studentMessage: 'J’ai besoin d’aide', session }).allow, true);
   assert.equal(evaluateTutorReply('We need the rectangle width to find the area. What is the rectangle width?', { cart: authored, activeStepId: 'step_aurora', locale: 'en', studentMessage: 'I need help', session }).allow, true);
   assert.equal(evaluateTutorReply('Nous avons besoin de la largeur du rectangle pour calculer l’aire. Quelle est la largeur du rectangle?', { cart: authored, activeStepId: 'step_aurora', locale: 'fr', studentMessage: 'J’ai besoin d’aide', session }).allow, true);

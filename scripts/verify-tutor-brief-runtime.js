@@ -21,6 +21,8 @@ const partitionRequest = 'Could we split the list into groups that I can add?';
 const partitionDraft = "Let's group the numbers into three parts: the first 5, the next 5, and the last 5. What do you get when you add the numbers in each group separately?";
 const partitionAnswer = 'I get 64 for the first five, 76 for the next five, and 94 for the last five.';
 const partitionContinuation = "Now, let's add those three totals together: 64 + 76 + 94 =?";
+const orientationAnswer = '15 appears four times; the mode is 15.';
+const orientationDraft = "You've correctly counted the frequency of the values. Now, let's work on the mean. To find the mean, we need to add up all the values. What total do you get when you add 10 + 12?";
 const modeMeaningDraft = "That's a very insightful question! While the middle number is important in the **median**, the **mode** is a different concept.\n\nThe **mode** is the value that occurs most frequently in a data set. Think of it as the most popular number. In this case, which number appears the most times in the given distribution?";
 const workedGroupingDraft = ` Absolutely! We can break it down to make the calculation easier.
 
@@ -90,6 +92,8 @@ async function startFakeProvider(port, requests) {
           ? partitionDraft
           : latest === partitionAnswer
           ? partitionContinuation
+          : latest === orientationAnswer
+          ? orientationDraft
           : latest === workedGroupingRequest
           ? workedGroupingDraft
           : latest === '234'
@@ -373,8 +377,13 @@ async function main() {
     const partitionSessionId = `brief-partition-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: partitionSessionId, resume: false });
     await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId, message: modeMeaningRequest });
-    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId,
-      message: 'Three 14s and four 15s; the mode is 15 and A is false.' });
+    const beforeOrientation = providerRequests.length;
+    const orientation = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId,
+      message: orientationAnswer });
+    assert.equal(orientation.response, orientationDraft);
+    assert.equal(orientation.pedagogy_source, 'validated_llm');
+    assert.equal(orientation.active_step_id, 'computes_mean_sum');
+    assert.equal(providerRequests.length, beforeOrientation + 1, 'valid goal orientation triggered repair');
     for (const [message, expectedReply, expectedStep] of [
       [partitionRequest, partitionDraft, 'computes_mean_sum'],
       [partitionAnswer, partitionContinuation, 'computes_mean_sum'],

@@ -23,6 +23,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Fixed
 
+- Keep a relevant authored goal introduction distinct from the actual grounded prerequisite question. Exact saved Llama transition and arbitrary-topic EN/FR positives pass, while unrelated goals, extra tasks and premature calculations remain rejected; no compulsory reflection or extra graph step.
 - Allow ordinary pedagogical use of “concept” while continuing to reject implementation IDs, graph/state terms and internal output. Preserve the saved mode definition through real-API replay instead of replacing it with an unrelated fallback.
 - Preserve relevant authored method discussion through conversational framing and a closed first-step follow-up, while retaining surrounding task checks. Add EN/FR boundary and exact real-API replay coverage without introducing learner checkpoints.
 - Validate complete numeric equations instead of rejecting the final binary suffix of correct multi-term arithmetic. Keep worked equation rows when a later line asks a question; exact saved Gemma reply and next-answer checks now pass through the real server without inference.
