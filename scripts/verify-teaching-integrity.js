@@ -639,6 +639,16 @@ test('a live arithmetic group task owns its naturally qualified answer without r
     'natural reference to the requested group must not erase correct mathematical work');
 });
 
+test('a live positional plan cannot shift its next group after acknowledging an earlier pair', () => {
+  const session = sessionAt(sum);
+  const question = 'What is the sum of the first two values: 10 + 12?';
+  session.history.push({ role: 'assistant', content: question, teachingTask: bindTutorQuestion(cart, session, sum, question) });
+  const studentMessage = '10 + 12 = 22. The whole list is long and I lose track. Could we split it into three shorter groups?';
+  const reply = "Breaking it down into smaller groups can make it easier to manage. Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. We've already calculated the sum of the first two values, which is 22. What is the sum of the next 5 values: 14 + 14 + 14 + 15 + 15?";
+  assert.equal(evaluateTutorReply(reply, { cart, session, activeStepId: sum, studentMessage }).allow, false,
+    'declaring positions 1–5, 6–10, 11–15 cannot silently redefine next five as positions 3–7');
+});
+
 test('contextual scalar answers share task identity across arbitrary arithmetic and quantity subjects', () => {
   for (const locale of ['en', 'fr']) {
     const { cartridge, id } = partitionFixture(locale);
