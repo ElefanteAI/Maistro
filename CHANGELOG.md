@@ -23,6 +23,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Fixed
 
+- Recognize verbal named-result assertions consistently for quantity evidence, tutor disclosure and copy exclusion. Independently reviewed partition-copy counterexamples now preserve only earned group coverage; source-checked tutor subtotals may still support a new calculation without becoming learner proof.
 - Keep a relevant authored goal introduction distinct from the actual grounded prerequisite question. Exact saved Llama transition and arbitrary-topic EN/FR positives pass, while unrelated goals, extra tasks and premature calculations remain rejected; no compulsory reflection or extra graph step.
 - Allow ordinary pedagogical use of “concept” while continuing to reject implementation IDs, graph/state terms and internal output. Preserve the saved mode definition through real-API replay instead of replacing it with an unrelated fallback.
 - Preserve relevant authored method discussion through conversational framing and a closed first-step follow-up, while retaining surrounding task checks. Add EN/FR boundary and exact real-API replay coverage without introducing learner checkpoints.

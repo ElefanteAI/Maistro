@@ -269,6 +269,24 @@ test('partition teaching context retains checked positions, signs and decimal su
   }
 });
 
+test('partition provenance recognizes verbal tutor results without blaming copied correct work', () => {
+  for (const wording of ['The first two make 6.', 'The first two add up to 6.',
+    'The first two total 6.', 'The first two sum to 6.']) {
+    const f = partitionFixture();
+    f.session.history.unshift({ role: 'assistant', content: wording },
+      { role: 'user', content: 'Can you show me how to group them?' });
+    const attempt = commitPartitionAnswer(f);
+    assert.deepEqual(attempt.partitionClaims.map(c => c.valid), [false, true, true], wording);
+    assert.deepEqual(taskSourceCoverage(f.cartridge, f.session, f.id, attempt),
+      { included: [9, 11, 14, 18], outside: [2, 4] });
+    const next = 'What is 6 + 34 + 18?';
+    const teachingTask = bindTutorQuestion(f.cartridge, f.session, f.id, next);
+    assert.equal(teachingTask?.scope, 'active_result', 'supplied smaller facts remain valid operands, not learner evidence');
+    f.session.history.push({ role: 'assistant', content: next, teachingTask });
+    assert.equal(sourceSubtaskAttempt(f.cartridge, f.session, f.id, '58').level, 'complete', 'new independent calculation may use supplied scaffolding');
+  }
+});
+
 test('required equation form is checked within complete student reasoning, not raw surrounding prose', () => {
   const node = { evidence_validations: [{ type: 'equation_equivalence', expected: 'x^2 - 9 = 0',
     variables: ['x'], required_form: 'zero_side' }] };

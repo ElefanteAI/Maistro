@@ -17,6 +17,26 @@ const cart = file => JSON.parse(readFileSync(new URL(`../data/cartridges/${file}
 const node = (aliases, expected) => ({ evidence_validations: [{ type: 'quantity_claims', claims: [{ aliases, expected }] }] });
 const matches = (source, message) => quantityClaimsEvidence(message, source.evidence_validations[0], { node: source });
 
+test('verbal result relations share named ownership across evidence, copy exclusion and disclosure', () => {
+  for (const [locale, alias, verbs] of [
+    ['en', 'subtotal', ['makes', 'totals', 'adds up to', 'sums to']],
+    ['fr', 'sous-total', ['donne', 'totalise']],
+  ]) for (const verb of verbs) {
+    const source = node([alias], 17);
+    const numeric = { numeric_validation: { expected: 17, tolerance: 0,
+      required_keywords: { en: [alias], fr: [alias] } } };
+    const statement = `${alias} ${verb} 17.`;
+    assert.equal(matches(source, statement), true, statement);
+    assert.equal(statesExpectedNumericResult(statement, numeric, locale), true, statement);
+    assert.equal(independentEvidenceText(numeric, `${alias} = 17`, [{ role: 'assistant', content: statement }], locale), '', statement);
+    for (const invalid of [statement.replace('17', '18'), `${statement.slice(0, -1)}?`, `"${statement}"`,
+      statement.replace('17', '17 * 2'), statement.replace('17', '17 times 2'),
+      `${statement} ${alias} is not 17.`]) assert.equal(matches(source, invalid), false, invalid);
+    assert.ok(independentEvidenceText(numeric, `${alias} = 17`,
+      [{ role: 'assistant', content: `another quantity ${verb} 17.` }], locale).trim(), 'different named quantity does not own this answer');
+  }
+});
+
 test('complete number representations agree across learner evidence, copies and tutor disclosure', () => {
   for (const [expected, en, fr] of [
     [14, 'fourteen', 'quatorze'], [60, 'sixty', 'soixante'], [15.6, 'fifteen point six', 'quinze virgule six'],
