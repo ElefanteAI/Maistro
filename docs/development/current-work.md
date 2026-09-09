@@ -23,6 +23,8 @@ Partner acceptance requires learning embedded in the resolution, not an extra or
 
 **Usage/routing:** user last reported 88% remaining in the governing prompt; that is an observation, not live telemetry. Earlier percentages below are historical. Lead owns coupled reasoning/integration/acceptance; bounded explicit Luna workers and optional separable Sol engineering only, at most two workers, no redelegation. All bounded workers have finished; no worker is running. Per-model cost and optimality are unmeasured. Configuration does not implement ORCH-02 quota/interruption control. No new inference or worker dispatch is needed to preserve this milestone.
 
+**Effort accounting (authoritative distinction):** the inherited investigation and curation before this goal represent approximately **9 hours** of prior work. The current goal tracker now reports **26,727 seconds = 7h 25m 27s** since this goal began. Approximate combined project effort is therefore **16h 25m 27s**. These are elapsed wall-clock measures, not Codex/account token usage and not per-model billing. The handoff must never describe the current 7h25m27s as the original nine-hour investigation.
+
 This file is the handoff. Verify the actual checkout and preserve its dirty worktree; the active source corrections are not a completed release. The installed `Programs/Maestro` directory is not the development repository `Maistro`. A new machine cannot assume access to prior terminal sessions, `.env`, credentials, live processes, or ignored `student-engine/results/` artifacts. The historical raw desktop artifact remains tracked under `data/benchmarks/release-evidence/`; it does not qualify the changed runtime or prove useful teaching.
 
 Repository and working branch:
@@ -59,7 +61,7 @@ The newly active goal requires the non-repetition gate: every new task must cite
 
 ### Recovered work: keep, qualify, do not repeat
 
-Usage snapshot before milestone closeout: the goal tracker reported 73,963 tokens and 197 seconds since new-goal activation. Activation occurred after initial preparation; this is not a complete milestone total or a per-model billing breakdown. Worker-specific/cache attribution is unavailable, so no routing-savings claim is made.
+Historical usage snapshot: an earlier checkpoint reported 73,963 goal tokens and 197 seconds since new-goal activation. That snapshot was partial. The current authoritative elapsed-time total is recorded above; worker-specific/cache attribution and exact per-model billing remain unavailable, so no routing-savings claim is made.
 
 | Classification | Existing work and evidence | Remaining action |
 |---|---|---|
