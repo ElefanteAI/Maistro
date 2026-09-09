@@ -7,7 +7,8 @@ import { buildTutorPrompt, buildTutorGuardRepairPrompt } from '../lib/tutor-prom
 import { evaluateTutorReply, hasFalseArithmetic } from '../lib/tutor-math-guard.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { classifyStudentMove, studentMoveNeedsSupport } from '../lib/student-move-classifier.js';
-import { authoredAdditiveTerms, answerTaskReceipt, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, sourceSubtaskAttempt, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
+import { authoredAdditiveTerms, answerTaskReceipt, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, hasGroundedOperation, sourceSubtaskAttempt, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
+import { sourceGroupingClaims } from '../lib/source-grouping-claims.js';
 import { bindCollectionPartition } from '../lib/collection-partition.js';
 import { directClarificationTopic } from '../lib/clarification-routing.js';
 import { buildTutorBrief } from '../lib/tutor-brief.js';
@@ -156,6 +157,69 @@ function commitPartitionAnswer(fixture, message = fixture.message) {
     answerTask: answerTaskReceipt(attempt, id, message, session.history, locale) });
   return attempt;
 }
+
+test('declared interval grouping checks members, not just whether they are source values', () => {
+  const reply = "10 + 12 = 22 is correct.\n\nSplitting the list into groups can be a great way to organize the data and make calculations easier. Let's try grouping the values by their tens: 10-19 and 20. What's the sum of the values in the first group, 10, 12, 14, 14, and 14?";
+  const result = evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
+    studentMessage: '10 + 12 = 22. Could we split the whole list into groups so I can keep track?' });
+  assert.ok(result.failures.some(f => f.code === 'incorrect_group_membership'), JSON.stringify(result));
+  assert.equal(bindTutorQuestion(cart, sessionAt(sum), sum, reply)?.scope, 'unverified');
+});
+
+test('source interval task preserves its members through the next answer in EN/FR', () => {
+  for (const [locale, content] of [
+    ['en', "Let's group the values: 2-9 and 10-18. What is the sum of the first group, 2, 4 and 9?"],
+    ['fr', 'Regroupons les valeurs : 2–9 et 10–18. Quelle est la somme du premier groupe, 2, 4 et 9 ?'],
+  ]) {
+    const { cartridge, id } = partitionFixture(locale);
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    const evaluated = evaluateTutorReply(content, { cart: cartridge, session, activeStepId: id, locale });
+    assert.equal(evaluated.allow, true, JSON.stringify(evaluated.failures));
+    const teachingTask = bindTutorQuestion(cartridge, session, id, content, locale);
+    assert.equal(teachingTask?.scope, 'source_subtask');
+    session.history.push({ role: 'assistant', content, teachingTask });
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, '15', locale)?.level, 'partial');
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, '16', locale)?.level, 'misconception');
+    assert.equal(session.conceptStates[id], 'BLOCKED');
+    session.history[0].content = content.replace(/2[-–]9/, '2-4');
+    assert.notEqual(sourceSubtaskAttempt(cartridge, session, id, '15', locale)?.level, 'partial');
+  }
+});
+
+test('group selectors preserve duplicates, signed decimals, partial scope and declaration boundaries', () => {
+  const { cartridge, id } = partitionFixture('en', [-2.5, 0.25, 7, 7, 10]);
+  for (const content of [
+    'Group the values: -2.5–0.25 and 7–10. What is the sum of the first group, -2.5 and 0.25?',
+    'Regroupons les valeurs : -2,5–0,25 et 7–10. Quelle est la somme du premier groupe, -2,5 et 0,25 ?',
+    'Start with a partial group: -2.5–0.25. What is the sum of the first group?',
+    'Group the values: -2.5–0.25 and 7–10. What is the sum of group 2, 7, 7 and 10?',
+  ]) assert.equal(sourceGroupingClaims(cartridge, id, content)?.ok, true, content);
+  for (const content of [
+    'Group the values: -2.5–0.25 and 7–10. What is the sum of the second group, 7 and 10?',
+    'Group the values: -2.5–0.25 and 7–10. First group: 0.25 and 2.5. What is the sum of the second group?',
+    'Group the values: -2.5–7 and 7–10. What is the sum of the first group?',
+    'Group the values: -2.5–0.25. What is the sum of the first group?',
+    'Group the values: 0.25–-2.5 and 7–10. What is the sum of the first group?',
+    'Group the values: -2.5–0.25 and 7–10. What is the sum of the first group, -2.5 and 0.25 plus 7?',
+    'Group the values: -2.5–0.25 and 7–10. What is the sum of group 3?',
+    'If we group the values: -2.5–0.25 and 7–10. What is the sum of the first group?',
+  ]) assert.equal(sourceGroupingClaims(cartridge, id, content)?.ok, false, content);
+});
+
+test('current learner subtotal supplies next operation before commit, without mutation or copied credit', () => {
+  const { cartridge, id } = partitionFixture();
+  for (const [content, allowed] of [
+    ['Group the values: 2-9 and 10-18. What is the sum of the first group?', true],
+    ['The sum is 15. Group the values: 2-9 and 10-18. What is the sum of the first group?', false],
+  ]) {
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    session.history.push({ role: 'assistant', content, teachingTask: bindTutorQuestion(cartridge, session, id, content) });
+    const before = JSON.stringify(session);
+    assert.equal(hasGroundedOperation('What is 15 + 11?', cartridge, session, id, 'en', '15'), allowed);
+    assert.equal(hasGroundedOperation('What is 16 + 11?', cartridge, session, id, 'en', '16'), false);
+    assert.equal(JSON.stringify(session), before);
+  }
+});
 
 test('partition receipt composes unequal source groups in both locales without whole mastery', () => {
   for (const locale of ['en', 'fr']) {

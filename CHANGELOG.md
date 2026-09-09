@@ -24,6 +24,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Fixed
 
+- Validate explicit numeric grouping criteria and member lists against shared source selectors, and bind the next learner answer to the same collection. Preserve partial groups and source/copy ownership. Project checked current-turn receipts into next-operation focus validation before history commit; the real API now verifies rejected grouping, corrected delivery, partial subtotal and independent total in sequence. Live qualification remains pending.
 - Recognize verbal named-result assertions consistently for quantity evidence, tutor disclosure and copy exclusion. Independently reviewed partition-copy counterexamples now preserve only earned group coverage; source-checked tutor subtotals may still support a new calculation without becoming learner proof.
 - Keep a relevant authored goal introduction distinct from the actual grounded prerequisite question. Exact saved Llama transition and arbitrary-topic EN/FR positives pass, while unrelated goals, extra tasks and premature calculations remain rejected; no compulsory reflection or extra graph step.
 - Allow ordinary pedagogical use of “concept” while continuing to reject implementation IDs, graph/state terms and internal output. Preserve the saved mode definition through real-API replay instead of replacing it with an unrelated fallback.

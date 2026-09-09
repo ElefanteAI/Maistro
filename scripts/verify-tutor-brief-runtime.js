@@ -23,6 +23,9 @@ const partitionAnswer = 'I get 64 for the first five, 76 for the next five, and 
 const partitionContinuation = "Now, let's add those three totals together: 64 + 76 + 94 =?";
 const orientationAnswer = '15 appears four times; the mode is 15.';
 const orientationDraft = "You've correctly counted the frequency of the values. Now, let's work on the mean. To find the mean, we need to add up all the values. What total do you get when you add 10 + 12?";
+const selectionRequest = '10 + 12 = 22. Could we split the whole list into groups so I can keep track?';
+const selectionDraft = "10 + 12 = 22 is correct.\n\nSplitting the list into groups can be a great way to organize the data and make calculations easier. Let's try grouping the values by their tens: 10-19 and 20. What's the sum of the values in the first group, 10, 12, 14, 14, and 14?";
+const selectionRepair = "Let's group the values: 10-19 and 20. What is the sum of the first group, 10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19 and 19?";
 const modeMeaningDraft = "That's a very insightful question! While the middle number is important in the **median**, the **mode** is a different concept.\n\nThe **mode** is the value that occurs most frequently in a data set. Think of it as the most popular number. In this case, which number appears the most times in the given distribution?";
 const workedGroupingDraft = ` Absolutely! We can break it down to make the calculation easier.
 
@@ -94,6 +97,10 @@ async function startFakeProvider(port, requests) {
           ? partitionContinuation
           : latest === orientationAnswer
           ? orientationDraft
+          : latest === selectionRequest
+          ? isGuardRepair ? selectionRepair : selectionDraft
+          : latest === '214'
+          ? 'What is 214 + 20?'
           : latest === workedGroupingRequest
           ? workedGroupingDraft
           : latest === '234'
@@ -392,10 +399,35 @@ async function main() {
       const before = providerRequests.length;
       const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: partitionSessionId, message });
       assert.equal(response.pedagogy_source, 'validated_llm', JSON.stringify(response));
-      assert.equal(response.response, expectedReply);
+      assert.equal(response.response, expectedReply, JSON.stringify(response));
       assert.equal(response.active_step_id, expectedStep);
       assert.equal(providerRequests.length, before + 1, 'valid partition/evidence cannot need repair');
       assert.doesNotMatch(JSON.stringify(response), /partitionWitness|sourceCollectionSha256|tutorTextSha256/);
+    }
+
+    const selectionSessionId = `brief-selection-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: selectionSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: selectionSessionId, message: modeMeaningRequest });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: selectionSessionId, message: orientationAnswer });
+    const beforeSelection = providerRequests.length;
+    const selected = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: selectionSessionId, message: selectionRequest });
+    assert.equal(selected.response, selectionRepair);
+    assert.equal(selected.pedagogy_source, 'validated_llm');
+    assert.equal(selected.active_step_id, 'computes_mean_sum');
+    assert.equal(providerRequests.length, beforeSelection + 2, 'wrong membership must reach guarded repair');
+    assert.match(providerRequests.at(-1).messages[0].content, /selection rule/);
+    assert.ok(providerRequests.at(-1).messages[0].content.includes(JSON.stringify(selectionDraft)));
+    for (const [message, expectedReply, expectedStep] of [
+      ['214', 'What is 214 + 20?', 'computes_mean_sum'],
+      ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median'],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: selectionSessionId, message });
+      assert.equal(response.response, expectedReply, JSON.stringify({ response, prompt: providerRequests.at(-1)?.messages?.[0]?.content }));
+      assert.equal(response.pedagogy_source, 'validated_llm');
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(providerRequests.length, before + 1);
+      assert.doesNotMatch(JSON.stringify(response), /sourceSelection|sourceCollectionSha256|tutorTextSha256/);
     }
 
     const groupingSessionId = `brief-grouping-${Date.now()}`;

@@ -158,7 +158,7 @@ See [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) for
 MAESTRO/
 ├── .codex/                            # Development-agent routing and explicit worker profiles
 ├── server.js                          # Express API and transactional chat boundary
-├── lib/                               # Shared evidence/provenance, progression, teaching, and reply guards
+├── lib/                               # Shared source selection, evidence/provenance, progression, teaching, and reply guards
 ├── public/
 │   ├── index.html                     # Guided Activity Library, Student, Tutor, and Developer app logic
 │   └── vendor/                        # Bundled KaTeX/fonts plus their licenses; no presentation CDN

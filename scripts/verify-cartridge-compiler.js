@@ -10,6 +10,7 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { buildCartridgeFromBlueprint } from '../lib/cartridge-blueprint.js';
 import { orderedSourceValues, sourceCollectionError, sourceSumMatches } from '../lib/source-collection.js';
+import { resolveSourceSelection, validateSourceGrouping } from '../lib/source-selection.js';
 
 const fixtures = JSON.parse(fs.readFileSync('scripts/fixtures/cartridge-compiler-cases.json', 'utf8'));
 
@@ -142,6 +143,44 @@ assert.equal(sourceSumMatches([0.1, 0.2], 0.3), true, 'decimal roundoff is allow
 assert.equal(sourceSumMatches([0.1, 0.2], 0.3001), false, 'materially wrong decimal totals remain rejected');
 assert.equal(sourceSumMatches([0.1, Number.NaN], 0.1), false, 'non-finite source values are rejected by the shared sum predicate');
 assert.equal(sourceSumMatches([1e-16, 0], 0), false, 'tiny nonzero sums are not rounded to zero');
+
+const selectionValues = [7, -2.5, 7, 0.25, 10];
+assert.deepEqual(resolveSourceSelection(selectionValues, { kind: 'positions', start: 1, end: 4 }), [1, 2, 3]);
+assert.deepEqual(resolveSourceSelection(selectionValues, { kind: 'value', value: 7 }), [0, 2]);
+assert.deepEqual(resolveSourceSelection(selectionValues, { kind: 'interval', lower: -2.5, upper: 7 }), [0, 1, 2, 3]);
+assert.deepEqual(resolveSourceSelection(selectionValues, { kind: 'interval', lower: -2.5, upper: 7, lower_inclusive: false, upper_inclusive: false }), [3]);
+assert.equal(resolveSourceSelection(selectionValues, { kind: 'positions', start: 0, end: 0 }), null);
+assert.equal(resolveSourceSelection(selectionValues, { kind: 'value', value: Infinity }), null);
+assert.equal(resolveSourceSelection([1, Number.NaN], { kind: 'value', value: 1 }), null);
+assert.equal(resolveSourceSelection(selectionValues, { kind: 'value', value: 7, extra: true }), null);
+assert.equal(resolveSourceSelection(selectionValues, { kind: 'interval', lower: 8, upper: 7 }), null);
+assert.deepEqual(resolveSourceSelection(selectionValues, { kind: 'interval', lower: 7, upper: 7, lower_inclusive: false }), []);
+assert.deepEqual(validateSourceGrouping(selectionValues, [
+  { selector: { kind: 'value', value: 7 }, claimed_values: [7, 7] },
+  { selector: { kind: 'positions', start: 1, end: 2 } },
+  { selector: { kind: 'positions', start: 3, end: 5 } },
+], 'partition'), {
+  ok: true,
+  groups: [
+    { indices: [0, 2], values: [7, 7] },
+    { indices: [1], values: [-2.5] },
+    { indices: [3, 4], values: [0.25, 10] },
+  ],
+  issues: [],
+});
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'value', value: 99 } }]).ok, false);
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'value', value: 7 }, claimed_values: [7] }]).issues[0].code, 'incorrect_group_membership');
+const extraMembership = validateSourceGrouping(selectionValues, [{ selector: { kind: 'value', value: 7 }, claimed_values: [7, 7, 8] }]);
+assert.deepEqual(extraMembership.issues[0].unexpected_values, [8]);
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'value', value: 7 }, claimed_values: [-7, 7] }]).issues[0].code, 'incorrect_group_membership');
+assert.equal(validateSourceGrouping(selectionValues, [
+  { selector: { kind: 'positions', start: 0, end: 2 } },
+  { selector: { kind: 'positions', start: 1, end: 3 } },
+]).issues[0].code, 'overlapping_groups');
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'positions', start: 0, end: 4 } }], 'partition').issues[0].code, 'incomplete_partition');
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'positions', start: 0, end: 1 } }], 'partial').ok, true);
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'interval', lower: 7, upper: 7, lower_inclusive: false } }]).issues[0].code, 'invalid_grouping');
+assert.equal(validateSourceGrouping(selectionValues, [{ selector: { kind: 'positions', start: 0, end: 1 }, extra: true }]).issues[0].code, 'invalid_grouping');
 const unicodeMinus = sourceCollectionFixture([7, -2.5, 14], 'Given 7, −2.5, and 14.');
 unicodeMinus.problem_text.fr = 'Données : 7, −2,5 et 14.';
 assert.doesNotThrow(
