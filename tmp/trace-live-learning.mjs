@@ -19,6 +19,8 @@ const selectedModel = process.argv[4] || 'gemma3n:e2b';
 const expectedDigests = {
   'gemma3n:e2b': '719372f8c7deee188821a4dcbaf75efa13a342d7e88a79d4fc2412b24947f6fd',
   'llama3.1:8b': '46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e',
+  'qwen3.5:4b': '2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd',
+  'gemma4:e2b-it-qat': '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c',
 };
 assert.ok(expectedDigests[selectedModel], 'select an already authorized diagnostic model');
 const trace = { kind: 'synthetic diagnostic model transport trace', generated_at: new Date().toISOString(), requests: [] };
@@ -78,7 +80,7 @@ const base = `http://127.0.0.1:${appPort}`;
 const ollamaBase = `http://127.0.0.1:${proxyPort}`;
 const app = spawn(process.execPath, ['server.js'], {
   cwd: root, windowsHide: true, env: { ...process.env, PORT: String(appPort), OLLAMA_BASE_URL: ollamaBase,
-    DEFAULT_PROVIDER: 'ollama', OLLAMA_MODEL: selectedModel, MAESTRO_TUTOR_PROFILE: 'test',
+    DEFAULT_PROVIDER: 'ollama', OLLAMA_MODEL: selectedModel, MAESTRO_TUTOR_PROFILE: process.env.MAESTRO_TUTOR_PROFILE || 'test',
     MAESTRO_SESSION_INSIGHTS_ENABLED: 'false', MAESTRO_TUTOR_TOKEN: 'synthetic-trace-only' },
   stdio: ['ignore', 'ignore', 'pipe'],
 });
@@ -127,8 +129,9 @@ try {
     }
     console.log(`Responsive diagnostic ${cartridge_id}; runtime ${health.runtime_contract_sha256}. Send one learner message per line; /end finishes.`);
     const input = replay ? null : createInterface({ input: process.stdin });
+    const lines = replay ? replay.conversation.turns.slice(1).map(turn => turn.input.message) : input[Symbol.asyncIterator]();
     await exchange('/api/start', { resume: false });
-    for await (const line of replay ? replay.conversation.turns.slice(1).map(turn => turn.input.message) : input) {
+    for await (const line of lines) {
       if (line.trim() === '/end') break;
       if (!line.trim()) continue;
       if (trace.conversation.turns.length > 14) { trace.stop_reason = '14 learner-turn limit'; break; }

@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Development
 
+- Unify pilot reply recovery at the finalization boundary, including post-cleanup rejection. Distinguish local contract exhaustion from provider/network errors, bound recovery to one attempt, and preserve failed-turn rollback. Add red-before final-stage and invalid-recovery integration regressions.
 - Tighten pilot clarification anchoring and repeated-output recovery; expose tutor uncertainty separately in analytics. Make local Tutor access reachable before login while retaining server authentication. Preserve word-labelled formula operands during reply cleanup (red-before regression reproduced). Add bounded frozen-model and authored-route diagnostics; these do not qualify a Windows candidate.
 - Add an opt-in expert-pilot interpretation-clarification route: context-bound LLM output, unchanged evidence authority, existing mathematical/safety validation and an explicit student notice distinguishing tutor uncertainty from a wrong answer. Verification and model selection remain pilot-scoped.
 

@@ -57,11 +57,14 @@ assert.equal(buildSessionAnalytics(analyticsSession).interventions.tutor_uncerta
 
 const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
 let calls = 0;
+let recoveryCalls = 0;
+let invalidRecovery = false;
 const provider = http.createServer(async (req, res) => {
   let raw = ''; for await (const chunk of req) raw += chunk;
   const input = JSON.parse(raw || '{}'); calls++;
   const recovery = input.messages?.[0]?.content.includes('INTERPRETATION RECOVERY');
-  const content = recovery ? JSON.stringify({ learner_quote: 'the other one', reply }) : '2 + 2 = 5. What do you get?';
+  if (recovery) recoveryCalls++;
+  const content = recovery ? (invalidRecovery ? 'not JSON' : JSON.stringify({ learner_quote: 'the other one', reply })) : '2 + 2 = 5. What do you get?';
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ choices: [{ message: { role: 'assistant', content } }], usage: { prompt_tokens: 10, completion_tokens: 10, total_tokens: 20 } }));
 });
@@ -78,9 +81,9 @@ let errors=''; child.stderr.on('data', x => errors+=x);
 try {
   const base = `http://127.0.0.1:${port}`;
   for (let i=0;i<100;i++) { try { if ((await fetch(`${base}/api/health`)).ok) break; } catch {} await new Promise(r=>setTimeout(r,50)); }
-  const post = async (path, body) => {
+  const post = async (path, body, expectedStatus = 200) => {
     const response = await fetch(base+path, { method:'POST', headers:{ 'Content-Type':'application/json', 'X-Maestro-Response-Plane':'student', 'X-Maestro-Tutor-Profile':'production', 'X-Maestro-Test-Insights':'1' }, body:JSON.stringify(body) });
-    const data=await response.json(); assert.equal(response.status,200,JSON.stringify(data)); return data;
+    const data=await response.json(); assert.equal(response.status,expectedStatus,JSON.stringify(data)); return data;
   };
   for (const id of ids) {
     const fields={cartridge_id:id,session_id:`clarification-test-${id}`,resume:false};
@@ -93,6 +96,22 @@ try {
     assert.deepEqual(chat.graph_delta,[]);
     console.log(`${id}: grounded clarification delivered, no assessment credit`);
   }
+  const failureFields = { cartridge_id:'s3q09', session_id:'clarification-rollback-test', resume:false };
+  const fresh = await post('/api/start',failureFields);
+  invalidRecovery = true;
+  const recoveryBefore = recoveryCalls;
+  const failed = await post('/api/chat',{...failureFields,message},503);
+  assert.equal(failed.error,'tutor_turn_failed');
+  assert.equal(recoveryCalls - recoveryBefore,1,'must not loop recovery after invalid output');
+  assert.equal('guard_reply_previews' in failed,false,'private diagnostics cannot leak through errors');
+  invalidRecovery = false;
+  const retried = await post('/api/chat',{...failureFields,message});
+  assert.equal(retried.response,reply);
+  assert.equal(retried.lit_count,fresh.lit_count);
+  assert.deepEqual(retried.graph_delta,[]);
+  assert.equal(retried.analytics.turns.student,1,'failed request must not commit history/analytics');
+  assert.equal(retried.analytics.interventions.tutor_uncertainty,1);
+  assert.equal(retried.analytics.interventions.misconceptions,0);
   console.log(`PASS: clarification boundaries and three real API routes (${calls} fake calls; zero model inference)`);
 } finally {
   child.kill(); await new Promise(r => child.once('exit',r));
