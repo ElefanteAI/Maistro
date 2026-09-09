@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Experimental mathematical delivery
+
+- Add opt-in source-bound mathematical slots for the local expert pilot. The server calculates values and checks transformations before rendering, including operations inside questions; existing evidence/progression and bounded repair remain authoritative. Source-preview verification is separate from a packaged release.
+
 ### Development
 
 - Remove redundant verbatim-echo demand from pilot clarification prose while retaining exact structured learner binding and safety checks. Frozen replay of the captured first-turn S3Q09 failure now returns a clarification without changing evidence.
