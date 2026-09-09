@@ -244,11 +244,13 @@ test('an unsupported criterion is distinct from neutral source grouping and vali
     assert.equal(sourceSubtaskAttempt(cartridge, session, id, '6', locale).level, 'partial');
     for (const declaration of locale === 'en' ? [
       "Let's group by parity: 2+4, 9+11, and 14+18.",
+      "Let's group by parity.",
       "Let's group by parity, not position: 2+4, 9+11, and 14+18.",
       "Let's group according to their sizes: 2-9 and 10-18.",
       "Let's group by their tens: 2-9 and 10-18.",
     ] : [
       'Regroupons selon leur parité : 2+4, 9+11 et 14+18.',
+      'Regroupons par parité.',
       'Regroupons par parité, pas par position : 2+4, 9+11 et 14+18.',
       'Regroupons selon leur parité, pas leur position : 2+4, 9+11 et 14+18.',
       'Regroupons en fonction de leurs tailles : 2-9 et 10-18.',
@@ -263,6 +265,16 @@ test('an unsupported criterion is distinct from neutral source grouping and vali
       assert.equal(plan.ok, false);
       assert.ok(plan.issues.some(issue => issue.reason === 'unsupported_criterion'), JSON.stringify(plan));
     }
+    const standAloneCriterion = locale === 'en' ? "Let's group by position." : 'Regroupons par position.';
+    assert.equal(sourceGroupingClaims(cartridge, id, `${standAloneCriterion} ${positionalText}`, [], null, locale).ok, true,
+      'a later explicit positional plan resolves the adopted criterion in the same reply');
+    const valuePlan = locale === 'en'
+      ? "Let's group based on their actual values. Let's group the values: 2-9 and 10-18. What is the sum of the first group?"
+      : 'Regroupons selon leurs valeurs. Regroupons les valeurs : 2-9 et 10-18. Quelle est la somme du premier groupe ?';
+    assert.equal(sourceGroupingClaims(cartridge, id, valuePlan, [], null, locale).ok, true,
+      'an adopted value criterion uses typed value/interval selection, not a phrase exception');
+    assert.equal(sourceGroupingClaims(cartridge, id, valuePlan.replace(/their actual values|leurs valeurs/u, locale === 'en' ? 'position' : 'position'), [], null, locale).ok, false,
+      'one valid selector type cannot prove a different adopted criterion');
   }
 });
 

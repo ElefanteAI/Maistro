@@ -27,6 +27,10 @@ const linkedOrientationAnswer = 'Yes. I count 14 three times and 15 four times, 
 const linkedOrientationDraft = "The mode is indeed 15 because it appears 4 times, which is more often than any other value. Now, let's move on to calculating the mean. To do that, we need to find the sum of all the values. What do you get when you add 10 and 12?";
 const criterionRequest = 'The whole list is long and I lose track. Could we split it into three shorter groups?';
 const criterionDraft = "Breaking it down into smaller groups can help. Let's group the values by their tens: 10+12, 14+14+14, 15+15+15+15+16, and 18+18+19+19+20. What's the sum of the first group, 10+12?";
+const crossModeAnswer = '14 appears three times and 15 four times, so the mode is 15.';
+const crossModeDraft = "You've correctly counted the frequencies of each value. Now, let's move on to calculating the mean. What is the sum of the given data values?";
+const crossCriterionRequest = 'The list is long and I lose track. Could we split it into three shorter groups?';
+const crossCriterionDraft = "Let's group the values by their tens. What is the sum of 10+12+14+14+14?";
 const selectionRequest = '10 + 12 = 22. Could we split the whole list into groups so I can keep track?';
 const selectionDraft = "10 + 12 = 22 is correct.\n\nSplitting the list into groups can be a great way to organize the data and make calculations easier. Let's try grouping the values by their tens: 10-19 and 20. What's the sum of the values in the first group, 10, 12, 14, 14, and 14?";
 const selectionRepair = "Let's group the values: 10-19 and 20. What is the sum of the first group, 10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19 and 19?";
@@ -44,6 +48,7 @@ const positionalRequest = '10 + 12 = 22. The whole list is long and I lose track
 const positionalDraft = "Breaking it down into smaller groups can make it easier to manage. Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. We've already calculated the sum of the first two values, which is 22. What is the sum of the next 5 values: 14 + 14 + 14 + 15 + 15?";
 const positionalRepair = "Let's split the list into three groups: the first 5 values, the next 5 values, and the last 5 values. What is the sum of the first 5 values: 22 + 14 + 14 + 14?";
 const criterionRepair = positionalRepair.replace('three groups:', 'three groups by position:');
+const crossCriterionRepair = criterionRepair.replace('22 + 14', '10 + 12 + 14');
 const changedNextGroupDraft = "You've correctly calculated the sum of the first group: 10 + 12 + 14 + 14 + 14 = 64.\n\nNow, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
 const consistentNextGroup = 'That subtotal is correct. The next group contains 15, 15, 15, 15, 16, 18, 18, 19 and 19. Can you calculate the sum of this group?';
 const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
@@ -124,6 +129,10 @@ async function startFakeProvider(port, requests) {
           ? linkedOrientationDraft
           : latest === criterionRequest
           ? isGuardRepair ? criterionRepair : criterionDraft
+          : latest === crossModeAnswer
+          ? crossModeDraft
+          : latest === crossCriterionRequest
+          ? isGuardRepair ? crossCriterionRepair : crossCriterionDraft
           : latest === selectionRequest
           ? isGuardRepair ? selectionRepair : selectionDraft
           : latest === '214'
@@ -622,9 +631,17 @@ async function main() {
     const positionalSessionId = `brief-positional-convergence-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: positionalSessionId, resume: false });
     await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: positionalSessionId, message: orientationAnswer });
-    for (const [sessionId, request] of [[positionalSessionId, positionalRequest], [linkedSessionId, criterionRequest]]) {
+    const crossSessionId = `brief-cross-sentence-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: crossSessionId, resume: false });
+    const beforeCross = providerRequests.length;
+    const cross = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: crossSessionId, message: crossModeAnswer });
+    assert.equal(cross.response, crossModeDraft);
+    assert.equal(cross.pedagogy_source, 'validated_llm');
+    assert.equal(providerRequests.length, beforeCross + 1, 'a relevant transition needs no prescribed connector or repair');
+    for (const [sessionId, request, repair] of [[positionalSessionId, positionalRequest, positionalRepair],
+      [linkedSessionId, criterionRequest, criterionRepair], [crossSessionId, crossCriterionRequest, crossCriterionRepair]]) {
     for (const [message, expectedReply, expectedStep, calls] of [
-      [request, request === criterionRequest ? criterionRepair : positionalRepair, 'computes_mean_sum', 2],
+      [request, repair, 'computes_mean_sum', 2],
       ['I get 64 for the first five.', 'What is the sum of the next five values: 15 + 15 + 15 + 15 + 16?', 'computes_mean_sum', 1],
       ['76 for the next five.', 'What is the sum of the last five values: 18 + 18 + 19 + 19 + 20?', 'computes_mean_sum', 1],
       ['94 for the last five.', 'What is 64 + 76 + 94?', 'computes_mean_sum', 1],
@@ -637,7 +654,7 @@ async function main() {
       assert.equal(response.pedagogy_source, 'validated_llm');
       assert.equal(providerRequests.length, before + calls);
       assert.doesNotMatch(JSON.stringify(response), /positionGroups|groupingPlan|sourceSelection/);
-      if (message === criterionRequest) {
+      if ([criterionRequest, crossCriterionRequest].includes(message)) {
         assert.match(providerRequests.at(-1).messages[0].content, /extra grouping criterion is unverified/);
       }
     }

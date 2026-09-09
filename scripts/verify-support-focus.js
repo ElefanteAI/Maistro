@@ -603,6 +603,9 @@ test('authored method permission is declarative, relevant, and concept-name agno
     ['en', "Let's focus on area. What is the rectangle width?"],
     ['fr', 'Maintenant, travaillons sur l’aire. Quelle est la largeur du rectangle ?'],
     ['fr', 'Nous allons travailler sur l’aire. Quelle est la largeur du rectangle ?'],
+    ['fr', 'Passons à l’aire. Quelle est la largeur du rectangle ?'],
+    ['fr', 'Maintenant, nous allons passer à l’aire. Quelle est la largeur du rectangle ?'],
+    ['en', "Let's move on to the area. What is the rectangle width?"],
   ]) {
     const options = { cart: authored, activeStepId: 'step_aurora', locale, studentMessage: locale === 'fr' ? 'Aide-moi' : 'Help me', session };
     assert.equal(evaluateTutorReply(text, options).allow, true, text);
@@ -623,7 +626,8 @@ test('authored method permission is declarative, relevant, and concept-name agno
     const reply = `${goal} ${dependency} ${question}`;
     assert.equal(evaluateTutorReply(reply, options).allow, true, reply);
     assert.equal(evaluateTutorReply(reply.replace(/area/g, '**area**').replace(/l’aire/g, 'l’**aire**'), options).allow, true, 'ordinary emphasis preserves goal meaning');
-    assert.equal(evaluateTutorReply(`${goal} ${question}`, options).allow, false, 'assignment without explicit prerequisite is not neutral orientation');
+    assert.equal(evaluateTutorReply(`${goal} ${question}`, options).allow, /(?:move|go) on to/u.test(goal),
+      'a closed transition is orientation; an otherwise direct assignment needs its explicit prerequisite');
     assert.equal(evaluateTutorReply(reply.replace(/area/g, 'perimeter').replace(/l’aire/g, 'le périmètre'), options).allow, false, 'the goal must be relevant and authored');
     assert.equal(evaluateTutorReply(`${reply} ${locale === 'fr' ? 'Quelle est l’aire ?' : 'What is the area?'}`, options).allow, false, 'additional result request remains visible');
     assert.equal(evaluateTutorReply(reply.replace(dependency, locale === 'fr' ? 'Pour cela, il faut trouver le périmètre.' : 'To do that, we need to find the perimeter.'), options).allow, false, 'the prerequisite itself must stay within the active task');
