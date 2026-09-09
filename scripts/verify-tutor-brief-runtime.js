@@ -33,6 +33,9 @@ const adoptedPlanAnswer = 'I get 64 for that first group.';
 const arithmeticGroupRequest = 'That is a long list and I lose track. Could we split it into three shorter groups?';
 const arithmeticGroupDraft = "Let's break it down into three groups. What's the sum of 10+12+14+14+14?";
 const arithmeticGroupContinuation = "You've got the first group right. Now, what's the sum of 15+15+15+15+16?";
+const parentSubsetRequest = 'Could we use ranges, then work on a smaller part of each group?';
+const parentSubsetAnswer = 'I calculated 64 for the first group.';
+const parentSubsetRepair = "Let's work on the second group. What is 15 + 15 + 15 + 15 + 16?";
 const changedNextGroupDraft = "You've correctly calculated the sum of the first group: 10 + 12 + 14 + 14 + 14 = 64.\n\nNow, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
 const consistentNextGroup = 'That subtotal is correct. The next group contains 15, 15, 15, 15, 16, 18, 18, 19 and 19. Can you calculate the sum of this group?';
 const meanTaskDraft = "You correctly calculated the total sum: 64 + 76 + 94 = 234.\n\nNow, let's use this total to find the mean. What is the result when you divide 234 by 15?";
@@ -119,6 +122,12 @@ async function startFakeProvider(port, requests) {
           ? adoptedPlanDraft
           : latest === arithmeticGroupRequest
           ? arithmeticGroupDraft
+          : latest === parentSubsetRequest
+          ? adoptedPlanDraft
+          : latest === parentSubsetAnswer
+          ? isGuardRepair ? parentSubsetRepair : "Let's add the second group. What is 10 + 12?"
+          : latest === '76 for the second group.'
+          ? "Let's add this group. What is 76 + 18 + 18 + 19 + 19?"
           : arithmeticGroupSession && latest === adoptedPlanAnswer
           ? arithmeticGroupContinuation
           : arithmeticGroupSession && latest === '76'
@@ -558,6 +567,24 @@ async function main() {
       assert.equal(providerRequests.length, before + 1, 'valid continuation needs no repair');
       assert.doesNotMatch(JSON.stringify(response), /answerReference|sourceWitness|tutorTextSha256/);
       assert.doesNotMatch(JSON.stringify(providerRequests.at(-1)), /answerReference|tutorTextSha256/);
+    }
+    const parentSessionId = `brief-parent-scope-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: parentSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: parentSessionId, message: 'The mode is 15' });
+    for (const [message, expectedReply, expectedStep, calls] of [
+      [parentSubsetRequest, adoptedPlanDraft, 'computes_mean_sum', 1],
+      [parentSubsetAnswer, parentSubsetRepair, 'computes_mean_sum', 2],
+      ['76 for the second group.', "Let's add this group. What is 76 + 18 + 18 + 19 + 19?", 'computes_mean_sum', 1],
+      ['150', 'The last group contains the single value 20. What is 64 + 150 + 20?', 'computes_mean_sum', 1],
+      ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median', 1],
+    ]) {
+      const before = providerRequests.length;
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: parentSessionId, message });
+      assert.equal(response.response, expectedReply, JSON.stringify(response));
+      assert.equal(response.active_step_id, expectedStep);
+      assert.equal(response.pedagogy_source, 'validated_llm');
+      assert.equal(providerRequests.length, before + calls);
+      assert.doesNotMatch(JSON.stringify(response), /selectionScope|sourceSelection|groupingPlan/);
     }
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {

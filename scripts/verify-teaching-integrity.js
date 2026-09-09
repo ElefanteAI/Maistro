@@ -9,6 +9,7 @@ import { applyOrchestratorAdvancement, scopedQuantityComponents } from '../lib/c
 import { classifyStudentMove, studentMoveNeedsSupport } from '../lib/student-move-classifier.js';
 import { authoredAdditiveTerms, answerTaskReceipt, bindSourceSubtask, bindTutorQuestion, buildSmallerOperationReply, hasGroundedOperation, sourceSubtaskAttempt, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
 import { sourceGroupingClaims } from '../lib/source-grouping-claims.js';
+import { selectWithinSourceIndices } from '../lib/source-selection.js';
 import { resolveQuantityTaskSubject } from '../lib/quantity-task-subject.js';
 import { bindCollectionPartition } from '../lib/collection-partition.js';
 import { directClarificationTopic } from '../lib/clarification-routing.js';
@@ -1153,6 +1154,84 @@ test('adopted plans preserve arbitrary source groups through EN/FR continuation 
     assert.equal(evaluateTutorReply(regroup, { cart: cartridge, session: beforeNext, activeStepId: id, locale }).allow, true);
     assert.equal(ask(regroup, beforeNext)?.sourceSelection?.values.reduce((a, b) => a + b, 0), 6);
     assert.equal(sourceSubtaskAttempt(cartridge, beforeNext, id, '6', locale)?.level, 'partial');
+  }
+});
+
+test('parent group scope permits verified smaller operations and retains next-reference ownership', () => {
+  for (const [source, parent, requested, expected] of [
+    [[-2, 4.5, 4.5, 9], [0, 1, 2], [4.5, -2], [1, 0]],
+    [[-2, 4.5, 4.5, 9], [0, 1], [4.5, 4.5], null],
+    [[2, 4, 3, 3], [0, 1], [3, 3], null],
+    [[2, 4], [0, 0], [2, 2], null],
+    [[2, 4], [0, 2], [2], null],
+    [[2, 4], [0, 1], [NaN], null],
+  ]) assert.deepEqual(selectWithinSourceIndices(source, parent, requested), expected);
+  for (const locale of ['en', 'fr']) {
+    const { cartridge, id } = partitionFixture(locale);
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    const ask = content => {
+      const verdict = evaluateTutorReply(content, { cart: cartridge, session, activeStepId: id, locale });
+      assert.equal(verdict.allow, true, `${content}: ${JSON.stringify(verdict.failures)}`);
+      const task = bindTutorQuestion(cartridge, session, id, content, locale);
+      assert.notEqual(task?.scope, 'unverified', content);
+      session.history.push({ role: 'assistant', content, teachingTask: task });
+      return task;
+    };
+    const answer = content => {
+      const attempt = sourceSubtaskAttempt(cartridge, session, id, content, locale);
+      assert.equal(attempt?.level, 'partial', content);
+      session.history.push({ role: 'user', content, answerTask: answerTaskReceipt(attempt, id, content, session.history, locale) });
+      return attempt;
+    };
+    ask(locale === 'fr'
+      ? 'Regroupons les valeurs : 2–4, 9–14 et 18. Quelle est la somme du premier groupe ?'
+      : "Let's group the values: 2-4, 9-14 and 18. What is the sum of the first group?");
+    answer('6');
+    const partialQuestion = locale === 'fr'
+      ? 'Calculons le deuxième groupe. Combien font 9 + 11 ?'
+      : "Let's work on the second group. What is 9 + 11?";
+    const beforePartial = structuredClone(session);
+    const otherId = 'another_source_task';
+    const otherCartridge = structuredClone(cartridge);
+    otherCartridge.concepts[otherId] = structuredClone(cartridge.concepts[id]);
+    const missingConcept = structuredClone(beforePartial);
+    missingConcept.conceptStates = { [otherId]: 'BLOCKED' };
+    delete missingConcept.history[0].teachingTask.conceptId;
+    assert.equal(evaluateTutorReply(partialQuestion, { cart: otherCartridge, session: missingConcept, activeStepId: otherId, locale }).allow,
+      false, 'missing concept ownership cannot transfer an old plan to an identical-source concept');
+    assert.equal(bindTutorQuestion(otherCartridge, missingConcept, otherId, partialQuestion, locale)?.scope, 'unverified');
+    const partial = ask(partialQuestion);
+    assert.equal(partial.sourceSelection.selectionScope, 'within_group');
+    assert.deepEqual(partial.sourceSelection.indices, [2, 3]);
+    assert.equal(partial.sourceSelection.groupIndex, 1);
+    const completeGroup = locale === 'fr'
+      ? 'Calculons ce groupe. Combien font 20 + 14 ?'
+      : "Let's add this group. What is 20 + 14?";
+    const partialAnswer = locale === 'fr' ? "J'obtiens 20 pour le deuxième groupe." : 'I get 20 for the second group.';
+    const beforeProjection = JSON.stringify(session);
+    assert.equal(evaluateTutorReply(completeGroup, { cart: cartridge, session, activeStepId: id, locale, studentMessage: partialAnswer }).allow,
+      true, 'delivery can reuse the checked current answer before history commit');
+    assert.equal(evaluateTutorReply(completeGroup, { cart: cartridge, session, activeStepId: id, locale, studentMessage: partialAnswer.replace('20', '21') }).allow,
+      false, 'a wrong current answer cannot supply the expected subtotal');
+    assert.equal(JSON.stringify(session), beforeProjection, 'evidence projection is read-only');
+    answer(partialAnswer);
+    assert.equal(session.conceptStates[id], 'BLOCKED', 'one smaller task is not whole mastery');
+    assert.deepEqual(ask(completeGroup).sourceSelection.values, [9, 11, 14], 'reuse checked work rather than demand its repetition');
+    answer('34');
+    const next = locale === 'fr' ? 'Quelle est la somme du groupe suivant ?' : 'What is the sum of the next group?';
+    const last = ask(next);
+    assert.equal(last.sourceSelection.groupIndex, 2);
+    assert.deepEqual(last.sourceSelection.values, [18]);
+    answer('18');
+    for (const expression of ['2 + 4', '9 + 9', '4 + 11']) {
+      const invalid = partialQuestion.replace('9 + 11', expression);
+      assert.equal(evaluateTutorReply(invalid, { cart: cartridge, session: beforePartial, activeStepId: id, locale }).allow, false, invalid);
+      assert.equal(bindTutorQuestion(cartridge, beforePartial, id, invalid, locale)?.scope, 'unverified');
+    }
+    const stale = structuredClone(session);
+    stale.history[2].teachingTask.sourceSelection.indices[0] = 0;
+    const staleNext = locale === 'fr' ? 'Quelle est la somme du deuxième groupe ?' : 'What is the sum of the second group?';
+    assert.equal(evaluateTutorReply(staleNext, { cart: cartridge, session: stale, activeStepId: id, locale }).allow, false);
   }
 });
 
