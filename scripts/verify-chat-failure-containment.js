@@ -241,7 +241,7 @@ async function main() {
     // A different session must make progress while the first is blocked.
     hold = null;
     const independent = await chat('unaffected');
-    assert.equal(independent.status, 200);
+    assert.equal(independent.status, 200, `independent request failed: ${JSON.stringify(independent)}\n${logs}`);
     assert.ok(independent.body.lit_count > 0);
     release();
     assert.equal((await first).status, 503);

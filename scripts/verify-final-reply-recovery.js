@@ -74,6 +74,22 @@ ordinary.ctx.deps.redactPreMasteryLeakage = x => x;
 assert.equal((await recover(normal, 'ollama', {}, ordinary.ctx)).visibleReply, normal);
 assert.equal(ordinary.calls.model, 0);
 
+const safeFallback = fixture('s3q09');
+safeFallback.ctx.deps.buildLocalTutorReply = () => normal;
+safeFallback.ctx.deps.redactPreMasteryLeakage = x => x;
+assert.equal((await recover(unsafe, 'ollama', {}, safeFallback.ctx)).visibleReply, normal);
+assert.equal(safeFallback.calls.model, 0);
+
+const progressed = fixture('s3q09');
+progressed.ctx.session.litCount = 1;
+await assert.rejects(async () => recover(normal, 'ollama', {}, progressed.ctx));
+assert.equal(progressed.calls.model, 0, 'recovery cannot hide or overwrite a graph-advancing turn');
+
+const unrelatedError = fixture('s3q09');
+unrelatedError.ctx.deps.redactPreMasteryLeakage = () => { throw new Error('unrelated programming error'); };
+await assert.rejects(async () => recover(normal, 'ollama', {}, unrelatedError.ctx), /unrelated programming error/);
+assert.equal(unrelatedError.calls.model, 0);
+
 const outage = fixture('s3q09');
 await assert.rejects(async () => recover(normal, 'ollama', { allowRecovery: false }, outage.ctx));
 assert.equal(outage.calls.model, 0);
