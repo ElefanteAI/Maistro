@@ -42,6 +42,21 @@ test('live grouping criterion cannot escape validation through an otherwise vali
   assert.equal(result.allow, false, 'valid source operands do not verify the declared grouping criterion');
 });
 
+test('live transition into an authored goal does not require a scripted prerequisite sentence', () => {
+  const reply = "You've correctly counted the frequencies of each value. Now, let's move on to calculating the mean. What is the sum of the given data values?";
+  const result = evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
+    studentMessage: 'Yes. I count 14 three times and 15 four times, so the mode is 15.' });
+  assert.equal(result.allow, true, JSON.stringify(result.failures));
+});
+
+test('live criterion ownership survives a sentence boundary before the requested operation', () => {
+  const reply = "Let's group the values by their tens. What is the sum of 10+12+14+14+14?";
+  const result = evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
+    studentMessage: 'The whole list is long and I lose track. Could we split it into three shorter groups?' });
+  assert.equal(result.allow, false, 'a sentence boundary cannot discard an adopted criterion');
+  assert.equal(bindTutorQuestion(cart, sessionAt(sum), sum, reply).scope, 'unverified');
+});
+
 test('arithmetic guard checks complete numeric equalities, not binary suffixes', () => {
   for (const text of [
     '10 + 12 + 14 + 14 + 14 = 64', '2 * (3 + 4) = 14',
