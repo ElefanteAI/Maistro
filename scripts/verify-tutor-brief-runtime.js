@@ -23,6 +23,10 @@ const partitionAnswer = 'I get 64 for the first five, 76 for the next five, and 
 const partitionContinuation = "Now, let's add those three totals together: 64 + 76 + 94 =?";
 const orientationAnswer = '15 appears four times; the mode is 15.';
 const orientationDraft = "You've correctly counted the frequency of the values. Now, let's work on the mean. To find the mean, we need to add up all the values. What total do you get when you add 10 + 12?";
+const linkedOrientationAnswer = 'Yes. I count 14 three times and 15 four times, so the mode is 15.';
+const linkedOrientationDraft = "The mode is indeed 15 because it appears 4 times, which is more often than any other value. Now, let's move on to calculating the mean. To do that, we need to find the sum of all the values. What do you get when you add 10 and 12?";
+const criterionRequest = 'The whole list is long and I lose track. Could we split it into three shorter groups?';
+const criterionDraft = "Breaking it down into smaller groups can help. Let's group the values by their tens: 10+12, 14+14+14, 15+15+15+15+16, and 18+18+19+19+20. What's the sum of the first group, 10+12?";
 const selectionRequest = '10 + 12 = 22. Could we split the whole list into groups so I can keep track?';
 const selectionDraft = "10 + 12 = 22 is correct.\n\nSplitting the list into groups can be a great way to organize the data and make calculations easier. Let's try grouping the values by their tens: 10-19 and 20. What's the sum of the values in the first group, 10, 12, 14, 14, and 14?";
 const selectionRepair = "Let's group the values: 10-19 and 20. What is the sum of the first group, 10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19 and 19?";
@@ -115,6 +119,10 @@ async function startFakeProvider(port, requests) {
           ? partitionContinuation
           : latest === orientationAnswer
           ? orientationDraft
+          : latest === linkedOrientationAnswer
+          ? linkedOrientationDraft
+          : latest === criterionRequest
+          ? isGuardRepair ? positionalRepair : criterionDraft
           : latest === selectionRequest
           ? isGuardRepair ? selectionRepair : selectionDraft
           : latest === '214'
@@ -543,6 +551,19 @@ async function main() {
       assert.doesNotMatch(JSON.stringify(response), /calculationEvidence|sourceWitness|precedingTaskSha256/);
     }
 
+    const linkedSessionId = `brief-linked-purpose-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: linkedSessionId, resume: false });
+    const beforeLinked = providerRequests.length;
+    const linked = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: linkedSessionId, message: linkedOrientationAnswer });
+    assert.equal(linked.response, linkedOrientationDraft);
+    assert.equal(linked.pedagogy_source, 'validated_llm');
+    assert.equal(providerRequests.length, beforeLinked + 1, 'a valid goal/prerequisite explanation needs no repair');
+    const linkedAnswer = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: linkedSessionId, message: '22' });
+    assert.equal(linkedAnswer.response, 'That addition is correct. What is 14 + 14 + 14?');
+    assert.equal(linkedAnswer.pedagogy_source, 'validated_llm');
+    assert.equal(linkedAnswer.active_step_id, 'computes_mean_sum', 'the prerequisite answer is partial, not whole-goal mastery');
+    assert.equal(providerRequests.length, beforeLinked + 2, 'the concise answer keeps its mathematical ownership');
+
     const continuitySessionId = `brief-continuity-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: continuitySessionId, resume: false });
     await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: continuitySessionId, message: 'The mode is 15' });
@@ -600,20 +621,25 @@ async function main() {
     const positionalSessionId = `brief-positional-convergence-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: positionalSessionId, resume: false });
     await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: positionalSessionId, message: orientationAnswer });
+    for (const [sessionId, request] of [[positionalSessionId, positionalRequest], [linkedSessionId, criterionRequest]]) {
     for (const [message, expectedReply, expectedStep, calls] of [
-      [positionalRequest, positionalRepair, 'computes_mean_sum', 2],
+      [request, positionalRepair, 'computes_mean_sum', 2],
       ['I get 64 for the first five.', 'What is the sum of the next five values: 15 + 15 + 15 + 15 + 16?', 'computes_mean_sum', 1],
       ['76 for the next five.', 'What is the sum of the last five values: 18 + 18 + 19 + 19 + 20?', 'computes_mean_sum', 1],
       ['94 for the last five.', 'What is 64 + 76 + 94?', 'computes_mean_sum', 1],
       ['234', 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median', 1],
     ]) {
       const before = providerRequests.length;
-      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: positionalSessionId, message });
+      const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: sessionId, message });
       assert.equal(response.response, expectedReply, JSON.stringify(response));
       assert.equal(response.active_step_id, expectedStep);
       assert.equal(response.pedagogy_source, 'validated_llm');
       assert.equal(providerRequests.length, before + calls);
       assert.doesNotMatch(JSON.stringify(response), /positionGroups|groupingPlan|sourceSelection/);
+      if (message === criterionRequest) {
+        assert.match(providerRequests.at(-1).messages[0].content, /extra grouping criterion is unverified/);
+      }
+    }
     }
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {

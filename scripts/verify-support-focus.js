@@ -612,6 +612,24 @@ test('authored method permission is declarative, relevant, and concept-name agno
   assert.equal(evaluateTutorReply('We need the rectangle width to find the area. What is the rectangle width?', { cart: authored, activeStepId: 'step_aurora', locale: 'en', studentMessage: 'I need help', session }).allow, true);
   assert.equal(evaluateTutorReply('Nous avons besoin de la largeur du rectangle pour calculer l’aire. Quelle est la largeur du rectangle?', { cart: authored, activeStepId: 'step_aurora', locale: 'fr', studentMessage: 'J’ai besoin d’aide', session }).allow, true);
   assert.equal(evaluateTutorReply('We need the rectangle width to find the perimeter. What is the rectangle width?', { cart: authored, activeStepId: 'step_aurora', locale: 'en', studentMessage: 'I need help', session }).allow, false);
+  for (const [locale, goal, dependency, question] of [
+    ['en', "Let's move on to calculating the area.", 'To do that, we need to find the rectangle width.', 'What is the rectangle width?'],
+    ['en', 'We will determine the area.', 'For that, we must find the width.', 'What is the rectangle width?'],
+    ['en', "Let us go on to finding area.", 'To do that, first find the width.', 'What is the rectangle width?'],
+    ['fr', 'Nous allons calculer l’aire.', 'Pour cela, nous devons trouver la largeur.', 'Quelle est la largeur du rectangle ?'],
+    ['fr', 'On va déterminer l’aire.', 'Pour ce faire, il faut trouver la largeur.', 'Quelle est la largeur du rectangle ?'],
+  ]) {
+    const options = { cart: authored, activeStepId: 'step_aurora', locale, studentMessage: 'Help me', session };
+    const reply = `${goal} ${dependency} ${question}`;
+    assert.equal(evaluateTutorReply(reply, options).allow, true, reply);
+    assert.equal(evaluateTutorReply(reply.replace(/area/g, '**area**').replace(/l’aire/g, 'l’**aire**'), options).allow, true, 'ordinary emphasis preserves goal meaning');
+    assert.equal(evaluateTutorReply(`${goal} ${question}`, options).allow, false, 'assignment without explicit prerequisite is not neutral orientation');
+    assert.equal(evaluateTutorReply(reply.replace(/area/g, 'perimeter').replace(/l’aire/g, 'le périmètre'), options).allow, false, 'the goal must be relevant and authored');
+    assert.equal(evaluateTutorReply(`${reply} ${locale === 'fr' ? 'Quelle est l’aire ?' : 'What is the area?'}`, options).allow, false, 'additional result request remains visible');
+    assert.equal(evaluateTutorReply(reply.replace(dependency, locale === 'fr' ? 'Pour cela, il faut trouver le périmètre.' : 'To do that, we need to find the perimeter.'), options).allow, false, 'the prerequisite itself must stay within the active task');
+  }
+  assert.equal(evaluateTutorReply("Let's move on. What is the rectangle width?", { cart: authored, activeStepId: 'step_aurora', locale: 'en', session }).allow, true, 'framing does not make an otherwise focused reply empty');
+  assert.equal(evaluateTutorReply("Let's move on.", { cart: authored, activeStepId: 'step_aurora', locale: 'en', session }).allow, false, 'a stock phrase alone is still not teaching');
   assert.equal(JSON.stringify(session.conceptStates), before, 'method teaching must not mutate graph state');
   assert.equal(evaluateTutorReply('Calculate the area. What value do you get?', { cart: authored, activeStepId: 'step_aurora', locale: 'en', studentMessage: 'I need help', session }).allow, false);
   const undeclared = makeShape({ perimeter: { en: 'Perimeter is distance around a shape.', fr: 'Le périmètre est la distance autour d’une figure.' } });

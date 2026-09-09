@@ -202,6 +202,50 @@ test('source interval task preserves its members through the next answer in EN/F
   }
 });
 
+test('an unsupported criterion is distinct from neutral source grouping and valid membership', () => {
+  assert.equal(sourceGroupingClaims({ concepts: { factor: {} } }, 'factor',
+    "Let's group the terms by exponent: 2x+3x and 5. What is 2x+3x?"), null,
+  'collection criterion rules do not claim ownership of unrelated algebra teaching');
+  for (const locale of ['en', 'fr']) {
+    const { cartridge, id } = partitionFixture(locale);
+    const question = locale === 'en' ? 'What is the sum of the first group, 2+4?' : 'Quelle est la somme du premier groupe, 2+4 ?';
+    const neutral = locale === 'en' ? "Let's group into chunks: 2+4, 9+11, and 14+18." : 'Regroupons en groupes : 2+4, 9+11 et 14+18.';
+    const session = { conceptStates: { [id]: 'BLOCKED' }, history: [] };
+    const options = { cart: cartridge, session, activeStepId: id, locale };
+    const rejectedIdea = locale === 'en'
+      ? 'Do not group by parity: 2+4, 9+11, and 14+18.'
+      : 'Ne regroupons pas selon leur parité : 2+4, 9+11 et 14+18.';
+    assert.equal(sourceGroupingClaims(cartridge, id, rejectedIdea, [], null, locale), null,
+      'an explicitly rejected idea does not adopt a source-selection rule');
+    const reply = `${neutral} ${question}`;
+    assert.equal(evaluateTutorReply(reply, options).allow, true, reply);
+    const teachingTask = bindTutorQuestion(cartridge, session, id, reply, locale);
+    assert.equal(teachingTask.scope, 'source_subtask');
+    session.history.push({ role: 'assistant', content: reply, teachingTask });
+    assert.equal(sourceSubtaskAttempt(cartridge, session, id, '6', locale).level, 'partial');
+    for (const declaration of locale === 'en' ? [
+      "Let's group by parity: 2+4, 9+11, and 14+18.",
+      "Let's group by parity, not position: 2+4, 9+11, and 14+18.",
+      "Let's group according to their sizes: 2-9 and 10-18.",
+      "Let's group by their tens: 2-9 and 10-18.",
+    ] : [
+      'Regroupons selon leur parité : 2+4, 9+11 et 14+18.',
+      'Regroupons selon leur parité, pas leur position : 2+4, 9+11 et 14+18.',
+      'Regroupons en fonction de leurs tailles : 2-9 et 10-18.',
+    ]) {
+      const unsupported = `${declaration} ${question}`;
+      const result = evaluateTutorReply(unsupported, { ...options, session: { ...session, history: [] } });
+      assert.equal(result.allow, false, unsupported);
+      assert.equal(bindTutorQuestion(cartridge, { ...session, history: [] }, id, unsupported, locale).scope, 'unverified');
+      // Test criterion separately from member-count errors: complete typed
+      // intervals do not prove their extra free-text mathematical predicate.
+      const plan = sourceGroupingClaims(cartridge, id, `${declaration} ${locale === 'en' ? 'What is the sum of the first group?' : 'Quelle est la somme du premier groupe ?'}`, [], null, locale);
+      assert.equal(plan.ok, false);
+      assert.ok(plan.issues.some(issue => issue.reason === 'unsupported_criterion'), JSON.stringify(plan));
+    }
+  }
+});
+
 test('group selectors preserve duplicates, signed decimals, partial scope and declaration boundaries', () => {
   const { cartridge, id } = partitionFixture('en', [-2.5, 0.25, 7, 7, 10]);
   for (const content of [
