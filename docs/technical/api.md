@@ -219,7 +219,7 @@ Student routes (`/api/start`, `/api/chat`, `/api/cartridge/:id`, etc.) do not re
 
 `GET /api/tutor/topics?student_id=&limit=&format=json|csv` rolls snapshots up by cartridge `concept_tag`. `format=csv` returns `text/csv` for pilot exports.
 
-`GET /api/cartridge/:id/tutor?locale=` returns tutor-only support fields: concept descriptions, recovery scaffolds, formula hints, and misconception replies. Final-answer concepts are redacted and answer-bearing `formula_hint` values are omitted. The endpoint does not return answer keys, solution paths, evidence keywords, or guardrails. Requires tutor authentication.
+`GET /api/cartridge/:id/tutor?locale=` returns tutor-only support fields: authored `concept_order`, concept descriptions, recovery scaffolds, formula hints, and misconception replies. Final-answer concepts are redacted and their answer-bearing `formula_hint` values are omitted. The endpoint does not return answer keys, solution paths, evidence keywords, or guardrails. Requires tutor authentication; the Student cartridge remains graph-free even when requested with a valid Tutor token.
 
 `POST /api/tutor/note` stores private coaching context for the next tutor reply:
 

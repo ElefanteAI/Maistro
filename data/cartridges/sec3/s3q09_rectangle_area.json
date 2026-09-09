@@ -7,8 +7,8 @@
     "fr": "Aire et périmètre d’un rectangle (S3 Q9)"
   },
   "problem_text": {
-    "en": "9. The area of the following rectangle is represented by the binomial: $20x^{2} + 45x$.\n\nOne side of the rectangle measures $5x$.\n\nIf the perimeter of the rectangle is 50 cm, what is the numerical value of the area of the rectangle?",
-    "fr": "9. L’aire du rectangle suivant est représentée par le binôme : $20x^{2} + 45x$.\n\nUn des côtés du rectangle mesure $5x$.\n\nSi le périmètre du rectangle est de 50 cm, quelle est la valeur numérique de l’aire du rectangle?"
+    "en": "9. The area of the following rectangle is represented by the binomial: $20x^{2} + 45x$.\n\nIf the perimeter of the rectangle is 50cm, what is the numerical value of the area of the rectangle?",
+    "fr": "9. L’aire du rectangle suivant est représentée par le binôme : $20x^{2} + 45x$.\n\nSi le périmètre du rectangle est de 50 cm, quelle est la valeur numérique de l’aire du rectangle?"
   },
   "strategy_overview": {
     "en": "Divide the area by the given side to find the other side. Use the perimeter equation to solve for x, then substitute back to find the numerical area.",
@@ -109,10 +109,10 @@
   },
   "diagram": {
     "type": "crafted_svg",
-    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"80\" y=\"60\" width=\"260\" height=\"120\" fill=\"#e8e4dc\" stroke=\"#4a6741\" stroke-width=\"2\" rx=\"2\"/><text x=\"210\" y=\"128\" fill=\"#4a6741\" font-size=\"16\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-style=\"italic\">Area = 20x² + 45x</text><text x=\"210\" y=\"52\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">?</text><text x=\"50\" y=\"125\" fill=\"#b64828\" font-size=\"15\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">5x</text><text x=\"210\" y=\"208\" fill=\"#1a6b62\" font-size=\"13\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">Perimeter = 50 cm</text></svg>",
+    "svg": "<svg viewBox=\"0 0 400 240\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"400\" height=\"240\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"70\" y=\"60\" width=\"260\" height=\"120\" fill=\"none\" stroke=\"#25302b\" stroke-width=\"2\"/><g fill=\"#25302b\"><circle cx=\"70\" cy=\"60\" r=\"3\"/><circle cx=\"330\" cy=\"60\" r=\"3\"/><circle cx=\"330\" cy=\"180\" r=\"3\"/><circle cx=\"70\" cy=\"180\" r=\"3\"/></g><g fill=\"#25302b\" font-size=\"16\" font-family=\"Arial, sans-serif\" text-anchor=\"middle\"><text x=\"65\" y=\"48\">A</text><text x=\"335\" y=\"48\">B</text><text x=\"335\" y=\"201\">C</text><text x=\"65\" y=\"201\">D</text><text x=\"353\" y=\"126\">5x</text></g></svg>",
     "description": {
-      "en": "Rectangle with width 5x, unknown length, area = 20x² + 45x, perimeter = 50 cm",
-      "fr": "Rectangle de largeur 5x, longueur inconnue, aire = 20x² + 45x, périmètre = 50 cm"
+      "en": "Rectangle ABCD with vertices A at top left, B at top right, C at bottom right, and D at bottom left. The right side BC is labelled 5x.",
+      "fr": "Rectangle ABCD avec A en haut à gauche, B en haut à droite, C en bas à droite et D en bas à gauche. Le côté droit BC porte l’étiquette 5x."
     }
   },
   "guardrails": {
@@ -362,6 +362,7 @@
         {
           "type": "equation_equivalence",
           "expected": "18x + 18 = 50",
+          "required_form": "expanded",
           "variables": [
             "x"
           ]
@@ -414,10 +415,13 @@
       "state": "UNLIT",
       "evidence_validations": [
         {
-          "type": "equation_equivalence",
-          "expected": "x = 16/9",
-          "variables": [
-            "x"
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": ["x"],
+              "expected": 1.7777777777777777,
+              "tolerance": 0.005
+            }
           ]
         }
       ],

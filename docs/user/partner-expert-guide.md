@@ -7,14 +7,9 @@ Use this guide to evaluate the learning experience, not only whether the softwar
 
 ## Current Partner Candidate
 
-Use the authorized private v6.10.2 candidate supplied by the maintainer. It is intentionally unsigned and remains a private test build, not a public release. Choose exactly one setup file:
+The previously supplied v6.10.2 build is not suitable for this teaching demonstration: it has a confirmed tutoring regression. The corrected candidate and direct download must be supplied only after the acceptance checks in [current work](../development/current-work.md) pass. Do not substitute an older setup while waiting.
 
-- [Maestro-6.10.2-Windows-x64-Setup.exe](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-x64-Setup.exe) for standard Intel/AMD Windows ([checksum](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-x64-Setup.exe.sha256)).
-- [Maestro-6.10.2-Windows-arm64-Setup.exe](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-arm64-Setup.exe) only for Windows on ARM ([checksum](https://github.com/ElefanteAI/Maistro/releases/download/untagged-94b97c2c863f0a6189e8/Maestro-6.10.2-Windows-arm64-Setup.exe.sha256)).
-
-Sign in to GitHub with the collaborator account before opening these private-draft links.
-
-The matching `.sha256` and `self-test.json` files must come from the same private draft. Compare the setup with the supplied checksum before running it. If the draft is not visible, ask the maintainer for the exact candidate; do not substitute v6.10.1 or an older setup.
+For the eventual authorized private candidate, choose x64 for standard Intel/AMD Windows or ARM64 for Windows on ARM. Sign in to GitHub with the collaborator account before opening its private-draft download. The setup, `.sha256`, and `self-test.json` must come from the same tested draft. An unsigned private test build must never be presented as a signed public release.
 
 ## Before the Session
 
@@ -61,7 +56,8 @@ Use different activities where practical. Record the level, topic, and activity 
 
 - Start from the Activity Library without relying on this guide for where to click.
 - Think aloud in short, natural steps.
-- Check whether MAESTRO asks one useful next question instead of giving the method or answer.
+- Check whether MAESTRO gives useful explanations or hints while leaving meaningful reasoning for the learner.
+- Look for understanding within the learner's application, corrections, and conclusions. Completing the activity must not require an added “explain in your own words” interview or repetition of work already demonstrated.
 - Use **Change activity**, then cancel once and confirm that the current work remains intact.
 
 ### 2. Plausible misconception or uncertainty
@@ -69,6 +65,8 @@ Use different activities where practical. Record the level, topic, and activity 
 - Give one mathematically plausible wrong step, or say what is confusing.
 - Check whether MAESTRO identifies the current gap without labelling the learner.
 - Continue after the correction and note whether the next prompt is specific enough to make progress.
+- Say that the explanation did not help. MAESTRO should change how it teaches, not merely repeat the demand with friendlier wording.
+- Ask what a symbol or earlier term means. The reply should answer that question before returning to the calculation.
 - Change activities once during active work and verify that leaving requires an explicit choice.
 
 ### 3. Efficient or downstream reasoning
@@ -85,6 +83,7 @@ Choose **Tutor** in the Student/Tutor switch, enter password `1234` in the popup
 Check whether the MAESTRO Lens clearly explains:
 
 - what evidence the learner demonstrated;
+- which understanding remains uncertain and what support the tutor supplied;
 - why the current teaching move fits;
 - what a human tutor should watch for next.
 
@@ -98,11 +97,13 @@ For each item, record `clear`, `partly clear`, or `unclear`, followed by one sen
 - Was the Level → Topic → Activity structure understandable?
 - Was the active location and **Change activity** action always findable?
 - Did the prompts preserve learner agency and mathematical reasoning?
+- Could you name something the learner understood better because of the preceding exchange?
 - Were misconceptions corrected at the right depth and time?
 - Did valid alternative or downstream reasoning receive appropriate credit?
 - Did completion make the next choices obvious without forcing progression?
 - Did Tutor View add useful professional insight without turning evidence into a grade?
 - Did the visual hierarchy feel calm, legible, and trustworthy?
+- Could you choose an unfamiliar activity and obtain the same quality of teaching, without a scripted demonstration?
 - Did any screen expose an answer, provider setting, Tutor-only signal, or technical control to the student?
 
 ## Report a Finding
@@ -139,4 +140,4 @@ Choose **Stop MAESTRO** from the Windows Start menu and wait for its success con
 
 Repair and uninstall are separate Windows lifecycle checks described in the [pristine Windows validation runbook](../developer/windows-pristine-validation.md).
 
-Installing v6.10.2 over v6.10.1 is the supported upgrade path; uninstalling first is unnecessary. For a deliberate clean-removal check, use Windows Settings > Apps > Installed apps after the session. The new uninstaller removes MAESTRO's application folder and its matching owned model, while preserving Ollama and unrelated models. A model inherited from an older installation is named explicitly and removed only if you choose **Yes**.
+The existing per-user installer supports upgrading in place; uninstalling first is unnecessary. The maintainer must verify that path for the exact corrected candidate before supplying it; the regressed v6.10.2 is not the demo candidate. For a deliberate clean-removal check, use Windows Settings > Apps > Installed apps after the session. The uninstaller removes MAESTRO's application folder and its matching owned model, while preserving Ollama and unrelated models. A model inherited from an older installation is named explicitly and removed only if you choose **Yes**.

@@ -4,12 +4,12 @@
 
 - Passed: 47/47
 - Replay executions: 188
-- Canonical transcript turns: 582
+- Canonical transcript turns: 592
 - Stale canonical turns: 0
 - Active/evidence mismatches: 0
 - Minimum concepts per turn: 1
 - Wrong-claim advancement probes blocked: 434
-- Corrective evidence routing probes accepted: 621
+- Corrective evidence routing probes accepted: 555
 
 | Cartridge | Concepts | EN turns | FR turns | Status |
 |---|---:|---:|---:|---|
@@ -21,11 +21,11 @@
 | s3q06 | 4 | 4 | 4 | PASS |
 | s3q07 | 6 | 5 | 5 | PASS |
 | s3q08 | 5 | 4 | 4 | PASS |
-| s3q09 | 7 | 6 | 6 | PASS |
+| s3q09 | 7 | 7 | 7 | PASS |
 | s3q10 | 5 | 5 | 5 | PASS |
-| s3q11 | 5 | 3 | 3 | PASS |
+| s3q11 | 5 | 4 | 4 | PASS |
 | s3q12 | 7 | 6 | 6 | PASS |
-| s3q13 | 5 | 4 | 4 | PASS |
+| s3q13 | 5 | 5 | 5 | PASS |
 | s3q14 | 7 | 6 | 7 | PASS |
 | s3q15 | 5 | 4 | 4 | PASS |
 | s3q16 | 6 | 6 | 6 | PASS |
@@ -46,13 +46,13 @@
 | s4q11 | 6 | 5 | 5 | PASS |
 | s4q12 | 6 | 6 | 6 | PASS |
 | s4q13 | 8 | 8 | 8 | PASS |
-| s4q14 | 8 | 7 | 7 | PASS |
+| s4q14 | 8 | 8 | 8 | PASS |
 | s4q15 | 6 | 6 | 6 | PASS |
 | s4q16 | 7 | 7 | 7 | PASS |
 | s4q17 | 9 | 9 | 9 | PASS |
 | s4q18 | 9 | 9 | 9 | PASS |
 | s4q19 | 7 | 6 | 6 | PASS |
-| s4q20 | 7 | 6 | 6 | PASS |
+| s4q20 | 7 | 7 | 7 | PASS |
 | s4q21 | 10 | 10 | 10 | PASS |
 | s4q22 | 5 | 4 | 4 | PASS |
 | s4q23 | 5 | 5 | 5 | PASS |

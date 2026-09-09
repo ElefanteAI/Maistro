@@ -1,2 +1,17 @@
+# Source and generated evidence hashes must use identical bytes on Windows and CI.
+# Explicit text types leave binary assets and native platform files untouched.
+.gitattributes text eol=lf
+*.js text eol=lf
+*.mjs text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+
+# Named synthetic incident evidence is preserved byte-for-byte for recovery hashes.
+student-engine/results/live-learning/*.json -text
+
 # Preserve the generated Windows Gradle launcher's committed CRLF bytes.
 mobile/android-bridge/gradlew.bat -text whitespace=cr-at-eol

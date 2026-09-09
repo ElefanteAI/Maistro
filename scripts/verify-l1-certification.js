@@ -10,8 +10,10 @@ import {
   finalAnswerLetter,
   studentMatchesFinalAnswer,
 } from '../lib/concept-evidence.js';
-import { pickArray } from '../lib/i18n.js';
+import { pick, pickArray } from '../lib/i18n.js';
 import { keywordMatch, numericValueMatch } from '../lib/matching.js';
+import { evidenceValidationSpecs } from '../lib/evidence-validator-registry.js';
+import { quantityClaimsEvidence } from '../lib/quantity-claim-evidence.js';
 
 const OUTPUT_JSON = 'docs/generated/l1-certification.json';
 const OUTPUT_MARKDOWN = 'docs/generated/l1-certification.md';
@@ -25,7 +27,16 @@ function productionEntries() {
 }
 
 function acceptedSamples(concept, cartridge, conceptId, locale) {
-  return pickArray(concept.evidence_keywords, locale).value.filter(sample => conceptHasEvidence(
+  const explanation = String(pick(concept.formula_explanation, locale).value || '');
+  const candidates = [...new Set([
+    ...pickArray(concept.evidence_keywords, locale).value,
+    explanation,
+    // A teacher reference may contain separate alternative methods. Exercise
+    // its existing complete lines too; never truncate a student's assertion or
+    // require an algebra parser to understand every method simultaneously.
+    ...explanation.split(/\r?\n/),
+  ].map(sample => String(sample || '').trim()).filter(Boolean))];
+  return candidates.filter(sample => conceptHasEvidence(
     concept,
     String(sample),
     locale,
@@ -146,6 +157,25 @@ function analyzeCartridge(entry, issues) {
       }
     }
 
+    // Typed declarations must retain executable numerical negatives when a
+    // cartridge migrates away from legacy numeric_validation. Exercise the
+    // real quantity validator, including complete versus partial conjunctions.
+    for (const spec of evidenceValidationSpecs(concept).filter(value => value.type === 'quantity_claims')) {
+      const assertions = spec.claims.map(claim => `${claim.aliases[0]} = ${claim.expected}`);
+      if (!quantityClaimsEvidence(assertions.join('; '), spec, { node: concept })) {
+        issues.push(`${source}: ${cartridge.question_id}:${conceptId} rejects declared quantity results`);
+      }
+      for (const [index, claim] of spec.claims.entries()) {
+        const wrong = [...assertions];
+        wrong[index] = `${claim.aliases[0]} = ${Number(claim.expected) + Math.max(1, Number(claim.tolerance || 0) * 4)}`;
+        const partial = assertions.filter((_, position) => position !== index);
+        if (quantityClaimsEvidence(wrong.join('; '), spec, { node: concept })
+          || quantityClaimsEvidence(partial.join('; '), spec, { node: concept })) {
+          issues.push(`${source}: ${cartridge.question_id}:${conceptId} accepts wrong or missing quantity ${index}`);
+        } else numericBoundaries++;
+      }
+    }
+
     if (concept.validation_pattern) {
       const patternBoundary = patternBoundaryProbe(concept, cartridge);
       if (!patternBoundary) {
@@ -198,6 +228,26 @@ function verifyKnownEvidenceRegressions(entries, issues) {
     const concept = s3q01?.concepts?.[conceptId];
     if (!concept || conceptHasEvidence(concept, message, 'en', { cart: s3q01, conceptId })) {
       issues.push(`s3q01:${conceptId} accepts wrong or incomplete numeric evidence: ${message}`);
+    }
+  }
+
+  // Full authored explanations are useful positive inputs; isolated terms and
+  // method names from those explanations must still fail the mastery contract.
+  const incompleteAuthoredForms = [
+    ['s3q12', 'expands_first_square', { en: '144x²', fr: '144x²' }],
+    ['s3q12', 'expands_second_term', { en: '50x³', fr: '50x³' }],
+    ['s3q13', 'sets_up_equation', { en: '0.25x', fr: '0,25x' }],
+    ['s3q13', 'computes_known_terms', { en: 'sum = 53.7', fr: 'somme = 53,7' }],
+    ['s4q13', 'factors_first_denominator', { en: 'x² − 5x − 6', fr: 'x² − 5x − 6' }],
+    ['s4q13', 'factors_second_numerator', { en: 'difference of squares', fr: 'différence de carrés' }],
+  ];
+  for (const [cartridgeId, conceptId, samples] of incompleteAuthoredForms) {
+    const cartridge = entries.find(entry => entry.cartridge.question_id === cartridgeId)?.cartridge;
+    const concept = cartridge?.concepts?.[conceptId];
+    for (const [locale, message] of Object.entries(samples)) {
+      if (!concept || conceptHasEvidence(concept, message, locale, { cart: cartridge, conceptId })) {
+        issues.push(`${cartridgeId}:${conceptId}:${locale} accepts an incomplete authored form: ${message}`);
+      }
     }
   }
 }

@@ -186,14 +186,14 @@
       }
     },
     "s3q09": {
-      "verified_on": "2026-07-10",
+      "verified_on": "2026-09-05",
       "prompt_options_diagram": {
         "status": "PASS",
         "source": "Documentation/Secondary3/Sec 3 Math Booklet.pdf",
         "locator": "PDF page 21 (printed page 20), Section 2, question 9",
         "checks": [
-          "English area, side-length, perimeter givens, and requested numerical area match the cartridge",
-          "Page-image review confirms the rectangle labels 20x^2 + 45x and 5x"
+          "Original PDF page 21 inspected: the stem gives area 20x^2 + 45x and perimeter 50cm; the side length remains in the diagram",
+          "Restored and visually inspected the served SVG: solid rectangle ABCD, vertex dots, 5x beside BC; no invented unknown marker, area label, or perimeter caption"
         ]
       },
       "solution_math": {
@@ -201,8 +201,8 @@
         "source": "Documentation/Secondary3/Sec 3 Math Solutions.docx",
         "locator": "SECTION 2: SHORT ANSWER, question 9",
         "checks": [
-          "Official solution answers approximately 143.21 cm^2",
-          "Independent calculation gives the other side 4x + 9, x = 16/9, and area approximately 143.21 cm^2"
+          "Original DOCX OMML for Section 2 question 9 inspected: (20x^2 + 45x)/(5x) = 4x + 9; 8x + 18 + 10x = 50; x = 32/18 = 16/9 approximately 1.78",
+          "Independent calculation gives area 143.20987654320987 cm^2, agreeing with the official approximate answer 143.21 cm^2"
         ]
       }
     },
@@ -888,23 +888,25 @@
       }
     },
     "s4q20": {
-      "verified_on": "2026-07-10",
+      "verified_on": "2026-09-05",
       "prompt_options_diagram": {
         "status": "PASS",
         "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
-        "locator": "Section 3, question 20; rendered rectangle diagram and DOCX givens review",
+        "locator": "Section 3, question 20; original DOCX paragraphs 1102–1111, OMML positivity constraints, rId37 → word/media/image28.png",
         "checks": [
-          "Dimensions 3y + 1 and 5x, area 120 m^2, perimeter 44 m, and requested values match the cartridge",
-          "The crafted rectangle preserves the source labels"
+          "Restored x > 0 and y > 0; area 120 m^2, perimeter 44 m, and requested values match the original prompt",
+          "Served image is byte-identical to the inspected original DOCX image (SHA-256 918c942a3e1d0775889b9213c97d67fa5a01913745209a75f289daa13c16b9a6); removed the inaccurate SVG that previously took precedence",
+          "Original labels and matching marks give full dimensions 3y + 1 and 5x; interior subdivisions are not cutouts"
         ]
       },
       "solution_math": {
         "status": "PASS",
         "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
-        "locator": "SECTION 3: APPLICATION, question 20; original DOCX OMML",
+        "locator": "SECTION 3: APPLICATION, question 20; original solution DOCX paragraphs 355–373 and OMML",
         "checks": [
           "The official system reduces to x = 2.4 or x = 2",
-          "Substitution gives corresponding y values 3 and approximately 3.67"
+          "Substitution gives corresponding y values 3 and 11/3; the source rounds the latter to 3.7, while the existing explanation's 3.67 is a valid more precise approximation",
+          "Isolating either variable is valid; the existing alternative route gives 9y^2 - 60y + 99 = 0 and now has a structural declaration alongside the x route"
         ]
       }
     },

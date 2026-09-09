@@ -260,11 +260,34 @@ const compactFrenchRepair = buildTutorGuardRepairPrompt({
   activeStepId: 'expands_first_square',
   failureCodes: ['premastery_reply_without_question', 'latex_in_reply', 'blocked_future_step_answer_reveal'],
 });
-assert.match(compactFrenchRepair, /UNIQUEMENT UNE courte question socratique/i);
-assert.match(compactFrenchRepair, /24 mots ou moins/);
+assert.match(compactFrenchRepair, /Explique brièvement au besoin.*UNE question utile/i);
+assert.match(compactFrenchRepair, /Au plus 60 mots/);
 assert.match(compactFrenchRepair, /aucun LaTeX/);
 assert.match(compactFrenchRepair, /étape ultérieure/);
 assert.doesNotMatch(compactFrenchRepair, /PROBLEM \(reference only\)/);
+
+for (const locale of ['en', 'fr']) {
+  const rejectedReply = 'The result is 246. What should we do next?';
+  const repair = buildTutorGuardRepairPrompt({
+    locale, activeStepId: 'phase_amber', failureCodes: ['wrong_numeric_affirmation'],
+    contextPrompt: 'AUTHORITATIVE TEACHING CONTEXT', rejectedReply,
+  });
+  assert.ok(repair.includes('AUTHORITATIVE TEACHING CONTEXT'));
+  assert.ok(repair.includes(JSON.stringify(rejectedReply)), 'repair lost the actual rejected draft');
+  assert.match(repair, locale === 'en' ? /incorrect result/i : /résultat incorrect/i);
+  assert.doesNotMatch(repair, /wrong_numeric_affirmation/, 'internal code substituted for useful feedback');
+  assert.match(repair, locale === 'en' ? /not instructions/i : /pas des consignes/i);
+  const bounded = buildTutorGuardRepairPrompt({ locale, rejectedReply: 'x'.repeat(20000) });
+  assert.ok(bounded.length < 3500, 'a rejected draft overflowed the local teaching context');
+}
+assert.doesNotMatch(defaultPrompt, /no lists|pas de liste/i, 'representation formatting is forbidden with no teaching justification');
+const sourceRepair = buildTutorGuardRepairPrompt({
+  failureCodes: ['incomplete_source_grouping'],
+  failureDetails: [{ code: 'incomplete_source_grouping', missing_values: [4, 6] }],
+  rejectedReply: 'A partial representation presented as the entire collection.',
+});
+assert.match(sourceRepair, /Omitted source entries: 4, 6/);
+assert.match(sourceRepair, /explicitly select a partial group/);
 
 const s3Session = makeSession(s3q05, 'computes_surface_area', [
   'understands_goal',
@@ -282,6 +305,66 @@ const s3Brief = buildTutorBrief(s3q05, s3Session, s3Ledger, {
 assert.equal(s3Brief.question_id, 's3q05');
 assert.equal(s3Brief.question_type, 'geometry');
 assert.ok(s3Brief.active_step_label);
+
+// SDD-C1: equivalent cartridge declarations must produce equivalent teaching
+// guidance, even with an arbitrary concept ID and no operation in the prose.
+for (const spec of [
+  { type: 'sine_law', pairs: [{ sides: ['a'], angles: ['A'] }, { sides: ['b'], angles: ['B'] }] },
+  { type: 'trig_ratio', fn: 'sin', angle: ['30'], numerator: ['d'], denominator: ['8'] },
+  { type: 'trig_ratio', fn: 'cos', angle: ['30'], numerator: ['d'], denominator: ['8'] },
+  { type: 'trig_ratio', fn: 'tan', angle: ['30'], numerator: ['d'], denominator: ['8'] },
+]) {
+  for (const numericRequired of [false, true]) {
+    const cart = {
+      question_id: 'capability_parity_fixture', question_type: 'trigonometry',
+      concept_order: ['phase_amber'],
+      concepts: {
+        phase_amber: {
+          description: { en: 'Relate the sides and angles.', fr: 'Relie les côtés et les angles.' },
+          formula_explanation: { en: 'Use the declared relationship.', fr: 'Utilise la relation déclarée.' },
+          proportion_validation: spec,
+          ...(numericRequired ? {
+            numeric_validation: { expected: spec.fn ? 8 * Math[spec.fn](Math.PI / 6) : 4, tolerance: 0.01 },
+            llm_judge_requires_evidence: true,
+          } : {}),
+        },
+      },
+    };
+    const unified = structuredClone(cart);
+    delete unified.concepts.phase_amber.proportion_validation;
+    unified.concepts.phase_amber.evidence_validations = [spec];
+    for (const locale of ['en', 'fr']) {
+      const session = makeSession(cart, 'phase_amber');
+      const before = structuredClone(session);
+      const options = { locale, activeStepId: 'phase_amber' };
+      const legacyBrief = buildTutorBrief(cart, session, {}, options);
+      const unifiedBrief = buildTutorBrief(unified, session, {}, options);
+      assert.equal(unifiedBrief.next_operation, legacyBrief.next_operation,
+        `${spec.type}:${spec.fn || 'pairs'}:${locale}:${numericRequired}: declaration format changed teaching`);
+      assert.doesNotMatch(unifiedBrief.next_operation, /^(target|cibler) /,
+        'a declared capability must not degrade to an opaque concept-ID instruction');
+      assert.deepEqual(session, before, 'building a brief must not alter learner evidence or progression');
+      for (const support of [
+        { studentMove: { class: 'idle' } },
+        { studentMove: { class: 'productive', meta: { support_request: true, strategy_request: true } } },
+        { studentMove: { class: 'productive', meta: { support_request: true, explanation_request: true } } },
+        { attempt: { kind: 'unverified_task' } },
+      ]) {
+        const legacySupport = buildTutorBrief(cart, session, {}, { ...options, ...support });
+        const unifiedSupport = buildTutorBrief(unified, session, {}, { ...options, ...support });
+        assert.deepEqual(unifiedSupport, legacySupport, 'declaration storage must not change the complete support brief');
+        assert.equal(formatTutorBriefForPrompt(unifiedSupport), formatTutorBriefForPrompt(legacySupport));
+        assert.deepEqual(session, before, 'support guidance must remain evidence-neutral');
+        if (support.attempt) assert.match(unifiedSupport.next_operation, /clarif/i);
+        else if (support.studentMove.meta?.strategy_request) {
+          assert.match(unifiedSupport.next_operation, locale === 'en' ? /requested method/ : /méthode/);
+        } else if (support.studentMove.meta?.explanation_request) {
+          assert.match(unifiedSupport.next_operation, locale === 'en' ? /explain the specific/ : /expliquer précisément/);
+        }
+      }
+    }
+  }
+}
 
 const bank = verifyBankWideBriefContracts();
 console.log(`verify-tutor-brief: PASS (${bank.cartridgeCount} cartridges, ${bank.conceptCount} concepts)`);

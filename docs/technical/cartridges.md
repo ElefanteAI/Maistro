@@ -53,6 +53,16 @@ npm run verify:certifications
 
 The compiler intentionally permits multiple dependency roots because some shipped question graphs expose independent observations before convergence.
 
+### Teaching contract compatibility (SDD-C1, revision 1)
+
+Cartridge structure and a passing evidence sample are necessary, but do not establish complete teaching support or live lesson quality. Existing declarations remain the first choice; do not introduce parallel content fields for semantics the cartridge already supplies.
+
+- Optional `conversation_anchors.clarification_responses` must be a dictionary of non-empty bilingual explanations when supplied. Optional concept `recovery_scaffold` must likewise contain non-empty `en` and `fr` text. Bare strings, missing translations and unresolved authoring placeholders fail strict compilation. This does not require a custom scaffold for every concept.
+- `evidence_validations` is the preferred declaration format; legacy adapters remain supported. Consumers must use the shared `evidenceValidationSpecs` boundary rather than infer a different mathematical capability from storage format. TutorBrief's sine-law and trigonometric-ratio guidance now follows that boundary, including numeric-required steps.
+- Compatibility proof covers equivalent legacy/unified declarations, an arbitrary concept ID, both locales, and unchanged learner/session state. `scripts/verify-tutor-brief.js` owns those checks; `scripts/verify-cartridge-compiler.js` owns malformed-support rejection and existing-bank admission.
+
+These checks do not certify a lesson, a generated explanation, complete solution-set evidence, or unambiguous links from prose solution steps to concepts. The current gap map and remaining acceptance work live only in `docs/development/current-work.md`. No cartridge migration or version change is required for this revision's existing-field validation and consumer correction.
+
 The capability gate executes each concept's declared positive evidence through the canonical dispatcher in English and French, rejects unrelated evidence in both locales, validates supported validator contracts, and checks the generated 312-concept matrix for drift. Regenerate the matrix after an intentional cartridge capability change with `npm run write:capabilities`.
 
 ---
@@ -120,7 +130,7 @@ Checks run in parallel; first valid wins. **Core math uses declarative + shared 
 - Other: numeric_validation, rational_form_validation, validation_pattern, evidence_implications.
 - Test the shipped getNext + classify + nudge path: `snapshotBlockedStepTurn` (with buildSessionAtBlockedConcept).
 
-LLM judge is additive. Keywords are secondary fallback.
+Normal LLM replies cannot authorize evidence or graph changes. Explicit structural declarations remain authoritative; keywords are secondary fallback, not a way to bypass a failed declaration.
 
 Author declarative specs; extend lib/ parsers, not per-cartridge keyword bloat for core procedures. Numeric tolerances tight; setup evidence separate from result.
 
@@ -166,6 +176,8 @@ Do not substitute `formula_explanation` as a generic student-visible recovery me
 ### Prompt Boundaries
 
 A concept may declare `prompt_boundary.blocked_terms` as bilingual non-empty `en` and `fr` arrays. While that concept is active, the shared tutor claim guard rejects questions or action prompts that mention those terms. Explicit redirects that defer the blocked topic and return the student to the active checkpoint remain valid.
+
+Action prompts include collective and modal instructions, not just a fixed set of calculation verbs. A blocked topic named in an instruction remains guarded when the following question paraphrases it. This bounded language check does not prove the meaning of a standalone question that never names a declared topic.
 
 Use this field for progression ordering, not factual correctness. Keep question names, geometry labels, and other cartridge-specific terms in cartridge data; do not add question IDs or those terms to the shared guard.
 
@@ -256,8 +268,8 @@ MAESTRO has 14 **formula-mode** questions (5 in Sec 3, 9 in Sec 4) where a diagr
 | Total solution steps | 445 |
 | Average solution steps | 9.5 |
 | Formula-mode questions | 14 (5 Sec 3, 9 Sec 4) |
-| Questions with SVG diagrams | 33 |
-| Questions with source images | 0 |
+| Questions with SVG diagrams | 32 |
+| Questions with source images | 1 |
 
 ---
 
@@ -354,6 +366,29 @@ This verifies the embedded hashes, refuses duplicate IDs or conflicting source h
 
 For reusable mathematical reasoning, prefer the unified array contract:
 
+### Ordered numerical source collections (compatibility revision 2)
+
+For a sum concept that supports positional grouping, declare `source_collection`
+as `{ "operation": "sum", "source_field": "problem_text", "values": [7, 9, 14, 16] }`.
+`source_field` is either `problem_text` or `diagram.description`; it is an authoring
+binding, not student copy. The 2–128 finite numeric values must occur as one unique
+contiguous numerical sequence in each localized source field, in that exact order.
+The total must agree with the concept's single declared numeric result. Compilation
+rejects unsupported operations, malformed declarations, ambiguous/reordered source
+matches and inconsistent totals. Source-document review remains required: matching
+cartridge text is not independent source certification.
+
+Runtime uses the declaration to bind contiguous partitions and retain independently
+checked group subtotals in the existing private answer-task receipt. Group witnesses
+identify source positions as well as values; coincident totals cannot establish
+identity. Reordered addition alone cannot authorize positional “first/next/last”
+groups. Legacy concepts without this optional declaration retain existing arithmetic
+support, but have no positional-partition capability. This adds neither a graph
+checkpoint nor an instruction to require grouping. Blueprint steps carry the same
+declaration; identifiers and numeric values need no duplicated translated copy.
+
+### Unified evidence declarations
+
 ```json
 "evidence_validations": [
   { "type": "product_formula", "factors": ["1/2", "base", "height"], "result": "area" }
@@ -362,7 +397,9 @@ For reusable mathematical reasoning, prefer the unified array contract:
 
 Supported types currently are `sine_law`, `trig_ratio`, `product_formula`, `solve_relation`, `factored_fraction`, `expression_equivalence`, `equation_equivalence`, `relation_equivalence`, and `quantity_claims`. The canonical dispatcher executes them; the compiler rejects unknown types. Multiple declarations are allowed. Legacy `proportion_validation` and `rational_form_validation` fields remain compatibility adapters for shipped cartridges, not the preferred authoring shape.
 
-`equation_equivalence` proves mathematical equivalence by default. If the learning claim specifically requires standard zero form, add `"required_form": "zero_side"`; an equivalent equation with neither side equal to zero then remains insufficient.
+`equation_equivalence` proves mathematical equivalence by default, not that a particular transformation has been performed. If the learning claim specifically requires standard zero form, add `"required_form": "zero_side"`; an equivalent equation with neither side equal to zero then remains insufficient. Use `"required_form": "expanded"` when variable-containing additive factors must have been distributed. Reordered terms, harmless grouping, and valid combined transformations remain acceptable; collecting every like term is not an automatic extra requirement.
+
+Use `"required_form": "isolated_variable"` when one declared variable must stand alone on one side of an equivalent equation and be absent from the other. Either declared variable may be isolated; a coefficient-bound expression is not yet isolation. If later substitution supports routes in different variables, declare both valid equations instead of relying on secondary keywords to bypass the structural contract.
 
 For a checkpoint requiring a fully reduced authored factorization, use `expression_equivalence` with `"required_form": "authored_factorization"` and `accepted_forms`. Algebraic equivalence still applies, but a partially factored equivalent form cannot complete the step.
 
@@ -378,10 +415,14 @@ Use algebraic equivalence for expansion, factoring, simplification, and rearrang
 }
 ```
 
-The validator compares the student expression at several deterministic assignments. It accepts reordered terms, factored/expanded equivalents, implicit multiplication, and Unicode powers while rejecting unsupported tokens and non-equivalent expressions. If the message contains `=`, the rightmost expression is checked. Keep the student checkpoint to one equation/expression; prose-heavy semantic claims belong to another validator family.
+The validator compares complete mathematical expressions at several deterministic assignments. It accepts reordered terms, factored/expanded equivalents, implicit multiplication, Unicode powers, and English/French spoken arithmetic operators. Ordinary explanatory prose may surround the mathematics. Every equality in a chain must be valid; a correct last expression cannot rescue a false preceding equality. Multiline continuations and complete, valid distribution rows are supported. Unsupported mathematical tokens, incomplete expressions, and negated claims do not establish evidence. This is bounded mathematical parsing, not general semantic understanding.
 
-Use `equation_equivalence` for equation setup, simplification, and solving checkpoints. It compares `left − right` residuals at deterministic assignments and accepts nonzero scalar multiples, so `x + 2 = 5` is recognized as equivalent to `2x + 4 = 10`. It rejects changed solution sets and requires exactly one equation without prose.
+Use `equation_equivalence` for equation relationships with an appropriate required form when the learning claim needs one. It compares `left − right` residuals at deterministic assignments and accepts nonzero scalar multiples, so `x + 2 = 5` is recognized as equivalent to `2x + 4 = 10`. That shared solution set does not prove the learner has isolated the unknown: use a `quantity_claims` declaration for a solved numerical value. Complete equations may appear within explanatory prose or successive equivalent transformations; contradictory equalities fail. A declared form must belong to the equivalent equation itself, not an unrelated identity elsewhere in the message.
 
-Use `relation_equivalence` for one-variable inequalities. It compares truth values across fixed probes plus every declared numeric boundary and nearby points. Equivalent rearrangements pass; reversed direction and strict/non-strict boundary drift fail.
+Within one `quantity_claims` declaration, a normalized alias must identify only one claim. The compiler rejects shared aliases even when both expected numbers happen to match; one ambiguous label cannot prove two distinct quantities.
 
-Use `quantity_claims` when one concept requires several labeled values. Each claim declares bilingual aliases, an expected number, and optional tolerance. Every claim must be present and correct; a partial list does not advance the graph. This is appropriate for quartiles, grouped results, coordinates, dimensions, and other compound numeric conclusions.
+Use `relation_equivalence` for one-variable inequalities. It compares truth values across fixed probes plus numeric literals in the compared relations and nearby points. Complete equivalent transformations may appear within explanatory prose; each asserted inequality must pass. Reversed direction and strict/non-strict boundary drift fail. These finite probes are bounded evidence checks, not a general symbolic proof of arbitrary inequalities.
+
+Use `quantity_claims` when one concept requires one or several labeled values. Each claim declares aliases covering both languages, an expected number, and optional tolerance. Every claim must be proven and correct; a partial list does not advance the graph. For typed declarations without legacy `numeric_validation`, the active concept can accumulate independently labelled quantities across their original task/copy-scoped turns, without a restatement checkpoint. The same read-only projection informs the teaching brief and disclosure guard. Later independently stated wrong or explicitly denied values invalidate the affected component until new independent correction; quotations and tutor copies do not supply proof. This is appropriate for solved unknowns, quartiles, grouped results, coordinates, dimensions, and other numeric conclusions. A single-quantity active question may accept a concise bare fraction or decimal through the existing active-answer boundary; unrelated or future concepts still require an identified quantity. Complete equality/approximation chains are checked against the declared result and tolerance, and conflicting assertions of the same quantity are not rescued by an earlier correct value.
+
+Quantity assertions may use complete numeric expressions or ordinary label relationships (for example, a fraction assigned to a slope or a count from a named group). The parser evaluates the entire expression, not just its first number. Parenthesized and π-based calculations can prove a uniquely identified authored quantity when the full calculation is valid and matches its source operands. A digit inside a quantity label is not a second calculation that makes a copied tutor answer independent. Explicit declarations always validate the actual student assertion; an extracted keyword prefix cannot override a rejected full calculation.

@@ -3,6 +3,12 @@ import { spawn } from 'node:child_process';
 import net from 'node:net';
 
 const LOCAL = [
+  'scripts/verify-teaching-integrity.js',
+  'scripts/verify-support-focus.js',
+  'scripts/verify-evidence-provenance.js',
+  'scripts/verify-quantity-claim-evidence.js',
+  'scripts/verify-praise-preservation.js',
+  'scripts/verify-chat-failure-containment.js',
   'scripts/verify-notation-grammar-grid.js',
   'scripts/verify-student-api-contract.js',
   'scripts/verify-tutor-brief.js',

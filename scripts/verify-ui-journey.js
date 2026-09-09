@@ -9,9 +9,13 @@
  */
 
 import { spawn } from 'node:child_process';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import net from 'node:net';
+import vm from 'node:vm';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
@@ -81,6 +85,12 @@ async function fetchJson(base, path) {
 
 function catalogValue(catalog, path) {
   return path.split('.').reduce((value, key) => value?.[key], catalog);
+}
+
+function shippedFunction(html, name) {
+  const match = html.match(new RegExp(`      (?:async )?function ${name}\\([^]*?\\n      \\}`));
+  assert.ok(match, `missing shipped ${name}`);
+  return match[0];
 }
 
 async function stopChild(child) {
@@ -262,6 +272,172 @@ async function verifyStaticJourney(html) {
   );
 }
 
+async function verifyMessageRecovery(html) {
+  // Execute the shipped request/composer functions with simulated HTTP results.
+  // No copied implementation, browser automation, provider calls or real chats.
+  const extract = name => shippedFunction(html, name);
+  const code = ['fetchJson', 'sendMessage', 'updatePauseUI', 'hasActiveStudentWork'].map(extract).join('\n');
+  const catalogs = Object.fromEntries(await Promise.all(['en', 'fr'].map(async locale => [
+    locale, JSON.parse(await readFile(join(root, 'data', 'i18n', 'ui', `${locale}.json`), 'utf8')),
+  ])));
+  const response = (status, body) => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+  const success = () => response(200, {
+    response: 'A bounded tutor reply.', lit_count: 1, total_concepts: 5,
+    concept_states: { goal: 'LIT' }, input_affordances: [], mode: 'ollama',
+  });
+  const deferred = () => {
+    let resolve, reject;
+    const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+    return { promise, resolve, reject };
+  };
+  function harness(fetchResult, locale = 'en') {
+    const requests = [], messages = [];
+    const state = {
+      currentId: 'activity-a', sessionId: 'session-a', locale, messageDrafts: new Map(),
+      paused: false, tutorView: false, sending: false, questionLoading: false,
+      studentHasResponded: false, lastLitCount: 0, activeProvider: 'ollama',
+    };
+    const els = {
+      messageInput: { value: '  My calculation  ', disabled: false, focus() { this.focused = true; } },
+      sendBtn: { disabled: false }, resetBtn: { disabled: false }, statusMode: {},
+      affordanceRow: { querySelectorAll: () => [] },
+    };
+    const context = vm.createContext({
+      state, els, Headers, URLSearchParams, _activeRequestToken: 1,
+      window: { location: { hostname: '127.0.0.1', search: '' } },
+      document: { body: { classList: { contains: name => name === 'student-deploy' } } },
+      t: key => catalogValue(catalogs[locale], key),
+      isTutorApiUrl: () => false,
+      fetch: async (...args) => { requests.push(args); return fetchResult(...args); },
+      appendMessage: (role, text) => { messages.push({ role, text }); },
+      showTypingIndicator: () => { state.typing = true; },
+      hideTypingIndicator: () => { state.typing = false; },
+      ...Object.fromEntries([
+        'renderConcepts', 'updateProgress', 'renderAffordances', 'updateDegradedBanner',
+        'updateKPIs', 'updatePedagogyBadge', 'updateTestInsightsPanel', 'loadTutorDashboard',
+        'loadCurrentSessionInsight', 'showCompletionActions', 'loadSessionHistory',
+      ].map(name => [name, () => {}])),
+    });
+    vm.runInContext(code, context);
+    return { context, state, els, requests, messages };
+  }
+  const released = h => {
+    assert.equal(h.state.sending, false);
+    assert.equal(h.state.typing, false);
+    for (const key of ['sendBtn', 'resetBtn', 'messageInput']) assert.equal(h.els[key].disabled, false, `${key} remained disabled`);
+  };
+  for (const locale of ['en', 'fr']) {
+    for (const [status, error] of [[503, 'tutor_turn_failed'], [409, 'turn_in_progress'], [409, 'session_changed']]) {
+      const localized = locale === 'fr' ? 'Tes progrès sont conservés. Réessaie.' : 'Your earlier progress is saved. Please try again.';
+      const h = harness(async () => response(status, { error, message: localized, recoverable: true }), locale);
+      await h.context.sendMessage();
+      assert.equal(h.requests.length, 1, 'recoverable HTTP error automatically retried a POST');
+      assert.equal(h.els.messageInput.value, '  My calculation  ', 'failed learner draft was lost');
+      assert.equal(h.state.studentHasResponded, false, 'failed turn was marked accepted');
+      assert.equal(h.state.lastLitCount, 0);
+      assert.deepEqual(h.messages, [{ role: 'tip', text: localized }], 'internal error code appeared as a tutor turn');
+      assert.equal(new Headers(h.requests[0][1].headers).get('Accept-Language'), locale);
+      assert.equal(JSON.parse(h.requests[0][1].body).locale, locale);
+      released(h);
+    }
+    for (const kind of ['transport', 'unreadable']) {
+      const h = harness(async () => {
+        if (kind === 'transport') throw new TypeError('Failed to fetch');
+        return { ok: true, status: 200, json: async () => { throw new SyntaxError('Unexpected token PRIVATE'); } };
+      }, locale);
+      await h.context.sendMessage();
+      assert.equal(h.requests.length, 1, 'ambiguous submission was automatically retried');
+      assert.equal(h.els.messageInput.value, '  My calculation  ');
+      assert.equal(h.state.studentHasResponded, false);
+      assert.deepEqual(h.messages, [{ role: 'tip', text: catalogs[locale].errors[kind === 'transport' ? 'connection_failed' : 'reply_unconfirmed'] }]);
+      released(h);
+    }
+  }
+
+  const waiting = deferred();
+  const h = harness(() => waiting.promise);
+  const first = h.context.sendMessage();
+  assert.equal(h.state.sending, true);
+  assert.equal(h.context.hasActiveStudentWork(), true, 'pending draft bypasses activity-leave confirmation');
+  assert.equal(h.els.messageInput.disabled, true);
+  assert.equal(h.messages.length, 0, 'pending draft looked like accepted conversation');
+  await h.context.sendMessage();
+  assert.equal(h.requests.length, 1, 'Enter submitted the same pending message twice');
+  waiting.resolve(success());
+  await first;
+  assert.deepEqual(h.messages.map(item => item.role), ['user', 'assistant']);
+  assert.equal(h.state.studentHasResponded, true);
+  assert.equal(h.state.lastLitCount, 1);
+  assert.equal(h.els.messageInput.value, '');
+  assert.equal(h.state.messageDrafts.size, 0);
+  released(h);
+
+  for (const outcome of ['success', 'error']) {
+    const late = deferred();
+    const stale = harness(() => late.promise);
+    const oldTurn = stale.context.sendMessage();
+    // startQuestion owns a new token, session, composer and loading state.
+    stale.context._activeRequestToken++;
+    stale.state.currentId = 'activity-b';
+    stale.state.sessionId = 'session-b';
+    stale.state.sending = true;
+    stale.els.messageInput.value = 'New activity draft';
+    if (outcome === 'success') late.resolve(success());
+    else late.reject(new TypeError('connection lost'));
+    await oldTurn;
+    assert.equal(stale.els.messageInput.value, 'New activity draft', 'stale result overwrote another activity draft');
+    assert.equal(stale.messages.length, 0, 'stale result contaminated another activity conversation');
+    assert.equal(stale.state.lastLitCount, 0);
+    assert.equal(stale.state.sending, true, 'stale finally released a newer request');
+    assert.equal(stale.els.sendBtn.disabled, true);
+    assert.equal(stale.state.messageDrafts.has('session-a:activity-a'), outcome === 'error');
+  }
+  const rendering = harness(async () => success());
+  rendering.context.renderConcepts = () => { throw new Error('render failed PRIVATE'); };
+  await rendering.context.sendMessage();
+  assert.equal(rendering.els.messageInput.value, '', 'accepted message was restored for accidental resubmission');
+  assert.equal(rendering.messages.at(-1).text, catalogs.en.errors.reply_display_failed);
+  released(rendering);
+  requireMatch(extract('startQuestion'), /messageDrafts\.set[\s\S]*messageDrafts\.get/, 'activity changes must save and restore session-specific drafts');
+  for (const locale of ['en', 'fr']) {
+    const elements = new Map();
+    const analytics = {
+      mastery: { total: 7, lit: 2, percent: 29, last_concept_delta: 0 },
+      turns: { student: 4, productive: 4, idle: 0, idle_ratio: 0, current_idle_streak: 0, turns_per_lit_concept: 2 },
+      modes: { current: 'ollama' }, quality: {}, last_turn_flags: {},
+    };
+    const badges = vm.createContext({
+      state: { sessionAnalytics: analytics },
+      document: { getElementById: id => {
+        if (!elements.has(id)) elements.set(id, { style: {}, textContent: '', className: '' });
+        return elements.get(id);
+      } },
+      t: (key, values = {}) => String(catalogValue(catalogs[locale], key)).replace(/\{(\w+)\}/g, (_, name) => values[name]),
+      formatQualityStatus: value => value,
+      updateTutorLens() {},
+    });
+    vm.runInContext(extract('updateKPIs'), badges);
+    badges.updateKPIs();
+    assert.equal(elements.get('kpi-turns-tag').textContent, catalogs[locale].kpi.messages_recorded);
+    assert.equal(elements.get('kpi-momentum-tag').textContent, catalogs[locale].kpi.teaching_unassessed,
+      'participation counters must not certify useful teaching');
+    assert.doesNotMatch(elements.get('kpi-momentum-tag').className, /tag-good/);
+    analytics.mastery.last_concept_delta = 1;
+    badges.updateKPIs();
+    assert.equal(elements.get('kpi-momentum').textContent, '+1', 'verified progress remains visible');
+    analytics.last_turn_flags.desync = true;
+    badges.updateKPIs();
+    assert.equal(elements.get('kpi-momentum-tag').textContent, catalogs[locale].kpi.review_reply,
+      'known reply failure must override a favorable gain');
+    analytics.last_turn_flags.desync = false;
+    analytics.modes.current = 'guardrail';
+    badges.updateKPIs();
+    assert.equal(elements.get('kpi-momentum-tag').textContent, catalogs[locale].kpi.review_reply);
+  }
+  console.log('UI MESSAGE RECOVERY: GREEN (EN/FR 503/409, transport ambiguity, retained drafts, no duplicate posts, stale activity isolation)');
+  console.log('TUTOR EVIDENCE DISPLAY: GREEN (EN/FR factual counters, no implied teaching approval, failure overrides gain)');
+}
+
 async function verifyServedCatalog(base) {
   const locales = await fetchJson(base, '/api/locales');
   if (locales.default !== 'en') fail('served UI locale default must remain English');
@@ -367,6 +543,237 @@ async function verifyTutorSecurityBoundary(base, activityId) {
       || typeof tutorPayload.concepts !== 'object') {
     fail(`authenticated Tutor View payload failed for ${activityId}`);
   }
+  const authored = discoverCartridgeEntries().find(entry => entry.cartridge.question_id === activityId)?.cartridge;
+  assert.deepEqual(tutorPayload.concept_order, authored.concept_order, 'Tutor payload must preserve authored graph order');
+  assert.equal(new Set(tutorPayload.concept_order).size, tutorPayload.concept_order.length);
+  assert.deepEqual([...Object.keys(tutorPayload.concepts)].sort(), [...tutorPayload.concept_order].sort());
+  assert.equal(tutorPayload.meta.tutor_only, true);
+  for (const concept of Object.values(tutorPayload.concepts)) {
+    for (const key of ['evidence_keywords', 'evidence_validations', 'numeric_validation', 'validation_pattern']) {
+      assert.equal(Object.hasOwn(concept, key), false, `Tutor support leaked private validator ${key}`);
+    }
+  }
+  const payloads = {};
+  for (const locale of ['en', 'fr']) {
+    const tutorResponse = await fetch(`${base}/api/cartridge/${activityId}/tutor`, {
+      headers: { 'X-Maestro-Tutor-Token': TUTOR_TOKEN, 'Accept-Language': locale },
+    });
+    assert.equal(tutorResponse.status, 200);
+    const support = await tutorResponse.json();
+    assert.deepEqual(support.concept_order, authored.concept_order, `${locale} Tutor order drifted`);
+    assert.equal(support.meta.locale, locale);
+    for (const token of ['', TUTOR_TOKEN]) {
+      const studentResponse = await fetch(`${base}/api/cartridge/${activityId}`, {
+        headers: { 'X-Maestro-Response-Plane': 'student', 'X-Maestro-Tutor-Token': token, 'Accept-Language': locale },
+      });
+      assert.equal(studentResponse.status, 200);
+      const student = await studentResponse.json();
+      for (const key of ['concepts', 'concept_order', 'concept_states', 'final_answer', 'solution_path', 'guardrails']) {
+        assert.equal(Object.hasOwn(student, key), false, `${locale} Student plane leaked ${key} with ${token ? 'valid' : 'no'} Tutor auth`);
+      }
+      payloads[locale] = { student, support };
+    }
+  }
+  const unauthenticated = await fetch(`${base}/api/cartridge/${activityId}/tutor`);
+  assert.equal(unauthenticated.status, 401, 'private graph requires authentication');
+  console.log('TUTOR GRAPH API: GREEN (authored order; EN/FR private hydration; Student plane remains graph-free)');
+  return payloads;
+}
+
+async function verifyTutorHydration(html, payloads) {
+  const failures = [];
+  const check = async (name, action) => {
+    try { await action(); } catch (error) { failures.push(`${name}: ${error.message.split('\n')[0]}`); }
+  };
+  const code = ['loadTutorSupport', 'loadCurrentSessionInsight', 'renderConcepts', 'renderConceptListInto',
+    'updateFocusPanel', 'getActiveConceptId', 'renderTutorSupport', 'friendlyConceptText', 'escapeHtml',
+    'setTutorView', 'clearTutorAuthentication'].map(name => shippedFunction(html, name)).join('\n');
+  const deferred = () => { let resolve; const promise = new Promise(yes => { resolve = yes; }); return { promise, resolve }; };
+  const element = () => ({
+    children: [], textContent: '', className: '',
+    get innerHTML() { return this.content || ''; },
+    set innerHTML(value) { this.content = value; this.children = []; },
+    appendChild(child) { this.children.push(child); },
+    querySelectorAll() { return this.children; },
+    classList: { add() {}, remove() {}, toggle() {} }, addEventListener() {},
+  });
+  function harness(locale = 'en') {
+    const { student, support } = payloads[locale];
+    const order = support.concept_order;
+    assert.ok(order.length >= 4, 'hydration fixture needs distinct completed, blocked and unlit nodes');
+    const state = {
+      locale, tutorView: true, tutorAuthenticated: true, tutorToken: TUTOR_TOKEN,
+      tutorViewEpoch: 0, tutorInsightRequest: 0,
+      currentId: student.question_id, currentCartridge: structuredClone(student), sessionId: 'tutor-session-a',
+      tutorSupport: null, _prevConceptStates: {}, sessionEvents: [],
+      conceptStates: Object.fromEntries(order.map((id, index) => [id, index === 0 ? 'LIT' : index < 3 ? 'BLOCKED' : 'UNLIT'])),
+      sessionAnalytics: { mastery: { lit: 1, total: order.length, active_concept_id: order[2],
+        active_concept_description: support.concepts[order[2]].description, pending_evidence_count: 1 } },
+    };
+    const els = Object.fromEntries(['conceptList', 'testConceptList', 'focusChip', 'focusTitle', 'focusCopy', 'tutorSupportCopy'].map(key => [key, element()]));
+    const context = vm.createContext({
+      state, els, _activeRequestToken: 1, console: { error() {} },
+      document: { createElement: element, body: element(), querySelectorAll: () => [] },
+      sessionStorage: { removeItem() {} },
+      t: (key, values = {}) => `${key} ${Object.values(values).join(' ')}`.trim(),
+      fetchJson: async () => structuredClone(support),
+      ensureTutorToken: async () => true, requestTutorPassword: async () => true,
+      updatePauseUI() {}, updateTestInsightsPanel() {}, updateTutorLens() {}, updateKPIs() {},
+      loadTutorDashboard() {}, renderActivityLibrary() {},
+    });
+    vm.runInContext(code, context);
+    return { state, els, context, support, order };
+  }
+  for (const locale of ['en', 'fr']) {
+    await check(`${locale} private graph hydration and authoritative frontier`, async () => {
+      const h = harness(locale), before = JSON.stringify(h.state.currentCartridge);
+      await h.context.loadTutorSupport();
+      assert.equal(h.els.conceptList.children.length, h.order.length);
+      assert.equal(h.els.testConceptList.children.length, h.order.length);
+      for (const [index, id] of h.order.entries()) {
+        assert.ok(h.els.conceptList.children[index].innerHTML.includes(h.context.escapeHtml(h.support.concepts[id].description)));
+      }
+      assert.ok(h.els.focusCopy.textContent.includes(h.context.friendlyConceptText(h.support.concepts[h.order[2]].description)), 'focus ignored analytics frontier');
+      assert.ok(h.els.focusCopy.textContent.includes('tracker.pending_evidence_copy'));
+      assert.equal(JSON.stringify(h.state.currentCartridge), before, 'private graph was merged into Student cartridge');
+      await h.context.setTutorView(false);
+      assert.equal(h.state.tutorSupport, null);
+      assert.equal(h.els.conceptList.children.length, 0, 'Student role retained private graph cards');
+      assert.equal(h.els.testConceptList.children.length, 0);
+      assert.equal(h.els.tutorSupportCopy.textContent, 'tutor_actions.support_empty');
+    });
+  }
+  await check('support-only active frontier before analytics', async () => {
+    const h = harness();
+    h.state.sessionAnalytics = null;
+    await h.context.loadTutorSupport();
+    assert.equal(h.context.getActiveConceptId(), h.order[1], 'active fallback must use authenticated graph order');
+    assert.notEqual(h.els.tutorSupportCopy.textContent, 'tutor_actions.support_empty');
+  });
+  await check('missing graph data is not completion', () => {
+    const h = harness();
+    h.state.sessionAnalytics = { mastery: { lit: 1, total: h.order.length, completed: false } };
+    h.context.renderConcepts();
+    assert.notEqual(h.els.focusTitle.textContent, 'tracker.focus_complete_title', 'loading private graph falsely announced completion');
+  });
+  await check('fresh session insight rerenders graph and focus', async () => {
+    const h = harness();
+    await h.context.loadTutorSupport();
+    const states = Object.fromEntries(h.order.map((id, index) => [id, index < 3 ? 'LIT' : index === 3 ? 'BLOCKED' : 'UNLIT']));
+    h.context.fetchJson = async () => ({ concept_states: states, events: [{ type: 'concept_lit' }],
+      analytics: { mastery: { active_concept_id: h.order[3], active_concept_description: h.support.concepts[h.order[3]].description } } });
+    await h.context.loadCurrentSessionInsight();
+    assert.match(h.els.conceptList.children[2].className, /\blit\b/);
+    assert.ok(h.els.focusCopy.textContent.includes(h.context.friendlyConceptText(h.support.concepts[h.order[3]].description)));
+  });
+  await check('authentication loss clears private graph', async () => {
+    const h = harness();
+    await h.context.loadTutorSupport();
+    h.context.clearTutorAuthentication();
+    assert.equal(h.state.tutorSupport, null, 'expired authentication retained private support');
+    assert.equal(h.els.conceptList.children.length, 0, 'expired authentication retained graph cards');
+  });
+  for (const loader of ['loadTutorSupport', 'loadCurrentSessionInsight']) {
+    for (const change of ['role', 'activity', 'session', 'activity-round-trip', 'role-round-trip']) {
+      await check(`${loader} ignores stale ${change} response`, async () => {
+        const h = harness(), waiting = deferred();
+        h.context.fetchJson = () => waiting.promise;
+        const pending = h.context[loader]();
+        if (change === 'role' || change === 'role-round-trip') await h.context.setTutorView(false);
+        if (change === 'role-round-trip') {
+          // Exercise the shipped role transition while isolating epoch ownership
+          // from newer insight requests and activity/session request tokens.
+          const insightLoader = h.context.loadCurrentSessionInsight;
+          const supportLoader = h.context.loadTutorSupport;
+          h.context.loadCurrentSessionInsight = async () => {};
+          h.context.loadTutorSupport = async () => {};
+          await h.context.setTutorView(true);
+          h.context.loadCurrentSessionInsight = insightLoader;
+          h.context.loadTutorSupport = supportLoader;
+          assert.equal(h.state.tutorViewEpoch, 2, 'role round trip must change view ownership');
+          assert.equal(h.context._activeRequestToken, 1, 'role round trip must not depend on an activity change');
+        }
+        if (change === 'activity') h.state.currentId = 'different-activity';
+        if (change === 'session') h.state.sessionId = 'different-session';
+        if (change !== 'role-round-trip') h.context._activeRequestToken += change === 'activity-round-trip' ? 2 : 1;
+        const freshSupport = { ...h.support, question_title: 'Most recent authenticated payload' };
+        const freshAnalytics = { mastery: { active_concept_id: 'new-frontier' } };
+        const freshStates = { 'new-frontier': 'BLOCKED' }, freshEvents = [{ type: 'new-event' }];
+        h.state.tutorSupport = change === 'role' ? null : freshSupport;
+        h.state.sessionAnalytics = freshAnalytics;
+        h.state.conceptStates = freshStates;
+        h.state.sessionEvents = freshEvents;
+        waiting.resolve(loader === 'loadTutorSupport' ? h.support : {
+          analytics: { mastery: { active_concept_id: h.order[0] } }, concept_states: { [h.order[0]]: 'LIT' }, events: [{ type: 'old-event' }],
+        });
+        await pending;
+        assert.equal(h.state.tutorSupport, change === 'role' ? null : freshSupport, 'stale private payload replaced current support');
+        assert.equal(h.state.sessionAnalytics, freshAnalytics, 'stale export replaced current analytics');
+        assert.equal(h.state.conceptStates, freshStates, 'stale export replaced current graph');
+        assert.equal(h.state.sessionEvents, freshEvents, 'stale export replaced current events');
+      });
+    }
+  }
+  await check('newest overlapping same-session insight wins', async () => {
+    const h = harness(), older = deferred(), newer = deferred();
+    h.state.tutorSupport = h.support;
+    const requests = [older, newer];
+    h.context.fetchJson = () => requests.shift().promise;
+    const olderPending = h.context.loadCurrentSessionInsight();
+    const newerPending = h.context.loadCurrentSessionInsight();
+    assert.equal(h.state.tutorInsightRequest, 2);
+    assert.equal(h.context._activeRequestToken, 1);
+    assert.equal(h.state.tutorViewEpoch, 0);
+    const fresh = {
+      analytics: { mastery: { active_concept_id: h.order[3], active_concept_description: h.support.concepts[h.order[3]].description } },
+      concept_states: Object.fromEntries(h.order.map((id, index) => [id, index < 3 ? 'LIT' : index === 3 ? 'BLOCKED' : 'UNLIT'])),
+      events: [{ type: 'newer-event' }],
+    };
+    newer.resolve(fresh);
+    await newerPending;
+    older.resolve({ analytics: { mastery: { active_concept_id: h.order[0] } },
+      concept_states: { [h.order[0]]: 'BLOCKED' }, events: [{ type: 'older-event' }] });
+    await olderPending;
+    assert.equal(h.state.sessionAnalytics, fresh.analytics, 'older same-session export replaced newer analytics');
+    assert.equal(h.state.conceptStates, fresh.concept_states, 'older same-session export replaced newer graph');
+    assert.equal(h.state.sessionEvents, fresh.events, 'older same-session export replaced newer events');
+    assert.match(h.els.conceptList.children[2].className, /\blit\b/);
+    assert.ok(h.els.focusCopy.textContent.includes(h.context.friendlyConceptText(h.support.concepts[h.order[3]].description)));
+  });
+  await check('a delayed enable cannot reverse a newer Student role choice', async () => {
+    const h = harness(), waiting = deferred();
+    h.state.tutorView = false;
+    h.context.ensureTutorToken = () => waiting.promise;
+    const oldEnable = h.context.setTutorView(true);
+    await h.context.setTutorView(false);
+    waiting.resolve(true);
+    assert.equal(await oldEnable, false);
+    assert.equal(h.state.tutorView, false);
+  });
+  await check('an obsolete role continuation cannot reload private panels', async () => {
+    const h = harness(), entered = deferred(), waiting = deferred();
+    let loads = 0;
+    h.context.loadCurrentSessionInsight = () => { entered.resolve(); return waiting.promise; };
+    h.context.loadTutorDashboard = () => { loads++; };
+    h.context.loadTutorSupport = async () => { loads++; };
+    const oldEnable = h.context.setTutorView(true);
+    await entered.promise;
+    await h.context.setTutorView(false);
+    h.context.loadCurrentSessionInsight = async () => {};
+    await h.context.setTutorView(true);
+    assert.equal(loads, 2);
+    waiting.resolve();
+    assert.equal(await oldEnable, false);
+    assert.equal(loads, 2);
+  });
+  // Structural grid placement is deterministic; actual fit still needs browser review.
+  requireMatch(html, /\.chat-card\s*\{[^}]*grid-template-rows:\s*auto\s+auto\s+auto\s+minmax\(0,\s*1fr\)\s+auto\s+auto/, 'chat grid must reserve separate observer/status/log/composer rows');
+  for (const [name, row] of [['tutor-observer-note', 2], ['degraded-banner', 3], ['chat-log', 4], ['affordance-row', 5], ['composer', 6]]) {
+    requireMatch(html, new RegExp(`\\.chat-card \\.${name}\\s*\\{[^}]*grid-row:\\s*${row}\\b`), `${name} must have its own chat grid row`);
+  }
+  requireMatch(html, /\.kpi-grid\s*\{[^}]*repeat\(auto-fit,\s*minmax\(/, 'KPI cards must adapt to available width');
+  if (failures.length) fail(`TUTOR HYDRATION: RED (${failures.length} checks)\n${failures.join('\n')}`);
+  console.log('TUTOR HYDRATION: GREEN (EN/FR private graph, active frontier, auth cleanup, stale response isolation, structural grid placement)');
 }
 
 async function main() {
@@ -393,8 +800,10 @@ async function main() {
     if (!pageResponse.ok) fail(`/ returned ${pageResponse.status}`);
     const html = await pageResponse.text();
     await verifyStaticJourney(html);
+    await verifyMessageRecovery(html);
     const catalog = await verifyServedCatalog(base);
-    await verifyTutorSecurityBoundary(base, catalog.firstActivityId);
+    const tutorPayloads = await verifyTutorSecurityBoundary(base, catalog.firstActivityId);
+    await verifyTutorHydration(html, tutorPayloads);
     console.log(
       `UI JOURNEY CONTRACT: GREEN (${catalog.activityCount} activities; ${catalog.levelCount} levels; ${catalog.topicCount} topics; Tutor auth closed)`,
     );

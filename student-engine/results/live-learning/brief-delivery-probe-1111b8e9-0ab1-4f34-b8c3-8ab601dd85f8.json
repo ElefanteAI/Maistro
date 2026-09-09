@@ -1,0 +1,258 @@
+{
+  "kind": "synthetic compact-brief diagnostic, not qualification",
+  "baseline_runtime": "0fb1049b071303e924228b2c299b042d230efe24675a0e52680a2e2c32217954",
+  "cases": [
+    {
+      "historyMode": "complete",
+      "student": "80",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are MAESTRO, a patient mathematics tutor. Respond in English.\nTeach through the student's work, not a separate interview. Use correct mathematics, acknowledge only verified work, and never provide the answer they still need to find. Explain a difficulty before asking one manageable question. No internal labels or LaTeX. Keep the response concise.\n\nProblem: 13. The following table gives the results of a student on four tests.\n\n  Test 1 (20%)    Test 2 (15%)    Test 3 (40%)    Test 4 (25%)\n       82              78              64              ?\n\nWhat grade did the student obtain for test 4 if his term average is 74?\nVerified student work (do not ask for it again): 0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7\nTeacher reference, not learner evidence: 53.7 + 0.25x = 74\n0.25x = 74 − 53.7 = 20.3\nx = 20.3 ÷ 0.25 = 81.2\nCurrent teaching objective: explain how to begin 74 − 53.7, using a different representation if the last question did not help; ask only one small missing part\nThe latest answer was checked and is INCORRECT. Do not affirm it or praise it. Help the learner understand how to begin."
+          },
+          {
+            "role": "assistant",
+            "content": "Welcome! Here is the problem we're solving today:\n\nHow is it different from a regular average?"
+          },
+          {
+            "role": "user",
+            "content": "I multiply each grade by its weight."
+          },
+          {
+            "role": "assistant",
+            "content": "That's a great start! You're correctly identifying the importance of each test.\n\nNow, can you explain what the term \"**weighted average**\" means in the context of this problem?"
+          },
+          {
+            "role": "user",
+            "content": "0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74"
+          },
+          {
+            "role": "assistant",
+            "content": "You've correctly set up the equation! You've successfully translated the problem into a mathematical expression.\n\nWhat do you think the next step should be to solve for the unknown value?"
+          },
+          {
+            "role": "user",
+            "content": "0.20 × 82 = 16.4; 0.15 × 78 = 11.7; 0.40 × 64 = 25.6. Their sum is 53.7."
+          },
+          {
+            "role": "assistant",
+            "content": "Excellent! You've correctly calculated the sum of the known terms.\n\nNow, what operation can you perform on the equation to isolate the unknown term, **x**?"
+          },
+          {
+            "role": "user",
+            "content": "80"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-870",
+        "object": "chat.completion",
+        "created": 1788658240,
+        "model": "gemma3n:e2b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": " You're on the right track! You need to isolate 'x' by getting it by itself on one side of the equation.\n\n What operation do you need to perform on both sides of the equation to get 'x' by itself?"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 716,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 50,
+          "total_tokens": 766
+        }
+      }
+    },
+    {
+      "historyMode": "complete",
+      "student": "WHAT?",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are MAESTRO, a patient mathematics tutor. Respond in English.\nTeach through the student's work, not a separate interview. Use correct mathematics, acknowledge only verified work, and never provide the answer they still need to find. Explain a difficulty before asking one manageable question. No internal labels or LaTeX. Keep the response concise.\n\nProblem: 13. The following table gives the results of a student on four tests.\n\n  Test 1 (20%)    Test 2 (15%)    Test 3 (40%)    Test 4 (25%)\n       82              78              64              ?\n\nWhat grade did the student obtain for test 4 if his term average is 74?\nVerified student work (do not ask for it again): 0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7\nTeacher reference, not learner evidence: 53.7 + 0.25x = 74\n0.25x = 74 − 53.7 = 20.3\nx = 20.3 ÷ 0.25 = 81.2\nCurrent teaching objective: explain the specific idea or notation the learner asked about, then check one small part of that explanation; do not simply repeat the previous calculation\nThe learner is asking you to explain the last calculation. Explain its meaning or how to begin it, not just its importance; do not repeat the unanswered request."
+          },
+          {
+            "role": "assistant",
+            "content": "Welcome! Here is the problem we're solving today:\n\nHow is it different from a regular average?"
+          },
+          {
+            "role": "user",
+            "content": "I multiply each grade by its weight."
+          },
+          {
+            "role": "assistant",
+            "content": "That's a great start! You're correctly identifying the importance of each test.\n\nNow, can you explain what the term \"**weighted average**\" means in the context of this problem?"
+          },
+          {
+            "role": "user",
+            "content": "0.20(82) + 0.15(78) + 0.40(64) + 0.25x = 74"
+          },
+          {
+            "role": "assistant",
+            "content": "You've correctly set up the equation! You've successfully translated the problem into a mathematical expression.\n\nWhat do you think the next step should be to solve for the unknown value?"
+          },
+          {
+            "role": "user",
+            "content": "0.20 × 82 = 16.4; 0.15 × 78 = 11.7; 0.40 × 64 = 25.6. Their sum is 53.7."
+          },
+          {
+            "role": "assistant",
+            "content": "Excellent! You've correctly calculated the sum of the known terms.\n\nNow, what operation can you perform on the equation to isolate the unknown term, **x**?"
+          },
+          {
+            "role": "user",
+            "content": "80"
+          },
+          {
+            "role": "assistant",
+            "content": "Let's work through this step together: **Solve for unknown**.\n\nLet’s start with one small part of the calculation.\n\nWhat do you get for **74 − 53.7**?"
+          },
+          {
+            "role": "user",
+            "content": "WHAT?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-229",
+        "object": "chat.completion",
+        "created": 1788658243,
+        "model": "gemma3n:e2b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": " You're right to ask! My apologies. I was trying to guide you towards the next step.\n\n Let's rephrase: What do you get when you subtract 53.7 from 74? \n\n This is the same as finding the value of **x** in the equation.\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 772,
+          "prompt_tokens_details": {
+            "cached_tokens": 203
+          },
+          "completion_tokens": 65,
+          "total_tokens": 837
+        }
+      }
+    },
+    {
+      "historyMode": "last_exchange",
+      "student": "80",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are MAESTRO, a patient mathematics tutor. Respond in English.\nTeach through the student's work, not a separate interview. Use correct mathematics, acknowledge only verified work, and never provide the answer they still need to find. Explain a difficulty before asking one manageable question. No internal labels or LaTeX. Keep the response concise.\n\nProblem: 13. The following table gives the results of a student on four tests.\n\n  Test 1 (20%)    Test 2 (15%)    Test 3 (40%)    Test 4 (25%)\n       82              78              64              ?\n\nWhat grade did the student obtain for test 4 if his term average is 74?\nVerified student work (do not ask for it again): 0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7\nTeacher reference, not learner evidence: 53.7 + 0.25x = 74\n0.25x = 74 − 53.7 = 20.3\nx = 20.3 ÷ 0.25 = 81.2\nCurrent teaching objective: explain how to begin 74 − 53.7, using a different representation if the last question did not help; ask only one small missing part\nThe latest answer was checked and is INCORRECT. Do not affirm it or praise it. Help the learner understand how to begin."
+          },
+          {
+            "role": "assistant",
+            "content": "Excellent! You've correctly calculated the sum of the known terms.\n\nNow, what operation can you perform on the equation to isolate the unknown term, **x**?"
+          },
+          {
+            "role": "user",
+            "content": "80"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-882",
+        "object": "chat.completion",
+        "created": 1788658246,
+        "model": "gemma3n:e2b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": " You are on the right track! You need to subtract the sum of the known terms from the term average to find the value of x.\n\nThink about it this way: The term average (74) is the total score across all tests, weighted by their percentages. The sum of the known test scores (82 + 78 + 64 = 224) represents a portion of that total.\n\nWhat is the next step in isolating x?"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 463,
+          "prompt_tokens_details": {
+            "cached_tokens": 203
+          },
+          "completion_tokens": 97,
+          "total_tokens": 560
+        }
+      }
+    },
+    {
+      "historyMode": "last_exchange",
+      "student": "WHAT?",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are MAESTRO, a patient mathematics tutor. Respond in English.\nTeach through the student's work, not a separate interview. Use correct mathematics, acknowledge only verified work, and never provide the answer they still need to find. Explain a difficulty before asking one manageable question. No internal labels or LaTeX. Keep the response concise.\n\nProblem: 13. The following table gives the results of a student on four tests.\n\n  Test 1 (20%)    Test 2 (15%)    Test 3 (40%)    Test 4 (25%)\n       82              78              64              ?\n\nWhat grade did the student obtain for test 4 if his term average is 74?\nVerified student work (do not ask for it again): 0.20 × 82 = 16.4\n0.15 × 78 = 11.7\n0.40 × 64 = 25.6\n\nSum: 16.4 + 11.7 + 25.6 = 53.7\nTeacher reference, not learner evidence: 53.7 + 0.25x = 74\n0.25x = 74 − 53.7 = 20.3\nx = 20.3 ÷ 0.25 = 81.2\nCurrent teaching objective: explain the specific idea or notation the learner asked about, then check one small part of that explanation; do not simply repeat the previous calculation\nThe learner is asking you to explain the last calculation. Explain its meaning or how to begin it, not just its importance; do not repeat the unanswered request."
+          },
+          {
+            "role": "assistant",
+            "content": "Let's work through this step together: **Solve for unknown**.\n\nLet’s start with one small part of the calculation.\n\nWhat do you get for **74 − 53.7**?"
+          },
+          {
+            "role": "user",
+            "content": "WHAT?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": {
+        "id": "chatcmpl-587",
+        "object": "chat.completion",
+        "created": 1788658252,
+        "model": "gemma3n:e2b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+          {
+            "index": 0,
+            "message": {
+              "role": "assistant",
+              "content": "You are right to ask! It's a crucial step.\n\nThe equation 53.7 + 0.25x = 74 represents the total score the student needs to achieve for the entire term to get a 74 average. \n\nWe want to find the value of 'x', which represents the score the student earned on Test 4.\n\nTo isolate 'x', we need to perform an operation on both sides of the equation that cancels out the term with 'x'. In this case, we need to subtract 53.7 from both sides.\n\nThis is what the calculation 74 - 53.7 is doing. It's finding the difference between the target average (74) and the current total score (53.7). \n\nThe result of this subtraction (20.3) represents the amount that still needs to be earned on Test 4 to reach the desired term average.\n\n\n\nNow, we can use this value to solve for x.\n\n\n\nWhat is the next step in solving for x?\n\n\n\n"
+            },
+            "finish_reason": "stop"
+          }
+        ],
+        "usage": {
+          "prompt_tokens": 469,
+          "prompt_tokens_details": {
+            "cached_tokens": 202
+          },
+          "completion_tokens": 223,
+          "total_tokens": 692
+        }
+      }
+    }
+  ]
+}

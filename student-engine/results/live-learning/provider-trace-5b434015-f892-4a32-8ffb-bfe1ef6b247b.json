@@ -1,0 +1,267 @@
+{
+  "kind": "synthetic diagnostic model transport trace",
+  "generated_at": "2026-09-06T02:28:18.228Z",
+  "requests": [
+    {
+      "at": "2026-09-06T02:28:19.488Z",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\n\nCOMPLETED PREREQUISITE REFERENCES (source truth for dependencies already verified; do not redo them, contradict them, or attribute every source detail to the learner):\nCount each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.\n\nCURRENT STEP:\nWork out mean sum\n\nCOMPLETED STEPS (do not redo or repeat the same advice):\n- Understand goal\n- Check mode\nThe student's message advanced progress (+2 steps). Acknowledge only the verified work, not every claim in the message; then coach the current step.\nGive ONE next operation only — no lists, no full recap.\n\nSTEP SUBJECT (internal reference, do not copy): sum; values. Use only the words useful for the next small task.\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\nOne organized way to add the data is by chunks:\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal: 64+76+94 = 234\nSOURCE-BACKED OPERATIONS (choose at most one if useful; ask the learner to calculate, do not give its result):\n- 10 + 12\n- 15 + 15\n- 18 + 18\n- 10+12+14+14+14\n- 15+15+15+15+16\n- 18+18+19+19+20\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Work out mean sum\nStep meaning: Work out mean sum\nNext operation: get a numeric value for Work out mean sum\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\nStrategy slice for current step only:\n- What total do you get when you add all 15 data values?\n\nPrior student evidence:\n- understands we need to verify each statement by computing the relevant statistic\n- finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\nDo not repeat:\n- redo Understand goal\n- redo Check mode\n- ask again for understands we need to verify each statement by computing the relevant statistic\n- ask again for finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "the mode is 15"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-971\",\"object\":\"chat.completion\",\"created\":1788661704,\"model\":\"gemma3n:e2b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Excellent! You've correctly identified the **mode** as 15. Now, let's think about how to calculate the **mean** of this data.\\n\\nDo you remember how to find the **mean**?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1463,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens\":47,\"total_tokens\":1510}}\n"
+    },
+    {
+      "at": "2026-09-06T02:28:24.292Z",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\n\nCOMPLETED PREREQUISITE REFERENCES (source truth for dependencies already verified; do not redo them, contradict them, or attribute every source detail to the learner):\nCount each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.\n\nCURRENT STEP:\nWork out mean sum\n\nCOMPLETED STEPS (do not redo or repeat the same advice):\n- Understand goal\n- Check mode\nThe student's message advanced progress (+2 steps). Acknowledge only the verified work, not every claim in the message; then coach the current step.\nGive ONE next operation only — no lists, no full recap.\n\nSTEP SUBJECT (internal reference, do not copy): sum; values. Use only the words useful for the next small task.\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\nOne organized way to add the data is by chunks:\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nTotal: 64+76+94 = 234\nSOURCE-BACKED OPERATIONS (choose at most one if useful; ask the learner to calculate, do not give its result):\n- 10 + 12\n- 15 + 15\n- 18 + 18\n- 10+12+14+14+14\n- 15+15+15+15+16\n- 18+18+19+19+20\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Work out mean sum\nStep meaning: Work out mean sum\nNext operation: get a numeric value for Work out mean sum\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\nStrategy slice for current step only:\n- What total do you get when you add all 15 data values?\n\nPrior student evidence:\n- understands we need to verify each statement by computing the relevant statistic\n- finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\nDo not repeat:\n- redo Understand goal\n- redo Check mode\n- ask again for understands we need to verify each statement by computing the relevant statistic\n- ask again for finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student.\nMAESTRO GUARD REPAIR:\nRespond only in English.\nCurrent step: Work out mean sum.\nExplain briefly if needed, then ask ONE useful question. At most 60 words.\nDo not praise, confirm any answer, or state any result.\nUse plain Unicode text: no dollar signs, backslashes, or LaTeX.\nSubject reference, not text to copy: sum; values.\n- Do not ask the learner to solve an unearned later step. Explain prior terminology when they ask."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "the mode is 15"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 300
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-249\",\"object\":\"chat.completion\",\"created\":1788661705,\"model\":\"gemma3n:e2b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"Excellent! You've correctly identified the **mode** as the value that appears most frequently. Now, let's think about the **mean**.\\n\\nWhat is the sum of all the values in the data set?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1580,\"prompt_tokens_details\":{\"cached_tokens\":1390},\"completion_tokens\":45,\"total_tokens\":1625}}\n"
+    },
+    {
+      "at": "2026-09-06T02:28:25.602Z",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\n\nCOMPLETED PREREQUISITE REFERENCES (source truth for dependencies already verified; do not redo them, contradict them, or attribute every source detail to the learner):\nCount each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.\n\nCURRENT STEP:\nWork out mean sum\n\nCOMPLETED STEPS (do not redo or repeat the same advice):\n- Understand goal\n- Check mode\nGive ONE next operation only — no lists, no full recap.\n\nSTEP SUBJECT (internal reference, do not copy): sum; values. Use only the words useful for the next small task.\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\n(Use the source-backed operation below for the requested support; the complete result is not needed on this turn.)\nSOURCE-BACKED OPERATIONS (choose at most one if useful; ask the learner to calculate, do not give its result):\n- 10 + 12\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Work out mean sum\nStep meaning: Work out mean sum\nNext operation: explain how to begin 10 + 12, using a different representation if the last question did not help; ask only one small missing part\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\nPrior student evidence:\n- understands we need to verify each statement by computing the relevant statistic\n- finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\nDo not repeat:\n- redo Understand goal\n- redo Check mode\n- ask again for understands we need to verify each statement by computing the relevant statistic\n- ask again for finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\n\nINCORRECT ATTEMPT:\n- The latest mathematical attempt is incorrect. Do not praise, affirm, or call it a good start.\n- Correct the specific idea briefly or reduce it to a smaller operation, then ask ONE check question for the same step.\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "the mode is 15"
+          },
+          {
+            "role": "assistant",
+            "content": "What total do you get when you add all 15 data values?"
+          },
+          {
+            "role": "user",
+            "content": "246"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-819\",\"object\":\"chat.completion\",\"created\":1788661709,\"model\":\"gemma3n:e2b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\" Excellent! Now, how many values are in the data set?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1349,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens\":14,\"total_tokens\":1363}}\n"
+    },
+    {
+      "at": "2026-09-06T02:28:29.378Z",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\n\nCOMPLETED PREREQUISITE REFERENCES (source truth for dependencies already verified; do not redo them, contradict them, or attribute every source detail to the learner):\nCount each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.\n\nCURRENT STEP:\nWork out mean sum\n\nCOMPLETED STEPS (do not redo or repeat the same advice):\n- Understand goal\n- Check mode\nGive ONE next operation only — no lists, no full recap.\n\nSTEP SUBJECT (internal reference, do not copy): sum; values. Use only the words useful for the next small task.\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\n(Use the source-backed operation below for the requested support; the complete result is not needed on this turn.)\nSOURCE-BACKED OPERATIONS (choose at most one if useful; ask the learner to calculate, do not give its result):\n- 10 + 12\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Work out mean sum\nStep meaning: Work out mean sum\nNext operation: explain how to begin 10 + 12, using a different representation if the last question did not help; ask only one small missing part\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\nPrior student evidence:\n- understands we need to verify each statement by computing the relevant statistic\n- finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\nDo not repeat:\n- redo Understand goal\n- redo Check mode\n- ask again for understands we need to verify each statement by computing the relevant statistic\n- ask again for finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\n\nINCORRECT ATTEMPT:\n- The latest mathematical attempt is incorrect. Do not praise, affirm, or call it a good start.\n- Correct the specific idea briefly or reduce it to a smaller operation, then ask ONE check question for the same step.\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student.\nMAESTRO GUARD REPAIR:\nRespond only in English.\nCurrent step: Work out mean sum.\nExplain briefly if needed, then ask ONE useful question. At most 60 words.\nDo not praise, confirm any answer, or state any result.\nUse plain Unicode text: no dollar signs, backslashes, or LaTeX.\nSubject reference, not text to copy: sum; values.\n- Make the question explicitly about the current operation."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "the mode is 15"
+          },
+          {
+            "role": "assistant",
+            "content": "What total do you get when you add all 15 data values?"
+          },
+          {
+            "role": "user",
+            "content": "246"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 300
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-959\",\"object\":\"chat.completion\",\"created\":1788661710,\"model\":\"gemma3n:e2b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\" Excellent! Now, what is the mean, given that you've added up all the values and divided by the number of values?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1454,\"prompt_tokens_details\":{\"cached_tokens\":1247},\"completion_tokens\":28,\"total_tokens\":1482}}\n"
+    },
+    {
+      "at": "2026-09-06T02:28:30.766Z",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\n\nCOMPLETED PREREQUISITE REFERENCES (source truth for dependencies already verified; do not redo them, contradict them, or attribute every source detail to the learner):\nCount each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.\n\nCURRENT STEP:\nWork out mean sum\n\nCOMPLETED STEPS (do not redo or repeat the same advice):\n- Understand goal\n- Check mode\nGive ONE next operation only — no lists, no full recap.\n\nSTEP SUBJECT (internal reference, do not copy): sum; values. Use only the words useful for the next small task.\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\n(Use the source-backed operation below for the requested support; the complete result is not needed on this turn.)\nSOURCE-BACKED OPERATIONS (choose at most one if useful; ask the learner to calculate, do not give its result):\n- 10 + 12\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Work out mean sum\nStep meaning: Work out mean sum\nNext operation: explain the specific idea or notation the learner asked about, then check one small part of that explanation; do not simply repeat the previous calculation\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\nPrior student evidence:\n- understands we need to verify each statement by computing the relevant statistic\n- finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\nDo not repeat:\n- redo Understand goal\n- redo Check mode\n- ask again for understands we need to verify each statement by computing the relevant statistic\n- ask again for finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\n\nSTUDENT SIGNAL:\n- The latest message is low-signal / stuck (first stuck turn).\n- Explain the confusing idea or notation in plain language, then offer ONE doable check. Asking the same question more simply is not an explanation.\n- Do NOT repeat the same hint verbatim from earlier turns.\n\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "the mode is 15"
+          },
+          {
+            "role": "assistant",
+            "content": "What total do you get when you add all 15 data values?"
+          },
+          {
+            "role": "user",
+            "content": "246"
+          },
+          {
+            "role": "assistant",
+            "content": "Let's work through this step together: **Work out mean sum**.\n\nAdding means combining the amounts; let’s start with a small part.\n\nWhat do you get for **10 + 12**?"
+          },
+          {
+            "role": "user",
+            "content": "WHAT?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-355\",\"object\":\"chat.completion\",\"created\":1788661713,\"model\":\"gemma3n:e2b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\" I understand you're looking for a clearer explanation. The term \\\"**sum**\\\" refers to the total of all the values in the data set. We're calculating the **sum** of all the numbers to find the **mean**. \\n\\n To clarify, the **mean** is calculated by adding up all the values and then dividing by the total number of values.\\n\\n Now, let's calculate the sum of the data values.\\n\\n What is the sum of the values in the data set, including the frequencies of each value?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1414,\"prompt_tokens_details\":{\"cached_tokens\":836},\"completion_tokens\":110,\"total_tokens\":1524}}\n"
+    },
+    {
+      "at": "2026-09-06T02:28:33.907Z",
+      "request": {
+        "model": "gemma3n:e2b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\n\nCOMPLETED PREREQUISITE REFERENCES (source truth for dependencies already verified; do not redo them, contradict them, or attribute every source detail to the learner):\nCount each value:\n• 14 appears 3 times\n• 15 appears 4 times\n\nThe mode is 15, not 14. Statement A is false.\n\nCURRENT STEP:\nWork out mean sum\n\nCOMPLETED STEPS (do not redo or repeat the same advice):\n- Understand goal\n- Check mode\nGive ONE next operation only — no lists, no full recap.\n\nSTEP SUBJECT (internal reference, do not copy): sum; values. Use only the words useful for the next small task.\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\n(Use the source-backed operation below for the requested support; the complete result is not needed on this turn.)\nSOURCE-BACKED OPERATIONS (choose at most one if useful; ask the learner to calculate, do not give its result):\n- 10 + 12\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Work out mean sum\nStep meaning: Work out mean sum\nNext operation: explain the specific idea or notation the learner asked about, then check one small part of that explanation; do not simply repeat the previous calculation\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\nPrior student evidence:\n- understands we need to verify each statement by computing the relevant statistic\n- finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\nDo not repeat:\n- redo Understand goal\n- redo Check mode\n- ask again for understands we need to verify each statement by computing the relevant statistic\n- ask again for finds that the mode is 15 (appears 4 times), not 14 (appears 3 times) — statement A is false\n\n\nSTUDENT SIGNAL:\n- The latest message is low-signal / stuck (first stuck turn).\n- Explain the confusing idea or notation in plain language, then offer ONE doable check. Asking the same question more simply is not an explanation.\n- Do NOT repeat the same hint verbatim from earlier turns.\n\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student.\nMAESTRO GUARD REPAIR:\nRespond only in English.\nCurrent step: Work out mean sum.\nExplain briefly if needed, then ask ONE useful question. At most 60 words.\nDo not praise, confirm any answer, or state any result.\nUse plain Unicode text: no dollar signs, backslashes, or LaTeX.\nSubject reference, not text to copy: sum; values.\n- Do not ask the learner to solve an unearned later step. Explain prior terminology when they ask.\n- Change representation and ask one smaller, different calculation."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "the mode is 15"
+          },
+          {
+            "role": "assistant",
+            "content": "What total do you get when you add all 15 data values?"
+          },
+          {
+            "role": "user",
+            "content": "246"
+          },
+          {
+            "role": "assistant",
+            "content": "Let's work through this step together: **Work out mean sum**.\n\nAdding means combining the amounts; let’s start with a small part.\n\nWhat do you get for **10 + 12**?"
+          },
+          {
+            "role": "user",
+            "content": "WHAT?"
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 300
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-400\",\"object\":\"chat.completion\",\"created\":1788661718,\"model\":\"gemma3n:e2b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\" I see you're asking for a clarification! The term \\\"**sum**\\\" refers to the total of all the values in the data set. It's a fundamental concept in math, especially when calculating the mean. \\n\\n To help you understand, think of it like this: if you have a collection of objects, the sum is the total value of all those objects. In this case, the values are the objects, and the sum is the total value of all the values in the data set.\\n\\n Now, let's go back to the problem. We need to find the **mean**, which is the average of the values. The mean is calculated by dividing the **sum** of the values by the number of values.\\n\\n Given the data set: 10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19, 19, 20\\n\\n We have 15 values in total.\\n\\n The **sum** of these values is 246.\\n\\n Therefore, the mean is 246 / 15 = 16.4.\\n\\n Does that make sense?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1543,\"prompt_tokens_details\":{\"cached_tokens\":1252},\"completion_tokens\":266,\"total_tokens\":1809}}\n"
+    }
+  ],
+  "app_errors": "ollama API error: No contract-safe tutor fallback for computes_mean_sum\n[MAESTRO] Chat turn failed: Error: No contract-safe tutor fallback for computes_mean_sum\n    at finalContractFallback (file:///C:/Users/PC-02/Documents/Maistro/lib/session-orchestrator.js:114:9)\n    at prepareVisibleReply (file:///C:/Users/PC-02/Documents/Maistro/lib/session-orchestrator.js:180:22)\n    at file:///C:/Users/PC-02/Documents/Maistro/lib/session-orchestrator.js:240:71\n    at runChatTurn (file:///C:/Users/PC-02/Documents/Maistro/lib/session-orchestrator.js:736:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)\n    at async file:///C:/Users/PC-02/Documents/Maistro/server.js:2394:5\n",
+  "health": {
+    "ok": true,
+    "cartridges_loaded": 47,
+    "cartridges_total": 47,
+    "cartridges_excluded": [],
+    "grok_configured": false,
+    "deepseek_configured": false,
+    "production_tutor_ready": false,
+    "cloud_configured": false,
+    "provider": "ollama",
+    "provider_label": "Ollama (gemma3n:e2b)",
+    "model": "gemma3n:e2b",
+    "llm_available": true,
+    "providerOllamaAvailable": true,
+    "local_endpoint_assumed_available": false,
+    "tutor_auth_required": true,
+    "runtime_contract_sha256": "59ca3709d4f6061b12b99b39c34b222f0b4b423cd09c8471e50cf624800858c0",
+    "cartridge_behavior_sha256": {
+      "s3q01": "9af31e69976b89c78d0e1d1e195d3b005d0dcd8a20f84faff8fd2fc1fdbdc2b3",
+      "s3q02": "9c658af738c4a4449361bc5b00b75b8fcbc288c2b3bd771a94b98718ac4dbbf5",
+      "s3q03": "f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a",
+      "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+      "s3q05": "6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041",
+      "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+      "s3q07": "8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3",
+      "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+      "s3q09": "c17fd94189b0dd8443b2289027f3b898ea17f089e94aabfa37aaae98ba2dad4b",
+      "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+      "s3q11": "ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c",
+      "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+      "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+      "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+      "s3q15": "0849674b8271477cbaab202ae4c89e3f33acf1eb912979e492b04b5f184ad9d5",
+      "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+      "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+      "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+      "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+      "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+      "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+      "s4q02": "86174604b1cec582b09f6ce2eaf33704e580bf391215c17936a57305228c235b",
+      "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+      "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+      "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+      "s4q06": "6b937aca69528e9c2d36af07c9a360b79f5e3dd3b8cef7eaf3f385fbd6aeed49",
+      "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+      "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+      "s4q09": "3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9",
+      "s4q10": "69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76",
+      "s4q11": "beae23b39841c5a33908fab486d47cee7bdffacbb67e16e2475a9b8d0322b78b",
+      "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+      "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+      "s4q14": "a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1",
+      "s4q15": "0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422",
+      "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+      "s4q17": "790d1eeee82c23d8e0c337140f9c25ccbe717e8701aebc966b3b08284600ec8b",
+      "s4q18": "250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68",
+      "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+      "s4q20": "ed7014358e074892c6f03fb468a3f7c7cd2ea7bac633d8d8add8b74ac20dbc40",
+      "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+      "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+      "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+      "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+      "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+      "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+      "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+    }
+  },
+  "check_exit_code": 1
+}

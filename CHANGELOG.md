@@ -15,6 +15,59 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Development
+
+- Require root-cause/invariant-led verification and remotely verified recovery checkpoints before expensive phases. Preserve selected synthetic incident evidence with original hashes; distinguish recoverability from candidate acceptance.
+- Add initial source-grounded ordered collection declarations, compiler/blueprint validation and partition-evidence integration. The exact recorded subtotal-to-total regression passes; broader boundary and runtime qualification remain pending.
+- Add project-scoped explicit Astra/Luna/optional-Sol routing and a read-only installed-Codex configuration probe. Require bounded specification-linked work and canonical saved deliverables; automated quota/interruption control remains an unqualified separate milestone.
+
+### Fixed
+
+- Allow ordinary pedagogical use of “concept” while continuing to reject implementation IDs, graph/state terms and internal output. Preserve the saved mode definition through real-API replay instead of replacing it with an unrelated fallback.
+- Preserve relevant authored method discussion through conversational framing and a closed first-step follow-up, while retaining surrounding task checks. Add EN/FR boundary and exact real-API replay coverage without introducing learner checkpoints.
+- Validate complete numeric equations instead of rejecting the final binary suffix of correct multi-term arithmetic. Keep worked equation rows when a later line asks a question; exact saved Gemma reply and next-answer checks now pass through the real server without inference.
+- Preserve independently earned declared quantities across learner turns using shared task/provenance-scoped evidence for progression and teaching. Add saved comparison replay, partial/disclosure and historical-recovery checks; live qualification remains pending.
+- Bind concise answers to named quantity components, reject hypothetical numeric conclusions as mastery, and preserve active ownership for reused quantity labels. Share bounded cardinal-word provenance and expand L1 checks to typed quantity declarations; broader worded disclosure/provenance qualification remains open.
+- Unify complete-number notation for EN/FR evidence and numeric disclosure, including signed integers, decimals and explicit fractions. Reject unsupported adopted result notation without crediting a numeric prefix. Add cross-consumer checks and a full saved-response replay; live teaching qualification remains separate.
+
+- Enforce declared topic boundaries on EN/FR modal task instructions, including instructions preceding a paraphrased question. Keep explicit topic deferral valid; this closes the observed wrong-step delivery gap without claiming that accumulated learner evidence is repaired.
+
+- Preserve verified partial arithmetic through normalized task forms and private source-witness receipts. Retain counted answers and independent equations in narration, compose checked subtotals without double-counting source entries, and reject stale/copy/ambiguous evidence. Live teaching qualification remains pending.
+
+- Normalize sine-law and trigonometric-ratio declarations in TutorBrief so preferred unified cartridge declarations retain legacy teaching guidance. Reject malformed declared clarification/recovery text at strict ingestion without requiring additional scaffolds or changing cartridge versions.
+
+- Share source-frequency and collection identity across numeric counts, bounded EN/FR word counts and counted numeral groups. Validate the next partial answer against that collection, preserve signs and decimals, and avoid double-counting overlapping forms of the same frequency assertion.
+- Keep separately verified subtotals available in mixed learner answers. Scope tutor group-result claims to their source group and immediate list references to their actual operands, while preserving wrong-frequency, ambiguous-reference and wrong-whole-result checks.
+- Recognize independently volunteered source arithmetic as scoped learner work, retain its witness for later calculations and coverage, and keep copied, negated, conflicting and wrong arithmetic from earning mastery. Permit closed relevant authored-definition questions under existing method/meaning guards without adding a checkpoint.
+- Unify source-list enumeration and flat-addition handling across task ownership and remainder checks. Bind source-defined equal-value/single-occurrence groups and immediate explicit whole-sum references, preserve singleton scope and source witnesses, and reject quoted tasks and incomplete arithmetic prefixes without adding learner checkpoints.
+- Carry source-verified worked subtotals into the next requested calculation without creating learner mastery. Preserve expanded source terms through subsequent composition, reject unsupported or ambiguous references, and pass the current calculation's coverage as non-prescriptive teaching context.
+- Recognize closed requests to add the whole collection so wrong totals receive incorrect-answer guidance. Preserve subset boundaries. Permit a relevant trailing purpose explanation without hiding another downstream task.
+- Retain source-scoped task ownership when a final question refers to a single adopted calculation or explicit numeric list in the explanation. Allow regrouping across authored chunks; reject ambiguous/reported/abandoned operations and prevent coincident subtotals from becoming whole-collection mastery.
+- Check remaining-value lists against verified partial-task operands, including adjacent “We have” lists. Preserve multiplicity and signs, reject missing or duplicated entries, and request clarification when history cannot establish item identity; never infer it from a subtotal or copied answer.
+- Give guard and repetition retries the bounded rejected draft, authoritative teaching context, and actionable feedback; remove the blanket ban on compact teaching representations. Retries remain subject to the same evidence, source and disclosure checks.
+- Separate frequency statements in a formatted representation from the question that follows. Check source-grouping omissions and contradictions against explicit authored additive composition, allow clearly scoped partial groups, and abstain when the source decomposition is ambiguous. Permit adjacent purpose and same-topic method teaching without waiving downstream-task checks.
+- Bind complete source-backed arithmetic and declared whole-quantity teaching tasks instead of matching expression prefixes; preserve partial-answer scope across progression and history, and keep task metadata private. Unverified task answers stay ungraded while independently stated work remains eligible.
+- Distinguish a learner's request to clarify the tutor's wording from a numerical assertion, including mathematical questions and mixed question/work messages. Keep a verified prior operation available for explanation; do not impose an unrelated operation when the tutor's task is unverified.
+- Reject wrong numerical assertions with ordinary result phrasing, adopted quotations and emphatic praise. Use declared tolerances; valid small calculations cannot launder incorrect whole-result claims.
+- Recognize conversationally embedded support requests separately from evidence-bearing work. Align the teaching brief, prompt and recovery guards so uncertainty or a requested representation does not silently revert to a whole-result demand; preserve valid mixed answer/help evidence.
+- Restore source-verified S4Q20 positivity conditions and the original diagram. Distinguish variable isolation from an equivalent setup, and preserve both already-authored substitution routes with explicit structural validation.
+- Repair in progress for the v6.10.2 tutoring regression: retain teaching context through guard repair, separate instructional substeps from whole-concept evidence, and prevent copied tutor corrections and incomplete structural keywords from establishing mastery.
+- Contain failed chat turns transactionally, preserve the learner's input on recoverable errors, and prevent duplicate or stale UI responses from contaminating another activity.
+- Preserve explanations when removing unsupported praise; keep internal validation alternatives out of student-facing text.
+- Replace Tutor View's inferred efficiency/pace approval with factual recorded progress, an explicit unassessed-teaching notice, and precedence for known reply failures.
+- Hydrate Tutor View from its authenticated concept graph; prevent late activity, session, and role responses from replacing the current view, and keep observer notices separate from the scrollable conversation.
+- Supply relevant cartridge-authored explanations to normal LLM turns and scope acknowledgement to verified work. Recognize collective task-setting directives in downstream-topic guards without prescribing one arithmetic expression for every normal turn.
+- Separate valid intermediate teaching from full-concept completion: remove blanket whole-result demands in shared algebra/factorization/cosine-law/cancellation prompt and guard paths while retaining mathematics, disclosure, and repeated-completed-work checks.
+- Recognize complete fractional and naturally labelled quantity claims without crediting an expected number used only as an operand. Keep copied answers non-independent when wording changes or quantity labels contain digits; reject unsafe authored-keyword-prefix fallback for declared structural evidence.
+- Validate complete algebraic reasoning within prose, spoken EN/FR arithmetic, equation chains, and inequality transformations. Preserve required equation forms and exponent precedence; reject incorrect equality chains, compound-label misattribution, and negated claims. L1 now also exercises complete existing lines from authored alternative-method references without changing the evidence threshold or source mathematics.
+- Retain tentative learner mathematics for existing graph validation without treating tutor questions as supplied answers. Exclude copied algebraic expressions from current, pending, and historical evidence, including formatting variants and copies accompanied by unrelated arithmetic; preserve genuinely new transformations.
+- Distinguish equation equivalence from demonstrated expansion or an isolated numerical result. Support complete fractional/approximate quantity chains and active concise fractions while rejecting contradictory claims. Source-check S3Q09's declaration correction and restore its original ABCD diagram and prompt/diagram separation; add no learner checkpoints.
+- Allow relevant cartridge-authored method/meaning discussion without misclassifying it as a downstream-result request. A purpose introduction must lead to a focused current task. Check complete observed replies, preserve Markdown presentation, and continue guarding method bodies, additional tasks, and answer disclosure.
+- Normalize hash-bearing tracked source text consistently across Windows and Unix without changing curated mathematics or historical evidence.
+
+### Verification
+
+- New sustained incident probes expose failures missed by shallow first-step aggregate tests. Live teaching acceptance remains RED; these changes are not yet a qualified Windows candidate.
 
 ## [6.10.2] — 2026-09-05
 

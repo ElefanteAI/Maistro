@@ -664,6 +664,7 @@ function cartridgeLocaleFellBack(cart, locale = DEFAULT_LOCALE) {
 
 // ── Session store (in-memory) ────────────────────────────────
 const sessions = new Map();
+const activeChatTurns = new Set();
 const SESSION_INSIGHTS_ENABLED = process.env.MAESTRO_SESSION_INSIGHTS_ENABLED !== 'false';
 const SESSION_INSIGHT_DIR = process.env.MAESTRO_SESSION_INSIGHT_DIR
   || join(__dirname, 'data', 'session-insights');
@@ -2168,6 +2169,7 @@ app.get('/api/cartridge/:id/tutor', requireTutorAuth, (req, res) => {
       first_question: r(cart.conversation_anchors?.novice_scaffold?.first_question) || null,
     },
     recovery_scaffold: r(cart.conversation_anchors?.recovery_scaffold) || null,
+    concept_order: [...(cart.concept_order || Object.keys(cart.concepts || {}))],
     concepts,
     meta: {
       locale,
@@ -2292,105 +2294,188 @@ function finalizeProportionRepliesForTurn({
   });
 }
 
-// Chat endpoint
-app.post('/api/chat', async (req, res) => {
-  const {
-    cartridge_id,
-    message,
-    session_id = 'default',
-    student_id = null,
-    student_label = null,
-  } = req.body;
-  if (!cartridge_id || !message) {
-    return res.status(400).json({ error: 'cartridge_id and message required' });
-  }
+const CHAT_TURN_ERRORS = {
+  tutor_turn_failed: {
+    en: 'The tutor could not finish this reply. Your earlier progress is saved. Please try again.',
+    fr: 'Le tuteur n’a pas pu terminer cette réponse. Tes progrès précédents sont conservés. Réessaie.',
+  },
+  turn_in_progress: {
+    en: 'The tutor is still working on your previous message. Please wait, then try again.',
+    fr: 'Le tuteur prépare encore la réponse à ton message précédent. Patiente, puis réessaie.',
+  },
+  session_changed: {
+    en: 'This activity changed while the tutor was replying. Please continue from the current activity.',
+    fr: 'Cette activité a changé pendant la préparation de la réponse. Continue à partir de l’activité actuelle.',
+  },
+};
 
-  const locale = resolveLocaleOrSend400(req, res);
-  if (!locale) return;
-  if (rejectProductionTutorUnavailable(req, res, locale)) return;
+function logChatTurnFailure(error) {
+  // Reporting must not turn an already-contained turn failure into a second
+  // rejected Express 4 handler (including errors with throwing accessors).
+  try { console.error('[MAESTRO] Chat turn failed:', error); } catch {}
+}
 
-  const cart = getProductionCartridge(cartridge_id);
-  if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
-  const session = getSession(session_id, cartridge_id);
-  applySessionIdentity(session, {
-    sessionId: session_id,
-    cartridgeId: cartridge_id,
-    studentId: student_id,
-    studentLabel: student_label,
-  });
-  if (session.paused) {
-    return res.status(423).json({
-      error: 'Session paused by tutor',
-      paused: true,
-      concept_states: session.conceptStates,
-      lit_count: session.litCount,
-      total_concepts: session.totalConcepts,
-      analytics: buildSessionAnalytics(session, cart, locale),
+function sendChatTurnError(res, locale, code = 'tutor_turn_failed', status = 503) {
+  try {
+    if (res.headersSent || res.destroyed) return;
+    return res.status(status).json({
+      error: code,
+      message: pick(CHAT_TURN_ERRORS[code], locale).value,
+      recoverable: true,
+      meta: { locale },
     });
+  } catch (error) {
+    logChatTurnFailure(error);
+    // A broken/disconnected response cannot receive another JSON error.
+    try { res.destroy(); } catch {}
   }
-  const fellBack = cartridgeLocaleFellBack(cart, locale);
-  const litAtTurnStart = session.litCount;
-  const wasAllLitAtTurnStart = session.litCount === session.totalConcepts;
-  const [targetIdAtTurnStart] = getNextBlockedConcept(cart, session);
-  session._idleStuckCounted = false;
-  const turnGraphDelta = [];
+}
 
-  return runChatTurn({
-    req,
-    res,
-    cart,
-    session,
-    message,
-    locale,
-    sessionId: session_id,
-    cartridgeId: cartridge_id,
-    fellBack,
-    litAtTurnStart,
-    wasAllLitAtTurnStart,
-    targetIdAtTurnStart,
-    turnGraphDelta,
-    flags: {
-      useAffectRouting: USE_AFFECT_ROUTING,
-    },
-    deps: {
-      getNextBlockedConcept,
-      buildLocalTutorReply,
-      enforcePreMasteryCompletionBoundary,
-      redactPreMasteryLeakage,
-      getTutorClient,
-      recordSessionTurn,
-      persistSessionInsightSnapshot,
-      buildTutorMeta,
-      buildSessionAnalytics,
-      ensureOrchestratorFlags,
-      sendStudentTurnResponse,
-      bumpStuckCount,
-      syncStuckCounters,
-      buildQuitClose,
-      buildDistressReply,
-      buildDistressScaffoldReply,
-      buildEpistemicRepairReply,
-      findDirectClarificationReply,
-      buildMcPickRepair,
-      recordEngagementInsight,
-      isPromptInjection,
-      buildIdleAwareLocalFallback,
-      conceptRecoveryScaffold,
-      getStuckCount,
-      isTutorLLMAvailable,
-      buildCompletionOptions,
-      llmRequestOptions,
-      normalizeTokenUsage,
-      recordProviderSuccess,
-      recordProviderFailure,
-      stripConceptEval,
-      cleanLLMResponse: cleanLlmResponse,
-      isUnusableTutorReply,
-      localMaxTokens,
-      runPostAdvanceInterceptors: runPostAdvanceInterceptorsForTurn,
-      finalizeProportionReplies: finalizeProportionRepliesForTurn,
-    },
-  });
+// Chat endpoint. Keep draft evidence private until the complete response has
+// passed finalization, response-plane shaping and JSON serialization.
+app.post('/api/chat', async (req, res) => {
+  let locale = DEFAULT_LOCALE;
+  let lockedKey = null;
+  try {
+    const {
+      cartridge_id,
+      message,
+      session_id = 'default',
+      student_id = null,
+      student_label = null,
+    } = req.body || {};
+    if (!cartridge_id || !message) {
+      return res.status(400).json({ error: 'cartridge_id and message required' });
+    }
+
+    locale = resolveLocaleOrSend400(req, res);
+    if (!locale) return;
+    if (rejectProductionTutorUnavailable(req, res, locale)) return;
+
+    const cart = getProductionCartridge(cartridge_id);
+    if (!cart) return res.status(404).json({ error: 'Cartridge not found' });
+    const key = sessionKey(session_id, cartridge_id);
+    if (activeChatTurns.has(key)) return sendChatTurnError(res, locale, 'turn_in_progress', 409);
+    const committedSession = getSession(session_id, cartridge_id);
+    activeChatTurns.add(key);
+    lockedKey = key;
+    const session = structuredClone(committedSession);
+    applySessionIdentity(session, {
+      sessionId: session_id,
+      cartridgeId: cartridge_id,
+      studentId: student_id,
+      studentLabel: student_label,
+    });
+    if (session.paused) {
+      return res.status(423).json({
+        error: 'Session paused by tutor',
+        paused: true,
+        concept_states: session.conceptStates,
+        lit_count: session.litCount,
+        total_concepts: session.totalConcepts,
+        analytics: buildSessionAnalytics(session, cart, locale),
+      });
+    }
+    const fellBack = cartridgeLocaleFellBack(cart, locale);
+    const litAtTurnStart = session.litCount;
+    const wasAllLitAtTurnStart = session.litCount === session.totalConcepts;
+    const [targetIdAtTurnStart] = getNextBlockedConcept(cart, session);
+    session._idleStuckCounted = false;
+    const turnGraphDelta = [];
+    let serializedResponse = null;
+    const stagedResponse = {
+      json(payload) {
+        if (serializedResponse !== null) throw new Error('Chat turn emitted more than one response');
+        serializedResponse = JSON.stringify(payload);
+        return this;
+      },
+    };
+
+    await runChatTurn({
+      req,
+      res: stagedResponse,
+      cart,
+      session,
+      message,
+      locale,
+      sessionId: session_id,
+      cartridgeId: cartridge_id,
+      fellBack,
+      litAtTurnStart,
+      wasAllLitAtTurnStart,
+      targetIdAtTurnStart,
+      turnGraphDelta,
+      flags: {
+        useAffectRouting: USE_AFFECT_ROUTING,
+      },
+      deps: {
+        getNextBlockedConcept,
+        buildLocalTutorReply,
+        enforcePreMasteryCompletionBoundary,
+        redactPreMasteryLeakage,
+        getTutorClient,
+        recordSessionTurn,
+        // emitTurnBundle normally persists before building/shaping its response.
+        // Delay that side effect until the entire draft has been accepted.
+        persistSessionInsightSnapshot: async () => null,
+        buildTutorMeta,
+        buildSessionAnalytics,
+        ensureOrchestratorFlags,
+        sendStudentTurnResponse,
+        bumpStuckCount,
+        syncStuckCounters,
+        buildQuitClose,
+        buildDistressReply,
+        buildDistressScaffoldReply,
+        buildEpistemicRepairReply,
+        findDirectClarificationReply,
+        buildMcPickRepair,
+        recordEngagementInsight,
+        isPromptInjection,
+        buildIdleAwareLocalFallback,
+        conceptRecoveryScaffold,
+        getStuckCount,
+        isTutorLLMAvailable,
+        buildCompletionOptions,
+        llmRequestOptions,
+        normalizeTokenUsage,
+        recordProviderSuccess,
+        recordProviderFailure,
+        stripConceptEval,
+        cleanLLMResponse: cleanLlmResponse,
+        isUnusableTutorReply,
+        localMaxTokens,
+        runPostAdvanceInterceptors: runPostAdvanceInterceptorsForTurn,
+        finalizeProportionReplies: finalizeProportionRepliesForTurn,
+      },
+    });
+    if (typeof serializedResponse !== 'string') throw new Error('Chat turn did not emit a response');
+    if (getExistingSession(session_id, cartridge_id) !== committedSession) {
+      return sendChatTurnError(res, locale, 'session_changed', 409);
+    }
+    // Tutor actions may arrive while the model is running. They are independent
+    // of student evidence and must survive publication of the completed draft.
+    session.paused = committedSession.paused;
+    session.tutorNote = committedSession.tutorNote;
+    sessions.set(key, session);
+    // Snapshot storage is best-effort for an accepted turn; its own failure must
+    // neither reject the valid reply nor trigger a second pedagogical fallback.
+    try {
+      await persistSessionInsightSnapshot(
+        session, cart, locale, session_id, cartridge_id,
+        session.litCount === session.totalConcepts ? 'session_complete' : 'session_progress',
+      );
+    } catch (error) {
+      session.insightSnapshotStatus = 'failed';
+      logChatTurnFailure(error);
+    }
+    return res.type('json').send(serializedResponse);
+  } catch (error) {
+    logChatTurnFailure(error);
+    return sendChatTurnError(res, locale);
+  } finally {
+    if (lockedKey !== null) activeChatTurns.delete(lockedKey);
+  }
 });
 
 // Start a new session (sends intro_hook)

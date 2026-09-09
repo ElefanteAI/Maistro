@@ -418,6 +418,11 @@
         },
         "feedback_if_wrong": "The total of all 15 values is 234."
       },
+      "source_collection": {
+        "operation": "sum",
+        "source_field": "problem_text",
+        "values": [10, 12, 14, 14, 14, 15, 15, 15, 15, 16, 18, 18, 19, 19, 20]
+      },
       "evidence_requires_numeric": true,
       "prompt_boundary": {
         "blocked_terms": {
@@ -523,23 +528,15 @@
         "computes_mean_sum"
       ],
       "state": "UNLIT",
-      "numeric_validation": {
-        "expected": 15.6,
-        "tolerance": 0,
-        "required_keyword_groups": [
-          [
-            "mean",
-            "moyenne"
-          ],
-          [
-            "median is 15",
-            "median = 15",
-            "médiane est 15",
-            "médiane = 15"
+      "evidence_validations": [
+        {
+          "type": "quantity_claims",
+          "claims": [
+            { "aliases": ["mean", "moyenne"], "expected": 15.6, "tolerance": 0 },
+            { "aliases": ["median", "médiane"], "expected": 15, "tolerance": 0 }
           ]
-        ],
-        "feedback_if_wrong": "The mean is 234 ÷ 15 = 15.6; the median is 15."
-      },
+        }
+      ],
       "evidence_requires_numeric": true,
       "prompt_boundary": {
         "blocked_terms": {

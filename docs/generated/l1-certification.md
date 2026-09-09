@@ -7,7 +7,7 @@
 
 | Cartridge | Concepts | Positive/negative | Equivalent forms | Keyword boundaries | Numeric boundaries | Regex boundaries | Contradiction | Status |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| s3q01 | 7 | 14/14 | 14/14 | 14/14 | 4 | 1 | Option A is the answer. | PASS |
+| s3q01 | 7 | 14/14 | 14/14 | 14/14 | 5 | 1 | Option A is the answer. | PASS |
 | s3q02 | 9 | 18/18 | 18/18 | 18/18 | 0 | 1 | Option A is the answer. | PASS |
 | s3q03 | 5 | 10/10 | 10/10 | 10/10 | 0 | 1 | Option A is the answer. | PASS |
 | s3q04 | 5 | 10/10 | 10/10 | 10/10 | 2 | 1 | Option B is the answer. | PASS |
@@ -15,17 +15,17 @@
 | s3q06 | 4 | 8/8 | 8/8 | 8/8 | 0 | 1 | Option B is the answer. | PASS |
 | s3q07 | 6 | 12/12 | 12/12 | 12/12 | 1 | 1 | Option A is the answer. | PASS |
 | s3q08 | 5 | 10/10 | 10/10 | 10/10 | 0 | 1 | Option A is the answer. | PASS |
-| s3q09 | 7 | 14/14 | 14/14 | 14/14 | 1 | 0 | The final answer is 999999. | PASS |
+| s3q09 | 7 | 14/14 | 14/14 | 14/14 | 2 | 0 | The final answer is 999999. | PASS |
 | s3q10 | 5 | 10/10 | 10/10 | 10/10 | 0 | 0 | The final answer is 999999. | PASS |
 | s3q11 | 5 | 10/10 | 10/10 | 10/10 | 3 | 0 | Option B is the answer. | PASS |
 | s3q12 | 7 | 14/14 | 14/14 | 14/14 | 0 | 0 | The final answer is 999999. | PASS |
-| s3q13 | 5 | 10/10 | 10/10 | 10/10 | 1 | 0 | The final answer is 999999. | PASS |
+| s3q13 | 5 | 10/10 | 10/10 | 10/10 | 6 | 0 | The final answer is 999999. | PASS |
 | s3q14 | 7 | 14/14 | 14/14 | 14/14 | 0 | 0 | The final answer is 999999. | PASS |
 | s3q15 | 5 | 10/10 | 10/10 | 10/10 | 2 | 0 | The final answer is 999999. | PASS |
-| s3q16 | 6 | 12/12 | 12/12 | 12/12 | 1 | 0 | The final answer is 999999. | PASS |
+| s3q16 | 6 | 12/12 | 12/12 | 12/12 | 6 | 0 | The final answer is 999999. | PASS |
 | s3q17 | 6 | 12/12 | 12/12 | 12/12 | 2 | 0 | The final answer is 999999. | PASS |
 | s3q18 | 13 | 26/26 | 26/26 | 26/26 | 0 | 0 | The final answer is 999999. | PASS |
-| s3q19 | 16 | 32/32 | 32/32 | 32/32 | 2 | 0 | The final answer is 999999. | PASS |
+| s3q19 | 16 | 32/32 | 32/32 | 32/32 | 4 | 0 | The final answer is 999999. | PASS |
 | s3q20 | 6 | 12/12 | 12/12 | 12/12 | 3 | 0 | The final answer is 999999. | PASS |
 | s4q01 | 7 | 14/14 | 14/14 | 14/14 | 0 | 1 | Option B is the answer. | PASS |
 | s4q02 | 4 | 8/8 | 8/8 | 8/8 | 0 | 1 | Option A is the answer. | PASS |
@@ -40,17 +40,17 @@
 | s4q11 | 6 | 12/12 | 12/12 | 12/12 | 3 | 2 | The final answer is 999999. | PASS |
 | s4q12 | 6 | 12/12 | 12/12 | 12/12 | 4 | 0 | The final answer is 999999. | PASS |
 | s4q13 | 8 | 16/16 | 16/16 | 16/16 | 0 | 0 | The final answer is 999999. | PASS |
-| s4q14 | 8 | 16/16 | 16/16 | 16/16 | 2 | 0 | The final answer is 999999. | PASS |
+| s4q14 | 8 | 16/16 | 16/16 | 16/16 | 3 | 0 | The final answer is 999999. | PASS |
 | s4q15 | 6 | 12/12 | 12/12 | 12/12 | 1 | 0 | Option B is the answer. | PASS |
 | s4q16 | 7 | 14/14 | 14/14 | 14/14 | 1 | 0 | The final answer is 999999. | PASS |
 | s4q17 | 9 | 18/18 | 18/18 | 18/18 | 6 | 0 | The final answer is 999999. | PASS |
 | s4q18 | 9 | 18/18 | 18/18 | 18/18 | 7 | 0 | The final answer is 999999. | PASS |
 | s4q19 | 7 | 14/14 | 14/14 | 14/14 | 2 | 0 | The final answer is 999999. | PASS |
 | s4q20 | 7 | 14/14 | 14/14 | 14/14 | 0 | 0 | The final answer is 999999. | PASS |
-| s4q21 | 10 | 20/20 | 20/20 | 20/20 | 2 | 0 | The final answer is 999999. | PASS |
+| s4q21 | 10 | 20/20 | 20/20 | 20/20 | 3 | 0 | The final answer is 999999. | PASS |
 | s4q22 | 5 | 10/10 | 10/10 | 10/10 | 0 | 0 | The final answer is 999999. | PASS |
 | s4q23 | 5 | 10/10 | 10/10 | 10/10 | 1 | 0 | The final answer is 999999. | PASS |
 | s4q24 | 9 | 18/18 | 18/18 | 18/18 | 1 | 0 | The final answer is 999999. | PASS |
-| s4q25 | 7 | 14/14 | 14/14 | 14/14 | 1 | 0 | The final answer is 999999. | PASS |
+| s4q25 | 7 | 14/14 | 14/14 | 14/14 | 5 | 0 | The final answer is 999999. | PASS |
 | s4q26 | 10 | 20/20 | 20/20 | 20/20 | 1 | 0 | The final answer is 999999. | PASS |
 | s4q27 | 7 | 14/14 | 14/14 | 14/14 | 0 | 0 | The final answer is 999999. | PASS |

@@ -1,0 +1,92 @@
+{
+  "kind": "offline_comparison_guard_replay",
+  "generated_at": "2026-09-09T00:05:56.810Z",
+  "runtime_sha256": "81a382c5c40f662f91785d35466d7cae19e23927198616587124087dccf68f0b",
+  "scope": "Current guard with reconstructed blocked-step fixture and five recorded visible history messages; not full server replay or teaching approval.",
+  "source_trace": "student-engine/results/live-learning/provider-trace-5cd25d91-8a8f-4d8e-b87e-290b7c8b3a87.json",
+  "session_unchanged": true,
+  "results": [
+    {
+      "path": "student-engine/results/live-learning/comparison-gemma-grouping-2026-09-08.json",
+      "sha256": "cdf76ccd6abb850a43e321b6738ac45f0f1a7c9a4945bacd249424c99e96a2cc",
+      "reply": " You are right to point that out! We can group the repeated values to simplify the addition.\n\n We have:\n 14 appears 3 times\n 15 appears 4 times\n\n So, we can rewrite the sum as:\n (10 + 12 + 14 + 14 + 14) + (15 + 15 + 15 + 15 + 16) + (18 + 18 + 19 + 19 + 20)\n\n Let's calculate the sum of each group:\n 10 + 12 + 14 + 14 + 14 = 64\n 15 + 15 + 15 + 15 + 16 = 76\n 18 + 18 + 19 + 19 + 20 = 94\n\n Now, add these sums together:\n 64 + 76 + 94 = 234\n\n What is the **mean** of this data set?",
+      "verdict": {
+        "allow": false,
+        "failures": [
+          {
+            "code": "student_contract_bad_arithmetic",
+            "severity": "critical"
+          },
+          {
+            "code": "premature_numeric_affirmation",
+            "concept_id": "computes_mean_sum",
+            "expected": 234,
+            "severity": "critical"
+          },
+          {
+            "code": "unverified_task_answer_judgment",
+            "concept_id": "computes_mean_sum",
+            "severity": "critical"
+          },
+          {
+            "code": "premature_downstream_prompt",
+            "concept_id": "computes_mean_sum",
+            "severity": "critical"
+          },
+          {
+            "code": "blocked_active_step_answer_reveal",
+            "concept_id": "computes_mean_sum",
+            "severity": "critical"
+          }
+        ]
+      }
+    },
+    {
+      "path": "student-engine/results/live-learning/comparison-gemma-repair-2026-09-08.json",
+      "sha256": "05118141475dd9c073c12a938762730d667b88407f8af1ca4dbfec22f58b8225",
+      "reply": " You're right, it does look like one long addition! Let's break down the repeated values into separate groups to simplify the calculation.\n\n We have:\n - 14 appears 3 times\n - 15 appears 4 times\n - 16 appears 1 time\n - 18 appears 2 times\n - 19 appears 2 times\n - 20 appears 1 time\n\n If we add these groups together, what is the total sum?",
+      "verdict": {
+        "allow": false,
+        "failures": [
+          {
+            "code": "unverified_task_answer_judgment",
+            "concept_id": "computes_mean_sum",
+            "severity": "critical"
+          },
+          {
+            "code": "incomplete_source_grouping",
+            "concept_id": "computes_mean_sum",
+            "missing_values": [
+              10,
+              12
+            ],
+            "severity": "critical"
+          }
+        ]
+      }
+    },
+    {
+      "path": "student-engine/results/live-learning/comparison-llama-grouping-2026-09-08.json",
+      "sha256": "b91b66248f1f08c4a048613066acf891756408538deab6b9c504ff563c296317",
+      "reply": "Let's group the repeated values by their actual values, not just counting them. For example, we can group the three 14s together as one sum, the four 15s together as another sum, and so on.",
+      "verdict": {
+        "allow": false,
+        "failures": [
+          {
+            "code": "premastery_reply_without_question",
+            "severity": "critical"
+          }
+        ]
+      }
+    },
+    {
+      "path": "student-engine/results/live-learning/comparison-llama-repair-2026-09-08.json",
+      "sha256": "572b3f4adefe014773598deb9ba9c3231b065453905fc19d11ff79f5712f8416",
+      "reply": "Let's group the repeated values by their actual values, not just the count. For example, we can group the 14s together, the 15s together, and so on. What is the sum of the 14s?",
+      "verdict": {
+        "allow": true,
+        "failures": []
+      }
+    }
+  ]
+}

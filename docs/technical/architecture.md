@@ -14,7 +14,7 @@ MAESTRO is a **Socratic math tutor**. It guides students through a cartridge-def
 Every tutoring session follows this flow:
 
 ```
-Introduction  →  Guided Exploration  →  All Concepts Mastered  →  Reflection  →  Complete
+Introduction  →  Guided Exploration  →  Demonstrated Concept Work  →  Complete
 ```
 
 1. **Introduction** — The tutor introduces the problem and asks one opening question. It never names the solving strategy ("today we'll use the Pythagorean theorem") — that would collapse the problem before the student has thought about it.
@@ -27,6 +27,14 @@ Introduction  →  Guided Exploration  →  All Concepts Mastered  →  Reflecti
 3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, marks the session complete, and invites the student to move on. If a cloud LLM reply was drafted from the old blocked state but the student's latest message lights every concept, the server replaces that stale reply with the deterministic completion response.
 
 4. **Complete** — The student chooses a contextual next action: another activity, the next activity in the topic when available, or the next level only at its catalog boundary.
+
+Understanding is demonstrated within the problem's resolution: valid setup, application, correction, and conclusions provide the authored evidence. A concept graph is a teaching map, not one compulsory question per node. Do not add automatic restatement or “explain in your own words” checkpoints, repeat already-proven work, or require a separate reflection interview to finish. Explanations and smaller tasks respond to a learner's difficulty; they are not mandatory detours for every learner.
+
+The size of a teaching question is distinct from the evidence needed to complete a concept. A source-valid algebra operation, factor selection, or cancellation can be useful before a complete result is available. The reply guard must not veto such a move solely for being smaller than the whole step. Mathematical validity, answer disclosure, active-topic scope, and already-demonstrated work remain separate checks; allowing a tutor question never grants learner evidence.
+
+A relevant cartridge-authored method or meaning may be discussed before its numerical result is earned. The downstream-topic guard distinguishes that teaching framing from a request to calculate the later result. Topic authority remains in the cartridge's clarification declarations and active/learner context; any method body or additional task is still scanned, and numerical disclosure is not exempted. This bounded language check permits teaching choices; it does not require a recall question or certify arbitrary prose as mathematically true.
+
+Tentative mathematical work can be evidence even when the learner asks whether it is right. The graph's learner-candidate path retains that proposed work for complete validation; direct requests for an explanation or definition remain evidence-neutral. Tutor questions are not treated as supplied answers. Provenance excludes copied numbers, equations, and syntax-equivalent expressions before current, pending, or historical advancement; unrelated extra arithmetic cannot make a copied expression independent. A genuinely new transformation remains eligible. This is bounded provenance checking, not a general claim to detect semantic copying or certify deep understanding from any correct answer.
 
 ---
 
@@ -68,7 +76,7 @@ When a concept lights up, its dependents immediately become active. If a student
 
 ## The Understanding Evaluation System
 
-MAESTRO uses deterministic evidence checks plus optional LLM judging to detect understanding. **All eligible checks run on every message. Any valid path can advance a concept unless that concept requires deterministic evidence.**
+The shipped chat pipeline uses server-owned evidence checks to detect demonstrated understanding. Eligible evidence paths are evaluated against the cartridge's declarations and dependencies; normal LLM replies do not judge or authorize concept advancement.
 
 ### Evidence (structural/shared-lib first)
 
@@ -84,7 +92,7 @@ Keywords are legacy fallback only. The production direction is spec-driven struc
 
 See "Earned Evidence Rule" below for how lit concepts make their values/expressions available to the tutor without redaction.
 
-Misconceptions and numeric/validation patterns are deterministic. LLM is additive.
+Misconceptions and numeric/validation patterns are deterministic. The LLM supplies tutoring language, not additional mastery evidence.
 
 ### 2. Numeric Validation and Validation Patterns *(always on when configured)*
 
@@ -203,7 +211,7 @@ The guided interface contract is shown below. Its current implementation and ver
 | **Isolated interaction planes** | Student controls, authenticated Tutor observation, and Developer/provider diagnostics remain separate even though the SPA hosts them |
 | **LLM-primary, server-governed delivery** | Local Ollama writes normal tutoring turns; deterministic graph updates and guards decide what is valid and visible |
 | **Multi-provider runtime** | Explicit tutor profiles support cloud providers for development comparison and controlled proof |
-| **Guarded additive evaluation** | Deterministic evidence and LLM judging can both light concepts, but concept-specific hard guards can require deterministic evidence for synthesis steps before credit is applied |
+| **Server-owned evidence evaluation** | Authored evidence and shared validators govern every transition; model output cannot create mastery or pending evidence |
 
 ---
 

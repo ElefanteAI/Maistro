@@ -438,6 +438,7 @@
       }
 
       .main {
+        min-width: 0;
         padding: 10px 12px 12px;
         display: grid;
         gap: var(--workspace-gap);
@@ -1253,10 +1254,12 @@
       }
       .kpi-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
         gap: 6px;
       }
       .kpi-stat {
+        min-width: 0;
+        overflow-wrap: anywhere;
         text-align: center;
         padding: 7px 5px;
         border-radius: 6px;
@@ -1575,12 +1578,13 @@
       /* ── Chat Polish ── */
       .chat-card {
         display: grid;
-        grid-template-rows: auto minmax(0, 1fr) auto auto;
+        grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
         font-size: 15px;
         border-top: 3px solid rgba(199, 154, 43, 0.38);
       }
 
       .chat-card-header {
+        grid-row: 1;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -2307,8 +2311,19 @@
         line-height: 1.45;
       }
       body.tutor-view .tutor-observer-note { display: block; }
+      .chat-card .tutor-observer-note { grid-row: 2; }
+      .chat-card .degraded-banner { grid-row: 3; }
+      .chat-card .chat-log { grid-row: 4; }
+      .chat-card .affordance-row { grid-row: 5; }
+      .chat-card .composer { grid-row: 6; }
       body.tutor-view .chat-card .composer,
       body.tutor-view .chat-card .affordance-row { display: none; }
+
+      @media (min-width: 1181px) {
+        body.tutor-view .workspace-grid {
+          grid-template-columns: minmax(0, 0.44fr) minmax(0, 0.56fr);
+        }
+      }
 
       .activity-library-backdrop {
         position: fixed;
@@ -3415,6 +3430,7 @@
         activityLibraryReturnFocus: null,
         returnToLibraryAfterGuide: false,
         tutorView: false,
+        tutorViewEpoch: 0,
         studentDeploy: (function () {
           return new URLSearchParams(window.location.search).get('dev') !== '1';
         })(),
@@ -3442,6 +3458,9 @@
         tutorAuthRequired: false,
         sessionTurns: 0,
         studentHasResponded: false,
+        sending: false,
+        questionLoading: false,
+        messageDrafts: new Map(),
         staleTurns: 0,
         sessionAnalytics: null,
         sessionEvents: [],
@@ -3806,7 +3825,7 @@
       function hasActiveStudentWork() {
         if (state.tutorView || state.isPartner) return false;
         const turns = Number(state.sessionAnalytics?.turns?.student || 0);
-        return Boolean(state.currentId && (state.studentHasResponded || turns > 0) && !state.nextQuestionShown);
+        return Boolean(state.currentId && (state.studentHasResponded || state.sending || els.messageInput.value.trim() || turns > 0) && !state.nextQuestionShown);
       }
 
       async function requestActivityChange(id) {
@@ -3844,6 +3863,8 @@
       }
 
       function setQuestionLoading(loading) {
+        state.questionLoading = loading;
+        updatePauseUI();
         els.questionSelect?.classList.toggle('is-loading', loading);
         els.sessionBar?.classList.toggle('is-loading-question', loading);
         if (loading && state.isPartner && !state.currentCartridge) {
@@ -4006,13 +4027,14 @@
 
         const analytics = state.sessionAnalytics;
         const pendingCount = analytics?.mastery?.pending_evidence_count ?? 0;
-        const order = state.currentCartridge.concept_order || [];
-        const concepts = state.currentCartridge.concepts || {};
+        const model = state.tutorView ? state.tutorSupport : state.currentCartridge;
+        const order = model?.concept_order || [];
+        const concepts = model?.concepts || {};
         const blocked = order.filter(id => state.conceptStates[id] === 'BLOCKED');
         const unlit = order.filter(id => state.conceptStates[id] === 'UNLIT');
         const lit = order.filter(id => state.conceptStates[id] === 'LIT');
 
-        if (blocked.length) {
+        if (blocked.length || analytics?.mastery?.active_concept_id) {
           const activeId = analytics?.mastery?.active_concept_id || blocked[0];
           const active = concepts[activeId] || concepts[blocked[0]];
           const activeDesc = analytics?.mastery?.active_concept_description
@@ -4036,6 +4058,13 @@
             count: lit.length,
             part_word: lit.length === 1 ? t('tracker.part_singular') : t('tracker.part_plural'),
           });
+          return;
+        }
+
+        if (analytics?.mastery?.completed !== true && (!order.length || lit.length !== order.length)) {
+          els.focusChip.textContent = t('sidebar.loading');
+          els.focusTitle.textContent = t('sidebar.loading');
+          els.focusCopy.textContent = t('tracker.focus_default');
           return;
         }
 
@@ -4268,8 +4297,9 @@
 
       function renderConceptListInto(container) {
         if (!container) return;
-        const order = state.currentCartridge?.concept_order || [];
-        const concepts = state.currentCartridge?.concepts || {};
+        const model = state.tutorView ? state.tutorSupport : state.currentCartridge;
+        const order = model?.concept_order || [];
+        const concepts = model?.concepts || {};
         const prevStates = state._prevConceptStates || {};
         const existingCards = container.querySelectorAll('.concept');
         const needsRebuild = existingCards.length !== order.length;
@@ -4417,7 +4447,7 @@
           btn.className = 'affordance-chip';
           btn.textContent = item.label || item.payload || '';
           btn.addEventListener('click', () => {
-            if (!item.payload || state.paused) return;
+            if (!item.payload || state.paused || state.tutorView || state.sending || state.questionLoading) return;
             els.messageInput.value = item.payload;
             sendMessage();
           });
@@ -4545,12 +4575,16 @@
         state.tutorToken = '';
         state.tutorAuthenticated = false;
         state.tutorView = false;
+        state.tutorViewEpoch = (state.tutorViewEpoch || 0) + 1;
+        state.tutorSupport = null;
+        state.tutorViewIntent = (state.tutorViewIntent || 0) + 1;
         try { sessionStorage.removeItem('maestro.tutor_token'); } catch (_err) {}
         document.body.classList.remove('local-owner', 'tutor-view');
         document.querySelectorAll('.view-toggle-option').forEach(button => {
           button.classList.toggle('active', button.dataset.view === 'student');
         });
         updatePauseUI();
+        renderConcepts();
         renderActivityLibrary();
       }
 
@@ -4638,13 +4672,35 @@
             }
           } catch { /* leave body untouched */ }
         }
-        const response = await fetch(finalUrl, opts);
-        const data = await response.json();
+        let response;
+        try {
+          response = await fetch(finalUrl, opts);
+        } catch (cause) {
+          const error = new Error(t('errors.connection_failed'));
+          error.networkError = true;
+          error.cause = cause;
+          throw error;
+        }
+        let data;
+        try {
+          data = await response.json();
+        } catch (cause) {
+          const error = new Error(t('errors.reply_unconfirmed'));
+          error.replyUnconfirmed = true;
+          error.cause = cause;
+          throw error;
+        }
         if (response.status === 401 && retryAuth && isTutorApiUrl(url)) {
           clearTutorAuthentication();
         }
         if (!response.ok) {
-          throw new Error(data.detail || data.error || 'Request failed');
+          const userMessage = typeof data.message === 'string' ? data.message : null;
+          const error = new Error(userMessage || data.detail || data.error || t('errors.send_failed'));
+          error.status = response.status;
+          error.code = data.error;
+          error.recoverable = data.recoverable === true;
+          error.userMessage = userMessage;
+          throw error;
         }
         return data;
       }
@@ -4986,6 +5042,10 @@
 
       async function startQuestion(id, options = {}) {
         const myToken = ++_activeRequestToken;
+        if (state.currentId && els.messageInput.value.trim()) {
+          state.messageDrafts.set(`${state.sessionId}:${state.currentId}`, els.messageInput.value);
+        }
+        state.sending = false;
         const activity = findActivity(id);
         if (activity) {
           state.currentLevel = activity.level;
@@ -5003,6 +5063,7 @@
         state._prevConceptStates = {};
         const savedSessionId = options.forceNew ? null : getSavedSessionId(id);
         state.sessionId = options.sessionId || savedSessionId || `session-${Date.now()}`;
+        els.messageInput.value = state.messageDrafts.get(`${state.sessionId}:${id}`) || '';
         saveSessionId(id, state.sessionId);
         updateSessionUrl(id, state.sessionId);
         state.paused = false;
@@ -5151,15 +5212,18 @@
       }
 
       async function sendMessage() {
+        const draft = els.messageInput.value;
         const text = els.messageInput.value.trim();
         if (!text || !state.currentId) return;
-        if (state.paused || state.tutorView) return;
+        if (state.paused || state.tutorView || state.sending || state.questionLoading) return;
+        const myToken = _activeRequestToken;
+        const draftKey = `${state.sessionId}:${state.currentId}`;
         const previousLit = state.lastLitCount || 0;
+        let accepted = false;
 
-        appendMessage('user', text);
-        state.studentHasResponded = true;
-        els.messageInput.value = '';
-        els.sendBtn.disabled = true;
+        state.messageDrafts.set(draftKey, draft);
+        state.sending = true;
+        updatePauseUI();
         showTypingIndicator();
 
         try {
@@ -5175,6 +5239,12 @@
             }),
           });
 
+          if (state.messageDrafts.get(draftKey) === draft) state.messageDrafts.delete(draftKey);
+          if (myToken !== _activeRequestToken) return;
+          accepted = true;
+          els.messageInput.value = '';
+          state.studentHasResponded = true;
+          appendMessage('user', text);
           if (data.concept_states) state.conceptStates = data.concept_states;
           if (data.analytics) state.sessionAnalytics = data.analytics;
           state.lastTurnDesync = data.coherence?.progress_reply_aligned === false
@@ -5215,11 +5285,24 @@
             if (state.trackerTab === 'history') loadSessionHistory();
           }
         } catch (error) {
-          hideTypingIndicator();
-          appendMessage('assistant', t('errors.request_failed_with_reason', { reason: error.message }));
+          if (myToken !== _activeRequestToken) return;
+          if (!accepted) els.messageInput.value = draft;
+          const notice = accepted
+            ? t('errors.reply_display_failed')
+            : error.networkError
+              ? t('errors.connection_failed')
+              : error.replyUnconfirmed
+                ? t('errors.reply_unconfirmed')
+                : error.userMessage || t('errors.send_failed');
+          // Operational failures are notices, not accepted tutor turns.
+          appendMessage('tip', notice);
         } finally {
-          els.sendBtn.disabled = state.paused || state.tutorView;
-          if (!state.paused && !state.tutorView) els.messageInput.focus();
+          if (myToken === _activeRequestToken) {
+            state.sending = false;
+            hideTypingIndicator();
+            updatePauseUI();
+            if (!state.paused && !state.tutorView && !state.questionLoading) els.messageInput.focus();
+          }
         }
       }
 
@@ -5429,7 +5512,8 @@
       function getActiveConceptId() {
         const analyticsId = state.sessionAnalytics?.mastery?.active_concept_id;
         if (analyticsId) return analyticsId;
-        const order = state.currentCartridge?.concept_order || [];
+        const model = state.tutorView ? state.tutorSupport : state.currentCartridge;
+        const order = model?.concept_order || [];
         return order.find(id => state.conceptStates[id] === 'BLOCKED') || order[0] || null;
       }
 
@@ -5459,22 +5543,33 @@
           renderTutorSupport();
           return;
         }
+        const requestedId = state.currentId;
+        const requestedSession = state.sessionId;
+        const requestToken = _activeRequestToken;
+        const viewEpoch = state.tutorViewEpoch;
+        const isCurrent = () => state.tutorView && state.currentId === requestedId
+          && state.sessionId === requestedSession && _activeRequestToken === requestToken
+          && state.tutorViewEpoch === viewEpoch;
         try {
-          state.tutorSupport = await fetchJson(`/api/cartridge/${state.currentId}/tutor`);
+          const support = await fetchJson(`/api/cartridge/${requestedId}/tutor`);
+          if (!isCurrent()) return;
+          state.tutorSupport = support;
         } catch (error) {
+          if (!isCurrent()) return;
           state.tutorSupport = null;
         }
-        renderTutorSupport();
+        renderConcepts();
       }
 
       function updatePauseUI() {
         if (els.tutorPauseBtn) {
           els.tutorPauseBtn.textContent = state.paused ? t('tutor_actions.resume') : t('tutor_actions.pause');
         }
-        const interactionDisabled = state.paused || state.tutorView;
+        const interactionDisabled = state.paused || state.tutorView || state.sending || state.questionLoading;
         if (els.sendBtn) els.sendBtn.disabled = interactionDisabled;
         if (els.resetBtn) els.resetBtn.disabled = interactionDisabled;
         if (els.messageInput) els.messageInput.disabled = interactionDisabled;
+        els.affordanceRow?.querySelectorAll('button').forEach(button => { button.disabled = interactionDisabled; });
       }
 
       async function saveTutorNote() {
@@ -5648,16 +5743,27 @@
           updateTutorLens();
           return;
         }
+        const requestedId = state.currentId;
+        const requestedSession = state.sessionId;
+        const requestToken = _activeRequestToken;
+        const viewEpoch = state.tutorViewEpoch;
+        const insightRequest = state.tutorInsightRequest = (state.tutorInsightRequest || 0) + 1;
+        const isCurrent = () => state.tutorView && state.currentId === requestedId
+          && state.sessionId === requestedSession && _activeRequestToken === requestToken
+          && state.tutorViewEpoch === viewEpoch && state.tutorInsightRequest === insightRequest;
         try {
           const insight = await fetchJson(
-            `/api/session/export?session_id=${encodeURIComponent(state.sessionId)}&cartridge_id=${encodeURIComponent(state.currentId)}`
+            `/api/session/export?session_id=${encodeURIComponent(requestedSession)}&cartridge_id=${encodeURIComponent(requestedId)}`
           );
+          if (!isCurrent()) return;
           if (insight.analytics) state.sessionAnalytics = insight.analytics;
           if (Array.isArray(insight.events)) state.sessionEvents = insight.events;
           if (insight.concept_states) state.conceptStates = insight.concept_states;
         } catch (error) {
+          if (!isCurrent()) return;
           console.error('current session insight failed', error);
         }
+        renderConcepts();
         updateKPIs();
       }
 
@@ -5667,17 +5773,12 @@
         const litCount = analytics?.mastery?.lit ?? Object.values(state.conceptStates).filter(s => s === 'LIT').length;
         const pct = analytics?.mastery?.percent ?? (total > 0 ? Math.round((litCount / total) * 100) : 0);
         const turnCount = analytics?.turns?.student ?? 0;
-        const turnsPerConcept = analytics?.turns?.turns_per_lit_concept;
-        const idleRatio = analytics?.turns?.idle_ratio ?? 0;
-        const idlePct = Math.round(idleRatio * 100);
-        const idleStreak = analytics?.turns?.current_idle_streak ?? 0;
         const maxIdleStreak = analytics?.turns?.max_idle_streak ?? 0;
         const productive = analytics?.turns?.productive ?? 0;
         const idle = analytics?.turns?.idle ?? 0;
         const lastDelta = analytics?.mastery?.last_concept_delta ?? 0;
         const pending = analytics?.mastery?.pending_evidence_count ?? 0;
         const elapsed = analytics?.elapsed_seconds ?? 0;
-        const hasTurnsPerConcept = Number.isFinite(turnsPerConcept);
         const interventions = analytics?.interventions || {};
         const quality = analytics?.quality || {};
         const usageTotals = analytics?.usage_totals || {};
@@ -5701,10 +5802,7 @@
         document.getElementById('kpi-turns').textContent = turnCount;
         const turnsTag = document.getElementById('kpi-turns-tag');
         if (turnCount === 0) { turnsTag.textContent = t('kpi.awaiting_input'); turnsTag.className = 'kpi-tag'; }
-        else if (hasTurnsPerConcept && turnsPerConcept <= 2) { turnsTag.textContent = t('kpi.efficient'); turnsTag.className = 'kpi-tag tag-good'; }
-        else if (hasTurnsPerConcept && turnsPerConcept <= 3) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag'; }
-        else if (litCount > 0) { turnsTag.textContent = t('kpi.needs_polish'); turnsTag.className = 'kpi-tag tag-warn'; }
-        else { turnsTag.textContent = t('kpi.warming_up'); turnsTag.className = 'kpi-tag'; }
+        else { turnsTag.textContent = t('kpi.messages_recorded'); turnsTag.className = 'kpi-tag'; }
 
         const momentumBox = document.getElementById('kpi-momentum-box');
         const momentumTag = document.getElementById('kpi-momentum-tag');
@@ -5712,21 +5810,18 @@
           document.getElementById('kpi-momentum').textContent = '—';
           momentumBox.className = 'kpi-stat';
           momentumTag.textContent = t('kpi.awaiting_input'); momentumTag.className = 'kpi-tag';
+        } else if (analytics?.last_turn_flags?.desync === true || analytics?.modes?.current === 'guardrail') {
+          document.getElementById('kpi-momentum').textContent = lastDelta > 0 ? `+${lastDelta}` : '—';
+          momentumBox.className = 'kpi-stat warn';
+          momentumTag.textContent = t('kpi.review_reply'); momentumTag.className = 'kpi-tag tag-warn';
         } else if (lastDelta > 0) {
           document.getElementById('kpi-momentum').textContent = `+${lastDelta}`;
           momentumBox.className = 'kpi-stat good';
           momentumTag.textContent = t('kpi.last_gain', { count: lastDelta }); momentumTag.className = 'kpi-tag tag-good';
-        } else if (idlePct <= 30 && idleStreak <= 1) {
-          document.getElementById('kpi-momentum').textContent = t('kpi.flowing');
-          momentumBox.className = 'kpi-stat';
-          momentumTag.textContent = t('kpi.great_pace'); momentumTag.className = 'kpi-tag tag-good';
         } else {
-          document.getElementById('kpi-momentum').textContent = t('kpi.stalling');
-          momentumBox.className = 'kpi-stat warn';
-          momentumTag.textContent = idleStreak > 1
-            ? t('kpi.idle_streak', { count: idleStreak })
-            : t('kpi.idle_turns', { percent: idlePct });
-          momentumTag.className = 'kpi-tag tag-warn';
+          document.getElementById('kpi-momentum').textContent = '—';
+          momentumBox.className = 'kpi-stat';
+          momentumTag.textContent = t('kpi.teaching_unassessed'); momentumTag.className = 'kpi-tag';
         }
 
         document.getElementById('kpi-productive-idle').textContent = turnCount
@@ -5834,19 +5929,28 @@
       }
 
       async function setTutorView(enabled) {
+        const intent = state.tutorViewIntent = (state.tutorViewIntent || 0) + 1;
         if (enabled) {
           try { await ensureTutorToken(); } catch (_err) { return false; }
+          if (state.tutorViewIntent !== intent) return false;
           if (!await requestTutorPassword()) return false;
+          if (state.tutorViewIntent !== intent) return false;
         }
         state.tutorView = Boolean(enabled);
+        state.tutorViewEpoch = (state.tutorViewEpoch || 0) + 1;
         document.body.classList.toggle('tutor-view', state.tutorView);
         document.querySelectorAll('.view-toggle-option').forEach(b => {
           b.classList.toggle('active', b.dataset.view === (state.tutorView ? 'tutor' : 'student'));
         });
         if (state.tutorView) {
           await loadCurrentSessionInsight();
+          if (state.tutorViewIntent !== intent) return false;
           loadTutorDashboard();
-          loadTutorSupport();
+          await loadTutorSupport();
+          if (state.tutorViewIntent !== intent) return false;
+        } else {
+          state.tutorSupport = null;
+          renderConcepts();
         }
         updatePauseUI();
         return true;

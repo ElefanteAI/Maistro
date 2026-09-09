@@ -12,6 +12,22 @@ import { spawn } from 'node:child_process';
 import http from 'node:http';
 import net from 'node:net';
 
+const groupingRequest = "I still don't know how to keep track without messing up. Could we group the repeated numbers together?";
+const groupingClarification = 'Do you mean 14 plus 15, or every copy of those two values?';
+const sourceGroupingRequest = 'Could we group the data, keeping every value?';
+const workedGroupingRequest = 'That is a lot to add. Can you show me how to group the numbers?';
+const modeMeaningRequest = 'I am not sure what mode means. Is it the middle number?';
+const modeMeaningDraft = "That's a very insightful question! While the middle number is important in the **median**, the **mode** is a different concept.\n\nThe **mode** is the value that occurs most frequently in a data set. Think of it as the most popular number. In this case, which number appears the most times in the given distribution?";
+const workedGroupingDraft = ` Absolutely! We can break it down to make the calculation easier.
+
+ We can group the numbers into chunks:
+ * 10, 12, 14, 14, 14:▁▁10 + 12 + 14 + 14 + 14 = 64
+ * 15, 15, 15, 15, 16: 15 + 15 + 15 + 15 + 16 = 76
+ * 18, 18, 19, 19, 20: 18 + 18 + 19 + 19 + 20 = 94
+
+ So, the total is 64 + 76 + 94 = ?`;
+const incompleteGroupingDraft = "Absolutely! That's a smart way to organize the data. Let's group the repeated numbers to make the calculation easier.\n\nWe have:\n* 14 appears 3 times\n* 15 appears 4 times\n* 16 appears 1 time\n* 18 appears 2 times\n* 19 appears 2 times\n* 20 appears 1 time\n\nIf we add these up, what do we get?";
+
 function freePort() {
   return new Promise((resolve, reject) => {
     const server = net.createServer();
@@ -49,11 +65,47 @@ async function startFakeProvider(port, requests) {
 
     try {
       const body = await readJsonBody(req);
+      for (const message of body.messages || []) {
+        assert.deepEqual(Object.keys(message).sort(), ['content', 'role'], 'private task metadata reached the provider');
+      }
       requests.push(body);
       const systemPrompt = String(body.messages?.[0]?.content || '');
       const isGuardRepair = systemPrompt.includes('MAESTRO GUARD REPAIR:');
       const isS4Q17 = systemPrompt.includes('Question: s4q17');
-      const content = isS4Q17 && !isGuardRepair
+      const isS3Q01 = systemPrompt.includes('Question: s3q01');
+      const latest = body.messages?.at(-1)?.content;
+      const content = isS3Q01
+        && latest === 'I added them and got 246. Is that right?'
+          ? isGuardRepair
+            ? "That's a very good start! You've correctly calculated the sum of the values. To find the **mean**, you divide the sum by the number of values. How many values are in the data set?"
+            : 'You are absolutely right! Adding all the values together gives us 246. Now that we have the sum, what is the total number of values in the data set?'
+        : isS3Q01
+        ? latest === modeMeaningRequest
+          ? modeMeaningDraft
+          : latest === workedGroupingRequest
+          ? workedGroupingDraft
+          : latest === '234'
+          ? 'After dividing 234 by 15, what are the mean and median, and are they equal?'
+          : latest === sourceGroupingRequest
+          ? isGuardRepair
+            ? 'Keep the single values separate while we group equal values. Start with the three 14s. What is 3 × 14?'
+            : incompleteGroupingDraft
+          : latest === 'Three 14s and four 15s; the mode is 15 and A is false.'
+          ? "Excellent! You've correctly identified the **mode** and the corresponding statement's falsehood. You've also demonstrated a good understanding of how to count frequencies.\n\nNow, to move forward, can you think about how to calculate the **mean** of this data set? What's the first step you would take?"
+          : latest === 'The mode is 15'
+          ? "Excellent! You've correctly identified the **mode** as the value that occurs most frequently. Now, let's think about the **mean**. What is the sum of all the values in the data set?"
+          : latest === groupingRequest
+          ? "Absolutely! That's a smart approach. Let's start with just two groups. We have 14 appearing three times and 15 appearing four times. If we add those together, what do we get?"
+          : latest === groupingClarification
+          ? 'I meant every copy of those two values. The three 14s form one group and the four 15s another. What is 14+14+14?'
+          : latest === '246'
+          ? 'You correctly found 246. Adding means combining amounts. Start at 10, then count on 12. What is 10 + 12?'
+          : latest === '22'
+            ? 'That addition is correct. What is 14 + 14 + 14?'
+          : latest === '42'
+            ? 'That group is correct. What is 15 + 15 + 15 + 15?'
+          : 'What total do you get when you add all 15 data values?'
+        : isS4Q17 && !isGuardRepair
         ? 'Use cos(35\u00b0) = BC/86 to find BC. What value do you get?'
         : isGuardRepair
           ? 'Use sin(55\u00b0) = BC/86 for BC. What value do you get for BC?'
@@ -242,12 +294,112 @@ async function main() {
     assert.ok(providerRequests.length >= beforeRepairCount + 2, 'guard repair did not make a second LLM call');
     const repairSystem = String(providerRequests.at(-1)?.messages?.[0]?.content || '');
     assert.match(repairSystem, /MAESTRO GUARD REPAIR:/, 'repair prompt missing guard repair block');
-    assert.match(repairSystem, /diagram angle contradiction/, 'repair prompt missing guard reason');
+    assert.match(repairSystem, /REJECTED DRAFT/);
+    assert.ok(repairSystem.includes('Use cos(35°) = BC/86 to find BC. What value do you get?'), 'real provider retry lost its rejected draft');
+    assert.match(repairSystem, /Use only angles stated in the diagram facts/, 'repair prompt missing actionable mathematical correction');
     assert.doesNotMatch(repairSystem, /guard codes?|guard_reject/i, 'repair prompt exposed internal guard labels');
-    assert.match(repairSystem, /ONLY ONE short Socratic question/, 'repair prompt missing compact one-question contract');
-    assert.doesNotMatch(repairSystem, /TUTOR BRIEF \(hidden from student\):/, 'repair prompt should not repeat the full TutorBrief');
-    assert.equal(providerRequests.at(-1)?.messages?.length, 2, 'repair request should contain only system plus current user message');
-    assert.equal(providerRequests.at(-1)?.max_tokens, 120, 'repair request should use the bounded small-model token cap');
+    assert.match(repairSystem, /ONE useful question/, 'repair prompt missing bounded teaching contract');
+    assert.match(repairSystem, /TUTOR BRIEF \(hidden from student\):/, 'repair lost authoritative teaching context');
+    assert.match(repairSystem, /DIAGRAM FACTS/, 'repair lost source mathematics');
+    assert.ok(providerRequests.at(-1)?.messages?.length > 2, 'repair lost conversational context');
+    assert.equal(providerRequests.at(-1)?.max_tokens, 300, 'repair must remain bounded while allowing an explanation');
+
+    const praiseSessionId = `brief-praise-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: praiseSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: praiseSessionId, message: 'The mode is 15' });
+    const beforePraiseCount = providerRequests.length;
+    const praiseChat = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: praiseSessionId, message: '246',
+    });
+    assert.equal(praiseChat.pedagogy_source, 'validated_llm', 'safe explanatory remainder must not become a canned fallback');
+    assert.match(praiseChat.response, /Start at 10, then count on 12/);
+    assert.doesNotMatch(praiseChat.response, /correctly|246|234/);
+    assert.equal(providerRequests.length, beforePraiseCount + 1, 'removable praise must not waste a repair call');
+
+    for (const message of ['22', '42']) {
+      const partial = await postJson(base, '/api/chat', {
+        cartridge_id: 's3q01', session_id: praiseSessionId, message,
+      });
+      assert.equal(partial.coherence.attempt_level, 'partial');
+      assert.equal(partial.active_step_id, 'computes_mean_sum');
+      assert.equal(partial.pedagogy_source, 'validated_llm');
+      assert.match(partial.response, /correct/);
+      assert.ok(!JSON.stringify(partial).includes('answerTask'));
+    }
+
+    const assertionSessionId = `brief-assertion-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: assertionSessionId, resume: false });
+    await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: assertionSessionId, message: 'The mode is 15' });
+    const beforeAssertionCount = providerRequests.length;
+    const assertionChat = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: assertionSessionId, message: 'I added them and got 246. Is that right?',
+    });
+    assert.equal(assertionChat.active_step_id, 'computes_mean_sum');
+    assert.doesNotMatch(assertionChat.response, /246|absolutely right/);
+    assert.match(assertionChat.response, /10\s*\+\s*12/);
+    assert.ok(providerRequests.length >= beforeAssertionCount + 2, 'false live assertion did not reach guard repair');
+    assert.equal(assertionChat.pedagogy_source, 'contract_guard', 'unhelpful count repair was accepted as sum recovery');
+    assert.doesNotMatch(assertionChat.response, /good start|correctly calculated|How many values/);
+
+    const grouped = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: assertionSessionId, message: groupingRequest,
+    });
+    assert.equal(grouped.pedagogy_source, 'validated_llm');
+    assert.match(grouped.response, /those together/);
+    const beforeClarificationCount = providerRequests.length;
+    const clarified = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: assertionSessionId, message: groupingClarification,
+    });
+    assert.equal(clarified.coherence.attempt_level, 'none', 'clarification was graded as a numeric answer');
+    assert.equal(clarified.active_step_id, 'computes_mean_sum');
+    assert.equal(clarified.pedagogy_source, 'validated_llm');
+    assert.match(clarified.response, /every copy of those two values/);
+    assert.match(clarified.response, /14\+14\+14/);
+    assert.equal(providerRequests.length, beforeClarificationCount + 1, 'valid clarification needed a repair or fallback');
+    const clarificationPrompt = providerRequests.at(-1).messages[0].content;
+    assert.doesNotMatch(clarificationPrompt, /INCORRECT ATTEMPT|SOURCE-BACKED OPERATIONS/);
+    assert.match(clarificationPrompt, /asking what you mean, not asserting a mathematical answer/);
+
+    const groupingSessionId = `brief-grouping-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: groupingSessionId, resume: false });
+    const beforeMeaningCount = providerRequests.length;
+    const meaning = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: groupingSessionId, message: modeMeaningRequest });
+    assert.equal(meaning.pedagogy_source, 'validated_llm');
+    assert.equal(providerRequests.length, beforeMeaningCount + 1, 'ordinary teaching language must not trigger repair');
+    assert.match(meaning.response, /value that occurs most frequently/);
+    assert.equal(meaning.active_step_id, 'checks_mode', 'a definition cannot establish learner mastery');
+    const beforeMethodCount = providerRequests.length;
+    const method = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: groupingSessionId, message: 'Three 14s and four 15s; the mode is 15 and A is false.' });
+    assert.equal(method.pedagogy_source, 'validated_llm');
+    assert.equal(providerRequests.length, beforeMethodCount + 1, 'method discussion must not trigger guard repair');
+    assert.match(method.response, /first step you would take/);
+    assert.equal(method.active_step_id, 'computes_mean_sum', 'method discussion creates no extra graph checkpoint');
+    const beforeGroupingCount = providerRequests.length;
+    const sourceGrouped = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: groupingSessionId, message: sourceGroupingRequest,
+    });
+    assert.equal(sourceGrouped.pedagogy_source, 'validated_llm');
+    assert.equal(sourceGrouped.active_step_id, 'computes_mean_sum');
+    assert.equal(providerRequests.length, beforeGroupingCount + 2);
+    assert.match(sourceGrouped.response, /three 14s/);
+    const sourceGroupingRepair = providerRequests.at(-1).messages[0].content;
+    assert.ok(sourceGroupingRepair.includes(JSON.stringify(incompleteGroupingDraft)));
+    assert.match(sourceGroupingRepair, /Omitted source entries: 10, 12/);
+
+    const beforeWorkedCount = providerRequests.length;
+    const worked = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: groupingSessionId, message: workedGroupingRequest,
+    });
+    assert.equal(worked.pedagogy_source, 'validated_llm');
+    assert.equal(providerRequests.length, beforeWorkedCount + 1, 'correct worked arithmetic must not trigger repair');
+    assert.match(worked.response, /64 \+ 76 \+ 94 =\s*\?/);
+    assert.equal(worked.active_step_id, 'computes_mean_sum', 'the tutor cannot grant mastery');
+    const answered = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q01', session_id: groupingSessionId, message: '234',
+    });
+    assert.equal(answered.pedagogy_source, 'validated_llm');
+    assert.equal(providerRequests.length, beforeWorkedCount + 2);
+    assert.equal(answered.active_step_id, 'checks_mean_median', 'the natural answer must use the worked source groups');
 
     console.log('verify-tutor-brief-runtime: PASS');
   } finally {

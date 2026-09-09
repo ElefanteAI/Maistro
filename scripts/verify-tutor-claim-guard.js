@@ -167,7 +167,7 @@ function main() {
   if (!gS3Q01ActiveSum.allow) { console.error('FAIL s3q01 active sum prompt should remain allowed', gS3Q01ActiveSum.failures); fails++; }
   else console.log('OK s3q01 allows active mean-sum prompt');
   const gS3Q01ActiveLabelCorrection = evaluateTutorReply(
-    'We are working on: **Work out mean sum**. The total of all 15 values is 234. Using that correction, what complete sum can you write for the data?',
+    'We are working on: **Work out mean sum**. Add the data in smaller groups. What is 10 + 12?',
     {
       cart: byId.s3q01,
       activeStepId: 'computes_mean_sum',
@@ -271,8 +271,8 @@ function main() {
     'What do mean and median represent in this context?',
     { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
   );
-  if (gS3Q01VagueMeanMedian.allow) { console.error('FAIL s3q01 vague mean-median prompt should block'); fails++; }
-  else console.log('OK s3q01 blocks vague mean-median prompt');
+  if (!gS3Q01VagueMeanMedian.allow) { console.error('FAIL current-subgoal understanding check must remain teachable'); fails++; }
+  else console.log('OK allows a conceptual check without demanding every comparison result');
   const gS3Q01WrongMeanOperation = evaluateTutorReply(
     'How does dividing the values by 15 relate to the mean and median being equal?',
     { cart: byId.s3q01, activeStepId: 'checks_mean_median', locale: 'en' },
@@ -296,8 +296,8 @@ function main() {
       enforcePromptFocus: false,
     },
   );
-  if (!gNumericCorrection.allow) { console.error('FAIL deterministic numeric correction should bypass LLM wording focus only', gNumericCorrection.failures); fails++; }
-  else console.log('OK allows deterministic numeric correction while retaining math guards');
+  if (!gNumericCorrection.failures.some(f => f.code === 'blocked_active_step_answer_reveal')) { console.error('FAIL deterministic correction must not disclose the unearned answer', gNumericCorrection.failures); fails++; }
+  else console.log('OK deterministic copy-back correction is subject to the same disclosure guard');
   const gS3Q01MeanMedian = evaluateTutorReply(
     "You've confirmed that the mean and median are indeed equal, both being 15.",
     {
@@ -734,22 +734,22 @@ function main() {
     'What are the values for sides b (7 m) and c (15 m)?',
     { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
   );
-  if (g2c4.allow) { console.error('FAIL s4q11 b/c-only cosine-law prompt should block'); fails++; }
-  else console.log('OK s4q11 blocks b/c-only cosine-law prompt');
+  if (!g2c4.allow) { console.error('FAIL s4q11 authored b/c setup question should allow'); fails++; }
+  else console.log('OK s4q11 allows authored b/c setup question');
 
   const g2c4b = evaluateTutorReply(
     'What are the values of b and c in the Cosine Law formula?',
     { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
   );
-  if (g2c4b.allow) { console.error('FAIL s4q11 values-of-b-and-c prompt should block'); fails++; }
-  else console.log('OK s4q11 blocks values-of-b-and-c prompt');
+  if (!g2c4b.allow) { console.error('FAIL s4q11 b/c values question should allow before substitution'); fails++; }
+  else console.log('OK s4q11 allows b/c values before substitution');
 
   const g2c4c = evaluateTutorReply(
     'If BC = 9 m is a, then which of the remaining sides should be b?',
     { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
   );
-  if (g2c4c.allow) { console.error('FAIL s4q11 single-b side-label prompt should block'); fails++; }
-  else console.log('OK s4q11 blocks single-b side-label prompt');
+  if (!g2c4c.allow) { console.error('FAIL s4q11 one side assignment should allow before substitution'); fails++; }
+  else console.log('OK s4q11 allows one side assignment before substitution');
 
   const g2c5 = evaluateTutorReply(
     'What full equation do you get when you substitute a = 9, b = 7, and c = 15 into the cosine law?',
@@ -762,22 +762,22 @@ function main() {
     'Which one of the remaining sides should be assigned to b and which one to c?',
     { cart: s4q11, activeStepId: 'substitutes_values', locale: 'en' },
   );
-  if (g2c6.allow) { console.error('FAIL s4q11 b/c-only substitution prompt should block'); fails++; }
-  else console.log('OK s4q11 blocks b/c-only substitution prompt');
+  if (!g2c6.allow) { console.error('FAIL s4q11 b/c substitution subtask should allow'); fails++; }
+  else console.log('OK s4q11 allows b/c substitution subtask');
 
   const g2c6b = evaluateTutorReply(
     'Which two sides will you use in the cosine law equation as b and c, and what are their lengths?',
     { cart: s4q11, activeStepId: 'writes_cosine_law', locale: 'en' },
   );
-  if (g2c6b.allow) { console.error('FAIL s4q11 which-two-sides b/c prompt should block'); fails++; }
-  else console.log('OK s4q11 blocks which-two-sides b/c prompt');
+  if (!g2c6b.allow) { console.error('FAIL s4q11 source side-pair question should allow'); fails++; }
+  else console.log('OK s4q11 allows source side-pair question');
 
   const g2c6c = evaluateTutorReply(
     'Which two sides are being used for **b** and **c** in this specific equation?',
     { cart: s4q11, activeStepId: 'substitutes_values', locale: 'en' },
   );
-  if (g2c6c.allow) { console.error('FAIL s4q11 markdown b/c prompt should block'); fails++; }
-  else console.log('OK s4q11 blocks markdown b/c prompt');
+  if (!g2c6c.allow) { console.error('FAIL s4q11 markdown side-assignment question should allow'); fails++; }
+  else console.log('OK s4q11 allows markdown side-assignment question');
 
   const g2c7 = evaluateTutorReply(
     'What form will we use for the cosine law: a² = b² + c² − 2bc·cos(A) or a² = b² + c² + 2bc·cos(A)?',
@@ -808,18 +808,18 @@ function main() {
   else console.log('OK s4q11 blocks stale setup prompt during isolation');
 
   const g2c10 = evaluateTutorReply(
-    'Now simplify the equation: what is the result of multiplying 7 and 15?',
+    'In the already-substituted cosine law, what are the values of a², b² and c²?',
     { cart: s4q11, activeStepId: 'isolates_cos_a', locale: 'en' },
   );
-  if (g2c10.allow) { console.error('FAIL s4q11 isolation arithmetic microstep should block'); fails++; }
-  else console.log('OK s4q11 blocks isolation arithmetic microstep');
+  if (g2c10.allow) { console.error('FAIL s4q11 completed squared-side setup should not be requested again'); fails++; }
+  else console.log('OK s4q11 blocks repeating completed squared-side setup');
 
   const g2c10b = evaluateTutorReply(
     'Now isolate cos(A) by moving the constant term: what is 274 - 81?',
     { cart: s4q11, activeStepId: 'isolates_cos_a', locale: 'en' },
   );
-  if (g2c10b.allow) { console.error('FAIL s4q11 isolation subtraction microstep should block'); fails++; }
-  else console.log('OK s4q11 blocks isolation subtraction microstep');
+  if (!g2c10b.allow) { console.error('FAIL s4q11 source-supported isolation subtraction should allow'); fails++; }
+  else console.log('OK s4q11 allows source-supported isolation subtraction');
 
   const g2c11 = evaluateTutorReply(
     'From 81 = 274 - 210cos(A), isolate cos(A) and give its value.',
@@ -970,8 +970,8 @@ function main() {
     'Next, compute sin(D) ≈ 0.478 from your proportion.',
     { cart: s4, activeStepId: 'computes_sin_d', session: sessionSinDUnlit, locale: 'en' },
   );
-  if (!g7.allow) { console.error('FAIL instructional sin(D) prompt should allow'); fails++; }
-  else console.log('OK allows instructional sin(D) prompt without affirmation');
+  if (!g7.failures.some(f => f.code === 'blocked_active_step_answer_reveal')) { console.error('FAIL an instructional verb must not disguise a supplied numeric answer'); fails++; }
+  else console.log('OK blocks supplied sin(D) answer even without praise');
 
 	  const s4q05 = byId.s4q05;
 	  const g7b = evaluateTutorReply(
@@ -1087,8 +1087,8 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9dBlocked.allow) { console.error('FAIL factor subpart prompt should block'); fails++; }
-  else console.log('OK blocks factor subpart prompt');
+  if (!g9dBlocked.allow) { console.error('FAIL authored product-sum factoring question should allow'); fails++; }
+  else console.log('OK allows authored product-sum factoring question');
 
   const g9d = evaluateTutorReply(
     'What is the complete factored form of 5x² + 6x - 8?',
@@ -1118,8 +1118,8 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9d2.allow) { console.error('FAIL difference-of-squares a/b subpart prompt should block'); fails++; }
-  else console.log('OK blocks difference-of-squares a/b subpart prompt');
+  if (!g9d2.allow) { console.error('FAIL difference-of-squares components question should allow'); fails++; }
+  else console.log('OK allows difference-of-squares components question');
 
   const g9d3 = evaluateTutorReply(
     'Can you express 16 as a square?',
@@ -1130,8 +1130,8 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9d3.allow) { console.error('FAIL unfocused factor subwork prompt should block'); fails++; }
-  else console.log('OK blocks unfocused factor subwork prompt');
+  if (!g9d3.allow) { console.error('FAIL recognizing an authored square should allow'); fails++; }
+  else console.log('OK allows recognizing an authored square');
 
   const g9d4 = evaluateTutorReply(
     'Can you factor this expression into two binomials?',
@@ -1190,7 +1190,7 @@ function main() {
   else console.log('OK allows active rational numerator hint');
 
   const g9d7b = evaluateTutorReply(
-    'Now, let us simplify B further. What do you get when you cancel out another common factor in the numerator and denominator?',
+    'What common factor can you cancel from the numerator and denominator of B?',
     {
       cart: s4q24,
       activeStepId: 'simplifies_b',
@@ -1198,8 +1198,8 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9d7b.allow) { console.error('FAIL partial rational cancellation prompt should block'); fails++; }
-  else console.log('OK blocks partial rational cancellation prompt');
+  if (!g9d7b.allow) { console.error('FAIL authored rational cancellation operation should allow'); fails++; }
+  else console.log('OK allows authored rational cancellation operation');
 
   const sessionS4q24SimplifiesA = {
     conceptStates: Object.fromEntries(s4q24.concept_order.map((id) => {
@@ -1244,8 +1244,10 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9d10.allow) { console.error('FAIL solve micro-step prompt should block'); fails++; }
-  else console.log('OK blocks solve micro-step prompt');
+  // The authored equation is 4(x−5)/x = −1 (x is nonzero). Clearing its
+  // denominator is legitimate teaching, not disclosure of the final value.
+  if (!g9d10.allow) { console.error('FAIL source-valid algebra operation should allow', g9d10.failures); fails++; }
+  else console.log('OK allows source-valid algebra operation');
 
   const g9d10b = evaluateTutorReply(
     'What operation do you need to perform on both sides of the equation to isolate x?',
@@ -1256,8 +1258,8 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9d10b.allow) { console.error('FAIL isolate-x micro-step prompt should block'); fails++; }
-  else console.log('OK blocks isolate-x micro-step prompt');
+  if (!g9d10b.allow) { console.error('FAIL active isolate-x operation question should allow', g9d10b.failures); fails++; }
+  else console.log('OK allows active isolate-x operation question');
 
   const g9d11 = evaluateTutorReply(
     'Use your equation to isolate x. What value of x do you get?',
@@ -1318,11 +1320,11 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9e2.allow) { console.error('FAIL partial cancellation prompt should block'); fails++; }
-  else console.log('OK blocks partial cancellation prompt');
+  if (!g9e2.allow) { console.error('FAIL common-factor question should allow before requiring the remainder'); fails++; }
+  else console.log('OK allows identifying common factors before the remainder');
 
   const g9e3 = evaluateTutorReply(
-    'Do you have all common factors and the remaining fraction?',
+    'Can you identify a common factor in the numerator and denominator?',
     {
       cart: s4q05,
       activeStepId: 'cancels_common_factors',
@@ -1330,8 +1332,8 @@ function main() {
       locale: 'en',
     },
   );
-  if (g9e3.allow) { console.error('FAIL yes-no cancellation prompt should block'); fails++; }
-  else console.log('OK blocks yes-no cancellation prompt');
+  if (!g9e3.allow) { console.error('FAIL grammatical yes-no form should not prohibit a useful factor question'); fails++; }
+  else console.log('OK allows a useful factor question in yes-no form');
 
 	  const g9e4 = evaluateTutorReply(
 	    'Which common factors cancel, and what remaining fraction is left?',

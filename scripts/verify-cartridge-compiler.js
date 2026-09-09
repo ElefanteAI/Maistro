@@ -9,6 +9,7 @@ import { compileCartridge, compileCartridgeBank } from '../lib/cartridge-compile
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { buildCartridgeFromBlueprint } from '../lib/cartridge-blueprint.js';
+import { orderedSourceValues, sourceCollectionError } from '../lib/source-collection.js';
 
 const fixtures = JSON.parse(fs.readFileSync('scripts/fixtures/cartridge-compiler-cases.json', 'utf8'));
 
@@ -44,6 +45,26 @@ const strictBase = {
     },
   },
 };
+// SDD-C1: optional support is not mandatory, but declared support must be
+// usable in both locales before the server admits a cartridge.
+for (const supportKind of ['clarification', 'recovery']) {
+  const withSupport = (value) => {
+    const cart = structuredClone(strictBase);
+    if (supportKind === 'clarification') cart.conversation_anchors.clarification_responses = { term: value };
+    else cart.concepts.start.recovery_scaffold = value;
+    return cart;
+  };
+  assert.doesNotThrow(() => compileCartridge(withSupport({ en: 'A useful explanation.', fr: 'Une explication utile.' }), { strict: true }));
+  for (const malformed of ['bare text', { en: 'Explanation.' }, { en: 'Explanation.', fr: '' }, { en: 'TODO', fr: 'À compléter.' }]) {
+    assert.throws(() => compileCartridge(withSupport(malformed), { strict: true }),
+      /clarification_responses|recovery_scaffold/, `${supportKind}: malformed declared teaching support was admitted`);
+  }
+}
+const malformedClarificationMap = structuredClone(strictBase);
+malformedClarificationMap.conversation_anchors.clarification_responses = [];
+assert.throws(() => compileCartridge(malformedClarificationMap, { strict: true }), /clarification_responses/);
+assert.doesNotThrow(() => compileCartridge(strictBase, { strict: true }), 'do not require a custom scaffold for every concept');
+
 const blueprintCartridge = buildCartridgeFromBlueprint({
   blueprint_version: 1,
   level: 'sec5',
@@ -92,6 +113,75 @@ try {
   fs.rmSync(discoveryRoot, { recursive: true, force: true });
 }
 assert.doesNotThrow(() => compileCartridge(strictBase, { source: 'fixture:strict-valid', strict: true }));
+
+function sourceCollectionFixture(values, sourceText, overrides = {}) {
+  const cart = structuredClone(strictBase);
+  cart.problem_text = { en: sourceText, fr: sourceText };
+  cart.concepts.start.numeric_validation = { expected: values.reduce((sum, value) => sum + value, 0), tolerance: 0 };
+  cart.concepts.start.source_collection = {
+    operation: 'sum', source_field: 'problem_text', values, ...overrides,
+  };
+  return cart;
+}
+
+const orderedCollection = sourceCollectionFixture([7, -2.5, 14], 'Given 7, -2.5, and 14.', {
+  source_field: 'problem_text',
+});
+assert.doesNotThrow(() => compileCartridge(orderedCollection, { source: 'fixture:source-collection', strict: false }));
+assert.deepEqual(orderedSourceValues(orderedCollection, orderedCollection.concepts.start), [7, -2.5, 14]);
+const frenchDecimalComma = sourceCollectionFixture([7, -2.5, 14], 'Données : 7, -2,5 et 14.');
+frenchDecimalComma.problem_text.en = 'Given 7, -2.5, and 14.';
+assert.doesNotThrow(() => compileCartridge(frenchDecimalComma, { source: 'fixture:source-collection-decimal-comma', strict: false }));
+const diagramCollection = sourceCollectionFixture([2, 3.5], 'Problem text has no bound values.');
+diagramCollection.diagram = { description: { en: 'Diagram labels 2, 3.5.', fr: 'Étiquettes : 2, 3,5.' } };
+diagramCollection.concepts.start.source_collection = { operation: 'sum', source_field: 'diagram.description', values: [2, 3.5] };
+assert.doesNotThrow(() => compileCartridge(diagramCollection, { source: 'fixture:source-collection-diagram', strict: false }));
+assert.equal(sourceCollectionError(strictBase, strictBase.concepts.start), null);
+for (const [name, mutate, expected] of [
+  ['missing', cart => { cart.problem_text.en = 'Given 7 and 14.'; }, 'contiguous numerical sequence'],
+  ['reordered', cart => { cart.problem_text.fr = 'Données : 14, 7, -2,5.'; }, 'contiguous numerical sequence'],
+  ['ambiguous', cart => { cart.problem_text.en = '7, -2.5, 14; repeat 7, -2.5, 14.'; }, 'more than one'],
+  ['unsupported-operation', cart => { cart.concepts.start.source_collection.operation = 'product'; }, 'operation'],
+  ['unsupported-field', cart => { cart.concepts.start.source_collection.source_field = 'answer'; }, 'source_field'],
+  ['unknown-field', cart => { cart.concepts.start.source_collection.extra = true; }, 'unknown field'],
+  ['inconsistent-total', cart => { cart.concepts.start.numeric_validation.expected = 99; }, 'must match'],
+  ['missing-source', cart => { delete cart.problem_text; }, 'source text'],
+]) {
+  const invalid = structuredClone(orderedCollection);
+  mutate(invalid);
+  assert.throws(() => compileCartridge(invalid, { source: `fixture:source-collection-${name}`, strict: false }), new RegExp(expected));
+  assert.equal(orderedSourceValues(invalid, invalid.concepts.start), null);
+}
+const multipleContracts = structuredClone(orderedCollection);
+multipleContracts.concepts.start.evidence_validations = [{ type: 'quantity_claims', claims: [{ aliases: ['total'], expected: 18.5 }] }];
+assert.throws(() => compileCartridge(multipleContracts, { source: 'fixture:source-collection-multiple-contracts', strict: false }), /exactly one numeric result contract/);
+const multipleClaims = structuredClone(orderedCollection);
+multipleClaims.concepts.start.numeric_validation = undefined;
+multipleClaims.concepts.start.evidence_validations = [{ type: 'quantity_claims', claims: [
+  { aliases: ['first'], expected: 7 }, { aliases: ['total'], expected: 18.5 },
+] }];
+assert.throws(() => compileCartridge(multipleClaims, { source: 'fixture:source-collection-multiple-claims', strict: false }), /exactly one result claim/);
+
+const blueprintWithCollection = buildCartridgeFromBlueprint({
+  blueprint_version: 1,
+  question_id: 's5q01_source_collection_blueprint',
+  question_type: 'arithmetic',
+  title: { en: 'Collection', fr: 'Collection' },
+  problem: { en: 'Use 2, -1.5, and 4.', fr: 'Utilise 2, -1,5 et 4.' },
+  strategy: { en: 'Add them.', fr: 'Additionne-les.' },
+  final_answer: '4.5',
+  solution_path: [{ en: '2 + (-1.5) + 4 = 4.5.', fr: '2 + (-1,5) + 4 = 4,5.' }],
+  intro_hook: { en: 'What do you notice?', fr: 'Que remarques-tu?' },
+  leakage_patterns: { en: ['answer is 4.5'], fr: ['réponse 4,5'] },
+  steps: [{
+    id: 'adds_values', description: { en: 'adds values', fr: 'additionne les valeurs' },
+    evidence: { en: ['2 + -1.5 + 4'], fr: ['2 + -1,5 + 4'] },
+    explanation: { en: 'Add the values.', fr: 'Additionne les valeurs.' },
+    numeric_validation: { expected: 4.5, tolerance: 0 },
+    source_collection: { operation: 'sum', source_field: 'problem_text', values: [2, -1.5, 4] },
+  }],
+}, { source: 'fixture:blueprint-source-collection' });
+assert.deepEqual(blueprintWithCollection.concepts.adds_values.source_collection.values, [2, -1.5, 4]);
 const unifiedEvidenceNode = {
   ...strictBase.concepts.start,
   evidence_validations: [{
@@ -117,6 +207,14 @@ const equationNode = {
 };
 assert.equal(conceptHasEvidence(equationNode, 'x + 2 = 5'), true, 'proportional equation rearrangement accepted');
 assert.equal(conceptHasEvidence(equationNode, 'x + 3 = 5'), false, 'non-equivalent equation rejected');
+for (const requiredForm of ['zero_side', 'expanded', 'isolated_variable']) {
+  const requiredEquation = structuredClone(equationNode);
+  requiredEquation.evidence_validations[0].required_form = requiredForm;
+  assert.doesNotThrow(() => compileCartridge({ ...strictBase, concepts: { start: requiredEquation } }, { strict: true }));
+}
+const unsupportedEquationForm = structuredClone(equationNode);
+unsupportedEquationForm.evidence_validations[0].required_form = 'anything_equivalent';
+assert.throws(() => compileCartridge({ ...strictBase, concepts: { start: unsupportedEquationForm } }, { strict: true }), /required_form is unsupported/);
 const quantityNode = {
   ...strictBase.concepts.start,
   evidence_validations: [{
@@ -130,6 +228,13 @@ const quantityNode = {
 };
 assert.equal(conceptHasEvidence(quantityNode, 'Q1 = 14, Q3 = 18, so IQR = 4'), true, 'complete quantity claim set accepted');
 assert.equal(conceptHasEvidence(quantityNode, 'Q1 = 14 and Q3 = 18'), false, 'incomplete quantity claim set rejected');
+const ambiguousQuantities = structuredClone(quantityNode);
+ambiguousQuantities.evidence_validations[0].claims = [
+  { aliases: ['length', 'side'], expected: 9 },
+  { aliases: ['width', ' SIDE '], expected: 9 },
+];
+assert.throws(() => compileCartridge({ ...strictBase, concepts: { start: ambiguousQuantities } }, { strict: true }),
+  /alias.*multiple quantities/, 'one label must not prove two distinct components');
 const arithmeticNode = {
   ...strictBase.concepts.start,
   numeric_validation: {

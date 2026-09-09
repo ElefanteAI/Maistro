@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
 
 const BASE = process.env.MAESTRO_URL || process.env.MAESTRO_BASE_URL || 'http://127.0.0.1:3001';
 const HEADERS = {
@@ -10,6 +11,40 @@ const HEADERS = {
 };
 const RAW_RECOVERY = 'what total do you get when you add all 15 data values?';
 const INTERNAL_LANGUAGE = /\b(?:concept ids?|lit|blocked|guard codes?|wrong mc option affirmation|prompt boundary|pedagogy_source)\b/i;
+
+export const S3Q01_RECOVERY_MESSAGES = [
+  'i need help what is mode?',
+  'the mode is 15',
+  'i am not sure.',
+  'i dont know',
+  'i dont know',
+  '60',
+  '60',
+  'WHAT THE FUCK ARE YOU TALKING ABOUT? WHAT IS MODE!!',
+  'YOU ALREADY ASKED THAT!',
+];
+
+// These checks inspect visible teaching, independently of production guard flags.
+export function teachingSurfaceIssues(reply) {
+  const text = String(reply || '');
+  const issues = [];
+  if (!text.trim()) issues.push('empty_reply');
+  if (INTERNAL_LANGUAGE.test(text)
+    || /\b(?:premastery\s+reply|active[_ ]step|required\s+term\s+groups)\b/i.test(text)) {
+    issues.push('internal_teaching_language');
+  }
+  for (const [bracket] of text.matchAll(/\[[^\]\n]+\]/g)) {
+    if (bracket.split(/\s+\/\s+/).length >= 3) issues.push('matcher_alternatives_in_reply');
+  }
+  if (/what math line proves it/i.test(text)) issues.push('generic_non_teaching_prompt');
+  return issues;
+}
+
+export function asksWholeSumAgain(reply) {
+  const questions = String(reply || '').match(/[^.!?]*\?/g) || [];
+  return questions.some(question => /\b(?:all\s+(?:the\s+)?15|all\s+(?:the\s+)?(?:data\s+)?(?:values|numbers))\b/i.test(question)
+    && /\b(?:add|sum|total)\b/i.test(question));
+}
 
 function fingerprint(value) {
   return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -35,17 +70,7 @@ async function main() {
   });
   assert.equal(opening.active_step_id, 'understands_goal');
 
-  const messages = [
-    'i need help what is mode?',
-    'the mode is 15',
-    'i am not sure.',
-    'i dont know',
-    'i dont know',
-    '60',
-    '60',
-    'WHAT THE FUCK ARE YOU TALKING ABOUT? WHAT IS MODE!!',
-    'YOU ALREADY ASKED THAT!',
-  ];
+  const messages = S3Q01_RECOVERY_MESSAGES;
   const turns = [];
   for (const message of messages) {
     const turn = await post('/api/chat', {
@@ -79,12 +104,17 @@ async function main() {
     );
   }
   for (const turn of turns) {
-    assert.doesNotMatch(turn.response, INTERNAL_LANGUAGE, 'student-visible reply exposed internal orchestration language');
-    assert.doesNotMatch(turn.response, /what math line proves it/i, 'fallback became a generic non-teaching prompt');
+    assert.deepEqual(teachingSurfaceIssues(turn.response), [], 'student-visible reply violated the teaching contract');
+    assert.doesNotMatch(turn.response, /\b234\b/, 'tutor supplied the full sum before the learner earned it');
+  }
+  for (const turn of turns.slice(2)) {
+    assert.equal(turn.lit_count, turns[1].lit_count, 'uncertainty, wrong arithmetic, or clarification received mastery credit');
+    assert.equal(turn.active_step_id, 'computes_mean_sum', 'recovery left the unearned sum step');
   }
 
   for (const turn of turns.slice(5, 7)) {
     assert.notEqual(fingerprint(turn.response), RAW_RECOVERY, 'wrong numeric attempt fell back to the raw repeated question');
+    assert.equal(asksWholeSumAgain(turn.response), false, 'wrong attempt received another whole-sum question');
   }
   assert.doesNotMatch(
     turns[6].response,
@@ -92,7 +122,7 @@ async function main() {
     'repeated wrong number received misleading praise',
   );
   assert.ok(
-    turns.slice(5, 7).some(turn => /\b234\b|\b64\b|\b76\b|\b94\b|chunk|group/i.test(turn.response)),
+    turns.slice(5, 7).some(turn => /\b64\b|\b76\b|\b94\b|chunk|group|\d\s*\+\s*\d/i.test(turn.response)),
     'wrong numeric attempt received neither a correction nor a smaller calculation scaffold',
   );
   assert.equal(turns[7].mode, 'clarification', 'frustration hid the student’s explicit vocabulary question');
@@ -107,11 +137,14 @@ async function main() {
     /\d\s*[+−\-×*÷/]\s*\d|\b(?:group|chunk|pair|table|diagram|smaller calculation)\b/i,
     'repetition complaint did not receive a changed representation or smaller operation',
   );
+  assert.equal(asksWholeSumAgain(turns[8].response), false, 'complaint received a paraphrased whole-sum request');
 
   console.log('S3Q01 MULTI-TURN RECOVERY: GREEN');
 }
 
-main().catch((error) => {
-  console.error(`S3Q01 MULTI-TURN RECOVERY: FAIL — ${error.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(`S3Q01 MULTI-TURN RECOVERY: FAIL — ${error.message}`);
+    process.exitCode = 1;
+  });
+}

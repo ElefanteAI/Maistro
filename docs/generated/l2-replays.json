@@ -4,13 +4,13 @@
     "passed": 47,
     "locales": 2,
     "replay_runs": 188,
-    "canonical_turns": 582,
+    "canonical_turns": 592,
     "progression_quality": {
       "stale_turns": 0,
       "active_evidence_mismatches": 0,
       "minimum_concepts_per_turn": 1,
       "blocked_misconception_probes": 434,
-      "accepted_correction_evidence_probes": 621
+      "accepted_correction_evidence_probes": 555
     }
   },
   "cartridges": [
@@ -1878,13 +1878,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 6,
+          "turns": 7,
           "final_lit": 7,
           "total_concepts": 7,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.167
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -1925,7 +1925,7 @@
               "index": 3,
               "active_concept": "sets_up_perimeter_equation",
               "evidence_concept": "sets_up_perimeter_equation",
-              "message": "2(4x + 9)",
+              "message": "2(4x + 9) + 2(5x) = 50",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -1945,30 +1945,35 @@
               "message": "10x + 8x + 18 = 50",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 5,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "simplifies_perimeter_equation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "solves_for_x",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "solves_for_x",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 5,
+              "active_concept": "solves_for_x",
+              "evidence_concept": "solves_for_x",
+              "message": "16/9",
+              "move_class": "productive",
+              "lit_before": 4,
+              "lit_after": 5,
+              "graph_delta": [
+                {
+                  "concept_id": "solves_for_x",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 6,
               "active_concept": "sets_up_area_substitution",
               "evidence_concept": "sets_up_area_substitution",
               "message": "20(16/9)^2 + 45(16/9)",
@@ -1985,7 +1990,7 @@
               ]
             },
             {
-              "index": 6,
+              "index": 7,
               "active_concept": "computes_numerical_area",
               "evidence_concept": "computes_numerical_area",
               "message": "area = 63.21 + 80 = 143.21",
@@ -2005,13 +2010,13 @@
         },
         {
           "locale": "fr",
-          "turns": 6,
+          "turns": 7,
           "final_lit": 7,
           "total_concepts": 7,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.167
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -2052,7 +2057,7 @@
               "index": 3,
               "active_concept": "sets_up_perimeter_equation",
               "evidence_concept": "sets_up_perimeter_equation",
-              "message": "2(4x + 9)",
+              "message": "2(4x + 9) + 2(5x) = 50",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -2072,30 +2077,35 @@
               "message": "10x + 8x + 18 = 50",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 5,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "simplifies_perimeter_equation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "solves_for_x",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "solves_for_x",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 5,
+              "active_concept": "solves_for_x",
+              "evidence_concept": "solves_for_x",
+              "message": "16/9",
+              "move_class": "productive",
+              "lit_before": 4,
+              "lit_after": 5,
+              "graph_delta": [
+                {
+                  "concept_id": "solves_for_x",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 6,
               "active_concept": "sets_up_area_substitution",
               "evidence_concept": "sets_up_area_substitution",
               "message": "20(16/9)^2 + 45(16/9)",
@@ -2112,7 +2122,7 @@
               ]
             },
             {
-              "index": 6,
+              "index": 7,
               "active_concept": "computes_numerical_area",
               "evidence_concept": "computes_numerical_area",
               "message": "aire = 63,21 + 80 = 143,21",
@@ -2344,13 +2354,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 3,
+          "turns": 4,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.667
+            "concepts_per_turn": 1.25
           },
           "transcript": [
             {
@@ -2389,30 +2399,35 @@
               "message": "y = -1/2 x + 6",
               "move_class": "productive",
               "lit_before": 2,
-              "lit_after": 4,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "finds_equation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "finds_y_intercept",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "finds_y_intercept",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 3,
+              "active_concept": "finds_y_intercept",
+              "evidence_concept": "finds_y_intercept",
+              "message": "y-intercept 6",
+              "move_class": "productive",
+              "lit_before": 3,
+              "lit_after": 4,
+              "graph_delta": [
+                {
+                  "concept_id": "finds_y_intercept",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 4,
               "active_concept": "finds_x_intercept",
               "evidence_concept": "finds_x_intercept",
               "message": "x-intercept 12",
@@ -2432,13 +2447,13 @@
         },
         {
           "locale": "fr",
-          "turns": 3,
+          "turns": 4,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.667
+            "concepts_per_turn": 1.25
           },
           "transcript": [
             {
@@ -2477,30 +2492,35 @@
               "message": "y = -1/2 x + 6",
               "move_class": "productive",
               "lit_before": 2,
-              "lit_after": 4,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "finds_equation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "finds_y_intercept",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "finds_y_intercept",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 3,
+              "active_concept": "finds_y_intercept",
+              "evidence_concept": "finds_y_intercept",
+              "message": "ordonnée à l'origine 6",
+              "move_class": "productive",
+              "lit_before": 3,
+              "lit_after": 4,
+              "graph_delta": [
+                {
+                  "concept_id": "finds_y_intercept",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 4,
               "active_concept": "finds_x_intercept",
               "evidence_concept": "finds_x_intercept",
               "message": "abscisse à l'origine 12",
@@ -2558,7 +2578,7 @@
               "index": 2,
               "active_concept": "expands_first_square",
               "evidence_concept": "expands_first_square",
-              "message": "144x²",
+              "message": "144x^2 - 120x + 25",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -2598,7 +2618,7 @@
               "index": 4,
               "active_concept": "expands_second_square",
               "evidence_concept": "expands_second_square",
-              "message": "25x²",
+              "message": "25x^2 - 10x + 1",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -2621,7 +2641,7 @@
               "index": 5,
               "active_concept": "expands_second_term",
               "evidence_concept": "expands_second_term",
-              "message": "50x³",
+              "message": "50x^3 - 20x^2 + 2x",
               "move_class": "productive",
               "lit_before": 4,
               "lit_after": 5,
@@ -2709,7 +2729,7 @@
               "index": 2,
               "active_concept": "expands_first_square",
               "evidence_concept": "expands_first_square",
-              "message": "144x²",
+              "message": "144x^2 - 120x + 25",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -2749,7 +2769,7 @@
               "index": 4,
               "active_concept": "expands_second_square",
               "evidence_concept": "expands_second_square",
-              "message": "25x²",
+              "message": "25x^2 - 10x + 1",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -2772,7 +2792,7 @@
               "index": 5,
               "active_concept": "expands_second_term",
               "evidence_concept": "expands_second_term",
-              "message": "50x³",
+              "message": "50x^3 - 20x^2 + 2x",
               "move_class": "productive",
               "lit_before": 4,
               "lit_after": 5,
@@ -2838,13 +2858,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 4,
+          "turns": 5,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.25
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -2905,25 +2925,30 @@
               "message": "x = 20.3 / 0.25 = 81.2",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 5,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "solves_for_unknown",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "states_answer",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "active_concept": "states_answer",
+              "evidence_concept": "states_answer",
+              "message": "test 4 = 81.2",
+              "move_class": "productive",
+              "lit_before": 4,
+              "lit_after": 5,
+              "graph_delta": [
                 {
                   "concept_id": "states_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
+                  "source": "keyword"
                 }
               ]
             }
@@ -2931,13 +2956,13 @@
         },
         {
           "locale": "fr",
-          "turns": 4,
+          "turns": 5,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.25
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -2998,25 +3023,30 @@
               "message": "x = 20,3 / 0,25 = 81,2",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 5,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "solves_for_unknown",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "states_answer",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "active_concept": "states_answer",
+              "evidence_concept": "states_answer",
+              "message": "examen 4 = 81,2",
+              "move_class": "productive",
+              "lit_before": 4,
+              "lit_after": 5,
+              "graph_delta": [
                 {
                   "concept_id": "states_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
+                  "source": "keyword"
                 }
               ]
             }
@@ -3091,7 +3121,7 @@
               "index": 3,
               "active_concept": "computes_total_area",
               "evidence_concept": "computes_total_area",
-              "message": "15000x²",
+              "message": "(120x - 12)(125x + 9)",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -3230,7 +3260,7 @@
               "index": 3,
               "active_concept": "computes_total_area",
               "evidence_concept": "computes_total_area",
-              "message": "15000x²",
+              "message": "(120x - 12)(125x + 9)",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -3696,7 +3726,7 @@
               "index": 4,
               "active_concept": "computes_pyramid_area",
               "evidence_concept": "computes_pyramid_area",
-              "message": "aire latérale de la pyramide est 240",
+              "message": "aire latérale est 240",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -4074,8 +4104,8 @@
               "index": 5,
               "active_concept": "expands_A",
               "evidence_concept": "expands_A",
-              "message": "A = -12x³ + 8x² - 21x + 18",
-              "move_class": "answer_pick",
+              "message": "-12x³ + 8x² - 21x + 18",
+              "move_class": "productive",
               "lit_before": 4,
               "lit_after": 5,
               "graph_delta": [
@@ -4142,8 +4172,8 @@
               "index": 9,
               "active_concept": "expands_B",
               "evidence_concept": "expands_B",
-              "message": "B = 509x² - 288x + 49",
-              "move_class": "answer_pick",
+              "message": "509x² - 288x + 49",
+              "move_class": "productive",
               "lit_before": 8,
               "lit_after": 9,
               "graph_delta": [
@@ -4193,8 +4223,8 @@
               "index": 12,
               "active_concept": "expands_C",
               "evidence_concept": "expands_C",
-              "message": "C = 2x³ - 10x² + 3x",
-              "move_class": "answer_pick",
+              "message": "2x³ - 10x² + 3x",
+              "move_class": "productive",
               "lit_before": 11,
               "lit_after": 12,
               "graph_delta": [
@@ -4308,8 +4338,8 @@
               "index": 5,
               "active_concept": "expands_A",
               "evidence_concept": "expands_A",
-              "message": "A = -12x³ + 8x² - 21x + 18",
-              "move_class": "answer_pick",
+              "message": "-12x³ + 8x² - 21x + 18",
+              "move_class": "productive",
               "lit_before": 4,
               "lit_after": 5,
               "graph_delta": [
@@ -4376,8 +4406,8 @@
               "index": 9,
               "active_concept": "expands_B",
               "evidence_concept": "expands_B",
-              "message": "B = 509x² - 288x + 49",
-              "move_class": "answer_pick",
+              "message": "509x² - 288x + 49",
+              "move_class": "productive",
               "lit_before": 8,
               "lit_after": 9,
               "graph_delta": [
@@ -4427,8 +4457,8 @@
               "index": 12,
               "active_concept": "expands_C",
               "evidence_concept": "expands_C",
-              "message": "C = 2x³ - 10x² + 3x",
-              "move_class": "answer_pick",
+              "message": "2x³ - 10x² + 3x",
+              "move_class": "productive",
               "lit_before": 11,
               "lit_after": 12,
               "graph_delta": [
@@ -4768,7 +4798,7 @@
               "index": 15,
               "active_concept": "applies_both_criteria",
               "evidence_concept": "applies_both_criteria",
-              "message": "5 and 3",
+              "message": "5 for Group 1 and 3 for Group 2",
               "move_class": "productive",
               "lit_before": 15,
               "lit_after": 16,
@@ -5084,7 +5114,7 @@
               "index": 15,
               "active_concept": "applies_both_criteria",
               "evidence_concept": "applies_both_criteria",
-              "message": "5 et 3",
+              "message": "5 pour le groupe 1 et 3 pour le groupe 2",
               "move_class": "productive",
               "lit_before": 15,
               "lit_after": 16,
@@ -7936,7 +7966,7 @@
               "index": 2,
               "active_concept": "factors_cubic_by_grouping",
               "evidence_concept": "factors_cubic_by_grouping",
-              "message": "grouping",
+              "message": "2(x+3)(x−3)(x+3)",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -8085,7 +8115,7 @@
               "index": 2,
               "active_concept": "factors_cubic_by_grouping",
               "evidence_concept": "factors_cubic_by_grouping",
-              "message": "mise en évidence par groupement",
+              "message": "2(x+3)(x−3)(x+3)",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -8212,13 +8242,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 7,
+          "turns": 8,
           "final_lit": 8,
           "total_concepts": 8,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.143
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -8235,12 +8265,6 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "writes_standard_form",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
                 }
               ]
             },
@@ -8251,30 +8275,35 @@
               "message": "h = −2",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 3,
+              "lit_after": 2,
               "graph_delta": [
-                {
-                  "concept_id": "writes_standard_form",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
                 {
                   "concept_id": "determines_vertex_x",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "writes_standard_form",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 3,
+              "active_concept": "writes_standard_form",
+              "evidence_concept": "writes_standard_form",
+              "message": "a(x+2)²+k",
+              "move_class": "productive",
+              "lit_before": 2,
+              "lit_after": 3,
+              "graph_delta": [
+                {
+                  "concept_id": "writes_standard_form",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 4,
               "active_concept": "creates_equation_1",
               "evidence_concept": "creates_equation_1",
               "message": "4 = a + k",
@@ -8291,7 +8320,7 @@
               ]
             },
             {
-              "index": 4,
+              "index": 5,
               "active_concept": "creates_equation_2",
               "evidence_concept": "creates_equation_2",
               "message": "2 = 49a + k",
@@ -8308,7 +8337,7 @@
               ]
             },
             {
-              "index": 5,
+              "index": 6,
               "active_concept": "solves_for_a",
               "evidence_concept": "solves_for_a",
               "message": "−1/24",
@@ -8325,7 +8354,7 @@
               ]
             },
             {
-              "index": 6,
+              "index": 7,
               "active_concept": "solves_for_k",
               "evidence_concept": "solves_for_k",
               "message": "97/24",
@@ -8342,10 +8371,10 @@
               ]
             },
             {
-              "index": 7,
+              "index": 8,
               "active_concept": "writes_final_rule",
               "evidence_concept": "writes_final_rule",
-              "message": "f(x) = −1/24(x+2)² + 97/24",
+              "message": "(-1/24)(x + 2)^2 + 97/24",
               "move_class": "productive",
               "lit_before": 7,
               "lit_after": 8,
@@ -8362,13 +8391,13 @@
         },
         {
           "locale": "fr",
-          "turns": 7,
+          "turns": 8,
           "final_lit": 8,
           "total_concepts": 8,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.143
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -8385,12 +8414,6 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "writes_standard_form",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
                 }
               ]
             },
@@ -8401,30 +8424,35 @@
               "message": "h = −2",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 3,
+              "lit_after": 2,
               "graph_delta": [
-                {
-                  "concept_id": "writes_standard_form",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
                 {
                   "concept_id": "determines_vertex_x",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "writes_standard_form",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 3,
+              "active_concept": "writes_standard_form",
+              "evidence_concept": "writes_standard_form",
+              "message": "a(x+2)²+k",
+              "move_class": "productive",
+              "lit_before": 2,
+              "lit_after": 3,
+              "graph_delta": [
+                {
+                  "concept_id": "writes_standard_form",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 4,
               "active_concept": "creates_equation_1",
               "evidence_concept": "creates_equation_1",
               "message": "4 = a + k",
@@ -8441,7 +8469,7 @@
               ]
             },
             {
-              "index": 4,
+              "index": 5,
               "active_concept": "creates_equation_2",
               "evidence_concept": "creates_equation_2",
               "message": "2 = 49a + k",
@@ -8458,7 +8486,7 @@
               ]
             },
             {
-              "index": 5,
+              "index": 6,
               "active_concept": "solves_for_a",
               "evidence_concept": "solves_for_a",
               "message": "−1/24",
@@ -8475,7 +8503,7 @@
               ]
             },
             {
-              "index": 6,
+              "index": 7,
               "active_concept": "solves_for_k",
               "evidence_concept": "solves_for_k",
               "message": "97/24",
@@ -8492,10 +8520,10 @@
               ]
             },
             {
-              "index": 7,
+              "index": 8,
               "active_concept": "writes_final_rule",
               "evidence_concept": "writes_final_rule",
-              "message": "f(x) = −1/24(x+2)² + 97/24",
+              "message": "(-1/24)(x + 2)^2 + 97/24",
               "move_class": "productive",
               "lit_before": 7,
               "lit_after": 8,
@@ -9972,13 +10000,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 6,
+          "turns": 7,
           "final_lit": 7,
           "total_concepts": 7,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.167
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -10002,7 +10030,7 @@
               "index": 2,
               "active_concept": "writes_area_equation",
               "evidence_concept": "writes_area_equation",
-              "message": "15xy + 5x = 120",
+              "message": "(3y+1)(5x) = 120",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -10022,30 +10050,35 @@
               "message": "2(3y+1) + 2(5x) = 44",
               "move_class": "productive",
               "lit_before": 2,
-              "lit_after": 4,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "writes_perimeter_equation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "isolates_y",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "isolates_y",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 4,
+              "active_concept": "isolates_y",
+              "evidence_concept": "isolates_y",
+              "message": "y = 7 − (5/3)x",
+              "move_class": "productive",
+              "lit_before": 3,
+              "lit_after": 4,
+              "graph_delta": [
+                {
+                  "concept_id": "isolates_y",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 5,
               "active_concept": "substitutes_into_area",
               "evidence_concept": "substitutes_into_area",
               "message": "(22 - 5x)(5x) = 120",
@@ -10062,7 +10095,7 @@
               ]
             },
             {
-              "index": 5,
+              "index": 6,
               "active_concept": "solves_quadratic",
               "evidence_concept": "solves_quadratic",
               "message": "x = 2.4",
@@ -10079,7 +10112,7 @@
               ]
             },
             {
-              "index": 6,
+              "index": 7,
               "active_concept": "finds_y_values",
               "evidence_concept": "finds_y_values",
               "message": "(x=2, y=11/3)",
@@ -10099,13 +10132,13 @@
         },
         {
           "locale": "fr",
-          "turns": 6,
+          "turns": 7,
           "final_lit": 7,
           "total_concepts": 7,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.167
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -10129,7 +10162,7 @@
               "index": 2,
               "active_concept": "writes_area_equation",
               "evidence_concept": "writes_area_equation",
-              "message": "15xy + 5x = 120",
+              "message": "(3y+1)(5x) = 120",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -10149,30 +10182,35 @@
               "message": "2(3y+1) + 2(5x) = 44",
               "move_class": "productive",
               "lit_before": 2,
-              "lit_after": 4,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "writes_perimeter_equation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "isolates_y",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "isolates_y",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 4,
+              "active_concept": "isolates_y",
+              "evidence_concept": "isolates_y",
+              "message": "y = 7 − (5/3)x",
+              "move_class": "productive",
+              "lit_before": 3,
+              "lit_after": 4,
+              "graph_delta": [
+                {
+                  "concept_id": "isolates_y",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 5,
               "active_concept": "substitutes_into_area",
               "evidence_concept": "substitutes_into_area",
               "message": "(22 - 5x)(5x) = 120",
@@ -10189,7 +10227,7 @@
               ]
             },
             {
-              "index": 5,
+              "index": 6,
               "active_concept": "solves_quadratic",
               "evidence_concept": "solves_quadratic",
               "message": "x = 2,4",
@@ -10206,7 +10244,7 @@
               ]
             },
             {
-              "index": 6,
+              "index": 7,
               "active_concept": "finds_y_values",
               "evidence_concept": "finds_y_values",
               "message": "(x=2, y=11/3)",

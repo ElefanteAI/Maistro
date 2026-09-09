@@ -7,14 +7,14 @@
     "fr": "Système aire et périmètre (Q20)"
   },
   "problem_text": {
-    "en": "20. A LITTLE BIT OF ALBEGRA\nIn the following diagram\n\nThe following information is also provided:\n- The area of the figure is 120m².\n- The perimeter of the figure is 44m.\n\nWhat are the possible numerical values of x and y?",
-    "fr": "20. UN PEU D'ALGÈBRE\nDans le diagramme suivant\n\nLes renseignements suivants sont aussi fournis :\n- L'aire de la figure est de 120 m².\n- Le périmètre de la figure est de 44 m.\n\nQuelles sont les valeurs numériques possibles de x et y?"
+    "en": "20. A LITTLE BIT OF ALBEGRA\nIn the following diagram $x > 0$ and $y > 0$.\n\nThe following information is also provided:\n- The area of the figure is 120m².\n- The perimeter of the figure is 44m.\n\nWhat are the possible numerical values of x and y?",
+    "fr": "20. UN PEU D'ALGÈBRE\nDans le diagramme suivant, $x > 0$ et $y > 0$.\n\nLes renseignements suivants sont aussi fournis :\n- L'aire de la figure est de 120 m².\n- Le périmètre de la figure est de 44 m.\n\nQuelles sont les valeurs numériques possibles de x et y?"
   },
   "strategy_overview": {
     "en": "Set up two equations from area and perimeter: (3y+1)(5x) = 120 and 2(3y+1) + 2(5x) = 44. Solve the system by substitution, leading to a quadratic in x.",
     "fr": "Établis deux équations à partir de l'aire et du périmètre : (3y+1)(5x) = 120 et 2(3y+1) + 2(5x) = 44. Résous le système par substitution, ce qui mène à une équation quadratique en x."
   },
-  "final_answer": "x = 2.4, y = 3  OR  x = 2, y ≈ 3.67",
+  "final_answer": "x = 2.4, y = 3  OR  x = 2, y ≈ 3.7",
   "solution_path": [
     {
       "en": "Step 1: Area equation: (3y + 1)(5x) = 120 → 15xy + 5x = 120",
@@ -464,6 +464,7 @@
         {
           "type": "equation_equivalence",
           "expected": "y = 7 - (5/3)x",
+          "required_form": "isolated_variable",
           "variables": [
             "x",
             "y"
@@ -539,6 +540,13 @@
           "expected": "-25x^2 + 110x - 120 = 0",
           "variables": [
             "x"
+          ]
+        },
+        {
+          "type": "equation_equivalence",
+          "expected": "9y^2 - 60y + 99 = 0",
+          "variables": [
+            "y"
           ]
         }
       ],
@@ -667,8 +675,7 @@
     }
   },
   "diagram": {
-    "type": "crafted_svg",
-    "svg": "<svg viewBox=\"-30 -25 310 270\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"0\" y=\"0\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"0\" y=\"160\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"0\" y=\"80\" width=\"60\" height=\"60\" fill=\"white\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"170\" y=\"0\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"170\" y=\"160\" width=\"80\" height=\"60\" fill=\"#D3D3D3\" stroke=\"black\" stroke-width=\"1\"/>\n<rect x=\"190\" y=\"80\" width=\"60\" height=\"60\" fill=\"white\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"80\" y1=\"0\" x2=\"170\" y2=\"0\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"80\" y1=\"220\" x2=\"170\" y2=\"220\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"-7\" y1=\"75\" x2=\"7\" y2=\"65\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"-7\" y1=\"155\" x2=\"7\" y2=\"145\" stroke=\"black\" stroke-width=\"1\"/>\n<line x1=\"73\" y1=\"7\" x2=\"87\" y2=\"-7\" stroke=\"black\" stroke-width=\"1\"/>\n<g font-family=\"sans-serif\" font-size=\"14px\" font-weight=\"normal\" font-style=\"normal\" fill=\"black\">\n<text x=\"40\" y=\"-12\" text-anchor=\"middle\">y</text>\n<text x=\"125\" y=\"-12\" text-anchor=\"middle\">y+1</text>\n<text x=\"210\" y=\"-12\" text-anchor=\"middle\">y</text>\n<text x=\"-18\" y=\"35\" text-anchor=\"end\">x</text>\n<text x=\"-18\" y=\"115\" text-anchor=\"end\">x</text>\n<text x=\"-18\" y=\"195\" text-anchor=\"end\">x</text>\n</g>\n</svg>",
+    "type": "source_image",
     "image_file": "sec4/questions_image28.png",
     "description": {
       "en": "Q20 source diagram: one full outer rectangle partitioned by internal lines into shaded and white rectangular regions; the interior lines are subdivisions, not cutout edges. The top is split into y, y+1, y, so the full horizontal dimension is 3y+1. The left side shows three x labels plus two matching tick-marked vertical sections congruent to x, so the full vertical dimension used by the source solution is 5x. Perimeter uses only the outer rectangle boundary.",

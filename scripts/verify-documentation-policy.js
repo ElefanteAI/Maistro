@@ -155,7 +155,7 @@ const modelEvidenceIsCurrent = (
 );
 const expectedEnglishProductionFact = modelEvidenceIsCurrent
   ? `| English production gate | Green: \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` L0-L2, current-runtime Gemma desktop evidence \`300/300\`, \`0\` current L3/L4 failures |`
-  : `| English production gate | Deterministic gates are green; current-runtime \`300\`-interaction Gemma evidence is required before the production gate can turn green. Prompt, generation, model, provider, inference, or corpus changes require a full run; only response-neutral changes may use reassessment |`;
+  : `| English production gate | Current-runtime \`300\`-interaction Gemma evidence is pending. Live teaching acceptance is RED. Prompt, generation, model, provider, inference, or corpus changes require a full run; only response-neutral changes may use reassessment |`;
 const architecturePolicyText = read('docs/technical/architecture.md');
 if (/generated capability matrix currently records\s+\d+\s+concepts/i.test(architecturePolicyText)) {
   fail('docs/technical/architecture.md embeds mutable capability counts instead of routing to generated evidence');

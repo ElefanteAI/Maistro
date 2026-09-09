@@ -2457,15 +2457,29 @@ assert.equal(
   'numeric_mismatch',
   'a bare numeric response to the active BD request must remain a wrong numeric attempt',
 );
+const singleMeanFixture = {
+  ...s3q01.concepts.checks_mean_median,
+  evidence_validations: [],
+  numeric_validation: {
+    expected: 15.6, tolerance: 0.01,
+    feedback_if_wrong: { en: 'Check the division.', fr: 'Vérifie la division.' },
+  },
+};
 assert.equal(
   findNumericMismatchFeedback(
-    s3q01.concepts.checks_mean_median,
+    singleMeanFixture,
     '15.4 around...ish',
     'en',
     { cart: s3q01, targetId: 'checks_mean_median' },
   ),
-  s3q01.concepts.checks_mean_median.numeric_validation.feedback_if_wrong,
+  singleMeanFixture.numeric_validation.feedback_if_wrong,
   'approximate wrong answers near a diagram literal should still receive numeric correction',
+);
+assert.equal(
+  findNumericMismatchFeedback(s3q01.concepts.checks_mean_median, '15.4 around...ish', 'en',
+    { cart: s3q01, targetId: 'checks_mean_median' }),
+  null,
+  'an unbound value cannot be assigned to one of several declared quantities',
 );
 assert.equal(
   findNumericMismatchFeedback(
