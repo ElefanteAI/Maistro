@@ -982,6 +982,28 @@ test('natural component question must own its concise learner answer', () => {
     'a clear natural question cannot require the student to add a special quantity label');
 });
 
+const liveIntervalPlan = "Grouping by tens digit can be a bit tricky with this data.\n\nLet's try grouping the values into three smaller groups based on their actual values. We can group the values 10-14, 15-19, and 20 separately.\n\nCan you calculate the sum of the values in the first group, which are 10, 12, 14, 14, and 14?";
+
+test('live adopted grouping task must own the natural subtotal answer', () => {
+  const session = sessionAt(sum);
+  session.history.push({ role: 'assistant', content: liveIntervalPlan,
+    teachingTask: bindTutorQuestion(cart, session, sum, liveIntervalPlan) });
+  for (const answer of ['64', 'I get 64 for that first group.']) {
+    const attempt = sourceSubtaskAttempt(cart, session, sum, answer);
+    assert.equal(attempt?.level, 'partial', `${answer}: ${JSON.stringify(attempt)}`);
+  }
+});
+
+test('a next-group reference cannot silently change the adopted grouping criterion', () => {
+  const session = sessionAt(sum);
+  session.history.push({ role: 'assistant', content: liveIntervalPlan,
+    teachingTask: bindTutorQuestion(cart, session, sum, liveIntervalPlan) });
+  const changedGroup = "Now, let's look at the next group, which consists of the values 15, 15, 15, 15, and 16. Can you calculate the sum of this group?";
+  const result = evaluateTutorReply(changedGroup, { cart, session, activeStepId: sum,
+    studentMessage: 'I get 64 for that first group.' });
+  assert.equal(result.allow, false, 'the declared second group also includes both 18s and both 19s');
+});
+
 test('quantity subjects share declared aliases, coordinated target order and whole-source context', () => {
   const source = partitionFixture('en', [2, 4, 9]);
   const id = 'read_channels';

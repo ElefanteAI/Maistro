@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Development
 
+- Preserve a bounded live lesson and two failing task-continuity acceptance checks: a valid grouped subtotal is unrecognized, then the next group's declared membership silently changes. Save exact prompt/draft/delivered evidence and stop further inference; source-task admission, answer ownership and cross-turn reference meaning require shared agreement.
 - Preserve natural median/quartile acceptance checks and extend the real API through concise quartile answers and their difference. The old keyword gate exposed a lost valid relationship-calculation route during migration; typed relationship proof restores it without weakening that assertion. Controlled gates now pass; live teaching and delivery qualification remain pending.
 - Preserve the next bounded live lesson: grouped subtotals and total now progress, but complete spoken arithmetic and next-task focus checks reject a correct mean acknowledgement and median question. Record the exact draft/repair, independent arbitrary-quantity discriminator and recovery point; teaching acceptance remains RED without another model run.
 - Preserve a new bounded live Llama diagnostic: definitions and goal orientation improve, but a declared grouping criterion contradicts its listed members and passes delivery guards. Live acceptance remains RED; the next repair must bind teaching representations to shared source semantics, not blacklist one range phrase.
