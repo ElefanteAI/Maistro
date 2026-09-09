@@ -627,6 +627,17 @@ test('embedded support gets a responsive brief without suppressing valid evidenc
   assert.equal(modeSession.conceptStates.checks_mode, 'LIT', 'valid evidence remains creditable when support is also requested');
 });
 
+test('a live arithmetic group task owns its naturally qualified answer without requiring a full interval plan', () => {
+  const question = "Let's break it down into three groups. What's the sum of 10+12+14+14+14?";
+  const session = sessionAt(sum);
+  const teachingTask = bindTutorQuestion(cart, session, sum, question);
+  session.history = [{ role: 'assistant', content: question, teachingTask }];
+  assert.equal(sourceSubtaskAttempt(cart, session, sum, '64')?.level, 'partial',
+    'the emitted arithmetic task already has a valid source owner');
+  assert.equal(sourceSubtaskAttempt(cart, session, sum, 'I get 64 for that first group.')?.level, 'partial',
+    'natural reference to the requested group must not erase correct mathematical work');
+});
+
 test('a numeric answer is checked against the complete asked subtask, never a matching prefix or whole goal', () => {
   for (const [question, answer] of [
     ['What is 15 + 15 + 15 + 15?', '60'],
