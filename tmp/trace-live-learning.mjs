@@ -12,7 +12,8 @@ import { behavioralCartridgeSha256 } from '../lib/behavioral-cartridge-hash.js';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
 const root = new URL('../', import.meta.url);
-const replayBytes = process.argv[2] === '--replay' ? readFileSync(process.argv[5]) : null;
+const transportReplay = process.argv[2] === '--transport-replay';
+const replayBytes = process.argv[2] === '--replay' || transportReplay ? readFileSync(process.argv[5]) : null;
 const replay = replayBytes ? JSON.parse(replayBytes) : null;
 const replayCounts = new Map();
 const selectedModel = process.argv[4] || 'gemma3n:e2b';
@@ -47,6 +48,14 @@ const proxy = http.createServer(async (req, res) => {
     }
     if (replay) {
       if (!row) { res.writeHead(404); res.end('{}'); return; }
+      if (transportReplay) {
+        const saved = replay.requests[trace.requests.length - 1];
+        assert.ok(saved?.response, 'unexpected extra provider request in frozen replay');
+        row.replay_kind = 'frozen raw provider response; unchanged bytes';
+        row.status = saved.status; row.response = saved.response;
+        await checkpoint();
+        res.writeHead(row.status, { 'Content-Type':'application/json' }); res.end(row.response); return;
+      }
       const latest = row.request.messages?.at(-1)?.content;
       const saved = replay.conversation.turns.find(turn => turn.input?.message === latest)
         || replay.conversation.turns[0];
@@ -138,7 +147,17 @@ try {
       if (!await exchange('/api/chat', { message: line })) break;
     }
     input?.close();
-    if (replay) {
+    if (transportReplay) {
+      const first = trace.conversation.turns[0];
+      const last = trace.conversation.turns.at(-1);
+      assert.equal(last.status,200,'saved failure must recover through the real API');
+      assert.equal(last.body.assessment_notice,'tutor_uncertain');
+      assert.equal(last.body.lit_count,first.body.lit_count);
+      assert.deepEqual(last.body.graph_delta,[]);
+      assert.equal(trace.requests.length,replay.requests.length,'one bounded recovery attempt');
+      trace.replay_assertions = { recovered_without_granting_evidence:true, raw_provider_replies_unchanged:true };
+      console.log(JSON.stringify(trace.replay_assertions));
+    } else if (replay) {
       const last = trace.conversation.turns.at(-1);
       trace.replay_assertions = {
         all_saved_learner_turns_exercised: trace.conversation.turns.length === replay.conversation.turns.length,

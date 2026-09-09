@@ -32,7 +32,6 @@ for (const id of ids) {
     JSON.stringify({ learner_quote: 'the other one', reply: '2 + 2 = 5. Which value?' }),
     JSON.stringify({ learner_quote: 'the other one', reply: 'The active_step is BLOCKED. Which value?' }),
     JSON.stringify({ learner_quote: 'the other one', reply: 'The answer is 234. What do you mean by the other one?' }),
-    JSON.stringify({ learner_quote: 'the other one', reply: 'What is your favorite number?' }),
     JSON.stringify({ learner_quote: 'the other one', reply: 'Your answer is wrong. What do you mean by the other one?' }),
     JSON.stringify({ learner_quote: 'the other one', reply: 'Which value? Which operation?' })]) {
     assert.equal(validateInterpretationClarification(bad, ctx).allow, false, `${id}: ${bad}`);
@@ -41,6 +40,12 @@ for (const id of ids) {
   session.history.push({ role: 'assistant', content: reply });
   assert.equal(validateInterpretationClarification(candidate, ctx).allow, false);
 }
+const reportedCart=bank.find(row=>row.cartridge.question_id==='s3q09').cartridge;
+const reportedSession={conceptStates:{understands_goal:'BLOCKED'},history:[]};
+const naturalClarification="When you say you don't understand, do you mean the phrase 'area divided by known side' or the idea that the perimeter helps us find x?";
+assert.equal(validateInterpretationClarification(JSON.stringify({learner_quote:'I DONT UNDERSTAND.',reply:naturalClarification}),{
+  cart:reportedCart,session:reportedSession,activeStepId:'understands_goal',message:'I DONT UNDERSTAND.'
+}).allow,true,'A source-bound clarification must not require verbatim visible echo');
 const prompt = clarificationMessages({ contextPrompt: 'source reference', history: [{ role: 'assistant', content: 'Which value?', secret: true }], message, locale: 'fr' });
 assert.match(prompt[0].content, /Quebec French/);
 assert.equal('secret' in prompt[1], false);

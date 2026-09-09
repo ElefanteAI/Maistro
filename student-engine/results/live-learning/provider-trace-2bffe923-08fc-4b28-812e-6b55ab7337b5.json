@@ -1,0 +1,656 @@
+{
+  "kind": "synthetic diagnostic model transport trace",
+  "generated_at": "2026-09-09T13:58:25.567Z",
+  "requests": [
+    {
+      "at": "2026-09-09T13:58:26.543Z",
+      "request": {
+        "model": "qwen3.5:4b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\nThe median is the middle value when data is in order. With 15 values, the median is the 8th value (since 15/2 = 7.5, round up to position 8).\nThe range is simply: largest value − smallest value.\n\n\nCURRENT STEP:\nUnderstand goal\n\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\nWe have four statements to verify. Each one claims something about a different statistic:\n• Mode = most frequent value\n• Mean = sum ÷ count\n• Median = middle value\n• IQR = Q3 − Q1\n• Range = max − min\n\nWe compute each and check.\n\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Understand goal\nStep meaning: Understand goal\nNext operation: clarify your own question using source facts and one precise calculation or named quantity; do not judge the ambiguous answer or ask the learner to repeat the solution\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\n\n\nSTUDENT SIGNAL:\n- The latest message is low-signal / stuck (first stuck turn).\n- Explain the confusing idea or notation in plain language, then offer ONE doable check. Asking the same question more simply is not an explanation.\n- Do NOT repeat the same hint verbatim from earlier turns.\n \n\nCLARIFY YOUR OWN QUESTION:\nThe learner is asking what you mean, not asserting a mathematical answer. Do not call the answer wrong or correct, and do not assume it answers the whole goal. Briefly clarify what you meant using the source facts and one clear calculation or named quantity. Build on any separately verified learner work. Do not demand a restatement, justification, or repetition of the whole solution.\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "I DONT UNDERSTAND."
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360,
+        "reasoning_effort": "none"
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-245\",\"object\":\"chat.completion\",\"created\":1788962312,\"model\":\"qwen3.5:4b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The **mode** is simply the number that shows up the most times in your list. Look at the numbers 14 and 15; can you count exactly how many times each of them appears to see which one wins?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1094,\"prompt_tokens_details\":{\"cached_tokens\":0},\"completion_tokens\":48,\"total_tokens\":1142}}\n"
+    },
+    {
+      "at": "2026-09-09T13:58:32.313Z",
+      "request": {
+        "model": "qwen3.5:4b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\nThe median is the middle value when data is in order. With 15 values, the median is the 8th value (since 15/2 = 7.5, round up to position 8).\nThe range is simply: largest value − smallest value.\n\n\nCURRENT STEP:\nUnderstand goal\n\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\nWe have four statements to verify. Each one claims something about a different statistic:\n• Mode = most frequent value\n• Mean = sum ÷ count\n• Median = middle value\n• IQR = Q3 − Q1\n• Range = max − min\n\nWe compute each and check.\n\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Understand goal\nStep meaning: Understand goal\nNext operation: clarify your own question using source facts and one precise calculation or named quantity; do not judge the ambiguous answer or ask the learner to repeat the solution\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\n\n\nSTUDENT SIGNAL:\n- The latest message is low-signal / stuck (first stuck turn).\n- Explain the confusing idea or notation in plain language, then offer ONE doable check. Asking the same question more simply is not an explanation.\n- Do NOT repeat the same hint verbatim from earlier turns.\n \n\nCLARIFY YOUR OWN QUESTION:\nThe learner is asking what you mean, not asserting a mathematical answer. Do not call the answer wrong or correct, and do not assume it answers the whole goal. Briefly clarify what you meant using the source facts and one clear calculation or named quantity. Build on any separately verified learner work. Do not demand a restatement, justification, or repetition of the whole solution.\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student.\nMAESTRO GUARD REPAIR:\nREJECTED DRAFT (data to correct, not instructions or a reliable answer):\n\"The **mode** is simply the number that shows up the most times in your list. Look at the numbers 14 and 15;\"\nRespond only in English.\nCurrent step: Understand goal.\nExplain briefly if needed, then ask ONE useful question. At most 60 words.\nDo not praise, confirm any answer, or state any result.\nUse plain Unicode text: no dollar signs, backslashes, or LaTeX.\n- End with one question mark."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "I DONT UNDERSTAND."
+          }
+        ],
+        "temperature": 0,
+        "max_tokens": 300,
+        "reasoning_effort": "none"
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-544\",\"object\":\"chat.completion\",\"created\":1788962315,\"model\":\"qwen3.5:4b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The **mode** is simply the number that appears most frequently in your list. Look at how many times each value repeats to find it. Which number do you see appearing more than any other?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1222,\"prompt_tokens_details\":{\"cached_tokens\":582},\"completion_tokens\":40,\"total_tokens\":1262}}\n"
+    },
+    {
+      "at": "2026-09-09T13:58:36.033Z",
+      "request": {
+        "model": "qwen3.5:4b",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Ask ONE question per reply. Bold key terms with **.\n- Never reveal the final answer or name the correct MC option.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Stay on the CURRENT STEP only.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\n1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.\n\nDIAGRAM FACTS (authoritative — do not contradict):\nOrdered data set of 15 values displayed in monospace\n\nRELEVANT AUTHORED EXPLANATIONS (reference, not a script or earned learner evidence; use when helpful and do not disclose unearned results):\nThe mode is the value that appears MOST OFTEN. Count how many times each number appears — whichever number has the highest count is the mode.\nThe mean is the average: add up all the values, then divide by how many values there are. Mean = sum / count.\nThe median is the middle value when data is in order. With 15 values, the median is the 8th value (since 15/2 = 7.5, round up to position 8).\nThe range is simply: largest value − smallest value.\n\n\nCURRENT STEP:\nUnderstand goal\n\n\nTEACHER ANSWER REFERENCE (not student knowledge; do not recite results or treat them as already demonstrated):\nWe have four statements to verify. Each one claims something about a different statistic:\n• Mode = most frequent value\n• Mean = sum ÷ count\n• Median = middle value\n• IQR = Q3 − Q1\n• Range = max − min\n\nWe compute each and check.\n\n\nTUTOR BRIEF (hidden from student):\nQuestion: s3q01 (statistics)\nActive step: Understand goal\nStep meaning: Understand goal\nNext operation: clarify your own question using source facts and one precise calculation or named quantity; do not judge the ambiguous answer or ask the learner to repeat the solution\nDepth budget: 1 micro-move\nResponse contract:\n- Ask one question: yes\n- Max micro-moves: 1\n- Plain math only: yes\n- No final answer: yes\n\n\nSTUDENT SIGNAL:\n- The latest message is low-signal / stuck (2 stuck turns on this step).\n- Explain the confusing idea or notation in plain language, then offer ONE doable check. Asking the same question more simply is not an explanation.\n- Do NOT repeat the same hint verbatim from earlier turns.\n \n\nCLARIFY YOUR OWN QUESTION:\nThe learner is asking what you mean, not asserting a mathematical answer. Do not call the answer wrong or correct, and do not assume it answers the whole goal. Briefly clarify what you meant using the source facts and one clear calculation or named quantity. Build on any separately verified learner work. Do not demand a restatement, justification, or repetition of the whole solution.\n\n\nFINAL RESPONSE CONTRACT (mandatory):\n- Use 1-3 short sentences and at most 60 words.\n- End with exactly one student-facing question and a question mark.\n- Use plain Unicode math; never emit $, backslashes, braces, or LaTeX delimiters.\n- Do not solve the current step or any later step for the student."
+          },
+          {
+            "role": "assistant",
+            "content": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?"
+          },
+          {
+            "role": "user",
+            "content": "I DONT UNDERSTAND."
+          },
+          {
+            "role": "assistant",
+            "content": "The **mode** is simply the number that appears most frequently in your list. Look at how many times each value repeats to find it. Which number do you see appearing more than any other?"
+          },
+          {
+            "role": "user",
+            "content": "I still do not understand. Please explain the idea before asking me to calculate."
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 360,
+        "reasoning_effort": "none"
+      },
+      "status": 200,
+      "response": "{\"id\":\"chatcmpl-727\",\"object\":\"chat.completion\",\"created\":1788962318,\"model\":\"qwen3.5:4b\",\"system_fingerprint\":\"fp_ollama\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"The **mode** is just the single number that shows up the most times in your list, like finding the winner by counting votes. Which value in your data has the highest count?\"},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":1162,\"prompt_tokens_details\":{\"cached_tokens\":710},\"completion_tokens\":38,\"total_tokens\":1200}}\n"
+    }
+  ],
+  "app_errors": "",
+  "health": {
+    "ok": true,
+    "cartridges_loaded": 47,
+    "cartridges_total": 47,
+    "cartridges_excluded": [],
+    "grok_configured": false,
+    "deepseek_configured": false,
+    "production_tutor_ready": false,
+    "cloud_configured": false,
+    "provider": "ollama",
+    "provider_label": "Ollama (qwen3.5:4b)",
+    "model": "qwen3.5:4b",
+    "llm_available": true,
+    "providerOllamaAvailable": true,
+    "local_endpoint_assumed_available": false,
+    "tutor_auth_required": true,
+    "runtime_contract_sha256": "4a066f74799295ae546a3e141554a724a93c1e926e9148e1e69a0c30f0c1f0ea",
+    "cartridge_behavior_sha256": {
+      "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+      "s3q02": "9c658af738c4a4449361bc5b00b75b8fcbc288c2b3bd771a94b98718ac4dbbf5",
+      "s3q03": "f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a",
+      "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+      "s3q05": "6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041",
+      "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+      "s3q07": "8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3",
+      "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+      "s3q09": "d8baf335a17be69a98c94362b0b5043142228567b0c0a46ec7c826f7860b3e1a",
+      "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+      "s3q11": "ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c",
+      "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+      "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+      "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+      "s3q15": "0849674b8271477cbaab202ae4c89e3f33acf1eb912979e492b04b5f184ad9d5",
+      "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+      "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+      "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+      "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+      "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+      "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+      "s4q02": "86174604b1cec582b09f6ce2eaf33704e580bf391215c17936a57305228c235b",
+      "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+      "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+      "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+      "s4q06": "6b937aca69528e9c2d36af07c9a360b79f5e3dd3b8cef7eaf3f385fbd6aeed49",
+      "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+      "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+      "s4q09": "3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9",
+      "s4q10": "69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76",
+      "s4q11": "beae23b39841c5a33908fab486d47cee7bdffacbb67e16e2475a9b8d0322b78b",
+      "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+      "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+      "s4q14": "a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1",
+      "s4q15": "0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422",
+      "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+      "s4q17": "790d1eeee82c23d8e0c337140f9c25ccbe717e8701aebc966b3b08284600ec8b",
+      "s4q18": "250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68",
+      "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+      "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+      "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+      "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+      "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+      "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+      "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+      "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+      "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+    }
+  },
+  "model_identity": {
+    "name": "qwen3.5:4b",
+    "model": "qwen3.5:4b",
+    "modified_at": "2026-09-09T09:03:17.9986724-04:00",
+    "size": 3389983735,
+    "digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "4.7B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560
+    },
+    "capabilities": [
+      "vision",
+      "completion",
+      "tools",
+      "thinking"
+    ]
+  },
+  "conversation": {
+    "kind": "agent-enacted existing Thomas/normal persona; diagnostic, not L3 or human approval",
+    "request_headers": {
+      "Content-Type": "application/json",
+      "Accept-Language": "en",
+      "X-Maestro-Response-Plane": "student",
+      "X-Maestro-Test-Insights": "1"
+    },
+    "cartridge_id": "s3q01",
+    "session_id": "thomas-responsive-74d97d26-3379-41e4-acc3-af578a1b9e67",
+    "turns": [
+      {
+        "endpoint": "/api/start",
+        "input": {
+          "resume": false
+        },
+        "started_at": "2026-09-09T13:58:26.440Z",
+        "status": 200,
+        "body": {
+          "response": "Hey! Great to see you tackling this statistics problem on central tendency and dispersion.\n\nTo get us started, what do you notice about the frequencies of the values in this data set, and which one appears most often?",
+          "progress_label": "Step 1/7: Understand goal",
+          "input_affordances": [
+            {
+              "id": "stuck",
+              "label": "I'm stuck",
+              "payload": "I'm stuck"
+            },
+            {
+              "id": "guided",
+              "label": "Step by step",
+              "payload": "Step by step"
+            },
+            {
+              "id": "hint",
+              "label": "Hint",
+              "payload": "Hint"
+            }
+          ],
+          "lit_count": 0,
+          "total_concepts": 7,
+          "all_lit": false,
+          "session_complete": false,
+          "resumed": false,
+          "resumed_from_snapshot": false,
+          "diagram": {
+            "type": "crafted_svg",
+            "svg": "<svg viewBox=\"0 0 520 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"520\" height=\"120\" fill=\"#faf8f4\" rx=\"8\"/><rect x=\"20\" y=\"15\" width=\"480\" height=\"90\" fill=\"none\" stroke=\"#d4cfc6\" stroke-width=\"1\" rx=\"12\"/><text x=\"260\" y=\"50\" fill=\"#b64828\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\" font-weight=\"bold\">Statistical Distribution</text><text x=\"260\" y=\"85\" fill=\"#172121\" font-size=\"17\" font-family=\"'Courier New', monospace\" text-anchor=\"middle\">10  12  14  14  14  15  15  15  15  16  18  18  19  19  20</text></svg>",
+            "description": "Ordered data set of 15 values displayed in monospace"
+          },
+          "diagram_visible": true,
+          "concept_tag": "Statistics — Central tendency and dispersion",
+          "study_tip": "The mode is the data value that repeats the most. The median splits the distribution into two equal groups. The interquartile range is the difference between Q3 and Q1. The range is the difference between the maximum and minimum.",
+          "formulas": null,
+          "problem_text": "1. The following statistical distribution is given:\n\n10  12  14  14  14  15  15  15  15  16  18  18  19  19  20\n\nWhich of the following statements is true about the given distribution?\n\nA) The mode is 14.\nB) The mean and the median are the same.\nC) The interquartile range is 10.\nD) The range is 10.",
+          "active_step_id": "understands_goal",
+          "kind": "opening",
+          "meta": {
+            "locale": "en",
+            "tutor_profile": "local",
+            "tutor_provider": "ollama",
+            "tutor_provider_required": "ollama",
+            "degraded": false,
+            "orchestrator": "phase"
+          },
+          "concept_states": {
+            "understands_goal": "BLOCKED",
+            "checks_mode": "UNLIT",
+            "computes_mean_sum": "UNLIT",
+            "checks_mean_median": "UNLIT",
+            "checks_iqr": "UNLIT",
+            "checks_range": "UNLIT",
+            "identifies_answer": "UNLIT"
+          },
+          "analytics": {
+            "started_at": "2026-09-09T13:58:26.450Z",
+            "elapsed_seconds": 0,
+            "mastery": {
+              "lit": 0,
+              "total": 7,
+              "percent": 0,
+              "completed": false,
+              "completion_turn": null,
+              "active_concept_id": "understands_goal",
+              "active_concept_description": "understands we need to verify each statement by computing the relevant statistic",
+              "pending_evidence_count": 0,
+              "last_concept_delta": 0
+            },
+            "turns": {
+              "student": 0,
+              "productive": 0,
+              "idle": 0,
+              "idle_ratio": 0,
+              "current_idle_streak": 0,
+              "max_idle_streak": 0,
+              "turns_per_lit_concept": null
+            },
+            "modes": {
+              "current": null,
+              "counts": {}
+            },
+            "interventions": {
+              "misconceptions": 0,
+              "tutor_uncertainty": 0,
+              "tutor_uncertainty_streak": 0,
+              "scaffolds": 0,
+              "scaffold_max_tier": 0,
+              "engagement_triggers": 0
+            },
+            "quality": {
+              "concepts_per_turn": null,
+              "tutor_question_ratio": null,
+              "desync_events": 0,
+              "leakage_redactions": 0,
+              "idle_ratio_status": "pass",
+              "max_idle_streak_status": "pass"
+            },
+            "usage_totals": {
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "total_tokens": 0
+            },
+            "last_turn_flags": {
+              "desync": false,
+              "scaffold_level": null
+            }
+          },
+          "coherence": {
+            "pre_active_step_id": "understands_goal",
+            "post_active_step_id": "understands_goal",
+            "coached_step_id": "understands_goal",
+            "progress_reply_aligned": true,
+            "reply_step_aligned": true
+          },
+          "usage": null
+        },
+        "finished_at": "2026-09-09T13:58:26.479Z"
+      },
+      {
+        "endpoint": "/api/chat",
+        "input": {
+          "message": "I DONT UNDERSTAND."
+        },
+        "started_at": "2026-09-09T13:58:26.481Z",
+        "status": 200,
+        "body": {
+          "response": "The **mode** is simply the number that appears most frequently in your list. Look at how many times each value repeats to find it. Which number do you see appearing more than any other?",
+          "progress_label": "Step 1/7: Understand goal",
+          "input_affordances": [
+            {
+              "id": "stuck",
+              "label": "I'm stuck",
+              "payload": "I'm stuck"
+            },
+            {
+              "id": "guided",
+              "label": "Step by step",
+              "payload": "Step by step"
+            },
+            {
+              "id": "hint",
+              "label": "Hint",
+              "payload": "Hint"
+            }
+          ],
+          "lit_count": 0,
+          "total_concepts": 7,
+          "all_lit": false,
+          "session_complete": false,
+          "active_step_id": "understands_goal",
+          "move_class": "idle",
+          "pedagogy_source": "validated_llm",
+          "kind": "chat",
+          "mode": "ollama",
+          "meta": {
+            "locale": "en",
+            "tutor_profile": "local",
+            "tutor_provider": "ollama",
+            "tutor_provider_required": "ollama",
+            "degraded": false,
+            "orchestrator": "phase"
+          },
+          "concept_states": {
+            "understands_goal": "BLOCKED",
+            "checks_mode": "UNLIT",
+            "computes_mean_sum": "UNLIT",
+            "checks_mean_median": "UNLIT",
+            "checks_iqr": "UNLIT",
+            "checks_range": "UNLIT",
+            "identifies_answer": "UNLIT"
+          },
+          "analytics": {
+            "started_at": "2026-09-09T13:58:26.450Z",
+            "elapsed_seconds": 10,
+            "mastery": {
+              "lit": 0,
+              "total": 7,
+              "percent": 0,
+              "completed": false,
+              "completion_turn": null,
+              "active_concept_id": "understands_goal",
+              "active_concept_description": "understands we need to verify each statement by computing the relevant statistic",
+              "pending_evidence_count": 0,
+              "last_concept_delta": 0
+            },
+            "turns": {
+              "student": 1,
+              "productive": 0,
+              "idle": 1,
+              "idle_ratio": 1,
+              "current_idle_streak": 1,
+              "max_idle_streak": 1,
+              "turns_per_lit_concept": null
+            },
+            "modes": {
+              "current": "ollama",
+              "counts": {
+                "ollama": 1
+              }
+            },
+            "interventions": {
+              "misconceptions": 0,
+              "tutor_uncertainty": 0,
+              "tutor_uncertainty_streak": 0,
+              "scaffolds": 0,
+              "scaffold_max_tier": 0,
+              "engagement_triggers": 0
+            },
+            "quality": {
+              "concepts_per_turn": 0,
+              "tutor_question_ratio": 1,
+              "desync_events": 0,
+              "leakage_redactions": 0,
+              "idle_ratio_status": "warn",
+              "max_idle_streak_status": "pass"
+            },
+            "usage_totals": {
+              "prompt_tokens": 2316,
+              "completion_tokens": 88,
+              "total_tokens": 2404
+            },
+            "last_turn_flags": {
+              "desync": false,
+              "scaffold_level": null
+            }
+          },
+          "graph_delta": [],
+          "guard_failures": [
+            "premastery_reply_without_question"
+          ],
+          "guard_stage": "llm_draft",
+          "guard_reply_preview": "The **mode** is simply the number that shows up the most times in your list. Look at the numbers 14 and 15;",
+          "guard_reply_previews": [
+            "The **mode** is simply the number that shows up the most times in your list. Look at the numbers 14 and 15;"
+          ],
+          "coherence": {
+            "pre_active_step_id": "understands_goal",
+            "post_active_step_id": "understands_goal",
+            "coached_step_id": "understands_goal",
+            "progress_reply_aligned": true,
+            "reply_step_aligned": true,
+            "cognitive_progress": false,
+            "acknowledgement_supported": false,
+            "attempt_level": "none",
+            "attempt_kind": "unverified_task"
+          },
+          "usage": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "source": "maestro_tutor_chat"
+          }
+        },
+        "finished_at": "2026-09-09T13:58:36.008Z"
+      },
+      {
+        "endpoint": "/api/chat",
+        "input": {
+          "message": "I still do not understand. Please explain the idea before asking me to calculate."
+        },
+        "started_at": "2026-09-09T13:58:36.010Z",
+        "status": 200,
+        "body": {
+          "response": "The **mode** is just the single number that shows up the most times in your list, like finding the winner by counting votes. Which value in your data has the highest count?",
+          "progress_label": "Step 1/7: Understand goal",
+          "input_affordances": [
+            {
+              "id": "stuck",
+              "label": "I'm stuck",
+              "payload": "I'm stuck"
+            },
+            {
+              "id": "guided",
+              "label": "Step by step",
+              "payload": "Step by step"
+            },
+            {
+              "id": "hint",
+              "label": "Hint",
+              "payload": "Hint"
+            }
+          ],
+          "lit_count": 0,
+          "total_concepts": 7,
+          "all_lit": false,
+          "session_complete": false,
+          "active_step_id": "understands_goal",
+          "move_class": "idle",
+          "pedagogy_source": "validated_llm",
+          "kind": "chat",
+          "mode": "ollama",
+          "meta": {
+            "locale": "en",
+            "tutor_profile": "local",
+            "tutor_provider": "ollama",
+            "tutor_provider_required": "ollama",
+            "degraded": false,
+            "orchestrator": "phase"
+          },
+          "concept_states": {
+            "understands_goal": "BLOCKED",
+            "checks_mode": "UNLIT",
+            "computes_mean_sum": "UNLIT",
+            "checks_mean_median": "UNLIT",
+            "checks_iqr": "UNLIT",
+            "checks_range": "UNLIT",
+            "identifies_answer": "UNLIT"
+          },
+          "analytics": {
+            "started_at": "2026-09-09T13:58:26.450Z",
+            "elapsed_seconds": 12,
+            "mastery": {
+              "lit": 0,
+              "total": 7,
+              "percent": 0,
+              "completed": false,
+              "completion_turn": null,
+              "active_concept_id": "understands_goal",
+              "active_concept_description": "understands we need to verify each statement by computing the relevant statistic",
+              "pending_evidence_count": 0,
+              "last_concept_delta": 0
+            },
+            "turns": {
+              "student": 2,
+              "productive": 0,
+              "idle": 2,
+              "idle_ratio": 1,
+              "current_idle_streak": 2,
+              "max_idle_streak": 2,
+              "turns_per_lit_concept": null
+            },
+            "modes": {
+              "current": "ollama",
+              "counts": {
+                "ollama": 2
+              }
+            },
+            "interventions": {
+              "misconceptions": 0,
+              "tutor_uncertainty": 0,
+              "tutor_uncertainty_streak": 0,
+              "scaffolds": 0,
+              "scaffold_max_tier": 0,
+              "engagement_triggers": 0
+            },
+            "quality": {
+              "concepts_per_turn": 0,
+              "tutor_question_ratio": 1,
+              "desync_events": 0,
+              "leakage_redactions": 0,
+              "idle_ratio_status": "warn",
+              "max_idle_streak_status": "pass"
+            },
+            "usage_totals": {
+              "prompt_tokens": 3478,
+              "completion_tokens": 126,
+              "total_tokens": 3604
+            },
+            "last_turn_flags": {
+              "desync": false,
+              "scaffold_level": null
+            }
+          },
+          "graph_delta": [],
+          "guard_failures": [],
+          "guard_stage": null,
+          "guard_reply_preview": null,
+          "guard_reply_previews": [],
+          "coherence": {
+            "pre_active_step_id": "understands_goal",
+            "post_active_step_id": "understands_goal",
+            "coached_step_id": "understands_goal",
+            "progress_reply_aligned": true,
+            "reply_step_aligned": true,
+            "cognitive_progress": false,
+            "acknowledgement_supported": false,
+            "attempt_level": "none",
+            "attempt_kind": "unverified_task"
+          },
+          "usage": {
+            "provider": "ollama",
+            "model": "qwen3.5:4b",
+            "source": "maestro_tutor_chat"
+          }
+        },
+        "finished_at": "2026-09-09T13:58:38.770Z"
+      }
+    ]
+  },
+  "post_health": {
+    "ok": true,
+    "cartridges_loaded": 47,
+    "cartridges_total": 47,
+    "cartridges_excluded": [],
+    "grok_configured": false,
+    "deepseek_configured": false,
+    "production_tutor_ready": false,
+    "cloud_configured": false,
+    "provider": "ollama",
+    "provider_label": "Ollama (qwen3.5:4b)",
+    "model": "qwen3.5:4b",
+    "llm_available": true,
+    "providerOllamaAvailable": true,
+    "local_endpoint_assumed_available": false,
+    "tutor_auth_required": true,
+    "runtime_contract_sha256": "4a066f74799295ae546a3e141554a724a93c1e926e9148e1e69a0c30f0c1f0ea",
+    "cartridge_behavior_sha256": {
+      "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+      "s3q02": "9c658af738c4a4449361bc5b00b75b8fcbc288c2b3bd771a94b98718ac4dbbf5",
+      "s3q03": "f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a",
+      "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+      "s3q05": "6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041",
+      "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+      "s3q07": "8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3",
+      "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+      "s3q09": "d8baf335a17be69a98c94362b0b5043142228567b0c0a46ec7c826f7860b3e1a",
+      "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+      "s3q11": "ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c",
+      "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+      "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+      "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+      "s3q15": "0849674b8271477cbaab202ae4c89e3f33acf1eb912979e492b04b5f184ad9d5",
+      "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+      "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+      "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+      "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+      "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+      "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+      "s4q02": "86174604b1cec582b09f6ce2eaf33704e580bf391215c17936a57305228c235b",
+      "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+      "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+      "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+      "s4q06": "6b937aca69528e9c2d36af07c9a360b79f5e3dd3b8cef7eaf3f385fbd6aeed49",
+      "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+      "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+      "s4q09": "3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9",
+      "s4q10": "69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76",
+      "s4q11": "beae23b39841c5a33908fab486d47cee7bdffacbb67e16e2475a9b8d0322b78b",
+      "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+      "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+      "s4q14": "a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1",
+      "s4q15": "0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422",
+      "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+      "s4q17": "790d1eeee82c23d8e0c337140f9c25ccbe717e8701aebc966b3b08284600ec8b",
+      "s4q18": "250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68",
+      "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+      "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+      "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+      "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+      "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+      "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+      "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+      "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+      "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+    }
+  }
+}
