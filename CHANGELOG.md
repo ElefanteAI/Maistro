@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Development
 
+- Preserve the next bounded live lesson: grouped subtotals and total now progress, but complete spoken arithmetic and next-task focus checks reject a correct mean acknowledgement and median question. Record the exact draft/repair, independent arbitrary-quantity discriminator and recovery point; teaching acceptance remains RED without another model run.
 - Preserve a new bounded live Llama diagnostic: definitions and goal orientation improve, but a declared grouping criterion contradicts its listed members and passes delivery guards. Live acceptance remains RED; the next repair must bind teaching representations to shared source semantics, not blacklist one range phrase.
 - Require root-cause/invariant-led verification and remotely verified recovery checkpoints before expensive phases. Preserve selected synthetic incident evidence with original hashes; distinguish recoverability from candidate acceptance.
 - Add source-grounded ordered collection declarations, compiler/blueprint validation and partition-evidence integration. Exact source entries remain distinct from aggregate roundoff. Group witnesses retain task/copy provenance and checked positions through subsequent calculations and teaching context. Bilingual boundary tests and exact real-API subtotal-to-total replay pass; independent review and live qualification remain separate.
