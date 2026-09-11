@@ -1,0 +1,50 @@
+{
+  "schema_version": "maestro-demo-candidate-v1",
+  "_purpose": "Pins the exact local model under evaluation for the scoped English Windows demo (s3q02, s4q06, s4q17). This file records a CANDIDATE, not a qualification. Publishing requires the release gate's own evidence: see scripts/verify-english-production.js and scripts/verify-model-identity.js, which read the qualified model from the gate and refuse to accept a renamed-but-unbenchmarked model.",
+  "candidate": {
+    "name": "Gemma 4 E2B IT QAT",
+    "ollama_model": "gemma4:e2b-it-qat",
+    "decided_by": "user",
+    "decided_on": "2026-09-11",
+    "reason": "Measured teaching quality on the authorized subset: identical 14 frozen turns produced 2 source-verified defects vs 8 for gemma3n:e2b, with zero false-mathematics statements and zero outages. Evidence: tmp/m2-frozen-gemma4.json vs tmp/m2-frozen-gemma3n.json.",
+    "pin": {
+      "digest_sha256": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "size_bytes": 4336358185,
+      "family": "gemma4",
+      "parameter_size": "4.6B",
+      "quantization_level": "Q4_0",
+      "format": "gguf",
+      "pinned_on": "2026-09-11"
+    },
+    "inference_settings": {
+      "base_url": "http://127.0.0.1:11434",
+      "reasoning_effort": "none",
+      "reasoning_effort_env": "OLLAMA_REASONING_EFFORT",
+      "tutor_profile": "local",
+      "locale": "en"
+    },
+    "qualification": {
+      "status": "IN_DEVELOPMENT",
+      "core_gate": "NOT_RUN",
+      "interactions": 0,
+      "release_artifacts": 0,
+      "blocks_publishing": true,
+      "_note": "Shipping plane (llm.json default, installer/windows/runtime-manifest.json, product docs) intentionally still names the previously qualified model. Flip all planes together only after this candidate records real desktop evidence AND the 12 scoped lessons pass."
+    },
+    "scope": {
+      "questions": ["s3q02", "s4q06", "s4q17"],
+      "locale": "en",
+      "personas": ["lazy", "normal", "challenger", "misconception"],
+      "required_lessons": 12,
+      "completed_lessons": 0
+    }
+  },
+  "retired_from_candidate_testing": [
+    {
+      "ollama_model": "gemma3n:e2b",
+      "reason": "Retired from candidate development and planned testing per user decision 2026-09-11. Historical release evidence under data/benchmarks/release-evidence/ is preserved and remains the currently qualified shipping model until Gemma 4 passes.",
+      "evidence_preserved": true,
+      "installed_model_untouched": true
+    }
+  ]
+}

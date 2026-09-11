@@ -69,21 +69,33 @@ assert.ok(repairBlock.includes('repeated_ineffective_tutor_request'), 'rejected 
 //    path, not only the LLM repair path. A path-specific check is insufficient:
 //    the repeat also appeared from other paths (observed live on
 //    s4q06 x persistent-misconception, turns 4-5).
+//
+//    §25 UPDATE: the screen is now progress-aware (`ineffectiveRepeatReason`)
+//    rather than verbatim (`isRepeatedTutorReply`). A verbatim-only check let a
+//    new introductory sentence launder the same ineffective request, which is
+//    precisely the acceptance loophole the orchestrator required closing. The
+//    checks below therefore require the stronger predicate, and require that the
+//    last-resort substitute changes scaffold DEPTH rather than only wording.
 assert.ok(
-  /if \(!allLit && isRepeatedTutorReply\(session, visibleReply\)\) \{/.test(source),
-  'prepareVisibleReply must screen the final visible reply for repeats',
+  /const repeatReason = allLit \? null : ineffectiveRepeatReason\(session, visibleReply, repeatContext\);/.test(source),
+  'prepareVisibleReply must screen the final visible reply with the progress-aware repeat check',
 );
 const prepare = source.slice(source.indexOf('export function prepareVisibleReply'), source.indexOf('export async function prepareReplyWithRecovery'));
-assert.ok(prepare.includes('isRepeatedTutorReply(session, visibleReply)'), 'repeat screen must live inside prepareVisibleReply');
+assert.ok(prepare.includes('ineffectiveRepeatReason(session, visibleReply, repeatContext)'), 'repeat screen must live inside prepareVisibleReply');
+// Progress signals must be supplied, or the check would punish real teaching.
+assert.ok(/graphAdvanced: conceptDelta > 0/.test(prepare), 'graph advancement must clear the repeat check');
+assert.ok(/depthChanged: Boolean\(emitOptions\.scaffoldDepthChanged\)/.test(prepare), 'deeper scaffolding must clear the repeat check');
 // The substitute must itself be non-repeating AND guard-legal, else the fix
 // would trade one bad reply for another.
-assert.ok(prepare.includes('!isRepeatedTutorReply(session, alternative)'), 'substitute reply must not itself be a repeat');
-assert.ok(/replacement = alternative && !isRepeatedTutorReply\(session, alternative\) && guardAllows\(alternative\)/.test(prepare), 'substitute reply must pass the tutor guard');
-// finalContractFallback throws when every laddered candidate is itself a repeat,
-// so a guaranteed non-verbatim rephrase is required or the repeat still ships.
-assert.ok(prepare.includes('const rephrased = `${leadIn} ${visibleReply}`'), 'must fall back to a non-verbatim rephrase of the same request');
-assert.ok(/if \(!isRepeatedTutorReply\(session, rephrased\) && guardAllows\(rephrased\)\) replacement = rephrased;/.test(prepare), 'the rephrase must also be non-repeating and guard-legal');
-assert.ok(prepare.includes("Reprenons ce point ensemble, autrement."), 'the rephrase lead-in must be localized for fr');
+assert.ok(prepare.includes('const stillRepeats = candidate => Boolean(ineffectiveRepeatReason(session, candidate, repeatContext));'), 'substitute reply must be tested with the same progress-aware rule');
+assert.ok(/replacement = alternative && !stillRepeats\(alternative\) && guardAllows\(alternative\)/.test(prepare), 'substitute reply must pass the tutor guard');
+// finalContractFallback throws when every laddered candidate is itself a repeat.
+// The last resort must change scaffold depth, NOT merely prepend a lead-in: a
+// cosmetic prefix defeats a verbatim fingerprint while leaving the learner with
+// the same unanswered ask.
+assert.ok(/for \(const scaffoldTier of \[2, 3, 4\]\)/.test(prepare), 'must escalate scaffold depth as the last resort');
+assert.ok(/if \(deeper && !stillRepeats\(deeper\) && guardAllows\(deeper\)\)/.test(prepare), 'the deeper rung must also be non-repeating and guard-legal');
+assert.ok(!prepare.includes('const rephrased = `${leadIn} ${visibleReply}`'), 'the cosmetic lead-in rephrase must no longer be used to satisfy the repeat check');
 // The turn must never be failed just because no substitute exists.
 assert.ok(prepare.includes('emitOptions.unresolvedRepeat = true'), 'an unresolved repeat must be flagged, not thrown');
 assert.ok(prepare.includes("appendGuardDiagnostics(\n      emitOptions,\n      'final',"), 'repeat at emit must be recorded in guard diagnostics');
