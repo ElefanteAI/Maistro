@@ -40,7 +40,9 @@ For repository work, an agent loads:
 2. `docs/development/current-work.md`;
 3. exactly one relevant technical contract or developer runbook.
 
-Archive and generated files are loaded only when a current owner names a specific artifact. Folder-wide reading is a routing failure.
+Archive and generated files are loaded only when a current owner names a specific artifact. Folder-wide reading is a routing failure during ordinary development. An explicit workspace audit may inventory metadata across the project, then read only the owners needed to resolve concrete inconsistencies; use the [non-destructive workspace procedure](developer/README.md#workspace-hygiene).
+
+Thin task prompts under `.github/prompts/` are routing entrypoints, not additional installation or agent-policy owners. Mutable endpoints, active model names, readiness and next actions stay in current-work; user guides describe procedures without pretending a past preview is still running. Installed snapshots, derived aliases and archived evidence are not redundant source authorities when their roles are explicit.
 
 ## Change protocol
 

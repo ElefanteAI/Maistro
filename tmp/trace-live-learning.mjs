@@ -13,7 +13,8 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
 const root = new URL('../', import.meta.url);
 const transportReplay = process.argv[2] === '--transport-replay';
-const replayBytes = process.argv[2] === '--replay' || transportReplay ? readFileSync(process.argv[5]) : null;
+const supportReplay = process.argv[2] === '--support-replay';
+const replayBytes = process.argv[2] === '--replay' || transportReplay || supportReplay ? readFileSync(process.argv[5]) : null;
 const replay = replayBytes ? JSON.parse(replayBytes) : null;
 const replayCounts = new Map();
 const selectedModel = process.argv[4] || 'gemma3n:e2b';
@@ -48,7 +49,7 @@ const proxy = http.createServer(async (req, res) => {
     }
     if (replay) {
       if (!row) { res.writeHead(404); res.end('{}'); return; }
-      if (transportReplay) {
+      if (transportReplay || supportReplay) {
         const saved = replay.requests[trace.requests.length - 1];
         assert.ok(saved?.response, 'unexpected extra provider request in frozen replay');
         row.replay_kind = 'frozen raw provider response; unchanged bytes';
@@ -147,7 +148,21 @@ try {
       if (!await exchange('/api/chat', { message: line })) break;
     }
     input?.close();
-    if (transportReplay) {
+    if (supportReplay) {
+      const last = trace.conversation.turns.at(-1);
+      assert.equal(trace.conversation.turns.length, replay.conversation.turns.length);
+      assert.equal(last.status, 200);
+      assert.equal(last.body.pedagogy_source, 'validated_llm', 'useful support must not become a canned guard fallback');
+      assert.equal(trace.requests.length, replay.requests.length - 1, 'the repaired boundary avoids the formerly repeated repair call');
+      const expected = JSON.parse(replay.requests[trace.requests.length - 1].response).choices[0].message.content;
+      assert.equal(last.body.response, expected, 'the original useful provider reply must reach the learner unchanged');
+      for (let index = 0; index < trace.conversation.turns.length; index++) {
+        assert.deepEqual(trace.conversation.turns[index].body.concept_states, replay.conversation.turns[index].body.concept_states,
+          'a delivery repair must not grant new mastery');
+      }
+      trace.replay_assertions = { useful_original_reply_delivered: true, avoided_repair_call: true, learning_states_unchanged: true };
+      console.log(JSON.stringify(trace.replay_assertions));
+    } else if (transportReplay) {
       const first = trace.conversation.turns[0];
       const last = trace.conversation.turns.at(-1);
       assert.equal(last.status,200,'saved failure must recover through the real API');

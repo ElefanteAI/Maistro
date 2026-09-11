@@ -115,7 +115,7 @@ Right now the code is on Option B while key docs still describe Option A.
 Recommended macOS first-run copy:
 
 ```bash
-git clone https://github.com/ElefanteAI/Maistro.git
+Use the trusted local Maistro project copy available for the audit.
 cd Maistro
 bash install.sh
 ```

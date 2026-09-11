@@ -26,7 +26,7 @@ Read [docs/development/current-work.md](docs/development/current-work.md). This 
 
 See [README.md](README.md) for high-level description. MAESTRO is a live cartridge-driven Socratic tutor for Quebec CST with multi-provider LLM support, a concept dependency graph, and Tutor View co-pilot. Cartridges and levels are discovered dynamically; use [current work](docs/development/current-work.md) and current verifiers for mutable counts and release status.
 
-**Repository identity:** the canonical repository and checkout name is `Maistro` (`ElefanteAI/Maistro`). Do not work from, recreate, or trust a sibling typo folder named `Maestro`; verify with `git rev-parse --show-toplevel` before using any similarly named local path.
+**Project identity:** the canonical development checkout is `Maistro`; verify it with `git rev-parse --show-toplevel`. The legitimate Windows installation is `%LOCALAPPDATA%/Programs/Maestro` and is a separate deployed snapshot, not a misspelled repository. A folder's spelling never establishes ownership or authorizes deletion. Use the [workspace map](docs/developer/README.md#workspace-hygiene) before comparing similarly named directories.
 
 **MAESTRO v7 release acceptance contract (2026-06-26):** Do not call v7 ready until all conditions are true:
 

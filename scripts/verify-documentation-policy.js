@@ -8,12 +8,38 @@ import {
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
 
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDir, '..');
 const failures = [];
+
+function thinPromptIssues(text) {
+  const issues = [];
+  if (!text.includes('docs/user/installation.md')) issues.push('missing canonical installation route');
+  if (!text.includes('docs/development/current-work.md')) issues.push('missing current-state route');
+  if (/^##\s+STEP\s+\d/im.test(text) || /winget install|\$env:MAESTRO_\w+\s*=/i.test(text)) issues.push('duplicates installation procedure or configuration');
+  return issues;
+}
+
+function previewGuideIssues(text) {
+  return /This runs source changes with|New in this preview:|^## Current Partner Candidate/im.test(text)
+    ? ['contains mutable preview state instead of routing to current-work'] : [];
+}
+
+if (process.argv.includes('--self-test')) {
+  const route = 'docs/user/installation.md docs/development/current-work.md';
+  assert.deepEqual(thinPromptIssues(route), []);
+  assert.ok(thinPromptIssues('standalone instructions').length);
+  assert.ok(thinPromptIssues(route + '\n## STEP 1 — Install Git\nwinget install Git.Git').length);
+  assert.ok(thinPromptIssues(route + '\n$env:MAESTRO_PROVIDER = "xai"').length);
+  assert.deepEqual(previewGuideIssues('Ask the maintainer for the observed preview configuration.'), []);
+  assert.ok(previewGuideIssues('This runs source changes with Qwen 3.5 4B').length);
+  console.log('DOCUMENTATION POLICY SELF-TEST: PASS (thin entrypoint and preview-state regressions)');
+  process.exit(0);
+}
 
 function repoPath(absolutePath) {
   return relative(root, absolutePath).split('\\').join('/');
@@ -228,9 +254,20 @@ const activeFiles = [
   ...collectMarkdown('AGENTS.md'),
   ...collectMarkdown('README.md'),
   ...collectMarkdown('.github/skills/maestro-v6/SKILL.md'),
+  ...collectMarkdown('.github/prompts'),
+  ...collectMarkdown('scripts/release/README.md'),
+  ...collectMarkdown('scripts/i18n/README.md'),
   ...collectMarkdown('docs', { excludeEvidence: true }),
 ];
 const uniqueActiveFiles = [...new Set(activeFiles)];
+for (const issue of thinPromptIssues(read('.github/prompts/windows-install-bootstrap.prompt.md'))) {
+  fail(`Windows bootstrap prompt ${issue}`);
+}
+for (const issue of previewGuideIssues(read('docs/user/partner-expert-guide.md'))) {
+  fail(`Partner guide ${issue}`);
+}
+requireText('docs/developer/README.md', ['## Workspace Hygiene', 'Programs/Maestro', 'scripts/audit-workspace.js', 'workspace-audit.md']);
+requireText('docs/generated/README.md', ['workspace-audit.{md,json}', 'scripts/audit-workspace.js']);
 validateLocalLinks([
   ...uniqueActiveFiles,
   join(root, 'docs/archive/README.md'),

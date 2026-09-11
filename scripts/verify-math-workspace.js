@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { createRectangleWorkspace, rectangleModelError } from '../lib/rectangle-math-workspace.js';
+import { createRectangleWorkspace, rectangleModelError, renderWorkspaceResponse } from '../lib/rectangle-math-workspace.js';
 import { compileCartridge } from '../lib/cartridge-compiler.js';
 const cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q09_rectangle_area.json','utf8'));
 const session={conceptStates:Object.fromEntries(Object.keys(cart.concepts).map(id=>[id,'LIT']))};
@@ -13,6 +13,18 @@ assert.ok(fraction.calculations.includes('64/9+9=64/9+81/9'));
 assert.ok(workspace.execute('area_routes').calculations.includes('area: (80/9)*(145/9)'));
 assert.ok(workspace.execute('area_value').calculations.includes('area=11600/81 ≈ 143.21'));
 assert.equal(fraction.creates_learning_evidence,false);
+const units=workspace.execute('fraction_units');
+assert.match(units.explanation,/One whole contains 9 parts of size 1\/9/);
+assert.ok(units.calculations.includes('9=(9)*(9/9)=81/9'));
+assert.match(renderWorkspaceResponse(JSON.stringify({action:'fraction_units',question:'How can you now add the equal-sized parts?'}),workspace),/9=\(9\)\*\(9\/9\)=81\/9/);
+for (const invalid of [
+  {action:'fraction_units',question:'How do you use 9=9/9?'},
+  {action:'fraction_units',question:'Nine becomes ninety-ninths. What follows?'},
+  {action:'fraction_units',question:'What comes next?',parameter:'73/9'},
+  {action:'replace_parameter',question:'What comes next?'},
+]) assert.throws(()=>renderWorkspaceResponse(JSON.stringify(invalid),workspace));
+assert.throws(()=>renderWorkspaceResponse('Free prose cannot bypass the action contract.',workspace));
+assert.throws(()=>renderWorkspaceResponse(JSON.stringify({action:'area_value',question:'What comes next?'}),createRectangleWorkspace(cart,{conceptStates:{}})));
 assert.equal(JSON.stringify({cart,session}),before);
 const fresh=createRectangleWorkspace(cart,{conceptStates:{}});
 assert.equal(fresh.known.parameter,null);
@@ -29,6 +41,8 @@ const other=createRectangleWorkspace(variant,session);
 assert.throws(()=>compileCartridge(variant,{strict:false}), /evidence owner/, 'counterfactual coefficients must not silently disagree with unchanged authored evidence');
 assert.equal(other.known.parameter,'19/20');
 assert.ok(other.execute('fraction_addition').calculations.includes('4=80/20'));
+assert.match(other.execute('fraction_units').explanation,/One whole contains 20 parts of size 1\/20/);
+assert.ok(other.execute('fraction_units').calculations.includes('4=(4)*(20/20)=80/20'));
 assert.ok(other.execute('area_routes').calculations.includes('area: (133/20)*(137/20)'));
 assert.ok(other.execute('area_value').calculations.includes('area=18221/400 ≈ 45.55'));
 const aligned=structuredClone(variant);

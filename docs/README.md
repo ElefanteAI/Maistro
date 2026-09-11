@@ -30,6 +30,7 @@ Do not scan folders. Do not load `archive/` or `generated/` unless a current own
 | What accepted outcomes may happen later? | [development/roadmap.md](development/roadmap.md) |
 | How do I run and interpret simulations? | [developer/student-simulator.md](developer/student-simulator.md) |
 | Which developer runbook owns an operation? | [developer/README.md](developer/README.md) |
+| What does each workspace folder own, and how do I audit it without deleting evidence? | [developer workspace map](developer/README.md#workspace-hygiene) |
 | How do I complete French review? | [developer/french-review.md](developer/french-review.md) |
 | How do I validate a pristine Windows install? | [developer/windows-pristine-validation.md](developer/windows-pristine-validation.md) |
 | How do I diagnose recurring tutoring failures? | [debug/delivery-failure-classes.md](debug/delivery-failure-classes.md) |

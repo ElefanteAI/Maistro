@@ -46,6 +46,19 @@ export function asksWholeSumAgain(reply) {
     && /\b(?:add|sum|total)\b/i.test(question));
 }
 
+// A "smaller operation" may be symbolic (`10 + 12`) or worded (`add 10 and 12`,
+// `the sum of 10 and 12`, `the first two numbers`). Accept all of them: the
+// separate `asksWholeSumAgain` check still rejects a paraphrased whole-sum
+// demand, so a stale request cannot pass through this helper.
+export function offersSmallerOperation(reply) {
+  const text = String(reply || '');
+  if (/\d\s*[+−\-×*÷/]\s*\d/.test(text)) return true;
+  if (/\b(?:group|chunk|pair|table|diagram|smaller calculation)\b/i.test(text)) return true;
+  if (/\bfirst\s+two\s+(?:numbers|values)\b/i.test(text)) return true;
+  // "<add|sum|total> ... <number> ... <and|to|plus> ... <number>" in one clause.
+  return /\b(?:add(?:ing)?|sum|total)\b[^.?!]*\b\d+\b[^.?!]*\b(?:and|to|plus)\b[^.?!]*\b\d+\b/i.test(text);
+}
+
 function fingerprint(value) {
   return String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
 }
@@ -121,8 +134,15 @@ async function main() {
     /\b(?:right track|correct|great start|good start|almost there)\b/i,
     'repeated wrong number received misleading praise',
   );
+  // Intent: a wrong numeric attempt must get a correction OR a smaller
+  // calculation.
+  const correctsOrScaffolds = (reply) => {
+    const text = String(reply || '');
+    const corrects = /\b(?:not quite|that is not|that's not|isn't right|is incorrect|check(?: your)? (?:addition|arithmetic)|let's recount)\b/i.test(text);
+    return corrects || offersSmallerOperation(text);
+  };
   assert.ok(
-    turns.slice(5, 7).some(turn => /\b64\b|\b76\b|\b94\b|chunk|group|\d\s*\+\s*\d/i.test(turn.response)),
+    turns.slice(5, 7).some(turn => correctsOrScaffolds(turn.response)),
     'wrong numeric attempt received neither a correction nor a smaller calculation scaffold',
   );
   assert.equal(turns[7].mode, 'clarification', 'frustration hid the student’s explicit vocabulary question');
@@ -132,9 +152,10 @@ async function main() {
     !fingerprint(turns[8].response).includes(RAW_RECOVERY),
     'repetition complaint wrapped the same mathematical request in an apology',
   );
-  assert.match(
-    turns[8].response,
-    /\d\s*[+−\-×*÷/]\s*\d|\b(?:group|chunk|pair|table|diagram|smaller calculation)\b/i,
+  // A changed representation may be worded rather than symbolic. The
+  // `asksWholeSumAgain` check below still rejects a paraphrased whole-sum demand.
+  assert.ok(
+    offersSmallerOperation(turns[8].response),
     'repetition complaint did not receive a changed representation or smaller operation',
   );
   assert.equal(asksWholeSumAgain(turns[8].response), false, 'complaint received a paraphrased whole-sum request');

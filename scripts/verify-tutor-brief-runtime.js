@@ -24,6 +24,11 @@ const partitionContinuation = "Now, let's add those three totals together: 64 + 
 const orientationAnswer = '15 appears four times; the mode is 15.';
 const orientationDraft = "You've correctly counted the frequency of the values. Now, let's work on the mean. To find the mean, we need to add up all the values. What total do you get when you add 10 + 12?";
 const linkedOrientationAnswer = 'Yes. I count 14 three times and 15 four times, so the mode is 15.';
+const nominalOrientationAnswer = 'The mode is 15: I counted four appearances.';
+const nominalOrientationDraft = "You've correctly identified the mode as 15, since it appears 4 times, which is more than any other value. Now, let's focus on calculating the mean. What's the sum of all the values in the data set?";
+const composedTaskRequest = 'Can you show the grouped subtotals, so I can add their total?';
+const composedTaskDraft = "One organized way to add the data is by chunks:\n\n10+12+14+14+14 = 64\n15+15+15+15+16 = 76\n18+18+19+19+20 = 94\n\nWhat's the total when you add 64, 76, and 94 together?";
+const composedTaskAnswer = '64 + 76 is 140, and 140 + 94 is 234.';
 const linkedOrientationDraft = "The mode is indeed 15 because it appears 4 times, which is more often than any other value. Now, let's move on to calculating the mean. To do that, we need to find the sum of all the values. What do you get when you add 10 and 12?";
 const criterionRequest = 'The whole list is long and I lose track. Could we split it into three shorter groups?';
 const criterionDraft = "Breaking it down into smaller groups can help. Let's group the values by their tens: 10+12, 14+14+14, 15+15+15+15+16, and 18+18+19+19+20. What's the sum of the first group, 10+12?";
@@ -111,13 +116,23 @@ async function startFakeProvider(port, requests) {
       const isS3Q01 = systemPrompt.includes('Question: s3q01');
       const latest = body.messages?.at(-1)?.content;
       const arithmeticGroupSession = body.messages?.some(message => message.role === 'assistant' && message.content === arithmeticGroupDraft);
-      const content = isS3Q01
+      const content = systemPrompt.includes('Question: s3q02')
+        ? latest === '9x2-6x+4'
+          ? 'A trinomial has three terms. In a squared binomial, both cross-products contribute to the middle term. What is 2 times 3x times 2?'
+          : 'Now, can you expand (3x - 2)^2 into a trinomial?'
+        : isS3Q01
         && latest === 'I added them and got 246. Is that right?'
           ? isGuardRepair
             ? "That's a very good start! You've correctly calculated the sum of the values. To find the **mean**, you divide the sum by the number of values. How many values are in the data set?"
             : 'You are absolutely right! Adding all the values together gives us 246. Now that we have the sum, what is the total number of values in the data set?'
         : isS3Q01
-        ? latest === modeMeaningRequest
+        ? latest === nominalOrientationAnswer
+          ? nominalOrientationDraft
+          : latest === composedTaskRequest
+          ? composedTaskDraft
+          : latest === composedTaskAnswer
+          ? 'After dividing 234 by 15, what are the mean and median, and are they equal?'
+          : latest === modeMeaningRequest
           ? modeMeaningDraft
           : latest === partitionRequest
           ? partitionDraft
@@ -331,6 +346,7 @@ async function main() {
         DEEPSEEK_MODEL: 'deepseek-v4-flash',
         DEEPSEEK_BASE_URL: `http://127.0.0.1:${providerPort}/v1`,
         DEEPSEEK_TIMEOUT_MS: '5000',
+        DEFAULT_PROVIDER: 'deepseek',
       },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -338,6 +354,29 @@ async function main() {
     await waitForServer(child, maestroPort);
     const base = `http://127.0.0.1:${maestroPort}`;
     const sessionId = `brief-runtime-${Date.now()}`;
+
+    if (process.argv.includes('--progression-only')) {
+      for (const message of ['16x2-8x+1', '1 - 8*x + 16*x^2']) {
+        const id = `${sessionId}-${providerRequests.length}`;
+        await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: id, resume: false });
+        const before = providerRequests.length;
+        const result = await postJson(base, '/api/chat', { cartridge_id: 's3q02', session_id: id, message });
+        assert.equal(result.pedagogy_source, 'validated_llm');
+        assert.equal(result.active_step_id, 'expands_second_square');
+        assert.equal(result.concept_states.understands_strategy, 'LIT');
+        assert.equal(result.concept_states.expands_first_square, 'LIT');
+        assert.equal(providerRequests.length, before + 1, 'valid continuation should not need repair');
+        const prompt = providerRequests.at(-1).messages[0].content;
+        assert.match(prompt, /Expand second square|Expands second square/i);
+        assert.doesNotMatch(result.response, /what is .*4x|explain.*strategy/i);
+        const wrong = await postJson(base, '/api/chat', { cartridge_id: 's3q02', session_id: id, message: '9x2-6x+4' });
+        assert.equal(wrong.concept_states.expands_first_square, 'LIT');
+        assert.notEqual(wrong.concept_states.expands_second_square, 'LIT');
+        assert.equal(wrong.active_step_id, 'expands_second_square');
+      }
+      console.log('PROGRESSION API: PASS (2 equivalent first answers; wrong second answer; zero model inference)');
+      return;
+    }
 
     const start = await postJson(base, '/api/start', {
       cartridge_id: 's3q05',
@@ -561,6 +600,25 @@ async function main() {
       assert.doesNotMatch(JSON.stringify(response), /calculationEvidence|sourceWitness|precedingTaskSha256/);
     }
 
+    for (const [index, answer] of ['234', composedTaskAnswer].entries()) {
+      const sessionId = `brief-composed-task-${Date.now()}-${index}`;
+      await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: sessionId, resume: false });
+      for (const [message, expectedReply, expectedStep] of [
+        [nominalOrientationAnswer, nominalOrientationDraft, 'computes_mean_sum'],
+        [composedTaskRequest, composedTaskDraft, 'computes_mean_sum'],
+        [answer, 'After dividing 234 by 15, what are the mean and median, and are they equal?', 'checks_mean_median'],
+      ]) {
+        const before = providerRequests.length;
+        const response = await postJson(base, '/api/chat', { cartridge_id: 's3q01', session_id: sessionId, message });
+        assert.equal(response.response, expectedReply, JSON.stringify(response));
+        assert.equal(response.active_step_id, expectedStep);
+        assert.equal(response.pedagogy_source, 'validated_llm');
+        assert.equal(providerRequests.length, before + 1, 'one delivery; no unnecessary repair');
+        assert.doesNotMatch(JSON.stringify(response), /sourceWitness|teachingTask|precedingTaskSha256/);
+        console.log(JSON.stringify({ proof: 'composed-task-continuation', message, response: response.response,
+          active_step: response.active_step_id, states: response.concept_states, provider_calls: 1 }));
+      }
+    }
     const linkedSessionId = `brief-linked-purpose-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q01', session_id: linkedSessionId, resume: false });
     const beforeLinked = providerRequests.length;

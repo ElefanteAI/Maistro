@@ -5,24 +5,24 @@
 
 Use this guide to evaluate the learning experience, not only whether the software opens. MAESTRO is a cartridge-driven Socratic tutor for authored Quebec CST activities. It is not a course platform, LMS, gradebook, or replacement for a human tutor.
 
-## Current Partner Candidate
+## Candidate identity and eligibility
 
-The previously supplied v6.10.2 build is not suitable for this teaching demonstration: it has a confirmed tutoring regression. The corrected candidate and direct download must be supplied only after the acceptance checks in [current work](../development/current-work.md) pass. Do not substitute an older setup while waiting.
+The maintainer must supply a specific candidate and its accepted testing scope. Current release eligibility, known regressions and the exact download decision belong only in [current work](../development/current-work.md). This guide is a usage procedure, not a readiness claim; do not substitute an older setup when a corrected candidate is required.
 
 For the eventual authorized private candidate, choose x64 for standard Intel/AMD Windows or ARM64 for Windows on ARM. Sign in to GitHub with the collaborator account before opening its private-draft download. The setup, `.sha256`, and `self-test.json` must come from the same tested draft. An unsigned private test build must never be presented as a signed public release.
 
 ## Before the Session
 
-### Maintainer's local three-question preview — not a downloadable candidate
+### Maintainer-run local preview — not a downloadable candidate
 
-On the development PC only, open **http://127.0.0.1:3002**. This runs source changes with **Qwen 3.5 4B**; the installed Start-menu app on port 3001 has not been updated. No reinstall is needed to inspect this running preview.
+Use the preview URL, model and selected activities confirmed by the maintainer for this session. The actual configuration and available evidence are recorded in current work. A temporary source preview is separate from the installed Start-menu application; restarting one does not update the other. Do not infer the model from an older guide or an unchanged version label.
 
-1. Choose **Secondary 3 → Statistics → Statistical Distribution (S3 Q01)**, or **Secondary 3 → Algebra and functions → Rectangle Area and Perimeter (S3 Q9)**. The third selected activity is **S4Q17** in Secondary 4 trigonometry. Other activities remain visible but are outside this pilot's verification.
+1. Choose Level → Topic → Activity within the maintainer's stated testing scope. Visible activities outside that scope are not automatically qualified.
 2. Work in **Student** mode using your own reasoning. Ask for a definition, give partial work, or say which explanation did not help; do not follow a canned answer script.
 3. Choose **Tutor**, enter **1234**, and review evidence and **MAESTRO interpretation uncertainties**. Tutor actions do not count as learner answers. Switch back to **Student** to continue.
 4. Use **Change activity** to navigate; follow the save/leave choice shown. Copy a short problematic exchange and its activity ID for review. **Export session report** in Tutor View provides supporting session information.
 
-New in this preview: reachable first-time Tutor login, guarded context-specific clarification recovery, an explicit uncertainty notice/counter, and preservation of word-labelled mathematical operands during cleanup. These changes do not guarantee correct teaching. Remaining observed problems include answer over-help, generic fallbacks and incomplete evidence recognition. Gemma 4 E2B QAT is also downloaded for comparison but is not active. No model has earned an all-question teaching endorsement; do not use this preview with real student information or call it Joe-ready.
+Check that Tutor login is reachable and that explanations, evidence recognition and recovery are useful in practice. An uncertainty counter is supporting information, not proof that every model failure was detected. Use synthetic learner work, not real student information; record failures rather than treating a preview as a qualified partner release.
 
 The instructions below describe the eventual packaged candidate, not how to start or stop this temporary source server. See [current work](../development/current-work.md) for the maintainer's exact configuration and verification gaps.
 
@@ -153,4 +153,4 @@ Choose **Stop MAESTRO** from the Windows Start menu and wait for its success con
 
 Repair and uninstall are separate Windows lifecycle checks described in the [pristine Windows validation runbook](../developer/windows-pristine-validation.md).
 
-The existing per-user installer supports upgrading in place; uninstalling first is unnecessary. The maintainer must verify that path for the exact corrected candidate before supplying it; the regressed v6.10.2 is not the demo candidate. For a deliberate clean-removal check, use Windows Settings > Apps > Installed apps after the session. The uninstaller removes MAESTRO's application folder and its matching owned model, while preserving Ollama and unrelated models. A model inherited from an older installation is named explicitly and removed only if you choose **Yes**.
+The per-user installer has an in-place upgrade path; the maintainer must test the exact candidate over your previous version and tell you whether to use it without uninstalling first. For a deliberate clean-removal check, use Windows Settings > Apps > Installed apps after the session. The uninstaller removes MAESTRO's validated application folder and matching installation-owned model while preserving Ollama and unrelated/shared models. An inherited model is named explicitly and removed only with the user's selection. Diagnostic model downloads are not automatically installation-owned.

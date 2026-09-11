@@ -160,6 +160,9 @@
     "collects_like_terms",
     "identifies_answer"
   ],
+  "evidence_implications": [
+    { "child": "expands_first_square", "parent": "understands_strategy" }
+  ],
   "concepts": {
     "understands_strategy": {
       "description": {
@@ -222,6 +225,10 @@
         "en": "expands (4x − 1)² = 16x² − 8x + 1, or sets up the valid shortcut [(4x − 1)(3x − 2)]²",
         "fr": "développe (4x − 1)² = 16x² − 8x + 1, ou établit le raccourci valide [(4x − 1)(3x − 2)]²"
       },
+      "evidence_validations": [
+        { "type": "expression_equivalence", "expected": "16*x^2-8*x+1", "variables": ["x"], "required_form": "expanded" },
+        { "type": "expression_equivalence", "expected": "12*x^2-11*x+2", "variables": ["x"], "required_form": "expanded" }
+      ],
       "evidence_keywords": {
         "en": [
           "16x² − 8x + 1",

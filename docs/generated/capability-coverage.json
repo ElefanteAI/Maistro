@@ -3,8 +3,8 @@
     "cartridges": 47,
     "concepts": 312,
     "deterministic_covered": 312,
-    "structured_or_answer_covered": 155,
-    "justified_language_manual": 157,
+    "structured_or_answer_covered": 156,
+    "justified_language_manual": 156,
     "unsupported": 0,
     "behavioral_status": "pending_individual_certification"
   },
@@ -236,8 +236,10 @@
     {
       "cartridge": "s3q02",
       "concept_id": "expands_first_square",
-      "mathematical_capability": "language_manual: Algebraic expressions — Polynomial expansion",
+      "mathematical_capability": "algebraic_equivalence",
       "evidence_validators": [
+        "structural:expression_equivalence",
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
@@ -249,7 +251,7 @@
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
@@ -259,7 +261,7 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q02",

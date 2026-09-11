@@ -5,14 +5,9 @@
 
 A **cartridge** is a JSON file that contains everything MAESTRO needs to tutor one exam question. It is the single source of truth — the problem, the diagram, the solution path, the concept graph, the hints, the misconceptions, and the guardrails are all in one place.
 
-**MAESTRO ships with 47 cartridges** built from real Quebec CST exam materials:
+Cartridges are built from real Quebec CST exam materials and live under dynamically discovered level directories in `data/cartridges/` (including `sec3/` and `sec4/`). Counts and current evidence disposition belong in [current work](../development/current-work.md#11-bank-evidence-snapshot-and-test-economy), not a second hand-maintained inventory here.
 
-- 20 Secondary 3 questions (`s3q01` – `s3q20`)
-- 27 Secondary 4 questions (`s4q01` – `s4q27`)
-
-Cartridges live in `data/cartridges/sec3/` and `data/cartridges/sec4/`.
-
-Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES`, but there are no default exclusions. S4Q07 was source-corrected to the non-strict inequality `2x² + 3x − 1 ≥ 1`, so all 47 cartridges are production-visible unless exclusions are configured explicitly.
+Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES`; inspect the actual runtime rather than treating availability as certification. The source-corrected S4Q07 inequality is `2x² + 3x − 1 ≥ 1`.
 
 ---
 
@@ -27,7 +22,7 @@ Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDE
 
 Before editing any cartridge, check the exact source question and exact source solution. Word formulas are authoritative OMML objects in `word/document.xml`; flattened text is only a locator. Embedded diagrams must be traced through `word/_rels/document.xml.rels` to `word/media`. If the source and exact math disagree, record the conflict in `docs/debug/` before changing tutoring behavior.
 
-Portable source provenance lives in `data/certification/source-certification.json`. Every cited source and ignored simulator artifact is SHA-256-bound. Current L0 status is `47/47` cleared: `41` exact source matches and `6` approved source-defect adjudications. This does not grant L3/L4 or release clearance.
+Portable source provenance lives in `data/certification/source-certification.json`; registered source and behavioral artifacts carry their applicable hashes. Registration does not ensure that every local exploratory file is tracked or portable. Current L0 counts live only in current work and generated evidence; L0 clearance does not grant L3/L4 or release approval.
 
 ---
 
@@ -57,7 +52,7 @@ The compiler intentionally permits multiple dependency roots because some shippe
 
 Optional experimental `mathematical_model.kind = "rectangle_affine_sides_v1"` declares a rectangle with one side `side_coefficient * variable`, area polynomial `area_coefficients[0] * variable² + area_coefficients[1] * variable`, and given `perimeter`. All coefficients are bounded positive integers. `concepts` binds existing graph owners for `other_side`, `perimeter_equation`, `expanded_equation`, `variable`, `area_substitution`, and `area`; it adds no checkpoints. Unknown kinds/fields, invalid coefficients, missing or duplicate owners and nonpositive solved dimensions fail compilation, including nonstrict ingestion. This capability must be source-verified before authoring; it is not inferred from a question ID. Its language-neutral parameters are checked by the bilingual audit, and generated support has English/French variants.
 
-The read-only workspace derives exact rational side expressions, parameter and dimensions, common-denominator transformations, and two consistent area routes. Its tool accepts a declared action only; it cannot replace coefficients, substitute a side value for the parameter, or grant evidence. Availability follows existing demonstrated prerequisites, with final numerical area withheld before mastery. In the opt-in workspace delivery path, executed mathematical lines are server-rendered while the LLM supplies conceptual prose and a next question. This protects the rendered mathematics; it is not a proof of arbitrary natural-language explanation quality or all-cartridge support. Current pilot acceptance belongs in `current-work.md`.
+The read-only workspace derives exact rational side expressions, parameter and dimensions, common-denominator transformations, and two consistent area routes. Compilation rejects disagreement with the existing expression, equation, parameter and final-area evidence owners. Its action selection cannot replace coefficients, substitute a side value for the parameter, or grant evidence. Availability follows existing demonstrated prerequisites, with final numerical area withheld before mastery. In the opt-in delivery path, the selected operation supplies both its mathematical rule and computed lines; the LLM selects responsive support and a non-numerical next question. Fraction-unit support explains why rewriting a whole amount must preserve its value. These are reusable capability rules, not stored question answers. This protects rendered mathematics; action relevance and teaching quality still require lesson-level checks. Current pilot acceptance belongs in `current-work.md`.
 
 Cartridge structure and a passing evidence sample are necessary, but do not establish complete teaching support or live lesson quality. Existing declarations remain the first choice; do not introduce parallel content fields for semantics the cartridge already supplies.
 
@@ -437,6 +432,8 @@ Use `"required_form": "isolated_variable"` when one declared variable must stand
 For a checkpoint requiring a fully reduced authored factorization, use `expression_equivalence` with `"required_form": "authored_factorization"` and `accepted_forms`. Algebraic equivalence still applies, but a partially factored equivalent form cannot complete the step.
 
 Use `evidence_implications` when correct downstream evidence logically proves an omitted prerequisite. Each `{child, parent}` is compiler-checked: both concepts must exist and the child must depend on the parent. This lets a student who validly combines steps advance without weakening either concept’s direct evidence contract.
+
+For an expression-expansion claim, `expression_equivalence` may also declare `"required_form": "expanded"`. The matching result must have no undistributed variable-containing additive factors or powers; equivalent unexpanded givens and an unrelated expanded expression cannot satisfy it. Reordered terms and uncollected, correctly distributed terms remain valid. This reuses the equation form checker and adds no learner checkpoint. Plain-text powers such as `x2` are interpreted as `x^2` only for declared single-letter variables, never when `x2` itself is a declared variable. The same mathematical view feeds evidence, copy provenance and disclosure. Unsupported notation remains unverified.
 
 Use algebraic equivalence for expansion, factoring, simplification, and rearrangement checkpoints:
 

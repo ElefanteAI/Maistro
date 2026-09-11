@@ -21,6 +21,145 @@ import { conceptHasEvidence } from '../lib/concept-evidence.js';
 const cart = JSON.parse(readFileSync(new URL('../data/cartridges/sec3/s3q01_statistics_distribution.json', import.meta.url)));
 const sum = 'computes_mean_sum';
 const comparison = 'checks_mean_median';
+
+test('applied polynomial work satisfies the declared strategy without a verbal checkpoint', () => {
+  const polynomial = JSON.parse(readFileSync(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url)));
+  for (const message of ['16x2-8x+1', '1 - 8*x + 16*x^2', '12x^2 - 11x + 2']) {
+    const session = buildInitialSession(polynomial);
+    applyOrchestratorAdvancement({ cart: polynomial, session, message,
+      activeStepId: 'understands_strategy', studentMove: classifyStudentMove(message) });
+    assert.equal(session.conceptStates.understands_strategy, 'LIT', message);
+    assert.equal(session.conceptStates.expands_first_square, 'LIT', message);
+    assert.equal(session.conceptStates.expands_second_square, 'BLOCKED', message);
+    assert.equal(session.litCount, 2, 'one valid intermediate is not the complete method');
+  }
+});
+
+test('strategy implications cannot be earned through wrong expressions, fragments or copied tutor work', () => {
+  const polynomial = JSON.parse(readFileSync(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url)));
+  for (const message of ['16x2-8x+1+1', '16x2-4x+1', '9x2-6x+4', '(4x-1)^2', '(4x-1)(3x-2)', 'B', 'first square']) {
+    const session = buildInitialSession(polynomial);
+    applyOrchestratorAdvancement({ cart: polynomial, session, message,
+      activeStepId: 'understands_strategy', studentMove: classifyStudentMove(message) });
+    assert.notEqual(session.conceptStates.expands_first_square, 'LIT', message);
+    assert.notEqual(session.conceptStates.expands_second_square, 'LIT', message);
+  }
+  const copied = buildInitialSession(polynomial);
+  copied.history.push({ role: 'assistant', content: 'The first expansion is 16x^2 - 8x + 1.' });
+  applyOrchestratorAdvancement({ cart: polynomial, session: copied, message: '16x^2 - 8x + 1',
+    activeStepId: 'understands_strategy', studentMove: { class: 'productive' } });
+  assert.notEqual(copied.conceptStates.expands_first_square, 'LIT');
+});
+
+test('explicit mathematical implications work with unrelated concept names and coefficients', () => {
+  const generic = { question_id: 'synthetic-stage', concept_order: ['select_approach', 'apply_identity', 'finish'],
+    evidence_implications: [{ child: 'apply_identity', parent: 'select_approach' }],
+    concepts: {
+      select_approach: { depends_on: [], evidence_keywords: { en: ['use a suitable identity'], fr: ['utiliser une identité'] } },
+      apply_identity: { depends_on: ['select_approach'], evidence_validations: [
+        { type: 'expression_equivalence', expected: '25*z^2-30*z+9', variables: ['z'], required_form: 'expanded' },
+      ] },
+      finish: { depends_on: ['apply_identity'], evidence_keywords: { en: ['finished'], fr: ['terminé'] } },
+    } };
+  for (const locale of ['en', 'fr']) {
+    const session = buildInitialSession(generic);
+    applyOrchestratorAdvancement({ cart: generic, session, message: '9 - 30*z + 25*z^2', locale,
+      activeStepId: 'select_approach', studentMove: { class: 'productive' } });
+    assert.deepEqual(session.conceptStates, { select_approach: 'LIT', apply_identity: 'LIT', finish: 'BLOCKED' });
+    const wrong = buildInitialSession(generic);
+    applyOrchestratorAdvancement({ cart: generic, session: wrong, message: '9 - 15*z + 25*z^2', locale,
+      activeStepId: 'select_approach', studentMove: { class: 'productive' } });
+    assert.equal(wrong.litCount, 0);
+  }
+});
+
+test('expanded expression contracts check the matching result and preserve notation provenance', () => {
+  const node = { evidence_validations: [
+    { type: 'expression_equivalence', expected: '25*z^2-30*z+9', variables: ['z'], required_form: 'expanded' },
+  ] };
+  for (const message of ['25z2-30z+9', '(25*z^2-30*z+9)', '(5*z-3)^2=25*z^2-30*z+9', '25*z^2-15*z-15*z+9']) {
+    assert.equal(conceptHasEvidence(node, message), true, message);
+  }
+  for (const message of ['(5*z-3)^2', '(5*z-3)*(5*z-3)', '(5*z-3)^2; z^2+1', '25*z^2-30*z+8', 'z < 2']) {
+    assert.equal(conceptHasEvidence(node, message), false, message);
+  }
+  const namedVariable = { evidence_validations: [
+    { type: 'expression_equivalence', expected: 'z2+1', variables: ['z2'] },
+  ] };
+  assert.equal(conceptHasEvidence(namedVariable, 'z2+1'), true);
+  assert.equal(conceptHasEvidence(namedVariable, 'z^2+1'), false);
+});
+
+test('changed requested algebra is not repetition of a reference formula', () => {
+  const polynomial = JSON.parse(readFileSync(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url)));
+  const session = buildSessionAtBlockedConcept(polynomial, 'expands_second_square');
+  session.history = [{ role: 'assistant', content: 'A **trinomial** is a polynomial with three terms. In the expression (3x - 2)², we use the formula (a - b)² = a² - 2ab + b². Can you apply this formula to (3x - 2)²?' }];
+  const before = JSON.stringify(session);
+  const context = { cart: polynomial, session, activeStepId: 'expands_second_square',
+    studentMessage: 'I am confused about the middle term. Please help me understand it without restarting what I already did.' };
+  const reply = 'The middle term, -12x, comes from the -2ab part of the formula (a - b)² = a² - 2ab + b². Can you calculate the value of -2 times (3x) times (2)?';
+  assert.equal(evaluateTutorReply(reply, context).allow, true, 'saved Gemma 4 explanation requests a different, smaller operation');
+  assert.equal(JSON.stringify(session), before, 'request parsing cannot create learner evidence');
+  const definition = session.history[0].content;
+  session.history = [{ role: 'assistant', content: 'Now that you have expanded the first square, what is the result of expanding the second square, (3x - 2)²?' }];
+  assert.equal(evaluateTutorReply(definition, { ...context, studentMessage: 'What is a trinomial? I get 9x2-6x+4.' }).allow,
+    true, 'answering a vocabulary request may return to the same symbolic target');
+});
+
+test('requested-operation repetition preserves arbitrary variables and bilingual task ownership', () => {
+  for (const [variable, a, b] of [['z', 5, 3], ['t', 7, 4]]) {
+    const expression = `(${a}${variable}-${b})²`;
+    const generic = { concept_order: ['apply_identity'], concepts: { apply_identity: {
+      depends_on: [], evidence_validations: [{ type: 'expression_equivalence', variables: [variable],
+        expected: `${a*a}*${variable}^2-${2*a*b}*${variable}+${b*b}` }],
+    } } };
+    for (const locale of ['en', 'fr']) {
+      const question = locale === 'en' ? `What is ${expression} expanded?` : `Quel est le développement de ${expression} ?`;
+      const session = { conceptStates: { apply_identity: 'BLOCKED' }, history: [{ role: 'assistant',
+        content: `(a-b)²=a²-2ab+b². ${question}` }] };
+      const context = { cart: generic, activeStepId: 'apply_identity', session, locale,
+        studentMessage: locale === 'en' ? "I don't understand" : 'Je ne comprends pas' };
+      const smaller = locale === 'en' ? `What is -2 times (${a}${variable}) times (${b})?`
+        : `Combien vaut -2 fois (${a}${variable}) fois (${b}) ?`;
+      assert.equal(evaluateTutorReply(`(a-b)²=a²-2ab+b². ${smaller}`, context).allow, true, `${locale}: changed algebra task`);
+      const repeated = evaluateTutorReply(`A separate example: 10+12=22. ${question}`, {
+        ...context, studentMessage: locale === 'en' ? 'You already asked that!' : 'Tu répètes la même question !',
+      });
+      assert.ok(repeated.failures.some(f => f.code === 'repeated_ineffective_tutor_request'), `${locale}: new framing cannot disguise the same request`);
+    }
+  }
+});
+
+test('requested-operation repetition retains numeric and imperative teaching behavior', () => {
+  const context = { cart: { concepts: { calculate: {} } }, activeStepId: 'calculate',
+    studentMessage: "I don't understand", session: { conceptStates: { calculate: 'BLOCKED' },
+      history: [{ role: 'assistant', content: 'What is 234 divided by 15?' }] } };
+  const repeated = evaluateTutorReply('For another example, 10+12=22. What is 234 / 15?', context);
+  assert.ok(repeated.failures.some(f => f.code === 'repeated_ineffective_tutor_request'));
+  context.session.history = [{ role: 'assistant', content: 'What total do you get when you add all 15 data values?' }];
+  assert.equal(evaluateTutorReply('Try only 10 + 12 + 14 + 14 + 14. What total do these values give?', context).allow, true);
+});
+
+test('live unverified coefficient claims cannot become trusted expansion instructions', () => {
+  // Saved synthetic live trace 5b6edb73: the source formula was present in the
+  // prompt. Removing praise left the false coefficient adoption untouched.
+  const polynomial = JSON.parse(readFileSync(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url)));
+  const session = buildInitialSession(polynomial);
+  applyOrchestratorAdvancement({ cart: polynomial, session, message: '16x2-8x+1',
+    activeStepId: 'understands_strategy', studentMove: { class: 'productive' } });
+  session.history.push(
+    { role: 'user', content: '16x2-8x+1' },
+    { role: 'assistant', content: 'Excellent! You correctly expanded the first square. Now, what is the expanded form of (3x − 2)²?' },
+    { role: 'user', content: 'what is trinomial? 9x2-6x+4' },
+    { role: 'assistant', content: 'A **trinomial** is a polynomial with three terms. The expanded form of (3x − 2)² is a trinomial. Can you identify the coefficients of the terms in the trinomial?' },
+  );
+  const context = { cart: polynomial, session, activeStepId: 'expands_second_square',
+    studentMessage: '9, -6 and 4. I get 9x2-6x+4.' };
+  const valid = 'A trinomial has three terms. In a squared binomial, both cross-products contribute to the middle term. What is 2 times 3x times 2?';
+  assert.equal(evaluateTutorReply(valid, context).allow, true, 'useful mathematical help remains legal');
+  const invalid = 'The coefficients are 9, -6, and 4. What is the expanded form of (3x − 2)² in terms of these coefficients?';
+  assert.equal(evaluateTutorReply(invalid, context).allow, false, 'neutral wording must not adopt an incorrect mathematical role');
+});
 function sessionAt(id) {
   return { ...buildSessionAtBlockedConcept(cart, id), history: [], pendingConceptEvidence: {} };
 }
@@ -76,6 +215,69 @@ test('a live goal orientation retains a nominal calculation as the authored topi
   const reply = "You've correctly identified the mode as 15, since it appears 4 times, which is more than any other value. Now, let's focus on calculating the mean. What's the sum of all the values in the data set?";
   assert.equal(evaluateTutorReply(reply, { cart, session: sessionAt(sum), activeStepId: sum,
     studentMessage: 'Yes. I count 14 three times and 15 four times, so the mode is 15.' }).allow, true);
+});
+
+test('nominal goal framing follows authored topic ownership, not a particular calculation', () => {
+  for (const [locale, topic, definition, framing, question] of [
+    ['en', 'gradient', 'The gradient is a rate of change.', "Let's focus on calculating the gradient.", 'What is the change?'],
+    ['en', 'intercept', 'The intercept is the crossing value.', "Let's work on finding the intercept.", 'What is the change?'],
+    ['fr', 'pente', 'La pente est un taux de variation.', 'Travaillons sur le calcul de la pente.', 'Quelle est la variation?'],
+  ]) {
+    const own = { concepts: { stage: { formula_explanation: { en: definition, fr: definition },
+      prompt_boundary: { blocked_terms: { en: [topic, 'radius'], fr: [topic, 'rayon'] },
+        required_term_groups: { en: [['change']], fr: [['variation']] } } } },
+      conversation_anchors: { clarification_responses: { [topic]: { en: definition, fr: definition } } } };
+    const session = { conceptStates: { stage: 'BLOCKED' }, history: [] };
+    const context = { cart: own, activeStepId: 'stage', session, locale };
+    const before = JSON.stringify(session);
+    assert.equal(evaluateTutorReply(`${framing} ${question}`, context).allow, true, `${locale}: relevant orientation`);
+    for (const invalid of [
+      framing,
+      `${framing} ${locale === 'fr' ? 'Quelle est la pente?' : `What is the ${topic}?`}`,
+      `${framing} ${question} ${locale === 'fr' ? 'Calcule le rayon.' : 'Calculate the radius.'}`,
+      `${framing.replace(topic, locale === 'fr' ? 'rayon' : 'radius')} ${question}`,
+    ]) assert.equal(evaluateTutorReply(invalid, context).allow, false, invalid);
+    assert.equal(JSON.stringify(session), before);
+  }
+});
+
+test('worked subtotal composition shares task ownership across values, locales and result notation', () => {
+  for (const values of [[2, 5, 11, 13, 17, 19], [-3, 4.5, 8, 9.5, 12, 16]]) {
+    const expected = values.reduce((a, b) => a + b, 0);
+    const operation = numbers => numbers.map((n, i) => `${i && n >= 0 ? '+' : ''}${n}`).join('');
+    const groups = [values.slice(0, 2), values.slice(2, 4), values.slice(4)];
+    const subtotals = groups.map(group => group.reduce((a, b) => a + b, 0));
+    const own = { question_id: 'composition-contract', concept_order: ['aggregate'],
+      problem_text: { en: values.join(', '), fr: values.join('; ') }, concepts: {
+      aggregate: { depends_on: [], numeric_validation: { expected, tolerance: 0 },
+        formula_explanation: { en: `${operation(values)}=${expected}`, fr: `${operation(values)}=${expected}` } },
+    } };
+    for (const locale of ['en', 'fr']) {
+      const question = locale === 'en' ? `What's the total when you add ${subtotals[0]}, ${subtotals[1]}, and ${subtotals[2]} together?`
+        : `Quel est le total quand tu additionnes ${subtotals[0]}, ${subtotals[1]} et ${subtotals[2]} ensemble?`;
+      const worked = groups.map((group, i) => `${operation(group)}=${subtotals[i]}`).join('\n');
+      const session = buildInitialSession(own);
+      const task = bindTutorQuestion(own, session, 'aggregate', `${worked}\n${question}`, locale);
+      assert.equal(task.scope, 'active_result', JSON.stringify({ values, locale, task }));
+      session.history.push({ role: 'assistant', content: `${worked}\n${question}`, teachingTask: task });
+      for (const joiner of ['=', locale === 'en' ? 'is' : 'est']) {
+        const message = `${subtotals[0]} + ${subtotals[1]} ${joiner} ${subtotals[0] + subtotals[1]}; ${subtotals[0] + subtotals[1]} + ${subtotals[2]} ${joiner} ${expected}`;
+        const attempt = sourceSubtaskAttempt(own, session, 'aggregate', message, locale);
+        assert.equal(attempt.level, 'complete', message);
+        assert.equal(attempt.scope, 'active_result', message);
+        const wrong = sourceSubtaskAttempt(own, session, 'aggregate', `${message.slice(0, -String(expected).length)}${expected + 1}`, locale);
+        assert.notEqual(wrong?.level, 'complete');
+      }
+      assert.equal(sourceSubtaskAttempt(own, session, 'aggregate', String(expected), locale).level, 'complete');
+      assert.equal(session.conceptStates.aggregate, 'BLOCKED', 'read-only task assessment is not advancement');
+      assert.equal(bindTutorQuestion(own, buildInitialSession(own), 'aggregate', question, locale).scope, 'unverified',
+        'subtotals without source witnesses are unavailable');
+      const copied = { ...session, history: [...session.history, { role: 'assistant', content: `${operation(subtotals)}=${expected}\n${question}` }] };
+      applyOrchestratorAdvancement({ cart: own, session: copied, activeStepId: 'aggregate', message: String(expected),
+        locale, studentMove: classifyStudentMove(String(expected), locale) });
+      assert.equal(copied.conceptStates.aggregate, 'BLOCKED', 'the evidence owner rejects a copied whole result');
+    }
+  }
 });
 
 test('arithmetic guard checks complete numeric equalities, not binary suffixes', () => {

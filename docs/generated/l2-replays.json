@@ -4,13 +4,13 @@
     "passed": 47,
     "locales": 2,
     "replay_runs": 188,
-    "canonical_turns": 592,
+    "canonical_turns": 590,
     "progression_quality": {
       "stale_turns": 0,
       "active_evidence_mismatches": 0,
       "minimum_concepts_per_turn": 1,
       "blocked_misconception_probes": 434,
-      "accepted_correction_evidence_probes": 555
+      "accepted_correction_evidence_probes": 546
     }
   },
   "cartridges": [
@@ -4499,13 +4499,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 15,
+          "turns": 14,
           "final_lit": 16,
           "total_concepts": 16,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.067
+            "concepts_per_turn": 1.143
           },
           "transcript": [
             {
@@ -4546,7 +4546,7 @@
               "index": 3,
               "active_concept": "tracks_group1_sum_chunks",
               "evidence_concept": "tracks_group1_sum_chunks",
-              "message": "first four",
+              "message": "first chunk",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -4556,6 +4556,12 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
+                },
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
                 }
               ]
             },
@@ -4563,11 +4569,17 @@
               "index": 4,
               "active_concept": "completes_group1_sum_chunks",
               "evidence_concept": "completes_group1_sum_chunks",
-              "message": "last five add up to 461",
+              "message": "89 plus 90 is 179",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
               "graph_delta": [
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "completes_group1_sum_chunks",
                   "from": "BLOCKED",
@@ -4586,6 +4598,12 @@
               "lit_after": 5,
               "graph_delta": [
                 {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
                   "concept_id": "computes_means",
                   "from": "BLOCKED",
                   "to": "LIT",
@@ -4603,6 +4621,12 @@
               "lit_after": 6,
               "graph_delta": [
                 {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
                   "concept_id": "applies_mean_filter",
                   "from": "BLOCKED",
                   "to": "LIT",
@@ -4619,6 +4643,12 @@
               "lit_before": 6,
               "lit_after": 7,
               "graph_delta": [
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "sets_up_group1_Q3",
                   "from": "BLOCKED",
@@ -4643,6 +4673,12 @@
               "lit_after": 8,
               "graph_delta": [
                 {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
                   "concept_id": "sets_up_group2_Q3",
                   "from": "UNLIT",
                   "to": "PENDING",
@@ -4663,8 +4699,14 @@
               "message": "all 5",
               "move_class": "productive",
               "lit_before": 8,
-              "lit_after": 9,
+              "lit_after": 10,
               "graph_delta": [
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "sets_up_group2_Q3",
                   "from": "UNLIT",
@@ -4676,37 +4718,20 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 10,
-              "active_concept": "tracks_group2_sum_chunks",
-              "evidence_concept": "tracks_group2_sum_chunks",
-              "message": "first five",
-              "move_class": "productive",
-              "lit_before": 9,
-              "lit_after": 10,
-              "graph_delta": [
-                {
-                  "concept_id": "sets_up_group2_Q3",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
                 },
                 {
                   "concept_id": "tracks_group2_sum_chunks",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             },
             {
-              "index": 11,
+              "index": 10,
               "active_concept": "completes_group2_sum_chunks",
               "evidence_concept": "completes_group2_sum_chunks",
-              "message": "last four add to 368",
+              "message": "89 + 90 + 91 + 98",
               "move_class": "productive",
               "lit_before": 10,
               "lit_after": 11,
@@ -4726,7 +4751,7 @@
               ]
             },
             {
-              "index": 12,
+              "index": 11,
               "active_concept": "computes_group2_mean",
               "evidence_concept": "computes_group2_mean",
               "message": "77.48",
@@ -4749,7 +4774,7 @@
               ]
             },
             {
-              "index": 13,
+              "index": 12,
               "active_concept": "applies_group2_mean_filter",
               "evidence_concept": "applies_group2_mean_filter",
               "message": "85.48",
@@ -4778,7 +4803,7 @@
               ]
             },
             {
-              "index": 14,
+              "index": 13,
               "active_concept": "computes_group2_Q3",
               "evidence_concept": "computes_group2_Q3",
               "message": "Q3 = 89",
@@ -4795,7 +4820,7 @@
               ]
             },
             {
-              "index": 15,
+              "index": 14,
               "active_concept": "applies_both_criteria",
               "evidence_concept": "applies_both_criteria",
               "message": "5 for Group 1 and 3 for Group 2",
@@ -4815,20 +4840,20 @@
         },
         {
           "locale": "fr",
-          "turns": 15,
+          "turns": 14,
           "final_lit": 16,
           "total_concepts": 16,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.067
+            "concepts_per_turn": 1.143
           },
           "transcript": [
             {
               "index": 1,
               "active_concept": "understands_goal",
               "evidence_concept": "understands_goal",
-              "message": "les deux critères",
+              "message": "au-dessus du Q3",
               "move_class": "productive",
               "lit_before": 0,
               "lit_after": 1,
@@ -4862,7 +4887,7 @@
               "index": 3,
               "active_concept": "tracks_group1_sum_chunks",
               "evidence_concept": "tracks_group1_sum_chunks",
-              "message": "quatre premiers",
+              "message": "premier groupe",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -4872,6 +4897,12 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
+                },
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
                 }
               ]
             },
@@ -4879,11 +4910,17 @@
               "index": 4,
               "active_concept": "completes_group1_sum_chunks",
               "evidence_concept": "completes_group1_sum_chunks",
-              "message": "cinq derniers donnent 461",
+              "message": "89 plus 90 fait 179",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
               "graph_delta": [
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "completes_group1_sum_chunks",
                   "from": "BLOCKED",
@@ -4902,6 +4939,12 @@
               "lit_after": 5,
               "graph_delta": [
                 {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
                   "concept_id": "computes_means",
                   "from": "BLOCKED",
                   "to": "LIT",
@@ -4919,6 +4962,12 @@
               "lit_after": 6,
               "graph_delta": [
                 {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
                   "concept_id": "applies_mean_filter",
                   "from": "BLOCKED",
                   "to": "LIT",
@@ -4935,6 +4984,12 @@
               "lit_before": 6,
               "lit_after": 7,
               "graph_delta": [
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "sets_up_group1_Q3",
                   "from": "BLOCKED",
@@ -4959,6 +5014,12 @@
               "lit_after": 8,
               "graph_delta": [
                 {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
                   "concept_id": "sets_up_group2_Q3",
                   "from": "UNLIT",
                   "to": "PENDING",
@@ -4979,8 +5040,14 @@
               "message": "les 5",
               "move_class": "productive",
               "lit_before": 8,
-              "lit_after": 9,
+              "lit_after": 10,
               "graph_delta": [
+                {
+                  "concept_id": "tracks_group2_sum_chunks",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "sets_up_group2_Q3",
                   "from": "UNLIT",
@@ -4992,37 +5059,20 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 10,
-              "active_concept": "tracks_group2_sum_chunks",
-              "evidence_concept": "tracks_group2_sum_chunks",
-              "message": "cinq premiers",
-              "move_class": "productive",
-              "lit_before": 9,
-              "lit_after": 10,
-              "graph_delta": [
-                {
-                  "concept_id": "sets_up_group2_Q3",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
                 },
                 {
                   "concept_id": "tracks_group2_sum_chunks",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             },
             {
-              "index": 11,
+              "index": 10,
               "active_concept": "completes_group2_sum_chunks",
               "evidence_concept": "completes_group2_sum_chunks",
-              "message": "quatre derniers donnent 368",
+              "message": "89 + 90 + 91 + 98",
               "move_class": "productive",
               "lit_before": 10,
               "lit_after": 11,
@@ -5042,7 +5092,7 @@
               ]
             },
             {
-              "index": 12,
+              "index": 11,
               "active_concept": "computes_group2_mean",
               "evidence_concept": "computes_group2_mean",
               "message": "77,48",
@@ -5065,7 +5115,7 @@
               ]
             },
             {
-              "index": 13,
+              "index": 12,
               "active_concept": "applies_group2_mean_filter",
               "evidence_concept": "applies_group2_mean_filter",
               "message": "85,48",
@@ -5094,7 +5144,7 @@
               ]
             },
             {
-              "index": 14,
+              "index": 13,
               "active_concept": "computes_group2_Q3",
               "evidence_concept": "computes_group2_Q3",
               "message": "Q3 = 89",
@@ -5111,7 +5161,7 @@
               ]
             },
             {
-              "index": 15,
+              "index": 14,
               "active_concept": "applies_both_criteria",
               "evidence_concept": "applies_both_criteria",
               "message": "5 pour le groupe 1 et 3 pour le groupe 2",
@@ -5932,7 +5982,7 @@
               "index": 3,
               "active_concept": "tests_options",
               "evidence_concept": "tests_options",
-              "message": "tester un choix",
+              "message": "tester les choix",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -9751,7 +9801,7 @@
               "index": 1,
               "active_concept": "understands_goal",
               "evidence_concept": "understands_goal",
-              "message": "three functions",
+              "message": "chain",
               "move_class": "productive",
               "lit_before": 0,
               "lit_after": 1,
@@ -9878,7 +9928,7 @@
               "index": 1,
               "active_concept": "understands_goal",
               "evidence_concept": "understands_goal",
-              "message": "trois fonctions",
+              "message": "enchaînement",
               "move_class": "productive",
               "lit_before": 0,
               "lit_after": 1,
@@ -12079,7 +12129,7 @@
               "index": 9,
               "active_concept": "parallelogram_criterion",
               "evidence_concept": "parallelogram_criterion",
-              "message": "les deux paires",
+              "message": "côtés opposés sont égaux",
               "move_class": "productive",
               "lit_before": 8,
               "lit_after": 10,

@@ -17,8 +17,8 @@ This file owns rules and protocols. `README.md` owns orientation. `docs/` owns d
 ## 1. Current Repo Truth
 
 - System version: read `package.json#version`; do not duplicate mutable versions here.
-- Sole maintained branch: `main`
-- Cartridge schema still in production: `6.1.0`
+- Integration branch: `main`; the active recovery branch and dirty-worktree instructions belong only in `docs/development/current-work.md`.
+- Cartridge schema authority: `docs/technical/cartridges.md` and `lib/cartridge-compiler.js`; read per-cartridge version metadata from the bank rather than inferring it from an old schema headline.
 - Question bank and concept counts are dynamically discovered; read `docs/development/current-work.md` and run the current verifiers for mutable totals.
 - AI providers: cloud `xai`, `deepseek`, `openai`, `openrouter`; local `ollama`
 - Tutor API auth: `MAESTRO_TUTOR_TOKEN` required on tutor-only routes (`X-Maestro-Tutor-Token` header or `?tutor_token=`)
@@ -52,7 +52,7 @@ You are the production gatekeeper.
 - One `CRITICAL` failure blocks release.
 - If a value cannot be verified from source or from exact math you executed, treat it as `CRITICAL` and stop.
 - Prefer the smallest change that fixes the root cause.
-- If a file is superseded, remove the old one in the same change.
+- If a file is superseded, consolidate its active authority in the same change. Preserve historical evidence in its lifecycle location; removal requires appropriate scope and must not override an explicit no-deletion request.
 - If a student-facing or LLM-facing cartridge field is added, it must be wired into `scripts/i18n/lib.js` and enforced by `scripts/i18n/audit.js` in the same change.
 - Visible UI copy must come from `data/i18n/ui/{en,fr}.json`; run `node scripts/i18n/audit_ui.js` after changing `public/index.html`.
 
@@ -88,7 +88,7 @@ Rules:
 - Do not duplicate protocol text across multiple docs.
 - Do not keep stale references to deleted entry points.
 - Do not append old status beneath new status in an active document. Replace it; Git owns history.
-- Do not create per-question handoffs or agent protocols. Consolidate active context in `docs/development/current-work.md`.
+- Do not create per-question handoffs or agent protocols. Consolidate active context in `docs/development/current-work.md`. Thin task prompts route to canonical runbooks; they must not carry a second installer procedure or mutable preview configuration.
 - Do not load `docs/archive/` or `docs/generated/` by default.
 - Run `node scripts/verify-documentation-policy.js` after changing documentation routes, authority, indexes, generators, or status ownership.
 - When file structure changes, update the repository tree in `README.md`.
@@ -105,6 +105,7 @@ Rules:
 - Concept-graph advancement is server-owned and occurs before LLM generation. Model output may be sanitized and guarded, but it must never authorize a transition or create pending evidence.
 - The explicit `graph_stall_recovery` kind is an allowed V7 safety scaffold after three no-delta turns; generic cartridge fallbacks remain strict runtime failures.
 - A direct vocabulary question must be answered from an authored clarification without lighting a concept. After uncertainty, a wrong attempt, or “you already asked,” recovery must change the mathematical action or representation; empathy wrapped around the same request is still a loop.
+- Compare complete requested operations for repetition, not numeric fragments inside reference formulas. Symbolic identity alone does not establish repeated teaching after a vocabulary question. Test the whole definition-to-smaller-task API sequence as well as true repetition negatives; a new guard can pass isolated tests yet block an earlier useful turn.
 - A support turn must have one coherent teaching action: do not pair a smaller-task directive with a competing whole-goal scaffold. Explain the learner's requested idea before asking for another result.
 - Declared topic boundaries also govern modal instructions, independently of the chosen action verb. A completed-work preamble cannot authorize a new blocked task. Preserve explicit deferral and legitimate authored method explanation; test the full delivered reply, not only its question mark.
 - Relevant method discussion may include conversational framing and one closed immediate first-step follow-up without creating a graph checkpoint. Keep the remaining clauses under boundary checks; method permission must not absorb another task, a requested result, or an unrelated topic. Test independently varied positive and mixed-task negative replies.
@@ -124,6 +125,7 @@ Rules:
 - Independently volunteered source calculations need the same scoped validation and retained source witness as answers to asked tasks. Do not grade a valid subtotal against the whole target, or require the tutor to have requested that exact operation. Preserve copy provenance, separately wrong claims, and graph boundaries; test the next calculation and teaching context, not only the classification label.
 - Apply source ownership to tutor claims as well as learner answers. A checked named-group subtotal is not a whole-result assertion; an immediately referenced source list is not ambiguous merely because earlier sentences contain work. Exempt only the bound assertion, preserve wrong-frequency/whole-result negatives, and retain separately verified subtotals in mixed learner answers.
 - Explicit structural evidence declarations are authoritative; a failed declaration must not become mastery through an incomplete keyword fragment. Keep complete equivalent reasoning and concise independently asserted results valid.
+- A declared applied-work implication may satisfy an opening strategy claim without a verbal checkpoint. Bind its child to the actual mathematical evidence and required form; equivalence to an unexpanded given is not proof of expansion. Reuse existing implications and form checks, with arbitrary-ID positives and wrong/copy negatives, rather than adding root-name branches.
 - Compose declared quantity evidence only after original task scope and copy provenance are applied. Share the projection with teaching and disclosure consumers; preserve missing/conflicted components and test current-turn versus history recovery. Never require independently proven components to be restated together merely to satisfy a one-message validator.
 - A named component task can own a concise answer without owning the whole conjunction. Revalidate that binding against visible history and the current declaration; preserve active-step ownership for generic labels reused later. Number-word normalization must not accept the prefix of an unsupported larger number, and provenance-only success is insufficient without matching disclosure checks.
 - Numerical notation normalization must represent wrong values as well as expected values, and evidence/disclosure must consume the same complete-span view. Keep source collections and vocabulary explanations legal; unparsed adopted result notation should request a guarded notation repair rather than silently become a numeric prefix or learner credit. Preserve the original transcript.
@@ -152,6 +154,7 @@ Rules:
 - Parse mathematical plan declarations independently of the next question shape. Equivalent positional and interval representations must feed the same selection/alias owner; a past subtotal cannot redefine fixed positions. Preserve existing each-group receipts and explicit regrouping. Test both a whole named collection and a genuinely smaller requested calculation, with full reply/answer continuation.
 - Validate conversational framing in its complete teaching context. A closed relevant goal linked explicitly to a current prerequisite is not an immediate downstream assignment; stock wording is not a failure when useful content follows. Conversely, valid arithmetic or interval membership cannot certify an extra free-text grouping criterion. Keep unsupported declarations distinct from absent claims at both delivery and task binding; retain precise source errors and neutral alternatives. Test full replies, next answers and unrelated-goal/extra-task negatives.
 - Carry adopted teaching intent across sentences. A closed relevant goal transition needs a focused current task, not a prescribed connector sentence. An adopted grouping criterion remains a claim when its operation moves to the next sentence; distinguish discussion/rejected ideas from adoption and prove a supported criterion through the actual selector type. A punctuation-only repair cannot remove the claim's ownership.
+- A complete spoken operand list and connected explicit calculation lines must use the existing source-composition owner. Separately conflicting answers are not a chain; already expanded source witnesses must not be reinterpreted as ambiguous subtotals. Verify signed/decimal provenance and the full delivered task-to-answer sequence before accepting a repair. Nominal goal framing still needs the same authored topic and focused-task boundary.
 
 ## 4. Mandatory Audit Order
 
@@ -224,7 +227,7 @@ Hard rules:
 
 Rules:
 - `depends_on` must form a strict DAG.
-- `understands_goal` starts the graph.
+- Follow the declared graph roots; the compiler permits multiple roots. `understands_goal` is a convention used by some runtime logic, not permission to rename roots or infer every prerequisite from an answer. Verify implications against their learning claims.
 - final-answer concepts belong at the end of the graph.
 - Concepts must be granular enough that one statement does not light half the problem.
 - Do not add process-only concepts that force a student to restate work already proven by the source-valid answer path.
@@ -390,7 +393,7 @@ Banned verification patterns:
 
 ## 7. Concept Engine Rules
 
-- When a calculation service owns mathematical output, render its executed expressions unchanged and keep generated prose separate. Bind tool actions to declared quantity relationships and earned availability, not model-supplied replacement values. Validate the mathematical map against existing evidence owners. A language-only pass should receive the verified concept explanation instead of another formula-heavy solve prompt; test both useful references on meaning-only turns and rejected recalculation on numerical turns. Exact arithmetic does not independently certify the generated conceptual explanation.
+- When a calculation service owns mathematical output, render its executed expressions unchanged. Bind actions to declared quantity relationships and earned availability, not model-supplied replacement values. Validate the map against existing evidence owners. A free language-only paraphrase was observed to turn a checked fraction rule into incorrect prose, and native tool selection was ignored. The experimental workspace therefore uses a simple action/question JSON contract and renders both the checked rule and calculation without that second pass. Test useful help, rejected protocol bypass, alternative routes and actual model relevance; exact arithmetic alone does not certify teaching quality.
 
 - A generated calculation can be wrong inside a question without asserting an equality. Reuse source expressions and the safe evaluator for bounded mathematical reference checks without granting learning evidence. Test incorrect operands as well as explicit false equations, and separately test meaning/quantity ownership: individually valid numbers do not make a reasoning chain valid. Rejecting a bad draft is insufficient if a valid explanation is also blocked; preserve both live negatives and positive counterexamples before deployment.
 
@@ -437,7 +440,7 @@ Current rule:
 If you introduce a new entry point:
 - it must be a thin shim, not a second implementation
 - it must not drift from the shared Python engine
-- if it replaces an older file, delete the older file immediately
+- if it replaces an older entrypoint, remove competing active authority; preserve required evidence and respect the user's deletion constraints
 
 The same cleanliness rule applies to skills and docs: one canonical rules file, not parallel versions.
 
@@ -455,8 +458,7 @@ Before closing work, verify all of the following.
 
 - `README.md` reflects file structure and entry points
 - `docs/user/installation.md` reflects the current install and start flow
-- `CHANGELOG.md` reflects the change
-- `CHANGELOG.md` reflects the change if it is systemic
+- `CHANGELOG.md` reflects the change, including any systemic rule correction
 
 ### Rule capture
 

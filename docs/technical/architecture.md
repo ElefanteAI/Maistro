@@ -7,6 +7,8 @@
 
 MAESTRO is a **Socratic math tutor**. It guides students through a cartridge-defined concept graph while a locally hosted LLM normally writes the visible tutoring turn. Deterministic evidence, routing, math validation, and leakage guards remain server-owned.
 
+This document describes the implemented mechanisms and their intended contracts, not proof that every live reply satisfies them. Observed gaps, experimental flags and exact candidate qualification belong only in [current work](../development/current-work.md). A dependency graph is not a compulsory dialogue script, and ordinary mathematical validation does not establish general semantic understanding.
+
 ---
 
 ## The Socratic Method
@@ -58,7 +60,7 @@ classify → evaluate → apply → target → route → validate → emit
 
 The cartridge defines the problem, diagram, concept graph, validations, source-backed facts, and fallback pedagogy. It guides the LLM; it is not the normal visible reply engine. See [llm-primary-delivery.md](llm-primary-delivery.md) for activation and routing details.
 
-Direct vocabulary questions are resolved from cartridge-authored clarification responses before affect routing and do not count as mastery evidence. When a learner remains unsure, repeats an incorrect value, or says the tutor already asked, the recovery contract requires a different teaching action—normally a smaller cartridge-derived calculation. The reply guard rejects unchanged full-step requests, false praise, unsupported numeric ranges, downstream-step prompts, and internal runtime language before anything reaches Student View.
+Direct vocabulary questions can use cartridge-authored clarification responses before affect routing and do not count as mastery evidence. When a learner remains unsure, repeats an incorrect value, or says the tutor already asked, the recovery contract requires a different, relevant teaching action. Smaller calculations are one supported recovery mechanism, not a requirement to reduce every learner to elementary steps. Reply guards check full-step repetition, praise, numeric claims, downstream prompts and internal language; their bounded coverage must not be described as preventing every semantic error.
 
 ---
 

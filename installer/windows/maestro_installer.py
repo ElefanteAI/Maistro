@@ -1396,7 +1396,7 @@ class InstallerUI:
             actions,
             text="Installation guide",
             command=lambda: webbrowser.open(
-                "https://github.com/ElefanteAI/Maistro/blob/main/docs/user/installation.md"
+                "docs/user/installation.md"
             ),
             bg=SOFT,
             fg=FOREST,

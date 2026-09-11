@@ -22,6 +22,15 @@ function productionEntries() {
 }
 
 assert.doesNotThrow(() => compileCartridge(fixtures.valid, { source: 'fixture:valid' }));
+{
+  const expanded = JSON.parse(fs.readFileSync(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url)));
+  expanded.concepts[expanded.concept_order[0]].evidence_validations = [
+    { type: 'expression_equivalence', expected: '25*z^2-30*z+9', variables: ['z'], required_form: 'expanded' },
+  ];
+  assert.doesNotThrow(() => compileCartridge(expanded, { source: 'fixture:expanded-expression', strict: true }));
+  expanded.concepts[expanded.concept_order[0]].evidence_validations[0].required_form = 'guess_expansion';
+  assert.throws(() => compileCartridge(expanded, { strict: true }), /required_form is unsupported/);
+}
 assert.throws(
   () => compileCartridge(fixtures.valid, { source: 'fixture:strict', strict: true }),
   (error) => error instanceof Error && error.message.includes('cartridge_version must be a non-empty string'),

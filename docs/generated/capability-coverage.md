@@ -5,8 +5,8 @@
 - Cartridges: 47
 - Concepts: 312
 - Deterministic coverage: 312/312
-- Structured/answer coverage: 155
-- Explicitly justified language/manual evidence: 157
+- Structured/answer coverage: 156
+- Explicitly justified language/manual evidence: 156
 - Unsupported: 0
 - Behavioral coverage: pending_individual_certification
 
@@ -20,7 +20,7 @@
 | s3q01 | checks_range | arithmetic_relation | structural:arithmetic_relation+numeric+keywords | range = 20 - 10 = 10 | étendue = 20 - 10 = 10 | misconception_guard | structural_parser | numeric_tolerance | 10 +/- 0 | shared_claim_guard+prompt_boundary+misconception_correction | identifies_answer | covered | pending_individual_certification | deterministic_covered |
 | s3q01 | identifies_answer | answer_selection | final_answer_match+pattern+keywords | D | D | final_answer_contradiction+misconception_guard | regex | regex_boundary | not_applicable | shared_claim_guard+misconception_correction | none | covered | pending_individual_certification | deterministic_covered |
 | s3q02 | understands_strategy | language_manual: Algebraic expressions — Polynomial expansion | keywords | expand | développe | misconception_guard | unicode_keyword_normalization | keyword_boundary | not_applicable | shared_claim_guard+misconception_correction | expands_first_square | covered | pending_individual_certification | justified_language_manual |
-| s3q02 | expands_first_square | language_manual: Algebraic expressions — Polynomial expansion | keywords | 16x² − 8x + 1 | 16x² − 8x + 1 | misconception_guard | unicode_keyword_normalization | keyword_boundary | not_applicable | shared_claim_guard+misconception_correction | expands_second_square, multiplies_trinomials | covered | pending_individual_certification | justified_language_manual |
+| s3q02 | expands_first_square | algebraic_equivalence | structural:expression_equivalence+structural:expression_equivalence+keywords | 16x² − 8x + 1 | 16x² − 8x + 1 | misconception_guard | structural_parser | keyword_boundary | not_applicable | shared_claim_guard+misconception_correction | expands_second_square, multiplies_trinomials | covered | pending_individual_certification | deterministic_covered |
 | s3q02 | expands_second_square | language_manual: Algebraic expressions — Polynomial expansion | keywords | 9x² − 12x + 4 | 9x² − 12x + 4 | misconception_guard | unicode_keyword_normalization | keyword_boundary | not_applicable | shared_claim_guard+misconception_correction | multiplies_trinomials | covered | pending_individual_certification | justified_language_manual |
 | s3q02 | multiplies_trinomials | language_manual: Algebraic expressions — Polynomial expansion | keywords | 144x⁴ − 192x³ + 64x² | 144x⁴ − 192x³ + 64x² | misconception_guard | unicode_keyword_normalization | keyword_boundary | not_applicable | shared_claim_guard+misconception_correction | distributes_negative_term | covered | pending_individual_certification | justified_language_manual |
 | s3q02 | distributes_negative_term | language_manual: Algebraic expressions — Polynomial expansion | keywords | −72x³ + 96x² − 32x | −72x³ + 96x² − 32x | shared_claim_guard | unicode_keyword_normalization | keyword_boundary | not_applicable | shared_claim_guard | distributes_constant_term | covered | pending_individual_certification | justified_language_manual |

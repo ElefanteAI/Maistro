@@ -93,6 +93,7 @@ import { formatInterceptorReply } from './lib/interceptor-reply.js';
 import {
   composeTierScaffoldReply,
   gateDeterministicReply,
+  redactActiveAnswerFromFormula,
 } from './lib/pedagogy-selector.js';
 import {
   shouldPreferCartridgeTemplate,
@@ -1586,7 +1587,14 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const conceptDesc = concept ? (t(concept.description) || conceptId || '') : '';
   const visibleConceptFocus = humanizeConceptId(conceptId, locale)
     || (fr ? "l'étape en cours" : 'the current step');
-  const conceptFormula = concept ? t(concept.formula_explanation) : null;
+  // `formula_explanation` is authored solution math and may end with the value
+  // this very step asks for. Redact the active step's own answer once, here, so
+  // every downstream tier (2 explanation, 3 walkthrough) inherits a safe hint
+  // instead of tripping `blocked_active_step_answer_reveal` and collapsing the
+  // turn into a contained 503. See scripts/verify-active-answer-disclosure.js.
+  const conceptFormula = concept
+    ? redactActiveAnswerFromFormula(t(concept.formula_explanation), concept, locale)
+    : null;
   const recoveryScaffold = conceptRecoveryScaffold(concept, locale);
   const tierThreeExplanation = String(conceptFormula || '')
     .split(/\n+/)

@@ -15,9 +15,31 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Teaching-task continuity
+
+- Preserve a declared learning topic when expressed as a nominal calculation, while continuing to reject unrelated tasks and premature result requests.
+- Bind complete spoken addition lists and connected calculation lines to their verified source operands. Keep tutor-supplied subtotals separate from learner mastery, and preserve partial work, copy checks and ambiguous-answer handling.
+- Add arbitrary-value bilingual regression checks and exact controlled API continuations. This is a source repair, not complete live-teaching or Windows-candidate acceptance.
+
+### Complete-operation repetition checks
+
+- Reuse the complete expression parser when comparing teaching requests, preventing exponent/variable fragments in reference formulas from masquerading as repeated arithmetic. Keep requested calculations distinct from surrounding examples and allow a vocabulary explanation to return to its symbolic target without declaring a loop.
+- Preserve numeric repetition checks, explicit symbolic repetition complaints, valid smaller tasks and evidence authority. New EN/FR and arbitrary-variable tests plus a frozen real-API replay verify useful explanation delivery without new mastery or an unnecessary repair call. Remaining teaching failures still block release; installed defaults are unchanged.
+
+### Applied-work progression
+
+- Bind the polynomial cartridge's first intermediate to structural expression evidence and an explicit strategy implication. A valid first expansion or existing product-first intermediate no longer waits behind a verbal strategy checkpoint; fragments and wrong expressions cannot satisfy that intermediate.
+- Extend the shared expression contract with an expanded-result requirement, reusing existing form checks, and share declared-variable plain-text power notation with provenance/disclosure. Targeted component and controlled-provider API checks cover valid progress and retained work after a wrong second answer. This is not full-lesson or Windows-candidate qualification.
+
+### Workspace and documentation coherence
+
+- Consolidate active recovery status and preserve the prior investigation as historical evidence. Distinguish the development checkout, installed snapshot, private diagnostics and generated reports; retain all project files and existing product changes.
+- Route Windows bootstrap prompts through canonical installation instructions, distinguish packaged/source elevation behavior, and remove stale preview configuration and schema/branch headlines from procedural guidance.
+- Add a non-destructive structural workspace audit and extend documentation-policy coverage to task prompts and maintained tool runbooks. These checks do not establish tutoring or release readiness.
+
 ### Experimental mathematical delivery
 
-- Add an opt-in cartridge-declared affine-rectangle workspace: explicit quantity relationships, exact rational calculations, common-denominator steps and equivalent area routes. Validate capability/evidence consistency at compilation. A bounded read-only calculation tool supplies unchanged mathematical lines; a separate concise language pass explains the verified meaning without recalculating. This remains a local experimental capability until complete lesson verification.
+- Add an opt-in cartridge-declared affine-rectangle workspace: explicit quantity relationships, exact rational calculations, common-denominator steps and equivalent area routes. Validate capability/evidence consistency at compilation. The model selects a teaching action and next question; the checked operation supplies both its mathematical rule and calculations without a free paraphrasing pass. This remains a local experimental capability until complete lesson verification.
 
 - Add opt-in server-calculated mathematical references and bounded written-number/source checks for natural local-pilot replies, including operations inside questions. Preserve rejected drafts and specific repair reasons; keep evidence/progression unchanged. Structured-slot experiments were abandoned after live failures. These checks do not establish semantic mathematical correctness or qualify a packaged release.
 
