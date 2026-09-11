@@ -1,0 +1,125 @@
+{
+  "schema": "maestro-hermes-lesson-v1",
+  "question_id": "s4q17",
+  "cartridge_id": "s4q17",
+  "persona": "steady",
+  "locale": "en",
+  "started_at": "2026-09-11T21:54:55.499Z",
+  "finished_at": "2026-09-11T21:59:42.760Z",
+  "duration_ms": 287260,
+  "maestro": {
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local",
+    "base_url": "http://127.0.0.1:3011"
+  },
+  "learner_generator": {
+    "engine": "hermes",
+    "model": "upstage/solar-pro4:free",
+    "saw_solution": false,
+    "scripted_replies": false
+  },
+  "cartridge": {
+    "path": "data/cartridges/sec4/s4q17_trapezoid_area.json",
+    "sha256": "ae28b03d8783d7cc57a933bf7c6686e390ccf9d4a31381c2e813934927b8259d",
+    "concept_count": 9
+  },
+  "session_id": "hermes-s4q17-steady-1789163695500",
+  "concepts_lit": 3,
+  "completed": false,
+  "turn_count": 4,
+  "errors": [
+    {
+      "turn": 4,
+      "error": "HTTP 503: {\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+      "category": "runtime_failure"
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "learner": "I started by working on the right triangle ABC — since angle ABC is 90° and angle BAC is 55°, I found angle ACB = 35°. Using AC = 86 cm as the hypotenuse, I got BC = 86 × sin(55°) ≈ 70.45 cm and AB = 86 × cos(55°) ≈ 49.33 cm. Then in triangle ABD with angle ABD = 135°, AD = 73 cm, and AB ≈ 49.33 cm, I used the law of cosines and got BD ≈ 113.4 cm. But now I'm stuck — I have the two parallel bases ",
+      "tutor": "",
+      "http": 200,
+      "lit_before": 0,
+      "lit_after": 3,
+      "graph_advanced": true,
+      "total_concepts": 9,
+      "concept_states": {
+        "understands_goal": "LIT",
+        "finds_bc_and_ab": "LIT",
+        "finds_ab": "LIT",
+        "sets_angle_d_sine_law": "BLOCKED",
+        "computes_sin_d": "UNLIT",
+        "finds_angle_d": "UNLIT",
+        "finds_bd": "UNLIT",
+        "finds_height": "UNLIT",
+        "computes_area": "UNLIT"
+      },
+      "mode": "local-fallback",
+      "pedagogy_source": "cartridge"
+    },
+    {
+      "n": 2,
+      "learner": "I have BC ≈ 70.45 cm and DE = 90 cm as the parallel bases, but I still need the height. Let me work on triangle ABD: by the law of sines, sin(∠ADB) = AB × sin(135°)/AD = 49.33 × 0.707/73 ≈ 0.478, so ∠ADB ≈ 28.5°. Then ∠BAD = 180° − 135° − 28.5° = 16.5°, and BD = 73 × sin(16.5°)/sin(135°) = 73 × 0.284/0.707 ≈ 29.3 cm. Since AB is vertical (∠ABC = 90° and BC is horizontal), and ∠ABD = 135° is the an",
+      "tutor": "",
+      "http": 200,
+      "lit_before": 3,
+      "lit_after": 3,
+      "graph_advanced": false,
+      "total_concepts": 9,
+      "concept_states": {
+        "understands_goal": "LIT",
+        "finds_bc_and_ab": "LIT",
+        "finds_ab": "LIT",
+        "sets_angle_d_sine_law": "BLOCKED",
+        "computes_sin_d": "UNLIT",
+        "finds_angle_d": "UNLIT",
+        "finds_bd": "UNLIT",
+        "finds_height": "UNLIT",
+        "computes_area": "UNLIT"
+      },
+      "mode": "guardrail",
+      "pedagogy_source": "contract_guard"
+    },
+    {
+      "n": 3,
+      "learner": "So if AB is vertical (pointing up from B) and ∠ABD = 135°, then BD points down and to the right at 45° below the horizontal — because 135° measured from the vertical AB means the angle from the horizontal BC is 135° − 90° = 45°. So the vertical drop from B to D is BD × cos(45°) = 29.3 × 0.707 ≈ 20.7 cm. That makes the trapezoid height h = BC + 20.7 ≈ 70.45 + 20.7 ≈ 91.15 cm. Then the area would be",
+      "tutor": "",
+      "http": 200,
+      "lit_before": 3,
+      "lit_after": 3,
+      "graph_advanced": false,
+      "total_concepts": 9,
+      "concept_states": {
+        "understands_goal": "LIT",
+        "finds_bc_and_ab": "LIT",
+        "finds_ab": "LIT",
+        "sets_angle_d_sine_law": "BLOCKED",
+        "computes_sin_d": "UNLIT",
+        "finds_angle_d": "UNLIT",
+        "finds_bd": "UNLIT",
+        "finds_height": "UNLIT",
+        "computes_area": "UNLIT"
+      },
+      "mode": "local-fallback",
+      "pedagogy_source": "cartridge"
+    },
+    {
+      "n": 4,
+      "learner": "Then the area would be (BC + DE) × h / 2 = (70.45 + 90) × 91.15 / 2. Working it out: 70.45 + 90 = 160.45, and 160.45 × 91.15 = 160.45 × 91 + 160.45 × 0.15 = 14600.95 + 24.0675 = 14625.0175, so dividing by 2 gives about 7313 cm². The area of trapezoid BCED is approximately 7313 cm².",
+      "tutor": "The tutor could not finish this reply. Your earlier progress is saved. Please try again.",
+      "http": 503,
+      "lit_before": 3,
+      "lit_after": 3,
+      "graph_advanced": false,
+      "total_concepts": 9,
+      "concept_states": null,
+      "mode": null,
+      "pedagogy_source": null,
+      "error": "HTTP 503: {\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+      "category": "runtime_failure"
+    }
+  ]
+}
