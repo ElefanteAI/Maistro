@@ -112,6 +112,53 @@ check('cartridges without a documented right angle are unaffected', () => {
 });
 
 // ---------------------------------------------------------------------------
+// A right angle is not forbidden territory. sin(90) = 1 is TRUE and useful: the
+// sine law legitimately pairs a side with its opposite right angle. An earlier
+// version of this guard blocked `AC/sin(ABC) = BC/sin(BAC)` — correct sine-rule
+// mathematics — which would have suppressed a valid solution route. Blocking
+// good mathematics is a worse failure than the one the guard exists to catch, so
+// these cases are pinned permanently.
+console.log('\n2b. sin(90) MUST stay available where it is mathematically valid');
+
+const RIGHT_TRI_DESC = 'Right triangle ABC with angle ABC = 90 degrees, AC = 86 cm hypotenuse, angle BAC = 55 degrees.';
+
+check('sine LAW through the right angle is allowed', () => {
+  assert.equal(tutorRoutesRatioThroughRightAngle(
+    'By the sine law, a/sin(A) = c/sin(ABC), and since angle ABC = 90 degrees, sin(ABC) = 1, so c = a/sin(A). What is c?',
+    RIGHT_TRI_DESC), null, 'the sine law may pair a side with its opposite right angle');
+});
+
+check('sine RULE naming the right angle is allowed', () => {
+  assert.equal(tutorRoutesRatioThroughRightAngle(
+    'Using the sine rule in triangle ABC: AC/sin(ABC) = BC/sin(BAC). Which value do you substitute?',
+    RIGHT_TRI_DESC), null, 'valid sine-rule proportion was blocked');
+});
+
+check('reciprocal sine-law form is allowed', () => {
+  assert.equal(tutorRoutesRatioThroughRightAngle(
+    'sin(ABC)/AC = sin(BAC)/BC. Substitute the known values.',
+    RIGHT_TRI_DESC), null);
+});
+
+check('stating sin(90) = 1 is allowed', () => {
+  assert.equal(tutorRoutesRatioThroughRightAngle(
+    'Note that sin(90 degrees) = 1. Which ratio gives AB?', RIGHT_TRI_DESC), null);
+});
+
+check('the FALSE leg-to-hypotenuse relationship is still rejected', () => {
+  // These are the actual defect: sin(90) = 1 would force leg = hypotenuse.
+  for (const bad of [
+    'What trigonometric ratio connects the side AB, the hypotenuse AC, and the angle ABC?',
+    'Use sin(ABC) = AB/AC to find AB.',
+    'Use the sine of angle B with the hypotenuse AC to find AB.',
+  ]) {
+    assert.ok(tutorRoutesRatioThroughRightAngle(bad, RIGHT_TRI_DESC),
+      `false leg-to-hypotenuse relationship admitted: ${bad}`);
+  }
+});
+
+
+// ---------------------------------------------------------------------------
 console.log('\n3. TRANSFER - same rule, every cartridge documenting a right angle');
 
 const cartFiles = [];

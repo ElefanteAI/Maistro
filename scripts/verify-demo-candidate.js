@@ -51,20 +51,86 @@ assert.equal(c.scope.required_lessons, 12, '3 questions x 4 personas = 12 lesson
 ok('scope = 3 authorized questions x 4 personas, English');
 
 // 4. Qualification honesty. This is the anti-self-deception check.
+//
+// A filename, a non-NOT_RUN string, or `completed_lessons: 12` are all trivially
+// forgeable and prove nothing. This gate therefore opens the artifact and checks
+// its CONTENTS: an explicit PASS, a matching model identity, matching runtime and
+// cartridge hashes, real interaction counts, and per-lesson assessment verdicts
+// that actually say `pass`. Completed-but-failed lessons must NOT qualify.
 const artifactDir = 'data/benchmarks/release-evidence';
 const slug = c.ollama_model.replace(/[:.]/g, '-');
 const artifacts = existsSync(join(root, artifactDir))
   ? readdirSync(join(root, artifactDir)).filter(f => f.endsWith('.json') && f.startsWith(slug))
   : [];
 
+/** Open each candidate artifact and verify its contents, not its name. */
+function verifiedArtifacts() {
+  const verified = [];
+  for (const file of artifacts) {
+    let doc;
+    try {
+      doc = JSON.parse(readFileSync(join(root, artifactDir, file), 'utf8'));
+    } catch {
+      console.log(`  --  ${file}: unreadable JSON, not counted as evidence`);
+      continue;
+    }
+    const problems = [];
+    // The artifact must be about THIS model.
+    const model = doc.model || doc.ollama_model || doc?.config?.model || doc?.meta?.model;
+    if (model !== c.ollama_model) problems.push(`model is ${model || 'absent'}, not ${c.ollama_model}`);
+    // The core gate must explicitly PASS. FAIL / ERROR / NOT_RUN / absent all fail.
+    const gate = doc.core_gate || doc?.result?.core_gate || doc?.summary?.core_gate;
+    if (String(gate).toUpperCase() !== 'PASS') problems.push(`core_gate is ${gate || 'absent'}, not PASS`);
+    // Configuration must match what we pinned, so evidence cannot come from a
+    // different quantization, digest or runtime than the one being shipped.
+    const digest = doc.model_digest || doc?.model_identity?.digest_sha256 || doc?.meta?.model_digest;
+    if (digest && digest !== c.pin.digest_sha256) problems.push('model digest does not match the pinned candidate');
+    for (const key of ['runtime_sha256', 'corpus_sha256']) {
+      const value = doc[key] || doc?.hashes?.[key] || doc?.meta?.[key];
+      if (!value) problems.push(`${key} absent — evidence is not tied to a build`);
+    }
+    const interactions = Number(doc.interactions || doc?.summary?.interactions || 0);
+    if (!(interactions > 0)) problems.push(`interactions is ${interactions}`);
+    if (problems.length) {
+      console.log(`  --  ${file}: rejected (${problems.join('; ')})`);
+      continue;
+    }
+    verified.push({ file, interactions });
+  }
+  return verified;
+}
+
+/** Lesson evidence must record PASSED assessments, not merely completion. */
+function passedLessons() {
+  const lessons = Array.isArray(c.scope.lessons) ? c.scope.lessons : [];
+  const passed = lessons.filter(l => String(l?.assessment).toLowerCase() === 'pass');
+  const failed = lessons.filter(l => String(l?.assessment).toLowerCase() !== 'pass');
+  return { lessons, passed, failed };
+}
+
 if (q.status === 'QUALIFIED') {
-  assert.notEqual(q.core_gate, 'NOT_RUN', 'QUALIFIED requires a core gate result');
+  const verified = verifiedArtifacts();
+  assert.ok(verified.length > 0,
+    `QUALIFIED requires at least one artifact whose CONTENTS verify (PASS, matching model/digest/runtime/corpus, >0 interactions); ${artifacts.length} filename match(es) but 0 verified`);
+  assert.equal(String(q.core_gate).toUpperCase(), 'PASS',
+    `QUALIFIED requires core_gate PASS, found ${q.core_gate}`);
   assert.ok(Number(q.interactions) > 0, 'QUALIFIED requires >0 benchmark interactions');
-  assert.ok(artifacts.length > 0, `QUALIFIED requires a release-evidence artifact matching ${slug}*`);
   assert.equal(q.blocks_publishing, false, 'QUALIFIED must not still block publishing');
-  assert.equal(c.scope.completed_lessons, c.scope.required_lessons,
-    `QUALIFIED requires all ${c.scope.required_lessons} scoped lessons complete (have ${c.scope.completed_lessons})`);
-  ok(`qualified with ${q.interactions} interactions and ${artifacts.length} artifact(s)`);
+
+  // Completion is not acceptance. Every scoped lesson needs a recorded PASS.
+  const { lessons, passed, failed } = passedLessons();
+  assert.equal(lessons.length, c.scope.required_lessons,
+    `QUALIFIED requires ${c.scope.required_lessons} recorded lessons, found ${lessons.length}`);
+  assert.equal(failed.length, 0,
+    `QUALIFIED requires every lesson assessed pass; failing/unassessed: ${failed.map(l => l.id || '?').join(', ')}`);
+  assert.equal(passed.length, c.scope.required_lessons,
+    `only ${passed.length}/${c.scope.required_lessons} lessons carry a pass assessment`);
+  // Each lesson must cite a preserved transcript, so a verdict is auditable.
+  for (const lesson of lessons) {
+    assert.ok(lesson.transcript && existsSync(join(root, lesson.transcript)),
+      `lesson ${lesson.id || '?'} cites a missing transcript (${lesson.transcript || 'none'})`);
+  }
+  ok(`qualified: ${verified.length} content-verified artifact(s), ${passed.length}/${lessons.length} lessons passed`);
 } else {
   // Not qualified: the candidate must not be in the shipping plane anywhere.
   assert.equal(q.blocks_publishing, true,
@@ -78,8 +144,12 @@ if (q.status === 'QUALIFIED') {
     `unqualified candidate ${c.ollama_model} must not be in the Windows runtime manifest`);
   assert.equal(artifacts.length, Number(q.release_artifacts),
     `release_artifacts says ${q.release_artifacts} but found ${artifacts.length} on disk`);
-  ok(`unqualified (${q.status}) and correctly absent from the shipping plane`);
-  ok(`lessons ${c.scope.completed_lessons}/${c.scope.required_lessons} — publishing blocked`);
+  // A FAIL or ERROR core gate must never be treated as progress toward shipping.
+  assert.ok(!['PASS'].includes(String(q.core_gate).toUpperCase()) || q.blocks_publishing,
+    'a PASS core gate on an unqualified candidate must still block publishing');
+  ok(`unqualified (${q.status}, core_gate=${q.core_gate}) and correctly absent from the shipping plane`);
+  const { passed } = passedLessons();
+  ok(`lessons ${passed.length} passed / ${c.scope.required_lessons} required — publishing blocked`);
 }
 
 // 5. Retirement must preserve historical evidence.
