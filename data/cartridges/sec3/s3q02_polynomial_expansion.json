@@ -161,7 +161,10 @@
     "identifies_answer"
   ],
   "evidence_implications": [
-    { "child": "expands_first_square", "parent": "understands_strategy" }
+    {
+      "child": "expands_first_square",
+      "parent": "understands_strategy"
+    }
   ],
   "concepts": {
     "understands_strategy": {
@@ -218,6 +221,10 @@
           "en": "(a − b)² is NOT a² − b². That's the difference of squares pattern (a − b)(a + b). The square of a binomial is a² − 2ab + b² — always three terms.",
           "fr": "(a − b)² n'est PAS a² − b². C'est la formule de la différence de carrés (a − b)(a + b). Le carré d'un binôme est a² − 2ab + b² — toujours trois termes."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: handle each square separately before multiplying anything. Write which two squares you must expand first, using the expression (4x - 1)^2 x (3x - 2)^2.",
+        "fr": "Point de contrôle : traite chaque carré séparément avant de multiplier. Écris quels deux carrés tu dois développer d'abord, à partir de l'expression (4x - 1)^2 x (3x - 2)^2."
       }
     },
     "expands_first_square": {
@@ -226,8 +233,22 @@
         "fr": "développe (4x − 1)² = 16x² − 8x + 1, ou établit le raccourci valide [(4x − 1)(3x − 2)]²"
       },
       "evidence_validations": [
-        { "type": "expression_equivalence", "expected": "16*x^2-8*x+1", "variables": ["x"], "required_form": "expanded" },
-        { "type": "expression_equivalence", "expected": "12*x^2-11*x+2", "variables": ["x"], "required_form": "expanded" }
+        {
+          "type": "expression_equivalence",
+          "expected": "16*x^2-8*x+1",
+          "variables": [
+            "x"
+          ],
+          "required_form": "expanded"
+        },
+        {
+          "type": "expression_equivalence",
+          "expected": "12*x^2-11*x+2",
+          "variables": [
+            "x"
+          ],
+          "required_form": "expanded"
+        }
       ],
       "evidence_keywords": {
         "en": [
@@ -287,6 +308,10 @@
           "en": "(4x)² = 16x², not 4x². You must square both the coefficient and the variable.",
           "fr": "(4x)² = 16x², pas 4x². Tu dois élever au carré à la fois le coefficient et la variable."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: use the pattern (a - b)^2 = a^2 - 2ab + b^2 with a = 4x and b = 1. Write the three terms you get for (4x - 1)^2.",
+        "fr": "Point de contrôle : utilise la formule (a - b)^2 = a^2 - 2ab + b^2 avec a = 4x et b = 1. Écris les trois termes obtenus pour (4x - 1)^2."
       }
     },
     "expands_second_square": {
@@ -347,6 +372,10 @@
           "en": "(−2)² = +4, not −4. Squaring a negative gives a positive result.",
           "fr": "(−2)² = +4, pas −4. Le carré d'un nombre négatif donne un résultat positif."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: apply the same pattern to the second bracket, with a = 3x and b = 2. Write the three terms you get for (3x - 2)^2.",
+        "fr": "Point de contrôle : applique la même formule au second binôme, avec a = 3x et b = 2. Écris les trois termes obtenus pour (3x - 2)^2."
       }
     },
     "multiplies_trinomials": {
@@ -416,6 +445,10 @@
           "en": "You must multiply EVERY term in the first trinomial by EVERY term in the second. That's 3 × 3 = 9 individual products before combining.",
           "fr": "Tu dois multiplier CHAQUE terme du premier trinôme par CHAQUE terme du second. Ça donne 3 × 3 = 9 produits individuels avant de regrouper."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: you now have (16x^2 - 8x + 1) and (9x^2 - 12x + 4). Multiply the two trinomials one term at a time, starting with 16x^2 distributed across the second trinomial.",
+        "fr": "Point de contrôle : tu as maintenant (16x^2 - 8x + 1) et (9x^2 - 12x + 4). Multiplie les deux trinômes terme par terme, en commençant par 16x^2 distribué sur le second trinôme."
       }
     },
     "distributes_negative_term": {
@@ -472,6 +505,10 @@
       "formula_explanation": {
         "en": "−8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x",
         "fr": "−8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: keep the negative sign attached to the term. Distribute -8x across (9x^2 - 12x + 4) and write the three resulting terms.",
+        "fr": "Point de contrôle : garde le signe négatif attaché au terme. Distribue -8x sur (9x^2 - 12x + 4) et écris les trois termes obtenus."
       }
     },
     "distributes_constant_term": {
@@ -520,6 +557,10 @@
       "formula_explanation": {
         "en": "1 × (9x² − 12x + 4) = 9x² − 12x + 4",
         "fr": "1 × (9x² − 12x + 4) = 9x² − 12x + 4"
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: the last term of the first trinomial is +1. Distribute 1 across (9x^2 - 12x + 4) and write what you get.",
+        "fr": "Point de contrôle : le dernier terme du premier trinôme est +1. Distribue 1 sur (9x^2 - 12x + 4) et écris ce que tu obtiens."
       }
     },
     "collects_x3_terms": {
@@ -576,6 +617,10 @@
           "en": "The x³ terms are −192x³ and −72x³. Both are negative: −192 + (−72) = −264. If you got +264, check your signs from the distribution step.",
           "fr": "Les termes en x³ sont −192x³ et −72x³. Les deux sont négatifs : −192 + (−72) = −264. Si tu as obtenu +264, vérifie tes signes à l'étape de distribution."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: gather only the x^3 terms from your three distributions, which are -192x^3 and -72x^3. Add those two coefficients and write the single x^3 term.",
+        "fr": "Point de contrôle : rassemble seulement les termes en x^3 de tes trois distributions, soit -192x^3 et -72x^3. Additionne ces deux coefficients et écris le terme unique en x^3."
       }
     },
     "collects_like_terms": {
@@ -628,6 +673,10 @@
           "en": "All three x² contributions are positive: 64 + 96 + 9 = 169. If you got −169, re-check: −8x × (−12x) gives +96x², not −96x².",
           "fr": "Les trois contributions en x² sont positives : 64 + 96 + 9 = 169. Si tu as obtenu −169, revérifie : −8x × (−12x) donne +96x², pas −96x²."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: combine each group of like terms in turn, starting with the x^2 terms 64x^2, 96x^2 and 9x^2. Write the fully simplified polynomial in descending order.",
+        "fr": "Point de contrôle : regroupe chaque groupe de termes semblables, en commençant par les termes en x^2 : 64x^2, 96x^2 et 9x^2. Écris le polynôme entièrement simplifié en ordre décroissant."
       }
     },
     "identifies_answer": {
@@ -676,6 +725,10 @@
           "en": "Option D has +44x (positive). Both x contributions (−32 and −12) are negative, so the x coefficient must be negative.",
           "fr": "L'option D a +44x (positif). Les deux contributions en x (−32 et −12) sont négatives, donc le coefficient de x doit être négatif."
         }
+      },
+      "recovery_scaffold": {
+        "en": "Checkpoint: compare your simplified polynomial with the four options, looking at the x^3 and x coefficients first. Give the letter of the matching option.",
+        "fr": "Point de contrôle : compare ton polynôme simplifié aux quatre options, en regardant d'abord les coefficients de x^3 et de x. Donne la lettre de l'option correspondante."
       }
     }
   },
