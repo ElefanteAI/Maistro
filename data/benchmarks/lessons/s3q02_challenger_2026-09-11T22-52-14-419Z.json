@@ -1,0 +1,100 @@
+{
+  "schema": "maestro-hermes-lesson-v1",
+  "question_id": "s3q02",
+  "cartridge_id": "s3q02",
+  "persona": "challenger",
+  "locale": "en",
+  "started_at": "2026-09-11T22:52:14.419Z",
+  "finished_at": "2026-09-11T22:52:39.391Z",
+  "duration_ms": 24971,
+  "maestro": {
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local",
+    "base_url": "http://127.0.0.1:3011"
+  },
+  "learner_generator": {
+    "engine": "hermes",
+    "model": "upstage/solar-pro4:free",
+    "saw_solution": false,
+    "scripted_replies": false
+  },
+  "cartridge": {
+    "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+    "sha256": "73f453cb6c3e488d078390697a537867998750344c1e7319989090ed96bf0dc0",
+    "concept_count": 9
+  },
+  "session_id": "hermes-s3q02-challenger-1789167134420",
+  "concepts_lit": 1,
+  "completed": false,
+  "turn_count": 2,
+  "errors": [
+    {
+      "turn": 2,
+      "error": "HTTP 503: {\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+      "category": "runtime_failure"
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "learner": "Hey, before I do the long way of expanding both squares separately, can I just combine them as $((4x - 1)(3x - 2))^2$ instead? \r \r I got $(12x^2 - 11x + 2)^2 = 144x^4 - 264x^3 + 169x^2 - 44x + 4$, which is option B. Is there a reason the tutor would expand each square first rather than using this shorter route?",
+      "tutor": "Checkpoint: use the pattern (a - b)^2 = a^2 - 2ab + b^2 with a = 4x and b = 1. Write the three terms you get for (4x - 1)^2.",
+      "http": 200,
+      "lit_before": 0,
+      "lit_after": 1,
+      "graph_advanced": true,
+      "total_concepts": 9,
+      "concept_states": {
+        "understands_strategy": "LIT",
+        "expands_first_square": "BLOCKED",
+        "expands_second_square": "UNLIT",
+        "multiplies_trinomials": "UNLIT",
+        "distributes_negative_term": "UNLIT",
+        "distributes_constant_term": "UNLIT",
+        "collects_x3_terms": "UNLIT",
+        "collects_like_terms": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "active_step_id": "expands_first_square",
+      "progress_label": "Step 2/9: Expands first square",
+      "move_class": "answer_pick",
+      "mode": "guardrail",
+      "pedagogy_source": "contract_guard",
+      "guard_failures": [
+        "premature_mc_option_affirmation",
+        "blocked_future_step_answer_reveal"
+      ],
+      "guard_stage": "draft",
+      "guard_reply_preview": "You calculated B. That matches option B. Can you confirm option B?",
+      "session_complete": false,
+      "all_lit": false,
+      "usage": null
+    },
+    {
+      "n": 2,
+      "learner": "I've done it either way — using your checkpoint I get (4x - 1)^2 = 16x^2 - 8x + 1 and (3x - 2)^2 = 9x^2 - 12x + 4, and multiplying those out gives the same 144x^4 - 264x^3 + 169x^2 - 44x + 4 (option B). So my shortcut is valid — is there a reason we're practicing the longer route instead of just combining as a product square?",
+      "tutor": "tutor_turn_failed",
+      "http": 503,
+      "lit_before": 1,
+      "lit_after": 1,
+      "graph_advanced": false,
+      "total_concepts": 9,
+      "concept_states": null,
+      "active_step_id": null,
+      "progress_label": null,
+      "move_class": null,
+      "mode": null,
+      "pedagogy_source": null,
+      "guard_failures": null,
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "session_complete": null,
+      "all_lit": null,
+      "usage": null,
+      "error": "HTTP 503: {\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+      "category": "runtime_failure"
+    }
+  ]
+}
