@@ -33,13 +33,24 @@ const CARTS = {
   s4q17: 'data/cartridges/sec4/s4q17_trapezoid_area.json',
 };
 
-// Import the REAL runtime acceptance rule out of the orchestrator source, so this
-// gate cannot drift from the behavior it claims to verify.
+// Import the REAL runtime acceptance rule, so this gate cannot drift from the
+// behavior it claims to verify. The rule now lives in a shared module because the
+// emit-time guard (`tutor-math-guard.js`) must apply the identical definition:
+// while only the orchestrator knew it, authored imperative scaffolds were built
+// and then rejected at emit, producing contained 503s on s4q06 and s4q17.
+const directiveModule = readFileSync(join(root, 'lib/recovery-directive.js'), 'utf8');
+assert.ok(directiveModule.includes('export function isSingleRecoveryDirective'),
+  'runtime must expose a shared question-free recovery acceptance rule');
 const orchestrator = readFileSync(join(root, 'lib/session-orchestrator.js'), 'utf8');
-assert.ok(orchestrator.includes('function isSingleRecoveryDirective'),
-  'runtime must expose a question-free recovery acceptance rule');
+assert.ok(orchestrator.includes("from './recovery-directive.js'"),
+  'the orchestrator must consume the shared directive rule');
 assert.ok(/recoveryRequests === 1\s*\|\|\s*\(recoveryRequests === 0 && isSingleRecoveryDirective\(/.test(orchestrator),
   'finalContractFallback must accept either one question or a single directive scaffold');
+const emitGuard = readFileSync(join(root, 'lib/tutor-math-guard.js'), 'utf8');
+assert.ok(emitGuard.includes("from './recovery-directive.js'")
+  && /premastery_reply_without_question[\s\S]{0,200}/.test(emitGuard)
+  && /!isSingleRecoveryDirective\(raw, locale\)/.test(emitGuard),
+  'the emit-time guard must apply the same single-directive rule, not require a literal "?"');
 
 const DIRECTIVE = /\b(?:write|compute|calculate|find|use|substitute|isolate|expand|multiply|divide|add|subtract|sketch|draw|list|start|apply|solve|set up|check|finish|give)\b/i;
 const SEQUENCED = /\b(?:then|next|before|first|after that|finally)\b/i;
