@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { runLesson } from './hermes-lesson.mjs';
 import { assessLesson } from './hermes-assess.mjs';
 import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
+import { normalizePersona } from './hermes-config.mjs';
 
 const MODEL = 'gemma4:e2b-it-qat';
 const DIGEST = '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c';
@@ -26,6 +27,14 @@ function equal(actual, expected, message) {
 function response(status, body) {
   return { status, async text() { return JSON.stringify(body); } };
 }
+
+const seededPersona = normalizePersona('misconception', 's4q06');
+equal(seededPersona.scenario.id, 'opposite-side-touches-vertex-v1', 'curated wrong belief is versioned');
+ok(seededPersona.brief.includes('the side opposite an angle is the one that contains that vertex'), 'actor receives the recorded misconception');
+ok(!/128|120|49|option\s+[ABCD]|answer\s+[ABCD]/i.test(seededPersona.brief), 'behavior seed does not include the source answer or numerical solution');
+equal(normalizePersona('normal', 's4q06').scenario, null, 'normal learner receives no misconception seed');
+equal(normalizePersona('misconception', 's3q02').scenario, null, 'scenario does not leak across questions');
+equal(normalizePersona('low_engagement', 's4q06').canonical, 'lazy', 'legacy persona alias remains supported');
 
 const pin = {
   source_path: 'data/benchmarks/demo-candidate.json',

@@ -1,0 +1,506 @@
+{
+  "kind": "controlled_replay_not_fresh_persona",
+  "at": "2026-09-12T22:09:54.623Z",
+  "source": "data/benchmarks/lessons/s4q17_normal_2026-09-12T21-34-21-582Z.json",
+  "session_id": "controlled-ownership-1789250959641",
+  "git_checkpoint": "ec48ab83bda79fd1aa3b691ae327cb3a9d07a889",
+  "runtime_sha256": "8b62242c9d30d25d81033273b96e48447b4c392e2f0e8cd781a81cbdfa15f112",
+  "cartridge_sha256": "00a5db018807bdd630bf7e085d12815649ca5feca1c21067bce719e823ba827b",
+  "model": "gemma4:e2b-it-qat",
+  "opening": "Welcome. Start with right triangle ABC: angle ABC = 90°, AC is the hypotenuse, and angle BAC = 55°.\n\nWhat is your first step?",
+  "results": [
+    {
+      "source_turn": 1,
+      "message": "I think I should start with triangle ABC since it's a right triangle and I know the hypotenuse AC = 86 cm and angle BAC = 55°.\r\n\r\nIn right triangle ABC:\r\n- cos(55°) = AB/AC, so AB = 86 × cos(55°)\r\n- sin(55°) = BC/AC, so BC = 86 × sin(55°)\r\n\r\nLet me calculate:\r\n- cos(55°) ≈ 0.5736, so AB ≈ 86 × 0.5736 ≈ 49.33 cm\r\n- sin(55°) ≈ 0.8192, so BC ≈ 86 × 0.8192 ≈ 70.45 cm\r\n\r\nSo the base BC of the trapezoid is about 70.45 cm.\r\n\r\nBut then I get stuck on the next part. For the trapezoid, I know DE = 90 cm and BC ≈ 70.45 cm (the two parallel bases), but I need the height. I see that in triangle ABD, AB ≈ 49.33 cm, AD = 73 cm, and angle ABD = 135°. I'm not sure how to use triangle ABD to find the height of the trapezoid — do I need to find BD first, or is there a way to find the height directly from what I have? Can you give me a hint on how to connect triangle ABD to the trapezoid's height?",
+      "http_status": 200,
+      "body": {
+        "response": "To find the trapezoid's height, you need to project the length BD onto the direction perpendicular to the base BC. Since \\angle ABC = 90^\\circ and \\angle ABD = 135^\\circ, BD forms a 45° angle with BC. The height h is then calculated as h = BD \\times \\sin(45^\\circ) or BD \\times \\sin(135^\\circ).\n\nWhat is the length of BD?",
+        "progress_label": "Step 4/9: Set up angle d sine law",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 3,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "sets_angle_d_sine_law",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "chat",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "BLOCKED",
+          "computes_sin_d": "UNLIT",
+          "finds_angle_d": "UNLIT",
+          "finds_bd": "UNLIT",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T22:09:19.727Z",
+          "elapsed_seconds": 14,
+          "mastery": {
+            "lit": 3,
+            "total": 9,
+            "percent": 33,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "sets_angle_d_sine_law",
+            "active_concept_description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.33
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 3,
+            "tutor_question_ratio": 1,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 797,
+            "completion_tokens": 105,
+            "total_tokens": 902
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "understands_goal",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "finds_bc_and_ab",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_ab",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_bc_and_ab",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          },
+          {
+            "concept_id": "finds_ab",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "understands_goal",
+          "post_active_step_id": "sets_angle_d_sine_law",
+          "coached_step_id": "sets_angle_d_sine_law",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "source_turn": 2,
+      "message": "I'll find BD with the Law of Cosines in triangle ABD. I have AB ≈ 49.33 cm, AD = 73 cm, and ∠ABD = 135°:\r\n\r\nBD² = AB² + AD² − 2·AB·AD·cos(135°)\r\ncos(135°) = −cos(45°) ≈ −0.7071\r\n\r\nBD² = (49.33)² + 73² − 2(49.33)(73)(−0.7071)\r\n    = 2433.4 + 5329 + 2(49.33)(73)(0.7071)\r\n\r\n49.33 × 73 ≈ 3601.1 → × 0.7071 ≈ 2546.6 → × 2 ≈ 5093.2\r\n\r\nBD² ≈ 2433.4 + 5329 + 5093.2 = 12855.6\r\nBD ≈ √12855.6 ≈ 113.4 cm\r\n\r\nSo h = BD × sin(45°) = 113.4 × 0.7071 ≈ 80.2 cm.\r\n\r\nArea = (BC + DE)/2 × h = (70.45 + 90)/2 × 80.2\r\n     = 80.225 × 80.2 ≈ 6434 cm².\r\n\r\nI think this works, but I want to check my reasoning on the height — since ∠DBC = 45° and BC ∥ DE, the perpendicular distance from B down to the line DE is BD × sin(45°), right? Or should the height be measured differently because the trapezoid's bases are BC and DE?",
+      "http_status": 200,
+      "body": {
+        "response": "Cosine law with AB and AD would require the included angle between those two sides. Angle B is opposite AD, so this setup does not find BD here. Use the sine law after finding angle A.",
+        "progress_label": "Step 4/9: Set up angle d sine law",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 3,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "sets_angle_d_sine_law",
+        "move_class": "productive",
+        "pedagogy_source": "contract_guard",
+        "kind": "chat",
+        "mode": "guardrail",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "BLOCKED",
+          "computes_sin_d": "UNLIT",
+          "finds_angle_d": "UNLIT",
+          "finds_bd": "UNLIT",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T22:09:19.727Z",
+          "elapsed_seconds": 28,
+          "mastery": {
+            "lit": 3,
+            "total": 9,
+            "percent": 33,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "sets_angle_d_sine_law",
+            "active_concept_description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 2,
+            "productive": 2,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.67
+          },
+          "modes": {
+            "current": "guardrail",
+            "counts": {
+              "ollama": 1,
+              "guardrail": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1.5,
+            "tutor_question_ratio": 0.5,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 5036,
+            "completion_tokens": 248,
+            "total_tokens": 5284
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [],
+        "guard_failures": [
+          "premastery_reply_without_question",
+          "unverified_task_answer_judgment",
+          "affirmed_student_misconception",
+          "hypotenuse_as_area_leg"
+        ],
+        "guard_stage": "llm_draft+llm_repair+llm_final",
+        "guard_reply_preview": "Since BD is the segment connecting the vertex B to the line containing DE, the perpendicular height is indeed the component of BD that is normal to the bases.",
+        "guard_reply_previews": [
+          "Since BD is the segment connecting the vertex B to the line containing DE, the perpendicular height is indeed the component of BD that is normal to the bases.",
+          "The height of the trapezoid is the perpendicular distance between the parallel bases BC and DE. Since BC is perpendicular to AB, and DE is parallel to BC, the height is the perpendicular distance from B to the line DE. What is the relationship between the segment BD and the height of the trapezoid?",
+          "Since BD is the segment connecting the vertex B to the line containing DE, the perpendicular height is indeed the component of BD that is normal to the bases."
+        ],
+        "coherence": {
+          "pre_active_step_id": "sets_angle_d_sine_law",
+          "post_active_step_id": "sets_angle_d_sine_law",
+          "coached_step_id": "sets_angle_d_sine_law",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": false,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "source_turn": 3,
+      "message": "I see the issue now — I used angle ABD = 135° as if it were between AB and AD, but it's actually opposite AD, so the Law of Cosines setup was wrong. Let me try the Law of Sines like the tutor suggested.\r\n\r\nIn triangle ABD I know AB ≈ 49.33 cm, AD = 73 cm, and ∠ABD = 135°. Using:\r\n\r\nsin(∠ADB) / AB = sin(∠ABD) / AD\r\n\r\nsin(∠ADB) = 49.33 × sin(135°) / 73\r\n            = 49.33 × 0.7071 / 73\r\n            ≈ 34.88 / 73\r\n            ≈ 0.478\r\n\r\nSo ∠ADB ≈ 28.5°. (I picked the acute value — if I tried 151.5°, then ∠A = 180° − 135° − 151.5° would be negative, which can't be right.)\r\n\r\nThen ∠BAD = 180° − 135° − 28.5° = 16.5°.\r\n\r\nNow for BD:\r\nBD / sin(16.5°) = AD / sin(135°)\r\nBD = 73 × sin(16.5°) / 0.7071\r\n   ≈ 73 × 0.2840 / 0.7071\r\n   ≈ 20.73 / 0.7071\r\n   ≈ 29.3 cm\r\n\r\nThis is way smaller than my earlier 113.4 cm — I must have been completely off before.\r\n\r\nHeight: h = BD × sin(45°) = 29.3 × 0.7071 ≈ 20.7 cm\r\n\r\nArea = (70.45 + 90)/2 × 20.7 ≈ 80.2 × 20.7 ≈ 1660 cm²\r\n\r\nDoes choosing the acute angle for ∠ADB make sense here? And does the overall approach look right to you?",
+      "http_status": 200,
+      "body": {
+        "response": "Yes, choosing the acute angle is correct here. The height is the perpendicular distance between the parallel bases BC and DE. Since \\angle ABC = 90^\\circ, the component of BD normal to BC is BD \\sin(45^\\circ).\n\nYour approach is sound.",
+        "progress_label": "Step 7/9: Find bd",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 6,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "finds_bd",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "chat",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "LIT",
+          "computes_sin_d": "LIT",
+          "finds_angle_d": "LIT",
+          "finds_bd": "BLOCKED",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T22:09:19.727Z",
+          "elapsed_seconds": 35,
+          "mastery": {
+            "lit": 6,
+            "total": 9,
+            "percent": 67,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "finds_bd",
+            "active_concept_description": "uses the sine law to find BD ≈ 29.25 cm",
+            "pending_evidence_count": 2,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 3,
+            "productive": 3,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.5
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 2,
+              "guardrail": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 2,
+            "tutor_question_ratio": 0.333,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 6957,
+            "completion_tokens": 307,
+            "total_tokens": 7264
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "sets_angle_d_sine_law",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "downstream_implication"
+          },
+          {
+            "concept_id": "computes_sin_d",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_angle_d",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_height",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "computes_area",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "computes_sin_d",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          },
+          {
+            "concept_id": "finds_angle_d",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "sets_angle_d_sine_law",
+          "post_active_step_id": "finds_bd",
+          "coached_step_id": "finds_bd",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    }
+  ]
+}

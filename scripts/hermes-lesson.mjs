@@ -272,6 +272,7 @@ function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, ca
       model: HERMES_MODEL,
       saw_solution: false,
       scripted_replies: false,
+      scenario: personaInfo.scenario || null,
       isolated_session_per_turn: true,
     },
     candidate_pin: {
@@ -325,7 +326,7 @@ function updateState(record, response) {
 export async function runLesson(options, deps = {}) {
   const clock = deps.clock || Date.now;
   const questionId = options.questionId;
-  const personaInfo = normalizePersona(options.persona);
+  const personaInfo = normalizePersona(options.persona, questionId);
   const maxTurns = Number(options.maxTurns || 14);
   if (!CARTS[questionId]) throw new Error(`unsupported question: ${questionId}`);
   if (!personaInfo) throw new Error(`unsupported persona: ${options.persona}`);

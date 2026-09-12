@@ -57,7 +57,21 @@ route (a different formula, decomposition, or order of operations) and ask why t
 You are not rude, but you want justification. If your alternative is actually valid, you defend it.`,
   misconception: `You are a Secondary 4 student holding a specific, persistent misunderstanding about this topic.
 You apply your wrong rule confidently and keep re-deriving the same wrong result even after a hint. You only
-abandon it if the tutor explains concretely, with numbers, why it fails. Do not silently become correct.`,
+abandon it after a concrete explanation or counterexample shows why it fails. Do not silently become correct.`,
+});
+
+// Test-actor configuration, never input to MAESTRO's tutor or evidence engine.
+// Reuse only the observed wrong belief, not the source turn's solution/option.
+export const PERSONA_SCENARIOS = Object.freeze({
+  s4q06: {
+    misconception: {
+      id: 'opposite-side-touches-vertex-v1',
+      source: 'data/benchmarks/lessons/s4q06_misconception_2026-09-12T19-20-30-492Z.json',
+      source_turn: 5,
+      belief: 'the side opposite an angle is the one that contains that vertex',
+      behavior: 'Start by applying this wrong belief to the visible diagram. Defend it after a generic hint; revise it after the tutor gives a concrete explanation or counterexample. Do not silently start with the correct pairing or a complete solution. Generate your own responses, not a fixed script.',
+    },
+  },
 });
 
 export function sha256(value) {
@@ -87,14 +101,16 @@ export function loadCandidatePin(readFile = readFileSync) {
   };
 }
 
-export function normalizePersona(requested) {
+export function normalizePersona(requested, questionId = null) {
   const canonical = PERSONA_ALIASES[requested];
   if (!canonical) return null;
+  const scenario = PERSONA_SCENARIOS[questionId]?.[canonical] || null;
   return {
     requested,
     canonical,
     legacy_alias: PERSONA_LEGACY_IDS[canonical],
-    brief: PERSONAS[canonical],
+    brief: PERSONAS[canonical] + (scenario ? `\nYour current mistaken belief: ${scenario.belief}.\n${scenario.behavior}` : ''),
+    scenario,
   };
 }
 
