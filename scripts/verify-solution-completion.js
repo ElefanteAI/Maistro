@@ -6,6 +6,7 @@ import {
   isLessonComplete,
   snapshotSolutionCompletion,
   solutionCompletionContractError,
+  solutionRouteTeachingContext,
 } from '../lib/solution-completion.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { quantityAssertionText } from '../lib/quantity-claim-evidence.js';
@@ -13,6 +14,10 @@ import { quantityAssertionText } from '../lib/quantity-claim-evidence.js';
 const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
 const lesson = JSON.parse(readFileSync(
   'data/benchmarks/lessons/s3q02_challenger_2026-09-12T19-56-23-394Z.json',
+  'utf8',
+));
+const teachingLesson = JSON.parse(readFileSync(
+  'data/benchmarks/lessons/s3q02_challenger_2026-09-12T20-36-57-274Z.json',
   'utf8',
 ));
 const t1 = lesson.turns[0].submitted_message;
@@ -291,6 +296,84 @@ check('cartridges without routes retain literal count completion', () => {
   assert.equal(isLessonComplete(ordinary, { litCount: 8, totalConcepts: 9 }), false);
   assert.equal(isLessonComplete(ordinary, { litCount: 9, totalConcepts: 9 }), true);
   assert.equal(isLessonComplete(null, null), false);
+});
+
+console.log('\n6. ALTERNATE-ROUTE TEACHING CONTEXT');
+
+check('fresh saved T1 recognizes the source-valid route without granting completion', () => {
+  const session = buildInitialSession(cart);
+  session.history = [{ role: 'assistant', content: teachingLesson.start.attempt.json.response }];
+  const before = JSON.stringify(session);
+  const context = solutionRouteTeachingContext(cart, session, teachingLesson.turns[0].submitted_message, 'en');
+  assert.equal(context?.route_id, 'product_then_square');
+  assert.equal(context?.label, 'Multiply the binomials, then square');
+  assert.deepEqual(context?.requirements.map(item => [item.required_form, item.status]), [
+    ['expanded_square', 'verified'], ['expanded', 'missing'],
+  ]);
+  assert.equal(context?.next_required_form, 'expanded');
+  assert.equal(JSON.stringify(session), before);
+  assert.equal(assessSolutionCompletion(cart, session, teachingLesson.turns[0].submitted_message, 'en'), null);
+});
+
+check('fresh saved T2 preserves the route choice and identifies its missing proof form', () => {
+  const session = buildInitialSession(cart);
+  session.history = [
+    { role: 'assistant', content: teachingLesson.start.attempt.json.response },
+    { role: 'user', content: teachingLesson.turns[0].submitted_message },
+    { role: 'assistant', content: teachingLesson.turns[0].tutor_response },
+  ];
+  const context = solutionRouteTeachingContext(cart, session, teachingLesson.turns[1].submitted_message, 'en');
+  assert.equal(context?.route_id, 'product_then_square');
+  assert.equal(context?.requirements[0].status, 'verified');
+  assert.equal(context?.next_required_form, 'expanded');
+});
+
+check('fresh saved T3 retains recent independent route work despite canonical tutor turns', () => {
+  const session = buildInitialSession(cart);
+  session.history = [
+    { role: 'assistant', content: teachingLesson.start.attempt.json.response },
+    { role: 'user', content: teachingLesson.turns[0].submitted_message },
+    { role: 'assistant', content: teachingLesson.turns[0].tutor_response },
+    { role: 'user', content: teachingLesson.turns[1].submitted_message },
+    { role: 'assistant', content: teachingLesson.turns[1].tutor_response },
+  ];
+  const context = solutionRouteTeachingContext(cart, session, teachingLesson.turns[2].submitted_message, 'en');
+  assert.equal(context?.requirements[0].status, 'verified');
+  assert.equal(context?.requirements[0].witness.current, false);
+  assert.equal(context?.requirements[0].witness.history_index, 3);
+});
+
+check('a conditional learner proposal may guide teaching but still cannot complete', () => {
+  const message = `If I use [(4x-1)(3x-2)]² = ${square}, could I expand that instead?`;
+  assert.equal(solutionRouteTeachingContext(cart, { history: [] }, message, 'en')?.route_id, 'product_then_square');
+  assert.equal(assessSolutionCompletion(cart, { history: [] }, message, 'en'), null);
+});
+
+for (const [name, history, message] of [
+  ['wrong intermediate', [], '(12x²−10x+2)² is my route.'],
+  ['quoted intermediate', [], `The note says "${square}". Could that be used?`],
+  ['copied tutor intermediate', [{ role: 'assistant', content: `Use ${square}.` }], `${square}, right?`],
+  ['final result without route-specific intermediate', [], `${full}; option B.`],
+]) {
+  check(`teaching context rejects ${name}`, () => {
+    assert.equal(solutionRouteTeachingContext(cart, { history }, message, 'en'), null);
+  });
+}
+
+check('latest wrong intermediate overrides older verified work', () => {
+  const history = [
+    { role: 'user', content: square },
+    { role: 'assistant', content: 'Continue with your route.' },
+  ];
+  assert.equal(solutionRouteTeachingContext(cart, { history }, '(12x²−10x+2)² is my new result.', 'en'), null);
+});
+
+check('held-out coefficients and arbitrary route id transfer without answer phrases', () => {
+  const other = heldOutCart();
+  const message = 'Could I instead use [(2y+3)(y-4)]² = (2y²−5y−12)²?';
+  const context = solutionRouteTeachingContext(other, { history: [] }, message, 'en');
+  assert.equal(context?.route_id, 'combined_product');
+  assert.equal(context?.next_required_form, 'expanded');
 });
 
 console.log(`\n${checks}/${checks} solution-completion checks passed.`);

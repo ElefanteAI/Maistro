@@ -92,4 +92,16 @@ const routeGuard = evaluateTutorReply(routeReply, {
   studentMessage: 'Can I multiply the binomials first and then square?', locale: 'en', requireActiveQuestion: true,
 });
 assert.equal(routeGuard.allow, true, JSON.stringify(routeGuard.failures));
+const routeSession = buildInitialSession(cart);
+const supportedPrompt = buildTutorPrompt(cart, routeSession, 'en', 'expands_second_square', {
+  latestMessage: 'Could I use [(4x-1)(3x-2)]² = (12x²-11x+2)² instead? Why is the other method better?',
+});
+assert.match(supportedPrompt, /VERIFIED ROUTE WORK/);
+assert.match(supportedPrompt, /"next_required_form":"expanded"/);
+assert.doesNotMatch(supportedPrompt, /SOURCE-BACKED OPERATIONS|CLARIFY YOUR OWN QUESTION/);
+assert.ok(!supportedPrompt.includes(cart.concepts.expands_second_square.formula_explanation.en), 'canonical hint must not compete with verified route teaching');
+const unsupportedPrompt = buildTutorPrompt(cart, routeSession, 'en', 'expands_second_square', {
+  latestMessage: 'I have (12x²-10x+2)².',
+});
+assert.doesNotMatch(unsupportedPrompt, /VERIFIED ROUTE WORK/);
 console.log('SOLUTION COMPLETION INTEGRATION: GREEN (pre-emit, commit, API, analytics, export/resume, changed source, default compatibility)');

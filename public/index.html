@@ -5528,6 +5528,7 @@
       }
 
       function getActiveConceptId() {
+        if (state.sessionAnalytics?.solution?.completed) return null;
         const analyticsId = state.sessionAnalytics?.mastery?.active_concept_id;
         if (analyticsId) return analyticsId;
         const model = state.tutorView ? state.tutorSupport : state.currentCartridge;
@@ -5666,6 +5667,19 @@
 
       function updateTutorLens() {
         const analytics = state.sessionAnalytics;
+        if (analytics?.solution?.completed) {
+          const fr = state.locale === 'fr';
+          setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
+            fr ? 'Solution validée' : 'Solution verified',
+            fr ? 'Le travail intermédiaire et le résultat démontrent une méthode valide.' : 'The intermediate work and result establish a valid solution method.', 'good');
+          setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy,
+            fr ? 'Reconnaître la méthode choisie' : 'Accept the chosen method',
+            fr ? 'Ne pas imposer une autre méthode pour terminer cette activité.' : 'A different method is not required to finish this activity.', 'good');
+          setLensDecision(els.lensWatchCard, els.lensWatchTitle, els.lensWatchCopy,
+            fr ? 'Méthodes non évaluées' : 'Unassessed methods',
+            fr ? 'Les étapes non réalisées ne sont ni des erreurs ni des compétences démontrées.' : 'Unperformed steps are neither mistakes nor demonstrated skills.', 'good');
+          return;
+        }
         const turns = analytics?.turns?.student || 0;
         const lastDelta = analytics?.mastery?.last_concept_delta || 0;
         const pending = analytics?.mastery?.pending_evidence_count || 0;
