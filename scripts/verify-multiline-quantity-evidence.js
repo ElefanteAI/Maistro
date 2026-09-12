@@ -15,7 +15,10 @@ const q6 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', '
 const lesson = JSON.parse(readFileSync(
   'data/benchmarks/lessons/s4q17_normal_2026-09-12T21-34-21-582Z.json', 'utf8',
 ));
-const exact = lesson.turns[2].submitted_message;
+const replay = JSON.parse(readFileSync(
+  'data/benchmarks/q17-multiline-student-replay-20260912.json', 'utf8',
+));
+const exact = replay.results.find(result => result.source_turn === 3).message;
 let checks = 0;
 function check(name, run) { run(); checks += 1; console.log(`  ok  ${name}`); }
 function evidence(cart, id, message, locale = 'en') {
@@ -49,17 +52,22 @@ check('the prior finite-name declaration cannot recognize the exact saved target
   assert.equal(evidence(baseline, 'computes_sin_d', exact), false);
   assert.equal(evidence(baseline, 'finds_angle_d', exact), false);
 });
-check('the exact saved T3 validates its setup, sine result and angle identity', () => {
+check('the exact replay T3 validates every demonstrated numeric result', () => {
   assert.equal(evidence(q17, 'sets_angle_d_sine_law', exact), true);
   assert.equal(evidence(q17, 'computes_sin_d', exact), true);
   assert.equal(evidence(q17, 'finds_angle_d', exact), true);
+  assert.equal(evidence(q17, 'finds_bd', exact), true);
+  assert.equal(evidence(q17, 'finds_height', exact), true);
+  assert.equal(evidence(q17, 'computes_area', exact), true);
 });
-check('exact saved history retains both corrected numeric concepts', () => {
+check('exact saved history retains all corrected downstream work', () => {
   const session = buildInitialSession(q17);
   session.history.push({ role: 'assistant', content: lesson.start.attempt.json.response });
   for (const turn of lesson.turns.slice(0, 3)) commit(q17, session, turn);
-  assert.equal(session.conceptStates.computes_sin_d, 'LIT');
-  assert.equal(session.conceptStates.finds_angle_d, 'LIT');
+  for (const id of ['computes_sin_d', 'finds_angle_d', 'finds_bd', 'finds_height', 'computes_area']) {
+    assert.equal(session.conceptStates[id], 'LIT', id);
+  }
+  assert.equal(Object.values(session.conceptStates).every(state => state === 'LIT'), true);
 });
 check('exact history cannot flatten a wrong divisor into trusted downstream evidence', () => {
   const session = buildInitialSession(q17);
@@ -110,6 +118,34 @@ check('the shared seam groups only an immediately contiguous owned continuation'
     'temperature = 6 * 7\n\n= 42', ['temperature'],
   ), ['temperature = 6 * 7', '= 42']);
 });
+check('a supported terminal quantity-unit suffix stays attached to its owned chain', () => {
+  assert.deepEqual(assertionClausesWithNumericContinuations(
+    'BD = 73 * sin(16.5) / 0.7071\n≈ 29.3 cm', ['BD'],
+  ), ['BD = 73 * sin(16.5) / 0.7071 ≈ 29.3 cm']);
+  assert.deepEqual(assertionClausesWithNumericContinuations(
+    'area = 80.2 * 20.7\n≈ 1660 cm²', ['area'],
+  ), ['area = 80.2 * 20.7 ≈ 1660 cm²']);
+  assert.deepEqual(assertionClausesWithNumericContinuations(
+    'BD = 73 * sin(16.5) / 0.7071\n≈ 29.3 bananas', ['BD'],
+  ), ['BD = 73 * sin(16.5) / 0.7071', '≈ 29.3 bananas']);
+});
+check('a literal-degree trig continuation keeps the established math grammar', () => {
+  const node = { llm_judge_requires_evidence: true, numeric_validation: {
+    expected: 0.5, tolerance: 0.001, required_keywords: { en: ['ratio'], fr: ['rapport'] },
+  } };
+  assert.deepEqual(assertionClausesWithNumericContinuations(
+    'ratio = 1 / 2\n= sin(30°)\n= 0.5', ['ratio'],
+  ), ['ratio = 1 / 2 = sin(30°) = 0.5']);
+  assert.equal(conceptHasEvidence(node, 'ratio = 1 / 2\n= sin(30°)\n= 0.5', 'en'), true);
+});
+check('unit-labelled chains still validate every supported operation', () => {
+  assert.equal(evidence(q17, 'finds_bd',
+    'BD=73*sin(16.5°)/0.7071\n≈73*0.2840/0.7071\n≈29.3 cm'), true);
+  assert.equal(evidence(q17, 'finds_bd',
+    'BD=73*sin(16.5°)/0.8\n≈73*0.2840/0.7071\n≈29.3 cm'), false);
+  assert.equal(evidence(q17, 'finds_bd',
+    'BD=73*sin(16.5°)/0.7071\n≈29.3 bananas'), false);
+});
 check('wrong source divisor and false trig substitution cannot borrow a true terminal', () => {
   assert.equal(evidence(q17, 'computes_sin_d',
     'sin(∠ADB)=49.33*sin(135°)/72\n=49.33*0.7071/73\n≈0.478'), false);
@@ -143,6 +179,8 @@ check('a renamed non-geometric numeric quantity uses the same bounded seam', () 
     expected: 42, tolerance: 0, required_keywords: { en: ['temperature'], fr: ['température'] },
   } };
   assert.equal(conceptHasEvidence(node, 'temperature = 6 * 7\n= 42', 'en'), true);
+  assert.equal(conceptHasEvidence(node, 'temperature = 6 * 7\n= 42 m', 'en'), true);
+  assert.equal(conceptHasEvidence(node, 'temperature = 6 * 7\n= 42 widgets', 'en'), false);
   assert.equal(conceptHasEvidence(node, 'temperature = 6 * 8\n= 42', 'en'), false);
   assert.equal(conceptHasEvidence(node, 'other = 6 * 7\n= 42', 'en'), false);
   assert.equal(conceptHasEvidence(node, '42', 'en', { allowBareActiveNumeric: true }), true);

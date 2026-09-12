@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Recorded-work recovery and test evidence
 
+- Retain supported terminal quantity-unit suffixes in multiline evidence and extend saved-history verification to the complete demonstrated solution. Unit notation is recognized through the existing quantity parser; this does not introduce dimensional conversion validation.
 - Bind the Q6 misconception test actor to an existing curated wrong belief, record its version/provenance, and keep numerical solutions and answer options out of the student-only brief. Configuration does not substitute for observed persona fidelity.
 - Preserve source-declared angle identities and contiguous, owned multiline numeric work through evidence/task partition. Validate supported complete numerical chains before flattening them; keep wrong operations, copied work, unrelated rays and negated results negative. Ordinary legacy chains remain a separate coverage boundary.
 - Screen source-owned future numeric results even without a praise phrase, preserving earned values and incidental/source-data controls. This closes a known disclosure gap independently of optional-question formatting; broader content validation remains separately tested.
