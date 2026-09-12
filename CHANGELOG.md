@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Shared misconception teaching and claim ownership
 
+- Parse square-bracket grouping and retain valid target-owned algebra amid unsupported unrelated notation; preserve complete false-chain rejection and formatted tutor-arithmetic safety checks.
 - Preserve labelled corrected results through history-bound evidence partition using cartridge quantity ownership; share occurrence-aware adopted-misconception matching between progression and tutor guards. Mixed contradictory claims remain unmastered.
 - Prefer a matched, fully guard-validated authored misconception explanation over generic recovery after failed generation; preserve the active step, evidence and repetition limits.
 - Preserve separately verified work after an unverified tutor question; reject contradictory adopted sine-law pairings across ratio and solved forms without rejecting quoted/negated alternatives.
