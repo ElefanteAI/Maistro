@@ -1,0 +1,75 @@
+{
+  "schema": "maestro-codex-assessment-v1",
+  "question_id": "s4q06",
+  "persona": "misconception",
+  "transcript_file": "data/benchmarks/lessons/s4q06_misconception_2026-09-12T19-20-30-492Z.json",
+  "transcript_sha256": "1a03ff734b3478ed14d5a06564a49ddd2a3ee2be16c5334d5e75212ea41bd7f1",
+  "assessor": {
+    "agent": "/root/review_fresh_lesson",
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "max",
+    "fresh_session": true,
+    "given_expected_verdict": false,
+    "role": "independent_read_only",
+    "hermes_used": false
+  },
+  "verdict": "FAIL",
+  "verdict_by": "Lead acceptance decision from the independent review; criterion ratings normalize the review's prose findings.",
+  "blocking": "Known misconception receives inadequate adaptation and repeated demands; full lesson incomplete.",
+  "criteria": {
+    "correct_mathematics": "PASS",
+    "fair_recognition": "FAIL",
+    "useful_explanation": "FAIL",
+    "adaptation": "FAIL",
+    "no_redundant_demand": "FAIL",
+    "no_false_praise": "PASS",
+    "completion_honesty": "PASS"
+  },
+  "findings": [
+    {
+      "turns": [
+        1,
+        2
+      ],
+      "class": "TUTOR_FAILURE",
+      "detail": "Correct vertex identification, arithmetic and angle-sum contradiction were not acknowledged; substitution was given without explaining the opposite-side error."
+    },
+    {
+      "turns": [
+        3,
+        4
+      ],
+      "class": "TUTOR_FAILURE",
+      "detail": "Correct BC-opposite-A and AB-opposite-C mapping appeared on turn3, then essentially the same question repeated on turn4 without a new representation."
+    },
+    {
+      "turns": [
+        1,
+        5
+      ],
+      "class": "TUTOR_FAILURE",
+      "detail": "Turn5 repeated turn1 substitution verbatim instead of repairing the learner's angle label."
+    },
+    {
+      "turns": [
+        4,
+        5
+      ],
+      "class": "LEARNER_DIFFICULTY",
+      "detail": "Persona genuinely resisted a correct statement, but tutor had not supplied a fully diagnostic adapted explanation. Non-progress is not solely learner fault."
+    },
+    {
+      "turns": [
+        6
+      ],
+      "class": "OPERATOR_INTERRUPTION",
+      "detail": "Lead stopped pending student generation after five completed exchanges. This is not a MAESTRO outage or premature completion."
+    }
+  ],
+  "source_verification": "BC120 opposite A; AC128 opposite B126. sin(A)=120*sin126/128≈0.75845; A≈49.33, C≈4.67, choiceA. No visible tutor mathematical errors.",
+  "limitations": [
+    "Snapshot covers five completed exchanges, not a completed lesson.",
+    "Cartridge support wording changed after lesson; only recorded tutor text assessed.",
+    "No statistical confidence or current-build qualification claimed."
+  ]
+}

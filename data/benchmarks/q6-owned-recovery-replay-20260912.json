@@ -1,0 +1,300 @@
+{
+  "kind": "controlled_replay_not_fresh_persona",
+  "at": "2026-09-12T19:31:52.408Z",
+  "source": "data/benchmarks/lessons/s4q06_misconception_2026-09-12T19-20-30-492Z.json",
+  "session_id": "controlled-ownership-1789241497677",
+  "runtime_sha256": "e78dfdd570c8f72c14fd6f5985b807c22c401afee462f1776ba99576ebe574fb",
+  "start": {
+    "http_status": 200,
+    "body": {
+      "response": "Welcome! Let's read the diagram and the answer choices carefully before choosing.\n\nFirst question: which vertex is named by ∠BAC, and which vertex is named by ∠BCA?",
+      "progress_label": "Step 1/6: Understand goal",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 6,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": {
+        "type": "crafted_svg",
+        "svg": "<svg viewBox=\"0 0 560 300\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"560\" height=\"300\" fill=\"#faf8f4\" rx=\"8\"/>\n<path d=\"M60,245 L180,65 L510,110 Z\" fill=\"none\" stroke=\"#2f2f2f\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M180,65 L224.4,72.3 A45,45 0 0,1 148.2,96.8 Z\" fill=\"#8d8d8d\" fill-opacity=\"0.72\" stroke=\"#2f2f2f\" stroke-width=\"1.5\"/>\n<text x=\"193\" y=\"114\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">126°</text>\n<text x=\"344\" y=\"76\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">120 cm</text>\n<text x=\"286\" y=\"205\" fill=\"#172121\" font-size=\"18\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">128 cm</text>\n<text x=\"50\" y=\"266\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"end\">A</text>\n<text x=\"187\" y=\"50\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">B</text>\n<text x=\"527\" y=\"116\" fill=\"#172121\" font-size=\"20\" font-family=\"'Georgia', serif\" text-anchor=\"start\">C</text>\n<circle cx=\"60\" cy=\"245\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"180\" cy=\"65\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"510\" cy=\"110\" r=\"5\" fill=\"#111\"/>\n</svg>",
+        "description": "Triangle ABC with A at lower-left, B at upper-left, and C at the right. Side BC is labelled 120 cm, side AC is labelled 128 cm, and angle B is marked 126°. No other side or angle measure is given."
+      },
+      "diagram_visible": true,
+      "concept_tag": "Trigonometry — Sine law, Hero's formula, trig area formula",
+      "study_tip": "Make sure calculator is in degree mode. Hero's formula requires all three sides. The trig area formula requires two sides and the angle between them.",
+      "formulas": "a/sin A = b/sin B = c/sin C; Area = ½ab·sin C; Hero: s = (a+b+c)/2, Area = √(s(s−a)(s−b)(s−c))",
+      "problem_text": "6. The following diagram is given:\n\nWhich of the following statements is true about the given triangle?\n\nA) m∠BAC ≈ 49°\nB) m∠BCA ≈ 49°\nC) m∠BAC ≈ 5°\nD) m̄AB ≈ 49 cm",
+      "active_step_id": "understands_goal",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_goal": "BLOCKED",
+        "recalls_sine_law": "UNLIT",
+        "substitutes_values": "UNLIT",
+        "solves_for_sin_a": "UNLIT",
+        "applies_inverse_sine": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "analytics": {
+        "started_at": "2026-09-12T19:31:37.772Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "lit": 0,
+          "total": 6,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "understands_goal",
+          "active_concept_description": "understands we need to determine which statement about the triangle is true",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "understands_goal",
+        "post_active_step_id": "understands_goal",
+        "coached_step_id": "understands_goal",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "result": {
+    "http_status": 200,
+    "body": {
+      "response": "The middle letter names the angle's vertex: ∠BAC is at A; ∠BCA is at C. Opposite means across from, not touching that vertex: BC touches B and C, so it is opposite A. Use that pairing to correct the angle name in your sine-law setup, keeping any valid arithmetic.",
+      "progress_label": "Step 3/6: Substitutes values",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 2,
+      "total_concepts": 6,
+      "all_lit": false,
+      "session_complete": false,
+      "active_step_id": "substitutes_values",
+      "move_class": "answer_pick",
+      "pedagogy_source": "contract_guard",
+      "kind": "chat",
+      "mode": "guardrail",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "understands_goal": "LIT",
+        "recalls_sine_law": "LIT",
+        "substitutes_values": "BLOCKED",
+        "solves_for_sin_a": "UNLIT",
+        "applies_inverse_sine": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "analytics": {
+        "started_at": "2026-09-12T19:31:37.772Z",
+        "elapsed_seconds": 15,
+        "mastery": {
+          "lit": 2,
+          "total": 6,
+          "percent": 33,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "substitutes_values",
+          "active_concept_description": "substitutes a=120, b=128, B=126° into the sine law",
+          "pending_evidence_count": 2,
+          "last_concept_delta": 2
+        },
+        "turns": {
+          "student": 1,
+          "productive": 1,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.5
+        },
+        "modes": {
+          "current": "guardrail",
+          "counts": {
+            "guardrail": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 2,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 2688,
+          "completion_tokens": 145,
+          "total_tokens": 2833
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "graph_delta": [
+        {
+          "concept_id": "understands_goal",
+          "from": "BLOCKED",
+          "to": "LIT",
+          "source": "keyword"
+        },
+        {
+          "concept_id": "recalls_sine_law",
+          "from": "UNLIT",
+          "to": "PENDING",
+          "source": "keyword_deferred"
+        },
+        {
+          "concept_id": "solves_for_sin_a",
+          "from": "UNLIT",
+          "to": "PENDING",
+          "source": "keyword_deferred"
+        },
+        {
+          "concept_id": "applies_inverse_sine",
+          "from": "UNLIT",
+          "to": "PENDING",
+          "source": "keyword_deferred"
+        },
+        {
+          "concept_id": "recalls_sine_law",
+          "from": "BLOCKED",
+          "to": "LIT",
+          "source": "pending_evidence"
+        }
+      ],
+      "guard_failures": [
+        "affirmed_student_misconception"
+      ],
+      "guard_stage": "llm_draft+llm_repair+llm_final",
+      "guard_reply_preview": "You correctly identified the vertices for the angles. However, when using the **Sine Law**, the side opposite an angle is the side that does not touch the vertex of that angle. For angle B, the opposite side is AC, and for angle C, the opposite side is AB. Given the information, which side is opposite angle A and which side is opposite angle B?",
+      "guard_reply_previews": [
+        "You correctly identified the vertices for the angles. However, when using the **Sine Law**, the side opposite an angle is the side that does not touch the vertex of that angle. For angle B, the opposite side is AC, and for angle C, the opposite side is AB. Given the information, which side is opposite angle A and which side is opposite angle B?",
+        "You are using the **Sine Law** correctly by setting up the ratio of the sine of an angle to the sine of its opposite side. Remember that the side opposite an angle is the side that does not touch the vertex of that angle. Given the information, which side is opposite angle A and which side is opposite angle B?",
+        "You correctly identified the vertices for the angles. However, when using the **Sine Law**, the side opposite an angle is the side that does not touch the vertex of that angle. For angle B, the opposite side is AC, and for angle C, the opposite side is AB. Given the information, which side is opposite angle A and which side is opposite angle B?"
+      ],
+      "coherence": {
+        "pre_active_step_id": "understands_goal",
+        "post_active_step_id": "substitutes_values",
+        "coached_step_id": "substitutes_values",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true,
+        "cognitive_progress": true,
+        "acknowledgement_supported": true,
+        "attempt_level": "none",
+        "attempt_kind": "unverified_task"
+      },
+      "usage": {
+        "provider": "ollama",
+        "model": "gemma4:e2b-it-qat",
+        "source": "maestro_tutor_chat"
+      }
+    }
+  }
+}
