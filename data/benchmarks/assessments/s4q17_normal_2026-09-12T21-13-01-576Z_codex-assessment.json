@@ -1,0 +1,36 @@
+{
+  "schema": "maestro-codex-assessment-v1",
+  "question_id": "s4q17",
+  "persona": "normal",
+  "transcript_file": "data/benchmarks/lessons/s4q17_normal_2026-09-12T21-13-01-576Z.json",
+  "transcript_sha256": "dcff15d5f97fd1eb8d690f4cafc7ae7b15db6ef3333fc6b558e19b6ae6340184",
+  "assessor": {
+    "agent": "/root/review_teaching_boundary",
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "max",
+    "role": "independent_read_only",
+    "hermes_used": false,
+    "lead_review": true
+  },
+  "verdict": "FAIL_TEACHING_RELEVANCE_AND_GEOMETRIC_SUPPORT",
+  "qualification": "NOT_ACCEPTED",
+  "run_status": "operator_stopped_after_2_completed_turns_pending_3; artifact running status is last interrupted checkpoint, not active execution",
+  "findings": [
+    {
+      "turns": [
+        1,
+        2
+      ],
+      "detail": "Tutor asks for height from AD and angle ABD without a valid direct relation, then repeats that guidance when learner correctly challenges it. Underspecified/mis-targeted hint, not a proven explicit false equation."
+    },
+    {
+      "turns": [
+        1,
+        2
+      ],
+      "detail": "Learner explicitly asks about height; answering that question is legitimate even while graph is on sine-law setup. Do not repair by forcing active-step-only vocabulary."
+    }
+  ],
+  "source_verification": "h=BD sin45°=BD sin135°. 45° is acute angle to the base line/extension, not interior angle CBD. AD projects to a different vertical span.",
+  "next_check": "Verify source-backed height explanation enters latest-question context, then replay exact saved turns through actual Student delivery before fresh Hermes expansion."
+}

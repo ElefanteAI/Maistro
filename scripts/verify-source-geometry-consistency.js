@@ -6,6 +6,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
+import { buildTutorPrompt } from '../lib/tutor-prompt.js';
 const sources = [
   ['Documentation/Secondary4/Sec 4 Math SO.docx', '25d5f4f071bd41187970f275c9bb12b6632c32e26e512d0c9e37f273d0f6c181'],
   ['Documentation/Secondary4/Sec 4 Math SO Solutions.docx', '1d50788e6d07d4798de56bd2f1874fbb7e921583a2e0f4cd8e43a684791353c5'],
@@ -63,6 +65,50 @@ assert.deepEqual(cart.concepts.computes_area.depends_on, ['finds_height', 'finds
 assert.equal(cart.final_answer, '≈ 1659.15 cm²');
 assert.match(cart.concepts.finds_height.formula_explanation.en, /sin\(45°\)\s*=\s*h\/BD/);
 assert.doesNotMatch(cart.concepts.finds_height.formula_explanation.en, /90\s*[−-]\s*70\.45|offset/i);
+
+const exactHeightClarification = `I tried using the angle at B, but I'm not sure I'm applying it correctly. In triangle ABD, I know AD = 73 cm and angle ABD = 135°. If I drop a perpendicular from D down to the line through B and C, I get a right triangle, but I don't know the angle at D or the length of BD.
+
+The tutor's hint makes me think the height might be related to AD and the 135° angle somehow — maybe h = AD × sin(something)? But which angle? If I use angle ABD = 135°, sin(135°) = sin(45°) ≈ 0.707, so 73 × 0.707 ≈ 51.6 cm. But that doesn't feel right because 135° is the angle at B inside triangle ABD, not the angle the side AD makes with the vertical.
+
+Could you clarify: when you say "express the height using AD and angle ABD," are we meant to use the supplementary angle (180° − 135° = 45°) or is there a different triangle relationship I should be looking at? I want to make sure I'm setting up the right trigonometric ratio before I compute anything.`;
+const heightReference = cart.conversation_anchors.clarification_responses.height;
+assert.match(heightReference.en, /line containing BC/);
+assert.match(heightReference.en, /h = BD × sin\(45°\)/);
+assert.match(heightReference.en, /AD is not the side being projected/);
+assert.match(heightReference.fr, /h = BD × sin\(45°\)/);
+assert.doesNotMatch(heightReference.en, /∠CBD\s*=\s*45°|angle CBD[^.]*45°/i,
+  '45° is the acute angle with the base line, not the interior angle CBD');
+assert.doesNotMatch(`${heightReference.en}\n${heightReference.fr}`, /20[.,]68|29[.,]25|1659[.,]15/,
+  'clarification must explain the relationship without leaking computed results');
+
+function heightPrompt(testCart, activeStepId = 'sets_angle_d_sine_law') {
+  const session = buildSessionAtBlockedConcept(testCart, activeStepId);
+  return buildTutorPrompt(testCart, session, 'en', activeStepId, {
+    latestMessage: exactHeightClarification,
+    studentMove: { class: 'productive', meta: { explanation_request: true } },
+    attempt: { kind: 'unverified_task', level: 'none', clarificationRequest: true },
+  });
+}
+
+const prompt = heightPrompt(cart);
+assert.match(prompt, /RELEVANT AUTHORED EXPLANATIONS \(reference, not a script or earned learner evidence/);
+assert.ok(prompt.includes(heightReference.en),
+  'exact recorded learner clarification must receive the source-backed height relationship');
+assert.doesNotMatch(prompt, /20\.68|29\.25|1659\.15/,
+  'prompt context must not leak the missing computed height, diagonal, or area');
+
+const renamed = structuredClone(cart);
+renamed.question_id = 'transfer_geometry_question';
+const oldStep = 'sets_angle_d_sine_law';
+const renamedStep = 'establishes_target_relation';
+renamed.concepts[renamedStep] = renamed.concepts[oldStep];
+delete renamed.concepts[oldStep];
+renamed.concept_order = renamed.concept_order.map(id => id === oldStep ? renamedStep : id);
+for (const concept of Object.values(renamed.concepts)) {
+  concept.depends_on = (concept.depends_on || []).map(id => id === oldStep ? renamedStep : id);
+}
+assert.ok(heightPrompt(renamed, renamedStep).includes(heightReference.en),
+  'clarification matching must transfer without a question or concept ID branch');
 
 console.log(JSON.stringify({
   marked_geometry: { ab, bc, bd, acuteBaseAngle, height, coordinateHeight, area },

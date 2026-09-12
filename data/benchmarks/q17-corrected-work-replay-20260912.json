@@ -1,0 +1,518 @@
+{
+  "kind": "controlled_replay_not_fresh_persona",
+  "at": "2026-09-12T21:12:42.970Z",
+  "source": "data/benchmarks/lessons/s4q17_normal_2026-09-12T20-57-59-413Z.json",
+  "session_id": "controlled-ownership-1789247541297",
+  "runtime_sha256": "dcf61e06f840b31b27e69d9badf3d4923377a053220d7b7ad77ee9ee854cdf11",
+  "opening": "Welcome. Start with right triangle ABC: angle ABC = 90°, AC is the hypotenuse, and angle BAC = 55°.\n\nWhat is your first step?",
+  "results": [
+    {
+      "source_turn": 1,
+      "message": "I found the sides of triangle ABC:\r\n- AB = 86 × cos(55°) ≈ 86 × 0.5736 ≈ 49.3 cm\r\n- BC = 86 × sin(55°) ≈ 86 × 0.8192 ≈ 70.5 cm\r\n\r\nSo BC ≈ 70.5 cm is one base of the trapezoid, and DE = 90 cm is the other base.\r\n\r\nNow I'm looking at triangle ABD: AB ≈ 49.3 cm, AD = 73 cm, and angle ABD = 135°. I think I can use the law of cosines to find BD, but I'm not sure how to get the height of the trapezoid from that. \r\n\r\nDo I find BD first, and then use it to get the perpendicular height between the parallel bases BC and DE? Or is there a different approach?",
+      "http_status": 200,
+      "body": {
+        "response": "To set up the sine law for angle D, we need to know the side opposite to it and the sine of the angle. What information do you have about the height of the trapezoid?",
+        "progress_label": "Step 4/9: Set up angle d sine law",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 3,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "sets_angle_d_sine_law",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "chat",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "BLOCKED",
+          "computes_sin_d": "UNLIT",
+          "finds_angle_d": "UNLIT",
+          "finds_bd": "UNLIT",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T21:12:21.382Z",
+          "elapsed_seconds": 14,
+          "mastery": {
+            "lit": 3,
+            "total": 9,
+            "percent": 33,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "sets_angle_d_sine_law",
+            "active_concept_description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.33
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 3,
+            "tutor_question_ratio": 1,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 1599,
+            "completion_tokens": 40,
+            "total_tokens": 1639
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "understands_goal",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "finds_bc_and_ab",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_ab",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_bc_and_ab",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          },
+          {
+            "concept_id": "finds_ab",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "understands_goal",
+          "post_active_step_id": "sets_angle_d_sine_law",
+          "coached_step_id": "sets_angle_d_sine_law",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "source_turn": 2,
+      "message": "In triangle ABD I know AB ≈ 49.3 cm (which I found from triangle ABC), AD = 73 cm (given), and angle B = 135° (given). The side opposite angle D is AB, and the side opposite the known angle B is AD. So I can set up the sine law as AB / sin(D) = AD / sin(135°). That gives sin(D) = AB × sin(135°) / AD = 49.3 × sin(135°) / 73. I can compute sin(135°) = √2/2 ≈ 0.7071, so sin(D) ≈ 49.3 × 0.7071 / 73 ≈ 34.86 / 73 ≈ 0.4775, which gives D ≈ 28.5°. Then angle A = 180° − 135° − 28.5° = 16.5°. Does that look right so far? And once I have BD from the sine law (BD / sin(A) = AD / sin(135°)), I'm thinking the height of the trapezoid is BD × sin(45°) because the angle between BC and BD is 135° − 90° = 45° — is that the right way to get the perpendicular height?",
+      "http_status": 200,
+      "body": {
+        "response": "You have correctly found the value for angle D. Now, how can you find the length of BD using the sine law in triangle ABD?",
+        "progress_label": "Step 7/9: Find bd",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 6,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "finds_bd",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "chat",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "LIT",
+          "computes_sin_d": "LIT",
+          "finds_angle_d": "LIT",
+          "finds_bd": "BLOCKED",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T21:12:21.382Z",
+          "elapsed_seconds": 21,
+          "mastery": {
+            "lit": 6,
+            "total": 9,
+            "percent": 67,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "finds_bd",
+            "active_concept_description": "uses the sine law to find BD ≈ 29.25 cm",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 2,
+            "productive": 2,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.33
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 2
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 3,
+            "tutor_question_ratio": 1,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 3707,
+            "completion_tokens": 69,
+            "total_tokens": 3776
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "sets_angle_d_sine_law",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "downstream_implication"
+          },
+          {
+            "concept_id": "computes_sin_d",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_angle_d",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "computes_sin_d",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          },
+          {
+            "concept_id": "finds_angle_d",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "sets_angle_d_sine_law",
+          "post_active_step_id": "finds_bd",
+          "coached_step_id": "finds_bd",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "source_turn": 3,
+      "message": "I'll compute BD next. From the sine law: BD / sin(16.5°) = AD / sin(135°), so BD = 73 × sin(16.5°) / sin(135°) = 73 × 0.2840 / 0.7071 ≈ 20.73 / 0.7071 ≈ 29.3 cm.\r\n\r\nFor the height, the angle between BC (which is perpendicular to AB since angle ABC = 90°) and BD is 135° − 90° = 45°. So the perpendicular height h = BD × sin(45°) ≈ 29.3 × 0.7071 ≈ 20.7 cm.\r\n\r\nThen area = (BC + DE)/2 × h = (70.5 + 90)/2 × 20.7 = 80.25 × 20.7 ≈ 1661 cm².\r\n\r\nDoes using BD × sin(45°) as the height make sense, or should I be thinking about it differently?",
+      "http_status": 200,
+      "body": {
+        "response": "Complete. You reasoned through the full problem.",
+        "progress_label": "Complete",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 9,
+        "total_concepts": 9,
+        "all_lit": true,
+        "session_complete": true,
+        "active_step_id": null,
+        "move_class": "productive",
+        "pedagogy_source": "cartridge",
+        "kind": "mastery_close",
+        "mode": "local-fallback",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "LIT",
+          "computes_sin_d": "LIT",
+          "finds_angle_d": "LIT",
+          "finds_bd": "LIT",
+          "finds_height": "LIT",
+          "computes_area": "LIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T21:12:21.382Z",
+          "elapsed_seconds": 22,
+          "mastery": {
+            "lit": 9,
+            "total": 9,
+            "percent": 100,
+            "completed": true,
+            "completion_turn": 3,
+            "active_concept_id": null,
+            "active_concept_description": null,
+            "pending_evidence_count": 0,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 3,
+            "productive": 3,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.33
+          },
+          "modes": {
+            "current": "local-fallback",
+            "counts": {
+              "ollama": 2,
+              "local-fallback": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 3,
+            "tutor_question_ratio": 0.667,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 3707,
+            "completion_tokens": 69,
+            "total_tokens": 3776
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "finds_bd",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "finds_height",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "computes_area",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_height",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          },
+          {
+            "concept_id": "computes_area",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "finds_bd",
+          "post_active_step_id": null,
+          "coached_step_id": "finds_bd",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": null
+        },
+        "usage": null
+      }
+    }
+  ],
+  "review": {
+    "verdict": "PROGRESSION_REGRESSION_FIXED; TEACHING_REVIEW",
+    "notes": [
+      "All three recorded student turns returned HTTP200; previously lost angle D retained; full rounded solution closes at 9/9.",
+      "Turn 1 still redirects a valid cosine-law proposal toward the authored sine-law route and does not explain height.",
+      "Final canned completion does not answer the learner's explicit question about why the height projection is valid.",
+      "Controlled fixed-input replay, not a fresh persona lesson. runtime_sha256 excludes cartridge-only changes; Git checkpoint 7132137 contains the tested Q17 declaration."
+    ]
+  },
+  "git_checkpoint": "7132137"
+}
