@@ -820,6 +820,7 @@ function buildSessionAnalytics(session, cart, locale = DEFAULT_LOCALE) {
   const pending = ensurePendingConceptEvidence(session);
   return buildSessionAnalyticsSnapshot(session, {
     cart,
+    locale,
     activeConcept: active,
     litCount: session.litCount || 0,
     pendingEvidenceCount: Object.keys(pending).length,

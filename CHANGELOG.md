@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Tutor evidence debrief
+
+- Build the Tutor Lens and exported debrief from existing concept/support events: recorded evidence, logged assistance, subsequent evidence turns and suggested independent in-class checks. Preserve unassessed methods and interpretation uncertainty; absent support logs do not prove independence and later success does not prove causality. Reuse existing storage without retaining raw learner messages.
+
 ### Expert-demo delivery governance
 
 - Turn the existing handoff into specification DEMO-EN-3 v1: seven traceable acceptance requirements, five existing-owner design decisions and seven dependency-bound tasks, with explicit Astra/Sol/Terra/Luna routing and student-only Hermes. Preserve prior evidence and distinguish specification from implemented behavior or qualification.

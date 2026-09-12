@@ -5667,6 +5667,33 @@
 
       function updateTutorLens() {
         const analytics = state.sessionAnalytics;
+        const debrief = analytics?.tutor_debrief;
+        if (debrief && analytics?.turns?.student > 0) {
+          const summary = items => items.slice(0, 3).map(item => item.description).join('; ');
+          const evidence = summary(debrief.demonstrated || []);
+          const support = (debrief.support || []).slice(-3).map(item =>
+            t(item.subsequent_evidence_turn === null ? 'tutor_lens.debrief_support_pending' : 'tutor_lens.debrief_support_followed', {
+              concept: item.description, turn: item.turn, later: item.subsequent_evidence_turn,
+            })).join('; ');
+          const followUp = summary(debrief.follow_up || []);
+          setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
+            t('tutor_lens.debrief_evidence_title'), evidence
+              ? t('tutor_lens.debrief_evidence_body', { concepts: evidence })
+              : t('tutor_lens.debrief_no_evidence'), evidence ? 'good' : '');
+          setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy,
+            t('tutor_lens.debrief_support_title'), support
+              ? t('tutor_lens.debrief_support_body', { concepts: support })
+              : t('tutor_lens.debrief_no_support'));
+          const uncertainty = debrief.interpretation_uncertainty_count > 0
+            ? ` ${t('tutor_lens.debrief_uncertainty', { count: debrief.interpretation_uncertainty_count })}` : '';
+          const systemIssue = analytics?.last_turn_flags?.desync === true || analytics?.quality?.desync_events > 0;
+          setLensDecision(els.lensWatchCard, els.lensWatchTitle, els.lensWatchCopy,
+            t(systemIssue ? 'tutor_lens.watch_alignment_title' : 'tutor_lens.debrief_follow_up_title'),
+            (systemIssue ? `${t('tutor_lens.watch_alignment_body')} ` : '') + (followUp
+              ? t('tutor_lens.debrief_follow_up_body', { concepts: followUp })
+              : t('tutor_lens.debrief_insufficient')) + uncertainty, systemIssue ? 'warn' : '');
+          return;
+        }
         if (analytics?.solution?.completed) {
           const fr = state.locale === 'fr';
           setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
