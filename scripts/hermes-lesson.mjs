@@ -138,6 +138,20 @@ function promptHistory(messages) {
   return messages.map(message => `${message.role === 'tutor' ? 'TUTOR' : 'YOU'}: ${message.content}`).join('\n\n');
 }
 
+/** A text-only student receives the public accessibility description, not SVG
+ * implementation coordinates that a learner would never read as centimetres.
+ * The untouched API response remains in the artifact for auditing. */
+export function learnerDiagramContext(publicView) {
+  if (!publicView?.diagram || publicView.diagram_visible === false) return '[none]';
+  const diagram = publicView.diagram;
+  const raw = diagram.description ?? diagram.alt_text ?? diagram.alt;
+  const description = typeof raw === 'string' ? raw : raw?.en;
+  if (!description?.trim()) {
+    return '[A diagram is shown, but its accessible description is unavailable to this text-only student. Do not invent measurements or spatial relationships.]';
+  }
+  return `${description}\n[Public accessibility description, not rendered vision. Use stated measurements; drawing dimensions and pixel coordinates are not mathematical givens.]`;
+}
+
 function buildLearnerPrompt(personaBrief, publicView, messages) {
   const latest = messages.at(-1);
   const affordances = publicView.input_affordances
@@ -152,7 +166,7 @@ PROBLEM:
 ${publicView.problem_text || '[not supplied by the public API]'}
 
 DIAGRAM:
-${publicView.diagram ? JSON.stringify(publicView.diagram) : '[none]'}
+${learnerDiagramContext(publicView)}
 
 PUBLIC RESPONSE OPTIONS:
 ${affordances || '[free text only]'}
@@ -272,6 +286,7 @@ function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, ca
       model: HERMES_MODEL,
       saw_solution: false,
       scripted_replies: false,
+      diagram_input: 'public_accessibility_description_only; rendered_visual_interpretation_not_tested',
       scenario: personaInfo.scenario || null,
       isolated_session_per_turn: true,
     },

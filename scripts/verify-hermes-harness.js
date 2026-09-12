@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { runLesson } from './hermes-lesson.mjs';
+import { runLesson, learnerDiagramContext } from './hermes-lesson.mjs';
 import { assessLesson } from './hermes-assess.mjs';
 import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
 import { normalizePersona } from './hermes-config.mjs';
@@ -35,6 +35,15 @@ ok(!/128|120|49|option\s+[ABCD]|answer\s+[ABCD]/i.test(seededPersona.brief), 'be
 equal(normalizePersona('normal', 's4q06').scenario, null, 'normal learner receives no misconception seed');
 equal(normalizePersona('misconception', 's3q02').scenario, null, 'scenario does not leak across questions');
 equal(normalizePersona('low_engagement', 's4q06').canonical, 'lazy', 'legacy persona alias remains supported');
+const diagramInput = learnerDiagramContext({ diagram_visible: true, diagram: {
+  svg: '<svg viewBox="0 0 430 220"><path d="M320,430"/></svg>',
+  description: 'AD is labelled 73 cm and angle ABD is 135°.',
+} });
+ok(diagramInput.includes('73 cm') && diagramInput.includes('135°'), 'public labelled geometry reaches the actor');
+ok(!/430|220|320|viewBox|<svg|<path/.test(diagramInput), 'SVG implementation coordinates are not student measurements');
+ok(diagramInput.includes('not rendered vision'), 'text-only diagram testing limitation is explicit');
+equal(learnerDiagramContext({ diagram_visible: false, diagram: { description: 'hidden' } }), '[none]', 'hidden diagram remains hidden from actor');
+ok(learnerDiagramContext({ diagram: { svg: '<svg/>' } }).includes('unavailable'), 'missing accessibility context is not invented');
 
 const pin = {
   source_path: 'data/benchmarks/demo-candidate.json',
