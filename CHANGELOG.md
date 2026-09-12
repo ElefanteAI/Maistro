@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Expert-demo delivery governance
 
+- Turn the existing handoff into specification DEMO-EN-3 v1: seven traceable acceptance requirements, five existing-owner design decisions and seven dependency-bound tasks, with explicit Astra/Sol/Terra/Luna routing and student-only Hermes. Preserve prior evidence and distinguish specification from implemented behavior or qualification.
 - Consolidate the business-outcome assessment and remaining three-question private-candidate plan in the existing current-work owner. Prioritize complete student lessons, trustworthy Tutor debriefs and exact packaged verification; preserve historical evidence without treating it as current qualification.
 - Reconcile legacy all-concepts mastery instructions with the existing verified alternative-route completion contract. Unperformed methods remain unassessed. This is an instruction/documentation correction, not a new runtime fix or a readiness claim.
 
