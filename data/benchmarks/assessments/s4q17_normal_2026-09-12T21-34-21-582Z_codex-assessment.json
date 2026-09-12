@@ -1,0 +1,18 @@
+{
+  "schema": "maestro-codex-assessment-v1",
+  "question_id": "s4q17",
+  "persona": "normal",
+  "transcript_file": "data/benchmarks/lessons/s4q17_normal_2026-09-12T21-34-21-582Z.json",
+  "transcript_sha256": "ffdf0b9279bcc1a3c6e51c01f57a9bed8341a1e971d84a1a75ccd77b93d62553",
+  "assessor": { "agent": "/root", "role": "lead_review", "hermes_used": false },
+  "verdict": "FAIL_VALID_WORK_RECOGNITION_AND_PROGRESSION",
+  "qualification": "NOT_ACCEPTED",
+  "run_status": "operator_stopped_after_5_completed_turns_pending_6; running is the last checkpoint, not active execution",
+  "findings": [
+    { "turns": [2], "detail": "Useful correction: 135 degrees is not included between AB and AD, so the proposed cosine-law calculation is invalid." },
+    { "turns": [3, 4, 5], "detail": "Student correctly switches to sine law and supplies angle ADB, BD, height and area; incomplete source aliases and multiline assertion partition lose valid evidence and tutor repeats completed tasks." },
+    { "turns": [4], "detail": "Student calls interior angle DBC 45 degrees. Source interior angle is 135 degrees; 45 is the acute angle with the base line/extension. Numerical height agreement alone cannot validate this named-angle claim." }
+  ],
+  "root_cause_status": "Confirmed isolated and exact-history evidence handoff failure; bounded repair and live verification pending.",
+  "next_check": "Preserve source angle identities and contiguous owned calculation rows through numeric validation and task partition; prove wrong/copy/provenance negatives and Q6 transfer before live replay."
+}
