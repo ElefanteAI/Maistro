@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.8.0",
+  "cartridge_version": "6.9.0",
   "question_id": "s3q02",
   "question_type": "algebra",
   "question_title": {
@@ -11,10 +11,45 @@
     "fr": "2. L'expression algébrique suivante est donnée :\n\n$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n\nLaquelle des expressions suivantes est équivalente à l'expression donnée ?\n\nA) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\nB) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\nC) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\nD) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$"
   },
   "strategy_overview": {
-    "en": "Expand each squared binomial separately using FOIL or (a − b)² = a² − 2ab + b², then multiply the two resulting trinomials together and collect like terms.",
-    "fr": "Développe chaque binôme carré séparément en utilisant la double distributivité (FOIL) ou (a − b)² = a² − 2ab + b², puis multiplie les deux trinômes obtenus ensemble et regroupe les termes semblables."
+    "en": "Either expand each squared binomial, multiply the resulting trinomials and collect like terms, or multiply the original binomials first and square that product using a²b² = (ab)². Follow the learner's valid route; neither order is compulsory.",
+    "fr": "Développe chaque binôme carré, multiplie les trinômes puis regroupe les termes semblables, ou multiplie d’abord les binômes initiaux et élève leur produit au carré avec a²b² = (ab)². Suis la méthode valide de l’élève; aucun ordre n’est obligatoire."
   },
   "final_answer": "B",
+  "solution_routes": [
+    {
+      "id": "product_then_square",
+      "label": {
+        "en": "Multiply the binomials, then square",
+        "fr": "Multiplier les binômes, puis élever au carré"
+      },
+      "completion_explanation": {
+        "en": "Your alternative method is valid, and your expanded result matches your choice. Multiplying the binomials first and then squaring works because a²b² = (ab)². Expanding each square first is another valid way to organize the same products; it is not required. This problem is solved.",
+        "fr": "Ta méthode alternative est valide et ton développement correspond à ton choix. Multiplier les binômes puis élever le produit au carré fonctionne parce que a²b² = (ab)². Développer chaque carré d’abord est une autre façon valide d’organiser les mêmes produits; ce n’est pas obligatoire. Le problème est résolu."
+      },
+      "source_expression": "(4*x-1)^2*(3*x-2)^2",
+      "variables": [
+        "x"
+      ],
+      "evidence_requirements": [
+        {
+          "type": "expression_equivalence",
+          "expected": "144*x^4-264*x^3+169*x^2-44*x+4",
+          "variables": [
+            "x"
+          ],
+          "required_form": "expanded_square"
+        },
+        {
+          "type": "expression_equivalence",
+          "expected": "144*x^4-264*x^3+169*x^2-44*x+4",
+          "variables": [
+            "x"
+          ],
+          "required_form": "expanded"
+        }
+      ]
+    }
+  ],
   "solution_path": [
     {
       "en": "Step 1: Expand (4x − 1)² = (4x)² − 2(4x)(1) + 1² = 16x² − 8x + 1",
@@ -169,8 +204,8 @@
   "concepts": {
     "understands_strategy": {
       "description": {
-        "en": "understands the product of two squared binomials should be expanded in stages: square each first, then multiply results",
-        "fr": "comprend que le produit de deux binômes carrés doit être développé par étapes : mettre chaque binôme au carré d'abord, puis multiplier les résultats"
+        "en": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
+        "fr": "reconnaît une stratégie de développement valide : développer les carrés séparément ou multiplier les binômes d’abord"
       },
       "evidence_keywords": {
         "en": [
@@ -223,14 +258,14 @@
         }
       },
       "recovery_scaffold": {
-        "en": "Checkpoint: handle each square separately before multiplying anything. Write which two squares you must expand first, using the expression (4x - 1)^2 x (3x - 2)^2.",
-        "fr": "Point de contrôle : traite chaque carré séparément avant de multiplier. Écris quels deux carrés tu dois développer d'abord, à partir de l'expression (4x - 1)^2 x (3x - 2)^2."
+        "en": "You can expand the two squares separately, or multiply the binomials first and square the product. Continue the route you have started; use distribution to obtain your next expression.",
+        "fr": "Tu peux développer les deux carrés séparément, ou multiplier les binômes puis élever leur produit au carré. Continue la méthode commencée et utilise la distributivité pour obtenir l’expression suivante."
       }
     },
     "expands_first_square": {
       "description": {
-        "en": "expands (4x − 1)² = 16x² − 8x + 1, or sets up the valid shortcut [(4x − 1)(3x − 2)]²",
-        "fr": "développe (4x − 1)² = 16x² − 8x + 1, ou établit le raccourci valide [(4x − 1)(3x − 2)]²"
+        "en": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials",
+        "fr": "obtient une expression intermédiaire développée en développant le premier carré ou en multipliant les deux binômes"
       },
       "evidence_validations": [
         {

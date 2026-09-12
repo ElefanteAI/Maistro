@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { runtimeContractSha256 } from './lib/runtime-contract-hash.js';
 import { behavioralCartridgeSha256 } from './lib/behavioral-cartridge-hash.js';
+import { acceptedSolutionCompletion, isLessonComplete } from './lib/solution-completion.js';
 
 const RUNTIME_CONTRACT_SHA256 = runtimeContractSha256();
 
@@ -817,6 +818,7 @@ function buildSessionAnalytics(session, cart, locale = DEFAULT_LOCALE) {
   const active = getActiveConceptInfo(session, cart, locale);
   const pending = ensurePendingConceptEvidence(session);
   return buildSessionAnalyticsSnapshot(session, {
+    cart,
     activeConcept: active,
     litCount: session.litCount || 0,
     pendingEvidenceCount: Object.keys(pending).length,
@@ -844,6 +846,7 @@ function buildInsightSnapshot(session, cart, locale = DEFAULT_LOCALE, {
     sessionId,
     cartridgeId,
     cart: snapshotCartMeta(cart, locale),
+    completionCart: cart,
     locale,
     studentId: session?.studentId || null,
     studentLabel: session?.studentLabel || null,
@@ -906,7 +909,9 @@ async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
   session.studentId = snapshot.student_id || session.studentId;
   session.studentLabel = snapshot.student_label || session.studentLabel;
   session.history = [];
-  session.insightSnapshotStatus = snapshot.mastery_summary?.completed ? 'saved' : 'in_progress';
+  session.solutionCompletion = snapshot.solution_completion || null;
+  if (!acceptedSolutionCompletion(cartridgeCache.get(cartridgeId), session)) session.solutionCompletion = null;
+  session.insightSnapshotStatus = isLessonComplete(cartridgeCache.get(cartridgeId), session) ? 'saved' : 'in_progress';
   return session;
 }
 
@@ -952,6 +957,8 @@ function summarizeInsightSnapshot(snapshot) {
     exported_at: snapshot.exported_at || null,
     meta: snapshot.meta || {},
     mastery_summary: snapshot.mastery_summary || {},
+    session_complete: snapshot.session_complete === true || snapshot.mastery_summary?.completed === true,
+    solution: snapshot.analytics?.solution || null,
     turns: snapshot.analytics?.turns || {},
     modes_summary: snapshot.modes_summary || {},
     interventions: snapshot.analytics?.interventions || {},
@@ -1002,7 +1009,7 @@ async function persistSessionInsightSnapshot(session, cart, locale, sessionId, c
   });
   try {
     const filePath = await writeInsightSnapshot(snapshot);
-    session.insightSnapshotStatus = snapshot.mastery_summary.completed ? 'saved' : 'in_progress';
+    session.insightSnapshotStatus = snapshot.session_complete ? 'saved' : 'in_progress';
     return filePath;
   } catch (err) {
     session.insightSnapshotStatus = 'failed';
@@ -1026,7 +1033,7 @@ function snapshotNeedsPush(snapshot) {
   const turns = snapshot.analytics?.turns || {};
   const quality = snapshot.analytics?.quality || {};
   const interventions = snapshot.analytics?.interventions || {};
-  const incomplete = mastery.completed !== true;
+  const incomplete = snapshot.session_complete !== true && mastery.completed !== true;
   const lowMastery = (Number(mastery.percent) || 0) < 80;
   const stuck = (Number(turns.current_idle_streak) || 0) >= 2
     || (Number(turns.max_idle_streak) || 0) >= 3
@@ -1055,7 +1062,7 @@ function aggregateRoster(snapshots = []) {
     record.sessions.sort((a, b) => String(latestSnapshotTime(b)).localeCompare(String(latestSnapshotTime(a))));
     const latest = record.sessions[0] || {};
     const incomplete = record.sessions
-      .filter(snapshot => snapshot.mastery_summary?.completed !== true)
+      .filter(snapshot => snapshot.session_complete !== true && snapshot.mastery_summary?.completed !== true)
       .map(snapshot => ({
         cartridge_id: snapshot.cartridge_id,
         title: snapshot.meta?.cartridge_title || snapshot.cartridge_id,
@@ -1064,7 +1071,7 @@ function aggregateRoster(snapshots = []) {
       }));
     const needsPush = snapshotNeedsPush(latest);
     const reasons = [];
-    if ((latest.mastery_summary?.percent ?? 0) < 80 && latest.mastery_summary?.completed !== true) reasons.push('low_mastery');
+    if ((latest.mastery_summary?.percent ?? 0) < 80 && latest.session_complete !== true && latest.mastery_summary?.completed !== true) reasons.push('low_mastery');
     if ((latest.analytics?.turns?.current_idle_streak ?? 0) >= 2) reasons.push('idle_streak');
     if ((latest.analytics?.turns?.max_idle_streak ?? 0) >= 3) reasons.push('max_idle_streak');
     if ((latest.analytics?.interventions?.engagement_triggers ?? 0) > 0) reasons.push('engagement');
@@ -1085,7 +1092,7 @@ function aggregateRoster(snapshots = []) {
       max_idle_streak: latest.analytics?.turns?.max_idle_streak ?? 0,
       last_engagement_turn: latestEventTurn(latest, 'engagement'),
       incomplete_cartridges: incomplete,
-      completed_sessions: record.sessions.filter(snapshot => snapshot.mastery_summary?.completed === true).length,
+      completed_sessions: record.sessions.filter(snapshot => snapshot.session_complete === true || snapshot.mastery_summary?.completed === true).length,
       total_sessions: record.sessions.length,
     };
   }).sort((a, b) => {
@@ -1111,7 +1118,7 @@ function aggregateTopics(snapshots = []) {
     }
     const record = byTopic.get(topic);
     record.sessions++;
-    if (snapshot.mastery_summary?.completed === true) record.completed_sessions++;
+    if (snapshot.session_complete === true || snapshot.mastery_summary?.completed === true) record.completed_sessions++;
     record.mastery_total += Number(snapshot.mastery_summary?.percent) || 0;
     if (snapshotNeedsPush(snapshot)) record.needs_push_sessions++;
     if (snapshot.student_id) record.students.add(snapshot.student_id);
@@ -1150,6 +1157,7 @@ function ensurePendingConceptEvidence(session) {
 }
 
 function getNextBlockedConcept(cart, session) {
+  if (acceptedSolutionCompletion(cart, session)) return [null, null];
   for (const conceptId of cart.concept_order || Object.keys(cart.concepts)) {
     if (session.conceptStates[conceptId] === 'BLOCKED') {
       return [conceptId, cart.concepts[conceptId]];
@@ -1557,6 +1565,11 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   };
 
   // Natural completion close; the UI owns the next-question button.
+  const completedRoute = acceptedSolutionCompletion(cart, session);
+  if (completedRoute) {
+    const route = cart.solution_routes.find(item => item.id === completedRoute.route_id);
+    return pick(route.completion_explanation, locale).value;
+  }
   if (session.litCount === session.totalConcepts) {
     return COPY.allCompleteClose;
   }
@@ -1951,7 +1964,7 @@ function buildPrematureCompletionRedirect(cart, session, locale = DEFAULT_LOCALE
 }
 
 function enforcePreMasteryCompletionBoundary(reply, cart, session, locale = DEFAULT_LOCALE) {
-  if (session.litCount === session.totalConcepts) return reply;
+  if (isLessonComplete(cart, session)) return reply;
   if (!hasPrematureCompletionSignal(reply)) return reply;
   return buildPrematureCompletionRedirect(cart, session, locale);
 }
@@ -2494,7 +2507,7 @@ app.post('/api/chat', async (req, res) => {
     try {
       await persistSessionInsightSnapshot(
         session, cart, locale, session_id, cartridge_id,
-        session.litCount === session.totalConcepts ? 'session_complete' : 'session_progress',
+        isLessonComplete(cart, session) ? 'session_complete' : 'session_progress',
       );
     } catch (error) {
       session.insightSnapshotStatus = 'failed';
@@ -2566,7 +2579,9 @@ app.post('/api/start', async (req, res) => {
 
   let intro;
   let usage = null;
-  if (resumed) {
+  if (resumed && acceptedSolutionCompletion(cart, session)) {
+    intro = buildLocalTutorReply(cart, session, '', locale);
+  } else if (resumed) {
     intro = locale === 'fr'
       ? 'Session reprise. Continue à partir de l’idée active, puis écris ta prochaine étape.'
       : 'Session resumed. Keep going from the active idea, then write your next step.';
@@ -2598,7 +2613,7 @@ app.post('/api/start', async (req, res) => {
     lit_count: session.litCount,
     total_concepts: session.totalConcepts,
     all_lit: session.litCount === session.totalConcepts,
-    session_complete: session.litCount === session.totalConcepts,
+    session_complete: isLessonComplete(cart, session),
     resumed,
     resumed_from_snapshot: resumedFromSnapshot,
     diagram: diagram.value,

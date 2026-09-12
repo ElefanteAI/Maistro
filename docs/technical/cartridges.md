@@ -62,6 +62,16 @@ Cartridge structure and a passing evidence sample are necessary, but do not esta
 
 These checks do not certify a lesson, a generated explanation, complete solution-set evidence, or unambiguous links from prose solution steps to concepts. The current gap map and remaining acceptance work live only in `docs/development/current-work.md`. No cartridge migration or version change is required for this revision's existing-field validation and consumer correction.
 
+### Verified solution routes (schema 6.9, opt-in pilot)
+
+An optional `solution_routes` declaration separates a verified solution from mastery of every method-specific graph node. It does not rewrite concept states or imply that an unused method was demonstrated. Cartridges without the declaration retain graph-only completion.
+
+Each route supplies `id`, bilingual `label` and `completion_explanation`, `source_expression`, `variables`, and a conjunction of `evidence_requirements`. The initial bounded algebra capability requires two `expression_equivalence` witnesses: an `expanded_square` (one squared, internally expanded polynomial) and an `expanded` final expression equivalent to the same source. The canonical `expected` need not have the witness's form. The existing final conclusion is additionally required. Unsupported declarations fail compilation even outside strict ingestion. Original-source review remains mandatory; passing symbolic checks is not source certification.
+
+The server reuses structural validation and learner/tutor-copy provenance. A final option, copied final expression, original unexpanded givens, unsupported notation or wrong transformation alone cannot complete a route. Saved witness provenance and source/contract identity must remain valid before emission, after commit and after disk resume. A source change invalidates a receipt. The receipt records a solution outcome, not a second mastery ledger.
+
+`all_lit` remains the literal all-concepts assertion. `session_complete` additionally permits a validated route; the API, next-step selector, snapshots and UI must agree. Tutor View keeps genuine observed concepts and labels unused method steps **unassessed**, not failed. Completion copy may explain the accepted method but must not claim universal mastery. Current acceptance and unresolved work remain in `current-work.md`; declaration support is not live-demo qualification.
+
 ### Task-meaning contract delta (SDD-C1/E1/G1, partially implemented)
 
 Reuse `quantity_claims.claims[].aliases` as the single vocabulary owner for quantity assertions, tutor question subjects and focus validation. Do not introduce a parallel list of scripted questions. A question may request one quantity or an ordered selection of quantities; selection alone creates no learning evidence. The frozen private task must record the selected declaration identities and order. A concise answer is projected into those quantities only after original task, source and copy checks; incomplete tuples, extra values, contradictory labels and changed declarations cannot become a full result.
@@ -86,7 +96,7 @@ The capability gate executes each concept's declared positive evidence through t
 
 ### The Problem
 - **Problem text** — verbatim from the official exam booklet, including all multiple-choice options (A/B/C/D) exactly as printed
-- **Final answer** — the correct answer (hidden from the student until all concepts are mastered)
+- **Final answer** — the correct answer (withheld until justified by validated learner work)
 - **Solution path** — step-by-step solution (AI context only, never shown to the student)
 - **Diagram** — inline SVG vector drawing or reference to a source image
 

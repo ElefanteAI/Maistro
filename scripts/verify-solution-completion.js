@@ -1,0 +1,264 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  assessSolutionCompletion,
+  acceptedSolutionCompletion,
+  isLessonComplete,
+  solutionCompletionContractError,
+} from '../lib/solution-completion.js';
+import { buildInitialSession } from '../lib/session-fixture.js';
+import { quantityAssertionText } from '../lib/quantity-claim-evidence.js';
+
+const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
+const lesson = JSON.parse(readFileSync(
+  'data/benchmarks/lessons/s3q02_challenger_2026-09-12T19-56-23-394Z.json',
+  'utf8',
+));
+const t1 = lesson.turns[0].submitted_message;
+const t2 = lesson.turns[1].submitted_message;
+const initialTutor = lesson.start.attempt.json.response;
+const full = '144x⁴ − 264x³ + 169x² − 44x + 4';
+const square = '(12x² − 11x + 2)²';
+
+let checks = 0;
+function check(name, run) {
+  run();
+  checks += 1;
+  console.log(`  ok  ${name}`);
+}
+
+function clone(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function observedPrefix() {
+  return [
+    { role: 'assistant', content: initialTutor },
+    { role: 'user', content: t1 },
+    { role: 'assistant', content: lesson.turns[0].tutor_response },
+  ];
+}
+
+function heldOutCart() {
+  return {
+    question_id: 'arbitrary_route_91',
+    question_type: 'algebra',
+    problem_text: { en: 'Expand (2y + 3)²(y - 4)².', fr: 'Développe (2y + 3)²(y - 4)².' },
+    diagram: null,
+    diagram_visible: false,
+    final_answer: 'C',
+    concept_order: ['legacy_skill'],
+    concepts: { legacy_skill: {} },
+    solution_routes: [{
+      id: 'combined_product',
+      label: { en: 'Combine, then square', fr: 'Combiner, puis élever au carré' },
+      completion_explanation: { en: 'This complete route is valid.', fr: 'Cette démarche complète est valide.' },
+      source_expression: '(2*y+3)^2*(y-4)^2',
+      variables: ['y'],
+      evidence_requirements: [
+        {
+          type: 'expression_equivalence', expected: '4*y^4-20*y^3-23*y^2+120*y+144',
+          variables: ['y'], required_form: 'expanded_square',
+        },
+        {
+          type: 'expression_equivalence', expected: '4*y^4-20*y^3-23*y^2+120*y+144',
+          variables: ['y'], required_form: 'expanded',
+        },
+      ],
+    }],
+  };
+}
+
+console.log('1. CONTRACT');
+
+check('the authored route has a valid source-equivalent contract', () => {
+  assert.equal(solutionCompletionContractError(cart), null);
+});
+
+check('default assertion projection still removes conditional and quoted mathematics', () => {
+  const projected = quantityAssertionText(`If I use ${square}, it works. The tutor wrote "${full}".`);
+  assert.ok(!projected.includes(square));
+  assert.ok(!projected.includes(full));
+});
+
+check('route-only projection retains conditional math but still excludes quotations', () => {
+  const projected = quantityAssertionText(
+    `If I use ${square}, it works. The tutor wrote "${full}".`,
+    { includeConditional: true },
+  );
+  assert.ok(projected.includes(square));
+  assert.ok(!projected.includes(full));
+});
+
+for (const [name, mutate, expected] of [
+  ['empty opt-in route list', value => { value.solution_routes = []; }, 'non-empty array'],
+  ['missing bilingual label', value => { delete value.solution_routes[0].label.fr; }, '.label'],
+  ['unsupported proof form', value => { value.solution_routes[0].evidence_requirements[0].required_form = 'factored'; }, 'unsupported'],
+  ['mismatched variables', value => { value.solution_routes[0].evidence_requirements[0].variables = ['z']; }, 'must match'],
+  ['wrong source relationship', value => { value.solution_routes[0].evidence_requirements[1].expected = 'x^2+1'; }, 'not equivalent'],
+  ['missing final conclusion support', value => { value.final_answer = ''; }, 'conclusion support'],
+]) {
+  check(`contract rejects ${name}`, () => {
+    const changed = clone(cart);
+    mutate(changed);
+    assert.match(solutionCompletionContractError(changed), new RegExp(expected));
+  });
+}
+
+console.log('\n2. OBSERVED ROUTE AND LIFECYCLE');
+
+check('saved T1 is not a complete solution', () => {
+  assert.equal(assessSolutionCompletion(cart, { history: [{ role: 'assistant', content: initialTutor }] }, t1, 'en'), null);
+});
+
+let observedReceipt;
+check('saved T2 completes the declared route without mutating session or graph', () => {
+  const session = buildInitialSession(cart);
+  session.history = observedPrefix();
+  const before = JSON.stringify(session);
+  observedReceipt = assessSolutionCompletion(cart, session, t2, 'en');
+  assert.ok(observedReceipt);
+  assert.equal(observedReceipt.route_id, 'product_then_square');
+  assert.equal(observedReceipt.witnesses.length, 2);
+  assert.equal(JSON.stringify(session), before);
+  assert.equal(session.litCount, 0);
+  assert.ok(Object.values(session.conceptStates).every(state => state !== 'LIT'));
+});
+
+check('fresh receipt validates before current turn is emitted', () => {
+  const session = buildInitialSession(cart);
+  session.history = observedPrefix();
+  session.solutionCompletion = observedReceipt;
+  assert.equal(acceptedSolutionCompletion(cart, session)?.receipt_sha256, observedReceipt.receipt_sha256);
+  assert.equal(isLessonComplete(cart, session), true);
+});
+
+check('receipt validates after current learner turn is emitted', () => {
+  const session = buildInitialSession(cart);
+  session.history = [...observedPrefix(), { role: 'user', content: t2 }];
+  session.solutionCompletion = observedReceipt;
+  assert.ok(acceptedSolutionCompletion(cart, session));
+  assert.equal(session.litCount, 0);
+});
+
+check('receipt proof survives JSON roundtrip and resume with empty history', () => {
+  const session = clone({ ...buildInitialSession(cart), history: [], solutionCompletion: observedReceipt });
+  assert.ok(acceptedSolutionCompletion(cart, session));
+  assert.equal(isLessonComplete(cart, session), true);
+});
+
+check('historical intermediate and current final proof may compose', () => {
+  const session = buildInitialSession(cart);
+  session.history = [
+    { role: 'user', content: `${square}.` },
+    { role: 'assistant', content: 'Now state the fully expanded result and your choice.' },
+  ];
+  const receipt = assessSolutionCompletion(cart, session, `${full}, so I choose option B.`, 'en');
+  assert.ok(receipt);
+  assert.deepEqual(receipt.witnesses.map(item => item.history_index), [0, 2]);
+});
+
+check('complete true chain may carry expanded-square witness on its left side', () => {
+  const message = '(4x-1)(3x-2)=12x²−11x+2. '
+    + `(12x²−11x+2)²=${full}. My answer is B.`;
+  assert.ok(assessSolutionCompletion(cart, { history: [] }, message, 'en'));
+});
+
+check('receipt survives the runtime thirty-entry history window', () => {
+  const history = Array.from({ length: 32 }, (_, index) => ({
+    role: index % 2 ? 'user' : 'assistant', content: `Unrelated turn ${index}.`,
+  }));
+  history.push({ role: 'user', content: square });
+  history.push({ role: 'assistant', content: 'State the final result and choice.' });
+  const message = `${full}; option B.`;
+  const receipt = assessSolutionCompletion(cart, { history }, message, 'en');
+  assert.ok(receipt);
+  const truncated = [...history, { role: 'user', content: message }].slice(-30);
+  assert.ok(acceptedSolutionCompletion(cart, { history: truncated, solutionCompletion: receipt }));
+});
+
+check('durable receipt remains valid after resume adds unrelated new turns', () => {
+  const history = [
+    { role: 'assistant', content: 'Welcome back. What would you like to review?' },
+    { role: 'user', content: 'Can you explain the vocabulary?' },
+  ];
+  assert.ok(acceptedSolutionCompletion(cart, { history, solutionCompletion: clone(observedReceipt) }));
+});
+
+console.log('\n3. NEGATIVE PROOF BOUNDARIES');
+
+for (const [name, history, message] of [
+  ['option only', [], 'Option B.'],
+  ['final polynomial only', [], `${full}; option B.`],
+  ['original factors wrapped in a square', [], '[(4x−1)(3x−2)]²; ' + full + '; option B.'],
+  ['hypothetical-only route', [], `If I use ${square}, then it expands to ${full}, option B?`],
+  ['explicitly rejected route', [], `${square}; ${full}. But my method is invalid; option B.`],
+  ['false equality chain', [], `${square} = (12x² − 10x + 2)²; ${full}; option B.`],
+  ['wrong intermediate', [], `(12x² − 10x + 2)²; ${full}; option B.`],
+  ['wrong final polynomial', [], `${square}; 144x⁴ − 264x³ + 168x² − 44x + 4; option B.`],
+  ['missing current conclusion', [], `${square}; ${full}.`],
+  ['prior option cannot close current proof', [{ role: 'user', content: 'Option B.' }], `${square}; ${full}.`],
+  ['tutor-supplied proof copied by learner', [{ role: 'assistant', content: `${square}; ${full}.` }], `${square}; ${full}; option B.`],
+  ['quoted tutor work is not learner proof', [], `The tutor wrote "${square}". I see ${full}; option B.`],
+]) {
+  check(`rejects ${name}`, () => {
+    assert.equal(assessSolutionCompletion(cart, { history }, message, 'en'), null);
+  });
+}
+
+check('a later wrong intermediate supersedes an earlier correct intermediate', () => {
+  const history = [
+    { role: 'user', content: square },
+    { role: 'assistant', content: 'Continue.' },
+    { role: 'user', content: '(12x² − 10x + 2)²' },
+    { role: 'assistant', content: 'State your conclusion.' },
+  ];
+  assert.equal(assessSolutionCompletion(cart, { history }, `${full}; option B.`, 'en'), null);
+});
+
+console.log('\n4. RECEIPT INTEGRITY AND SOURCE BINDING');
+
+for (const [name, mutateCart, mutateReceipt] of [
+  ['changed problem text', value => { value.problem_text.en += ' altered'; }, null],
+  ['changed diagram', value => { value.diagram = { type: 'tampered' }; }, null],
+  ['changed route contract', value => { value.solution_routes[0].completion_explanation.en += ' altered'; }, null],
+  ['forged witness', null, value => { value.witnesses[0].message += ' altered'; }],
+  ['forged conclusion', null, value => { value.conclusion.message = 'Option B.'; }],
+  ['forged proof context', null, value => { value.witnesses[0].prior_assistant_messages.push('supplied proof'); }],
+]) {
+  check(`invalidates ${name}`, () => {
+    const changedCart = clone(cart);
+    const changedReceipt = clone(observedReceipt);
+    mutateCart?.(changedCart);
+    mutateReceipt?.(changedReceipt);
+    const session = { history: [], solutionCompletion: changedReceipt, litCount: 0, totalConcepts: 9 };
+    assert.equal(acceptedSolutionCompletion(changedCart, session), null);
+  });
+}
+
+check('conflicting live history invalidates an otherwise intact receipt', () => {
+  const history = [...observedPrefix(), { role: 'user', content: 'Option A.' }];
+  assert.equal(acceptedSolutionCompletion(cart, { history, solutionCompletion: observedReceipt }), null);
+});
+
+console.log('\n5. TRANSFER AND DEFAULT COMPATIBILITY');
+
+for (const [name, locale, message] of [
+  ['held-out English coefficients and question id', 'en', '(2y²−5y−12)²; 4y⁴−20y³−23y²+120y+144; option C.'],
+  ['held-out French coefficients and question id', 'fr', '(2y²−5y−12)²; 4y⁴−20y³−23y²+120y+144; choix C.'],
+  ['held-out alternate exponent notation', 'en', '(2*y^2-5*y-12)^2; 4*y^4-20*y^3-23*y^2+120*y+144; choice C.'],
+]) {
+  check(name, () => assert.ok(assessSolutionCompletion(heldOutCart(), { history: [] }, message, locale)));
+}
+
+check('cartridges without routes retain literal count completion', () => {
+  const ordinary = clone(cart);
+  delete ordinary.solution_routes;
+  assert.equal(solutionCompletionContractError(ordinary), null);
+  assert.equal(assessSolutionCompletion(ordinary, {}, `${square}; ${full}; option B.`), null);
+  assert.equal(isLessonComplete(ordinary, { litCount: 8, totalConcepts: 9 }), false);
+  assert.equal(isLessonComplete(ordinary, { litCount: 9, totalConcepts: 9 }), true);
+  assert.equal(isLessonComplete(null, null), false);
+});
+
+console.log(`\n${checks}/${checks} solution-completion checks passed.`);

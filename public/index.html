@@ -4029,6 +4029,14 @@
 
         const analytics = state.sessionAnalytics;
         const pendingCount = analytics?.mastery?.pending_evidence_count ?? 0;
+        if (analytics?.solution?.completed) {
+          els.focusChip.textContent = state.locale === 'fr' ? 'Résolu' : 'Solved';
+          els.focusTitle.textContent = state.locale === 'fr' ? 'Méthode alternative validée' : 'Alternative method verified';
+          els.focusCopy.textContent = state.locale === 'fr'
+            ? 'La solution est validée. Les étapes non démontrées de l’autre méthode restent non évaluées; elles ne constituent pas des erreurs de l’élève.'
+            : 'The solution is verified. Unperformed steps from the other method remain unassessed—not student mistakes.';
+          return;
+        }
         const model = state.tutorView ? state.tutorSupport : state.currentCartridge;
         const order = model?.concept_order || [];
         const concepts = model?.concepts || {};
@@ -4315,7 +4323,8 @@
           const concept = concepts[id];
           const status = state.conceptStates[id] || 'UNLIT';
           const prevStatus = prevStates[id] || 'UNLIT';
-          const statusClass = status.toLowerCase();
+          const unassessedMethod = status !== 'LIT' && state.sessionAnalytics?.solution?.completed === true;
+          const statusClass = unassessedMethod ? 'unlit' : status.toLowerCase();
 
           const iconMap = { unlit: '○', blocked: '◉', lit: '✓' };
           const labelMap = {
@@ -4339,7 +4348,7 @@
             <div class="concept-label">
               <span class="concept-icon">${iconMap[statusClass]}</span>
               <span class="concept-name">${escapeHtml(cleanName)}</span>
-              <span class="concept-status">${labelMap[statusClass]}</span>
+              <span class="concept-status">${unassessedMethod ? (state.locale === 'fr' ? 'Non évalué' : 'Unassessed') : labelMap[statusClass]}</span>
             </div>
             <div class="concept-id">${escapeHtml(id)}</div>
           `;
@@ -5396,11 +5405,15 @@
           const turns = item.turns || {};
           const quality = item.quality || {};
           const interventions = item.interventions || {};
+          const solutionNote = item.solution?.completed
+            ? (state.locale === 'fr' ? 'Résolu par une méthode alternative; les autres étapes restent non évaluées.' : 'Solved by an alternative method; other method steps remain unassessed.')
+            : '';
           return `
             <div class="history-item">
               <div class="history-item-title">${escapeHtml(String(title || ''))}</div>
               <div class="history-item-meta">
                 ${escapeHtml(formatHistoryDate(item.completed_at || item.exported_at))}${escapeHtml(tag)}<br>
+                ${solutionNote ? `${escapeHtml(solutionNote)}<br>` : ''}
                 ${escapeHtml(t('history.mastery_line', {
                   percent: mastery.percent ?? 0,
                   lit: mastery.lit ?? 0,

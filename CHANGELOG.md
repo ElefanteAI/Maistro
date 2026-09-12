@@ -15,6 +15,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Verified alternative solution completion
+
+- Add an opt-in, source-validated cartridge route for complete algebraic solutions. Require learner-owned intermediate work, full expansion and an adopted final choice; reject copied, partial and mathematically false work.
+- Keep successful solution completion separate from concept mastery across delivery, saved sessions and Tutor View. Unperformed method steps remain unassessed, not falsely mastered or treated as learner mistakes.
+- Apply the pilot declaration to S3Q02 (cartridge schema 6.9); other cartridges retain their completion behavior. Live persona and packaged-candidate qualification remain pending.
+
 ### Shared misconception teaching and claim ownership
 
 - Parse square-bracket grouping and retain valid target-owned algebra amid unsupported unrelated notation; preserve complete false-chain rejection and formatted tutor-arithmetic safety checks.

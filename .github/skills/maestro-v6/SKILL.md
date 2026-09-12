@@ -423,6 +423,7 @@ Session rules:
 - Completion or reflection language is allowed only when `all_lit` is true.
 - If the tutor accepts work as correct but `lit_count` does not advance, classify it as tutor/graph desync before editing evidence.
 - Avoid endless post-mastery conversation loops.
+- A verified alternative solution may close a lesson without mastering every authored method. Require cartridge-declared, source-equivalent, learner-owned intermediate and final proof; keep `all_lit` literal and unperformed skills unassessed. Verify delivery, save/resume and Tutor View together. Do not manufacture mastery to accommodate a valid route.
 
 ## 8. Install and Launch Cleanliness
 
