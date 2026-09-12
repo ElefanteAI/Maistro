@@ -72,6 +72,10 @@ function verdict(reply, studentMessage) {
 
 function applyLearnerTurn(cart, message, activeStepId) {
   const session = buildInitialSession(cart);
+  return applyLearnerTurnToSession(cart, session, message, activeStepId);
+}
+
+function applyLearnerTurnToSession(cart, session, message, activeStepId) {
   const flags = {
     activeStepId,
     evidenceHistory: session.history,
@@ -249,6 +253,72 @@ check('recorded full learner work is retained before the tutor responds', () => 
   assert.equal(session.conceptStates.solves_for_sin_a, 'LIT');
   assert.equal(session.conceptStates.applies_inverse_sine, 'LIT');
   assert.equal(verdict(STOCK_EN, student).allow, true);
+});
+
+check('an unverified opening task does not erase separately verified full work', () => {
+  const lesson = JSON.parse(readFileSync('data/benchmarks/lessons/s4q06_misconception_2026-09-12T18-44-41-453Z.json', 'utf8'));
+  const student = lesson.turns[0].submitted_message;
+  const session = buildInitialSession(s4q06);
+  session.history.push({ role: 'assistant', content: s4q06.conversation_anchors.intro_hook.en });
+  applyLearnerTurnToSession(s4q06, session, student, 'understands_goal');
+  assert.deepEqual(s4q06.concept_order.filter(id => session.conceptStates[id] !== 'LIT'), ['identifies_answer']);
+  const v = evaluateTutorReply(`${STOCK_EN}\n\nNow try: **Identify answer**.`, {
+    cart: s4q06, session, activeStepId: 'identifies_answer', studentMessage: student,
+    requireActiveQuestion: false, locale: 'en',
+  });
+  assert.equal(v.allow, true,
+    `verified sine-law work was misowned by the opening task: ${JSON.stringify(v.failures)}`);
+});
+
+check('a scoped acknowledgment may own independently verified work after an unverified opening task', () => {
+  const student = '120/sin(A)=128/sin(126°), so sin(A)=120×sin(126°)/128≈0.758; A=sin⁻¹(0.758)≈49°, so BAC≈49°.';
+  const session = buildInitialSession(s4q06);
+  session.history.push({ role: 'assistant', content: s4q06.conversation_anchors.intro_hook.en });
+  applyLearnerTurnToSession(s4q06, session, student, 'understands_goal');
+  assert.equal(session.conceptStates.applies_inverse_sine, 'LIT');
+  const activeStepId = s4q06.concept_order.find(id => session.conceptStates[id] !== 'LIT');
+  const v = evaluateTutorReply('You calculated angle A correctly.', {
+    cart: s4q06, session, activeStepId, studentMessage: student,
+    requireActiveQuestion: false, locale: 'en',
+  });
+  assert.equal(v.allow, true,
+    `verified angle-A work was misowned by the opening task: ${JSON.stringify(v.failures)}`);
+});
+
+check('unverified-task ownership transfers across renamed concept identifiers', () => {
+  const renamed = structuredClone(s4q06);
+  const ids = Object.fromEntries(renamed.concept_order.map((id, index) => [id, `stage_${index + 1}`]));
+  renamed.concept_order = renamed.concept_order.map(id => ids[id]);
+  renamed.concepts = Object.fromEntries(Object.entries(renamed.concepts).map(([id, node]) => [
+    ids[id],
+    { ...node, depends_on: (node.depends_on || []).map(dependency => ids[dependency]) },
+  ]));
+  const student = '120/sin(A)=128/sin(126°), so sin(A)=120×sin(126°)/128≈0.758.';
+  const session = buildInitialSession(renamed);
+  session.history.push({ role: 'assistant', content: renamed.conversation_anchors.intro_hook.en });
+  applyLearnerTurnToSession(renamed, session, student, ids.understands_goal);
+  const activeStepId = renamed.concept_order.find(id => session.conceptStates[id] !== 'LIT');
+  const v = evaluateTutorReply(STOCK_EN, {
+    cart: renamed, session, activeStepId, studentMessage: student,
+    requireActiveQuestion: false, locale: 'en',
+  });
+  assert.equal(v.allow, true,
+    `independent evidence depended on schema names: ${JSON.stringify(v.failures)}`);
+});
+
+check('independent correct work does not excuse praise for a separate wrong owned assertion', () => {
+  const student = '120/sin(A)=128/sin(126°), so A≈49°. However, BCA≈49° too.';
+  const session = buildInitialSession(s4q06);
+  session.history.push({ role: 'assistant', content: s4q06.conversation_anchors.intro_hook.en });
+  applyLearnerTurnToSession(s4q06, session, student, 'understands_goal');
+  const activeStepId = s4q06.concept_order.find(id => session.conceptStates[id] !== 'LIT');
+  const v = evaluateTutorReply(STOCK_EN, {
+    cart: s4q06, session, activeStepId, studentMessage: student,
+    requireActiveQuestion: false, locale: 'en',
+  });
+  assert.equal(v.allow, false, 'verified independent work hid the wrong BCA assertion');
+  assert.ok(v.failures.some(f => f.code === 'affirmed_student_misconception'),
+    `expected the wrong owned assertion to remain guarded: ${JSON.stringify(v.failures)}`);
 });
 
 const transferCart = structuredClone(s4q06);

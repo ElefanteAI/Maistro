@@ -15,6 +15,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Shared misconception teaching and claim ownership
+
+- Preserve separately verified work after an unverified tutor question; reject contradictory adopted sine-law pairings across ratio and solved forms without rejecting quoted/negated alternatives.
+- Route matched cartridge misconceptions into bounded teaching context independently of graph position, suppress conflicting generic task instructions, and explain angle-name meaning through existing authored support rather than answer copying.
+- Preserve the actual Student-plane failed lesson and deterministic transfer controls; live demo qualification remains pending.
+
 ### Demo test-role separation
 
 - Restrict Hermes to generating student interactions; disable its live assessment entrypoint and remove the assessment adapter's default provider call. Keep offline historical-format tests and prior artifacts without treating them as acceptance.
