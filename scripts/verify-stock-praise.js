@@ -211,6 +211,46 @@ check('corrective discussion of the earlier wrong expansion remains legal', () =
   assert.equal(v.allow, true, JSON.stringify(v.failures));
 });
 
+check('negation after a named wrong result is corrective discussion, not adoption', () => {
+  const v = verdict('BAC ≈ 5° is not right; use the side opposite the requested angle.',
+    'I get BAC ≈ 5°.');
+  assert.equal(v.allow, true, JSON.stringify(v.failures));
+});
+
+check('discussing and rejecting a wrong choice does not make correct work a misconception', () => {
+  const student = 'BAC ≈ 49°. But option C says BAC ≈ 5° — that is BCA, not BAC.';
+  const v = verdict(STOCK_EN, student);
+  assert.equal(v.allow, true, JSON.stringify(v.failures));
+});
+
+check('explicit endorsement of a reported wrong choice is still rejected', () => {
+  const student = 'Option C says BAC ≈ 5°, which is correct.';
+  assert.equal(verdict(STOCK_EN, student).allow, false);
+});
+
+check('rejecting one occurrence does not excuse a later adopted wrong assertion', () => {
+  const v = verdict('BAC ≈ 5° is not right. However, BAC ≈ 5° is my final result.',
+    'I get BAC ≈ 5°.');
+  assert.equal(v.allow, false, 'a later adoption needs its own claim boundary');
+});
+
+check('standard angle notation retains declared vertex ownership in sine-law evidence', () => {
+  const node = s4q06.concepts.substitutes_values;
+  const options = { cart: s4q06, conceptId: 'substitutes_values' };
+  assert.equal(conceptHasEvidence(node, '120/sin(∠A) = 128/sin(126°)', 'en', options), true);
+  assert.equal(conceptHasEvidence(node, '120/sin(∠C) = 128/sin(126°)', 'en', options), false);
+});
+
+check('recorded full learner work is retained before the tutor responds', () => {
+  const lesson = JSON.parse(readFileSync('data/benchmarks/lessons/s4q06_misconception_2026-09-12T18-44-41-453Z.json', 'utf8'));
+  const student = lesson.turns[0].submitted_message;
+  const { session } = applyLearnerTurn(s4q06, student, 'understands_goal');
+  assert.equal(session.conceptStates.substitutes_values, 'LIT');
+  assert.equal(session.conceptStates.solves_for_sin_a, 'LIT');
+  assert.equal(session.conceptStates.applies_inverse_sine, 'LIT');
+  assert.equal(verdict(STOCK_EN, student).allow, true);
+});
+
 const transferCart = structuredClone(s4q06);
 delete transferCart.concepts.applies_inverse_sine.numeric_validation;
 transferCart.concepts.applies_inverse_sine.llm_judge_requires_evidence = false;

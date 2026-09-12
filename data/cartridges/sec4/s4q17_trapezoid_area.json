@@ -11,10 +11,10 @@
     "fr": "17. L'AIRE DU TRAPÈZE\nLe diagramme suivant est donné :\n\nQuelle est l'aire du trapèze BCED?"
   },
   "strategy_overview": {
-    "en": "Use right-triangle trig in triangle ABC to find BC and AB, then use the sine law in triangle ABD to find BD, use the offset between the two bases to find the trapezoid height, and finish with the trapezoid area formula.",
-    "fr": "Utilise la trigonométrie dans le triangle rectangle ABC pour trouver BC et AB, puis la loi des sinus dans le triangle ABD pour trouver BD, le décalage entre les deux bases pour trouver la hauteur du trapèze, et termine avec la formule de l’aire du trapèze."
+    "en": "Use right-triangle trig in triangle ABC to find BC and AB, then use the sine law in triangle ABD to find BD. Since AB is perpendicular to the parallel bases and angle ABD is 135°, BD makes a 45° acute angle with the bases, so its perpendicular component is the trapezoid height. Finish with the trapezoid area formula.",
+    "fr": "Utilise la trigonométrie dans le triangle rectangle ABC pour trouver BC et AB, puis la loi des sinus dans le triangle ABD pour trouver BD. Puisque AB est perpendiculaire aux bases parallèles et que l’angle ABD mesure 135°, BD forme un angle aigu de 45° avec les bases; sa composante perpendiculaire est donc la hauteur du trapèze. Termine avec la formule de l’aire du trapèze."
   },
-  "final_answer": "≈ 1744.99 cm²",
+  "final_answer": "≈ 1659.15 cm²",
   "solution_path": [
     {
       "en": "Step 1: In right triangle ABC, AC = 86 and angle BAC = 55°.",
@@ -61,20 +61,20 @@
       "fr": "  BD ≈ 29,25 cm"
     },
     {
-      "en": "Step 5: Find the trapezoid height using the horizontal offset.",
-      "fr": "Étape 5 : Trouver la hauteur du trapèze à l'aide du décalage horizontal."
+      "en": "Step 5: Find the trapezoid height from the perpendicular component of BD.",
+      "fr": "Étape 5 : Trouve la hauteur du trapèze à partir de la composante perpendiculaire de BD."
     },
     {
-      "en": "  Offset = DE − BC = 90 − 70.45 = 19.55 cm",
-      "fr": "  Décalage = DE − BC = 90 − 70,45 = 19,55 cm"
+      "en": "  AB is perpendicular to BC, and BC is parallel to DE, so the acute angle between BD and either base is 135° − 90° = 45°.",
+      "fr": "  AB est perpendiculaire à BC, et BC est parallèle à DE; l’angle aigu entre BD et l’une ou l’autre base vaut donc 135° − 90° = 45°."
     },
     {
-      "en": "  h² = 29.25² − 19.55² ≈ 473.13",
-      "fr": "  h² = 29,25² − 19,55² ≈ 473,13"
+      "en": "  sin(45°) = h/BD, so h = 29.25 sin(45°)",
+      "fr": "  sin(45°) = h/BD, donc h = 29,25 sin(45°)"
     },
     {
-      "en": "  h ≈ 21.75 cm",
-      "fr": "  h ≈ 21,75 cm"
+      "en": "  h ≈ 20.68 cm",
+      "fr": "  h ≈ 20,68 cm"
     },
     {
       "en": "Step 6: Apply the trapezoid area formula.",
@@ -85,8 +85,8 @@
       "fr": "  Aire = (BC + DE) × h / 2"
     },
     {
-      "en": "  Area = (70.45 + 90) × 21.75 / 2 ≈ 1744.99 cm²",
-      "fr": "  Aire = (70,45 + 90) × 21,75 / 2 ≈ 1 744,99 cm²"
+      "en": "  Using unrounded values: Area = (70.4471 + 90) × 20.6815 / 2 ≈ 1659.15 cm²",
+      "fr": "  Avec les valeurs non arrondies : Aire = (70,4471 + 90) × 20,6815 / 2 ≈ 1 659,15 cm²"
     }
   ],
   "global_config": {
@@ -100,8 +100,8 @@
     },
     "novice_scaffold": {
       "opening": {
-        "en": "This has several steps, but each one uses a tool you already know: SOH-CAH-TOA, sine law, or Pythagorean theorem.",
-        "fr": "Ce problème comporte plusieurs étapes, mais chacune utilise un outil que tu connais déjà : SOH-CAH-TOA, la loi des sinus ou le théorème de Pythagore."
+        "en": "This has several steps, but each one uses a tool you already know: SOH-CAH-TOA, the sine law, angle relationships, or a perpendicular component.",
+        "fr": "Ce problème comporte plusieurs étapes, mais chacune utilise un outil que tu connais déjà : SOH-CAH-TOA, la loi des sinus, les relations entre les angles ou une composante perpendiculaire."
       },
       "first_question": {
         "en": "**In right triangle ABC, angle ABC = 90°, angle BAC = 55°, and AC = 86 cm is the hypotenuse. What is BC using sine?**",
@@ -155,25 +155,25 @@
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"145 0 490 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"145\" y=\"0\" width=\"490\" height=\"470\" fill=\"#ffffff\"/>\n<path d=\"M320,220 L600,220 L600,430 L185,430 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"320\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"600\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"185\" y2=\"430\" stroke=\"#111111\" stroke-width=\"2\"/>\n<path d=\"M320,46 A20,20 0 0,0 337,37\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/>\n<text x=\"350\" y=\"60\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">55°</text>\n<rect x=\"320\" y=\"208\" width=\"12\" height=\"12\" fill=\"#111111\"/>\n<path d=\"M320,220 L320.0,192.0 A28,28 0 0,0 304.9,243.6 Z\" fill=\"#a8a8a8\" stroke=\"#111111\" stroke-width=\"1\"/>\n<text x=\"272\" y=\"224\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">135°</text>\n<text x=\"175\" y=\"215\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">73 cm</text>\n<text x=\"445\" y=\"95\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">86 cm</text>\n<text x=\"392\" y=\"455\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">90 cm</text>\n<text x=\"320\" y=\"12\" fill=\"#111111\" font-size=\"18\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">A</text>\n<text x=\"310\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">B</text>\n<text x=\"610\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">C</text>\n<text x=\"175\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">D</text>\n<text x=\"610\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">E</text>\n<circle cx=\"320\" cy=\"26\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"320\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"185\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n</svg>",
     "description": {
-      "en": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub; angle ABC = 90° at B, AC = 86 cm is the hypotenuse, angle BAC = 55° (not 35°), and angle ABD = 135°. AD = 73 cm and DE = 90 cm. In trapezoid BCED, DE and BC are the parallel bases; CE and BD are slanted legs — neither CE nor EC is the perpendicular height.",
-      "fr": "Figure composée avec un triangle rectangle ABC en haut à droite, un triangle obtus ABD en haut à gauche et un trapèze BCED en dessous. B est le nœud central; l'angle ABC = 90° en B, AC = 86 cm est l'hypoténuse, l'angle BAC = 55° (pas 35°) et l'angle ABD = 135°. AD = 73 cm et DE = 90 cm. Dans le trapèze BCED, DE et BC sont les bases parallèles; CE et BD sont des côtés inclinés — ni CE ni EC n'est la hauteur perpendiculaire."
+      "en": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub; angle ABC = 90° at B, AC = 86 cm is the hypotenuse, angle BAC = 55° (not 35°), and angle ABD = 135°. AD = 73 cm and DE = 90 cm. In trapezoid BCED, DE and BC are the parallel bases. The source marks no right angle at CE; the marked angle at B determines the perpendicular height as the component of BD normal to the bases.",
+      "fr": "Figure composée avec un triangle rectangle ABC en haut à droite, un triangle obtus ABD en haut à gauche et un trapèze BCED en dessous. B est le nœud central; l'angle ABC = 90° en B, AC = 86 cm est l'hypoténuse, l'angle BAC = 55° (pas 35°) et l'angle ABD = 135°. AD = 73 cm et DE = 90 cm. Dans le trapèze BCED, DE et BC sont les bases parallèles. La source ne marque aucun angle droit en CE; l’angle marqué en B détermine la hauteur perpendiculaire comme la composante de BD normale aux bases."
     }
   },
   "guardrails": {
     "leakage_patterns": {
       "en": [
-        "1744",
-        "1744.99",
-        "area is 1744",
+        "1659",
+        "1659.15",
+        "area is 1659",
         "BC = 70.45",
-        "h = 21.75"
+        "h = 20.68"
       ],
       "fr": [
-        "1744",
-        "1744,99",
-        "l'aire est de 1744",
+        "1659",
+        "1659,15",
+        "l'aire est de 1659",
         "BC = 70,45",
-        "h = 21,75"
+        "h = 20,68"
       ]
     }
   },
@@ -183,8 +183,8 @@
       "fr": "Quelle méthode trigonométrique as-tu utilisée pour chaque étape?"
     },
     {
-      "en": "Why couldn't we find the height directly?",
-      "fr": "Pourquoi ne pouvait-on pas trouver la hauteur directement?"
+      "en": "Why is the trapezoid height the 45° perpendicular component of BD?",
+      "fr": "Pourquoi la hauteur du trapèze est-elle la composante perpendiculaire à 45° de BD?"
     },
     {
       "en": "Could you solve this problem using a different approach?",
@@ -917,111 +917,19 @@
     },
     "finds_height": {
       "description": {
-        "en": "uses the base offset and BD to find the trapezoid height ≈ 21.75 cm",
-        "fr": "utilise le décalage de la base et BD pour trouver la hauteur du trapèze ≈ 21,75 cm"
+        "en": "uses the 45° perpendicular component of BD to find the trapezoid height ≈ 20.68 cm",
+        "fr": "utilise la composante perpendiculaire à 45° de BD pour trouver la hauteur du trapèze ≈ 20,68 cm"
       },
       "evidence_keywords": {
         "en": [
-          "21.75",
-          "21.72",
-          "21.78",
-          "21.8",
-          "21.82",
-          "21.83",
-          "21.85",
-          "21.9",
-          "h = 21",
-          "h is 21",
-          "h = 21.72",
-          "h = 21.82",
-          "h ≈ 21.72",
-          "h ≈ 21.82",
-          "height = 21",
-          "height is 21",
-          "h² = 473",
-          "h² = 471",
-          "h² = 474",
-          "h² = 476",
-          "h² = 478",
-          "h^2 = 473",
-          "h^2 = 471",
-          "h^2 = 474",
-          "h^2 = 476",
-          "h^2 = 478",
-          "h = sqrt(BD² - offset²)",
-          "h = sqrt(BD^2 - offset^2)",
-          "height = sqrt(BD² - offset²)",
-          "height = sqrt(BD^2 - offset^2)",
-          "sqrt(BD² - offset²)",
-          "sqrt(BD^2 - offset^2)",
-          "h = sqrt(29.22² - 19.55²)",
-          "h = sqrt(29.22^2 - 19.55^2)",
-          "sqrt(29.22² - 19.55²)",
-          "sqrt(29.22^2 - 19.55^2)",
-          "h = sqrt(29.3² - 19.55²)",
-          "h = sqrt(29.3^2 - 19.55^2)",
-          "sqrt(29.3² - 19.55²)",
-          "sqrt(29.3^2 - 19.55^2)",
-          "sqrt(471",
-          "sqrt(473",
-          "sqrt(474",
-          "sqrt(476",
-          "sqrt(478",
-          "square root of 473",
-          "square root of 474",
-          "square root of 476",
-          "square root of 478"
+          "BD makes a 45 degree angle with the base",
+          "perpendicular component of BD",
+          "vertical component of BD"
         ],
         "fr": [
-          "21,75",
-          "21,72",
-          "21,78",
-          "21,8",
-          "21,82",
-          "21,83",
-          "21,85",
-          "21,9",
-          "h = 21",
-          "h est 21",
-          "h = 21,72",
-          "h = 21,82",
-          "h ≈ 21,72",
-          "h ≈ 21,82",
-          "hauteur = 21",
-          "hauteur est 21",
-          "h² = 473",
-          "h² = 471",
-          "h² = 474",
-          "h² = 476",
-          "h² = 478",
-          "h^2 = 473",
-          "h^2 = 471",
-          "h^2 = 474",
-          "h^2 = 476",
-          "h^2 = 478",
-          "h = sqrt(BD² - décalage²)",
-          "h = sqrt(BD^2 - décalage^2)",
-          "hauteur = sqrt(BD² - décalage²)",
-          "hauteur = sqrt(BD^2 - décalage^2)",
-          "sqrt(BD² - décalage²)",
-          "sqrt(BD^2 - décalage^2)",
-          "h = sqrt(29,22² - 19,55²)",
-          "h = sqrt(29,22^2 - 19,55^2)",
-          "sqrt(29,22² - 19,55²)",
-          "sqrt(29,22^2 - 19,55^2)",
-          "h = sqrt(29,3² - 19,55²)",
-          "h = sqrt(29,3^2 - 19,55^2)",
-          "sqrt(29,3² - 19,55²)",
-          "sqrt(29,3^2 - 19,55^2)",
-          "sqrt(471",
-          "sqrt(473",
-          "sqrt(474",
-          "sqrt(476",
-          "sqrt(478",
-          "racine carrée de 473",
-          "racine carrée de 474",
-          "racine carrée de 476",
-          "racine carrée de 478"
+          "BD forme un angle de 45 degrés avec la base",
+          "composante perpendiculaire de BD",
+          "composante verticale de BD"
         ]
       },
       "depends_on": [
@@ -1029,67 +937,72 @@
       ],
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
+      "proportion_validation": {
+        "type": "trig_ratio",
+        "fn": "sin",
+        "angle": [
+          "45"
+        ],
+        "numerator": [
+          "h",
+          "height",
+          "hauteur"
+        ],
+        "denominator": [
+          "BD",
+          "29.25",
+          "29.3"
+        ]
+      },
       "numeric_validation": {
-        "expected": 21.75,
+        "expected": 20.68,
         "tolerance": 0.3,
-        "feedback_if_wrong": "Offset = 90 − 70.45 = 19.55. Then h² = 29.25² − 19.55², so h ≈ 21.75 cm."
+        "feedback_if_wrong": "AB is perpendicular to the parallel bases, and angle ABD = 135°, so BD makes a 45° acute angle with the bases. Therefore sin(45°) = h/BD and h = 29.25 × sin(45°) ≈ 20.68 cm."
       },
       "misconceptions": {
-        "BD * sin(45": {
-          "en": "That treats BD's 45° component as the trapezoid height. The source route uses the horizontal offset 90 − BC with BD as the hypotenuse: h² = BD² − (90 − BC)².",
-          "fr": "Cela traite la composante à 45° de BD comme la hauteur du trapèze. La démarche source utilise le décalage horizontal 90 − BC avec BD comme hypoténuse : h² = BD² − (90 − BC)²."
+        "CE is marked perpendicular": {
+          "en": "The source diagram does not mark a right angle at CE. Use the marked relationships instead: AB is perpendicular to BC, BC is parallel to DE, and angle ABD is 135°, so the trapezoid height is BD sin(45°).",
+          "fr": "Le diagramme source ne marque aucun angle droit en CE. Utilise plutôt les relations marquées : AB est perpendiculaire à BC, BC est parallèle à DE et l’angle ABD mesure 135°; la hauteur du trapèze est donc BD sin(45°)."
         },
-        "BD times sin(45": {
-          "en": "That gives a component from BD, but the source height is found with the base offset: h² = BD² − (90 − BC)².",
-          "fr": "Cela donne une composante de BD, mais la hauteur source se trouve avec le décalage des bases : h² = BD² − (90 − BC)²."
+        "offset = DE - BC": {
+          "en": "DE − BC is not the horizontal projection of BD unless an unmarked perpendicularity at CE is assumed. The marked 135° angle and AB perpendicular to the bases give a 45° angle for BD, so use h = BD sin(45°).",
+          "fr": "DE − BC n’est pas la projection horizontale de BD, sauf si l’on suppose un angle droit non marqué en CE. L’angle marqué de 135° et AB perpendiculaire aux bases donnent un angle de 45° pour BD; utilise donc h = BD sin(45°)."
         },
-        "vertical component of BD": {
-          "en": "Do not use BD's vertical component directly here. First use the base offset 90 − BC, then apply Pythagorean theorem with BD.",
-          "fr": "N'utilise pas directement la composante verticale de BD ici. Utilise d'abord le décalage 90 − BC, puis applique Pythagore avec BD."
+        "h^2 = BD^2 - (90 - BC)^2": {
+          "en": "That relation assumes the unmarked horizontal offset DE − BC. The marked geometry fixes BD at 45° to the parallel bases, so its perpendicular component is h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette relation suppose le décalage horizontal non marqué DE − BC. La géométrie marquée fixe BD à 45° par rapport aux bases parallèles; sa composante perpendiculaire est donc h = BD sin(45°) ≈ 20,68 cm."
         },
-        "CE is the height": {
-          "en": "CE is a slanted side of the trapezoid, not the perpendicular height. The height comes from the horizontal offset between the parallel bases (DE and BC) together with BD.",
-          "fr": "CE est un côté incliné du trapèze, pas la hauteur perpendiculaire. La hauteur vient du décalage horizontal entre les bases parallèles (DE et BC) avec BD."
-        },
-        "CE perpendicular": {
-          "en": "CE is not drawn as a vertical height between DE and BC. Find BD first, then use offset = DE − BC with h² = BD² − offset².",
-          "fr": "CE n'est pas dessiné comme une hauteur verticale entre DE et BC. Trouve BD d'abord, puis utilise décalage = DE − BC avec h² = BD² − décalage²."
-        },
-        "height = 20.73": {
-          "en": "20.73 comes from a 45° component route. The source offset route gives h² = 29.25² − 19.55², so h is about 21.8 cm.",
-          "fr": "20,73 vient d'une démarche avec une composante à 45°. La démarche source donne h² = 29,25² − 19,55², donc h vaut environ 21,8 cm."
-        },
-        "height is 20.73": {
-          "en": "20.73 comes from a 45° component route. The source offset route gives h² = 29.25² − 19.55², so h is about 21.8 cm.",
-          "fr": "20,73 vient d'une démarche avec une composante à 45°. La démarche source donne h² = 29,25² − 19,55², donc h vaut environ 21,8 cm."
+        "h² = BD² - (BD - 70.45)²": {
+          "en": "That substitutes BD for the 90 cm base and does not describe a geometric projection. Use the marked angle instead: sin(45°) = h/BD, so h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette relation remplace la base de 90 cm par BD et ne décrit aucune projection géométrique. Utilise plutôt l’angle marqué : sin(45°) = h/BD, donc h = BD sin(45°) ≈ 20,68 cm."
         },
         "height = 21.34": {
-          "en": "21.34 comes from rounding BC all the way to 70, which makes the offset 20. Carry BC ≈ 70.45 instead: offset = 90 − 70.45 = 19.55, then h² = 29.25² − 19.55² and h ≈ 21.75 cm.",
-          "fr": "21,34 vient de l'arrondissement de BC jusqu'à 70, ce qui donne un décalage de 20. Garde plutôt BC ≈ 70,45 : décalage = 90 − 70,45 = 19,55, puis h² = 29,25² − 19,55² et h ≈ 21,75 cm."
+          "en": "That value comes from treating DE − BC as the horizontal projection of BD. The source does not mark the perpendicularity needed for that assumption; use h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette valeur vient du fait de traiter DE − BC comme la projection horizontale de BD. La source ne marque pas l’angle droit nécessaire à cette hypothèse; utilise h = BD sin(45°) ≈ 20,68 cm."
         },
         "height is 21.34": {
-          "en": "21.34 comes from rounding BC all the way to 70, which makes the offset 20. Carry BC ≈ 70.45 instead: offset = 90 − 70.45 = 19.55, then h² = 29.25² − 19.55² and h ≈ 21.75 cm.",
-          "fr": "21,34 vient de l'arrondissement de BC jusqu'à 70, ce qui donne un décalage de 20. Garde plutôt BC ≈ 70,45 : décalage = 90 − 70,45 = 19,55, puis h² = 29,25² − 19,55² et h ≈ 21,75 cm."
+          "en": "That value comes from treating DE − BC as the horizontal projection of BD. The source does not mark the perpendicularity needed for that assumption; use h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette valeur vient du fait de traiter DE − BC comme la projection horizontale de BD. La source ne marque pas l’angle droit nécessaire à cette hypothèse; utilise h = BD sin(45°) ≈ 20,68 cm."
         },
         "h = 21.34": {
-          "en": "21.34 comes from rounding BC all the way to 70, which makes the offset 20. Carry BC ≈ 70.45 instead: offset = 90 − 70.45 = 19.55, then h² = 29.25² − 19.55² and h ≈ 21.75 cm.",
-          "fr": "21,34 vient de l'arrondissement de BC jusqu'à 70, ce qui donne un décalage de 20. Garde plutôt BC ≈ 70,45 : décalage = 90 − 70,45 = 19,55, puis h² = 29,25² − 19,55² et h ≈ 21,75 cm."
+          "en": "That value comes from treating DE − BC as the horizontal projection of BD. The source does not mark the perpendicularity needed for that assumption; use h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette valeur vient du fait de traiter DE − BC comme la projection horizontale de BD. La source ne marque pas l’angle droit nécessaire à cette hypothèse; utilise h = BD sin(45°) ≈ 20,68 cm."
         },
         "90 - 70 = 20": {
-          "en": "That offset uses BC rounded too early. Keep BC ≈ 70.45, so the offset is 90 − 70.45 = 19.55 before applying h² = BD² − offset².",
-          "fr": "Ce décalage utilise BC arrondi trop tôt. Garde BC ≈ 70,45, donc le décalage est 90 − 70,45 = 19,55 avant d'appliquer h² = BD² − décalage²."
+          "en": "That subtraction is numerically rounded, but it is not a source-licensed horizontal projection of BD. Use the marked 45° angle instead: h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette soustraction est numériquement arrondie, mais ce n’est pas une projection horizontale de BD autorisée par la source. Utilise plutôt l’angle marqué de 45° : h = BD sin(45°) ≈ 20,68 cm."
         },
         "sqrt455.56": {
-          "en": "sqrt(455.56) comes from the over-rounded offset 20. Use BC ≈ 70.45, so h² = 29.25² − 19.55² ≈ 473 and h ≈ 21.75 cm.",
-          "fr": "sqrt(455,56) vient du décalage trop arrondi de 20. Utilise BC ≈ 70,45, donc h² = 29,25² − 19,55² ≈ 473 et h ≈ 21,75 cm."
+          "en": "That square-root route assumes the unmarked offset DE − BC. From the marked 135° and right angle at B, BD is 45° to the bases, so h = BD sin(45°) ≈ 20.68 cm.",
+          "fr": "Cette démarche par racine carrée suppose le décalage non marqué DE − BC. D’après l’angle marqué de 135° et l’angle droit en B, BD est à 45° des bases; h = BD sin(45°) ≈ 20,68 cm."
         },
         "height is BC": {
-          "en": "BC is one parallel base of the trapezoid, not the perpendicular height. Use the base offset 90 - BC with BD as the hypotenuse: h² = BD² - (90 - BC)².",
-          "fr": "BC est une base parallèle du trapèze, pas la hauteur perpendiculaire. Utilise le décalage 90 - BC avec BD comme hypoténuse : h² = BD² - (90 - BC)²."
+          "en": "BC is one parallel base of the trapezoid, not its perpendicular height. The height is the component of BD perpendicular to BC and DE: h = BD sin(45°).",
+          "fr": "BC est une base parallèle du trapèze, pas sa hauteur perpendiculaire. La hauteur est la composante de BD perpendiculaire à BC et DE : h = BD sin(45°)."
         },
         "BD^2 = AB^2 + AD^2": {
-          "en": "That cosine-law setup treats angle B as if it were between AB and AD. Here AD is opposite angle B, so keep using the sine-law route for BD, then use the base offset to find the height.",
-          "fr": "Cette démarche avec la loi des cosinus traite l'angle B comme s'il était entre AB et AD. Ici, AD est opposé à l'angle B, donc garde la loi des sinus pour BD, puis utilise le décalage des bases pour trouver la hauteur."
+          "en": "That Pythagorean setup treats triangle ABD as right-angled. Here angle ABD is 135°, and AD is opposite it, so use the sine law to find BD; then use h = BD sin(45°).",
+          "fr": "Cette démarche de Pythagore traite le triangle ABD comme un triangle rectangle. Ici, l’angle ABD mesure 135° et AD lui est opposé; utilise la loi des sinus pour trouver BD, puis h = BD sin(45°)."
         },
         "BD was like 49.33": {
           "en": "49.33 cm is AB, not BD. BD comes from the sine law after angle D: angle A ≈ 16.46°, so BD/sin(16.46°) = 73/sin(135°) and BD is about 29.25 cm.",
@@ -1101,124 +1014,27 @@
         }
       },
       "formula_explanation": {
-        "en": "Offset = 90 − 70.45 = 19.55\nh² = 29.25² − 19.55²\nh ≈ 21.75 cm",
-        "fr": "Décalage = 90 − 70,45 = 19,55\nh² = 29,25² − 19,55²\nh ≈ 21,75 cm"
+        "en": "AB ⟂ BC and BC ∥ DE, so BD makes an acute 45° angle with the bases.\nsin(45°) = h/BD\nh² = BD² sin²(45°) ≈ 427.7\nh = 29.25 sin(45°) ≈ 20.68 cm",
+        "fr": "AB ⟂ BC et BC ∥ DE; BD forme donc un angle aigu de 45° avec les bases.\nsin(45°) = h/BD\nh² = BD² sin²(45°) ≈ 427,7\nh = 29,25 sin(45°) ≈ 20,68 cm"
       },
       "recovery_scaffold": {
-        "en": "Checkpoint: use BD ≈ 29.25 cm, not AB ≈ 49.33 cm. First find the horizontal offset between the bases, 90 - BC, then use BD as the hypotenuse of the small right triangle.",
-        "fr": "Point de contrôle : utilise BD ≈ 29,25 cm, pas AB ≈ 49,33 cm. Trouve d'abord le décalage horizontal entre les bases, 90 - BC, puis utilise BD comme hypoténuse du petit triangle rectangle."
+        "en": "Checkpoint: AB is perpendicular to BC, BC is parallel to DE, and angle ABD is 135°. Therefore the acute angle between BD and a base is 45°. Write the sine ratio that relates BD, this 45° angle, and the perpendicular height h.",
+        "fr": "Point de contrôle : AB est perpendiculaire à BC, BC est parallèle à DE et l’angle ABD mesure 135°. L’angle aigu entre BD et une base vaut donc 45°. Écris le rapport de sinus qui relie BD, cet angle de 45° et la hauteur perpendiculaire h."
       }
     },
     "computes_area": {
       "description": {
-        "en": "calculates the area of trapezoid BCED as ≈ 1744.99 cm², or ≈ 1757.48 cm² when using the source-rounded height",
-        "fr": "calcule l'aire du trapèze BCED comme ≈ 1744,99 cm², ou ≈ 1757,48 cm² avec la hauteur arrondie de la source"
+        "en": "calculates the area of trapezoid BCED as ≈ 1659.15 cm² using the height fixed by the marked geometry",
+        "fr": "calcule l'aire du trapèze BCED comme ≈ 1 659,15 cm² à l’aide de la hauteur imposée par la géométrie marquée"
       },
       "evidence_keywords": {
         "en": [
-          "1744",
-          "1742",
-          "1742.5",
-          "1743",
-          "1744.89",
-          "1744.9",
-          "1744.99",
-          "1745",
-          "1747",
-          "1747.3",
-          "1747.30",
-          "1748",
-          "1749",
-          "1750",
-          "1750.5",
-          "1751",
-          "1752.9",
-          "1752.92",
-          "1753",
-          "1757",
-          "1757.4",
-          "1757.47",
-          "1757.48",
-          "1757.5",
-          "1758",
-          "3514.95",
-          "0.5 * (70.45 + 90)",
-          "(70.45 + 90) / 2 * 21.72",
-          "(70.4 + 90) * 21.8 / 2",
-          "(70.45 + 90) * 21.85 / 2",
-          "(70.5 + 90) * 21.9 / 2",
-          "(70.45 + 90) / 2 * 21.82",
-          "(70.5 + 90) / 2 * 21.9",
-          "(70.45 + 90) * 21.75",
-          "(70.45 + 90) * 21.85",
-          "(70.5 + 90) * 21.9",
-          "160.45 * 21.75",
-          "160.45 * 21.85",
-          "160.5 * 21.9",
-          "160.4 * 21.8",
-          "80.2 * 21.8",
-          "80.25 * 21.9",
-          "80.25 times 21.9",
-          "area = (70.4 + 90)",
-          "area = (70.45 + 90)",
-          "area = (70.5 + 90)",
-          "80.225 * 21.72",
-          "80.225 * 21.82",
-          "80.225 * 21.78",
-          "80.225 times 21.75"
+          "trapezoid area formula",
+          "Area = (BC + DE) * h / 2"
         ],
         "fr": [
-          "1744",
-          "1742",
-          "1742,5",
-          "1743",
-          "1744,89",
-          "1744,9",
-          "1744,99",
-          "1745",
-          "1747",
-          "1747,3",
-          "1747,30",
-          "1748",
-          "1749",
-          "1750",
-          "1750,5",
-          "1751",
-          "1752,9",
-          "1752,92",
-          "1753",
-          "1757",
-          "1757,4",
-          "1757,47",
-          "1757,48",
-          "1757,5",
-          "1758",
-          "1 749",
-          "3514,95",
-          "0,5 * (70,45 + 90)",
-          "(70,45 + 90) / 2 * 21,72",
-          "(70,4 + 90) * 21,8 / 2",
-          "(70,45 + 90) * 21,85 / 2",
-          "(70,5 + 90) * 21,9 / 2",
-          "(70,45 + 90) / 2 * 21,82",
-          "(70,5 + 90) / 2 * 21,9",
-          "(70,45 + 90) * 21,75",
-          "(70,45 + 90) * 21,85",
-          "(70,5 + 90) * 21,9",
-          "160,45 * 21,75",
-          "160,45 * 21,85",
-          "160,5 * 21,9",
-          "160,4 * 21,8",
-          "80,2 * 21,8",
-          "80,25 * 21,9",
-          "80,25 fois 21,9",
-          "aire = (70,4 + 90)",
-          "aire = (70,45 + 90)",
-          "aire = (70,5 + 90)",
-          "80,225 * 21,72",
-          "80,225 * 21,82",
-          "80,225 * 21,78",
-          "80,225 fois 21,75"
+          "formule d'aire du trapèze",
+          "Aire = (BC + DE) * h / 2"
         ]
       },
       "depends_on": [
@@ -1228,31 +1044,39 @@
       "state": "BLOCKED",
       "llm_judge_requires_evidence": true,
       "auto_celebrate": {
-        "en": "Excellent. You used right-triangle trig, the sine law, and the trapezoid formula. With the precise height, the area is ≈ 1744.99 cm²; with the source-rounded height, it is ≈ 1757.48 cm².",
-        "fr": "Excellent. Tu as utilisé la trigonométrie dans un triangle rectangle, la loi des sinus et la formule d'aire du trapèze. Avec la hauteur précise, l'aire est ≈ 1744,99 cm²; avec la hauteur arrondie de la source, elle est ≈ 1757,48 cm²."
+        "en": "Excellent. You used right-triangle trig, the sine law, the 45° perpendicular component of BD, and the trapezoid formula. The marked geometry gives an area of approximately 1659.15 cm².",
+        "fr": "Excellent. Tu as utilisé la trigonométrie dans un triangle rectangle, la loi des sinus, la composante perpendiculaire à 45° de BD et la formule d’aire du trapèze. La géométrie marquée donne une aire d’environ 1 659,15 cm²."
       },
       "misconceptions": {
+        "area = 1757.48": {
+          "en": "That is the original answer-key result, but it depends on the unsupported assumption that DE − BC is BD's horizontal projection. The marked 45° relationship gives h ≈ 20.68 cm and area ≈ 1659.15 cm².",
+          "fr": "Il s’agit du résultat du corrigé original, mais il dépend de l’hypothèse non justifiée selon laquelle DE − BC est la projection horizontale de BD. La relation marquée de 45° donne h ≈ 20,68 cm et une aire ≈ 1 659,15 cm²."
+        },
+        "area = 1744.99": {
+          "en": "That area uses the same unsupported base-difference assumption with less rounding. From the marked geometry, h = BD sin(45°) ≈ 20.68 cm and the area is approximately 1659.15 cm².",
+          "fr": "Cette aire utilise la même hypothèse non justifiée du décalage des bases, avec moins d’arrondissement. D’après la géométrie marquée, h = BD sin(45°) ≈ 20,68 cm et l’aire vaut environ 1 659,15 cm²."
+        },
         "area = 1724": {
-          "en": "That area comes from a height near 21.5 cm, which is too low. Recheck the height with the base offset: h² = 29.25² − 19.55², so h ≈ 21.75 cm and the area is about 1744.99 cm².",
-          "fr": "Cette aire vient d'une hauteur près de 21,5 cm, qui est trop basse. Revérifie la hauteur avec le décalage des bases : h² = 29,25² − 19,55², donc h ≈ 21,75 cm et l'aire vaut environ 1744,99 cm²."
+          "en": "That area is too high because the trapezoid height is not about 21.5 cm. Use the marked 45° relationship: h = BD sin(45°) ≈ 20.68 cm, then area ≈ 1659.15 cm².",
+          "fr": "Cette aire est trop grande, car la hauteur du trapèze n’est pas d’environ 21,5 cm. Utilise la relation marquée de 45° : h = BD sin(45°) ≈ 20,68 cm, puis l’aire ≈ 1 659,15 cm²."
         },
         "height = 21.5": {
-          "en": "A height of 21.5 cm is a bit too low from rounding BD and the base offset. Use h² = 29.25² − 19.55², so h ≈ 21.75 cm before applying the trapezoid area formula.",
-          "fr": "Une hauteur de 21,5 cm est un peu trop basse à cause de l'arrondissement de BD et du décalage. Utilise h² = 29,25² − 19,55², donc h ≈ 21,75 cm avant d'appliquer la formule d'aire du trapèze."
+          "en": "A height of 21.5 cm is too high for the marked geometry. Use h = BD sin(45°) ≈ 20.68 cm before applying the trapezoid area formula.",
+          "fr": "Une hauteur de 21,5 cm est trop grande pour la géométrie marquée. Utilise h = BD sin(45°) ≈ 20,68 cm avant d’appliquer la formule d’aire du trapèze."
         },
         "hauteur = 21,5": {
-          "en": "A height of 21.5 cm is a bit too low from rounding BD and the base offset. Use h² = 29.25² − 19.55², so h ≈ 21.75 cm before applying the trapezoid area formula.",
-          "fr": "Une hauteur de 21,5 cm est un peu trop basse à cause de l'arrondissement de BD et du décalage. Utilise h² = 29,25² − 19,55², donc h ≈ 21,75 cm avant d'appliquer la formule d'aire du trapèze."
+          "en": "A height of 21.5 cm is too high for the marked geometry. Use h = BD sin(45°) ≈ 20.68 cm before applying the trapezoid area formula.",
+          "fr": "Une hauteur de 21,5 cm est trop grande pour la géométrie marquée. Utilise h = BD sin(45°) ≈ 20,68 cm avant d’appliquer la formule d’aire du trapèze."
         }
       },
       "numeric_validation": {
-        "expected": 1744.99,
-        "tolerance": 15,
-        "feedback_if_wrong": "Area = (70.45 + 90) × 21.75 / 2 ≈ 1744.99 cm². If using the source-rounded height 21.9, the same formula gives ≈ 1757.48 cm²."
+        "expected": 1659.15,
+        "tolerance": 10,
+        "feedback_if_wrong": "From the marked geometry, h = BD × sin(45°) ≈ 20.68 cm. Using unrounded BC and h, Area = (70.4471 + 90) × 20.6815 / 2 ≈ 1659.15 cm²."
       },
       "formula_explanation": {
-        "en": "Area = (BC + DE) × h / 2\n= (70.45 + 90) × 21.75 / 2\n≈ 1744.99 cm²\nUsing the source-rounded height 21.9 gives ≈ 1757.48 cm².",
-        "fr": "Aire = (BC + DE) × h / 2\n= (70,45 + 90) × 21,75 / 2\n≈ 1744,99 cm²\nAvec la hauteur arrondie de la source 21,9, on obtient ≈ 1757,48 cm²."
+        "en": "Area = (BC + DE) × h / 2\nUsing unrounded values: (70.4471 + 90) × 20.6815 / 2\n≈ 1659.15 cm²",
+        "fr": "Aire = (BC + DE) × h / 2\nAvec les valeurs non arrondies : (70,4471 + 90) × 20,6815 / 2\n≈ 1 659,15 cm²"
       },
       "recovery_scaffold": {
         "en": "Checkpoint: you now have both parallel sides and the height. Substitute them into Area = (b₁ + b₂) × h / 2 before calculating. What do you get for (BC + DE) first?",
@@ -1269,8 +1093,8 @@
     "fr": "Identifie quelle formule s’applique à chaque triangle formé dans le trapèze. Pars des informations données pour aller vers ce dont tu as besoin."
   },
   "formulas": {
-    "en": "SOH CAH TOA; a/sin A = b/sin B; a² = b² + c² − 2bc·cos A; Area = ½ab·sin C",
-    "fr": "SOH CAH TOA; a/sin A = b/sin B; a² = b² + c² − 2bc·cos A; Aire = ½ab·sin C"
+    "en": "SOH CAH TOA; a/sin A = b/sin B; h = BD·sin(45°); Area = (b₁ + b₂)·h/2",
+    "fr": "SOH CAH TOA; a/sin A = b/sin B; h = BD·sin(45°); Aire = (b₁ + b₂)·h/2"
   },
   "diagram_visible": true,
   "i18n": {
@@ -1289,7 +1113,7 @@
         "reviewed": false
       },
       "strategy_overview": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "study_tip": {
@@ -1301,7 +1125,7 @@
         "reviewed": false
       },
       "formulas": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[0]": {
@@ -1349,31 +1173,31 @@
         "reviewed": false
       },
       "solution_path[11]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[12]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[13]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[14]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[15]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[16]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "solution_path[17]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "final_reflection[0]": {
@@ -1381,7 +1205,7 @@
         "reviewed": false
       },
       "final_reflection[1]": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "final_reflection[2]": {
@@ -1393,7 +1217,7 @@
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.opening": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "conversation_anchors.novice_scaffold.first_question": {
@@ -1437,7 +1261,7 @@
         "reviewed": false
       },
       "diagram.description": {
-        "source": "manual:source-gated-release-blocker-fix:2026-06-11",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.understands_goal.evidence_keywords": {
@@ -1521,35 +1345,35 @@
         "reviewed": false
       },
       "concepts.finds_height.evidence_keywords": {
-        "source": "manual:source-gated-simulator-fix:2026-06-10",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.finds_height.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.finds_height.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.computes_area.evidence_keywords": {
-        "source": "manual:source-gated-simulator-fix:2026-06-10",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.computes_area.description": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.computes_area.formula_explanation": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "concepts.computes_area.auto_celebrate": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       },
       "guardrails.leakage_patterns": {
-        "source": "llm:deepseek:deepseek-v4-pro",
+        "source": "manual:independent-source-geometry-correction:2026-09-12",
         "reviewed": false
       }
     }

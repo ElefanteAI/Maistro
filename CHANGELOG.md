@@ -25,6 +25,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 - Preserve correct algebraic work followed by a clarification question through the existing assertion parser. Match declared wrong assertions rather than incidental numbers mined from correction prose.
 - Retain misconception ownership across step changes, including neutral adoption without praise, while permitting corrective discussion and valid intermediate terms.
 - Record request-resolved model settings in diagnostic evidence and prevent an answer-key letter from masquerading as a calculated expression. Focused checks are not complete live-lesson or Windows qualification.
+- Declare the sine-law substitution relationship in S4Q06 using the existing validator; recognize standard angle symbols without changing vertex ownership. Share per-occurrence negation/attribution handling so rejected answer choices do not become learner misconceptions.
+
+### Original-source geometry erratum
+
+- Correct S4Q17's height and area from the original marked geometry: height ≈20.68 cm and area ≈1659.15 cm². The original answer key assumes an unmarked base-offset relationship; original files, stem and diagram remain unchanged.
+- Replace source-dependent expectations with two independent geometric derivations, supported structural/numeric evidence and an explicit wrong-offset negative. This corrects mathematical content; full persona and installed-candidate acceptance remain pending.
 
 ### Teaching-task continuity
 

@@ -163,7 +163,12 @@ ${promptHistory(messages)}
 The latest message was from ${latest?.role || 'the tutor'}. Write ONLY your next chat message as the student.
 One or two sentences is preferred, but preserve all mathematics needed for your genuine response. Do not narrate,
 do not use quotation marks around the whole response, and do not explain that you are role-playing. If you attempt
-mathematics, actually do the arithmetic and state your result. If you genuinely finish the whole problem, say so.`;
+mathematics, show work consistent with your current understanding. Do not default to giving a complete correct
+solution when that contradicts your learner profile. If you genuinely finish the whole problem, say so.
+
+YOUR LEARNER PROFILE STILL APPLIES TO THIS NEXT MESSAGE:
+${personaBrief}
+Remain the student, not an answer-key writer, tutor, or reviewer. Do not use tools.`;
 }
 
 function findInventoryEntry(tags, expectedModel) {

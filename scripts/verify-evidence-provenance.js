@@ -1327,15 +1327,19 @@ test('brief ledger rejects copies chronologically and preserves original student
 test('brief ledger preserves source-validated partial squared height and area setup', () => {
   const geometry = JSON.parse(readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url)));
   const session = buildInitialSession(geometry);
-  const partial = reconcileEvidenceLedger(geometry, session, { message: 'h^2 = 473.4' });
-  assert.equal(partial.quantities.h2?.value, 473.4);
+  const partial = reconcileEvidenceLedger(geometry, session, { message: 'h^2 = 427.7' });
+  assert.equal(partial.quantities.h2?.value, 427.7);
   assert.equal(partial.last_relation, 'pythagorean');
-  assert.ok(!partial.demonstrated.some(text => /21\.75|height ≈/.test(text)), 'partial work promoted the height result');
+  assert.ok(!partial.demonstrated.some(text => /20\.68|height ≈/.test(text)), 'partial work promoted the height result');
   const wrong = reconcileEvidenceLedger(geometry, session, { message: 'h^2 = 999' });
   assert.deepEqual(wrong.demonstrated, []);
-  const setup = reconcileEvidenceLedger(geometry, session, { message: 'Area = (70.45 + 90) * 21.75 / 2' });
+  const unsupportedOffset = reconcileEvidenceLedger(geometry, session, {
+    message: 'h^2 = BD^2 - (90 - BC)^2 = 473.1',
+  });
+  assert.deepEqual(unsupportedOffset.demonstrated, [], 'disproven base-offset premise entered the brief ledger');
+  const setup = reconcileEvidenceLedger(geometry, session, { message: 'Area = (70.4471 + 90) * 20.6815 / 2' });
   assert.equal(setup.last_relation, 'area_formula');
-  assert.ok(setup.demonstrated.some(text => text.includes('(70.45 + 90)')));
+  assert.ok(setup.demonstrated.some(text => text.includes('(70.4471 + 90)')));
 });
 
 test('the existing numeric structural validator remains the measurement authority', () => {

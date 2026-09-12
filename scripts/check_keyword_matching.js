@@ -3200,21 +3200,39 @@ assert.ok(
   s4q17AngleDMisconceptions.some((keyword) => keywordMatch('AB / sin(D) = AD / sin(A), so A = 45° - D', keyword)),
   's4q17 angle D should correct the wrong two-unknown angle route'
 );
-assert.ok(
-  s4q17HeightEn.some((keyword) => keywordMatch('h = sqrt(29.3² - 19.55²) ≈ 21.82 cm', keyword)),
-  's4q17 height concept should accept formula-level height evidence'
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_height,
+    'sin(45°) = h/BD, so h = BD * sin(45°) ≈ 20.68 cm',
+    'en',
+    { cart: s4q17, conceptId: 'finds_height' },
+  ),
+  true,
+  's4q17 height concept should accept the marked-geometry component formula'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.finds_height,
+    'using rounded BD = 29.22, height = 29.22 * sin(45°) ≈ 20.66 cm',
+    'en',
+    { cart: s4q17, conceptId: 'finds_height' },
+  ),
+  true,
+  's4q17 height concept should accept a valid rounded BD component route'
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q17.concepts.computes_area,
+    'area = (70.45 + 90)/2 * 20.68 ≈ 1659.05 cm²',
+    'en',
+    { cart: s4q17, conceptId: 'computes_area' },
+  ),
+  true,
+  's4q17 area concept should accept a valid rounded marked-geometry result'
 );
 assert.ok(
-  s4q17HeightEn.some((keyword) => keywordMatch('height = sqrt(BD² - offset²) = sqrt(29.22² - 19.55²) ≈ 21.72 cm', keyword)),
-  's4q17 height concept should accept valid rounded 29.22/21.72 height evidence'
-);
-assert.ok(
-  s4q17AreaEn.some((keyword) => keywordMatch('area = (70.45 + 90)/2 * 21.72 ≈ 1742.5 cm²', keyword)),
-  's4q17 area concept should accept valid rounded 1742.5 area evidence'
-);
-assert.ok(
-  s4q17HeightMisconceptions.some((keyword) => keywordMatch('the vertical component of BD is BD * sin(45°) = 20.73 cm', keyword)),
-  's4q17 height concept should correct the 45-degree component route'
+  s4q17HeightMisconceptions.some((keyword) => keywordMatch('h² = BD² - (90 - BC)²', keyword)),
+  's4q17 height concept should reject the disproven unmarked base-offset premise'
 );
 assert.ok(
   s4q17HeightMisconceptions.some((keyword) => keywordMatch('BD was like 49.33 from earlier, right?', keyword)),

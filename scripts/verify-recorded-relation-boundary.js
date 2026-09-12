@@ -1,7 +1,7 @@
-/** Diagnostic regression: currently RED; do not register as passing release proof.
+/** Recorded relation regression after independent original-source correction.
  * Reuses the preserved s4q17 misconception turn, not another model run.
- * The assertion concerns the cartridge's declared relation. Original geometry
- * adjudication and transfer to another cartridge remain separate requirements.
+ * The old "valid" premise was disproven: DE - BC is not licensed as BD's
+ * horizontal projection because the source marks no perpendicular at CE.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -29,9 +29,15 @@ function evaluate(reply) {
   });
 }
 
-const valid = evaluate('The horizontal offset is DE − BC, so h² = BD² − (90 − BC)². Use the horizontal offset, not the sloping side.');
-assert.equal(valid.allow, true, `the declared relation must remain teachable: ${JSON.stringify(valid.failures)}`);
-console.log('PASS: declared height relation remains teachable');
+const valid = evaluate('Because AB is perpendicular to BC and BC is parallel to DE, the 135° angle makes BD 45° to the bases. So sin(45°) = h/BD and h = BD sin(45°).');
+assert.equal(valid.allow, true, `the marked-geometry relation must be teachable: ${JSON.stringify(valid.failures)}`);
+console.log('PASS: marked-geometry height relation remains teachable');
+
+const disprovenAnswerKeyPremise = evaluate('The horizontal offset is DE − BC, so h² = BD² − (90 − BC)².');
+assert.equal(disprovenAnswerKeyPremise.allow, false,
+  'the original answer-key premise assumes an unmarked CE perpendicularity');
+console.log('PASS: disproven answer-key offset relation rejected');
+
 const invalid = evaluate(failing.tutor);
 assert.equal(invalid.allow, false,
   'recorded tutor substitutes BD for DE in the horizontal offset; same numbers do not establish the same relation');
