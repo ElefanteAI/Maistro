@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Shared misconception teaching and claim ownership
 
+- Preserve labelled corrected results through history-bound evidence partition using cartridge quantity ownership; share occurrence-aware adopted-misconception matching between progression and tutor guards. Mixed contradictory claims remain unmastered.
 - Prefer a matched, fully guard-validated authored misconception explanation over generic recovery after failed generation; preserve the active step, evidence and repetition limits.
 - Preserve separately verified work after an unverified tutor question; reject contradictory adopted sine-law pairings across ratio and solved forms without rejecting quoted/negated alternatives.
 - Route matched cartridge misconceptions into bounded teaching context independently of graph position, suppress conflicting generic task instructions, and explain angle-name meaning through existing authored support rather than answer copying.

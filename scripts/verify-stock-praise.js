@@ -261,7 +261,7 @@ check('an unverified opening task does not erase separately verified full work',
   const session = buildInitialSession(s4q06);
   session.history.push({ role: 'assistant', content: s4q06.conversation_anchors.intro_hook.en });
   applyLearnerTurnToSession(s4q06, session, student, 'understands_goal');
-  assert.deepEqual(s4q06.concept_order.filter(id => session.conceptStates[id] !== 'LIT'), ['identifies_answer']);
+  assert.deepEqual(s4q06.concept_order.filter(id => session.conceptStates[id] !== 'LIT'), []);
   const v = evaluateTutorReply(`${STOCK_EN}\n\nNow try: **Identify answer**.`, {
     cart: s4q06, session, activeStepId: 'identifies_answer', studentMessage: student,
     requireActiveQuestion: false, locale: 'en',

@@ -1,0 +1,485 @@
+{
+  "kind": "controlled_replay_not_fresh_persona",
+  "at": "2026-09-12T19:55:46.408Z",
+  "source": "data/benchmarks/lessons/s4q06_misconception_2026-09-12T19-32-50-066Z.json",
+  "session_id": "controlled-ownership-1789242919978",
+  "runtime_sha256": "2122f8a25676147e56b060b3007920b0293d3477065a99d9c6fc34529b6c3923",
+  "opening": "Welcome! Let's read the diagram and the answer choices carefully before choosing.\n\nFirst question: which vertex is named by ∠BAC, and which vertex is named by ∠BCA?",
+  "results": [
+    {
+      "source_turn": 1,
+      "message": "∠BAC is at vertex A and ∠BCA is at vertex C — the middle letter is the vertex.\r\n\r\nFor the problem: side BC = 120 cm is opposite ∠BCA (the angle at C), and side AC = 128 cm is opposite ∠BAC (the angle at A). So I set up the law of sines using ∠BCA:\r\n\r\nsin(∠BCA) / 120 = sin(126°) / 128\r\n\r\nsin(∠BCA) = 120 × sin(126°) / 128\r\n\r\nsin(126°) = sin(180° − 54°) = sin(54°) ≈ 0.809\r\n\r\nsin(∠BCA) ≈ 120 × 0.809 / 128 ≈ 0.758\r\n\r\n∠BCA ≈ arcsin(0.758) ≈ 49.3° ≈ 49°\r\n\r\nSo I think the answer is B) m∠BCA ≈ 49°.",
+      "http_status": 200,
+      "body": {
+        "response": "The middle letter names the angle's vertex: ∠BAC is at A; ∠BCA is at C. Opposite means across from, not touching that vertex: BC touches B and C, so it is opposite A. Use that pairing to correct the angle name in your sine-law setup, keeping any valid arithmetic.",
+        "progress_label": "Step 3/6: Substitutes values",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 2,
+        "total_concepts": 6,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "substitutes_values",
+        "move_class": "productive",
+        "pedagogy_source": "contract_guard",
+        "kind": "chat",
+        "mode": "guardrail",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "recalls_sine_law": "LIT",
+          "substitutes_values": "BLOCKED",
+          "solves_for_sin_a": "UNLIT",
+          "applies_inverse_sine": "UNLIT",
+          "identifies_answer": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T19:55:20.067Z",
+          "elapsed_seconds": 15,
+          "mastery": {
+            "lit": 2,
+            "total": 6,
+            "percent": 33,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "substitutes_values",
+            "active_concept_description": "substitutes a=120, b=128, B=126° into the sine law",
+            "pending_evidence_count": 1,
+            "last_concept_delta": 2
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.5
+          },
+          "modes": {
+            "current": "guardrail",
+            "counts": {
+              "guardrail": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 2,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 2750,
+            "completion_tokens": 127,
+            "total_tokens": 2877
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "understands_goal",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "recalls_sine_law",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "solves_for_sin_a",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "recalls_sine_law",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [
+          "target_angle_opposite_side_contradiction",
+          "unverified_task_answer_judgment",
+          "affirmed_student_misconception"
+        ],
+        "guard_stage": "llm_draft+llm_repair+llm_final",
+        "guard_reply_preview": "You correctly identified the vertices, but remember that in the sine law, the side opposite an angle is the one across from it. For the sine law, the side opposite angle A is BC, and the side opposite angle B is AC. What side is opposite the angle you chose to use in your equation?",
+        "guard_reply_previews": [
+          "You correctly identified the vertices, but remember that in the sine law, the side opposite an angle is the one across from it. For the sine law, the side opposite angle A is BC, and the side opposite angle B is AC. What side is opposite the angle you chose to use in your equation?",
+          "You correctly identified the vertices, but remember that in the sine law, the side opposite an angle is the one across from it. For the sine law, the side opposite angle A is BC, and the side opposite angle B is AC. What side is opposite the angle you chose to use in your equation?",
+          "You correctly identified the vertices, but remember that in the sine law, the side opposite an angle is the one across from it. For the sine law, the side opposite angle A is BC, and the side opposite angle B is AC. What side is opposite the angle you chose to use in your equation?"
+        ],
+        "coherence": {
+          "pre_active_step_id": "understands_goal",
+          "post_active_step_id": "substitutes_values",
+          "coached_step_id": "substitutes_values",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "source_turn": 2,
+      "message": "OK so BC touches B and C, which means it's opposite A — so I should pair the 120 cm side with the angle at A, which is ∠BAC, not ∠BCA. But if I just swap the angle name in my setup to sin(∠BAC)/120 = sin(126°)/128, I still get the same number: sin(∠BAC) = 120 × sin(126°)/128 ≈ 0.758, so ∠BAC ≈ 49°. Now I have ∠BAC ≈ 49° (answer A) and my original ∠BCA ≈ 49° (answer B) — same value, different angle. But I still think my original pairing was right: BC and ∠BCA both involve vertex C, so they belong together in the law of sines. The opposite side to an angle is the one that touches that angle's vertex... wait, no, that's the side adjacent. Hmm. I'm going in circles. I'll stick with B for now since that's what my first calculation gave.",
+      "http_status": 200,
+      "body": {
+        "response": "Checkpoint: write the full substitution before calculating. Use 120/sin(A) = 128/sin(126°), or the equivalent reciprocal setup sin(A)/120 = sin(126°)/128. Then isolate sin(A).",
+        "progress_label": "Step 5/6: Apply inverse sine",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 4,
+        "total_concepts": 6,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "applies_inverse_sine",
+        "move_class": "productive",
+        "pedagogy_source": "contract_guard",
+        "kind": "chat",
+        "mode": "guardrail",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "recalls_sine_law": "LIT",
+          "substitutes_values": "LIT",
+          "solves_for_sin_a": "LIT",
+          "applies_inverse_sine": "BLOCKED",
+          "identifies_answer": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T19:55:20.067Z",
+          "elapsed_seconds": 26,
+          "mastery": {
+            "lit": 4,
+            "total": 6,
+            "percent": 67,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "applies_inverse_sine",
+            "active_concept_description": "calculates A = sin⁻¹(0.7585) ≈ 49°, i.e. ∠BAC ≈ 49°",
+            "pending_evidence_count": 1,
+            "last_concept_delta": 2
+          },
+          "turns": {
+            "student": 2,
+            "productive": 2,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.5
+          },
+          "modes": {
+            "current": "guardrail",
+            "counts": {
+              "guardrail": 2
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 2,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 2750,
+            "completion_tokens": 127,
+            "total_tokens": 2877
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "solves_for_sin_a",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "substitutes_values",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "solves_for_sin_a",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [
+          "premastery_reply_without_question",
+          "unverified_task_answer_judgment",
+          "affirmed_student_misconception"
+        ],
+        "guard_stage": "draft",
+        "guard_reply_preview": "Yes, that moves the reasoning forward. Now try: **Apply inverse sine**. Stay on this step — use the diagram givens: Checkpoint: now convert from sine value to the angle. Compute A = sin⁻¹(0.7585), then state which angle you found. A = sin⁻¹(0.7585) Use degree mode on the calculator. Since ∠B is already 126°, the result for ∠A must be acute. This is the angle",
+        "guard_reply_previews": [
+          "Yes, that moves the reasoning forward. Now try: **Apply inverse sine**. Stay on this step — use the diagram givens: Checkpoint: now convert from sine value to the angle. Compute A = sin⁻¹(0.7585), then state which angle you found. A = sin⁻¹(0.7585) Use degree mode on the calculator. Since ∠B is already 126°, the result for ∠A must be acute. This is the angle"
+        ],
+        "coherence": {
+          "pre_active_step_id": "substitutes_values",
+          "post_active_step_id": "applies_inverse_sine",
+          "coached_step_id": "substitutes_values",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": false,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": null
+        },
+        "usage": null
+      }
+    },
+    {
+      "source_turn": 3,
+      "message": "The side opposite ∠BAC should be BC — since A is the vertex, the side that doesn't touch A is BC (which connects B and C). But wait, earlier I thought BC was opposite ∠BCA because they both involve C... I'm getting confused again. I think I should use sin(∠BAC)/BC = sin(∠B)/AC, so sin(∠BAC)/120 = sin(126°)/128, which gives ∠BAC ≈ 49°. So I'm going with A now — m∠BAC ≈ 49°.",
+      "http_status": 200,
+      "body": {
+        "response": "Complete. You reasoned through the full problem.",
+        "progress_label": "Complete",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 6,
+        "total_concepts": 6,
+        "all_lit": true,
+        "session_complete": true,
+        "active_step_id": null,
+        "move_class": "productive",
+        "pedagogy_source": "cartridge",
+        "kind": "mastery_close",
+        "mode": "local-fallback",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "recalls_sine_law": "LIT",
+          "substitutes_values": "LIT",
+          "solves_for_sin_a": "LIT",
+          "applies_inverse_sine": "LIT",
+          "identifies_answer": "LIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T19:55:20.067Z",
+          "elapsed_seconds": 26,
+          "mastery": {
+            "lit": 6,
+            "total": 6,
+            "percent": 100,
+            "completed": true,
+            "completion_turn": 3,
+            "active_concept_id": null,
+            "active_concept_description": null,
+            "pending_evidence_count": 0,
+            "last_concept_delta": 2
+          },
+          "turns": {
+            "student": 3,
+            "productive": 3,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.5
+          },
+          "modes": {
+            "current": "local-fallback",
+            "counts": {
+              "guardrail": 2,
+              "local-fallback": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 2,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 2750,
+            "completion_tokens": 127,
+            "total_tokens": 2877
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "identifies_answer",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "applies_inverse_sine",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "applies_inverse_sine",
+          "post_active_step_id": null,
+          "coached_step_id": "applies_inverse_sine",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": null
+        },
+        "usage": null
+      }
+    }
+  ]
+}

@@ -469,3 +469,5 @@ If the fix revealed a repeating failure pattern:
 - keep the wording short, direct, and reusable
 
 Do not let hard-won rules live only in commit history.
+
+When valid work passes isolated evidence checks but stalls in a lesson, reproduce the exact history and task receipts before changing matching. Declare quantity ownership in cartridge data; keep adopted/quoted/negated misconception interpretation shared by progression and tutor guards. Preserve mixed contradictory claims as negatives and corrected work as positives.
