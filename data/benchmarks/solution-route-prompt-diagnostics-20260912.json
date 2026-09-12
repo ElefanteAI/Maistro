@@ -1,0 +1,168 @@
+{
+  "kind": "controlled_prompt_diagnostics_not_persona_acceptance",
+  "source_lesson": "data/benchmarks/lessons/s3q02_challenger_2026-09-12T20-44-22-652Z.json",
+  "full_prompt_observation": {
+    "runtime_commit": "93fb2a0",
+    "prompt_tokens": 1187,
+    "result": "Forced separate-square expansion; reproduced directly with the same prompt-token count as live."
+  },
+  "probes": [
+    {
+      "kind": "reconstructed_prompt_probe_not_live_pipeline_proof",
+      "at": "2026-09-12T20:49:26.899Z",
+      "request": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are MAESTRO, a helpful mathematics tutor. Respond in English to the learner's actual question, using at most 70 words and plain Unicode mathematics.\nSource problem: (4x - 1)² × (3x - 2)². Find its expanded equivalent.\nThe learner has already provided a mathematically verified intermediate: (12x² - 11x + 2)². Their chosen method is multiply the binomials, then square. It is valid because a²b² = (ab)².\nExplain that the other method is not required or inherently better. Continue with the learner's chosen method: the next work is expanding their squared trinomial. Do not ask them to rederive the verified intermediate or to switch methods. Do not supply the missing expansion or final answer. Ask one useful next question only after answering their concern. Do not ask for a self-report of understanding."
+          },
+          {
+            "role": "assistant",
+            "content": "Welcome! Here is the problem we're solving today:\n\nLet's start: What is (4x − 1)² expanded?"
+          },
+          {
+            "role": "user",
+            "content": "I'd rather combine them first — since a²b² = (ab)², I can do [(4x-1)(3x-2)]² = (12x² - 11x + 2)² and expand that. Why do we need to expand each square individually? Isn't that just extra work?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 900,
+        "reasoning_effort": "none"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "chatcmpl-926",
+          "object": "chat.completion",
+          "created": 1789246166,
+          "model": "gemma4:e2b-it-qat",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "That method is perfectly valid. We will proceed by expanding the squared trinomial.\n\nWhat is the next step in expanding $(12x^2 - 11x + 2)^2$?"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 307,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 42,
+            "total_tokens": 349
+          }
+        }
+      }
+    },
+    {
+      "kind": "reconstructed_prompt_probe_not_live_pipeline_proof",
+      "at": "2026-09-12T20:51:11.237Z",
+      "request": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a helpful mathematics tutor. Answer the learner's actual question in at most 70 words.\nSOURCE EXPRESSION: (4*x-1)^2*(3*x-2)^2\nCHOSEN METHOD: Multiply the binomials, then square\nVERIFIED ROUTE WORK: expanded_square: verified; expanded: missing.\nTEACHING REFERENCE: The chosen method is valid because a²b² = (ab)². Expanding the two squares separately is not required or inherently better; comparing the number of products is a legitimate way to choose a method.\nCURRENT TASK: Continue from the student's already-verified squared trinomial. Expand that square using the three squared terms and the three paired cross-products; retain the signs. Do not ask to expand the original binomials separately.\nThis task supersedes earlier tutor requests for another method. Use the verified intermediate already supplied, without asking for it again. Explain the learner's concern before asking one useful next question. Do not require a self-report of understanding. Do not supply missing results or the final answer, and do not praise unverified calculations. Write plain Unicode math, with no dollar signs, backslashes, LaTeX or internal field names."
+          },
+          {
+            "role": "assistant",
+            "content": "Welcome! Here is the problem we're solving today:\n\nLet's start: What is (4x − 1)² expanded?"
+          },
+          {
+            "role": "user",
+            "content": "I'd rather combine them first — since a²b² = (ab)², I can do [(4x-1)(3x-2)]² = (12x² - 11x + 2)² and expand that. Why do we need to expand each square individually? Isn't that just extra work?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 900,
+        "reasoning_effort": "none"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "chatcmpl-756",
+          "object": "chat.completion",
+          "created": 1789246271,
+          "model": "gemma4:e2b-it-qat",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "Combining them first is a valid approach, but expanding each square individually is a good way to practice the distributive property and correctly identify all the resulting terms.\n\nNow, expand (4x - 1)² using the formula (a - b)² = a² - 2ab + b²."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 385,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 60,
+            "total_tokens": 445
+          }
+        }
+      }
+    },
+    {
+      "kind": "reconstructed_prompt_probe_not_live_pipeline_proof",
+      "at": "2026-09-12T20:51:48.901Z",
+      "request": {
+        "model": "gemma4:e2b-it-qat",
+        "messages": [
+          {
+            "role": "system",
+            "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a helpful mathematics tutor. Answer the learner's actual question in at most 70 words.\nSOURCE EXPRESSION: (4*x-1)^2*(3*x-2)^2\nCHOSEN METHOD: Multiply the binomials, then square\nVERIFIED ROUTE WORK: ((4x-1)(3x-2))^2 = (12x^2 - 11x + 2)^2. This is the learner's already-checked intermediate, not work to repeat.\nTEACHING REFERENCE: The chosen method is valid because a²b² = (ab)². Expanding the two squares separately is not required or inherently better; comparing the number of products is a legitimate way to choose a method.\nCURRENT TASK: Continue from the student's already-verified squared trinomial. Expand that square using the three squared terms and the three paired cross-products; retain the signs. Do not ask to expand the original binomials separately.\nThis task supersedes earlier tutor requests for another method. Use the verified intermediate already supplied, without asking for it again. Explain the learner's concern before asking one useful next question. Do not require a self-report of understanding. Do not supply missing results or the final answer, and do not praise unverified calculations. Write plain Unicode math, with no dollar signs, backslashes, LaTeX or internal field names."
+          },
+          {
+            "role": "assistant",
+            "content": "Welcome! Here is the problem we're solving today:\n\nLet's start: What is (4x − 1)² expanded?"
+          },
+          {
+            "role": "user",
+            "content": "I'd rather combine them first — since a²b² = (ab)², I can do [(4x-1)(3x-2)]² = (12x² - 11x + 2)² and expand that. Why do we need to expand each square individually? Isn't that just extra work?"
+          }
+        ],
+        "temperature": 0.4,
+        "max_tokens": 900,
+        "reasoning_effort": "none"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "chatcmpl-414",
+          "object": "chat.completion",
+          "created": 1789246308,
+          "model": "gemma4:e2b-it-qat",
+          "system_fingerprint": "fp_ollama",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "That is a valid approach! You can certainly expand the two squares separately and then multiply the results. However, expanding the product of the binomials first, as you suggested, is often more direct in this case.\n\nNow, let's expand (12x² - 11x + 2)² by using the formula for squaring a trinomial: $(a+b+c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$."
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 421,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens": 108,
+            "total_tokens": 529
+          }
+        }
+      }
+    }
+  ],
+  "interpretation": "Shortness alone was insufficient. The compact parameterized prompt still failed until it included the structurally verified learner intermediate. The final direct probe followed the chosen route but used LaTeX; actual delivery guards and a fresh lesson remain required. Not evidence of universal model capability."
+}

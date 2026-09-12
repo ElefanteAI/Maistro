@@ -26,6 +26,10 @@
         "en": "Your alternative method is valid, and your expanded result matches your choice. Multiplying the binomials first and then squaring works because a²b² = (ab)². Expanding each square first is another valid way to organize the same products; it is not required. This problem is solved.",
         "fr": "Ta méthode alternative est valide et ton développement correspond à ton choix. Multiplier les binômes puis élever le produit au carré fonctionne parce que a²b² = (ab)². Développer chaque carré d’abord est une autre façon valide d’organiser les mêmes produits; ce n’est pas obligatoire. Le problème est résolu."
       },
+      "teaching_explanation": {
+        "en": "The chosen method is valid because a²b² = (ab)². Expanding the two squares separately is not required or inherently better; comparing the number of products is a legitimate way to choose a method.",
+        "fr": "La méthode choisie est valide car a²b² = (ab)². Développer les deux carrés séparément n’est ni obligatoire ni forcément mieux; comparer le nombre de produits est une façon légitime de choisir une méthode."
+      },
       "source_expression": "(4*x-1)^2*(3*x-2)^2",
       "variables": [
         "x"
@@ -37,7 +41,11 @@
           "variables": [
             "x"
           ],
-          "required_form": "expanded_square"
+          "required_form": "expanded_square",
+          "teaching_prompt": {
+            "en": "Multiply the original binomials and keep their product inside the outer square.",
+            "fr": "Multiplie les binômes initiaux et conserve leur produit à l’intérieur du carré."
+          }
         },
         {
           "type": "expression_equivalence",
@@ -45,7 +53,11 @@
           "variables": [
             "x"
           ],
-          "required_form": "expanded"
+          "required_form": "expanded",
+          "teaching_prompt": {
+            "en": "Continue from the student's already-verified squared trinomial. Expand that square using the three squared terms and the three paired cross-products; retain the signs. Do not ask to expand the original binomials separately.",
+            "fr": "Pars du carré du trinôme déjà vérifié de l’élève. Développe ce carré avec les trois termes carrés et les trois produits croisés doublés, en conservant les signes. Ne redemande pas de développer séparément les binômes initiaux."
+          }
         }
       ]
     }

@@ -97,7 +97,9 @@ const supportedPrompt = buildTutorPrompt(cart, routeSession, 'en', 'expands_seco
   latestMessage: 'Could I use [(4x-1)(3x-2)]² = (12x²-11x+2)² instead? Why is the other method better?',
 });
 assert.match(supportedPrompt, /VERIFIED ROUTE WORK/);
-assert.match(supportedPrompt, /"next_required_form":"expanded"/);
+assert.match(supportedPrompt, /VERIFIED ROUTE WORK:.*12x/);
+assert.match(supportedPrompt, /CURRENT TASK: Continue from the student's already-verified squared trinomial/);
+assert.ok(supportedPrompt.length < 1700, 'verified route uses one compact task, not the competing full prompt');
 assert.doesNotMatch(supportedPrompt, /SOURCE-BACKED OPERATIONS|CLARIFY YOUR OWN QUESTION/);
 assert.ok(!supportedPrompt.includes(cart.concepts.expands_second_square.formula_explanation.en), 'canonical hint must not compete with verified route teaching');
 const unsupportedPrompt = buildTutorPrompt(cart, routeSession, 'en', 'expands_second_square', {
