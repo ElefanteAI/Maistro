@@ -805,6 +805,7 @@ function applySessionIdentity(session, { sessionId, cartridgeId, studentId = nul
 }
 
 function getActiveConceptInfo(session, cart, locale = DEFAULT_LOCALE) {
+  if (acceptedSolutionCompletion(cart, session)) return { id: null, description: null };
   const order = cart.concept_order || Object.keys(cart.concepts || {});
   const activeId = order.find(id => session.conceptStates[id] === 'BLOCKED') || null;
   if (!activeId) return { id: null, description: null };

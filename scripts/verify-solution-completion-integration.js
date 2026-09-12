@@ -7,6 +7,8 @@ import { buildTurnBundle } from '../lib/turn-bundle.js';
 import { buildSessionAnalytics, buildSessionInsightSnapshot } from '../lib/session-analytics.js';
 import { shapeStudentTurnResponse } from '../lib/student-api.js';
 import { compileCartridge } from '../lib/cartridge-compiler.js';
+import { buildTutorPrompt } from '../lib/tutor-prompt.js';
+import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 
 const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
 const message = '(4x-1)(3x-2) = 12x^2-11x+2. (12x^2-11x+2)^2 = 144x^4-264x^3+169x^2-44x+4. My answer is B.';
@@ -23,6 +25,7 @@ assert.deepEqual(defaultInputAffordances('en', cart, session), []);
 
 const analytics = (state, source) => buildSessionAnalytics(state, {
   cart: source, litCount: state.litCount, totalConcepts: state.totalConcepts,
+  activeConcept: { id: 'stale_method', description: 'Unperformed method' }, pendingEvidenceCount: 4,
 });
 const payload = buildTurnBundle({
   cart, session, locale: 'en', visibleReply: cart.solution_routes[0].completion_explanation.en,
@@ -35,6 +38,8 @@ assert.equal(payload.active_step_id, null);
 assert.equal(payload._bundle.newlyMastered, false);
 assert.equal(payload.coherence.reply_step_aligned, true);
 assert.equal(payload.analytics.mastery.completed, false);
+assert.equal(payload.analytics.mastery.active_concept_id, null, 'completed route must suppress stale method focus');
+assert.equal(payload.analytics.mastery.pending_evidence_count, 0);
 assert.equal(payload.analytics.solution.completed, true);
 assert.equal(payload.analytics.solution.unassessed_concepts.length, cart.concept_order.length);
 const studentPayload = shapeStudentTurnResponse(payload);
@@ -51,6 +56,8 @@ const snapshot = buildSessionInsightSnapshot(session, {
 assert.equal(snapshot.session_complete, true);
 assert.equal(snapshot.mastery_summary.completed, false);
 assert.ok(snapshot.solution_completion);
+assert.ok(!JSON.stringify(snapshot).includes(message), 'counter-only export must not retain learner proof text');
+assert.ok(!JSON.stringify(snapshot.solution_completion).includes('prior_assistant_messages'));
 const restored = buildInitialSession(cart);
 restored.history = [];
 restored.solutionCompletion = JSON.parse(JSON.stringify(snapshot.solution_completion));
@@ -70,4 +77,19 @@ const legacySession = buildInitialSession(legacy);
 assert.equal(acceptedSolutionCompletion(legacy, legacySession), null);
 assert.equal(getNextBlockedConcept(legacy, legacySession)[0], legacy.concept_order[0]);
 assert.ok(defaultInputAffordances('en', legacy, legacySession).length);
+const prompt = buildTutorPrompt(cart, buildInitialSession(cart), 'en', 'expands_second_square');
+const routeContext = prompt.split('DECLARED SOLUTION ROUTES (')[1].split('END DECLARED SOLUTION ROUTES')[0];
+assert.match(routeContext, /Multiply the binomials, then square/);
+assert.match(routeContext, /Follow the learner/);
+assert.ok(!routeContext.includes(cart.solution_routes[0].evidence_requirements[0].expected), 'route context must not add expected answers');
+assert.doesNotMatch(routeContext, /option B|144/);
+const legacyPrompt = buildTutorPrompt(legacy, legacySession, 'en', 'expands_second_square');
+assert.doesNotMatch(legacyPrompt, /DECLARED SOLUTION ROUTES/);
+assert.match(legacyPrompt, /Stay on the CURRENT STEP only/);
+const routeReply = 'That product-then-square route is valid. What quadratic do you get inside the outer square?';
+const routeGuard = evaluateTutorReply(routeReply, {
+  cart, session: buildInitialSession(cart), activeStepId: 'expands_second_square',
+  studentMessage: 'Can I multiply the binomials first and then square?', locale: 'en', requireActiveQuestion: true,
+});
+assert.equal(routeGuard.allow, true, JSON.stringify(routeGuard.failures));
 console.log('SOLUTION COMPLETION INTEGRATION: GREEN (pre-emit, commit, API, analytics, export/resume, changed source, default compatibility)');

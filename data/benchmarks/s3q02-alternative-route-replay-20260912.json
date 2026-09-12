@@ -1,0 +1,100 @@
+{
+  "kind": "controlled_replay_not_fresh_persona",
+  "timestamp": "2026-09-12T20:34:14.68Z",
+  "commit": "5c028f5",
+  "runtime_sha256": "eb2dc3dd5865ce20f626c045803770f685ca534b1891402d3f98f0adcf014b20",
+  "source": "data/benchmarks/lessons/s3q02_challenger_2026-09-12T19-56-23-394Z.json",
+  "source_turns": [
+    1,
+    2
+  ],
+  "session_id": "controlled-ownership-1789245177396",
+  "cartridge_id": "s3q02",
+  "observations": {
+    "http_statuses": [
+      200,
+      200
+    ],
+    "first_reply": "Expanding them separately is a valid strategy. If you expand both squares first, what is the result of expanding (3x − 2)²?",
+    "completion_reply": "Your alternative method is valid, and your expanded result matches your choice. Multiplying the binomials first and then squaring works because a²b² = (ab)². Expanding each square first is another valid way to organize the same products; it is not required. This problem is solved.",
+    "session_complete": true,
+    "all_lit": false,
+    "lit_count": 4,
+    "total_concepts": 9,
+    "active_step_id": null
+  },
+  "export_analytics": {
+    "solution": {
+      "completed": true,
+      "route_id": "product_then_square",
+      "completion_turn": 2,
+      "unassessed_concepts": [
+        "distributes_negative_term",
+        "distributes_constant_term",
+        "collects_x3_terms",
+        "collects_like_terms",
+        "identifies_answer"
+      ]
+    },
+    "started_at": "2026-09-12T20:32:57.495Z",
+    "elapsed_seconds": 77,
+    "mastery": {
+      "lit": 4,
+      "total": 9,
+      "percent": 44,
+      "completed": false,
+      "completion_turn": null,
+      "active_concept_id": "distributes_negative_term",
+      "active_concept_description": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x",
+      "pending_evidence_count": 4,
+      "last_concept_delta": 2
+    },
+    "turns": {
+      "student": 2,
+      "productive": 2,
+      "idle": 0,
+      "idle_ratio": 0,
+      "current_idle_streak": 0,
+      "max_idle_streak": 0,
+      "turns_per_lit_concept": 0.5
+    },
+    "modes": {
+      "current": "local-fallback",
+      "counts": {
+        "ollama": 1,
+        "local-fallback": 1
+      }
+    },
+    "interventions": {
+      "misconceptions": 0,
+      "tutor_uncertainty": 0,
+      "tutor_uncertainty_streak": 0,
+      "scaffolds": 0,
+      "scaffold_max_tier": 0,
+      "engagement_triggers": 0
+    },
+    "quality": {
+      "concepts_per_turn": 2,
+      "tutor_question_ratio": 0.5,
+      "desync_events": 0,
+      "leakage_redactions": 0,
+      "idle_ratio_status": "pass",
+      "max_idle_streak_status": "pass"
+    },
+    "usage_totals": {
+      "prompt_tokens": 1300,
+      "completion_tokens": 30,
+      "total_tokens": 1330
+    },
+    "last_turn_flags": {
+      "desync": false,
+      "scaffold_level": null
+    }
+  },
+  "verdict": "TARGETED_COMPLETION_PASS_NOT_LESSON_ACCEPTANCE",
+  "remaining": [
+    "T1 still directs the preferred route instead of responding to proposed alternative.",
+    "Tutor analytics retains a stale active method despite solved status.",
+    "Exported receipt contains proof message text, contradicting counter-only persistence; replace durable receipt with text-free source-bound outcome."
+  ]
+}

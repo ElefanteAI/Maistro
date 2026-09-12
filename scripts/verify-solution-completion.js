@@ -4,6 +4,7 @@ import {
   assessSolutionCompletion,
   acceptedSolutionCompletion,
   isLessonComplete,
+  snapshotSolutionCompletion,
   solutionCompletionContractError,
 } from '../lib/solution-completion.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
@@ -141,10 +142,29 @@ check('receipt validates after current learner turn is emitted', () => {
   assert.equal(session.litCount, 0);
 });
 
-check('receipt proof survives JSON roundtrip and resume with empty history', () => {
-  const session = clone({ ...buildInitialSession(cart), history: [], solutionCompletion: observedReceipt });
+let compactSnapshot;
+check('compact outcome survives JSON roundtrip and resume with empty history', () => {
+  compactSnapshot = snapshotSolutionCompletion(cart, {
+    ...buildInitialSession(cart), history: [], solutionCompletion: observedReceipt,
+  });
+  const session = clone({ ...buildInitialSession(cart), history: [], solutionCompletion: compactSnapshot });
   assert.ok(acceptedSolutionCompletion(cart, session));
   assert.equal(isLessonComplete(cart, session), true);
+});
+
+check('compact outcome contains hashes and route facts but no transcript text', () => {
+  const serialized = JSON.stringify(compactSnapshot);
+  assert.ok(compactSnapshot.proof_sha256);
+  assert.deepEqual(compactSnapshot.requirements.map(item => item.required_form), ['expanded_square', 'expanded']);
+  assert.ok(!serialized.includes(t1));
+  assert.ok(!serialized.includes(t2));
+  assert.ok(!serialized.includes(initialTutor));
+  assert.ok(!/"(?:message|prior_assistant_messages)"/.test(serialized));
+});
+
+check('snapshotting an accepted compact outcome remains compact and deterministic', () => {
+  const second = snapshotSolutionCompletion(cart, { history: [], solutionCompletion: clone(compactSnapshot) });
+  assert.deepEqual(second, compactSnapshot);
 });
 
 check('historical intermediate and current final proof may compose', () => {
@@ -182,7 +202,7 @@ check('durable receipt remains valid after resume adds unrelated new turns', () 
     { role: 'assistant', content: 'Welcome back. What would you like to review?' },
     { role: 'user', content: 'Can you explain the vocabulary?' },
   ];
-  assert.ok(acceptedSolutionCompletion(cart, { history, solutionCompletion: clone(observedReceipt) }));
+  assert.ok(acceptedSolutionCompletion(cart, { history, solutionCompletion: clone(compactSnapshot) }));
 });
 
 console.log('\n3. NEGATIVE PROOF BOUNDARIES');
@@ -239,6 +259,18 @@ for (const [name, mutateCart, mutateReceipt] of [
 check('conflicting live history invalidates an otherwise intact receipt', () => {
   const history = [...observedPrefix(), { role: 'user', content: 'Option A.' }];
   assert.equal(acceptedSolutionCompletion(cart, { history, solutionCompletion: observedReceipt }), null);
+});
+
+check('compact outcome is invalid after its original problem changes', () => {
+  const changed = clone(cart);
+  changed.problem_text.fr += ' altéré';
+  assert.equal(acceptedSolutionCompletion(changed, { history: [], solutionCompletion: compactSnapshot }), null);
+});
+
+check('tampered compact route facts fail closed', () => {
+  const changed = clone(compactSnapshot);
+  changed.requirements[0].required_form = 'expanded';
+  assert.equal(acceptedSolutionCompletion(cart, { history: [], solutionCompletion: changed }), null);
 });
 
 console.log('\n5. TRANSFER AND DEFAULT COMPATIBILITY');
