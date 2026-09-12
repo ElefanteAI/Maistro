@@ -58,9 +58,9 @@ check('empty replies remain invalid even without a question requirement', () => 
   assert.notEqual(emit('   ').visibleReply.trim(), '');
 });
 console.log(`CLARIFICATION DELIVERY: GREEN (${checks} checks; unchanged session on every path)`);
-// Keep the discovered, pre-existing downstream gap visible rather than
-// silently turning it into a passing active-step-only assertion.
+// Preserve the original future-result counterexample, now repaired by the
+// same source-owned numeric disclosure boundary used outside clarification.
 const futureDisclosure = 'The height is 20.68 cm. Use it in the area formula.';
-const baselineAllowsFuture = emit(futureDisclosure, false).visibleReply === futureDisclosure;
-const currentAllowsFuture = emit(futureDisclosure, true).visibleReply === futureDisclosure;
-console.log(`KNOWN FAILURE: future result disclosure at an earlier graph step: baseline=${baselineAllowsFuture}, current=${currentAllowsFuture}. Not a qualification pass.`);
+assert.notEqual(emit(futureDisclosure, false).visibleReply, futureDisclosure);
+assert.notEqual(emit(futureDisclosure, true).visibleReply, futureDisclosure);
+console.log('Future named-result disclosure is rejected on both ordinary and clarification delivery.');

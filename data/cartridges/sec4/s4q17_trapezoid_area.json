@@ -399,6 +399,7 @@
       "numeric_validation": {
         "expected": 70.45,
         "tolerance": 0.5,
+        "required_keywords": { "en": ["BC"], "fr": ["BC"] },
         "feedback_if_wrong": "BC = 86 × sin(55°) ≈ 70.45 cm.",
         "reject_bands": [
           {
@@ -486,6 +487,7 @@
       "numeric_validation": {
         "expected": 49.33,
         "tolerance": 0.5,
+        "required_keywords": { "en": ["AB"], "fr": ["AB"] },
         "feedback_if_wrong": "AB = 86 × cos(55°) ≈ 49.33 cm."
       },
       "formula_explanation": {
@@ -545,7 +547,9 @@
             ],
             "angles": [
               "D",
-              "d"
+              "d",
+              "ADB",
+              "BDA"
             ]
           },
           {
@@ -554,7 +558,10 @@
               "AD"
             ],
             "angles": [
-              "135"
+              "135",
+              "B",
+              "ABD",
+              "DBA"
             ]
           }
         ]
@@ -614,8 +621,8 @@
         "expected": 0.4778,
         "tolerance": 0.005,
         "required_keywords": {
-          "en": ["sin(D)", "sin D"],
-          "fr": ["sin(D)", "sin D"]
+          "en": ["sin(D)", "sin D", "sin(ADB)", "sin ADB", "sin(∠ADB)", "sin ∠ADB", "sin(BDA)", "sin BDA", "sin(∠BDA)", "sin ∠BDA"],
+          "fr": ["sin(D)", "sin D", "sin(ADB)", "sin ADB", "sin(∠ADB)", "sin ∠ADB", "sin(BDA)", "sin BDA", "sin(∠BDA)", "sin ∠BDA"]
         },
         "feedback_if_wrong": "Use the sine law with AB opposite angle D and AD = 73 opposite 135°: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
         "reject_bands": [
@@ -723,11 +730,19 @@
         "required_keywords": {
           "en": [
             "D",
-            "angle D"
+            "angle D",
+            "ADB",
+            "angle ADB",
+            "BDA",
+            "angle BDA"
           ],
           "fr": [
             "D",
-            "angle D"
+            "angle D",
+            "ADB",
+            "angle ADB",
+            "BDA",
+            "angle BDA"
           ]
         }
       },
@@ -963,6 +978,10 @@
       "numeric_validation": {
         "expected": 20.68,
         "tolerance": 0.3,
+        "required_keywords": {
+          "en": ["height", "trapezoid height", "h"],
+          "fr": ["hauteur", "hauteur du trapèze", "h"]
+        },
         "feedback_if_wrong": "AB is perpendicular to the parallel bases, and angle ABD = 135°, so BD makes a 45° acute angle with the bases. Therefore sin(45°) = h/BD and h = 29.25 × sin(45°) ≈ 20.68 cm."
       },
       "misconceptions": {
@@ -1078,6 +1097,10 @@
       "numeric_validation": {
         "expected": 1659.15,
         "tolerance": 10,
+        "required_keywords": {
+          "en": ["area", "area of trapezoid BCED"],
+          "fr": ["aire", "aire du trapèze BCED"]
+        },
         "feedback_if_wrong": "From the marked geometry, h = BD × sin(45°) ≈ 20.68 cm. Using unrounded BC and h, Area = (70.4471 + 90) × 20.6815 / 2 ≈ 1659.15 cm²."
       },
       "formula_explanation": {

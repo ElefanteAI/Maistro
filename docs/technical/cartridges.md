@@ -163,6 +163,10 @@ Normal LLM replies cannot authorize evidence or graph changes. Explicit structur
 
 Author declarative specs; extend lib/ parsers, not per-cartridge keyword bloat for core procedures. Numeric tolerances tight; setup evidence separate from result.
 
+For geometric quantities, declare actual source identities, including reversed ray order for the same angle; sharing the middle letter alone does not make two angles identical. Explicit numeric owners also allow future-result disclosure screening without requiring praise language. Adding ownership to an existing unlabelled result changes evidence eligibility and needs saved-history verification, not just a guard test.
+
+The numeric assertion handoff retains directly contiguous line-leading `=`/`≈` calculations attached to a declared quantity. Blank lines, prose and questions remain boundaries. Newly joined chains are checked before task partition flattens their layout: bounded literal degree-based trigonometric substitutions feed the existing safe whole-expression evaluator; unsupported symbolic work is not silently discarded as proof. This is bounded numeric evidence support, not a general mathematical-reasoning verifier or a certification of legacy same-line handling.
+
 The generated capability matrix lives at `docs/generated/capability-coverage.md` with a full-fidelity JSON companion. It records validator, accepted positive evidence, negative behavior, contradiction and equivalent-form handling, boundary/tolerance behavior, reply guards, dependents, and deterministic/behavioral status for every concept.
 
 The executable L1 gate lives at `scripts/verify-l1-certification.js`, with generated JSON and Markdown evidence under `docs/generated/l1-certification.*`. It exercises two authored accepted forms and an unrelated negative in both locales for every concept, plus keyword, numeric, and regex boundaries and one contradictory final answer per cartridge. Run `npm run verify:l1`; regenerate intentional evidence changes with `npm run write:l1`.

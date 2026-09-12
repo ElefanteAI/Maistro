@@ -17,6 +17,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Recorded-work recovery and test evidence
 
+- Preserve source-declared angle identities and contiguous, owned multiline numeric work through evidence/task partition. Validate supported complete numerical chains before flattening them; keep wrong operations, copied work, unrelated rays and negated results negative. Ordinary legacy chains remain a separate coverage boundary.
+- Screen source-owned future numeric results even without a praise phrase, preserving earned values and incidental/source-data controls. This closes a known disclosure gap independently of optional-question formatting; broader content validation remains separately tested.
 - Prioritize relevant source-authored explanations when the learner requests support, retaining misconception and chosen-route precedence. Align delivery so such explanations need not append a compulsory question; retain mathematics/evidence checks and explicitly reject empty replies.
 - Supply the source-grounded trapezoid height relationship through existing cartridge clarification context when the learner asks about height, including why BD rather than AD is the projected segment. This does not force the learner back to the graph's current method step.
 - Preserve labelled angle-D work using the existing cartridge quantity-ownership contract; remove method-only prohibitions that rejected a valid angle-sum route. Exact-history tests preserve wrong-work and quotation negatives; an unquoted-attribution limitation remains explicitly reported.
