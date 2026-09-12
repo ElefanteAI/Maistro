@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.8.0",
+  "cartridge_version": "6.9.0",
   "question_id": "s4q17",
   "question_type": "geometry",
   "question_title": {
@@ -15,6 +15,37 @@
     "fr": "Utilise la trigonométrie dans le triangle rectangle ABC pour trouver BC et AB, puis la loi des sinus dans le triangle ABD pour trouver BD. Puisque AB est perpendiculaire aux bases parallèles et que l’angle ABD mesure 135°, BD forme un angle aigu de 45° avec les bases; sa composante perpendiculaire est donc la hauteur du trapèze. Termine avec la formule de l’aire du trapèze."
   },
   "final_answer": "≈ 1659.15 cm²",
+  "solution_routes": [
+    {
+      "id": "source_owned_numeric_solution",
+      "label": {
+        "en": "Find the area using a valid route",
+        "fr": "Trouver l’aire par une démarche valide"
+      },
+      "completion_explanation": {
+        "en": "Your values for BD and the perpendicular height give a trapezoid area of about 1660 cm². The height is the perpendicular component of BD, so using BD × sin(45°) is appropriate. This completes the problem.",
+        "fr": "Tes valeurs de BD et de la hauteur perpendiculaire donnent une aire du trapèze d’environ 1 660 cm². La hauteur est la composante perpendiculaire de BD; l’utilisation de BD × sin(45°) est donc appropriée. Le problème est terminé."
+      },
+      "evidence_requirements": [
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_bd",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_height",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "computes_area",
+          "required_form": "numeric_result",
+          "required_current": true
+        }
+      ]
+    }
+  ],
   "solution_path": [
     {
       "en": "Step 1: In right triangle ABC, AC = 86 and angle BAC = 55°.",
@@ -1097,6 +1128,7 @@
       "numeric_validation": {
         "expected": 1659.15,
         "tolerance": 10,
+        "continuation_aliases": ["A"],
         "required_keywords": {
           "en": ["area", "area of trapezoid BCED"],
           "fr": ["aire", "aire du trapèze BCED"]

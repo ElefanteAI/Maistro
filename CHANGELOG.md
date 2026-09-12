@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Source-owned numeric solution completion
+
+- Extend the existing opt-in solution receipt to source-declared numeric results, retaining independent intermediates and a current final result without granting unused method mastery. Add Q17's BD/height/area declaration; preserve algebraic routes and existing snapshot/provenance boundaries.
+- Bind symbolic calculation continuations only beneath a declared quantity heading. Keep copied, conflicting and checkably false work ineligible, even when a later number is correct. Source/validator changes invalidate completion. Numeric result proof is not a claim that every derivation or named method was demonstrated.
+
 ### Tutor evidence debrief
 
 - Build the Tutor Lens and exported debrief from existing concept/support events: recorded evidence, logged assistance, subsequent evidence turns and suggested independent in-class checks. Preserve unassessed methods and interpretation uncertainty; absent support logs do not prove independence and later success does not prove causality. Reuse existing storage without retaining raw learner messages.
