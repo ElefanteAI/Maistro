@@ -1,0 +1,95 @@
+{
+  "schema": "maestro-hermes-lesson-v1",
+  "question_id": "s4q06",
+  "cartridge_id": "s4q06",
+  "persona": "misconception",
+  "locale": "en",
+  "started_at": "2026-09-11T23:04:57.414Z",
+  "finished_at": "2026-09-11T23:07:27.228Z",
+  "duration_ms": 149813,
+  "maestro": {
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local",
+    "base_url": "http://127.0.0.1:3011"
+  },
+  "learner_generator": {
+    "engine": "hermes",
+    "model": "upstage/solar-pro4:free",
+    "saw_solution": false,
+    "scripted_replies": false
+  },
+  "cartridge": {
+    "path": "data/cartridges/sec4/s4q06_sine_law.json",
+    "sha256": "c43dd9c400cdc7fc485f06e607fa38a1d270398d83b2fb9cf364187a3b6fe47c",
+    "concept_count": 6
+  },
+  "session_id": "hermes-s4q06-misconception-1789167897415",
+  "concepts_lit": 6,
+  "completed": true,
+  "turn_count": 2,
+  "errors": [],
+  "turns": [
+    {
+      "n": 1,
+      "learner": "I used the sine rule: sin(BCA) = (BC/AC) · sin(B) = (120/128) · sin(126°). Sin(126°) = sin(54°) ≈ 0.809, so sin(BCA) ≈ 0.9375 · 0.809 ≈ 0.758, giving BCA ≈ 49°. Then BAC = 180° − 126° − 49° = 5°, so I think the answer is C.",
+      "tutor": "Yes, that moves the reasoning forward.\n\nNow try: **Substitutes values**.\n\nStay on this step — use the diagram givens:\n\nCheckpoint: write the full substitution before calculating. Use 120/sin(A) = 128/sin(126°), or the equivalent reciprocal setup sin(A)/120 = sin(126°)/128. Then isolate sin(A).\n\n120/sin(A) = 128/sin(126°)\n\nIsolate sin(A):\nsin(A) = 120 × sin(126°) / 128",
+      "http": 200,
+      "retries_after_recoverable_503": 0,
+      "lit_before": 0,
+      "lit_after": 2,
+      "graph_advanced": true,
+      "total_concepts": 6,
+      "concept_states": {
+        "understands_goal": "LIT",
+        "recalls_sine_law": "LIT",
+        "substitutes_values": "BLOCKED",
+        "solves_for_sin_a": "UNLIT",
+        "applies_inverse_sine": "UNLIT",
+        "identifies_answer": "UNLIT"
+      },
+      "active_step_id": "substitutes_values",
+      "progress_label": "Step 3/6: Substitutes values",
+      "move_class": "productive",
+      "mode": "local-fallback",
+      "pedagogy_source": "cartridge",
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "session_complete": false,
+      "all_lit": false,
+      "usage": null
+    },
+    {
+      "n": 2,
+      "learner": "Substituting: sin(A) = 120 × sin(126°) / 128. sin(126°) = sin(54°) ≈ 0.809, so sin(A) ≈ 120 × 0.809 / 128 ≈ 97.08 / 128 ≈ 0.758, giving A ≈ 49°. So m∠BAC ≈ 49°, which means A is the answer.",
+      "tutor": "Complete. You reasoned through the full problem.",
+      "http": 200,
+      "retries_after_recoverable_503": 0,
+      "lit_before": 2,
+      "lit_after": 6,
+      "graph_advanced": true,
+      "total_concepts": 6,
+      "concept_states": {
+        "understands_goal": "LIT",
+        "recalls_sine_law": "LIT",
+        "substitutes_values": "LIT",
+        "solves_for_sin_a": "LIT",
+        "applies_inverse_sine": "LIT",
+        "identifies_answer": "LIT"
+      },
+      "active_step_id": null,
+      "progress_label": "Complete",
+      "move_class": "productive",
+      "mode": "local-fallback",
+      "pedagogy_source": "cartridge",
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "session_complete": true,
+      "all_lit": true,
+      "usage": null
+    }
+  ]
+}

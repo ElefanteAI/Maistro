@@ -8,22 +8,35 @@
  *
  * This guard enforces exactly that separation:
  *   - the candidate is pinned to one immutable digest + inference settings;
- *   - the locally installed model still matches that digest (when Ollama is up);
+ *   - qualification artifacts match that digest and the current build;
  *   - while qualification is incomplete, the candidate must NOT have been pushed
  *     into the shipping plane;
  *   - once qualification is claimed, it must be backed by a real artifact, a
- *     non-NOT_RUN core gate, >0 interactions, and the 12 scoped lessons.
+ *     passing core gate, preserved results, and 12 distinct assessed lessons.
  *
  * Complements scripts/verify-model-identity.js, which guards the *shipping*
  * plane. This one guards the *candidate* plane.
  */
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const readJson = p => JSON.parse(readFileSync(join(root, p), 'utf8'));
+const sha256 = p => createHash('sha256').update(readFileSync(p)).digest('hex');
+function evidencePath(value) {
+  assert.ok(typeof value === 'string' && value, 'evidence path is required');
+  const full = resolve(root, value);
+  const rel = relative(root, full);
+  assert.ok(rel && !isAbsolute(rel) && rel !== '..' && !rel.startsWith('..\\') && !rel.startsWith('../'),
+    'evidence must stay inside the repository');
+  assert.ok(existsSync(full), `missing evidence: ${value}`);
+  return full;
+}
+const canonicalPersona = p => ({ steady: 'normal', low_engagement: 'lazy' }[p] || p);
 
 const doc = readJson('data/benchmarks/demo-candidate.json');
 const c = doc.candidate;
@@ -47,6 +60,8 @@ ok(`inference settings pinned (reasoning_effort=${c.inference_settings.reasoning
 assert.deepEqual([...c.scope.questions].sort(), ['s3q02', 's4q06', 's4q17'],
   'demo scope must be exactly the three authorized questions');
 assert.equal(c.scope.locale, 'en', 'demo scope is English-only');
+assert.deepEqual(c.scope.personas.map(canonicalPersona).sort(),
+  ['challenger', 'lazy', 'misconception', 'normal'], 'demo persona matrix differs from the authorized four');
 assert.equal(c.scope.required_lessons, 12, '3 questions x 4 personas = 12 lessons');
 ok('scope = 3 authorized questions x 4 personas, English');
 
@@ -64,7 +79,7 @@ const artifacts = existsSync(join(root, artifactDir))
   : [];
 
 /** Open each candidate artifact and verify its contents, not its name. */
-function verifiedArtifacts() {
+function verifiedArtifacts(currentRuntime) {
   const verified = [];
   for (const file of artifacts) {
     let doc;
@@ -76,21 +91,27 @@ function verifiedArtifacts() {
     }
     const problems = [];
     // The artifact must be about THIS model.
-    const model = doc.model || doc.ollama_model || doc?.config?.model || doc?.meta?.model;
+    const model = doc.candidate?.model;
     if (model !== c.ollama_model) problems.push(`model is ${model || 'absent'}, not ${c.ollama_model}`);
     // The core gate must explicitly PASS. FAIL / ERROR / NOT_RUN / absent all fail.
-    const gate = doc.core_gate || doc?.result?.core_gate || doc?.summary?.core_gate;
-    if (String(gate).toUpperCase() !== 'PASS') problems.push(`core_gate is ${gate || 'absent'}, not PASS`);
+    if (doc.summary?.core_gate?.pass !== true) problems.push('artifact core gate did not pass');
+    if (doc.schema_version !== 'maestro-local-model-comparison-v1'
+      || !['desktop_ollama_prefilter', 'desktop_ollama_prefilter_reassessment'].includes(doc.role)) {
+      problems.push('not a supported desktop benchmark artifact');
+    }
     // Configuration must match what we pinned, so evidence cannot come from a
     // different quantization, digest or runtime than the one being shipped.
-    const digest = doc.model_digest || doc?.model_identity?.digest_sha256 || doc?.meta?.model_digest;
-    if (digest && digest !== c.pin.digest_sha256) problems.push('model digest does not match the pinned candidate');
-    for (const key of ['runtime_sha256', 'corpus_sha256']) {
-      const value = doc[key] || doc?.hashes?.[key] || doc?.meta?.[key];
-      if (!value) problems.push(`${key} absent — evidence is not tied to a build`);
+    const digest = doc.candidate?.ollama_manifest?.digest;
+    if (digest !== c.pin.digest_sha256) problems.push('model digest missing or different from pin');
+    if (doc.candidate?.provider !== 'ollama') problems.push('benchmark provider is not ollama');
+    if (doc.inputs?.runtime_sha256 !== currentRuntime) problems.push('runtime hash is stale or absent');
+    const corpusFile = join(root, 'data/benchmarks/local-tutor-corpus.json');
+    if (doc.inputs?.corpus_sha256 !== sha256(corpusFile)) problems.push('corpus hash is stale or absent');
+    const interactions = doc.summary?.interactions_completed;
+    if (!Number.isInteger(interactions) || interactions <= 0
+      || interactions !== q.interactions || doc.results?.length !== interactions) {
+      problems.push('interaction count does not match preserved results/qualification');
     }
-    const interactions = Number(doc.interactions || doc?.summary?.interactions || 0);
-    if (!(interactions > 0)) problems.push(`interactions is ${interactions}`);
     if (problems.length) {
       console.log(`  --  ${file}: rejected (${problems.join('; ')})`);
       continue;
@@ -109,7 +130,12 @@ function passedLessons() {
 }
 
 if (q.status === 'QUALIFIED') {
-  const verified = verifiedArtifacts();
+  // Runtime hashing follows the repository's existing imported-code contract.
+  const previousCwd = process.cwd();
+  let currentRuntime;
+  try { process.chdir(root); currentRuntime = runtimeContractSha256(); }
+  finally { process.chdir(previousCwd); }
+  const verified = verifiedArtifacts(currentRuntime);
   assert.ok(verified.length > 0,
     `QUALIFIED requires at least one artifact whose CONTENTS verify (PASS, matching model/digest/runtime/corpus, >0 interactions); ${artifacts.length} filename match(es) but 0 verified`);
   assert.equal(String(q.core_gate).toUpperCase(), 'PASS',
@@ -119,6 +145,10 @@ if (q.status === 'QUALIFIED') {
 
   // Completion is not acceptance. Every scoped lesson needs a recorded PASS.
   const { lessons, passed, failed } = passedLessons();
+  const requiredPairs = new Set(c.scope.questions.flatMap(question =>
+    c.scope.personas.map(persona => `${question}/${canonicalPersona(persona)}`)));
+  assert.equal(requiredPairs.size, 12, 'scope must contain 12 distinct question/persona cases');
+  const seen = new Set();
   assert.equal(lessons.length, c.scope.required_lessons,
     `QUALIFIED requires ${c.scope.required_lessons} recorded lessons, found ${lessons.length}`);
   assert.equal(failed.length, 0,
@@ -127,8 +157,35 @@ if (q.status === 'QUALIFIED') {
     `only ${passed.length}/${c.scope.required_lessons} lessons carry a pass assessment`);
   // Each lesson must cite a preserved transcript, so a verdict is auditable.
   for (const lesson of lessons) {
-    assert.ok(lesson.transcript && existsSync(join(root, lesson.transcript)),
-      `lesson ${lesson.id || '?'} cites a missing transcript (${lesson.transcript || 'none'})`);
+    const transcriptFile = evidencePath(lesson.transcript);
+    const transcriptHash = sha256(transcriptFile);
+    assert.equal(lesson.transcript_sha256, transcriptHash, 'transcript content hash changed');
+    const transcript = JSON.parse(readFileSync(transcriptFile, 'utf8'));
+    const pair = `${transcript.question_id}/${canonicalPersona(transcript.persona)}`;
+    assert.ok(requiredPairs.has(pair) && !seen.has(pair), `unexpected or duplicated lesson: ${pair}`);
+    seen.add(pair);
+    assert.equal(transcript.locale, c.scope.locale, 'lesson locale differs from scope');
+    assert.equal(transcript.completed, true, `${pair}: lesson is incomplete`);
+    assert.ok(Array.isArray(transcript.turns) && transcript.turns.length > 0, 'lesson has no turns');
+    assert.equal(transcript.maestro?.model, c.ollama_model, 'lesson model differs');
+    assert.equal(transcript.maestro?.model_digest, c.pin.digest_sha256, 'lesson digest differs');
+    assert.equal(transcript.runtime_sha256, currentRuntime, 'lesson runtime is stale or absent');
+    for (const key of ['reasoning_effort', 'tutor_profile']) {
+      assert.equal(transcript.maestro?.[key], c.inference_settings[key], `lesson ${key} differs`);
+    }
+    const cartridgeFile = evidencePath(transcript.cartridge?.path);
+    assert.equal(transcript.cartridge?.sha256, sha256(cartridgeFile), 'lesson cartridge is stale');
+    const cartridge = JSON.parse(readFileSync(cartridgeFile, 'utf8'));
+    assert.equal(cartridge.cartridge_id || cartridge.id, transcript.question_id, 'lesson cartridge identity differs');
+    const assessmentFile = evidencePath(lesson.assessment_file);
+    assert.equal(lesson.assessment_sha256, sha256(assessmentFile), 'assessment content hash changed');
+    const assessment = JSON.parse(readFileSync(assessmentFile, 'utf8'));
+    assert.equal(assessment.verdict, 'PASS', 'preserved independent assessment did not pass');
+    assert.equal(assessment.transcript_sha256, transcriptHash, 'assessment belongs to a different transcript');
+    assert.equal(assessment.question_id, transcript.question_id, 'assessment question differs');
+    assert.equal(canonicalPersona(assessment.persona), canonicalPersona(transcript.persona), 'assessment persona differs');
+    assert.equal(assessment.assessor?.fresh_session, true, 'assessment independence not recorded');
+    assert.equal(assessment.assessor?.given_expected_verdict, false, 'assessor was supplied an expected verdict');
   }
   ok(`qualified: ${verified.length} content-verified artifact(s), ${passed.length}/${lessons.length} lessons passed`);
 } else {

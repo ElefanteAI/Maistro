@@ -3,10 +3,10 @@
 > **Question answered:** What must a new agent know, preserve, verify and do next to deliver a trustworthy MAESTRO demo?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Reconciled:** 2026-09-11, including the bounded three-question English Gemma 4 pilot and independent assessment
+> **Reconciled:** 2026-09-12; interruption recovery and explicitly routed Codex workers (section 29)
 > **Acceptance:** CRITICAL teaching incident; **NOT READY FOR JOE**
 > **Corrected Windows candidate:** Not built or published
-> **Scope of this update:** P1/repetition repairs preserved; shared goal-framing and composed-answer ownership repaired with controlled real-API proof. The bounded English pilot used isolated Gemma 4 with no thinking and independently graded 12 lesson records across three questions; all 12 failed acceptance. That assessment has since been reconciled against the owning documentation: provenance is corrected to **pass**, the nine HTTP 503s are reclassified as documented correct containment rather than a root cause, findings are remapped to the canonical FC-01/FC-03/FC-05/FC-06/FC-08/FC-10 classes, and the pilot is marked FC-10 non-default-plane diagnostic evidence. **Section 19 fixes the first of those classes: the FC-05 opening-gate cascade is green with a negative control.** FC-03 stale-step repetition and FC-06 source/geometry drift remain red; no installed update or release. Sections 16–19 preserve evidence; section 19 is the latest accepted repair.
+> **Current scope:** English `s3q02`, `s4q06`, `s4q17`; Gemma 4 candidate; Hermes remote `upstage/solar-pro4:free`. Sections 27–28 preserve the latest interrupted lesson work, not current acceptance. Recorded lessons have harness/provenance limitations; four assessor files contain one PASS and three FAIL verdicts, with disputed reasoning retained for adjudication. No complete accepted candidate matrix exists. Section 29 owns the resume point; older numbered next-action paragraphs are historical. No installed update or release.
 
 ## 1. Read this first
 
@@ -16,9 +16,9 @@ The next work is a bounded repair of the existing cartridge/evidence/teaching/de
 
 The user's business is homework-assisted assessment for tutoring companies: a student learns while solving; an expert tutor sees credible evidence of what to reinforce. Joe is that first experienced evaluator. A visually polished library is valuable, but fluent teaching and trustworthy assessment are the demo's essential product.
 
-### Exact recovery identity and operational state
+### Initial recovery identity and operational state (historical snapshot)
 
-Verified by local read-only checks during this handoff:
+Verified by local read-only checks during the initial handoff. These PIDs, Git blockers and hashes are historical; section 29 supersedes their operational status:
 
 | Surface | Observed state / interpretation |
 |---|---|
@@ -935,5 +935,22 @@ otherwise healthy lesson and understates completion. Real students retry — the
 `recoverable: true`. The runner must retry a recoverable 503 a bounded number of times before abandoning a
 lesson, and record every retry in the transcript.
 
-**Immediate next action.** Add bounded retry-on-recoverable-503 to the lesson runner, rerun the incomplete
-lessons, then assess the full matrix in fresh Hermes sessions.
+**Historical next action.** Bounded retry was subsequently added, but the runner still discarded the intermediate failed responses. Section 29 supersedes this resume instruction.
+
+## 29. Interruption recovery and explicit model routing (2026-09-12)
+
+**AUTHORITY / ROUTING.** The user explicitly authorized model routing and continuation. Astra retains decisions, integration and acceptance; `repair_lesson_harness` was dispatched directly to `gpt-5.6-sol` / `high`, and independent read-only `review_teaching_boundary` to `gpt-5.6-luna` / `max`. Worker scopes do not overlap, no worker redelegation, maximum two workers. Hermes remains the remote persona/assessor provider; MAESTRO remains local Gemma 4. These are actual dispatch choices, not an automatic usage optimizer or per-worker quota controller. Account allowance is not per-task token consumption.
+
+**REUSED WORK.** Resume checkpoint was `a9e24e2`; Git identity is now configured locally, but no remote is configured. The interrupted `lib/session-metrics.js` change, `scripts/verify-stock-praise.js`, three misconception lesson files and the S4Q06 misconception assessment were present but uncommitted. Preserve them. `tmp/hermes-{config,lesson,assess}.mjs` exist outside tracked Git, so the old claim that all runner work is checkpointed is false. Historical runs deleted by `a9e24e2` remain recoverable from its parent; do not repeat their tests merely to reconstruct evidence.
+
+**CONFIRMED GAPS.** The old runner reverses each learner/tutor exchange in its prompt history, truncates to four non-empty lines even after removing the 400-character cap, skips the `/api/start` opening, records only final retry responses, saves only at the end, and copies model metadata from constants without runtime attestation. Existing transcripts are diagnostic, not current candidate acceptance. A one-turn correct solution is not inherently over-credit; the truncated S4Q06 assessment must not become a compulsory restatement rule. The S4Q17 misconception lesson's turn 14 still passes `evaluateTutorReply` with `h² = BD² - (BD - 70.45)²`, contradicting the cartridge's declared `DE - BC` offset. This is a confirmed current guard gap against the declaration; independent original-source geometry validation is a separate requirement.
+
+**LEAD CHECKS.** The inherited stock-praise verifier passed 7 checks and evidence-provenance passed 86/86. These do not prove mixed-claim progression or full-turn recovery. Candidate qualification was tightened to consume the benchmark runner's actual nested artifact schema and require the pinned digest, current runtime/corpus hashes, matching result counts, twelve distinct scoped question/persona cases, current cartridge/transcript hashes and a separate matching PASS assessment. All 26 isolated positive/negative scenarios passed; no provider calls. This closes the inspected evidence-binding gaps, not the separate English production gate or teaching acceptance.
+
+**WORKERS COMPLETE / INTEGRATED.** Sol delivered tracked `scripts/hermes-{config,lesson,assess}.mjs` and `scripts/verify-hermes-harness.js`; ignored `tmp/` entrypoints are compatibility shims. Lead independently ran the provider-free verifier: **45/45 passed**, covering chronological/lossless input, opening/options, retry preservation, interruption checkpoints, model/source mismatches and independent assessment with contradictory PASS rejection. The existing simulator runbook now owns the commands. No new provider calls or lessons were made. Live health cannot attest request-scoped reasoning effort/profile: the new recorder honestly stores null, `partial_identity`, and full `attested:false`. These diagnostic transcripts cannot qualify a candidate until actual configuration observation is implemented and verified. Preserving a checkpoint is not automatic same-lesson resumption.
+
+**CRITIC FINDING / ACCEPTANCE HELD.** Luna found that the pending stock-praise fix can reject a correct learner who says “5° belongs to BCA, not BAC; BAC ≈ 49°, option A.” The bare misconception trigger `5` loses mathematical ownership. Lead added this valid counterexample to the inherited `verify-stock-praise.js`: the original seven checks pass, the eighth correctly fails on the present product code. Preserve `lib/session-metrics.js` as inherited, unaccepted work; do not call it a completed fix. The S4Q06 0→2 delta is partial concept credit, not proof of correct sine-law pairing; mixed-claim ownership must be adjudicated, not blanket-blocked.
+
+**FROZEN SECOND RED CASE.** `node scripts/verify-recorded-relation-boundary.js` reconstructs the existing S4Q17 history through turn 13: the declared `h² = BD² − (90 − BC)²` remains allowed, but the recorded wrong `BD − 70.45` offset is also allowed, so the rejection assertion fails. This diagnostic is intentionally RED, not added as a passing static gate. It reuses the preserved transcript without another model run. Source-solution extraction agrees with the declared offset; independently verifying the original geometry remains a distinct task. No narrower numeric blacklist or question-ID patch was implemented.
+
+**Immediate next action.** Repair the shared claim/relationship boundary using the two frozen red cases, their valid controls and a held-out transfer question; first check source geometry and existing structured declarations, never infer ownership from a bare number. Validate the next delivered response and mixed valid/wrong progression, not merely a guard verdict. Add actual request-configuration observation before claiming fully version-bound acceptance. Then run one affected English Hermes lesson plus fresh independent assessment, inspect the first meaningful failure, and only expand to the remaining scoped cases once teaching is coherent. Do not restart the whole corpus or promote Gemma 4 until the existing teaching and release conditions pass. The new harness/gate tests are infrastructure proof, not proof of a working demo.

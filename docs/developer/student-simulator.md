@@ -15,6 +15,28 @@ The simulator refuses a missing or mismatched live runtime hash before provider 
 
 ## Commands
 
+### Current three-question English Hermes pilot
+
+The interrupted runner is now maintained in `scripts/hermes-{config,lesson,assess}.mjs`, not the ignored `tmp/` copies. See `docs/development/current-work.md` section 29 for current acceptance blockers. These commands are diagnostic pilot runs, not automatic L3/L4 registration or release qualification.
+
+- Scope: `s3q02`, `s4q06`, `s4q17`; English only; one lesson at a time.
+- Hermes generates students and separately assesses transcripts through `upstage/solar-pro4:free`; it is not MAESTRO's local tutor. The tutor candidate remains the exact Gemma 4 pin in `data/benchmarks/demo-candidate.json`.
+- Launcher discovery uses the known Windows installation at `C:/Users/PC-02/AppData/Local/hermes/bin/hermes.exe`, overridable with `HERMES_EXE`. A missing shell PATH entry does not establish Hermes is unavailable. Never silently substitute local Qwen.
+- Set `MAESTRO_URL` to the deliberately launched candidate server (default port 3011) and `MAESTRO_TUTOR_TOKEN` through the environment, not a committed credential. Check the launched server's inference settings against the candidate; unavailable live settings are unknown, not attested.
+
+```powershell
+npm run verify:hermes-harness
+# Only after the relevant current-work blocker has been addressed:
+npm run hermes:lesson -- s4q06 misconception 14
+npm run hermes:assess -- data/benchmarks/lessons/<exact-saved-lesson>.json
+```
+
+Canonical persona IDs remain `normal`, `lazy`, `challenger`, `misconception` for compatibility; `steady` and `low_engagement` are accepted aliases for the first two. Use “low engagement” in user-facing descriptions. Do not change the manifest identifiers independently of evidence migration.
+
+The runner checks live runtime/model identity before lesson generation, includes the public opening/options, preserves chronological messages without truncation, records every retry, and checkpoints before/after external calls. Inspect the saved `preflight`, `model_identity`, `messages`, `turns[].chat_attempts`, and unfinished `active_external_call` after interruption. A checkpoint preserves evidence; it does not authorize blindly replaying an uncertain submitted turn. The assessor binds its result to the transcript and cartridge hashes and starts separately without prior verdicts. Its judgement still requires source-grounded review; a completed graph is not teaching acceptance. Missing or contradictory assessment criteria are not a passing lesson.
+
+### Existing certification simulator
+
 ```bash
 # One persona and cartridge
 node student-engine/run.js --persona challenger --question s3q01 --locale en --provider deepseek --save

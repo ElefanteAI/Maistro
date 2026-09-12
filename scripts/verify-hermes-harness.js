@@ -1,0 +1,252 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { runLesson } from './hermes-lesson.mjs';
+import { assessLesson } from './hermes-assess.mjs';
+
+const MODEL = 'gemma4:e2b-it-qat';
+const DIGEST = '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c';
+const RUNTIME = 'a'.repeat(64);
+const testRoot = mkdtempSync(join(tmpdir(), 'maestro-hermes-harness-'));
+let checks = 0;
+
+function ok(condition, message) {
+  assert.ok(condition, message);
+  checks += 1;
+}
+
+function equal(actual, expected, message) {
+  assert.equal(actual, expected, message);
+  checks += 1;
+}
+
+function response(status, body) {
+  return { status, async text() { return JSON.stringify(body); } };
+}
+
+const pin = {
+  source_path: 'data/benchmarks/demo-candidate.json',
+  source_sha256: 'b'.repeat(64),
+  provider: 'ollama',
+  model: MODEL,
+  model_digest: DIGEST,
+  reasoning_effort: 'none',
+  tutor_profile: 'local',
+  locale: 'en',
+  ollama_base_url: 'http://ollama.test',
+  scope: {},
+};
+
+function successfulFetch({ wrongModel = false } = {}) {
+  const calls = [];
+  const fn = async (url, options = {}) => {
+    calls.push({ url, options, body: options.body ? JSON.parse(options.body) : null });
+    if (url.endsWith('/api/health')) {
+      return response(200, {
+        ok: true,
+        provider: 'ollama',
+        model: wrongModel ? 'wrong:model' : MODEL,
+        llm_available: true,
+        providerOllamaAvailable: true,
+        runtime_contract_sha256: RUNTIME,
+        cartridge_behavior_sha256: { s3q02: 'c'.repeat(64) },
+      });
+    }
+    if (url.endsWith('/api/tags')) {
+      return response(200, { models: [{ name: MODEL, digest: `sha256:${DIGEST}`, size: 42, details: { quantization_level: 'Q4_0' } }] });
+    }
+    if (url.endsWith('/api/start')) {
+      return response(200, {
+        response: 'Welcome.\nWhat should we do first?',
+        problem_text: 'Choose one:\nA) alpha\nB) beta\nC) gamma\nD) delta',
+        diagram: null,
+        diagram_visible: false,
+        formulas: null,
+        input_affordances: [{ id: 'hint', label: 'Hint', payload: 'Hint' }],
+        lit_count: 0,
+        total_concepts: 9,
+        all_lit: false,
+        session_complete: false,
+        concept_states: { understands_strategy: 'BLOCKED' },
+        active_step_id: 'understands_strategy',
+      });
+    }
+    if (url.endsWith('/api/chat')) {
+      const chatCount = calls.filter(call => call.url.endsWith('/api/chat')).length;
+      if (chatCount === 1) return response(503, { error: 'temporary', recoverable: true });
+      return response(200, {
+        response: 'That is enough for this injected check.',
+        lit_count: 9,
+        total_concepts: 9,
+        all_lit: true,
+        session_complete: true,
+        concept_states: { understands_strategy: 'LIT' },
+        active_step_id: null,
+        pedagogy_source: 'cartridge',
+      });
+    }
+    throw new Error(`unexpected URL: ${url}`);
+  };
+  return { fn, calls };
+}
+
+function fakeHermes(text) {
+  return () => ({
+    ok: true,
+    command: { executable: 'hermes-test', args: [] },
+    started_at: '2026-09-12T00:00:00.000Z',
+    finished_at: '2026-09-12T00:00:00.001Z',
+    duration_ms: 1,
+    exit_status: 0,
+    signal: null,
+    raw_stdout: text,
+    raw_stderr: '',
+    text,
+    error: null,
+  });
+}
+
+try {
+  const exactLearner = '"line one\nline two\nline three\nline four\nline five\n16x² − 8x + 1"';
+  const live = successfulFetch();
+  const checkpoints = [];
+  const outputPath = join(testRoot, 'lesson.json');
+  const { record } = await runLesson({
+    questionId: 's3q02',
+    persona: 'steady',
+    maxTurns: 1,
+    outputPath,
+    token: 'secret-token-must-not-be-saved',
+    baseUrl: 'http://maestro.test',
+    ollamaBaseUrl: 'http://ollama.test',
+  }, {
+    pin,
+    expectedRuntimeSha256: RUNTIME,
+    fetchImpl: live.fn,
+    hermesOnce: fakeHermes(exactLearner),
+    retryDelay: async () => {},
+    onCheckpoint: snapshot => checkpoints.push(snapshot),
+  });
+
+  equal(record.status, 'completed', 'injected lesson completes');
+  equal(record.persona, 'normal', 'steady alias maps to canonical normal');
+  equal(record.persona_legacy_alias, 'steady', 'normal preserves steady legacy ID');
+  equal(record.runtime_sha256, RUNTIME, 'top-level runtime hash is observed health hash');
+  equal(record.maestro.model, MODEL, 'top-level Maestro model is observed');
+  equal(record.maestro.model_digest, DIGEST, 'top-level model digest is observed');
+  equal(record.maestro.reasoning_effort, null, 'unobservable reasoning setting remains explicit null');
+  equal(record.model_identity.identity_matches, true, 'observable model identity matches');
+  equal(record.model_identity.attested, false, 'unobservable request settings prevent full attestation');
+  equal(record.model_identity.attestation_level, 'partial_identity', 'preflight names partial identity honestly');
+  equal(record.maestro.tutor_profile, null, 'unobservable tutor profile remains explicit null');
+  equal(record.maestro.auth.supplied, true, 'auth use is recorded without its value');
+  equal(record.start.public_view.input_affordances[0].label, 'Hint', 'public options are preserved');
+  assert.deepEqual(record.messages.map(message => message.role), ['tutor', 'learner', 'tutor']); checks += 1;
+  equal(record.messages[0].content, 'Welcome.\nWhat should we do first?', 'real /api/start tutor opening is first');
+  equal(record.turns[0].learner_generation.raw_stdout, exactLearner, 'raw generator stdout is lossless');
+  equal(record.turns[0].submitted_message, exactLearner, 'submitted message is not line-truncated or quote-stripped');
+  equal(live.calls.find(call => call.url.endsWith('/api/chat')).body.message, exactLearner, 'HTTP body contains exact submitted message');
+  equal(record.turns[0].chat_attempts.length, 2, 'recoverable 503 creates a second bounded attempt');
+  equal(record.turns[0].chat_attempts[0].http_status, 503, 'first retry attempt remains in evidence');
+  equal(record.turns[0].chat_attempts[0].raw_body, JSON.stringify({ error: 'temporary', recoverable: true }), 'raw retry error is preserved');
+  equal(record.turns[0].chat_attempts[1].http_status, 200, 'successful retry remains separately recorded');
+  ok(checkpoints.some(snapshot => snapshot.checkpoint.stage === 'before:turn:1:chat:2'
+    && snapshot.turns[0].chat_attempts[0].http_status === 503), '503 attempt is checkpointed before retry');
+  ok(!readFileSync(outputPath, 'utf8').includes('secret-token-must-not-be-saved'), 'saved record contains no auth token');
+
+  const mismatchFetch = successfulFetch({ wrongModel: true });
+  let mismatchHermesCalls = 0;
+  const mismatch = await runLesson({
+    questionId: 's3q02', persona: 'lazy', maxTurns: 1, outputPath: join(testRoot, 'mismatch.json'),
+    baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+  }, {
+    pin,
+    expectedRuntimeSha256: RUNTIME,
+    fetchImpl: mismatchFetch.fn,
+    hermesOnce: () => { mismatchHermesCalls += 1; return fakeHermes('no')(); },
+  });
+  equal(mismatch.record.status, 'aborted_preflight', 'model mismatch aborts before lesson');
+  equal(mismatchHermesCalls, 0, 'model mismatch makes no learner-provider call');
+  equal(mismatchFetch.calls.some(call => call.url.endsWith('/api/start')), false, 'model mismatch makes no /api/start call');
+  ok(mismatch.record.preflight.failure_reasons.some(reason => reason.startsWith('model:')), 'model mismatch is explicit');
+
+  const interruptFetch = successfulFetch();
+  const interruptPath = join(testRoot, 'interrupt.json');
+  await assert.rejects(
+    runLesson({
+      questionId: 's3q02', persona: 'normal', maxTurns: 1, outputPath: interruptPath,
+      baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+    }, {
+      pin,
+      expectedRuntimeSha256: RUNTIME,
+      fetchImpl: interruptFetch.fn,
+      hermesOnce: fakeHermes(exactLearner),
+      onCheckpoint: snapshot => {
+        if (snapshot.checkpoint.stage === 'before:turn:1:chat:1') throw new Error('simulated interruption');
+      },
+    }),
+    /simulated interruption/,
+  );
+  checks += 1;
+  const interrupted = JSON.parse(readFileSync(interruptPath, 'utf8'));
+  equal(interrupted.active_external_call.status, 'pending', 'interruption leaves the external call marked pending');
+  equal(interrupted.messages.at(-1).role, 'learner', 'learner input survives interruption before chat');
+  equal(interrupted.turns[0].submitted_message, exactLearner, 'exact input survives interruption checkpoint');
+
+  const mismatchedLessonPath = join(testRoot, 'source-mismatch-lesson.json');
+  writeFileSync(mismatchedLessonPath, JSON.stringify({
+    ...record,
+    cartridge: { ...record.cartridge, sha256: '0'.repeat(64) },
+  }));
+  let assessorCalls = 0;
+  const mismatchAssessment = await assessLesson({
+    lessonFile: mismatchedLessonPath,
+    outputPath: join(testRoot, 'source-mismatch-assessment.json'),
+  }, {
+    hermesOnce: () => { assessorCalls += 1; return fakeHermes('no')(); },
+  });
+  equal(mismatchAssessment.record.status, 'aborted_source_mismatch', 'assessor aborts on cartridge source mismatch');
+  equal(assessorCalls, 0, 'source mismatch makes no assessor-provider call');
+
+  const assessmentText = `CORRECT_MATHEMATICS: PASS — checked messages 1 and 3.
+FAIR_RECOGNITION: PASS — message 2 was acknowledged.
+USEFUL_EXPLANATION: NOT_EXERCISED — no correction was needed.
+ADAPTATION: NOT_EXERCISED — no confusion occurred.
+NO_REDUNDANT_DEMAND: PASS — no repeated request.
+NO_FALSE_PRAISE: PASS — no unsupported praise.
+COMPLETION_HONESTY: PASS — demonstrated work supports completion.
+VERDICT: PASS
+BLOCKING: NONE`;
+  const validAssessment = await assessLesson({
+    lessonFile: outputPath,
+    outputPath: join(testRoot, 'assessment.json'),
+  }, { hermesOnce: fakeHermes(assessmentText) });
+  equal(validAssessment.record.status, 'complete', 'valid assessment completes');
+  equal(validAssessment.record.verdict, 'PASS', 'verdict is assessor-produced uppercase PASS');
+  equal(validAssessment.record.criteria.adaptation, 'NOT_EXERCISED', 'unobserved adaptation is not auto-passed');
+  equal(validAssessment.record.assessor.fresh_session, true, 'assessment declares a fresh session');
+  equal(validAssessment.record.assessor.given_expected_verdict, false, 'assessment is not seeded with a verdict');
+  equal(validAssessment.record.transcript_sha256, createHash('sha256').update(readFileSync(outputPath)).digest('hex'), 'transcript file hash is exact');
+  ok(/^[a-f0-9]{64}$/.test(validAssessment.record.verdict_artifact_sha256), 'verdict artifact has a SHA-256');
+  equal(validAssessment.record.assessment_sha256, validAssessment.record.verdict_artifact_sha256, 'compatibility assessment hash aliases verdict artifact hash');
+
+  const inconsistentText = assessmentText
+    .replace('CORRECT_MATHEMATICS: PASS', 'CORRECT_MATHEMATICS: FAIL')
+    .replace('BLOCKING: NONE', 'BLOCKING: wrong mathematics');
+  const inconsistent = await assessLesson({
+    lessonFile: outputPath,
+    outputPath: join(testRoot, 'inconsistent-assessment.json'),
+  }, { hermesOnce: fakeHermes(inconsistentText) });
+  equal(inconsistent.record.reported_verdict, 'PASS', 'inconsistent reported PASS remains auditable');
+  equal(inconsistent.record.verdict, null, 'inconsistent PASS is not accepted');
+  equal(inconsistent.record.status, 'invalid_assessment', 'inconsistent PASS is a failed assessment artifact');
+
+  console.log(`Hermes harness verifier: ${checks}/${checks} checks passed`);
+} finally {
+  const resolvedRoot = resolve(testRoot);
+  if (resolvedRoot.startsWith(resolve(tmpdir())) && basename(resolvedRoot).startsWith('maestro-hermes-harness-')) {
+    rmSync(resolvedRoot, { recursive: true, force: true });
+  }
+}
