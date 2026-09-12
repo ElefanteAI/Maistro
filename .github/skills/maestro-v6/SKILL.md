@@ -160,6 +160,7 @@ Rules:
 
 ### Development-agent routing and interruption-safe work
 
+- For the current English demo pilot, Hermes acts only as the simulated student and records interactions; it must not review, assess or audit them. Astra owns acceptance with independent Codex/human criticism. Preserve historical Hermes reviews as superseded diagnostic evidence, not approval. Test the actual Student response plane; authenticated test insights are an additional flag, not a replacement response plane.
 - Use Astra as the direct lead for causal diagnosis, specifications, coupled implementation and acceptance. Delegate only a bounded package whose specification and verification cost less than direct completion; inspect decisive evidence yourself.
 - Project Codex settings live in `.codex/config.toml`; `.codex/agents/` explicitly selects Luna workers, Luna critics and optional Sol specialists. Do not insert Sol as a management layer. Explicitly supply model and effort when the host exposes only direct spawn overrides; never assume a role label prevents model inheritance. Workers must not redelegate.
 - Every package needs a requirement ID, inputs, owning paths, permitted edits, observable acceptance check, artifact destination and stop condition. Reuse prior applicable proof before requesting another run. Return material contradictions to the lead rather than implementing around a broken specification.

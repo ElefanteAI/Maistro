@@ -5,6 +5,7 @@ import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runLesson } from './hermes-lesson.mjs';
 import { assessLesson } from './hermes-assess.mjs';
+import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
 
 const MODEL = 'gemma4:e2b-it-qat';
 const DIGEST = '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c';
@@ -39,7 +40,7 @@ const pin = {
   scope: {},
 };
 
-function successfulFetch({ wrongModel = false } = {}) {
+function successfulFetch({ wrongModel = false, configuration = null } = {}) {
   const calls = [];
   const fn = async (url, options = {}) => {
     calls.push({ url, options, body: options.body ? JSON.parse(options.body) : null });
@@ -48,6 +49,7 @@ function successfulFetch({ wrongModel = false } = {}) {
         ok: true,
         provider: 'ollama',
         model: wrongModel ? 'wrong:model' : MODEL,
+        ...(configuration ? { tutor_configuration: configuration } : {}),
         llm_available: true,
         providerOllamaAvailable: true,
         runtime_contract_sha256: RUNTIME,
@@ -147,6 +149,20 @@ try {
   equal(record.messages[0].content, 'Welcome.\nWhat should we do first?', 'real /api/start tutor opening is first');
   equal(record.turns[0].learner_generation.raw_stdout, exactLearner, 'raw generator stdout is lossless');
   equal(record.turns[0].submitted_message, exactLearner, 'submitted message is not line-truncated or quote-stripped');
+  const studentHeaders = live.calls.find(call => call.url.endsWith('/api/chat')).options.headers;
+  equal(studentHeaders['X-Maestro-Response-Plane'], 'student', 'test the actual Student UI teaching plane');
+  equal(studentHeaders['X-Maestro-Test-Insights'], '1', 'diagnostics remain an independent flag');
+  const oldPrimaryOverride = process.env.MAESTRO_LLM_PRIMARY;
+  delete process.env.MAESTRO_LLM_PRIMARY;
+  try {
+    equal(isLlmPrimaryDelivery({ headers: Object.fromEntries(Object.entries(studentHeaders).map(([k, v]) => [k.toLowerCase(), v])) }), true,
+      'recording diagnostics must not select the legacy teaching path');
+    equal(isLlmPrimaryDelivery({ headers: { 'x-maestro-response-plane': 'test-insights' } }), false,
+      'negative control reproduces the old wrong-plane error');
+  } finally {
+    if (oldPrimaryOverride === undefined) delete process.env.MAESTRO_LLM_PRIMARY;
+    else process.env.MAESTRO_LLM_PRIMARY = oldPrimaryOverride;
+  }
   equal(live.calls.find(call => call.url.endsWith('/api/chat')).body.message, exactLearner, 'HTTP body contains exact submitted message');
   equal(record.turns[0].chat_attempts.length, 2, 'recoverable 503 creates a second bounded attempt');
   equal(record.turns[0].chat_attempts[0].http_status, 503, 'first retry attempt remains in evidence');
@@ -172,6 +188,22 @@ try {
   equal(mismatchFetch.calls.some(call => call.url.endsWith('/api/start')), false, 'model mismatch makes no /api/start call');
   ok(mismatch.record.preflight.failure_reasons.some(reason => reason.startsWith('model:')), 'model mismatch is explicit');
 
+  for (const [settings, shouldMatch] of [
+    [{ provider: 'ollama', model: MODEL, tutor_profile: 'local', reasoning_effort: 'none' }, true],
+    [{ provider: 'ollama', model: MODEL, tutor_profile: 'local', reasoning_effort: 'high' }, false],
+    [{ provider: 'ollama', model: MODEL, tutor_profile: 'production', reasoning_effort: 'none' }, false],
+  ]) {
+    const configured = successfulFetch({ configuration: settings });
+    const result = await runLesson({ questionId: 's3q02', persona: 'normal', maxTurns: 1,
+      outputPath: join(testRoot, `settings-${settings.tutor_profile}-${settings.reasoning_effort}.json`),
+      baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+    }, { pin, expectedRuntimeSha256: RUNTIME, fetchImpl: configured.fn,
+      hermesOnce: fakeHermes(exactLearner), retryDelay: async () => {} });
+    equal(result.record.model_identity.configuration_attested, shouldMatch, 'resolved request configuration matches only the pin');
+    equal(configured.calls.some(call => call.url.endsWith('/api/start')), shouldMatch,
+      'wrong request configuration must stop before creating a lesson');
+  }
+
   const interruptFetch = successfulFetch();
   const interruptPath = join(testRoot, 'interrupt.json');
   await assert.rejects(
@@ -194,6 +226,14 @@ try {
   equal(interrupted.active_external_call.status, 'pending', 'interruption leaves the external call marked pending');
   equal(interrupted.messages.at(-1).role, 'learner', 'learner input survives interruption before chat');
   equal(interrupted.turns[0].submitted_message, exactLearner, 'exact input survives interruption checkpoint');
+
+  let liveAssessmentBlocked = false;
+  try {
+    await assessLesson({ lessonFile: 'must-not-be-read.json' });
+  } catch (error) {
+    liveAssessmentBlocked = /Hermes assessment is disabled/.test(error.message);
+  }
+  ok(liveAssessmentBlocked, 'live Hermes review is blocked before file access or provider invocation');
 
   const mismatchedLessonPath = join(testRoot, 'source-mismatch-lesson.json');
   writeFileSync(mismatchedLessonPath, JSON.stringify({
@@ -231,6 +271,16 @@ BLOCKING: NONE`;
   equal(validAssessment.record.transcript_sha256, createHash('sha256').update(readFileSync(outputPath)).digest('hex'), 'transcript file hash is exact');
   ok(/^[a-f0-9]{64}$/.test(validAssessment.record.verdict_artifact_sha256), 'verdict artifact has a SHA-256');
   equal(validAssessment.record.assessment_sha256, validAssessment.record.verdict_artifact_sha256, 'compatibility assessment hash aliases verdict artifact hash');
+
+  const incompletePath = join(testRoot, 'incomplete-lesson.json');
+  writeFileSync(incompletePath, JSON.stringify({ ...record, completed: false,
+    turns: [{ ...record.turns[0], status: 'runtime_failure', http_status: 503 }] }));
+  const incompleteAssessment = await assessLesson({ lessonFile: incompletePath,
+    outputPath: join(testRoot, 'incomplete-assessment.json'),
+  }, { hermesOnce: fakeHermes(assessmentText) });
+  equal(incompleteAssessment.record.reported_verdict, 'PASS', 'generous assessor verdict preserved');
+  equal(incompleteAssessment.record.verdict, 'FAIL', 'incomplete runtime failure cannot pass');
+  ok(incompleteAssessment.record.acceptance_failures.includes('terminal_runtime_failure'), 'runtime veto is explicit');
 
   const inconsistentText = assessmentText
     .replace('CORRECT_MATHEMATICS: PASS', 'CORRECT_MATHEMATICS: FAIL')

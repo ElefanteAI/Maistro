@@ -17,10 +17,11 @@ The simulator refuses a missing or mismatched live runtime hash before provider 
 
 ### Current three-question English Hermes pilot
 
-The interrupted runner is now maintained in `scripts/hermes-{config,lesson,assess}.mjs`, not the ignored `tmp/` copies. See `docs/development/current-work.md` section 29 for current acceptance blockers. These commands are diagnostic pilot runs, not automatic L3/L4 registration or release qualification.
+The interrupted runner is now maintained in `scripts/hermes-{config,lesson}.mjs`, not the ignored `tmp/` copies. `scripts/hermes-assess.mjs` is disabled for live use and retained only for offline historical-format tests. See `docs/development/current-work.md` section 30 for current acceptance blockers. These commands are diagnostic pilot runs, not automatic L3/L4 registration or release qualification.
 
 - Scope: `s3q02`, `s4q06`, `s4q17`; English only; one lesson at a time.
-- Hermes generates students and separately assesses transcripts through `upstage/solar-pro4:free`; it is not MAESTRO's local tutor. The tutor candidate remains the exact Gemma 4 pin in `data/benchmarks/demo-candidate.json`.
+- Use `X-Maestro-Response-Plane: student` with separate authenticated `X-Maestro-Test-Insights: 1`. The old `test-insights` response-plane value selects a different delivery path and cannot prove the Student UI experience.
+- Hermes generates **students only**, through `upstage/solar-pro4:free`; it must not review, assess or adjudicate. Astra owns acceptance, with Luna or another independent Codex/human reviewer checking the raw evidence. Hermes is not MAESTRO's local tutor. The tutor candidate remains the exact Gemma 4 pin in `data/benchmarks/demo-candidate.json`.
 - Launcher discovery uses the known Windows installation at `C:/Users/PC-02/AppData/Local/hermes/bin/hermes.exe`, overridable with `HERMES_EXE`. A missing shell PATH entry does not establish Hermes is unavailable. Never silently substitute local Qwen.
 - Set `MAESTRO_URL` to the deliberately launched candidate server (default port 3011) and `MAESTRO_TUTOR_TOKEN` through the environment, not a committed credential. Check the launched server's inference settings against the candidate; unavailable live settings are unknown, not attested.
 
@@ -28,12 +29,13 @@ The interrupted runner is now maintained in `scripts/hermes-{config,lesson,asses
 npm run verify:hermes-harness
 # Only after the relevant current-work blocker has been addressed:
 npm run hermes:lesson -- s4q06 misconception 14
-npm run hermes:assess -- data/benchmarks/lessons/<exact-saved-lesson>.json
+# Submit the exact saved lesson to Astra/Luna or a human for review.
+# hermes:assess is disabled; do not re-enable it for this workflow.
 ```
 
 Canonical persona IDs remain `normal`, `lazy`, `challenger`, `misconception` for compatibility; `steady` and `low_engagement` are accepted aliases for the first two. Use “low engagement” in user-facing descriptions. Do not change the manifest identifiers independently of evidence migration.
 
-The runner checks live runtime/model identity before lesson generation, includes the public opening/options, preserves chronological messages without truncation, records every retry, and checkpoints before/after external calls. Inspect the saved `preflight`, `model_identity`, `messages`, `turns[].chat_attempts`, and unfinished `active_external_call` after interruption. A checkpoint preserves evidence; it does not authorize blindly replaying an uncertain submitted turn. The assessor binds its result to the transcript and cartridge hashes and starts separately without prior verdicts. Its judgement still requires source-grounded review; a completed graph is not teaching acceptance. Missing or contradictory assessment criteria are not a passing lesson.
+The runner checks live runtime/model identity before lesson generation, includes the public opening/options, preserves chronological messages without truncation, records every retry, and checkpoints before/after external calls. Inspect the saved `preflight`, `model_identity`, `messages`, `turns[].chat_attempts`, and unfinished `active_external_call` after interruption. A checkpoint preserves evidence; it does not authorize blindly replaying an uncertain submitted turn. The independent Codex/human review must bind its verdict to the exact transcript and cartridge hashes and identify the reviewer and criteria. Completed graphs do not establish teaching acceptance; incomplete lessons and terminal runtime failures block it. Historical Hermes assessments remain diagnostic evidence only, and the Hermes assessment CLI/provider path is disabled. Preserve and adjudicate reviewer disagreement rather than rerunning to obtain a preferred opinion. A cartridge reference can itself contain a source error.
 
 ### Existing certification simulator
 

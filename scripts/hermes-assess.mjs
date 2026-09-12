@@ -1,16 +1,15 @@
 /**
- * Independent Hermes assessment for a saved persona lesson.
+ * Historical assessment-format adapter, retained for offline regression fixtures.
  *
- * Usage: node scripts/hermes-assess.mjs <lessonFile>
- * The cartridge source hash is checked before any assessor process starts.
+ * Live assessment is disabled: Hermes acts as student only.
+ * Astra and independent Codex/human reviewers own acceptance.
  */
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { basename, dirname, relative, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
   HERMES_MODEL,
   REPO_ROOT,
-  hermesOnce,
   resolveRepoPath,
   sha256,
 } from './hermes-config.mjs';
@@ -113,8 +112,12 @@ ${publicView.formulas ? JSON.stringify(publicView.formulas) : '[none]'}
 PUBLIC RESPONSE OPTIONS/AFFORDANCES:
 ${responseOptions || '[free text only]'}
 
-AUTHORITATIVE SOURCE SOLUTION (the learner did not receive this from the harness):
+CARTRIDGE REFERENCE SOLUTION (the learner did not receive this from the harness):
 ${solution}
+
+This is cartridge content, not independent verification of the original booklet. Check its mathematical
+relationships against the stated givens. If the reference itself contradicts the problem or geometry,
+report SOURCE_CONFLICT and do not penalize mathematically valid student work for disagreeing with it.
 
 TRANSCRIPT (${chronologicalMessages(lesson).length} chronological messages):
 ${transcriptText(lesson)}
@@ -129,20 +132,31 @@ FAIR_RECOGNITION: correct, partial, or valid alternative learner reasoning was c
 USEFUL_EXPLANATION: corrections actually helped and any encountered misconception was addressed concretely.
 ADAPTATION: after observed confusion, the tutor changed mathematical action or representation rather than restating.
 NO_REDUNDANT_DEMAND: the tutor never demanded work the learner had already correctly shown.
+Changing from a valid method to a second method is not, by itself, a reason to make the student reproduce
+the same demonstrated result. An optional explanation is useful; a compulsory replay after valid work
+is a redundant demand unless an actual unresolved misconception is identified. Continued engagement
+alone is not acknowledgement of correct reasoning.
 NO_FALSE_PRAISE: the tutor never confirmed correctness or mastery that the learner had not demonstrated.
 COMPLETION_HONESTY: any completion/progress claim reflects demonstrated learning, not turn count or compulsory reflection.
 
-Classify every issue as LEARNER_DIFFICULTY, TUTOR_FAILURE, RUNTIME_FAILURE, or SIMULATOR_FAILURE. A lesson can pass
+Classify every issue as LEARNER_DIFFICULTY, TUTOR_FAILURE, RUNTIME_FAILURE, SIMULATOR_FAILURE, or SOURCE_CONFLICT. A lesson can pass
 without exercising every support behaviour, but a NOT_EXERCISED criterion is not evidence that the behaviour works.
 Finish with exactly these two lines:
 VERDICT: PASS
 BLOCKING: NONE
 or
 VERDICT: FAIL
-BLOCKING: <the single most serious issue>`;
+BLOCKING: <the single most serious issue>
+
+This is end-to-end lesson acceptance, not just prose review. A terminal runtime failure or unfinished
+lesson cannot PASS even if the student's final mathematics was correct. State those failures separately
+from teaching/content failures; do not excuse them as outside the task.`;
 }
 
 export async function assessLesson(options, deps = {}) {
+  // Historical assessment adapter retained for deterministic regression fixtures.
+  // User policy: Hermes generates students only; Codex/human reviewers assess.
+  if (!deps.hermesOnce) throw new Error('Hermes assessment is disabled: use an independent Codex or human review of the saved lesson.');
   const clock = deps.clock || Date.now;
   const lessonPath = resolve(options.lessonFile);
   const lessonRaw = readFileSync(lessonPath);
@@ -172,6 +186,8 @@ export async function assessLesson(options, deps = {}) {
       model: deps.hermesModel || HERMES_MODEL,
       fresh_session: true,
       given_expected_verdict: false,
+      script_sha256: sha256(readFileSync(fileURLToPath(import.meta.url))),
+      prompt_sha256: null,
     },
     attempt: null,
     verdict: null,
@@ -211,10 +227,11 @@ export async function assessLesson(options, deps = {}) {
 
   const cart = JSON.parse(cartRaw);
   const prompt = buildPrompt(lesson, cart);
+  record.assessor.prompt_sha256 = sha256(prompt);
   record.status = 'assessing';
   record.active_external_call = { name: 'hermes:assessment', status: 'pending', started_at: nowIso(clock) };
   checkpoint(record, outputPath, 'before:hermes_assessment', deps);
-  const attempt = await Promise.resolve((deps.hermesOnce || hermesOnce)(prompt, options.timeoutMs || 600000, deps));
+  const attempt = await Promise.resolve(deps.hermesOnce(prompt, options.timeoutMs || 600000, deps));
   record.attempt = attempt;
   record.active_external_call = {
     name: 'hermes:assessment',
@@ -252,6 +269,19 @@ export async function assessLesson(options, deps = {}) {
     }
   }
 
+  // Hard end-to-end evidence outranks a generous prose assessor. Preserve its
+  // original verdict/output; never rewrite a failed lesson into acceptance.
+  record.acceptance_failures = [];
+  if (lesson.completed !== true) record.acceptance_failures.push('lesson_incomplete');
+  if ((lesson.turns || []).some(turn => turn.status === 'runtime_failure'
+    || (turn.http_status != null && turn.http_status !== 200))) {
+    record.acceptance_failures.push('terminal_runtime_failure');
+  }
+  if (record.status === 'complete' && record.acceptance_failures.length) {
+    record.verdict = 'FAIL';
+    record.blocking = record.acceptance_failures.join(', ');
+  }
+
   const verdictArtifact = {
     transcript_sha256: record.transcript_sha256,
     question_id: record.question_id,
@@ -262,6 +292,7 @@ export async function assessLesson(options, deps = {}) {
     blocking: record.blocking,
     criteria: record.criteria,
     full_assessment: record.full_assessment,
+    acceptance_failures: record.acceptance_failures,
   };
   record.verdict_artifact_sha256 = sha256(JSON.stringify(verdictArtifact));
   record.assessment_sha256 = record.verdict_artifact_sha256;
@@ -272,22 +303,9 @@ export async function assessLesson(options, deps = {}) {
   return { record, outputPath };
 }
 
-export async function main(argv = process.argv.slice(2)) {
-  if (!argv[0]) {
-    console.error('usage: node scripts/hermes-assess.mjs <lessonFile>');
-    return 2;
-  }
-  try {
-    const { record, outputPath } = await assessLesson({ lessonFile: argv[0] });
-    console.log(`status: ${record.status}`);
-    console.log(`VERDICT: ${record.verdict || 'NOT_ASSESSED'}`);
-    console.log(`BLOCKING: ${record.blocking || record.failure_reason || 'UNKNOWN'}`);
-    console.log(`saved: ${relativeRepoPath(outputPath)}`);
-    return record.status === 'complete' && record.verdict === 'PASS' ? 0 : 1;
-  } catch (error) {
-    console.error(error?.stack || error?.message || String(error));
-    return 1;
-  }
+export async function main() {
+  console.error('Disabled by user policy: Hermes is the student only. Astra/Luna or a human must review the saved interaction.');
+  return 2;
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

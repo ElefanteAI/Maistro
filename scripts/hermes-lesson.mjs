@@ -113,7 +113,10 @@ function requestHeaders(token, profile, locale) {
   const headers = {
     'Content-Type': 'application/json',
     'Accept-Language': locale,
-    'X-Maestro-Response-Plane': 'test-insights',
+    // Diagnostics are an orthogonal flag, not a different teaching plane.
+    // A literal "test-insights" plane silently selected legacy scaffold-first
+    // behavior instead of the same LLM-primary path as the actual Student UI.
+    'X-Maestro-Response-Plane': 'student',
     'X-Maestro-Test-Insights': '1',
     'X-Maestro-Tutor-Profile': profile,
   };
@@ -173,11 +176,11 @@ function identityFrom(preflight, pin, expectedRuntime, questionId) {
   const tags = preflight.calls.find(call => call.name === 'ollama_tags')?.result?.json || null;
   const inventory = findInventoryEntry(tags, pin.model);
   const observed = {
-    provider: health?.provider ?? null,
-    model: health?.model ?? null,
+    provider: health?.tutor_configuration?.provider ?? health?.provider ?? null,
+    model: health?.tutor_configuration?.model ?? health?.model ?? null,
     model_digest: inventory?.digest ? normalizeDigest(inventory.digest) : null,
-    reasoning_effort: null,
-    tutor_profile: null,
+    reasoning_effort: health?.tutor_configuration?.reasoning_effort ?? null,
+    tutor_profile: health?.tutor_configuration?.tutor_profile ?? null,
     runtime_sha256: health?.runtime_contract_sha256 ?? null,
     llm_available: health?.llm_available ?? null,
     ollama_available: health?.providerOllamaAvailable ?? null,
@@ -202,6 +205,11 @@ function identityFrom(preflight, pin, expectedRuntime, questionId) {
   for (const field of ['provider', 'model', 'model_digest', 'runtime_sha256']) {
     if (observed[field] == null) mismatches.push(`${field}:unknown`);
     else if (normalizeDigest(observed[field]) !== normalizeDigest(expected[field])) {
+      mismatches.push(`${field}:expected=${expected[field]},observed=${observed[field]}`);
+    }
+  }
+  for (const field of ['reasoning_effort', 'tutor_profile']) {
+    if (observed[field] != null && observed[field] !== expected[field]) {
       mismatches.push(`${field}:expected=${expected[field]},observed=${observed[field]}`);
     }
   }
@@ -345,7 +353,8 @@ export async function runLesson(options, deps = {}) {
     const call = { name: spec.name, result: null };
     record.preflight.calls.push(call);
     await externalCall(record, outputPath, `preflight:${spec.name}`, result => { call.result = result; },
-      () => observedFetch(fetchDeps, spec.url), deps);
+      () => observedFetch(fetchDeps, spec.url, spec.name === 'maestro_health'
+        ? { headers: requestHeaders(token, pin.tutor_profile, 'en') } : {}), deps);
   }
 
   record.model_identity = identityFrom(record.preflight, pin, expectedRuntime, questionId);

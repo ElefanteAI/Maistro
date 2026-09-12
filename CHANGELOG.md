@@ -15,6 +15,17 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Demo test-role separation
+
+- Restrict Hermes to generating student interactions; disable its live assessment entrypoint and remove the assessment adapter's default provider call. Keep offline historical-format tests and prior artifacts without treating them as acceptance.
+- Exercise the Student response plane with separate authenticated test insights; legacy diagnostic-plane transcripts do not establish the current user experience.
+
+### Misconception ownership and observed test configuration
+
+- Preserve correct algebraic work followed by a clarification question through the existing assertion parser. Match declared wrong assertions rather than incidental numbers mined from correction prose.
+- Retain misconception ownership across step changes, including neutral adoption without praise, while permitting corrective discussion and valid intermediate terms.
+- Record request-resolved model settings in diagnostic evidence and prevent an answer-key letter from masquerading as a calculated expression. Focused checks are not complete live-lesson or Windows qualification.
+
 ### Teaching-task continuity
 
 - Preserve a declared learning topic when expressed as a nominal calculation, while continuing to reject unrelated tasks and premature result requests.

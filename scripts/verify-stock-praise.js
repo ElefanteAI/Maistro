@@ -20,6 +20,17 @@ import { readFileSync } from 'node:fs';
 import { POSITIVE_ACKNOWLEDGEMENT_RE } from '../lib/session-metrics.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
+import { conceptHasEvidence } from '../lib/concept-evidence.js';
+import {
+  applyConceptDeltas,
+  proposeConceptDeltas,
+  resolveConflicts,
+} from '../lib/concept-evaluator.js';
+import {
+  misconceptionPhraseMatches,
+  misconceptionRejectedValueTriggers,
+  misconceptionWrongClaimTriggers,
+} from '../lib/misconception-triggers.js';
 
 let checks = 0;
 function check(name, fn) { fn(); checks += 1; console.log(`  ok  ${name}`); }
@@ -42,16 +53,37 @@ check('both stock phrases are recognised as affirmation', () => {
 });
 
 const s4q06 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
+const s3q02 = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
 const WRONG_ANGLE = 'I used the sine rule: sin(BCA) = (BC/AC) · sin(B) = (120/128) · sin(126°), so sin(BCA) ≈ 0.758, giving BCA ≈ 49°. Then BAC = 180° − 126° − 49° = 5°, so I think the answer is C.';
 
-function verdict(reply, studentMessage) {
-  const session = buildInitialSession(s4q06);
-  session.conceptStates.substitutes_values = 'BLOCKED';
+function guardVerdict(cart, activeStepId, reply, studentMessage) {
+  const session = buildInitialSession(cart);
+  session.conceptStates[activeStepId] = 'BLOCKED';
   session.history.push({ role: 'user', content: studentMessage });
   return evaluateTutorReply(reply, {
-    cart: s4q06, session, activeStepId: 'substitutes_values',
+    cart, session, activeStepId,
     studentMessage, requireActiveQuestion: false, locale: 'en',
   });
+}
+
+function verdict(reply, studentMessage) {
+  return guardVerdict(s4q06, 'substitutes_values', reply, studentMessage);
+}
+
+function applyLearnerTurn(cart, message, activeStepId) {
+  const session = buildInitialSession(cart);
+  const flags = {
+    activeStepId,
+    evidenceHistory: session.history,
+    locale: 'en',
+    message,
+    moveClass: 'productive_attempt',
+  };
+  const proposed = proposeConceptDeltas(cart, session, message, 'en', flags);
+  const resolved = resolveConflicts(proposed, {
+    activeStepId, cart, message, locale: 'en',
+  });
+  return { session, proposed, resolved, result: applyConceptDeltas(session, cart, resolved, 'en') };
 }
 
 check('affirming this wrong side/angle assignment is REJECTED', () => {
@@ -80,15 +112,9 @@ check('correcting the misconception is legal even with the wrong claim quoted', 
 console.log('\n2. TRANSFER — same rule on the other demo questions');
 
 check('s3q02: affirming a declared misconception is rejected', () => {
-  const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
   const studentMessage = 'For (3x - 2)² I get 9x² - 6x + 4.';
-  const session = buildInitialSession(cart);
-  session.conceptStates.expands_second_square = 'BLOCKED';
-  session.history.push({ role: 'user', content: studentMessage });
-  const v = evaluateTutorReply(`${STOCK_EN}\n\nNow try: **Collects like terms**.`, {
-    cart, session, activeStepId: 'expands_second_square',
-    studentMessage, requireActiveQuestion: false, locale: 'en',
-  });
+  const v = guardVerdict(s3q02, 'expands_second_square',
+    `${STOCK_EN}\n\nNow try: **Collects like terms**.`, studentMessage);
   assert.equal(v.allow, false, 'the -6x middle-term misconception must not be affirmed');
 });
 
@@ -104,4 +130,110 @@ check('valid correction mentioning 5 degrees must not be mistaken for the miscon
     `a number alone cannot establish a wrong angle assignment: ${JSON.stringify(v.failures)}`);
 });
 
-console.log(`\nSTOCK PRAISE GUARD: GREEN (${checks} checks; developed on s4q06, transferred to s3q02 + FR)`);
+console.log('\n3. OWNERSHIP — source-valid components remain usable evidence');
+
+const EXACT_S3_FIRST_TURN = '(4x -1)(4x-1)=16x²-4x-4x+1=16x²-8x+1. Does that look right so far?';
+
+check('lossless live S3Q02 first turn lights the opening and first-square concepts', () => {
+  const { session, result } = applyLearnerTurn(s3q02, EXACT_S3_FIRST_TURN, 'understands_strategy');
+  assert.equal(session.conceptStates.understands_strategy, 'LIT');
+  assert.equal(session.conceptStates.expands_first_square, 'LIT');
+  assert.ok(result.graphDelta.some(d => d.concept_id === 'expands_first_square' && d.to === 'LIT'),
+    `expected structurally validated first-square evidence, got ${JSON.stringify(result.graphDelta)}`);
+});
+
+check('the provenance separator cannot erase a complete expression-equivalence proof', () => {
+  const retained = '(4x -1)(4x-1)=16x²-4x-4x+1=16x²-8x+1.; Does that look right so far?';
+  assert.equal(conceptHasEvidence(s3q02.concepts.expands_first_square, retained, 'en', {
+    cart: s3q02, conceptId: 'expands_first_square',
+  }), true);
+});
+
+check('stock praise is legal for the exact lossless live first turn', () => {
+  const v = guardVerdict(s3q02, 'expands_first_square',
+    STOCK_EN, EXACT_S3_FIRST_TURN);
+  assert.equal(v.allow, true, `valid -4x - 4x working was treated as false: ${JSON.stringify(v.failures)}`);
+});
+
+check('the matching source-valid -6x - 6x chain is also legal', () => {
+  const correct = '(3x-2)(3x-2)=9x²-6x-6x+4=9x²-12x+4.';
+  const v = guardVerdict(s3q02, 'expands_second_square',
+    STOCK_EN, correct);
+  assert.equal(v.allow, true, `valid -6x - 6x working was treated as false: ${JSON.stringify(v.failures)}`);
+});
+
+check('correction prose does not manufacture globally owned rejected values', () => {
+  for (const node of [s3q02.concepts.expands_first_square, s3q02.concepts.expands_second_square,
+    s4q06.concepts.applies_inverse_sine]) {
+    for (const correction of Object.values(node.misconceptions)) {
+      assert.deepEqual(misconceptionRejectedValueTriggers(correction, 'en'), []);
+    }
+  }
+});
+
+console.log('\n4. NEGATIVE + MIXED CONTROLS — complete false assertions still block');
+
+check('wrong first-square whole assertion is rejected and cannot light the graph', () => {
+  const wrong = '(4x-1)² = 16x² - 4x + 1.';
+  const v = guardVerdict(s3q02, 'expands_first_square', `${STOCK_EN}\n\nKeep going.`, wrong);
+  assert.equal(v.allow, false, 'the declared whole wrong assertion must be rejected');
+  const { session } = applyLearnerTurn(s3q02, wrong, 'understands_strategy');
+  assert.notEqual(session.conceptStates.expands_first_square, 'LIT',
+    'structurally false expansion must not be credited');
+});
+
+check('mixed correct and incorrect work rejects the incorrect owned assertion', () => {
+  const mixed = '(4x-1)² = 16x² - 8x + 1, but (3x-2)² = 9x² - 6x + 4.';
+  const v = guardVerdict(s3q02, 'expands_second_square', `${STOCK_EN}\n\nKeep going.`, mixed);
+  assert.equal(v.allow, false, 'a correct first component must not hide the false second assertion');
+});
+
+check('correct angle ownership does not hide a separate wrong angle assertion', () => {
+  const mixed = 'BAC ≈ 49°, but BCA ≈ 49° too.';
+  const v = verdict(`${STOCK_EN}\n\nKeep going.`, mixed);
+  assert.equal(v.allow, false, 'the separately declared BCA ≈ 49° misconception must be rejected');
+});
+
+console.log('\n5. RENAMED TRANSFER — ownership is assertion-scoped, not value-scoped');
+
+check('a neutral wrong assertion remains guarded after progression to another step', () => {
+  const v = guardVerdict(s3q02, 'expands_second_square',
+    'The expansion is 16x² − 4x + 1.',
+    'I get 16x² − 4x + 1 for the first square.');
+  assert.equal(v.allow, false, 'moving to another step must not permit adopting the earlier misconception');
+  assert.ok(v.failures.some(f => f.code === 'affirmed_student_misconception'));
+});
+
+check('corrective discussion of the earlier wrong expansion remains legal', () => {
+  const v = guardVerdict(s3q02, 'expands_second_square',
+    'That expansion is not 16x² − 4x + 1: both cross-products contribute to the middle term.',
+    'I get 16x² − 4x + 1 for the first square.');
+  assert.equal(v.allow, true, JSON.stringify(v.failures));
+});
+
+const transferCart = structuredClone(s4q06);
+delete transferCart.concepts.applies_inverse_sine.numeric_validation;
+transferCart.concepts.applies_inverse_sine.llm_judge_requires_evidence = false;
+transferCart.concepts.applies_inverse_sine.misconceptions = {
+  'QRS ≈ 12°': {
+    en: '12° belongs to XYZ, not QRS. QRS is approximately 42°.',
+    fr: '12° appartient à XYZ, pas à QRS. QRS vaut environ 42°.',
+  },
+};
+
+check('a renamed false whole assertion is still detected', () => {
+  const wrong = 'I get QRS ≈ 12°.';
+  const v = guardVerdict(transferCart, 'applies_inverse_sine', `${STOCK_EN}\n\nKeep going.`, wrong);
+  assert.equal(v.allow, false, 'renamed false assertion must transfer without a cartridge-specific phrase rule');
+  assert.ok(misconceptionPhraseMatches(wrong, 'QRS ≈ 12°',
+    transferCart.concepts.applies_inverse_sine.misconceptions['QRS ≈ 12°'], 'en'));
+});
+
+check('the same scalar under a different owner is not globally suppressed', () => {
+  const correct = '12° belongs to XYZ, not QRS; QRS ≈ 42°.';
+  const v = guardVerdict(transferCart, 'applies_inverse_sine', `${STOCK_EN}\n\nKeep going.`, correct);
+  assert.equal(v.allow, true, `renamed correct ownership was suppressed: ${JSON.stringify(v.failures)}`);
+  assert.deepEqual(misconceptionWrongClaimTriggers('12°'), [], 'a bare scalar must have no global owner');
+});
+
+console.log(`\nSTOCK PRAISE GUARD: GREEN (${checks} checks; source ownership + S3/S4/FR transfer)`);

@@ -428,9 +428,22 @@ function buildTutorMeta(tutorClient, locale, fellBack = false) {
     tutor_profile: tutorClient.profile,
     tutor_provider: tutorClient.providerId,
     tutor_provider_required: tutorClient.requiredProvider,
+    tutor_configuration: tutorConfiguration(tutorClient),
     degraded: Boolean(tutorClient.degraded),
     orchestrator: 'phase',
     ...(fellBack ? { locale_fallback: 'en' } : {}),
+  };
+}
+
+// Report the request policy from the same resolver/builder used for generation.
+// This is observable configuration, not proof that any particular draft passed.
+function tutorConfiguration(tutorClient) {
+  const options = buildCompletionOptions(tutorClient.provider, { model: tutorClient.model });
+  return {
+    provider: tutorClient.provider,
+    model: tutorClient.model,
+    tutor_profile: tutorClient.profile,
+    reasoning_effort: options.reasoning_effort ?? null,
   };
 }
 
@@ -1554,7 +1567,10 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const mcLetter = finalAnswerLetter(cart, locale);
   if (mcLetter) {
     const finalExpr = extractFinalAnswerExpression(cart, locale);
-    const hasCorrectExpr = finalExpr && (studentMatchesFinalAnswer(cart, message, locale) || keywordMatch(message, finalExpr) || leakagePhraseMatch(message, finalExpr));
+    // An option identifier is not a calculated expression. A bare answer-key
+    // letter must never activate worked-result feedback on an earlier concept.
+    const hasCorrectExpr = finalExpr && !/^[a-d]$/i.test(finalExpr)
+      && (keywordMatch(message, finalExpr) || leakagePhraseMatch(message, finalExpr));
     if (hasCorrectExpr) {
       if (messageContradictsCartFinalOption(cart, message, locale)) {
         const affirmed = affirmedMcOptionLetters(message);
@@ -1956,6 +1972,7 @@ app.get('/api/health', async (_req, res) => {
     provider: activeProvider,
     provider_label: providerLabel(activeProvider),
     model: providerModel(activeProvider),
+    tutor_configuration: tutorConfiguration(getTutorClient(_req)),
     llm_available: isConfiguredProviderAvailable(ollamaAvailable),
     providerOllamaAvailable: ollamaAvailable,
     local_endpoint_assumed_available: enabledEnv('MAESTRO_LOCAL_ENDPOINT_ASSUME_AVAILABLE'),
