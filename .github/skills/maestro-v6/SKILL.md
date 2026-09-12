@@ -280,7 +280,7 @@ Cost and scope gate:
 
 Acceptance target:
 - completion rate at least `90%`
-- concept mastery `100%`
+- concept mastery `100%` for a lesson that actually exercises every authored method; a verified declared alternative route may complete with unused methods unassessed. Do not manufacture mastery to satisfy this legacy metric.
 - leakage hits `0`
 - runtime errors `0`
 - fail verdicts `0`
@@ -420,7 +420,7 @@ Graph rules:
 
 Session rules:
 - Tutoring must end cleanly after mastery; any reflection is optional, not another completion requirement.
-- Completion or reflection language is allowed only when `all_lit` is true.
+- Completion language requires server-verified lesson completion: `all_lit` or an accepted declared alternative-solution receipt. Keep any reflection optional; never imply mastery of unperformed methods.
 - If the tutor accepts work as correct but `lit_count` does not advance, classify it as tutor/graph desync before editing evidence.
 - Avoid endless post-mastery conversation loops.
 - A verified alternative solution may close a lesson without mastering every authored method. Require cartridge-declared, source-equivalent, learner-owned intermediate and final proof; keep `all_lit` literal and unperformed skills unassessed. Verify delivery, save/resume and Tutor View together. Do not manufacture mastery to accommodate a valid route.
@@ -446,6 +446,8 @@ If you introduce a new entry point:
 - if it replaces an older entrypoint, remove competing active authority; preserve required evidence and respect the user's deletion constraints
 
 The same cleanliness rule applies to skills and docs: one canonical rules file, not parallel versions.
+
+For an explicitly scoped expert demo, prioritize a complete student lesson and its trustworthy Tutor debrief as one acceptance milestone, followed by the exact installed artifact. Reuse focused proof; do not let successive parser/guard edge cases displace that delivery outcome. Unassessed methods and recoverable uncertainty are legitimate; false learning evidence, uncorrected critical mathematics and persistent loops are not. A new defect requires a delivery-impact decision before another repair package, not automatic scope expansion. User-authorized pilot scope governs over legacy broad simulator targets; counts never replace transcript and tutor-output review.
 
 ## 9. Completion Checklist
 

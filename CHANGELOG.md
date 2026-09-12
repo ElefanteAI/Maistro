@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Expert-demo delivery governance
+
+- Consolidate the business-outcome assessment and remaining three-question private-candidate plan in the existing current-work owner. Prioritize complete student lessons, trustworthy Tutor debriefs and exact packaged verification; preserve historical evidence without treating it as current qualification.
+- Reconcile legacy all-concepts mastery instructions with the existing verified alternative-route completion contract. Unperformed methods remain unassessed. This is an instruction/documentation correction, not a new runtime fix or a readiness claim.
+
 ### Recorded-work recovery and test evidence
 
 - Retain supported terminal quantity-unit suffixes in multiline evidence and extend saved-history verification to the complete demonstrated solution. Unit notation is recognized through the existing quantity parser; this does not introduce dimensional conversion validation.
