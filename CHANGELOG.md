@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Recorded-work recovery and test evidence
 
+- Prioritize relevant source-authored explanations when the learner requests support, retaining misconception and chosen-route precedence. Align delivery so such explanations need not append a compulsory question; retain mathematics/evidence checks and explicitly reject empty replies.
 - Supply the source-grounded trapezoid height relationship through existing cartridge clarification context when the learner asks about height, including why BD rather than AD is the projected segment. This does not force the learner back to the graph's current method step.
 - Preserve labelled angle-D work using the existing cartridge quantity-ownership contract; remove method-only prohibitions that rejected a valid angle-sum route. Exact-history tests preserve wrong-work and quotation negatives; an unquoted-attribution limitation remains explicitly reported.
 - Keep completed lesson recorder state consistent with the API's explicit null active step. Preserve fresh student-only Hermes transcripts and independent Codex assessment without presenting flow completion as full mastery or demo qualification.

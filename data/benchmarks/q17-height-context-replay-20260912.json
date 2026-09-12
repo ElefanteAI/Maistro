@@ -1,0 +1,323 @@
+{
+  "kind": "controlled_replay_not_fresh_persona",
+  "at": "2026-09-12T21:20:20.340Z",
+  "source": "data/benchmarks/lessons/s4q17_normal_2026-09-12T21-13-01-576Z.json",
+  "session_id": "controlled-ownership-1789248005510",
+  "runtime_sha256": "dcf61e06f840b31b27e69d9badf3d4923377a053220d7b7ad77ee9ee854cdf11",
+  "opening": "Welcome. Start with right triangle ABC: angle ABC = 90°, AC is the hypotenuse, and angle BAC = 55°.\n\nWhat is your first step?",
+  "results": [
+    {
+      "source_turn": 1,
+      "message": "For right triangle ABC, angle B = 90°, angle A = 55°, and the hypotenuse AC = 86 cm. So I can find the legs:\r\n\r\nAB = 86 × cos(55°) ≈ 86 × 0.5736 ≈ 49.3 cm\r\nBC = 86 × sin(55°) ≈ 86 × 0.8192 ≈ 70.4 cm\r\n\r\nNow for trapezoid BCED, the parallel bases are BC (≈ 70.4 cm) and DE = 90 cm. The area formula is (B+b)/2 × h, so I have the two bases but I need the height — the perpendicular distance between them.\r\n\r\nI notice angle ABD = 135° and AD = 73 cm are given. I think I need to use triangle ABD to find the height, but I'm not sure how. Should I find BD first with the law of cosines, and then use the angle to get the vertical component? I'm stuck on how exactly to get the height from this information.",
+      "http_status": 200,
+      "body": {
+        "response": "To find the height of the trapezoid, we need to consider the perpendicular distance from point D to the line containing BC. Since AB is perpendicular to BC, we can use the information from triangle ABD to find the length of BD.\n\nWhat is the relationship between the side BD, the side AD, and the angle ABD in triangle ABD?",
+        "progress_label": "Step 4/9: Set up angle d sine law",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 3,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "sets_angle_d_sine_law",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "chat",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "BLOCKED",
+          "computes_sin_d": "UNLIT",
+          "finds_angle_d": "UNLIT",
+          "finds_bd": "UNLIT",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T21:20:05.600Z",
+          "elapsed_seconds": 7,
+          "mastery": {
+            "lit": 3,
+            "total": 9,
+            "percent": 33,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "sets_angle_d_sine_law",
+            "active_concept_description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.33
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 3,
+            "tutor_question_ratio": 1,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 1633,
+            "completion_tokens": 70,
+            "total_tokens": 1703
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "understands_goal",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "finds_bc_and_ab",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_ab",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "finds_bc_and_ab",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          },
+          {
+            "concept_id": "finds_ab",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "understands_goal",
+          "post_active_step_id": "sets_angle_d_sine_law",
+          "coached_step_id": "sets_angle_d_sine_law",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "partial",
+          "attempt_kind": "upstream_proportion"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "source_turn": 2,
+      "message": "I tried using the angle at B, but I'm not sure I'm applying it correctly. In triangle ABD, I know AD = 73 cm and angle ABD = 135°. If I drop a perpendicular from D down to the line through B and C, I get a right triangle, but I don't know the angle at D or the length of BD.\r\n\r\nThe tutor's hint makes me think the height might be related to AD and the 135° angle somehow — maybe h = AD × sin(something)? But which angle? If I use angle ABD = 135°, sin(135°) = sin(45°) ≈ 0.707, so 73 × 0.707 ≈ 51.6 cm. But that doesn't feel right because 135° is the angle at B inside triangle ABD, not the angle the side AD makes with the vertical. \r\n\r\nCould you clarify: when you say \"express the height using AD and angle ABD,\" are we meant to use the supplementary angle (180° − 135° = 45°) or is there a different triangle relationship I should be looking at? I want to make sure I'm setting up the right trigonometric ratio before I compute anything.",
+      "http_status": 200,
+      "body": {
+        "response": "The height of the trapezoid is the perpendicular distance between the parallel bases BC and DE. Consider the line segment BD and the line BC. Since AB is perpendicular to BC, the angle between BD and BC is related to the given angle ABD.\n\nWhat is the angle between the line segment BD and the line segment BC?",
+        "progress_label": "Step 4/9: Set up angle d sine law",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 3,
+        "total_concepts": 9,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "sets_angle_d_sine_law",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "chat",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "LIT",
+          "finds_bc_and_ab": "LIT",
+          "finds_ab": "LIT",
+          "sets_angle_d_sine_law": "BLOCKED",
+          "computes_sin_d": "UNLIT",
+          "finds_angle_d": "UNLIT",
+          "finds_bd": "UNLIT",
+          "finds_height": "UNLIT",
+          "computes_area": "UNLIT"
+        },
+        "analytics": {
+          "started_at": "2026-09-12T21:20:05.600Z",
+          "elapsed_seconds": 15,
+          "mastery": {
+            "lit": 3,
+            "total": 9,
+            "percent": 33,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "sets_angle_d_sine_law",
+            "active_concept_description": "sets up the sine-law proportion in triangle ABD pairing AB with angle D and AD = 73 with 135°",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 2,
+            "productive": 2,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.67
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 2
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1.5,
+            "tutor_question_ratio": 1,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 3574,
+            "completion_tokens": 136,
+            "total_tokens": 3710
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "sets_angle_d_sine_law",
+          "post_active_step_id": "sets_angle_d_sine_law",
+          "coached_step_id": "sets_angle_d_sine_law",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": false,
+          "attempt_level": "none",
+          "attempt_kind": "unverified_task"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    }
+  ],
+  "git_checkpoint": "d75ceef",
+  "review": {
+    "verdict": "IMPROVED_TARGET_SELECTION_BUT_EXPLANATION_STILL_INSUFFICIENT",
+    "notes": [
+      "Two HTTP200 replies, no explicit false arithmetic.",
+      "Tutor now refers to BD rather than asking to project AD.",
+      "Second reply still evades the requested explanation and asks for another angle. Adding correct source content alone has not established responsive teaching.",
+      "Fixed-input replay changes tutor history from original; not an exact teacher-history replay or fresh persona."
+    ]
+  }
+}
