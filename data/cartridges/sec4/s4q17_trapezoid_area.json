@@ -713,6 +713,20 @@
           "sinus inverse de 0,47"
         ]
       },
+      "numeric_validation": {
+        "expected": 28.54,
+        "tolerance": 0.5,
+        "required_keywords": {
+          "en": [
+            "D",
+            "angle D"
+          ],
+          "fr": [
+            "D",
+            "angle D"
+          ]
+        }
+      },
       "depends_on": [
         "computes_sin_d"
       ],
@@ -742,18 +756,6 @@
         "73 / sin(A)": {
           "en": "That pairs AD with angle A, but in the source triangle AD is opposite the 135° angle. Pair AD = 73 with 135° and AB ≈ 49.33 with angle D.",
           "fr": "Cela associe AD à l'angle A, mais dans le triangle source AD est opposé à l'angle de 135°. Associe AD = 73 à 135° et AB ≈ 49,33 à l'angle D."
-        },
-        "45° - D": {
-          "en": "That creates an unnecessary two-unknown route and led to the wrong angle. Use the direct sine-law pair: sin(D)/49.33 = sin(135°)/73, so sin(D) ≈ 0.478 and D ≈ 28.54°.",
-          "fr": "Cela crée une démarche inutile à deux inconnues et mène au mauvais angle. Utilise l'association directe de la loi des sinus : sin(D)/49,33 = sin(135°)/73, donc sin(D) ≈ 0,478 et D ≈ 28,54°."
-        },
-        "tan(D)": {
-          "en": "Tangent is coming from the wrong two-unknown route here. Use the sine law directly with AB opposite D and AD = 73 opposite 135°.",
-          "fr": "La tangente vient ici d'une mauvaise démarche à deux inconnues. Utilise directement la loi des sinus avec AB opposé à D et AD = 73 opposé à 135°."
-        },
-        "arctan": {
-          "en": "Arctangent is not the source route for angle D. Use inverse sine after sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
-          "fr": "L'arctangente n'est pas la démarche source pour l'angle D. Utilise le sinus inverse après sin(D) = 49,33 × sin(135°) ÷ 73 ≈ 0,478."
         },
         "18.2": {
           "en": "18.2° comes from the wrong angle-side pairing. Reuse the source sine-law setup: sin(D)/49.33 = sin(135°)/73, so D is about 28.54°.",
@@ -785,8 +787,8 @@
         "fr": "sin(D)/49,33 = sin(135°)/73\nsin(D) ≈ 0,4778\nD ≈ 28,54°"
       },
       "recovery_scaffold": {
-        "en": "Checkpoint: do not switch to A = 45° - D. In the source setup, AD = 73 is opposite the 135° angle and AB ≈ 49.33 is opposite D. Solve sin(D)/49.33 = sin(135°)/73, then use inverse sine.",
-        "fr": "Point de contrôle : ne passe pas à A = 45° - D. Dans la démarche source, AD = 73 est opposé à l'angle de 135° et AB ≈ 49,33 est opposé à D. Résous sin(D)/49,33 = sin(135°)/73, puis utilise le sinus inverse."
+        "en": "Checkpoint: in triangle ABD, AD = 73 is opposite the 135° angle and AB ≈ 49.33 is opposite D. Solve sin(D)/49.33 = sin(135°)/73, then use inverse sine. The valid angle sum A = 45° - D can support the next sine-law step.",
+        "fr": "Point de contrôle : dans le triangle ABD, AD = 73 est opposé à l'angle de 135° et AB ≈ 49,33 est opposé à D. Résous sin(D)/49,33 = sin(135°)/73, puis utilise le sinus inverse. La relation valide A = 45° - D peut servir à l'étape suivante de la loi des sinus."
       },
       "prompt_boundary": {
         "blocked_terms": {

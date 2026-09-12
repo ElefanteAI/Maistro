@@ -317,7 +317,8 @@ function updateState(record, response) {
     all_lit: response?.all_lit ?? record.state.all_lit,
     session_complete: response?.session_complete ?? record.state.session_complete,
     concept_states: response?.concept_states ?? record.state.concept_states ?? null,
-    active_step_id: response?.active_step_id ?? record.state.active_step_id ?? null,
+    active_step_id: Object.hasOwn(response || {}, 'active_step_id')
+      ? response.active_step_id : record.state.active_step_id ?? null,
   };
 }
 

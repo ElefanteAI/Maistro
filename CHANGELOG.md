@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Recorded-work recovery and test evidence
+
+- Preserve labelled angle-D work using the existing cartridge quantity-ownership contract; remove method-only prohibitions that rejected a valid angle-sum route. Exact-history tests preserve wrong-work and quotation negatives; an unquoted-attribution limitation remains explicitly reported.
+- Keep completed lesson recorder state consistent with the API's explicit null active step. Preserve fresh student-only Hermes transcripts and independent Codex assessment without presenting flow completion as full mastery or demo qualification.
+
 ### Verified alternative solution completion
 
 - Add an opt-in, source-validated cartridge route for complete algebraic solutions. Require learner-owned intermediate work, full expansion and an adopted final choice; reject copied, partial and mathematically false work.

@@ -133,6 +133,7 @@ try {
   });
 
   equal(record.status, 'completed', 'injected lesson completes');
+  equal(record.state.active_step_id, null, 'an explicit completed active-step null must not revive the previous step');
   equal(record.persona, 'normal', 'steady alias maps to canonical normal');
   equal(record.persona_legacy_alias, 'steady', 'normal preserves steady legacy ID');
   equal(record.runtime_sha256, RUNTIME, 'top-level runtime hash is observed health hash');
