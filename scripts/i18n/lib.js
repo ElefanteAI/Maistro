@@ -5,6 +5,7 @@ import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { rectangleModelError } from '../../lib/rectangle-math-workspace.js';
 import { authoredTeachingDeliveryError } from '../../lib/authored-teaching-selection.js';
+import { validateClarificationMetadata } from '../../lib/cartridge-compiler.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(here, '..', '..');
@@ -18,6 +19,9 @@ export const SUPPORTED_LOCALES = ['en', 'fr'];
 export const NON_TRANSLATABLE_CONTRACTS = [
   {field:'mathematical_model',validate:rectangleModelError},
   {field:'teaching_delivery',validate:cart => authoredTeachingDeliveryError(cart.teaching_delivery)},
+  {field:'clarification_metadata', validate:cart => {
+    try { validateClarificationMetadata(cart); return null; } catch (error) { return error.message; }
+  }},
 ];
 
 // Field paths in a cartridge whose leaves are user-facing strings that must be translated.
@@ -44,6 +48,7 @@ export const TRANSLATABLE_FIELDS = [
   'conversation_anchors.engagement_response.choices[]',
   // dynamic dict:
   'conversation_anchors.clarification_responses.{*}',
+  'conversation_anchors.clarification_responses.{*}.variants[]',
   // diagrams description:
   'diagram.description',
 ];

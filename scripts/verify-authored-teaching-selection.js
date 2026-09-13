@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { compileCartridge } from '../lib/cartridge-compiler.js';
 import {
   AUTHORED_TEACHING_SELECTION_PROMPT,
   buildAuthoredTeachingCatalog,
@@ -61,8 +62,9 @@ assert.match(AUTHORED_TEACHING_SELECTION_PROMPT, /strict JSON/);
 check('direct learner topic outranks unrelated graph work and hypothetical mistakes', () => {
   const catalog = buildAuthoredTeachingCatalog({ cart: carts[2], activeStepId: 'sets_angle_d_sine_law',
     studentMessage: 'Why is AB not the height? Does A lie on DE?' });
-  assert.equal(catalog.length, 1);
-  assert.equal(catalog[0].id, 'conversation_anchors.clarification_responses.height');
+  assert.equal(catalog.length, 4);
+  assert.ok(catalog.every(item => item.id.startsWith('conversation_anchors.clarification_responses.height')));
+  assert.ok(catalog.every(item => item.conceptId === 'finds_height'));
 });
 check('verified alternative does not offer a compulsory canonical restart', () => {
   const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], activeStepId: 'expands_first_square',
@@ -73,5 +75,20 @@ check('verified alternative does not offer a compulsory canonical restart', () =
 check('unobserved misconceptions are not offered as if the student made them', () => {
   const catalog = buildAuthoredTeachingCatalog({ cart: carts[1], activeStepId: 'understands_strategy', studentMessage: 'Please help me begin.' });
   assert.ok(catalog.every(item => item.kind !== 'misconception'));
+});
+check('alternating another reply cannot reset an already-delivered explanation', () => {
+  const cart = carts[2], explanation = cart.conversation_anchors.clarification_responses.height.en;
+  const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'sets_angle_d_sine_law', studentMessage: 'Why is AB not the height?',
+    session: { history: [{ role: 'assistant', content: explanation }, { role: 'user', content: 'I need another explanation.' }, { role: 'assistant', content: 'Continue your calculation.' }] } });
+  assert.equal(catalog.length, 3);
+  assert.ok(catalog.every(item => item.kind === 'clarification_variant' && item.text !== explanation));
+});
+for (const strict of [true, false]) check(`metadata errors fail compilation (strict=${strict})`, () => {
+  const cart = structuredClone(carts[2]);
+  cart.conversation_anchors.clarification_responses.height.concept_id = 'missing';
+  assert.throws(() => compileCartridge(cart, { strict }), /concept_id/);
+  cart.conversation_anchors.clarification_responses.height.concept_id = 'finds_height';
+  delete cart.conversation_anchors.clarification_responses.height.variants[0].fr;
+  assert.throws(() => compileCartridge(cart, { strict }), /variants.*fr/);
 });
 console.log(`AUTHORED TEACHING SELECTION: GREEN (${checks} checks)`);

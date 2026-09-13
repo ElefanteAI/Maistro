@@ -124,3 +124,9 @@ check('correct inline-code arithmetic remains legal', () => {
 });
 
 console.log(`\nALGEBRAIC CLAIM SCOPE: GREEN (${checks} checks)`);
+for (const prefix of ["That's", 'That’s', 'The student’s result is']) {
+  check('prose apostrophe remains inside its word, not a foreign variable', () => {
+    assert.equal(conceptHasEvidence(expressionNode('4*y^2-12*y+9', 'y'), `${prefix} 4y²−12y+9.`, 'en'), true);
+    assert.equal(conceptHasEvidence(expressionNode('4*y^2-12*y+9', 'y'), `${prefix} s + 4y²−12y+9.`, 'en'), false);
+  });
+}

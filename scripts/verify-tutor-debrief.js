@@ -112,3 +112,14 @@ changedSource.concepts.finds_bd.numeric_validation.expected = 30;
 assert.deepEqual(buildTutorDebrief(routeSession, changedSource).verified_solution_results, [],
   'source change must invalidate receipt-bound results');
 console.log('TUTOR DEBRIEF: GREEN (evidence, support, uncertainty, unassessed, locale, privacy and resume)');
+const authoredSupport = buildInitialSession(q17);
+authoredSupport.analytics = createSessionAnalytics();
+authoredSupport.analytics.events.push({type:'teaching_support', concept_id:'finds_height', source_id:'conversation_anchors.clarification_responses.height', turn:1});
+const authoredDebrief = buildTutorDebrief(authoredSupport, q17);
+assert.equal(authoredDebrief.support[0].concept_id, 'finds_height');
+assert.equal(authoredDebrief.support[0].subsequent_evidence_turn, null);
+assert.ok(authoredDebrief.unresolved_support.some(item => item.concept_id === 'finds_height'));
+assert.ok(authoredDebrief.follow_up.some(item => item.concept_id === 'finds_height'));
+assert.equal(authoredDebrief.demonstrated.length, 0, 'teaching does not certify learning');
+assert.deepEqual(buildTutorDebrief(JSON.parse(JSON.stringify(authoredSupport)), q17), authoredDebrief);
+console.log('Authored support is reported, retained on resume, and never mistaken for demonstrated learning.');

@@ -60,7 +60,10 @@ function auditCartridge(cart, file) {
     const leaves = readPath(cart, path);
     for (const { value, breadcrumb } of leaves) {
       if (value == null) continue;
-      const r = checkPair(value);
+      // Only this declared support object permits compiler-validated metadata.
+      const pair = path === 'conversation_anchors.clarification_responses.{*}' && typeof value === 'object'
+        ? Object.fromEntries(Object.entries(value).filter(([key]) => !['concept_id', 'variants'].includes(key))) : value;
+      const r = checkPair(pair);
       if (!r.ok) issues.push(`${breadcrumb}: ${r.reason}`);
     }
   }

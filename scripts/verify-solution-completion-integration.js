@@ -98,7 +98,7 @@ const supportedPrompt = buildTutorPrompt(cart, routeSession, 'en', 'expands_seco
 });
 assert.match(supportedPrompt, /VERIFIED ROUTE WORK/);
 assert.match(supportedPrompt, /VERIFIED ROUTE WORK:.*12x/);
-assert.match(supportedPrompt, /CURRENT TASK: Continue from the student's already-verified squared trinomial/);
+assert.ok(supportedPrompt.includes(`CURRENT TASK: ${cart.solution_routes[0].evidence_requirements[1].teaching_prompt.en}`));
 assert.ok(supportedPrompt.length < 1700, 'verified route uses one compact task, not the competing full prompt');
 assert.doesNotMatch(supportedPrompt, /SOURCE-BACKED OPERATIONS|CLARIFY YOUR OWN QUESTION/);
 assert.ok(!supportedPrompt.includes(cart.concepts.expands_second_square.formula_explanation.en), 'canonical hint must not compete with verified route teaching');

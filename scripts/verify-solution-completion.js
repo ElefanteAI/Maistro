@@ -377,3 +377,12 @@ check('held-out coefficients and arbitrary route id transfer without answer phra
 });
 
 console.log(`\n${checks}/${checks} solution-completion checks passed.`);
+check('fresh complete route with an independently stated choice closes without a method-endorsement interview', () => {
+  const fresh = JSON.parse(readFileSync('data/benchmarks/lessons/s3q02_challenger_2026-09-13T02-08-10-105Z.json', 'utf8'));
+  const history = [{ role: 'assistant', content: fresh.start.attempt.json.response },
+    { role: 'user', content: fresh.turns[0].submitted_message }, { role: 'assistant', content: fresh.turns[0].tutor_response }];
+  const receipt = assessSolutionCompletion(cart, { history }, fresh.turns[1].submitted_message);
+  assert.ok(receipt);
+  assert.ok(acceptedSolutionCompletion(cart, { history, solutionCompletion: receipt }));
+  assert.equal(assessSolutionCompletion(cart, { history }, fresh.turns[1].submitted_message.replace('169x²', '168x²')), null);
+});
