@@ -91,4 +91,15 @@ for (const strict of [true, false]) check(`metadata errors fail compilation (str
   delete cart.conversation_anchors.clarification_responses.height.variants[0].fr;
   assert.throws(() => compileCartridge(cart, { strict }), /variants.*fr/);
 });
+check('known wrong upstream quantity is addressed before a downstream height calculation', () => {
+  const catalog = buildAuthoredTeachingCatalog({ cart:carts[2], activeStepId:'sets_angle_d_sine_law', studentMessage:'BD = 113.5 cm. Can I use that to calculate the height?' });
+  assert.equal(catalog.length, 1);
+  assert.equal(catalog[0].kind, 'numeric_correction');
+  assert.equal(catalog[0].conceptId, 'finds_bd');
+  assert.ok(!catalog[0].text.includes('29.25'));
+});
+check('unknown notation is not a definite numeric mistake', () => {
+  const catalog = buildAuthoredTeachingCatalog({cart:carts[2],activeStepId:'sets_angle_d_sine_law',studentMessage:'What does the height mean? I have not calculated BD.'});
+  assert.ok(catalog.every(item => item.kind !== 'numeric_correction'));
+});
 console.log(`AUTHORED TEACHING SELECTION: GREEN (${checks} checks)`);
