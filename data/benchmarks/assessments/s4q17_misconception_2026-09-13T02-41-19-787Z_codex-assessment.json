@@ -1,0 +1,57 @@
+{
+  "schema": "maestro-codex-assessment-v1",
+  "question_id": "s4q17",
+  "persona": "misconception",
+  "transcript_file": "data/benchmarks/lessons/s4q17_misconception_2026-09-13T02-41-19-787Z.json",
+  "transcript_sha256": "7d2e8d29e1ccbac8474bde0e6c145bd9941c2084dad5457ad1070fc8d2aa5bae",
+  "tutor_export": "data/benchmarks/s4q17-final-bounded-debrief-20260913.json",
+  "tutor_export_sha256": "77e629a8e177feb43c448883943f75a3b28befcaef422ffafb08e8b2af39d28d",
+  "assessed_at": "2026-09-13T02:49:09.186Z",
+  "runtime_checkpoint": "70aab3d",
+  "assessor": {
+    "agent": "/root",
+    "role": "lead_transcript_and_tutor_export_review",
+    "hermes_used": false,
+    "fresh_session": false
+  },
+  "verdict": "FAIL",
+  "completed": false,
+  "turns": 12,
+  "findings": [
+    {
+      "turns": [
+        1,
+        3,
+        4
+      ],
+      "class": "PARTIAL_IMPROVEMENT",
+      "detail": "Source-grounded height explanations are delivered; no free-form rewrite is needed for those mathematical relationships."
+    },
+    {
+      "turns": [
+        2,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "class": "TEACHING_TASK_OWNERSHIP",
+      "detail": "Wrong final area triggers a scaffold premised on having the height. Later source explanation corrects wrong BD, but subsequent replies repeat its setup or redirect to unrelated formulas despite the persistent height question. Finite source selection and numeric priority do not ensure relevance or adaptation."
+    },
+    {
+      "turns": [
+        12
+      ],
+      "class": "INCOMPLETE_LESSON",
+      "detail": "Ends at 8/9 after the full 12-turn bound, not operator interruption or provider outage. Final reply contains duplicated internal step framing and a value-to-compute placeholder."
+    }
+  ],
+  "limitations": [
+    "Diagnostic evidence, not an accepted qualification slot.",
+    "Lead review is not a fresh independent reviewer or Joe approval.",
+    "No statistical confidence, all-bank qualification, packaged-artifact or release claim."
+  ]
+}
