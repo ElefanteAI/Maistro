@@ -21,6 +21,7 @@ import {
 } from '../lib/local-model-benchmark.js';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
+import { assertEnglishDemoProjection } from './local-model-corpus.js';
 
 const DEFAULT_CORPUS = 'data/benchmarks/local-tutor-corpus.json';
 const DEFAULT_CANDIDATES = 'data/benchmarks/local-model-candidates.json';
@@ -42,6 +43,7 @@ function parseArgs(argv) {
     reuseArtifact: null,
     interactionIds: [],
     reassessOnly: false,
+    qualificationProfile: 'desktop_bilingual',
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -57,6 +59,7 @@ function parseArgs(argv) {
     else if (arg === '--reuse-artifact') parsed.reuseArtifact = argv[++i];
     else if (arg === '--interaction') parsed.interactionIds.push(argv[++i]);
     else if (arg === '--reassess-only') parsed.reassessOnly = true;
+    else if (arg === '--qualification-profile') parsed.qualificationProfile = argv[++i];
     else if (arg === '--dry-run') parsed.dryRun = true;
     else if (arg === '--help' || arg === '-h') parsed.help = true;
     else throw new Error(`Unknown argument: ${arg}`);
@@ -71,6 +74,7 @@ function usage() {
   npm run benchmark:model -- --model gemma3n:e2b --limit 20
   npm run benchmark:model -- --reuse-artifact path/to/full.json --interaction interaction-id [--interaction interaction-id]
   npm run benchmark:model -- --reuse-artifact path/to/full.json --reassess-only
+  npm run benchmark:model -- --model gemma4:e2b-it-qat --corpus data/benchmarks/local-tutor-corpus-en.json --qualification-profile english_demo
   npm run benchmark:model -- --model gemma3n:e2b --device-metrics path/to/mobile-metrics.json --skip-inventory
   npm run benchmark:model -- --model google/gemma-3n-E2B-it-litert-lm --skip-inventory --capture-device-metrics --ollama-base http://127.0.0.1:11435
 
@@ -368,7 +372,7 @@ async function runCandidate({ model, corpus, interactions, args, deviceMetrics, 
         cartridgeById.get(row.cartridge_id),
       ));
       finalResults = mergeReplayedResults({
-        corpusInteractions: validateCorpus(corpus).interactions,
+        corpusInteractions: validateCorpus(corpus, args.qualificationProfile).interactions,
         sourceResults: reassessedSource,
         replayResults: results,
         sourceRuntimeSha: sourceArtifact.inputs.runtime_sha256,
@@ -381,7 +385,7 @@ async function runCandidate({ model, corpus, interactions, args, deviceMetrics, 
         finalResults.length,
       )
       : deviceMetrics;
-    const summary = summarizeModelRun({ corpus, results: finalResults, deviceMetrics: effectiveDeviceMetrics });
+    const summary = summarizeModelRun({ corpus, results: finalResults, deviceMetrics: effectiveDeviceMetrics, profile: args.qualificationProfile });
     const ps = args.skipInventory ? { models: [] } : await ollamaProcessState(args.ollamaBase);
     const artifact = {
       schema_version: 'maestro-local-model-comparison-v1',
@@ -395,6 +399,7 @@ async function runCandidate({ model, corpus, interactions, args, deviceMetrics, 
         ollama_manifest: inventoryEntry,
       },
       inputs: {
+        qualification_profile: args.qualificationProfile,
         corpus_path: args.corpus,
         corpus_sha256: sha256(fs.readFileSync(args.corpus)),
         runtime_sha256: currentRuntimeSha,
@@ -441,13 +446,19 @@ if (args.help) {
 }
 const corpus = JSON.parse(fs.readFileSync(args.corpus, 'utf8'));
 const candidates = JSON.parse(fs.readFileSync(args.candidates, 'utf8'));
-const validation = validateCorpus(corpus);
+const validation = validateCorpus(corpus, args.qualificationProfile);
 assert.ok(validation.pass, `Invalid corpus: ${validation.issues.join(', ')}`);
+if (args.qualificationProfile === 'english_demo') {
+  const parentRendered = fs.readFileSync(DEFAULT_CORPUS, 'utf8');
+  assertEnglishDemoProjection(corpus, JSON.parse(parentRendered), parentRendered);
+}
 const sourceArtifact = args.reuseArtifact
   ? JSON.parse(fs.readFileSync(args.reuseArtifact, 'utf8'))
   : null;
 if (sourceArtifact) {
   assert.equal(sourceArtifact.schema_version, 'maestro-local-model-comparison-v1', 'reuse artifact schema mismatch');
+  const sourceProfile = sourceArtifact.inputs?.qualification_profile || 'desktop_bilingual';
+  assert.equal(sourceProfile, args.qualificationProfile, 'reuse artifact qualification profile mismatch');
   const currentCorpusHash = sha256(fs.readFileSync(args.corpus));
   const exactCorpusMatch = sourceArtifact.inputs?.corpus_sha256 === currentCorpusHash;
   const semanticCorpusMatch = args.reassessOnly
@@ -485,6 +496,7 @@ if (args.dryRun) {
     models: args.models,
     corpus: args.corpus,
     corpus_sha256: sha256(fs.readFileSync(args.corpus)),
+    qualification_profile: args.qualificationProfile,
     full_interactions: validation.counts.interactions,
     selected_interactions: interactions.length,
     categories: validation.counts.categories,

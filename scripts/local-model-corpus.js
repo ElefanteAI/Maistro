@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { conceptHasEvidence, finalAnswerLetter } from '../lib/concept-evidence.js';
@@ -12,6 +13,7 @@ import { buildInitialSession } from '../lib/session-fixture.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
 
 const OUTPUT_PATH = 'data/benchmarks/local-tutor-corpus.json';
+const ENGLISH_DEMO_OUTPUT_PATH = 'data/benchmarks/local-tutor-corpus-en.json';
 const L2_PATH = 'docs/generated/l2-replays.json';
 const CATEGORY_ORDER = [
   'stuck',
@@ -226,14 +228,80 @@ export function buildLocalTutorCorpus() {
   };
 }
 
-const corpus = buildLocalTutorCorpus();
-const rendered = `${JSON.stringify(corpus, null, 2)}\n`;
-if (process.argv.includes('--write')) {
-  fs.mkdirSync('data/benchmarks', { recursive: true });
-  fs.writeFileSync(OUTPUT_PATH, rendered);
-} else {
-  assert.ok(fs.existsSync(OUTPUT_PATH), `${OUTPUT_PATH} is missing; run npm run write:model-corpus`);
-  assert.equal(fs.readFileSync(OUTPUT_PATH, 'utf8'), rendered, `${OUTPUT_PATH} is stale; run npm run write:model-corpus`);
+export function buildEnglishDemoCorpus(parentCorpus, parentRendered) {
+  const scenarios = parentCorpus.scenarios.filter(scenario => scenario.locale === 'en');
+  const interactions = scenarios.flatMap(scenario => scenario.interactions);
+  const categories = Object.fromEntries(CATEGORY_ORDER.map(category => [
+    category,
+    interactions.filter(item => item.category === category).length,
+  ]));
+
+  // This is a byte-semantics slice of the generated bilingual corpus, not a
+  // second set of prompts or scenarios. Keep the original scenario IDs so an
+  // artifact can be compared directly to its bilingual parent.
+  assert.equal(interactions.length, 150, 'English demo corpus must contain exactly 150 inherited interactions');
+  assert.deepEqual(Object.values(categories), Array(10).fill(15));
+  assert.ok(interactions.every(item => item.locale === 'en'), 'English demo corpus must contain only English interactions');
+
+  return {
+    schema_version: parentCorpus.schema_version,
+    qualification_profile: 'english_demo',
+    purpose: 'English-only slice of the fixed tutor-model comparison corpus; not bilingual or cartridge-certification evidence.',
+    sources: {
+      ...parentCorpus.sources,
+      parent_corpus_path: OUTPUT_PATH,
+      parent_corpus_sha256: sha256(parentRendered),
+    },
+    summary: {
+      scenarios: scenarios.length,
+      interactions: interactions.length,
+      categories,
+      locales: { en: interactions.length },
+      levels: {
+        sec3: scenarios.filter(row => row.level === 'sec3').length,
+        sec4: scenarios.filter(row => row.level === 'sec4').length,
+      },
+    },
+    scenarios,
+  };
 }
 
-console.log(`LOCAL TUTOR CORPUS: GREEN (${corpus.summary.interactions} interactions; 150 EN / 150 FR)`);
+export function assertEnglishDemoProjection(corpus, parentCorpus, parentRendered) {
+  const expected = buildEnglishDemoCorpus(parentCorpus, parentRendered);
+  assert.deepEqual(corpus.scenarios, expected.scenarios,
+    'English demo corpus interactions differ from the fixed bilingual parent projection');
+  assert.equal(corpus.sources?.parent_corpus_path, expected.sources.parent_corpus_path,
+    'English demo corpus parent path differs from the fixed bilingual corpus');
+  assert.equal(corpus.sources?.parent_corpus_sha256, expected.sources.parent_corpus_sha256,
+    'English demo corpus parent hash differs from the fixed bilingual corpus');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const requestedLocale = process.argv.includes('--locale')
+    ? process.argv[process.argv.indexOf('--locale') + 1]
+    : null;
+  assert.ok(requestedLocale == null || requestedLocale === 'en', '--locale supports only en for the explicit English demo slice');
+  // The English profile must be a projection of the checked-in parent corpus.
+  // This deliberately avoids independently regenerating prompts while another
+  // scoped change is in flight; the parent remains the source of every row.
+  const parentRendered = requestedLocale === 'en'
+    ? fs.readFileSync(OUTPUT_PATH, 'utf8')
+    : null;
+  const parentCorpus = requestedLocale === 'en' ? JSON.parse(parentRendered) : null;
+  const corpus = requestedLocale === 'en' ? null : buildLocalTutorCorpus();
+  const rendered = corpus ? `${JSON.stringify(corpus, null, 2)}\n` : null;
+  const selectedCorpus = requestedLocale === 'en' ? buildEnglishDemoCorpus(parentCorpus, parentRendered) : corpus;
+  const selectedRendered = `${JSON.stringify(selectedCorpus, null, 2)}\n`;
+  const outputPath = requestedLocale === 'en' ? ENGLISH_DEMO_OUTPUT_PATH : OUTPUT_PATH;
+  if (process.argv.includes('--write')) {
+    fs.mkdirSync('data/benchmarks', { recursive: true });
+    fs.writeFileSync(outputPath, selectedRendered);
+  } else {
+    assert.ok(fs.existsSync(outputPath), `${outputPath} is missing; run npm run write:model-corpus${requestedLocale ? ` -- --locale ${requestedLocale}` : ''}`);
+    assert.equal(fs.readFileSync(outputPath, 'utf8'), selectedRendered, `${outputPath} is stale; run npm run write:model-corpus${requestedLocale ? ` -- --locale ${requestedLocale}` : ''}`);
+  }
+
+  console.log(requestedLocale === 'en'
+    ? `LOCAL TUTOR CORPUS: GREEN (${selectedCorpus.summary.interactions} inherited EN interactions; English demo profile)`
+    : `LOCAL TUTOR CORPUS: GREEN (${corpus.summary.interactions} interactions; 150 EN / 150 FR)`);
+}

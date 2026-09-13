@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { buildTutorDebrief, buildSessionInsightSnapshot, createSessionAnalytics } from '../lib/session-analytics.js';
+import { assessSolutionCompletion, snapshotSolutionCompletion } from '../lib/solution-completion.js';
+import { buildInitialSession } from '../lib/session-fixture.js';
 
 const cart = { concepts: {
   relation: { description: { en: 'Choose a relationship', fr: 'Choisir une relation' } },
@@ -44,4 +47,39 @@ sameTurn.analytics.events = [
 ];
 assert.equal(buildTutorDebrief(sameTurn, cart).support[0].subsequent_evidence_turn, null);
 assert.equal(buildTutorDebrief(sameTurn, cart).demonstrated[1].support_status, 'independence_unassessed');
+
+// A validated numeric route is a separate result receipt, not a claim that its
+// prescribed teaching-method nodes were completed.
+const q17 = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
+const q17Lesson = JSON.parse(readFileSync('data/benchmarks/lessons/s4q17_normal_2026-09-12T22-20-47-874Z.json', 'utf8'));
+const routeHistory = [
+  { role: 'assistant', content: q17Lesson.start.attempt.json.response },
+  { role: 'user', content: q17Lesson.turns[0].submitted_message },
+  { role: 'assistant', content: q17Lesson.turns[0].tutor_response },
+];
+const routeSession = buildInitialSession(q17);
+routeSession.history = routeHistory;
+routeSession.analytics = createSessionAnalytics();
+routeSession.solutionCompletion = assessSolutionCompletion(q17, routeSession, q17Lesson.turns[1].submitted_message, 'en');
+assert.ok(routeSession.solutionCompletion, 'saved Q17 numeric route must produce an accepted receipt');
+const routeBefore = JSON.stringify(routeSession);
+const routeDebrief = buildTutorDebrief(routeSession, q17, 'en');
+assert.deepEqual(routeDebrief.verified_solution_results, [
+  { concept_id: 'finds_bd', quantity_label: 'BD' },
+  { concept_id: 'finds_height', quantity_label: 'height' },
+  { concept_id: 'computes_area', quantity_label: 'area' },
+]);
+assert.equal(routeDebrief.follow_up.length, 0, 'accepted route with no logged support must not invent unused-method weakness');
+assert.ok(routeDebrief.unassessed.length > 0, 'literal method states remain unassessed');
+assert.equal(JSON.stringify(routeSession), routeBefore, 'debrief must not mutate route or graph state');
+assert.ok(!JSON.stringify(routeDebrief).includes(q17Lesson.turns[1].submitted_message), 'debrief must not expose raw learner route text');
+const noReceipt = { ...routeSession, solutionCompletion: null };
+assert.deepEqual(buildTutorDebrief(noReceipt, q17).verified_solution_results, [], 'expected values require an accepted receipt');
+const resumedRoute = { ...routeSession, history: [], solutionCompletion: snapshotSolutionCompletion(q17, routeSession) };
+assert.deepEqual(buildTutorDebrief(resumedRoute, q17).verified_solution_results, routeDebrief.verified_solution_results,
+  'compact accepted receipt must preserve result projection after resume');
+const changedSource = structuredClone(q17);
+changedSource.concepts.finds_bd.numeric_validation.expected = 30;
+assert.deepEqual(buildTutorDebrief(routeSession, changedSource).verified_solution_results, [],
+  'source change must invalidate receipt-bound results');
 console.log('TUTOR DEBRIEF: GREEN (evidence, support, uncertainty, unassessed, locale, privacy and resume)');

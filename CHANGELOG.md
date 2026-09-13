@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### English-only demo qualification preparation
+
+- Add an explicit 150-interaction English projection of the existing corpus, preserving parent identity and quality thresholds. Reject altered, missing, duplicate or French entries. The default bilingual profile remains unchanged; no Gemma4 qualification, promotion or release is claimed by this preparation.
+
 ### Source-owned numeric solution completion
 
 - Extend the existing opt-in solution receipt to source-declared numeric results, retaining independent intermediates and a current final result without granting unused method mastery. Add Q17's BD/height/area declaration; preserve algebraic routes and existing snapshot/provenance boundaries.
@@ -23,6 +27,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 ### Tutor evidence debrief
 
 - Build the Tutor Lens and exported debrief from existing concept/support events: recorded evidence, logged assistance, subsequent evidence turns and suggested independent in-class checks. Preserve unassessed methods and interpretation uncertainty; absent support logs do not prove independence and later success does not prove causality. Reuse existing storage without retaining raw learner messages.
+- Show accepted numeric solution quantities separately from method mastery. Do not recommend unused methods as weaknesses after a validated alternative solution; preserve evidence limitations and system warnings.
 
 ### Expert-demo delivery governance
 

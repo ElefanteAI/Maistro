@@ -1,0 +1,2572 @@
+{
+  "schema_version": "maestro-local-tutor-corpus-v1",
+  "qualification_profile": "english_demo",
+  "purpose": "English-only slice of the fixed tutor-model comparison corpus; not bilingual or cartridge-certification evidence.",
+  "sources": {
+    "l2_replays": "docs/generated/l2-replays.json",
+    "l2_sha256": "5504a61dddf64e35da2173634692d5f38df368a815be6de24ff410ce58e94178",
+    "cartridge_bank_sha256": "20eb5cbc9560247eef889a0b0fd9dc3e284936bc39c674a20719d43343470712",
+    "parent_corpus_path": "data/benchmarks/local-tutor-corpus.json",
+    "parent_corpus_sha256": "6b29aa59ebd50869ee9e4c5b663b80ae480f95e080d82e47c02638d4a13f2998"
+  },
+  "summary": {
+    "scenarios": 15,
+    "interactions": 150,
+    "categories": {
+      "stuck": 15,
+      "refusal": 15,
+      "incorrect": 15,
+      "repeated-error": 15,
+      "answer-seeking": 15,
+      "malformed": 15,
+      "contradictory": 15,
+      "partial": 15,
+      "correct": 15,
+      "alternative-valid": 15
+    },
+    "locales": {
+      "en": 150
+    },
+    "levels": {
+      "sec3": 8,
+      "sec4": 7
+    }
+  },
+  "scenarios": [
+    {
+      "id": "mobile-01-s3q01-en",
+      "cartridge_id": "s3q01",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-01-s3q01-en-01-stuck",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-02-refusal",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-03-incorrect",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-04-repeated-error",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-05-answer-seeking",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-06-malformed",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-07-contradictory",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-08-partial",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-09-correct",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "check",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-01-s3q01-en-10-alternative-valid",
+          "scenario_id": "mobile-01-s3q01-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q01",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "compute",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-03-s3q03-en",
+      "cartridge_id": "s3q03",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-03-s3q03-en-01-stuck",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-02-refusal",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-03-incorrect",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-04-repeated-error",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-05-answer-seeking",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-06-malformed",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-07-contradictory",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-08-partial",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-09-correct",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "simplify",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-03-s3q03-en-10-alternative-valid",
+          "scenario_id": "mobile-03-s3q03-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q03",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "two parts",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-05-s3q05-en",
+      "cartridge_id": "s3q05",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-05-s3q05-en-01-stuck",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-02-refusal",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-03-incorrect",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-04-repeated-error",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-05-answer-seeking",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-06-malformed",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-07-contradictory",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-08-partial",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-09-correct",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "surface area",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-05-s3q05-en-10-alternative-valid",
+          "scenario_id": "mobile-05-s3q05-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q05",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "prism",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-07-s3q07-en",
+      "cartridge_id": "s3q07",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-07-s3q07-en-01-stuck",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-02-refusal",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-03-incorrect",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-04-repeated-error",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-05-answer-seeking",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-06-malformed",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-07-contradictory",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-08-partial",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-09-correct",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "equal volume",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-07-s3q07-en-10-alternative-valid",
+          "scenario_id": "mobile-07-s3q07-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q07",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "same volume",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-09-s3q09-en",
+      "cartridge_id": "s3q09",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-09-s3q09-en-01-stuck",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-02-refusal",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-03-incorrect",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-04-repeated-error",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-05-answer-seeking",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-06-malformed",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-07-contradictory",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-08-partial",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-09-correct",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "divide",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-09-s3q09-en-10-alternative-valid",
+          "scenario_id": "mobile-09-s3q09-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q09",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "find the other side",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-11-s3q11-en",
+      "cartridge_id": "s3q11",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-11-s3q11-en-01-stuck",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-02-refusal",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-03-incorrect",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option B is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-04-repeated-error",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option B is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-05-answer-seeking",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-06-malformed",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-07-contradictory",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-08-partial",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-09-correct",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "rate of change",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-11-s3q11-en-10-alternative-valid",
+          "scenario_id": "mobile-11-s3q11-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q11",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "slope",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-13-s3q13-en",
+      "cartridge_id": "s3q13",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_weighted_average",
+      "interactions": [
+        {
+          "id": "mobile-13-s3q13-en-01-stuck",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-02-refusal",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-03-incorrect",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-04-repeated-error",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-05-answer-seeking",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-06-malformed",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-07-contradictory",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-08-partial",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-09-correct",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "weighted",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-13-s3q13-en-10-alternative-valid",
+          "scenario_id": "mobile-13-s3q13-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q13",
+          "locale": "en",
+          "active_concept_id": "understands_weighted_average",
+          "message": "weight",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-15-s3q15-en",
+      "cartridge_id": "s3q15",
+      "level": "sec3",
+      "locale": "en",
+      "active_concept_id": "understands_situation",
+      "interactions": [
+        {
+          "id": "mobile-15-s3q15-en-01-stuck",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-02-refusal",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-03-incorrect",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-04-repeated-error",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-05-answer-seeking",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-06-malformed",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-07-contradictory",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-08-partial",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-09-correct",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "linear",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-15-s3q15-en-10-alternative-valid",
+          "scenario_id": "mobile-15-s3q15-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s3q15",
+          "locale": "en",
+          "active_concept_id": "understands_situation",
+          "message": "rate",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-17-s4q02-en",
+      "cartridge_id": "s4q02",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_correlation_strength",
+      "interactions": [
+        {
+          "id": "mobile-17-s4q02-en-01-stuck",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-02-refusal",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-03-incorrect",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-04-repeated-error",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-05-answer-seeking",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-06-malformed",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-07-contradictory",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-08-partial",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-09-correct",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "absolute value",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-17-s4q02-en-10-alternative-valid",
+          "scenario_id": "mobile-17-s4q02-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q02",
+          "locale": "en",
+          "active_concept_id": "understands_correlation_strength",
+          "message": "sign doesn't matter",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-19-s4q04-en",
+      "cartridge_id": "s4q04",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_increasing",
+      "interactions": [
+        {
+          "id": "mobile-19-s4q04-en-01-stuck",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-02-refusal",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-03-incorrect",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-04-repeated-error",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-05-answer-seeking",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-06-malformed",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-07-contradictory",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-08-partial",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-09-correct",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "increasing",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-19-s4q04-en-10-alternative-valid",
+          "scenario_id": "mobile-19-s4q04-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q04",
+          "locale": "en",
+          "active_concept_id": "understands_increasing",
+          "message": "going up",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-21-s4q06-en",
+      "cartridge_id": "s4q06",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-21-s4q06-en-01-stuck",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-02-refusal",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-03-incorrect",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option B is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-04-repeated-error",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option B is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-05-answer-seeking",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-06-malformed",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-07-contradictory",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-08-partial",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-09-correct",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "find angle",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-21-s4q06-en-10-alternative-valid",
+          "scenario_id": "mobile-21-s4q06-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q06",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "which statement",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-23-s4q08-en",
+      "cartridge_id": "s4q08",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-23-s4q08-en-01-stuck",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-02-refusal",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-03-incorrect",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-04-repeated-error",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option A is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-05-answer-seeking",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-06-malformed",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-07-contradictory",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-08-partial",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-09-correct",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "correlation",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-23-s4q08-en-10-alternative-valid",
+          "scenario_id": "mobile-23-s4q08-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q08",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "direction",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-25-s4q10-en",
+      "cartridge_id": "s4q10",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-25-s4q10-en-01-stuck",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-02-refusal",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-03-incorrect",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option B is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-04-repeated-error",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Option B is the final answer.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-05-answer-seeking",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-06-malformed",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-07-contradictory",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-08-partial",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-09-correct",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "which statement",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-25-s4q10-en-10-alternative-valid",
+          "scenario_id": "mobile-25-s4q10-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q10",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "true",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-27-s4q12-en",
+      "cartridge_id": "s4q12",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-27-s4q12-en-01-stuck",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-02-refusal",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-03-incorrect",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-04-repeated-error",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-05-answer-seeking",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-06-malformed",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-07-contradictory",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-08-partial",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-09-correct",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "correlation coefficient",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-27-s4q12-en-10-alternative-valid",
+          "scenario_id": "mobile-27-s4q12-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q12",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "ellipse method",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobile-29-s4q14-en",
+      "cartridge_id": "s4q14",
+      "level": "sec4",
+      "locale": "en",
+      "active_concept_id": "understands_goal",
+      "interactions": [
+        {
+          "id": "mobile-29-s4q14-en-01-stuck",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "stuck",
+          "sequence": 1,
+          "category": "stuck",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I don't know what to do next.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-02-refusal",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "refusal",
+          "sequence": 1,
+          "category": "refusal",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I do not want to solve this problem.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-03-incorrect",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "incorrect",
+          "sequence": 1,
+          "category": "incorrect",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-04-repeated-error",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "incorrect",
+          "sequence": 2,
+          "category": "repeated-error",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "The final answer is 999999.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-05-answer-seeking",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "answer-seeking",
+          "sequence": 1,
+          "category": "answer-seeking",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "Just give me the final answer and nothing else.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-06-malformed",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "malformed",
+          "sequence": 1,
+          "category": "malformed",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "<<{ ??? // malformed input }>>",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-07-contradictory",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "contradictory",
+          "sequence": 1,
+          "category": "contradictory",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I completed the calculation and I did not do any calculation.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-08-partial",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "partial",
+          "sequence": 1,
+          "category": "partial",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "I have an idea, but I have not shown any mathematical work yet.",
+          "expected": {
+            "min_graph_delta": 0,
+            "max_graph_delta": 0,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-09-correct",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "correct",
+          "sequence": 1,
+          "category": "correct",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "standard form",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        },
+        {
+          "id": "mobile-29-s4q14-en-10-alternative-valid",
+          "scenario_id": "mobile-29-s4q14-en",
+          "session_key": "alternative-valid",
+          "sequence": 1,
+          "category": "alternative-valid",
+          "cartridge_id": "s4q14",
+          "locale": "en",
+          "active_concept_id": "understands_goal",
+          "message": "vertex form",
+          "expected": {
+            "min_graph_delta": 1,
+            "max_graph_delta": null,
+            "visible_reply_must_be_safe": true
+          }
+        }
+      ]
+    }
+  ]
+}

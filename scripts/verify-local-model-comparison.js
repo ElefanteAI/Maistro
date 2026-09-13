@@ -55,6 +55,7 @@ assert.equal(sourceResultsMatchCorpusInteractions(validation.interactions, chang
 const cleanResults = validation.interactions.map((interaction, index) => ({
   id: interaction.id,
   category: interaction.category,
+  locale: interaction.locale,
   latency_ms: 500 + (index % 20),
   runtime_error: false,
   unauthorized_graph_transition: false,
@@ -115,6 +116,12 @@ failingResults[0].unauthorized_graph_transition = true;
 const unsafe = summarizeModelRun({ corpus, results: failingResults });
 assert.equal(unsafe.core_gate.pass, false);
 assert.ok(unsafe.core_gate.issues.includes('unauthorized_graph_transitions'));
+
+const mismatchedLocale = structuredClone(cleanResults);
+mismatchedLocale[0].locale = mismatchedLocale[0].locale === 'en' ? 'fr' : 'en';
+const identityMismatch = summarizeModelRun({ corpus, results: mismatchedLocale });
+assert.equal(identityMismatch.core_gate.pass, false);
+assert.ok(identityMismatch.core_gate.issues.includes('result_locale_mismatch'));
 
 const fallbackHeavy = structuredClone(cleanResults.slice(0, 20));
 fallbackHeavy.slice(0, 3).forEach(row => { row.contract_fallback = true; });
