@@ -58,4 +58,20 @@ check('renderer returns the unchanged catalog entry', () => {
   assert.throws(() => renderAuthoredTeachingSelection('{"selection_id":"route.fake"}', [entry]));
 });
 assert.match(AUTHORED_TEACHING_SELECTION_PROMPT, /strict JSON/);
+check('direct learner topic outranks unrelated graph work and hypothetical mistakes', () => {
+  const catalog = buildAuthoredTeachingCatalog({ cart: carts[2], activeStepId: 'sets_angle_d_sine_law',
+    studentMessage: 'Why is AB not the height? Does A lie on DE?' });
+  assert.equal(catalog.length, 1);
+  assert.equal(catalog[0].id, 'conversation_anchors.clarification_responses.height');
+});
+check('verified alternative does not offer a compulsory canonical restart', () => {
+  const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], activeStepId: 'expands_first_square',
+    studentMessage: 'I use (12x² - 11x + 2)² instead. Is that valid?' });
+  assert.ok(catalog.length > 0);
+  assert.ok(catalog.every(item => item.kind.startsWith('alternative_route_')));
+});
+check('unobserved misconceptions are not offered as if the student made them', () => {
+  const catalog = buildAuthoredTeachingCatalog({ cart: carts[1], activeStepId: 'understands_strategy', studentMessage: 'Please help me begin.' });
+  assert.ok(catalog.every(item => item.kind !== 'misconception'));
+});
 console.log(`AUTHORED TEACHING SELECTION: GREEN (${checks} checks)`);
