@@ -404,6 +404,8 @@ Banned verification patterns:
 
 The concept engine is deterministic and monotonic.
 
+Mathematical truth is a whole-turn contract, not an active-step permission. Validate adopted named results against their existing quantity declarations before endorsing a calculation, including volunteered downstream work. Preserve scoped acknowledgement of separately correct work. An unsupported expression or a fragment detached from its mathematical subject is UNKNOWN, not proof of a student misconception. Reuse the same ownership status for teaching and Tutor reporting; verify the real exported event, not only a helper test.
+
 - Server-owned evidence checks and validators are the only graph authority.
 - The LLM produces bounded tutoring language; its output cannot authorize or create evidence.
 - A concept that is already `LIT` never reverts.

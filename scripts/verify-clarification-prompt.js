@@ -185,4 +185,35 @@ check('focused prompting does not permit false source arithmetic', () => {
   assert.equal(verdict.allow, false);
 });
 
+check('a volunteered wrong downstream result receives its own teaching references', () => {
+  const session = buildSessionAtBlockedConcept(q17, 'sets_angle_d_sine_law');
+  const before = JSON.stringify(session);
+  const message = 'BD = 113.55 cm. h = 80.3 cm. Is my calculation right?';
+  const prompt = buildTutorPrompt(q17, session, 'en', 'sets_angle_d_sine_law', {
+    latestMessage: message, studentMove: classifyStudentMove(message, 'en'),
+  });
+  assert.match(prompt, /SOURCE-VERIFIED NUMERIC CONFLICT/);
+  assert.match(prompt, /included angle/);
+  assert.match(prompt, /authored method is not compulsory/);
+  assert.doesNotMatch(prompt, /CURRENT STEP:|TUTOR BRIEF|AUTHORITATIVE CLARIFICATION TASK/);
+  assert.equal(JSON.stringify(session), before);
+});
+
+check('numeric-conflict teaching transfers through declarations, not question identities', () => {
+  const cart = { concepts: {
+    setup: {},
+    later: {
+      numeric_validation: { expected: 12, tolerance: 0.1, required_keywords: { en: ['width'], fr: ['largeur'] } },
+      formula_explanation: { en: 'Width is area divided by length.', fr: 'La largeur est l’aire divisée par la longueur.' },
+    },
+  }, concept_order: ['setup', 'later'], problem_text: { en: 'Find the rectangle width.', fr: 'Trouve la largeur du rectangle.' } };
+  const session = { conceptStates: { setup: 'BLOCKED', later: 'UNLIT' }, history: [] };
+  const prompt = buildTutorPrompt(cart, session, 'en', 'setup', { latestMessage: 'width = 50' });
+  assert.match(prompt, /SOURCE-VERIFIED NUMERIC CONFLICT/);
+  assert.match(prompt, /Width is area divided by length/);
+  for (const message of ['width = 12', 'Is width = 50?', 'Someone wrote "width = 50".', 'If width = 50, would this work?']) {
+    assert.doesNotMatch(buildTutorPrompt(cart, session, 'en', 'setup', { latestMessage: message }), /SOURCE-VERIFIED NUMERIC CONFLICT/);
+  }
+});
+
 console.log(`\nCLARIFICATION PROMPT: GREEN (${checks} checks)`);

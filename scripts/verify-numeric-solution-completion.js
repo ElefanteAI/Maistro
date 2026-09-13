@@ -21,6 +21,10 @@ const lesson = JSON.parse(readFileSync(
   'data/benchmarks/lessons/s4q17_normal_2026-09-12T22-20-47-874Z.json',
   'utf8',
 ));
+const misconceptionLesson = JSON.parse(readFileSync(
+  'data/benchmarks/lessons/s4q17_misconception_2026-09-13T00-41-43-104Z.json',
+  'utf8',
+));
 const t1 = lesson.turns[0].submitted_message;
 const t2 = lesson.turns[1].submitted_message;
 const initialTutor = lesson.start.attempt.json.response;
@@ -103,6 +107,49 @@ check('removing the declared continuation alias reproduces the saved failure', (
   const area = clone(cart.concepts.computes_area);
   delete area.numeric_validation.continuation_aliases;
   assert.equal(statesExpectedNumericResult(t2, area), false);
+});
+
+check('T4 preserves conjunction subjects and reports only standalone owned wrong results', () => {
+  const t4 = misconceptionLesson.turns[3].submitted_message;
+  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_bc_and_ab), 'missing',
+    'BC in “angle between BD and BC” must not become an orphaned scalar subject');
+  assert.notEqual(numericResultAssertionStatus(t4, cart.concepts.finds_ab), 'contradicted',
+    'AB = 49.45 remains within the declared 0.5 tolerance');
+  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_bd), 'contradicted');
+  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_height), 'missing',
+    'the unsupported h = BD sin 45 chain is not promoted to a learner-error verdict');
+});
+
+check('T5 contextual values remain distinct from standalone scalar claims', () => {
+  const t5 = misconceptionLesson.turns[4].submitted_message;
+  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_bc_and_ab), 'missing');
+  assert.notEqual(numericResultAssertionStatus(t5, cart.concepts.finds_ab), 'contradicted');
+  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_bd), 'contradicted',
+    'an independent source-symbol equation remains owned after explanatory prose');
+  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_height), 'missing');
+  assert.equal(numericResultAssertionStatus('BD = 113.55 cm.', cart.concepts.finds_bd), 'contradicted');
+  assert.equal(numericResultAssertionStatus('h = 80.3 cm.', cart.concepts.finds_height), 'contradicted');
+  assert.equal(numericResultAssertionStatus('The trapezoid height is h ≈ 80.3 cm.', cart.concepts.finds_height), 'contradicted');
+  assert.equal(numericResultAssertionStatus('AB + BD = 113.55', cart.concepts.finds_bd), 'missing');
+  assert.equal(numericResultAssertionStatus('The angle between BD and BC is 45', cart.concepts.finds_bc_and_ab), 'missing');
+});
+
+check('numeric assertion ownership remains source-bound and conservative', () => {
+  const renamed = clone(cart.concepts.finds_bc_and_ab);
+  renamed.numeric_validation.required_keywords.en = ['renamed BC'];
+  assert.equal(numericResultAssertionStatus('BC = 40 cm.', renamed), 'missing',
+    'a value for another named quantity cannot become this node\'s contradiction');
+  assert.equal(numericResultAssertionStatus('In triangle ABC, its height is 49.33.', cart.concepts.finds_height), 'missing',
+    'a contextual possessive height is not the source-owned trapezoid-height subject');
+  for (const message of [
+    'Did you get BC = 40 cm?',
+    'The tutor wrote "BC = 40 cm."',
+    'If BC = 40 cm, would that work?',
+  ]) {
+    assert.equal(numericResultAssertionStatus(message, cart.concepts.finds_bc_and_ab), 'missing');
+  }
+  assert.equal(numericResultAssertionStatus('The sample total is 34 units.', heldOutCart().concepts.finds_sample_total), 'contradicted',
+    'a definite owned scalar remains a contradiction across question domains');
 });
 
 for (const [name, message] of [

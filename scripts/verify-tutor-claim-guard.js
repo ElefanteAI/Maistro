@@ -361,6 +361,94 @@ function main() {
         : id === 'sets_angle_d_sine_law' ? 'BLOCKED' : 'UNLIT'])),
     history: [],
   };
+  const s4q17NumericLesson = JSON.parse(readFileSync(join(
+    ROOT,
+    'data/benchmarks/lessons/s4q17_misconception_2026-09-13T00-41-43-104Z.json',
+  ), 'utf8'));
+  const numericSessionAt = turn => ({
+    conceptStates: { ...(turn.state_after?.concept_states || {}) },
+    litCount: turn.state_after?.lit_count,
+    totalConcepts: turn.state_after?.total_concepts,
+    history: [],
+  });
+  const wrongHeightAffirmationTurn = s4q17NumericLesson.turns[3];
+  const blanketPraiseTurn = s4q17NumericLesson.turns[4];
+  const exactWrongHeightAffirmation = evaluateTutorReply(wrongHeightAffirmationTurn.tutor_response, {
+    cart: s4,
+    activeStepId: wrongHeightAffirmationTurn.active_step_id,
+    session: numericSessionAt(wrongHeightAffirmationTurn),
+    studentMessage: wrongHeightAffirmationTurn.submitted_message,
+    locale: 'en',
+  });
+  if (exactWrongHeightAffirmation.allow) { console.error('FAIL exact saved wrong-height affirmation should block'); fails++; }
+  else console.log('OK blocks exact saved wrong-height affirmation outside the active step');
+
+  const exactBlanketPraise = evaluateTutorReply(blanketPraiseTurn.tutor_response, {
+    cart: s4,
+    activeStepId: blanketPraiseTurn.active_step_id,
+    session: numericSessionAt(blanketPraiseTurn),
+    studentMessage: blanketPraiseTurn.submitted_message,
+    locale: 'en',
+  });
+  if (exactBlanketPraise.allow) { console.error('FAIL exact saved blanket praise of wrong numeric work should block'); fails++; }
+  else console.log('OK blocks exact saved blanket praise of wrong numeric work');
+
+  const definiteWrongHeight = evaluateTutorReply('The trapezoid height is h \\approx 80.3 cm.', {
+    cart: s4,
+    activeStepId: 'sets_angle_d_sine_law',
+    session: numericSessionAt(blanketPraiseTurn),
+    locale: 'en',
+  });
+  if (definiteWrongHeight.allow) { console.error('FAIL a definite wrong declared height should block outside its active step'); fails++; }
+  else console.log('OK blocks a definite wrong declared height outside its active step');
+
+  const negatedWrongResult = evaluateTutorReply(
+    'BD \\approx 113.55 cm is not correct; that cosine-law setup pairs the wrong sides.',
+    {
+      cart: s4,
+      activeStepId: 'sets_angle_d_sine_law',
+      session: numericSessionAt(blanketPraiseTurn),
+      studentMessage: blanketPraiseTurn.submitted_message,
+      locale: 'en',
+    },
+  );
+  if (!negatedWrongResult.allow) { console.error('FAIL a correction must not adopt the wrong numeric result', negatedWrongResult.failures); fails++; }
+  else console.log('OK allows a negated correction of the wrong declared result');
+
+  const scopedBcAcknowledgement = evaluateTutorReply(
+    'BC \\approx 70.45 cm is correct. The BD calculation still needs checking.',
+    {
+      cart: s4,
+      activeStepId: 'sets_angle_d_sine_law',
+      session: numericSessionAt(blanketPraiseTurn),
+      studentMessage: blanketPraiseTurn.submitted_message,
+      locale: 'en',
+    },
+  );
+  if (!scopedBcAcknowledgement.allow) { console.error('FAIL a scoped acknowledgement of the verified BC result should pass', scopedBcAcknowledgement.failures); fails++; }
+  else console.log('OK allows a scoped acknowledgement of the verified BC result');
+
+  const blanketWithCorrectBc = evaluateTutorReply(
+    'Your calculation is sound. BC \\approx 70.45 cm is correct.',
+    {
+      cart: s4,
+      activeStepId: 'sets_angle_d_sine_law',
+      session: numericSessionAt(blanketPraiseTurn),
+      studentMessage: blanketPraiseTurn.submitted_message,
+      locale: 'en',
+    },
+  );
+  if (blanketWithCorrectBc.allow) { console.error('FAIL a correct BC claim must not launder blanket praise of wrong work'); fails++; }
+  else console.log('OK a correct BC claim does not launder blanket praise of wrong work');
+
+  const otherNamedHeight = evaluateTutorReply('In triangle ABC, its height is 49.33 cm.', {
+    cart: s4,
+    activeStepId: 'sets_angle_d_sine_law',
+    session: numericSessionAt(blanketPraiseTurn),
+    locale: 'en',
+  });
+  if (!otherNamedHeight.allow) { console.error('FAIL another named shape height must not become trapezoid-height contradiction', otherNamedHeight.failures); fails++; }
+  else console.log('OK preserves another named shape height');
   // The saved guard preview is truncated after "BD makes an". Complete that
   // source-grounded sentence so this exercises the full reply contract.
   const s4q17CorrectionReconstruction = evaluateTutorReply(

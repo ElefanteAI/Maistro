@@ -15,6 +15,12 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Whole-turn mathematical truth and teaching ownership
+
+- Check declared numeric conflicts outside the current graph step before endorsing a complete calculation. Preserve scoped acknowledgement of independently correct work.
+- Route definite volunteered numeric conflicts to their existing source-authored teaching references; a recovery must explain the relationship, not merely suppress praise or repeat the active step.
+- Keep unsupported numeric syntax distinct from a definite wrong student result in Tutor evidence. These changes require live lesson verification; they do not qualify a candidate or claim release readiness.
+
 ### Repeated clarification recovery and observed attempts
 
 - After a model-backed explanation, an immediate same-topic support request can receive the guarded authored clarification directly, once per topic/source/session. Preserve normal first-attempt generation, higher-priority intent handling, mathematical validation and literal progress; do not add a compulsory understanding question.
