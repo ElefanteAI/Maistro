@@ -15,6 +15,11 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Repeated clarification recovery and observed attempts
+
+- After a model-backed explanation, an immediate same-topic support request can receive the guarded authored clarification directly, once per topic/source/session. Preserve normal first-attempt generation, higher-priority intent handling, mathematical validation and literal progress; do not add a compulsory understanding question.
+- Record explicitly contradicted named learner quantities at the existing pre-serialization insight boundary. Preserve more-specific misconception events and distinguish observed wrong attempts from inferred causes; never infer an unparsed height claim from a wrong area.
+
 ### Source-owned mathematical roles
 
 - Prevent unrelated side names from being inferred as hypotenuses. Use existing declared quantities to reject contradictory direct identities while preserving correct negated explanations and perpendicular projections. Expand the authored trapezoid-height explanation to distinguish perpendicularity from spanning both base lines.

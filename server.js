@@ -32,6 +32,7 @@ import {
   isAnswerConceptId,
   classifyMcPolynomialAttempt,
 } from './lib/concept-evidence.js';
+import { numericResultAssertionStatus } from './lib/numeric-result-evidence.js';
 import { normalizeTokenUsage } from './lib/usage.js';
 import {
   buildSessionAnalytics as buildSessionAnalyticsSnapshot,
@@ -1217,7 +1218,42 @@ function findBlockedNumericMismatchMatch(cart, session, message, locale = DEFAUL
   const reply = formatInterceptorReply(
     cart, targetConcept, targetId, rawFeedback, locale, { kind: 'numeric_mismatch' },
   );
-  return { reply, conceptId: targetId, mismatch: true };
+  return {
+    reply,
+    conceptId: targetId,
+    mismatch: true,
+    ...(numericResultAssertionStatus(message, targetConcept, locale) === 'contradicted'
+      ? { misconceptionKey: 'source_validated_named_quantity_contradiction' }
+      : {}),
+  };
+}
+
+/** Record only a learner's explicit, source-owned contradictory result. This
+ * does not route teaching or infer the learner's underlying belief. */
+function recordNamedNumericAttemptInsight(cart, session, message, locale = DEFAULT_LOCALE) {
+  const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
+  const conceptId = conceptIds.find(id => (
+    cart.concepts?.[id]?.numeric_validation
+    && numericResultAssertionStatus(message, cart.concepts[id], locale) === 'contradicted'
+  ));
+  if (!conceptId) return null;
+  const turn = (session.analytics?.turns || 0) + 1;
+  const existing = (session.analytics?.events || []).find(event => (
+    event.turn === turn && event.type === 'misconception' && event.concept_id === conceptId
+  ));
+  if (existing) {
+    // The ordinary mismatch interceptor had first refusal. Promote only its
+    // generic event; preserve any already-more-specific explanation.
+    if (!existing.misconception_key) {
+      existing.misconception_key = 'source_validated_named_quantity_contradiction';
+    }
+  } else {
+    recordMisconceptionInsight(session, {
+      conceptId,
+      misconceptionKey: 'source_validated_named_quantity_contradiction',
+    });
+  }
+  return { conceptId, turn };
 }
 
 function findWrongProportionToolMatch(cart, session, message, locale = DEFAULT_LOCALE) {
@@ -2460,7 +2496,13 @@ app.post('/api/chat', async (req, res) => {
         enforcePreMasteryCompletionBoundary,
         redactPreMasteryLeakage,
         getTutorClient,
-        recordSessionTurn,
+        // This boundary runs after cartridge interceptors but before
+        // emitTurnBundle serializes Tutor analytics. The staged session is
+        // discarded on finalization failure, so learner evidence cannot leak.
+        recordSessionTurn: (turnSession, turn) => {
+          recordNamedNumericAttemptInsight(cart, turnSession, message, locale);
+          return recordSessionTurn(turnSession, turn);
+        },
         // emitTurnBundle normally persists before building/shaping its response.
         // Delay that side effect until the entire draft has been accepted.
         persistSessionInsightSnapshot: async () => null,
