@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(SCRIPT_DIR, '..');
@@ -18,7 +19,9 @@ export const HERMES_MODEL = 'upstage/solar-pro4:free';
 export const BASE = process.env.MAESTRO_URL || 'http://127.0.0.1:3011';
 export const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 
-export const CARTS = Object.freeze({
+export const CARTS = Object.freeze(process.env.HERMES_ALL_QUESTIONS === '1'
+  ? Object.fromEntries(discoverCartridgeEntries(resolve(REPO_ROOT, 'data/cartridges')).map(({ cartridge, source }) => [cartridge.question_id || cartridge.cartridge_id, source]))
+  : {
   s3q02: 'data/cartridges/sec3/s3q02_polynomial_expansion.json',
   s4q06: 'data/cartridges/sec4/s4q06_sine_law.json',
   s4q17: 'data/cartridges/sec4/s4q17_trapezoid_area.json',
