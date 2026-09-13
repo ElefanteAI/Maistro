@@ -15,9 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
-### Source-selected teaching pilot
+### Source-selected teaching
 
-- Add an opt-in cartridge delivery contract: Gemma4 selects guard-checked authored support; the server renders its mathematics unchanged. Preserve verified alternative routes and existing evidence/progression authority. Three English pilot questions opt in; no release qualification is implied.
+- Make source-selected delivery the shared default across the bank and new cartridges: Gemma4 selects guard-checked authored support; the server renders its mathematics unchanged. Preserve verified alternative routes and existing evidence/progression authority. Sampling limits verification, not applicability; no release qualification is implied.
+- Reuse current-concept authored explanations through the same mathematical/disclosure guards, without mechanically copying answers into recovery scaffolds or bypassing guard rejection.
 - Bind selection to the learner's verified task; close progress/recovery bypasses. Add bilingual explanation variants and source-owned support reporting, without awarding learning from the explanation.
 - Preserve complete prose words at algebra-token boundaries and accept an independently concluded valid route without a compulsory method-endorsement statement. The last expanded result must validate, so earlier correct working cannot hide a wrong final line.
 

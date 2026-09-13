@@ -1,0 +1,1154 @@
+{
+  "schema": "maestro-hermes-lesson-v2",
+  "question_id": "s3q10",
+  "cartridge_id": "s3q10",
+  "persona": "normal",
+  "persona_requested": "normal",
+  "persona_legacy_alias": "steady",
+  "locale": "en",
+  "status": "incomplete_with_errors",
+  "started_at": "2026-09-13T15:33:53.077Z",
+  "updated_at": "2026-09-13T15:34:38.415Z",
+  "finished_at": "2026-09-13T15:34:38.415Z",
+  "duration_ms": 45340,
+  "output_file": "data/benchmarks/bank-recordings/english-all-20260913-run2/s3q10_normal_1789313632913.json",
+  "runtime_sha256": "7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102",
+  "maestro": {
+    "base_url": "http://127.0.0.1:3011",
+    "provider": "ollama",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local",
+    "auth": {
+      "supplied": true,
+      "source": "environment",
+      "persisted": false
+    }
+  },
+  "runtime": {
+    "expected_sha256": "7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102",
+    "observed_sha256": "7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102",
+    "matches": true
+  },
+  "model_identity": {
+    "expected": {
+      "provider": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "runtime_sha256": "7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102",
+      "tutor_profile": "local"
+    },
+    "observed": {
+      "provider": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "tutor_profile": "local",
+      "runtime_sha256": "7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102",
+      "llm_available": true,
+      "ollama_available": true,
+      "cartridge_behavior_sha256": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+      "ollama_model_metadata": {
+        "name": "gemma4:e2b-it-qat",
+        "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+        "size": 4336358185,
+        "modified_at": "2026-09-09T09:05:12.1099807-04:00",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "4.6B",
+          "quantization_level": "Q4_0",
+          "context_length": 131072,
+          "embedding_length": 1536
+        }
+      }
+    },
+    "mismatches": [],
+    "unknown_fields": [],
+    "identity_matches": true,
+    "configuration_attested": true,
+    "attested": true,
+    "attestation_level": "full_configuration"
+  },
+  "learner_generator": {
+    "engine": "hermes",
+    "provider": "nous",
+    "model": "upstage/solar-pro4:free",
+    "saw_solution": false,
+    "scripted_replies": false,
+    "diagram_input": "public_accessibility_description_only; rendered_visual_interpretation_not_tested",
+    "scenario": null,
+    "isolated_session_per_turn": true
+  },
+  "candidate_pin": {
+    "source_path": "data/benchmarks/demo-candidate.json",
+    "source_sha256": "8410c64d43e25fe7b682a95d0b88eb237f04843d67c3e2de9c503b0c1ccf9439",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local"
+  },
+  "runner": {
+    "files_sha256": {
+      "scripts/hermes-lesson.mjs": "7f9076b9d11488f9a2f271d89b86639439f0546e1819030a1e486e97997914c3",
+      "scripts/hermes-config.mjs": "9546229886242d2a0689ff87824060b470799c158c52ede0030806b4b55eb3b9"
+    },
+    "max_turns": 12,
+    "recoverable_503_retries": 3,
+    "serial_lesson": true
+  },
+  "cartridge": {
+    "path": "data/cartridges/sec3/s3q10_exponent_reduction.json",
+    "sha256": "8eb6e0a917641d6268e04ada19ca1b326aef70d45dce02811bbb9c6a6236427e",
+    "cartridge_version": "6.8.0",
+    "concept_count": 5,
+    "observed_behavior_sha256": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089"
+  },
+  "preflight": {
+    "passed": true,
+    "calls": [
+      {
+        "name": "maestro_health",
+        "result": {
+          "started_at": "2026-09-13T15:33:53.081Z",
+          "finished_at": "2026-09-13T15:33:53.137Z",
+          "duration_ms": 56,
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:3011/api/health",
+            "body": null
+          },
+          "http_status": 200,
+          "raw_body": "{\"ok\":true,\"cartridges_loaded\":47,\"cartridges_total\":47,\"cartridges_excluded\":[],\"grok_configured\":false,\"deepseek_configured\":false,\"production_tutor_ready\":false,\"cloud_configured\":false,\"provider\":\"ollama\",\"provider_label\":\"Ollama (gemma4:e2b-it-qat)\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_configuration\":{\"provider\":\"ollama\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_profile\":\"local\",\"reasoning_effort\":\"none\"},\"llm_available\":true,\"providerOllamaAvailable\":true,\"local_endpoint_assumed_available\":false,\"tutor_auth_required\":true,\"runtime_contract_sha256\":\"7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102\",\"cartridge_behavior_sha256\":{\"s3q01\":\"ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce\",\"s3q02\":\"ee04fbd09f3a01a493fcd19dc798cefed0e015415cd55f9ed182e5a8cedfb218\",\"s3q03\":\"f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a\",\"s3q04\":\"a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5\",\"s3q05\":\"6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041\",\"s3q06\":\"7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee\",\"s3q07\":\"8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3\",\"s3q08\":\"9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5\",\"s3q09\":\"19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c\",\"s3q10\":\"0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089\",\"s3q11\":\"ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c\",\"s3q12\":\"de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d\",\"s3q13\":\"d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6\",\"s3q14\":\"a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb\",\"s3q15\":\"0849674b8271477cbaab202ae4c89e3f33acf1eb912979e492b04b5f184ad9d5\",\"s3q16\":\"341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27\",\"s3q17\":\"a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86\",\"s3q18\":\"44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c\",\"s3q19\":\"62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a\",\"s3q20\":\"76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0\",\"s4q01\":\"03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e\",\"s4q02\":\"86174604b1cec582b09f6ce2eaf33704e580bf391215c17936a57305228c235b\",\"s4q03\":\"e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c\",\"s4q04\":\"40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc\",\"s4q05\":\"83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619\",\"s4q06\":\"54893b3ab14d7aa4db3a03e7c32c54d9940916ad1c6e9f50a17adf6fa02824b1\",\"s4q07\":\"fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8\",\"s4q08\":\"4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646\",\"s4q09\":\"3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9\",\"s4q10\":\"69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76\",\"s4q11\":\"beae23b39841c5a33908fab486d47cee7bdffacbb67e16e2475a9b8d0322b78b\",\"s4q12\":\"1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1\",\"s4q13\":\"be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f\",\"s4q14\":\"a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1\",\"s4q15\":\"0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422\",\"s4q16\":\"852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a\",\"s4q17\":\"b6effaa6b147efa0e73c4a3b6499f6c5e630208a3857131d33026ed7df03268f\",\"s4q18\":\"250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68\",\"s4q19\":\"8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff\",\"s4q20\":\"bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1\",\"s4q21\":\"f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631\",\"s4q22\":\"06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5\",\"s4q23\":\"985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58\",\"s4q24\":\"9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa\",\"s4q25\":\"5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505\",\"s4q26\":\"4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11\",\"s4q27\":\"fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d\"}}",
+          "json": {
+            "ok": true,
+            "cartridges_loaded": 47,
+            "cartridges_total": 47,
+            "cartridges_excluded": [],
+            "grok_configured": false,
+            "deepseek_configured": false,
+            "production_tutor_ready": false,
+            "cloud_configured": false,
+            "provider": "ollama",
+            "provider_label": "Ollama (gemma4:e2b-it-qat)",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_configuration": {
+              "provider": "ollama",
+              "model": "gemma4:e2b-it-qat",
+              "tutor_profile": "local",
+              "reasoning_effort": "none"
+            },
+            "llm_available": true,
+            "providerOllamaAvailable": true,
+            "local_endpoint_assumed_available": false,
+            "tutor_auth_required": true,
+            "runtime_contract_sha256": "7d3581dcbadd3455f3f0395c212ffc49601da439c391a5accd1cb56db8b67102",
+            "cartridge_behavior_sha256": {
+              "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+              "s3q02": "ee04fbd09f3a01a493fcd19dc798cefed0e015415cd55f9ed182e5a8cedfb218",
+              "s3q03": "f8985793b35975753ec95b5141a77829a979c450635927d88b3a4468a998f50a",
+              "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+              "s3q05": "6255c6452f1cf4f6c210f3cf109a0460bf946e436449107b05ab7fc48b2bc041",
+              "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+              "s3q07": "8a2e358b99dfbdcc200831a7cb5f8113ac84e04a7be266734b09770a62c380c3",
+              "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+              "s3q09": "19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c",
+              "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+              "s3q11": "ea2a7d581c1f6e645521e56b0f15a5ae5932a7a140798517149ccf6b6423452c",
+              "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+              "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+              "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+              "s3q15": "0849674b8271477cbaab202ae4c89e3f33acf1eb912979e492b04b5f184ad9d5",
+              "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+              "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+              "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+              "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+              "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+              "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+              "s4q02": "86174604b1cec582b09f6ce2eaf33704e580bf391215c17936a57305228c235b",
+              "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+              "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+              "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+              "s4q06": "54893b3ab14d7aa4db3a03e7c32c54d9940916ad1c6e9f50a17adf6fa02824b1",
+              "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+              "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+              "s4q09": "3c9df5a39b0c08c188c0542f46a93eacba9702b5a2d73146eb34bce77f3650b9",
+              "s4q10": "69cc67a6b1c48d3ff2a36cd20838ff15416fe3fb52145376d999fdf4a02b3f76",
+              "s4q11": "beae23b39841c5a33908fab486d47cee7bdffacbb67e16e2475a9b8d0322b78b",
+              "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+              "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+              "s4q14": "a00a5efc17986951d0a271b1df8fcff743cfb64cd1cba86cc64d6432388353f1",
+              "s4q15": "0a51bab335bbcded178590c42bc9aa39b42631c99651da1c1ff6b2d3c35a2422",
+              "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+              "s4q17": "b6effaa6b147efa0e73c4a3b6499f6c5e630208a3857131d33026ed7df03268f",
+              "s4q18": "250965122f9b27edbe3cb271b18c4424acdbf6bbcf3be41a5492f83b141ffb68",
+              "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+              "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+              "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+              "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+              "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+              "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+              "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+              "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+              "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+            }
+          },
+          "parse_error": null,
+          "network_error": null
+        }
+      },
+      {
+        "name": "ollama_tags",
+        "result": {
+          "started_at": "2026-09-13T15:33:53.140Z",
+          "finished_at": "2026-09-13T15:33:53.147Z",
+          "duration_ms": 7,
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:11434/api/tags",
+            "body": null
+          },
+          "http_status": 200,
+          "raw_body": "{\"models\":[{\"name\":\"gemma4:e2b-it-qat\",\"model\":\"gemma4:e2b-it-qat\",\"modified_at\":\"2026-09-09T09:05:12.1099807-04:00\",\"size\":4336358185,\"digest\":\"07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"4.6B\",\"quantization_level\":\"Q4_0\",\"context_length\":131072,\"embedding_length\":1536},\"capabilities\":[\"completion\",\"tools\",\"thinking\",\"vision\"]},{\"name\":\"qwen3.5:4b\",\"model\":\"qwen3.5:4b\",\"modified_at\":\"2026-09-09T09:03:17.9986724-04:00\",\"size\":3389983735,\"digest\":\"2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen35\",\"families\":[\"qwen35\"],\"parameter_size\":\"4.7B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":262144,\"embedding_length\":2560},\"capabilities\":[\"vision\",\"completion\",\"tools\",\"thinking\"]},{\"name\":\"llama3.1:8b\",\"model\":\"llama3.1:8b\",\"modified_at\":\"2026-09-08T19:59:38.2930807-04:00\",\"size\":4920753328,\"digest\":\"46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"llama\",\"families\":[\"llama\"],\"parameter_size\":\"8.0B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":131072,\"embedding_length\":4096},\"capabilities\":[\"completion\",\"tools\"]},{\"name\":\"gemma3n:e2b\",\"model\":\"gemma3n:e2b\",\"modified_at\":\"2026-08-19T18:18:51.3867996-04:00\",\"size\":5621616562,\"digest\":\"719372f8c7deee188821a4dcbaf75efa13a342d7e88a79d4fc2412b24947f6fd\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma3n\",\"families\":[\"gemma3n\"],\"parameter_size\":\"4.5B\",\"quantization_level\":\"Q4_K_M\"},\"capabilities\":[\"completion\"]}]}",
+          "json": {
+            "models": [
+              {
+                "name": "gemma4:e2b-it-qat",
+                "model": "gemma4:e2b-it-qat",
+                "modified_at": "2026-09-09T09:05:12.1099807-04:00",
+                "size": 4336358185,
+                "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "gemma4",
+                  "families": [
+                    "gemma4"
+                  ],
+                  "parameter_size": "4.6B",
+                  "quantization_level": "Q4_0",
+                  "context_length": 131072,
+                  "embedding_length": 1536
+                },
+                "capabilities": [
+                  "completion",
+                  "tools",
+                  "thinking",
+                  "vision"
+                ]
+              },
+              {
+                "name": "qwen3.5:4b",
+                "model": "qwen3.5:4b",
+                "modified_at": "2026-09-09T09:03:17.9986724-04:00",
+                "size": 3389983735,
+                "digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "qwen35",
+                  "families": [
+                    "qwen35"
+                  ],
+                  "parameter_size": "4.7B",
+                  "quantization_level": "Q4_K_M",
+                  "context_length": 262144,
+                  "embedding_length": 2560
+                },
+                "capabilities": [
+                  "vision",
+                  "completion",
+                  "tools",
+                  "thinking"
+                ]
+              },
+              {
+                "name": "llama3.1:8b",
+                "model": "llama3.1:8b",
+                "modified_at": "2026-09-08T19:59:38.2930807-04:00",
+                "size": 4920753328,
+                "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "llama",
+                  "families": [
+                    "llama"
+                  ],
+                  "parameter_size": "8.0B",
+                  "quantization_level": "Q4_K_M",
+                  "context_length": 131072,
+                  "embedding_length": 4096
+                },
+                "capabilities": [
+                  "completion",
+                  "tools"
+                ]
+              },
+              {
+                "name": "gemma3n:e2b",
+                "model": "gemma3n:e2b",
+                "modified_at": "2026-08-19T18:18:51.3867996-04:00",
+                "size": 5621616562,
+                "digest": "719372f8c7deee188821a4dcbaf75efa13a342d7e88a79d4fc2412b24947f6fd",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "gemma3n",
+                  "families": [
+                    "gemma3n"
+                  ],
+                  "parameter_size": "4.5B",
+                  "quantization_level": "Q4_K_M"
+                },
+                "capabilities": [
+                  "completion"
+                ]
+              }
+            ]
+          },
+          "parse_error": null,
+          "network_error": null
+        }
+      }
+    ],
+    "failure_reasons": [],
+    "attestation_level": "full_configuration"
+  },
+  "start": {
+    "attempt": {
+      "started_at": "2026-09-13T15:33:53.153Z",
+      "finished_at": "2026-09-13T15:33:53.174Z",
+      "duration_ms": 21,
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3011/api/start",
+        "body": {
+          "cartridge_id": "s3q10",
+          "session_id": "hermes-s3q10-normal-1789313633077",
+          "resume": false
+        }
+      },
+      "http_status": 200,
+      "raw_body": "{\"response\":\"Welcome! Here is the problem we're solving today:\\n\\nLet's start: What does (2a⁴b³c⁻¹)² become when you apply the exponent to each factor?\",\"progress_label\":\"Step 1/5: Understand goal\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":0,\"total_concepts\":5,\"all_lit\":false,\"session_complete\":false,\"resumed\":false,\"resumed_from_snapshot\":false,\"diagram\":null,\"diagram_visible\":false,\"concept_tag\":\"Algebra — Laws of exponents\",\"study_tip\":\"Handle each factor independently: apply the outer exponent, simplify, then combine. Don't try to do everything at once.\",\"formulas\":null,\"problem_text\":\"10. The following expression must be reduced:\\n\\n$$(2a^{4}b^{3}c^{-1})^{2} \\\\times \\\\sqrt{\\\\frac{16a^{4}b^{2}}{c^{6}}}$$\\n\\nWhat is the simplified expression that is equivalent to the one given above?\",\"active_step_id\":\"understands_goal\",\"kind\":\"opening\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"local\",\"tutor_provider\":\"ollama\",\"tutor_provider_required\":\"ollama\",\"tutor_configuration\":{\"provider\":\"ollama\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_profile\":\"local\",\"reasoning_effort\":\"none\"},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"BLOCKED\",\"expands_squared_term\":\"UNLIT\",\"simplifies_root_term\":\"UNLIT\",\"multiplies_results\":\"UNLIT\",\"writes_final_answer\":\"UNLIT\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[],\"verified_solution_results\":[],\"support\":[],\"unassessed\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we simplify each part using exponent laws, then multiply\"},{\"concept_id\":\"expands_squared_term\",\"description\":\"expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²\"},{\"concept_id\":\"simplifies_root_term\",\"description\":\"simplifies √(16a⁴b²/c⁶) = 4a²b/c³\"},{\"concept_id\":\"multiplies_results\",\"description\":\"multiplies 4a⁸b⁶c⁻² × 4a²b/c³ = 16a¹⁰b⁷c⁻⁵\"},{\"concept_id\":\"writes_final_answer\",\"description\":\"writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents\"}],\"unresolved_support\":[],\"follow_up\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we simplify each part using exponent laws, then multiply\",\"reason\":\"not_assessed_in_this_lesson\"},{\"concept_id\":\"expands_squared_term\",\"description\":\"expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²\",\"reason\":\"not_assessed_in_this_lesson\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-13T15:33:53.169Z\",\"elapsed_seconds\":0,\"mastery\":{\"lit\":0,\"total\":5,\"percent\":0,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"understands_goal\",\"active_concept_description\":\"understands we simplify each part using exponent laws, then multiply\",\"pending_evidence_count\":0,\"last_concept_delta\":0},\"turns\":{\"student\":0,\"productive\":0,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":null},\"modes\":{\"current\":null,\"counts\":{}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":0,\"scaffold_max_tier\":0,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":null,\"tutor_question_ratio\":null,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"coherence\":{\"pre_active_step_id\":\"understands_goal\",\"post_active_step_id\":\"understands_goal\",\"coached_step_id\":\"understands_goal\",\"progress_reply_aligned\":true,\"reply_step_aligned\":true},\"usage\":null}",
+      "json": {
+        "response": "Welcome! Here is the problem we're solving today:\n\nLet's start: What does (2a⁴b³c⁻¹)² become when you apply the exponent to each factor?",
+        "progress_label": "Step 1/5: Understand goal",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "resumed": false,
+        "resumed_from_snapshot": false,
+        "diagram": null,
+        "diagram_visible": false,
+        "concept_tag": "Algebra — Laws of exponents",
+        "study_tip": "Handle each factor independently: apply the outer exponent, simplify, then combine. Don't try to do everything at once.",
+        "formulas": null,
+        "problem_text": "10. The following expression must be reduced:\n\n$$(2a^{4}b^{3}c^{-1})^{2} \\times \\sqrt{\\frac{16a^{4}b^{2}}{c^{6}}}$$\n\nWhat is the simplified expression that is equivalent to the one given above?",
+        "active_step_id": "understands_goal",
+        "kind": "opening",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "understands_goal": "BLOCKED",
+          "expands_squared_term": "UNLIT",
+          "simplifies_root_term": "UNLIT",
+          "multiplies_results": "UNLIT",
+          "writes_final_answer": "UNLIT"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "verified_solution_results": [],
+            "support": [],
+            "unassessed": [
+              {
+                "concept_id": "understands_goal",
+                "description": "understands we simplify each part using exponent laws, then multiply"
+              },
+              {
+                "concept_id": "expands_squared_term",
+                "description": "expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²"
+              },
+              {
+                "concept_id": "simplifies_root_term",
+                "description": "simplifies √(16a⁴b²/c⁶) = 4a²b/c³"
+              },
+              {
+                "concept_id": "multiplies_results",
+                "description": "multiplies 4a⁸b⁶c⁻² × 4a²b/c³ = 16a¹⁰b⁷c⁻⁵"
+              },
+              {
+                "concept_id": "writes_final_answer",
+                "description": "writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents"
+              }
+            ],
+            "unresolved_support": [],
+            "follow_up": [
+              {
+                "concept_id": "understands_goal",
+                "description": "understands we simplify each part using exponent laws, then multiply",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "expands_squared_term",
+                "description": "expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-09-13T15:33:53.169Z",
+          "elapsed_seconds": 0,
+          "mastery": {
+            "lit": 0,
+            "total": 5,
+            "percent": 0,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "understands_goal",
+            "active_concept_description": "understands we simplify each part using exponent laws, then multiply",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 0,
+            "productive": 0,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": null
+          },
+          "modes": {
+            "current": null,
+            "counts": {}
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": null,
+            "tutor_question_ratio": null,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "coherence": {
+          "pre_active_step_id": "understands_goal",
+          "post_active_step_id": "understands_goal",
+          "coached_step_id": "understands_goal",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true
+        },
+        "usage": null
+      },
+      "parse_error": null,
+      "network_error": null
+    },
+    "public_view": {
+      "problem_text": "10. The following expression must be reduced:\n\n$$(2a^{4}b^{3}c^{-1})^{2} \\times \\sqrt{\\frac{16a^{4}b^{2}}{c^{6}}}$$\n\nWhat is the simplified expression that is equivalent to the one given above?",
+      "diagram": null,
+      "diagram_visible": false,
+      "formulas": null,
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ]
+    }
+  },
+  "session_id": "hermes-s3q10-normal-1789313633077",
+  "state": {
+    "lit_count": 4,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false,
+    "concept_states": {
+      "understands_goal": "LIT",
+      "expands_squared_term": "LIT",
+      "simplifies_root_term": "LIT",
+      "multiplies_results": "LIT",
+      "writes_final_answer": "BLOCKED"
+    },
+    "active_step_id": "writes_final_answer"
+  },
+  "messages": [
+    {
+      "sequence": 1,
+      "role": "tutor",
+      "kind": "opening",
+      "content": "Welcome! Here is the problem we're solving today:\n\nLet's start: What does (2a⁴b³c⁻¹)² become when you apply the exponent to each factor?",
+      "source": "/api/start",
+      "at": "2026-09-13T15:33:53.174Z"
+    },
+    {
+      "sequence": 2,
+      "role": "learner",
+      "kind": "message",
+      "content": "For (2a⁴b³c⁻¹)², I apply the exponent 2 to each factor:\r\n\r\n2² = 4\r\n(a⁴)² = a⁸ (since 4 × 2 = 8)\r\n(b³)² = b⁶ (since 3 × 2 = 6)\r\n(c⁻¹)² = c⁻² (since −1 × 2 = −2)\r\n\r\nSo that part gives me 4a⁸b⁶c⁻².\r\n\r\nFor the square root part, I'm a bit unsure — is √(16a⁴b² / c⁶) the same as √16 × √a⁴ × √b² ÷ √c⁶? Would that be 4a²b / c³? I want to make sure before I multiply the two parts together.",
+      "source": "hermes",
+      "at": "2026-09-13T15:34:13.658Z"
+    },
+    {
+      "sequence": 3,
+      "role": "tutor",
+      "kind": "response",
+      "content": "Yes, that moves the reasoning forward.\n\nNow try: **Write final answer**.\n\nUse what you have so far to work out the next step.\n\nWhich answer choice matches your result?",
+      "source": "/api/chat",
+      "at": "2026-09-13T15:34:13.823Z",
+      "http_status": 200,
+      "turn": 1
+    },
+    {
+      "sequence": 4,
+      "role": "learner",
+      "kind": "message",
+      "content": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+      "source": "hermes",
+      "at": "2026-09-13T15:34:28.902Z"
+    },
+    {
+      "sequence": 5,
+      "role": "tutor",
+      "kind": "runtime_error",
+      "content": "tutor_turn_failed",
+      "source": "/api/chat",
+      "at": "2026-09-13T15:34:38.409Z",
+      "http_status": 503,
+      "turn": 2
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "status": "complete",
+      "started_at": "2026-09-13T15:33:53.180Z",
+      "finished_at": "2026-09-13T15:34:13.823Z",
+      "duration_ms": 20646,
+      "learner_prompt_sha256": "2bb97aed8b6124f76232e99221ae9193aa8d11b4a806a2063075735f3c7645c6",
+      "learner_generation": {
+        "ok": true,
+        "command": {
+          "executable": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe",
+          "args": [
+            "-z",
+            "[PROMPT_REDACTED_FROM_COMMAND]",
+            "-m",
+            "upstage/solar-pro4:free",
+            "--ignore-rules",
+            "--cli",
+            "chat"
+          ]
+        },
+        "started_at": "2026-09-13T15:33:53.184Z",
+        "finished_at": "2026-09-13T15:34:13.658Z",
+        "duration_ms": 20474,
+        "exit_status": 0,
+        "signal": null,
+        "raw_stdout": "For (2a⁴b³c⁻¹)², I apply the exponent 2 to each factor:\r\n\r\n2² = 4\r\n(a⁴)² = a⁸ (since 4 × 2 = 8)\r\n(b³)² = b⁶ (since 3 × 2 = 6)\r\n(c⁻¹)² = c⁻² (since −1 × 2 = −2)\r\n\r\nSo that part gives me 4a⁸b⁶c⁻².\r\n\r\nFor the square root part, I'm a bit unsure — is √(16a⁴b² / c⁶) the same as √16 × √a⁴ × √b² ÷ √c⁶? Would that be 4a²b / c³? I want to make sure before I multiply the two parts together.\r\n",
+        "raw_stderr": "",
+        "text": "For (2a⁴b³c⁻¹)², I apply the exponent 2 to each factor:\r\n\r\n2² = 4\r\n(a⁴)² = a⁸ (since 4 × 2 = 8)\r\n(b³)² = b⁶ (since 3 × 2 = 6)\r\n(c⁻¹)² = c⁻² (since −1 × 2 = −2)\r\n\r\nSo that part gives me 4a⁸b⁶c⁻².\r\n\r\nFor the square root part, I'm a bit unsure — is √(16a⁴b² / c⁶) the same as √16 × √a⁴ × √b² ÷ √c⁶? Would that be 4a²b / c³? I want to make sure before I multiply the two parts together.",
+        "error": null
+      },
+      "submitted_message": "For (2a⁴b³c⁻¹)², I apply the exponent 2 to each factor:\r\n\r\n2² = 4\r\n(a⁴)² = a⁸ (since 4 × 2 = 8)\r\n(b³)² = b⁶ (since 3 × 2 = 6)\r\n(c⁻¹)² = c⁻² (since −1 × 2 = −2)\r\n\r\nSo that part gives me 4a⁸b⁶c⁻².\r\n\r\nFor the square root part, I'm a bit unsure — is √(16a⁴b² / c⁶) the same as √16 × √a⁴ × √b² ÷ √c⁶? Would that be 4a²b / c³? I want to make sure before I multiply the two parts together.",
+      "chat_attempts": [
+        {
+          "attempt": 1,
+          "status": "finished",
+          "started_at": "2026-09-13T15:34:13.665Z",
+          "finished_at": "2026-09-13T15:34:13.823Z",
+          "duration_ms": 158,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3011/api/chat",
+            "body": {
+              "cartridge_id": "s3q10",
+              "session_id": "hermes-s3q10-normal-1789313633077",
+              "message": "For (2a⁴b³c⁻¹)², I apply the exponent 2 to each factor:\r\n\r\n2² = 4\r\n(a⁴)² = a⁸ (since 4 × 2 = 8)\r\n(b³)² = b⁶ (since 3 × 2 = 6)\r\n(c⁻¹)² = c⁻² (since −1 × 2 = −2)\r\n\r\nSo that part gives me 4a⁸b⁶c⁻².\r\n\r\nFor the square root part, I'm a bit unsure — is √(16a⁴b² / c⁶) the same as √16 × √a⁴ × √b² ÷ √c⁶? Would that be 4a²b / c³? I want to make sure before I multiply the two parts together.",
+              "locale": "en"
+            }
+          },
+          "http_status": 200,
+          "raw_body": "{\"response\":\"Yes, that moves the reasoning forward.\\n\\nNow try: **Write final answer**.\\n\\nUse what you have so far to work out the next step.\\n\\nWhich answer choice matches your result?\",\"progress_label\":\"Step 5/5: Write final answer\",\"input_affordances\":[{\"id\":\"mc_a\",\"label\":\"A\",\"payload\":\"A\"},{\"id\":\"mc_b\",\"label\":\"B\",\"payload\":\"B\"},{\"id\":\"mc_c\",\"label\":\"C\",\"payload\":\"C\"},{\"id\":\"mc_d\",\"label\":\"D\",\"payload\":\"D\"},{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":4,\"total_concepts\":5,\"all_lit\":false,\"session_complete\":false,\"active_step_id\":\"writes_final_answer\",\"move_class\":\"productive\",\"pedagogy_source\":\"cartridge\",\"kind\":\"answer_step\",\"mode\":\"local-fallback\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"local\",\"tutor_provider\":\"ollama\",\"tutor_provider_required\":\"ollama\",\"tutor_configuration\":{\"provider\":\"ollama\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_profile\":\"local\",\"reasoning_effort\":\"none\"},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"understands_goal\":\"LIT\",\"expands_squared_term\":\"LIT\",\"simplifies_root_term\":\"LIT\",\"multiplies_results\":\"LIT\",\"writes_final_answer\":\"BLOCKED\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[{\"concept_id\":\"understands_goal\",\"description\":\"understands we simplify each part using exponent laws, then multiply\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"expands_squared_term\",\"description\":\"expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"simplifies_root_term\",\"description\":\"simplifies √(16a⁴b²/c⁶) = 4a²b/c³\",\"turn\":1,\"support_status\":\"independence_unassessed\"},{\"concept_id\":\"multiplies_results\",\"description\":\"multiplies 4a⁸b⁶c⁻² × 4a²b/c³ = 16a¹⁰b⁷c⁻⁵\",\"turn\":1,\"support_status\":\"independence_unassessed\"}],\"verified_solution_results\":[],\"support\":[],\"unassessed\":[{\"concept_id\":\"writes_final_answer\",\"description\":\"writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents\"}],\"unresolved_support\":[],\"follow_up\":[{\"concept_id\":\"writes_final_answer\",\"description\":\"writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents\",\"reason\":\"not_assessed_in_this_lesson\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-09-13T15:33:53.169Z\",\"elapsed_seconds\":21,\"mastery\":{\"lit\":4,\"total\":5,\"percent\":80,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"writes_final_answer\",\"active_concept_description\":\"writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents\",\"pending_evidence_count\":0,\"last_concept_delta\":4},\"turns\":{\"student\":1,\"productive\":1,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":0.25},\"modes\":{\"current\":\"local-fallback\",\"counts\":{\"local-fallback\":1}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":0,\"scaffold_max_tier\":0,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":4,\"tutor_question_ratio\":1,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"graph_delta\":[{\"concept_id\":\"understands_goal\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"keyword\"},{\"concept_id\":\"expands_squared_term\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"simplifies_root_term\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"multiplies_results\",\"from\":\"UNLIT\",\"to\":\"PENDING\",\"source\":\"keyword_deferred\"},{\"concept_id\":\"expands_squared_term\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"},{\"concept_id\":\"simplifies_root_term\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"},{\"concept_id\":\"multiplies_results\",\"from\":\"BLOCKED\",\"to\":\"LIT\",\"source\":\"pending_evidence\"}],\"guard_failures\":[],\"guard_stage\":null,\"guard_reply_preview\":null,\"guard_reply_previews\":[],\"coherence\":{\"pre_active_step_id\":\"understands_goal\",\"post_active_step_id\":\"writes_final_answer\",\"coached_step_id\":\"writes_final_answer\",\"progress_reply_aligned\":true,\"reply_step_aligned\":true,\"cognitive_progress\":true,\"acknowledgement_supported\":true,\"attempt_level\":\"none\",\"attempt_kind\":null},\"usage\":null}",
+          "json": {
+            "response": "Yes, that moves the reasoning forward.\n\nNow try: **Write final answer**.\n\nUse what you have so far to work out the next step.\n\nWhich answer choice matches your result?",
+            "progress_label": "Step 5/5: Write final answer",
+            "input_affordances": [
+              {
+                "id": "mc_a",
+                "label": "A",
+                "payload": "A"
+              },
+              {
+                "id": "mc_b",
+                "label": "B",
+                "payload": "B"
+              },
+              {
+                "id": "mc_c",
+                "label": "C",
+                "payload": "C"
+              },
+              {
+                "id": "mc_d",
+                "label": "D",
+                "payload": "D"
+              },
+              {
+                "id": "stuck",
+                "label": "I'm stuck",
+                "payload": "I'm stuck"
+              },
+              {
+                "id": "guided",
+                "label": "Step by step",
+                "payload": "Step by step"
+              },
+              {
+                "id": "hint",
+                "label": "Hint",
+                "payload": "Hint"
+              }
+            ],
+            "lit_count": 4,
+            "total_concepts": 5,
+            "all_lit": false,
+            "session_complete": false,
+            "active_step_id": "writes_final_answer",
+            "move_class": "productive",
+            "pedagogy_source": "cartridge",
+            "kind": "answer_step",
+            "mode": "local-fallback",
+            "meta": {
+              "locale": "en",
+              "tutor_profile": "local",
+              "tutor_provider": "ollama",
+              "tutor_provider_required": "ollama",
+              "tutor_configuration": {
+                "provider": "ollama",
+                "model": "gemma4:e2b-it-qat",
+                "tutor_profile": "local",
+                "reasoning_effort": "none"
+              },
+              "degraded": false,
+              "orchestrator": "phase"
+            },
+            "concept_states": {
+              "understands_goal": "LIT",
+              "expands_squared_term": "LIT",
+              "simplifies_root_term": "LIT",
+              "multiplies_results": "LIT",
+              "writes_final_answer": "BLOCKED"
+            },
+            "analytics": {
+              "tutor_debrief": {
+                "demonstrated": [
+                  {
+                    "concept_id": "understands_goal",
+                    "description": "understands we simplify each part using exponent laws, then multiply",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "expands_squared_term",
+                    "description": "expands (2a⁴b³c⁻¹)² = 4a⁸b⁶c⁻²",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "simplifies_root_term",
+                    "description": "simplifies √(16a⁴b²/c⁶) = 4a²b/c³",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  },
+                  {
+                    "concept_id": "multiplies_results",
+                    "description": "multiplies 4a⁸b⁶c⁻² × 4a²b/c³ = 16a¹⁰b⁷c⁻⁵",
+                    "turn": 1,
+                    "support_status": "independence_unassessed"
+                  }
+                ],
+                "verified_solution_results": [],
+                "support": [],
+                "unassessed": [
+                  {
+                    "concept_id": "writes_final_answer",
+                    "description": "writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents"
+                  }
+                ],
+                "unresolved_support": [],
+                "follow_up": [
+                  {
+                    "concept_id": "writes_final_answer",
+                    "description": "writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents",
+                    "reason": "not_assessed_in_this_lesson"
+                  }
+                ],
+                "interpretation_uncertainty_count": 0,
+                "coverage": "recorded_events_only_not_causal_or_exhaustive"
+              },
+              "started_at": "2026-09-13T15:33:53.169Z",
+              "elapsed_seconds": 21,
+              "mastery": {
+                "lit": 4,
+                "total": 5,
+                "percent": 80,
+                "completed": false,
+                "completion_turn": null,
+                "active_concept_id": "writes_final_answer",
+                "active_concept_description": "writes final answer as 16a¹⁰b⁷/c⁵ with positive exponents",
+                "pending_evidence_count": 0,
+                "last_concept_delta": 4
+              },
+              "turns": {
+                "student": 1,
+                "productive": 1,
+                "idle": 0,
+                "idle_ratio": 0,
+                "current_idle_streak": 0,
+                "max_idle_streak": 0,
+                "turns_per_lit_concept": 0.25
+              },
+              "modes": {
+                "current": "local-fallback",
+                "counts": {
+                  "local-fallback": 1
+                }
+              },
+              "interventions": {
+                "misconceptions": 0,
+                "tutor_uncertainty": 0,
+                "tutor_uncertainty_streak": 0,
+                "scaffolds": 0,
+                "scaffold_max_tier": 0,
+                "engagement_triggers": 0
+              },
+              "quality": {
+                "concepts_per_turn": 4,
+                "tutor_question_ratio": 1,
+                "desync_events": 0,
+                "leakage_redactions": 0,
+                "idle_ratio_status": "pass",
+                "max_idle_streak_status": "pass"
+              },
+              "usage_totals": {
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "total_tokens": 0
+              },
+              "last_turn_flags": {
+                "desync": false,
+                "scaffold_level": null
+              }
+            },
+            "graph_delta": [
+              {
+                "concept_id": "understands_goal",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "keyword"
+              },
+              {
+                "concept_id": "expands_squared_term",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "simplifies_root_term",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "multiplies_results",
+                "from": "UNLIT",
+                "to": "PENDING",
+                "source": "keyword_deferred"
+              },
+              {
+                "concept_id": "expands_squared_term",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              },
+              {
+                "concept_id": "simplifies_root_term",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              },
+              {
+                "concept_id": "multiplies_results",
+                "from": "BLOCKED",
+                "to": "LIT",
+                "source": "pending_evidence"
+              }
+            ],
+            "guard_failures": [],
+            "guard_stage": null,
+            "guard_reply_preview": null,
+            "guard_reply_previews": [],
+            "coherence": {
+              "pre_active_step_id": "understands_goal",
+              "post_active_step_id": "writes_final_answer",
+              "coached_step_id": "writes_final_answer",
+              "progress_reply_aligned": true,
+              "reply_step_aligned": true,
+              "cognitive_progress": true,
+              "acknowledgement_supported": true,
+              "attempt_level": "none",
+              "attempt_kind": null
+            },
+            "usage": null
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": false
+        }
+      ],
+      "state_before": {
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "BLOCKED",
+          "expands_squared_term": "UNLIT",
+          "simplifies_root_term": "UNLIT",
+          "multiplies_results": "UNLIT",
+          "writes_final_answer": "UNLIT"
+        },
+        "active_step_id": "understands_goal"
+      },
+      "state_after": {
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "expands_squared_term": "LIT",
+          "simplifies_root_term": "LIT",
+          "multiplies_results": "LIT",
+          "writes_final_answer": "BLOCKED"
+        },
+        "active_step_id": "writes_final_answer"
+      },
+      "tutor_response": "Yes, that moves the reasoning forward.\n\nNow try: **Write final answer**.\n\nUse what you have so far to work out the next step.\n\nWhich answer choice matches your result?",
+      "retries_after_recoverable_503": 0,
+      "http_status": 200,
+      "graph_advanced": true,
+      "active_step_id": "writes_final_answer",
+      "progress_label": "Step 5/5: Write final answer",
+      "move_class": "productive",
+      "mode": "local-fallback",
+      "pedagogy_source": "cartridge",
+      "guard_failures": [],
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "usage": null
+    },
+    {
+      "n": 2,
+      "status": "runtime_failure",
+      "started_at": "2026-09-13T15:34:13.828Z",
+      "finished_at": "2026-09-13T15:34:38.409Z",
+      "duration_ms": 24584,
+      "learner_prompt_sha256": "fa7b160923da3d98bfe9ec9f179478c1fc5e7451601070bbeaacd41bcab83754",
+      "learner_generation": {
+        "ok": true,
+        "command": {
+          "executable": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe",
+          "args": [
+            "-z",
+            "[PROMPT_REDACTED_FROM_COMMAND]",
+            "-m",
+            "upstage/solar-pro4:free",
+            "--ignore-rules",
+            "--cli",
+            "chat"
+          ]
+        },
+        "started_at": "2026-09-13T15:34:13.832Z",
+        "finished_at": "2026-09-13T15:34:28.902Z",
+        "duration_ms": 15070,
+        "exit_status": 0,
+        "signal": null,
+        "raw_stdout": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?\r\n",
+        "raw_stderr": "",
+        "text": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+        "error": null
+      },
+      "submitted_message": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+      "chat_attempts": [
+        {
+          "attempt": 1,
+          "status": "finished",
+          "started_at": "2026-09-13T15:34:28.909Z",
+          "finished_at": "2026-09-13T15:34:29.002Z",
+          "duration_ms": 93,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3011/api/chat",
+            "body": {
+              "cartridge_id": "s3q10",
+              "session_id": "hermes-s3q10-normal-1789313633077",
+              "message": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+              "locale": "en"
+            }
+          },
+          "http_status": 503,
+          "raw_body": "{\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+          "json": {
+            "error": "tutor_turn_failed",
+            "message": "The tutor could not finish this reply. Your earlier progress is saved. Please try again.",
+            "recoverable": true,
+            "meta": {
+              "locale": "en"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": true
+        },
+        {
+          "attempt": 2,
+          "status": "finished",
+          "started_at": "2026-09-13T15:34:30.518Z",
+          "finished_at": "2026-09-13T15:34:30.645Z",
+          "duration_ms": 127,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3011/api/chat",
+            "body": {
+              "cartridge_id": "s3q10",
+              "session_id": "hermes-s3q10-normal-1789313633077",
+              "message": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+              "locale": "en"
+            }
+          },
+          "http_status": 503,
+          "raw_body": "{\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+          "json": {
+            "error": "tutor_turn_failed",
+            "message": "The tutor could not finish this reply. Your earlier progress is saved. Please try again.",
+            "recoverable": true,
+            "meta": {
+              "locale": "en"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": true
+        },
+        {
+          "attempt": 3,
+          "status": "finished",
+          "started_at": "2026-09-13T15:34:33.659Z",
+          "finished_at": "2026-09-13T15:34:33.765Z",
+          "duration_ms": 106,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3011/api/chat",
+            "body": {
+              "cartridge_id": "s3q10",
+              "session_id": "hermes-s3q10-normal-1789313633077",
+              "message": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+              "locale": "en"
+            }
+          },
+          "http_status": 503,
+          "raw_body": "{\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+          "json": {
+            "error": "tutor_turn_failed",
+            "message": "The tutor could not finish this reply. Your earlier progress is saved. Please try again.",
+            "recoverable": true,
+            "meta": {
+              "locale": "en"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": true
+        },
+        {
+          "attempt": 4,
+          "status": "finished",
+          "started_at": "2026-09-13T15:34:38.283Z",
+          "finished_at": "2026-09-13T15:34:38.409Z",
+          "duration_ms": 126,
+          "request": {
+            "method": "POST",
+            "url": "http://127.0.0.1:3011/api/chat",
+            "body": {
+              "cartridge_id": "s3q10",
+              "session_id": "hermes-s3q10-normal-1789313633077",
+              "message": "I multiply the two parts:\r\n\\(4a^8b^6c^{-2} \\times \\frac{4a^2b}{c^3}\\)\r\n\r\n4 × 4 = 16\r\n\\(a^8 \\times a^2 = a^{10}\\)\r\n\\(b^6 \\times b = b^7\\)\r\n\\(c^{-2} \\times \\frac{1}{c^3} = c^{-2} \\times c^{-3} = c^{-5}\\)\r\n\r\nSo I get \\(16a^{10}b^7c^{-5}\\), which is \\(\\frac{16a^{10}b^7}{c^5}\\).\r\n\r\nBut I don't see any answer choices actually listed in the problem — the only options shown are \"I'm stuck | Step by step | Hint.\" Did I miss where the multiple-choice answers are?",
+              "locale": "en"
+            }
+          },
+          "http_status": 503,
+          "raw_body": "{\"error\":\"tutor_turn_failed\",\"message\":\"The tutor could not finish this reply. Your earlier progress is saved. Please try again.\",\"recoverable\":true,\"meta\":{\"locale\":\"en\"}}",
+          "json": {
+            "error": "tutor_turn_failed",
+            "message": "The tutor could not finish this reply. Your earlier progress is saved. Please try again.",
+            "recoverable": true,
+            "meta": {
+              "locale": "en"
+            }
+          },
+          "parse_error": null,
+          "network_error": null,
+          "recoverable": true
+        }
+      ],
+      "state_before": {
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "expands_squared_term": "LIT",
+          "simplifies_root_term": "LIT",
+          "multiplies_results": "LIT",
+          "writes_final_answer": "BLOCKED"
+        },
+        "active_step_id": "writes_final_answer"
+      },
+      "state_after": {
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "understands_goal": "LIT",
+          "expands_squared_term": "LIT",
+          "simplifies_root_term": "LIT",
+          "multiplies_results": "LIT",
+          "writes_final_answer": "BLOCKED"
+        },
+        "active_step_id": "writes_final_answer"
+      },
+      "tutor_response": "tutor_turn_failed",
+      "retries_after_recoverable_503": 3,
+      "http_status": 503,
+      "graph_advanced": false,
+      "active_step_id": null,
+      "progress_label": null,
+      "move_class": null,
+      "mode": null,
+      "pedagogy_source": null,
+      "guard_failures": null,
+      "guard_stage": null,
+      "guard_reply_preview": null,
+      "usage": null
+    }
+  ],
+  "errors": [
+    {
+      "turn": 2,
+      "stage": "chat",
+      "attempt": 1,
+      "recoverable": true,
+      "error": "HTTP 503"
+    },
+    {
+      "turn": 2,
+      "stage": "chat",
+      "attempt": 2,
+      "recoverable": true,
+      "error": "HTTP 503"
+    },
+    {
+      "turn": 2,
+      "stage": "chat",
+      "attempt": 3,
+      "recoverable": true,
+      "error": "HTTP 503"
+    },
+    {
+      "turn": 2,
+      "stage": "chat",
+      "attempt": 4,
+      "recoverable": true,
+      "error": "HTTP 503"
+    }
+  ],
+  "checkpoint": {
+    "sequence": 27,
+    "stage": "finished:incomplete_with_errors",
+    "at": "2026-09-13T15:34:38.415Z"
+  },
+  "active_external_call": null,
+  "turn_count": 2,
+  "concepts_lit": 4,
+  "completed": false
+}

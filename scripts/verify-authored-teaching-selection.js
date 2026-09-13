@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compileCartridge } from '../lib/cartridge-compiler.js';
+import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import {
   AUTHORED_TEACHING_SELECTION_PROMPT,
   buildAuthoredTeachingCatalog,
   parseAuthoredTeachingSelection,
   renderAuthoredTeachingSelection,
   selectAuthoredTeachingCandidate,
+  usesAuthoredTeachingSelection,
 } from '../lib/authored-teaching-selection.js';
 
 const load = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -101,5 +103,31 @@ check('known wrong upstream quantity is addressed before a downstream height cal
 check('unknown notation is not a definite numeric mistake', () => {
   const catalog = buildAuthoredTeachingCatalog({cart:carts[2],activeStepId:'sets_angle_d_sine_law',studentMessage:'What does the height mean? I have not calculated BD.'});
   assert.ok(catalog.every(item => item.kind !== 'numeric_correction'));
+});
+check('all discovered cartridges and a new untagged question use the same delivery contract', () => {
+  const bank = discoverCartridgeEntries();
+  for (const {cartridge} of bank) {
+    assert.equal(usesAuthoredTeachingSelection(cartridge), true, cartridge.question_id);
+    const unseen = structuredClone(cartridge);
+    delete unseen.teaching_delivery;
+    unseen.question_id = 'independent_new_question';
+    assert.equal(usesAuthoredTeachingSelection(unseen), true);
+    compileCartridge(unseen, {strict:true});
+  }
+  assert.equal(usesAuthoredTeachingSelection({teaching_delivery:'legacy'}), false);
+});
+check('untagged authored explanations are exact and remain subject to mathematical guards', () => {
+  const cart = structuredClone(carts[1]); delete cart.teaching_delivery;
+  cart.question_id = 'independent_new_question';
+  cart.conversation_anchors.clarification_responses = {};
+  const activeStepId = Object.keys(cart.concepts)[0];
+  for(const node of Object.values(cart.concepts)){delete node.recovery_scaffold;node.misconceptions={};}
+  const text = 'The sine law pairs each side with its opposite angle.';
+  cart.concepts[activeStepId].formula_explanation = {en:text,fr:'La loi des sinus associe chaque côté à son angle opposé.'};
+  const good = buildAuthoredTeachingCatalog({cart,activeStepId,studentMessage:'Please explain.'});
+  assert.ok(good.some(item=>item.kind==='concept_explanation' && item.text===text));
+  cart.concepts[activeStepId].formula_explanation.en = '1 + 1 = 3';
+  const bad = buildAuthoredTeachingCatalog({cart,activeStepId,studentMessage:'Please explain.'});
+  assert.ok(!bad.some(item=>item.kind==='concept_explanation'));
 });
 console.log(`AUTHORED TEACHING SELECTION: GREEN (${checks} checks)`);

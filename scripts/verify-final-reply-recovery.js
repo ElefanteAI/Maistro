@@ -3,8 +3,8 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { prepareReplyWithRecovery } from '../lib/session-orchestrator.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 
-// Red-before gate: the old finalizer throws after final-text rejection, even
-// with a healthy provider able to clarify. No real learner session is touched.
+// Shared source-selection contract: rejected output cannot escape through a
+// free-form model repair, with or without a per-cartridge field.
 const recover = prepareReplyWithRecovery;
 const bank = discoverCartridgeEntries();
 process.env.MAESTRO_EXPERT_PILOT = 'true';
@@ -16,7 +16,7 @@ const normal = 'Which information is given in the question?';
 
 function fixture(id, overrides = {}) {
   const cart = structuredClone(bank.find(x => x.cartridge.question_id === id).cartridge);
-  delete cart.teaching_delivery; // Legacy free-clarification contract; opt-in mode tested separately below.
+  delete cart.teaching_delivery; // Omitted fields use the same bank-wide contract.
   const active = cart.concept_order?.[0] || Object.keys(cart.concepts)[0];
   const session = { litCount: 0, totalConcepts: Object.keys(cart.concepts).length,
     conceptStates: Object.fromEntries(Object.keys(cart.concepts).map(k => [k, k === active ? 'BLOCKED' : 'UNLIT'])),
@@ -49,14 +49,10 @@ for (const id of ['s3q01', 's3q09', 's4q17']) {
   assert.equal(evaluateTutorReply(normal, { cart: ctx.cart, session: ctx.session,
     activeStepId: ctx.targetIdAtTurnStart, studentMessage: learner, requireActiveQuestion: true }).allow, true);
   const before = JSON.stringify(ctx.session);
-  const result = await recover(normal, 'ollama', { usage: { total_tokens: 5 } }, ctx);
-  assert.equal(result.visibleReply, clarification);
-  assert.equal(result.replyMode, 'interpretation_clarification');
-  assert.equal(result.emitOptions.attemptKind, 'tutor_uncertain');
-  assert.ok(result.emitOptions.guard_failures.includes('student_contract_bad_arithmetic'));
-  assert.equal(result.emitOptions.usage.total_tokens, 35);
+  await assert.rejects(() => recover(normal, 'ollama', { usage: { total_tokens: 5 } }, ctx), error =>
+    error.diagnostics.guard_failures.includes('student_contract_bad_arithmetic'));
   assert.equal(JSON.stringify(ctx.session), before);
-  assert.deepEqual(calls, { model: 1, success: 1, failure: 0 });
+  assert.deepEqual(calls, { model: 0, success: 0, failure: 0 });
 }
 
 for (const overrides of [
@@ -64,11 +60,12 @@ for (const overrides of [
   { corruptRecovery: true }, { transportError: true }, { available: false },
 ]) {
   const { ctx, calls } = fixture('s3q09', overrides);
+  ctx.allowContractFallback = false;
   const before = JSON.stringify(ctx.session);
   await assert.rejects(async () => recover(normal, 'ollama', {}, ctx));
   assert.equal(JSON.stringify(ctx.session), before);
-  assert.equal(calls.model, overrides.available === false ? 0 : 1);
-  assert.equal(calls.failure, overrides.transportError ? 1 : 0);
+  assert.equal(calls.model, 0);
+  assert.equal(calls.failure, 0, 'local rejection is not a provider outage');
 }
 
 const ordinary = fixture('s3q09');
@@ -112,4 +109,4 @@ delete process.env.MAESTRO_EXPERT_PILOT;
 const disabled = fixture('s3q09');
 await assert.rejects(async () => recover(normal, 'ollama', {}, disabled.ctx));
 assert.equal(disabled.calls.model, 0);
-console.log('PASS: final-stage recovery, one attempt, safety, unchanged evidence, outage and flag-off boundaries');
+console.log('PASS: bank-wide guarded recovery, no free-model bypass, unchanged evidence and outage boundaries');

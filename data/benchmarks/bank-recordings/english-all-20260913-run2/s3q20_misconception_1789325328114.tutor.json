@@ -1,0 +1,275 @@
+{
+  "at": "2026-09-13T18:55:09.480Z",
+  "status": 200,
+  "body": {
+    "schema": "maestro-session-insight-v1",
+    "session_id": "hermes-s3q20-misconception-1789325328282",
+    "cartridge_id": "s3q20",
+    "student_id": null,
+    "student_label": null,
+    "source": "session_export",
+    "exported_at": "2026-09-13T18:55:09.478Z",
+    "completed_at": null,
+    "session_complete": false,
+    "meta": {
+      "locale": "en",
+      "version": "6.10.2",
+      "cartridge_title": "Trapezoidal Park — Grass Cost (S3 Q20)",
+      "concept_tag": "Pythagorean Theorem and Linear Relations"
+    },
+    "analytics": {
+      "tutor_debrief": {
+        "demonstrated": [
+          {
+            "concept_id": "understands_goal",
+            "description": "understands the multi-step strategy: height → areas → cost function → final cost",
+            "turn": 1,
+            "support_status": "independence_unassessed"
+          },
+          {
+            "concept_id": "finds_height",
+            "description": "finds h = √(120² − 80²) = √8000 ≈ 89.44 m",
+            "turn": 11,
+            "support_status": "evidence_after_logged_support"
+          },
+          {
+            "concept_id": "computes_trapezoid_area",
+            "description": "computes trapezoid area = (80 + 120) × 89.44 / 2 = 8944 m²",
+            "turn": 11,
+            "support_status": "independence_unassessed"
+          },
+          {
+            "concept_id": "finds_cost_function",
+            "description": "finds cost rule y = 4x + 200 from graph points (0, 200) and (25, 300)",
+            "turn": 1,
+            "support_status": "independence_unassessed"
+          }
+        ],
+        "verified_solution_results": [],
+        "support": [
+          {
+            "concept_id": "finds_height",
+            "description": "finds h = √(120² − 80²) = √8000 ≈ 89.44 m",
+            "source_id": null,
+            "turn": 4,
+            "type": "misconception",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": 11
+          }
+        ],
+        "unassessed": [
+          {
+            "concept_id": "computes_shaded_area",
+            "description": "computes shaded = trapezoid − white triangle = 8944 − 3577.6 = 5366.4 m²"
+          },
+          {
+            "concept_id": "computes_final_cost",
+            "description": "computes y = 4(5366.4) + 200 = $21,665.60"
+          }
+        ],
+        "unresolved_support": [],
+        "follow_up": [
+          {
+            "concept_id": "finds_height",
+            "description": "finds h = √(120² − 80²) = √8000 ≈ 89.44 m",
+            "reason": "check_independent_application_after_support"
+          }
+        ],
+        "interpretation_uncertainty_count": 0,
+        "coverage": "recorded_events_only_not_causal_or_exhaustive"
+      },
+      "started_at": "2026-09-13T18:48:48.369Z",
+      "elapsed_seconds": 381,
+      "mastery": {
+        "lit": 4,
+        "total": 6,
+        "percent": 67,
+        "completed": false,
+        "completion_turn": null,
+        "active_concept_id": "computes_shaded_area",
+        "active_concept_description": "computes shaded = trapezoid − white triangle = 8944 − 3577.6 = 5366.4 m²",
+        "pending_evidence_count": 0,
+        "last_concept_delta": 0
+      },
+      "turns": {
+        "student": 12,
+        "productive": 12,
+        "idle": 0,
+        "idle_ratio": 0,
+        "current_idle_streak": 0,
+        "max_idle_streak": 0,
+        "turns_per_lit_concept": 3
+      },
+      "modes": {
+        "current": "ollama",
+        "counts": {
+          "ollama": 8,
+          "clarification": 1,
+          "guardrail": 1,
+          "local-fallback": 2
+        }
+      },
+      "interventions": {
+        "misconceptions": 1,
+        "tutor_uncertainty": 0,
+        "tutor_uncertainty_streak": 0,
+        "scaffolds": 0,
+        "scaffold_max_tier": 0,
+        "engagement_triggers": 0
+      },
+      "quality": {
+        "concepts_per_turn": 0.333,
+        "tutor_question_ratio": 0.833,
+        "desync_events": 0,
+        "leakage_redactions": 0,
+        "idle_ratio_status": "pass",
+        "max_idle_streak_status": "pass"
+      },
+      "usage_totals": {
+        "prompt_tokens": 21874,
+        "completion_tokens": 605,
+        "total_tokens": 22479
+      },
+      "last_turn_flags": {
+        "desync": false,
+        "scaffold_level": null
+      }
+    },
+    "concept_states": {
+      "understands_goal": "LIT",
+      "finds_height": "LIT",
+      "computes_trapezoid_area": "LIT",
+      "computes_shaded_area": "BLOCKED",
+      "finds_cost_function": "LIT",
+      "computes_final_cost": "UNLIT"
+    },
+    "concept_states_summary": {
+      "LIT": 4,
+      "BLOCKED": 1,
+      "UNLIT": 1
+    },
+    "mastery_summary": {
+      "lit": 4,
+      "total": 6,
+      "percent": 67,
+      "completed": false,
+      "completion_turn": null
+    },
+    "modes_summary": {
+      "ollama": 8,
+      "clarification": 1,
+      "guardrail": 1,
+      "local-fallback": 2
+    },
+    "events": [
+      {
+        "turn": 1,
+        "type": "concept_lit",
+        "concept_id": "understands_goal"
+      },
+      {
+        "turn": 1,
+        "type": "concept_lit",
+        "concept_id": "finds_cost_function"
+      },
+      {
+        "turn": 1,
+        "type": "concept_progress",
+        "delta": 2
+      },
+      {
+        "turn": 1,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 2
+      },
+      {
+        "turn": 2,
+        "type": "mode",
+        "mode": "clarification",
+        "delta": 0
+      },
+      {
+        "turn": 3,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 4,
+        "type": "misconception",
+        "concept_id": "finds_height",
+        "misconception_key": "40 m"
+      },
+      {
+        "turn": 4,
+        "type": "mode",
+        "mode": "guardrail",
+        "delta": 0
+      },
+      {
+        "turn": 5,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 6,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 7,
+        "type": "mode",
+        "mode": "local-fallback",
+        "delta": 0
+      },
+      {
+        "turn": 8,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 9,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 10,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 11,
+        "type": "concept_lit",
+        "concept_id": "finds_height"
+      },
+      {
+        "turn": 11,
+        "type": "concept_lit",
+        "concept_id": "computes_trapezoid_area"
+      },
+      {
+        "turn": 11,
+        "type": "concept_progress",
+        "delta": 2
+      },
+      {
+        "turn": 11,
+        "type": "mode",
+        "mode": "local-fallback",
+        "delta": 2
+      },
+      {
+        "turn": 12,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      }
+    ]
+  }
+}

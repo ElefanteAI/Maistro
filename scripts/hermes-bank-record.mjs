@@ -28,15 +28,18 @@ if (process.argv[2] === '--worker') {
   const dir = path.resolve(process.argv[2] || `data/benchmarks/bank-recordings/${now().replace(/[:.]/g,'-')}`);
   const manifestPath=path.join(dir,'progress.json');
   const personas=['normal','low_engagement','challenger','misconception'];
+  const selectionArg=process.argv.find(value=>value.startsWith('--questions='));
+  const questionIds=selectionArg?selectionArg.slice('--questions='.length).split(','):Object.keys(CARTS).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  if(!questionIds.length || new Set(questionIds).size!==questionIds.length || questionIds.some(id=>!CARTS[id]))throw new Error('Invalid or duplicated question selection');
   const frozenCartridges=Object.fromEntries(Object.entries(CARTS).map(([id,file])=>[id,{path:file,sha256:sha256(fs.readFileSync(file)),version:JSON.parse(fs.readFileSync(file)).cartridge_version}]));
   const harnessHash=()=>sha256(['scripts/hermes-config.mjs','scripts/hermes-lesson.mjs','scripts/hermes-bank-record.mjs'].map(f=>fs.readFileSync(f,'utf8')).join('\0'));
   const state=fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath)):{
     schema:'maestro-bank-recording-v1',started_at:now(),locale:'en',review_status:'NOT_REVIEWED',qualification:false,
     runtime_sha256:runtimeContractSha256(),harness_sha256:harnessHash(),git_checkpoint:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),
     hermes_model:HERMES_MODEL,maestro_candidate:loadCandidatePin(),cartridges:frozenCartridges,
-    concurrency:1,max_turns:12,cases:Object.keys(CARTS).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true})).flatMap(question=>personas.map(persona=>({question,persona,status:'queued'})))
+    concurrency:1,max_turns:12,selection:questionIds,representative_sampling_claimed:false,cases:questionIds.flatMap(question=>personas.map(persona=>({question,persona,status:'queued'})))
   };
-  if (process.argv.includes('--dry-run')) { console.log(JSON.stringify({questions:Object.keys(CARTS).length,lessons:state.cases.length,personas,locale:'en',directory:dir})); process.exit(0); }
+  if (process.argv.includes('--dry-run')) { console.log(JSON.stringify({questions:state.selection?.length || Object.keys(CARTS).length,lessons:state.cases.length,personas,locale:'en',directory:dir})); process.exit(0); }
   fs.mkdirSync(dir,{recursive:true});
   const lock=path.join(dir,'runner.lock');
   const fd=fs.openSync(lock,'wx'); fs.writeSync(fd,String(process.pid)); fs.closeSync(fd);
