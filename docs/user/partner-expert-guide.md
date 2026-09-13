@@ -102,6 +102,8 @@ Check whether the MAESTRO Lens clearly explains:
 
 Then check the available support controls: pause/resume, private note, history or report, and return to Student View. Tutor actions must not count as student evidence. Lens signals are decision support, not grades, predictions, or diagnoses.
 
+A validated solution and mastery of every authored method are different. Read **validated solution quantities** separately from **recorded learning evidence**; an unused method is unassessed, not a mistake. Support events and later evidence identify what to check in class, but do not prove that assistance caused learning. When evidence is insufficient, the report should say so rather than invent a weakness. Compare its recommendations with the actual exchange you just observed.
+
 ## Expert Evaluation Questions
 
 For each item, record `clear`, `partly clear`, or `unclear`, followed by one sentence of evidence.
@@ -116,7 +118,7 @@ For each item, record `clear`, `partly clear`, or `unclear`, followed by one sen
 - Did completion make the next choices obvious without forcing progression?
 - Did Tutor View add useful professional insight without turning evidence into a grade?
 - Did the visual hierarchy feel calm, legible, and trustworthy?
-- Could you choose an unfamiliar activity and obtain the same quality of teaching, without a scripted demonstration?
+- Within the candidate's stated testing scope, could you choose an unfamiliar activity and obtain the same quality of teaching, without a scripted demonstration?
 - Did any screen expose an answer, provider setting, Tutor-only signal, or technical control to the student?
 
 ## Report a Finding

@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Source-owned mathematical roles
+
+- Prevent unrelated side names from being inferred as hypotenuses. Use existing declared quantities to reject contradictory direct identities while preserving correct negated explanations and perpendicular projections. Expand the authored trapezoid-height explanation to distinguish perpendicularity from spanning both base lines.
+
 ### English-only demo qualification preparation
 
 - Add an explicit 150-interaction English projection of the existing corpus, preserving parent identity and quality thresholds. Reject altered, missing, duplicate or French entries. The default bilingual profile remains unchanged; no Gemma4 qualification, promotion or release is claimed by this preparation.

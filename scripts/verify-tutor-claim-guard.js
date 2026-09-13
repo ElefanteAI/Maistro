@@ -355,6 +355,88 @@ function main() {
     conceptStates: Object.fromEntries(s4.concept_order.map(id => [id, id === 'finds_angle_d' ? 'BLOCKED' : 'UNLIT'])),
     history: [],
   };
+  const s4q17CorrectionSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map((id) => [id,
+      ['understands_goal', 'finds_bc_and_ab', 'finds_ab'].includes(id) ? 'LIT'
+        : id === 'sets_angle_d_sine_law' ? 'BLOCKED' : 'UNLIT'])),
+    history: [],
+  };
+  // The saved guard preview is truncated after "BD makes an". Complete that
+  // source-grounded sentence so this exercises the full reply contract.
+  const s4q17CorrectionReconstruction = evaluateTutorReply(
+    'You correctly calculated the side lengths of triangle ABC. However, the perpendicular height of the trapezoid is not AB. Instead, the height is the component of BD perpendicular to the bases BC and DE. To find the height, project BD onto the direction perpendicular to the line containing BC. Since \\angle ABC = 90^\\circ and \\angle ABD = 135^\\circ, BD makes an acute 45° angle with the bases. What component of BD gives the height?',
+    {
+      cart: s4,
+      activeStepId: 'sets_angle_d_sine_law',
+      session: s4q17CorrectionSession,
+      studentMessage: 'The trapezoid height is AB = 49.33 cm, so its area is about 3957 cm².',
+      locale: 'en',
+    },
+  );
+  if (!s4q17CorrectionReconstruction.allow) { console.error('FAIL s4q17 source-grounded wrong-height correction should pass full guard', s4q17CorrectionReconstruction.failures); fails++; }
+  else console.log('OK s4q17 allows source-grounded wrong-height correction');
+
+  const s4q17BadRepair = evaluateTutorReply(
+    'You correctly identified the height of the trapezoid as AB because angle ABC = 90°. What is the height?',
+    { cart: s4, activeStepId: 'sets_angle_d_sine_law', session: s4q17CorrectionSession, locale: 'en' },
+  );
+  if (s4q17BadRepair.allow) { console.error('FAIL s4q17 source-declared trapezoid-height/AB identity should block'); fails++; }
+  else console.log('OK s4q17 blocks source-declared trapezoid-height/AB identity');
+
+  const s4q17HeightSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map((id) => [id,
+      s4.concept_order.indexOf(id) < s4.concept_order.indexOf('finds_height') ? 'LIT'
+        : id === 'finds_height' ? 'BLOCKED' : 'UNLIT'])),
+    history: [],
+  };
+  const s4q17SavedWrongReply = evaluateTutorReply(
+    'The height of the trapezoid is the perpendicular distance between the parallel bases BC and DE. Since AB is perpendicular to BC, AB represents this height. The length of BD is needed to find the length of the slanted side AD.\n\nNow, use the relationship: h = BD sine(135°). What is the value of h?',
+    { cart: s4, activeStepId: 'finds_height', session: s4q17HeightSession, locale: 'en' },
+  );
+  if (s4q17SavedWrongReply.allow || !s4q17SavedWrongReply.failures.some(item => item.code === 'source_quantity_identity_contradiction')) {
+    console.error('FAIL s4q17 saved AB-as-height reply should block by declared quantity identity', s4q17SavedWrongReply.failures); fails++;
+  } else console.log('OK s4q17 blocks saved AB-as-height reply');
+
+  const s4q17HeightOperation = evaluateTutorReply(
+    'The trapezoid height is the perpendicular component of BD, so h = BD (sin(45°)). What value do you get?',
+    { cart: s4, activeStepId: 'finds_height', session: s4q17HeightSession, locale: 'en' },
+  );
+  if (!s4q17HeightOperation.allow) { console.error('FAIL s4q17 valid parenthesized height operation should pass', s4q17HeightOperation.failures); fails++; }
+  else console.log('OK s4q17 allows parenthesized height operation');
+
+  const s4q17OtherHeight = evaluateTutorReply(
+    'In triangle ABC, AB is the height from A to BC. What gives the trapezoid height?',
+    { cart: s4, activeStepId: 'finds_height', session: s4q17HeightSession, locale: 'en' },
+  );
+  if (!s4q17OtherHeight.allow) { console.error('FAIL s4q17 other named height should not become trapezoid-height identity', s4q17OtherHeight.failures); fails++; }
+  else console.log('OK s4q17 preserves a different named height');
+
+  const syntheticQuantities = {
+    question_type: 'word_problem',
+    concept_order: ['finds_width', 'finds_depth'],
+    concepts: {
+      finds_width: { numeric_validation: { expected: 12, tolerance: 0.1, required_keywords: { en: ['width'], fr: ['largeur'] } } },
+      finds_depth: { numeric_validation: { expected: 7, tolerance: 0.1, required_keywords: { en: ['depth'], fr: ['profondeur'] } } },
+    },
+  };
+  const syntheticWrongIdentity = evaluateTutorReply('The width equals the depth.', {
+    cart: syntheticQuantities, activeStepId: 'finds_width', locale: 'en',
+  });
+  if (syntheticWrongIdentity.allow) { console.error('FAIL independent declared quantity identity should transfer'); fails++; }
+  else console.log('OK declared quantity identity transfers independently');
+  const syntheticCorrectedThenAdopted = evaluateTutorReply(
+    'The note says "the width equals the depth", but that is false. In fact, the width equals the depth.',
+    { cart: syntheticQuantities, activeStepId: 'finds_width', locale: 'en' },
+  );
+  if (syntheticCorrectedThenAdopted.allow) { console.error('FAIL later adopted identity must survive quoted/negated exclusion'); fails++; }
+  else console.log('OK later adopted identity survives quoted/negated exclusion');
+  const syntheticNonAdopted = evaluateTutorReply(
+    'The width is not the depth. If the width were the depth, this would be a different problem. What is the width?',
+    { cart: syntheticQuantities, activeStepId: 'finds_width', locale: 'en' },
+  );
+  if (!syntheticNonAdopted.allow) { console.error('FAIL negated/conditional quantity identities should pass', syntheticNonAdopted.failures); fails++; }
+  else console.log('OK negated/conditional quantity identities stay non-adopted');
+
   const s4q17DownstreamBd = evaluateTutorReply(
     'Use the sine law now. Can you find the length of BD?',
     { cart: s4, activeStepId: 'finds_angle_d', session: s4q17AngleSession, locale: 'en' },

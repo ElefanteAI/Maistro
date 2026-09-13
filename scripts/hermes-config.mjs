@@ -63,6 +63,15 @@ abandon it after a concrete explanation or counterexample shows why it fails. Do
 // Test-actor configuration, never input to MAESTRO's tutor or evidence engine.
 // Reuse only the observed wrong belief, not the source turn's solution/option.
 export const PERSONA_SCENARIOS = Object.freeze({
+  s4q17: {
+    misconception: {
+      id: 'perpendicular-without-spanning-bases-v1',
+      source: 'data/benchmarks/lessons/s4q17_misconception_2026-09-13T00-04-18-254Z.json',
+      source_turn: 1,
+      belief: 'any segment perpendicular to a trapezoid base is its height, regardless of which lines its endpoints reach',
+      behavior: 'Apply this belief to the visible diagram. Ask why it fails if the tutor merely replaces your formula. Revise it when an explanation shows why a height must span both parallel base lines, then continue using your own calculations. Do not follow a fixed answer script.',
+    },
+  },
   s4q06: {
     misconception: {
       id: 'opposite-side-touches-vertex-v1',
