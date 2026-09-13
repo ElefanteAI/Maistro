@@ -66,6 +66,8 @@ These checks do not certify a lesson, a generated explanation, complete solution
 
 ### Verified solution routes (schema 6.9, opt-in pilot)
 
+Optional `teaching_delivery: "authored_selection"` restricts generated mathematical teaching to selection of an existing guard-checked clarification, misconception, recovery scaffold or verified alternative-route support. The model returns a catalog identifier; the server renders its exact source text without model paraphrase. The compiler rejects unsupported delivery modes. All authored support remains bilingual. Selection does not grant evidence, guarantee relevance or certify teaching quality: realistic lessons must establish those separately. Cartridges without this field retain their existing delivery behavior.
+
 An optional `solution_routes` declaration separates a verified solution from mastery of every method-specific graph node. It does not rewrite concept states or imply that an unused method was demonstrated. Cartridges without the declaration retain graph-only completion.
 
 Each route supplies `id`, bilingual `label` and `completion_explanation`, `source_expression`, `variables`, and a conjunction of `evidence_requirements`. The initial bounded algebra capability requires two `expression_equivalence` witnesses: an `expanded_square` (one squared, internally expanded polynomial) and an `expanded` final expression equivalent to the same source. The canonical `expected` need not have the witness's form. The existing final conclusion is additionally required. Unsupported declarations fail compilation even outside strict ingestion. Original-source review remains mandatory; passing symbolic checks is not source certification.

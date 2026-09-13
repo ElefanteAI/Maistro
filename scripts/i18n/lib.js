@@ -4,6 +4,7 @@ import { readFile, writeFile, readdir } from 'fs/promises';
 import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { rectangleModelError } from '../../lib/rectangle-math-workspace.js';
+import { authoredTeachingDeliveryError } from '../../lib/authored-teaching-selection.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(here, '..', '..');
@@ -14,7 +15,10 @@ export const SUPPORTED_LOCALES = ['en', 'fr'];
 // mathematical_model carries only capability IDs, symbols, numeric coefficients
 // and concept references. Its generated teaching text is localized by the
 // workspace; the compiler rejects arbitrary prose/unknown fields in this object.
-export const NON_TRANSLATABLE_CONTRACTS = [{field:'mathematical_model',validate:rectangleModelError}];
+export const NON_TRANSLATABLE_CONTRACTS = [
+  {field:'mathematical_model',validate:rectangleModelError},
+  {field:'teaching_delivery',validate:cart => authoredTeachingDeliveryError(cart.teaching_delivery)},
+];
 
 // Field paths in a cartridge whose leaves are user-facing strings that must be translated.
 // Each entry is a function (cart) => list of { path, get(), set(value) } accessors.

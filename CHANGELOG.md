@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Source-selected teaching pilot
+
+- Add an opt-in cartridge delivery contract: Gemma4 selects guard-checked authored support; the server renders its mathematics unchanged. Preserve verified alternative routes and existing evidence/progression authority. Three English pilot questions opt in; no release qualification is implied.
+
 ### Partner qualification gate
 
 - Partner-draft Windows builds require explicit candidate qualification; a green development-integrity check while the model remains unqualified no longer suffices for that workflow. Existing evidence checks and installed-artifact obligations remain unchanged.

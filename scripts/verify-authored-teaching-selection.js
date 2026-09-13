@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  AUTHORED_TEACHING_SELECTION_PROMPT,
+  buildAuthoredTeachingCatalog,
+  parseAuthoredTeachingSelection,
+  renderAuthoredTeachingSelection,
+  selectAuthoredTeachingCandidate,
+} from '../lib/authored-teaching-selection.js';
+
+const load = path => JSON.parse(readFileSync(path, 'utf8'));
+const carts = [
+  load('data/cartridges/sec3/s3q02_polynomial_expansion.json'),
+  load('data/cartridges/sec4/s4q06_sine_law.json'),
+  load('data/cartridges/sec4/s4q17_trapezoid_area.json'),
+];
+let checks = 0;
+const check = (name, fn) => { fn(); checks += 1; console.log(`ok ${name}`); };
+
+check('strict selector accepts arbitrary catalog id', () => {
+  const catalog = [{ id: 'source.path.7', text: 'Explain this safely.' }];
+  assert.deepEqual(parseAuthoredTeachingSelection('{"selection_id":"source.path.7"}', catalog)?.id, 'source.path.7');
+});
+for (const bad of ['{"selection_id":"forged"}', '{"selection_id":"source.path.7","x":1}', 'Here is the answer: {"selection_id":"source.path.7"}', 'not json']) {
+  check(`rejects ${bad.slice(0, 18)}`, () => assert.equal(parseAuthoredTeachingSelection(bad, [{ id: 'source.path.7', text: 'x' }]), null));
+}
+check('renderer preserves authored text and rejects wrong math', () => {
+  const catalog = [{ id: 'source.path.7', text: 'The exact source explanation.' }];
+  const result = selectAuthoredTeachingCandidate({ output: '{"selection_id":"source.path.7"}', catalog });
+  assert.equal(result.text, catalog[0].text);
+  assert.equal(selectAuthoredTeachingCandidate({ output: '{"selection_id":"bad"}', catalog }).allowed, false);
+});
+check('repeat is rejected without session mutation', () => {
+  const session = { history: [{ role: 'assistant', content: 'The exact source explanation.' }] };
+  const before = JSON.stringify(session);
+  const result = selectAuthoredTeachingCandidate({ output: '{"selection_id":"source.path.7"}', catalog: [{ id: 'source.path.7', text: 'The exact source explanation.' }], session });
+  assert.equal(result.allowed, false); assert.equal(JSON.stringify(session), before);
+});
+for (const [index, cart] of carts.entries()) {
+  check(`real cartridge ${index + 1} yields helpful bounded catalog`, () => {
+    const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: Object.keys(cart.concepts)[0], studentMessage: 'I am confused. Please explain this.', maxCandidates: 24 });
+    assert.ok(catalog.length > 0 && catalog.length <= 24);
+    assert.ok(catalog.every(item => item.id && item.text && item.kind));
+  });
+}
+check('alternative route teaching is included only for a verified learner route', () => {
+  const cart = carts[0];
+  const routeMessage = 'My shortcut is valid: (12x^2 - 11x + 2)^2';
+  const matched = buildAuthoredTeachingCatalog({ cart, activeStepId: 'expands_first_square', studentMessage: routeMessage });
+  assert.ok(matched.some(item => item.kind === 'alternative_route_teaching_prompt'));
+  assert.ok(matched.some(item => item.kind === 'alternative_route_teaching_explanation'));
+  const unrelated = buildAuthoredTeachingCatalog({ cart, activeStepId: 'expands_first_square', studentMessage: 'I am confused.' });
+  assert.equal(unrelated.some(item => item.kind.startsWith('alternative_route_')), false);
+});
+check('renderer returns the unchanged catalog entry', () => {
+  const entry = { id: 'route.teaching_prompt', text: 'Keep the valid route.', conceptId: 'step', kind: 'alternative_route_teaching_prompt' };
+  assert.strictEqual(renderAuthoredTeachingSelection('{"selection_id":"route.teaching_prompt"}', [entry]), entry);
+  assert.throws(() => renderAuthoredTeachingSelection('{"selection_id":"route.fake"}', [entry]));
+});
+assert.match(AUTHORED_TEACHING_SELECTION_PROMPT, /strict JSON/);
+console.log(`AUTHORED TEACHING SELECTION: GREEN (${checks} checks)`);

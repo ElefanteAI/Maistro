@@ -395,6 +395,8 @@ Banned verification patterns:
 
 ## 7. Concept Engine Rules
 
+- In authored-selection delivery, source-check student-facing support and render it unchanged after strict catalog selection. Never treat internal teacher instructions as student copy or expose unearned route results. Fewer hallucinations alone do not prove responsive teaching: verify the actual learner concern, valid alternatives and same-session Tutor report.
+
 - When a calculation service owns mathematical output, render its executed expressions unchanged. Bind actions to declared quantity relationships and earned availability, not model-supplied replacement values. Validate the map against existing evidence owners. A free language-only paraphrase was observed to turn a checked fraction rule into incorrect prose, and native tool selection was ignored. The experimental workspace therefore uses a simple action/question JSON contract and renders both the checked rule and calculation without that second pass. Test useful help, rejected protocol bypass, alternative routes and actual model relevance; exact arithmetic alone does not certify teaching quality.
 
 - A generated calculation can be wrong inside a question without asserting an equality. Reuse source expressions and the safe evaluator for bounded mathematical reference checks without granting learning evidence. Test incorrect operands as well as explicit false equations, and separately test meaning/quantity ownership: individually valid numbers do not make a reasoning chain valid. Rejecting a bad draft is insufficient if a valid explanation is also blocked; preserve both live negatives and positive counterexamples before deployment.

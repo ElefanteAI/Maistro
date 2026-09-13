@@ -22,6 +22,8 @@ function productionEntries() {
 }
 
 assert.doesNotThrow(() => compileCartridge(fixtures.valid, { source: 'fixture:valid' }));
+assert.doesNotThrow(() => compileCartridge({ ...fixtures.valid, teaching_delivery: 'authored_selection' }));
+assert.throws(() => compileCartridge({ ...fixtures.valid, teaching_delivery: 'unchecked_prose' }), /teaching_delivery/);
 {
   const expanded = JSON.parse(fs.readFileSync(new URL('../data/cartridges/sec3/s3q02_polynomial_expansion.json', import.meta.url)));
   expanded.concepts[expanded.concept_order[0]].evidence_validations = [
