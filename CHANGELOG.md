@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Partner qualification gate
+
+- Partner-draft Windows builds require explicit candidate qualification; a green development-integrity check while the model remains unqualified no longer suffices for that workflow. Existing evidence checks and installed-artifact obligations remain unchanged.
+
 ### Whole-turn mathematical truth and teaching ownership
 
 - Check declared numeric conflicts outside the current graph step before endorsing a complete calculation. Preserve scoped acknowledgement of independently correct work.

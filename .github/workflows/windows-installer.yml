@@ -89,6 +89,10 @@ jobs:
       - name: Install build tools
         run: python -m pip install --disable-pip-version-check "pyinstaller==6.21.0" "pillow==11.3.0"
 
+      - name: Require qualified evidence for partner candidate
+        if: github.event_name == 'workflow_dispatch' && inputs.partner_draft_tag != ''
+        run: node scripts/verify-demo-candidate.js --require-qualified
+
       - name: Verify installer source
         run: python scripts/verify-windows-installer.py
 

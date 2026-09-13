@@ -42,6 +42,12 @@ const canonicalPersona = p => ({ steady: 'normal', low_engagement: 'lazy' }[p] |
 const doc = readJson('data/benchmarks/demo-candidate.json');
 const c = doc.candidate;
 const q = c.qualification;
+// Development integrity may pass while qualification is incomplete. A partner
+// build must request readiness explicitly; never interpret that development
+// success as permission to distribute an unqualified model.
+if (process.argv.includes('--require-qualified')) {
+  assert.equal(q.status, 'QUALIFIED', 'partner delivery requires QUALIFIED candidate evidence');
+}
 let checks = 0;
 const ok = label => { checks++; console.log(`  ok  ${label}`); };
 

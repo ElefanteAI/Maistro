@@ -51,6 +51,8 @@ The cartridge/compiler, i18n, and version workflows run on every pull request an
 
 A tutoring-expert test is candidate evidence, not a public-release claim.
 
+The scoped English demo must pass `node scripts/verify-demo-candidate.js --require-qualified` before a partner build. The default invocation checks development integrity and may correctly pass while the candidate is unqualified; it is not delivery approval. Windows partner-draft jobs enforce the explicit readiness mode. Qualification does not replace shipping-model identity alignment or exact installed-artifact validation.
+
 1. Run the deterministic and focused browser gates on the exact candidate commit.
 2. Push that commit and wait for its `main` or pull-request checks to pass.
 3. Create a GitHub **draft release** targeting that commit.

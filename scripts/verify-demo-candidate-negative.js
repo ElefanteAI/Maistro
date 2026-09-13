@@ -110,7 +110,7 @@ function lessonMutation(fn, { updateHash = true } = {}) {
     if (updateHash) entry.transcript_sha256 = hash(readFileSync(file));
   };
 }
-function scenario(name, mutate = () => {}, accepted = false) {
+function scenario(name, mutate = () => {}, accepted = false, args = []) {
   const box = mkdtempSync(join(scratchParent, 'maestro-candidate-gate-'));
   try {
     const doc = fixture(box);
@@ -118,7 +118,7 @@ function scenario(name, mutate = () => {}, accepted = false) {
     write(join(box, 'data/benchmarks/demo-candidate.json'), doc);
     let success = false;
     try {
-      execFileSync(process.execPath, ['scripts/verify-demo-candidate.js'],
+      execFileSync(process.execPath, ['scripts/verify-demo-candidate.js', ...args],
         { cwd: box, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       success = true;
     } catch (error) {
@@ -135,6 +135,11 @@ function scenario(name, mutate = () => {}, accepted = false) {
 }
 
 scenario('complete current matrix and benchmark evidence', undefined, true);
+scenario('partner readiness accepts independently checked qualified evidence', undefined, true, ['--require-qualified']);
+scenario('partner readiness rejects development-only success', d => {
+  d.candidate.qualification.status = 'IN_DEVELOPMENT';
+  d.candidate.qualification.blocks_publishing = true;
+}, false, ['--require-qualified']);
 for (const gate of ['FAIL', 'ERROR', 'NOT_RUN']) {
   scenario('qualification ' + gate, d => { d.candidate.qualification.core_gate = gate; });
 }
