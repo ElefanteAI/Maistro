@@ -15,7 +15,8 @@ const unsafe = '2 + 2 = 5. Which value do you get?';
 const normal = 'Which information is given in the question?';
 
 function fixture(id, overrides = {}) {
-  const cart = bank.find(x => x.cartridge.question_id === id).cartridge;
+  const cart = structuredClone(bank.find(x => x.cartridge.question_id === id).cartridge);
+  delete cart.teaching_delivery; // Legacy free-clarification contract; opt-in mode tested separately below.
   const active = cart.concept_order?.[0] || Object.keys(cart.concepts)[0];
   const session = { litCount: 0, totalConcepts: Object.keys(cart.concepts).length,
     conceptStates: Object.fromEntries(Object.keys(cart.concepts).map(k => [k, k === active ? 'BLOCKED' : 'UNLIT'])),
@@ -44,6 +45,7 @@ function fixture(id, overrides = {}) {
 
 for (const id of ['s3q01', 's3q09', 's4q17']) {
   const { ctx, calls } = fixture(id);
+  ctx.allowContractFallback = false; // Exercise final rejection, not each cartridge's available scaffold ladder.
   assert.equal(evaluateTutorReply(normal, { cart: ctx.cart, session: ctx.session,
     activeStepId: ctx.targetIdAtTurnStart, studentMessage: learner, requireActiveQuestion: true }).allow, true);
   const before = JSON.stringify(ctx.session);
@@ -73,6 +75,18 @@ const ordinary = fixture('s3q09');
 ordinary.ctx.deps.redactPreMasteryLeakage = x => x;
 assert.equal((await recover(normal, 'ollama', {}, ordinary.ctx)).visibleReply, normal);
 assert.equal(ordinary.calls.model, 0);
+
+const authored = fixture('s4q17');
+authored.ctx.cart.teaching_delivery = 'authored_selection';
+authored.ctx.allowContractFallback = false;
+await assert.rejects(async () => recover(normal, 'ollama', { pedagogy_source: 'authored_selection', authoredExplanationSelected: true }, authored.ctx));
+assert.equal(authored.calls.model, 0, 'source-selected delivery must never escape through a free-form LLM recovery');
+authored.ctx.deps.redactPreMasteryLeakage = x => `${x} Extra text.`;
+authored.ctx.allowContractFallback = false;
+await assert.rejects(async () => recover(normal, 'ollama', { pedagogy_source: 'authored_selection', authoredExplanationSelected: true }, authored.ctx));
+assert.equal(authored.calls.model, 0, 'post-selection rewriting is rejected without free model repair');
+authored.ctx.deps.redactPreMasteryLeakage = x => x;
+assert.equal((await recover(normal, 'ollama', { pedagogy_source: 'authored_selection', authoredExplanationSelected: true }, authored.ctx)).visibleReply, normal);
 
 const safeFallback = fixture('s3q09');
 safeFallback.ctx.deps.buildLocalTutorReply = () => normal;
