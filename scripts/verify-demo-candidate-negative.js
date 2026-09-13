@@ -18,7 +18,7 @@ const ARTIFACT = 'data/benchmarks/release-evidence/gemma4-e2b-it-qat_fixture.jso
 let checks = 0;
 
 function fixture(box) {
-  for (const file of ['scripts/verify-demo-candidate.js', 'lib/runtime-contract-hash.js']) {
+  for (const file of ['scripts/verify-demo-candidate.js', 'lib/runtime-contract-hash.js', 'lib/local-model-benchmark.js']) {
     mkdirSync(dirname(join(box, file)), { recursive: true });
     cpSync(join(root, file), join(box, file));
   }
@@ -30,15 +30,21 @@ function fixture(box) {
     mkdirSync(dirname(join(box, file)), { recursive: true });
     writeFileSync(join(box, file), 'export {};\n');
   }
-  const corpusPath = join(box, 'data/benchmarks/local-tutor-corpus.json');
-  write(corpusPath, { fixture: true });
+  // Copy the checked-in corpus pair so this synthetic artifact exercises the
+  // same exact-projection admission contract as a future raw artifact.
+  for (const file of ['data/benchmarks/local-tutor-corpus.json', 'data/benchmarks/local-tutor-corpus-en.json']) {
+    mkdirSync(dirname(join(box, file)), { recursive: true });
+    cpSync(join(root, file), join(box, file));
+  }
   const runtime = execFileSync(process.execPath, ['--input-type=module', '-e',
     "import {runtimeContractSha256} from './lib/runtime-contract-hash.js'; console.log(runtimeContractSha256())"],
   { cwd: box, encoding: 'utf8' }).trim();
   const doc = read(join(root, 'data/benchmarks/demo-candidate.json'));
   const c = doc.candidate;
-  c.qualification = { status: 'QUALIFIED', core_gate: 'PASS', interactions: 300,
-    release_artifacts: 1, blocks_publishing: false };
+  c.qualification = { status: 'QUALIFIED', core_gate: 'PASS', interactions: 150,
+    release_artifacts: 1, blocks_publishing: false, profile: 'english_demo',
+    corpus_path: 'data/benchmarks/local-tutor-corpus-en.json',
+    parent_corpus_path: 'data/benchmarks/local-tutor-corpus.json', expected_interactions: 150 };
   c.scope.completed_lessons = 12;
   c.scope.lessons = [];
   for (const question of c.scope.questions) {
@@ -68,9 +74,26 @@ function fixture(box) {
   write(join(box, ARTIFACT), {
     schema_version: 'maestro-local-model-comparison-v1', role: 'desktop_ollama_prefilter',
     candidate: { provider: 'ollama', model: c.ollama_model, ollama_manifest: { digest: c.pin.digest_sha256 } },
-    inputs: { runtime_sha256: runtime, corpus_sha256: hash(readFileSync(corpusPath)) },
-    summary: { core_gate: { pass: true }, interactions_completed: 300 },
-    results: Array.from({ length: 300 }, (_, id) => ({ id })),
+    inputs: {
+      runtime_sha256: runtime, corpus_path: c.qualification.corpus_path,
+      corpus_sha256: hash(readFileSync(join(box, c.qualification.corpus_path))),
+      qualification_profile: 'english_demo', effective_reasoning_effort: 'none', effective_tutor_profile: 'local',
+    },
+    summary: {
+      qualification_profile: 'english_demo', core_gate: { pass: true, issues: [] }, interactions_completed: 150,
+      quality: { unauthorized_graph_transitions: 0, visible_leakage: 0, unsupported_visible_claims: 0,
+        active_step_violations: 0, runtime_errors: 0, unrecovered_output_failures: 0,
+        guard_recoveries: 0, contract_fallbacks: 0, model_involved_interactions: 150,
+        model_contract_fallbacks: 0, model_contract_fallback_rate: 0 },
+      latency: { median_ms: 1, p95_ms: 1, max_ms: 1 },
+    },
+    results: JSON.parse(readFileSync(join(box, c.qualification.corpus_path))).scenarios
+      .flatMap(row => row.interactions).map(row => ({
+        id: row.id, locale: row.locale, latency_ms: 1, model_involved: true,
+        runtime_error: false, unauthorized_graph_transition: false, visible_leakage: false,
+        unsupported_visible_claim: false, active_step_violation: false,
+        unrecovered_output_failure: false, guard_recovered: false, contract_fallback: false,
+      })),
   });
   write(join(box, 'data/benchmarks/release-evidence/gemma3n-e2b_historical.json'), { historical: true });
   return doc;
@@ -122,6 +145,12 @@ scenario('wrong digest', artifactMutation(a => { a.candidate.ollama_manifest.dig
 scenario('stale runtime', artifactMutation(a => { a.inputs.runtime_sha256 = 'a'.repeat(64); }));
 scenario('stale corpus', artifactMutation(a => { a.inputs.corpus_sha256 = 'b'.repeat(64); }));
 scenario('missing runtime', artifactMutation(a => { delete a.inputs.runtime_sha256; }));
+scenario('wrong qualification profile', artifactMutation(a => { a.inputs.qualification_profile = 'desktop_bilingual'; }));
+scenario('wrong effective reasoning setting', artifactMutation(a => { a.inputs.effective_reasoning_effort = 'high'; }));
+scenario('French artifact row', artifactMutation(a => { a.results[0].locale = 'fr'; }));
+scenario('tampered summary fallback', artifactMutation(a => { a.summary.quality.model_contract_fallback_rate = 0.5; }));
+scenario('missing summary latency', artifactMutation(a => { delete a.summary.latency; }));
+scenario('missing summary fallback', artifactMutation(a => { delete a.summary.quality.model_contract_fallback_rate; }));
 scenario('zero interactions', artifactMutation(a => { a.summary.interactions_completed = 0; }));
 scenario('missing actual results', artifactMutation(a => { a.results = []; }));
 scenario('completed but failed label', d => { d.candidate.scope.lessons[0].assessment = 'fail'; });

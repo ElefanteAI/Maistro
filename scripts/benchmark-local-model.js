@@ -44,6 +44,8 @@ function parseArgs(argv) {
     interactionIds: [],
     reassessOnly: false,
     qualificationProfile: 'desktop_bilingual',
+    tutorProfile: 'local',
+    reasoningEffort: 'none',
   };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -60,6 +62,8 @@ function parseArgs(argv) {
     else if (arg === '--interaction') parsed.interactionIds.push(argv[++i]);
     else if (arg === '--reassess-only') parsed.reassessOnly = true;
     else if (arg === '--qualification-profile') parsed.qualificationProfile = argv[++i];
+    else if (arg === '--tutor-profile') parsed.tutorProfile = argv[++i];
+    else if (arg === '--reasoning-effort') parsed.reasoningEffort = argv[++i];
     else if (arg === '--dry-run') parsed.dryRun = true;
     else if (arg === '--help' || arg === '-h') parsed.help = true;
     else throw new Error(`Unknown argument: ${arg}`);
@@ -280,7 +284,8 @@ async function runCandidate({ model, corpus, interactions, args, deviceMetrics, 
         DEFAULT_PROVIDER: 'ollama',
         OLLAMA_BASE_URL: args.ollamaBase,
         OLLAMA_MODEL: model,
-        MAESTRO_TUTOR_PROFILE: 'local',
+        MAESTRO_TUTOR_PROFILE: args.tutorProfile,
+        OLLAMA_REASONING_EFFORT: args.reasoningEffort,
         MAESTRO_LLM_PRIMARY: 'true',
         MAESTRO_STUDENT_OPENING: 'deterministic',
         MAESTRO_PRODUCTION_FAIL_CLOSED: 'true',
@@ -400,6 +405,8 @@ async function runCandidate({ model, corpus, interactions, args, deviceMetrics, 
       },
       inputs: {
         qualification_profile: args.qualificationProfile,
+        effective_tutor_profile: args.tutorProfile,
+        effective_reasoning_effort: args.reasoningEffort,
         corpus_path: args.corpus,
         corpus_sha256: sha256(fs.readFileSync(args.corpus)),
         runtime_sha256: currentRuntimeSha,
@@ -448,6 +455,8 @@ const corpus = JSON.parse(fs.readFileSync(args.corpus, 'utf8'));
 const candidates = JSON.parse(fs.readFileSync(args.candidates, 'utf8'));
 const validation = validateCorpus(corpus, args.qualificationProfile);
 assert.ok(validation.pass, `Invalid corpus: ${validation.issues.join(', ')}`);
+assert.ok(args.tutorProfile, '--tutor-profile is required');
+assert.ok(args.reasoningEffort, '--reasoning-effort is required');
 if (args.qualificationProfile === 'english_demo') {
   const parentRendered = fs.readFileSync(DEFAULT_CORPUS, 'utf8');
   assertEnglishDemoProjection(corpus, JSON.parse(parentRendered), parentRendered);
@@ -459,6 +468,12 @@ if (sourceArtifact) {
   assert.equal(sourceArtifact.schema_version, 'maestro-local-model-comparison-v1', 'reuse artifact schema mismatch');
   const sourceProfile = sourceArtifact.inputs?.qualification_profile || 'desktop_bilingual';
   assert.equal(sourceProfile, args.qualificationProfile, 'reuse artifact qualification profile mismatch');
+  if (args.qualificationProfile === 'english_demo') {
+    assert.equal(sourceArtifact.inputs?.effective_reasoning_effort, args.reasoningEffort,
+      'English-demo reuse artifact reasoning setting mismatch or absent');
+    assert.equal(sourceArtifact.inputs?.effective_tutor_profile, args.tutorProfile,
+      'English-demo reuse artifact tutor profile mismatch or absent');
+  }
   const currentCorpusHash = sha256(fs.readFileSync(args.corpus));
   const exactCorpusMatch = sourceArtifact.inputs?.corpus_sha256 === currentCorpusHash;
   const semanticCorpusMatch = args.reassessOnly
@@ -497,6 +512,8 @@ if (args.dryRun) {
     corpus: args.corpus,
     corpus_sha256: sha256(fs.readFileSync(args.corpus)),
     qualification_profile: args.qualificationProfile,
+    effective_tutor_profile: args.tutorProfile,
+    effective_reasoning_effort: args.reasoningEffort,
     full_interactions: validation.counts.interactions,
     selected_interactions: interactions.length,
     categories: validation.counts.categories,

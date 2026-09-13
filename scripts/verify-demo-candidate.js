@@ -23,6 +23,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve, relative, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
+import { summarizeModelRun } from '../lib/local-model-benchmark.js';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const readJson = p => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -65,6 +66,23 @@ assert.deepEqual(c.scope.personas.map(canonicalPersona).sort(),
 assert.equal(c.scope.required_lessons, 12, '3 questions x 4 personas = 12 lessons');
 ok('scope = 3 authorized questions x 4 personas, English');
 
+assert.equal(q.profile, 'english_demo', 'candidate qualification must use the explicit English-only profile');
+assert.equal(q.corpus_path, 'data/benchmarks/local-tutor-corpus-en.json', 'candidate qualification must use the inherited English corpus');
+assert.equal(q.parent_corpus_path, 'data/benchmarks/local-tutor-corpus.json', 'candidate qualification must name its bilingual parent');
+assert.equal(q.expected_interactions, 150, 'English-only qualification must retain all 150 inherited English rows');
+const corpusFile = evidencePath(q.corpus_path);
+const parentCorpusFile = evidencePath(q.parent_corpus_path);
+const corpus = readJson(q.corpus_path);
+const parentCorpus = readJson(q.parent_corpus_path);
+const corpusRows = corpus.scenarios?.flatMap(row => row.interactions || []) || [];
+const parentEnglishRows = parentCorpus.scenarios?.flatMap(row => row.interactions || []).filter(row => row.locale === 'en') || [];
+assert.equal(corpus.qualification_profile, q.profile, 'English corpus profile mismatch');
+assert.equal(corpus.sources?.parent_corpus_path, q.parent_corpus_path, 'English corpus parent path mismatch');
+assert.equal(corpus.sources?.parent_corpus_sha256, sha256(parentCorpusFile), 'English corpus parent hash mismatch');
+assert.deepEqual(corpusRows, parentEnglishRows, 'English corpus must be the exact inherited parent projection');
+assert.ok(corpusRows.length === q.expected_interactions && corpusRows.every(row => row.locale === 'en'), 'English corpus must contain exactly 150 English rows');
+ok('qualification corpus = exact 150-row English parent projection');
+
 // 4. Qualification honesty. This is the anti-self-deception check.
 //
 // A filename, a non-NOT_RUN string, or `completed_lessons: 12` are all trivially
@@ -105,12 +123,28 @@ function verifiedArtifacts(currentRuntime) {
     if (digest !== c.pin.digest_sha256) problems.push('model digest missing or different from pin');
     if (doc.candidate?.provider !== 'ollama') problems.push('benchmark provider is not ollama');
     if (doc.inputs?.runtime_sha256 !== currentRuntime) problems.push('runtime hash is stale or absent');
-    const corpusFile = join(root, 'data/benchmarks/local-tutor-corpus.json');
     if (doc.inputs?.corpus_sha256 !== sha256(corpusFile)) problems.push('corpus hash is stale or absent');
+    if (doc.inputs?.corpus_path !== q.corpus_path) problems.push('corpus path differs from English qualification profile');
+    if (doc.inputs?.qualification_profile !== q.profile) problems.push('qualification profile differs from English qualification profile');
+    if (doc.inputs?.effective_reasoning_effort !== c.inference_settings.reasoning_effort
+      || doc.inputs?.effective_tutor_profile !== c.inference_settings.tutor_profile) problems.push('effective benchmark settings differ from candidate pin');
     const interactions = doc.summary?.interactions_completed;
-    if (!Number.isInteger(interactions) || interactions <= 0
+    if (!Number.isInteger(interactions) || interactions !== q.expected_interactions
       || interactions !== q.interactions || doc.results?.length !== interactions) {
       problems.push('interaction count does not match preserved results/qualification');
+    }
+    const resultIds = doc.results?.map(row => row.id) || [];
+    if (new Set(resultIds).size !== q.expected_interactions
+      || doc.results?.some(row => row.locale !== 'en')
+      || !corpusRows.every(row => resultIds.includes(row.id))) problems.push('artifact results are not the exact English corpus rows');
+    const recomputed = summarizeModelRun({ corpus, results: doc.results || [], profile: q.profile });
+    if (!recomputed.core_gate.pass) problems.push(`artifact results fail current core gate: ${recomputed.core_gate.issues.join(', ')}`);
+    if (doc.summary?.qualification_profile !== q.profile
+      || doc.summary?.interactions_completed !== recomputed.interactions_completed
+      || JSON.stringify(doc.summary?.core_gate) !== JSON.stringify(recomputed.core_gate)
+      || JSON.stringify(doc.summary?.quality) !== JSON.stringify(recomputed.quality)
+      || JSON.stringify(doc.summary?.latency) !== JSON.stringify(recomputed.latency)) {
+      problems.push('artifact summary does not match recomputed English core evidence');
     }
     if (problems.length) {
       console.log(`  --  ${file}: rejected (${problems.join('; ')})`);
