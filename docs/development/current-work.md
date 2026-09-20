@@ -13,6 +13,12 @@ Deliver a clearly labelled private Windows English expert preview that Joe can u
 
 This is a tutoring-company homework product, not merely an answer solver. Its commercial value is the connection between the learner's actual work and actionable Tutor insights. Numerical success alone does not certify conceptual understanding; tutoring errors must not be reported as student weaknesses.
 
+### TypeSafe pilot (2026-09-20; diagnostic only)
+
+The configured low-cost review path is operational without changing MAESTRO: existing Hermes student-only recordings were screened by TypeSafe Jev, while Astra retained acceptance ownership. The first request is preserved as a harness preflight because it aggregated 40 cases; it is not evidence. The corrected per-case request used 40 saved English exchanges and 120 judgments (concern type, tutor action, Tutor-truthfulness), resolved `jev-1.13.0`, 49,406 input tokens, 1.28 seconds, and `$0.002075052` against the `$0.10` ceiling. No new Hermes lesson or MAESTRO inference ran, and no code/model plane was changed.
+
+Observed screen: 35/40 replies directly addressed the sampled concern, 2 partially addressed, and 3 did not; all 40 Tutor-truthfulness judgments were `grounded`, but this is a triage signal, not mathematical or pedagogical acceptance. Luna's independent labels identify the important counterexamples: an ignored method concern, unrelated formula teaching, and two cases where an unresolved concern was honestly preserved. TypeSafe must remain a prioritization aid only; deterministic contracts and full transcript/Tutor-export review remain authoritative. The pilot artifact is `tmp/typesafe-pilot-20260920/result-v2.json`; the temporary key is not stored in the repository. The next use should calibrate the classifier against a small human/Luna-labelled set before expanding it or wiring it into runtime.
+
 ## Current verified snapshot
 
 | Item | Observed state / implication |
