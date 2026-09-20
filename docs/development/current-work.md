@@ -180,6 +180,8 @@ The machine declaration in data/benchmarks/demo-candidate.json still requires 96
 
 **B1/H2 result (2026-09-20 resume):** the next authorized case, S4Q06/low-engagement, ran on a frozen source runtime with Gemma4 and Hermes student-only. It produced 7 turns, zero HTTP errors/retries, and an authenticated Tutor export. Independent Luna review: R1 PASS, R2 FAIL, R3 PASS, R4 PASS, R5 UNKNOWN. The blocking shared failure is not persona-specific: correct learner evidence is followed by repeated scaffolding/elicitation, and one displayed sine-law equation labels the wrong expression (`sin(126°) = 97.08 / 128`). Preserve the raw lesson and review at `data/benchmarks/bank-recordings/preview-20260920-resume-b1/`; do not run another lesson until the shared stale-checkpoint/fallback and equation-rendering owners are repaired and replayed with a different-question control.
 
+**Flow-horizon analysis (diagnostic):** `scripts/analyze-persona-flow.mjs` now reports checkpoints at turns 3, 6, 10 and 15, using observed graph progress, active-step stalls, repeated replies and guard interventions. It forecasts only when the observed flow is stable; any repeated/non-progress or guarded path is reported as `blocked_or_unpredictable`, never converted into a fake completion estimate. On the reviewed S4Q06 case, horizons 3 and 6 are correctly flagged unpredictable; completion was observed at turn 7, but that is not a healthy-turn estimate because R2 failed. The three-case analysis is preserved in `tmp/persona-flow-analysis-20260920.json` and must be rerun after the shared repair.
+
 ### Stage E — evidence-to-screen closure: 10,000 working tokens
 
 | ID / requirement | Owner / dependency | Task and files | Acceptance / focused verification |
