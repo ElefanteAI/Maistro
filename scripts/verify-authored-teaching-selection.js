@@ -104,7 +104,7 @@ check('direct learner topic outranks unrelated graph work and hypothetical mista
   assert.ok(catalog.every(item => item.id.startsWith('conversation_anchors.clarification_responses.height')));
   assert.ok(catalog.every(item => item.conceptId === 'finds_height'));
 });
-check('explicit method comparison returns only the guarded strategy overview', () => {
+check('author planning overview is never emitted without route-owned teaching', () => {
   const cart = carts[0];
   for (const studentMessage of [
     'I expanded both squares. Should I continue term by term, or is there a smarter way?',
@@ -115,9 +115,25 @@ check('explicit method comparison returns only the guarded strategy overview', (
   ]) {
     assert.equal(learnerAsksMethodComparison(studentMessage), true, studentMessage);
     const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'multiplies_trinomials', studentMessage });
-    assert.deepEqual(catalog.map(item => item.id), ['strategy_overview'], studentMessage);
-    assert.equal(catalog[0].text, cart.strategy_overview.en);
+    assert.ok(catalog.length > 0, studentMessage);
+    assert.equal(catalog.some(item => item.id === 'strategy_overview'), false, studentMessage);
+    assert.equal(catalog.some(item => item.text === cart.strategy_overview.en), false, studentMessage);
   }
+});
+check('explicit method comparison keeps verified route explanation', () => {
+  const cart = carts[0];
+  const session = { history: [{ role: 'user', content: 'My shortcut is valid: (12x² - 11x + 2)²' }] };
+  const message = 'Is the separate-expansion method less error-prone, or is it just familiar?';
+  const catalog = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'multiplies_trinomials', studentMessage: message });
+  assert.deepEqual(catalog.map(item => item.id), ['solution_routes.product_then_square.teaching_explanation']);
+  assert.match(catalog[0].text, /Neither catches sign errors automatically/i);
+});
+check('arbitrary strategy overview never becomes comparison support', () => {
+  const cart = structuredClone(carts[1]);
+  cart.strategy_overview = { en: 'DISTRACTORS TEST WHETHER THE STUDENT CAN PLAN.', fr: 'Les distracteurs testent la planification.' };
+  const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'understands_strategy',
+    studentMessage: 'Which method is better, and why?' });
+  assert.equal(catalog.some(item => item.text.includes('DISTRACTORS TEST')), false);
 });
 check('expansion check without a full redo uses route-owned checking support', () => {
   const cart = carts[0];

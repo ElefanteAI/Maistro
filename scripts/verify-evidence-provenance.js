@@ -1895,3 +1895,39 @@ test('learner-candidate handling still rejects wrong mathematics and requested e
   assert.equal(expressionEquivalentEvidence('Is (3x+1)(x+5) correct?', factorCart.concepts.factor.evidence_validations[0]), false,
     'default assertion parser was globally loosened');
 });
+
+test('legacy sine-law keywords require an adopted relationship witness', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
+  const node = cart.concepts.recalls_sine_law;
+  const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/preview-20260920-six-r2/s4q06_challenger.json', 'utf8'));
+  const t1 = lesson.turns.find(turn => turn.n === 1).submitted_message;
+  const t2 = lesson.turns.find(turn => turn.n === 2).submitted_message;
+  assert.equal(conceptHasEvidence(node, t1, 'en', { cart, conceptId: 'recalls_sine_law' }), false);
+  assert.equal(conceptHasEvidence(node, t2, 'en', { cart, conceptId: 'recalls_sine_law' }), true);
+  assert.equal(conceptHasEvidence(node, 'The sine rule pairs each side with its opposite angle. Is it better than a perpendicular method?', 'en', { cart, conceptId: 'recalls_sine_law' }), true);
+  assert.equal(conceptHasEvidence(node, 'I know the sine rule: a/sin A = b/sin B.', 'en', { cart, conceptId: 'recalls_sine_law' }), true);
+  for (const relation of ['BC is opposite angle A.', 'Angle A is opposite side BC.']) {
+    assert.equal(conceptHasEvidence(node, `The sine rule pairs each side with its opposite angle. ${relation}`), true, relation);
+  }
+  for (const message of [
+    'The sine rule is a method.',
+    'What is the sine rule?',
+    'The side BC is opposite angle B.',
+    'The side BC is not opposite angle A.',
+    'The sine rule pairs each side with its opposite angle. BC/sin(B) = AC/sin(A).',
+    'The sine rule pairs each side with its opposite angle. BC is opposite angle B.',
+    'Does the sine rule relate each side to the sine of its opposite angle?',
+    'The sine rule makes each side equal to its opposite angle.',
+  ]) assert.equal(conceptHasEvidence(node, message, 'en', { cart, conceptId: 'recalls_sine_law' }), false, message);
+
+  const renamed = structuredClone(node);
+  renamed.proportion_validation.pairs = [
+    { sides: ['XY'], angles: ['Z'] },
+    { sides: ['XZ'], angles: ['Y'] },
+  ];
+  renamed.evidence_keywords = paired(['sine rule']);
+  const transfer = { concepts: { renamed } };
+  assert.equal(conceptHasEvidence(renamed, 'The sine rule pairs each side with its opposite angle.', 'en', { cart: transfer, conceptId: 'renamed' }), true);
+  assert.equal(conceptHasEvidence(renamed, 'I use the sine rule instead of a perpendicular method. Why is it better?', 'en', { cart: transfer, conceptId: 'renamed' }), false);
+  assert.equal(conceptHasEvidence(renamed, 'The side XY is opposite angle Y.', 'en', { cart: transfer, conceptId: 'renamed' }), false);
+});

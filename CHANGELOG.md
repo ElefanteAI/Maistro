@@ -26,6 +26,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Source-selected teaching
 
+- Prevent a legacy sine-law topic keyword from standing in for the learner's demonstrated relationship. Preserve supported verbal/formula reasoning and existing authored mathematical witnesses; the change is shared and does not add question-ID routing.
+- Keep author planning (`strategy_overview`) out of student-facing clarification and completion replies. Use explicit route teaching where available; otherwise retain guarded student explanations or an honestly recorded unsupported concern.
 - Bound answer-choice negation to its owning assertion and explicit adjacent rejection. An unrelated question about the tutor's method no longer becomes a contradiction of the learner's chosen answer; historical wrong-choice and hypothetical-answer controls remain enforced.
 
 - Preserve whole-turn final-choice adoption when shortened task evidence is ambiguous: a rejected option cannot become current or deferred answer evidence, while separately correct work and genuine answer corrections remain eligible.

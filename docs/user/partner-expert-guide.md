@@ -104,6 +104,8 @@ Then check the available support controls: pause/resume, private note, history o
 
 A validated solution and mastery of every authored method are different. Read **validated solution quantities** separately from **recorded learning evidence**; an unused method is unassessed, not a mistake. Support events and later evidence identify what to check in class, but do not prove that assistance caused learning. When evidence is insufficient, the report should say so rather than invent a weakness. Compare its recommendations with the actual exchange you just observed.
 
+Also try an unfinished activity. In Tutor View, expand the evidence details and look for unresolved concerns, help actually supplied, and material not yet assessed. In **History**, choose **Open lesson details** to inspect the saved report without changing the active learner session. A MAESTRO explanation that was unavailable must appear as a system limitation, not a weakness attributed to the learner. Saved reports preserve evidence summaries, not the full conversation; copy a short synthetic exchange when reporting a specific teaching failure.
+
 ## Expert Evaluation Questions
 
 For each item, record `clear`, `partly clear`, or `unclear`, followed by one sentence of evidence.

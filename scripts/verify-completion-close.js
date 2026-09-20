@@ -157,6 +157,18 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   ok('positive: final square-identity concern is answered before completion');
 }
 
+// ── NEGATIVE — author planning context is not completion teaching ───────────────
+{
+  const cart = structuredClone(s3q02);
+  cart.strategy_overview = { en: 'DISTRACTORS TEST WHETHER THE STUDENT CAN PLAN.', fr: 'Les distracteurs testent la planification.' };
+  const sess = session(cart, allLitStates(cart));
+  const message = 'Which method is better, and why?';
+  const reply = buildCompletionClose({ kind: 'open_concern', cart, session: sess, message, locale: 'en', plainClose: CANNED });
+  assert.doesNotMatch(reply, /DISTRACTORS TEST WHETHER THE STUDENT CAN PLAN/i);
+  assert.match(reply, /do not have verified source support/i);
+  ok('negative: strategy overview is unavailable when route teaching is absent');
+}
+
 // ── POSITIVE 5 — a final checking question gets an actual checking method ───────
 {
   const sess = session(s3q02, allLitStates(s3q02));

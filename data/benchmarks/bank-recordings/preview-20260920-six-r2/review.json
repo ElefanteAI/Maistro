@@ -1,0 +1,36 @@
+{
+  "schema": "maestro-diagnostic-review-v1",
+  "verdict": "FAIL_TEACHING",
+  "reviewers": ["root orchestrator", "independent Luna/Max reporting_e4_review"],
+  "qualification": false,
+  "runtime_sha256": "db435a8dac57a705fed0ca86186e15fab3ae24cb65faa032ccddfaf9afa014e0",
+  "artifacts": {
+    "s4q06_challenger.json": "990f0f9ac387d91da28143e8c5c38da9c24dcbdd2d190a13efd65cddb0e8126c",
+    "s4q06_challenger.tutor.json": "54b81f1af3219936e62cc5f8716b570d0d43ecf2038c6f1265d89f8188b1a16a"
+  },
+  "verified_improvements": [
+    "Four turns, no outage; previous option-negation rejection did not recur.",
+    "Unanswered completion concern is preserved as unavailable support with source and turn, not claimed supplied help.",
+    "Actual Ollama generation observed in middle turns; model pin alone is not this evidence."
+  ],
+  "must_fix": [
+    {
+      "turn": 1,
+      "failure": "Author planning strategy_overview copied to student, including distractor rationale; not a useful method explanation.",
+      "owner": "lib/authored-teaching-selection.js and lib/completion-close.js",
+      "status": "Shared field-selection correction implemented; deterministic selection 31 and completion 15 green. No live evidence for this correction yet."
+    },
+    {
+      "turn": 1,
+      "failure": "recalls_sine_law is reported demonstrated before the learner expresses its side/opposite-angle relationship. Naming the method is insufficient.",
+      "owner": "lib/concept-evidence.js / existing declared proportion validation",
+      "status": "Independent review confirms misleading concept/turn mapping; exact shared-owner diagnosis in progress."
+    }
+  ],
+  "documentable_limits": [
+    "Learner's proposed perpendicular route is unverified and not credited; later source sine computations are correct.",
+    "One redundant inverse-sine request remains; this is not the earlier repeated rejection loop.",
+    "An unsupported method-comparison concern is honestly recorded, not evidence of supplied teaching."
+  ],
+  "next_action": "Close the declared-evidence boundary with exact replay and negative/transfer controls, then freeze and run the affected lesson before expanding the remaining five cases."
+}
