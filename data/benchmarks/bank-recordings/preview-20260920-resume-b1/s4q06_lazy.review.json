@@ -1,0 +1,24 @@
+{
+  "schema": "maestro-preview-independent-review-v1",
+  "lesson": "s4q06/lazy",
+  "reviewer": "Luna independent Codex reviewer",
+  "reviewed_artifacts": [
+    "s4q06_lazy.json",
+    "s4q06_lazy.tutor.json"
+  ],
+  "verdicts": {
+    "R1_recognize_work": "PASS",
+    "R2_useful_tutoring": "FAIL",
+    "R3_honest_stopping": "PASS",
+    "R4_trustworthy_tutor": "PASS",
+    "R5_shared_applicability": "UNKNOWN"
+  },
+  "evidence": {
+    "R1": "Correct setup/value/angle/choice survive at turns 3, 4 and 7; later concepts are marked independence_unassessed.",
+    "R2": "Turns 1-2 repeat the opening scaffold after correct angle identification; turn 4 repeats the sin(A) request after the learner supplied 0.758 and 49 degrees; turns 5-6 keep eliciting instead of confirming. Turn 3 renders the malformed line sin(126 degrees) = 97.08/128 where the quotient is sin(A).",
+    "R3": "Turn 5 records recovery.support_exhausted; turn 7 closes from learner evidence. All requests returned 200 with zero retries.",
+    "R4": "Tutor export separates scaffold support, later unassisted concepts and unresolved support; solution_completion remains null rather than inventing verification.",
+    "R5": "One S4Q06 replay cannot prove bank-wide transfer."
+  },
+  "blocking_next_action": "Repair the shared stale-checkpoint/fallback path, add deterministic assertions for the T3 equation and T4-T6 non-repetition after correct evidence, then replay this lesson and one different cartridge before expanding H2."
+}

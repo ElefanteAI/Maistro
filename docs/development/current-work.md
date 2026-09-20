@@ -3,9 +3,9 @@
 > **Question answered:** What is already known, what must be preserved, and exactly what remains to deliver a credible Windows expert demo?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-09-20; PAUSED BY USER at the next mini-milestone. E1–E4 and shared answer/source/evidence repairs preserved. R3 full-work case reviewed by root + independent Luna: PASS_COMPLETE_WORK / LIMITED_TEACHING_COVERAGE. Five other cases and full preview acceptance remain open.
+> **Updated:** 2026-09-20; RESUMED for bounded B0/B1 preflight, with no live lesson started yet. E1–E4 and shared answer/source/evidence repairs preserved. R3 full-work case reviewed by root + independent Luna: PASS_COMPLETE_WORK / LIMITED_TEACHING_COVERAGE. Five other cases and full preview acceptance remain open.
 > **Decision:** EXPERT PREVIEW NOT READY; qualified production promotion remains blocked. Execute the bounded preview tasks below, not the deferred broad campaign.
-> **Execution:** No test/build/inference job running. Last owned server PID 6972 stopped; port 3131 has no listener. Installed snapshot/shared Ollama untouched. Latest completed lesson, export, review and user-pause sidecar: `preview-20260920-six-r3/`. WAIT for explicit resume instructions; do not auto-continue from an ACTIVE authorization file.
+> **Execution:** No test/build/inference job running. Last owned server PID 6972 stopped; port 3131 has no listener. Installed snapshot/shared Ollama untouched. Latest completed lesson, export, review and B1 baseline: `data/benchmarks/bank-recordings/preview-20260920-resume-b1/baseline.json`. Do not auto-continue from an ACTIVE authorization file without rechecking identities.
 
 ## Goal — the instruction to give the next agent
 
@@ -167,7 +167,7 @@ The machine declaration in data/benchmarks/demo-candidate.json still requires 96
 
 ## Implementation tasks — the only active sequence
 
-**Current task: USER PAUSE — no further inference, build or product edits until resumed.** R3 is reviewed; remaining five cases have not started. B0 found partner upload requires qualification; separate unqualified distribution decision remains unanswered. E1–E4 local proof and unfinished-session screen/history proof are preserved; do not repeat them absent relevant changes. H0 calibration was rejected before inference (`--toolsets none` unsupported); use scripts for preparation, not a new harness. Always use maintained `hermesLessonHarnessSha256()`, not a competing hand-built hash. A task is done only with its artifact/check and accepted review.
+**Current task: repair the shared H2 failure before another lesson.** B1 is frozen; S4Q06/low-engagement is reviewed and R2 FAIL. B0 confirmed partner upload requires qualification, so the immediate path remains an isolated maintainer-run source preview. E1–E4 local proof and unfinished-session screen/history proof are preserved; do not repeat them absent relevant changes. H0/H0.5 preparation and TypeSafe triage are diagnostic only; use scripts for exact preparation, not a new harness. Always use maintained `hermesLessonHarnessSha256()`, not a competing hand-built hash. A task is done only with its artifact/check and accepted review.
 
 ### Stage B — baseline and deliverability: 2,000 working tokens
 
@@ -175,6 +175,10 @@ The machine declaration in data/benchmarks/demo-candidate.json still requires 96
 |---|---|---|---|
 | B0 / R6 | Astra; first | Inspect only changes since the audit, candidate guards and existing Windows partner-build path. Preserve dirty work. Establish whether an explicitly unqualified preview can be privately shared. No installer/gate edits. | Record exact candidate, supported preview path and limits, or the specific missing policy/environment decision. Never claim qualification. |
 | B1 / all | Scripts + Astra; B0 | Confirm no conflicting writer/live run; freeze runtime/model/settings; identify reusable regressions, controls, UI and package evidence. Do not reread the whole archive. | One baseline record in existing evidence storage and one next task here. No repeat audit or bank run. |
+
+**B0 result (2026-09-20 resume):** candidate integrity is green for the pinned Gemma4 development candidate, but strict publishing remains blocked (`IN_DEVELOPMENT`, 0/150 qualification interactions, 0/96 accepted lessons). The repository's Windows workflow requires `--require-qualified` for a partner-draft upload, so an unqualified installer cannot be privately uploaded through that path. The existing `dist/Maestro-6.10.2-Windows-x64-Setup.exe` is the previously recorded stale hash (`67073fc1…`); its self-test reports x64 install/launch/stop success, but it is not proof for the current source/model and is not a deliverable. The supported immediate path is an isolated maintainer-run source preview; packaging remains conditional on H/H2 acceptance. No installer, release, candidate gate or installed snapshot was changed.
+
+**B1/H2 result (2026-09-20 resume):** the next authorized case, S4Q06/low-engagement, ran on a frozen source runtime with Gemma4 and Hermes student-only. It produced 7 turns, zero HTTP errors/retries, and an authenticated Tutor export. Independent Luna review: R1 PASS, R2 FAIL, R3 PASS, R4 PASS, R5 UNKNOWN. The blocking shared failure is not persona-specific: correct learner evidence is followed by repeated scaffolding/elicitation, and one displayed sine-law equation labels the wrong expression (`sin(126°) = 97.08 / 128`). Preserve the raw lesson and review at `data/benchmarks/bank-recordings/preview-20260920-resume-b1/`; do not run another lesson until the shared stale-checkpoint/fallback and equation-rendering owners are repaired and replayed with a different-question control.
 
 ### Stage E — evidence-to-screen closure: 10,000 working tokens
 
@@ -222,7 +226,7 @@ Do not embed correct answers in actor prompts. Six is initial scope, not unlimit
 | D1 / all | Astra; E/H/W accepted and B0 boundary satisfied | Update this owner, existing partner-expert guide and installation instructions. Complete only authorized checkpoint/CI/private-artifact operations; preserve release gates. Draft Joe's message, do not send without separate authorization. | Accessible exact preview artifact/checksum, install and Student/Tutor instructions, unfinished-session demonstration, tested scope and limitations, unsigned warning if applicable. No known critical failure in supported demo journey. |
 | D2 / expert feedback | Joe + Astra; after D1 | Ask whether help was useful and each in-class recommendation was justified. Bind feedback to the same requirements, separate from agent approval. | Concrete next product priorities. Human feedback is subsequent evaluation, not approval an agent invents to claim delivery. |
 
-**Next action: wait for the user.** On explicit resume, use the capsule below. No current setup exists; B0 unqualified private distribution still needs a decision and qualification rules remain unchanged.
+**Next action: B1 freeze, then the next unclaimed case.** The B0 boundary is recorded above; qualification rules remain unchanged. Use the recorded baseline and resume capsule below, rechecking identities before any live inference.
 
 ### Paused mini-milestone — exact resume capsule
 
