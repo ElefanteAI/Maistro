@@ -24,7 +24,7 @@ const before = JSON.stringify(session);
 const debrief = buildTutorDebrief(session, cart);
 assert.equal(debrief.demonstrated[0].support_status, 'independence_unassessed');
 assert.equal(debrief.demonstrated[1].support_status, 'evidence_after_logged_support');
-assert.equal(debrief.support[1].subsequent_evidence_turn, 4);
+assert.equal(debrief.support[0].subsequent_evidence_turn, 4);
 assert.deepEqual(debrief.unassessed.map(item => item.concept_id), ['other_method']);
 assert.equal(debrief.follow_up[0].reason, 'check_independent_application_after_support');
 assert.equal(debrief.interpretation_uncertainty_count, 1);
@@ -51,6 +51,9 @@ unresolvedAtCompletion.analytics.events.push({
 assert.deepEqual(buildTutorDebrief(unresolvedAtCompletion, cart).unresolved_support.at(-1), {
   concept_id: null,
   description: 'Learner question unresolved at completion',
+  source_id: 'completion.open_concern.unresolved',
+  turn: 5,
+  reason: 'tutor_support_unavailable',
 });
 assert.equal(buildTutorDebrief(unresolvedAtCompletion, cart, 'fr').unresolved_support.at(-1).description,
   'Question de l’élève non résolue à la fin');
@@ -68,8 +71,13 @@ recordMisconceptionInsight(namedAttempt, {
 });
 const namedAttemptBefore = JSON.stringify(namedAttempt.conceptStates);
 const namedAttemptDebrief = buildTutorDebrief(namedAttempt, cart);
-assert.equal(namedAttemptDebrief.support[0].concept_id, 'result');
-assert.equal(namedAttemptDebrief.support[0].type, 'misconception');
+assert.equal(namedAttemptDebrief.support.length, 0, 'a misconception is not supplied help');
+const blockedAttempt = { ...namedAttempt, conceptStates: { ...namedAttempt.conceptStates, result: 'BLOCKED' } };
+const blockedDebrief = buildTutorDebrief(blockedAttempt, cart);
+assert.equal(blockedDebrief.support.length, 0);
+assert.ok(blockedDebrief.unresolved_support.some(item => item.concept_id === 'result'), 'the observed difficulty remains visible');
+assert.equal(blockedDebrief.follow_up.find(item => item.concept_id === 'result').reason, 'observed_difficulty_needs_check');
+assert.ok(!blockedDebrief.unassessed.some(item => item.concept_id === 'result'), 'a recorded attempt is not untouched work');
 assert.equal(JSON.stringify(namedAttempt.conceptStates), namedAttemptBefore, 'recorded numeric attempt must not mutate graph state');
 const namedAttemptSnapshot = buildSessionInsightSnapshot(namedAttempt, { cart });
 assert.equal(namedAttemptSnapshot.events[0].misconception_key, 'source_validated_named_quantity_contradiction',
@@ -221,3 +229,35 @@ assert.ok(
   'support before evidence must still request an independence check',
 );
 console.log('Follow-up respects support/evidence order: later help does not discredit earlier independent work.');
+
+// A recorded limitation is not supplied assistance, including after save/reopen.
+for (const sourceId of ['completion.open_concern.unresolved', 'recovery.support_exhausted']) {
+  const limited = structuredClone(session);
+  limited.analytics.events = [{ type: 'teaching_support', concept_id: 'result',
+    source_id: sourceId, turn: 1, private_text: 'PRIVATE CONCERN' },
+    { type: 'concept_lit', concept_id: 'result', turn: 2 }];
+  const report = buildTutorDebrief(limited, cart);
+  assert.equal(report.support.length, 0, 'unavailable help cannot be reported as supplied');
+  assert.equal(report.demonstrated.find(item => item.concept_id === 'result').support_status,
+    'independence_unassessed', 'a limitation cannot establish assisted work');
+  assert.equal(report.unresolved_support.length, 1, 'a correct result does not erase an open concern');
+  assert.equal(report.unresolved_support[0].source_id, sourceId);
+  const saved = buildSessionInsightSnapshot(limited, { cart });
+  assert.equal(saved.events[0].source_id, sourceId, 'save preserves content-free source identity');
+  assert.ok(!JSON.stringify(saved).includes('PRIVATE CONCERN'), 'no learner text is persisted');
+  const reopened = { ...limited, history: [], analytics: { ...limited.analytics, events: saved.events } };
+  assert.deepEqual(buildTutorDebrief(reopened, cart), report, 'reopened report preserves limitation');
+}
+const supportSnapshot = buildSessionInsightSnapshot(authoredSupport, { cart: q17 });
+const restoredSupport = { ...authoredSupport, history: [],
+  analytics: { ...authoredSupport.analytics, events: supportSnapshot.events } };
+assert.deepEqual(buildTutorDebrief(restoredSupport, q17), authoredDebrief,
+  'real authored assistance also survives the production snapshot sanitizer');
+const misconceptionOnly = structuredClone(session);
+misconceptionOnly.analytics.events = [
+  { type: 'misconception', concept_id: 'result', turn: 1 },
+  { type: 'concept_lit', concept_id: 'result', turn: 2 },
+];
+assert.equal(buildTutorDebrief(misconceptionOnly, cart).demonstrated.find(item => item.concept_id === 'result').support_status,
+  'independence_unassessed', 'an observed mistake is not evidence that help was delivered');
+console.log('Unavailable help, observed difficulty and actual assistance stay distinct across save/reopen.');

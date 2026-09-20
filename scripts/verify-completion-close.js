@@ -289,4 +289,23 @@ const ok = label => { console.log(`ok ${label}`); checks++; };
   ok('positive: answer-step evidence reconciled (s4q02 mismatch/correct + held-out s3q07)');
 }
 
+// A separately asked method question must not negate an adopted answer.
+{
+  const saved = load('data/benchmarks/bank-recordings/preview-20260920-six/s4q06_challenger.json');
+  const geometry = load('data/cartridges/sec4/s4q06_sine_law.json');
+  for (const turn of saved.messages.filter(item => item.role === 'learner').slice(0, 2)) {
+    assert.equal(reconcileAnswerStepEvidence({ cart: geometry, message: turn.content }).kind, 'confirm',
+      'complete recorded work plus a separate method concern must keep its adopted answer');
+  }
+  const transfer = load('data/cartridges/sec4/s4q02_correlation_ordering.json');
+  assert.equal(reconcileAnswerStepEvidence({ cart: transfer,
+    message: 'My order is 2, 1, 3. I choose option C. Why is my signed-number method wrong?' }).kind, 'confirm');
+  for (const message of ['Option C is wrong.', 'Not option C.', 'Option C. That is wrong.',
+    'Option C. But wait, that does not feel right.',
+    'My order is 2, 1, 3, but I choose option B. Why is that method wrong?']) {
+    assert.notEqual(reconcileAnswerStepEvidence({ cart: transfer, message }).kind, 'confirm', message);
+  }
+  ok('answer ownership: unrelated method questions do not negate choices; actual rejection stays blocked');
+}
+
 console.log(`\nCOMPLETION CLOSE: GREEN (${checks} checks)`);

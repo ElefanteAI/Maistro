@@ -1162,6 +1162,27 @@
         font-size: 9.5px;
         line-height: 1.38;
       }
+      .lens-details {
+        margin: 10px 14px 0;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 5px;
+        background: rgba(255,255,255,0.04);
+      }
+      .lens-details summary {
+        padding: 8px 10px;
+        color: #e9c96d;
+        cursor: pointer;
+        font-size: 9px;
+        font-weight: 800;
+      }
+      .lens-details p {
+        margin: 0;
+        padding: 0 10px 9px;
+        color: rgba(247, 242, 232, 0.72);
+        font-size: 9px;
+        line-height: 1.4;
+        white-space: pre-line;
+      }
       .lens-recipe { padding: 11px 14px 12px; }
       .lens-recipe-title {
         display: block;
@@ -1477,6 +1498,21 @@
         color: var(--muted);
         font-size: 9px;
         line-height: 1.4;
+      }
+      .history-debrief {
+        margin-top: 6px;
+        font-size: 9px;
+      }
+      .history-debrief summary {
+        color: var(--accent-2);
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .history-debrief-copy {
+        margin-top: 4px;
+        color: var(--muted);
+        line-height: 1.4;
+        white-space: pre-line;
       }
 
       /* Mastery ring */
@@ -3148,6 +3184,10 @@
                 <p id="lens-watch-copy"></p>
               </article>
             </div>
+            <details class="lens-details" id="lens-details">
+              <summary id="lens-details-title"></summary>
+              <p id="lens-details-copy"></p>
+            </details>
             <div class="lens-recipe">
               <span class="lens-recipe-title" id="lens-recipe-title"></span>
               <div class="lens-recipe-steps">
@@ -3469,6 +3509,7 @@
         lastLitCount: 0,
         lastTurnDesync: false,
         trackerTab: 'current',
+        historyRequestId: 0,
         paused: false,
         tutorSupport: null,
         locale: (function () {
@@ -3570,6 +3611,9 @@
         lensMoveCopy: document.getElementById('lens-move-copy'),
         lensWatchTitle: document.getElementById('lens-watch-title'),
         lensWatchCopy: document.getElementById('lens-watch-copy'),
+        lensDetails: document.getElementById('lens-details'),
+        lensDetailsTitle: document.getElementById('lens-details-title'),
+        lensDetailsCopy: document.getElementById('lens-details-copy'),
       };
 
       function openPartnerDrawer() {
@@ -5051,6 +5095,17 @@
       // Guard: each startQuestion gets a unique token; stale calls abort silently
       let _activeRequestToken = 0;
 
+      function hasExplicitEmptyProgress(intro) {
+        if (!intro || typeof intro.lit_count !== 'number' || !Number.isFinite(intro.lit_count) || intro.lit_count !== 0) {
+          return false;
+        }
+        const turns = intro.analytics?.turns;
+        const studentTurns = typeof turns === 'number'
+          ? turns
+          : (turns && typeof turns.student === 'number' ? turns.student : null);
+        return Number.isFinite(studentTurns) && studentTurns === 0;
+      }
+
       async function startQuestion(id, options = {}) {
         const myToken = ++_activeRequestToken;
         if (state.currentId && els.messageInput.value.trim()) {
@@ -5148,8 +5203,7 @@
         const recycledEmptySession = Boolean(
           intro.resumed === true
           && intro.resumed_from_snapshot === true
-          && Number(intro.lit_count || 0) === 0
-          && Number(intro.analytics?.turns || 0) === 0
+          && hasExplicitEmptyProgress(intro)
           && !options.recycledReset
         );
         if (recycledEmptySession) {
@@ -5426,18 +5480,91 @@
                   interventions: (interventions.misconceptions || 0) + (interventions.scaffolds || 0) + (interventions.engagement_triggers || 0),
                 }))}
               </div>
+              <details class="history-debrief" data-history-detail="${escapeHtml(String(item.session_id || ''))}" data-history-cartridge="${escapeHtml(String(item.cartridge_id || ''))}">
+                <summary>${escapeHtml(t('history.debrief_title'))}</summary>
+                <div class="history-debrief-copy">${escapeHtml(t('history.debrief_loading'))}</div>
+              </details>
             </div>
           `;
         }).join('');
       }
 
+      function historyDebriefReason(reason) {
+        if (reason === 'check_independent_application_after_support') return t('tutor_lens.debrief_reason_independent_check');
+        if (reason === 'not_assessed_in_this_lesson') return t('tutor_lens.debrief_reason_not_assessed');
+        if (reason === 'tutor_support_unavailable') return t('tutor_lens.debrief_reason_support_unavailable');
+        if (reason === 'observed_difficulty_needs_check') return t('tutor_lens.debrief_reason_observed_difficulty');
+        return t('tutor_lens.debrief_reason_unknown');
+      }
+
+      function renderHistoryDebrief(copy, report) {
+        if (!copy) return;
+        const debrief = report?.analytics?.tutor_debrief || report?.tutor_debrief;
+        if (!debrief) {
+          copy.textContent = t('history.debrief_unavailable');
+          return;
+        }
+        const lines = [];
+        (debrief.demonstrated || []).forEach(item => {
+          const status = item.support_status === 'evidence_after_logged_support'
+            ? t('tutor_lens.debrief_status_after_support')
+            : t('tutor_lens.debrief_status_independence_unassessed');
+          lines.push(t('tutor_lens.debrief_demonstrated_item', {
+            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), status,
+          }));
+        });
+        (debrief.support || []).forEach(item => {
+          lines.push(t(item.subsequent_evidence_turn === null ? 'tutor_lens.debrief_support_pending' : 'tutor_lens.debrief_support_followed', {
+            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), later: item.subsequent_evidence_turn,
+          }));
+        });
+        (debrief.unresolved_support || []).forEach(item => {
+          lines.push(t('tutor_lens.debrief_unresolved_item', {
+            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), reason: historyDebriefReason(item.reason),
+          }));
+        });
+        (debrief.follow_up || []).forEach(item => {
+          lines.push(t('tutor_lens.debrief_follow_up_item', { concept: item.description, reason: historyDebriefReason(item.reason) }));
+        });
+        (debrief.unassessed || []).forEach(item => {
+          lines.push(t('tutor_lens.debrief_unassessed_item', { concept: item.description }));
+        });
+        copy.textContent = lines.length ? lines.join('\n') : t('history.debrief_no_items');
+      }
+
+      async function loadSessionHistoryDebriefs(items, requestId, studentId) {
+        if (!state.tutorView || !state.tutorAuthenticated || state.studentId !== studentId) return;
+        await Promise.all(items.map(async item => {
+          const sessionId = String(item.session_id || '').trim();
+          const cartridgeId = String(item.cartridge_id || '').trim();
+          if (!sessionId || !cartridgeId) return;
+          try {
+            const report = await fetchJson(`/api/session/report?session_id=${encodeURIComponent(sessionId)}&cartridge_id=${encodeURIComponent(cartridgeId)}`);
+            if (requestId !== state.historyRequestId || !state.tutorView || !state.tutorAuthenticated || state.studentId !== studentId) return;
+            const selector = `[data-history-detail="${CSS.escape(sessionId)}"][data-history-cartridge="${CSS.escape(cartridgeId)}"] .history-debrief-copy`;
+            const copy = els.historyList.querySelector(selector);
+            renderHistoryDebrief(copy, report);
+          } catch (_error) {
+            if (requestId !== state.historyRequestId || !state.tutorView || state.studentId !== studentId) return;
+            const selector = `[data-history-detail="${CSS.escape(sessionId)}"][data-history-cartridge="${CSS.escape(cartridgeId)}"] .history-debrief-copy`;
+            const copy = els.historyList.querySelector(selector);
+            if (copy) copy.textContent = t('history.debrief_failed');
+          }
+        }));
+      }
+
       async function loadSessionHistory() {
-        if (!els.historyList || !state.studentId) return;
+        const requestId = state.historyRequestId = (state.historyRequestId || 0) + 1;
+        const studentId = state.studentId;
+        if (!els.historyList || !studentId || !state.tutorView || !state.tutorAuthenticated) return;
         els.historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('history.loading'))}</div>`;
         try {
-          const data = await fetchJson(`/api/tutor/sessions?student_id=${encodeURIComponent(state.studentId)}&limit=20`);
+          const data = await fetchJson(`/api/tutor/sessions?student_id=${encodeURIComponent(studentId)}&limit=20`);
+          if (requestId !== state.historyRequestId || !state.tutorView || !state.tutorAuthenticated || state.studentId !== studentId) return;
           renderSessionHistory(data.sessions || []);
+          await loadSessionHistoryDebriefs(data.sessions || [], requestId, studentId);
         } catch (error) {
+          if (requestId !== state.historyRequestId || !state.tutorView || !state.tutorAuthenticated || state.studentId !== studentId) return;
           els.historyList.innerHTML = `<div class="history-empty">${escapeHtml(t('history.load_failed'))}</div>`;
           console.error('session history failed', error);
         }
@@ -5668,6 +5795,55 @@
       function updateTutorLens() {
         const analytics = state.sessionAnalytics;
         const debrief = analytics?.tutor_debrief;
+        const setDebriefDetails = current => {
+          if (!els.lensDetails || !els.lensDetailsTitle || !els.lensDetailsCopy) return;
+          els.lensDetailsTitle.textContent = t('tutor_lens.debrief_details_title');
+          if (!current) {
+            els.lensDetails.hidden = true;
+            els.lensDetailsCopy.textContent = '';
+            return;
+          }
+          const reasonLabel = reason => {
+            if (reason === 'check_independent_application_after_support') return t('tutor_lens.debrief_reason_independent_check');
+            if (reason === 'not_assessed_in_this_lesson') return t('tutor_lens.debrief_reason_not_assessed');
+            if (reason === 'tutor_support_unavailable') return t('tutor_lens.debrief_reason_support_unavailable');
+            if (reason === 'observed_difficulty_needs_check') return t('tutor_lens.debrief_reason_observed_difficulty');
+            return t('tutor_lens.debrief_reason_unknown');
+          };
+          const lines = [];
+          (current.demonstrated || []).forEach(item => {
+            const status = item.support_status === 'evidence_after_logged_support'
+              ? t('tutor_lens.debrief_status_after_support')
+              : t('tutor_lens.debrief_status_independence_unassessed');
+            lines.push(t('tutor_lens.debrief_demonstrated_item', {
+              concept: item.description,
+              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'),
+              status,
+            }));
+          });
+          (current.unresolved_support || []).forEach(item => {
+            lines.push(t('tutor_lens.debrief_unresolved_item', {
+              concept: item.description,
+              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'),
+              reason: reasonLabel(item.reason),
+            }));
+          });
+          (current.unassessed || []).forEach(item => {
+            lines.push(t('tutor_lens.debrief_unassessed_item', { concept: item.description }));
+          });
+          (current.follow_up || []).forEach(item => {
+            lines.push(t('tutor_lens.debrief_follow_up_item', {
+              concept: item.description,
+              reason: reasonLabel(item.reason),
+            }));
+          });
+          if (current.interpretation_uncertainty_count > 0) {
+            lines.push(t('tutor_lens.debrief_uncertainty', { count: current.interpretation_uncertainty_count }));
+          }
+          if (current.coverage) lines.push(t('tutor_lens.debrief_coverage'));
+          els.lensDetailsCopy.textContent = lines.join('\n');
+          els.lensDetails.hidden = lines.length === 0;
+        };
         if (debrief && analytics?.turns?.student > 0) {
           const summary = items => items.slice(0, 3).map(item => item.description).join('; ');
           const evidence = summary(debrief.demonstrated || []);
@@ -5693,13 +5869,20 @@
           const uncertainty = debrief.interpretation_uncertainty_count > 0
             ? ` ${t('tutor_lens.debrief_uncertainty', { count: debrief.interpretation_uncertainty_count })}` : '';
           const systemIssue = analytics?.last_turn_flags?.desync === true || analytics?.quality?.desync_events > 0;
+          const unresolved = debrief.unresolved_support || [];
+          const unavailableSupport = unresolved.some(item => item.reason === 'tutor_support_unavailable');
+          const unresolvedNotice = unresolved.length
+            ? ` ${unavailableSupport ? t('tutor_lens.debrief_unresolved_system_notice') : ''}${unavailableSupport && unresolved.length > 0 ? ' ' : ''}${unresolved.length > 0 ? t('tutor_lens.debrief_unresolved_notice', { count: unresolved.length }) : ''}`
+            : '';
           setLensDecision(els.lensWatchCard, els.lensWatchTitle, els.lensWatchCopy,
-            t(systemIssue ? 'tutor_lens.watch_alignment_title' : 'tutor_lens.debrief_follow_up_title'),
-            (systemIssue ? `${t('tutor_lens.watch_alignment_body')} ` : '') + (followUp
+            t(systemIssue || unresolved.length ? 'tutor_lens.debrief_unresolved_title' : 'tutor_lens.debrief_follow_up_title'),
+            (systemIssue ? `${t('tutor_lens.watch_alignment_body')} ` : '') + unresolvedNotice + (followUp
               ? t('tutor_lens.debrief_follow_up_body', { concepts: followUp })
               : t('tutor_lens.debrief_insufficient')) + uncertainty, systemIssue ? 'warn' : '');
+          setDebriefDetails(debrief);
           return;
         }
+        setDebriefDetails(null);
         if (analytics?.solution?.completed) {
           const fr = state.locale === 'fr';
           setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
@@ -6004,6 +6187,7 @@
         }
         state.tutorView = Boolean(enabled);
         state.tutorViewEpoch = (state.tutorViewEpoch || 0) + 1;
+        state.historyRequestId = (state.historyRequestId || 0) + 1;
         document.body.classList.toggle('tutor-view', state.tutorView);
         document.querySelectorAll('.view-toggle-option').forEach(b => {
           b.classList.toggle('active', b.dataset.view === (state.tutorView ? 'tutor' : 'student'));
@@ -6016,6 +6200,7 @@
           if (state.tutorViewIntent !== intent) return false;
         } else {
           state.tutorSupport = null;
+          if (els.historyList) els.historyList.textContent = '';
           renderConcepts();
         }
         updatePauseUI();

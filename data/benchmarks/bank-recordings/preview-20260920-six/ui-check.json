@@ -1,0 +1,21 @@
+{
+  "kind": "synthetic unfinished-session browser/API verification, not a Hermes lesson",
+  "date": "2026-09-20",
+  "session_id": "session-1789933413356",
+  "cartridge_id": "s3q15",
+  "evidence": "tmp/preview-20260920-insights/s3q15__session-1789933413356.json",
+  "observed": {
+    "one_turn_unfinished_saved": true,
+    "supplied_help_source_and_turn_survive_server_restart": true,
+    "raw_learner_message_absent_from_snapshot": true,
+    "report_missing_credentials_http": 401,
+    "report_wrong_credentials_http": 401,
+    "report_valid_credentials_http": 200,
+    "wrong_popup_password_rejected": true,
+    "demo_password_1234_opens_tutor": true,
+    "resumed_current_tutor_displays_one_turn_and_supplied_help": true,
+    "history_expanded_report_displays_supplied_help_and_unassessed_work": true
+  },
+  "defect_and_fix": "Student-plane analytics were omitted for privacy; the UI treated omission as zero and recycled real unfinished work. Recycling now requires explicitly numeric zero turns and zero progress. After correction the same original session reopens without phantom-session notice. Original saved insight survived the failed purge attempt.",
+  "limits": ["Same-host development server, not packaged Windows acceptance", "Conversation text is intentionally not restored", "No claim that this one-turn synthetic exchange proves teaching quality", "Specific unresolved completion/recovery events verified separately in debrief tests and live Hermes export"]
+}

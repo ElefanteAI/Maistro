@@ -145,6 +145,9 @@ async function verifyStaticJourney(html) {
     'tutor-password-error',
     'tutor-password-cancel',
     'tutor-password-submit',
+    'lens-details',
+    'lens-details-title',
+    'lens-details-copy',
   ]);
 
   requireFunctions(html, [
@@ -156,6 +159,7 @@ async function verifyStaticJourney(html) {
     'requestActivityChange',
     'resolveNextActivityContext',
     'showCompletionActions',
+    'hasExplicitEmptyProgress',
     'startQuestion',
     'clearTutorAuthentication',
     'validateTutorToken',
@@ -169,6 +173,21 @@ async function verifyStaticJourney(html) {
     /async\s+function\s+validateTutorToken\s*\(\s*\)[\s\S]{0,900}fetch\(\s*['"]\/api\/settings\/tutor-token['"][\s\S]{0,900}response\.status\s*===\s*401[\s\S]{0,250}clearTutorAuthentication\s*\(\s*\)[\s\S]{0,120}return\s+false/,
     'invalid tutor-token validation must clear authentication and stay outside Tutor View',
   );
+  const emptyProgress = vm.createContext({ Number });
+  vm.runInContext(shippedFunction(html, 'hasExplicitEmptyProgress'), emptyProgress);
+  const emptyCases = [
+    [{ lit_count: 0, analytics: { turns: 0 } }, true, 'legacy numeric zero'],
+    [{ lit_count: 0, analytics: { turns: { student: 0 } } }, true, 'nested numeric zero'],
+    [{ lit_count: 0, analytics: { turns: { student: 1 } } }, false, 'nested nonzero'],
+    [{ lit_count: 0 }, false, 'missing analytics'],
+    [{ lit_count: 0, analytics: null }, false, 'null analytics'],
+    [{ lit_count: 0, analytics: { turns: { student: '0' } } }, false, 'malformed nested count'],
+    [{ lit_count: '0', analytics: { turns: { student: 0 } } }, false, 'malformed lit count'],
+    [{ lit_count: 1, analytics: { turns: { student: 0 } } }, false, 'nonzero lit count'],
+  ];
+  for (const [intro, expected, label] of emptyCases) {
+    assert.equal(emptyProgress.hasExplicitEmptyProgress(intro), expected, `empty-session guard: ${label}`);
+  }
   requireMatch(
     html,
     /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,350}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,120}catch[\s\S]{0,80}return\s+false/,
@@ -439,8 +458,117 @@ async function verifyMessageRecovery(html) {
     badges.updateKPIs();
     assert.equal(elements.get('kpi-momentum-tag').textContent, catalogs[locale].kpi.review_reply);
   }
+  for (const locale of ['en', 'fr']) {
+    const details = { hidden: true, textContent: '' };
+    const elements = {
+      lensEvidenceCard: {}, lensEvidenceTitle: {}, lensEvidenceCopy: {},
+      lensMoveCard: {}, lensMoveTitle: {}, lensMoveCopy: {},
+      lensWatchCard: {}, lensWatchTitle: {}, lensWatchCopy: {},
+      lensDetails: details, lensDetailsTitle: {}, lensDetailsCopy: details,
+    };
+    const context = vm.createContext({
+      state: {
+        locale,
+        sessionAnalytics: {
+          turns: { student: 2 }, last_turn_flags: {}, quality: {},
+          tutor_debrief: {
+            demonstrated: [{ description: 'verified idea', turn: 1, support_status: 'evidence_after_logged_support' }],
+            support: [{ description: 'available help', turn: 1, subsequent_evidence_turn: null }],
+            unresolved_support: [{ description: 'unresolved idea', turn: 2, reason: 'tutor_support_unavailable' }],
+            unassessed: [{ description: 'unassessed idea' }, { description: 'another unassessed idea' }],
+            follow_up: [{ description: 'unresolved idea', reason: 'observed_difficulty_needs_check' }],
+            interpretation_uncertainty_count: 1,
+            coverage: 'recorded_events_only_not_causal_or_exhaustive',
+          },
+        },
+      },
+      els: elements,
+      t: (key, values = {}) => String(catalogValue(catalogs[locale], key)).replace(/\{(\w+)\}/g, (_, name) => values[name]),
+    });
+    vm.runInContext(`${shippedFunction(html, 'setLensDecision')}\n${shippedFunction(html, 'updateTutorLens')}`, context);
+    context.updateTutorLens();
+    assert.equal(details.hidden, false, `${locale} Tutor details should be visible`);
+    assert.match(details.textContent, /unresolved idea/);
+    assert.match(details.textContent, /unassessed idea/);
+    assert.match(details.textContent, /another unassessed idea/);
+    assert.match(details.textContent, /evidence after recorded help|preuve après un soutien consigné/i);
+    assert.match(details.textContent, /check the recorded difficulty|vérifier la difficulté consignée/i);
+    assert.doesNotMatch(details.textContent, /tutor_support_unavailable/);
+    assert.doesNotMatch(details.textContent, /observed_difficulty_needs_check/);
+    assert.match(details.textContent, /1/);
+    assert.match(details.textContent, /recorded|consign|consigné/i);
+    assert.match(elements.lensWatchCopy.textContent, /system limitation|limite du système/i);
+    assert.doesNotMatch(elements.lensWatchCopy.textContent, /tutor_support_unavailable/);
+  }
   console.log('UI MESSAGE RECOVERY: GREEN (EN/FR 503/409, transport ambiguity, retained drafts, no duplicate posts, stale activity isolation)');
-  console.log('TUTOR EVIDENCE DISPLAY: GREEN (EN/FR factual counters, no implied teaching approval, failure overrides gain)');
+  console.log('TUTOR EVIDENCE DISPLAY: GREEN (EN/FR factual counters, open unresolved/unassessed items, limits, no implied teaching approval, failure overrides gain)');
+}
+
+async function verifyHistoryDebriefs(html) {
+  const extract = name => shippedFunction(html, name);
+  const labels = {
+    'tutor_lens.debrief_demonstrated_item': 'Recorded evidence (turn {turn}): {concept} — {status}.',
+    'tutor_lens.debrief_status_after_support': 'evidence after recorded help',
+    'tutor_lens.debrief_status_independence_unassessed': 'independence not assessed',
+    'tutor_lens.debrief_support_pending': '{concept}: event on turn {turn}; no later evidence recorded',
+    'tutor_lens.debrief_support_followed': '{concept}: event on turn {turn}; evidence recorded on turn {later}',
+    'tutor_lens.debrief_unresolved_item': 'Still unresolved (turn {turn}): {concept} — {reason}',
+    'tutor_lens.debrief_follow_up_item': 'Follow-up: {concept} — {reason}',
+    'tutor_lens.debrief_unassessed_item': 'Not assessed: {concept} — this is not an error or proof of mastery.',
+    'tutor_lens.debrief_reason_observed_difficulty': 'check the recorded difficulty',
+    'tutor_lens.debrief_reason_unknown': 'reason not specified',
+    'tutor_lens.debrief_not_recorded': 'not recorded',
+    'history.debrief_unavailable': 'Recorded lesson details are unavailable.',
+    'history.debrief_no_items': 'No recorded debrief items are available.',
+    'history.debrief_failed': 'Lesson details could not be loaded.',
+  };
+  const t = (key, values = {}) => String(labels[key] || key).replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const copy = { textContent: 'loading' };
+  const historyList = { querySelector: () => copy };
+  const state = { tutorView: true, tutorAuthenticated: true, studentId: 'student-a', historyRequestId: 1 };
+  const els = { historyList };
+  const baseReport = {
+    analytics: { tutor_debrief: {
+      demonstrated: [{ description: 'strategy', turn: 1, support_status: 'evidence_after_logged_support' }],
+      support: [{ description: 'available help', turn: 1, subsequent_evidence_turn: null }],
+      unresolved_support: [{ description: 'difficulty', turn: 2, reason: 'observed_difficulty_needs_check' }],
+      follow_up: [{ description: 'difficulty', reason: 'observed_difficulty_needs_check' }],
+      unassessed: [{ description: 'unused method' }],
+    } },
+  };
+  const context = vm.createContext({ state, els, t, CSS: { escape: value => value }, console: { error() {} } });
+  vm.runInContext(`${extract('historyDebriefReason')}\n${extract('renderHistoryDebrief')}\n${extract('loadSessionHistoryDebriefs')}`, context);
+  const before = JSON.stringify(state);
+  context.renderHistoryDebrief(copy, baseReport);
+  assert.match(copy.textContent, /strategy/);
+  assert.match(copy.textContent, /evidence after recorded help/);
+  assert.match(copy.textContent, /available help/);
+  assert.match(copy.textContent, /check the recorded difficulty/);
+  assert.match(copy.textContent, /unused method/);
+  assert.doesNotMatch(copy.textContent, /observed_difficulty_needs_check/);
+  assert.equal(JSON.stringify(state), before, 'history debrief rendering changed active session state');
+
+  let fetches = 0;
+  let resolveReport;
+  const pending = new Promise(resolve => { resolveReport = resolve; });
+  context.fetchJson = async () => { fetches += 1; return pending; };
+  copy.textContent = 'loading';
+  const request = context.loadSessionHistoryDebriefs([{ session_id: 'session-a', cartridge_id: 'activity-a' }], 1, 'student-a');
+  state.historyRequestId = 2;
+  resolveReport(baseReport);
+  await request;
+  assert.equal(fetches, 1);
+  assert.equal(copy.textContent, 'loading', 'stale history response overwrote newer history state');
+
+  state.tutorView = false;
+  state.historyRequestId = 3;
+  await context.loadSessionHistoryDebriefs([{ session_id: 'session-b', cartridge_id: 'activity-a' }], 3, 'student-a');
+  assert.equal(fetches, 1, 'Student mode fetched private saved debrief data');
+  state.tutorView = true;
+  state.tutorAuthenticated = false;
+  await context.loadSessionHistoryDebriefs([{ session_id: 'session-c', cartridge_id: 'activity-a' }], 3, 'student-a');
+  assert.equal(fetches, 1, 'unauthenticated history fetched private saved debrief data');
+  console.log('TUTOR HISTORY DEBRIEF: GREEN (authenticated report details, no transcript, Student/auth isolation, stale-response guard)');
 }
 
 async function verifyServedCatalog(base) {
@@ -806,6 +934,7 @@ async function main() {
     const html = await pageResponse.text();
     await verifyStaticJourney(html);
     await verifyMessageRecovery(html);
+    await verifyHistoryDebriefs(html);
     const catalog = await verifyServedCatalog(base);
     const tutorPayloads = await verifyTutorSecurityBoundary(base, catalog.firstActivityId);
     await verifyTutorHydration(html, tutorPayloads);

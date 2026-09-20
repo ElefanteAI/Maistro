@@ -5,7 +5,7 @@
 
 A **cartridge** is a JSON file that contains everything MAESTRO needs to tutor one exam question. It is the single source of truth — the problem, the diagram, the solution path, the concept graph, the hints, the misconceptions, and the guardrails are all in one place.
 
-Cartridges are built from real Quebec CST exam materials and live under dynamically discovered level directories in `data/cartridges/` (including `sec3/` and `sec4/`). Counts and current evidence disposition belong in [current work](../development/current-work.md#11-bank-evidence-snapshot-and-test-economy), not a second hand-maintained inventory here.
+Cartridges are built from real Quebec CST exam materials and live under dynamically discovered level directories in `data/cartridges/` (including `sec3/` and `sec4/`). Counts and current evidence disposition belong in [current work](../development/current-work.md#evidence-and-coverage), not a second hand-maintained inventory here.
 
 Production availability can be runtime-filtered with `MAESTRO_PRODUCTION_EXCLUDED_CARTRIDGES`; inspect the actual runtime rather than treating availability as certification. The source-corrected S4Q07 inequality is `2x² + 3x − 1 ≥ 1`.
 

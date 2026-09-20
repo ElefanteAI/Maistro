@@ -15,8 +15,20 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+### Tutor evidence and unfinished work
+
+- Separate supplied teaching, observed misconceptions and unavailable help in Tutor debriefs; preserve source identifiers and current-turn ownership through transcript-free snapshots. Later help does not discredit earlier evidence, and an unresolved concern does not disappear after a correct result.
+- Expose unresolved concerns and evidence limits in Tutor View. Prevent the Student UI from treating omitted private analytics as an empty saved session and rotating away from unfinished work. These are development changes; live preview acceptance and packaging remain separate.
+
+### Development workflow
+
+- Document the bounded English expert-preview SDD in the existing current-work owner: task dependencies, truthful unfinished-session Tutor insights, six student-persona cases, Windows artifact checks and separate production qualification. Permit isolated Hermes factual preparation with independent verification; teaching assessment and acceptance remain outside Hermes. No preview readiness or product implementation is claimed by this planning update.
+
 ### Source-selected teaching
 
+- Bound answer-choice negation to its owning assertion and explicit adjacent rejection. An unrelated question about the tutor's method no longer becomes a contradiction of the learner's chosen answer; historical wrong-choice and hypothetical-answer controls remain enforced.
+
+- Preserve whole-turn final-choice adoption when shortened task evidence is ambiguous: a rejected option cannot become current or deferred answer evidence, while separately correct work and genuine answer corrections remain eligible.
 - Preserve complete collection witnesses when provenance removes copied work, and keep calculated values distinct from subsequent item labels. Question-only lists cannot earn deferred ordering evidence. Mathematical adjectives such as "perfect linear relationship" no longer trigger learner-praise rejection; actual acknowledgements remain guarded.
 - Distinguish recorded progress from verified conceptual understanding in Tutor summaries and API scope; numerical application must not imply that all accompanying verbal reasoning was assessed.
 - Preserve independently asserted complete typed work through unverified task framing; do not grant credit for numerical questions plus unrelated prose, and keep decimal points out of sentence-boundary detection.

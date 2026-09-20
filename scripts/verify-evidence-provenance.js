@@ -19,6 +19,35 @@ import { numericCollectionEvidence } from '../lib/collection-evidence.js';
 const { equationEquivalentEvidence, expressionEquivalentEvidence } = algebra;
 
 const paired = text => ({ en: text, fr: text });
+test('whole-turn answer adoption survives task projection for current and deferred evidence', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
+  const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-ownership/s4q02_misconception.json', 'utf8'));
+  const turn = lesson.turns[2];
+  const state = buildInitialSession(cart);
+  state.conceptStates = structuredClone(turn.state_before.concept_states);
+  state.history = lesson.turns.slice(0, 2).flatMap(t => [
+    {role:'user',content:t.submitted_message},{role:'assistant',content:t.tutor_response}]);
+  applyOrchestratorAdvancement({cart,session:state,message:turn.submitted_message,locale:'en',
+    studentMove:classifyStudentMove(turn.submitted_message),flags:state.orchestratorFlags,
+    activeStepId:'understands_correlation_strength'});
+  assert.ok(!state.pendingConceptEvidence?.identifies_answer, 'hypothetical C cannot survive the adopted final B as deferred answer evidence');
+  state.history.push({role:'user',content:turn.submitted_message});
+  for (const id of cart.concept_order) state.conceptStates[id] = id === 'identifies_answer' ? 'BLOCKED' : 'LIT';
+  reconcileHistoryEvidence(cart,state,'en',{activeStepId:'identifies_answer'});
+  assert.equal(state.conceptStates.identifies_answer, 'BLOCKED', 'history cannot resurrect the rejected option');
+
+  const transfer = JSON.parse(readFileSync('data/cartridges/sec3/s3q07_cone_sphere_volume.json', 'utf8'));
+  for (const [message, expected] of [
+    ['I choose D. I change my mind: I choose A.', 'BLOCKED'],
+    ['I choose A. I correct that: I choose D.', 'LIT'],
+  ]) {
+    const s = buildInitialSession(transfer);
+    for (const id of transfer.concept_order) s.conceptStates[id] = id === 'identifies_answer' ? 'BLOCKED' : 'LIT';
+    applyOrchestratorAdvancement({cart:transfer,session:s,message,locale:'en',
+      studentMove:classifyStudentMove(message),flags:s.orchestratorFlags,activeStepId:'identifies_answer'});
+    assert.equal(s.conceptStates.identifies_answer, expected, message);
+  }
+});
 test('new ordered work survives removal of copied intermediate calculations in the same turn', () => {
   const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
   const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-application/s4q02_misconception.json', 'utf8'));

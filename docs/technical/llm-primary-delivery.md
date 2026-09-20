@@ -7,7 +7,7 @@
 
 ## Goal
 
-Student tutoring runs **primarily on a configured local Ollama model**, with `gemma3n:e2b` recommended for new installs. A **structured system prompt** keeps the model on the current step and prevents cartridge-style repetition.
+The shipped baseline runs student tutoring **primarily on a configured local Ollama model**, bounded by a structured system prompt and server validation. A prompt alone does not prove responsiveness or prevent repetition. The active candidate can use a different source-selected delivery path; read [current work](../development/current-work.md) for its configuration and qualification state, rather than restoring a historical default from this contract.
 
 This file owns the shipped contract. Historical rationale is archived and cannot override it. Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
 
@@ -81,7 +81,7 @@ Candidate comparisons use the same MAESTRO tutoring-turn corpus. The original co
 - `Qwen3.5-2B` in non-thinking mode; and
 - `Gemma 3n E2B`.
 
-The fixed corpus must cover at least `300` English and French interactions across correct, incorrect, partial, alternative-valid, stuck, refusal, repeated-error, answer-seeking, malformed, and contradictory messages. It must use MAESTRO's real tutor prompt, concept graph, validators, guards, and response parser—not standalone math questions.
+The full bilingual qualification profile covers `300` English and French interactions across correct, incorrect, partial, alternative-valid, stuck, refusal, repeated-error, answer-seeking, malformed, and contradictory messages. The separately authorized `english_demo` profile uses the existing 150-English-interaction corpus and unchanged safety thresholds; it does not authorize French runs or claim bilingual qualification. Read `data/benchmarks/demo-candidate.json` and [current work](../development/current-work.md) before running a benchmark. Both profiles must use MAESTRO's real tutor prompt, concept graph, validators, guards, and response parser—not standalone math questions. The 300-row commands and historical results below describe the full bilingual profile, not the current demo workload.
 
 Selection is lexicographic:
 
@@ -92,7 +92,7 @@ Selection is lexicographic:
 5. recovery after invalid model output;
 6. only then latency, peak memory, thermals, and battery.
 
-Gemma 3n E2B is the recommended desktop/local option. Its official Ollama identifier is `gemma3n:e2b`; the native instruction-tuned model is `google/gemma-3n-E2B-it`; and the official LiteRT-LM mobile artifact is `google/gemma-3n-E2B-it-litert-lm`. Google describes E2B as an everyday-device/mobile model with parameter skipping and PLE caching, while Ollama's Q4 artifact is about `5.6 GB`. The model family therefore preserves a future portability path without making mobile delivery the current task. See the [Google Gemma 3n model overview](https://ai.google.dev/gemma/docs/gemma-3n), [official Ollama tags](https://registry.ollama.com/library/gemma3n/tags), and [official LiteRT-LM project](https://github.com/google-ai-edge/LiteRT-LM).
+Gemma 3n E2B is the historical qualified desktop/local baseline, not an instruction to replace the active candidate. Its official Ollama identifier is `gemma3n:e2b`; the native instruction-tuned model is `google/gemma-3n-E2B-it`; and the official LiteRT-LM mobile artifact is `google/gemma-3n-E2B-it-litert-lm`. The original selection considered parameter skipping, PLE caching and a roughly `5.6 GB` Ollama Q4 artifact as a future portability path; mobile delivery is not the current task. Historical references: [Google Gemma 3n model overview](https://ai.google.dev/gemma/docs/gemma-3n), [official Ollama tags](https://registry.ollama.com/library/gemma3n/tags), and [official LiteRT-LM project](https://github.com/google-ai-edge/LiteRT-LM). Current candidate selection and measured qualification belong only to [current work](../development/current-work.md).
 
 Gemma remains selected only while the fixed MAESTRO corpus passes. Historical v6.10.2 model evidence does not qualify a changed runtime, and the incident proved that its first-step corpus did not establish sustained teaching quality. Generic benchmark reputation, parameter count, and one math score do not substitute for this gate. Current qualification and live teaching status belong to [current work](../development/current-work.md).
 

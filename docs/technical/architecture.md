@@ -53,7 +53,7 @@ classify → evaluate → apply → target → route → validate → emit
 1. Classify the student move and extract deterministic evidence.
 2. Apply valid evidence to the concept graph before choosing a reply.
 3. Select the next blocked concept and build a bounded tutor brief.
-4. Route normal student-plane tutoring to the LLM, which defaults to local Ollama Gemma 3n E2B on new installs.
+4. Route normal student-plane tutoring to the LLM using the local Ollama model declared consistently by provider configuration and the Windows runtime manifest. Prepared candidate configuration is not release qualification; model identity and current evidence belong to [current work](../development/current-work.md).
 5. Use cartridge-authored replies only for bounded cases such as opening, misconception interception, mastery close, answer-choice repair, guard rejection, or LLM unavailability.
 6. Validate visible text with math, repetition, internal-language, completion, and leakage guards.
 7. Emit one `TurnBundle` containing reply text, graph delta, mode, pedagogy source, analytics, and input affordances.
@@ -195,7 +195,7 @@ The guided interface contract is shown below. Its current implementation and ver
                           │ OpenAI-compatible API
                           ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│  Student default: local Ollama Gemma 3n E2B                     │
+│  Student default: local Ollama, manifest-selected model        │
 │  Explicit profiles: DeepSeek or other configured cloud clients  │
 │  Failure path: bounded cartridge response                        │
 └─────────────────────────────────────────────────────────────────┘
@@ -208,7 +208,7 @@ The guided interface contract is shown below. Its current implementation and ver
 | Decision | Rationale |
 |---|---|
 | **Single HTML file, no build step** | Opens in any browser — no Node.js or build tools needed for the frontend |
-| **In-memory live sessions + counter-only snapshots** | Live chat state stays in memory; completed sessions may persist local insight snapshots without transcript text |
+| **In-memory live sessions + transcript-free snapshots** | Live chat stays in memory; start, progress, resume and completion persist concept states and content-free insight events locally when enabled |
 | **Cartridge JSON = problem source of truth** | Content, diagrams, concepts, validations, solutions, and fallback pedagogy remain auditable without scripting normal replies |
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
 | **Dynamic student-safe navigation** | The Activity Library groups safe cartridge metadata by discovered level and topic; it does not hardcode IDs, invent a course schema, or expose answer-bearing fields |
@@ -221,7 +221,7 @@ The guided interface contract is shown below. Its current implementation and ver
 
 ## Sessions
 
-Live sessions are **ephemeral** — chat state lives in server memory and is lost when the server restarts. Completed sessions may persist local JSON insight snapshots for Tutor View history. These snapshots are counters, concept states, and event metadata only; they are not a transcript archive.
+Live chat is **ephemeral** — transcript text lives in server memory and is lost when the server restarts. Local JSON insight snapshots preserve counters, concept states and content-free event metadata on start, progress, resume and completion. Resuming restores this recorded progress, not the old conversation or unrecorded reasoning. Unfinished sessions can therefore retain Tutor evidence without becoming a transcript archive.
 
 - Each session is keyed by `sessionId + cartridgeId`
 - Conversation history is capped at 30 messages (sliding window)
@@ -230,12 +230,12 @@ Live sessions are **ephemeral** — chat state lives in server memory and is los
 - After a student turn, **Change activity** requires confirmation and leaves that activity ready to resume.
 - A completed or resumed-complete session returns the same contextual actions: **Choose another activity**, **Next in _topic_** when one exists, and an explicit **Explore _next level_** only at a catalog boundary.
 - Session analytics are server-owned counters returned from `/api/start` and `/api/chat`; the browser renders them but does not derive learning health from local UI counters.
-- Completed-session insight snapshots are written to `data/session-insights/` by default, can be redirected with `MAESTRO_SESSION_INSIGHT_DIR`, and can be disabled with `MAESTRO_SESSION_INSIGHTS_ENABLED=false`.
+- Session insight snapshots, including unfinished work, are written to `data/session-insights/` by default, can be redirected with `MAESTRO_SESSION_INSIGHT_DIR`, and can be disabled with `MAESTRO_SESSION_INSIGHTS_ENABLED=false`.
 - Tutor roster, topic rollups, and History are derived from those snapshots. Tutor pause and private notes are live session controls; private notes are prompt context, not student-visible chat text.
 
 ### Session Analytics
 
-The analytics object tracks only counters: turns, productive turns, idle turns/streaks, mode counts, current active concept, pending downstream evidence count, intervention counts, quality counters, and completion turn. It does not store student text. Live analytics reset with the in-memory session; completed snapshots preserve the final counter state for reports and Tutor View history.
+The analytics object tracks counters and content-free events: turns, productive/idle turns, modes, concept evidence, intervention/source identifiers and quality signals. It does not store student text. Snapshots preserve this recorded state for resume and Tutor View. Supplied support, observed difficulty and unavailable help are distinct; later support cannot retroactively discredit earlier evidence. Unavailable help remains an unresolved MAESTRO limitation, not proof of student weakness. Source identifiers and event turns survive the snapshot privacy filter; legacy snapshots lacking these identifiers cannot recover them retrospectively.
 
 ---
 
@@ -260,7 +260,7 @@ Cloud providers retain per-provider failure counters. Switching provider via the
 
 Tutor-only endpoints require `MAESTRO_TUTOR_TOKEN` via header `X-Maestro-Tutor-Token` or query `?tutor_token=`. The token is set in `.env` or auto-generated on first boot. A local owner sees the **Student / Tutor** selector and **Review as tutor** only when that authentication is valid; choosing Tutor adds the partner password popup before the view changes. There is no permission-free role selector, and the popup does not replace API authorization. Tutor View observes the current session with its student composer and quick prompts disabled. `GET /api/cartridge/:id/tutor` returns a tutor-safe cartridge subset with final-answer concepts redacted.
 
-Session analytics are server-owned in `lib/session-analytics.js`. The browser renders the `analytics` object from `/api/start` and `/api/chat`; it must not derive learning-health metrics from local UI counters. Completed sessions may persist counter-only insight snapshots (no transcript) for Tutor View history.
+Session analytics are server-owned in `lib/session-analytics.js`. The browser renders server analytics and hydrates the private Tutor plane through authenticated endpoints; it must not derive learning-health metrics from local UI counters. Unfinished and completed sessions can persist transcript-free insight snapshots for Tutor View history. Absent private Student-plane analytics is unknown, not evidence that a resumed session was empty.
 
 MAESTRO navigation uses **levels**, **topics**, and authored **activities**. It does not model courses, enrollment, grades, or placement. Topic labels may be localized for navigation, but their source remains cartridge metadata rather than a second curriculum database.
 

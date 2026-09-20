@@ -176,12 +176,17 @@ const certification = JSON.parse(read('docs/generated/cartridge-certification.js
 const capability = JSON.parse(read('docs/generated/capability-coverage.json'));
 const modelCandidates = JSON.parse(read('data/benchmarks/local-model-candidates.json'));
 const packageVersion = JSON.parse(read('package.json')).version;
+const demoQualification = JSON.parse(read('data/benchmarks/demo-candidate.json')).candidate?.qualification || {};
+const qualificationInteractions = demoQualification.profile === 'english_demo'
+  ? Number(demoQualification.expected_interactions) : 300;
+assert.ok(Number.isInteger(qualificationInteractions) && qualificationInteractions > 0,
+  'Documentation qualification count must come from a valid candidate profile');
 const modelEvidenceIsCurrent = (
   modelCandidates.lead_candidate?.desktop_evidence?.runtime_sha256 === runtimeContractSha256()
 );
 const expectedEnglishProductionFact = modelEvidenceIsCurrent
-  ? `| English production gate | Green: \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` L0-L2, current-runtime Gemma desktop evidence \`300/300\`, \`0\` current L3/L4 failures |`
-  : `| English production gate | Current-runtime \`300\`-interaction Gemma evidence is pending. Live teaching acceptance is RED. Prompt, generation, model, provider, inference, or corpus changes require a full run; only response-neutral changes may use reassessment |`;
+  ? `| English production gate | Green: \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` L0-L2, current-runtime Gemma desktop evidence \`${qualificationInteractions}/${qualificationInteractions}\`, \`0\` current L3/L4 failures |`
+  : `| English production gate | Current-runtime \`${qualificationInteractions}\`-interaction Gemma evidence is pending. Live teaching acceptance is RED. Prompt, generation, model, provider, inference, or corpus changes require a full run; only response-neutral changes may use reassessment |`;
 const architecturePolicyText = read('docs/technical/architecture.md');
 if (/generated capability matrix currently records\s+\d+\s+concepts/i.test(architecturePolicyText)) {
   fail('docs/technical/architecture.md embeds mutable capability counts instead of routing to generated evidence');
