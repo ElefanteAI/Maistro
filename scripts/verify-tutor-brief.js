@@ -151,10 +151,10 @@ const heightSession = makeSession(s4q17, 'finds_height', [
   'finds_angle_d',
   'finds_bd',
 ]);
-heightSession.history.push({ role: 'user', content: 'h^2 = 473.4' });
+heightSession.history.push({ role: 'user', content: 'h^2 = 427.7' });
 
 const heightLedger = reconcileEvidenceLedger(s4q17, heightSession, { locale: 'en' });
-assert.equal(heightLedger.quantities.h2.value, 473.4);
+assert.equal(heightLedger.quantities.h2.value, 427.7);
 assert.equal(heightLedger.last_relation, 'pythagorean');
 
 const heightBrief = buildTutorBrief(s4q17, heightSession, heightLedger, {
@@ -163,7 +163,7 @@ const heightBrief = buildTutorBrief(s4q17, heightSession, heightLedger, {
 });
 assert.match(heightBrief.next_operation, /square root/);
 assert.ok(heightBrief.forbid.some((item) => item.includes('offset')));
-assert.ok(heightBrief.prior_evidence.some((item) => item.includes('h2 = 473.4')));
+assert.ok(heightBrief.prior_evidence.some((item) => item.includes('h2 = 427.7')));
 
 const areaSession = makeSession(s4q17, 'computes_area', [
   'understands_goal',
@@ -175,7 +175,7 @@ const areaSession = makeSession(s4q17, 'computes_area', [
   'finds_bd',
   'finds_height',
 ]);
-areaSession.history.push({ role: 'user', content: 'Area = (70.45 + 90) * 21.75 / 2' });
+areaSession.history.push({ role: 'user', content: 'Area = (70.4471 + 90) * 20.6815 / 2' });
 const areaLedger = reconcileEvidenceLedger(s4q17, areaSession, { locale: 'en' });
 const areaBrief = buildTutorBrief(s4q17, areaSession, areaLedger, {
   locale: 'en',

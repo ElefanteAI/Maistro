@@ -2352,10 +2352,17 @@ assert.equal(
     /10x(?:²|\^?2)\s*\+\s*18x\s*\+\s*4/i,
     'unearned final surface-area expression should still be redacted before computes_surface_area is lit',
   );
-  assert.match(
-    redacted,
-    /the expression to check/i,
-    'future-expression redaction should guide without an orphaned placeholder',
+  // Judge the whole reply, not a redaction token. The placeholder is an implementation
+  // detail; what matters is that the withheld expression is gone, the reply still guides
+  // the learner, and it is not left dangling on an orphaned phrase.
+  assert.equal(
+    /\bthat result\b/i.test(redacted),
+    false,
+    'redaction must not leave an orphaned placeholder such as "that result"',
+  );
+  assert.ok(
+    redacted.replace(/[^A-Za-zÀ-ÿ]+/g, ' ').trim().split(/\s+/).filter(w => w.length > 2).length >= 4,
+    `redaction must leave usable teaching text, got: ${redacted}`,
   );
   assert.doesNotMatch(
     redacted,

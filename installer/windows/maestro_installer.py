@@ -97,7 +97,7 @@ PHASE_STORIES = {
     ),
     "AI model": (
         "One caffè in Rome",
-        "The 5.6 GB local model is the longest download. Keep this window open; unlike Rome, it should be ready today.",
+        "The 4.34 GB local model is the longest download. Keep this window open; unlike Rome, it should be ready today.",
     ),
     "Configuration": (
         "Keeping the classroom yours",
@@ -178,7 +178,7 @@ FAQ_SECTIONS = (
     (
         "First model download",
         "Why the first install takes time",
-        "Gemma 3n E2B is approximately 5.6 GB. It is compact enough for edge-class hardware while this prototype targets "
+        "Gemma 4 E2B IT QAT is approximately 4.34 GB. It is compact enough for edge-class hardware while this prototype targets "
         "modern Windows PCs and shared computer rooms. The installer downloads and verifies it before launch. Consider it a "
         "caffè freddo in Rome: a brief pause, and the model remains at your table for later sessions.",
     ),
@@ -748,7 +748,7 @@ def uninstall(target: Path, *, confirm: bool = True, remove_preexisting: bool | 
         root.withdraw()
     owned_names = ", ".join(str(record["name"]) for record in owned)
     model_line = (
-        f"The MAESTRO-downloaded local model ({owned_names}, approximately 5.6 GB) will also be removed."
+        f"The MAESTRO-downloaded local model ({owned_names}) will also be removed."
         if owned_names
         else "No model marked as downloaded by this MAESTRO installation was found."
     )
@@ -1548,7 +1548,7 @@ class InstallerUI:
             "Node.js": "Verifying the application runtime...",
             "Project dependencies": "Installing MAESTRO logic and cartridges...",
             "Ollama": "Installing the local AI service...",
-            "AI model": "Downloading Gemma 3n E2B...",
+            "AI model": "Downloading Gemma 4 E2B IT QAT...",
             "Configuration": "Writing local configuration...",
             "Launch": "Finishing installation...",
         }

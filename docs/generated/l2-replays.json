@@ -4,13 +4,13 @@
     "passed": 47,
     "locales": 2,
     "replay_runs": 188,
-    "canonical_turns": 590,
+    "canonical_turns": 588,
     "progression_quality": {
       "stale_turns": 0,
       "active_evidence_mismatches": 0,
       "minimum_concepts_per_turn": 1,
-      "blocked_misconception_probes": 434,
-      "accepted_correction_evidence_probes": 546
+      "blocked_misconception_probes": 426,
+      "accepted_correction_evidence_probes": 537
     }
   },
   "cartridges": [
@@ -5707,10 +5707,10 @@
               "index": 1,
               "active_concept": "understands_correlation_strength",
               "evidence_concept": "understands_correlation_strength",
-              "message": "absolute value",
+              "message": "Weakest to strongest: 2, 1, 3.",
               "move_class": "productive",
               "lit_before": 0,
-              "lit_after": 2,
+              "lit_after": 1,
               "graph_delta": [
                 {
                   "concept_id": "understands_correlation_strength",
@@ -5719,7 +5719,24 @@
                   "source": "keyword"
                 },
                 {
-                  "concept_id": "computes_absolute_values",
+                  "concept_id": "orders_by_strength",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "active_concept": "computes_absolute_values",
+              "evidence_concept": "computes_absolute_values",
+              "message": "absolute values: 0.56, 0.52, 0.88",
+              "move_class": "productive",
+              "lit_before": 1,
+              "lit_after": 3,
+              "graph_delta": [
+                {
+                  "concept_id": "orders_by_strength",
                   "from": "UNLIT",
                   "to": "PENDING",
                   "source": "keyword_deferred"
@@ -5728,24 +5745,13 @@
                   "concept_id": "computes_absolute_values",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
-                }
-              ]
-            },
-            {
-              "index": 2,
-              "active_concept": "orders_by_strength",
-              "evidence_concept": "orders_by_strength",
-              "message": "2, 1, 3",
-              "move_class": "productive",
-              "lit_before": 2,
-              "lit_after": 3,
-              "graph_delta": [
+                  "source": "keyword"
+                },
                 {
                   "concept_id": "orders_by_strength",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             },
@@ -5783,10 +5789,10 @@
               "index": 1,
               "active_concept": "understands_correlation_strength",
               "evidence_concept": "understands_correlation_strength",
-              "message": "valeur absolue",
+              "message": "Ordre du plus faible au plus fort : 2, 1, 3.",
               "move_class": "productive",
               "lit_before": 0,
-              "lit_after": 2,
+              "lit_after": 1,
               "graph_delta": [
                 {
                   "concept_id": "understands_correlation_strength",
@@ -5795,7 +5801,24 @@
                   "source": "keyword"
                 },
                 {
-                  "concept_id": "computes_absolute_values",
+                  "concept_id": "orders_by_strength",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "active_concept": "computes_absolute_values",
+              "evidence_concept": "computes_absolute_values",
+              "message": "valeurs absolues : 0,56, 0,52, 0,88",
+              "move_class": "productive",
+              "lit_before": 1,
+              "lit_after": 3,
+              "graph_delta": [
+                {
+                  "concept_id": "orders_by_strength",
                   "from": "UNLIT",
                   "to": "PENDING",
                   "source": "keyword_deferred"
@@ -5804,24 +5827,13 @@
                   "concept_id": "computes_absolute_values",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
-                }
-              ]
-            },
-            {
-              "index": 2,
-              "active_concept": "orders_by_strength",
-              "evidence_concept": "orders_by_strength",
-              "message": "2, 1, 3",
-              "move_class": "productive",
-              "lit_before": 2,
-              "lit_after": 3,
-              "graph_delta": [
+                  "source": "keyword"
+                },
                 {
                   "concept_id": "orders_by_strength",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             },
@@ -6024,13 +6036,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 3,
+          "turns": 2,
           "final_lit": 3,
           "total_concepts": 3,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.5
           },
           "transcript": [
             {
@@ -6057,30 +6069,25 @@
               "message": "[-1, 2]",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 2,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "identifies_interval",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 3,
-              "active_concept": "identifies_answer",
-              "evidence_concept": "identifies_answer",
-              "message": "option d",
-              "move_class": "answer_pick",
-              "lit_before": 2,
-              "lit_after": 3,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "answer_reconciliation"
+                },
                 {
                   "concept_id": "identifies_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -6088,13 +6095,13 @@
         },
         {
           "locale": "fr",
-          "turns": 3,
+          "turns": 2,
           "final_lit": 3,
           "total_concepts": 3,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.5
           },
           "transcript": [
             {
@@ -6121,30 +6128,25 @@
               "message": "[-1, 2]",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 2,
+              "lit_after": 3,
               "graph_delta": [
                 {
                   "concept_id": "identifies_interval",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 3,
-              "active_concept": "identifies_answer",
-              "evidence_concept": "identifies_answer",
-              "message": "choix d",
-              "move_class": "productive",
-              "lit_before": 2,
-              "lit_after": 3,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "answer_reconciliation"
+                },
                 {
                   "concept_id": "identifies_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -9240,7 +9242,7 @@
               "index": 8,
               "active_concept": "finds_height",
               "evidence_concept": "finds_height",
-              "message": "21.75",
+              "message": "h = 20.68 cm",
               "move_class": "productive",
               "lit_before": 7,
               "lit_after": 8,
@@ -9257,7 +9259,7 @@
               "index": 9,
               "active_concept": "computes_area",
               "evidence_concept": "computes_area",
-              "message": "1744",
+              "message": "area = 1659.15 cm²",
               "move_class": "productive",
               "lit_before": 8,
               "lit_after": 9,
@@ -9406,7 +9408,7 @@
               "index": 8,
               "active_concept": "finds_height",
               "evidence_concept": "finds_height",
-              "message": "21,75",
+              "message": "h = 20,68 cm",
               "move_class": "productive",
               "lit_before": 7,
               "lit_after": 8,
@@ -9423,7 +9425,7 @@
               "index": 9,
               "active_concept": "computes_area",
               "evidence_concept": "computes_area",
-              "message": "1744",
+              "message": "aire = 1 659,15 cm²",
               "move_class": "productive",
               "lit_before": 8,
               "lit_after": 9,

@@ -5,8 +5,16 @@
  */
 import { spawnSync as nodeSpawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import {
+  closeSync,
+  existsSync,
+  openSync,
+  readFileSync,
+  renameSync,
+  unlinkSync,
+  writeFileSync,
+} from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
@@ -19,18 +27,16 @@ export const HERMES_MODEL = 'upstage/solar-pro4:free';
 export const BASE = process.env.MAESTRO_URL || 'http://127.0.0.1:3011';
 export const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 
-export const CARTS = Object.freeze(process.env.HERMES_ALL_QUESTIONS === '1'
-  ? Object.fromEntries(discoverCartridgeEntries(resolve(REPO_ROOT, 'data/cartridges')).map(({ cartridge, source }) => [cartridge.question_id || cartridge.cartridge_id, source]))
-  : {
-  s3q02: 'data/cartridges/sec3/s3q02_polynomial_expansion.json',
-  s4q06: 'data/cartridges/sec4/s4q06_sine_law.json',
-  s4q17: 'data/cartridges/sec4/s4q17_trapezoid_area.json',
-});
+// Discover the offered bank. A stale candidate subset must never become the
+// executable objective; the authorization manifest below owns each permitted
+// live question/persona attempt.
+export const CARTS = Object.freeze(Object.fromEntries(
+  discoverCartridgeEntries(resolve(REPO_ROOT, 'data/cartridges'))
+    .map(({ cartridge, source }) => [cartridge.question_id || cartridge.cartridge_id, source]),
+));
 
-/**
- * Canonical pilot IDs are the names in demo-candidate.json. The older local
- * runner names remain accepted aliases so interrupted batches can be resumed.
- */
+/** Canonical persona IDs are stable artifact identifiers. Older runner names
+ * remain accepted aliases so historical evidence can still be interpreted. */
 export const PERSONA_ALIASES = Object.freeze({
   normal: 'normal',
   steady: 'normal',
@@ -92,6 +98,138 @@ export function sha256(value) {
 
 export function resolveRepoPath(path) {
   return resolve(REPO_ROOT, path);
+}
+
+function repositoryFile(value, label) {
+  if (typeof value !== 'string' || !value.trim()) throw new Error(`${label} is required`);
+  const full = resolve(REPO_ROOT, value);
+  const rel = relative(REPO_ROOT, full);
+  if (!rel || rel === '..' || rel.startsWith(`..\\`) || rel.startsWith('../')) {
+    throw new Error(`${label} must stay inside the repository`);
+  }
+  return full;
+}
+
+function writeJsonAtomic(file, value) {
+  const checkpoint = `${file}.checkpoint`;
+  writeFileSync(checkpoint, `${JSON.stringify(value, null, 2)}\n`);
+  renameSync(checkpoint, file);
+}
+
+/** Fail-closed admission for costly live inference. A claim is consumed before
+ * provider use and is never rolled back after failure or interruption. */
+export function claimHermesRunAuthorization({
+  questionId, persona, expectedRuntimeSha256, expectedHarnessSha256, expectedCartridgeSha256, candidateSourceSha256, outputPath,
+  authorizationPath = process.env.MAESTRO_HERMES_RUN_AUTHORIZATION,
+  now = () => new Date(),
+}) {
+  const manifestPath = repositoryFile(authorizationPath, 'MAESTRO_HERMES_RUN_AUTHORIZATION');
+  const outputFile = repositoryFile(outputPath, 'Hermes lesson output path');
+  if (!existsSync(manifestPath)) throw new Error(`Hermes run authorization does not exist: ${relative(REPO_ROOT, manifestPath)}`);
+  const raw = readFileSync(manifestPath);
+  const manifestSha256 = sha256(raw);
+  let manifest;
+  try { manifest = JSON.parse(raw); }
+  catch { throw new Error('Hermes run authorization is not valid JSON'); }
+  if (manifest.schema !== 'maestro-hermes-run-authorization-v1') throw new Error('unsupported Hermes run authorization schema');
+  if (manifest.status !== 'ACTIVE') throw new Error('Hermes run authorization is not ACTIVE');
+  if (typeof manifest.approved_by !== 'string' || !manifest.approved_by.trim()
+    || typeof manifest.decision !== 'string' || !manifest.decision.trim()) {
+    throw new Error('Hermes run authorization requires approved_by and decision');
+  }
+  const expiresAt = Date.parse(manifest.expires_at);
+  if (!Number.isFinite(expiresAt) || now().getTime() >= expiresAt) throw new Error('Hermes run authorization is expired or has no valid expiry');
+  if (manifest.runtime_sha256 !== expectedRuntimeSha256) throw new Error('Hermes run authorization runtime hash mismatch');
+  if (manifest.harness_sha256 !== expectedHarnessSha256) throw new Error('Hermes run authorization harness hash mismatch');
+  if (manifest.candidate_source_sha256 !== candidateSourceSha256) throw new Error('Hermes run authorization candidate-pin hash mismatch');
+  if (!Array.isArray(manifest.cases) || !manifest.cases.length) throw new Error('Hermes run authorization has no cases');
+  const caseKeys = manifest.cases.map(item => `${item?.question}/${item?.persona}`);
+  if (new Set(caseKeys).size !== caseKeys.length) throw new Error('Hermes run authorization contains duplicate cases');
+  const selected = manifest.cases.find(item => item?.question === questionId && item?.persona === persona);
+  if (!selected) throw new Error(`Hermes run is not authorized for ${questionId}/${persona}`);
+  if (selected.cartridge_sha256 !== expectedCartridgeSha256) throw new Error('Hermes run authorization cartridge hash mismatch');
+  if (![1, 2].includes(selected.max_attempts)) throw new Error('authorized case max_attempts must be 1 or 2');
+
+  return claimAuthorizedCase({
+    manifestPath, manifestSha256, manifest, selected, questionId, persona, outputPath: outputFile, now,
+  });
+}
+
+function claimAuthorizedCase({
+  manifestPath, manifestSha256, manifest, selected, questionId, persona, outputPath, now,
+}) {
+  const ledgerPath = `${manifestPath}.claims.json`;
+  const lockPath = `${ledgerPath}.lock`;
+  let lockFd;
+  try {
+    lockFd = openSync(lockPath, 'wx');
+    writeFileSync(lockFd, String(process.pid));
+  } catch (error) {
+    throw new Error(`Hermes authorization ledger is busy; no run was claimed (${error.code || error.message})`);
+  }
+  try {
+    const ledger = existsSync(ledgerPath)
+      ? JSON.parse(readFileSync(ledgerPath, 'utf8'))
+      : { schema: 'maestro-hermes-run-claims-v1', manifest_sha256: manifestSha256, claims: [] };
+    if (ledger.schema !== 'maestro-hermes-run-claims-v1' || ledger.manifest_sha256 !== manifestSha256) {
+      throw new Error('Hermes authorization manifest changed after its first claim');
+    }
+    if (!Array.isArray(ledger.claims)) throw new Error('Hermes authorization ledger is malformed');
+    const attempts = ledger.claims.filter(item => item.question === questionId && item.persona === persona).length;
+    if (attempts >= selected.max_attempts) throw new Error(`Hermes run attempt budget exhausted for ${questionId}/${persona}`);
+    const claimedAt = now().toISOString();
+    const claim = {
+      id: `${questionId}/${persona}/${claimedAt}/${process.pid}`,
+      question: questionId,
+      persona,
+      attempt: attempts + 1,
+      max_attempts: selected.max_attempts,
+      claimed_at: claimedAt,
+      output_file: relative(REPO_ROOT, resolve(outputPath)).split('\\').join('/'),
+      process_id: process.pid,
+    };
+    ledger.claims.push(claim);
+    writeJsonAtomic(ledgerPath, ledger);
+    return {
+      manifest_path: relative(REPO_ROOT, manifestPath).split('\\').join('/'),
+      manifest_sha256: manifestSha256,
+      approved_by: manifest.approved_by,
+      decision: manifest.decision,
+      expires_at: manifest.expires_at,
+      claim,
+    };
+  } finally {
+    if (lockFd != null) closeSync(lockFd);
+    if (existsSync(lockPath)) unlinkSync(lockPath);
+  }
+}
+
+/** One live Hermes lesson process at a time across direct and batch runners. */
+export function acquireHermesRunLock(lockPath = resolve(REPO_ROOT, 'data/benchmarks/.hermes-live-run.lock')) {
+  const tryAcquire = () => {
+    const fd = openSync(lockPath, 'wx');
+    writeFileSync(fd, JSON.stringify({ pid: process.pid, started_at: new Date().toISOString() }));
+    closeSync(fd);
+  };
+  try {
+    tryAcquire();
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    let owner = null;
+    try { owner = JSON.parse(readFileSync(lockPath, 'utf8')); } catch {}
+    let ownerAlive = false;
+    if (Number.isInteger(owner?.pid)) {
+      try { process.kill(owner.pid, 0); ownerAlive = true; } catch {}
+    }
+    if (ownerAlive) throw new Error(`another Hermes lesson is active (pid ${owner.pid})`);
+    unlinkSync(lockPath);
+    tryAcquire();
+  }
+  return () => {
+    let owner = null;
+    try { owner = JSON.parse(readFileSync(lockPath, 'utf8')); } catch {}
+    if (owner?.pid === process.pid && existsSync(lockPath)) unlinkSync(lockPath);
+  };
 }
 
 export function loadCandidatePin(readFile = readFileSync) {

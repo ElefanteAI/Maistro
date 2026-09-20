@@ -79,6 +79,12 @@ const endpoint = http.createServer((req, res) => {
     req.on('end', () => {
       try {
         const body = JSON.parse(raw || '{}');
+        const system = String(body.messages?.[0]?.content || '');
+        assert.match(system, /Return strict JSON only:\s*\{"selection_id"/i,
+          'local endpoint received a free-form tutoring prompt instead of the authored selector contract');
+        const ids = [...system.matchAll(/^([^\s:][^:]*):\s+"/gm)].map(match => match[1]);
+        const selectionId = ids.find(id => id.includes('formula_explanation')) || ids[0];
+        assert.ok(selectionId, 'local selector prompt contained no authored catalog IDs');
         requestedModels.push(body.model);
         res.writeHead(200, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({
@@ -88,7 +94,7 @@ const endpoint = http.createServer((req, res) => {
           model: body.model,
           choices: [{
             index: 0,
-            message: { role: 'assistant', content: 'What mathematical line can you write for this step?' },
+            message: { role: 'assistant', content: JSON.stringify({ selection_id: selectionId }) },
             finish_reason: 'stop',
           }],
           usage: { prompt_tokens: 20, completion_tokens: 10, total_tokens: 30 },
@@ -141,14 +147,14 @@ try {
   const base = `http://127.0.0.1:${maestroPort}`;
   const sessionId = `local-model-runtime-${Date.now()}`;
   await postJson(base, '/api/start', {
-    cartridge_id: 's3q01',
+    cartridge_id: 's3q02',
     session_id: sessionId,
     resume: false,
   });
   await postJson(base, '/api/chat', {
-    cartridge_id: 's3q01',
+    cartridge_id: 's3q02',
     session_id: sessionId,
-    message: 'I can start by identifying the relationship.',
+    message: 'Why do we expand each square first?',
   });
 
   assert.ok(requestedModels.length >= 1, 'MAESTRO did not call the local OpenAI-compatible endpoint');

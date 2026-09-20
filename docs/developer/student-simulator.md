@@ -15,21 +15,24 @@ The simulator refuses a missing or mismatched live runtime hash before provider 
 
 ## Commands
 
-### Current three-question English Hermes pilot
+### Guarded English Hermes behavioral recording
 
-The interrupted runner is now maintained in `scripts/hermes-{config,lesson}.mjs`, not the ignored `tmp/` copies. `scripts/hermes-assess.mjs` is disabled for live use and retained only for offline historical-format tests. See `docs/development/current-work.md` section 30 for current acceptance blockers. These commands are diagnostic pilot runs, not automatic L3/L4 registration or release qualification.
+The runner is maintained in `scripts/hermes-{config,lesson}.mjs`, not ignored `tmp/` copies. `scripts/hermes-assess.mjs` is disabled for live use and retained only for offline historical-format tests. See `docs/development/current-work.md` for the current objective and blockers. These commands produce diagnostic recordings, not automatic L3/L4 registration or release qualification.
 
-- Scope: `s3q02`, `s4q06`, `s4q17`; English only; one lesson at a time.
+- Scope comes from a predeclared run-authorization manifest, not the historical three-anchor candidate. English only; one lesson at a time.
 - Use `X-Maestro-Response-Plane: student` with separate authenticated `X-Maestro-Test-Insights: 1`. The old `test-insights` response-plane value selects a different delivery path and cannot prove the Student UI experience.
 - Hermes generates **students only**, through `upstage/solar-pro4:free`; it must not review, assess or adjudicate. Astra owns acceptance, with Luna or another independent Codex/human reviewer checking the raw evidence. Hermes is not MAESTRO's local tutor. The tutor candidate remains the exact Gemma 4 pin in `data/benchmarks/demo-candidate.json`.
 - Launcher discovery uses the known Windows installation at `C:/Users/PC-02/AppData/Local/hermes/bin/hermes.exe`, overridable with `HERMES_EXE`. A missing shell PATH entry does not establish Hermes is unavailable. Never silently substitute local Qwen.
 - Set `MAESTRO_URL` to the deliberately launched candidate server (default port 3011) and `MAESTRO_TUTOR_TOKEN` through the environment, not a committed credential. Check the launched server's inference settings against the candidate; unavailable live settings are unknown, not attested.
 
+The live runner fails closed unless `MAESTRO_HERMES_RUN_AUTHORIZATION` names an existing `maestro-hermes-run-authorization-v1` JSON manifest. The manifest must be `ACTIVE`, unexpired, bound to the exact runtime, student harness, candidate-pin, and per-case cartridge hashes, identify the approving decision, and list each allowed question/persona with `max_attempts` of 1 or 2. Each claim is atomically recorded beside the manifest before any network/provider call; failed or interrupted attempts still consume budget. Once claimed, the manifest is immutable. Create or replace an authorization only after the active owner permits that behavioral wave; do not generate one merely to bypass this guard.
+
 ```powershell
 npm run verify:hermes-harness
-# Only after the relevant current-work blocker has been addressed:
-npm run hermes:lesson -- s4q06 misconception 14
-# Submit the exact saved lesson to Astra/Luna or a human for review.
+# Only after deterministic gates and the active owner authorize the exact case:
+$env:MAESTRO_HERMES_RUN_AUTHORIZATION='data/benchmarks/<approved-manifest>.json'
+npm run hermes:lesson -- <question> <persona> 14
+# Submit the exact saved lesson and Tutor export to an independent reviewer.
 # hermes:assess is disabled; do not re-enable it for this workflow.
 ```
 

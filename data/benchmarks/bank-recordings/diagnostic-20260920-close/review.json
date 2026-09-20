@@ -1,0 +1,30 @@
+{
+  "schema": "maestro-diagnostic-review-v1",
+  "purpose": "diagnostic",
+  "qualification": false,
+  "runtime_sha256": "51a23ececb8fa8230bc5c1ff6e4f692d3a979ca37de91eac4ea60dd39bfcd7f3",
+  "question_id": "s4q02",
+  "persona": "misconception",
+  "transcript_file": "s4q02_misconception.json",
+  "transcript_sha256": "a9f1b97be15230d9ce5776958ed0182a3ce401c54c192513480d278ff0e0bb41",
+  "tutor_file": "s4q02_misconception.tutor.json",
+  "tutor_sha256": "eb138166ba30261169988ab7e0589e50c13ed1911b436cdb8641984f87169373",
+  "status": "REVIEWED",
+  "verdict": "FAIL_TEACHING",
+  "reviewers": [
+    "root orchestrator; causal finding independently checked by promotion_gate Sol"
+  ],
+  "findings": [
+    {
+      "severity": "blocker",
+      "cause": "Learner evidence ownership",
+      "evidence": "Complete valid collection work was partitioned into scalar clauses under an unverified last-question task, then discarded before graph progression; the lesson repeated through12turns."
+    },
+    {
+      "severity": "blocker",
+      "cause": "Support catalog eligibility",
+      "evidence": "The source-owned positive_vs_negative clarification passed its guard but was absent from the candidate catalog because the learner did not use the internal topic wording.",
+      "repair": "Shared eligible-support fallback added; verified in next diagnostic, not acceptance."
+    }
+  ]
+}

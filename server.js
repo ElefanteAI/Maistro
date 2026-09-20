@@ -47,6 +47,7 @@ import {
   isEngagementAffordance,
   messageWantsGuidedStep,
 } from './lib/student-move-classifier.js';
+import { buildCompletionClose, classifyCompletionTurn } from './lib/completion-close.js';
 import { shouldRouteToIdleScaffold } from './lib/reply-routing-policy.js';
 import {
   idleRouteLLMEnabled,
@@ -62,6 +63,7 @@ import {
   extractFinalAnswerExpression,
   finalAnswerLetter,
   messageContradictsCartFinalOption,
+  reconcileAnswerStepEvidence,
   affirmedMcOptionLetters,
   studentMatchesFinalAnswer,
 } from './lib/concept-evidence.js';
@@ -1609,7 +1611,23 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
     return pick(route.completion_explanation, locale).value;
   }
   if (session.litCount === session.totalConcepts) {
-    return COPY.allCompleteClose;
+    // Fix 2: a completion close must not erase the learner's final turn. In the frozen
+    // transfer batch all 16 canned closes landed on a turn that still carried a question
+    // or a stated doubt. Confirmation → confirm and finish; an outstanding doubt or an
+    // answer that contradicts the source key → acknowledge it instead of closing
+    // silently; a plain correct final answer → unchanged canned close.
+    return buildCompletionClose({
+      kind: classifyCompletionTurn({
+        message,
+        locale,
+        contradictsFinal: messageContradictsCartFinalOption(cart, message, locale),
+      }),
+      cart,
+      session,
+      message,
+      locale,
+      plainClose: COPY.allCompleteClose,
+    });
   }
 
   // For questions with multiple choice options (final answer letter), if the student has produced the correct final expression,
@@ -1618,6 +1636,35 @@ function buildLocalTutorReply(cart, session, message, locale = DEFAULT_LOCALE, o
   const mcLetter = finalAnswerLetter(cart, locale);
   if (mcLetter) {
     const finalExpr = extractFinalAnswerExpression(cart, locale);
+    // Reconcile the learner's actual evidence before choosing answer-step feedback or a
+    // scaffold. Saved s4q02 case: the learner ordered by signed value (3, 1, 2), named
+    // option B, and the only available rung restated all four options -> the draft was
+    // rejected as `unverified_task_answer_judgment` + `affirmed_student_misconception`
+    // and the turn contained a 503. Feedback is now grounded in what the learner produced.
+    const reconciled = reconcileAnswerStepEvidence({ cart, message, session, locale });
+    if (reconciled.statesCorrectResult && !messageContradictsCartFinalOption(cart, message, locale)) {
+      return locale === 'fr'
+        ? `Oui — ton résultat correspond à l'option ${mcLetter}. C'est correct.`
+        : `Yes — your result matches option ${mcLetter}. That is correct.`;
+    }
+    if (reconciled.kind === 'option_mismatch') {
+      const said = reconciled.statedOption || '?';
+      return locale === 'fr'
+        ? `Ton propre résultat correspond à l'option ${mcLetter}, mais tu as indiqué ${said}. Compare ton résultat aux choix de l'énoncé : quelle lettre correspond à ce que tu as trouvé ?`
+        : `Your own result is the one that matches option ${mcLetter}, but you named ${said}. Compare your result with the choices in the problem: which letter matches what you found?`;
+    }
+    if (reconciled.kind === 'error_support' && reconciled.prerequisiteId) {
+      const prerequisite = cart.concepts?.[reconciled.prerequisiteId];
+      const support = redactActiveAnswerFromFormula(
+        pick(prerequisite?.formula_explanation, locale).value || '', prerequisite, locale,
+      );
+      const focus = humanizeConceptId(reconciled.prerequisiteId, locale) || 'the step before this one';
+      return locale === 'fr'
+        ? `${support}\n\nReprenons l'étape « ${focus} » avant de choisir une lettre : quel ordre obtiens-tu avec cette règle ?`
+        : `${support}\n\nLet's settle "${focus}" before choosing a letter: what order do you get with that rule?`;
+    }
+    // No usable evidence yet: keep the existing scaffold path, which already carries the
+    // authored explanation and its own option prompt.
     // An option identifier is not a calculated expression. A bare answer-key
     // letter must never activate worked-result feedback on an earlier concept.
     const hasCorrectExpr = finalExpr && !/^[a-d]$/i.test(finalExpr)

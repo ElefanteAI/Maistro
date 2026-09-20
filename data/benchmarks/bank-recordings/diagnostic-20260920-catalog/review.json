@@ -1,0 +1,29 @@
+{
+  "schema": "maestro-diagnostic-review-v1",
+  "purpose": "diagnostic",
+  "qualification": false,
+  "runtime_sha256": "ebe34d741b9aa827f76f812b6504a388ccdc6ce4f773c4de4dc35e01c6e1fb42",
+  "question_id": "s4q02",
+  "persona": "misconception",
+  "transcript_file": "s4q02_misconception.json",
+  "transcript_sha256": "9ff0623b3357f3471b7d6b1827b156e5a64bbfe391d541573c42a8c2cc139ca8",
+  "tutor_file": "s4q02_misconception.tutor.json",
+  "tutor_sha256": "d86c4095deb7946bdb00e22bc808960845dc37e56a818967e39186addbcfb443",
+  "status": "REVIEWED",
+  "verdict": "FAIL_TEACHING",
+  "reviewers": [
+    "root orchestrator; causal finding independently checked by promotion_gate Sol"
+  ],
+  "findings": [
+    {
+      "severity": "improvement",
+      "evidence": "Source-owned clarification became reachable and was delivered atT4."
+    },
+    {
+      "severity": "blocker",
+      "cause": "Complete typed evidence lost after validation",
+      "evidence": "T2 Taking the absolute value just gives0.52,0.56,0.88 validated as complete work and was not a tutor echo. Unverified task partition removed it; graph stayed1.12-turn lesson incomplete.",
+      "repair": "Scoped learner evidence now preserves independently asserted complete typed witness. Pure-question/partial/copy/conflict negatives required."
+    }
+  ]
+}

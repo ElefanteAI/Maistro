@@ -31,6 +31,7 @@ assert.equal(debrief.interpretation_uncertainty_count, 1);
 assert.equal(JSON.stringify(session), before);
 assert.ok(!JSON.stringify(debrief).includes('PRIVATE'));
 const snapshot = buildSessionInsightSnapshot(session, { cart, locale: 'fr' });
+assert.equal(snapshot.analytics.mastery.evidence_scope, 'recorded_progress_not_verified_conceptual_understanding');
 assert.equal(snapshot.analytics.tutor_debrief.demonstrated[0].description, 'Choisir une relation');
 const resumed = { ...session, history: [], analytics: { ...session.analytics, events: snapshot.events } };
 assert.deepEqual(buildTutorDebrief(resumed, cart), debrief);
@@ -41,6 +42,18 @@ const noGain = { ...session, conceptStates: { relation: 'LIT', result: 'BLOCKED'
 assert.equal(buildTutorDebrief(noGain, cart).support[0].subsequent_evidence_turn, null);
 assert.ok(!buildTutorDebrief(noGain, cart).unassessed.some(item => item.concept_id === 'result'));
 assert.equal(buildTutorDebrief(noGain, cart).unresolved_support[0].concept_id, 'result');
+const unresolvedAtCompletion = structuredClone(session);
+unresolvedAtCompletion.conceptStates = { relation: 'LIT', result: 'LIT', other_method: 'LIT' };
+unresolvedAtCompletion.analytics.events.push({
+  type: 'teaching_support', concept_id: null,
+  source_id: 'completion.open_concern.unresolved', turn: 5,
+});
+assert.deepEqual(buildTutorDebrief(unresolvedAtCompletion, cart).unresolved_support.at(-1), {
+  concept_id: null,
+  description: 'Learner question unresolved at completion',
+});
+assert.equal(buildTutorDebrief(unresolvedAtCompletion, cart, 'fr').unresolved_support.at(-1).description,
+  'Question de l’élève non résolue à la fin');
 const sameTurn = structuredClone(session);
 sameTurn.analytics.events = [
   { type: 'scaffold', concept_id: 'result', turn: 4 },
@@ -100,10 +113,18 @@ assert.deepEqual(routeDebrief.verified_solution_results, [
 ]);
 assert.equal(routeDebrief.follow_up.length, 0, 'accepted route with no logged support must not invent unused-method weakness');
 assert.ok(routeDebrief.unassessed.length > 0, 'literal method states remain unassessed');
+assert.deepEqual(routeDebrief.solution_completion, {
+  status: 'verified',
+  route_id: routeSession.solutionCompletion.route_id,
+  route_label: q17.solution_routes.find(item => item.id === routeSession.solutionCompletion.route_id).label.en,
+  evidence_type: 'numeric_results',
+  requirement_count: 3,
+});
 assert.equal(JSON.stringify(routeSession), routeBefore, 'debrief must not mutate route or graph state');
 assert.ok(!JSON.stringify(routeDebrief).includes(q17Lesson.turns[1].submitted_message), 'debrief must not expose raw learner route text');
 const noReceipt = { ...routeSession, solutionCompletion: null };
 assert.deepEqual(buildTutorDebrief(noReceipt, q17).verified_solution_results, [], 'expected values require an accepted receipt');
+assert.equal(buildTutorDebrief(noReceipt, q17).solution_completion, null);
 const resumedRoute = { ...routeSession, history: [], solutionCompletion: snapshotSolutionCompletion(q17, routeSession) };
 assert.deepEqual(buildTutorDebrief(resumedRoute, q17).verified_solution_results, routeDebrief.verified_solution_results,
   'compact accepted receipt must preserve result projection after resume');
@@ -112,6 +133,33 @@ changedSource.concepts.finds_bd.numeric_validation.expected = 30;
 assert.deepEqual(buildTutorDebrief(routeSession, changedSource).verified_solution_results, [],
   'source change must invalidate receipt-bound results');
 console.log('TUTOR DEBRIEF: GREEN (evidence, support, uncertainty, unassessed, locale, privacy and resume)');
+const algebraCart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
+const algebraLesson = JSON.parse(readFileSync(
+  'data/benchmarks/lessons/s3q02_challenger_2026-09-19T04-10-23-738Z.json',
+  'utf8',
+));
+const algebraSession = buildInitialSession(algebraCart);
+algebraSession.history = [
+  { role: 'assistant', content: algebraLesson.start.attempt.json.response },
+  { role: 'user', content: algebraLesson.turns[0].submitted_message },
+  { role: 'assistant', content: algebraLesson.turns[0].tutor_response },
+];
+algebraSession.analytics = createSessionAnalytics();
+algebraSession.solutionCompletion = assessSolutionCompletion(
+  algebraCart, algebraSession, algebraLesson.turns[1].submitted_message, 'en',
+);
+const algebraDebrief = buildTutorDebrief(algebraSession, algebraCart, 'en');
+assert.deepEqual(algebraDebrief.solution_completion, {
+  status: 'verified',
+  route_id: 'product_then_square',
+  route_label: 'Multiply the binomials, then square',
+  evidence_type: 'algebraic_equivalence',
+  requirement_count: 2,
+});
+assert.deepEqual(algebraDebrief.verified_solution_results, []);
+assert.equal(algebraDebrief.follow_up.length, 0);
+assert.ok(algebraDebrief.unassessed.some(item => item.concept_id === 'multiplies_trinomials'));
+
 const authoredSupport = buildInitialSession(q17);
 authoredSupport.analytics = createSessionAnalytics();
 authoredSupport.analytics.events.push({type:'teaching_support', concept_id:'finds_height', source_id:'conversation_anchors.clarification_responses.height', turn:1});
@@ -123,3 +171,53 @@ assert.ok(authoredDebrief.follow_up.some(item => item.concept_id === 'finds_heig
 assert.equal(authoredDebrief.demonstrated.length, 0, 'teaching does not certify learning');
 assert.deepEqual(buildTutorDebrief(JSON.parse(JSON.stringify(authoredSupport)), q17), authoredDebrief);
 console.log('Authored support is reported, retained on resume, and never mistaken for demonstrated learning.');
+
+// ── REGRESSION — support logged AFTER independent evidence must not become a
+// "check independent application" follow-up. Saved failure:
+// data/benchmarks/lessons/s3q02_normal_2026-09-19-prod-accept.json, where the
+// learner expanded (4x − 1)² unaided in the first message and the exported
+// debrief still attributed that skill to logged support. Reporting help that
+// never preceded the work misdirects the tutor's next lesson.
+const lateSupport = buildInitialSession(algebraCart);
+lateSupport.analytics = createSessionAnalytics();
+lateSupport.conceptStates.expands_first_square = 'LIT';
+lateSupport.analytics.events = [
+  { type: 'concept_lit', concept_id: 'expands_first_square', turn: 1 },
+  { type: 'teaching_support', concept_id: 'expands_first_square',
+    source_id: 'concepts.expands_first_square.formula_explanation', turn: 3 },
+];
+const lateDebrief = buildTutorDebrief(lateSupport, algebraCart, 'en');
+assert.equal(
+  lateDebrief.demonstrated.find(item => item.concept_id === 'expands_first_square').support_status,
+  'independence_unassessed',
+  'evidence preceding support stays independence_unassessed',
+);
+assert.ok(
+  !lateDebrief.follow_up.some(item => item.concept_id === 'expands_first_square'),
+  'support logged after independent evidence must not request an independence re-check',
+);
+assert.ok(
+  lateDebrief.support.some(item => item.concept_id === 'expands_first_square' && item.turn === 3),
+  'the support event itself remains visible to the tutor',
+);
+
+// NEGATIVE CONTROL — support that genuinely precedes the evidence must still
+// produce the follow-up, so the fix cannot hide real assistance.
+const earlySupport = buildInitialSession(algebraCart);
+earlySupport.analytics = createSessionAnalytics();
+earlySupport.conceptStates.expands_first_square = 'LIT';
+earlySupport.analytics.events = [
+  { type: 'teaching_support', concept_id: 'expands_first_square',
+    source_id: 'concepts.expands_first_square.formula_explanation', turn: 1 },
+  { type: 'concept_lit', concept_id: 'expands_first_square', turn: 3 },
+];
+const earlyDebrief = buildTutorDebrief(earlySupport, algebraCart, 'en');
+assert.equal(
+  earlyDebrief.demonstrated.find(item => item.concept_id === 'expands_first_square').support_status,
+  'evidence_after_logged_support',
+);
+assert.ok(
+  earlyDebrief.follow_up.some(item => item.concept_id === 'expands_first_square'),
+  'support before evidence must still request an independence check',
+);
+console.log('Follow-up respects support/evidence order: later help does not discredit earlier independent work.');

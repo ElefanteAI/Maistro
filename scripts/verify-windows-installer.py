@@ -75,10 +75,13 @@ def load_start_contract_module():
 def main() -> int:
     package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
     runtime = json.loads((WINDOWS / "runtime-manifest.json").read_text(encoding="utf-8"))
+    candidate = json.loads((ROOT / "data" / "benchmarks" / "demo-candidate.json").read_text(encoding="utf-8"))["candidate"]
     require(runtime["schema_version"] == "maestro-windows-runtime-v1", "runtime schema changed")
     require(set(runtime["node"]["assets"]) == {"x64", "arm64"}, "Node assets must cover x64 and ARM64")
     require(set(runtime["ollama"]["assets"]) == {"x64", "arm64"}, "Ollama assets must cover x64 and ARM64")
-    require(runtime["model"]["name"] == "gemma3n:e2b", "installer model differs from release baseline")
+    require(runtime["model"]["name"] == candidate["ollama_model"], "installer model differs from the pinned candidate")
+    require(runtime["model"]["expected_digest"] == candidate["pin"]["digest_sha256"], "installer model digest differs from the pinned candidate")
+    require(runtime["model"]["estimated_download_bytes"] == candidate["pin"]["size_bytes"], "installer model size differs from the pinned candidate")
 
     sha_pattern = re.compile(r"^[0-9a-f]{64}$")
     for family in ("node", "ollama"):

@@ -5,6 +5,8 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import {
   AUTHORED_TEACHING_SELECTION_PROMPT,
   buildAuthoredTeachingCatalog,
+  learnerAsksExpansionCheck,
+  learnerAsksMethodComparison,
   parseAuthoredTeachingSelection,
   renderAuthoredTeachingSelection,
   selectAuthoredTeachingCandidate,
@@ -19,6 +21,40 @@ const carts = [
 ];
 let checks = 0;
 const check = (name, fn) => { fn(); checks += 1; console.log(`ok ${name}`); };
+
+check('confident misconception does not hide unused clarification from model selection', () => {
+  const cart = load('data/cartridges/sec4/s4q02_correlation_ordering.json');
+  const lesson = load('data/benchmarks/bank-recordings/diagnostic-20260920-witness/s4q02_misconception.json');
+  const turn = lesson.turns.at(-1);
+  const session = {conceptStates: turn.state_before.concept_states, history: lesson.turns.slice(0, -1)
+    .flatMap(t => [{role: 'user', content: t.submitted_message}, {role: 'assistant', content: t.tutor_response}])};
+  const catalog = buildAuthoredTeachingCatalog({cart, session, activeStepId: 'orders_by_strength', studentMessage: turn.submitted_message});
+  assert.ok(catalog.some(item => item.id.endsWith('.positive_vs_negative')));
+  assert.ok(!catalog.some(item => item.id.endsWith('.absolute_value')), 'already supplied help is not reinstated');
+  const transfer = structuredClone(carts[2]);
+  transfer.conversation_anchors.clarification_responses = {arbitrary_topic: {
+    en: 'A height is perpendicular to the parallel sides.', fr: 'Une hauteur est perpendiculaire aux côtés parallèles.'}};
+  assert.ok(buildAuthoredTeachingCatalog({cart: transfer, activeStepId: 'finds_height',
+    studentMessage: 'I use the slanted side as the height.'}).some(item => item.id.endsWith('.arbitrary_topic')));
+});
+
+check('a support request need not name the internal topic to expose safe clarification', () => {
+  const cart = load('data/cartridges/sec4/s4q02_correlation_ordering.json');
+  const lesson = load('data/benchmarks/bank-recordings/diagnostic-20260920-close/s4q02_misconception.json');
+  const turn = lesson.turns[3];
+  const session = {conceptStates: turn.state_before.concept_states, history: lesson.turns.slice(0, 3)
+    .flatMap(t => [{role: 'user', content: t.submitted_message}, {role: 'assistant', content: t.tutor_response}])};
+  const before = JSON.stringify(session);
+  const catalog = buildAuthoredTeachingCatalog({cart, session, activeStepId: 'computes_absolute_values', studentMessage: turn.submitted_message});
+  assert.ok(catalog.some(item => item.id.endsWith('.positive_vs_negative')),
+    'source-valid explanation must be available for model selection');
+  assert.equal(JSON.stringify(session), before, 'catalog availability cannot grant evidence');
+  const transfer = structuredClone(carts[2]);
+  transfer.conversation_anchors.clarification_responses = {arbitrary_topic: {
+    en: 'A height is perpendicular to the parallel sides.', fr: 'Une hauteur est perpendiculaire aux côtés parallèles.'}};
+  const heldOut = buildAuthoredTeachingCatalog({cart: transfer, activeStepId: 'finds_height', studentMessage: 'I am confused. Can you explain this?'});
+  assert.ok(heldOut.some(item => item.id.endsWith('.arbitrary_topic')));
+});
 
 check('strict selector accepts arbitrary catalog id', () => {
   const catalog = [{ id: 'source.path.7', text: 'Explain this safely.' }];
@@ -68,11 +104,63 @@ check('direct learner topic outranks unrelated graph work and hypothetical mista
   assert.ok(catalog.every(item => item.id.startsWith('conversation_anchors.clarification_responses.height')));
   assert.ok(catalog.every(item => item.conceptId === 'finds_height'));
 });
-check('verified alternative does not offer a compulsory canonical restart', () => {
+check('explicit method comparison returns only the guarded strategy overview', () => {
+  const cart = carts[0];
+  for (const studentMessage of [
+    'I expanded both squares. Should I continue term by term, or is there a smarter way?',
+    'Why not combine them first and square the trinomial instead?',
+    'Why do we have to expand each bracket separately first? Would multiplying first and squaring the result be faster?',
+    'Is the separate-expansion method less error-prone, or is it just the familiar path?',
+    'What is the advantage: fewer sign errors, or is the other method only more familiar?',
+  ]) {
+    assert.equal(learnerAsksMethodComparison(studentMessage), true, studentMessage);
+    const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'multiplies_trinomials', studentMessage });
+    assert.deepEqual(catalog.map(item => item.id), ['strategy_overview'], studentMessage);
+    assert.equal(catalog[0].text, cart.strategy_overview.en);
+  }
+});
+check('expansion check without a full redo uses route-owned checking support', () => {
+  const cart = carts[0];
+  const message = 'Is there a way to check my trinomial expansion without redoing the whole thing?';
+  assert.equal(learnerAsksExpansionCheck(message), true);
+  const session = { history: [{ role: 'user', content: 'My route starts with (12x² - 11x + 2)².' }] };
+  const catalog = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'collects_like_terms', studentMessage: message });
+  assert.deepEqual(catalog.map(item => item.id), ['solution_routes.product_then_square.teaching_explanation']);
+  assert.match(catalog[0].text, /substitute x = 0 or 1/i);
+});
+check('mere method language without a comparison does not divert teaching', () => {
+  assert.equal(learnerAsksMethodComparison('I will use this method now.'), false);
+  assert.equal(learnerAsksMethodComparison('Do I multiply these out term by term?'), false);
+});
+check('a middle-term why-question returns the square explanation only', () => {
   const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], activeStepId: 'expands_first_square',
-    studentMessage: 'I use (12x² - 11x + 2)² instead. Is that valid?' });
+    studentMessage: "Can you explain why (4x-1)^2 really has that -8x middle term? Where does it come from?" });
+  assert.deepEqual(catalog.map(item => item.id), ['conversation_anchors.clarification_responses.square_binomial']);
+  assert.match(catalog[0].text, /two cross-products/i);
+});
+check('a sign-check question returns the matching source-owned explanation only', () => {
+  const catalog = buildAuthoredTeachingCatalog({ cart: carts[0], activeStepId: 'multiplies_trinomials',
+    studentMessage: 'Did I handle the signs right, especially −8x × (−12x) = +96x²?' });
+  assert.deepEqual(catalog.map(item => item.id), ['conversation_anchors.clarification_responses.sign_errors']);
+  assert.match(catalog[0].text, /negative times a negative is positive/i);
+});
+check('verified alternative does not offer a compulsory canonical restart', () => {
+  const cart = carts[0];
+  const first = 'I use (12x² - 11x + 2)² instead. Is that valid?';
+  const catalog = buildAuthoredTeachingCatalog({ cart, activeStepId: 'expands_first_square', studentMessage: first });
   assert.ok(catalog.length > 0);
   assert.ok(catalog.every(item => item.kind.startsWith('alternative_route_')));
+  const session = { history: [{ role: 'user', content: first }, { role: 'assistant', content: cart.strategy_overview.en }] };
+  for (const studentMessage of [
+    'Is there actually a reason to prefer the other method, or is it just habit?',
+    'My squared result is B. Is the other method safer because of sign errors, or only more familiar?',
+  ]) {
+    const followUp = buildAuthoredTeachingCatalog({ cart, session, activeStepId: 'multiplies_trinomials', studentMessage });
+    assert.deepEqual(followUp.map(item => item.id), ['solution_routes.product_then_square.teaching_explanation']);
+    assert.match(followUp[0].text, /Neither catches sign errors automatically/);
+    assert.match(followUp[0].text, /exponent 2/);
+    assert.match(followUp[0].text, /does not turn U²V³ into \(UV\)²/);
+  }
 });
 check('unobserved misconceptions are not offered as if the student made them', () => {
   const catalog = buildAuthoredTeachingCatalog({ cart: carts[1], activeStepId: 'understands_strategy', studentMessage: 'Please help me begin.' });

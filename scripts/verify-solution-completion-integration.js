@@ -34,6 +34,10 @@ const payload = buildTurnBundle({
 });
 assert.equal(payload.session_complete, true);
 assert.equal(payload.all_lit, false);
+assert.equal(payload.solution_route_id, 'product_then_square');
+assert.equal(payload.solution_completion.schema, 'maestro.solution-completion.snapshot.v1');
+assert.equal(payload.solution_completion.route_id, 'product_then_square');
+assert.equal(payload.solution_completion.requirements.length, 2);
 assert.equal(payload.active_step_id, null);
 assert.equal(payload._bundle.newlyMastered, false);
 assert.equal(payload.coherence.reply_step_aligned, true);
@@ -41,6 +45,13 @@ assert.equal(payload.analytics.mastery.completed, false);
 assert.equal(payload.analytics.mastery.active_concept_id, null, 'completed route must suppress stale method focus');
 assert.equal(payload.analytics.mastery.pending_evidence_count, 0);
 assert.equal(payload.analytics.solution.completed, true);
+assert.deepEqual(payload.analytics.tutor_debrief.solution_completion, {
+  status: 'verified',
+  route_id: 'product_then_square',
+  route_label: 'Multiply the binomials, then square',
+  evidence_type: 'algebraic_equivalence',
+  requirement_count: 2,
+});
 assert.equal(payload.analytics.solution.unassessed_concepts.length, cart.concept_order.length);
 const studentPayload = shapeStudentTurnResponse(payload);
 assert.equal(studentPayload.session_complete, true);

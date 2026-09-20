@@ -12,7 +12,7 @@ import {
 } from '../lib/concept-evidence.js';
 import { pick, pickArray } from '../lib/i18n.js';
 import { keywordMatch, numericValueMatch } from '../lib/matching.js';
-import { evidenceValidationSpecs } from '../lib/evidence-validator-registry.js';
+import { evidenceValidationSpecs, authoredEvidenceExamples } from '../lib/evidence-validator-registry.js';
 import { quantityClaimsEvidence } from '../lib/quantity-claim-evidence.js';
 
 const OUTPUT_JSON = 'docs/generated/l1-certification.json';
@@ -29,6 +29,7 @@ function productionEntries() {
 function acceptedSamples(concept, cartridge, conceptId, locale) {
   const explanation = String(pick(concept.formula_explanation, locale).value || '');
   const candidates = [...new Set([
+    ...authoredEvidenceExamples(concept, locale),
     ...pickArray(concept.evidence_keywords, locale).value,
     explanation,
     // A teacher reference may contain separate alternative methods. Exercise

@@ -5672,8 +5672,11 @@
           const summary = items => items.slice(0, 3).map(item => item.description).join('; ');
           const evidence = summary(debrief.demonstrated || []);
           const verifiedResults = (debrief.verified_solution_results || []).map(item => item.quantity_label).join('; ');
+          const verifiedRoute = debrief.solution_completion?.status === 'verified'
+            ? debrief.solution_completion.route_label : '';
           const resultSummary = verifiedResults
-            ? ` ${t('tutor_lens.debrief_verified_results', { quantities: verifiedResults })}` : '';
+            ? ` ${t('tutor_lens.debrief_verified_results', { quantities: verifiedResults })}`
+            : (verifiedRoute ? ` ${t('tutor_lens.debrief_verified_route', { route: verifiedRoute })}` : '');
           const support = (debrief.support || []).slice(-3).map(item =>
             t(item.subsequent_evidence_turn === null ? 'tutor_lens.debrief_support_pending' : 'tutor_lens.debrief_support_followed', {
               concept: item.description, turn: item.turn, later: item.subsequent_evidence_turn,
@@ -5682,7 +5685,7 @@
           setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
             t('tutor_lens.debrief_evidence_title'), (evidence
               ? t('tutor_lens.debrief_evidence_body', { concepts: evidence })
-              : t('tutor_lens.debrief_no_evidence')) + resultSummary, evidence || verifiedResults ? 'good' : '');
+              : t('tutor_lens.debrief_no_evidence')) + resultSummary, evidence || verifiedResults || verifiedRoute ? 'good' : '');
           setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy,
             t('tutor_lens.debrief_support_title'), support
               ? t('tutor_lens.debrief_support_body', { concepts: support })

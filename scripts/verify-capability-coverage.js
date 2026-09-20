@@ -9,6 +9,7 @@ import { conceptHasEvidence, evidenceRequiresNumeric, isAnswerConceptId } from '
 import { pick, pickArray } from '../lib/i18n.js';
 import {
   evidenceValidationSpecs,
+  authoredEvidenceExamples,
   evidenceValidatorCapability,
   matchesStructuralEvidence,
 } from '../lib/evidence-validator-registry.js';
@@ -70,7 +71,7 @@ function mathematicalCapability(cartridge, conceptId, concept) {
 }
 
 function acceptedPositive(concept, cartridge, conceptId, locale) {
-  return pickArray(concept.evidence_keywords, locale).value.find(sample => conceptHasEvidence(
+  return [...authoredEvidenceExamples(concept, locale), ...pickArray(concept.evidence_keywords, locale).value].find(sample => conceptHasEvidence(
     concept,
     String(sample),
     locale,
@@ -120,7 +121,7 @@ function validateConceptContract(cartridge, conceptId, concept, source, issues) 
       issues.push(`${source}: ${label} must declare non-empty evidence_keywords.${locale}`);
     }
     if (Array.isArray(concept.evidence_validations) && concept.evidence_validations.length > 0) {
-      const executableSample = (keywords?.[locale] || []).find(sample => matchesStructuralEvidence(
+      const executableSample = [...authoredEvidenceExamples(concept, locale), ...(keywords?.[locale] || [])].find(sample => matchesStructuralEvidence(
         concept,
         String(sample),
         { requiresNumeric: evidenceRequiresNumeric(concept) },

@@ -9,10 +9,10 @@
  * This guard enforces exactly that separation:
  *   - the candidate is pinned to one immutable digest + inference settings;
  *   - qualification artifacts match that digest and the current build;
- *   - while qualification is incomplete, the candidate must NOT have been pushed
- *     into the shipping plane;
+ *   - while qualification is incomplete, an aligned runtime may be prepared for
+ *     evidence collection, but publishing remains blocked;
  *   - once qualification is claimed, it must be backed by a real artifact, a
- *     passing core gate, preserved results, and 12 distinct assessed lessons.
+ *     passing core gate, preserved results, and 96 distinct assessed lessons.
  *
  * Complements scripts/verify-model-identity.js, which guards the *shipping*
  * plane. This one guards the *candidate* plane.
@@ -42,10 +42,11 @@ const canonicalPersona = p => ({ steady: 'normal', low_engagement: 'lazy' }[p] |
 const doc = readJson('data/benchmarks/demo-candidate.json');
 const c = doc.candidate;
 const q = c.qualification;
+const requireQualified = process.argv.includes('--require-qualified');
 // Development integrity may pass while qualification is incomplete. A partner
 // build must request readiness explicitly; never interpret that development
 // success as permission to distribute an unqualified model.
-if (process.argv.includes('--require-qualified')) {
+if (requireQualified) {
   assert.equal(q.status, 'QUALIFIED', 'partner delivery requires QUALIFIED candidate evidence');
 }
 let checks = 0;
@@ -63,14 +64,69 @@ for (const key of ['base_url', 'reasoning_effort', 'tutor_profile', 'locale']) {
 }
 ok(`inference settings pinned (reasoning_effort=${c.inference_settings.reasoning_effort}, locale=${c.inference_settings.locale})`);
 
-// 3. Scope must stay inside the authorized subset.
-assert.deepEqual([...c.scope.questions].sort(), ['s3q02', 's4q06', 's4q17'],
-  'demo scope must be exactly the three authorized questions');
-assert.equal(c.scope.locale, 'en', 'demo scope is English-only');
+// 3. The behavioral scope is a frozen, reproducible 24-question sample of the
+// 47-question English bank. Anchors are a regression stratum within the sample.
+const expectedStrata = [
+  { level: 'sec3', domain: 'algebra', population: 7, quota: 4 },
+  { level: 'sec3', domain: 'functions_modeling', population: 4, quota: 2 },
+  { level: 'sec3', domain: 'geometry_trigonometry', population: 5, quota: 2 },
+  { level: 'sec3', domain: 'statistics_probability', population: 4, quota: 2 },
+  { level: 'sec4', domain: 'algebra', population: 12, quota: 6 },
+  { level: 'sec4', domain: 'functions_modeling', population: 3, quota: 2 },
+  { level: 'sec4', domain: 'geometry_trigonometry', population: 8, quota: 4 },
+  { level: 'sec4', domain: 'statistics_probability', population: 4, quota: 2 },
+];
+const sampleRank = (seed, stratum, questionId) => createHash('sha256')
+  .update(`${seed}|${stratum}|${questionId}`).digest('hex');
+assert.equal(doc.schema_version, 'maestro-demo-candidate-v2', 'candidate matrix schema must be v2');
+assert.deepEqual(c.scope.population, { questions: 47, locale: 'en' });
+assert.equal(c.scope.sampling.method, 'sha256_rank_within_level_domain_strata');
+assert.ok(c.scope.sampling.seed, 'sample seed is required');
+assert.equal(c.scope.strata.length, expectedStrata.length, 'all level/domain strata are required');
+const selected = [];
+for (const expected of expectedStrata) {
+  const stratum = c.scope.strata.find(row => row.level === expected.level && row.domain === expected.domain);
+  assert.ok(stratum, `missing stratum ${expected.level}/${expected.domain}`);
+  assert.equal(stratum.population, expected.population, `population drift in ${expected.level}/${expected.domain}`);
+  assert.equal(stratum.quota, expected.quota, `quota drift in ${expected.level}/${expected.domain}`);
+  assert.equal(stratum.questions.length, expected.quota, `selection count drift in ${expected.level}/${expected.domain}`);
+  const key = `${expected.level}/${expected.domain}`;
+  const reranked = [...stratum.questions].sort((a, b) =>
+    sampleRank(c.scope.sampling.seed, key, a).localeCompare(sampleRank(c.scope.sampling.seed, key, b)));
+  assert.deepEqual(stratum.questions, reranked, `selection order is not reproducible for ${key}`);
+  selected.push(...stratum.questions);
+}
+assert.equal(new Set(selected).size, 24, 'sample must contain 24 distinct questions');
+assert.deepEqual(c.scope.questions, selected, 'flattened question matrix differs from strata');
+assert.equal(c.scope.questions.filter(id => id.startsWith('s3')).length, 10, 'sample must contain 10 Secondary 3 questions');
+assert.equal(c.scope.questions.filter(id => id.startsWith('s4')).length, 14, 'sample must contain 14 Secondary 4 questions');
+assert.deepEqual([...c.scope.regression_anchors].sort(), ['s3q02', 's4q06', 's4q17']);
+assert.ok(c.scope.regression_anchors.every(id => c.scope.questions.includes(id)), 'all anchors must be in the frozen sample');
+assert.equal(c.scope.locale, 'en', 'candidate scope is English-only');
 assert.deepEqual(c.scope.personas.map(canonicalPersona).sort(),
-  ['challenger', 'lazy', 'misconception', 'normal'], 'demo persona matrix differs from the authorized four');
-assert.equal(c.scope.required_lessons, 12, '3 questions x 4 personas = 12 lessons');
-ok('scope = 3 authorized questions x 4 personas, English');
+  ['challenger', 'lazy', 'misconception', 'normal'], 'candidate persona matrix differs from the authorized four');
+assert.equal(c.scope.required_lessons, 96, '24 questions x 4 personas = 96 lessons');
+ok('scope = frozen 24-question stratified sample x 4 personas (96 English lessons)');
+
+// Candidate preparation is allowed before qualification so the evidence can be
+// collected against the exact runtime that would later be delivered. The two
+// runtime configuration planes must move together; this is preparation only,
+// never delivery permission.
+const llm = readJson('data/providers/llm.json');
+const ollama = llm.providers.find(p => p.id === 'ollama');
+assert.ok(ollama, 'llm.json must define the ollama provider');
+const manifest = readJson('installer/windows/runtime-manifest.json');
+assert.equal(ollama.defaults.model, manifest.model?.name,
+  `runtime model planes are mixed: llm.json=${ollama.defaults.model}, Windows manifest=${manifest.model?.name}`);
+const candidatePrepared = ollama.defaults.model === c.ollama_model;
+if (candidatePrepared) {
+  assert.ok(ollama.models.some(model => model.id === c.ollama_model),
+    `prepared candidate ${c.ollama_model} must be selectable in llm.json`);
+  assert.equal(manifest.model.expected_digest, c.pin.digest_sha256,
+    'prepared Windows runtime model digest differs from the candidate pin');
+  assert.equal(manifest.model.estimated_download_bytes, c.pin.size_bytes,
+    'prepared Windows runtime model size differs from the candidate pin');
+}
 
 assert.equal(q.profile, 'english_demo', 'candidate qualification must use the explicit English-only profile');
 assert.equal(q.corpus_path, 'data/benchmarks/local-tutor-corpus-en.json', 'candidate qualification must use the inherited English corpus');
@@ -170,6 +226,8 @@ function passedLessons() {
 }
 
 if (q.status === 'QUALIFIED') {
+  assert.equal(candidatePrepared, true,
+    'QUALIFIED candidate must be the aligned llm.json and Windows runtime model');
   // Runtime hashing follows the repository's existing imported-code contract.
   const previousCwd = process.cwd();
   let currentRuntime;
@@ -187,7 +245,8 @@ if (q.status === 'QUALIFIED') {
   const { lessons, passed, failed } = passedLessons();
   const requiredPairs = new Set(c.scope.questions.flatMap(question =>
     c.scope.personas.map(persona => `${question}/${canonicalPersona(persona)}`)));
-  assert.equal(requiredPairs.size, 12, 'scope must contain 12 distinct question/persona cases');
+  assert.equal(requiredPairs.size, c.scope.required_lessons,
+    `scope must contain ${c.scope.required_lessons} distinct question/persona cases`);
   const seen = new Set();
   assert.equal(lessons.length, c.scope.required_lessons,
     `QUALIFIED requires ${c.scope.required_lessons} recorded lessons, found ${lessons.length}`);
@@ -205,18 +264,49 @@ if (q.status === 'QUALIFIED') {
     assert.ok(requiredPairs.has(pair) && !seen.has(pair), `unexpected or duplicated lesson: ${pair}`);
     seen.add(pair);
     assert.equal(transcript.locale, c.scope.locale, 'lesson locale differs from scope');
-    assert.equal(transcript.completed, true, `${pair}: lesson is incomplete`);
+    assert.equal(typeof transcript.completed, 'boolean', `${pair}: lesson completion truth is missing`);
+    assert.ok(Array.isArray(transcript.errors) && transcript.errors.length === 0,
+      `${pair}: errored or unattested lesson cannot qualify`);
     assert.ok(Array.isArray(transcript.turns) && transcript.turns.length > 0, 'lesson has no turns');
+    for (const turn of transcript.turns) {
+      assert.ok(typeof turn.submitted_message === 'string' && turn.submitted_message.trim(),
+        `${pair}: transcript has an empty learner turn`);
+      assert.ok(typeof turn.tutor_response === 'string' && turn.tutor_response.trim(),
+        `${pair}: transcript has an empty tutor turn`);
+      assert.equal(turn.status, 'complete', `${pair}: transcript contains an interrupted turn`);
+      assert.equal(turn.http_status, 200, `${pair}: transcript contains a failed tutor response`);
+    }
+    assert.equal(transcript.status, transcript.completed ? 'completed' : 'incomplete',
+      `${pair}: lesson status does not match completion truth`);
+    assert.ok(/^https?:\/\/127\.0\.0\.1:\d+$/.test(transcript.maestro?.base_url || ''),
+      `${pair}: local MAESTRO base URL attestation is missing`);
+    assert.equal(transcript.maestro?.provider, 'ollama', 'lesson provider differs');
     assert.equal(transcript.maestro?.model, c.ollama_model, 'lesson model differs');
     assert.equal(transcript.maestro?.model_digest, c.pin.digest_sha256, 'lesson digest differs');
     assert.equal(transcript.runtime_sha256, currentRuntime, 'lesson runtime is stale or absent');
     for (const key of ['reasoning_effort', 'tutor_profile']) {
       assert.equal(transcript.maestro?.[key], c.inference_settings[key], `lesson ${key} differs`);
     }
+    assert.deepEqual(transcript.maestro?.auth,
+      { supplied: true, source: 'environment', persisted: false },
+      `${pair}: authenticated Tutor configuration attestation differs`);
     const cartridgeFile = evidencePath(transcript.cartridge?.path);
     assert.equal(transcript.cartridge?.sha256, sha256(cartridgeFile), 'lesson cartridge is stale');
     const cartridge = JSON.parse(readFileSync(cartridgeFile, 'utf8'));
     assert.equal(cartridge.cartridge_id || cartridge.id, transcript.question_id, 'lesson cartridge identity differs');
+    const tutorExportFile = evidencePath(lesson.tutor_export);
+    const tutorExportHash = sha256(tutorExportFile);
+    assert.equal(lesson.tutor_export_sha256, tutorExportHash, 'Tutor export content hash changed');
+    const tutorExport = JSON.parse(readFileSync(tutorExportFile, 'utf8'));
+    assert.equal(tutorExport.status, 200, 'authenticated Tutor export did not return HTTP 200');
+    assert.equal(tutorExport.body?.schema, 'maestro-session-insight-v1', 'Tutor export schema differs');
+    assert.equal(tutorExport.body?.session_id, transcript.session_id, 'Tutor export belongs to another session');
+    assert.equal(tutorExport.body?.cartridge_id, transcript.question_id, 'Tutor export belongs to another cartridge');
+    assert.equal(tutorExport.body?.session_complete, transcript.completed, 'Tutor export session completion differs');
+    assert.equal(tutorExport.body?.analytics?.mastery?.completed, transcript.completed,
+      'Tutor analytics completion differs from transcript');
+    assert.equal(tutorExport.body?.mastery_summary?.completed, transcript.completed,
+      'Tutor mastery summary completion differs from transcript');
     const assessmentFile = evidencePath(lesson.assessment_file);
     assert.equal(lesson.assessment_sha256, sha256(assessmentFile), 'assessment content hash changed');
     const assessment = JSON.parse(readFileSync(assessmentFile, 'utf8'));
@@ -226,25 +316,36 @@ if (q.status === 'QUALIFIED') {
     assert.equal(canonicalPersona(assessment.persona), canonicalPersona(transcript.persona), 'assessment persona differs');
     assert.equal(assessment.assessor?.fresh_session, true, 'assessment independence not recorded');
     assert.equal(assessment.assessor?.given_expected_verdict, false, 'assessor was supplied an expected verdict');
+    assert.equal(assessment.tutor_export_sha256, tutorExportHash, 'assessment reviewed a different Tutor export');
+    assert.equal(assessment.tutor_reporting_reviewed, true, 'independent Tutor reporting review is missing');
+    assert.equal(assessment.tutor_reporting_accurate, true, 'independent assessment did not accept Tutor reporting');
+    if (transcript.completed) {
+      assert.equal(assessment.lesson_outcome, 'PASS_COMPLETED', 'completed lesson outcome was not explicitly accepted');
+    } else {
+      assert.equal(assessment.lesson_outcome, 'PASS_LEARNER_STOP',
+        'incomplete graph requires explicit learner-stop acceptance');
+      assert.equal(assessment.learner_stop_reviewed, true, 'learner stop was not independently reviewed');
+      assert.equal(assessment.learner_stop_accepted, true, 'independent assessment did not accept the learner stop');
+    }
   }
   ok(`qualified: ${verified.length} content-verified artifact(s), ${passed.length}/${lessons.length} lessons passed`);
 } else {
-  // Not qualified: the candidate must not be in the shipping plane anywhere.
+  assert.ok(['NOT_RUN', 'IN_DEVELOPMENT'].includes(String(q.status).toUpperCase()),
+    `unqualified candidate status must be NOT_RUN or IN_DEVELOPMENT, found ${q.status}`);
   assert.equal(q.blocks_publishing, true,
     'an unqualified candidate must record blocks_publishing:true');
-  const llm = readJson('data/providers/llm.json');
-  const ollama = llm.providers.find(p => p.id === 'ollama');
-  assert.notEqual(ollama.defaults.model, c.ollama_model,
-    `unqualified candidate ${c.ollama_model} must not be the llm.json default`);
-  const manifest = readJson('installer/windows/runtime-manifest.json');
-  assert.notEqual(manifest.model.name, c.ollama_model,
-    `unqualified candidate ${c.ollama_model} must not be in the Windows runtime manifest`);
   assert.equal(artifacts.length, Number(q.release_artifacts),
     `release_artifacts says ${q.release_artifacts} but found ${artifacts.length} on disk`);
   // A FAIL or ERROR core gate must never be treated as progress toward shipping.
   assert.ok(!['PASS'].includes(String(q.core_gate).toUpperCase()) || q.blocks_publishing,
     'a PASS core gate on an unqualified candidate must still block publishing');
-  ok(`unqualified (${q.status}, core_gate=${q.core_gate}) and correctly absent from the shipping plane`);
+  if (candidatePrepared) {
+    assert.equal(q.status, 'IN_DEVELOPMENT',
+      'prepared candidate configuration requires qualification.status=IN_DEVELOPMENT');
+    ok(`prepared for qualification (${q.status}, core_gate=${q.core_gate}); publishing remains blocked`);
+  } else {
+    ok(`unqualified (${q.status}, core_gate=${q.core_gate}) and not configured as the candidate runtime`);
+  }
   const { passed } = passedLessons();
   ok(`lessons ${passed.length} passed / ${c.scope.required_lessons} required — publishing blocked`);
 }

@@ -100,13 +100,19 @@ function contradictoryMessage(_cartridge, locale) {
 
 function alternativeEvidence(cartridge, conceptId, locale, canonical) {
   const concept = cartridge.concepts[conceptId];
-  const candidates = pickArray(concept.evidence_keywords, locale).value;
-  const alternative = candidates.find(sample => (
-    String(sample).trim() !== String(canonical).trim()
-    && conceptHasEvidence(concept, String(sample), locale, { cart: cartridge, conceptId })
-  ));
+  const explanation = String(concept?.formula_explanation?.[locale] || concept?.formula_explanation?.en || '');
+  const candidates = [...new Set([
+    ...pickArray(concept.evidence_keywords, locale).value,
+    explanation,
+    ...explanation.split(/\r?\n/),
+  ].map(sample => String(sample || '').trim()).filter(Boolean))];
+  const alternative = candidates.find(sample => {
+    if (sample === String(canonical).trim()
+      || !conceptHasEvidence(concept, sample, locale, { cart: cartridge, conceptId })) return false;
+    return applyMessage(cartridge, sample, locale).delta >= 1;
+  });
   assert.ok(alternative, `${cartridge.question_id}:${conceptId}:${locale} lacks alternative evidence`);
-  return String(alternative);
+  return alternative;
 }
 
 function selectScenarioRows(l2) {

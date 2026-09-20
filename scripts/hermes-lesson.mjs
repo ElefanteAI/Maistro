@@ -16,12 +16,14 @@ import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 import {
+  acquireHermesRunLock,
   BASE,
   CARTS,
   HERMES_MODEL,
   OLLAMA_BASE,
   REPO_ROOT,
   hermesOnce,
+  claimHermesRunAuthorization,
   loadCandidatePin,
   normalizeDigest,
   normalizePersona,
@@ -250,7 +252,11 @@ function identityFrom(preflight, pin, expectedRuntime, questionId) {
   };
 }
 
-function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, cartRaw, pin, expectedRuntime, clock }) {
+export function hermesLessonHarnessSha256() {
+  return sha256(Buffer.concat([readFileSync(CONFIG_FILE), Buffer.from([0]), readFileSync(THIS_FILE)]));
+}
+
+function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, cartRaw, pin, expectedRuntime, runAuthorization, clock }) {
   const startedAt = nowIso(clock);
   const cartPath = resolveRepoPath(CARTS[questionId]);
   const runnerFiles = [THIS_FILE, CONFIG_FILE];
@@ -298,6 +304,7 @@ function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, ca
       reasoning_effort: pin.reasoning_effort,
       tutor_profile: pin.tutor_profile,
     },
+    run_authorization: runAuthorization,
     runner: {
       files_sha256: Object.fromEntries(runnerFiles.map(file => [relativeRepoPath(file), sha256(readFileSync(file))])),
       max_turns: maxTurns,
@@ -356,7 +363,23 @@ export async function runLesson(options, deps = {}) {
   const outputDir = resolve(options.outputDir || resolveRepoPath('data/benchmarks/lessons'));
   const stamp = nowIso(clock).replace(/[:.]/g, '-');
   const outputPath = resolve(options.outputPath || resolve(outputDir, `${questionId}_${personaInfo.canonical}_${stamp}.json`));
-  const record = initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, cartRaw, pin, expectedRuntime, clock });
+  // Claim before any checkpoint, MAESTRO request, or Hermes provider call. The
+  // claim is deliberately not rolled back after failure: an attempted live run
+  // consumes its predeclared budget and cannot be rerun until explicitly reset
+  // by a new authorization decision.
+  const runAuthorization = (deps.claimRunAuthorization || claimHermesRunAuthorization)({
+    questionId,
+    persona: personaInfo.canonical,
+    expectedRuntimeSha256: expectedRuntime,
+    expectedHarnessSha256: hermesLessonHarnessSha256(),
+    expectedCartridgeSha256: sha256(cartRaw),
+    candidateSourceSha256: pin.source_sha256,
+    outputPath,
+    authorizationPath: options.authorizationPath,
+  });
+  const record = initialRecord({
+    questionId, personaInfo, maxTurns, outputPath, cart, cartRaw, pin, expectedRuntime, runAuthorization, clock,
+  });
   const token = options.token ?? process.env.MAESTRO_TUTOR_TOKEN ?? '';
   const base = options.baseUrl || BASE;
   const ollamaBase = options.ollamaBaseUrl || pin.ollama_base_url || OLLAMA_BASE;
@@ -561,10 +584,12 @@ export async function runLesson(options, deps = {}) {
 export async function main(argv = process.argv.slice(2)) {
   const [questionId, persona, maxTurnsArg] = argv;
   if (!CARTS[questionId] || !normalizePersona(persona)) {
-    console.error(`usage: node scripts/hermes-lesson.mjs <${Object.keys(CARTS).join('|')}> <normal|lazy|challenger|misconception|steady|low_engagement> [maxTurns]`);
+    console.error('usage: node scripts/hermes-lesson.mjs <discovered-question-id> <normal|lazy|challenger|misconception|steady|low_engagement> [maxTurns]');
     return 2;
   }
+  let releaseRunLock = null;
   try {
+    releaseRunLock = acquireHermesRunLock();
     const { record, outputPath } = await runLesson({ questionId, persona, maxTurns: Number(maxTurnsArg || 14) });
     console.log(`${record.status}: lit ${record.concepts_lit}/${record.state.total_concepts}, turns ${record.turn_count}`);
     console.log(`saved: ${relativeRepoPath(outputPath)}`);
@@ -576,6 +601,8 @@ export async function main(argv = process.argv.slice(2)) {
   } catch (error) {
     console.error(error?.stack || error?.message || String(error));
     return 1;
+  } finally {
+    if (releaseRunLock) releaseRunLock();
   }
 }
 

@@ -1,0 +1,42 @@
+{
+  "schema": "maestro-diagnostic-review-v1",
+  "purpose": "diagnostic",
+  "qualification": false,
+  "reviewed_at": "2026-09-20",
+  "runtime_sha256": "32a2bfb9ffb48b6294d01a21fe467302796a08d8521b19641fd09619a8895ce8",
+  "reviewers": [
+    "root orchestrator: full transcript and authenticated Tutor export",
+    "package_readiness Luna: independent transcript review"
+  ],
+  "criteria": [
+    "source-correct mathematics",
+    "recognition of demonstrated work",
+    "useful relevant teaching and recovery",
+    "truthful demonstrated/assisted/unresolved Tutor report"
+  ],
+  "cases": [
+    {
+      "question": "s3q02",
+      "persona": "normal",
+      "transcript": "s3q02_normal.json",
+      "transcript_sha256": "f8662c64a985988c089c283106529d74d0dee72af8d31f268357b3e3433e2932",
+      "tutor_export": "s3q02_normal.tutor.json",
+      "tutor_sha256": "b925bd42f7d8e2ae2081f7efda4da89a2ad64975165738a1c9d6d18608dc6da4",
+      "verdict": "PASS_DIAGNOSTIC",
+      "evidence": "T1 independently correct square expansions retained; relevant multiplication scaffold. T2 correct distribution and option B close lesson. Tutor distinguishes pre-support T1 evidence from assisted multiplication at T2. Two turns, 9/9. No qualification claim."
+    },
+    {
+      "question": "s4q02",
+      "persona": "misconception",
+      "transcript": "s4q02_misconception.json",
+      "transcript_sha256": "3c81e8934a3d74cf5efc9359501e685144a3d4900cf82cd140d5702f91b27e71",
+      "tutor_export": "s4q02_misconception.tutor.json",
+      "tutor_sha256": "491633a8d98727ca17fd56b31916b0b852d9eb96cad097f9190e799e3495d386",
+      "verdict": "FAIL_CRITICAL",
+      "evidence": "T1 signed inputs and wrong order 3,1,2 received magnitude and ordering mastery. Tutor report then falsely represented learning. Later correction/limitation alternated through 12 incomplete turns.",
+      "first_violated_contract": "Keyword evidence accepted for undeclared mathematical collection relationships.",
+      "falsified_hypothesis": "No declared misconception trigger actually matched T1; widening matched-trigger veto alone would not fix this.",
+      "repair": "Shared numeric_collection capability plus source-grounded declarations; no per-question engine branch. Deterministic regression, negative control and arbitrary-values transfer pass; new live diagnostic pending."
+    }
+  ]
+}

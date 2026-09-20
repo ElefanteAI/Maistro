@@ -4,8 +4,7 @@ import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
-process.env.HERMES_ALL_QUESTIONS = '1';
-const { CARTS, sha256, BASE, HERMES_MODEL, loadCandidatePin } = await import('./hermes-config.mjs');
+const { acquireHermesRunLock, CARTS, sha256, BASE, HERMES_MODEL, loadCandidatePin } = await import('./hermes-config.mjs');
 const { runLesson } = await import('./hermes-lesson.mjs');
 const self = fileURLToPath(import.meta.url);
 const now = () => new Date().toISOString();
@@ -16,20 +15,25 @@ function save(file, value) {
 }
 if (process.argv[2] === '--worker') {
   const [questionId, persona, outputPath] = process.argv.slice(3);
-  const {record} = await runLesson({questionId,persona,maxTurns:12,outputPath});
+  const releaseRunLock=acquireHermesRunLock();
   try {
-    const url = new URL('/api/session/export',BASE);
-    url.search = new URLSearchParams({session_id:record.session_id,cartridge_id:record.cartridge_id,locale:'en'});
-    const response = await fetch(url,{headers:{'X-Maestro-Tutor-Token':process.env.MAESTRO_TUTOR_TOKEN || ''},signal:AbortSignal.timeout(15000)});
-    save(outputPath.replace(/\.json$/,'.tutor.json'),{at:now(),status:response.status,body:await response.json()});
-  } catch(error) { save(outputPath.replace(/\.json$/,'.tutor.json'),{at:now(),error:String(error)}); }
-  console.log(JSON.stringify({status:record.status,completed:record.completed,turns:record.turns.length}));
+    const {record} = await runLesson({questionId,persona,maxTurns:12,outputPath});
+    try {
+      const url = new URL('/api/session/export',BASE);
+      url.search = new URLSearchParams({session_id:record.session_id,cartridge_id:record.cartridge_id,locale:'en'});
+      const response = await fetch(url,{headers:{'X-Maestro-Tutor-Token':process.env.MAESTRO_TUTOR_TOKEN || ''},signal:AbortSignal.timeout(15000)});
+      save(outputPath.replace(/\.json$/,'.tutor.json'),{at:now(),status:response.status,body:await response.json()});
+    } catch(error) { save(outputPath.replace(/\.json$/,'.tutor.json'),{at:now(),error:String(error)}); }
+    console.log(JSON.stringify({status:record.status,completed:record.completed,turns:record.turns.length}));
+  } finally { releaseRunLock(); }
 } else {
+  if(!process.env.MAESTRO_HERMES_RUN_AUTHORIZATION)throw new Error('MAESTRO_HERMES_RUN_AUTHORIZATION is required before a bank recording');
   const dir = path.resolve(process.argv[2] || `data/benchmarks/bank-recordings/${now().replace(/[:.]/g,'-')}`);
   const manifestPath=path.join(dir,'progress.json');
   const personas=['normal','low_engagement','challenger','misconception'];
   const selectionArg=process.argv.find(value=>value.startsWith('--questions='));
-  const questionIds=selectionArg?selectionArg.slice('--questions='.length).split(','):Object.keys(CARTS).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+  if(!selectionArg)throw new Error('Explicit --questions selection is required; whole-bank inference is never the default');
+  const questionIds=selectionArg.slice('--questions='.length).split(',');
   if(!questionIds.length || new Set(questionIds).size!==questionIds.length || questionIds.some(id=>!CARTS[id]))throw new Error('Invalid or duplicated question selection');
   const frozenCartridges=Object.fromEntries(Object.entries(CARTS).map(([id,file])=>[id,{path:file,sha256:sha256(fs.readFileSync(file)),version:JSON.parse(fs.readFileSync(file)).cartridge_version}]));
   const harnessHash=()=>sha256(['scripts/hermes-config.mjs','scripts/hermes-lesson.mjs','scripts/hermes-bank-record.mjs'].map(f=>fs.readFileSync(f,'utf8')).join('\0'));

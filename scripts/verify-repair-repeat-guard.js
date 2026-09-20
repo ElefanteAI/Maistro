@@ -16,13 +16,82 @@
  *   3. structural — the repair acceptance branch is gated by the repeat check
  *   4. structural — the rejected repair is recorded as a guard failure
  *   5. structural — the shared emission choke point screens every delivery path
- *   6. positive — the last-resort rephrase defeats the fingerprint yet keeps the question
+ *   6. boundary — progress starts a new task without falling back across that boundary
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isRepeatedTutorReply, wouldExceedTutorReplyRepeatLimit } from '../lib/scaffold-escalation.js';
+import { ineffectiveRepeatReason, isRepeatedTutorReply, messageRequestsRecap, wouldExceedTutorReplyRepeatLimit } from '../lib/scaffold-escalation.js';
+
+// ── Both sides of the A → B → A fix (same unresolved teaching task) ─────────────
+// NEGATIVE: an alternation must be caught. Saved s4q02 evidence: the same paragraph
+// shipped for eight turns because it was only compared with the immediately previous reply.
+{
+  const paragraph = 'Weakest to strongest means smallest |r| to largest |r|. Let\'s settle "Orders by strength": what order do you get with that rule?';
+  const limitation = 'I do not have further verified support to offer for "Identify answer". Which rule do you want to apply here?';
+  const alternating = {
+    history: [{ role: 'assistant', content: paragraph }, { role: 'assistant', content: limitation }],
+    analytics: { events: [] },
+  };
+  assert.equal(isRepeatedTutorReply(alternating, paragraph), true,
+    'REGRESSION: A -> B -> A must be detected as a repeat within the same unresolved task');
+  assert.notEqual(ineffectiveRepeatReason(alternating, paragraph), null,
+    'the alternation must return a repeat reason (exact classification is not pinned)');
+  console.log('OK negative: A -> B -> A alternation is detected as a repeat');
+}
+
+// POSITIVE 1: repetition is legitimate after new evidence (progress restarts the task).
+{
+  const paragraph = 'Weakest to strongest means smallest |r| to largest |r|. What order do you get with that rule?';
+  const afterProgress = {
+    history: [
+      { role: 'assistant', content: paragraph },
+      { role: 'learner', content: 'I used the absolute values.' },
+      { role: 'assistant', content: 'Good, the absolution values are 0.56, 0.52 and 0.88.' },
+      { role: 'learner', content: 'So the order is 2, 1, 3.' },
+      { role: 'assistant', content: 'Which letter matches that order?' },
+    ],
+    analytics: { events: [{ type: 'concept_lit', concept_id: 'orders_by_strength', turn: 2 }] },
+  };
+  assert.equal(isRepeatedTutorReply(afterProgress, paragraph), false,
+    'the same ask from before new evidence must not count as a repeat after progress');
+  assert.equal(ineffectiveRepeatReason(afterProgress, paragraph), null,
+    'progress must clear the repeat check');
+  console.log('OK positive: legitimate repetition after new evidence is preserved');
+}
+
+// POSITIVE 2: an explicit recap request allows the same explanation again.
+{
+  const explanation = 'Absolute value means ignoring the sign: |-0.88| = 0.88.';
+  const recap = {
+    history: [{ role: 'assistant', content: explanation }],
+    analytics: { events: [] },
+  };
+  assert.equal(messageRequestsRecap('Could you say that again please?'), true,
+    'a recap request must be recognized');
+  assert.equal(ineffectiveRepeatReason(recap, explanation, { recapRequested: messageRequestsRecap('Could you say that again please?') }), null,
+    'an explicit recap request must clear the repeat check');
+  assert.equal(ineffectiveRepeatReason(recap, explanation, {}), 'verbatim_repeat',
+    'without a recap request the same explanation is still a repeat');
+  console.log('OK positive: explicit recap requests allow repetition, silent repeats do not');
+}
+
+// POSITIVE 3: a progress event for the current, not-yet-recorded learner turn creates an
+// empty new-task scope. The old fallback incorrectly compared against the previous task.
+{
+  const priorTaskReply = 'Which distribution is strongest?';
+  const boundary = {
+    history: [{ role: 'assistant', content: priorTaskReply }],
+    analytics: { events: [{ type: 'concept_lit', concept_id: 'orders_by_strength', turn: 1 }] },
+  };
+  assert.equal(isRepeatedTutorReply(boundary, priorTaskReply), false,
+    'a pre-progress reply must not cross into the newly unlocked task');
+  assert.equal(ineffectiveRepeatReason(boundary, priorTaskReply), null,
+    'an empty post-progress task scope must not fall back across the boundary');
+  console.log('OK positive: repeat recovery stays inside the post-progress task boundary');
+}
+
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const source = readFileSync(join(root, 'lib/session-orchestrator.js'), 'utf8');
@@ -77,7 +146,10 @@ assert.ok(repairBlock.includes('repeated_ineffective_tutor_request'), 'rejected 
 //    checks below therefore require the stronger predicate, and require that the
 //    last-resort substitute changes scaffold DEPTH rather than only wording.
 assert.ok(
-  /const repeatReason = allLit \? null : ineffectiveRepeatReason\(session, visibleReply, repeatContext\);/.test(source),
+  // The flag was renamed `allLit` -> `lessonComplete` after this check was written; the
+  // progress-aware screen it guards is unchanged. Accept either name so the check tests
+  // behaviour rather than a stale identifier (baseline: pre-existing red on d5010e7).
+  /const repeatReason = (?:allLit|lessonComplete) \? null : ineffectiveRepeatReason\(session, visibleReply, repeatContext\);/.test(source),
   'prepareVisibleReply must screen the final visible reply with the progress-aware repeat check',
 );
 const prepare = source.slice(source.indexOf('export function prepareVisibleReply'), source.indexOf('export async function prepareReplyWithRecovery'));

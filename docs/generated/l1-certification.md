@@ -43,7 +43,7 @@
 | s4q14 | 8 | 16/16 | 16/16 | 16/16 | 3 | 0 | The final answer is 999999. | PASS |
 | s4q15 | 6 | 12/12 | 12/12 | 12/12 | 1 | 0 | Option B is the answer. | PASS |
 | s4q16 | 7 | 14/14 | 14/14 | 14/14 | 1 | 0 | The final answer is 999999. | PASS |
-| s4q17 | 9 | 18/18 | 18/18 | 18/18 | 6 | 0 | The final answer is 999999. | PASS |
+| s4q17 | 9 | 18/18 | 18/18 | 18/18 | 7 | 0 | The final answer is 999999. | PASS |
 | s4q18 | 9 | 18/18 | 18/18 | 18/18 | 7 | 0 | The final answer is 999999. | PASS |
 | s4q19 | 7 | 14/14 | 14/14 | 14/14 | 2 | 0 | The final answer is 999999. | PASS |
 | s4q20 | 7 | 14/14 | 14/14 | 14/14 | 0 | 0 | The final answer is 999999. | PASS |

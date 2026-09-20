@@ -1,17 +1,23 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { runLesson, learnerDiagramContext } from './hermes-lesson.mjs';
 import { assessLesson } from './hermes-assess.mjs';
 import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
-import { normalizePersona } from './hermes-config.mjs';
+import {
+  acquireHermesRunLock,
+  claimHermesRunAuthorization,
+  normalizePersona,
+} from './hermes-config.mjs';
 
 const MODEL = 'gemma4:e2b-it-qat';
 const DIGEST = '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c';
 const RUNTIME = 'a'.repeat(64);
 const testRoot = mkdtempSync(join(tmpdir(), 'maestro-hermes-harness-'));
+mkdirSync(resolve('tmp'), { recursive: true });
+const authorizationRoot = mkdtempSync(resolve('tmp/maestro-hermes-authorization-'));
 let checks = 0;
 
 function ok(condition, message) {
@@ -130,6 +136,74 @@ function fakeHermes(text) {
 
 try {
   const exactLearner = '"line one\nline two\nline three\nline four\nline five\n16x² − 8x + 1"';
+  await assert.rejects(
+    runLesson({ questionId: 's3q02', persona: 'normal', maxTurns: 1,
+      outputPath: join(testRoot, 'unauthorized.json') }, { pin, expectedRuntimeSha256: RUNTIME }),
+    /MAESTRO_HERMES_RUN_AUTHORIZATION is required/,
+  );
+  checks += 1;
+
+  const authorizationClaims = [];
+  const claimRunAuthorization = ({ questionId, persona, outputPath: authorizedOutput }) => {
+    const receipt = {
+      manifest_path: 'injected-test-authorization.json',
+      manifest_sha256: 'c'.repeat(64),
+      approved_by: 'verify-hermes-harness',
+      decision: 'offline injected test only',
+      expires_at: '2099-01-01T00:00:00.000Z',
+      claim: { question: questionId, persona, output_file: authorizedOutput, attempt: 1, max_attempts: 1 },
+    };
+    authorizationClaims.push(receipt);
+    return receipt;
+  };
+  const authorizationDir = authorizationRoot;
+  const authorizationPath = join(authorizationDir, 'manifest.json');
+  const realAuthorization = {
+    schema: 'maestro-hermes-run-authorization-v1',
+    status: 'ACTIVE',
+    approved_by: 'verify-hermes-harness',
+    decision: 'exercise atomic attempt limits without provider use',
+    expires_at: '2099-01-01T00:00:00.000Z',
+    runtime_sha256: RUNTIME,
+    harness_sha256: 'e'.repeat(64),
+    candidate_source_sha256: pin.source_sha256,
+    cases: [{ question: 's3q02', persona: 'normal', cartridge_sha256: 'd'.repeat(64), max_attempts: 1 }],
+  };
+  writeFileSync(authorizationPath, JSON.stringify(realAuthorization));
+  const realClaim = claimHermesRunAuthorization({
+    questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
+    expectedHarnessSha256: 'e'.repeat(64),
+    expectedCartridgeSha256: 'd'.repeat(64), candidateSourceSha256: pin.source_sha256,
+    outputPath: join(authorizationDir, 'lesson.json'),
+    authorizationPath, now: () => new Date('2026-09-19T00:00:00.000Z'),
+  });
+  equal(realClaim.claim.attempt, 1, 'first authorized attempt is claimed');
+  assert.throws(() => claimHermesRunAuthorization({
+    questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
+    expectedHarnessSha256: 'e'.repeat(64),
+    expectedCartridgeSha256: 'd'.repeat(64), candidateSourceSha256: pin.source_sha256,
+    outputPath: join(authorizationDir, 'lesson-2.json'),
+    authorizationPath, now: () => new Date('2026-09-19T00:01:00.000Z'),
+  }), /attempt budget exhausted/);
+  checks += 1;
+  realAuthorization.decision = 'mutated after claim';
+  writeFileSync(authorizationPath, JSON.stringify(realAuthorization));
+  assert.throws(() => claimHermesRunAuthorization({
+    questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
+    expectedHarnessSha256: 'e'.repeat(64),
+    expectedCartridgeSha256: 'd'.repeat(64), candidateSourceSha256: pin.source_sha256,
+    outputPath: join(authorizationDir, 'lesson-3.json'),
+    authorizationPath, now: () => new Date('2026-09-19T00:02:00.000Z'),
+  }), /manifest changed after its first claim/);
+  checks += 1;
+
+  const liveLockPath = join(testRoot, 'live.lock');
+  const releaseLiveLock = acquireHermesRunLock(liveLockPath);
+  assert.throws(() => acquireHermesRunLock(liveLockPath), /another Hermes lesson is active/);
+  checks += 1;
+  releaseLiveLock();
+  equal(rmSync(liveLockPath, { force: true }), undefined, 'live-run lock releases cleanly');
+
   const live = successfulFetch();
   const checkpoints = [];
   const outputPath = join(testRoot, 'lesson.json');
@@ -144,6 +218,7 @@ try {
   }, {
     pin,
     expectedRuntimeSha256: RUNTIME,
+    claimRunAuthorization,
     fetchImpl: live.fn,
     hermesOnce: fakeHermes(exactLearner),
     retryDelay: async () => {},
@@ -151,6 +226,8 @@ try {
   });
 
   equal(record.status, 'completed', 'injected lesson completes');
+  equal(record.run_authorization.approved_by, 'verify-hermes-harness', 'authorization receipt is preserved in the lesson');
+  equal(authorizationClaims.length, 1, 'one authorization claim precedes the lesson');
   equal(record.state.active_step_id, null, 'an explicit completed active-step null must not revive the previous step');
   equal(record.persona, 'normal', 'steady alias maps to canonical normal');
   equal(record.persona_legacy_alias, 'steady', 'normal preserves steady legacy ID');
@@ -199,6 +276,7 @@ try {
   }, {
     pin,
     expectedRuntimeSha256: RUNTIME,
+    claimRunAuthorization,
     fetchImpl: mismatchFetch.fn,
     hermesOnce: () => { mismatchHermesCalls += 1; return fakeHermes('no')(); },
   });
@@ -216,7 +294,7 @@ try {
     const result = await runLesson({ questionId: 's3q02', persona: 'normal', maxTurns: 1,
       outputPath: join(testRoot, `settings-${settings.tutor_profile}-${settings.reasoning_effort}.json`),
       baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
-    }, { pin, expectedRuntimeSha256: RUNTIME, fetchImpl: configured.fn,
+    }, { pin, expectedRuntimeSha256: RUNTIME, claimRunAuthorization, fetchImpl: configured.fn,
       hermesOnce: fakeHermes(exactLearner), retryDelay: async () => {} });
     equal(result.record.model_identity.configuration_attested, shouldMatch, 'resolved request configuration matches only the pin');
     equal(configured.calls.some(call => call.url.endsWith('/api/start')), shouldMatch,
@@ -232,6 +310,7 @@ try {
     }, {
       pin,
       expectedRuntimeSha256: RUNTIME,
+      claimRunAuthorization,
       fetchImpl: interruptFetch.fn,
       hermesOnce: fakeHermes(exactLearner),
       onCheckpoint: snapshot => {
@@ -317,5 +396,10 @@ BLOCKING: NONE`;
   const resolvedRoot = resolve(testRoot);
   if (resolvedRoot.startsWith(resolve(tmpdir())) && basename(resolvedRoot).startsWith('maestro-hermes-harness-')) {
     rmSync(resolvedRoot, { recursive: true, force: true });
+  }
+  const resolvedAuthorizationRoot = resolve(authorizationRoot);
+  if (resolvedAuthorizationRoot.startsWith(resolve('tmp'))
+    && basename(resolvedAuthorizationRoot).startsWith('maestro-hermes-authorization-')) {
+    rmSync(resolvedAuthorizationRoot, { recursive: true, force: true });
   }
 }

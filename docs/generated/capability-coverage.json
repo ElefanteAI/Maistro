@@ -3,8 +3,8 @@
     "cartridges": 47,
     "concepts": 312,
     "deterministic_covered": 312,
-    "structured_or_answer_covered": 156,
-    "justified_language_manual": 156,
+    "structured_or_answer_covered": 161,
+    "justified_language_manual": 151,
     "unsupported": 0,
     "behavioral_status": "pending_individual_certification"
   },
@@ -3877,20 +3877,21 @@
     {
       "cartridge": "s4q02",
       "concept_id": "understands_correlation_strength",
-      "mathematical_capability": "language_manual: Statistics — Correlation coefficient",
+      "mathematical_capability": "numeric_collection",
       "evidence_validators": [
+        "structural:numeric_collection",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "absolute value",
-        "fr": "valeur absolue"
+        "en": "Weakest to strongest: 2, 1, 3.",
+        "fr": "Ordre du plus faible au plus fort : 2, 1, 3."
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard",
@@ -3899,25 +3900,26 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s4q02",
       "concept_id": "computes_absolute_values",
-      "mathematical_capability": "language_manual: Statistics — Correlation coefficient",
+      "mathematical_capability": "numeric_collection",
       "evidence_validators": [
+        "structural:numeric_collection",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "0.56",
-        "fr": "0,56"
+        "en": "absolute values: 0.56, 0.52, 0.88",
+        "fr": "valeurs absolues : 0,56, 0,52, 0,88"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard",
@@ -3926,13 +3928,14 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s4q02",
       "concept_id": "orders_by_strength",
-      "mathematical_capability": "language_manual: Statistics — Correlation coefficient",
+      "mathematical_capability": "numeric_collection",
       "evidence_validators": [
+        "structural:numeric_collection",
         "keywords"
       ],
       "positive_evidence": {
@@ -3944,7 +3947,7 @@
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
@@ -3953,7 +3956,7 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s4q02",
@@ -4425,8 +4428,9 @@
     {
       "cartridge": "s4q06",
       "concept_id": "substitutes_values",
-      "mathematical_capability": "language_manual: Trigonometry — Sine law, Hero's formula, trig area formula",
+      "mathematical_capability": "trigonometric_relationship",
       "evidence_validators": [
+        "proportion:sine_law",
         "keywords"
       ],
       "positive_evidence": {
@@ -4438,7 +4442,7 @@
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard",
@@ -4447,7 +4451,7 @@
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s4q06",
@@ -4486,8 +4490,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "49",
-        "fr": "49"
+        "en": "A = 49 degrees",
+        "fr": "A = 49 degrés"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6257,8 +6261,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "70.43",
-        "fr": "70,43"
+        "en": "BC = 70.45",
+        "fr": "BC = 70,45"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6287,8 +6291,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "49.33",
-        "fr": "49,33"
+        "en": "AB = 49.33",
+        "fr": "AB = 49,33"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6365,29 +6369,30 @@
     {
       "cartridge": "s4q17",
       "concept_id": "finds_angle_d",
-      "mathematical_capability": "language_manual: Trigonometry — Ratios, sine law, cosine law",
+      "mathematical_capability": "numeric_identity",
       "evidence_validators": [
+        "numeric",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "28.4",
-        "fr": "28,4"
+        "en": "D = 28.54 degrees",
+        "fr": "D = 28,54 degrés"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
+      "equivalent_form_behavior": "numeric_normalization",
+      "boundary_behavior": "numeric_tolerance",
+      "tolerance_behavior": "28.54 +/- 0.5",
       "reply_guard": "shared_claim_guard+prompt_boundary+misconception_correction",
       "dependent_concepts": [
         "finds_bd"
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s4q17",
@@ -6420,23 +6425,24 @@
     {
       "cartridge": "s4q17",
       "concept_id": "finds_height",
-      "mathematical_capability": "numeric_identity",
+      "mathematical_capability": "trigonometric_relationship",
       "evidence_validators": [
+        "proportion:trig_ratio",
         "numeric",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "21.75",
-        "fr": "21,75"
+        "en": "h = 20.68 cm",
+        "fr": "h = 20,68 cm"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "numeric_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "21.75 +/- 0.3",
+      "tolerance_behavior": "20.68 +/- 0.3",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [
         "computes_area"
@@ -6454,8 +6460,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "1744",
-        "fr": "1744"
+        "en": "area = 1659.15 cm²",
+        "fr": "aire = 1 659,15 cm²"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6464,7 +6470,7 @@
       "contradiction_behavior": "misconception_guard",
       "equivalent_form_behavior": "numeric_normalization",
       "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "1744.99 +/- 15",
+      "tolerance_behavior": "1659.15 +/- 10",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [],
       "deterministic_coverage": "covered",

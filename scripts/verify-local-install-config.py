@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import sys
 import tempfile
@@ -36,8 +37,13 @@ def without_provider_overrides():
 
 install = load_module("maestro_install_contract", ROOT / "install.py")
 start = load_module("maestro_start_contract", ROOT / "start.py")
+provider_catalog = json.loads((ROOT / "data" / "providers" / "llm.json").read_text(encoding="utf-8"))
+providers = {provider["id"]: provider for provider in provider_catalog["providers"]}
+expected_local_model = providers["ollama"]["defaults"]["model"]
+windows_runtime = json.loads((ROOT / "installer" / "windows" / "runtime-manifest.json").read_text(encoding="utf-8"))
 
-assert start.DEFAULT_OLLAMA_MODEL == "gemma3n:e2b"
+assert start.DEFAULT_OLLAMA_MODEL == expected_local_model
+assert windows_runtime["model"]["name"] == expected_local_model
 
 owner_url = start.launch_url(
     3001,
@@ -65,7 +71,7 @@ with tempfile.TemporaryDirectory(prefix="maestro-local-install-") as temp_dir:
         clean_config, clean_source = install.resolve_install_config()
     assert clean_source == "default local mode"
     assert clean_config["DEFAULT_PROVIDER"] == "ollama"
-    assert clean_config["OLLAMA_MODEL"] == "gemma3n:e2b"
+    assert clean_config["OLLAMA_MODEL"] == expected_local_model
 
     env_path.write_text(
         "DEFAULT_PROVIDER=ollama\n"

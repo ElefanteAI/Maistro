@@ -4,12 +4,12 @@
 
 - Passed: 47/47
 - Replay executions: 188
-- Canonical transcript turns: 590
+- Canonical transcript turns: 588
 - Stale canonical turns: 0
 - Active/evidence mismatches: 0
 - Minimum concepts per turn: 1
-- Wrong-claim advancement probes blocked: 434
-- Corrective evidence routing probes accepted: 546
+- Wrong-claim advancement probes blocked: 426
+- Corrective evidence routing probes accepted: 537
 
 | Cartridge | Concepts | EN turns | FR turns | Status |
 |---|---:|---:|---:|---|
@@ -36,7 +36,7 @@
 | s4q01 | 7 | 7 | 6 | PASS |
 | s4q02 | 4 | 3 | 3 | PASS |
 | s4q03 | 4 | 4 | 4 | PASS |
-| s4q04 | 3 | 3 | 3 | PASS |
+| s4q04 | 3 | 2 | 2 | PASS |
 | s4q05 | 7 | 7 | 7 | PASS |
 | s4q06 | 6 | 6 | 6 | PASS |
 | s4q07 | 6 | 6 | 6 | PASS |

@@ -1,6 +1,6 @@
 {
-  "schema_version": "maestro-demo-candidate-v1",
-  "_purpose": "Pins the exact local model under evaluation for the scoped English Windows demo (s3q02, s4q06, s4q17). This file records a CANDIDATE, not a qualification. Publishing requires the release gate's own evidence: see scripts/verify-english-production.js and scripts/verify-model-identity.js, which read the qualified model from the gate and refuse to accept a renamed-but-unbenchmarked model.",
+  "schema_version": "maestro-demo-candidate-v2",
+  "_purpose": "Pins the exact local model and the predeclared 24-question / 96-lesson stratified English behavioral candidate matrix. This records a CANDIDATE, not a qualification or run authorization.",
   "candidate": {
     "name": "Gemma 4 E2B IT QAT",
     "ollama_model": "gemma4:e2b-it-qat",
@@ -33,13 +33,148 @@
       "corpus_path": "data/benchmarks/local-tutor-corpus-en.json",
       "parent_corpus_path": "data/benchmarks/local-tutor-corpus.json",
       "expected_interactions": 150,
-      "_note": "Shipping plane (llm.json default, installer/windows/runtime-manifest.json, product docs) intentionally still names the previously qualified model. Flip all planes together only after this candidate records real desktop evidence AND the 12 scoped lessons pass."
+      "_note": "Shipping remains blocked until deterministic gates, the pinned 150-row model qualification, all 96 authorized lessons, independent assessments, Tutor exports, and installed-candidate acceptance pass on one frozen runtime."
     },
     "scope": {
-      "questions": ["s3q02", "s4q06", "s4q17"],
+      "population": {
+        "questions": 47,
+        "locale": "en"
+      },
+      "sampling": {
+        "method": "sha256_rank_within_level_domain_strata",
+        "seed": "maestro-english-bank-20260919-24",
+        "selection_key": "sha256(seed + \"|\" + stratum + \"|\" + question_id)",
+        "frozen_on": "2026-09-19"
+      },
+      "strata": [
+        {
+          "level": "sec3",
+          "domain": "algebra",
+          "population": 7,
+          "quota": 4,
+          "questions": [
+            "s3q12",
+            "s3q02",
+            "s3q03",
+            "s3q10"
+          ]
+        },
+        {
+          "level": "sec3",
+          "domain": "functions_modeling",
+          "population": 4,
+          "quota": 2,
+          "questions": [
+            "s3q11",
+            "s3q15"
+          ]
+        },
+        {
+          "level": "sec3",
+          "domain": "geometry_trigonometry",
+          "population": 5,
+          "quota": 2,
+          "questions": [
+            "s3q16",
+            "s3q20"
+          ]
+        },
+        {
+          "level": "sec3",
+          "domain": "statistics_probability",
+          "population": 4,
+          "quota": 2,
+          "questions": [
+            "s3q06",
+            "s3q13"
+          ]
+        },
+        {
+          "level": "sec4",
+          "domain": "algebra",
+          "population": 12,
+          "quota": 6,
+          "questions": [
+            "s4q07",
+            "s4q20",
+            "s4q22",
+            "s4q03",
+            "s4q21",
+            "s4q24"
+          ]
+        },
+        {
+          "level": "sec4",
+          "domain": "functions_modeling",
+          "population": 3,
+          "quota": 2,
+          "questions": [
+            "s4q25",
+            "s4q01"
+          ]
+        },
+        {
+          "level": "sec4",
+          "domain": "geometry_trigonometry",
+          "population": 8,
+          "quota": 4,
+          "questions": [
+            "s4q06",
+            "s4q09",
+            "s4q11",
+            "s4q17"
+          ]
+        },
+        {
+          "level": "sec4",
+          "domain": "statistics_probability",
+          "population": 4,
+          "quota": 2,
+          "questions": [
+            "s4q08",
+            "s4q02"
+          ]
+        }
+      ],
+      "questions": [
+        "s3q12",
+        "s3q02",
+        "s3q03",
+        "s3q10",
+        "s3q11",
+        "s3q15",
+        "s3q16",
+        "s3q20",
+        "s3q06",
+        "s3q13",
+        "s4q07",
+        "s4q20",
+        "s4q22",
+        "s4q03",
+        "s4q21",
+        "s4q24",
+        "s4q25",
+        "s4q01",
+        "s4q06",
+        "s4q09",
+        "s4q11",
+        "s4q17",
+        "s4q08",
+        "s4q02"
+      ],
+      "regression_anchors": [
+        "s3q02",
+        "s4q06",
+        "s4q17"
+      ],
       "locale": "en",
-      "personas": ["lazy", "normal", "challenger", "misconception"],
-      "required_lessons": 12,
+      "personas": [
+        "lazy",
+        "normal",
+        "challenger",
+        "misconception"
+      ],
+      "required_lessons": 96,
       "completed_lessons": 0
     }
   },

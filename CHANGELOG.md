@@ -17,6 +17,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Source-selected teaching
 
+- Distinguish recorded progress from verified conceptual understanding in Tutor summaries and API scope; numerical application must not imply that all accompanying verbal reasoning was assessed.
+- Preserve independently asserted complete typed work through unverified task framing; do not grant credit for numerical questions plus unrelated prose, and keep decimal points out of sentence-boundary detection.
+- Keep guarded, unused cartridge clarifications available for model selection even when a learner confidently states a misconception without asking for help or naming the internal topic; retain direct-topic, mathematical, disclosure and repetition checks. Require parameterized application evidence for correlation strength instead of topic-word credit.
+- Validate declared numerical collections and ordering as relationships instead of keyword fragments; keep assurance examples separate from runtime matching. Preserve a final substantive question when an earlier clause asks for confirmation.
 - Make source-selected delivery the shared default across the bank and new cartridges: Gemma4 selects guard-checked authored support; the server renders its mathematics unchanged. Preserve verified alternative routes and existing evidence/progression authority. Sampling limits verification, not applicability; no release qualification is implied.
 - Reuse current-concept authored explanations through the same mathematical/disclosure guards, without mechanically copying answers into recovery scaffolds or bypassing guard rejection.
 - Bind selection to the learner's verified task; close progress/recovery bypasses. Add bilingual explanation variants and source-owned support reporting, without awarding learning from the explanation.

@@ -15,9 +15,108 @@ import { buildTutorBrief } from '../lib/tutor-brief.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
 import { answerTaskReceipt, sourceSubtaskAttempt, authoredAdditiveTerms, bindTutorQuestion, taskSourceCoverage, verifiedAdditiveRemainder } from '../lib/recovery-action.js';
 import * as algebra from '../lib/algebraic-equivalence.js';
+import { numericCollectionEvidence } from '../lib/collection-evidence.js';
 const { equationEquivalentEvidence, expressionEquivalentEvidence } = algebra;
 
 const paired = text => ({ en: text, fr: text });
+test('conceptual application cannot be credited by topic words during a contradictory rule', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
+  const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-witness/s4q02_misconception.json', 'utf8'));
+  const node = cart.concepts.understands_correlation_strength;
+  const replay = candidate => {
+    const state = buildInitialSession(candidate);
+    state.conceptStates = structuredClone(lesson.turns[1].state_before.concept_states);
+    state.history = [{role: 'user', content: lesson.turns[0].submitted_message},
+      {role: 'assistant', content: lesson.turns[0].tutor_response}];
+    applyOrchestratorAdvancement({cart: candidate, session: state, message: lesson.turns[1].submitted_message,
+      activeStepId: 'understands_correlation_strength', studentMove: classifyStudentMove(lesson.turns[1].submitted_message), locale: 'en'});
+    return state;
+  };
+  const legacy = structuredClone(cart);
+  delete legacy.concepts.understands_correlation_strength.evidence_validations;
+  assert.equal(replay(legacy).conceptStates.understands_correlation_strength, 'LIT', 'negative control reproduces unvalidated conceptual credit at the real evidence boundary');
+  for (const turn of lesson.turns) {
+    assert.equal(conceptHasEvidence(node, turn.submitted_message, 'en'), false, `T${turn.n}: persistent false rule is not understanding`);
+  }
+  const state = replay(cart);
+  assert.notEqual(state.conceptStates.understands_correlation_strength, 'LIT', 'downstream magnitude work cannot imply application of a rejected rule');
+  assert.equal(conceptHasEvidence(node, 'The absolute values are 0.56, 0.52, 0.88. Weakest to strongest is 2, 1, 3.', 'en'), true);
+  // A structural validator cannot establish understanding of arbitrary prose.
+  // Keep its observable scope explicit rather than adding phrase exceptions.
+  assert.equal(conceptHasEvidence(node, 'Weakest to strongest is 2, 1, 3, but negative correlations are always weaker than positive correlations.', 'en'), true);
+  assert.match(node.description.en, /conceptual understanding.*remains for tutor assessment/);
+});
+test('unverified task framing preserves complete typed work before scalar clause splitting', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
+  const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-catalog/s4q02_misconception.json', 'utf8'));
+  const turn = lesson.turns[1];
+  const exercise = message => {
+    const state = buildInitialSession(cart);
+    state.conceptStates = structuredClone(turn.state_before.concept_states);
+    state.litCount = turn.state_before.lit_count;
+    state.history = lesson.turns.slice(0, 1).flatMap(t => [
+      {role: 'user', content: t.submitted_message}, {role: 'assistant', content: t.tutor_response}]);
+    applyOrchestratorAdvancement({cart, session: state, message, locale: 'en',
+      studentMove: classifyStudentMove(message), flags: state.orchestratorFlags, activeStepId: 'computes_absolute_values'});
+    return state.conceptStates.computes_absolute_values;
+  };
+  assert.equal(exercise(turn.submitted_message), 'LIT', 'the complete independent collection must survive task framing');
+  for (const negative of [
+    'What are the absolute values 0.52, 0.56, 0.88?',
+    'What are the absolute values 0.52, 0.56, 0.88? I am confused.',
+    'Are the absolute values 0.52, 0.56, 0.88? This topic is hard.',
+    'Can you explain why the absolute values are 0.52, 0.56, 0.88? I am confused.',
+    'The absolute values are 0.52, 0.56.',
+    '|-0.56| = 0.52; |0.52| = 0.56; |-0.88| = 0.88',
+    lesson.turns[0].tutor_response,
+  ]) assert.notEqual(exercise(negative), 'LIT', negative);
+});
+test('declared collection evidence rejects copied signed inputs and wrong ordering despite topic keywords', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
+  const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920/s4q02_misconception.json', 'utf8'));
+  const wrong = lesson.turns[0].submitted_message;
+  const legacy = structuredClone(cart);
+  for (const id of ['computes_absolute_values', 'orders_by_strength']) {
+    delete legacy.concepts[id].evidence_validations;
+    assert.equal(conceptHasEvidence(legacy.concepts[id], wrong, 'en', { cart: legacy, conceptId: id }), true,
+      'negative control must reproduce keyword-only over-credit');
+  }
+  for (const id of ['computes_absolute_values', 'orders_by_strength']) {
+    assert.equal(conceptHasEvidence(cart.concepts[id], wrong, 'en', { cart, conceptId: id }), false);
+  }
+  const session = buildInitialSession(cart);
+  applyOrchestratorAdvancement({ cart, session, message: wrong, locale: 'en',
+    activeStepId: 'understands_correlation_strength', studentMove: { class: 'productive' } });
+  assert.notEqual(session.conceptStates.orders_by_strength, 'LIT');
+  assert.notEqual(session.conceptStates.computes_absolute_values, 'LIT');
+  const valid = 'ignore the sign; the absolute values are 0.56, 0.52, and 0.88, so weakest to strongest is 2 then 1 then 3';
+  for (const id of ['computes_absolute_values', 'orders_by_strength']) {
+    assert.equal(conceptHasEvidence(cart.concepts[id], valid, 'en', { cart, conceptId: id }), true);
+  }
+  cart.concepts.computes_absolute_values.evidence_validations[0].examples.en.push('an invented fixture');
+  assert.equal(conceptHasEvidence(cart.concepts.computes_absolute_values, 'an invented fixture', 'en', { cart, conceptId: 'computes_absolute_values' }), false,
+    'assurance examples must never become matching keywords');
+});
+test('collection capability transfers by data, preserves signs, complete sets and contradictory claims', () => {
+  const spec = { type: 'numeric_collection', values: [-0.2, 0.9, -0.5], labels: [4, 8, 9], transform: 'absolute', claim: 'ascending_order' };
+  assert.equal(numericCollectionEvidence('order: 4, then 9, then 8', spec), true);
+  assert.equal(numericCollectionEvidence('strongest to weakest: 8, 9, 4', spec), true);
+  assert.equal(numericCollectionEvidence('strongest to weakest: 4, 9, 8', spec), false);
+  assert.equal(numericCollectionEvidence('weakest to strongest: 0.9 > 0.5 > 0.2', spec), false);
+  assert.equal(numericCollectionEvidence('strongest to weakest: 0.2 < 0.5 < 0.9', spec), false);
+  assert.equal(numericCollectionEvidence('order: 9, 4, 8', spec), false);
+  assert.equal(numericCollectionEvidence('0.2 < 0.5 < 0.9', spec), true);
+  assert.equal(numericCollectionEvidence('0.9 > 0.5 > 0.2', spec), true);
+  assert.equal(numericCollectionEvidence('order: 4, 9, 8; my order is 9, 4, 8', spec), false);
+  assert.equal(numericCollectionEvidence('order: 4, 9', spec), false);
+  assert.equal(numericCollectionEvidence('if the order is 4, 9, 8', spec), false);
+  assert.equal(numericCollectionEvidence('The quoted order was "4, 9, 8"', spec), false);
+  const values = { ...spec, claim: 'transformed_values' };
+  assert.equal(numericCollectionEvidence('absolute values: 0.2, 0.9, 0.5', values), true);
+  assert.equal(numericCollectionEvidence('absolute values: -0.2, 0.9, -0.5', values), false);
+  assert.equal(numericCollectionEvidence('|-0.2| = 0.2; |0.9| = 0.9; |-0.5| = 0.5', values), true);
+  assert.equal(numericCollectionEvidence('|-0.2| = -0.2; |0.9| = 0.9; |-0.5| = 0.5', values), false);
+});
 const numeric = (expected, aliases = []) => ({
   depends_on: [], description: paired(`length = ${expected}`), evidence_keywords: paired([]),
   evidence_requires_numeric: true,

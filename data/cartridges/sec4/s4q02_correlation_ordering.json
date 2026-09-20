@@ -153,9 +153,22 @@
   ],
   "concepts": {
     "understands_correlation_strength": {
+      "evidence_validations": [
+        {
+          "type": "numeric_collection",
+          "values": [-0.56, 0.52, -0.88],
+          "labels": [1, 2, 3],
+          "transform": "absolute",
+          "claim": "ascending_order",
+          "examples": {
+            "en": ["Weakest to strongest: 2, 1, 3.", "The absolute values are 0.52 < 0.56 < 0.88."],
+            "fr": ["Ordre du plus faible au plus fort : 2, 1, 3.", "Les valeurs absolues sont 0.52 < 0.56 < 0.88."]
+          }
+        }
+      ],
       "description": {
-        "en": "understands that correlation strength is determined by absolute value (distance from 0), not sign",
-        "fr": "comprend que la force de la corrélation est déterminée par la valeur absolue (distance par rapport à 0), pas par le signe"
+        "en": "gives the correct magnitude-based order for the supplied coefficients; conceptual understanding of sign versus strength remains for tutor assessment",
+        "fr": "donne l'ordre correct fondé sur les valeurs absolues des coefficients fournis; la compréhension du signe et de la force reste à évaluer par le tuteur"
       },
       "evidence_keywords": {
         "en": [
@@ -198,6 +211,10 @@
       }
     },
     "computes_absolute_values": {
+      "evidence_validations": [{ "type": "numeric_collection", "values": [-0.56, 0.52, -0.88], "transform": "absolute", "claim": "transformed_values", "examples": {
+        "en": ["absolute values: 0.56, 0.52, 0.88", "|-0.56| = 0.56; |0.52| = 0.52; |-0.88| = 0.88"],
+        "fr": ["valeurs absolues : 0,56, 0,52, 0,88", "|-0,56| = 0,56; |0,52| = 0,52; |-0,88| = 0,88"]
+      } }],
       "description": {
         "en": "finds |r| for each distribution: |−0.56| = 0.56, |0.52| = 0.52, |−0.88| = 0.88",
         "fr": "trouve |r| pour chaque distribution : |−0,56| = 0,56, |0,52| = 0,52, |−0,88| = 0,88"
@@ -237,6 +254,7 @@
       }
     },
     "orders_by_strength": {
+      "evidence_validations": [{ "type": "numeric_collection", "values": [-0.56, 0.52, -0.88], "labels": [1, 2, 3], "transform": "absolute", "claim": "ascending_order" }],
       "description": {
         "en": "orders from weakest to strongest: 0.52 < 0.56 < 0.88 → Distribution 2, 1, 3",
         "fr": "ordonne de la plus faible à la plus forte : 0,52 < 0,56 < 0,88 → Distribution 2, 1, 3"

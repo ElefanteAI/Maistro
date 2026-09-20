@@ -8,6 +8,7 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { pickArray } from '../lib/i18n.js';
+import { authoredEvidenceExamples } from '../lib/evidence-validator-registry.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { getNextBlockedConcept } from '../lib/session-progress.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
@@ -27,6 +28,7 @@ function candidateMessages(cartridge, activeId, locale) {
   for (const conceptId of ids) {
     const concept = cartridge.concepts[conceptId];
     for (const sample of [
+      ...authoredEvidenceExamples(concept, locale),
       ...pickArray(concept.evidence_keywords, locale).value,
       ...pickArray(concept.evidence_keywords, 'en').value,
     ]) {
