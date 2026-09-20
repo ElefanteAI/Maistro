@@ -15,6 +15,15 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+## [6.10.3] — 2026-09-20
+
+Development candidate for the English expert evaluation. This version entry is not a readiness or publication claim; production qualification remains pending.
+
+### Teaching repair
+
+- Preserve angle notation in shared evidence matching. Keep calculation hints attached to their original quantity instead of reconstructing ambiguous equation continuations.
+- Correct teacher-addressed prose and clarify equation ownership in the sine-law cartridge's learner explanation without changing its source mathematics.
+
 ### Tutor evidence and unfinished work
 
 - Separate supplied teaching, observed misconceptions and unavailable help in Tutor debriefs; preserve source identifiers and current-turn ownership through transcript-free snapshots. Later help does not discredit earlier evidence, and an unresolved concern does not disappear after a correct result.

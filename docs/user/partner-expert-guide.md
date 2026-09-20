@@ -45,6 +45,17 @@ Use a standard Windows account, a reliable connection for the first local-model 
 
 If installation fails, follow [Windows First-Run Guide](windows-first-run.md#if-something-goes-wrong). Never send `.env`, an API key, or the Tutor token with a report.
 
+### Upgrading an older installation for the Gemma4 evaluation
+
+Do not uninstall first: repair preserves configuration and saved Tutor insights. It also preserves the previous model selection, so installing a new version alone does **not** switch an older Gemma/Llama configuration to Gemma4.
+
+1. Use Windows Start → **Stop MAESTRO**.
+2. Open `%LOCALAPPDATA%\Programs\Maestro\.env` locally in Notepad. Change only the `OLLAMA_MODEL=...` line to `OLLAMA_MODEL=gemma4:e2b-it-qat`, then save. Keep the filename `.env` and every other setting unchanged. Do not share this file; it can contain credentials.
+3. Run the exact new setup supplied by the maintainer as a repair. It downloads/verifies the selected Gemma4 model if needed and preserves saved insights. Existing unrelated models and the Ollama application are not deleted.
+4. Open a **new activity session** for evaluation; older session history remains available, but it is not evidence for the new candidate.
+
+Fresh installations use the packaged model default and do not require step2. The maintainer must confirm the tested candidate and model before Joe's evaluation; this procedure does not certify an unaccepted build.
+
 ## Understand the Journey
 
 The intended path is:

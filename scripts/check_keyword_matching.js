@@ -21,6 +21,8 @@ import {
   shouldPreferCartridgeTemplate,
   buildCartridgeTemplateReply,
   shouldPreferComputeNudge,
+  buildProportionComputeNudge,
+  sanitizeFormulaForNudge,
   hasWrongProportionToolAttempt,
   messageHasUpstreamProportionSetup,
 } from '../lib/step-templates.js';
@@ -175,6 +177,7 @@ for (const [label, actual, expected] of cases) {
 }
 
 assert.equal(normalizeUnicode('x² ≤ 4'), 'x2 <= 4');
+assert.equal(normalizeUnicode('∠BAC'), 'angle BAC', 'angle marker should share authored angle vocabulary');
 
 const s4q18 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q18_triangle_areas.json', import.meta.url), 'utf8')
@@ -239,6 +242,27 @@ const s4q06 = JSON.parse(
 const s4q11 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q11_cosine_law.json', import.meta.url), 'utf8')
 );
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.understands_goal,
+    '∠BAC is at A and ∠BCA is at C.',
+    'en',
+    { cart: s4q06, conceptId: 'understands_goal' },
+  ),
+  true,
+  's4q06 angle-marker evidence should advance the goal step instead of repeating its scaffold',
+);
+const sanitizedSineNudge = sanitizeFormulaForNudge(
+  'sin(A) = 120 × sin(126°) / 128\nsin(126°) ≈ 0.8090\n= 120 × 0.8090 / 128\n= 97.08 / 128\n≈ 0.7585',
+);
+assert.equal(sanitizedSineNudge, 'sin(A) = 120 × sin(126°) / 128');
+assert.doesNotMatch(sanitizedSineNudge, /sin\(126°\)\s*=\s*97\.08 \/ 128/);
+assert.match(buildProportionComputeNudge(s4q06, 'solves_for_sin_a', 'en') || '', /sin\(A\) = 120 × sin\(126°\) \/ 128/);
+assert.equal(sanitizeFormulaForNudge('Area = base × height\nheight = 12 / 3\n= 4\nArea = 20'),
+  'Area = base × height', 'a second quantity must not be relabelled as the first');
+assert.equal(sanitizeFormulaForNudge('Mean = 234 / 15\n= 15.6'),
+  'Mean = 234 / 15', 'setup hints must not expose a worked result');
+assert.equal(sanitizeFormulaForNudge('x = 3'), 'x = [value to compute]');
 // cross-cartridge structural (AC1/AC3) exercised on s4q06 (sine) + s4q11 (solve) via shared libs
 if (typeof sineLawSetupEvidence === 'function' && s4q06.concepts.recalls_sine_law?.proportion_validation) {
   const pairs06 = s4q06.concepts.recalls_sine_law.proportion_validation.pairs;
