@@ -17,6 +17,7 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ### Source-selected teaching
 
+- Preserve complete collection witnesses when provenance removes copied work, and keep calculated values distinct from subsequent item labels. Question-only lists cannot earn deferred ordering evidence. Mathematical adjectives such as "perfect linear relationship" no longer trigger learner-praise rejection; actual acknowledgements remain guarded.
 - Distinguish recorded progress from verified conceptual understanding in Tutor summaries and API scope; numerical application must not imply that all accompanying verbal reasoning was assessed.
 - Preserve independently asserted complete typed work through unverified task framing; do not grant credit for numerical questions plus unrelated prose, and keep decimal points out of sentence-boundary detection.
 - Keep guarded, unused cartridge clarifications available for model selection even when a learner confidently states a misconception without asking for help or naming the internal topic; retain direct-topic, mathematical, disclosure and repetition checks. Require parameterized application evidence for correlation strength instead of topic-word credit.

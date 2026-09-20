@@ -54,6 +54,7 @@ check('both stock phrases are recognised as affirmation', () => {
 
 const s4q06 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
 const s3q02 = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
+const s4q02 = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
 const WRONG_ANGLE = 'I used the sine rule: sin(BCA) = (BC/AC) · sin(B) = (120/128) · sin(126°), so sin(BCA) ≈ 0.758, giving BCA ≈ 49°. Then BAC = 180° − 126° − 49° = 5°, so I think the answer is C.';
 
 function guardVerdict(cart, activeStepId, reply, studentMessage) {
@@ -132,6 +133,72 @@ check('valid correction mentioning 5 degrees must not be mistaken for the miscon
   const v = verdict(`${STOCK_EN}\n\nNow try: **Applies inverse sine**.`, correct);
   assert.equal(v.allow, true,
     `a number alone cannot establish a wrong angle assignment: ${JSON.stringify(v.failures)}`);
+});
+
+console.log('\n2A. ATTRIBUTION — mathematical adjectives are not learner praise');
+
+const applicationLesson = JSON.parse(readFileSync(
+  'data/benchmarks/bank-recordings/diagnostic-20260920-application/s4q02_misconception.json',
+  'utf8',
+));
+const WRONG_CORRELATION_ORDER = applicationLesson.turns[2].submitted_message;
+const CORRELATION_FORMULA_EN = s4q02.concepts.understands_correlation_strength.formula_explanation.en;
+const CORRELATION_FORMULA_FR = s4q02.concepts.understands_correlation_strength.formula_explanation.fr;
+
+check('the exact saved T3 source formula is explanation, not praise', () => {
+  assert.equal(POSITIVE_ACKNOWLEDGEMENT_RE.test(CORRELATION_FORMULA_EN), false);
+  const v = guardVerdict(s4q02, 'understands_correlation_strength',
+    CORRELATION_FORMULA_EN, WRONG_CORRELATION_ORDER);
+  assert.equal(v.allow, true,
+    `mathematical use of PERFECT was attributed to the learner: ${JSON.stringify(v.failures)}`);
+});
+
+check('French source formula has the same attribution boundary', () => {
+  assert.equal(POSITIVE_ACKNOWLEDGEMENT_RE.test(CORRELATION_FORMULA_FR), false);
+});
+
+check('arbitrary attributive mathematical uses are not praise', () => {
+  for (const explanation of [
+    'A perfect square has an integer square root.',
+    'This is a perfect linear relationship.',
+    'A perfect triangle would have this symmetry.',
+    'Un carré parfait a une racine carrée entière.',
+    'C’est une relation linéaire parfaite.',
+    'Une distribution parfaite aurait cette propriété.',
+  ]) {
+    assert.equal(POSITIVE_ACKNOWLEDGEMENT_RE.test(explanation), false, explanation);
+  }
+});
+
+check('standalone and learner-directed perfect remain praise in both locales', () => {
+  for (const praise of [
+    'Perfect!',
+    "That's perfect.",
+    'This is perfect.',
+    "C'est parfait !",
+    'Perfect, now compare the values.',
+    'Your work is perfect.',
+    'Your algebraic proof is perfect!',
+    'Parfait !',
+    'Parfait, compare maintenant les valeurs.',
+    'Ton travail est parfait.',
+    'Votre démonstration est parfaite!',
+  ]) {
+    assert.equal(POSITIVE_ACKNOWLEDGEMENT_RE.test(praise), true, praise);
+  }
+});
+
+check('real praise on the same wrong learner remains rejected', () => {
+  for (const praise of ['Perfect!', 'Your work is perfect.', "That's perfect."]) {
+    const v = guardVerdict(s4q02, 'understands_correlation_strength',
+      `${praise}\n\n${CORRELATION_FORMULA_EN}`, WRONG_CORRELATION_ORDER);
+    assert.equal(v.allow, false, `${praise}: ${JSON.stringify(v.failures)}`);
+    assert.ok(v.failures.some(f => [
+      'affirmed_student_misconception',
+      'wrong_numeric_attempt_praise',
+      'unverified_task_answer_judgment',
+    ].includes(f.code)), `expected praise-attribution failure: ${JSON.stringify(v.failures)}`);
+  }
 });
 
 console.log('\n3. OWNERSHIP — source-valid components remain usable evidence');

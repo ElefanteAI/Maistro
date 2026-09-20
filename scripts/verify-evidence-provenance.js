@@ -19,6 +19,41 @@ import { numericCollectionEvidence } from '../lib/collection-evidence.js';
 const { equationEquivalentEvidence, expressionEquivalentEvidence } = algebra;
 
 const paired = text => ({ en: text, fr: text });
+test('new ordered work survives removal of copied intermediate calculations in the same turn', () => {
+  const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
+  const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-application/s4q02_misconception.json', 'utf8'));
+  for (const index of [6, 7, 8]) {
+    const turn = lesson.turns[index];
+    const state = buildInitialSession(cart);
+    state.conceptStates = structuredClone(turn.state_before.concept_states);
+    state.history = lesson.turns.slice(0, index).flatMap(t => [
+      {role: 'user', content: t.submitted_message}, {role: 'assistant', content: t.tutor_response}]);
+    applyOrchestratorAdvancement({cart, session: state, message: turn.submitted_message, locale: 'en',
+      studentMove: classifyStudentMove(turn.submitted_message), flags: state.orchestratorFlags,
+      activeStepId: 'understands_correlation_strength'});
+    assert.equal(state.conceptStates.understands_correlation_strength, 'LIT', `T${turn.n}: actual complete ordering is observable despite the open conceptual question`);
+    assert.equal(state.conceptStates.orders_by_strength, 'LIT', `T${turn.n}: no ordering restatement`);
+  }
+  const spec = {type:'numeric_collection', values:[-0.2, 0.9, -0.5], labels:[7, 9, 4], transform:'absolute', claim:'ascending_order'};
+  assert.equal(numericCollectionEvidence('That gives items 7, 4, 9.', spec), true);
+  assert.equal(numericCollectionEvidence('That gives items 9, 4, 7.', spec), false);
+  assert.equal(numericCollectionEvidence('The absolute values are 0.2, 0.5, 0.9.', spec), false);
+  assert.equal(numericCollectionEvidence('That gives items 7, 4.', spec), false);
+  assert.equal(numericCollectionEvidence('Are the items 7, 4, 9?', spec), false);
+  assert.equal(numericCollectionEvidence('How do I arrange items 7, 4, 9?', spec), false);
+  assert.equal(numericCollectionEvidence('My order is 7, 4, 9. Why does the sign not matter?', spec), true);
+  const questionState = buildInitialSession(cart);
+  applyOrchestratorAdvancement({cart,session:questionState,message:'Are the items 2, 1, 3?',locale:'en',
+    studentMove:classifyStudentMove('Are the items 2, 1, 3?'),flags:questionState.orchestratorFlags,
+    activeStepId:'understands_correlation_strength'});
+  assert.ok(!questionState.pendingConceptEvidence?.orders_by_strength, 'a request naming items must not store pending ordering evidence');
+  const transformed = {...spec, claim:'transformed_values'};
+  assert.equal(numericCollectionEvidence('My calculation gives 0.2, 0.5, 0.9.', transformed), true);
+  assert.equal(numericCollectionEvidence('My calculation gives 0.2, 0.5, 0.8.', transformed), false);
+  assert.equal(numericCollectionEvidence('That gives items 7, 4, 9.', transformed), false);
+  assert.equal(numericCollectionEvidence('That gives items 1, 2, 3.', {
+    ...transformed, values:[-1, -2, -3], labels:[1, 2, 3]}), false);
+});
 test('conceptual application cannot be credited by topic words during a contradictory rule', () => {
   const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
   const lesson = JSON.parse(readFileSync('data/benchmarks/bank-recordings/diagnostic-20260920-witness/s4q02_misconception.json', 'utf8'));
