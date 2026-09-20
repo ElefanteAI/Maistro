@@ -1714,8 +1714,18 @@ assert.equal(
     'en',
     { cart: s4q11, conceptId: 'applies_inverse_cosine' },
   ),
+  false,
+  's4q11 inverse-cosine step must not treat method selection as the declared angle result',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.applies_inverse_cosine,
+    'A = cos⁻¹(0.919) ≈ 23.22°.',
+    'en',
+    { cart: s4q11, conceptId: 'applies_inverse_cosine' },
+  ),
   true,
-  's4q11 inverse-cosine step should accept angle-whose-cosine wording',
+  's4q11 inverse-cosine step accepts the declared angle result',
 );
 assert.equal(
   conceptHasEvidence(

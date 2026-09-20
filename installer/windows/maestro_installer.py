@@ -136,10 +136,10 @@ FAQ_SECTIONS = (
     (
         "Evidence",
         "What has actually been measured",
-        "Current English release evidence covers 47/47 source-cleared cartridges, 312 concepts, 445 authored solution steps, "
-        "47/47 executable L1 checks, 47/47 deterministic bilingual L2 replays, and a fixed 300/300 desktop-model interaction "
-        "corpus. The checks exercise correct, incorrect, partial, contradictory, stuck, answer-seeking, and malformed turns. "
-        "Historical persona runs that are stale are not presented as current certification.",
+        "Source checks, automated mathematics checks, student-persona lessons, and Windows installation tests provide "
+        "different kinds of evidence. They do not replace a tutoring expert's judgment or prove every possible interaction. "
+        "Use the report supplied with this exact build for its tested model, lesson coverage, and known limitations. "
+        "Historical tests of another model or build do not qualify this one.",
     ),
     (
         "Personas & recovery",

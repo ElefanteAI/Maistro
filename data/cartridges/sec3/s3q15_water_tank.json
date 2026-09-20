@@ -196,9 +196,18 @@
       },
       "depends_on": [],
       "state": "BLOCKED",
+      "misconception_policy": {
+        "adopted_blocks_evidence": true
+      },
       "formula_explanation": {
         "en": "The tank starts full (15 000 L) and loses 10 L every hour. This is a linear relationship:\ny = initial − rate × time",
         "fr": "Le réservoir part plein (15 000 L) et perd 10 L par heure. C'est une relation linéaire :\ny = initial − taux × temps"
+      },
+      "misconceptions": {
+        "exponential_model": {
+          "en": "The tank loses a fixed 10 L each hour, so equal time intervals subtract the same amount: that is linear. Exponential decay would remove the same fraction or percentage each interval.",
+          "fr": "Le réservoir perd une quantité fixe de 10 L chaque heure; des intervalles de temps égaux enlèvent donc la même quantité : c'est linéaire. Une décroissance exponentielle enlèverait la même fraction ou le même pourcentage à chaque intervalle."
+        }
       }
     },
     "writes_linear_rule": {
@@ -294,6 +303,23 @@
         "understands_situation"
       ],
       "state": "UNLIT",
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "y = 15000 - 10x",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "expression_equivalence",
+          "expected": "15000 - 10t",
+          "variables": [
+            "t"
+          ]
+        }
+      ],
       "formula_explanation": {
         "en": "y = 15 000 − 10x\n\nwhere x = hours elapsed and y = liters remaining",
         "fr": "y = 15 000 − 10x\n\noù x = nombre d'heures écoulées et y = nombre de litres restants"

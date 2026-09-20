@@ -3,18 +3,35 @@ import { readFileSync } from 'node:fs';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { independentEvidenceText } from '../lib/evidence-provenance.js';
-import { numericResultAssertionStatus } from '../lib/numeric-result-evidence.js';
+import {
+  normalizeLearnerMathNotation,
+  numericResultAssertionStatus,
+} from '../lib/numeric-result-evidence.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 
 const q06 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
+const q11 = JSON.parse(readFileSync('data/cartridges/sec4/s4q11_cosine_law.json', 'utf8'));
 const q17 = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
 const q01 = JSON.parse(readFileSync('data/cartridges/sec3/s3q01_statistics_distribution.json', 'utf8'));
+const q15 = JSON.parse(readFileSync('data/cartridges/sec3/s3q15_water_tank.json', 'utf8'));
 const lesson = JSON.parse(readFileSync(
   'data/benchmarks/bank-recordings/preview-20260920-resume-b1/s4q06_lazy.json',
   'utf8',
 ));
 const finalLesson = JSON.parse(readFileSync(
   'data/benchmarks/bank-recordings/preview-20260920-final-a1/s4q06_lazy.json',
+  'utf8',
+));
+const challengerLesson = JSON.parse(readFileSync(
+  'data/benchmarks/bank-recordings/preview-20260920-final-a2/s4q06_challenger.json',
+  'utf8',
+));
+const linearNormalLesson = JSON.parse(readFileSync(
+  'data/benchmarks/bank-recordings/preview-20260920-final-a2/s3q15_normal.json',
+  'utf8',
+));
+const linearMisconceptionLesson = JSON.parse(readFileSync(
+  'data/benchmarks/bank-recordings/preview-20260920-final-a2/s3q15_misconception.json',
   'utf8',
 ));
 
@@ -112,7 +129,73 @@ check('saved final T5 remains missing under strict tutor assertion parsing', () 
   ), 'missing');
 });
 
-console.log('\n3. OWNERSHIP AND CONTRADICTION BOUNDARIES');
+console.log('\n3. SAVED LATEX AND LINEAR-GATE REPLAYS');
+
+check('saved challenger T2 retains every adopted LaTeX calculation', () => {
+  const turn = challengerLesson.turns[1];
+  const session = sessionBeforeSavedTurn(q06, challengerLesson, 1);
+  applyOrchestratorAdvancement({
+    cart: q06,
+    session,
+    message: turn.submitted_message,
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: turn.state_before.active_step_id,
+  });
+  assert.deepEqual(session.conceptStates, Object.fromEntries(
+    q06.concept_order.map(id => [id, 'LIT']),
+  ));
+});
+
+check('saved normal linear T1 credits only understanding and the rule', () => {
+  const turn = linearNormalLesson.turns[0];
+  const session = sessionBeforeSavedTurn(q15, linearNormalLesson, 0);
+  applyOrchestratorAdvancement({
+    cart: q15,
+    session,
+    message: turn.submitted_message,
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: turn.state_before.active_step_id,
+  });
+  assert.deepEqual(session.conceptStates, {
+    understands_situation: 'LIT',
+    writes_linear_rule: 'LIT',
+    finds_water_at_6h: 'BLOCKED',
+    solves_remaining_time: 'UNLIT',
+    states_answer: 'UNLIT',
+  });
+});
+
+check('saved exponential misconception T1 earns no linear evidence', () => {
+  const turn = linearMisconceptionLesson.turns[0];
+  const session = sessionBeforeSavedTurn(q15, linearMisconceptionLesson, 0);
+  const result = applyOrchestratorAdvancement({
+    cart: q15,
+    session,
+    message: turn.submitted_message,
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: turn.state_before.active_step_id,
+  });
+  assert.deepEqual(result.graphDelta, []);
+  assert.equal(session.conceptStates.understands_situation, 'BLOCKED');
+  assert.equal(session.conceptStates.writes_linear_rule, 'UNLIT');
+});
+
+check('LaTeX fractions preserve subtraction, nesting and unary signs', () => {
+  assert.equal(normalizeLearnerMathNotation('$\\frac{a-b}{c-d}$'), '(a-b)/(c-d)');
+  assert.equal(normalizeLearnerMathNotation('$\\frac{\\frac{a}{b}}{c}$'), '(a/b)/c');
+  assert.equal(normalizeLearnerMathNotation('$\\frac{-193}{-210}$'), '-193/-210');
+});
+
+check('unsupported unit commands remain visible instead of being relabelled', () => {
+  const normalized = normalizeLearnerMathNotation('$\\frac{120\\,\\mathrm{m}}{2\\,\\mathrm{h}}$');
+  assert.match(normalized, /\\frac/);
+  assert.match(normalized, /\\mathrm/);
+});
+
+console.log('\n4. OWNERSHIP AND CONTRADICTION BOUNDARIES');
 
 for (const [name, message] of [
   ['mere request', 'What is angle A?'],
@@ -153,6 +236,34 @@ check('copied inverse-sine work remains non-evidence', () => {
   assert.equal(session.conceptStates.applies_inverse_sine, 'BLOCKED');
 });
 
+check('inverse-cosine method selection does not replace the declared result', () => {
+  assert.equal(conceptHasEvidence(
+    q11.concepts.applies_inverse_cosine,
+    'cos(A) is about 0.919. Now I just need to find the angle whose cosine is that, right?',
+    'en',
+    { cart: q11, conceptId: 'applies_inverse_cosine' },
+  ), false);
+  assert.equal(conceptHasEvidence(
+    q11.concepts.applies_inverse_cosine,
+    'A = cos⁻¹(0.919) ≈ 23.22°.',
+    'en',
+    { cart: q11, conceptId: 'applies_inverse_cosine' },
+  ), true);
+});
+
+for (const [name, message, history] of [
+  ['wrong LaTeX chain', '$\\sin A = \\frac{120 \\cdot 0.5}{128} \\approx 0.7584$', []],
+  ['attributed LaTeX result', 'The tutor says $\\sin A = \\frac{120 \\cdot 0.8090}{128} \\approx 0.7584$', []],
+  ['conditional LaTeX result', 'If $\\sin A = \\frac{120 \\cdot 0.8090}{128} \\approx 0.7584$', []],
+  ['copied LaTeX calculation', '$\\sin A = \\frac{120 \\cdot 0.8090}{128} \\approx 0.7584$', [
+    { role: 'assistant', content: '$\\sin A = \\frac{120 \\cdot 0.8090}{128} \\approx 0.7584$' },
+  ]],
+]) {
+  check(`LaTeX normalization rejects ${name}`, () => {
+    assert.equal(learnerNumericEvidence(q06.concepts.solves_for_sin_a, message, history), false);
+  });
+}
+
 for (const [name, message, history] of [
   ['bare correct number', '0.758?', []],
   ['pure confirmation question', 'Is sin(A) approximately 0.758?', []],
@@ -169,7 +280,7 @@ for (const [name, message, history] of [
   });
 }
 
-console.log('\n4. DIFFERENT-QUESTION TRANSFER');
+console.log('\n5. DIFFERENT-QUESTION TRANSFER');
 
 check('S4Q17 retains a different owned inverse-sine result', () => {
   const session = sessionAt(q17, 'computes_sin_d');
@@ -210,5 +321,29 @@ check('statistics sum retains an owned tentative numeric result', () => {
     delta.concept_id === 'computes_mean_sum' && delta.to === 'LIT'
   )));
 });
+
+check('linear numeric gates retain complete owned calculations', () => {
+  assert.equal(conceptHasEvidence(
+    q15.concepts.finds_water_at_6h,
+    'At 6 hours, y = 15000 - 10(6) = 14940 liters.',
+    'en',
+  ), true);
+  assert.equal(conceptHasEvidence(
+    q15.concepts.solves_remaining_time,
+    '14940 / 10 = 1494 more hours.',
+    'en',
+  ), true);
+});
+
+for (const [name, conceptId, message] of [
+  ['topic question', 'finds_water_at_6h', 'Do I find how much water is left at 6 hours?'],
+  ['conditional result', 'finds_water_at_6h', 'If y = 14940 liters.'],
+  ['wrong result', 'finds_water_at_6h', 'At 6 hours there are 14000 liters left.'],
+  ['bare next-step topic', 'solves_remaining_time', 'Do I divide by 10 for the more hours?'],
+]) {
+  check(`linear numeric gate rejects ${name}`, () => {
+    assert.equal(conceptHasEvidence(q15.concepts[conceptId], message, 'en'), false);
+  });
+}
 
 console.log(`\n${checks}/${checks} tentative numeric evidence checks passed.`);
