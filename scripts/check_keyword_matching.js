@@ -248,13 +248,13 @@ const s4q11 = JSON.parse(
 const s3q15Situation = s3q15.concepts.understands_situation;
 assert.equal(
   adoptedMisconceptionTrigger(
-    'It is linear, so 15000 divided by 10 means 1500 hours after the 6 hours passed.',
+    "It is linear, so the time to empty doesn't depend on when you check — it is always 1,500 hours.",
     'elapsed_time_ignored',
     s3q15Situation.misconceptions.elapsed_time_ignored,
     'en',
     s3q15Situation,
   ),
-  '1500 hours',
+  "time to empty doesn't depend on when you check",
   's3q15 elapsed-time misconception uses the cartridge-declared trigger',
 );
 assert.equal(
@@ -268,7 +268,7 @@ assert.equal(
   null,
   's3q15 correct six-hour reasoning must not trigger elapsed-time misconception',
 );
-const s3q15MisconceptionMessage = 'It is a linear function because the rate is constant. I did 15000 divided by 10 to get 1500 hours, and it should still take 1500 hours after the 6 hours passed.';
+const s3q15MisconceptionMessage = "It is a linear function because the rate of decrease is constant. The total time to empty from full is 15,000 divided by 10 = 1,500 hours. Since the rate is constant, the time to empty doesn't depend on when you check — it's always 1,500 hours from the start.";
 const s3q15MisconceptionSession = buildInitialSession(s3q15);
 assert.equal(
   proposeConceptDeltas(s3q15, s3q15MisconceptionSession, s3q15MisconceptionMessage, 'en', {
