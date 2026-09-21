@@ -13,6 +13,26 @@ Deliver a clearly labelled private Windows English expert preview that Joe can u
 
 This is a tutoring-company homework product, not merely an answer solver. Its commercial value is the connection between the learner's actual work and actionable Tutor insights. Numerical success alone does not certify conceptual understanding; tutoring errors must not be reported as student weaknesses.
 
+## Release 6.10.3 — private-preview UX and installation gate
+
+**Release identity:** 6.10.3 is a new, Gemma4-based private expert-preview candidate built from this checkpoint. It supersedes the installed 6.10.2/Gemma3n copy for Joe's evaluation, but it is not a production-qualified public release.
+
+**Critical upgrade rule:** the Windows installer preserves an existing `.env`. Installing 6.10.3 over 6.10.2 therefore does **not** by itself prove that Gemma4 is active. The release procedure must make the model transition explicit and observable; no hidden configuration change or stale-model claim is acceptable.
+
+### Release execution plan
+
+| Stage | Action | Acceptance |
+|---|---|---|
+| R1 — identity | Preserve the old 6.10.2 setup/hash for rollback; stop the old app; verify the new setup checksum and version before running it. | The operator can identify exactly which artifact is being installed. |
+| R2 — model transition | Use a documented fresh-install path, or an explicit migration step that sets `OLLAMA_MODEL=gemma4:e2b-it-qat`; never assume repair changed the model. | The running app reports 6.10.3, local Ollama and Gemma4 before teaching starts. |
+| R3 — first-use UX | Open the app and follow **Level → Topic → Activity** without technical help. Confirm active activity, diagram readability and obvious Student/Tutor controls. | A new expert can start an activity and find Change activity without maintainer guidance. |
+| R4 — learning flow | Run one typical, one misconception and one unfinished-session case using the already accepted Hermes evidence as the behavioral baseline. | Responses are relevant, no answer leakage or persistent loop occurs, and imperfect/unfinished work remains honestly represented. |
+| R5 — Tutor flow | Enter Tutor password `1234`, inspect the same session, reopen saved evidence, then return to Student. | Tutor View distinguishes demonstrated, supported and unresolved understanding; Tutor actions do not alter student evidence. |
+| R6 — lifecycle | Stop and relaunch the exact installed 6.10.3 copy; record model/version/health. Keep uninstall and pristine-machine status explicitly labelled if not run. | Relaunch works and the evidence points to the exact installed release, not the old copy. |
+| R7 — handoff | Give Joe the exact installer, checksum, concise usage path and known limitations. | Joe can test the product as a tutor without editing source files or guessing which model is active. |
+
+**Stop conditions:** stale 6.10.2/Gemma3n remains active; Student/Tutor navigation is unclear; a response repeats without new help; Tutor View misstates learner understanding; or the exact installed artifact cannot be identified. These block handoff until corrected or explicitly documented as a preview limitation.
+
 ### TypeSafe pilot (2026-09-20; diagnostic only)
 
 The configured low-cost review path is operational without changing MAESTRO: existing Hermes student-only recordings were screened by TypeSafe Jev, while Astra retained acceptance ownership. The first request is preserved as a harness preflight because it aggregated 40 cases; it is not evidence. The corrected per-case request used 40 saved English exchanges and 120 judgments (concern type, tutor action, Tutor-truthfulness), resolved `jev-1.13.0`, 49,406 input tokens, 1.28 seconds, and `$0.002075052` against the `$0.10` ceiling. No new Hermes lesson or MAESTRO inference ran, and no code/model plane was changed.
