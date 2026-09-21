@@ -9,6 +9,16 @@ Use this guide to evaluate the learning experience, not only whether the softwar
 
 The maintainer must supply a specific candidate and its accepted testing scope. Current release eligibility, known regressions and the exact download decision belong only in [current work](../development/current-work.md). This guide is a usage procedure, not a readiness claim; do not substitute an older setup when a corrected candidate is required.
 
+### Current private preview candidate (Joe)
+
+The current locally verified preview is **MAESTRO 6.10.3 x64**, using local **Gemma4 `gemma4:e2b-it-qat`**. The exact artifact is:
+
+`tmp/expert-build-6.10.3-a3/dist/Maestro-6.10.3-Windows-x64-Setup.exe`
+
+SHA-256: `d87892527df57298b726acb2b3c64d03312e38762397a698102f7be5abf6f25a`
+
+This is a private expert-preview build, not a production-qualified release or a public GitHub download. Its exact packaged self-test passed x64 integrity, 47-cartridge inclusion, launch and stop. The teaching preview passed a bounded English Gemma4/Hermes check with known pacing/support limitations recorded in [current work](../development/current-work.md). ARM64, pristine-machine installation, full model download, repair and uninstall have not been claimed for this artifact.
+
 For the eventual authorized private candidate, choose x64 for standard Intel/AMD Windows or ARM64 for Windows on ARM. Sign in to GitHub with the collaborator account before opening its private-draft download. The setup, `.sha256`, and `self-test.json` must come from the same tested draft. An unsigned private test build must never be presented as a signed public release.
 
 ## Before the Session
