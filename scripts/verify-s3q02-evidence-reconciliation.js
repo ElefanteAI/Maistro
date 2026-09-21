@@ -137,7 +137,7 @@ check('option-only answer cannot bypass unproved collection', () => {
   assert.notEqual(session.conceptStates.identifies_answer, 'LIT');
 });
 
-check('T1 method question routes only to the source-owned strategy comparison', () => {
+check('T1 method question routes to source-owned learner-facing teaching', () => {
   const session = buildInitialSession(cart);
   const catalog = buildAuthoredTeachingCatalog({
     cart,
@@ -146,9 +146,9 @@ check('T1 method question routes only to the source-owned strategy comparison', 
     studentMessage: firstTurn,
     locale: 'en',
   });
-  assert.deepEqual(catalog.map(candidate => candidate.kind), ['strategy_overview'], JSON.stringify(catalog));
-  assert.equal(catalog[0].text, cart.strategy_overview.en);
-  assert.match(catalog[0].text, /multiply the original binomials first/i);
+  assert.deepEqual(catalog.map(candidate => candidate.kind), ['clarification'], JSON.stringify(catalog));
+  assert.equal(catalog[0].id, 'conversation_anchors.clarification_responses.square_binomial');
+  assert.match(catalog[0].text, /two cross-products/i);
 });
 
 console.log('\n2. NEGATIVE CONTROLS');
@@ -213,7 +213,7 @@ check('canonical first-row distribution still lights from complete equivalent ev
   assert.equal(session.conceptStates.multiplies_trinomials, 'LIT');
 });
 
-check('fresh challenger step-count question routes to strategy comparison only', () => {
+check('fresh challenger step-count question stays out of author planning and offers guarded support', () => {
   const fresh = JSON.parse(readFileSync(
     'data/benchmarks/lessons/s3q02_challenger_2026-09-19T04-32-55-978Z.json',
     'utf8',
@@ -225,7 +225,9 @@ check('fresh challenger step-count question routes to strategy comparison only',
     studentMessage: fresh.turns[0].submitted_message,
     locale: 'en',
   });
-  assert.deepEqual(catalog.map(candidate => candidate.kind), ['strategy_overview'], JSON.stringify(catalog));
+  assert.ok(catalog.length > 0, 'a difficult method question must retain a legal teaching response');
+  assert.equal(catalog.some(candidate => candidate.kind === 'strategy_overview'), false);
+  assert.ok(catalog.some(candidate => candidate.kind === 'recovery_scaffold'));
 });
 
 check('complete shortcut proof awaiting a clean conclusion does not light the active canonical step', () => {

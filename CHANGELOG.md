@@ -15,6 +15,22 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+## [6.11.0] — 2026-09-21
+
+Private Windows expert-preview release built from the audited Gemma4 teaching and launcher fixes. This is a private evaluation artifact, not a production-qualified public release.
+
+### Included
+
+- Shared cartridge-driven teaching, evidence, recovery and Tutor-reporting fixes already verified across independent questions.
+- Windows launcher tolerance for localized `netstat` output, preventing startup failure on affected systems.
+- Exact x64 installer packaging with embedded payload integrity, model identity, Student/Tutor smoke checks and lifecycle evidence.
+- Generic tutor/evaluator documentation that does not depend on a named person or a single student persona.
+
+### Boundary
+
+- English private preview only; production qualification, ARM64, pristine-machine installation, first-download, repair and uninstall evidence remain separate gates.
+- The supplied checksum, self-test and release evidence must be kept with the exact installer; do not substitute an older build.
+
 ## [6.10.3] — 2026-09-20
 
 Development candidate for the English expert evaluation. This version entry is not a readiness or publication claim; production qualification remains pending.

@@ -161,9 +161,10 @@ async function main() {
       cartridge_id: 's3q02', session_id: soleSessionId, message: 'Could I multiply the binomials first instead?',
     });
     assert.equal(soleChoice.pedagogy_source, 'authored_selection');
-    assert.equal(soleChoice.mode, 'clarification');
-    assert.equal(soleChoice.response, 'Either expand each squared binomial, multiply the resulting trinomials and collect like terms, or multiply the original binomials first and square that product using a²b² = (ab)². Follow the learner\'s valid route; neither order is compulsory.');
-    assert.equal(providerRequests.length, 1, 'a sole eligible authored choice must skip model inference');
+    assert.equal(soleChoice.mode, 'deepseek');
+    assert.equal(providerRequests.length, 2, 'without verified route evidence, authored choices require one selector call');
+    assert.match(soleChoice.response, /Expand \(4x − 1\)² into a trinomial/);
+    assert.doesNotMatch(soleChoice.response, /DISTRACTORS TEST|strategy overview/i);
     assert.doesNotMatch(JSON.stringify(soleChoice), /selection_id|authoredSourceId|authoredSupportConceptId/);
 
     console.log('verify-tutor-brief-runtime: PASS (authored_selection runtime contract)');

@@ -323,7 +323,10 @@ const blueprintWithCollection = buildCartridgeFromBlueprint({
   leakage_patterns: { en: ['answer is 4.5'], fr: ['réponse 4,5'] },
   steps: [{
     id: 'adds_values', description: { en: 'adds values', fr: 'additionne les valeurs' },
-    evidence: { en: ['2 + -1.5 + 4'], fr: ['2 + -1,5 + 4'] },
+    // The compiler requires an executable evidence sample. Include the
+    // declared result so the canonical numeric validator can evaluate it;
+    // the source_collection contract still owns the operand provenance.
+    evidence: { en: ['2 + (-1.5) + 4 = 4.5'], fr: ['2 + (-1,5) + 4 = 4,5'] },
     explanation: { en: 'Add the values.', fr: 'Additionne les valeurs.' },
     numeric_validation: { expected: 4.5, tolerance: 0 },
     source_collection: { operation: 'sum', source_field: 'problem_text', values: [2, -1.5, 4] },
