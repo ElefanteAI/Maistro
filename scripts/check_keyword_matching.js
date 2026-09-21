@@ -31,8 +31,8 @@ import {
   isEngagementAffordance,
   shouldBlockGraphDelta,
 } from '../lib/student-move-classifier.js';
-import { applyOrchestratorAdvancement, reconcileHistoryEvidence } from '../lib/concept-evaluator.js';
-import { misconceptionPhraseMatches } from '../lib/misconception-triggers.js';
+import { applyOrchestratorAdvancement, proposeConceptDeltas, reconcileHistoryEvidence } from '../lib/concept-evaluator.js';
+import { adoptedMisconceptionTrigger, misconceptionPhraseMatches } from '../lib/misconception-triggers.js';
 import {
   effectiveLabelLiterals,
   proportionSetupLiterals,
@@ -191,6 +191,9 @@ const s3q04 = JSON.parse(
 const s3q01 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q01_statistics_distribution.json', import.meta.url), 'utf8')
 );
+const s3q15 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec3/s3q15_water_tank.json', import.meta.url), 'utf8')
+);
 const s4q17 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url), 'utf8')
 );
@@ -241,6 +244,40 @@ const s4q06 = JSON.parse(
 );
 const s4q11 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q11_cosine_law.json', import.meta.url), 'utf8')
+);
+const s3q15Situation = s3q15.concepts.understands_situation;
+assert.equal(
+  adoptedMisconceptionTrigger(
+    'It is linear, so 15000 divided by 10 means 1500 hours after the 6 hours passed.',
+    'elapsed_time_ignored',
+    s3q15Situation.misconceptions.elapsed_time_ignored,
+    'en',
+    s3q15Situation,
+  ),
+  '1500 hours',
+  's3q15 elapsed-time misconception uses the cartridge-declared trigger',
+);
+assert.equal(
+  adoptedMisconceptionTrigger(
+    'It is linear: y = 15000 - 10x, and after 6 hours 14940 liters remain.',
+    'elapsed_time_ignored',
+    s3q15Situation.misconceptions.elapsed_time_ignored,
+    'en',
+    s3q15Situation,
+  ),
+  null,
+  's3q15 correct six-hour reasoning must not trigger elapsed-time misconception',
+);
+const s3q15MisconceptionMessage = 'It is a linear function because the rate is constant. I did 15000 divided by 10 to get 1500 hours, and it should still take 1500 hours after the 6 hours passed.';
+const s3q15MisconceptionSession = buildInitialSession(s3q15);
+assert.equal(
+  proposeConceptDeltas(s3q15, s3q15MisconceptionSession, s3q15MisconceptionMessage, 'en', {
+    activeStepId: 'understands_situation',
+    moveClass: 'productive',
+    message: s3q15MisconceptionMessage,
+  }).some(delta => delta.concept_id === 'understands_situation'),
+  false,
+  's3q15 adopted elapsed-time misconception must block high-level mastery credit',
 );
 assert.equal(
   conceptHasEvidence(
