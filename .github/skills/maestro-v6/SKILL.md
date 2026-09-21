@@ -449,6 +449,7 @@ Current rule:
 - Shutdown may stop the MAESTRO launcher, server, and duplicate runtimes rooted in the install directory. It may stop Ollama only when MAESTRO recorded ownership of the process it started; never kill a pre-existing Ollama service.
 - Windows uninstall may delete only the validated per-user `Programs\\Maestro` target. Remove a local model automatically only when MAESTRO recorded the exact name and matching digest as downloaded by this installation; pre-existing or changed models are preserved unless the user explicitly selects the named pre-existing model. Never remove Ollama itself or unrelated models.
 - Native installer self-tests must prove both sides of the lifecycle: healthy installed launch and complete shutdown with the server port and PID record released.
+- An isolated lifecycle test must use the same reserved port for launch and stop, even while the regular installation is running. Permission-denied probes inside an agent sandbox are not evidence of a Windows product defect; verify in the actual permitted execution context before changing termination behavior.
 - `.bat` and `.sh` files are thin bootstraps only.
 - A planned replacement of the local server is a successful handoff when the new PID becomes healthy; never surface it as a launcher crash.
 - User-facing install phases must say what is happening and where local data goes. Privacy copy must distinguish default local Ollama from opt-in cloud providers.

@@ -9,15 +9,9 @@ Use this guide to evaluate the learning experience, not only whether the softwar
 
 The maintainer must supply a specific candidate and its accepted testing scope. Current release eligibility, known regressions and the exact download decision belong only in [current work](../development/current-work.md). This guide is a usage procedure, not a readiness claim; do not substitute an older setup when a corrected candidate is required.
 
-### Current private preview candidate
+### Candidate selection
 
-The current locally verified preview is **MAESTRO 6.11.0 x64**, using local **Gemma4 `gemma4:e2b-it-qat`**. The exact artifact is:
-
-`dist/Maestro-6.11.0-Windows-x64-Setup.exe`
-
-SHA-256: `ccf5868771e84504c766e9abc9c509b74a276cd2d5b661a5449ec1d203459df1`
-
-This is a private expert-preview build, not a production-qualified public release or a public GitHub download. Its exact packaged self-test passed x64 integrity, 47-cartridge inclusion, launch and stop; the installed 6.11.0/Gemma4 smoke journey also passed health, S3Q15 Student start/chat, authenticated Tutor export, invalid-token rejection and shutdown. The teaching preview passed a bounded English Gemma4/Hermes check with known pacing/support limitations recorded in [current work](../development/current-work.md). ARM64, pristine-machine installation, full model download, repair and uninstall have not been claimed for this artifact.
+Use the setup file and SHA-256 checksum supplied with the accepted candidate recorded in [current work](../development/current-work.md). A file in `dist/` may be an older build; its existence does not establish readiness. Check the recorded evaluation scope and known limitations before arranging a test. This guide does not independently approve a build or a public release.
 
 For the eventual authorized private candidate, choose x64 for standard Intel/AMD Windows or ARM64 for Windows on ARM. Sign in to GitHub with the collaborator account before opening its private-draft download. The setup, `.sha256`, and `self-test.json` must come from the same tested draft. An unsigned private test build must never be presented as a signed public release.
 

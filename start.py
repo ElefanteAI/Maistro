@@ -782,6 +782,10 @@ def main() -> int:
     prepend_windows_tool_paths()
     if "--stop" in sys.argv[1:]:
         env_values = load_env()
+        # The isolated packaged launch uses the caller's reserved port. Stop
+        # must check that same port, never the normal installation's port.
+        if os.environ.get("MAESTRO_LAUNCH_SELF_TEST") == "1":
+            env_values["PORT"] = os.environ.get("PORT", str(DEFAULT_PORT))
         return stop_maestro(parse_port(env_values.get("PORT")))
 
     STOP_REQUEST_PATH.unlink(missing_ok=True)

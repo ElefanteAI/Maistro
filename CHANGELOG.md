@@ -15,6 +15,8 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+- Correct isolated Windows self-test shutdown to inspect its reserved launch port instead of the regular installation's port. Source verification only until a rebuilt installer passes the lifecycle test.
+
 ## [6.11.0] — 2026-09-21
 
 Private Windows expert-preview release built from the audited Gemma4 teaching and launcher fixes. This is a private evaluation artifact, not a production-qualified public release.

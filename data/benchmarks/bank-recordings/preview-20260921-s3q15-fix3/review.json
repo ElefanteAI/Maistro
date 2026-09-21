@@ -1,0 +1,27 @@
+{
+  "schema": "maestro-expert-preview-diagnostic-review-v1",
+  "date": "2026-09-21",
+  "qualification": false,
+  "reviewer": "root agent; full transcript and authenticated Tutor export",
+  "verdict": "FAIL",
+  "runtime_sha256": "7874245edf2559fe1c5b6b7e595b24216981fab9fa60e11f2b5c0bcc1273e60c",
+  "model": "gemma4:e2b-it-qat",
+  "lesson": "s3q15_misconception.json",
+  "tutor_export": "s3q15_misconception.tutor.json",
+  "observed": {"turns": 12, "status": "incomplete", "http_errors": 0, "demonstrated_concepts": 1, "total_concepts": 5, "export_http_status": 200},
+  "findings": [
+    {"id": "recognition", "turn": 3, "severity": "blocker", "observation": "Learner gives V(t)=15000-10t, evaluates six-hour volume and remaining time, but writes_linear_rule is not credited.", "probe": "conceptHasEvidence(writes_linear_rule, 'V(t) = 15000 - 10t') is false; the same owner's expression '15000 - 10t' is true.", "cause": "expressionEvidenceResult rejects a function definition as a foreign variable in the same target assertion; the equation declaration only owns x/y. The cartridge already lists V(t) in legacy keywords, but those cannot override failed structural validation.", "boundary": "Preserve independently valid computation without claiming that the learner has resolved the separate exponential-model misconception."},
+    {"id": "teaching", "turns": [3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "severity": "blocker", "observation": "Learner repeatedly asks why 10 L/h is constant rather than proportional; the tutor reissues the linear-rule task or an exhausted-support variant. Turn5 exposes [value to compute] placeholders; turn6 asks for one proportion or one value.", "cause": "Observable teaching-task selection fails to address the live concern; exact causal routing remains to be traced before a repair. Changing the evidence parser alone is insufficient proof of recovery."},
+    {"id": "tutor_insights", "severity": "review_required", "observation": "Export truthfully leaves session incomplete and records unavailable support, but describes linear understanding as demonstrated after support while the learner still prefers an exponential model. Follow-up must distinguish performed calculation, unresolved model choice and application limitations. Multiple same-turn support events are present; no distinct-help count should be inferred."}
+  ],
+  "lifecycle": {
+    "artifact": "tmp/expert-build-6.11.0-a4/dist/Maestro-6.11.0-Windows-x64-Setup.exe",
+    "sha256": "85c0aa13a501a57d492c66b61eb1e8b5ca23dc8446bd6c0fbb5552611b78eb7d",
+    "report": "package-self-test.json",
+    "result": "FAIL at stop; integrity/imports/4776 files/47 cartridges/isolated launch passed",
+    "confirmed_cause": "The self-test starts on environment PORT, but start.py --stop uses .env/default3001. The reported remaining pid14908 was the separate installed app on3001 (parent9464), not the temporary test server. Root's permitted taskkill probe returned expected process-not-found, falsifying a worker's sandbox-based permission diagnosis.",
+    "repair": "Source start.py stop branch now uses environment PORT only under MAESTRO_LAUNCH_SELF_TEST=1. Real entrypoint tests prove test port43127 and normal .env port3001 remain distinct. Not rebuilt or installed yet."
+  },
+  "reuse": ["Earlier fix2 aborted before student generation because a stale process reported old runtime; all 73 source/installed contract files were equal. Restart resolved health identity without rebuilding.", "Current focused keyword, redaction and completion gates pass; these are engineering proof, not lesson acceptance.", "JEV calibration audit saved separately; no new paid API calls and no new accuracy or truthfulness claim."],
+  "next": "Repair the shared ownership of function definitions and learner concerns, with two-sided mathematical/provenance checks and a different-question control; then run one bounded Hermes recovery lesson and inspect the same-session Tutor report. Rebuild and retest the exact installer after the teaching correction. No blind matrix restart or qualification claim."
+}

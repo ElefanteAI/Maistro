@@ -33,6 +33,7 @@ import {
 } from '../lib/student-move-classifier.js';
 import { applyOrchestratorAdvancement, proposeConceptDeltas, reconcileHistoryEvidence } from '../lib/concept-evaluator.js';
 import { adoptedMisconceptionTrigger, misconceptionPhraseMatches } from '../lib/misconception-triggers.js';
+import { equationEquivalentEvidence } from '../lib/algebraic-equivalence.js';
 import {
   effectiveLabelLiterals,
   proportionSetupLiterals,
@@ -278,6 +279,23 @@ assert.equal(
   }).some(delta => delta.concept_id === 'understands_situation'),
   false,
   's3q15 adopted elapsed-time misconception must block high-level mastery credit',
+);
+const linearRuleSpec = { type: 'equation_equivalence', expected: 'y = 15000 - 10x', variables: ['x', 'y'] };
+assert.equal(
+  equationEquivalentEvidence('y = 15000 - 10x. 0 = 15000 - 10x. x = 1500.', linearRuleSpec),
+  true,
+  'a correct rule remains valid when followed by independent downstream solving',
+);
+assert.equal(
+  equationEquivalentEvidence('y = 15000 + 10x.', linearRuleSpec),
+  false,
+  'a competing rule for the requested subject remains rejected',
+);
+const transferredRuleSpec = { type: 'equation_equivalence', expected: 'p = 50 - 3x', variables: ['x', 'p'] };
+assert.equal(
+  equationEquivalentEvidence('p = 50 - 3x. 0 = 50 - 3x. x = 16.67.', transferredRuleSpec),
+  true,
+  'the downstream-equation rule applies across a different variable and context',
 );
 assert.equal(
   conceptHasEvidence(

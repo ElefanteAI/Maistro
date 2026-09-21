@@ -9,6 +9,7 @@ import sys
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +62,17 @@ expected_safe_owner_url = f"http://127.0.0.1:3001/?v={start.VERSION.replace('.',
 assert safe_owner_url == expected_safe_owner_url
 assert "owner" not in safe_owner_url
 assert "tutor_token" not in safe_owner_url
+
+# Exercise the real stop entrypoint without touching any running application.
+# The self-test must use its reserved port; ordinary stop retains .env policy.
+for self_test, expected_port in (("1", 43127), ("0", 3001)):
+    with patch.dict(os.environ, {"MAESTRO_LAUNCH_SELF_TEST": self_test, "PORT": "43127"}), \
+            patch.object(sys, "argv", ["start.py", "--stop"]), \
+            patch.object(start, "prepend_windows_tool_paths"), \
+            patch.object(start, "load_env", return_value={"PORT": "3001"}), \
+            patch.object(start, "stop_maestro", return_value=0) as stop:
+        assert start.main() == 0
+        stop.assert_called_once_with(expected_port)
 
 with tempfile.TemporaryDirectory(prefix="maestro-local-install-") as temp_dir:
     env_path = Path(temp_dir) / ".env"

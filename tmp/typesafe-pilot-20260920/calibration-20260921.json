@@ -1,0 +1,23 @@
+{
+  "schema": "maestro-typesafe-calibration-review-v1",
+  "date": "2026-09-21",
+  "source_artifact": "tmp/typesafe-pilot-20260920/result-v2.json",
+  "method": "Read-only review of saved pilot inputs and results; bounded Luna review with lead adjudication against original files.",
+  "new_api_calls": 0,
+  "new_typesafe_cost_usd": 0,
+  "release_evidence": false,
+  "decision": "Retain offline triage only. Runtime integration and accuracy claims are not justified by this pilot.",
+  "lead_checked_cases": [
+    {"pilot_index": 0, "question": "s3q01", "persona": "challenger", "turn": 1, "jev_action": "does_not_address", "adjudication": "supported", "reason": "Learner asks why frequency-first is necessary after giving statistics; tutor requests an already supplied sum."},
+    {"pilot_index": 2, "question": "s3q01", "persona": "misconception", "turn": 1, "jev_action": "does_not_address", "adjudication": "supported", "reason": "Tutor requests a mean/median comparison already supplied and omits the learner's mode-check concern."},
+    {"pilot_index": 4, "question": "s3q02", "persona": "challenger", "turn": 1, "jev_action": "partially_addresses", "adjudication": "supported", "reason": "A FOIL definition is relevant but does not resolve the alternative-route question."}
+  ],
+  "limitations": [
+    "Sample selection is diagnostic, not representative or a measurement of classifier accuracy.",
+    "The pilot truthfulness input uses turn.json.analytics.tutor_debrief; this is absent in the inspected saved turns. Grounded outputs cannot establish Tutor-report truthfulness.",
+    "The review worker initially misread one saved label and imported later history into first-turn assessments. Lead rejected those claims; no paired accuracy statistic is accepted.",
+    "Requests for the answer need appropriate tutoring, not automatic answer disclosure. Relevance judgments cannot replace mathematical or pedagogical acceptance.",
+    "Pilot artifacts do not preserve the full request, rubric hash or source hashes. Reconstructing inputs is provisional if referenced files have changed."
+  ],
+  "next_use": "Only if it reduces required review: supply hashed full request/rubric and exact relevant history, include authenticated Tutor evidence for reporting judgments, independently label the same inputs, record misses and false alarms, and test held-out questions. Keep missing evidence UNKNOWN. Do not rerun the broad persona bank for calibration."
+}
