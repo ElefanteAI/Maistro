@@ -370,7 +370,13 @@ def find_listening_pids(port: int) -> List[int]:
             ["netstat", "-ano", "-p", "tcp"],
             stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL,
+            # Windows `netstat` can emit localized/non-UTF bytes in process
+            # metadata.  Only the ASCII address/state/PID fields are parsed;
+            # replacement decoding keeps launcher startup fail-safe instead
+            # of terminating before MAESTRO can start.
             text=True,
+            encoding="utf-8",
+            errors="replace",
             check=False,
         )
         pids: Set[int] = set()

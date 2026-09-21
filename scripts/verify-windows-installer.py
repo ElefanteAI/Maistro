@@ -110,6 +110,10 @@ def main() -> int:
     engine_source = (ROOT / "install.py").read_text(encoding="utf-8")
     workflow = (ROOT / ".github" / "workflows" / "windows-installer.yml").read_text(encoding="utf-8")
     payload_builder = (WINDOWS / "build_payload.py").read_text(encoding="utf-8")
+    netstat_start = start_source.index('["netstat", "-ano", "-p", "tcp"]')
+    netstat_contract = start_source[netstat_start:netstat_start + 500]
+    require('encoding="utf-8"' in netstat_contract and 'errors="replace"' in netstat_contract,
+            "Windows netstat parsing must tolerate localized/non-decodable process output")
     require('"student-engine",' in payload_builder, "Windows payload omits student-engine runtime")
     require((ROOT / "student-engine" / "run.js").is_file(), "student-engine/run.js is missing from source")
     require((ROOT / "student-engine" / "report.js").is_file(), "student-engine/report.js is missing from source")
