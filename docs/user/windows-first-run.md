@@ -12,7 +12,7 @@ For a public signed release:
 1. Open the MAESTRO page on [GitHub Releases](https://github.com/ElefanteAI/Maistro/releases).
 2. Download the x64 setup for an Intel/AMD computer, or the ARM64 setup for Windows on ARM. Windows Settings > System > About shows the system type.
 3. Double-click the downloaded setup.
-4. Keep the MAESTRO progress window open. It explains each phase; the approximately 5.6 GB model download is the longest stage.
+4. Keep the MAESTRO progress window open. It explains each phase; the selected package's local-model download is the longest stage.
 5. MAESTRO opens in your browser when installation is complete—no separate launch step.
 6. On **Choose where to begin**, select a level, a topic, and an authored activity, then begin in Student View.
 7. If you were given authenticated Tutor access, choose **Tutor**, enter the supplied password in the popup, and review that same synthetic session after the student run.
@@ -29,7 +29,7 @@ Receive the exact candidate and SHA-256 checksum from the MAESTRO maintainer. Mo
 2. If Windows displays `Windows protected your PC`, click `More info`, then `Run anyway`.
 3. Keep the progress window open until MAESTRO opens in the browser.
 
-The extra Windows warning is expected for this private unsigned test. It is not acceptable for the later public release, which still requires trusted code signing. The first installation needs a reliable internet connection for Ollama and the approximately 5.6 GB local model, plus at least 15 GB of free disk space.
+The extra Windows warning is expected for a private unsigned test. A public release requires trusted code signing. First install needs a reliable internet connection for Ollama and the selected model, plus at least 15 GB of free disk space. The current 6.12.0 candidate manifest specifies approximately 4.34 GB for the model; the signed release is not yet available.
 
 Tutoring experts should continue with the [Partner Tutoring-Expert Guide](partner-expert-guide.md), which separates software checks from pedagogical evaluation and provides a safe report template.
 
@@ -50,7 +50,7 @@ The one-click installer can install or configure:
 - a private MAESTRO application folder with every current cartridge
 - a bundled, architecture-matched Node.js runtime and production dependencies
 - an architecture-matched, checksum-verified Ollama runtime
-- the checksum-verified `gemma3n:e2b` local model
+- the checksum-verified `gemma4:e2b-it-qat` local model pinned for the current candidate or matching published release
 - the project `.env` configuration
 - desktop and Start menu launch shortcuts, plus **Stop MAESTRO** in the Start menu
 

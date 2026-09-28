@@ -86,7 +86,49 @@ function heldOutCart() {
   };
 }
 
-console.log('1. DECLARED HEADING BINDING');
+console.log('1. SOURCE-DECLARED NUMERIC ROUTES');
+
+check('coordinate route is declared as a valid height-plus-area path, without requiring BD', () => {
+  assert.equal(solutionCompletionContractError(cart), null);
+  const route = cart.solution_routes.find(item => item.id === 'coordinate_height_solution');
+  assert.ok(route);
+  assert.deepEqual(route.evidence_requirements.map(item => item.concept_id), [
+    'finds_ab', 'finds_bc_and_ab', 'finds_height', 'computes_area',
+  ]);
+  assert.equal(route.evidence_requirements.at(-1).required_current, true);
+});
+
+check('coordinate route completes from prior height and current source-checked area', () => {
+  const session = buildInitialSession(cart);
+  session.history = [
+    { role: 'user', content: 'AB ≈ 49.33 cm and BC ≈ 70.45 cm.' },
+    { role: 'assistant', content: 'Use coordinates to find the perpendicular height.' },
+    { role: 'user', content: 'The coordinate equation gives h ≈ 20.7 cm.' },
+    { role: 'assistant', content: 'Now calculate the trapezoid area.' },
+  ];
+  const receipt = assessSolutionCompletion(cart, session,
+    'The area is about 1658 cm².', 'en');
+  assert.ok(receipt);
+  assert.equal(receipt.route_id, 'coordinate_height_solution');
+  assert.deepEqual(receipt.witnesses.map(item => item.history_index), [0, 0, 2, 4]);
+  assert.ok(acceptedSolutionCompletion(cart, {
+    history: [...session.history, { role: 'user', content: 'The area is about 1658 cm².' }],
+    solutionCompletion: receipt,
+  }));
+});
+
+check('coordinate route cannot complete without its height proof or with false arithmetic', () => {
+  assert.equal(assessSolutionCompletion(cart, { history: [] },
+    'The area is about 1658 cm².', 'en'), null);
+  const session = { history: [
+    { role: 'user', content: 'AB ≈ 49.33 cm and BC ≈ 70.45 cm.' },
+    { role: 'user', content: 'The height is h ≈ 20.7 cm.' },
+  ] };
+  assert.equal(assessSolutionCompletion(cart, session,
+    'Area = (86 sin 55° + 90)/2 × 20.7 ≈ (70.4 + 90)/2 × 20.7 ≈ 1658 cm².', 'en'), null);
+});
+
+console.log('2. DECLARED HEADING BINDING');
 
 check('Q17 numeric route contract references existing concept validators', () => {
   assert.equal(solutionCompletionContractError(cart), null);
@@ -109,29 +151,40 @@ check('removing the declared continuation alias reproduces the saved failure', (
   assert.equal(statesExpectedNumericResult(t2, area), false);
 });
 
-check('T4 preserves conjunction subjects and reports only standalone owned wrong results', () => {
+check('T4 keeps the correct BC result separate from wrong BD/height/area claims', () => {
   const t4 = misconceptionLesson.turns[3].submitted_message;
-  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_bc_and_ab), 'missing',
-    'BC in “angle between BD and BC” must not become an orphaned scalar subject');
-  assert.notEqual(numericResultAssertionStatus(t4, cart.concepts.finds_ab), 'contradicted',
-    'AB = 49.45 remains within the declared 0.5 tolerance');
+  assert.equal(numericResultAssertionStatus('The angle between BD and BC is 45°.', cart.concepts.finds_bc_and_ab), 'missing',
+    'BC named as part of an angle is not a BC length claim');
+  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_bc_and_ab), 'verified',
+    'the same message independently states BC ≈ 70.45 cm; a wrong BD claim must not erase it');
+  assert.equal(numericResultAssertionStatus('AB ≈ 49.45 cm.', cart.concepts.finds_ab), 'verified',
+    'a standalone approximate answer within tolerance remains accepted');
+  assert.equal(numericResultAssertionStatus('AB = 86 cos 55° ≈ 49.45 cm.', cart.concepts.finds_ab), 'contradicted',
+    'a displayed arithmetic chain must be internally correct, even when its endpoint is within answer tolerance');
   assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_bd), 'contradicted');
-  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_height), 'missing',
-    'the unsupported h = BD sin 45 chain is not promoted to a learner-error verdict');
+  assert.equal(numericResultAssertionStatus(t4, cart.concepts.finds_height), 'contradicted',
+    'the explicit 80.3 cm height claim conflicts with the source-owned 20.68 cm result');
 });
 
-check('T5 contextual values remain distinct from standalone scalar claims', () => {
+check('T5 preserves independently correct BC and flags explicit wrong AB/BD/height values', () => {
   const t5 = misconceptionLesson.turns[4].submitted_message;
-  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_bc_and_ab), 'missing');
-  assert.notEqual(numericResultAssertionStatus(t5, cart.concepts.finds_ab), 'contradicted');
+  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_bc_and_ab), 'verified');
+  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_ab), 'contradicted');
   assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_bd), 'contradicted',
     'an independent source-symbol equation remains owned after explanatory prose');
-  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_height), 'missing');
+  assert.equal(numericResultAssertionStatus(t5, cart.concepts.finds_height), 'contradicted');
   assert.equal(numericResultAssertionStatus('BD = 113.55 cm.', cart.concepts.finds_bd), 'contradicted');
   assert.equal(numericResultAssertionStatus('h = 80.3 cm.', cart.concepts.finds_height), 'contradicted');
   assert.equal(numericResultAssertionStatus('The trapezoid height is h ≈ 80.3 cm.', cart.concepts.finds_height), 'contradicted');
+  assert.equal(numericResultAssertionStatus(
+    'The height is the perpendicular component h = BD sin 45° ≈ 80.3 cm.', cart.concepts.finds_height,
+  ), 'contradicted', 'natural-language wrapping and an unsupported operand cannot hide the named wrong terminal value');
+  assert.equal(numericResultAssertionStatus(
+    'The height is the perpendicular component h = BD sin 45° ≈ 20.7 cm.', cart.concepts.finds_height,
+  ), 'verified', 'a correct source-owned terminal result remains recognizable in a prose-wrapped equation');
   assert.equal(numericResultAssertionStatus('AB + BD = 113.55', cart.concepts.finds_bd), 'missing');
-  assert.equal(numericResultAssertionStatus('The angle between BD and BC is 45', cart.concepts.finds_bc_and_ab), 'missing');
+  assert.equal(numericResultAssertionStatus('The angle between BD and BC is 45°', cart.concepts.finds_bc_and_ab), 'missing',
+    'an angle-labelled number is not interpreted as a length result');
 });
 
 check('numeric assertion ownership remains source-bound and conservative', () => {
@@ -310,6 +363,42 @@ check('independent nongeometry numeric contract transfers without answer phrases
   assert.equal(assessSolutionCompletion(other, {
     history: [{ role: 'assistant', content: 'The sample mass is 10 units.' }],
   }, 'The sample mass is 10 units and the sample total is 42 units.', 'en'), null);
+});
+
+const waterCart = compileCartridge(JSON.parse(readFileSync(
+  'data/cartridges/sec3/s3q15_water_tank.json', 'utf8',
+)));
+check('a proposed value embedded in a quantity question is bound to that requested quantity', () => {
+  assert.equal(numericResultAssertionStatus(
+    'I am still getting 1500 hours for how many more hours are needed.',
+    waterCart.concepts.states_answer,
+    'en',
+  ), 'contradicted', 'the wrong 1500-hour candidate must not survive as missing evidence');
+  assert.equal(numericResultAssertionStatus(
+    'The total time is 1500 hours, but 1494 more hours are needed.',
+    waterCart.concepts.states_answer,
+    'en',
+  ), 'verified', 'a correct total plus correct remaining time is not a contradiction');
+  assert.equal(numericResultAssertionStatus(
+    'How many more hours are needed?', waterCart.concepts.states_answer, 'en',
+  ), 'missing', 'a question without a proposed value remains unresolved, not wrong');
+});
+
+check('a later wrong candidate invalidates the earlier S3Q15 completion receipt', () => {
+  const correct = 'Water remaining = 14940 L. More hours = 1494.';
+  const receipt = assessSolutionCompletion(waterCart, { history: [] }, correct, 'en');
+  assert.ok(receipt, 'the coherent water-remaining solution should complete');
+  const session = {
+    history: [{ role: 'user', content: correct }],
+    solutionCompletion: receipt,
+  };
+  assert.ok(acceptedSolutionCompletion(waterCart, session));
+  session.history.push(
+    { role: 'assistant', content: 'Anything else?' },
+    { role: 'user', content: 'I am still getting 1500 hours for how many more hours are needed.' },
+  );
+  assert.equal(acceptedSolutionCompletion(waterCart, session), null,
+    'the stale successful receipt must be withdrawn after the learner reasserts 1500 as remaining time');
 });
 
 console.log(`\n${checks}/${checks} numeric solution-completion checks passed.`);

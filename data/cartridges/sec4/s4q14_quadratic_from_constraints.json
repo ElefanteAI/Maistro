@@ -378,6 +378,10 @@
         {
           "type": "expression_equivalence",
           "expected": "a(x+2)^2+k",
+          "function_binding": {
+            "name": "f",
+            "argument": "x"
+          },
           "variables": [
             "a",
             "x",
@@ -519,6 +523,14 @@
       "numeric_validation": {
         "expected": -0.04167,
         "tolerance": 0.001,
+        "required_keywords": {
+          "en": [
+            "a"
+          ],
+          "fr": [
+            "a"
+          ]
+        },
         "feedback_if_wrong": "Subtract: (4 = a + k) − (2 = 49a + k): 2 = −48a → a = −2/48 = −1/24."
       },
       "formula_explanation": {
@@ -542,7 +554,8 @@
           "97/24",
           "k = 97/24",
           "-1/24 + k = 4",
-          "4 + 1/24"
+          "4 + 1/24",
+          "k = 4.0416667"
         ]
       },
       "depends_on": [
@@ -552,6 +565,14 @@
       "numeric_validation": {
         "expected": 4.0417,
         "tolerance": 0.01,
+        "required_keywords": {
+          "en": [
+            "k"
+          ],
+          "fr": [
+            "k"
+          ]
+        },
         "feedback_if_wrong": "From Eq1: 4 = a + k = −1/24 + k → k = 4 + 1/24 = 96/24 + 1/24 = 97/24."
       },
       "formula_explanation": {
@@ -606,6 +627,10 @@
         {
           "type": "expression_equivalence",
           "expected": "-1/24(x+2)^2 + 97/24",
+          "function_binding": {
+            "name": "f",
+            "argument": "x"
+          },
           "variables": [
             "x"
           ]

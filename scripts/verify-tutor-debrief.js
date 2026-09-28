@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildTutorDebrief, buildSessionInsightSnapshot, createSessionAnalytics, recordMisconceptionInsight } from '../lib/session-analytics.js';
+import { buildTutorDebrief, buildSessionAnalytics, buildSessionInsightSnapshot, createSessionAnalytics, outstandingOpenConcernTurns, recordMisconceptionInsight } from '../lib/session-analytics.js';
 import { assessSolutionCompletion, snapshotSolutionCompletion } from '../lib/solution-completion.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { numericResultAssertionStatus } from '../lib/numeric-result-evidence.js';
@@ -30,6 +30,16 @@ assert.equal(debrief.follow_up[0].reason, 'check_independent_application_after_s
 assert.equal(debrief.interpretation_uncertainty_count, 1);
 assert.equal(JSON.stringify(session), before);
 assert.ok(!JSON.stringify(debrief).includes('PRIVATE'));
+const allLitWithOpenConcern = {
+  litCount: 2, totalConcepts: 2, conceptStates: { relation: 'LIT', result: 'LIT' },
+  openConcernPending: true, analytics: createSessionAnalytics(),
+};
+const openConcernAnalytics = buildSessionAnalytics(allLitWithOpenConcern, {
+  cart, locale: 'en', litCount: 2, totalConcepts: 2,
+});
+assert.equal(openConcernAnalytics.mastery.completed, false,
+  'all concepts lit cannot be presented as a completed lesson while a learner question is still open');
+assert.equal(openConcernAnalytics.mastery.completion_turn, null);
 const snapshot = buildSessionInsightSnapshot(session, { cart, locale: 'fr' });
 assert.equal(snapshot.analytics.mastery.evidence_scope, 'recorded_progress_not_verified_conceptual_understanding');
 assert.equal(snapshot.analytics.tutor_debrief.demonstrated[0].description, 'Choisir une relation');
@@ -57,13 +67,84 @@ assert.deepEqual(buildTutorDebrief(unresolvedAtCompletion, cart).unresolved_supp
 });
 assert.equal(buildTutorDebrief(unresolvedAtCompletion, cart, 'fr').unresolved_support.at(-1).description,
   'Question de l’élève non résolue à la fin');
+const answeredLater = structuredClone(unresolvedAtCompletion);
+answeredLater.analytics.events.push({
+  type: 'teaching_support', concept_id: null,
+  source_id: 'solution_routes.cosine_law.teaching_explanation', turn: 6,
+});
+const answeredLaterReport = buildTutorDebrief(answeredLater, cart);
+assert.deepEqual(answeredLaterReport.unresolved_support.at(-1), {
+  concept_id: null,
+  description: 'No supported reply to the question at turn 5; a tutor response was delivered later (turn 6). Check whether it addressed the question; understanding is unconfirmed.',
+  source_id: 'completion.open_concern.unresolved',
+  turn: 5,
+  reason: 'tutor_support_unavailable',
+  subsequent_tutor_response_turn: 6,
+}, 'later support updates the timeline without claiming exact concern identity or learner understanding');
+assert.ok(answeredLaterReport.support.some(item => item.turn === 6
+  && item.source_id === 'solution_routes.cosine_law.teaching_explanation'),
+'later authored explanation remains visible as supplied support, not as proof of resolution');
+const rejectedLater = structuredClone(unresolvedAtCompletion);
+rejectedLater.analytics.events.push(
+  { type: 'teaching_support', concept_id: null, source_id: 'completion.concern.route', turn: 6 },
+  { type: 'teaching_support', concept_id: null, source_id: 'recovery.open_concern.guard_rejected', turn: 6 },
+);
+const rejectedLaterReport = buildTutorDebrief(rejectedLater, cart);
+assert.equal(rejectedLaterReport.unresolved_support.at(-1).subsequent_tutor_response_turn, undefined,
+  'a rejected authored draft is not evidence that a later tutor reply was delivered');
+assert.ok(!rejectedLaterReport.support.some(item => item.source_id === 'completion.concern.route'),
+  'a rejected authored draft is not reported as supplied support');
+const rejectedQuestion = structuredClone(session);
+rejectedQuestion.analytics.events = [{ type: 'teaching_support', concept_id: null,
+  source_id: 'recovery.student_question.guard_rejected', turn: 4 }];
+const rejectedQuestionReport = buildTutorDebrief(rejectedQuestion, cart);
+assert.equal(rejectedQuestionReport.support.length, 0, 'a rejected answer is not reported as supplied teaching support');
+assert.deepEqual(rejectedQuestionReport.unresolved_support[0], {
+  concept_id: null,
+  description: 'The tutor answer to the learner question did not pass validation; the question remains for review',
+  source_id: 'recovery.student_question.guard_rejected',
+  turn: 4,
+  reason: 'tutor_support_unavailable',
+});
+assert.match(buildTutorDebrief(rejectedQuestion, cart, 'fr').unresolved_support[0].description,
+  /question de l’élève n’a pas passé la validation/i);
 const sameTurn = structuredClone(session);
 sameTurn.analytics.events = [
   { type: 'scaffold', concept_id: 'result', turn: 4 },
   { type: 'concept_lit', concept_id: 'result', turn: 4 },
 ];
-assert.equal(buildTutorDebrief(sameTurn, cart).support[0].subsequent_evidence_turn, null);
-assert.equal(buildTutorDebrief(sameTurn, cart).demonstrated[1].support_status, 'independence_unassessed');
+assert.equal(buildTutorDebrief(sameTurn, cart).demonstrated[1].support_status, 'evidence_after_logged_support',
+  'same-turn support persisted before later learner evidence counts as assistance');
+const sameTurnLateSupport = structuredClone(session);
+sameTurnLateSupport.analytics.events = [
+  { type: 'concept_lit', concept_id: 'result', turn: 4 },
+  { type: 'scaffold', concept_id: 'result', turn: 4 },
+];
+assert.equal(buildTutorDebrief(sameTurnLateSupport, cart).demonstrated[1].support_status, 'independence_unassessed',
+  'same-turn support persisted after learner evidence cannot retroactively claim it');
+
+const deliveredCorrection = structuredClone(session);
+deliveredCorrection.conceptStates = { relation: 'LIT', result: 'LIT', other_method: 'BLOCKED' };
+deliveredCorrection.analytics.events = [
+  { type: 'misconception', concept_id: 'result', turn: 1, misconception_key: 'wrong_rate_unit' },
+  { type: 'teaching_support', concept_id: 'result', source_id: 'misconception.corrective_response', turn: 2 },
+  { type: 'concept_lit', concept_id: 'result', turn: 2 },
+];
+const deliveredCorrectionDebrief = buildTutorDebrief(deliveredCorrection, cart);
+assert.equal(deliveredCorrectionDebrief.demonstrated.find(item => item.concept_id === 'result').support_status,
+  'evidence_after_logged_support', 'delivered misconception correction is linked to later same-index learner evidence');
+assert.ok(deliveredCorrectionDebrief.support.some(item => item.concept_id === 'result'
+  && item.source_id === 'misconception.corrective_response'), 'delivered correction is visible under its actual concept owner');
+const correctiveSnapshot = buildSessionInsightSnapshot(deliveredCorrection, { cart, locale: 'en' });
+assert.ok(correctiveSnapshot.events.some(event => event.type === 'teaching_support'
+  && event.concept_id === 'result' && event.source_id === 'misconception.corrective_response'),
+  'matched corrective support survives the privacy-safe snapshot');
+assert.deepEqual(buildTutorDebrief({ ...deliveredCorrection, history: [], analytics: {
+  ...deliveredCorrection.analytics, events: correctiveSnapshot.events,
+} }, cart), deliveredCorrectionDebrief, 'corrective support attribution survives save/export/resume');
+const interceptionOwner = readFileSync('server.js', 'utf8');
+assert.match(interceptionOwner, /teachingSupportConceptId: numericMismatchMatch\.conceptId/,
+  'numeric correction carries its matched concept through to delivery');
 
 const namedAttempt = { ...session, analytics: createSessionAnalytics() };
 recordMisconceptionInsight(namedAttempt, {
@@ -231,7 +312,7 @@ assert.ok(
 console.log('Follow-up respects support/evidence order: later help does not discredit earlier independent work.');
 
 // A recorded limitation is not supplied assistance, including after save/reopen.
-for (const sourceId of ['completion.open_concern.unresolved', 'recovery.support_exhausted']) {
+for (const sourceId of ['completion.open_concern.unresolved', 'recovery.support_exhausted', 'recovery.open_concern.repeat']) {
   const limited = structuredClone(session);
   limited.analytics.events = [{ type: 'teaching_support', concept_id: 'result',
     source_id: sourceId, turn: 1, private_text: 'PRIVATE CONCERN' },
@@ -242,17 +323,87 @@ for (const sourceId of ['completion.open_concern.unresolved', 'recovery.support_
     'independence_unassessed', 'a limitation cannot establish assisted work');
   assert.equal(report.unresolved_support.length, 1, 'a correct result does not erase an open concern');
   assert.equal(report.unresolved_support[0].source_id, sourceId);
+  assert.equal(report.support.length, 0, 'an unresolved/repeated handoff is not falsely reported as supplied teaching');
   const saved = buildSessionInsightSnapshot(limited, { cart });
   assert.equal(saved.events[0].source_id, sourceId, 'save preserves content-free source identity');
   assert.ok(!JSON.stringify(saved).includes('PRIVATE CONCERN'), 'no learner text is persisted');
   const reopened = { ...limited, history: [], analytics: { ...limited.analytics, events: saved.events } };
   assert.deepEqual(buildTutorDebrief(reopened, cart), report, 'reopened report preserves limitation');
 }
+const repeatedConcern = structuredClone(session);
+repeatedConcern.analytics.events = [{
+  type: 'teaching_support', concept_id: null, source_id: 'recovery.open_concern.repeat', turn: 4,
+}];
+const repeatedConcernDebrief = buildTutorDebrief(repeatedConcern, cart, 'en');
+assert.deepEqual(repeatedConcernDebrief.unresolved_support, [{
+  concept_id: null,
+  description: 'Learner question remained open after a repeated response',
+  source_id: 'recovery.open_concern.repeat',
+  turn: 4,
+  reason: 'tutor_support_unavailable',
+}]);
+assert.equal(repeatedConcernDebrief.support.length, 0, 'repeat containment is shown as unresolved, not generic explanation');
+assert.equal(buildTutorDebrief(repeatedConcern, cart, 'fr').unresolved_support[0].description,
+  'Question de l’élève restée ouverte après une réponse répétée');
 const supportSnapshot = buildSessionInsightSnapshot(authoredSupport, { cart: q17 });
 const restoredSupport = { ...authoredSupport, history: [],
   analytics: { ...authoredSupport.analytics, events: supportSnapshot.events } };
 assert.deepEqual(buildTutorDebrief(restoredSupport, q17), authoredDebrief,
   'real authored assistance also survives the production snapshot sanitizer');
+const allLitConcern = buildInitialSession(q17);
+allLitConcern.conceptStates = Object.fromEntries(Object.keys(q17.concepts).map(id => [id, 'LIT']));
+allLitConcern.litCount = Object.keys(q17.concepts).length;
+allLitConcern.totalConcepts = Object.keys(q17.concepts).length;
+allLitConcern.openConcernPending = true;
+allLitConcern.analytics = createSessionAnalytics();
+allLitConcern.analytics.events = [{
+  type: 'teaching_support', concept_id: null,
+  source_id: 'completion.concern.authored_selection',
+  authored_source_id: 'concepts.finds_height.misconceptions.height_formula', turn: 8,
+}];
+const allLitConcernDebrief = buildTutorDebrief(allLitConcern, q17, 'en');
+const openConcernRecord = allLitConcernDebrief.unresolved_support.find(item => item.reason === 'concern_outcome_unconfirmed');
+assert.ok(openConcernRecord, 'an open concern remains visible even when all graph concepts are LIT');
+assert.match(openConcernRecord.description, /resolution and understanding are unconfirmed/);
+assert.equal(openConcernRecord.authored_source_id, 'concepts.finds_height.misconceptions.height_formula',
+  'Tutor can audit the exact authored response without inferring it from the generic event');
+assert.equal(allLitConcernDebrief.support[0].authored_source_id,
+  'concepts.finds_height.misconceptions.height_formula');
+const allLitConcernSnapshot = buildSessionInsightSnapshot(allLitConcern, { cart: q17 });
+assert.equal(allLitConcernSnapshot.open_concern_pending, true,
+  'the unresolved state is explicit in the privacy-safe saved snapshot');
+assert.equal(allLitConcernSnapshot.events[0].authored_source_id,
+  'concepts.finds_height.misconceptions.height_formula', 'the exact source id survives privacy-safe export');
+const reopenedConcern = { ...allLitConcern, history: [],
+  openConcernPending: allLitConcernSnapshot.open_concern_pending === true,
+  analytics: { ...allLitConcern.analytics, events: allLitConcernSnapshot.events } };
+assert.deepEqual(buildTutorDebrief(reopenedConcern, q17), allLitConcernDebrief,
+  'open concern and its source attribution survive resume');
+assert.equal(allLitConcernSnapshot.session_complete, false,
+  'an unresolved concern prevents a false completed-session claim');
+const learnerResolvedConcern = structuredClone(allLitConcern);
+learnerResolvedConcern.openConcernPending = false;
+learnerResolvedConcern.analytics.events.push({
+  type: 'concern_resolution', source_id: 'learner.confirmed_concern_resolution', turn: 9,
+});
+assert.deepEqual(outstandingOpenConcernTurns({ analytics: { events: [
+  { type: 'teaching_support', source_id: 'completion.open_concern.unresolved', turn: 8 },
+  { type: 'concern_resolution', source_id: 'learner.confirmed_concern_resolution', turn: 9 },
+] } }), [], 'an explicit later learner confirmation closes one pending concern');
+const resolvedConcernReport = buildTutorDebrief(learnerResolvedConcern, q17, 'en');
+assert.ok(!resolvedConcernReport.unresolved_support.some(item => item.reason === 'concern_outcome_unconfirmed'),
+  'learner-confirmed resolution is no longer labelled unresolved');
+assert.equal(resolvedConcernReport.support[0].resolution_status,
+  'learner_indicated_resolved_not_independently_verified');
+assert.match(resolvedConcernReport.support[0].description, /learner indicated the concern was resolved at turn 9/);
+const resolvedConcernSnapshot = buildSessionInsightSnapshot(learnerResolvedConcern, { cart: q17 });
+const resumedResolvedConcern = { ...learnerResolvedConcern, history: [],
+  analytics: { ...learnerResolvedConcern.analytics, events: resolvedConcernSnapshot.events } };
+assert.deepEqual(buildTutorDebrief(resumedResolvedConcern, q17, 'en'), resolvedConcernReport,
+  'resolution survives the saved-session/Tutor-export boundary');
+assert.match(readFileSync('server.js', 'utf8'),
+  /session\.openConcernPending = snapshot\.open_concern_pending === true/,
+  'the production resume path restores the saved open-concern state');
 const misconceptionOnly = structuredClone(session);
 misconceptionOnly.analytics.events = [
   { type: 'misconception', concept_id: 'result', turn: 1 },
@@ -261,3 +412,24 @@ misconceptionOnly.analytics.events = [
 assert.equal(buildTutorDebrief(misconceptionOnly, cart).demonstrated.find(item => item.concept_id === 'result').support_status,
   'independence_unassessed', 'an observed mistake is not evidence that help was delivered');
 console.log('Unavailable help, observed difficulty and actual assistance stay distinct across save/reopen.');
+
+// Later evidence qualifies an earlier support limitation, without erasing a
+// question that may still need a tutor. Different skills cannot resolve it.
+const recovered = structuredClone(session);
+recovered.analytics.events = [
+  { type: 'teaching_support', concept_id: 'result', source_id: 'recovery.support_exhausted', turn: 1 },
+  { type: 'concept_lit', concept_id: 'result', turn: 3 },
+];
+const recoveredBefore = JSON.stringify(recovered);
+const recoveredReport = buildTutorDebrief(recovered, cart);
+assert.equal(recoveredReport.unresolved_support[0].subsequent_evidence_turn, 3);
+assert.match(recoveredReport.unresolved_support[0].description, /work demonstrated later/);
+assert.equal(recoveredReport.support.length, 0, 'unavailable teaching is not assistance');
+assert.equal(JSON.stringify(recovered), recoveredBefore, 'historical evidence remains untouched');
+recovered.analytics.events[1].concept_id = 'relation';
+assert.equal(buildTutorDebrief(recovered, cart).unresolved_support[0].subsequent_evidence_turn, undefined);
+recovered.analytics.events[1].concept_id = 'result';
+recovered.analytics.events[0].source_id = 'completion.open_concern.unresolved';
+assert.equal(buildTutorDebrief(recovered, cart).unresolved_support[0].subsequent_evidence_turn, undefined,
+  'later skill evidence does not answer a conceptual question');
+console.log('Later skill evidence annotates support limitations without hiding unresolved questions.');

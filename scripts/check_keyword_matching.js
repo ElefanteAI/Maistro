@@ -2157,6 +2157,17 @@ assert.equal(
   'quit',
   'natural goodbye should classify as quit',
 );
+const waterTankWorkAndQuestion = 'So I worked it out: the tank starts with 15,000 L and loses 10 L/hour, so after 6 hours it\'s lost 60 L, leaving 14,940 L. At 10 L/hour that takes 14,940 / 10 = 1,494 more hours to empty. But I also thought about it another way — the total time to empty from full would be 15,000 / 10 = 1,500 hours. If I divide that total by the 6 hours that already passed, I get 1,500 / 6 = 250. Is that ratio something I can use to get the remaining time?';
+assert.notEqual(
+  classifyStudentMove(waterTankWorkAndQuestion, 'en').class,
+  'quit',
+  'ordinary mathematical wording such as “leaving 14,940 L” must not override an answer-plus-question turn as a quit signal',
+);
+assert.equal(
+  classifyStudentMove("I'm leaving; I don't want to continue.", 'en').class,
+  'quit',
+  'an explicit first-person departure remains a quit signal',
+);
 assert.equal(
   classifyStudentMove('I do not want to solve this problem.', 'en').class,
   'quit',

@@ -3,7 +3,7 @@
 > **Question answered:** High-level overview, quick start, and routing to details for MAESTRO (Socratic math tutor).
 > **Primary consumer:** Any entrant (users, devs, agents).
 > **Loading model:** route-first (first doc read).
-> **Authority + Verify:** High-level door. Rules/truth: .github/skills/maestro-v6/SKILL.md. Map: docs/README.md. Structural evidence: docs/technical/architecture.md + cartridges.md (hasProportionSetupEvidence, snapshotBlockedStepTurn; declarative primary). Guards linked below.
+> **Authority:** Product orientation and quick-start routing. Engineering rules: `.github/skills/maestro-v6/SKILL.md`; documentation routing: `docs/README.md`; behavior: `docs/technical/`; candidate and qualification: `docs/development/current-work.md`.
 
 **Math Assistive Engine for Socratic Tutoring and Reasoning Orchestration**
 
@@ -33,7 +33,7 @@ Use `bash start.sh` for later launches.
 
 1. Choose `Windows-x64-Setup.exe` for Intel/AMD computers or `Windows-arm64-Setup.exe` for Windows on ARM.
 2. Double-click the setup and keep its guided progress window open while it installs MAESTRO, Ollama, the local model, and all cartridges. The supported setup is per-user and does not request Administrator elevation.
-3. MAESTRO opens automatically. Choose Level → Topic → Activity and learn in Student View. On an authenticated local launch, choosing **Tutor** opens the password popup before the MAESTRO Lens.
+3. MAESTRO opens automatically. The published 6.9.1 prototype has the older interface. For a current expert-preview package supplied by the maintainer, follow its [partner guide](docs/user/partner-expert-guide.md) for Level → Topic → Activity and authenticated Tutor View.
 4. When finished, choose **Stop MAESTRO** from the Windows Start menu. Repair and uninstall use the same complete shutdown automatically.
 
 The repository `install.bat` path remains available for developers and source installs.
@@ -42,7 +42,7 @@ First-time Windows walkthrough: [docs/user/windows-first-run.md](docs/user/windo
 
 Pristine Windows validation runbook: [docs/developer/windows-pristine-validation.md](docs/developer/windows-pristine-validation.md)
 
-> **Disk space**: Local mode uses about 12 GB total for Ollama plus the recommended `gemma3n:e2b` model. The installer waits until Ollama and the model are available before the install is considered complete.
+> **Disk space**: Allow about 12 GB for local Ollama and its model; use the [installation guide](docs/user/installation.md) for the selected package's requirements. The published 6.9.1 prototype and current Gemma4 expert preview have different model defaults. Setup waits until its configured model is available.
 
 The installer uses one shared cross-platform engine. On a new install it defaults to local Ollama, preserves an existing `.env` on reruns, and still honors `MAESTRO_XAI_API_KEY`, `MAESTRO_DEEPSEEK_API_KEY`, `MAESTRO_OPENAI_API_KEY`, `MAESTRO_OPENROUTER_API_KEY`, or `MAESTRO_PROVIDER=ollama` if you set them before install. Ollama and the local baseline model are still installed for cloud-mode development machines.
 
@@ -57,11 +57,11 @@ For a source install, `py start.py --stop` closes the MAESTRO server and its own
 git clone https://github.com/ElefanteAI/Maistro.git
 cd Maistro
 npm install
-cp .env.example .env   # then edit .env if you want a cloud provider
+cp .env.example .env   # set the intended model/provider using the installation guide
 bash start.sh          # verifies local Ollama/model readiness, then opens http://127.0.0.1:3001
 ```
 
-For direct Node development, `npm start` is still available, but it assumes the configured provider is already ready. In local mode, that means Ollama is running and the configured model is installed (`gemma3n:e2b` on new installs).
+For direct Node development, `npm start` assumes the configured provider is ready. In local mode, Ollama and the configured model must be available. Current provider and Windows manifest defaults select Gemma4; `.env.example` retains a Gemma3n source-install baseline. Follow the [installation guide](docs/user/installation.md) for the intended candidate.
 
 ---
 
@@ -77,7 +77,7 @@ For direct Node development, `npm start` is still available, but it assumes the 
 
 **Maintainer showroom shortcut** → pre-meeting gate: `./scripts/showroom-gate.sh` · browse URL: `/?partner=1&q=s3q05`. This fixed-activity shortcut is not evidence that the Activity Library journey works; partner evaluation follows the guide above.
 
-Provider details, models, setup, costs: see the single canonical source [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md). Provider metadata is in `data/providers/llm.json`.
+Provider configuration is defined in `data/providers/llm.json`; setup belongs in the [installation guide](docs/user/installation.md). The engineering skill supplies development policy, and [current work](docs/development/current-work.md) records candidate qualification.
 
 Explicit Developer/provider controls can switch a configured provider at runtime without a restart. Student View never requests keys or exposes provider controls. Adding a provider requires the matching env, installer, i18n, docs, and validation updates.
 
@@ -91,7 +91,7 @@ Explicit Developer/provider controls can switch a configured provider at runtime
 - **Adapts** to student behavior — escalating hints for stuck students, targeted misconception corrections, re-engagement for disengaged students
 - **Enlightens** human tutors with the MAESTRO Lens: what the student evidenced, why the teaching move was chosen, and what to watch next—plus live analytics, history, reports, roster signals, and pause/private-note controls
 
-**What it does NOT do**: calculate answers for the learner, grade work, store chat transcripts, generate new problems, or organize learning as courses. Completed sessions can save local counter-only insight snapshots for Tutor View history; they exclude student message text. Activities are authored from real exam materials.
+**What it does NOT do**: calculate answers for the learner, grade work, store chat transcripts, generate new problems, or organize learning as courses. Started, unfinished and completed sessions can save local transcript-free insight snapshots for Tutor View history; they exclude student message text. Activities are authored from real exam materials.
 
 ---
 
@@ -141,12 +141,12 @@ Each authored question is a self-contained JSON file—problem, diagram, solutio
 → [docs/technical/cartridges.md](docs/technical/cartridges.md) — full question bank, concept graph explained, diagram types
 
 ### Concept Engine
-Every problem models understanding as a dependency graph. The tutor can't ask about costs until the student understands the rules. Concepts unlock sequentially. Understanding is detected by server-owned evidence checks: boundary-safe language evidence, numeric validation, equivalent forms, and structural validators. The LLM writes tutoring language but cannot light a concept from its own judgment.
+Every problem models understanding as a dependency graph. Concepts unlock through server-owned evidence checks: boundary-safe language evidence, numeric validation, equivalent forms, and structural validators. Valid downstream work and declared alternative solutions do not require a compulsory dialogue sequence. The configured model selects source-authored teaching by default, with bounded generation where supported; it cannot light a concept from its own judgment.
 
 → [docs/technical/architecture.md#the-concept-tracker](docs/technical/architecture.md#the-concept-tracker)
 
 ### Multi-Provider LLM Runtime
-See [.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md) for canonical provider list, models, circuit breaker, and DeepSeek policy. Provider metadata in `data/providers/llm.json`.
+Provider/model metadata lives in `data/providers/llm.json`. Runtime routing and failure handling belong to [the delivery contract](docs/technical/llm-primary-delivery.md); the [engineering skill](.github/skills/maestro-v6/SKILL.md) owns applicable development policy.
 
 → [docs/user/installation.md](docs/user/installation.md)
 

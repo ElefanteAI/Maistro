@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { expressionEquivalentEvidence, hasFalseNumericEquality } from '../lib/algebraic-equivalence.js';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { independentEvidenceText, isTutorSuppliedEcho } from '../lib/evidence-provenance.js';
+import { evaluateTutorClaims } from '../lib/tutor-claim-guard.js';
 
 const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
 const lesson = JSON.parse(readFileSync(
@@ -85,6 +86,39 @@ check('unsupported foreign-only notation is not evidence', () => {
 
 console.log('\n4. PROVENANCE CONTROLS');
 
+console.log('\n4a. TUTOR-SUPPLIED FACTOR CLAIMS');
+const savedReplay = JSON.parse(readFileSync(
+  'data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260924-a8/s3q02_saved_replay.json', 'utf8',
+));
+const claimCodes = (reply, sourceCart = cart) => evaluateTutorClaims(reply, {
+  cart: sourceCart, activeStepId: 'expands_first_square', session: { conceptStates: {} },
+  studentMessage: 'Where do the middle terms come from?', locale: 'en',
+}).failures.map(failure => failure.code);
+check('saved packaged T4 false factor is rejected before delivery', () => {
+  assert.ok(claimCodes(savedReplay.turns[3].tutor).includes('unsupported_algebraic_factor_claim'));
+});
+check('valid alternative route remains available', () => {
+  assert.ok(!claimCodes('When you multiply (12x² - 11x + 2) by (12x² - 11x + 2), which terms yield x³?')
+    .includes('unsupported_algebraic_factor_claim'));
+});
+check('an independent lower-degree teaching example is not misread as the original problem', () => {
+  assert.ok(!claimCodes('For a separate example, when you multiply (x - 3) by (x - 3), the two cross products are both -3x.')
+    .includes('unsupported_algebraic_factor_claim'));
+  assert.ok(claimCodes('For the original expression, multiply (x - 3) by (x - 3) to get its factors.')
+    .includes('unsupported_algebraic_factor_claim'));
+});
+check('quoting a learner error to correct it is not a tutor claim', () => {
+  assert.ok(!claimCodes('Your earlier line "When you multiply (16x² - 8x + 1) by (9x² - 4x - 6x + 8)" is incorrect.')
+    .includes('unsupported_algebraic_factor_claim'));
+});
+check('the contract transfers to a different variable and source expression', () => {
+  const transfer = { ...cart, solution_routes: [{ source_expression: '(2*y+1)^2*(y-3)^2', variables: ['y'] }] };
+  assert.ok(claimCodes('When you multiply (4y² + 4y + 1) by (y² - 6y + 8), combine like terms.', transfer)
+    .includes('unsupported_algebraic_factor_claim'));
+  assert.ok(!claimCodes('When you multiply (4y² + 4y + 1) by (y² - 6y + 9), combine like terms.', transfer)
+    .includes('unsupported_algebraic_factor_claim'));
+});
+
 const valid = '(5y - 1)(2y - 1) = 10y² - 7y + 1';
 check('quoted work is not learner evidence', () => {
   const history = [{ role: 'assistant', content: 'Work independently and explain your result.' }];
@@ -121,6 +155,15 @@ for (const [name, message] of [
 
 check('correct inline-code arithmetic remains legal', () => {
   assert.equal(hasFalseNumericEquality('Check `64/9 + 9 = 145/9`.'), false);
+});
+
+check('explicit square-root arithmetic is checked even after a named quantity', () => {
+  assert.equal(hasFalseNumericEquality('DP = sqrt(5329 - 1217) ≈ 63.60 cm.'), true);
+  assert.equal(hasFalseNumericEquality('DP = sqrt(5329 - 1217.3) ≈ 64.12 cm.'), false);
+});
+
+check('unknown trigonometric functions stay outside numeric-only equality checking', () => {
+  assert.equal(hasFalseNumericEquality('BD = 2AB cos(45°).'), false);
 });
 
 console.log(`\nALGEBRAIC CLAIM SCOPE: GREEN (${checks} checks)`);

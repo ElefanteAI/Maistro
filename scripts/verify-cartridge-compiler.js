@@ -14,6 +14,7 @@ import { orderedSourceValues, sourceCollectionError, sourceSumMatches } from '..
 import { resolveSourceSelection, validateSourceGrouping } from '../lib/source-selection.js';
 import { quantityTaskContextError, resolveQuantityTaskContext } from '../lib/quantity-task-context.js';
 import { quantityRelationSpecError, resolveQuantityRelations } from '../lib/quantity-relations.js';
+import { auditCartridge } from './i18n/audit.js';
 
 const fixtures = JSON.parse(fs.readFileSync('scripts/fixtures/cartridge-compiler-cases.json', 'utf8'));
 
@@ -38,6 +39,17 @@ assert.throws(
   (error) => error instanceof Error && error.message.includes('cartridge_version must be a non-empty string'),
   'strict authoring contract rejects incomplete cartridges',
 );
+
+{
+  const geometry = JSON.parse(fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url)));
+  assert.doesNotThrow(() => compileCartridge(geometry, { source: 'fixture:cosine-law-contract' }));
+  const invalid = structuredClone(geometry);
+  invalid.concepts.finds_bd.misconception_math[0].included_angle_vertex = 'Z';
+  assert.throws(() => compileCartridge(invalid, { source: 'fixture:cosine-law-invalid' }), /included_angle_vertex/);
+  const ambiguous = structuredClone(geometry);
+  ambiguous.concepts.finds_bd.misconception_math[0].side_aliases.AD = ['86 cos 55'];
+  assert.throws(() => compileCartridge(ambiguous, { source: 'fixture:cosine-law-alias' }), /ambiguous/);
+}
 
 const strictBase = {
   cartridge_version: 'test',
@@ -78,6 +90,44 @@ for (const supportKind of ['clarification', 'recovery']) {
 const malformedClarificationMap = structuredClone(strictBase);
 malformedClarificationMap.conversation_anchors.clarification_responses = [];
 assert.throws(() => compileCartridge(malformedClarificationMap, { strict: true }), /clarification_responses/);
+const malformedClarificationTriggers = structuredClone(strictBase);
+malformedClarificationTriggers.conversation_anchors.clarification_responses = {
+  scale: { en: 'Scale explanation.', fr: 'Explication d’échelle.', trigger_phrases: { en: ['more water'] } },
+};
+assert.throws(() => compileCartridge(malformedClarificationTriggers, { strict: true }), /trigger_phrases\.fr/,
+  'trigger phrases require both supported locales');
+const withTermTriggers = structuredClone(strictBase);
+withTermTriggers.conversation_anchors.clarification_responses = {
+  scale: { en: 'Compare rate and time.', fr: 'Compare le taux et le temps.',
+    trigger_terms: {
+      en: [{ all_of: ['rate'], one_of_each: [['time', 'duration']] }],
+      fr: [{ all_of: ['taux'], one_of_each: [['temps', 'durée']] }],
+    } },
+};
+assert.doesNotThrow(() => compileCartridge(withTermTriggers, { strict: true }),
+  'bilingual clarification term patterns are valid authored metadata');
+const malformedTerms = structuredClone(withTermTriggers);
+malformedTerms.conversation_anchors.clarification_responses.scale.trigger_terms.fr[0].one_of_each = [[]];
+assert.throws(() => compileCartridge(malformedTerms, { strict: true }), /trigger_terms\.fr\[0\]\.one_of_each\[0\]/,
+  'empty French trigger alternatives must be rejected');
+const missingTermsLocale = structuredClone(withTermTriggers);
+delete missingTermsLocale.conversation_anchors.clarification_responses.scale.trigger_terms.fr;
+assert.throws(() => compileCartridge(missingTermsLocale, { strict: true }), /trigger_terms\.fr/,
+  'term patterns require both supported locales');
+const tankClarifications = JSON.parse(fs.readFileSync(new URL('../data/cartridges/sec3/s3q15_water_tank.json', import.meta.url)));
+assert.deepEqual(auditCartridge(tankClarifications), [], 'S3Q15 bilingual replies plus trigger metadata are shape-clean');
+const missingFrenchReply = structuredClone(tankClarifications);
+missingFrenchReply.conversation_anchors.clarification_responses.rate_vs_total.fr = '';
+assert.match(auditCartridge(missingFrenchReply).join('\n'), /rate_vs_total: missing fr/,
+  'audit still rejects a missing French clarification reply');
+const missingFrenchVariant = structuredClone(tankClarifications);
+missingFrenchVariant.conversation_anchors.clarification_responses.rate_vs_total.variants = [{ en: 'Rate explanation.', fr: '' }];
+assert.match(auditCartridge(missingFrenchVariant).join('\n'), /rate_vs_total\.variants\[0\]: missing fr/,
+  'audit rejects a missing French clarification variant');
+if (process.argv.includes('--clarification-only')) {
+  console.log('CLARIFICATION METADATA: GREEN (bilingual replies, variants, trigger terms and rejection cases)');
+  process.exit(0);
+}
 assert.doesNotThrow(() => compileCartridge(strictBase, { strict: true }), 'do not require a custom scaffold for every concept');
 
 const blueprintCartridge = buildCartridgeFromBlueprint({
@@ -326,7 +376,7 @@ const blueprintWithCollection = buildCartridgeFromBlueprint({
     // The compiler requires an executable evidence sample. Include the
     // declared result so the canonical numeric validator can evaluate it;
     // the source_collection contract still owns the operand provenance.
-    evidence: { en: ['2 + (-1.5) + 4 = 4.5'], fr: ['2 + (-1,5) + 4 = 4,5'] },
+    evidence: { en: ['2 + (-1.5) + 4 = 4.5'], fr: ['La somme de 2, -1,5 et 4 est 4,5.'] },
     explanation: { en: 'Add the values.', fr: 'Additionne les valeurs.' },
     numeric_validation: { expected: 4.5, tolerance: 0 },
     source_collection: { operation: 'sum', source_field: 'problem_text', values: [2, -1.5, 4] },

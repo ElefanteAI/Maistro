@@ -6,7 +6,9 @@ import { readFileSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
+import { tutorTeachesListedMisconception } from '../lib/tutor-claim-guard.js';
 import { buildCartridgeTemplateReply } from '../lib/step-templates.js';
+import { matchesWrongCosineLawSideAssignment } from '../lib/cosine-law-claim.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -441,6 +443,25 @@ function main() {
   if (blanketWithCorrectBc.allow) { console.error('FAIL a correct BC claim must not launder blanket praise of wrong work'); fails++; }
   else console.log('OK a correct BC claim does not launder blanket praise of wrong work');
 
+  const s4q11GuardCase = byId.s4q11;
+  const mixedMethodQuestion = 'Angle BAC is at vertex A, so BC = 9 m is opposite. I have all three sides (7, 9, 15), so can I use the Law of Cosines directly? 81 = 49 + 225 - 2(7)(15)cos A. Is there something wrong with that?';
+  const mixedMethodSession = {
+    conceptStates: Object.fromEntries(s4q11GuardCase.concept_order.map(id => [id,
+      ['understands_goal', 'writes_cosine_law', 'substitutes_values'].includes(id) ? 'LIT'
+        : id === 'isolates_cos_a' ? 'BLOCKED' : 'UNLIT'])),
+    history: [
+      { role: 'assistant', content: 'Which side is opposite angle A?' },
+      { role: 'user', content: mixedMethodQuestion },
+    ],
+  };
+  const methodAcknowledgement = evaluateTutorReply(
+    'You are correct that you can use the Law of Cosines directly when you know all three side lengths. The cosine law gives the requested angle; the perpendicular route is another way to explore the geometry.',
+    { cart: s4q11GuardCase, activeStepId: 'isolates_cos_a', session: mixedMethodSession,
+      studentMessage: mixedMethodQuestion, locale: 'en' },
+  );
+  if (!methodAcknowledgement.allow) { console.error('FAIL method validation must not be mistaken for blanket validation of all work', methodAcknowledgement.failures); fails++; }
+  else console.log('OK permits source-safe method acknowledgement beside an open numeric step');
+
   const otherNamedHeight = evaluateTutorReply('In triangle ABC, its height is 49.33 cm.', {
     cart: s4,
     activeStepId: 'sets_angle_d_sine_law',
@@ -800,7 +821,7 @@ function main() {
     })),
   };
   const g2c0h = evaluateTutorReply(
-    'For Area(JNP), you verified the multiplication: divided by 2 indeed gives about 2048.',
+    'Area(JNP) is approximately 2048 cm².',
     { cart: s4q18, activeStepId: 'area_JNP', session: sessionS4q18AreaJnp, locale: 'en' },
   );
   if (g2c0h.allow) { console.error('FAIL s4q18 wrong Area(JNP) numeric affirmation should block'); fails++; }
@@ -1605,6 +1626,224 @@ function main() {
   );
   if (!g11.allow) { console.error('FAIL neutral option listing should allow'); fails++; }
   else console.log('OK allows neutral MC option listing');
+
+  // R30 regression: the tutor judged BD/height calculations before the learner
+  // had supplied either calculation. A valid route may be confirmed; unseen
+  // numerical work may not be.
+  const r30UnshownWork = 'I can get AB first; law of cosines gives me BD, then h = BD sin 45°. Is my order less messy?';
+  const r30UnshownPraise = 'Your BD calculation and height h = BD sin 45° are both correct.';
+  const r30GeometrySession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map(id => [
+      id,
+      ['understands_goal', 'finds_bc_and_ab', 'finds_ab'].includes(id) ? 'LIT'
+        : id === 'sets_angle_d_sine_law' ? 'BLOCKED' : 'UNLIT',
+    ])),
+    history: [{ role: 'user', content: r30UnshownWork }],
+  };
+  const r30Unearned = evaluateTutorReply(r30UnshownPraise, {
+    cart: s4,
+    activeStepId: 'sets_angle_d_sine_law',
+    session: r30GeometrySession,
+    studentMessage: r30UnshownWork,
+    locale: 'en',
+  });
+  if (r30Unearned.allow) { console.error('FAIL unshown BD/height calculations cannot be affirmed'); fails++; }
+  else console.log('OK blocks affirmative judgement of unshown numerical work');
+
+  const r30RouteOnly = evaluateTutorReply(
+    'Your AB → BD → height route is valid; I can verify the calculation once you show the value.',
+    { cart: s4, activeStepId: 'sets_angle_d_sine_law', session: r30GeometrySession, studentMessage: r30UnshownWork, locale: 'en' },
+  );
+  if (!r30RouteOnly.allow) { console.error('FAIL valid route explanation should remain allowed'); fails++; }
+  else console.log('OK a valid route may be confirmed without judging unshown results');
+
+  // R31 regression: the learner supplied a numerically substituted but
+  // structurally wrong Law-of-Cosines equation. A correct route does not make
+  // that equation valid; this must be rejected before tutor praise is emitted.
+  const r31WrongCosineLaw = 'My Law of Cosines on triangle ABD — AB = 86 cos 55°, AD = 73, included angle 135° — gives BD² = (86 cos 55°)² + 73² - 2(86 cos 55°)(73) cos 135°, which is direct arithmetic, not a quadratic I have to isolate. I get BD ≈ 113.5 and h ≈ 80.3 cm.';
+  const r31GeometrySession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map(id => [id, id === 'finds_bd' ? 'BLOCKED' : 'UNLIT'])),
+    history: [{ role: 'user', content: r31WrongCosineLaw }],
+  };
+  const r31FalseValidation = evaluateTutorReply('Your Law of Cosines setup is valid.', {
+    cart: s4, activeStepId: 'finds_bd', session: r31GeometrySession,
+    studentMessage: r31WrongCosineLaw, locale: 'en',
+  });
+  if (r31FalseValidation.allow) { console.error('FAIL R31 wrong side assignment cannot be validated'); fails++; }
+  else console.log('OK blocks validation of R31 wrong Law-of-Cosines side assignment');
+  const r31Correction = evaluateTutorReply('Your written setup is not valid: the 135° angle is between AB and BD, so AD is the opposite side.', {
+    cart: s4, activeStepId: 'finds_bd', session: r31GeometrySession,
+    studentMessage: r31WrongCosineLaw, locale: 'en',
+  });
+  if (!r31Correction.allow) { console.error('FAIL source-grounded correction of R31 side roles should remain allowed'); fails++; }
+  else console.log('OK allows a direct correction of the R31 wrong side assignment');
+  const r31CorrectSymbolicLaw = 'AD² = AB² + BD² − 2 AB BD cos(135°).';
+  if (tutorTeachesListedMisconception(r31CorrectSymbolicLaw, s4, 'finds_bd', 'en')) {
+    console.error('FAIL correct symbolic Law-of-Cosines roles were classified as the misconception'); fails++;
+  } else console.log('OK preserves the correct symbolic Law-of-Cosines side assignment');
+  const r31CorrectSubstitutedLaw = '73² = (86 cos 55°)² + BD² − 2(86 cos 55°)(BD)cos(135°).';
+  if (tutorTeachesListedMisconception(r31CorrectSubstitutedLaw, s4, 'finds_bd', 'en')) {
+    console.error('FAIL correct substituted Law-of-Cosines roles were classified as the misconception'); fails++;
+  } else console.log('OK preserves the correct substituted Law-of-Cosines side assignment');
+
+  // R33: the coordinate equation determines h, not the active BC result.
+  // Discussing the valid alternate route must pass without lighting BC; an
+  // explicit wrong BC claim, including in the same reply, must still fail.
+  const r33HeightRouteReply = 'The coordinate equation is a valid route to the height: 2h² + 2(86 cos 55°)h + (86 cos 55°)² − 73² = 0. Its positive root gives h.';
+  const r33HeightRouteCheck = evaluateTutorReply(r33HeightRouteReply, {
+    cart: s4, activeStepId: 'finds_bc_and_ab', locale: 'en',
+  });
+  if (!r33HeightRouteCheck.allow) { console.error('FAIL R33 valid h-route must not be compared as a BC answer', r33HeightRouteCheck.failures); fails++; }
+  else console.log('OK R33 valid coordinate route is not misbound to active BC');
+  const r33WrongBc = evaluateTutorReply('BC = 72 cm.', {
+    cart: s4, activeStepId: 'finds_bc_and_ab', locale: 'en',
+  });
+  if (r33WrongBc.allow) { console.error('FAIL R33 explicit wrong BC claim must remain blocked'); fails++; }
+  else console.log('OK R33 explicit wrong BC result remains blocked');
+  const r33Mixed = evaluateTutorReply('Your coordinate equation for h is valid, and BC = 72 cm is also correct.', {
+    cart: s4, activeStepId: 'finds_bc_and_ab', locale: 'en',
+  });
+  if (r33Mixed.allow) { console.error('FAIL R33 correct alternate route must not hide wrong BC'); fails++; }
+  else console.log('OK R33 wrong BC remains blocked beside valid route reasoning');
+  if (tutorTeachesListedMisconception(`The incorrect equation is “${r31WrongCosineLaw}”; I know the side roles are wrong.`, s4, 'finds_bd', 'en')) {
+    console.error('FAIL quoted/rejected equation must not be classified as an adopted misconception'); fails++;
+  } else console.log('OK ignores a quoted formula the learner explicitly rejects');
+  const transferredCosineLaw = {
+    key: 'EG^2 = EF^2 + FG^2',
+    type: 'cosine_law_side_roles',
+    triangle: 'EFG',
+    included_angle_vertex: 'F',
+    included_angle_degrees: 120,
+    side_aliases: { EF: ['12 cos 30'], FG: ['5'], EG: [] },
+  };
+  if (!matchesWrongCosineLawSideAssignment('FG² = (12 cos 30°)² + EG² − 2(12 cos 30°)(EG)cos(120°).', transferredCosineLaw)) {
+    console.error('FAIL generic cosine-law side-role validator did not transfer to a new triangle'); fails++;
+  } else console.log('OK generic cosine-law side-role validator transfers to a new triangle');
+  if (matchesWrongCosineLawSideAssignment('EG² = EF² + FG² − 2 EF FG cos(120°).', transferredCosineLaw)) {
+    console.error('FAIL transferred correct cosine-law relation was rejected'); fails++;
+  } else console.log('OK transferred correct cosine-law relation remains accepted');
+
+  const r30WrongBdNotation = 'AB = 49.3 cm. BD² = 73² + 49.3² − 2(73)(49.3)cos 135°, so BD ≈ 113.4 cm.';
+  if (!tutorTeachesListedMisconception(r30WrongBdNotation, s4, 'finds_bd', 'en')) {
+    console.error('FAIL authored BD = 113.4 misconception should recognize approximate notation'); fails++;
+  } else console.log('OK recognizes the authored wrong BD result written with ≈');
+  if (tutorTeachesListedMisconception('BD ≈ 29.25 cm is the sine-law result.', s4, 'finds_bd', 'en')) {
+    console.error('FAIL approximate notation must not blur the correct BD result with the wrong misconception'); fails++;
+  } else console.log('OK approximate-notation matching keeps the correct BD result distinct');
+  if (tutorTeachesListedMisconception('BD is not approximately 113.4 cm; that value is wrong.', s4, 'finds_bd', 'en')) {
+    console.error('FAIL a negated approximate wrong result must remain a correction, not an adopted misconception'); fails++;
+  } else console.log('OK negated approximate misconception remains a correction');
+
+  const s3q15 = byId.s3q15;
+  const waterTankStudent = 'The tank is full and drains at 10 L per hour; the worker checks after six hours. What relationship should I use next?';
+  const waterTankSession = {
+    conceptStates: Object.fromEntries(s3q15.concept_order.map(id => [
+      id,
+      ['understands_goal', 'finds_water_at_6h'].includes(id) ? 'LIT'
+        : id === 'solves_remaining_time' ? 'BLOCKED' : 'UNLIT',
+    ])),
+    history: [{ role: 'user', content: waterTankStudent }],
+  };
+  const waterTankUnearned = evaluateTutorReply('Your calculation of the total time is correct.', {
+    cart: s3q15,
+    activeStepId: 'solves_remaining_time',
+    session: waterTankSession,
+    studentMessage: waterTankStudent,
+    locale: 'en',
+  });
+  if (waterTankUnearned.allow) { console.error('FAIL shared unshown-work judgment guard should transfer to S3Q15'); fails++; }
+  else console.log('OK unshown numerical-work judgment guard transfers to S3Q15');
+
+  const waterTankMixedTurn = 'I worked out the water left after 6 hours: 15000 - (10 × 6) = 15000 - 60 = 14940 liters. Then 14940 ÷ 10 = 1494 more hours to empty. But I am wondering about a different approach: the total time to empty the whole tank from full is 15000 ÷ 10 = 1500 hours. If 6 hours have passed, could I just do 1500 ÷ 6 = 250 hours remaining? Is that a valid way to get the remaining time, or does it not work here?';
+  const waterTankOwnWorkAcknowledgement = evaluateTutorReply(
+    'Your 1,494-hour result follows from the water remaining divided by the drain rate. The ratio 1,500 hours ÷ 6 hours has no hour unit, so it is not the remaining duration. To find the time left, subtract the six elapsed hours from the full duration, or divide the remaining water by 10 L/hour.',
+    { cart: s3q15, activeStepId: 'understands_situation', session: { conceptStates: {} },
+      studentMessage: waterTankMixedTurn, locale: 'en' },
+  );
+  if (!waterTankOwnWorkAcknowledgement.allow) {
+    console.error('FAIL guard should allow source-consistent acknowledgement of results verified in the same learner turn', waterTankOwnWorkAcknowledgement.failures);
+    fails++;
+  } else console.log('OK verified alternative-route results can be acknowledged without graph credit');
+  const waterTankUnearnedFuture = evaluateTutorReply(
+    'Your remaining time is 1494 hours.',
+    { cart: s3q15, activeStepId: 'solves_remaining_time',
+      session: { conceptStates: { solves_remaining_time: 'BLOCKED' } },
+      studentMessage: 'I am not sure how to start.', locale: 'en' },
+  );
+  if (!waterTankUnearnedFuture.failures.some(failure => failure.code === 'blocked_active_step_answer_reveal')) {
+    console.error('FAIL allowing acknowledgement of learner-owned work must not permit an unearned future answer', waterTankUnearnedFuture.failures);
+    fails++;
+  } else console.log('OK unsubmitted future answer remains blocked');
+
+  const verifiedBdSession = {
+    conceptStates: Object.fromEntries(s4.concept_order.map(id => [id, id === 'finds_bd' ? 'LIT' : 'UNLIT'])),
+    history: [{ role: 'user', content: 'BD = 29.25 cm' }],
+  };
+  const verifiedBdConfirmation = evaluateTutorReply('Your BD calculation is correct.', {
+    cart: s4, activeStepId: 'finds_bd', session: verifiedBdSession,
+    studentMessage: 'BD = 29.25 cm', locale: 'en',
+  });
+  if (!verifiedBdConfirmation.allow) { console.error('FAIL evidenced BD result may be confirmed'); fails++; }
+  else console.log('OK allows confirmation when the numerical result is already evidenced');
+
+  const quantityContext = { cart: s3q15, activeStepId: 'understands_situation',
+    session: { conceptStates: {} }, studentMessage: 'I think 14990 liters remain.', locale: 'en' };
+  const quantityCases = [
+    ['Since you have 14,990 liters remaining, how many more hours will it take?', true],
+    ['The tank has 14,940 liters remaining.', false],
+    ['You do not have 14,990 liters remaining.', false],
+    ['If you had 14,990 liters remaining, that would change the answer.', false],
+  ];
+  for (const [reply, shouldBlock] of quantityCases) {
+    const blocked = evaluateTutorReply(reply, quantityContext).failures
+      .some(failure => failure.code === 'wrong_numeric_affirmation');
+    if (blocked !== shouldBlock) { console.error(`FAIL grouped quantity claim: ${reply}`); fails++; }
+  }
+  if (!fails) console.log('OK wrong grouped quantity blocked; correct, negated and hypothetical controls preserved');
+  const analogy = evaluateTutorReply(
+    'In a separate bucket example, 5 L/hour for 4 hours gives 20 L added. The rate remains 5 L/hour; 20 L is the accumulated amount. In this tank, 10 L/hour for 6 hours gives 60 L drained.',
+    { ...quantityContext, activeStepId: 'finds_water_at_6h',
+      studentMessage: 'Why does 5 L/hour for 4 hours make 20 L?' },
+  );
+  if (analogy.failures.some(failure => failure.code === 'wrong_numeric_affirmation')) {
+    console.error('FAIL a correct separate rate analogy was bound to the source quantity'); fails++;
+  } else console.log('OK a correct separate rate analogy stays available');
+
+  // R7 live Gemma4 regression: the model called 250 hours the total time after
+  // dividing 1,500 hours by 6 hours. The same result is valid only as a count
+  // of six-hour intervals; bind tutor claims to the cartridge's quantity role.
+  const tankAfterVerifiedRoute = {
+    conceptStates: Object.fromEntries(s3q15.concept_order.map(id => [id, id === 'writes_linear_rule' ? 'BLOCKED' : 'LIT'])),
+  };
+  const wrongIntervalMeaning = evaluateTutorReply(
+    'In this case, 1500 divided by 6 gives you the total time it takes to empty the tank if you started counting from the moment the tank was full, which is 250 hours. This number represents the total time from the start until the tank is empty.',
+    { cart: s3q15, session: tankAfterVerifiedRoute, studentMessage: 'Is 1500 ÷ 6 = 250 the remaining time?', locale: 'en', requireActiveQuestion: false },
+  );
+  if (!wrongIntervalMeaning.failures.some(failure => failure.code === 'wrong_numeric_affirmation')) {
+    console.error('FAIL R7 must reject 250 as total-time quantity'); fails++;
+  } else console.log('OK R7 wrong 250-as-time claim is rejected');
+  const correctIntervalMeaning = evaluateTutorReply(
+    'The full duration is 1,500 hours. The dimensionless 250 counts six-hour intervals in that duration; it is not a duration or remaining time.',
+    { cart: s3q15, session: tankAfterVerifiedRoute, studentMessage: 'Is 1500 ÷ 6 = 250 the remaining time?', locale: 'en', requireActiveQuestion: false },
+  );
+  if (!correctIntervalMeaning.allow) { console.error(`FAIL R7 correct interval count was rejected: ${JSON.stringify(correctIntervalMeaning.failures)}`); fails++; }
+  else console.log('OK correct 250-interval explanation remains allowed');
+  const wrongRemainingCount = evaluateTutorReply(
+    'There are 250 remaining 6-hour intervals.',
+    { cart: s3q15, activeStepId: 'solves_remaining_time', session: tankAfterVerifiedRoute,
+      studentMessage: 'How many intervals remain?', locale: 'en', requireActiveQuestion: false },
+  );
+  if (!wrongRemainingCount.failures.some(failure => failure.code === 'wrong_numeric_affirmation'
+    && failure.concept_id === 'solves_remaining_time')) {
+    console.error('FAIL a total interval count cannot be asserted as the remaining interval count'); fails++;
+  } else console.log('OK total and remaining interval counts are separately guarded');
+  const correctRoleCounts = evaluateTutorReply(
+    'There are 250 total 6-hour intervals. One interval elapsed, so 249 intervals remain.',
+    { cart: s3q15, activeStepId: 'solves_remaining_time', session: tankAfterVerifiedRoute,
+      studentMessage: 'How many intervals remain?', locale: 'en', requireActiveQuestion: false },
+  );
+  if (!correctRoleCounts.allow) { console.error(`FAIL correct total/remaining interval roles rejected: ${JSON.stringify(correctRoleCounts.failures)}`); fails++; }
+  else console.log('OK correct total and remaining interval claims both pass');
 
   let withDiagram = 0;
   let withMisconceptions = 0;

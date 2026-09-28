@@ -12,7 +12,11 @@ For repository work, read only:
 2. [development/current-work.md](development/current-work.md);
 3. one owner from the table below.
 
-Do not scan folders. Do not load `archive/` or `generated/` unless a current owner names a specific artifact.
+During ordinary development, do not scan folders. An explicitly requested documentation audit may classify all files without turning them into active instructions. Do not load `archive/` or `generated/` unless a current owner names a specific artifact.
+
+## Durable project memory
+
+The adapted Prompt / Plan / Implement / Documentation roles use existing owners; see the [memory contract](documentation.md#durable-project-memory). Resume from [current-work](development/current-work.md#resume-checkpoint), then the [engineering execution loop](../.github/skills/maestro-v6/SKILL.md#durable-memory-execution-loop). The factory ledger owns recorded attempts and evidence; prose cannot grant acceptance.
 
 ## Canonical owners
 
@@ -49,3 +53,19 @@ Do not scan folders. Do not load `archive/` or `generated/` unless a current own
 - Historical rationale and evidence: `docs/archive/`, never current authority.
 
 Do not create a new active file when an owner above can answer the question. A new owner requires explicit approval and the protocol in [documentation.md](documentation.md).
+
+## Additional entrypoints and evidence routes
+
+| Need | File and loading condition |
+|---|---|
+| Engineering rules for the current operation | [MAESTRO skill](../.github/skills/maestro-v6/SKILL.md); select its applicable section |
+| Versioning, signing and release-gate procedure | [Release runbook](../scripts/release/README.md); only for release work |
+| Translation pipeline and evidence registration | [i18n runbook](../scripts/i18n/README.md); only for localization work |
+| Windows bootstrap task entrypoint | [Thin bootstrap prompt](../.github/prompts/windows-install-bootstrap.prompt.md); routes to current procedures |
+| Recorded release history | [CHANGELOG](../CHANGELOG.md); historical entries are immutable |
+| File-level documentation classification | [Workspace audit](generated/workspace-audit.md); generated inventory, not readiness |
+| Historical rationale for a named question | [Archive index](archive/README.md); choose the individual artifact, never resume its next actions |
+| Original exam documents and derived conversions | [Cartridge/source contract](technical/cartridges.md); Documentation originals govern source checks, Markdown conversion is navigation only |
+| Development-agent configuration | [Workspace owner map](developer/README.md#workspace-hygiene); .codex profiles do not configure the product tutor or prove host model selection |
+
+Repository state and observed implementation take precedence over historical examples when establishing facts. If they disagree with an intended requirement, expose that discrepancy rather than calling either side already fixed.

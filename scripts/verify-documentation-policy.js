@@ -10,7 +10,6 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
-import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const root = resolve(scriptDir, '..');
@@ -29,7 +28,34 @@ function previewGuideIssues(text) {
     ? ['contains mutable preview state instead of routing to current-work'] : [];
 }
 
+function currentStateIssues(text) {
+  const issues = [];
+  if (text.trimEnd().split(/\r?\n/).length > 200) issues.push('exceeds 200-line current-state boundary; preserve history in the archive');
+  if (/^#{2,3}\s+(?:Historical checkpoint|Historical decision|Superseded|Prior package evidence|Legacy Stage|Preserved baseline investigations)\b/im.test(text)) issues.push('contains historical/superseded execution blocks');
+  return issues;
+}
+function durableMemoryIssues(text) {
+  const issues = [];
+  for (const section of ['Delivery contract', 'Release milestone map', 'Resume checkpoint']) {
+    if (!text.includes('## ' + section + '\n')) issues.push('missing durable memory section: ' + section);
+  }
+  const contract = text.split('## Delivery contract\n')[1]?.split('\n## ')[0] || '';
+  for (const label of ['Goal ID', 'Done when', 'Non-goals']) {
+    if (!new RegExp('\\*\\*' + label + ':\\*\\*[^\\S\\r\\n]*\\S').test(contract)) issues.push('missing delivery field: ' + label);
+  }
+  const checkpoint = text.split('## Resume checkpoint\n')[1]?.split('\n## ')[0] || '';
+  for (const label of ['Task', 'Baseline', 'Evidence', 'Decisions', 'Blockers', 'Resources', 'Next action', 'Invalidation']) {
+    if (!new RegExp('^- \\*\\*' + label + ':\\*\\*[^\\S\\r\\n]*\\S', 'm').test(checkpoint)) issues.push('missing resume field: ' + label);
+  }
+  return issues;
+}
 if (process.argv.includes('--self-test')) {
+  const memory = '## Delivery contract\n**Goal ID:** goal\n**Done when:** verified\n**Non-goals:** other scope\n## Release milestone map\nR0\n## Resume checkpoint\n' + ['Task', 'Baseline', 'Evidence', 'Decisions', 'Blockers', 'Resources', 'Next action', 'Invalidation'].map(label => '- **' + label + ':** recorded').join('\n');
+  assert.deepEqual(durableMemoryIssues(memory), []);
+  assert.ok(durableMemoryIssues(memory.replace('**Goal ID:** goal', '**Goal ID:**')).length);
+  assert.ok(durableMemoryIssues(memory.replace('- **Next action:** recorded', '- **Next action:**')).length);
+  assert.ok(durableMemoryIssues(memory.replace('## Resume checkpoint', '## Historical note')).length);
+  assert.ok(durableMemoryIssues(memory.replace('- **Evidence:** recorded', '')).length);
   const route = 'docs/user/installation.md docs/development/current-work.md';
   assert.deepEqual(thinPromptIssues(route), []);
   assert.ok(thinPromptIssues('standalone instructions').length);
@@ -37,7 +63,10 @@ if (process.argv.includes('--self-test')) {
   assert.ok(thinPromptIssues(route + '\n$env:MAESTRO_PROVIDER = "xai"').length);
   assert.deepEqual(previewGuideIssues('Ask the maintainer for the observed preview configuration.'), []);
   assert.ok(previewGuideIssues('This runs source changes with Qwen 3.5 4B').length);
-  console.log('DOCUMENTATION POLICY SELF-TEST: PASS (thin entrypoint and preview-state regressions)');
+  assert.deepEqual(currentStateIssues('# Current work\n## Current evidence\nObserved facts.'), []);
+  assert.ok(currentStateIssues('# Current work\n## Historical checkpoint — A43\nNext action: rerun').length);
+  assert.ok(currentStateIssues(Array(202).fill('past update').join('\n')).length);
+  console.log('DOCUMENTATION POLICY SELF-TEST: PASS (durable memory fields, thin routes, preview state, historical replay and bounded snapshot)');
   process.exit(0);
 }
 
@@ -172,21 +201,26 @@ for (const startupPath of ['AGENTS.md', '.github/skills/maestro-v6/SKILL.md']) {
 }
 
 const currentWork = read('docs/development/current-work.md');
+for (const issue of durableMemoryIssues(currentWork.replace(/\r\n/g, '\n'))) fail(issue);
+requireText('docs/documentation.md', ['## Durable project memory', 'Prompt.md', 'Plan.md', 'Implement.md', 'Documentation.md']);
+requireText('.github/skills/maestro-v6/SKILL.md', ['### Durable-memory execution loop']);
+for (const issue of currentStateIssues(currentWork)) fail('docs/development/current-work.md ' + issue);
 const certification = JSON.parse(read('docs/generated/cartridge-certification.json'));
 const capability = JSON.parse(read('docs/generated/capability-coverage.json'));
-const modelCandidates = JSON.parse(read('data/benchmarks/local-model-candidates.json'));
 const packageVersion = JSON.parse(read('package.json')).version;
-const demoQualification = JSON.parse(read('data/benchmarks/demo-candidate.json')).candidate?.qualification || {};
+const demoCandidate = JSON.parse(read('data/benchmarks/demo-candidate.json')).candidate || {};
+const demoQualification = demoCandidate.qualification || {};
 const qualificationInteractions = demoQualification.profile === 'english_demo'
   ? Number(demoQualification.expected_interactions) : 300;
 assert.ok(Number.isInteger(qualificationInteractions) && qualificationInteractions > 0,
   'Documentation qualification count must come from a valid candidate profile');
-const modelEvidenceIsCurrent = (
-  modelCandidates.lead_candidate?.desktop_evidence?.runtime_sha256 === runtimeContractSha256()
-);
-const expectedEnglishProductionFact = modelEvidenceIsCurrent
-  ? `| English production gate | Green: \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` L0-L2, current-runtime Gemma desktop evidence \`${qualificationInteractions}/${qualificationInteractions}\`, \`0\` current L3/L4 failures |`
-  : `| English production gate | Current-runtime \`${qualificationInteractions}\`-interaction Gemma evidence is pending. Live teaching acceptance is RED. Prompt, generation, model, provider, inference, or corpus changes require a full run; only response-neutral changes may use reassessment |`;
+const qualifiedInteractions = demoQualification.core_gate === 'PASS'
+  ? Number(demoQualification.interactions || 0) : 0;
+const completedLessons = Number(demoCandidate.scope?.completed_lessons || 0);
+const requiredLessons = Number(demoCandidate.scope?.required_lessons || 0);
+const expectedEnglishModelFact = qualifiedInteractions === qualificationInteractions
+  ? `| English model evidence | \`${qualifiedInteractions}/${qualificationInteractions}\` core interaction gate passes on current Gemma4 runtime; \`${completedLessons}/${requiredLessons}\` lessons registered. |`
+  : `| English model evidence | \`${qualifiedInteractions}/${qualificationInteractions}\` core interactions registered; \`${completedLessons}/${requiredLessons}\` lessons registered. This is not production acceptance. |`;
 const architecturePolicyText = read('docs/technical/architecture.md');
 if (/generated capability matrix currently records\s+\d+\s+concepts/i.test(architecturePolicyText)) {
   fail('docs/technical/architecture.md embeds mutable capability counts instead of routing to generated evidence');
@@ -200,7 +234,7 @@ const expectedCurrentFacts = [
   `| Source/L0 | \`${certification.summary.l0_cleared}/${certification.summary.cartridges}\` cleared: \`${certification.summary.l0_source_verified}\` verified, \`${certification.summary.l0_source_adjudicated}\` adjudicated |`,
   `| L1 | \`${certification.summary.l1_verified}/${certification.summary.cartridges}\` green |`,
   `| L2 | \`${certification.summary.l2_verified}/${certification.summary.cartridges}\` green;`,
-  expectedEnglishProductionFact,
+  expectedEnglishModelFact,
   `| Exhaustive registry | \`${certification.summary.certified}/${certification.summary.cartridges}\` certified, \`${certification.summary.pending}\` pending, \`${certification.summary.blocked}\` source-blocked; diagnostic, not the English release gate |`,
   `L3: \`${certification.summary.l3_verified}\` pass, \`${certification.summary.l3_failed}\` fail, \`${certification.summary.l3_stale}\` stale; L4: \`${certification.summary.l4_verified}\` pass, \`${certification.summary.l4_failed}\` fail, \`${certification.summary.l4_stale}\` stale`,
 ];
@@ -358,6 +392,12 @@ for (const path of allowedActiveDocs) {
   if (!activeDocs.includes(path)) fail(`Canonical active document is missing: ${path}`);
 }
 
+const archiveIndex = read('docs/archive/README.md');
+for (const archivedPath of collectMarkdown('docs/archive').map(repoPath)) {
+  if (archivedPath === 'docs/archive/README.md') continue;
+  const target = archivedPath.slice('docs/archive/'.length);
+  if (!archiveIndex.includes('](' + target + ')')) fail('Archive file is not individually routed: ' + archivedPath);
+}
 const docsIndex = read('docs/README.md');
 for (const path of activeDocs) {
   if (path === 'docs/README.md') continue;
@@ -403,4 +443,4 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`DOCUMENTATION POLICY: GREEN (${uniqueActiveFiles.length} active Markdown files checked)`);
+console.log(`DOCUMENTATION POLICY: GREEN (${uniqueActiveFiles.length} active Markdown files checked; routing/lifecycle only, not semantic or release acceptance)`);

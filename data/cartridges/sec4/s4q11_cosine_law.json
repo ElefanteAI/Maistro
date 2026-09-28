@@ -211,34 +211,74 @@
       },
       "evidence_keywords": {
         "en": [
-          "a² = b² + c²",
-          "a^2 = b^2 + c^2",
           "9² = 15² + 7² - 2(15)(7)cos(A)",
           "9² = 7² + 15² - 2(7)(15)cos(A)",
           "9² = 15² + 7² - 2(15)(7)·cos(A)",
           "9² = 7² + 15² - 2(7)(15)·cos(A)",
           "9² = 15² + 7² - 2·15·7·cos(A)",
           "9² = 7² + 15² - 2·7·15·cos(A)",
-          "9 squared = 15 squared + 7 squared minus 2 times 15 times 7 times cos(A)",
-          "9 squared = 7 squared + 15 squared minus 2 times 7 times 15 times cos(A)",
-          "a is BC which is 9, b and c are 7 and 15",
-          "cosine law",
-          "law of cosines",
-          "minus 2bc",
-          "2bc cos"
+          "cos(A) = (7² + 15² - 9²)/(2·7·15)",
+          "cos(A) = (15² + 7² - 9²)/(2·15·7)",
+          "= (7² + 15² − 9²) / (2 · 7 · 15)",
+          "cos A = (AB² + AC² − BC²) / (2·AB·AC)"
         ],
         "fr": [
-          "a² = b² + c²",
-          "loi des cosinus",
-          "moins 2bc",
-          "2bc cos"
+          "9² = 15² + 7² - 2(15)(7)cos(A)",
+          "9² = 7² + 15² - 2(7)(15)cos(A)",
+          "cos(A) = (7² + 15² - 9²)/(2·7·15)",
+          "cos(A) = (15² + 7² - 9²)/(2·15·7)",
+          "= (7² + 15² − 9²) / (2 · 7 · 15)"
         ]
       },
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "a^2=b^2+c^2-2*b*c*u",
+          "variables": [
+            "a",
+            "b",
+            "c",
+            "u"
+          ],
+          "symbol_bindings": {
+            "BC": "a",
+            "AB": "b",
+            "AC": "c",
+            "cos(BAC)": "u"
+          }
+        },
+        {
+          "type": "equation_equivalence",
+          "expected": "a^2=b^2+c^2-2*b*c*u",
+          "variables": [
+            "a",
+            "b",
+            "c",
+            "u"
+          ],
+          "symbol_bindings": {
+            "cos(A)": "u"
+          }
+        },
+        {
+          "type": "equation_equivalence",
+          "expected": "u=(49+225-81)/(2*7*15)",
+          "variables": [
+            "u"
+          ],
+          "symbol_bindings": {
+            "BC": "9",
+            "AB": "7",
+            "AC": "15",
+            "cos(A)": "u"
+          }
+        }
+      ],
       "depends_on": [
         "understands_goal"
       ],
       "state": "BLOCKED",
-      "validation_pattern": "(?=.*\\ba\\s*=\\s*9\\s*m?\\b)(?=.*\\bb\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\bc\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*7\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*15\\s*m?\\b)",
+      "validation_pattern": "(?:(?=.*\\ba\\s*=\\s*9\\s*m?\\b)(?=.*\\bb\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\bc\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*7\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*15\\s*m?\\b)|(?=.*\\bcos\\s*\\(\\s*A\\s*\\)\\s*=\\s*\\(?\\s*(?:7\\s*(?:\\^\\s*2|²)\\s*\\+\\s*15\\s*(?:\\^\\s*2|²)|15\\s*(?:\\^\\s*2|²)\\s*\\+\\s*7\\s*(?:\\^\\s*2|²))\\s*[-−]\\s*9\\s*(?:\\^\\s*2|²)\\s*\\)?\\s*/\\s*\\(?\\s*2\\s*(?:[·*]\\s*)?(?:7\\s*(?:[·*]\\s*)?15|15\\s*(?:[·*]\\s*)?7)\\s*\\)?))",
       "formula_explanation": {
         "en": "Cosine Law: a² = b² + c² − 2bc·cos(A)\n\nFor ∠BAC, side a is BC = 9 m. The other two sides are 7 m and 15 m; b/c order does not matter. Ask for the full substituted equation next.",
         "fr": "Loi des cosinus : a² = b² + c² − 2bc·cos(A)\n\nPour ∠BAC, le côté a est BC = 9 m. Les deux autres côtés mesurent 7 m et 15 m; l'ordre b/c n'a pas d'importance. Demande ensuite l'équation complète avec les valeurs remplacées."
@@ -251,30 +291,63 @@
       },
       "evidence_keywords": {
         "en": [
-          "81",
-          "a is BC which is 9, b and c are 7 and 15",
-          "225",
-          "49",
-          "274",
-          "210"
+          "81 = 15² + 7² - 2(15)(7)·cos(A)",
+          "81 = 7² + 15² - 2(7)(15)·cos(A)",
+          "81 = 274 - 210·cos(A)",
+          "9^2 = 7^2 + 15^2 - 2(7)(15)cos(A)",
+          "cos(A) = (7² + 15² - 9²)/(2·7·15)",
+          "cos(A) = (15² + 7² - 9²)/(2·15·7)",
+          "cos A = (49 + 225 − 81) / (2·7·15)",
+          "= (49 + 225 − 81) / (2·7·15)",
+          "(49 + 225 − 81) / 210 = 193 / 210"
         ],
         "fr": [
-          "81",
-          "225",
-          "49",
-          "274",
-          "210"
+          "9^2 = 7^2 + 15^2 - 2(7)(15)cos(A)",
+          "81 = 15² + 7² - 2(15)(7)·cos(A)",
+          "81 = 7² + 15² - 2(7)(15)·cos(A)",
+          "81 = 274 - 210·cos(A)",
+          "cos(A) = (7² + 15² - 9²)/(2·7·15)",
+          "cos(A) = (15² + 7² - 9²)/(2·15·7)"
         ]
       },
       "depends_on": [
         "writes_cosine_law"
       ],
       "state": "BLOCKED",
-      "validation_pattern": "(?=.*\\ba\\s*=\\s*9\\s*m?\\b)(?=.*\\bb\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\bc\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*7\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*15\\s*m?\\b)",
+      "validation_pattern": "(?:(?=.*\\ba\\s*=\\s*9\\s*m?\\b)(?=.*\\bb\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\bc\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*7\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*15\\s*m?\\b)|(?=.*\\bcos\\s*\\(\\s*A\\s*\\)\\s*=\\s*\\(?\\s*(?:7\\s*(?:\\^\\s*2|²)\\s*\\+\\s*15\\s*(?:\\^\\s*2|²)|15\\s*(?:\\^\\s*2|²)\\s*\\+\\s*7\\s*(?:\\^\\s*2|²))\\s*[-−]\\s*9\\s*(?:\\^\\s*2|²)\\s*\\)?\\s*/\\s*\\(?\\s*2\\s*(?:[·*]\\s*)?(?:7\\s*(?:[·*]\\s*)?15|15\\s*(?:[·*]\\s*)?7)\\s*\\)?))",
       "formula_explanation": {
         "en": "Use a = 9 m and the other sides 7 m and 15 m.\nAsk for the complete substituted equation, not just which side is b or c.\n9² = 15² + 7² − 2(15)(7)·cos(A)\n81 = 274 − 210·cos(A)",
         "fr": "Utilise a = 9 m et les deux autres côtés 7 m et 15 m.\nDemande l'équation complète avec les valeurs remplacées, pas seulement quel côté est b ou c.\n9² = 15² + 7² − 2(15)(7)·cos(A)\n81 = 274 − 210·cos(A)"
-      }
+      },
+      "evidence_validations": [
+        {
+          "type": "equation_equivalence",
+          "expected": "81 = 274 - 210*u",
+          "variables": [
+            "u"
+          ],
+          "symbol_bindings": {
+            "BC": "9",
+            "AB": "7",
+            "AC": "15",
+            "cos(BAC)": "u",
+            "cos(A)": "u"
+          }
+        },
+        {
+          "type": "equation_equivalence",
+          "expected": "u=(49+225-81)/(2*7*15)",
+          "variables": [
+            "u"
+          ],
+          "symbol_bindings": {
+            "BC": "9",
+            "AB": "7",
+            "AC": "15",
+            "cos(A)": "u"
+          }
+        }
+      ]
     },
     "isolates_cos_a": {
       "description": {
@@ -288,9 +361,12 @@
           "-193",
           "81 - 274",
           "193/210",
+          "cos A = 193 / 210",
+          "= 193 / 210",
           "divide by -210",
           "divided by -210",
-          "cos a = 193"
+          "cos a = 193",
+          "cos(A) = 193/210"
         ],
         "fr": [
           "0,919",
@@ -300,7 +376,8 @@
           "193/210",
           "diviser par -210",
           "divisé par -210",
-          "cos a = 193"
+          "cos a = 193",
+          "cos(A) = 193/210"
         ]
       },
       "depends_on": [
@@ -309,9 +386,58 @@
       "state": "BLOCKED",
       "numeric_validation": {
         "expected": 0.919,
-        "tolerance": 0.005,
+        "tolerance": 0.001,
+        "required_keywords": {
+          "en": [
+            "cos(A)",
+            "cos(BAC)"
+          ],
+          "fr": [
+            "cos(A)",
+            "cos(BAC)"
+          ]
+        },
         "feedback_if_wrong": "81 − 274 = −193. Then −193 / −210 = 0.919."
       },
+      "evidence_validations": [
+        {
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": [
+                "cos(A)",
+                "cos(BAC)"
+              ],
+              "expected": 0.919,
+              "tolerance": 0.001
+            }
+          ],
+          "examples": {
+            "en": [
+              "cos(A) = 193/210"
+            ],
+            "fr": [
+              "cos(A) = 193/210"
+            ]
+          }
+        },
+        {
+          "type": "equation_equivalence",
+          "expected": "u=193/210",
+          "variables": [
+            "u"
+          ],
+          "symbol_bindings": {
+            "cos(A)": "u",
+            "cos(BAC)": "u",
+            "BC": "9",
+            "AB": "7",
+            "AC": "15"
+          },
+          "proves_numeric_result": true
+        }
+      ],
+      "validation_pattern": "(?:(?=.*\\bcos\\s*\\(\\s*A\\s*\\)\\s*=\\s*(?:\\(?\\s*(?:7\\s*(?:\\^\\s*2|²)\\s*\\+\\s*15\\s*(?:\\^\\s*2|²)|15\\s*(?:\\^\\s*2|²)\\s*\\+\\s*7\\s*(?:\\^\\s*2|²))\\s*[-−]\\s*9\\s*(?:\\^\\s*2|²)\\s*\\)?\\s*/\\s*\\(?\\s*2\\s*(?:[·*]\\s*)?(?:7\\s*(?:[·*]\\s*)?15|15\\s*(?:[·*]\\s*)?7)\\s*\\)?\\s*=\\s*)?(?:193\\s*/\\s*210|0[.,]919)(?=\\s*(?:[,;.!?]|$|\\b(?:so|then|but|which)\\b)))|(?=.*\\bcos\\s*\\(\\s*A\\s*\\)\\s*=\\s*\\(?\\s*AB\\s*(?:\\^2|²)\\s*\\+\\s*AC\\s*(?:\\^2|²)\\s*[-−]\\s*BC\\s*(?:\\^2|²)\\s*\\)?\\s*/\\s*\\(?\\s*2\\s*[·*]\\s*AB\\s*[·*]\\s*AC\\s*\\)?[\\s\\S]*?193\\s*/\\s*210))",
       "formula_explanation": {
         "en": "81 − 274 = −193\n−193 = −210·cos(A)\ncos(A) = 193/210 ≈ 0.919",
         "fr": "81 − 274 = −193\n−193 = −210·cos(A)\ncos(A) = 193/210 ≈ 0,919"
@@ -340,14 +466,16 @@
           "angle whose cosine",
           "find the angle whose cosine",
           "arccos",
-          "cos⁻¹"
+          "cos⁻¹",
+          "A = cos⁻¹(193/210)"
         ],
         "fr": [
           "23",
           "cosinus inverse",
           "cos inverse",
           "arccos",
-          "cos⁻¹"
+          "cos⁻¹",
+          "A = cos⁻¹(193/210)"
         ]
       },
       "depends_on": [
@@ -375,7 +503,8 @@
           "round",
           "23 degrees",
           "approximately 23",
-          "about 23"
+          "about 23",
+          "round to the nearest degree"
         ],
         "fr": [
           "23",
@@ -404,6 +533,53 @@
       }
     }
   },
+  "solution_routes": [
+    {
+      "id": "cosine_law_from_three_sides",
+      "label": {
+        "en": "Apply the cosine law to three known sides",
+        "fr": "Appliquer la loi des cosinus avec trois côtés connus"
+      },
+      "completion_explanation": {
+        "en": "With all three side lengths known, the cosine law gives the cosine of angle A; inverse cosine gives the requested angle.",
+        "fr": "Quand les trois côtés sont connus, la loi des cosinus donne le cosinus de l’angle A; le cosinus inverse donne ensuite l’angle demandé."
+      },
+      "teaching_explanation": {
+        "en": "Yes. With all three side lengths known and angle BAC requested, the cosine law is the direct method. The step-by-step prompts are a scaffold, not a requirement; your cosine-law work is a valid route. A perpendicular derivation is optional if you want to explore why the formula works.",
+        "fr": "Oui. Comme les trois côtés sont connus et qu'on cherche l'angle BAC, la loi des cosinus est la méthode directe. Les étapes proposées sont un soutien, pas une obligation; ta démarche avec la loi des cosinus est valide. Une démonstration avec une perpendiculaire est facultative si tu veux comprendre pourquoi la formule fonctionne."
+      },
+      "teaching_followups": [
+        {
+          "intent": "derivation_detail",
+          "en": "There are two different perpendicular constructions here, and their variables must not be mixed. If B is dropped to AC, with AD = x and BD = h, then x² + h² = 7² and (15 − x)² + h² = 9²; equating these cancels x² and gives a linear equation, with cos(A) = x/7. If C is dropped to line AB, with AD = x and CD = h, then x² + h² = 15² and (x − 7)² + h² = 9²; equating these gives a different linear equation, with cos(A) = x/15. The cosine law reaches the same relationship directly from the three sides.",
+          "fr": "Il y a deux constructions perpendiculaires différentes ici, et il ne faut pas mélanger leurs variables. Si B est projeté sur AC, avec AD = x et BD = h, alors x² + h² = 7² et (15 − x)² + h² = 9²; en les égalant, les termes x² s’annulent et on obtient une équation linéaire, avec cos(A) = x/7. Si C est projeté sur la droite AB, avec AD = x et CD = h, alors x² + h² = 15² et (x − 7)² + h² = 9²; en les égalant, on obtient une autre équation linéaire, avec cos(A) = x/15. La loi des cosinus donne directement la même relation à partir des trois côtés."
+        },
+        {
+          "intent": "method_necessity",
+          "en": "No. The perpendicular/Pythagoras derivation is optional; it explains where the cosine law comes from. Here, all three side lengths are given and angle A is the unknown, so using the cosine law to find cos(A) and then inverse cosine is a complete route. Continue by evaluating your inverse cosine; you do not need to derive the formula first.",
+          "fr": "Non. La démonstration avec la perpendiculaire et Pythagore est facultative; elle explique d’où vient la loi des cosinus. Ici, les trois côtés sont donnés et l’angle A est l’inconnue : utiliser la loi des cosinus pour trouver cos(A), puis le cosinus inverse, constitue une démarche complète. Continue en évaluant ton cosinus inverse; tu n’as pas à démontrer la formule d’abord."
+        }
+      ],
+      "evidence_requirements": [
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "isolates_cos_a",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "applies_inverse_cosine",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "rounds_answer",
+          "required_form": "numeric_result",
+          "required_current": true
+        }
+      ]
+    }
+  ],
   "diagram": {
     "type": "crafted_svg",
     "svg": "<svg viewBox=\"0 0 560 340\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect width=\"560\" height=\"340\" fill=\"#faf8f4\" rx=\"8\"/>\n<path d=\"M52,132 L210,270 L480,270 Z\" fill=\"none\" stroke=\"#172121\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M80.6,157.0 A38,38 0 0,0 88.2,143.7\" fill=\"none\" stroke=\"#172121\" stroke-width=\"2\"/>\n<text x=\"88\" y=\"158\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">?</text>\n<text x=\"43\" y=\"118\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">A</text>\n<text x=\"210\" y=\"300\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">B</text>\n<text x=\"500\" y=\"278\" fill=\"#172121\" font-size=\"22\" font-family=\"'Georgia', serif\" text-anchor=\"start\">C</text>\n<text x=\"120\" y=\"220\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">7m</text>\n<text x=\"345\" y=\"308\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">9m</text>\n<text x=\"282\" y=\"186\" fill=\"#172121\" font-size=\"24\" font-family=\"'Georgia', serif\" text-anchor=\"middle\">15m</text>\n<circle cx=\"52\" cy=\"132\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"210\" cy=\"270\" r=\"5\" fill=\"#111\"/>\n<circle cx=\"480\" cy=\"270\" r=\"5\" fill=\"#111\"/>\n</svg>",

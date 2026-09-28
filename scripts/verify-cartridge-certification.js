@@ -154,7 +154,14 @@ function loadSourceCertification(entries) {
       );
     }
     if (record.adjudication) {
-      assert.equal(record.adjudication.status, 'APPROVED', `${cartridgeId} adjudication must be APPROVED`);
+      assert.ok(
+        ['APPROVED', 'INVALIDATED'].includes(record.adjudication.status),
+        `${cartridgeId} adjudication must be APPROVED or INVALIDATED`,
+      );
+      if (record.adjudication.status === 'INVALIDATED') {
+        assert.ok(record.adjudication.invalidated_on, `${cartridgeId} invalidated adjudication requires a date`);
+        assert.ok(record.adjudication.invalidation_reason, `${cartridgeId} invalidated adjudication requires a reason`);
+      }
       const comparisonStatuses = [
         record.prompt_options_diagram?.status,
         record.solution_math?.status,
@@ -377,6 +384,7 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, l3
   const solutionVerified = sourceRecord?.solution_math?.status === 'PASS';
   const solutionFailed = sourceRecord?.solution_math?.status === 'FAIL';
   const sourceDefectAdjudicated = sourceRecord?.adjudication?.status === 'APPROVED';
+  const sourceAdjudicationInvalidated = sourceRecord?.adjudication?.status === 'INVALIDATED';
   const hasBooklet = source.booklet_files.length > 0;
   const hasSolutions = source.solution_files.length > 0;
   const conceptRows = capabilities.get(cartridge.question_id) || [];
@@ -402,7 +410,9 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, l3
       : (hasSolutions ? 'AVAILABLE_UNVERIFIED' : 'MISSING'));
   const sourceComparisonsComplete = [promptVerified, promptFailed].includes(true)
     && [solutionVerified, solutionFailed].includes(true);
-  const l0Status = staticPass && promptVerified && solutionVerified
+  const l0Status = sourceAdjudicationInvalidated
+    ? 'BLOCKED_SOURCE_CONFLICT'
+    : (staticPass && promptVerified && solutionVerified
     ? 'PASS'
     : (staticPass && sourceComparisonsComplete && sourceDefectAdjudicated
       ? 'PASS_ADJUDICATED_SOURCE_DEFECT'
@@ -410,7 +420,7 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, l3
       ? 'FAIL_SOURCE_COMPARISON'
     : (staticPass && hasBooklet && hasSolutions
       ? 'PENDING_SOURCE_COMPARISON'
-      : (sourceStatus.startsWith('BLOCKED') ? sourceStatus : 'INCOMPLETE'))));
+      : (sourceStatus.startsWith('BLOCKED') ? sourceStatus : 'INCOMPLETE')))));
   const l1EvidenceStatus = staticPass ? 'PASS_POSITIVE_NEGATIVE' : 'INCOMPLETE';
   const l1Pass = l1Record?.status === 'PASS'
     && l1Record.concept_count === cartridge.concept_order.length;
@@ -424,7 +434,7 @@ function certificationRecord(entry, capabilities, l1Certification, l2Replays, l3
     && l2Pass
     && l3Pass
     && l4Pass;
-  const overallStatus = sourceStatus.startsWith('BLOCKED')
+  const overallStatus = l0Status.startsWith('BLOCKED') || sourceStatus.startsWith('BLOCKED')
     ? 'BLOCKED'
     : (allGatesPass ? 'CERTIFIED' : 'PENDING');
 

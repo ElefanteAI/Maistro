@@ -58,6 +58,12 @@ import { ineffectiveRepeatReason, isRepeatedTutorReply, messageRequestsRecap, wo
     'the same ask from before new evidence must not count as a repeat after progress');
   assert.equal(ineffectiveRepeatReason(afterProgress, paragraph), null,
     'progress must clear the repeat check');
+  assert.notEqual(ineffectiveRepeatReason(afterProgress, paragraph, {
+    graphAdvanced: true, openConcernPending: true,
+  }), null, 'math progress must not clear a still-unanswered student question');
+  assert.equal(ineffectiveRepeatReason(afterProgress, paragraph, {
+    graphAdvanced: true, openConcernPending: false,
+  }), null, 'a concern already resolved does not block normal progress-aware repetition');
   console.log('OK positive: legitimate repetition after new evidence is preserved');
 }
 
@@ -156,7 +162,12 @@ const prepare = source.slice(source.indexOf('export function prepareVisibleReply
 assert.ok(prepare.includes('ineffectiveRepeatReason(session, visibleReply, repeatContext)'), 'repeat screen must live inside prepareVisibleReply');
 // Progress signals must be supplied, or the check would punish real teaching.
 assert.ok(/graphAdvanced: conceptDelta > 0/.test(prepare), 'graph advancement must clear the repeat check');
-assert.ok(/depthChanged: Boolean\(emitOptions\.scaffoldDepthChanged\)/.test(prepare), 'deeper scaffolding must clear the repeat check');
+assert.ok(/openConcernPending: Boolean\(emitOptions\.openConcernTurn\)/.test(prepare),
+  'an open concern must remain repeat-pending even when the math graph advances');
+assert.ok(prepare.includes('buildOpenConcernRepeatHandoff(locale)'),
+  'a repeated open-concern answer must hand off honestly rather than return to the unrelated step');
+assert.ok(/depthChanged: !emitOptions\.openConcernTurn && Boolean\(emitOptions\.scaffoldDepthChanged\)/.test(prepare),
+  'deeper scaffolding clears ordinary step repeats but not a still-open concern');
 // The substitute must itself be non-repeating AND guard-legal, else the fix
 // would trade one bad reply for another.
 assert.ok(prepare.includes('const stillRepeats = candidate => Boolean(ineffectiveRepeatReason(session, candidate, repeatContext));'), 'substitute reply must be tested with the same progress-aware rule');
@@ -181,4 +192,3 @@ assert.equal(isRepeatedTutorReply({ history: [{ role: 'assistant', content: repe
 assert.ok(rephrasedText.includes(repeatedText), 'the rephrase must preserve the original request verbatim inside it');
 
 console.log('verify-repair-repeat-guard: 6/6 checks passed');
-

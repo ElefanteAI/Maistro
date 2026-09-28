@@ -19,7 +19,7 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
-const TUTOR_TOKEN = 'ui-journey-contract-token';
+const TUTOR_TOKEN = 'configured-ui-tutor-token';
 
 function fail(message) {
   throw new Error(message);
@@ -193,11 +193,7 @@ async function verifyStaticJourney(html) {
     /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,350}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,120}catch[\s\S]{0,80}return\s+false/,
     'Tutor View must validate authentication before it can be enabled',
   );
-  requireMatch(
-    html,
-    /const\s+TUTOR_VIEW_PASSWORD\s*=\s*['"]1234['"]/,
-    'Tutor role choice must use the approved partner-test password',
-  );
+  assert.doesNotMatch(html, /TUTOR_VIEW_PASSWORD|['"]1234['"]/, 'Tutor UI must not contain a hard-coded login credential');
   requireMatch(
     html,
     /id=["']tutor-password-input["'][^>]*type=["']password["'][^>]*autocomplete=["']current-password["']/,
@@ -207,11 +203,6 @@ async function verifyStaticJourney(html) {
     html,
     /async\s+function\s+setTutorView\s*\(\s*enabled\s*\)[\s\S]{0,250}await\s+requestTutorPassword\s*\(\s*\)[\s\S]{0,250}await\s+ensureTutorToken\s*\(\s*\)[\s\S]{0,180}state\.tutorView\s*=\s*Boolean\(enabled\)/,
     'Tutor role choice must collect the password before requiring authentication, and authenticate before entering Tutor View',
-  );
-  requireMatch(
-    html,
-    /tutorPasswordInput\.value\s*!==\s*TUTOR_VIEW_PASSWORD[\s\S]{0,450}tutor_access\.incorrect[\s\S]{0,850}closeTutorPasswordDialog\(true\)/,
-    'Tutor password popup must reject a wrong password and accept the approved one',
   );
   requireMatch(
     html,
@@ -909,6 +900,49 @@ async function verifyTutorHydration(html, payloads) {
   console.log('TUTOR HYDRATION: GREEN (EN/FR private graph, active frontier, auth cleanup, stale response isolation, structural grid placement)');
 }
 
+async function verifyTutorPasswordSubmission(html) {
+  const code = ['saveTutorToken', 'clearTutorAuthentication', 'validateTutorToken', 'submitTutorPassword']
+    .map(name => shippedFunction(html, name)).join('\n');
+  const makeElement = () => ({
+    textContent: '', value: '', classList: { remove() {}, toggle() {} },
+    setAttribute() {},
+  });
+  async function run(status) {
+    const state = { tutorToken: '', tutorAuthenticated: false, tutorView: false, tutorViewEpoch: 0, tutorViewIntent: 0, tutorSupport: null };
+    const stored = new Map();
+    let closedAs = null;
+    const els = { tutorPasswordInput: makeElement(), tutorPasswordError: makeElement() };
+    els.tutorPasswordInput.value = TUTOR_TOKEN;
+    const context = vm.createContext({
+      state, els, t: key => key,
+      fetch: async (_url, options) => {
+        assert.equal(JSON.parse(options.body).token, TUTOR_TOKEN, 'dialog must submit the entered configured token');
+        return { status, ok: status === 200 };
+      },
+      sessionStorage: { setItem: (key, value) => stored.set(key, value), removeItem: key => stored.delete(key) },
+      document: { body: { classList: { remove() {}, toggle() {} } }, querySelectorAll: () => [] },
+      updatePauseUI() {}, renderConcepts() {}, renderActivityLibrary() {},
+      isLocalOwner: () => false,
+      closeTutorPasswordDialog: accepted => { closedAs = accepted; },
+    });
+    vm.runInContext(code, context);
+    await context.submitTutorPassword();
+    return { state, stored, closedAs, error: els.tutorPasswordError.textContent };
+  }
+  const accepted = await run(200);
+  assert.equal(accepted.state.tutorToken, TUTOR_TOKEN);
+  assert.equal(accepted.state.tutorAuthenticated, true);
+  assert.equal(accepted.closedAs, true, 'valid server response must accept the dialog');
+  const rejected = await run(401);
+  assert.equal(rejected.state.tutorToken, '', '401 must clear rejected token from client state');
+  assert.equal(rejected.state.tutorAuthenticated, false);
+  assert.equal(rejected.state.tutorView, false, '401 must leave Tutor View locked');
+  assert.equal(rejected.stored.has('maestro.tutor_token'), false, '401 must clear persisted token');
+  assert.notEqual(rejected.closedAs, true, '401 must keep the password dialog open');
+  assert.equal(rejected.error, 'tutor_access.incorrect');
+  console.log('TUTOR LOGIN: GREEN (configured token 200 accepted; invalid token 401 cleared and locked)');
+}
+
 async function main() {
   const port = await freePort();
   const base = `http://127.0.0.1:${port}`;
@@ -937,6 +971,7 @@ async function main() {
     await verifyHistoryDebriefs(html);
     const catalog = await verifyServedCatalog(base);
     const tutorPayloads = await verifyTutorSecurityBoundary(base, catalog.firstActivityId);
+    await verifyTutorPasswordSubmission(html);
     await verifyTutorHydration(html, tutorPayloads);
     console.log(
       `UI JOURNEY CONTRACT: GREEN (${catalog.activityCount} activities; ${catalog.levelCount} levels; ${catalog.topicCount} topics; Tutor auth closed)`,

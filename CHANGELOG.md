@@ -15,6 +15,21 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+## [6.12.0] — 2026-09-27
+
+- Replace permanent Astra/ultra development coordination with Sol/medium, Luna workers/reviewers, Sol specialists and a bounded Astra/high advisor. Document Hermes/JEV offloading and explicit model selection; provider/data restrictions and release gates remain unchanged.
+
+- Integrate durable project memory into existing owners: stable final-release contract, factory-linked milestones, bounded resume checkpoint and engineering recovery loop. Preserve the superseded snapshot and enforce required memory fields in documentation checks; no product qualification is implied.
+
+- Clarify that active verification scope comes from the current-work checkpoint, and require new eligible evidence before diagnosing tutor/graph desynchronization; already-earned concepts and valid alternative-route completion are not failures merely because `lit_count` is unchanged.
+- Route explicit method and sequence comparisons from question/request phrasing, including a directly linked follow-up that refers to “this order” or its “actual advantage”; keep unrelated task/coordinate cues from diverting teaching. Focused live transfer remains incomplete; diagnostic only, no release claim.
+- Present verified completion before a separately recorded unanswered concern; preserve both outcomes rather than framing the solved work as an unavailable explanation. Windows x64 evaluation candidate a6 passes packaged installation, integrity, launch and shutdown checks; full teaching/model qualification is still pending.
+- Consolidate confirmation-request classification across teaching intent and lesson closure, preserving decimal-bearing method questions and explicit wrong-answer controls. Remote and local-configured Hermes probes still expose overly cautious deterministic closure; no new Windows release qualification is claimed.
+- Distinguish ambiguous multi-value questions from explicit wrong-result claims, preserve earned numeric-route values during redaction, and annotate later recorded skill evidence without erasing earlier unavailable-help events or unanswered conceptual questions. Focused regressions pass; bounded Hermes runs still expose recognition/closure flow gaps, so this is not release acceptance.
+- Bind declared arithmetic results to complete learner-owned calculations, including optional declared units, across concept evidence and alternative-route receipts. Reject false fragments and invalid authored relationships; receipt identity now includes those evidence declarations. The S3Q15 data pilot supplies source-checked arithmetic routes without requiring noun aliases or awarding introductory credit for a topic word alone.
+- Route alternative-solution completion through the existing concern-aware close owner so verified mathematics does not silently discard a separate learner question or its Tutor support record.
+- Implement isolated, synthetic-only Hermes/Nous development transport through the existing MAESTRO teaching pipeline, with manifest/ledger-bound admission, separate student generation and preserved local Gemma4 final acceptance. One-turn transport proof is not lesson qualification; production defaults remain unchanged.
+- Correct the shared numeric-mismatch exemption: a correct downstream value no longer suppresses a separately named wrong quantity in the same turn. Preserve unrelated correct work; verify cross-domain positive and negative cases.
 - Correct isolated Windows self-test shutdown to inspect its reserved launch port instead of the regular installation's port. Source verification only until a rebuilt installer passes the lifecycle test.
 
 ## [6.11.0] — 2026-09-21

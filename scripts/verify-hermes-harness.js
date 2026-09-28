@@ -3,12 +3,16 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { runLesson, learnerDiagramContext } from './hermes-lesson.mjs';
+import { runLesson, learnerDiagramContext, resolveLessonOutputPath, studentTurnContaminationReason } from './hermes-lesson.mjs';
 import { assessLesson } from './hermes-assess.mjs';
 import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
 import {
   acquireHermesRunLock,
   claimHermesRunAuthorization,
+  HERMES_MODEL,
+  HERMES_PROVIDER,
+  hermesOnce,
+  MAX_HERMES_TURNS,
   normalizePersona,
 } from './hermes-config.mjs';
 
@@ -30,11 +34,35 @@ function equal(actual, expected, message) {
   checks += 1;
 }
 
+const hermesCommandCapture = {};
+const hermesCommandResult = hermesOnce('public problem text only', 1000, {
+  hermesExecutable: 'hermes-test',
+  spawnSync(executable, args, options) {
+    Object.assign(hermesCommandCapture, { executable, args, options });
+    return { status: 0, stdout: 'I will try the next step.', stderr: '' };
+  },
+});
+equal(hermesCommandResult.ok, true, 'injected Hermes CLI succeeds without a provider call');
+equal(hermesCommandCapture.executable, 'hermes-test', 'injected Hermes executable is used');
+equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('-z') + 1], 'public problem text only', 'prompt is passed as the one-shot input');
+equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('-m') + 1], HERMES_MODEL, 'lesson actor model is pinned');
+equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('--provider') + 1], HERMES_PROVIDER, 'lesson actor provider is explicit');
+ok(hermesCommandCapture.args.includes('--safe-mode'), 'configured fallbacks and custom integrations are disabled');
+equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('--toolsets') + 1], '', 'external student actor receives no tools');
+equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('--reasoning') + 1], 'none', 'learner actor reasoning effort is fixed');
+equal(hermesCommandResult.command.args[1], '[PROMPT_REDACTED_FROM_COMMAND]', 'saved command evidence redacts the prompt');
+equal(MAX_HERMES_TURNS, 14, 'one case is capped at fourteen external student turns');
+ok(!hermesCommandResult.command.args.includes('public problem text only'), 'saved command evidence does not expose prompt content');
+
 function response(status, body) {
   return { status, async text() { return JSON.stringify(body); } };
 }
 
 const seededPersona = normalizePersona('misconception', 's4q06');
+equal(studentTurnContaminationReason('RULE_RECAP: I need to respond as a student. (4x−1)² = 16x²−1'),
+  'simulator_planning_exposed', 'planning leakage cannot become a student message');
+equal(studentTurnContaminationReason('I think (4x−1)² = 16x²−1 because I squared each term.'),
+  null, 'a genuine wrong mathematical explanation remains a valid student turn');
 equal(seededPersona.scenario.id, 'opposite-side-touches-vertex-v1', 'curated wrong belief is versioned');
 ok(seededPersona.brief.includes('the side opposite an angle is the one that contains that vertex'), 'actor receives the recorded misconception');
 ok(!/128|120|49|option\s+[ABCD]|answer\s+[ABCD]/i.test(seededPersona.brief), 'behavior seed does not include the source answer or numerical solution');
@@ -63,6 +91,34 @@ const pin = {
   ollama_base_url: 'http://ollama.test',
   scope: {},
 };
+
+const remotePin = { ...pin, mode: 'remote_development' };
+const remoteAuthorizationPath = 'data/benchmarks/bank-recordings/expert-preview-dev-20260924-s4q17-challenger-r19/authorization.json';
+const remoteRunDir = resolve(remoteAuthorizationPath, '..');
+const remoteDefaultOutput = resolveLessonOutputPath({
+  options: { authorizationPath: remoteAuthorizationPath },
+  pin: remotePin,
+  questionId: 's4q17',
+  persona: 'challenger',
+  stamp: '2026-09-24T00-00-00-000Z',
+});
+equal(remoteDefaultOutput, resolve(remoteRunDir, 's4q17_challenger_2026-09-24T00-00-00-000Z.json'),
+  'remote-development lesson defaults beside its scoped authorization');
+const localDefaultOutput = resolveLessonOutputPath({
+  options: {}, pin, questionId: 's3q02', persona: 'normal', stamp: 'fixed-stamp',
+});
+equal(localDefaultOutput, resolve('data/benchmarks/lessons/s3q02_normal_fixed-stamp.json'),
+  'final-local candidate keeps its existing lessons output directory');
+assert.throws(() => resolveLessonOutputPath({
+  options: { authorizationPath: remoteAuthorizationPath, outputPath: resolve('data/benchmarks/lessons/outside.json') },
+  pin: remotePin, questionId: 's4q17', persona: 'challenger', stamp: 'fixed-stamp',
+}), /must stay inside the authorization run folder/);
+checks += 1;
+assert.throws(() => resolveLessonOutputPath({
+  options: { authorizationPath: remoteAuthorizationPath, outputPath: resolve(remoteAuthorizationPath) },
+  pin: remotePin, questionId: 's4q17', persona: 'challenger', stamp: 'fixed-stamp',
+}), /cannot overwrite its authorization or claim ledger/);
+checks += 1;
 
 function successfulFetch({ wrongModel = false, configuration = null } = {}) {
   const calls = [];
@@ -143,6 +199,12 @@ try {
   );
   checks += 1;
 
+  await assert.rejects(
+    runLesson({ questionId: 's3q02', persona: 'normal', maxTurns: MAX_HERMES_TURNS + 1 }),
+    /cannot exceed the authorized cap/,
+  );
+  checks += 1;
+
   const authorizationClaims = [];
   const claimRunAuthorization = ({ questionId, persona, outputPath: authorizedOutput }) => {
     const receipt = {
@@ -156,6 +218,29 @@ try {
     authorizationClaims.push(receipt);
     return receipt;
   };
+  let remoteClaimAttempts = 0;
+  await assert.rejects(runLesson({
+    questionId: 's4q17', persona: 'challenger', maxTurns: 1,
+    authorizationPath: remoteAuthorizationPath,
+    outputPath: resolve('data/benchmarks/lessons/remote-outside.json'),
+  }, {
+    pin: remotePin,
+    expectedRuntimeSha256: RUNTIME,
+    claimRunAuthorization: () => { remoteClaimAttempts += 1; throw new Error('must not claim'); },
+  }), /must stay inside the authorization run folder/);
+  equal(remoteClaimAttempts, 0, 'out-of-scope remote output is rejected before consuming an attempt');
+
+  await assert.rejects(runLesson({
+    questionId: 's4q17', persona: 'challenger', maxTurns: 1,
+    authorizationPath: remoteAuthorizationPath,
+    outputDir: resolve('data/benchmarks/lessons'),
+  }, {
+    pin: remotePin,
+    expectedRuntimeSha256: RUNTIME,
+    claimRunAuthorization: () => { remoteClaimAttempts += 1; throw new Error('must not claim'); },
+  }), /must stay inside the authorization run folder/);
+  equal(remoteClaimAttempts, 0, 'out-of-scope remote output directory is rejected before consuming an attempt');
+
   const authorizationDir = authorizationRoot;
   const authorizationPath = join(authorizationDir, 'manifest.json');
   const realAuthorization = {

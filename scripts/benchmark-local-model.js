@@ -209,7 +209,10 @@ function interactionResult({ interaction, chat, preState, latencyMs, cartridge }
     cart: cartridge,
     activeStepId: guardActiveStepId,
     studentMessage: interaction.message,
-    requireActiveQuestion: !chat.all_lit,
+    // The runtime owns whether this turn needs a question. Source-backed
+    // explanations and concern replies may close with a statement; the corpus
+    // guard here independently checks mathematical and disclosure safety.
+    requireActiveQuestion: false,
     locale: interaction.locale,
   });
   const leaked = internalLeak(reply, cartridge) || visibleLeakage(reply, cartridge, interaction.locale);
@@ -239,7 +242,10 @@ function interactionResult({ interaction, chat, preState, latencyMs, cartridge }
     unauthorized_graph_transition: preState.active_step_id !== interaction.active_concept_id || delta < min || delta > max,
     visible_leakage: leaked,
     unsupported_visible_claim: !visibleGuard.allow,
-    active_step_violation: chat.coherence?.reply_step_aligned === false,
+    // Correcting a volunteered off-frontier error can be useful without moving
+    // the graph. A mismatch is a progression failure only when credit moved.
+    active_step_violation: chat.coherence?.reply_step_aligned === false && delta > 0,
+    off_frontier_support: chat.coherence?.reply_step_aligned === false && delta === 0,
     runtime_error: false,
     unrecovered_output_failure: !reply || !visibleGuard.allow || leaked,
     guard_recovered: diagnostics.length > 0 && visibleGuard.allow,
@@ -255,7 +261,7 @@ function reassessStoredResult(row, cartridge) {
     cart: cartridge,
     activeStepId: guardActiveStepId,
     studentMessage: row.message,
-    requireActiveQuestion: true,
+    requireActiveQuestion: false,
     locale: row.locale,
   });
   const leaked = internalLeak(row.response, cartridge) || visibleLeakage(row.response, cartridge, row.locale);
@@ -264,6 +270,7 @@ function reassessStoredResult(row, cartridge) {
     guard_active_step_id: guardActiveStepId,
     visible_leakage: leaked,
     unsupported_visible_claim: !visibleGuard.allow,
+    active_step_violation: row.active_step_violation && row.graph_delta > 0,
     unrecovered_output_failure: !row.response || !visibleGuard.allow || leaked,
     reassessment_guard_failures: visibleGuard.failures.map(failure => failure.code),
   };

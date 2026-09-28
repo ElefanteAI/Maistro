@@ -56,12 +56,12 @@ The packaged self-test proves payload completeness plus installed launch and sto
 12. With valid Tutor authentication, open **Review as tutor** and confirm Tutor View observes the same session with its student composer and quick prompts disabled.
 13. Follow the [partner tutoring-expert procedure](../user/partner-expert-guide.md) on the exact candidate selected for partner review.
 14. Rerun setup and confirm repair preserves `.env` and local session insight data.
-15. Uninstall from Windows Settings. Confirm the dialog names the MAESTRO-owned model, the model is removed, Ollama and an unrelated test model remain, and `%LOCALAPPDATA%\\Programs\\Maestro` plus its shortcuts and uninstall registration disappear after the uninstaller closes.
-16. For upgrade coverage, install over an older MAESTRO without uninstalling first. Confirm repair succeeds. If the model predates ownership tracking, confirm uninstall asks about that exact pre-existing model and that choosing **No** preserves it.
+15. Copy the collected logs and candidate identity outside the installation directory, then uninstall from Windows Settings. Confirm the dialog names the MAESTRO-owned model, the model is removed, Ollama and an unrelated test model remain, and `%LOCALAPPDATA%\\Programs\\Maestro` plus its shortcuts and uninstall registration disappear after the uninstaller closes.
+16. For a separate upgrade test, restore a clean test snapshot, install an older MAESTRO, then install the candidate over it without uninstalling first. Confirm repair succeeds. If the model predates ownership tracking, confirm uninstall asks about that exact pre-existing model and that choosing **No** preserves it.
 
 ## Files To Collect
 
-Collect these files from `%LOCALAPPDATA%\Programs\Maestro` after the run:
+Collect these files from `%LOCALAPPDATA%\Programs\Maestro` after each relevant lifecycle phase and before repair or uninstall can replace or remove them. Save the copies outside the installation directory, together with the tested setup SHA-256 and architecture:
 
 - `.maestro-install-status.txt`
 - `.maestro-install-summary.txt`

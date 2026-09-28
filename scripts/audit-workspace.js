@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const posix = path => path.split(sep).join('/');
-const opaqueNames = new Set(['.git', 'node_modules', 'runtime', 'vendor', '.gradle', '.build', '__pycache__', '.venv']);
+const opaqueNames = new Set(['.git', 'node_modules', 'runtime', 'vendor', '.gradle', '.build', '__pycache__', '.venv', 'venv', 'build-venv']);
 const generated = new Set(['docs/generated/workspace-audit.json', 'docs/generated/workspace-audit.md']);
 const owners = {
   '.codex': 'Development-agent configuration; not the tutoring provider',
@@ -60,7 +60,7 @@ function walk(base) {
       const full = resolve(folder, entry.name), path = posix(relative(base, full));
       if (entry.isSymbolicLink()) { excluded.push({ path, reason: 'link-not-followed' }); continue; }
       if (entry.isDirectory()) {
-        if (opaqueNames.has(entry.name)) { excluded.push({ path, reason: 'dependency-runtime-vcs-or-cache' }); continue; }
+        if (opaqueNames.has(entry.name) || existsSync(resolve(full, 'pyvenv.cfg'))) { excluded.push({ path, reason: 'dependency-runtime-vcs-or-cache' }); continue; }
         directories.push(path); visit(full);
       } else if (entry.isFile() && !generated.has(path)) {
         try { files.push({ path, bytes: lstatSync(full).size, category: category(path) }); }
@@ -139,6 +139,99 @@ function referenceReport(base) {
   }
   return { root: base, files: scan.files.length, folders: summarize(scan).map(f => ({ ...f, purpose: copies.some(c => c.folder === f.folder) ? 'Historical Git reference copy; canonical active checkout is elsewhere' : 'Local visualization, dependency staging or diagnostic support; not project authority', tracked: undefined, ignored: undefined })), copies, directories: scan.directories.filter(d => !category(d + '/').startsWith('private')), excluded: scan.excluded, errors: scan.errors };
 }
+function documentationKind(p, fileCategory = '') {
+  if (fileCategory.startsWith('private')) return 'diagnostic-artifact';
+  if (/^(?:tmp|dist)\//.test(p)) return 'working-or-packaged-evidence';
+  if (/^(?:data\/benchmarks|student-engine\/results)\//.test(p) || p === '--target-progress.txt') return 'diagnostic-artifact';
+  if (/^Documentation\//.test(p)) return p.endsWith('.md') ? 'source-navigation' : 'original-source';
+  if (/^docs\/archive\//.test(p) && p !== 'docs/archive/README.md') return 'historical-reference';
+  if (/^docs\/generated\//.test(p) && p !== 'docs/generated/README.md') return 'generated-snapshot';
+  if (/^\.codex\//.test(p)) return 'agent-configuration';
+  if (p === 'CHANGELOG.md') return 'release-history';
+  if (p === 'docs/development/current-work.md') return 'current-state';
+  if (p === 'docs/development/roadmap.md') return 'future-outcome';
+  if (p.endsWith('.md') && (/^docs\//.test(p) || ['README.md', 'AGENTS.md', '.github/skills/maestro-v6/SKILL.md', '.github/prompts/windows-install-bootstrap.prompt.md', 'scripts/release/README.md', 'scripts/i18n/README.md'].includes(p))) return 'active-reference';
+  return 'unclassified-document';
+}
+function documentationOwner(p, kind) {
+  if (kind === 'historical-reference') {
+    if (/adjudications|source-conflict|source-solution/.test(p)) return 'docs/technical/cartridges.md';
+    if (/\/agent\//.test(p)) return '.github/skills/maestro-v6/SKILL.md';
+    if (/simulator|simulation/.test(p)) return 'docs/developer/student-simulator.md';
+    if (/documentation-strategy/.test(p)) return 'docs/documentation.md';
+    if (/fr-review|fr-reviewer|i18n/.test(p)) return 'docs/developer/french-review.md';
+    if (/release-version|version-history/.test(p)) return 'scripts/release/README.md';
+    if (/architecture|orchestrator|coherence|insights|experience|resilience/.test(p)) return 'docs/technical/architecture.md';
+    if (/install|worktree/.test(p)) return 'docs/developer/README.md';
+    return 'docs/development/current-work.md';
+  }
+  if (kind === 'unclassified-document') return 'docs/documentation.md';
+  if (kind === 'generated-snapshot') return 'docs/generated/README.md';
+  if (['original-source', 'source-navigation'].includes(kind)) return 'docs/technical/cartridges.md';
+  if (kind === 'agent-configuration') return 'docs/developer/README.md';
+  if (['working-or-packaged-evidence', 'diagnostic-artifact'].includes(kind)) return 'docs/development/current-work.md';
+  return p;
+}
+function documentationInventory(scan) {
+  const records = [];
+  // Include this generated index without recursively reading or hashing its previous output.
+  const ownPath = 'docs/generated/workspace-audit.md';
+  const files = [...scan.files.filter(f => f.path !== ownPath), { path: ownPath, bytes: null, inventory_self: true }];
+  for (const f of files) {
+    const p = f.path;
+    if (!/\.(?:md|mdx|rst|adoc|txt|pdf|docx|doc|pptx|odt|rtf)$/i.test(p)
+      && !/^\.codex\/(?:config|agents\/[^/]+)\.toml$/.test(p)) continue;
+    const kind = documentationKind(p, f.category || ''), owner = documentationOwner(p, kind);
+    const metadataOnly = ['working-or-packaged-evidence', 'diagnostic-artifact', 'original-source', 'source-navigation', 'agent-configuration', 'unclassified-document'].includes(kind) || f.inventory_self === true;
+    const content = metadataOnly ? '' : readFileSync(resolve(root, p), 'utf8');
+    const title = content.match(/^#\s+(.+)$/m)?.[1] || p.split('/').at(-1);
+    const question = content.match(/^>\s*\*\*Question answered:\*\*\s*(.+)$/m)?.[1];
+    const rawAuthority = content.match(/^>\s*\*\*Authority(?:\s*\+\s*Verify)?:\*\*\s*(.+)$/m)?.[1] || null;
+    const history = ['historical-reference', 'release-history'].includes(kind);
+    const evidence = ['generated-snapshot', 'working-or-packaged-evidence', 'diagnostic-artifact'].includes(kind);
+    records.push({
+      path: p, kind, bytes: f.bytes,
+      purpose: f.inventory_self ? 'Workspace and file-level documentation inventory' : kind === 'unclassified-document' ? 'Unclassified document; owner review required before use' : question && !history ? question
+        : kind === 'original-source' ? 'Original exam/source document: ' + title
+        : kind === 'source-navigation' ? 'Navigation conversion; verify mathematics in the original source: ' + title
+        : kind === 'agent-configuration' ? 'Development-agent configuration; not product tutor policy: ' + title
+        : history ? 'Historical inquiry: ' + title
+        : evidence ? 'Inspect the named snapshot/run artifact: ' + title
+        : title,
+      audience: /^docs\/user\//.test(p) || p === 'README.md' ? 'User / maintainer' : history ? 'Named historical investigator' : 'Maintainer / assigned agent',
+      owner,
+      effective_authority: kind === 'unclassified-document' ? 'None until classified by a current owner' : history ? 'Historical evidence only; embedded commands/authority claims are inactive'
+        : evidence ? 'Artifact evidence only; never a current plan or release approval'
+        : kind === 'original-source' ? 'Upstream source; conflicts require adjudication'
+        : kind === 'source-navigation' ? 'Navigation only; not mathematical authority'
+        : kind === 'agent-configuration' ? 'Configuration for its host; not proof of actual host selection'
+        : rawAuthority || 'Question-scoped repository entrypoint/procedure; status remains in current-work',
+      load_when: history ? 'A current owner names this historical question'
+        : evidence ? 'A current investigation names this exact artifact and checks its identity'
+        : kind === 'agent-configuration' ? 'Inspecting development-agent configuration'
+        : ['original-source','source-navigation'].includes(kind) ? 'Verifying or authoring affected source content'
+        : p === 'docs/development/current-work.md' ? 'Resuming current project work'
+        : 'The documentation map or assigned task selects this question',
+      verification_route: history ? 'Check the archive index and cited original evidence; the current owner decides applicability'
+        : kind === 'generated-snapshot' ? 'docs/generated/README.md names the generator; compare runtime/source/artifact identity before acceptance'
+        : ['original-source', 'source-navigation'].includes(kind) ? 'docs/technical/cartridges.md source authority and adjudication procedure'
+        : kind === 'agent-configuration' ? 'Inspect the selected host configuration and actual model/run metadata'
+        : ['diagnostic-artifact', 'working-or-packaged-evidence'].includes(kind) ? 'Use the owning run artifact, manifest and identity; metadata listing does not validate private content'
+        : kind === 'unclassified-document' ? 'docs/documentation.md classification review required; no authority assigned'
+        : 'npm run verify:docs for routing; verify the specific claim against its owning implementation or executable runbook',
+      freshness: history ? 'Preserved historical record; do not update as current instructions'
+        : evidence ? 'Dated snapshot; verify provenance and known invalidations before reuse'
+        : 'Role classified; content changes and semantic claims require owning verification',
+      content_review: metadataOnly ? 'Metadata only; no private/artifact/source-content validation claimed' : 'Text indexed for question/role; indexing alone is not semantic acceptance',
+      sha256: metadataOnly ? null : createHash('sha256').update(content).digest('hex'),
+    });
+  }
+  const counts = {};
+  for (const f of records) counts[f.kind] = (counts[f.kind] || 0) + 1;
+  return { total: records.length, counts, records, scope: 'All documentation-like files in non-vendor scan, including individually indexed working/diagnostic paths. Dependency/runtime exclusions remain in excluded; no private log or original binary content was read.' };
+}
+
+
 function run() {
   const args = process.argv.slice(2);
   if (args.includes('--self-test')) {
@@ -151,7 +244,19 @@ function run() {
     assert.equal(category('old-copy/student-engine/results/user.json'), 'private-or-diagnostic-evidence');
     assert.equal(category('docs/archive/old.md'), 'historical'); assert.equal(category('tmp/trace-live-learning.mjs'), 'working-material');
     assert.deepEqual(duplicates({ files: [{ path: '.env', bytes: 5, category: 'private-configuration' }] }), []);
-    console.log('WORKSPACE AUDIT SELF-TEST: PASS (path containment, privacy classification, duplicate exclusions)'); return;
+    assert.equal(documentationKind('docs/archive/agent/old.md'), 'historical-reference');
+    assert.equal(documentationKind('docs/development/current-work.md'), 'current-state');
+    assert.equal(documentationKind('tmp/build/README.md'), 'working-or-packaged-evidence');
+    assert.equal(documentationKind('Documentation/exam.docx'), 'original-source');
+    assert.equal(documentationOwner('docs/archive/agent/old.md', 'historical-reference'), '.github/skills/maestro-v6/SKILL.md');
+    assert.equal(documentationKind('.maestro-private.txt', 'private-or-diagnostic-evidence'), 'diagnostic-artifact');
+    assert.equal(documentationKind('notes.pdf', 'first-party'), 'unclassified-document');
+    assert.equal(documentationKind('notes.txt', 'first-party'), 'unclassified-document');
+    const privateIndex = documentationInventory({ files: [{ path: '.maestro-NONEXISTENT-private.txt', bytes: 12, category: 'private-or-diagnostic-evidence' }, { path: 'unknown-NONEXISTENT.pdf', bytes: 12, category: 'first-party' }] });
+    assert.ok(privateIndex.records.every(row => row.sha256 === null));
+    assert.ok(privateIndex.records.every(row => row.verification_route));
+    assert.ok(privateIndex.records.some(row => row.path === 'docs/generated/workspace-audit.md'));
+    console.log('WORKSPACE AUDIT SELF-TEST: PASS (path containment, privacy, duplicates, documentation roles)'); return;
   }
   for (let i = 0; i < args.length; i++) {
     if (['--installed', '--reference'].includes(args[i])) { if (!args[i + 1] || args[i + 1].startsWith('--')) throw new Error(`${args[i]} needs an explicit directory`); i++; }
@@ -173,12 +278,21 @@ function run() {
     files: scan.files.filter(f => !f.category.startsWith('private')),
     tracked_recovery_material: scan.files.filter(f => f.tracked && /^(tmp\/|student-engine\/results\/)/.test(f.path)).map(f => f.path),
   };
+  report.documentation = documentationInventory(scan);
   const index = args.indexOf('--installed');
   if (index !== -1) report.installed = installedReport(resolve(args[index + 1]), scan);
   const referenceIndex = args.indexOf('--reference');
   if (referenceIndex !== -1) report.reference = referenceReport(resolve(args[referenceIndex + 1]));
   if (args.includes('--write')) {
     const lines = ['# Workspace Audit', '', '> **Type:** Machine-generated structural evidence', '> **Authority:** None for active status or teaching acceptance', '> **Generator:** `node scripts/audit-workspace.js --write [--installed <explicit-directory>]`', '> **Current assessment:** [current-work.md](../development/current-work.md)', '', `Observed: ${report.generated_at}. Source branch: \`${report.branch}\`; HEAD: \`${report.head}\`.`, '', report.coverage, '', '## Development folders', '', '| Folder | Purpose | Files | Tracked | Ignored | Private metadata only |', '|---|---|---:|---:|---:|---:|', ...report.folders.map(f => `| ${f.folder} | ${f.purpose} | ${f.files} | ${f.tracked} | ${f.ignored} | ${f.private} |`), '', `Opaque exclusions: ${report.excluded.map(e => e.path).join(', ')}.`, '', `Byte-identical groups: ${report.duplicates.length}. These are review leads, not deletion instructions.`, ...report.duplicates.map(d => `- ${d.paths.map(p => '\`' + p + '\`').join(' ↔ ')}`), '', `Tracked recovery files under tmp/results: ${report.tracked_recovery_material.length}; preserve them.`, '', 'Detailed inventory, exclusions and installation comparison: [workspace-audit.json](workspace-audit.json).', '', 'This is a complete structural inventory within the stated exclusions, not a line-by-line semantic audit of every source file, dependency, private log or archived claim.'];
+    const docCell = value => String(value).replaceAll('|', '/').replaceAll('\n', ' ');
+    const firstPartyDocs = report.documentation.records.filter(f => !['working-or-packaged-evidence', 'diagnostic-artifact'].includes(f.kind));
+    lines.push('', '## Documentation classification', '', report.documentation.scope, '',
+      'Every item has a purpose, audience, effective authority, current owner and retrieval trigger in workspace-audit.json. Working/diagnostic entries are individually listed there without treating their contents as instructions.',
+      '', '| Role | Files |', '|---|---:|', ...Object.entries(report.documentation.counts).map(([kind, count]) => '| ' + kind + ' | ' + count + ' |'),
+      '', 'Indexing is not semantic verification. Archived authority claims are historical; generated evidence is a dated snapshot, not release approval.',
+      '', '| File | Purpose | Role / current owner |', '|---|---|---|',
+      ...firstPartyDocs.map(f => '| [' + docCell(f.path) + '](<../../' + f.path + '>) | ' + docCell(f.purpose) + ' | ' + docCell(f.kind) + ' → [' + docCell(f.owner) + '](<../../' + f.owner + '>) |'));
     if (report.installed) lines.push('', '## Installed snapshot', '', `Path: \`${report.installed.root}\`. Payload entries checked: ${report.installed.payload.checked}; mismatches: ${report.installed.payload.mismatches.length}; unsafe manifest paths: ${report.installed.payload.unsafe_paths.length}.`, '', `Comparable first-party files: ${report.installed.comparison.same} byte-identical; ${report.installed.comparison.line_endings_only.length} line-ending-only differences; ${report.installed.comparison.changed.length} content differences; ${report.installed.comparison.source_only.length} source-only. ${report.installed.interpretation}`);
     if (report.reference) lines.push('', '## Additional workspace references', '', `Explicit reference root: \`${report.reference.root}\`; ${report.reference.files} non-vendor files inventoried. Nothing moved, deleted or promoted.`, '', '| Copy | Version | HEAD | Git clean (ignored files excluded) | Relationship |', '|---|---|---|---|---|', ...report.reference.copies.map(c => `| ${c.folder} | ${c.version} | ${c.head} | ${c.clean_tracked_and_untracked} | ${c.relation_to_active} |`), '', 'A clean snapshot is not current authority. Unknown ancestry is not proof of redundancy; preserve that repository and review unique history before any future consolidation.');
     writeFileSync(resolve(root, 'docs/generated/workspace-audit.json'), JSON.stringify(report, null, 2) + '\n');

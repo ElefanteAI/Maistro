@@ -19,7 +19,8 @@ let checks = 0;
 function check(name, run) { run(); checks++; console.log(`ok ${name}`); }
 function emit(reply, selected = true, stepId = activeStepId, mode = 'ollama') {
   const session = buildSessionAtBlockedConcept(cart, stepId);
-  const before = JSON.stringify(session);
+  const beforeConceptStates = JSON.stringify(session.conceptStates);
+  const beforeLitCount = session.litCount;
   const options = { latestMessage: message, studentMove: classifyStudentMove(message),
     attempt: { kind: 'unverified_task', level: 'none' } };
   const context = authoredClarificationTeachingContext(cart, session, 'en', stepId, options);
@@ -33,7 +34,12 @@ function emit(reply, selected = true, stepId = activeStepId, mode = 'ollama') {
       enforcePreMasteryCompletionBoundary: text => text,
       redactPreMasteryLeakage: text => text },
   });
-  assert.equal(JSON.stringify(session), before, 'explanation cannot grant or mutate mastery');
+  assert.equal(JSON.stringify(session.conceptStates), beforeConceptStates,
+    'an explanation cannot grant or mutate concept mastery');
+  assert.equal(session.litCount, beforeLitCount,
+    'an explanation cannot increase the mastered concept count');
+  assert.ok(!(session.analytics?.events || []).some(event => event.type === 'concept_lit'),
+    'delivery support metadata cannot masquerade as learner concept evidence');
   return result;
 }
 check('recorded contract conflict is red before selecting explanation delivery', () => {
@@ -61,7 +67,7 @@ check('empty replies remain invalid even without a question requirement', () => 
   assert.equal(evaluateTutorReply('', { requireActiveQuestion: false }).allow, false);
   assert.notEqual(emit('   ').visibleReply.trim(), '');
 });
-console.log(`CLARIFICATION DELIVERY: GREEN (${checks} checks; unchanged session on every path)`);
+console.log(`CLARIFICATION DELIVERY: GREEN (${checks} checks; mastery unchanged and support metadata retained)`);
 // Preserve the original future-result counterexample, now repaired by the
 // same source-owned numeric disclosure boundary used outside clarification.
 const futureDisclosure = 'The height is 20.68 cm. Use it in the area formula.';

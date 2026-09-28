@@ -7,6 +7,8 @@ import {
   snapshotSolutionCompletion,
   solutionCompletionContractError,
   solutionRouteTeachingContext,
+  authoredSolutionRouteSupport,
+  learnerRequestsRouteComparison,
 } from '../lib/solution-completion.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { quantityAssertionText } from '../lib/quantity-claim-evidence.js';
@@ -300,6 +302,42 @@ check('cartridges without routes retain literal count completion', () => {
 
 console.log('\n6. ALTERNATE-ROUTE TEACHING CONTEXT');
 
+check('an expansion-order why question selects authored route teaching without awarding mastery', () => {
+  const message = 'Why do we expand each square first?';
+  const session = buildInitialSession(cart);
+  const before = JSON.stringify(session);
+  assert.equal(learnerRequestsRouteComparison(message, 'en'), true);
+  const route = authoredSolutionRouteSupport(cart, message, 'en');
+  assert.equal(route?.route_id, 'product_then_square');
+  assert.match(route.teaching_explanation, /Expanding separately is not inherently better/);
+  assert.match(route.teaching_explanation, /U²V² = \(UV\)²/);
+  assert.equal(assessSolutionCompletion(cart, session, message, 'en'), null);
+  assert.equal(JSON.stringify(session), before);
+  assert.equal(session.litCount, 0);
+});
+
+check('French expansion-order why question selects the same authored route', () => {
+  const message = 'Pourquoi développe-t-on chaque carré d’abord ?';
+  assert.equal(learnerRequestsRouteComparison(message, 'fr'), true);
+  const route = authoredSolutionRouteSupport(cart, message, 'fr');
+  assert.equal(route?.route_id, 'product_then_square');
+  assert.match(route.teaching_explanation, /Développer séparément n’est pas intrinsèquement mieux/);
+});
+
+check('definitions and numeric work do not become route questions', () => {
+  for (const [message, locale] of [
+    ['Why does a squared binomial have a middle term?', 'en'],
+    ['Why do we expand each square?', 'en'],
+    ['Why do we calculate the area first?', 'en'],
+    ['Why do we square 3 first?', 'en'],
+    ['Pourquoi le carré d’un binôme a-t-il un terme du milieu ?', 'fr'],
+    ['Pourquoi calculer l’aire d’abord ?', 'fr'],
+  ]) {
+    assert.equal(learnerRequestsRouteComparison(message, locale), false, message);
+    assert.equal(authoredSolutionRouteSupport(cart, message, locale), null, message);
+  }
+});
+
 check('fresh saved T1 recognizes the source-valid route without granting completion', () => {
   const session = buildInitialSession(cart);
   session.history = [{ role: 'assistant', content: teachingLesson.start.attempt.json.response }];
@@ -347,6 +385,36 @@ check('a conditional learner proposal may guide teaching but still cannot comple
   const message = `If I use [(4x-1)(3x-2)]² = ${square}, could I expand that instead?`;
   assert.equal(solutionRouteTeachingContext(cart, { history: [] }, message, 'en')?.route_id, 'product_then_square');
   assert.equal(assessSolutionCompletion(cart, { history: [] }, message, 'en'), null);
+});
+
+check('the R4-02 verified product prefix selects square-the-whole-trinomial guidance without completion', () => {
+  const message = 'I multiplied the two original binomials first: (4x - 1)(3x - 2) = 12x² - 11x + 2. Can I square that product instead of expanding each square separately?';
+  const session = buildInitialSession(cart);
+  const before = JSON.stringify(session);
+  const context = solutionRouteTeachingContext(cart, session, message, 'en');
+  assert.equal(context?.route_id, 'product_then_square');
+  assert.equal(context?.route_selection_witness?.expression.includes('12'), true);
+  assert.deepEqual(context?.requirements.map(item => item.status), ['missing', 'missing'],
+    'prefix route guidance must not mark the squared trinomial or final polynomial proved');
+  assert.equal(context?.next_required_form, 'expanded_square');
+  assert.match(context?.teaching_explanation || '', /U²V² = \(UV\)²/);
+  assert.match(context?.teaching_prompt || '', /square the whole trinomial/);
+  assert.equal(JSON.stringify(session), before);
+  assert.equal(assessSolutionCompletion(cart, session, message, 'en'), null);
+});
+
+check('prefix route guidance requires both a valid product and a squaring request', () => {
+  assert.equal(solutionRouteTeachingContext(cart, { history: [] },
+    'I multiplied the binomials: (4x - 1)(3x - 2) = 12x² - 10x + 2. Can I square that product?', 'en'), null);
+  assert.equal(solutionRouteTeachingContext(cart, { history: [] },
+    'I multiplied the binomials: (4x - 1)(3x - 2) = 12x² - 11x + 2. What is a trinomial?', 'en'), null);
+  assert.equal(solutionRouteTeachingContext(cart, { history: [] },
+    'I multiplied the binomials: (4x - 1)(3x - 2) = 12x² - 11x + 2, then (12x² - 11x + 2)² = 144x⁴. Can I square that product?', 'en'), null,
+  'a contradictory square in the current turn must not be hidden by the valid prefix');
+  const priorPrefix = [{ role: 'user', content: 'I got (4x - 1)(3x - 2) = 12x² - 11x + 2.' }];
+  assert.equal(solutionRouteTeachingContext(cart, { history: priorPrefix },
+    'I think the product is 12x² - 10x + 2. Can I square that product?', 'en'), null,
+  'an older valid prefix must not override a conflicting current product');
 });
 
 for (const [name, history, message] of [

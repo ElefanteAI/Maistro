@@ -25,6 +25,8 @@ import {
 } from './lib.js';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 function checkPair(node) {
   if (!isTranslationPair(node)) return { ok: false, reason: 'not a {en,fr} pair' };
@@ -48,7 +50,7 @@ function checkPerLocaleArray(node) {
   return { ok: true };
 }
 
-function auditCartridge(cart, file) {
+export function auditCartridge(cart, file) {
   const issues = [];
   for (const contract of NON_TRANSLATABLE_CONTRACTS) {
     const error = contract.validate(cart);
@@ -60,11 +62,18 @@ function auditCartridge(cart, file) {
     const leaves = readPath(cart, path);
     for (const { value, breadcrumb } of leaves) {
       if (value == null) continue;
-      // Only this declared support object permits compiler-validated metadata.
-      const pair = path === 'conversation_anchors.clarification_responses.{*}' && typeof value === 'object'
-        ? Object.fromEntries(Object.entries(value).filter(([key]) => !['concept_id', 'variants'].includes(key))) : value;
+      // Trigger metadata is validated by the compiler; audit the actual translated reply and variants.
+      const clarification = path === 'conversation_anchors.clarification_responses.{*}' && value && typeof value === 'object';
+      const pair = clarification ? { en: value.en, fr: value.fr } : value;
       const r = checkPair(pair);
       if (!r.ok) issues.push(`${breadcrumb}: ${r.reason}`);
+      if (clarification && value.variants !== undefined) {
+        if (!Array.isArray(value.variants) || !value.variants.length) issues.push(`${breadcrumb}.variants: not a non-empty array`);
+        else value.variants.forEach((variant, index) => {
+          const checked = checkPair(variant);
+          if (!checked.ok) issues.push(`${breadcrumb}.variants[${index}]: ${checked.reason}`);
+        });
+      }
     }
   }
 
@@ -197,4 +206,6 @@ async function main() {
   }
 }
 
-main().catch(e => { console.error(e.message); process.exit(2); });
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(e => { console.error(e.message); process.exit(2); });
+}

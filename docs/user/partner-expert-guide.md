@@ -106,7 +106,7 @@ Use different activities where practical. Record the level, topic, and activity 
 
 ## Review as a Tutor
 
-Choose **Tutor** in the Student/Tutor switch, enter password `1234` in the popup, and open the authenticated Tutor View for the synthetic session you just ran. A wrong password or **Stay in Student View** must leave the student workspace unchanged.
+Choose **Tutor** in the Student/Tutor switch, use the access instructions supplied with the exact candidate, and open authenticated Tutor View for the synthetic session you just ran. The popup is an additional interface check; the server Tutor token remains the API authorization boundary. A wrong password or **Stay in Student View** must leave the student workspace unchanged.
 
 Check whether the MAESTRO Lens clearly explains:
 

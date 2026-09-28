@@ -42,10 +42,10 @@ Store production evidence under `data/certification/french-review/`.
 ## Register approval
 
 ```bash
-npm run register:fr-review -- --cartridge data/cartridges/<level>/<file>.json --evidence data/certification/french-review/<evidence>.json
+npm run register:fr-review -- --cartridge <question-id> --evidence data/certification/french-review/<evidence>.json
 ```
 
-Registration is atomic. It refuses stale hashes, incomplete paths, invalid decisions, and test evidence. It marks provenance reviewed and binds the evidence path/hash/reviewer/date without changing tutoring content.
+Use the cartridge's exact `question_id` (for example `s3q01`), not its file path. Registration is atomic. It refuses stale hashes, incomplete paths, invalid decisions, and test evidence. It marks provenance reviewed and binds the evidence path/hash/reviewer/date without changing tutoring content.
 
 ## Verify
 

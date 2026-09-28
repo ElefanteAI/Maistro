@@ -11,6 +11,7 @@ import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
 import { pickArray } from '../lib/i18n.js';
 import { buildInitialSession } from '../lib/session-fixture.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
+import { authoredEvidenceExamples } from '../lib/evidence-validator-registry.js';
 
 const OUTPUT_PATH = 'data/benchmarks/local-tutor-corpus.json';
 const ENGLISH_DEMO_OUTPUT_PATH = 'data/benchmarks/local-tutor-corpus-en.json';
@@ -102,6 +103,7 @@ function alternativeEvidence(cartridge, conceptId, locale, canonical) {
   const concept = cartridge.concepts[conceptId];
   const explanation = String(concept?.formula_explanation?.[locale] || concept?.formula_explanation?.en || '');
   const candidates = [...new Set([
+    ...authoredEvidenceExamples(concept, locale),
     ...pickArray(concept.evidence_keywords, locale).value,
     explanation,
     ...explanation.split(/\r?\n/),

@@ -3,7 +3,12 @@ import { readFileSync } from 'node:fs';
 import { conceptHasEvidence } from '../lib/concept-evidence.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
 import { independentEvidenceText } from '../lib/evidence-provenance.js';
-import { assertionClauses, assertionClausesWithNumericContinuations } from '../lib/numeric-result-evidence.js';
+import {
+  assertionClauses,
+  assertionClausesWithNumericContinuations,
+  numericValueIsResult,
+  statesExpectedNumericResult,
+} from '../lib/numeric-result-evidence.js';
 import { sineLawSetupEvidence } from '../lib/proportion-evidence.js';
 import { answerTaskReceipt, bindTutorQuestion, sourceSubtaskAttempt } from '../lib/recovery-action.js';
 import { classifyStudentMove } from '../lib/student-move-classifier.js';
@@ -12,6 +17,10 @@ import { getNextBlockedConcept } from '../lib/session-progress.js';
 
 const q17 = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
 const q6 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
+const q11 = JSON.parse(readFileSync('data/cartridges/sec4/s4q11_cosine_law.json', 'utf8'));
+const q11Lesson = JSON.parse(readFileSync(
+  'data/benchmarks/lessons/s4q11_challenger_2026-09-25T05-51-56-386Z.json', 'utf8',
+));
 const lesson = JSON.parse(readFileSync(
   'data/benchmarks/lessons/s4q17_normal_2026-09-12T21-34-21-582Z.json', 'utf8',
 ));
@@ -43,14 +52,51 @@ function commit(cart, session, turn) {
 }
 
 console.log('1. RECORDED RED/GREEN BOUNDARY');
-check('the prior finite-name declaration cannot recognize the exact saved target names', () => {
-  const baseline = structuredClone(q17);
-  baseline.concepts.sets_angle_d_sine_law.proportion_validation.pairs[0].angles = ['D', 'd'];
-  baseline.concepts.sets_angle_d_sine_law.proportion_validation.pairs[1].angles = ['135'];
-  baseline.concepts.computes_sin_d.numeric_validation.required_keywords = { en: ['sin(D)', 'sin D'], fr: ['sin(D)', 'sin D'] };
-  baseline.concepts.finds_angle_d.numeric_validation.required_keywords = { en: ['D', 'angle D'], fr: ['D', 'angle D'] };
-  assert.equal(evidence(baseline, 'computes_sin_d', exact), false);
-  assert.equal(evidence(baseline, 'finds_angle_d', exact), false);
+
+check('equivalent arithmetic expressions verify the named cosine-law result without a phrase patch', () => {
+  const message = 'cos A = (7² + 15² − 9²)/(2·7·15) = 193/210';
+  assert.equal(evidence(q11, 'isolates_cos_a', message), true);
+  assert.equal(statesExpectedNumericResult(message, q11.concepts.isolates_cos_a, 'en'), true);
+});
+check('standard three-letter angle notation binds to its middle-vertex result symbol', () => {
+  const message = 'cos(∠BAC) = (7² + 15² − 9²)/(2·7·15) = 193/210';
+  assert.equal(evidence(q11, 'isolates_cos_a', message), true);
+});
+check('the same valid arithmetic cannot prove a different triangle angle', () => {
+  const message = 'cos(∠ABC) = (7² + 15² − 9²)/(2·7·15) = 193/210';
+  assert.equal(evidence(q11, 'isolates_cos_a', message), false);
+});
+check('a correct expression prefix followed by a contradictory value is not credited', () => {
+  const message = 'cos A = (7² + 15² − 9²)/(2·7·15) = 193/210 = 0.93';
+  assert.equal(evidence(q11, 'isolates_cos_a', message), false);
+  assert.equal(numericValueIsResult(message, q11.concepts.isolates_cos_a, 'en'), false);
+});
+check('the saved answer-plus-question turn advances the demonstrated math while leaving teaching concern available', () => {
+  const message = q11Lesson.turns[0].submitted_message;
+  const session = buildInitialSession(q11);
+  const result = applyOrchestratorAdvancement({
+    cart: q11,
+    session,
+    message,
+    locale: 'en',
+    studentMove: { class: 'productive' },
+    activeStepId: 'understands_goal',
+  });
+  assert.equal(session.conceptStates.isolates_cos_a, 'LIT');
+  assert.equal(result.graphDelta.some(delta => delta.concept_id === 'isolates_cos_a'), true);
+  assert.equal(message.includes('what\'s the reason'), true);
+});
+check('the exact saved replay proves each numeric result using its declared source angles', () => {
+  assert.equal(evidence(q17, 'computes_sin_d', 'sin(∠ADB) = 49.33 × sin(135°) / 73 ≈ 0.478'), true);
+  assert.equal(evidence(q17, 'computes_sin_d', 'sin(∠BDA) = 49.33 × sin(135°) / 73 ≈ 0.478'), true);
+  assert.equal(evidence(q17, 'finds_angle_d', '∠ADB ≈ 28.5°'), true);
+  assert.equal(evidence(q17, 'finds_angle_d', '∠BDA ≈ 28.5°'), true);
+  assert.equal(evidence(q17, 'computes_sin_d', exact), true);
+  assert.equal(evidence(q17, 'finds_angle_d', exact), true);
+});
+check('a different named angle at D cannot borrow the sine or angle result', () => {
+  assert.equal(evidence(q17, 'computes_sin_d', 'sin(∠CDB) = 49.33 × sin(135°) / 73 ≈ 0.478'), false);
+  assert.equal(evidence(q17, 'finds_angle_d', '∠CDB ≈ 28.5°'), false);
 });
 check('the exact replay T3 validates every demonstrated numeric result', () => {
   assert.equal(evidence(q17, 'sets_angle_d_sine_law', exact), true);
@@ -60,14 +106,28 @@ check('the exact replay T3 validates every demonstrated numeric result', () => {
   assert.equal(evidence(q17, 'finds_height', exact), true);
   assert.equal(evidence(q17, 'computes_area', exact), true);
 });
-check('exact saved history retains all corrected downstream work', () => {
+check('route receipt does not add graph mastery beyond independent concept evidence', () => {
   const session = buildInitialSession(q17);
   session.history.push({ role: 'assistant', content: lesson.start.attempt.json.response });
-  for (const turn of lesson.turns.slice(0, 3)) commit(q17, session, turn);
-  for (const id of ['computes_sin_d', 'finds_angle_d', 'finds_bd', 'finds_height', 'computes_area']) {
-    assert.equal(session.conceptStates[id], 'LIT', id);
+  let result;
+  for (const turn of lesson.turns.slice(0, 3)) result = commit(q17, session, turn);
+  assert.equal(result.solutionCompletion?.route_id, 'source_owned_numeric_solution');
+  // The same learner work, source text, graph, and tutor history without a
+  // solution-route declaration must earn the same concept evidence. A route
+  // receipt may finish the lesson, but must not add a LIT transition of its own.
+  const withoutRoutes = structuredClone(q17);
+  delete withoutRoutes.solution_routes;
+  const conceptOnlySession = buildInitialSession(withoutRoutes);
+  conceptOnlySession.history.push({ role: 'assistant', content: lesson.start.attempt.json.response });
+  let conceptOnlyResult;
+  for (const turn of lesson.turns.slice(0, 3)) {
+    conceptOnlyResult = commit(withoutRoutes, conceptOnlySession, turn);
   }
-  assert.equal(Object.values(session.conceptStates).every(state => state === 'LIT'), true);
+  assert.equal(conceptOnlyResult.solutionCompletion, undefined);
+  assert.deepEqual(result.graphDelta, conceptOnlyResult.graphDelta,
+    'the route receipt must not introduce an additional concept transition');
+  assert.deepEqual(session.conceptStates, conceptOnlySession.conceptStates,
+    'route completion must not convert its receipt into concept mastery');
 });
 check('exact history cannot flatten a wrong divisor into trusted downstream evidence', () => {
   const session = buildInitialSession(q17);
@@ -78,7 +138,8 @@ check('exact history cannot flatten a wrong divisor into trusted downstream evid
     'sin(∠ADB) = 49.33 × sin(135°) / 73',
     'sin(∠ADB) = 49.33 × sin(135°) / 72',
   );
-  commit(q17, session, wrong);
+  const result = commit(q17, session, wrong);
+  assert.equal(result.solutionCompletion, undefined);
   assert.notEqual(session.conceptStates.computes_sin_d, 'LIT');
 });
 

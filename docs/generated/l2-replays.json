@@ -4,13 +4,13 @@
     "passed": 47,
     "locales": 2,
     "replay_runs": 188,
-    "canonical_turns": 588,
+    "canonical_turns": 587,
     "progression_quality": {
       "stale_turns": 0,
       "active_evidence_mismatches": 0,
       "minimum_concepts_per_turn": 1,
-      "blocked_misconception_probes": 426,
-      "accepted_correction_evidence_probes": 537
+      "blocked_misconception_probes": 427,
+      "accepted_correction_evidence_probes": 495
     }
   },
   "cartridges": [
@@ -2354,13 +2354,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 4,
+          "turns": 5,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.25
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -2370,30 +2370,35 @@
               "message": "rate of change",
               "move_class": "productive",
               "lit_before": 0,
-              "lit_after": 2,
+              "lit_after": 1,
               "graph_delta": [
                 {
                   "concept_id": "understands_goal",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "computes_rate_of_change",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "computes_rate_of_change",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 2,
+              "active_concept": "computes_rate_of_change",
+              "evidence_concept": "computes_rate_of_change",
+              "message": "-0.5",
+              "move_class": "productive",
+              "lit_before": 1,
+              "lit_after": 2,
+              "graph_delta": [
+                {
+                  "concept_id": "computes_rate_of_change",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 3,
               "active_concept": "finds_equation",
               "evidence_concept": "finds_equation",
               "message": "y = -1/2 x + 6",
@@ -2410,7 +2415,7 @@
               ]
             },
             {
-              "index": 3,
+              "index": 4,
               "active_concept": "finds_y_intercept",
               "evidence_concept": "finds_y_intercept",
               "message": "y-intercept 6",
@@ -2427,7 +2432,7 @@
               ]
             },
             {
-              "index": 4,
+              "index": 5,
               "active_concept": "finds_x_intercept",
               "evidence_concept": "finds_x_intercept",
               "message": "x-intercept 12",
@@ -2447,13 +2452,13 @@
         },
         {
           "locale": "fr",
-          "turns": 4,
+          "turns": 5,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.25
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -2463,30 +2468,35 @@
               "message": "taux de variation",
               "move_class": "productive",
               "lit_before": 0,
-              "lit_after": 2,
+              "lit_after": 1,
               "graph_delta": [
                 {
                   "concept_id": "understands_goal",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "computes_rate_of_change",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
-                {
-                  "concept_id": "computes_rate_of_change",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 2,
+              "active_concept": "computes_rate_of_change",
+              "evidence_concept": "computes_rate_of_change",
+              "message": "-0,5",
+              "move_class": "productive",
+              "lit_before": 1,
+              "lit_after": 2,
+              "graph_delta": [
+                {
+                  "concept_id": "computes_rate_of_change",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
+                }
+              ]
+            },
+            {
+              "index": 3,
               "active_concept": "finds_equation",
               "evidence_concept": "finds_equation",
               "message": "y = -1/2 x + 6",
@@ -2503,7 +2513,7 @@
               ]
             },
             {
-              "index": 3,
+              "index": 4,
               "active_concept": "finds_y_intercept",
               "evidence_concept": "finds_y_intercept",
               "message": "ordonnée à l'origine 6",
@@ -2520,7 +2530,7 @@
               ]
             },
             {
-              "index": 4,
+              "index": 5,
               "active_concept": "finds_x_intercept",
               "evidence_concept": "finds_x_intercept",
               "message": "abscisse à l'origine 12",
@@ -3348,59 +3358,54 @@
     {
       "cartridge_id": "s3q15",
       "level": "sec3",
-      "concept_count": 5,
+      "concept_count": 6,
       "status": "PASS",
       "replays": [
         {
           "locale": "en",
           "turns": 4,
-          "final_lit": 5,
-          "total_concepts": 5,
+          "final_lit": 6,
+          "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.25
+            "concepts_per_turn": 1.5
           },
           "transcript": [
             {
               "index": 1,
               "active_concept": "understands_situation",
               "evidence_concept": "understands_situation",
-              "message": "linear",
+              "message": "V(t) = 15000 - 10t",
               "move_class": "productive",
               "lit_before": 0,
-              "lit_after": 1,
+              "lit_after": 2,
               "graph_delta": [
                 {
                   "concept_id": "understands_situation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
+                },
+                {
+                  "concept_id": "writes_linear_rule",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
+                  "concept_id": "writes_linear_rule",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 2,
-              "active_concept": "writes_linear_rule",
-              "evidence_concept": "writes_linear_rule",
-              "message": "y = 15000",
-              "move_class": "productive",
-              "lit_before": 1,
-              "lit_after": 2,
-              "graph_delta": [
-                {
-                  "concept_id": "writes_linear_rule",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 3,
               "active_concept": "finds_water_at_6h",
               "evidence_concept": "finds_water_at_6h",
-              "message": "14 940",
+              "message": "water remaining = 15000 L - 60 L = 14940 L",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -3414,10 +3419,10 @@
               ]
             },
             {
-              "index": 4,
+              "index": 3,
               "active_concept": "solves_remaining_time",
               "evidence_concept": "solves_remaining_time",
-              "message": "1494 hours",
+              "message": "remaining time = 14940 L / 10 L/h = 1494 h",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 5,
@@ -3439,6 +3444,23 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "pending_evidence"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "active_concept": "finds_total_time",
+              "evidence_concept": "finds_total_time",
+              "message": "total time = 15000 L / 10 L/h = 1500 h",
+              "move_class": "productive",
+              "lit_before": 5,
+              "lit_after": 6,
+              "graph_delta": [
+                {
+                  "concept_id": "finds_total_time",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
                 }
               ]
             }
@@ -3447,53 +3469,48 @@
         {
           "locale": "fr",
           "turns": 4,
-          "final_lit": 5,
-          "total_concepts": 5,
+          "final_lit": 6,
+          "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.25
+            "concepts_per_turn": 1.5
           },
           "transcript": [
             {
               "index": 1,
               "active_concept": "understands_situation",
               "evidence_concept": "understands_situation",
-              "message": "linéaire",
+              "message": "V(t) = 15000 - 10t",
               "move_class": "productive",
               "lit_before": 0,
-              "lit_after": 1,
+              "lit_after": 2,
               "graph_delta": [
                 {
                   "concept_id": "understands_situation",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
+                },
+                {
+                  "concept_id": "writes_linear_rule",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
+                  "concept_id": "writes_linear_rule",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 2,
-              "active_concept": "writes_linear_rule",
-              "evidence_concept": "writes_linear_rule",
-              "message": "y = 15000",
-              "move_class": "productive",
-              "lit_before": 1,
-              "lit_after": 2,
-              "graph_delta": [
-                {
-                  "concept_id": "writes_linear_rule",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 3,
               "active_concept": "finds_water_at_6h",
               "evidence_concept": "finds_water_at_6h",
-              "message": "14 940",
+              "message": "eau restante = 15000 L - 60 L = 14940 L",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -3507,10 +3524,10 @@
               ]
             },
             {
-              "index": 4,
+              "index": 3,
               "active_concept": "solves_remaining_time",
               "evidence_concept": "solves_remaining_time",
-              "message": "1494 heures",
+              "message": "temps restant = 14940 L / 10 L/h = 1494 h",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 5,
@@ -3532,6 +3549,23 @@
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "pending_evidence"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "active_concept": "finds_total_time",
+              "evidence_concept": "finds_total_time",
+              "message": "temps total = 15000 L / 10 L/h = 1500 h",
+              "move_class": "productive",
+              "lit_before": 5,
+              "lit_after": 6,
+              "graph_delta": [
+                {
+                  "concept_id": "finds_total_time",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "keyword"
                 }
               ]
             }
@@ -6464,7 +6498,7 @@
               "index": 2,
               "active_concept": "recalls_sine_law",
               "evidence_concept": "recalls_sine_law",
-              "message": "sine law",
+              "message": "a/sina",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -6579,7 +6613,7 @@
               "index": 2,
               "active_concept": "recalls_sine_law",
               "evidence_concept": "recalls_sine_law",
-              "message": "loi des sinus",
+              "message": "a/sinA",
               "move_class": "productive",
               "lit_before": 1,
               "lit_after": 2,
@@ -7242,7 +7276,7 @@
               "index": 4,
               "active_concept": "calculates_bd",
               "evidence_concept": "calculates_bd",
-              "message": "BD = 5 * 0,6009 = 3,005",
+              "message": "BD = 5 * 0.6009 = 3.005",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7284,13 +7318,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 6,
+          "turns": 5,
           "final_lit": 6,
           "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.2
           },
           "transcript": [
             {
@@ -7348,7 +7382,7 @@
               "index": 4,
               "active_concept": "computes_squares",
               "evidence_concept": "computes_squares",
-              "message": "AD^2 = 900 - 576 = 324",
+              "message": "900 - 576 = 324",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7365,33 +7399,28 @@
               "index": 5,
               "active_concept": "finds_ad",
               "evidence_concept": "finds_ad",
-              "message": "√324",
+              "message": "ad = 18",
               "move_class": "productive",
               "lit_before": 4,
-              "lit_after": 5,
+              "lit_after": 6,
               "graph_delta": [
                 {
                   "concept_id": "finds_ad",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 6,
-              "active_concept": "identifies_answer",
-              "evidence_concept": "identifies_answer",
-              "message": "option a",
-              "move_class": "answer_pick",
-              "lit_before": 5,
-              "lit_after": 6,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "identifies_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -7463,7 +7492,7 @@
               "index": 4,
               "active_concept": "computes_squares",
               "evidence_concept": "computes_squares",
-              "message": "AD^2 = 900 - 576 = 324",
+              "message": "900 - 576 = 324",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -7522,13 +7551,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 5,
+          "turns": 3,
           "final_lit": 6,
           "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.2
+            "concepts_per_turn": 2
           },
           "transcript": [
             {
@@ -7552,55 +7581,45 @@
               "index": 2,
               "active_concept": "writes_cosine_law",
               "evidence_concept": "writes_cosine_law",
-              "message": "a² = b² + c²",
+              "message": "9² = 15² + 7² - 2(15)(7)cos(A)",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 2,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "writes_cosine_law",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
+                },
+                {
+                  "concept_id": "substitutes_values",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
+                  "concept_id": "isolates_cos_a",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
+                  "concept_id": "substitutes_values",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "pending_evidence"
+                },
+                {
+                  "concept_id": "isolates_cos_a",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 3,
-              "active_concept": "substitutes_values",
-              "evidence_concept": "substitutes_values",
-              "message": "81",
-              "move_class": "productive",
-              "lit_before": 2,
-              "lit_after": 3,
-              "graph_delta": [
-                {
-                  "concept_id": "substitutes_values",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 4,
-              "active_concept": "isolates_cos_a",
-              "evidence_concept": "isolates_cos_a",
-              "message": "0.919",
-              "move_class": "productive",
-              "lit_before": 3,
-              "lit_after": 4,
-              "graph_delta": [
-                {
-                  "concept_id": "isolates_cos_a",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 5,
               "active_concept": "applies_inverse_cosine",
               "evidence_concept": "applies_inverse_cosine",
               "message": "23",
@@ -7632,13 +7651,13 @@
         },
         {
           "locale": "fr",
-          "turns": 5,
+          "turns": 3,
           "final_lit": 6,
           "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.2
+            "concepts_per_turn": 2
           },
           "transcript": [
             {
@@ -7662,55 +7681,45 @@
               "index": 2,
               "active_concept": "writes_cosine_law",
               "evidence_concept": "writes_cosine_law",
-              "message": "a² = b² + c²",
+              "message": "9² = 15² + 7² - 2(15)(7)cos(A)",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 2,
+              "lit_after": 4,
               "graph_delta": [
                 {
                   "concept_id": "writes_cosine_law",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
+                },
+                {
+                  "concept_id": "substitutes_values",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
+                  "concept_id": "isolates_cos_a",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
+                {
+                  "concept_id": "substitutes_values",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "pending_evidence"
+                },
+                {
+                  "concept_id": "isolates_cos_a",
+                  "from": "BLOCKED",
+                  "to": "LIT",
+                  "source": "pending_evidence"
                 }
               ]
             },
             {
               "index": 3,
-              "active_concept": "substitutes_values",
-              "evidence_concept": "substitutes_values",
-              "message": "81",
-              "move_class": "productive",
-              "lit_before": 2,
-              "lit_after": 3,
-              "graph_delta": [
-                {
-                  "concept_id": "substitutes_values",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 4,
-              "active_concept": "isolates_cos_a",
-              "evidence_concept": "isolates_cos_a",
-              "message": "0,919",
-              "move_class": "productive",
-              "lit_before": 3,
-              "lit_after": 4,
-              "graph_delta": [
-                {
-                  "concept_id": "isolates_cos_a",
-                  "from": "BLOCKED",
-                  "to": "LIT",
-                  "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 5,
               "active_concept": "applies_inverse_cosine",
               "evidence_concept": "applies_inverse_cosine",
               "message": "23",
@@ -8392,8 +8401,8 @@
               "index": 6,
               "active_concept": "solves_for_a",
               "evidence_concept": "solves_for_a",
-              "message": "−1/24",
-              "move_class": "productive",
+              "message": "a = -1/24",
+              "move_class": "answer_pick",
               "lit_before": 5,
               "lit_after": 6,
               "graph_delta": [
@@ -8409,7 +8418,7 @@
               "index": 7,
               "active_concept": "solves_for_k",
               "evidence_concept": "solves_for_k",
-              "message": "97/24",
+              "message": "k = 97/24",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -8426,7 +8435,7 @@
               "index": 8,
               "active_concept": "writes_final_rule",
               "evidence_concept": "writes_final_rule",
-              "message": "(-1/24)(x + 2)^2 + 97/24",
+              "message": "f(x) = −1/24(x+2)² + 97/24",
               "move_class": "productive",
               "lit_before": 7,
               "lit_after": 8,
@@ -8541,8 +8550,8 @@
               "index": 6,
               "active_concept": "solves_for_a",
               "evidence_concept": "solves_for_a",
-              "message": "−1/24",
-              "move_class": "productive",
+              "message": "a = -1/24",
+              "move_class": "answer_pick",
               "lit_before": 5,
               "lit_after": 6,
               "graph_delta": [
@@ -8558,7 +8567,7 @@
               "index": 7,
               "active_concept": "solves_for_k",
               "evidence_concept": "solves_for_k",
-              "message": "97/24",
+              "message": "k = 97/24",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -8575,7 +8584,7 @@
               "index": 8,
               "active_concept": "writes_final_rule",
               "evidence_concept": "writes_final_rule",
-              "message": "(-1/24)(x + 2)^2 + 97/24",
+              "message": "f(x) = −1/24(x+2)² + 97/24",
               "move_class": "productive",
               "lit_before": 7,
               "lit_after": 8,
@@ -8681,8 +8690,8 @@
               "index": 5,
               "active_concept": "uses_point_to_find_b",
               "evidence_concept": "uses_point_to_find_b",
-              "message": "−48",
-              "move_class": "productive",
+              "message": "b = -48",
+              "move_class": "answer_pick",
               "lit_before": 4,
               "lit_after": 5,
               "graph_delta": [
@@ -8796,8 +8805,8 @@
               "index": 5,
               "active_concept": "uses_point_to_find_b",
               "evidence_concept": "uses_point_to_find_b",
-              "message": "−48",
-              "move_class": "productive",
+              "message": "b = -48",
+              "move_class": "answer_pick",
               "lit_before": 4,
               "lit_after": 5,
               "graph_delta": [
@@ -9514,7 +9523,7 @@
               "index": 4,
               "active_concept": "sum_group_1",
               "evidence_concept": "sum_group_1",
-              "message": "group 1 = 745.44 + 1753.70 = 2499.14",
+              "message": "Group 1: 745.44 + 1753.7 = 2499.14",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -9680,7 +9689,7 @@
               "index": 4,
               "active_concept": "sum_group_1",
               "evidence_concept": "sum_group_1",
-              "message": "groupe 1 = 745,44 + 1753,70 = 2499,14",
+              "message": "Groupe 1 : 745.44 + 1753.7 = 2499.14",
               "move_class": "productive",
               "lit_before": 3,
               "lit_after": 4,
@@ -9790,13 +9799,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 6,
+          "turns": 7,
           "final_lit": 7,
           "total_concepts": 7,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.167
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -9837,8 +9846,8 @@
               "index": 3,
               "active_concept": "finds_point_c",
               "evidence_concept": "finds_point_c",
-              "message": "c = (4, 0)",
-              "move_class": "answer_pick",
+              "message": "x = 4",
+              "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
               "graph_delta": [
@@ -9891,25 +9900,30 @@
               "message": "h(x)",
               "move_class": "productive",
               "lit_before": 5,
-              "lit_after": 7,
+              "lit_after": 6,
               "graph_delta": [
                 {
                   "concept_id": "builds_third_function",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "finds_point_h",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "active_concept": "finds_point_h",
+              "evidence_concept": "finds_point_h",
+              "message": "16",
+              "move_class": "productive",
+              "lit_before": 6,
+              "lit_after": 7,
+              "graph_delta": [
                 {
                   "concept_id": "finds_point_h",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
+                  "source": "keyword"
                 }
               ]
             }
@@ -9917,13 +9931,13 @@
         },
         {
           "locale": "fr",
-          "turns": 6,
+          "turns": 7,
           "final_lit": 7,
           "total_concepts": 7,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1.167
+            "concepts_per_turn": 1
           },
           "transcript": [
             {
@@ -9964,8 +9978,8 @@
               "index": 3,
               "active_concept": "finds_point_c",
               "evidence_concept": "finds_point_c",
-              "message": "c = (4, 0)",
-              "move_class": "answer_pick",
+              "message": "x = 4",
+              "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
               "graph_delta": [
@@ -10018,25 +10032,30 @@
               "message": "h(x)",
               "move_class": "productive",
               "lit_before": 5,
-              "lit_after": 7,
+              "lit_after": 6,
               "graph_delta": [
                 {
                   "concept_id": "builds_third_function",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                },
-                {
-                  "concept_id": "finds_point_h",
-                  "from": "UNLIT",
-                  "to": "PENDING",
-                  "source": "keyword_deferred"
-                },
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "active_concept": "finds_point_h",
+              "evidence_concept": "finds_point_h",
+              "message": "16",
+              "move_class": "productive",
+              "lit_before": 6,
+              "lit_after": 7,
+              "graph_delta": [
                 {
                   "concept_id": "finds_point_h",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
+                  "source": "keyword"
                 }
               ]
             }
@@ -11551,7 +11570,7 @@
               "index": 7,
               "active_concept": "distance_ad",
               "evidence_concept": "distance_ad",
-              "message": "√73",
+              "message": "8.54",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -11683,7 +11702,7 @@
               "index": 7,
               "active_concept": "distance_ad",
               "evidence_concept": "distance_ad",
-              "message": "√73",
+              "message": "8,54",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -11859,7 +11878,7 @@
               "index": 7,
               "active_concept": "computes_ce_sine_law",
               "evidence_concept": "computes_ce_sine_law",
-              "message": "sine law",
+              "message": "ce ≈ 8",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,
@@ -12085,7 +12104,7 @@
               "index": 7,
               "active_concept": "computes_ce_sine_law",
               "evidence_concept": "computes_ce_sine_law",
-              "message": "loi des sinus",
+              "message": "ce ≈ 8",
               "move_class": "productive",
               "lit_before": 6,
               "lit_after": 7,

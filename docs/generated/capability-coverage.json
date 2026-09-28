@@ -1,10 +1,10 @@
 {
   "summary": {
     "cartridges": 47,
-    "concepts": 312,
-    "deterministic_covered": 312,
-    "structured_or_answer_covered": 161,
-    "justified_language_manual": 151,
+    "concepts": 313,
+    "deterministic_covered": 313,
+    "structured_or_answer_covered": 165,
+    "justified_language_manual": 148,
     "unsupported": 0,
     "behavioral_status": "pending_individual_certification"
   },
@@ -1113,20 +1113,19 @@
       "mathematical_capability": "answer_selection",
       "evidence_validators": [
         "final_answer_match",
-        "pattern",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "d",
-        "fr": "d"
+        "en": "option d",
+        "fr": "option d"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "final_answer_contradiction+misconception_guard",
-      "equivalent_form_behavior": "regex",
-      "boundary_behavior": "regex_boundary",
+      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [],
@@ -1634,8 +1633,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "-1/2",
-        "fr": "-1/2"
+        "en": "-0.5",
+        "fr": "-0,5"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -2261,77 +2260,57 @@
     {
       "cartridge": "s3q15",
       "concept_id": "understands_situation",
-      "mathematical_capability": "language_manual: Relations and functions — Linear modeling",
+      "mathematical_capability": "arithmetic_relation",
       "evidence_validators": [
+        "structural:arithmetic_relation",
+        "structural:arithmetic_relation",
+        "structural:equation_equivalence",
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "linear",
-        "fr": "linéaire"
-      },
-      "negative_evidence": {
-        "en": "The weather is pleasant today.",
-        "fr": "La météo est agréable aujourd’hui."
-      },
-      "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
-      "reply_guard": "shared_claim_guard",
-      "dependent_concepts": [
-        "writes_linear_rule"
-      ],
-      "deterministic_coverage": "covered",
-      "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
-    },
-    {
-      "cartridge": "s3q15",
-      "concept_id": "writes_linear_rule",
-      "mathematical_capability": "language_manual: Relations and functions — Linear modeling",
-      "evidence_validators": [
-        "keywords"
-      ],
-      "positive_evidence": {
-        "en": "y = 15000",
-        "fr": "y = 15000"
+        "en": "V(t) = 15000 - 10t",
+        "fr": "V(t) = 15000 - 10t"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "keyword_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [
-        "finds_water_at_6h"
+        "finds_water_at_6h",
+        "writes_linear_rule",
+        "finds_total_time"
       ],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q15",
       "concept_id": "finds_water_at_6h",
-      "mathematical_capability": "numeric_identity",
+      "mathematical_capability": "arithmetic_relation",
       "evidence_validators": [
+        "structural:arithmetic_relation",
         "numeric",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "14 940",
-        "fr": "14 940"
+        "en": "water remaining = 15000 L - 60 L = 14940 L",
+        "fr": "eau restante = 15000 L - 60 L = 14940 L"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "numeric_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "14940 +/- 1",
+      "tolerance_behavior": "14940 +/- 0",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [
         "solves_remaining_time"
@@ -2343,23 +2322,26 @@
     {
       "cartridge": "s3q15",
       "concept_id": "solves_remaining_time",
-      "mathematical_capability": "numeric_identity",
+      "mathematical_capability": "arithmetic_relation",
       "evidence_validators": [
+        "structural:arithmetic_relation",
+        "structural:arithmetic_relation",
+        "structural:quantity_claims",
         "numeric",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "1494 hours",
-        "fr": "1494 heures"
+        "en": "remaining time = 14940 L / 10 L/h = 1494 h",
+        "fr": "temps restant = 14940 L / 10 L/h = 1494 h"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "misconception_guard",
-      "equivalent_form_behavior": "numeric_normalization",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "1494 +/- 1",
+      "tolerance_behavior": "1494 +/- 0",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [
         "states_answer"
@@ -2370,28 +2352,85 @@
     },
     {
       "cartridge": "s3q15",
-      "concept_id": "states_answer",
-      "mathematical_capability": "language_manual: Relations and functions — Linear modeling",
+      "concept_id": "writes_linear_rule",
+      "mathematical_capability": "equation_equivalence",
       "evidence_validators": [
+        "structural:equation_equivalence",
+        "structural:expression_equivalence",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "1494 hours",
-        "fr": "1494 heures"
+        "en": "V(t) = 15000 - 10t",
+        "fr": "V(t) = 15000 - 10t"
+      },
+      "negative_evidence": {
+        "en": "The weather is pleasant today.",
+        "fr": "La météo est agréable aujourd’hui."
+      },
+      "contradiction_behavior": "misconception_guard",
+      "equivalent_form_behavior": "structural_parser",
+      "boundary_behavior": "keyword_boundary",
+      "tolerance_behavior": "not_applicable",
+      "reply_guard": "shared_claim_guard+misconception_correction",
+      "dependent_concepts": [],
+      "deterministic_coverage": "covered",
+      "behavioral_coverage": "pending_individual_certification",
+      "current_status": "deterministic_covered"
+    },
+    {
+      "cartridge": "s3q15",
+      "concept_id": "finds_total_time",
+      "mathematical_capability": "arithmetic_relation",
+      "evidence_validators": [
+        "structural:arithmetic_relation",
+        "numeric",
+        "keywords"
+      ],
+      "positive_evidence": {
+        "en": "total time = 15000 L / 10 L/h = 1500 h",
+        "fr": "temps total = 15000 L / 10 L/h = 1500 h"
+      },
+      "negative_evidence": {
+        "en": "The weather is pleasant today.",
+        "fr": "La météo est agréable aujourd’hui."
+      },
+      "contradiction_behavior": "misconception_guard",
+      "equivalent_form_behavior": "structural_parser",
+      "boundary_behavior": "numeric_tolerance",
+      "tolerance_behavior": "1500 +/- 0",
+      "reply_guard": "shared_claim_guard+misconception_correction",
+      "dependent_concepts": [],
+      "deterministic_coverage": "covered",
+      "behavioral_coverage": "pending_individual_certification",
+      "current_status": "deterministic_covered"
+    },
+    {
+      "cartridge": "s3q15",
+      "concept_id": "states_answer",
+      "mathematical_capability": "arithmetic_relation",
+      "evidence_validators": [
+        "structural:arithmetic_relation",
+        "structural:arithmetic_relation",
+        "numeric",
+        "keywords"
+      ],
+      "positive_evidence": {
+        "en": "14940 L / 10 L/h = 1494 h; 1494 more hours",
+        "fr": "14940 L / 10 L/h = 1494 h; 1494 heures de plus"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "unicode_keyword_normalization",
-      "boundary_behavior": "keyword_boundary",
-      "tolerance_behavior": "not_applicable",
+      "equivalent_form_behavior": "structural_parser",
+      "boundary_behavior": "numeric_tolerance",
+      "tolerance_behavior": "1494 +/- 0",
       "reply_guard": "shared_claim_guard",
       "dependent_concepts": [],
       "deterministic_coverage": "covered",
       "behavioral_coverage": "pending_individual_certification",
-      "current_status": "justified_language_manual"
+      "current_status": "deterministic_covered"
     },
     {
       "cartridge": "s3q16",
@@ -4406,8 +4445,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "sine law",
-        "fr": "loi des sinus"
+        "en": "a/sina",
+        "fr": "a/sinA"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -4462,8 +4501,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "0.758",
-        "fr": "0,758"
+        "en": "sin(A) = 0.7585",
+        "fr": "sin(A) = 0.7585"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -4902,7 +4941,7 @@
       ],
       "positive_evidence": {
         "en": "BD = 5 * 0.6009 = 3.005",
-        "fr": "BD = 5 * 0,6009 = 3,005"
+        "fr": "BD = 5 * 0.6009 = 3.005"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -5036,8 +5075,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "AD^2 = 900 - 576 = 324",
-        "fr": "AD^2 = 900 - 576 = 324"
+        "en": "900 - 576 = 324",
+        "fr": "900 - 576 = 324"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -5062,7 +5101,7 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "√324",
+        "en": "ad = 18",
         "fr": "18"
       },
       "negative_evidence": {
@@ -5138,21 +5177,24 @@
     {
       "cartridge": "s4q11",
       "concept_id": "writes_cosine_law",
-      "mathematical_capability": "pattern_contract",
+      "mathematical_capability": "equation_equivalence",
       "evidence_validators": [
+        "structural:equation_equivalence",
+        "structural:equation_equivalence",
+        "structural:equation_equivalence",
         "pattern",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "a² = b² + c²",
-        "fr": "a² = b² + c²"
+        "en": "9² = 15² + 7² - 2(15)(7)cos(A)",
+        "fr": "9² = 15² + 7² - 2(15)(7)cos(A)"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "regex",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "regex_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard",
@@ -5166,21 +5208,23 @@
     {
       "cartridge": "s4q11",
       "concept_id": "substitutes_values",
-      "mathematical_capability": "pattern_contract",
+      "mathematical_capability": "equation_equivalence",
       "evidence_validators": [
+        "structural:equation_equivalence",
+        "structural:equation_equivalence",
         "pattern",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "81",
-        "fr": "81"
+        "en": "81 = 15² + 7² - 2(15)(7)·cos(A)",
+        "fr": "9^2 = 7^2 + 15^2 - 2(7)(15)cos(A)"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
         "fr": "La météo est agréable aujourd’hui."
       },
       "contradiction_behavior": "shared_claim_guard",
-      "equivalent_form_behavior": "regex",
+      "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "regex_boundary",
       "tolerance_behavior": "not_applicable",
       "reply_guard": "shared_claim_guard",
@@ -5194,15 +5238,18 @@
     {
       "cartridge": "s4q11",
       "concept_id": "isolates_cos_a",
-      "mathematical_capability": "equation_equivalence",
+      "mathematical_capability": "multi_quantity_claims",
       "evidence_validators": [
+        "structural:quantity_claims",
+        "structural:equation_equivalence",
         "proportion:solve_relation",
         "numeric",
+        "pattern",
         "keywords"
       ],
       "positive_evidence": {
-        "en": "0.919",
-        "fr": "0,919"
+        "en": "cos(A) = 193/210",
+        "fr": "cos(A) = 193/210"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -5211,7 +5258,7 @@
       "contradiction_behavior": "misconception_guard",
       "equivalent_form_behavior": "structural_parser",
       "boundary_behavior": "numeric_tolerance",
-      "tolerance_behavior": "0.919 +/- 0.005",
+      "tolerance_behavior": "0.919 +/- 0.001",
       "reply_guard": "shared_claim_guard+misconception_correction",
       "dependent_concepts": [
         "applies_inverse_cosine"
@@ -5802,8 +5849,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "−1/24",
-        "fr": "−1/24"
+        "en": "a = -1/24",
+        "fr": "a = -1/24"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -5830,8 +5877,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "97/24",
-        "fr": "97/24"
+        "en": "k = 97/24",
+        "fr": "k = 97/24"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -5858,8 +5905,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "(-1/24)(x + 2)^2 + 97/24",
-        "fr": "(-1/24)(x + 2)^2 + 97/24"
+        "en": "f(x) = −1/24(x+2)² + 97/24",
+        "fr": "f(x) = −1/24(x+2)² + 97/24"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -5992,8 +6039,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "−48",
-        "fr": "−48"
+        "en": "b = -48",
+        "fr": "b = -48"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6348,7 +6395,7 @@
       ],
       "positive_evidence": {
         "en": "sin(D) = 0.477",
-        "fr": "sin(D) = 0,477"
+        "fr": "sin(D) = 0.4778"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6578,8 +6625,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "group 1 = 745.44 + 1753.70 = 2499.14",
-        "fr": "groupe 1 = 745,44 + 1753,70 = 2499,14"
+        "en": "Group 1: 745.44 + 1753.7 = 2499.14",
+        "fr": "Groupe 1 : 745.44 + 1753.7 = 2499.14"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -6797,8 +6844,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "c = (4, 0)",
-        "fr": "c = (4, 0)"
+        "en": "x = 4",
+        "fr": "x = 4"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -8093,8 +8140,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "√73",
-        "fr": "√73"
+        "en": "8.54",
+        "fr": "8,54"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",
@@ -8284,8 +8331,8 @@
         "keywords"
       ],
       "positive_evidence": {
-        "en": "sine law",
-        "fr": "loi des sinus"
+        "en": "ce ≈ 8",
+        "fr": "ce ≈ 8"
       },
       "negative_evidence": {
         "en": "The weather is pleasant today.",

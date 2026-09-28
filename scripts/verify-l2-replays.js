@@ -98,7 +98,7 @@ function replay(cartridge, locale) {
   assert.equal(
     evidenceMismatches.length,
     0,
-    `${cartridge.question_id}:${locale} advanced an active concept using another concept's evidence`,
+    `${cartridge.question_id}:${locale} advanced ${evidenceMismatches[0]?.active_concept} using evidence for ${evidenceMismatches[0]?.evidence_concept}: ${evidenceMismatches[0]?.message}`,
   );
   assert.ok(
     transcript.length <= session.totalConcepts,

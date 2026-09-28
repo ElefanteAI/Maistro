@@ -65,7 +65,7 @@ When an existing support signal accompanies a topic named in the learner's messa
 
 These checks do not certify a lesson, a generated explanation, complete solution-set evidence, or unambiguous links from prose solution steps to concepts. The current gap map and remaining acceptance work live only in `docs/development/current-work.md`. No cartridge migration or version change is required for this revision's existing-field validation and consumer correction.
 
-### Verified solution routes (schema 6.9, opt-in pilot)
+### Source-selected teaching and optional verified solution routes
 
 When no direct-topic or verified-route explanation owns the turn, the bounded selection catalog also includes unused, guard-safe cartridge clarifications. A confidently asserted misconception is not necessarily classified as a help request; neither that classification nor an internal topic name may hide useful support. The model chooses among eligible explanations; this neither infers mastery nor relaxes mathematical, disclosure or repetition checks.
 
@@ -73,9 +73,13 @@ Source-selected teaching is the shared default for every cartridge, including ne
 
 An existing clarification response may additionally declare `concept_id` (an existing concept) and `variants: [{en, fr}, ...]` for source-grounded counterexamples or different representations. Metadata and bilingual variants are checked even during nonstrict compilation. Matched-topic delivery excludes text already delivered in retained history, including alternating repeats. Verified alternative-route work determines its eligible teaching task; hypothetical misconceptions are not treated as observed student errors. A sole eligible authored reply needs no model selection call and is labelled clarification, not model generation. Delivered authored support is logged separately from evidence of learning; missing concept ownership remains unassigned rather than borrowing the active graph node.
 
+For a recurring symbolic misconception, a concept may declare `misconception_equations: [{key, source_expression, wrong_expression, variables, match_wrong_side_only?, question_clarification?}]`. `key` must point to an existing bilingual authored correction. The shared selector compares mathematical expressions, not a student's exact spelling. By default it requires an asserted two-sided equality between the source and the wrong expression. `match_wrong_side_only: true` also recognizes the wrong expression on any side of an asserted equality chain, useful when a learner propagates an earlier bad intermediate into later work. `question_clarification` names an existing clarification topic for a learner who asks about the relationship between the two forms rather than asserting the wrong equality. Use broader matching only for a distinctive wrong intermediate; quoted and hypothetical claims are excluded, and positive/negative examples must be tested. Compilation rejects unsupported syntax, identical sides, or missing referenced support. A match offers guarded teaching support only: it must not grant mastery, override a correct calculation, or imply the learner accepted the correction.
+
 An optional `solution_routes` declaration separates a verified solution from mastery of every method-specific graph node. It does not rewrite concept states or imply that an unused method was demonstrated. Cartridges without the declaration retain graph-only completion.
 
 Each route supplies `id`, bilingual `label` and `completion_explanation`, `source_expression`, `variables`, and a conjunction of `evidence_requirements`. The initial bounded algebra capability requires two `expression_equivalence` witnesses: an `expanded_square` (one squared, internally expanded polynomial) and an `expanded` final expression equivalent to the same source. The canonical `expected` need not have the witness's form. The existing final conclusion is additionally required. Unsupported declarations fail compilation even outside strict ingestion. Original-source review remains mandatory; passing symbolic checks is not source certification.
+
+Optional bilingual `teaching_followups` give a route comparison a small number of source-grounded continuations. They are guard-checked, cannot award evidence, and are not a substitute for a responsive tutor: repeated questions after the support is exhausted must be handled by the shared open-concern process, not an unbounded list of canned replies.
 
 Numeric routes instead use homogeneous `concept_numeric_result` requirements with `concept_id` and `required_form: "numeric_result"`, referencing the existing concept's numeric validator rather than copying expected values. At least one intermediate and exactly one final, last `required_current: true` requirement are necessary; the final validator must agree with the cartridge's final answer. These routes do not need algebraic `source_expression`/`variables`. Current independent final proof plus retained independent intermediate proof may establish completion without unused method mastery. Source hashes include referenced numeric declarations. A numeric receipt validates the declared results within authored tolerances, not every derivation or a named method. Explicit wrong arithmetic cannot be laundered by a later correct result.
 
@@ -103,7 +107,7 @@ Implementation boundary: `quantity-task-subject.js` supplies selected declaratio
 
 A complete, adopted, correctly labelled result calculation can prove its declared operand roles and result together. The calculation must be attached to that result's alias, use the declared operands and operation (commutation only for addition/multiplication), and have a fully correct equality chain. A coincident number, result alone, unrelated calculation elsewhere, quoted/hypothetical/question/negated calculation, incomplete prefix, wrong operand or explicit conflicting quantity does not establish the relationship. Existing copy/provenance filtering runs before learner-evidence composition. Direct quantity acceptance and historical component composition must consume the same relationship proof; no duplicate evidence ledger. Preserve the older keyword assertion and distinguish it from a genuinely incomplete result-only answer.
 
-The capability gate executes each concept's declared positive evidence through the canonical dispatcher in English and French, rejects unrelated evidence in both locales, validates supported validator contracts, and checks the generated 312-concept matrix for drift. Regenerate the matrix after an intentional cartridge capability change with `npm run write:capabilities`.
+The capability gate executes each concept's declared positive evidence through the canonical dispatcher in English and French, rejects unrelated evidence in both locales, validates supported validator contracts, and checks the generated capability matrix for drift. Regenerate the matrix after an intentional cartridge capability change with `npm run write:capabilities`.
 
 ---
 
@@ -163,6 +167,10 @@ The tutor cannot ask about costs until the student understands the rental rules.
 
 ### How Understanding is Detected (structural first)
 
+`arithmetic_relation` declares `operator`, two numeric `operands`, and `result`; optional `operand_units` (two strings) and `result_unit` bind explicit learner units to that source calculation. Supported units are litres, hours, minutes, seconds, mm/cm/m/km, and those units per time unit. This is exact unit matching, not unit conversion or general dimensional reasoning. If unit fields are used, all three must be present. Strict compilation checks arithmetic consistency and supported unit declarations.
+
+The shared matcher accepts a complete forward/reversed elementary calculation, grouped numbers and spoken operators, with optional units when declared. It rejects quoted, conditional, negated, explanation-only and incomplete/extended equation fragments. Unsupported forms remain unverified; do not convert that absence into a misconception. Numeric route receipts and concept evidence consume the same calculation witness; explicit conflicting owned results still veto route verification. Receipt hashes include these declarations, so changing accepted relationships invalidates old receipts. A mathematical receipt does not settle a separate conceptual question or certify unperformed methods.
+
 Checks run in parallel; first valid wins. **Core math uses declarative + shared lib** (see architecture.md):
 
 - Setup without keyword lists: `proportion_validation` (sine_law, trig_ratio, product_formula, solve_relation) → `hasProportionSetupEvidence` / parsers in lib/proportion-evidence.js.
@@ -176,6 +184,21 @@ Author declarative specs; extend lib/ parsers, not per-cartridge keyword bloat f
 
 For geometric quantities, declare actual source identities, including reversed ray order for the same angle; sharing the middle letter alone does not make two angles identical. Explicit numeric owners also allow future-result disclosure screening without requiring praise language. Adding ownership to an existing unlabelled result changes evidence eligibility and needs saved-history verification, not just a guard test.
 
+For a known wrong cosine-law side assignment, a concept may declare `misconception_math` to let the shared tutor-claim guard check mathematical roles instead of relying on literal trigger wording. The initial bounded type is:
+
+```json
+{
+  "key": "BD^2 = AB^2 + AD^2",
+  "type": "cosine_law_side_roles",
+  "triangle": "ABD",
+  "included_angle_vertex": "B",
+  "included_angle_degrees": 135,
+  "side_aliases": { "AB": ["86 cos 55", "49.33"], "AD": ["73"], "BD": [] }
+}
+```
+
+The three side identities are derived from the declared triangle. Aliases bind source-grounded substituted side expressions/values to those identities. A recognized equation using the declared included angle is classified as the misconception when its squared and cross-product side roles do not match that triangle. This guard detects a named wrong claim; it does not compute an arbitrary cosine-law result or award mastery. The declaration is compiler-validated in strict and nonstrict builds, and its matcher must have wrong-role, correct symbolic, correct substituted, negation/quotation and arbitrary-triangle transfer tests. Unsupported notation remains unrecognized; it must not be praised as verified merely because a route is valid. Do not grow this bounded contract into a general symbolic algebra claim.
+
 The numeric assertion handoff retains directly contiguous line-leading `=`/`≈` calculations attached to a declared quantity. Blank lines, prose and questions remain boundaries. Newly joined chains are checked before task partition flattens their layout: bounded literal degree-based trigonometric substitutions feed the existing safe whole-expression evaluator; unsupported symbolic work is not silently discarded as proof. This is bounded numeric evidence support, not a general mathematical-reasoning verifier or a certification of legacy same-line handling.
 
 The generated capability matrix lives at `docs/generated/capability-coverage.md` with a full-fidelity JSON companion. It records validator, accepted positive evidence, negative behavior, contradiction and equivalent-form handling, boundary/tolerance behavior, reply guards, dependents, and deterministic/behavioral status for every concept.
@@ -186,7 +209,7 @@ The L2 replay gate lives at `scripts/verify-l2-replays.js`, with generated trans
 
 The generated per-cartridge L0-L4 registry lives at `docs/generated/cartridge-certification.md`, also with a JSON companion. `npm run verify:certifications` proves that registry matches current source availability and capability evidence. `npm run gate:certifications` is the exhaustive L0-L4 diagnostic gate and fails until every discovered cartridge has current L3/L4 evidence; it is not the English tag-release gate. Regenerate intentional registry changes with `npm run write:certifications`.
 
-The active English release gate is `npm run gate:production:en`. It composes L0 source clearance, L1 executable evidence, L2 bank-wide deterministic replay, the current-runtime `gemma3n:e2b` desktop evidence attestation, and zero current L3/L4 failures. This keeps stochastic L3/L4 reports useful for changed or suspect cartridges without turning every shared runtime identity change into an automatic 188-run sweep.
+The English release command is `npm run gate:production:en`. Its implementation combines L0 source clearance, L1 executable evidence, L2 bank-wide deterministic replay, desktop-model evidence and zero current L3/L4 failures. Candidate/model/corpus alignment and any known gate discrepancy belong in [current work](../development/current-work.md); cartridge admission alone is not release qualification. Exhaustive stochastic L3/L4 currency is a separate diagnostic scope.
 
 L3/L4 evidence is bound to both a behavioral cartridge SHA-256 and `npm run hash:runtime`. The cartridge hash covers tutoring content but excludes review-only `i18n.fr_complete`, provenance, and review-evidence metadata; changing actual English/French content still invalidates it. The runtime hash follows the transitive local-import graph from the server and simulator/report entrypoints, plus provider configuration and dependency lock state. Unrelated authoring-tool changes do not stale behavioral evidence; any reachable runtime/evaluator change does.
 
@@ -235,85 +258,11 @@ Each cartridge has one of three diagram configurations:
 |---|---|---|
 | **Crafted SVG** | Geometry, charts, data tables | Inline vector diagram traced from the source exam |
 | **Source image** | Complex figures that are not practical to trace | PNG extracted directly from the official exam booklet |
-| **Formula mode** | Questions where no source-faithful visual is needed (14 total) | No diagram panel — prompt-focused rendering instead |
+| **Formula mode** | Questions where no source-faithful visual is needed | No diagram panel — prompt-focused rendering instead |
 
-MAESTRO has 14 **formula-mode** questions (5 in Sec 3, 9 in Sec 4) where a diagram would add nothing or where the source contains only formula/table content. These questions display the prompt without a diagram panel.
+Formula-mode questions display the prompt without a diagram panel. Discover the current bank and diagram metadata from `data/cartridges/` or the running `/api/cartridges` and `/api/cartridge/:id` endpoints. Runtime visibility is not certification.
 
----
-
-## The 47 Questions
-
-### Secondary 3 — 20 Questions
-
-| ID | Title | Topic | Format | Concepts |
-|---|---|---|---|:---:|
-| s3q01 | Statistical Distribution | Statistics | MC | 7 |
-| s3q02 | Polynomial Expansion | Algebra | MC | 9 |
-| s3q03 | Exponent Simplification | Algebra | MC | 5 |
-| s3q04 | Two Triangles — Pythagorean | Geometry | MC | 5 |
-| s3q05 | Rectangular Prism Surface Area | Geometry | MC | 5 |
-| s3q06 | Stratified Sampling | Statistics | MC | 4 |
-| s3q07 | Cone and Sphere Volume | Geometry | MC | 6 |
-| s3q08 | Linear Function from Graph | Linear Relations | MC | 5 |
-| s3q09 | Rectangle Area/Perimeter | Algebra | Short | 7 |
-| s3q10 | Exponent Reduction | Algebra | Short | 5 |
-| s3q11 | Rate of Change / Intercepts | Linear Relations | Short | 5 |
-| s3q12 | Polynomial Simplification | Algebra | Short | 7 |
-| s3q13 | Weighted Average | Statistics | Short | 5 |
-| s3q14 | White Border — Algebraic Areas | Algebra | Short | 7 |
-| s3q15 | The Water Tank | Linear Relations | Short | 5 |
-| s3q16 | Birdhouse Painting | Geometry | Long | 6 |
-| s3q17 | Renting a School Bus | Linear Relations | Long | 6 |
-| s3q18 | Algebraic Expressions A−B+2C | Algebra | Long | 13 |
-| s3q19 | Statistical Choices | Statistics | Long | 16 |
-| s3q20 | Trapezoidal Park — Grass Cost | Geometry | Long | 6 |
-
-### Secondary 4 — 27 Questions
-
-| ID | Title | Topic | Format | Concepts |
-|---|---|---|---|:---:|
-| s4q01 | Perpendicular Lines | Linear Relations | MC | 7 |
-| s4q02 | Correlation Ordering | Statistics | MC | 4 |
-| s4q03 | Binomial Square | Algebra | MC | 4 |
-| s4q04 | Interval of Increase | Algebra | MC | 3 |
-| s4q05 | Rational Expression | Algebra | MC | 7 |
-| s4q06 | Sine Law — Angle | Trigonometry | MC | 6 |
-| s4q07 | Quadratic Inequality | Algebra | MC | 6 |
-| s4q08 | Scatter Plot Correlation | Statistics | MC | 4 |
-| s4q09 | Right Triangle — Side | Trigonometry | MC | 5 |
-| s4q10 | Pythagorean Theorem — Leg | Geometry | MC | 6 |
-| s4q11 | Triangle — Three Sides | Trigonometry | Short | 6 |
-| s4q12 | Correlation Estimation | Statistics | Short | 6 |
-| s4q13 | Rational Division | Algebra | Short | 8 |
-| s4q14 | Quadratic from Constraints | Algebra | Short | 8 |
-| s4q15 | Slope Perpendicular | Geometry | Short | 6 |
-| s4q16 | Semi-Linear System | Composite | Short | 7 |
-| s4q17 | Trapezoid Area | Geometry | Long | 9 |
-| s4q18 | Comparing Triangle Areas | Geometry | Long | 9 |
-| s4q19 | Series of Quadratics | Algebra | Long | 7 |
-| s4q20 | Area + Perimeter System | Algebra | Long | 7 |
-| s4q21 | Equivalent Figures | Algebra | Long | 10 |
-| s4q22 | Perimeter From Area | Algebra | Long | 5 |
-| s4q23 | Game of Chance | Algebra | Long | 5 |
-| s4q24 | Rational Equation | Algebra | Long | 9 |
-| s4q25 | Points + Lines Distance | Linear Relations | Long | 7 |
-| s4q26 | To Be or Not to Be a Parallelogram | Geometry | Long | 10 |
-| s4q27 | Second-Degree Proof | Algebra | Long | 7 |
-
-### Content Stats
-
-| Metric | Value |
-|---|---|
-| Total cartridges | 47 |
-| Production-visible cartridges | 47 by default |
-| Total concepts | 312 |
-| Average concepts per question | 6.6 |
-| Min / Max concepts | 3 / 16 (s4q04 / s3q19) |
-| Total solution steps | 445 |
-| Average solution steps | 9.5 |
-| Formula-mode questions | 14 (5 Sec 3, 9 Sec 4) |
-| Questions with SVG diagrams | 32 |
-| Questions with source images | 1 |
+Current bank totals, source conflicts and evidence disposition belong in [current work](../development/current-work.md#evidence-and-coverage), with generated capability/certification artifacts supplying the detailed inventory. This format contract does not maintain a second question table or mutable content totals.
 
 ---
 

@@ -6,9 +6,11 @@
 
 This file contains outcomes, not implementation diaries. An item moves to `current-work.md` only when selected for execution. Completed behavior moves to `docs/technical/`; rejected or superseded design material moves to `docs/archive/`.
 
-## Release completion
+## Later release work
 
-- Keep the English production gate current as the runtime, model, or cartridge bank changes.
+The integrated development factory is active in [current work](current-work.md); Maestro's Windows-English release is its first workload. Their acceptance gates remain separate, and current blockers and execution order belong in current-work.
+
+- Maintain qualified English production evidence as later runtime, model, or cartridge changes are accepted.
 - Use focused runtime-bound L3/L4 evidence for changed or suspect cartridges; exhaustive certification remains an optional audit outcome.
 - Complete human Quebec-French review only when French production is explicitly reactivated.
 
@@ -21,7 +23,6 @@ This file contains outcomes, not implementation diaries. An item moves to `curre
 ## Simulation and learning system
 
 - Keep MAESTRO itself as the tutor under test; never substitute a standalone simulated tutor.
-- Expand orchestration/reporting only when it reduces manual diagnosis or exposes a shared failure class.
 - Preserve provider cost controls, runtime identity, immutable artifacts, and concurrency limits.
 - Keep future candidate comparisons on the same MAESTRO-native bilingual tutoring corpus. Policy compliance and leakage remain hard gates; do not rerun a green model or the cartridge bank without an identified affected behavior.
 

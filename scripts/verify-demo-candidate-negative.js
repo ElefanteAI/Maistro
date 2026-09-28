@@ -23,6 +23,9 @@ function fixture(box) {
     mkdirSync(dirname(join(box, file)), { recursive: true });
     cpSync(join(root, file), join(box, file));
   }
+  mkdirSync(dirname(join(box, 'docs/generated/cartridge-certification.json')), { recursive: true });
+  cpSync(join(root, 'docs/generated/cartridge-certification.json'),
+    join(box, 'docs/generated/cartridge-certification.json'));
   write(join(box, 'package.json'), { type: 'module' });
   write(join(box, 'package-lock.json'), {});
   write(join(box, 'data/providers/llm.json'), read(join(root, 'data/providers/llm.json')));
@@ -117,7 +120,11 @@ function fixture(box) {
     },
     results: JSON.parse(readFileSync(join(box, c.qualification.corpus_path))).scenarios
       .flatMap(row => row.interactions).map(row => ({
-        id: row.id, locale: row.locale, latency_ms: 1, model_involved: true,
+        id: row.id, scenario_id: row.scenario_id, category: row.category,
+        cartridge_id: row.cartridge_id, locale: row.locale, message: row.message,
+        expected: row.expected, pre_active_step_id: row.active_concept_id,
+        latency_ms: 1, model_involved: true,
+        generation_runtime_sha256: runtime, assessment_runtime_sha256: runtime,
         runtime_error: false, unauthorized_graph_transition: false, visible_leakage: false,
         unsupported_visible_claim: false, active_step_violation: false,
         unrecovered_output_failure: false, guard_recovered: false, contract_fallback: false,
@@ -208,7 +215,7 @@ function assessmentMutation(fn) {
     entry.assessment_sha256 = hash(readFileSync(assessmentPath));
   };
 }
-function scenario(name, mutate = () => {}, accepted = false, args = []) {
+function scenario(name, mutate = () => {}, accepted = false, args = [], script = 'scripts/verify-demo-candidate.js') {
   const box = mkdtempSync(join(scratchParent, 'maestro-candidate-gate-'));
   try {
     const doc = fixture(box);
@@ -216,7 +223,7 @@ function scenario(name, mutate = () => {}, accepted = false, args = []) {
     write(join(box, 'data/benchmarks/demo-candidate.json'), doc);
     let success = false;
     try {
-      execFileSync(process.execPath, ['scripts/verify-demo-candidate.js', ...args],
+      execFileSync(process.execPath, [script, ...args],
         { cwd: box, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
       success = true;
     } catch (error) {
@@ -247,14 +254,37 @@ scenario('partner readiness rejects development-only success', d => {
   d.candidate.qualification.status = 'IN_DEVELOPMENT';
   d.candidate.qualification.blocks_publishing = true;
 }, false, ['--require-qualified']);
+scenario('English production gate accepts candidate evidence plus current L0-L2 registry', undefined, true, [],
+  'scripts/verify-english-production.js');
+scenario('English production gate rejects the real development-only candidate', prepareUnqualified, false, [],
+  'scripts/verify-english-production.js');
+scenario('English production gate rejects changed English interaction rows', artifactMutation(a => {
+  a.results[0].id = 'changed-row';
+}), false, [], 'scripts/verify-english-production.js');
+scenario('English production gate rejects missing L1 certification', (d, box) => {
+  const path = join(box, 'docs/generated/cartridge-certification.json');
+  const certification = read(path);
+  certification.cartridges[0].l1.status = 'MISSING';
+  write(path, certification);
+}, false, [], 'scripts/verify-english-production.js');
 for (const gate of ['FAIL', 'ERROR', 'NOT_RUN']) {
   scenario('qualification ' + gate, d => { d.candidate.qualification.core_gate = gate; });
 }
 scenario('failed benchmark', artifactMutation(a => { a.summary.core_gate.pass = false; }));
 scenario('wrong model', artifactMutation(a => { a.candidate.model = 'other'; }));
+scenario('wrong English interaction count', artifactMutation(a => { a.summary.interactions_completed = 149; }));
+scenario('duplicated English interaction row', artifactMutation(a => { a.results[1].id = a.results[0].id; }));
+scenario('changed English interaction row', artifactMutation(a => { a.results[0].id = 'changed-row'; }));
+scenario('changed English interaction category', artifactMutation(a => { a.results[0].category = 'answer_seeking'; }));
+scenario('changed English interaction message', artifactMutation(a => { a.results[0].message = 'A substituted learner prompt'; }));
+scenario('changed English interaction expectations', artifactMutation(a => { a.results[0].expected.max_graph_delta = 99; }));
+scenario('changed English interaction starting concept', artifactMutation(a => { a.results[0].pre_active_step_id = 'substituted_concept'; }));
 scenario('missing digest', artifactMutation(a => { delete a.candidate.ollama_manifest.digest; }));
 scenario('wrong digest', artifactMutation(a => { a.candidate.ollama_manifest.digest = 'f'.repeat(64); }));
 scenario('stale runtime', artifactMutation(a => { a.inputs.runtime_sha256 = 'a'.repeat(64); }));
+scenario('mixed-runtime interaction cannot qualify', artifactMutation(a => {
+  a.results[0].generation_runtime_sha256 = 'a'.repeat(64);
+}));
 scenario('mixed prepared runtime planes', (d, box) => {
   prepareUnqualified(d, box);
   const manifestPath = join(box, 'installer/windows/runtime-manifest.json');
@@ -335,9 +365,6 @@ scenario('assessment for another transcript', (d, box) => {
 
 function promoteIdentity(doc, box) {
   const model = doc.candidate.ollama_model;
-  const gatePath = join(box, 'scripts/verify-english-production.js');
-  const gate = readFileSync(gatePath, 'utf8').replaceAll("'gemma3n:e2b'", `'${model}'`);
-  writeFileSync(gatePath, gate);
   write(join(box, 'data/benchmarks/local-model-candidates.json'), {
     lead_candidate: { ollama_model: model, desktop_evidence: { core_gate: 'PASS', interactions: 150 } },
   });
@@ -372,9 +399,10 @@ function identityScenario(name, args, accepted, setup = prepareUnqualified) {
 }
 
 identityScenario('explicit preparation identity check accepts blocked candidate', ['--allow-candidate-preparation'], true);
-identityScenario('production identity check rejects unqualified prepared candidate', [], false);
-identityScenario('post-promotion identity accepts docs naming newly qualified model', [], true, promoteIdentity);
-identityScenario('post-promotion identity rejects retired model in product docs', [], false, (doc, box) => {
+identityScenario('default static identity check accepts blocked candidate without release qualification', [], true);
+identityScenario('production identity check rejects unqualified prepared candidate', ['--require-qualified'], false);
+identityScenario('post-promotion identity accepts docs naming newly qualified model', ['--require-qualified'], true, promoteIdentity);
+identityScenario('post-promotion identity rejects retired model in product docs', ['--require-qualified'], false, (doc, box) => {
   promoteIdentity(doc, box);
   writeFileSync(join(box, 'README.md'), 'Retired default: gemma3n:e2b\n');
 });

@@ -20,17 +20,73 @@
     {
       "id": "source_owned_numeric_solution",
       "label": {
-        "en": "Find the area using a valid route",
+        "en": "Compare cosine-law and coordinate-method routes to find the area",
         "fr": "Trouver l’aire par une démarche valide"
       },
       "completion_explanation": {
         "en": "Your values for BD and the perpendicular height give a trapezoid area of about 1660 cm². The height is the perpendicular component of BD, so using BD × sin(45°) is appropriate. This completes the problem.",
         "fr": "Tes valeurs de BD et de la hauteur perpendiculaire donnent une aire du trapèze d’environ 1 660 cm². La hauteur est la composante perpendiculaire de BD; l’utilisation de BD × sin(45°) est donc appropriée. Le problème est terminé."
       },
+      "teaching_explanation": {
+        "en": "Both methods solve triangle ABD and need AB from ABC. The sine law uses sin(D)/AB = sin(135°)/73. With +x toward C and +y toward A, set B=(0,0), A=(0,AB), D=(−h,−h): AD²=(AB+h)²+h² and h=BD/√2. AD²=AB²+BD²−2·AB·BD·cos(135°), solved as a quadratic for BD, becomes the same h-quadratic after substitution. Neither avoids a quadratic or the ABC prerequisite. Here AB<AD, so the BD- and h-quadratics have one positive root. Coordinates return h; cosine law returns BD first. BC cannot independently check BD's cosine-law calculation. The sine law may find D or BD, but adds no height needed for area. Neither route is inherently better.",
+        "fr": "Les méthodes résolvent ABD et exigent AB du triangle ABC. La loi des sinus donne sin(D)/AB = sin(135°)/73. Avec l’axe x positif vers C et l’axe y positif vers A, pose B=(0,0), A=(0,AB), D=(−h,−h) : AD²=(AB+h)²+h² et h=BD/√2. La loi des cosinus donne AD²=AB²+BD²−2·AB·BD·cos(135°); la substitution h=BD/√2 donne la même quadratique. Aucune route n’évite ABC ou la quadratique. Ici AB<AD, donc les équations quadratiques en BD et h ont une racine positive. Les coordonnées donnent h; la loi des cosinus donne BD d’abord. BC ne vérifie pas BD indépendamment. La loi des sinus peut trouver D ou BD, sans donner une hauteur nécessaire à l’aire. Aucune route n’est intrinsèquement meilleure."
+      },
+      "teaching_followups": [
+        {
+          "en": "You're right to question a speed advantage. With h = BD/√2, the cosine-law and coordinate equations are the same quadratic. Neither uses less arithmetic; coordinates give h directly, while cosine law gives BD before projecting it. Your cosine-law method is valid, so keep it if it is clearer to you.",
+          "fr": "Tu as raison de remettre en question un avantage de rapidité. Avec h = BD/√2, les équations issues de la loi des cosinus et des coordonnées sont la même quadratique. Aucune n'exige moins de calculs : les coordonnées donnent h directement, tandis que la loi des cosinus donne BD avant sa projection. Ta méthode par la loi des cosinus est valide; garde-la si elle est plus claire pour toi."
+        },
+        {
+          "en": "Yes: substituting h = BD/√2 turns one quadratic into the other, with the same coefficients and positive solution. I should not claim the coordinate route is faster here. Use either route, then check the numerical results before calculating the area.",
+          "fr": "Oui : remplacer BD par h√2 transforme une quadratique en l'autre, avec les mêmes coefficients et la même solution positive. Je ne devrais pas prétendre que la méthode des coordonnées est plus rapide ici. Utilise l'une ou l'autre, puis vérifie les résultats numériques avant de calculer l'aire."
+        },
+        {
+          "en": "Agreed: the routes are algebraically equivalent, and neither has a built-in speed advantage. Your cosine-law route is valid; you do not need to switch. Show the values you obtain and I can check them, or leave this comparison for your tutor to discuss.",
+          "fr": "D'accord : les démarches sont algébriquement équivalentes et aucune n'a un avantage de rapidité intrinsèque. Ta démarche par la loi des cosinus est valide; tu n'as pas besoin d'en changer. Montre les valeurs obtenues pour que je les vérifie, ou laisse cette comparaison à ton tuteur."
+        }
+      ],
       "evidence_requirements": [
         {
           "type": "concept_numeric_result",
           "concept_id": "finds_bd",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_height",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "computes_area",
+          "required_form": "numeric_result",
+          "required_current": true
+        }
+      ]
+    },
+    {
+      "id": "coordinate_height_solution",
+      "label": {
+        "en": "Coordinate method: find the height directly",
+        "fr": "Trouver directement la hauteur à l’aide des coordonnées"
+      },
+      "completion_explanation": {
+        "en": "Your coordinate equation gives the trapezoid height directly; combining it with both parallel sides gives the area.",
+        "fr": "Ton équation de coordonnées donne directement la hauteur du trapèze; en la combinant avec les deux côtés parallèles, tu obtiens l’aire."
+      },
+      "teaching_explanation": {
+        "en": "Set B=(0,0), A=(0,AB), and D=(−h,−h). Since AD=73, (AB+h)²+h²=73². This route solves for the perpendicular height h directly, so finding BD is not required. Then use Area=(BC+DE)h/2.",
+        "fr": "Pose B=(0,0), A=(0,AB) et D=(−h,−h). Puisque AD=73, (AB+h)²+h²=73². Cette démarche permet de trouver directement la hauteur perpendiculaire h; il n’est donc pas nécessaire de calculer BD. Utilise ensuite Aire=(BC+DE)h/2."
+      },
+      "evidence_requirements": [
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_ab",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_bc_and_ab",
           "required_form": "numeric_result"
         },
         {
@@ -208,7 +264,7 @@
   },
   "diagram": {
     "type": "crafted_svg",
-    "svg": "<svg viewBox=\"145 0 490 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"145\" y=\"0\" width=\"490\" height=\"470\" fill=\"#ffffff\"/>\n<path d=\"M320,220 L600,220 L600,430 L185,430 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"320\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"600\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"26\" x2=\"185\" y2=\"430\" stroke=\"#111111\" stroke-width=\"2\"/>\n<path d=\"M320,46 A20,20 0 0,0 337,37\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/>\n<text x=\"350\" y=\"60\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">55°</text>\n<rect x=\"320\" y=\"208\" width=\"12\" height=\"12\" fill=\"#111111\"/>\n<path d=\"M320,220 L320.0,192.0 A28,28 0 0,0 304.9,243.6 Z\" fill=\"#a8a8a8\" stroke=\"#111111\" stroke-width=\"1\"/>\n<text x=\"272\" y=\"224\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">135°</text>\n<text x=\"175\" y=\"215\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">73 cm</text>\n<text x=\"445\" y=\"95\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">86 cm</text>\n<text x=\"392\" y=\"455\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">90 cm</text>\n<text x=\"320\" y=\"12\" fill=\"#111111\" font-size=\"18\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">A</text>\n<text x=\"310\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">B</text>\n<text x=\"610\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">C</text>\n<text x=\"175\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">D</text>\n<text x=\"610\" y=\"438\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">E</text>\n<circle cx=\"320\" cy=\"26\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"320\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"185\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"430\" r=\"3\" fill=\"#111111\"/>\n</svg>",
+    "svg": "<svg viewBox=\"145 0 490 470\" xmlns=\"http://www.w3.org/2000/svg\">\n<rect x=\"145\" y=\"0\" width=\"490\" height=\"470\" fill=\"#ffffff\"/>\n<path d=\"M320,220 L600,220 L595.514,302.201 L237.799,302.201 Z\" fill=\"none\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"23.942\" x2=\"320\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"23.942\" x2=\"600\" y2=\"220\" stroke=\"#111111\" stroke-width=\"2\"/>\n<line x1=\"320\" y1=\"23.942\" x2=\"237.799\" y2=\"302.201\" stroke=\"#111111\" stroke-width=\"2\"/>\n<path d=\"M320,43.942 A20,20 0 0,0 336.383,35.414\" fill=\"none\" stroke=\"#111111\" stroke-width=\"1.5\"/>\n<text x=\"350\" y=\"57.942\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">55°</text>\n<rect x=\"320\" y=\"208\" width=\"12\" height=\"12\" fill=\"#111111\"/>\n<path d=\"M320,220 L320.0,192.0 A28,28 0 0,0 300.201,239.799 Z\" fill=\"#a8a8a8\" stroke=\"#111111\" stroke-width=\"1\"/>\n<text x=\"272\" y=\"224\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">135°</text>\n<text x=\"228\" y=\"162\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">73 cm</text>\n<text x=\"445\" y=\"95\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">86 cm</text>\n<text x=\"417\" y=\"330\" fill=\"#111111\" font-size=\"13\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">90 cm</text>\n<text x=\"320\" y=\"12\" fill=\"#111111\" font-size=\"18\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"middle\">A</text>\n<text x=\"310\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">B</text>\n<text x=\"610\" y=\"228\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">C</text>\n<text x=\"228.799\" y=\"310.201\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"end\">D</text>\n<text x=\"604.514\" y=\"310.201\" fill=\"#111111\" font-size=\"16\" font-family=\"Arial, Helvetica, sans-serif\" text-anchor=\"start\">E</text>\n<circle cx=\"320\" cy=\"23.942\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"320\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"600\" cy=\"220\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"237.799\" cy=\"302.201\" r=\"3\" fill=\"#111111\"/>\n<circle cx=\"595.514\" cy=\"302.201\" r=\"3\" fill=\"#111111\"/>\n</svg>",
     "description": {
       "en": "Composite figure with right triangle ABC at the top right, obtuse triangle ABD at the top left, and trapezoid BCED below. B is the shared hub; angle ABC = 90° at B, AC = 86 cm is the hypotenuse, angle BAC = 55° (not 35°), and angle ABD = 135°. AD = 73 cm and DE = 90 cm. In trapezoid BCED, DE and BC are the parallel bases. The source marks no right angle at CE; the marked angle at B determines the perpendicular height as the component of BD normal to the bases.",
       "fr": "Figure composée avec un triangle rectangle ABC en haut à droite, un triangle obtus ABD en haut à gauche et un trapèze BCED en dessous. B est le nœud central; l'angle ABC = 90° en B, AC = 86 cm est l'hypoténuse, l'angle BAC = 55° (pas 35°) et l'angle ABD = 135°. AD = 73 cm et DE = 90 cm. Dans le trapèze BCED, DE et BC sont les bases parallèles. La source ne marque aucun angle droit en CE; l’angle marqué en B détermine la hauteur perpendiculaire comme la composante de BD normale aux bases."
@@ -454,7 +510,14 @@
       "numeric_validation": {
         "expected": 70.45,
         "tolerance": 0.5,
-        "required_keywords": { "en": ["BC"], "fr": ["BC"] },
+        "required_keywords": {
+          "en": [
+            "BC"
+          ],
+          "fr": [
+            "BC"
+          ]
+        },
         "feedback_if_wrong": "BC = 86 × sin(55°) ≈ 70.45 cm.",
         "reject_bands": [
           {
@@ -546,7 +609,14 @@
       "numeric_validation": {
         "expected": 49.33,
         "tolerance": 0.5,
-        "required_keywords": { "en": ["AB"], "fr": ["AB"] },
+        "required_keywords": {
+          "en": [
+            "AB"
+          ],
+          "fr": [
+            "AB"
+          ]
+        },
         "feedback_if_wrong": "AB = 86 × cos(55°) ≈ 49.33 cm."
       },
       "formula_explanation": {
@@ -640,8 +710,8 @@
         }
       },
       "formula_explanation": {
-        "en": "sin(D)/49.33 = sin(135°)/73",
-        "fr": "sin(D)/49,33 = sin(135°)/73"
+        "en": "Angle D comes directly from the sine law, without solving the cosine-law quadratic: AD = 73 is opposite 135°, and AB is opposite D. So sin(D)/AB = sin(135°)/73. Use the AB value from triangle ABC, then take inverse sine to obtain D.",
+        "fr": "L’angle D vient directement de la loi des sinus, sans résoudre l’équation quadratique de la loi des cosinus : AD = 73 est opposé à 135°, et AB est opposé à D. Donc sin(D)/AB = sin(135°)/73. Utilise la valeur de AB trouvée dans le triangle ABC, puis applique le sinus inverse pour obtenir D."
       },
       "recovery_scaffold": {
         "en": "Checkpoint: in triangle ABD, side AB is opposite angle D, and side AD = 73 is opposite the 135° angle. Write the sine-law proportion that pairs those two sides and angles.",
@@ -666,9 +736,11 @@
           "0,4775",
           "0,4777",
           "0,4778",
+          "sin(D) = 0.4778",
           "0,478",
           "sin(D) = 0,477",
-          "sin(D) ≈ 0,478"
+          "sin(D) ≈ 0,478",
+          "sin(D) ≈ 0.478"
         ]
       },
       "depends_on": [
@@ -680,8 +752,30 @@
         "expected": 0.4778,
         "tolerance": 0.005,
         "required_keywords": {
-          "en": ["sin(D)", "sin D", "sin(ADB)", "sin ADB", "sin(∠ADB)", "sin ∠ADB", "sin(BDA)", "sin BDA", "sin(∠BDA)", "sin ∠BDA"],
-          "fr": ["sin(D)", "sin D", "sin(ADB)", "sin ADB", "sin(∠ADB)", "sin ∠ADB", "sin(BDA)", "sin BDA", "sin(∠BDA)", "sin ∠BDA"]
+          "en": [
+            "sin(D)",
+            "sin D",
+            "sin(ADB)",
+            "sin ADB",
+            "sin(∠ADB)",
+            "sin ∠ADB",
+            "sin(BDA)",
+            "sin BDA",
+            "sin(∠BDA)",
+            "sin ∠BDA"
+          ],
+          "fr": [
+            "sin(D)",
+            "sin D",
+            "sin(ADB)",
+            "sin ADB",
+            "sin(∠ADB)",
+            "sin ∠ADB",
+            "sin(BDA)",
+            "sin BDA",
+            "sin(∠BDA)",
+            "sin ∠BDA"
+          ]
         },
         "feedback_if_wrong": "Use the sine law with AB opposite angle D and AD = 73 opposite 135°: sin(D) = 49.33 × sin(135°) ÷ 73 ≈ 0.478.",
         "reject_bands": [
@@ -874,12 +968,39 @@
       },
       "prompt_boundary": {
         "blocked_terms": {
-          "en": ["BD", "angle A"],
-          "fr": ["BD", "angle A"]
+          "en": [
+            "BD",
+            "angle A"
+          ],
+          "fr": [
+            "BD",
+            "angle A"
+          ]
         },
         "required_term_groups": {
-          "en": [["D", "angle D"], ["inverse sine", "inverse-sine", "arcsin", "sin^-1"]],
-          "fr": [["D", "angle D"], ["sinus inverse", "arcsin", "sin^-1"]]
+          "en": [
+            [
+              "D",
+              "angle D"
+            ],
+            [
+              "inverse sine",
+              "inverse-sine",
+              "arcsin",
+              "sin^-1"
+            ]
+          ],
+          "fr": [
+            [
+              "D",
+              "angle D"
+            ],
+            [
+              "sinus inverse",
+              "arcsin",
+              "sin^-1"
+            ]
+          ]
         }
       }
     },
@@ -972,14 +1093,54 @@
           "fr": "Cela utilise l'angle B comme s'il était entre AB et AD. Dans ce triangle, AD est opposé à l'angle B, donc utilise la loi des sinus : d'abord A = 180 - 135 - 28,54, puis BD/sin(A) = 73/sin(135°)."
         },
         "BD^2 = AB^2 + AD^2": {
-          "en": "Cosine law with AB and AD would require the included angle between those two sides. Angle B is opposite AD, so this setup does not find BD here. Use the sine law after finding angle A.",
-          "fr": "La loi des cosinus avec AB et AD exigerait l'angle compris entre ces deux côtés. L'angle B est opposé à AD, donc cette démarche ne trouve pas BD ici. Utilise la loi des sinus après avoir trouvé l'angle A."
+          "en": "Here 73 cm is AD. That cosine-law substitution treats 135° as the angle between AB and AD, but angle ABD is between AB and BD; AD is opposite it. The correct cosine-law equation is AD² = AB² + BD² − 2 × AB × BD × cos(135°), which must be solved for BD, or use the sine law after finding angle A. The expression BD² = AB² + AD² − 2 × AB × AD × cos(135°) pairs the wrong sides.",
+          "fr": "Ici, 73 cm correspond à AD. Cette substitution dans la loi des cosinus traite 135° comme l'angle entre AB et AD, mais l'angle ABD est entre AB et BD; AD lui est opposé. L'équation correcte est AD² = AB² + BD² − 2 × AB × BD × cos(135°), qu'il faut résoudre pour BD, ou utiliser la loi des sinus après avoir trouvé l'angle A. L'expression BD² = AB² + AD² − 2 × AB × AD × cos(135°) associe les mauvais côtés."
         },
         "cos(angle B)": {
           "en": "Angle B is not the included angle between AB and AD. Since AD is opposite angle B, continue with the sine law to find BD.",
           "fr": "L'angle B n'est pas l'angle compris entre AB et AD. Comme AD est opposé à l'angle B, continue avec la loi des sinus pour trouver BD."
         }
       },
+      "misconception_triggers": {
+        "BD^2 = AB^2 + AD^2": {
+          "en": [
+            "Law of Cosines on triangle ABD with sides AB, AD and included angle 135",
+            "Law of Cosines on triangle ABD with sides AB and AD and included angle 135",
+            "Law of Cosines using AB and AD with angle ABD as the included angle",
+            "the 135 degree angle is included between AB and AD",
+            "BD² = AB² + 73²",
+            "BD² = AB² + 73² − 2 × AB × 73 × cos(135°)",
+            "BD² = AB² + 73² + AB × 73 × √2"
+          ],
+          "fr": [
+            "loi des cosinus dans le triangle ABD avec les côtés AB et AD et l'angle compris de 135",
+            "loi des cosinus avec AB et AD et l'angle ABD comme angle compris",
+            "l'angle de 135 degrés est compris entre AB et AD",
+            "BD² = AB² + 73²",
+            "BD² = AB² + 73² − 2 × AB × 73 × cos(135°)",
+            "BD² = AB² + 73² + AB × 73 × √2"
+          ]
+        }
+      },
+      "misconception_math": [
+        {
+          "key": "BD^2 = AB^2 + AD^2",
+          "type": "cosine_law_side_roles",
+          "triangle": "ABD",
+          "included_angle_vertex": "B",
+          "included_angle_degrees": 135,
+          "side_aliases": {
+            "AB": [
+              "86 cos 55",
+              "49.33"
+            ],
+            "AD": [
+              "73"
+            ],
+            "BD": []
+          }
+        }
+      ],
       "formula_explanation": {
         "en": "A = 16.46°\nBD/sin(16.46°) = 73/sin(135°)\nBD ≈ 29.25 cm",
         "fr": "A = 16,46°\nBD/sin(16,46°) = 73/sin(135°)\nBD ≈ 29,25 cm"
@@ -990,12 +1151,34 @@
       },
       "prompt_boundary": {
         "blocked_terms": {
-          "en": ["inverse sine", "arcsin"],
-          "fr": ["sinus inverse", "arcsin"]
+          "en": [
+            "inverse sine",
+            "arcsin"
+          ],
+          "fr": [
+            "sinus inverse",
+            "arcsin"
+          ]
         },
         "required_term_groups": {
-          "en": [["BD"], ["angle A", "sine law"]],
-          "fr": [["BD"], ["angle A", "loi des sinus"]]
+          "en": [
+            [
+              "BD"
+            ],
+            [
+              "angle A",
+              "sine law"
+            ]
+          ],
+          "fr": [
+            [
+              "BD"
+            ],
+            [
+              "angle A",
+              "loi des sinus"
+            ]
+          ]
         }
       }
     },
@@ -1046,8 +1229,16 @@
         "expected": 20.68,
         "tolerance": 0.3,
         "required_keywords": {
-          "en": ["height", "trapezoid height", "h"],
-          "fr": ["hauteur", "hauteur du trapèze", "h"]
+          "en": [
+            "height",
+            "trapezoid height",
+            "h"
+          ],
+          "fr": [
+            "hauteur",
+            "hauteur du trapèze",
+            "h"
+          ]
         },
         "feedback_if_wrong": "AB is perpendicular to the parallel bases, and angle ABD = 135°, so BD makes a 45° acute angle with the bases. Therefore sin(45°) = h/BD and h = 29.25 × sin(45°) ≈ 20.68 cm."
       },
@@ -1168,10 +1359,19 @@
       "numeric_validation": {
         "expected": 1659.15,
         "tolerance": 10,
-        "continuation_aliases": ["A"],
+        "continuation_aliases": [
+          "A"
+        ],
         "required_keywords": {
-          "en": ["area", "area of trapezoid BCED"],
-          "fr": ["aire", "aire du trapèze BCED"]
+          "en": [
+            "area",
+            "area of trapezoid BCED",
+            "trapezoid area"
+          ],
+          "fr": [
+            "aire",
+            "aire du trapèze BCED"
+          ]
         },
         "feedback_if_wrong": "From the marked geometry, h = BD × sin(45°) ≈ 20.68 cm. Using unrounded BC and h, Area = (70.4471 + 90) × 20.6815 / 2 ≈ 1659.15 cm²."
       },

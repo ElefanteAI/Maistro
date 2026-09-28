@@ -21,6 +21,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve, relative, isAbsolute } from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
 import { summarizeModelRun } from '../lib/local-model-benchmark.js';
@@ -63,6 +64,12 @@ for (const key of ['base_url', 'reasoning_effort', 'tutor_profile', 'locale']) {
   assert.ok(c.inference_settings[key], `inference_settings.${key} is required`);
 }
 ok(`inference settings pinned (reasoning_effort=${c.inference_settings.reasoning_effort}, locale=${c.inference_settings.locale})`);
+const localProvider = readJson('data/providers/llm.json').providers.find(provider => provider.id === 'ollama');
+assert.equal(localProvider?.request?.reasoning_effort_env, c.inference_settings.reasoning_effort_env,
+  'installed local provider must read the candidate reasoning setting');
+assert.equal(localProvider?.request?.reasoning_effort_default, c.inference_settings.reasoning_effort,
+  'installed local default must match the pinned candidate; otherwise Gemma4 may exhaust visible tokens in reasoning');
+ok('installed local request defaults match the pinned candidate reasoning policy');
 
 // 3. The behavioral scope is a frozen, reproducible 24-question sample of the
 // 47-question English bank. Anchors are a regression stratum within the sample.
@@ -195,10 +202,28 @@ function verifiedArtifacts(currentRuntime) {
       || interactions !== q.interactions || doc.results?.length !== interactions) {
       problems.push('interaction count does not match preserved results/qualification');
     }
+    if (doc.results?.some(row => row.generation_runtime_sha256 !== currentRuntime
+      || row.assessment_runtime_sha256 !== currentRuntime)) {
+      problems.push('one or more interactions were generated or assessed under another runtime');
+    }
     const resultIds = doc.results?.map(row => row.id) || [];
+    const corpusById = new Map(corpusRows.map(row => [row.id, row]));
+    const exactCorpusRows = Array.isArray(doc.results) && doc.results.length === corpusRows.length
+      && doc.results.every(result => {
+        const source = corpusById.get(result.id);
+        return source
+          && result.scenario_id === source.scenario_id
+          && result.category === source.category
+          && result.cartridge_id === source.cartridge_id
+          && result.locale === source.locale
+          && result.message === source.message
+          && isDeepStrictEqual(result.expected, source.expected)
+          && result.pre_active_step_id === source.active_concept_id;
+      });
     if (new Set(resultIds).size !== q.expected_interactions
       || doc.results?.some(row => row.locale !== 'en')
-      || !corpusRows.every(row => resultIds.includes(row.id))) problems.push('artifact results are not the exact English corpus rows');
+      || !corpusRows.every(row => resultIds.includes(row.id))
+      || !exactCorpusRows) problems.push('artifact results are not the exact English corpus rows');
     const recomputed = summarizeModelRun({ corpus, results: doc.results || [], profile: q.profile });
     if (!recomputed.core_gate.pass) problems.push(`artifact results fail current core gate: ${recomputed.core_gate.issues.join(', ')}`);
     if (doc.summary?.qualification_profile !== q.profile

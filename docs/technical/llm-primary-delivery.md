@@ -1,17 +1,17 @@
 # LLM-Primary Student Delivery
 
 > **Question answered:** Which decisions belong to deterministic tutoring logic and which language may the LLM generate?
-> **Status:** shipped 2026-06-26 (student plane default)  
+> **Scope:** Current source delivery contract; historical LLM-primary and experimental paths are distinguished below.
 > **Authority:** Canonical detailed contract for shipped LLM-primary delivery; [architecture.md](architecture.md) owns the product overview. Archived forensics remain historical evidence only.
 > **Owner modules:** `lib/llm-primary-policy.js`, `lib/pedagogy-contract.js`, `lib/session-orchestrator.js`, `lib/tutor-prompt.js`, `lib/tutor-profile.js`, `lib/scaffold-escalation.js`
 
 ## Goal
 
-The shipped baseline runs student tutoring **primarily on a configured local Ollama model**, bounded by a structured system prompt and server validation. A prompt alone does not prove responsiveness or prevent repetition. The active candidate can use a different source-selected delivery path; read [current work](../development/current-work.md) for its configuration and qualification state, rather than restoring a historical default from this contract.
+Current source uses **bank-wide source-selected teaching** by default. The configured local model chooses eligible cartridge-authored support and the server renders its exact text; a sole eligible choice may need no model call. When selection cannot supply relevant support, bounded generation or recovery can apply. Safe selection does not establish responsiveness. Read [current work](../development/current-work.md) for the exact packaged candidate and qualification.
 
-This file owns the shipped contract. Historical rationale is archived and cannot override it. Routing alone does not fix tutoring; neither do cartridge script dumps. **Preconceived cartridge scripts are rare fallback only** — misconceptions, affect, mastery close, wrong MC pick, opening, guard reject, engagement, and LLM-unavailable degrade paths.
+This file owns delivery mechanics; [cartridges.md](cartridges.md#source-selected-teaching-and-optional-verified-solution-routes) owns authored-support declarations. Selection creates no learner evidence. The earlier prose-generation baseline used authored scripts primarily for fallback; that historical rule must not disable the current default.
 
-`MAESTRO_LLM_PRIMARY=false` restores the prior scaffold-first model (`progress_ack`, `micro_gap`, `idle_scaffold`, proportion templates).
+`MAESTRO_LLM_PRIMARY=false` changes the underlying legacy route policy (`progress_ack`, `micro_gap`, `idle_scaffold`, proportion templates); it does not disable bank-wide authored selection where eligible.
 
 ## Current model authority
 
@@ -29,7 +29,7 @@ Visible-reply cleanup must preserve ordinary parenthesized formula operands and 
 
 The local model is not the owner of the problem, concept order, active step, hint tier, completion state, source facts, or configured mathematical validators. The server rebuilds those constraints for every turn and validates the visible reply before emission.
 
-The model has one role: generate the normal student-facing Socratic response from the bounded tutor prompt. The phase orchestrator evaluates and applies student evidence before generation, so every concept transition is server-authorized. Model output cannot light a concept or create pending evidence.
+The model selects eligible source-authored teaching or generates bounded language when the applicable path calls for it. The orchestrator evaluates and applies student evidence before delivery; every concept transition is server-authorized. Model output cannot light a concept or create pending evidence.
 
 The reply sanitizer still removes any accidental legacy `concept_eval` block before guard validation and emission. This is defensive cleanup only; the block is never parsed as evidence.
 
@@ -73,7 +73,7 @@ Supported named arithmetic claims normalize spoken EN/FR operators and numeric r
 
 Declared multi-quantity concepts can retain answers to closed named-component questions through the existing private task receipt. The source declaration and visible original question are rechecked during historical recovery; copying a bound answer does not establish learning. Generic labels reused by another concept belong to the active task rather than every matching label in the cartridge. Numerical hypotheses are not adopted results; independently closed assertions remain eligible. Evidence and numeric disclosure use the same EN/FR number-word assessment view for bounded safe integers, signs, decimal tails and explicit fractions. Unsupported complete numerical spans cannot contribute an expected prefix; unsupported adopted tutor results request digit/symbol notation through ordinary guarded repair. Original conversation text remains unchanged. This is bounded parsing, not general natural-language mathematical understanding; current qualification gaps are recorded in [current work](../development/current-work.md).
 
-The committed Ollama default for new installs is `gemma3n:e2b`. Existing `.env` files keep their configured `OLLAMA_MODEL`, so upgrading does not silently download or switch a model. `llama3.1:8b` remains a supported override; the local `qwen3.5:9b` development override is not a product recommendation.
+Current provider defaults and the Windows runtime manifest select `gemma4:e2b-it-qat`. Existing `.env` files preserve their configured `OLLAMA_MODEL`; `.env.example` retains a historical Gemma3n source-install baseline. Follow the [installation guide](../user/installation.md) for explicit model migration. Configuration alone is not qualification: metadata belongs to `data/providers/llm.json` and current evidence to [current work](../development/current-work.md).
 
 Candidate comparisons use the same MAESTRO tutoring-turn corpus. The original comparison set was:
 
@@ -194,14 +194,14 @@ Historical v6.10.2 desktop evidence is preserved at `data/benchmarks/release-evi
 |--------|--------|
 | `MAESTRO_LLM_PRIMARY=true` (default in `.env.example`) | LLM-primary on all planes that opt in |
 | `MAESTRO_LLM_PRIMARY` unset + `X-Maestro-Response-Plane: student` | LLM-primary on partner/student UI |
-| `MAESTRO_LLM_PRIMARY=false` | Legacy cartridge-first routing |
+| `MAESTRO_LLM_PRIMARY=false` | Legacy route policy; eligible bank-wide authored selection still applies |
 | `X-Maestro-Tutor-Profile: production` header | Explicit DeepSeek (overrides local default) |
 | `MAESTRO_TUTOR_PROFILE=production` in `.env` | DeepSeek for **non-student** planes only; student plane still uses `local` when LLM-primary |
 
 **Tutor profile resolution** (`lib/tutor-profile.js`):
 
 1. Request header `x-maestro-tutor-profile` if valid
-2. Else if `isLlmPrimaryDelivery(req)` → `local` (configured Ollama model; `gemma3n:e2b` on new installs)
+2. Else if `isLlmPrimaryDelivery(req)` → `local` (configured Ollama model; provider/installer defaults belong to their manifests)
 3. Else `MAESTRO_TUTOR_PROFILE` env
 4. Else `test`
 
@@ -209,7 +209,7 @@ Historical v6.10.2 desktop evidence is preserved at `data/benchmarks/release-evi
 
 ## Routing matrix (phase orchestrator)
 
-`resolvePedagogyRoute()` in `lib/pedagogy-contract.js` is the single source for delivery route **after** graph apply.
+`resolvePedagogyRoute()` in `lib/pedagogy-contract.js` chooses the underlying route after graph apply. The following tables describe that route policy, not a guarantee of free-text generation: the orchestrator's eligible source-selection path can render authored teaching for those turns. Inspect `pedagogy_source` as well as provider `mode`.
 
 ### LLM-primary ON (student plane)
 
@@ -222,7 +222,7 @@ Historical v6.10.2 desktop evidence is preserved at `data/benchmarks/release-evi
 | Incorrect numeric result or source-backed numeric subtask | `tutor_llm` with incorrect-attempt context | Configured Ollama model |
 | Other authored misconception (active step) | `interceptor` → cartridge | Rare |
 | Affect (distress, quit, epistemic) | pre-LLM affect path | Rare |
-| Mastery (all steps LIT) | `mastery_close` cartridge; declarative close with no follow-up question | Rare |
+| Verified completion, with no open concern | Graph or declared-route close; unperformed methods stay unassessed | Bounded |
 | Wrong MC polynomial pick | `mc_wrong_pick` cartridge | Rare |
 | LLM unavailable / guard reject / repeat limit | `local-fallback` cartridge | Degrade |
 
@@ -249,17 +249,19 @@ The local-model system prompt includes:
 - **One coherent teaching action** — a compact representation is allowed; no competing tasks or full recap
 - Diagram facts, leakage guardrails, stuck/frustrated signals (unchanged)
 
-Recovery scaffold text is passed as “rephrase, do not quote” — never dumped verbatim.
+The prose-generation prompt treats recovery scaffold text as a reference to rephrase. Source selection intentionally renders its eligible authored response unchanged; these are distinct delivery contracts.
 
 ---
 
 ## Cartridge short-circuit gate (`lib/session-orchestrator.js`)
 
-When LLM-primary is on, the orchestrator **skips** cartridge short-circuits unless `cartridgeFallbackAllowed(req, reason)`:
+The orchestrator skips older cartridge short-circuits when authored selection owns the turn, the underlying route is `tutor_llm`, or LLM-primary policy requires generation:
 
 ```js
 skipCartridgeShortCircuit =
-  pedagogyRoute.route === 'tutor_llm'
+  (authoredSelectionDelivery && pedagogyRoute.route !== 'interceptor')
+  || pedagogyRoute.route === 'tutor_llm'
+  || (llmPrimary && ['numeric_mismatch', 'source_subtask_mismatch'].includes(turnContext.attempt?.kind))
   || (llmPrimary && !cartridgeFallbackAllowed(req, pedagogyRoute.reason));
 ```
 
@@ -287,7 +289,7 @@ Post-advance interceptors can still emit authored **misconception** cartridge re
 | `node scripts/verify-tutor-claim-guard.js` | Tutor output guard (unchanged) |
 | `npm run verify:model-local-runtime` | New-install Gemma default reaches a real isolated OpenAI-compatible endpoint |
 | `npm run verify:model-local-install` | Clean installs select Gemma while existing `OLLAMA_MODEL` overrides remain preserved |
-| Live probe | Partner UI `?partner=1&q=s4q17` — inspect turn `mode` (`ollama` vs `local-fallback`) and `pedagogy_source` (`validated_llm` vs `cartridge`) |
+| Live probe | Use only the candidate and source-cleared activity admitted by current work. Inspect both `mode` and `pedagogy_source` (including `authored_selection`); provider identity alone does not prove free-text generation or teaching acceptance |
 
 **Release bar:** browser sign-off on exemplar sessions (INC registry) — not claimed GREEN by unit gates alone.
 

@@ -23,7 +23,9 @@ export const REPO_ROOT = resolve(SCRIPT_DIR, '..');
 
 export const HERMES = process.env.HERMES_EXE
   || 'C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe';
+export const HERMES_PROVIDER = 'nous';
 export const HERMES_MODEL = 'upstage/solar-pro4:free';
+export const MAX_HERMES_TURNS = 14;
 export const BASE = process.env.MAESTRO_URL || 'http://127.0.0.1:3011';
 export const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 
@@ -72,6 +74,15 @@ abandon it after a concrete explanation or counterexample shows why it fails. Do
 // Test-actor configuration, never input to MAESTRO's tutor or evidence engine.
 // Reuse only the observed wrong belief, not the source turn's solution/option.
 export const PERSONA_SCENARIOS = Object.freeze({
+  s3q15: {
+    misconception: {
+      id: 'correct-route-plus-open-remaining-time-question-v1',
+      source: 'data/benchmarks/lessons/s3q15_misconception_2026-09-25T19-32-47-361Z.json',
+      source_turn: 4,
+      belief: 'the water-left calculation gives 1494 hours, but dividing the total duration by the elapsed interval may give a different remaining-time answer',
+      behavior: 'Open by showing your own water-left calculation and asking whether your different total-duration/elapsed-time ratio is a valid way to find the remaining time. The tutor must answer both the correct work and the question. Then react naturally to the answer: ask one genuine follow-up only if needed, or continue if the distinction is clear. Do not follow a fixed multi-turn script or pretend to be confused after a clear answer.',
+    },
+  },
   s4q17: {
     misconception: {
       id: 'perpendicular-without-spanning-bases-v1',
@@ -233,6 +244,18 @@ export function acquireHermesRunLock(lockPath = resolve(REPO_ROOT, 'data/benchma
 }
 
 export function loadCandidatePin(readFile = readFileSync) {
+  if (process.env.MAESTRO_DEV_TUTOR_PIN) {
+    const file = repositoryFile(process.env.MAESTRO_DEV_TUTOR_PIN, 'MAESTRO_DEV_TUTOR_PIN');
+    const raw = readFile(file, 'utf8');
+    const dev = JSON.parse(raw);
+    if (dev.schema !== 'maestro-development-tutor-v1' || dev.provider !== 'hermes_dev'
+      || dev.model !== 'upstage/solar-pro4:free' || dev.remote_service !== 'nous'
+      || dev.tutor_profile !== 'development' || dev.qualification !== false || dev.locale !== 'en') {
+      throw new Error('Invalid diagnostic-only development tutor pin');
+    }
+    return { ...dev, mode: 'remote_development', source_path: relative(REPO_ROOT, file), source_sha256: sha256(raw),
+      model_digest: null, reasoning_effort: 'provider_default', scope: {} };
+  }
   const candidatePath = resolveRepoPath('data/benchmarks/demo-candidate.json');
   const parsed = JSON.parse(readFile(candidatePath, 'utf8'));
   const candidate = parsed?.candidate || {};
@@ -272,13 +295,25 @@ function stripAnsi(text) {
   return String(text ?? '').replace(/\u001b\[[0-9;]*m/g, '');
 }
 
-/** Run one isolated Hermes completion and preserve raw process evidence. */
+/** Run one isolated, tool-free Nous completion and preserve raw process evidence. */
 export function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   const spawnSync = deps.spawnSync || nodeSpawnSync;
   const clock = deps.clock || Date.now;
   const executable = deps.hermesExecutable || HERMES;
   const model = deps.hermesModel || HERMES_MODEL;
-  const args = ['-z', prompt, '-m', model, '--ignore-rules', '--cli', 'chat'];
+  // The public problem and conversation are sent only to the explicitly selected
+  // free Nous model. Safe mode removes user-configured fallback providers, and
+  // an explicit empty toolset prevents the external student actor from accessing
+  // files, web, memory, or other services.
+  const args = [
+    '-z', prompt,
+    '-m', model,
+    '--provider', HERMES_PROVIDER,
+    '--reasoning', 'none',
+    '--safe-mode',
+    '--toolsets', '',
+    '--cli', 'chat',
+  ];
   const startedAt = iso(clock);
   const startedMs = clock();
   let result;
@@ -292,7 +327,15 @@ export function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
     const finishedAt = iso(clock);
     return {
       ok: false,
-      command: { executable, args: ['-z', '[PROMPT_REDACTED_FROM_COMMAND]', '-m', model, '--ignore-rules', '--cli', 'chat'] },
+      command: { executable, args: [
+        '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
+        '-m', model,
+        '--provider', HERMES_PROVIDER,
+        '--reasoning', 'none',
+        '--safe-mode',
+        '--toolsets', '',
+        '--cli', 'chat',
+      ] },
       started_at: startedAt,
       finished_at: finishedAt,
       duration_ms: Math.max(0, clock() - startedMs),
@@ -311,7 +354,15 @@ export function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   const ok = result.status === 0 && text.length > 0 && !result.error;
   return {
     ok,
-    command: { executable, args: ['-z', '[PROMPT_REDACTED_FROM_COMMAND]', '-m', model, '--ignore-rules', '--cli', 'chat'] },
+    command: { executable, args: [
+      '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
+      '-m', model,
+      '--provider', HERMES_PROVIDER,
+      '--reasoning', 'none',
+      '--safe-mode',
+      '--toolsets', '',
+      '--cli', 'chat',
+    ] },
     started_at: startedAt,
     finished_at: iso(clock),
     duration_ms: Math.max(0, clock() - startedMs),

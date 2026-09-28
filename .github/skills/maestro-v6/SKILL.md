@@ -10,9 +10,23 @@ description: 'Use when creating, editing, auditing, or debugging MAESTRO cartrid
 > **Loading model:** trigger-first (via skill file).
 > **Authority + Verify:** This file owns engineering rules. `AGENTS.md` is the mandatory entrypoint, `docs/README.md` owns routing, product contracts own shipped behavior, and `docs/development/current-work.md` owns active priorities. Guards: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`.
 
-Purpose: canonical rules for editing MAESTRO.
+Purpose: canonical, durable rules for editing MAESTRO. This file is not a live task plan: read `docs/development/current-work.md` for the active scope, evidence, and next action, then use only the sections relevant to the task. Historical failure patterns below are diagnostics to test when applicable, not a requirement to rerun every old case.
 
 This file owns rules and protocols. `README.md` owns orientation. `docs/` owns detailed reference material.
+
+## Loading by operation
+
+Use this file as a routed reference. Retrieve the sections relevant to the named operation; do not copy all historical failure rules into every task packet.
+
+| Operation | Sections to load |
+|---|---|
+| Documentation classification or repair | §1 “Current Repo Truth”; §3 ownership map and “Documentation ownership rules”; §9 “Documentation” checks |
+| Shared tutoring runtime change | §2; §3 affected shared behavioral invariants; §4 “Development-agent routing and interruption-safe work”; §7 affected engine rules |
+| Cartridge audit or edit | §4 “Cartridge work only — phases 0–6” and §6; §5 “SVG Protocol” only when a diagram is involved |
+| Installation or lifecycle change | §8 and the owning installation/validation runbook |
+| Release operation | `scripts/release/README.md`; current-work selects candidate scope and unresolved gates |
+
+The sections preserve their existing engineering requirements. Historical examples supply regression cases when the owning behavior is affected; they are not an instruction to activate every old workstream.
 
 ## 1. Current Repo Truth
 
@@ -83,7 +97,7 @@ Severity scale:
 | Bilingual EN/FR operation | `docs/developer/french-review.md` |
 | Release/version operation | `scripts/release/README.md` |
 
-Rules:
+### Documentation ownership rules
 
 - Do not duplicate protocol text across multiple docs.
 - Do not keep stale references to deleted entry points.
@@ -93,6 +107,9 @@ Rules:
 - Run `node scripts/verify-documentation-policy.js` after changing documentation routes, authority, indexes, generators, or status ownership.
 - When file structure changes, update the repository tree in `README.md`.
 - When a systemic rule changes, update this skill and the version history in the same change.
+
+### Shared behavioral invariants — load for the affected runtime capability
+
 - Student activity navigation is a safe, dynamic projection of cartridge metadata: discover levels, topics, and activities from the bank; never hardcode question IDs or invent a course/LMS schema. Keep provider controls, answer-bearing data, the full concept graph, and Tutor analytics outside Student View. **Review as tutor** requires valid Tutor authentication and is observation-only; a role selector must never bypass that boundary.
 - Session analytics are server-owned. UI panels may render `/api/start` and `/api/chat` analytics; a privacy-shaped student plane must refresh Tutor View through an authenticated, transcript-free session endpoint. Never invent learning-health metrics from browser-local counters.
 - Missing private analytics means unknown, not an empty session. Preserve unfinished work on resume; only explicit zero-turn/zero-progress evidence can authorize empty-session recycling. Snapshot event source IDs and turn ownership must survive privacy shaping. A misconception records observed difficulty, not supplied help; unavailable help records a system limitation, not student deficiency.
@@ -111,6 +128,7 @@ Rules:
 - A support turn must have one coherent teaching action: do not pair a smaller-task directive with a competing whole-goal scaffold. Explain the learner's requested idea before asking for another result.
 - Declared topic boundaries also govern modal instructions, independently of the chosen action verb. A completed-work preamble cannot authorize a new blocked task. Preserve explicit deferral and legitimate authored method explanation; test the full delivered reply, not only its question mark.
 - Relevant method discussion may include conversational framing and one closed immediate first-step follow-up without creating a graph checkpoint. Keep the remaining clauses under boundary checks; method permission must not absorb another task, a requested result, or an unrelated topic. Test independently varied positive and mixed-task negative replies.
+- Route-comparison intent may be expressed as a question or a clear request (“I’d like to know which sequence is cleaner”); do not require a question mark. A directly linked follow-up (“this order,” “the actual advantage”) may inherit comparison context from the immediately preceding clause. Keep that link bounded; retain negatives for generic “next step” and coordinate vocabulary so unrelated questions are not diverted. A selected route explanation is not proof of student mastery.
 - An authored learning-goal introduction may orient a grounded prerequisite task without requesting a downstream answer. Keep goal relevance, actual question scope and surrounding demands separate; permission requires a supported current task or matching method explanation. Test the saved full reply and arbitrary-topic EN/FR unrelated-goal/result-request negatives through the real API.
 - Internal-language guards target implementation identifiers and state, not ordinary mathematical vocabulary such as “concept.” Test the exact explanatory reply through the real delivery path; a safe fallback that omits the learner's requested definition is still failed teaching.
 - Bind concise answers to the complete task actually asked, not an authored substring or coincident whole-goal value. Freeze verified task ownership with the visible question and preserve scope through current, pending and historical evidence; keep private metadata out of model input. An unresolved task is not unrestricted evidence, and a smaller-task success is not whole-concept mastery. Preserve independently stated valid work.
@@ -158,18 +176,35 @@ Rules:
 - Carry adopted teaching intent across sentences. A closed relevant goal transition needs a focused current task, not a prescribed connector sentence. An adopted grouping criterion remains a claim when its operation moves to the next sentence; distinguish discussion/rejected ideas from adoption and prove a supported criterion through the actual selector type. A punctuation-only repair cannot remove the claim's ownership.
 - A complete spoken operand list and connected explicit calculation lines must use the existing source-composition owner. Separately conflicting answers are not a chain; already expanded source witnesses must not be reinterpreted as ambiguous subtotals. Verify signed/decimal provenance and the full delivered task-to-answer sequence before accepting a repair. Nominal goal framing still needs the same authored topic and focused-task boundary.
 
-## 4. Mandatory Audit Order
+## 4. Development execution and cartridge audit order
 
 ### Development-agent routing and interruption-safe work
 
-- Within the English demo lesson harness, Hermes acts only as the simulated student and records interactions; it must not review or assess teaching. Separately assigned, tool-isolated preparation jobs may extract supplied synthetic facts and source references, never decide correctness, readiness or acceptance. Verify extracted facts independently and keep preparation/solution material out of student contexts; do not reactivate hermes-assess. Astra owns acceptance with independent Codex/human criticism. Preserve historical Hermes reviews as superseded diagnostic evidence, not approval. Test the actual Student response plane; authenticated test insights are an additional flag, not a replacement response plane.
-- Use Astra as the direct lead for causal diagnosis, specifications, coupled implementation and acceptance. Delegate only a bounded package whose specification and verification cost less than direct completion; inspect decisive evidence yourself.
-- Project Codex settings live in `.codex/config.toml`; `.codex/agents/` explicitly selects Luna workers, Luna critics and optional Sol specialists. Do not insert Sol as a management layer. Explicitly supply model and effort when the host exposes only direct spawn overrides; never assume a role label prevents model inheritance. Workers must not redelegate.
+- The user-authorized fast-development design permits two isolated Hermes roles: synthetic student, and remote tutor inference behind MAESTRO's unchanged provider/teaching/validation pipeline. This is not a second autonomous tutor or permission to share answer material with the student. Verify tools, memory and context isolation. In final-local acceptance Hermes is only the student; the exact local tutor model and digest pinned in `data/benchmarks/demo-candidate.json` must supply tutor inference. Neither Hermes role reviews or approves teaching. Separately assigned factual-preparation jobs may extract synthetic facts, never decide correctness/readiness. Jev flags require independent review; do not reactivate hermes-assess. Test the actual Student response plane and authenticated Tutor evidence. Planned adapters or controls are not operative until verified; active tasks/status belong only to current-work.
+- For every feature/change, preserve baseline → read the owning documentation/source → state one hypothesis and transfer test → make one coherent change → test → adjudicate → document/checkpoint → next feature. Reuse unaffected evidence; do not repeat disproven approaches without new evidence. Model-provider swapping accelerates development but never substitutes remote evidence for the mandatory final gate on the pinned local candidate. Preserve schema-version policy and content hashes separately; a shared implementation fix must transfer across supported cartridge capabilities.
+- Use Sol as the default coordinator and integration owner. Use Luna for bounded evidence retrieval, routine implementation, focused checks and independent first-pass review; Sol handles coupled changes and verifies decisive evidence. Delegate only when specification plus review costs less than direct completion. Do not run every model for every task.
+- Project settings in .codex/config.toml select Sol/medium primary and Luna/medium default workers. The .codex/agents/ profiles select Luna/high critics, Sol/high specialists and an on-demand Astra/high read-only advisor. Explicitly supply model and effort for direct spawn overrides; verify actual host selection rather than assuming role names change the model. Report unavailable models; never silently replace routine workers with Astra. Workers must not redelegate.
+- Escalate a specific question to Astra for an unresolved cross-layer cause after two ineffective repairs, conflicting consequential acceptance evidence, or a necessary architecture/source-authority decision. Supply a compact evidence packet and expected decision; return execution to Sol/Luna afterward. Astra does not poll, narrate routine progress or repeat deterministic checks. A reviewer must not accept its own implementation.
+- Use Hermes to offload permitted synthetic lessons, isolated development-tutor inference and factual extraction through existing adapters. Use JEV for bounded structured triage/ranking of evidence worth review, recording inputs, outputs, observed usage and independently checked samples. Do not infer value from cheap calls; stop or narrow ineffective triage. JEV cannot certify mathematics, teaching or release. Neither service is launched merely to fill a role; current permissions/data restrictions remain binding, and final teaching qualification uses pinned local Gemma4.
+- Keep one integration owner, at most two spawned Codex workers under the current config and one live lesson/provider run unless separately justified and authorized. Parallelize only independent work with disjoint edits. Save actual model/effort and available usage per task; use deterministic reports without model-generated status summaries.
 - Every package needs a requirement ID, inputs, owning paths, permitted edits, observable acceptance check, artifact destination and stop condition. Reuse prior applicable proof before requesting another run. Return material contradictions to the lead rather than implementing around a broken specification.
 - Preserve usable findings, changes and evidence at each substantive milestone in existing canonical owners; `docs/development/current-work.md` holds accepted/rejected status and the exact next action. Do not wait for a final answer or create parallel checkpoint documents. Concurrent workers must have disjoint write scopes; only the lead edits shared current status.
 - Before changing behavior, record the observed failure, first violated invariant, shared owner and discriminating test. Use the cheapest sufficient verification before new inference. At each material finding, coherent implementation, verification or phase transition, update the canonical state, commit on the dedicated recovery branch, push and verify the remote SHA. A recovery checkpoint may contain explicitly unverified work; it is not a release. Preserve specifically referenced synthetic evidence and required diagnostic tooling in Git when needed for a fresh-session recovery, after a secret/privacy check; never bulk-add ordinary student sessions, credentials or models. Do not merge, publicly release or contact the partner without separate authorization.
 - Record observed usage and its scope. Account allowance is not task tokens or worker cost. Missing telemetry is unknown, not zero. No invented model percentages, universal stop thresholds or unmeasured economy claims. Standard service is the default; do not silently enable priority.
 - Configuration limits, model instructions and a tested host controller are different claims. Do not claim automatic quota admission, all-worker accounting, interruption persistence or recovery until the actual host integration passes interruption, worker-failure and simulated quota-refusal checks. No provider/model changes to MAESTRO itself follow from development-agent routing.
+
+### Durable-memory execution loop
+
+1. **Resume:** read current-work's delivery contract and resume checkpoint once; verify checkout/dirty changes, declared baseline, current processes/claims and the configured factory ledger. Resolve contradictions before dependent work. Missing records mean not recorded, not accepted; a copied checkpoint is not verified continuity.
+2. **Select:** choose the next dependency-ready release task from the existing factory. Map it to a requirement and a falsifiable done-when check. If a missing factory control prevents intake or safe execution, name the minimum bootstrap prerequisite in current-work, implement that only, then return to the release task. Do not invent completed ledger events for this bootstrap.
+3. **Execute:** bind the task packet to the relevant files/runtime, allowed changes, actor/data scope, reviewer and resource ceiling. Preserve authorization and claim before side effects. Make a coherent change; run the cheapest discriminating check, then required affected gates. A failed gate blocks dependent work while unrelated eligible work may continue.
+4. **Learn:** review decisive evidence against criteria; retain failure and uncertainty. After two ineffective repairs, revise the causal hypothesis before another similar attempt. Reuse accepted evidence unless changed dependencies, identities or contradictory observations invalidate it; never restart a campaign merely because a chat changed.
+5. **Checkpoint:** before reporting a milestone or handing off, persist task/attempt references, baseline, observed result and evidence, decisions/reasons, blockers, measured or unknown resources, and the next executable action in the existing owners. Report `Task ID | Action | Result/evidence | State | Resources | Drift | Next`. Only the integration owner updates shared status; no full-history copies to workers.
+6. **Continue:** advance to the next eligible task until the delivery contract is met or a precise external dependency prevents progress. Distinguish the assigned task's completion from factory commissioning and final release. Obtain only genuinely missing authority; documentation updates do not authorize new spending, data routing or publication. Reconcile uncertain calls before retrying after interruption.
+
+The delivery contract is stable; the checkpoint is replaced as work advances. Requirements and denominators change only through recorded user decisions, never because a milestone is difficult. Keep full conversations and same-session Tutor evidence in teaching review: honest partial learning can be useful, while fabricated mastery, wrong mathematics and unresolved system loops remain defects.
+
+### Cartridge work only — phases 0–6
 
 Run cartridge work in this order.
 
@@ -190,7 +225,7 @@ Verify against source:
 
 If any of these do not match source, stop and mark the issue `CRITICAL`.
 
-If the source question, source solution, and exact math disagree, document the conflict in `docs/debug/` and do not tune evidence keywords, simulator prompts, or final-answer validation to hide the conflict.
+If the source question, source solution, and exact math disagree, record the active conflict and stop condition in `docs/development/current-work.md`, route it through FC-00 in `docs/debug/delivery-failure-classes.md`, and link any detailed dated adjudication under `docs/archive/adjudications/`. Do not create a per-question active debug log or tune evidence keywords, simulator prompts, or final-answer validation to hide the conflict.
 
 ### Phase 1 — Content Integrity
 
@@ -263,15 +298,17 @@ If the question has a diagram, apply the SVG protocol in Section 5.
 
 ### Phase 5 — Simulator Gate
 
-Do not mark a substantial tutoring change complete until the simulator passes.
+Do not mark a substantial tutoring change complete until the verification gate named by `docs/development/current-work.md` passes. For cartridge work, the simulator command below is the normal focused check when that gate applies; it is not a universal preview or release requirement.
 
-Required command:
+Default focused simulator command:
 
 ```bash
 node student-engine/run.js -p all -q <id> --save --quiet
 ```
 
 `-p all` intentionally means the canonical focused proof for one changed or suspect cartridge. Use expanded, failure-mode, stress, or repeated-trial simulator matrices only when an identified risk requires them.
+
+For an explicitly scoped expert preview, follow its frozen cases and personas in `current-work.md`; do not expand to every simulator persona or treat a Hermes lesson as simulator evidence (or vice versa) unless that active task requires it. The exact pinned local-model check remains a distinct gate when the active preview plan requires it.
 
 Cost and scope gate:
 - Per-question `-p all -q <id>` is the normal proof for a changed or suspect cartridge.
@@ -399,6 +436,7 @@ Banned verification patterns:
 - Before granting current or deferred final-answer evidence, retain whole-turn choice adoption alongside any task projection. A shortened fragment must not override an explicitly adopted contradictory answer; preserve separately correct mathematics and legitimate wrong-to-correct revisions. Old provenance-free pending flags require a separate migration decision, not a claim of retrospective validation.
 - Internal topic-name matching may prioritize a direct clarification, but must not hide all other guard-safe authored explanations from the model. A confidently asserted misconception may be classified as productive rather than support-seeking; eligibility cannot require the learner to ask for help. Prove candidate availability and actual selection separately; neither grants learning evidence. A correct final answer can coexist with a substantive unresolved question, even after an earlier confirmation request.
 - Source-selected teaching is the bank-wide default, not a per-question pilot opt-in. Sampling bounds live verification only. New cartridges use the same contract without an enable flag; reuse source-authored support under unchanged mathematical/disclosure guards and test held-out questions. Existing alternative-solution declarations remain capability-specific data, not a separate delivery engine.
+- Route-comparison selection must bind the named technique and comparison/necessity cue to the same explicit question. Generic words such as “step,” a coordinate label such as “y-coordinate,” or “need to” alone are not evidence that the learner is comparing solution methods. Preserve short follow-up questions only when they explicitly refer back to a nearby named-method comparison; test both the false-route negative and a valid comparison.
 
 - In authored-selection delivery, source-check student-facing support and render it unchanged after strict catalog selection. Never treat internal teacher instructions as student copy or expose unearned route results. Fewer hallucinations alone do not prove responsive teaching: verify the actual learner concern, valid alternatives and same-session Tutor report.
 
@@ -406,16 +444,18 @@ Banned verification patterns:
 
 - A method name is not a demonstrated mathematical relationship. Keep declaration/keyword compatibility explicit and preserve valid verbal and evaluated-form witnesses when narrowing false credit. A working-pair declaration is not an exhaustive list of geometric facts: an undeclared additional relation is not wrong by absence. Test declared contradictions and separately valid context rather than obeying an unsupported reviewer verdict.
 
-- When a calculation service owns mathematical output, render its executed expressions unchanged. Bind actions to declared quantity relationships and earned availability, not model-supplied replacement values. Validate the map against existing evidence owners. A free language-only paraphrase was observed to turn a checked fraction rule into incorrect prose, and native tool selection was ignored. The experimental workspace therefore uses a simple action/question JSON contract and renders both the checked rule and calculation without that second pass. Test useful help, rejected protocol bypass, alternative routes and actual model relevance; exact arithmetic alone does not certify teaching quality.
+- When the active task operates or changes a calculation-service delivery path, render the service's executed mathematical expressions unchanged. Bind actions to declared quantity relationships and earned availability, not model-supplied replacement values. Validate the map against existing evidence owners. A free language-only paraphrase was observed to turn a checked fraction rule into incorrect prose, and native tool selection was ignored. The earlier experimental workspace used a simple action/question JSON contract and rendered both the checked rule and calculation without that second pass. This historical implementation observation does not activate that workspace or require introducing its architecture into another candidate. Test useful help, rejected protocol bypass, alternative routes and actual model relevance; exact arithmetic alone does not certify teaching quality.
 
 - A generated calculation can be wrong inside a question without asserting an equality. Reuse source expressions and the safe evaluator for bounded mathematical reference checks without granting learning evidence. Test incorrect operands as well as explicit false equations, and separately test meaning/quantity ownership: individually valid numbers do not make a reasoning chain valid. Rejecting a bad draft is insufficient if a valid explanation is also blocked; preserve both live negatives and positive counterexamples before deployment.
 
-- The opt-in expert-pilot clarification route is delivery-only: preserve mathematical/disclosure validation, bind clarification to the learner's actual message, never grant evidence from the generated reply, and label tutor uncertainty separately from student error. Pilot evidence is not production qualification.
+- When the active task uses or changes the opt-in expert-pilot clarification route, keep it delivery-only: preserve mathematical/disclosure validation, bind clarification to the learner's actual message, never grant evidence from the generated reply, and label tutor uncertainty separately from student error. Pilot evidence is not production qualification.
 - Final visible-text rejection must reach the same bounded recovery owner as initial draft rejection. Keep local contract errors distinct from provider failures; never repeat evidence evaluation or recursively recover an invalid recovery reply. Test forced post-transformation rejection and failed-turn rollback, not only a successful model sample.
 
 The concept engine is deterministic and monotonic.
 
 Mathematical truth is a whole-turn contract, not an active-step permission. Validate adopted named results against their existing quantity declarations before endorsing a calculation, including volunteered downstream work. Preserve scoped acknowledgement of separately correct work. An unsupported expression or a fragment detached from its mathematical subject is UNKNOWN, not proof of a student misconception. Reuse the same ownership status for teaching and Tutor reporting; verify the real exported event, not only a helper test.
+
+A correct downstream result cannot immunize a separately named wrong quantity in the same turn. Use existing declared quantity context when applying mismatch exemptions, and preserve legitimate downstream-only answers as negative controls; test another domain and reversed claim order.
 
 - Server-owned evidence checks and validators are the only graph authority.
 - The LLM produces bounded tutoring language; its output cannot authorize or create evidence.
@@ -434,7 +474,7 @@ Graph rules:
 Session rules:
 - Tutoring must end cleanly after mastery; any reflection is optional, not another completion requirement.
 - Completion language requires server-verified lesson completion: `all_lit` or an accepted declared alternative-solution receipt. Keep any reflection optional; never imply mastery of unperformed methods.
-- If the tutor accepts work as correct but `lit_count` does not advance, classify it as tutor/graph desync before editing evidence.
+- If the tutor accepts work but `lit_count` does not advance, first verify that the current turn contains new, eligible, uncredited evidence for that concept and that no declared alternative-route receipt legitimately completed the lesson. Only then investigate tutor/graph desynchronization. Already-lit work and valid alternative-route completion need not increase `lit_count`.
 - Avoid endless post-mastery conversation loops.
 - A verified alternative solution may close a lesson without mastering every authored method. Require cartridge-declared, source-equivalent, learner-owned intermediate and final proof; keep `all_lit` literal and unperformed skills unassessed. Verify delivery, save/resume and Tutor View together. Do not manufacture mastery to accommodate a valid route.
 
@@ -488,6 +528,10 @@ If the fix revealed a repeating failure pattern:
 Do not let hard-won rules live only in commit history.
 
 When valid work passes isolated evidence checks but stalls in a lesson, reproduce the exact history and task receipts before changing matching. Declare quantity ownership in cartridge data; keep adopted/quoted/negated misconception interpretation shared by progression and tutor guards. Preserve mixed contradictory claims as negatives and corrected work as positives.
+
+Source-linked calculation witnesses must reach both concept evidence and solution receipts; noun aliases alone must not gate a proved relationship. Keep full-chain/provenance checks and hash all changed evidence declarations. Alternative-route completion must use the same concern-aware close owner as canonical completion; mathematical success cannot silently erase an unanswered question.
+
+Confirmation intent is not evidence of correctness. Share its classification across teaching and completion; preserve decimal-bearing method questions as whole clauses. Record the actual response path during local-model tests: a cartridge-only close cannot establish model-generation quality, even when the configured local model is correctly attested.
 
 When the model sees a correct authored explanation but keeps redirecting to its current step, test competing instruction priority before adding more prose. Make the learner-requested explanation the authoritative teaching task, not an extra reference block. Keep delivery formatting consistent with that task: a useful explanation need not end in a question. This never grants mastery or disables mathematical validation; preserve source and guard counterexamples separately from live teaching acceptance.
 

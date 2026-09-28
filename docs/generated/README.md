@@ -19,3 +19,17 @@ This folder contains derived manifests and indexes. Agents must not load it by d
 - launch E2E reports: generated on demand by `scripts/verify-launch-e2e.sh`
 
 The accepted artifact, diagnosis, stop condition, and next action belong only in [current-work.md](../development/current-work.md).
+
+## Direct snapshot routes
+
+These files retain the generator’s observed identity/date. Being recently read does not refresh them. Source conflicts and later runtime changes can invalidate apparent clearance; use current-work for accepted applicability.
+
+| Snapshot | Generate / verify |
+|---|---|
+| [Capability coverage](capability-coverage.md) | npm run write:capabilities |
+| [L1 evidence](l1-certification.md) | npm run write:l1 |
+| [L2 replay](l2-replays.md) | npm run write:l2 |
+| [Cartridge registry](cartridge-certification.md) | npm run write:certifications; reconcile source invalidations |
+| [Simulator log](sec4-test-run-log.md) | scripts/simulator/document_test_runs.js --write |
+| [Open-question registry](sec4-english-open-questions-registry.md) | scripts/simulator/sec4_open_registry.js --write |
+| [Workspace and documentation inventory](workspace-audit.md) | scripts/audit-workspace.js --write; file-level classification is structural, not semantic acceptance |

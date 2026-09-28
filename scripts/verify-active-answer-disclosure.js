@@ -19,10 +19,11 @@
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { buildMicroGapReply, buildSlimInterceptorReply } from '../lib/pedagogy-selector.js';
+import { buildMicroGapReply, buildSlimInterceptorReply, redactActiveAnswerFromFormula } from '../lib/pedagogy-selector.js';
 
 const load = rel => JSON.parse(readFileSync(new URL(`../${rel}`, import.meta.url)));
 const s3q01 = load('data/cartridges/sec3/s3q01_statistics_distribution.json');
+const s3q15 = load('data/cartridges/sec3/s3q15_water_tank.json');
 
 /** Standalone occurrence of `value`, ignoring trailing punctuation. */
 function mentions(text, value) {
@@ -46,6 +47,17 @@ for (const locale of ['en', 'fr']) {
 }
 console.log('OK negative s3q01: 234 never appears in the mean-sum fallback');
 checks++;
+
+// Structured arithmetic evidence and grouped thousands need the same boundary.
+{
+  const concept = s3q15.concepts.finds_water_at_6h;
+  const hint = redactActiveAnswerFromFormula(concept.formula_explanation.en, concept, 'en');
+  assert.match(hint, /15 000.*60/, 'the setup should remain teachable');
+  assert.doesNotMatch(hint, /14[ ,]?940|\[value to compute\]/,
+    'a grouped expected result or placeholder reached the learner');
+  console.log('OK structured arithmetic: grouped result withheld, setup retained');
+  checks++;
+}
 
 // NEGATIVE 2 — bank-wide. No numeric step may leak its own expected value.
 {

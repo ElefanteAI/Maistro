@@ -22,7 +22,9 @@ Important facts:
 
 - New installs default to local Ollama mode.
 - Rerunning the installer preserves an existing `.env` unless you provide a valid environment override.
-- Local mode needs about 12 GB total for Ollama plus the recommended `gemma3n:e2b` model.
+- The 6.12.0 production candidate pins the local model `gemma4:e2b-it-qat`; allow about 12 GB total for Ollama and the model. It is not a downloadable production release until qualification and signed Windows validation finish.
+- The earlier 6.11.0 Expert Preview was a private evaluation package. Its setup and checksum do not identify the 6.12.0 candidate.
+- The repository `.env.example` remains a historical source-install baseline; when manually setting up the current candidate, use the Gemma 4 value in this guide. The packaged Windows installer uses its pinned runtime default on a fresh install.
 - The installer verifies that Ollama and the configured local model are installed and available before it marks setup complete.
 - The Windows graphical setup is per-user and does not require an Administrator password. An unsigned private test can still show a SmartScreen warning.
 
@@ -77,7 +79,7 @@ If this is your first time on Windows, start here:
 
 Recommended workflow:
 
-1. Download the x64 or ARM64 setup matching the computer from GitHub Releases.
+1. For a published release, use the signed x64 or ARM64 setup and matching checksum from its explicitly labelled GitHub Release. For a private preview, use only the exact candidate and checksum supplied by the maintainer.
 2. Double-click it. For an unsigned private test, approve the SmartScreen warning; the supported setup does not request Administrator elevation.
 3. Wait for the progress window to complete all phases, including the large local model download.
 4. Let the launcher open MAESTRO in your browser.
@@ -152,27 +154,27 @@ Windows PowerShell:
 
 ```powershell
 $env:MAESTRO_XAI_API_KEY = 'xai-your-key-here'
-install.bat
+.\install.bat
 ```
 
 ```powershell
 $env:MAESTRO_DEEPSEEK_API_KEY = 'your-deepseek-key'
-install.bat
+.\install.bat
 ```
 
 ```powershell
 $env:MAESTRO_OPENAI_API_KEY = 'your-openai-key'
-install.bat
+.\install.bat
 ```
 
 ```powershell
 $env:MAESTRO_OPENROUTER_API_KEY = 'your-openrouter-key'
-install.bat
+.\install.bat
 ```
 
 ```powershell
 $env:MAESTRO_PROVIDER = 'ollama'
-install.bat
+.\install.bat
 ```
 
 ## In-App Product Guide
@@ -191,7 +193,7 @@ The browser presentation serves its bundled KaTeX, Fraunces, and Manrope assets 
 
 ### Why does the first install take time?
 
-The default local model is approximately 5.6 GB. The installer shows the current phase and a plain-language explanation throughout the download. A Roman coffee joke may appear; the verification step is real. Keep the installer open until MAESTRO launches.
+The current Gemma4 preview manifest specifies an approximately 4.34 GB model download; older Gemma3n packages used approximately 5.6 GB. The installer shows the current phase and a plain-language explanation throughout the download. A Roman coffee joke may appear; verification is real. Keep setup open until MAESTRO launches.
 
 ### What happens if an older MAESTRO is still installed?
 
@@ -201,7 +203,7 @@ If Windows still says a file is in use, close any open MAESTRO window and run th
 
 ### What is the MAESTRO core?
 
-Each cartridge defines a problem, dependency-ordered concept graph, authored evidence, known misconceptions, recovery scaffolds, and leakage rules. The language model chooses the tutoring words. Server-owned checks decide whether evidence is sufficient and when the graph advances.
+Each cartridge defines a problem, dependency-ordered concept graph, authored evidence, known misconceptions, recovery scaffolds, and leakage rules. The configured model selects eligible authored teaching by default; the server renders it unchanged, with bounded generation where supported. Server-owned checks decide whether evidence is sufficient and when the graph advances.
 
 ### What happens on each turn?
 
@@ -215,7 +217,7 @@ An authenticated local owner sees the **Student / Tutor** switch and **Review as
 2. why the current teaching move is appropriate
 3. what a tutor should watch for next
 
-Its operating recipe is deliberately simple: observe the learner's language, verify it against authored evidence, respond with one bounded move, and re-check the graph on the next turn. The model chooses the words; the concept graph owns the proof.
+Its operating recipe is deliberately simple: observe the learner's work and concern, verify evidence, choose relevant teaching, and re-check the graph on the next turn. Teaching selection and any bounded generation cannot create learning evidence; the server owns the proof.
 
 Tutor View also includes live support signals, private notes, pause/resume, history, roster and topic rollups, and a local JSON report export. The learning composer and quick student prompts are disabled while observing as a tutor, so tutor actions cannot be mistaken for student evidence. These signals support professional judgment; they are not grades or predictions about an individual student.
 
@@ -285,12 +287,12 @@ cp .env.example .env
 Option A: Ollama local default
 
 ```bash
-ollama pull gemma3n:e2b
+ollama pull gemma4:e2b-it-qat
 ```
 
 ```dotenv
 DEFAULT_PROVIDER=ollama
-OLLAMA_MODEL=gemma3n:e2b
+OLLAMA_MODEL=gemma4:e2b-it-qat
 OLLAMA_BASE_URL=http://127.0.0.1:11434
 ```
 
@@ -367,7 +369,7 @@ If you are using a cloud provider, `provider` is `xai`, `deepseek`, `openai`, or
 Local model check:
 
 ```bash
-ollama show gemma3n:e2b
+ollama show gemma4:e2b-it-qat
 ```
 
 ## Troubleshooting
@@ -379,13 +381,13 @@ Root cause: the configured Ollama model is missing or was removed after installa
 Check:
 
 ```bash
-ollama show gemma3n:e2b
+ollama show gemma4:e2b-it-qat
 ```
 
 If needed, run:
 
 ```bash
-ollama pull gemma3n:e2b
+ollama pull gemma4:e2b-it-qat
 ```
 
 ### `.env` is missing or wrong
@@ -469,7 +471,7 @@ All configuration lives in `.env` at the repository root.
 | `OPENROUTER_HTTP_REFERER` | empty | No | Optional OpenRouter ranking header |
 | `OPENROUTER_TITLE` | `MAESTRO` | No | Optional OpenRouter ranking title |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | No | Local Ollama endpoint |
-| `OLLAMA_MODEL` | `gemma3n:e2b` | No | Local model name. Existing installs preserve their configured override. |
+| `OLLAMA_MODEL` | `gemma4:e2b-it-qat` | No | Local model in the 6.11.0 Expert Preview. Existing installs preserve their configured override. |
 | `DEFAULT_PROVIDER` | `ollama` on new installs | Yes | Active provider |
 | `MAESTRO_LLM_PRIMARY` | `true` in `.env.example`; implicit `true` on student plane when unset | No | The configured local model teaches on student UI; cartridge scripts are rare fallback. Set `false` for scaffold-first legacy routing. |
 | `MAESTRO_TUTOR_PROFILE` | `local` in `.env.example` | No | `local` → configured Ollama model · `test` → Ollama · `production` → DeepSeek (coach/sim; student plane still uses `local` when LLM-primary) |

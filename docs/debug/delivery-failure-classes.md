@@ -11,6 +11,7 @@ Use these classes to map a visible tutoring defect to a shared owner. A fix must
 
 | Class | Failure signature | Shared owner | Cheapest relevant verification |
 |---|---|---|---|
+| **FC-00** | Original question, diagram, official answer key, and exact mathematics cannot all be true together | Original source documents, source adjudication, and cartridge content; **not** a tutor wording rule | Inspect the original DOCX formula/image and calculate independently from the stated constraints; record the unresolved conflict in current work before any model replay or release |
 | **FC-01** | Tutor reply and concept graph disagree about progress | `lib/session-orchestrator.js`, `lib/turn-bundle.js` | `node scripts/verify-live-coherence-breadth.js` |
 | **FC-02** | Productive work is answered by a cartridge short circuit | `lib/pedagogy-contract.js`, `lib/llm-primary-policy.js` | `node scripts/check_keyword_matching.js` |
 | **FC-03** | Tutor repeats the same request after uncertainty, a wrong attempt, or an explicit repetition complaint | `lib/scaffold-escalation.js`, `lib/recovery-action.js`, `lib/session-orchestrator.js` | `node scripts/verify-s3q01-recovery.js`, `node scripts/verify-repair-repeat-guard.js`, `node scripts/verify-subset-fallback-coverage.js`, `npm run verify:en-pilot-subset` |
@@ -30,6 +31,8 @@ Use these classes to map a visible tutoring defect to a shared owner. A fix must
 4. Run the cheapest class-specific verifier before any simulation.
 5. Use paid simulator work only when [current-work.md](../development/current-work.md) explicitly requires it and its stop conditions permit it.
 6. Replace the current snapshot with the accepted result; archive incident narrative only when it adds durable evidence.
+
+FC-00 outranks all delivery classes. A source-key conflict cannot be repaired by relaxing answer tolerance, teaching both values as equivalent, or writing a more persuasive tutor paragraph. Pause that activity until the mathematical interpretation and answer authority are explicitly adjudicated; a clean alternative activity may be selected for a preview only through an explicit scope decision. S4Q17 exposed this class when its printed solution used `DE − BC` as BD's horizontal offset despite the marked 135° angle implying a different offset. The dated adjudication in `docs/archive/adjudications/s4q17-source-booklet-authority-2026-06-25.md` records the earlier key-aligned interpretation; the current decision and computed discrepancy are in `current-work.md`.
 
 For FC-03, compare the mathematical action, not just the surface wording. A valid recovery must answer an explicit vocabulary question, correct a wrong numeric attempt without praise, or change representation by asking a genuinely smaller operation. Wrapping the same full-step request in empathy is still repetition.
 

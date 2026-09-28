@@ -11,6 +11,21 @@ Provider metadata is driven by `data/providers/llm.json`. Add OpenAI-compatible 
 
 ---
 
+## Request planes and example scope
+
+The Student workspace sends `X-Maestro-Response-Plane: student` on `/api/start`, `/api/chat` and the student cartridge request. This selects response shaping; it is not authentication. Tutor-only endpoints separately require the Tutor token.
+
+- Ordinary Student turn responses include visible reply, progress, input affordances and completion/resume fields. They omit `concept_states`, `analytics`, internal routing/coherence, `mode` and detailed `usage`.
+- Student cartridge responses omit `concept_order` and `concepts`.
+- Requests without the student-plane header retain the full shapes illustrated below. Do not treat these examples as the browser Student payload.
+- `X-Maestro-Test-Insights: 1` selects diagnostic student output with graph/analytics and routing fields. Its `usage` exposes provider/model/source identity rather than token totals. Diagnostic selection does not replace Tutor endpoint authorization.
+
+`X-Maestro-Tutor-Profile` separately selects an available `local`, `test`, `production` or isolated `development` profile. Without a valid explicit header, LLM-primary requests use `local`; otherwise the environment/default profile applies. Model labels in examples are illustrative: inspect `/api/health` for the running configuration and current work for qualification.
+
+Implementation owners: `lib/tutor-profile.js`, `lib/student-api.js`, `lib/turn-bundle.js` and corresponding `server.js` routes.
+
+---
+
 ## Locale contract
 
 Content endpoints accept locale from, in priority order:
@@ -42,7 +57,7 @@ No fallback metadata means the returned localized fields were available in the r
 
 ## Session analytics contract
 
-`POST /api/start` and `POST /api/chat` return a server-owned `analytics` object. The browser should render this object instead of deriving session health from local UI counters.
+Full and diagnostic `POST /api/start` and `POST /api/chat` responses expose server-owned `analytics`. Ordinary Student-plane responses omit it; authenticated Tutor View obtains the same session's evidence through Tutor APIs. Clients must not reconstruct learning health from local UI counters.
 
 Live analytics are tied to `session_id + cartridge_id` and reset by `/api/start` when `resume` is false or by `/api/reset/:id`. Sessions produce persisted session insight snapshots when `MAESTRO_SESSION_INSIGHTS_ENABLED` is not `false`. Both live analytics and persisted snapshots store counters, concept states, and event metadata only — not student message text or chat history.
 
@@ -81,7 +96,7 @@ Live analytics are tied to `session_id + cartridge_id` and reset by `/api/start`
 
 ### Intervention and quality counters (shipped)
 
-Deterministic intervention and quality counters are downward-compatible additions to the same `analytics` object on `POST /api/start` and `POST /api/chat`. No student message text is included.
+Deterministic intervention and quality counters are additions to the full/diagnostic `analytics` object. Ordinary Student-plane responses omit that object. No student message text is included.
 
 ```json
 {
@@ -243,7 +258,7 @@ Student routes (`/api/start`, `/api/chat`, `/api/cartridge/:id`, etc.) do not re
 
 When paused, `POST /api/chat` returns `423` with the current counter state and does not call a tutor model.
 
-Additional analytics fields also shipped on live responses:
+Additional fields on full/diagnostic analytics responses:
 
 | Field | Meaning |
 |-------|---------|
@@ -255,7 +270,7 @@ Tutor View uses `mastery.last_concept_delta` and `last_turn_flags.desync` for tu
 
 ## Token usage contract
 
-`POST /api/start` and `POST /api/chat` also return `usage` for the tutor LLM call when a provider call was made. Deterministic replies such as guardrails, misconception responses, local fallback, or local openings return `"usage": null`.
+Full `POST /api/chat` responses include `usage` when a tutor provider call was made; deterministic replies with no call return `"usage": null`. `/api/start` currently uses a deterministic opening/resume response and returns null usage in its full payload. Ordinary Student-plane responses omit usage; diagnostic output exposes identity only.
 
 Saved simulator runs preserve this object on each tutor log entry, add synthetic-student usage on each student log entry, and aggregate totals in each run summary plus the saved batch matrix.
 
@@ -372,7 +387,7 @@ Returns a **safe subset** of one cartridge. Solution data is stripped before res
 
 Production-excluded cartridges return `404`.
 
-**Fields never sent to the browser:**
+**Fields omitted by this endpoint:**
 `evidence_keywords`, `formula_explanation`, `misconceptions`, `solution_path`, `final_answer`, `guardrails`, `strategy_overview`
 
 **Example:** `GET /api/cartridge/s3q17?locale=fr`
@@ -449,19 +464,7 @@ Production-excluded cartridges return `404`.
     "mastery": { "lit": 0, "total": 6, "percent": 0 },
     "turns": { "student": 0, "productive": 0, "idle": 0 }
   },
-  "usage": {
-    "provider": "deepseek",
-    "model": "deepseek-v4-flash",
-    "source": "maestro_tutor_start",
-    "calls": 1,
-    "prompt_tokens": 4210,
-    "completion_tokens": 95,
-    "total_tokens": 4305,
-    "cached_tokens": 0,
-    "cache_miss_tokens": 4210,
-    "reasoning_tokens": 0,
-    "raw": {}
-  },
+  "usage": null,
   "meta": {
     "locale": "fr",
     "locale_fallback": "en"
@@ -525,7 +528,7 @@ Production-excluded cartridges return `404`.
 }
 ```
 
-**`mode` values:**
+**Common `mode` values on full/diagnostic responses:**
 
 | Value | Meaning |
 |---|---|
@@ -534,11 +537,11 @@ Production-excluded cartridges return `404`.
 | `openai` | OpenAI answered |
 | `openrouter` | OpenRouter answered |
 | `ollama` | Local Ollama model answered |
-| `local-fallback` | No LLM available — keyword-based local response |
+| `local-fallback` | Bounded cartridge fallback after unavailability, rejected delivery or another recovery condition |
 | `guardrail` | Prompt-injection guard blocked the student message |
 
 **When `all_lit: true`:**
-The response includes a celebration/completion message and `session_complete:true`. Reflection is optional, not a required extra turn.
+Every graph concept is LIT. This alone does not imply `session_complete:true`: an unresolved learner concern can keep the session open. Conversely, a validated cartridge-declared solution route can complete a lesson while unused method concepts remain unassessed. Read `session_complete` for the server's completion decision. Reflection remains optional.
 
 **When `session_complete: true`:**
 The activity is finished. The UI offers contextual choices: another activity, the next activity in the same topic when one exists, and the next level only at the catalog boundary.

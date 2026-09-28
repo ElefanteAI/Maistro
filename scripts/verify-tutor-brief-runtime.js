@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
 import net from 'node:net';
+import { readFileSync } from 'node:fs';
 
 function freePort() {
   return new Promise((resolve, reject) => {
@@ -22,7 +23,7 @@ async function readJsonBody(req) {
   return JSON.parse(Buffer.concat(chunks).toString('utf8'));
 }
 
-async function startFakeProvider(port, requests) {
+async function startFakeProvider(port, requests, selectionPolicy) {
   const server = http.createServer(async (req, res) => {
     if (req.method !== 'POST' || !req.url.endsWith('/chat/completions')) {
       res.writeHead(404, { 'Content-Type': 'application/json' });
@@ -36,8 +37,8 @@ async function startFakeProvider(port, requests) {
       }
       const system = String(body.messages?.[0]?.content || '');
       assert.match(system, /Return strict JSON only:\s*\{"selection_id"/i, 'provider received a free-form tutoring prompt');
-      const ids = [...system.matchAll(/^([^\s:][^:]*):\s+"/gm)].map(match => match[1]);
-      const selectionId = ids.find(id => id.includes('formula_explanation')) || ids[0];
+      const ids = [...system.matchAll(/^([^\s:]+) \[kind=[^\]]+\]:\s+"/gm)].map(match => match[1]);
+      const selectionId = selectionPolicy.forcedId || ids.find(id => id.includes('recovery_scaffold')) || ids[0];
       assert.ok(selectionId, 'selector prompt contained no authored catalog IDs');
       requests.push(body);
       res.writeHead(200, { 'Content-Type': 'application/json' });
@@ -111,7 +112,8 @@ async function main() {
   const providerPort = await freePort();
   const maestroPort = await freePort();
   const providerRequests = [];
-  const fakeProvider = await startFakeProvider(providerPort, providerRequests);
+  const selectionPolicy = { forcedId: null };
+  const fakeProvider = await startFakeProvider(providerPort, providerRequests, selectionPolicy);
   let child;
   try {
     child = spawn(process.execPath, ['server.js'], {
@@ -136,6 +138,8 @@ async function main() {
     });
     await waitForServer(child, maestroPort);
     const base = `http://127.0.0.1:${maestroPort}`;
+    const s3q02 = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
+    const routeTeaching = s3q02.solution_routes.find(route => route.id === 'product_then_square').teaching_explanation.en;
 
     const sessionId = `authored-selection-${Date.now()}`;
     await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: sessionId, resume: false });
@@ -143,31 +147,68 @@ async function main() {
       cartridge_id: 's3q02', session_id: sessionId, message: 'Why do we expand each square first?',
     });
     assert.equal(response.pedagogy_source, 'authored_selection');
-    assert.equal(response.mode, 'deepseek');
-    assert.equal(response.response, '(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials');
+    assert.equal(response.mode, 'clarification');
+    assert.equal(response.response, routeTeaching);
+    assert.match(response.response, /Expanding separately is not inherently better/);
+    assert.match(response.response, /U²V² = \(UV\)²/);
+    assert.equal(response.lit_count, 0, 'authored teaching is not learner evidence');
+    assert.equal(providerRequests.length, 0, 'direct authored concern does not need a selector call');
+    assert.doesNotMatch(JSON.stringify(response), /selection_id|authoredSourceId|authoredSupportConceptId/);
+
+    const selectorSessionId = `authored-selector-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: selectorSessionId, resume: false });
+    const selectorChoice = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q02', session_id: selectorSessionId, message: 'I can expand the two squares separately, then multiply the trinomials.',
+    });
+    assert.equal(selectorChoice.pedagogy_source, 'authored_selection');
+    assert.equal(selectorChoice.mode, 'deepseek');
     assert.equal(providerRequests.length, 1, 'multiple authored candidates require one selector call');
     const request = providerRequests[0];
     assert.deepEqual(request.response_format, { type: 'json_object' });
     assert.equal(request.max_tokens, 96);
-    assert.match(request.messages[0].content, /Select exactly one catalog id/);
-    assert.match(request.messages[0].content, /concepts\.understands_strategy\.recovery_scaffold:/);
-    assert.match(request.messages[0].content, /concepts\.understands_strategy\.formula_explanation:/);
+    assert.match(request.messages[0].content, /Return strict JSON only:\s*\{"selection_id"/);
+    assert.match(request.messages[0].content, /concepts\.expands_first_square\.recovery_scaffold \[kind=/);
+    assert.match(request.messages[0].content, /concepts\.expands_first_square\.formula_explanation \[kind=/);
     assert.doesNotMatch(request.messages[0].content, /TUTOR BRIEF \(hidden from student\)|Response contract:/);
-    assert.doesNotMatch(JSON.stringify(response), /selection_id|authoredSourceId|authoredSupportConceptId/);
+    assert.equal(selectorChoice.response, s3q02.concepts.expands_first_square.recovery_scaffold.en);
+    assert.doesNotMatch(selectorChoice.response, /DISTRACTORS TEST|strategy overview/i);
+    assert.doesNotMatch(JSON.stringify(selectorChoice), /selection_id|authoredSourceId|authoredSupportConceptId/);
 
-    const soleSessionId = `authored-single-${Date.now()}`;
-    await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: soleSessionId, resume: false });
-    const soleChoice = await postJson(base, '/api/chat', {
-      cartridge_id: 's3q02', session_id: soleSessionId, message: 'Could I multiply the binomials first instead?',
+    const signSessionId = `authored-sign-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: signSessionId, resume: false });
+    const signReply = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q02', session_id: signSessionId,
+      message: 'Can you check my sign? I wrote −8x × (−12x) = −96x².',
     });
-    assert.equal(soleChoice.pedagogy_source, 'authored_selection');
-    assert.equal(soleChoice.mode, 'deepseek');
-    assert.equal(providerRequests.length, 2, 'without verified route evidence, authored choices require one selector call');
-    assert.match(soleChoice.response, /Expand \(4x − 1\)² into a trinomial/);
-    assert.doesNotMatch(soleChoice.response, /DISTRACTORS TEST|strategy overview/i);
-    assert.doesNotMatch(JSON.stringify(soleChoice), /selection_id|authoredSourceId|authoredSupportConceptId/);
+    assert.equal(signReply.pedagogy_source, 'authored_selection');
+    assert.equal(signReply.response, s3q02.conversation_anchors.clarification_responses.sign_errors.en);
+    assert.notEqual(signReply.concept_states.distributes_negative_term, 'LIT',
+      'source correction is not proof of the learner’s sign handling');
+    assert.doesNotMatch(JSON.stringify(signReply), /selection_id|authoredSourceId|authoredSupportConceptId/);
 
-    console.log('verify-tutor-brief-runtime: PASS (authored_selection runtime contract)');
+    selectionPolicy.forcedId = 'conversation_anchors.clarification_responses.sign_errors';
+    const forcedSessionId = `authored-off-topic-${Date.now()}`;
+    await postJson(base, '/api/start', { cartridge_id: 's3q02', session_id: forcedSessionId, resume: false });
+    const forced = await postJson(base, '/api/chat', {
+      cartridge_id: 's3q02', session_id: forcedSessionId,
+      message: 'I can expand the two squares separately, then multiply the trinomials.',
+    });
+    console.log('off-topic selector recovery:', JSON.stringify({ response: forced.response,
+      source: forced.pedagogy_source, mode: forced.mode, guard_failures: forced.guard_failures,
+      fake_calls: providerRequests.length }));
+    assert.equal(forced.pedagogy_source, 'contract_guard');
+    assert.equal(forced.mode, 'guardrail');
+    assert.equal(forced.response, s3q02.concepts.understands_strategy.recovery_scaffold.en);
+    assert.notEqual(forced.response, s3q02.conversation_anchors.clarification_responses.sign_errors.en);
+    assert.ok(providerRequests.length >= 3, 'invalid fake selection must be attempted and rejected');
+    for (const fakeRequest of providerRequests.slice(1)) {
+      assert.doesNotMatch(fakeRequest.messages[0].content,
+        /conversation_anchors\.clarification_responses\.sign_errors \[kind=/,
+        'off-topic sign card must be absent from the current selector catalog');
+    }
+    assert.doesNotMatch(JSON.stringify(forced), /selection_id|authoredSourceId|authoredSupportConceptId/);
+
+    console.log('verify-tutor-brief-runtime: PASS (authored route and selector runtime contract)');
   } finally {
     await stopChild(child);
     await new Promise(resolve => fakeProvider.close(resolve));

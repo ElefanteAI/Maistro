@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.8.0",
+  "cartridge_version": "6.11.0",
   "question_id": "s3q15",
   "question_type": "linear_relations",
   "question_title": {
@@ -47,8 +47,8 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Welcome! Here is the problem we're solving today:\n\n**The Situation**: A full 15 000 L tank is draining at 10 L/hour. A worker checks after 6 hours.\n\n**The Goal**: How many MORE hours after the check until it's empty?\n\n**The Strategy**: Model with a linear function, find the water level at 6 hours, then solve for the remaining time.\n\nLet's start: What type of function models a constant rate of decrease?",
-      "fr": "Bienvenue! Voici le problème qu'on résout aujourd'hui :\n\n**La situation** : Un réservoir plein de 15 000 L se vide à un rythme de 10 L/h. Un travailleur vérifie après 6 heures.\n\n**L'objectif** : Combien d'heures SUPPLÉMENTAIRES après la vérification faut-il pour qu'il soit vide?\n\n**La stratégie** : Modélise avec une fonction linéaire, trouve le niveau d'eau à 6 heures, puis détermine le temps restant.\n\nCommençons : Quel type de fonction modélise un rythme de diminution constant?"
+      "en": "The question asks for time still needed after the worker's check. You can work on paper and type your calculations here. What would you work out first?",
+      "fr": "La question demande le temps encore nécessaire après la vérification. Tu peux travailler sur papier et saisir tes calculs ici. Que calculerais-tu en premier?"
     },
     "novice_scaffold": {
       "opening": {
@@ -90,16 +90,309 @@
     },
     "clarification_responses": {
       "linear_function": {
-        "en": "y = initial value − (rate × time). Here: y = 15 000 − 10x. The slope is −10 (decreasing) and the y-intercept is 15 000.",
-        "fr": "y = valeur initiale − (taux × temps). Ici : y = 15 000 − 10x. La pente est −10 (décroissante) et l'ordonnée à l'origine est 15 000."
+        "en": "A fixed number of litres leaves every hour. Equal time intervals therefore remove equal amounts: that is a linear relationship. An exponential decrease would remove a fixed fraction of what remains.",
+        "fr": "Un nombre fixe de litres sort chaque heure. Des intervalles de temps égaux enlèvent donc des quantités égales : c'est une relation linéaire. Une diminution exponentielle enlèverait une fraction fixe de ce qui reste."
       },
       "after_six_hours": {
-        "en": "After 6 hours: y = 15 000 − 10(6) = 14 940 liters left. The question asks how many MORE hours from this point.",
-        "fr": "Après 6 heures : y = 15 000 − 10(6) = 14 940 litres restants. La question demande combien d'heures DE PLUS à partir de ce moment."
+        "concept_id": "finds_water_at_6h",
+        "en": "Rate multiplied by elapsed time measures water that has LEFT the tank. The water still INSIDE is the starting amount minus that loss. Those are two different quantities; their sum must equal the starting amount.",
+        "fr": "Le taux multiplié par le temps écoulé mesure l'eau SORTIE du réservoir. L'eau encore À L'INTÉRIEUR est la quantité initiale moins cette perte. Ce sont deux quantités différentes; leur somme doit égaler la quantité initiale."
+      },
+      "rate_vs_total": {
+        "concept_id": "understands_situation",
+        "trigger_phrases": {
+          "en": [
+            "rate as the amount",
+            "rate is the amount drained",
+            "10 liters per hour means 10 liters drained",
+            "10 litres per hour means 10 litres drained",
+            "the rate itself tells me the amount",
+            "taking the rate as the amount",
+            "did not use the 6 hours",
+            "didn't use the 6 hours",
+            "not double-counting the 6 hours"
+          ],
+          "fr": [
+            "taux comme quantité",
+            "le taux est la quantité vidangée",
+            "10 litres par heure signifie 10 litres vidangés",
+            "le taux lui-même me donne la quantité",
+            "prendre le taux comme la quantité",
+            "je n'ai pas utilisé les 6 heures",
+            "je n'ai pas utilisé les six heures",
+            "ne compte pas les six heures deux fois"
+          ]
+        },
+        "en": "10 L/hour is a rate, not the total drained. Treating 10 L as the whole loss gives 15,000 − 10 = 14,990 L, which is the amount after one hour. During six hours, six groups of 10 L leave: 10 × 6 = 60 L, so the amount remaining at the check is 15,000 − 60 = 14,940 L. Your 10 L calculation did not double-count the six hours; it left out five of them.",
+        "fr": "10 L/h est un taux, pas la quantité totale vidangée. Traiter 10 L comme toute la perte donne 15 000 − 10 = 14 990 L, soit la quantité après une heure. En six heures, six groupes de 10 L sortent : 10 × 6 = 60 L, donc il reste 15 000 − 60 = 14 940 L au moment de la vérification. Ton calcul avec 10 L ne compte pas les six heures deux fois; il en oublie cinq."
+      },
+      "duration_ratio": {
+        "concept_id": "solves_remaining_time",
+        "trigger_terms": {
+          "en": [
+            {
+              "all_of": [
+                "ratio"
+              ],
+              "one_of_each": [
+                [
+                  "total time",
+                  "total duration"
+                ],
+                [
+                  "elapsed interval",
+                  "elapsed time",
+                  "hours passed"
+                ],
+                [
+                  "remaining time",
+                  "time left",
+                  "hours left"
+                ]
+              ]
+            },
+            {
+              "all_of": [
+                "special case"
+              ],
+              "one_of_each": [
+                [
+                  "total time",
+                  "total duration"
+                ],
+                [
+                  "elapsed interval",
+                  "elapsed time",
+                  "hours passed"
+                ],
+                [
+                  "remaining time",
+                  "time left",
+                  "hours left"
+                ]
+              ]
+            },
+            {
+              "all_of": [
+                "numerically"
+              ],
+              "one_of_each": [
+                [
+                  "ratio",
+                  "division",
+                  "divide"
+                ],
+                [
+                  "remaining time",
+                  "time left",
+                  "hours left"
+                ]
+              ]
+            }
+          ],
+          "fr": [
+            {
+              "all_of": [
+                "rapport"
+              ],
+              "one_of_each": [
+                [
+                  "durée totale",
+                  "temps total"
+                ],
+                [
+                  "intervalle écoulé",
+                  "temps écoulé",
+                  "heures écoulées"
+                ],
+                [
+                  "temps restant",
+                  "heures restantes"
+                ]
+              ]
+            },
+            {
+              "all_of": [
+                "cas particulier"
+              ],
+              "one_of_each": [
+                [
+                  "durée totale",
+                  "temps total"
+                ],
+                [
+                  "intervalle écoulé",
+                  "temps écoulé",
+                  "heures écoulées"
+                ],
+                [
+                  "temps restant",
+                  "heures restantes"
+                ]
+              ]
+            },
+            {
+              "all_of": [
+                "numériquement"
+              ],
+              "one_of_each": [
+                [
+                  "rapport",
+                  "division",
+                  "diviser"
+                ],
+                [
+                  "temps restant",
+                  "heures restantes"
+                ]
+              ]
+            }
+          ]
+        },
+        "trigger_phrases": {
+          "en": [
+            "divide two time quantities",
+            "dividing two time quantities",
+            "dividing two time durations",
+            "hours divided by hours",
+            "dimensionless ratio",
+            "dimensionless count",
+            "units cancel",
+            "time divided by time",
+            "ratio of two time",
+            "divide the total time by the elapsed time",
+            "total time divided by elapsed time",
+            "dividing the total duration by the elapsed time",
+            "dividing the total duration by the elapsed interval",
+            "total duration by the elapsed interval",
+            "1500 divided by 6",
+            "1,500 divided by 6",
+            "1500 ÷ 6",
+            "1,500 ÷ 6",
+            "ratio method",
+            "is the ratio method valid",
+            "ratio method valid for remaining time",
+            "250 as remaining time",
+            "250 hours for the remaining time",
+            "250 hours",
+            "250 ratio",
+            "what does 250",
+            "what does this 250",
+            "what does 250 represent",
+            "what is 250 measuring",
+            "what quantity does 250 measure",
+            "how many 6-hour chunks",
+            "how many 6-hour intervals",
+            "fraction of time passed",
+            "reciprocal of the fraction passed",
+            "250 ever useful",
+            "will give a time or",
+            "give a time or just a",
+            "could total divided by elapsed equal remaining time",
+            "ever equal the remaining time",
+            "any situation where total time divided by elapsed",
+            "one litre per hour make the ratio",
+            "1 L per hour claim",
+            "only ever counts intervals"
+          ],
+          "fr": [
+            "diviser deux durées",
+            "division de deux durées",
+            "heures divisées par des heures",
+            "rapport sans unité",
+            "les unités s'annulent",
+            "temps divisé par le temps",
+            "rapport entre le temps total et le temps écoulé",
+            "1500 divisé par 6",
+            "1 500 divisé par 6",
+            "1 500 ÷ 6",
+            "méthode du rapport",
+            "rapport valide pour le temps restant",
+            "250 comme temps restant",
+            "250 heures restantes",
+            "250 heures",
+            "que représente 250",
+            "que mesure 250",
+            "combien d'intervalles de six heures",
+            "fraction du temps écoulé",
+            "réciproque de la fraction écoulée",
+            "le temps total divisé par le temps écoulé peut-il égaler le temps restant",
+            "égal au temps restant",
+            "un litre par heure"
+          ]
+        },
+        "en": "The quotient 1,500 h ÷ 6 h = 250 is a unitless count of 6-hour intervals in the FULL duration. One interval has passed, so 250 − 1 = 249 intervals REMAIN. Multiply that count by 6 h to express the remaining duration; 250 × 6 h instead gives the full 1,500 h. A ratio of durations is not itself a duration, and the drain rate does not change that. The numerals can accidentally coincide: for example, 4 h ÷ 2 h = 2 (a count of intervals), while 4 h − 2 h = 2 h remains. The matching numeral does not make the ratio a duration or a valid remaining-time formula.",
+        "fr": "Le quotient 1 500 h ÷ 6 h = 250 est un compte sans unité des intervalles de 6 h dans la durée TOTALE. Un intervalle est écoulé, donc 250 − 1 = 249 intervalles RESTENT. Multiplie ce compte par 6 h pour exprimer la durée restante; 250 × 6 h donne plutôt les 1 500 h totales. Le rapport de deux durées n'est pas lui-même une durée, et le débit ne change pas cela. Les nombres peuvent coïncider par hasard : par exemple, 4 h ÷ 2 h = 2 (un compte d'intervalles), tandis que 4 h − 2 h = 2 h restantes. Le même nombre n'en fait pas une durée ni une formule valide du temps restant."
       },
       "remaining_time": {
-        "en": "From 14 940 liters, at 10 L/hour: time = 14 940 / 10 = 1494 hours.",
-        "fr": "À partir de 14 940 litres, à 10 L/heure : temps = 14 940 / 10 = 1494 heures."
+        "concept_id": "solves_remaining_time",
+        "trigger_phrases": {
+          "en": [
+            "total time from the start",
+            "total time from when draining began",
+            "more hours after the check",
+            "more time after the check",
+            "remaining hours after the check",
+            "time already passed",
+            "hours already passed",
+            "total minus the six hours",
+            "after six hours have passed"
+          ],
+          "fr": [
+            "temps total depuis le début",
+            "temps total depuis le début de la vidange",
+            "heures de plus après la vérification",
+            "temps restant après la vérification",
+            "heures déjà écoulées",
+            "temps déjà écoulé",
+            "total moins les six heures",
+            "après six heures"
+          ]
+        },
+        "en": "Total time runs from the start until empty. Remaining time runs from the worker's check until empty. The elapsed hours are already part of the total, so subtract them once. Alternatively, divide only the water still inside by the hourly drain rate.",
+        "fr": "Le temps total va du début jusqu'au réservoir vide. Le temps restant va de la vérification jusqu'au réservoir vide. Les heures écoulées font déjà partie du total : soustrais-les une seule fois. Ou divise seulement l'eau encore présente par le taux de vidange."
+      },
+      "quantity_meaning": {
+        "concept_id": "finds_water_at_6h",
+        "en": "Imagine keeping two columns on paper: water already drained and water still in the tank. Every litre leaving the second column enters the first. Multiplying litres per hour by hours fills the drained column; it does not tell you the remaining water.",
+        "fr": "Imagine deux colonnes sur papier : eau déjà sortie et eau encore dans le réservoir. Chaque litre quittant la deuxième entre dans la première. Multiplier les litres par heure par les heures remplit la colonne de l'eau sortie, pas celle de l'eau restante."
+      },
+      "time_origin": {
+        "concept_id": "solves_remaining_time",
+        "en": "You can start a clock when draining begins, or reset it at the worker's check. Both choices are valid, but use the amount of water present when YOUR clock starts. The question asks for the duration measured by the second clock.",
+        "fr": "Tu peux démarrer une horloge au début de la vidange ou la remettre à zéro lors de la vérification. Les deux choix sont valides, mais utilise l'eau présente au départ de TON horloge. La question demande la durée mesurée par la deuxième."
+      },
+      "division_units": {
+        "concept_id": "solves_remaining_time",
+        "en": "Dividing litres by litres per hour gives hours: how many hourly batches are needed to remove that water. Multiplication by the rate would not measure a duration. Use the amount that belongs to the time interval you want.",
+        "fr": "Diviser des litres par des litres par heure donne des heures : le nombre de lots horaires nécessaires pour enlever cette eau. Multiplier par le taux ne donne pas une durée. Utilise la quantité correspondant à l'intervalle voulu."
+      },
+      "quantity_scaling": {
+        "concept_id": "solves_remaining_time",
+        "trigger_phrases": {
+          "en": [
+            "more water means more time",
+            "more water takes longer",
+            "more water should take",
+            "larger amount of water",
+            "much more water",
+            "scale up",
+            "scales up",
+            "bigger amount",
+            "more realistic for that much water",
+            "why does dividing a big number"
+          ],
+          "fr": [
+            "plus d'eau demande plus de temps",
+            "plus d'eau prend plus de temps",
+            "plus grande quantité d'eau",
+            "beaucoup plus d'eau",
+            "à plus grande échelle",
+            "quantité plus grande"
+          ]
+        },
+        "en": "At a fixed drain rate, more remaining water means more time in the same proportion, not an inverse relationship. At 10 L per hour, each group of 10 L takes 1 hour: 100 L takes 10 hours, while 14 940 L is 1 494 groups and takes 1 494 hours. Dividing counts the one-hour groups; multiplying by 10 would not give hours.",
+        "fr": "À débit fixe, plus il reste d'eau, plus il faut de temps dans la même proportion; ce n'est pas une relation inverse. À 10 L par heure, chaque groupe de 10 L prend 1 heure : 100 L prend 10 heures, tandis que 14 940 L correspond à 1 494 groupes et prend 1 494 heures. La division compte les groupes d'une heure; multiplier par 10 ne donne pas des heures."
       }
     }
   },
@@ -149,16 +442,74 @@
   ],
   "concept_order": [
     "understands_situation",
-    "writes_linear_rule",
     "finds_water_at_6h",
     "solves_remaining_time",
+    "writes_linear_rule",
+    "finds_total_time",
     "states_answer"
   ],
   "concepts": {
     "understands_situation": {
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "multiply",
+          "operands": [
+            10,
+            6
+          ],
+          "result": 60,
+          "operand_units": [
+            "l/h",
+            "h"
+          ],
+          "result_unit": "l"
+        },
+        {
+          "type": "arithmetic_relation",
+          "operator": "divide",
+          "operands": [
+            15000,
+            10
+          ],
+          "result": 1500,
+          "operand_units": [
+            "l",
+            "l/h"
+          ],
+          "result_unit": "h"
+        },
+        {
+          "type": "equation_equivalence",
+          "expected": "y = 15000 - 10x",
+          "variables": [
+            "x",
+            "y"
+          ]
+        },
+        {
+          "type": "expression_equivalence",
+          "expected": "15000 - 10t",
+          "function_binding": {
+            "name": "V",
+            "argument": "t"
+          },
+          "variables": [
+            "t"
+          ],
+          "examples": {
+            "en": [
+              "V(t) = 15000 - 10t"
+            ],
+            "fr": [
+              "V(t) = 15000 - 10t"
+            ]
+          }
+        }
+      ],
       "description": {
-        "en": "identifies this as a linear function with initial value 15000 and rate −10",
-        "fr": "identifie ceci comme une fonction linéaire avec valeur initiale 15000 et taux −10"
+        "en": "relates the fixed drain rate to an amount of water or a duration using a source-valid calculation or rule",
+        "fr": "relie le taux fixe de vidange à une quantité d'eau ou à une durée par un calcul ou une règle conforme aux données"
       },
       "evidence_keywords": {
         "en": [
@@ -212,19 +563,61 @@
           "en": "The tank loses a fixed 10 L each hour, so equal time intervals subtract the same amount: that is linear. Exponential decay would remove the same fraction or percentage each interval.",
           "fr": "Le réservoir perd une quantité fixe de 10 L chaque heure; des intervalles de temps égaux enlèvent donc la même quantité : c'est linéaire. Une décroissance exponentielle enlèverait la même fraction ou le même pourcentage à chaque intervalle."
         },
+        "rate_as_total_amount": {
+          "en": "10 L/hour is a rate, not the total drained. Treating 10 L as the whole loss gives 15,000 − 10 = 14,990 L, which is the amount after one hour. During six hours, six groups of 10 L leave: 10 × 6 = 60 L, so the amount remaining at the check is 15,000 − 60 = 14,940 L. Your 10 L calculation did not double-count the six hours; it left out five of them.",
+          "fr": "10 L/h est un taux, pas la quantité totale vidangée. Traiter 10 L comme toute la perte donne 15 000 − 10 = 14 990 L, soit la quantité après une heure. En six heures, six groupes de 10 L sortent : 10 × 6 = 60 L, donc il reste 15 000 − 60 = 14 940 L au moment de la vérification. Ton calcul avec 10 L ne compte pas les six heures deux fois; il en oublie cinq."
+        },
         "elapsed_time_ignored": {
-          "en": "The question checks the tank after 6 hours. Subtract the 60 liters already drained before calculating the remaining time; 15,000 ÷ 10 is the total time from empty at the start, not the remaining time after the check.",
+          "en": "The question checks the tank after 6 hours. A total draining duration starts when the tank is full; the requested remaining duration starts at the check. Subtract the elapsed time from the total, or use the water remaining at the check.",
           "fr": "La question vérifie le réservoir après 6 heures. Il faut soustraire les 60 litres déjà vidangés avant de calculer le temps restant; 15 000 ÷ 10 est le temps total depuis le début, et non le temps restant après la vérification."
         }
       },
       "misconception_triggers": {
         "exponential_model": {
-          "en": ["exponential", "15000(0.9)^x", "15000*b^x"],
-          "fr": ["exponentielle", "15000(0,9)^x", "15000*b^x"]
+          "en": [
+            "exponential",
+            "15000(0.9)^x",
+            "15000*b^x"
+          ],
+          "fr": [
+            "exponentielle",
+            "15000(0,9)^x",
+            "15000*b^x"
+          ]
+        },
+        "rate_as_total_amount": {
+          "en": [
+            "rate as the amount",
+            "rate is the amount drained",
+            "10 liters per hour means 10 liters drained",
+            "10 litres per hour means 10 litres drained",
+            "the rate itself tells me the amount",
+            "taking the rate as the amount"
+          ],
+          "fr": [
+            "taux comme quantité",
+            "le taux est la quantité vidangée",
+            "10 litres par heure signifie 10 litres vidangés",
+            "le taux lui-même me donne la quantité",
+            "prendre le taux comme la quantité"
+          ]
         },
         "elapsed_time_ignored": {
-          "en": ["time to empty doesn't depend on when you check", "time to empty does not depend on when you check", "time to empty is always 1,500 hours", "time to empty is always 1500 hours", "it will take 1,500 hours", "it will take 1500 hours", "no matter when you check"],
-          "fr": ["le temps pour vider ne dépend pas du moment de la vérification", "le temps pour vider est toujours de 1 500 heures", "il faudra 1 500 heures", "peu importe le moment de la vérification"]
+          "en": [
+            "time to empty doesn't depend on when you check",
+            "time to empty does not depend on when you check",
+            "time to empty is always 1,500 hours",
+            "time to empty is always 1500 hours",
+            "it will take 1,500 hours",
+            "it will take 1500 hours",
+            "no matter when you check"
+          ],
+          "fr": [
+            "le temps pour vider ne dépend pas du moment de la vérification",
+            "le temps pour vider est toujours de 1 500 heures",
+            "il faudra 1 500 heures",
+            "peu importe le moment de la vérification"
+          ]
         }
       }
     },
@@ -255,25 +648,7 @@
           "initial value is 15,000",
           "15000 - 10x",
           "15 000 − 10x",
-          "15,000 - 10x",
-          "15000 - 60",
-          "15 000 - 60",
-          "15,000 - 60",
-          "15000 minus 60",
-          "15000 minus 10 times 6",
-          "10 times 6 is 60",
-          "14940 left",
-          "14,940 left",
-          "14940 divided by 10",
-          "14,940 divided by 10",
-          "1494 more hours",
-          "15000/10",
-          "15000 / 10",
-          "14940 - 10x = 0",
-          "14940-10x=0",
-          "14940 liters left",
-          "rule",
-          "equation"
+          "15,000 - 10x"
         ],
         "fr": [
           "y = 15000",
@@ -296,25 +671,7 @@
           "valeur initiale est 15 000",
           "15000 - 10x",
           "15 000 − 10x",
-          "15,000 - 10x",
-          "15000 - 60",
-          "15 000 - 60",
-          "15,000 - 60",
-          "15000 moins 60",
-          "15000 moins 10 fois 6",
-          "10 fois 6 fait 60",
-          "14940 restants",
-          "14 940 restants",
-          "14940 divisé par 10",
-          "14 940 divisé par 10",
-          "1494 heures de plus",
-          "15000/10",
-          "15000 / 10",
-          "14940 - 10x = 0",
-          "14940-10x=0",
-          "14940 litres restants",
-          "règle",
-          "équation"
+          "15,000 - 10x"
         ]
       },
       "depends_on": [
@@ -333,6 +690,10 @@
         {
           "type": "expression_equivalence",
           "expected": "15000 - 10t",
+          "function_binding": {
+            "name": "V",
+            "argument": "t"
+          },
           "variables": [
             "t"
           ]
@@ -362,6 +723,32 @@
       }
     },
     "finds_water_at_6h": {
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "subtract",
+          "operands": [
+            15000,
+            60
+          ],
+          "result": 14940,
+          "operand_units": [
+            "l",
+            "l"
+          ],
+          "result_unit": "l",
+          "examples": {
+            "en": [
+              "water remaining = 15000 L - 60 L = 14940 L",
+              "15000 L - 60 L = 14940 L"
+            ],
+            "fr": [
+              "eau restante = 15000 L - 60 L = 14940 L",
+              "15000 L - 60 L = 14940 L"
+            ]
+          }
+        }
+      ],
       "description": {
         "en": "computes y at x = 6: y = 15 000 − 60 = 14 940 liters",
         "fr": "calcule y lorsque x = 6 : y = 15 000 − 60 = 14 940 litres"
@@ -393,17 +780,35 @@
         ]
       },
       "depends_on": [
-        "writes_linear_rule"
+        "understands_situation"
       ],
       "state": "UNLIT",
       "numeric_validation": {
         "expected": 14940,
-        "tolerance": 1,
-        "feedback_if_wrong": "y = 15 000 − 10(6) = 15 000 − 60 = 14 940 liters."
+        "tolerance": 0,
+        "required_keywords": {
+          "en": [
+            "water remaining",
+            "water left",
+            "litres remaining",
+            "liters remaining",
+            "L left",
+            "litres left",
+            "liters left",
+            "amount remaining",
+            "remaining is"
+          ],
+          "fr": [
+            "eau restante",
+            "litres restants",
+            "quantité restante"
+          ]
+        },
+        "feedback_if_wrong": "Ten litres leave in EACH hour, not just the first one. Six hours means six groups of 10 L, so 10 L/hour × 6 hours = 60 L drained in total. The hourly rate is still 10 L/hour; 60 L is the accumulated loss. Subtract that loss from the starting water to find what remains."
       },
       "recovery_scaffold": {
-        "en": "Substitute x = 6 into y = 15 000 − 10x, then evaluate the multiplication and subtraction carefully.",
-        "fr": "Remplace x = 6 dans y = 15 000 − 10x, puis effectue soigneusement la multiplication et la soustraction."
+        "en": "Multiplying the rate by elapsed hours gives the water already drained. Subtract that from the starting amount to find what is still inside. You can write the arithmetic directly; a function equation is optional.",
+        "fr": "Multiplier le taux par les heures écoulées donne l'eau déjà sortie. Soustrais-la de la quantité initiale pour trouver ce qui reste. Tu peux écrire directement le calcul; une équation de fonction est facultative."
       },
       "formula_explanation": {
         "en": "y = 15 000 − 10(6)\n= 15 000 − 60\n= 14 940 liters remaining",
@@ -417,6 +822,76 @@
       }
     },
     "solves_remaining_time": {
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "divide",
+          "operands": [
+            14940,
+            10
+          ],
+          "result": 1494,
+          "operand_units": [
+            "l",
+            "l/h"
+          ],
+          "result_unit": "h",
+          "examples": {
+            "en": [
+              "remaining time = 14940 L / 10 L/h = 1494 h"
+            ],
+            "fr": [
+              "temps restant = 14940 L / 10 L/h = 1494 h"
+            ]
+          }
+        },
+        {
+          "type": "arithmetic_relation",
+          "operator": "subtract",
+          "operands": [
+            1500,
+            6
+          ],
+          "result": 1494,
+          "operand_units": [
+            "h",
+            "h"
+          ],
+          "result_unit": "h"
+        },
+        {
+          "type": "quantity_claims",
+          "claims": [
+            {
+              "aliases": [
+                "total 6-hour intervals",
+                "nombre total d'intervalles de 6 h",
+                "total interval count"
+              ],
+              "expected": 250,
+              "tolerance": 0
+            },
+            {
+              "aliases": [
+                "elapsed 6-hour intervals",
+                "intervalles de 6 h déjà écoulés",
+                "intervals already elapsed"
+              ],
+              "expected": 1,
+              "tolerance": 0
+            },
+            {
+              "aliases": [
+                "remaining 6-hour intervals",
+                "intervalles de 6 h restants",
+                "intervals left"
+              ],
+              "expected": 249,
+              "tolerance": 0
+            }
+          ]
+        }
+      ],
       "description": {
         "en": "solves 0 = 14 940 − 10t → t = 1494 hours",
         "fr": "résout 0 = 14 940 − 10t → t = 1494 heures"
@@ -427,6 +902,7 @@
           "1 494 hours",
           "1,494 hours",
           "1494 more",
+          "1494 more hours",
           "1 494 more",
           "1,494 more",
           "1494 hrs",
@@ -449,6 +925,7 @@
           "1 494 heures",
           "1,494 heures",
           "1494 de plus",
+          "1494 heures de plus",
           "1 494 de plus",
           "1,494 de plus",
           "1494 h",
@@ -473,18 +950,53 @@
       "state": "UNLIT",
       "numeric_validation": {
         "expected": 1494,
-        "tolerance": 1,
-        "feedback_if_wrong": "From 14 940 liters at 10 L/hour: t = 14 940 ÷ 10 = 1494 hours."
+        "tolerance": 0,
+        "required_keywords": {
+          "en": [
+            "remaining time",
+            "more hours",
+            "additional hours",
+            "hours left",
+            "hours remaining",
+            "answer"
+          ],
+          "fr": [
+            "temps restant",
+            "heures supplémentaires",
+            "heures de plus",
+            "réponse"
+          ]
+        },
+        "feedback_if_wrong": "The total duration includes time already elapsed. For the time still needed, subtract elapsed hours from total hours, or divide the water remaining at the check by the drain rate. Do not count the elapsed interval twice."
       },
       "recovery_scaffold": {
-        "en": "For the additional time, start with the amount remaining after six hours, set the amount to zero, and divide by the 10 L/hour drain rate.",
-        "fr": "Pour le temps supplémentaire, pars de la quantité restante après six heures, pose la quantité égale à zéro, puis divise par le taux de vidange de 10 L/heure."
+        "en": "Total time includes the hours already elapsed. Remaining time starts at the check: subtract the elapsed hours from the total duration, or divide the remaining water by the hourly rate. Both routes describe the same interval.",
+        "fr": "Le temps total inclut les heures déjà écoulées. Le temps restant commence à la vérification : soustrais les heures écoulées du total, ou divise l'eau restante par le taux horaire. Les deux démarches décrivent le même intervalle."
       },
       "formula_explanation": {
         "en": "From the 6-hour mark, 14 940 L remain.\n0 = 14 940 − 10t\n10t = 14 940\nt = 1494 hours",
         "fr": "À partir de la 6e heure, il reste 14 940 L.\n0 = 14 940 − 10t\n10t = 14 940\nt = 1494 heures"
       },
+      "misconception_triggers": {
+        "multiply_rate_for_time": {
+          "en": [
+            "multiply the remaining water by the rate",
+            "multiplying 14,940 by 10",
+            "14,940 × 10",
+            "multiply the liters by 10"
+          ],
+          "fr": [
+            "multiplier l'eau restante par le taux",
+            "multiplier 14 940 par 10",
+            "14 940 × 10"
+          ]
+        }
+      },
       "misconceptions": {
+        "multiply_rate_for_time": {
+          "en": "Litres multiplied by litres per hour cannot give hours; the units would be litres squared per hour. For a duration, divide the litres still in the tank by the litres removed each hour: L ÷ (L/hour) = hours. You have already found the remaining water, so use that amount; no need to restart.",
+          "fr": "Multiplier des litres par des litres par heure ne donne pas des heures : les unités seraient des litres carrés par heure. Pour une durée, divise les litres encore dans le réservoir par les litres enlevés chaque heure : L ÷ (L/heure) = heures. Tu as déjà trouvé l'eau restante; utilise cette quantité sans recommencer."
+        },
         "total_not_remaining": {
           "en": "Be careful: the question asks how many MORE hours after the 6-hour mark, not the total time from the beginning. You need to solve 0 = 14940 − 10t, giving t = 1494 additional hours.",
           "fr": "Attention : la question demande combien d'heures SUPPLÉMENTAIRES après la 6e heure, et non le temps total depuis le début. Il faut résoudre 0 = 14 940 − 10t, ce qui donne t = 1494 heures additionnelles."
@@ -499,7 +1011,128 @@
         }
       }
     },
+    "finds_total_time": {
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "divide",
+          "operands": [
+            15000,
+            10
+          ],
+          "result": 1500,
+          "operand_units": [
+            "l",
+            "l/h"
+          ],
+          "result_unit": "h",
+          "examples": {
+            "en": [
+              "total time = 15000 L / 10 L/h = 1500 h"
+            ],
+            "fr": [
+              "temps total = 15000 L / 10 L/h = 1500 h"
+            ]
+          }
+        }
+      ],
+      "description": {
+        "en": "computes the full draining duration from capacity divided by the fixed drain rate",
+        "fr": "calcule la durée totale de vidange en divisant la capacité par le taux fixe"
+      },
+      "evidence_keywords": {
+        "en": [
+          "total time is 1500 hours",
+          "total duration = 1500"
+        ],
+        "fr": [
+          "temps total = 1500 heures",
+          "durée totale = 1500"
+        ]
+      },
+      "depends_on": [
+        "understands_situation"
+      ],
+      "state": "UNLIT",
+      "misconceptions": {
+        "duration_ratio_as_rate": {
+          "en": "Dividing 1,500 h by 6 h gives 250 because the hour units cancel: the full duration contains 250 intervals of 6 hours. One interval has elapsed, so 249 remain; 249 × 6 h = 1,494 h. Thus 250 is a count, not 250 hours or the remaining time. The reversed fraction 6/1,500 = 1/250 is the fraction of the full duration that has elapsed.",
+          "fr": "Diviser 1 500 h par 6 h donne 250 parce que les unités d'heure s'annulent : la durée totale contient 250 intervalles de 6 h. Un intervalle est écoulé, il en reste donc 249; 249 × 6 h = 1 494 h. Ainsi, 250 est un compte, pas 250 heures ni le temps restant. La fraction inversée, 6/1 500 = 1/250, représente la fraction de la durée totale déjà écoulée."
+        }
+      },
+      "numeric_validation": {
+        "expected": 1500,
+        "tolerance": 0,
+        "required_keywords": {
+          "en": [
+            "total time",
+            "total duration",
+            "hours total",
+            "time from full to empty"
+          ],
+          "fr": [
+            "temps total",
+            "durée totale"
+          ]
+        },
+        "feedback_if_wrong": "A duration is the starting amount divided by the amount removed each hour. This is the full duration; the requested remaining duration begins later."
+      },
+      "formula_explanation": {
+        "en": "The full draining duration is starting water divided by the fixed hourly loss. This includes the interval before the worker's check.",
+        "fr": "La durée totale de vidange est l'eau initiale divisée par la perte horaire fixe. Elle comprend l'intervalle avant la vérification."
+      },
+      "recovery_scaffold": {
+        "en": "You may work from the total duration or the water remaining at the check. When using total duration, remove the hours that have already passed.",
+        "fr": "Tu peux utiliser la durée totale ou l'eau restante lors de la vérification. Avec la durée totale, retire les heures déjà écoulées."
+      }
+    },
     "states_answer": {
+      "evidence_validations": [
+        {
+          "type": "arithmetic_relation",
+          "operator": "divide",
+          "operands": [
+            14940,
+            10
+          ],
+          "result": 1494,
+          "operand_units": [
+            "l",
+            "l/h"
+          ],
+          "result_unit": "h",
+          "examples": {
+            "en": [
+              "14940 L / 10 L/h = 1494 h; 1494 more hours"
+            ],
+            "fr": [
+              "14940 L / 10 L/h = 1494 h; 1494 heures de plus"
+            ]
+          }
+        },
+        {
+          "type": "arithmetic_relation",
+          "operator": "subtract",
+          "operands": [
+            1500,
+            6
+          ],
+          "result": 1494,
+          "operand_units": [
+            "h",
+            "h"
+          ],
+          "result_unit": "h",
+          "examples": {
+            "en": [
+              "1500 h - 6 h = 1494 h; 1494 more hours"
+            ],
+            "fr": [
+              "1500 h - 6 h = 1494 h; 1494 heures de plus"
+            ]
+          }
+        }
+      ],
       "description": {
         "en": "states the answer: 1494 more hours to empty",
         "fr": "donne la réponse : encore 1494 heures pour que le réservoir se vide"
@@ -552,9 +1185,29 @@
         "solves_remaining_time"
       ],
       "state": "UNLIT",
+      "numeric_validation": {
+        "expected": 1494,
+        "tolerance": 0,
+        "required_keywords": {
+          "en": [
+            "more hours",
+            "additional hours",
+            "remaining time",
+            "hours left",
+            "hours remaining",
+            "answer"
+          ],
+          "fr": [
+            "heures supplémentaires",
+            "heures de plus",
+            "temps restant",
+            "réponse"
+          ]
+        }
+      },
       "auto_celebrate": {
-        "en": "Correct! It will take 1494 more hours to empty the tank. Clean linear modeling!",
-        "fr": "Bonne réponse! Il faudra 1494 heures de plus pour vider le réservoir. Beau modèle linéaire!"
+        "en": "Correct: 1494 additional hours after the check.",
+        "fr": "Correct : 1494 heures supplémentaires après la vérification."
       },
       "formula_explanation": {
         "en": "It will take another 1494 hours before the tank is empty.",
@@ -562,6 +1215,56 @@
       }
     }
   },
+  "solution_routes": [
+    {
+      "id": "remaining_water_arithmetic",
+      "label": {
+        "en": "Remaining water divided by drain rate",
+        "fr": "Eau restante divisée par le taux"
+      },
+      "completion_explanation": {
+        "en": "Your remaining-water calculation and additional duration are verified. A formal function equation is another way to express this method; it is not required to repeat your solution.",
+        "fr": "Ton calcul de l'eau restante et de la durée supplémentaire est vérifié. Une équation de fonction est une autre représentation; tu n'as pas à refaire ta solution."
+      },
+      "evidence_requirements": [
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_water_at_6h",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "states_answer",
+          "required_form": "numeric_result",
+          "required_current": true
+        }
+      ]
+    },
+    {
+      "id": "total_duration_minus_elapsed",
+      "label": {
+        "en": "Total duration minus elapsed time",
+        "fr": "Durée totale moins temps écoulé"
+      },
+      "completion_explanation": {
+        "en": "Your total-duration calculation and additional duration are verified. Subtracting elapsed time is a valid route; there is no need to repeat the problem through a function equation.",
+        "fr": "Ton calcul de la durée totale et de la durée supplémentaire est vérifié. Soustraire le temps écoulé est valide; inutile de refaire le problème avec une équation de fonction."
+      },
+      "evidence_requirements": [
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "finds_total_time",
+          "required_form": "numeric_result"
+        },
+        {
+          "type": "concept_numeric_result",
+          "concept_id": "states_answer",
+          "required_form": "numeric_result",
+          "required_current": true
+        }
+      ]
+    }
+  ],
   "concept_tag": {
     "en": "Relations and functions — Linear modeling",
     "fr": "Relations et fonctions — Modélisation linéaire"

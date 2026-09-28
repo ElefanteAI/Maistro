@@ -84,7 +84,9 @@ function boundary(cart, sess, candidate) {
 let checks = 0;
 const ok = label => { console.log(`ok ${label}`); checks++; };
 const s3q15 = load('data/cartridges/sec3/s3q15_water_tank.json');
+const s3q02 = load('data/cartridges/sec3/s3q02_polynomial_expansion.json');
 const s4q06 = load('data/cartridges/sec4/s4q06_sine_law.json');
+const s4q17 = load('data/cartridges/sec4/s4q17_trapezoid_area.json');
 
 // ── POSITIVE — the saved rejected reply is delivered, not discarded ─────────────
 // Exact batch failure: active step `understands_situation`, learner mid-lesson, and the
@@ -356,5 +358,168 @@ const s4q06 = load('data/cartridges/sec4/s4q06_sine_law.json');
   }
   ok('regression: consecutive exhausted turns and a repeating limitation never retain the rejected paragraph');
 }
+
+// ── REGRESSION — math progress does not resolve an unanswered question ─────────
+{
+  const repeated = 'Your question is still open, and I have recorded it for your tutor.';
+  const sess = session(s3q02, {
+    understands_strategy: 'LIT', expands_first_square: 'LIT', expands_second_square: 'BLOCKED',
+  });
+  sess.history = [{ role: 'assistant', content: repeated }];
+  const out = prepareVisibleReply(repeated, 'local-fallback', {
+    // Match the server's real completionConcern path: it marks openConcernTurn,
+    // but completeReply is added only after repeat recovery has selected a rung.
+    pedagogy_source: 'cartridge', openConcernTurn: true,
+  }, {
+    cart: s3q02, session: sess,
+    message: 'I have the expansion, but why is this method more useful?', locale: 'en',
+    litAtTurnStart: sess.litCount - 1, targetIdAtTurnStart: 'expands_second_square', wasAllLitAtTurnStart: false,
+    deps: {
+      getNextBlockedConcept,
+      buildLocalTutorReply: () => 'Distribute −8x across the trinomial. What is your next line?',
+      enforcePreMasteryCompletionBoundary: reply => reply,
+      redactPreMasteryLeakage,
+    },
+  });
+  assert.notEqual(out.visibleReply, repeated,
+    'REGRESSION: graph progress must not authorize repeating the unresolved concern answer');
+  assert.match(out.visibleReply, /question is still open|question remains open/i,
+    'recovery must name the unresolved concern rather than a different active step');
+  assert.doesNotMatch(out.visibleReply, /distribute|next line/i,
+    'recovery must not fall back to unrelated step teaching');
+  assert.doesNotMatch(out.visibleReply, /other step|which step/i,
+    'recovery must not hand off to a different active step instead of the open concern');
+  assert.ok(sess.analytics.events.some(event => event.source_id === 'recovery.open_concern.repeat'
+    && event.concept_id === null), 'the unresolved question must be retained for Tutor reporting without false concept attribution');
+  ok('regression: progress cannot clear an unanswered question or route its recovery to another step');
+}
+
+// ── REGRESSION — a safety rejection must not steal an open method question ────
+{
+  const sess = session(s4q17, { understands_goal: 'LIT' });
+  const learner = 'My coordinate route also finds the height. Why is the BD route preferred?';
+  const unsafe = 'AB is 49.33 cm, so use it in your height equation. What value do you get?';
+  const out = prepareVisibleReply(unsafe, 'ollama', {
+    pedagogy_source: 'validated_llm', openConcernTurn: true, coachedStepId: 'finds_ab',
+  }, {
+    cart: s4q17, session: sess, message: learner, locale: 'en',
+    litAtTurnStart: sess.litCount, targetIdAtTurnStart: 'finds_bc_and_ab', wasAllLitAtTurnStart: false,
+    verifiedMathCandidate: unsafe,
+    deps: {
+      getNextBlockedConcept,
+      buildLocalTutorReply: () => 'Find BC and AB. What value do you get?',
+      enforcePreMasteryCompletionBoundary: reply => reply,
+      redactPreMasteryLeakage,
+    },
+  });
+  const failures = (out.emitOptions.guard_failures || []).map(f => typeof f === 'string' ? f : f.code);
+  assert.ok(failures.includes('blocked_active_step_answer_reveal'),
+    'fixture must exercise the same active-answer guard that displaced the live S4Q17 concern');
+  assert.match(out.visibleReply, /question is still open|question remains open/i,
+    `a rejected answer must retain the learner's concern: ${out.visibleReply}`);
+  assert.doesNotMatch(out.visibleReply, /find bc|find ab|what value do you get/i,
+    `a rejected concern answer must not fall back to unrelated step coaching: ${out.visibleReply}`);
+  assert.equal(out.emitOptions.coachedStepId, null,
+    'the handoff must not be attributed to the unrelated active step');
+  assert.ok(sess.analytics.events.some(event => event.source_id === 'recovery.open_concern.guard_rejected'
+    && event.concept_id === null),
+  'the unresolved concern must be visible to Tutor View without false concept attribution');
+  ok('regression: an active-step guard rejection preserves and reports an open method concern');
+}
+
+// A mixed turn can contain valid-looking math and a separate question. If the
+// answer is rejected, retain the question rather than rerouting to the graph.
+{
+  const sess = session(s4q17, { understands_goal: 'LIT' });
+  const learner = 'I get h = BD/2, but can you show a case where this setup is harder to get right?';
+  const unsafe = 'The angle is 120°, so h = BD cos(120°), and this is the general perpendicular-drop rule.';
+  const out = prepareVisibleReply(unsafe, 'ollama', {
+    pedagogy_source: 'validated_llm', coachedStepId: 'finds_bc_and_ab',
+  }, {
+    cart: s4q17, session: sess, message: learner, locale: 'en',
+    litAtTurnStart: sess.litCount, targetIdAtTurnStart: 'finds_bc_and_ab', wasAllLitAtTurnStart: false,
+    verifiedMathCandidate: unsafe,
+    deps: {
+      getNextBlockedConcept,
+      buildLocalTutorReply: () => 'Find BC and AB. What value do you get?',
+      enforcePreMasteryCompletionBoundary: reply => reply,
+      redactPreMasteryLeakage,
+    },
+  });
+  assert.ok((out.emitOptions.guard_failures || []).length,
+    'the unsupported geometric extension must be rejected before recovery');
+  assert.match(out.visibleReply, /question is still open|question remains open/i,
+    `a rejected answer to a mixed math/question turn must not be presented as help: ${out.visibleReply}`);
+  assert.doesNotMatch(out.visibleReply, /find bc|find ab|135°|standard route/i,
+    'the fallback must not replace the unanswered 120° question with unrelated source text');
+  assert.equal(out.emitOptions.coachedStepId, null, 'the unresolved question is not owned by the active graph step');
+  assert.equal(out.emitOptions.completeReply, true, 'the safe handoff is a complete reply');
+  assert.ok(sess.analytics.events.some(event => event.source_id === 'recovery.student_question.guard_rejected'
+    && event.concept_id === null), 'Tutor evidence must flag the unanswered question without false skill attribution');
+  ok('regression: rejected mixed-work answer preserves the question and records unresolved support');
+}
+
+// Transfer the same shared guard-recovery contract to the two Secondary 3
+// domains in the preview; it must not depend on geometry-specific wording.
+for (const [cart, states, learner] of [
+  [s3q02, { understands_strategy: 'LIT' }, 'I expanded the first square, but why does the product route need more terms?'],
+  [s3q15, { understands_situation: 'LIT' }, 'I got 1494 hours, but why is that additional time after the six-hour check?'],
+]) {
+  const sess = session(cart, states);
+  const unsafe = 'I can confirm this because 2 + 2 = 5. What do you get?';
+  const out = prepareVisibleReply(unsafe, 'ollama', { pedagogy_source: 'validated_llm' }, {
+    cart, session: sess, message: learner, locale: 'en', litAtTurnStart: sess.litCount,
+    targetIdAtTurnStart: null, wasAllLitAtTurnStart: false, verifiedMathCandidate: unsafe,
+    deps: {
+      getNextBlockedConcept,
+      buildLocalTutorReply: () => 'Repeat the current step. What do you get?',
+      enforcePreMasteryCompletionBoundary: reply => reply,
+      redactPreMasteryLeakage,
+    },
+  });
+  assert.match(out.visibleReply, /question is still open|question remains open/i,
+    `${cart.question_id}: a rejected explanation must preserve the learner's question`);
+  assert.equal(out.emitOptions.coachedStepId, null, `${cart.question_id}: no unrelated concept attribution`);
+  assert.ok(sess.analytics.events.some(event => event.source_id === 'recovery.student_question.guard_rejected'
+    && event.concept_id === null), `${cart.question_id}: Tutor report must retain the unresolved question`);
+}
+ok('transfer: rejected answers to open questions use the same safe recovery across algebra, statistics and geometry');
+
+{
+  const geometry = load('data/cartridges/sec4/s4q17_trapezoid_area.json');
+  const fresh = load('data/benchmarks/lessons/s4q17_challenger_2026-09-25T05-10-26-483Z.json');
+  const turn = fresh.turns[4];
+  const sess = session(geometry, turn.state_before.concept_states);
+  sess.history = fresh.turns.slice(0, 4).flatMap(item => [
+    { role: 'user', content: item.submitted_message }, { role: 'assistant', content: item.tutor_response },
+  ]);
+  const relation = 'sin(D)/49.33 = sin(135°)/73';
+  assert.equal(redactPreMasteryLeakage(relation, geometry, sess, 'en',
+    { studentMessage: turn.submitted_message }), relation,
+  'a learner-verified AB value remains usable in a later explanation even while its graph node is unlit');
+  assert.equal(sess.conceptStates.finds_ab, turn.state_before.concept_states.finds_ab,
+    'display availability must not alter graph state');
+  assert.notEqual(sess.conceptStates.finds_ab, 'LIT', 'display availability must not grant mastery');
+  const noHistory = { ...sess, history: [] };
+  assert.match(redactPreMasteryLeakage(relation, geometry, noHistory, 'en',
+    { studentMessage: 'What is AB?' }), /\[value to compute\]/,
+  'unseen active quantities remain protected');
+}
+ok('learner-verified historical quantities stay visible without manufacturing graph evidence');
+
+{
+  const tank = load('data/cartridges/sec3/s3q15_water_tank.json');
+  const sess = session(tank, {});
+  const currentAttempt = 'The remaining time is 1,494 more hours. Is that right?';
+  const explanation = 'Your 1,494-hour result is correct; that is the additional time requested.';
+  assert.equal(redactPreMasteryLeakage(explanation, tank, sess, 'en', { studentMessage: currentAttempt }), explanation,
+    'a source-verified answer in this same learner turn must not be redacted just because history has not committed yet');
+  assert.notEqual(sess.conceptStates.states_answer, 'LIT',
+    'current-turn display permission is not concept mastery or graph credit');
+  const unseen = 'I think the answer is different. Is that right?';
+  assert.match(redactPreMasteryLeakage(explanation, tank, sess, 'en', { studentMessage: unseen }), /\[value to compute\]/,
+    'the same answer remains hidden if the current learner has not supplied it');
+}
+ok('current-turn verified work is preserved for teaching without granting graph mastery');
 
 console.log(`\nSANCTIONED REDACTION: GREEN (${checks} checks)`);

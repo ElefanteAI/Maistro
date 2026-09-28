@@ -7,12 +7,15 @@ const RUNTIME_CONTRACT_SHA256 = runtimeContractSha256();
 
 import express from 'express';
 import cors from 'cors';
-import { randomBytes, timingSafeEqual } from 'crypto';
+import { randomBytes, timingSafeEqual, createHash } from 'crypto';
+import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, writeFile, stat } from 'fs/promises';
-import { join, dirname, basename } from 'path';
+import { join, dirname, basename, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
 import OpenAI from 'openai';
+import { createSyntheticDevelopmentAdmission } from './lib/synthetic-development-admission.js';
+import { HERMES_DEV_PROVIDER, HERMES_DEV_MODEL, hermesDevelopmentAvailable, createHermesDevelopmentClient } from './lib/hermes-development.js';
 import {
   resolveLocaleFromRequest,
   unsupportedLocaleFromRequest,
@@ -86,7 +89,7 @@ import {
 } from './lib/tutor-profile.js';
 import { shapeStudentTurnResponse, shapeStudentCartridgeResponse } from './lib/student-api.js';
 
-import { misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
+import { adoptedMisconceptionTrigger, misconceptionPhraseMatches, findVolumeConfusionReply } from './lib/misconception-triggers.js';
 import { shapeResponseForPlane } from './lib/turn-bundle.js';
 import { cleanLlmResponse } from './lib/llm-response-cleaner.js';
 import { runChatTurn } from './lib/session-orchestrator.js';
@@ -109,7 +112,9 @@ import {
   messageHasProportionForStep,
 } from './lib/step-templates.js';
 import { isOpeningConcept } from './lib/evidence-hygiene.js';
-import { isFactorProductMismatchAttempt } from './lib/step-attempt.js';
+import { isFactorProductMismatchAttempt, findRelevantStepAttempt } from './lib/step-attempt.js';
+import { openDevelopmentFactoryLedger } from './lib/development-factory-ledger.js';
+import { formatDevelopmentFactoryReport } from './lib/development-factory-report.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
@@ -325,6 +330,7 @@ function isProviderDisabled(provider) {
 }
 
 function isProviderAvailable(provider, ollamaAvailable = true) {
+  if (provider === HERMES_DEV_PROVIDER) return hermesDevelopmentAvailable();
   if (provider === LOCAL_PROVIDER_ID) return ollamaAvailable;
   return isCloudProvider(provider) && hasProviderKey(provider) && !isProviderDisabled(provider);
 }
@@ -373,10 +379,6 @@ function buildCompletionOptions(provider, options) {
   if (provider === LOCAL_PROVIDER_ID && Number.isFinite(payload.max_tokens)) {
     payload.max_tokens = Math.min(payload.max_tokens, localMaxTokens());
   }
-  // Explicit local diagnostic configuration; leave installed/default sampling untouched.
-  if (provider === LOCAL_PROVIDER_ID && process.env.OLLAMA_REASONING_EFFORT === 'none') {
-    payload.reasoning_effort = 'none';
-  }
   return payload;
 }
 
@@ -406,6 +408,11 @@ function getTutorClient(req) {
     isProviderAvailable,
     LOCAL_PROVIDER_ID,
   });
+  if (resolved.providerId === HERMES_DEV_PROVIDER) return {
+    ...resolved, model: HERMES_DEV_MODEL, provider: HERMES_DEV_PROVIDER,
+    client: createHermesDevelopmentClient({ capability: developmentCapabilities.get(req),
+      assertAdmission: capability => developmentAdmission().assert(capability) }),
+  };
   return {
     ...getActiveClient(resolved.providerId),
     profile: resolved.profile,
@@ -416,6 +423,10 @@ function getTutorClient(req) {
 }
 
 function rejectProductionTutorUnavailable(req, res, locale) {
+  if (resolveTutorProfile(req) === 'development' && !hermesDevelopmentAvailable()) {
+    res.status(503).json({ ...productionTutorUnavailableResponse(locale), tutor_profile: 'development' });
+    return true;
+  }
   if (!productionFailClosedEnabled()) return false;
   const resolved = resolveTutorProvider(req, {
     isProviderAvailable,
@@ -447,7 +458,8 @@ function tutorConfiguration(tutorClient) {
     provider: tutorClient.provider,
     model: tutorClient.model,
     tutor_profile: tutorClient.profile,
-    reasoning_effort: options.reasoning_effort ?? null,
+    reasoning_effort: options.reasoning_effort ?? (tutorClient.provider === HERMES_DEV_PROVIDER ? 'provider_default' : null),
+    ...(tutorClient.provider === HERMES_DEV_PROVIDER ? { remote_service: 'nous', synthetic_only: true } : {}),
   };
 }
 
@@ -524,6 +536,21 @@ const CARTRIDGES_ROOT = join(__dirname, 'data', 'cartridges');
 const DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES = [];
 const cartridgeCache = new Map();
 const cartridgeBehaviorSha256Cache = new Map();
+const cartridgeSourceSha256Cache = new Map();
+const developmentCapabilities = new WeakMap();
+let syntheticAdmission = null;
+function developmentAdmission() {
+  if (!hermesDevelopmentAvailable()) throw new Error('synthetic_admission:disabled');
+  return syntheticAdmission ||= createSyntheticDevelopmentAdmission({
+    manifestPath: process.env.MAESTRO_DEV_RUN_AUTHORIZATION, runtimeSha256: RUNTIME_CONTRACT_SHA256,
+  });
+}
+function syntheticInput(req, cart, history = []) {
+  return { sessionId: req.body.session_id, cartridgeId: cart.question_id,
+    cartridgeSha256: cartridgeSourceSha256Cache.get(cart.question_id),
+    authenticated: tutorTokenMatches(readTutorTokenFromRequest(req)) && isStudentResponsePlane(req) && isTestInsightsPlane(req),
+    studentId: req.body.student_id, studentLabel: req.body.student_label, message: req.body.message, history };
+}
 
 function parseExcludedCartridgeIds(value) {
   if (value === undefined) return new Set(DEFAULT_PRODUCTION_EXCLUDED_CARTRIDGES);
@@ -569,6 +596,7 @@ async function loadCartridges() {
       const raw = await readFile(join(levelDir, f), 'utf-8');
       entries.push({
         cartridge: JSON.parse(raw),
+        rawHash: createHash('sha256').update(raw).digest('hex'),
         source: `data/cartridges/${level}/${f}`,
         level,
       });
@@ -579,7 +607,8 @@ async function loadCartridges() {
   compileCartridgeBank(entries);
   const nextCache = new Map();
   const nextBehaviorHashes = new Map();
-  for (const { cartridge, source, level } of entries) {
+  for (const { cartridge, source, level, rawHash } of entries) {
+    cartridgeSourceSha256Cache.set(cartridge.question_id, rawHash);
     nextBehaviorHashes.set(cartridge.question_id, behavioralCartridgeSha256(source));
     cartridge._level = level;  // e.g. "sec3", "sec4"
     cartridge.diagram = normalizeDiagram(cartridge);
@@ -915,6 +944,7 @@ async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
   session.studentLabel = snapshot.student_label || session.studentLabel;
   session.history = [];
   session.solutionCompletion = snapshot.solution_completion || null;
+  session.openConcernPending = snapshot.open_concern_pending === true;
   if (!acceptedSolutionCompletion(cartridgeCache.get(cartridgeId), session)) session.solutionCompletion = null;
   session.insightSnapshotStatus = isLessonComplete(cartridgeCache.get(cartridgeId), session) ? 'saved' : 'in_progress';
   return session;
@@ -1206,7 +1236,11 @@ function clearNoProgressRepeats(session, conceptId = null) {
 }
 
 function findBlockedNumericMismatchMatch(cart, session, message, locale = DEFAULT_LOCALE) {
-  const [targetId, targetConcept] = getNextBlockedConcept(cart, session);
+  const [blockedId] = getNextBlockedConcept(cart, session);
+  const relevant = findRelevantStepAttempt(cart, session, message, locale, blockedId);
+  const targetId = relevant?.attempt?.kind === 'numeric_mismatch'
+    ? relevant.conceptId : blockedId;
+  const targetConcept = targetId ? cart.concepts?.[targetId] : null;
   if (!targetId || !targetConcept) return null;
   const skipForDownstreamProportion = Boolean(
     findDownstreamProportionSetupConcept(cart, targetId, message),
@@ -1217,14 +1251,19 @@ function findBlockedNumericMismatchMatch(cart, session, message, locale = DEFAUL
     targetId,
   });
   if (!rawFeedback) return null;
-  const reply = formatInterceptorReply(
+  const authoredCorrection = pick(targetConcept.numeric_validation?.feedback_if_wrong, locale).value;
+  const directCorrection = Boolean(authoredCorrection
+    && String(rawFeedback).trim() === String(authoredCorrection).trim()
+    && numericResultAssertionStatus(message, targetConcept, locale) === 'contradicted');
+  const reply = directCorrection ? String(rawFeedback).trim() : formatInterceptorReply(
     cart, targetConcept, targetId, rawFeedback, locale, { kind: 'numeric_mismatch' },
   );
   return {
     reply,
     conceptId: targetId,
     mismatch: true,
-    ...(numericResultAssertionStatus(message, targetConcept, locale) === 'contradicted'
+    directCorrection,
+    ...(numericResultAssertionStatus(message, targetConcept, locale, { diagnosticConditionalConclusion: true }) === 'contradicted'
       ? { misconceptionKey: 'source_validated_named_quantity_contradiction' }
       : {}),
   };
@@ -1236,7 +1275,7 @@ function recordNamedNumericAttemptInsight(cart, session, message, locale = DEFAU
   const conceptIds = cart.concept_order || Object.keys(cart.concepts || {});
   const conceptId = conceptIds.find(id => (
     cart.concepts?.[id]?.numeric_validation
-    && numericResultAssertionStatus(message, cart.concepts[id], locale) === 'contradicted'
+    && numericResultAssertionStatus(message, cart.concepts[id], locale, { diagnosticConditionalConclusion: true }) === 'contradicted'
   ));
   if (!conceptId) return null;
   const turn = (session.analytics?.turns || 0) + 1;
@@ -1365,11 +1404,20 @@ function findBlockedMisconceptionMatch(cart, session, message, locale = DEFAULT_
       };
     }
   }
-  for (const id of conceptIds) {
+  const [blockedId] = getNextBlockedConcept(cart, session);
+  const routedAttempt = findRelevantStepAttempt(cart, session, message, locale, blockedId);
+  const authoredOwner = routedAttempt?.attempt?.kind === 'misconception'
+    ? routedAttempt.conceptId : null;
+  const eligibleIds = [...new Set([authoredOwner, ...conceptIds.filter(id => session.conceptStates[id] === 'BLOCKED')].filter(Boolean))];
+  for (const id of eligibleIds) {
     const node = cart.concepts?.[id];
-    if (session.conceptStates[id] !== 'BLOCKED' || !node?.misconceptions) continue;
+    if (!node?.misconceptions) continue;
     for (const [wrong, correction] of Object.entries(node.misconceptions)) {
-      if (misconceptionPhraseMatches(lowerMessage, wrong, correction, locale)) {
+      const declaredTrigger = node.misconception_triggers?.[wrong] != null;
+      const matches = declaredTrigger
+        ? Boolean(adoptedMisconceptionTrigger(lowerMessage, wrong, correction, locale, node))
+        : misconceptionPhraseMatches(lowerMessage, wrong, correction, locale, node);
+      if (matches) {
         const rawReply = pick(correction, locale).value || (typeof correction === 'string' ? correction : '');
         const reply = formatInterceptorReply(cart, node, id, rawReply, locale, { kind: 'misconception' });
         return {
@@ -2057,7 +2105,8 @@ function enforcePreMasteryCompletionBoundary(reply, cart, session, locale = DEFA
 // ── Routes ───────────────────────────────────────────────────
 
 app.get('/api/health', async (_req, res) => {
-  const ollamaAvailable = await isOllamaReachable();
+  const development = resolveTutorProfile(_req) === 'development';
+  const ollamaAvailable = development ? false : await isOllamaReachable();
   res.json({
     ok: true,
     cartridges_loaded: productionCartridgeCount(),
@@ -2071,13 +2120,50 @@ app.get('/api/health', async (_req, res) => {
     provider_label: providerLabel(activeProvider),
     model: providerModel(activeProvider),
     tutor_configuration: tutorConfiguration(getTutorClient(_req)),
-    llm_available: isConfiguredProviderAvailable(ollamaAvailable),
+    llm_available: development ? hermesDevelopmentAvailable() : isConfiguredProviderAvailable(ollamaAvailable),
     providerOllamaAvailable: ollamaAvailable,
     local_endpoint_assumed_available: enabledEnv('MAESTRO_LOCAL_ENDPOINT_ASSUME_AVAILABLE'),
     tutor_auth_required: true,
     runtime_contract_sha256: RUNTIME_CONTRACT_SHA256,
     cartridge_behavior_sha256: Object.fromEntries(cartridgeBehaviorSha256Cache),
   });
+});
+
+// Read-only local developer status. Disabled by default and never exposed to
+// Student/Tutor surfaces. The report is derived from the durable factory log;
+// this route makes no model/provider call and cannot mutate task state.
+app.get('/api/development-factory/status', (req, res) => {
+  const address = req.socket.remoteAddress || '';
+  const loopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(address);
+  const sameOrigin = req.get('sec-fetch-site') === 'same-origin'
+    || (req.get('origin') && req.get('origin') === `${req.protocol}://${req.get('host')}`);
+  if (process.env.MAESTRO_DEVELOPMENT_FACTORY_ENABLED !== 'true'
+    || req.query.dev !== '1' || !loopback || !sameOrigin) {
+    return res.status(404).json({ ok: false, error: 'not_found' });
+  }
+
+  res.set('Cache-Control', 'no-store');
+  const directory = resolve(process.env.MAESTRO_FACTORY_DATA_DIR || join(__dirname, 'data', 'development-factory'));
+  const ledgerPath = join(directory, 'events.jsonl');
+  if (!existsSync(ledgerPath)) {
+    return res.json({
+      ok: true,
+      generated_at: new Date().toISOString(),
+      report: formatDevelopmentFactoryReport({}, { generatedAt: new Date().toISOString() }),
+    });
+  }
+  try {
+    const ledger = openDevelopmentFactoryLedger({ directory, evidenceRoot: __dirname });
+    const events = ledger.read();
+    return res.json({
+      ok: true,
+      generated_at: new Date().toISOString(),
+      report: formatDevelopmentFactoryReport({ events, ...ledger.snapshot() }, { workspaceRoot: __dirname }),
+    });
+  } catch (error) {
+    const code = /^factory_ledger:([a-z_]+)$/.exec(error?.message || '')?.[1] || 'unavailable';
+    return res.status(409).json({ ok: false, error: code });
+  }
 });
 
 // Get / set active provider
@@ -2333,7 +2419,8 @@ function runPostAdvanceInterceptorsForTurn({
     return {
       reply: volumeConfusionMatch.reply,
       mode: 'misconception',
-      options: { coachedStepId: volumeConfusionMatch.conceptId, pedagogy_source: 'misconception' },
+      options: { coachedStepId: volumeConfusionMatch.conceptId, teachingSupportConceptId: volumeConfusionMatch.conceptId,
+        pedagogy_source: 'misconception' },
     };
   }
 
@@ -2343,7 +2430,8 @@ function runPostAdvanceInterceptorsForTurn({
     return {
       reply: numericMismatchMatch.reply,
       mode: 'misconception',
-      options: { pedagogy_source: 'misconception' },
+      options: { coachedStepId: numericMismatchMatch.conceptId, teachingSupportConceptId: numericMismatchMatch.conceptId,
+        pedagogy_source: 'misconception', completeReply: numericMismatchMatch.directCorrection },
     };
   }
 
@@ -2353,7 +2441,8 @@ function runPostAdvanceInterceptorsForTurn({
 	    return {
 	      reply: factorProductMismatch.reply,
 	      mode: 'misconception',
-	      options: { pedagogy_source: 'misconception', coachedStepId: factorProductMismatch.conceptId },
+	      options: { pedagogy_source: 'misconception', coachedStepId: factorProductMismatch.conceptId,
+	        teachingSupportConceptId: factorProductMismatch.conceptId },
 	    };
 	  }
 
@@ -2363,7 +2452,8 @@ function runPostAdvanceInterceptorsForTurn({
 	    return {
 	      reply: misconceptionMatch.reply,
 	      mode: 'misconception',
-	      options: { pedagogy_source: 'misconception' },
+	      options: { pedagogy_source: 'misconception', coachedStepId: misconceptionMatch.conceptId,
+	        teachingSupportConceptId: misconceptionMatch.conceptId },
 	    };
 	  }
 
@@ -2486,6 +2576,9 @@ app.post('/api/chat', async (req, res) => {
     const key = sessionKey(session_id, cartridge_id);
     if (activeChatTurns.has(key)) return sendChatTurnError(res, locale, 'turn_in_progress', 409);
     const committedSession = getSession(session_id, cartridge_id);
+    if (resolveTutorProfile(req) === 'development') {
+      developmentCapabilities.set(req, developmentAdmission().turn(syntheticInput(req, cart, committedSession.history)));
+    }
     activeChatTurns.add(key);
     lockedKey = key;
     const session = structuredClone(committedSession);
@@ -2609,6 +2702,10 @@ app.post('/api/chat', async (req, res) => {
     logChatTurnFailure(error);
     return sendChatTurnError(res, locale);
   } finally {
+    if (developmentCapabilities.has(req)) {
+      syntheticAdmission?.finish(developmentCapabilities.get(req));
+      developmentCapabilities.delete(req);
+    }
     if (lockedKey !== null) activeChatTurns.delete(lockedKey);
   }
 });
@@ -2638,6 +2735,12 @@ app.post('/api/start', async (req, res) => {
   if (diagram.fellBack) fellBack = true;
 
   const resumeRequested = resume === true || resume === 'true';
+  if (resolveTutorProfile(req) === 'development') {
+    try {
+      developmentAdmission().start({ ...syntheticInput(req, cart), resume: resumeRequested,
+        existingSession: Boolean(getExistingSession(session_id, cartridge_id)) });
+    } catch { return res.status(403).json({ error: 'synthetic_development_session_required' }); }
+  }
   const key = sessionKey(session_id, cartridge_id);
   let session = null;
   let resumed = false;

@@ -821,25 +821,29 @@
         "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
         "locator": "Section 3, question 17; embedded media image25.png and DOCX prompt review",
         "checks": [
-          "The trapezoid-area question and all diagram labels, lengths, angles, and parallel bases match the cartridge",
-          "Direct attachment review confirms the cartridge preserves the source geometry and angle placement"
+        "The trapezoid-area question and all marked diagram labels, lengths, angles, and parallel bases are preserved in the cartridge",
+        "The learner diagram corrects the unmarked C/E alignment in the booklet to honor the marked 135 degree angle; no right angle at E is supplied"
         ]
       },
       "solution_math": {
         "status": "FAIL",
         "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
         "locator": "SECTION 3: APPLICATION, question 17; original DOCX OMML",
-        "disposition": "SOURCE_SOLUTION_CUMULATIVE_ROUNDING_CARTRIDGE_PRECISE",
+      "disposition": "USER_APPROVED_MARKED_GIVENS_CORRECTION",
         "checks": [
-          "The official solution rounds several intermediate lengths to tenths and reports approximately 1757.48 cm^2",
-          "The cartridge retains precision through the same source-authoritative geometry and obtains approximately 1744.99 cm^2 while accepting the booklet-rounded result"
+          "The official solution reports approximately 1757.48 cm^2 after treating DE - BC as BD's horizontal projection",
+          "The marked 135 degree angle gives BD's horizontal projection as 20.6815285683 cm, while DE - BC is 19.5529241911 cm; the difference is not rounding",
+        "Exact calculation from the marked givens gives approximately 1659.145391 cm^2; the 2026-09-27 user decision preserves those givens and approves the 1659.15 cm^2 cartridge result",
+        "The learner diagram now shows E 1.128604 cm left of C at the marked-givens scale; the printed solution remains an identified source defect"
         ]
       },
       "adjudication": {
-        "status": "APPROVED",
-        "approved_on": "2026-06-25",
-        "rationale": "Preserve the booklet's geometry and method while retaining precision; both the precision-retaining result and the booklet result compounded from rounded intermediates are accepted.",
-        "decision_record": "docs/archive/adjudications/s4q17-source-booklet-authority-2026-06-25.md",
+      "status": "APPROVED",
+      "approved_on": "2026-09-27",
+      "approved_by": "user content decision in the active delivery task",
+      "rationale": "Preserve the booklet's marked AC=86 cm, AD=73 cm, DE=90 cm, 55 degree and 135 degree angles and right angle at B. Correct the answer to approximately 1659.15 cm^2 using h=BD sin(45 degrees). The source solution's 90-BC projection and printed 1757.48 cm^2 answer are inconsistent with those givens. The learner sees the same trig and trapezoid-area task with the mathematically consistent height and a slightly inclined CE.",
+      "decision_record": "docs/development/current-work.md",
+      "previous_invalidated_decision_record": "docs/archive/adjudications/s4q17-source-booklet-authority-2026-06-25.md",
         "evidence_artifacts": [
           "student-engine/results/sim_s4q17_en_all_2026-06-26T20-08-15.json"
         ]

@@ -1,27 +1,29 @@
 # i18n scripts
 
-Implements the bilingual cartridge audit. See [docs/developer/french-review.md](../../docs/developer/french-review.md) for the human review and release workflow.
+Implements cartridge localization and the bilingual shape audit. Load this runbook for localization or schema migration. French production review is parked and does not block the active English release; [docs/developer/french-review.md](../../docs/developer/french-review.md) owns human review, evidence registration, and the French release workflow.
 
 ## The three scripts
 
 | Script | Purpose |
 |---|---|
 | `migrate.js` | Convert legacy bare-string cartridge fields to the `{en, fr}` pair shape. Idempotent. |
-| `audit.js` | Verify every cartridge has en/fr parity. `--strict` blocks merges; `--release` blocks tags. |
+| `audit.js` | Verify every cartridge has en/fr parity. `--strict` enforces structural checks; `--strict --release` additionally requires French human-review evidence for a French release. |
 | `translate.js` | Fill missing `fr` fields by calling Hermes or a configured OpenAI-compatible provider. Records provenance, never overwrites `reviewed:true`. |
 
 ## Migration order
 
 ```
-1. node scripts/i18n/migrate.js              # dry-run all 47 cartridges
+1. node scripts/i18n/migrate.js              # dry-run all discovered cartridges
 2. node scripts/i18n/migrate.js --write      # apply
 3. node scripts/i18n/audit.js                # report missing fr
 4. node scripts/i18n/translate.js --all --write --provider deepseek
 5. node scripts/i18n/audit.js --strict       # must pass
-6. <human review pass — set reviewed:true on each provenance entry>
-7. <set i18n.fr_complete:true once cartridge is fully reviewed>
-8. node scripts/i18n/audit.js --release      # release gate
+6. <qualified human review — create the hash-bound evidence specified in the French review runbook>
+7. npm run register:fr-review -- --cartridge <question-id> --evidence data/certification/french-review/<evidence>.json
+8. node scripts/i18n/audit.js --strict --release # French release gate
 ```
+
+Do not set `reviewed:true` or `i18n.fr_complete:true` manually. Registration validates the evidence and updates those fields atomically. English release checks use `npm run gate:production:en`; they do not certify French quality.
 
 ## Provider selection
 

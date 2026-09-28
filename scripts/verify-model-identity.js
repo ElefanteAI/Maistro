@@ -1,63 +1,48 @@
 #!/usr/bin/env node
-/**
- * Model identity guard — one unambiguous shipped local model.
- *
- * Why this exists: a pilot model (`gemma4:e2b-it-qat`) was promoted into the
- * shipping plane (`data/providers/llm.json` default, the Windows runtime
- * manifest, `.env.example`, installer verifiers and user docs) while **zero**
- * release-evidence artifacts existed for it and the 300-interaction desktop
- * corpus had never been run on it. The release gate still required
- * `gemma3n:e2b`. Result: docs and config disagreed about what MAESTRO actually
- * ships, which is unsafe before any handoff.
- *
- * The rule this enforces: normal production verification requires the shipping
- * plane to name the qualified model with real evidence. An explicit
- * `--allow-candidate-preparation` check may instead admit the blocked candidate
- * into both runtime configuration planes so current-hash evidence can be
- * collected. That mode is never a delivery or publication check.
- *
- * This guard is model-agnostic: it reads the expected model from the release
- * gate rather than hardcoding a name, so promoting a new model is a matter of
- * qualifying it, not editing this file.
- */
+/** Require the pinned demo candidate to be the one model in the runtime planes. */
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
-const read = p => readFileSync(join(root, p), 'utf8');
-const readJson = p => JSON.parse(read(p));
+const read = path => readFileSync(join(root, path), 'utf8');
+const readJson = path => JSON.parse(read(path));
 const allowCandidatePreparation = process.argv.includes('--allow-candidate-preparation');
-
-// 1. The qualified model is whatever the English production release gate demands.
-const gate = read('scripts/verify-english-production.js');
-const gateMatch = gate.match(/ollama_model,\s*'([^']+)'/);
-assert.ok(gateMatch, 'cannot determine the qualified model from verify-english-production.js');
-const QUALIFIED = gateMatch[1];
-
+const requireQualified = process.argv.includes('--require-qualified');
+assert.ok(!(allowCandidatePreparation && requireQualified),
+  'choose candidate preparation or required qualification, not both');
 const demo = readJson('data/benchmarks/demo-candidate.json');
 const candidate = demo.candidate;
 const qualification = candidate.qualification;
+const candidateModel = candidate.ollama_model;
+assert.ok(typeof candidateModel === 'string' && candidateModel,
+  'demo candidate contract must pin a model identity');
 
-// 2. Shipping plane must name exactly that model.
+// Reuse the candidate authority so model identity cannot claim qualification
+// while its exact corpus, runtime, artifacts, or assessed lessons are missing.
+try {
+  execFileSync(process.execPath, [join(root, 'scripts/verify-demo-candidate.js'),
+    ...(requireQualified ? ['--require-qualified'] : [])], { cwd: root, encoding: 'utf8' });
+} catch (error) {
+  if (error.stdout) process.stdout.write(error.stdout);
+  if (error.stderr) process.stderr.write(error.stderr);
+  process.exit(error.status || 1);
+}
+
 const llm = readJson('data/providers/llm.json');
-const ollama = llm.providers.find(p => p.id === 'ollama');
+const ollama = llm.providers.find(provider => provider.id === 'ollama');
+assert.ok(ollama?.defaults && Array.isArray(ollama.models), 'Ollama runtime configuration is incomplete');
 const manifest = readJson('installer/windows/runtime-manifest.json');
 assert.equal(ollama.defaults.model, manifest.model.name,
   `runtime model planes are mixed: llm.json=${ollama.defaults.model}, Windows manifest=${manifest.model.name}`);
-
-const expectedRuntimeModel = allowCandidatePreparation ? candidate.ollama_model : QUALIFIED;
-assert.equal(ollama.defaults.model, expectedRuntimeModel,
-  allowCandidatePreparation
-    ? `candidate preparation requires ${candidate.ollama_model}, found ${ollama.defaults.model}`
-    : `llm.json default (${ollama.defaults.model}) is not the qualified model (${QUALIFIED})`);
-assert.ok(ollama.models.some(m => m.id === expectedRuntimeModel),
-  `runtime model ${expectedRuntimeModel} is not selectable in llm.json`);
+assert.equal(ollama.defaults.model, candidateModel,
+  `runtime model (${ollama.defaults.model}) is not the pinned demo candidate (${candidateModel})`);
+assert.ok(ollama.models.some(model => model.id === candidateModel),
+  `runtime model ${candidateModel} is not selectable in llm.json`);
 
 if (allowCandidatePreparation) {
-  assert.notEqual(candidate.ollama_model, QUALIFIED,
-    'candidate-preparation mode is only for an unpromoted model');
   assert.equal(qualification.status, 'IN_DEVELOPMENT',
     'candidate preparation requires qualification.status=IN_DEVELOPMENT');
   assert.equal(qualification.blocks_publishing, true,
@@ -66,51 +51,40 @@ if (allowCandidatePreparation) {
     'prepared Windows runtime model digest differs from the candidate pin');
   assert.equal(manifest.model.estimated_download_bytes, candidate.pin.size_bytes,
     'prepared Windows runtime model size differs from the candidate pin');
-}
-
-const candidates = readJson('data/benchmarks/local-model-candidates.json');
-assert.equal(candidates.lead_candidate.ollama_model, QUALIFIED,
-  `lead candidate is ${candidates.lead_candidate.ollama_model}, not the qualified model ${QUALIFIED}`);
-
-// 3. The shipped model must carry real desktop evidence, not a placeholder.
-const evidence = candidates.lead_candidate.desktop_evidence || {};
-assert.notEqual(evidence.core_gate, 'NOT_RUN',
-  `shipped model ${QUALIFIED} has core_gate NOT_RUN — an unqualified model must not be the default`);
-assert.ok(Number(evidence.interactions) > 0,
-  `shipped model ${QUALIFIED} records ${evidence.interactions} benchmark interactions`);
-
-// 4. A shipped model must have at least one preserved release artifact.
-const artifacts = readdirSync(join(root, 'data/benchmarks/release-evidence')).filter(f => f.endsWith('.json'));
-const slug = QUALIFIED.replace(/[:.]/g, '-');
-assert.ok(artifacts.some(f => f.startsWith(slug)),
-  `no release-evidence artifact for shipped model ${QUALIFIED} (found: ${[...new Set(artifacts.map(f => f.split('_')[0]))].join(', ')})`);
-
-// 5. Product-facing docs must not name a different local model as the default.
-// The development log is exempt: it records history, including retired pilots.
-const PRODUCT_DOCS = [
-  'README.md',
-  'docs/user/installation.md',
-  'docs/user/windows-first-run.md',
-  'docs/technical/api.md',
-  'docs/technical/llm-primary-delivery.md',
-  '.env.example',
-];
-const retiredModels = (demo.retired_from_candidate_testing || [])
-  .map(row => row.ollama_model)
-  .filter(model => typeof model === 'string' && model && model !== QUALIFIED);
-const otherModels = [...new Set([...retiredModels, 'qwen3.5:4b'])];
-const OTHER_MODEL = otherModels.length
-  ? new RegExp(otherModels.map(model => model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
-  : null;
-for (const doc of PRODUCT_DOCS) {
-  const text = read(doc);
-  const stray = OTHER_MODEL ? (text.match(OTHER_MODEL) || []) : [];
-  assert.equal(stray.length, 0,
-    `${doc} names a non-shipped local model (${[...new Set(stray)].join(', ')}) — product docs must describe only ${QUALIFIED}`);
-}
-
-if (allowCandidatePreparation) {
-  console.log(`MODEL IDENTITY: GREEN (prepared=${candidate.ollama_model}; qualified production record=${QUALIFIED}; publishing blocked)`);
+  console.log(`MODEL IDENTITY: GREEN (prepared=${candidateModel}; qualification remains blocked)`);
+} else if (requireQualified) {
+  assert.equal(qualification.status, 'QUALIFIED', 'production model identity requires qualified candidate evidence');
+  assert.equal(qualification.blocks_publishing, false, 'qualified production candidate must not block publishing');
+  const productDocs = [
+    'README.md',
+    'docs/user/installation.md',
+    'docs/user/windows-first-run.md',
+    'docs/technical/api.md',
+    'docs/technical/llm-primary-delivery.md',
+    '.env.example',
+  ];
+  const retiredModels = (demo.retired_from_candidate_testing || [])
+    .map(row => row.ollama_model)
+    .filter(model => typeof model === 'string' && model && model !== candidateModel);
+  const otherModels = [...new Set([...retiredModels, 'qwen3.5:4b'])];
+  const retiredModelPattern = otherModels.length
+    ? new RegExp(otherModels.map(model => model.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g')
+    : null;
+  for (const path of productDocs) {
+    const contents = read(path);
+    const stray = retiredModelPattern ? (contents.match(retiredModelPattern) || []) : [];
+    assert.equal(stray.length, 0,
+      `${path} names a non-shipped local model (${[...new Set(stray)].join(', ')}) — product docs must describe only ${candidateModel}`);
+  }
+  console.log(`MODEL IDENTITY: GREEN (runtime = pinned and qualified candidate ${candidateModel}; ${productDocs.length} product docs consistent)`);
 } else {
-  console.log(`MODEL IDENTITY: GREEN (shipped = qualified = ${QUALIFIED}; ${PRODUCT_DOCS.length} product docs consistent)`);
+  if (qualification.status === 'IN_DEVELOPMENT') {
+    assert.equal(qualification.blocks_publishing, true,
+      'development candidate must retain blocks_publishing:true');
+    assert.equal(manifest.model.expected_digest, candidate.pin.digest_sha256,
+      'prepared Windows runtime model digest differs from the candidate pin');
+    assert.equal(manifest.model.estimated_download_bytes, candidate.pin.size_bytes,
+      'prepared Windows runtime model size differs from the candidate pin');
+  }
+  console.log(`MODEL IDENTITY: GREEN (candidate contract verified; qualification=${qualification.status}; release qualification not requested)`);
 }

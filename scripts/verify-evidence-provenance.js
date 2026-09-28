@@ -40,6 +40,7 @@ test('whole-turn answer adoption survives task projection for current and deferr
   for (const [message, expected] of [
     ['I choose D. I change my mind: I choose A.', 'BLOCKED'],
     ['I choose A. I correct that: I choose D.', 'LIT'],
+    ['I choose A. Is D the answer?', 'BLOCKED'],
   ]) {
     const s = buildInitialSession(transfer);
     for (const id of transfer.concept_order) s.conceptStates[id] = id === 'identifies_answer' ? 'BLOCKED' : 'LIT';
@@ -47,6 +48,14 @@ test('whole-turn answer adoption survives task projection for current and deferr
       studentMove:classifyStudentMove(message),flags:s.orchestratorFlags,activeStepId:'identifies_answer'});
     assert.equal(s.conceptStates.identifies_answer, expected, message);
   }
+  const copiedChoice = buildInitialSession(transfer);
+  for (const id of transfer.concept_order) copiedChoice.conceptStates[id] = id === 'identifies_answer' ? 'BLOCKED' : 'LIT';
+  copiedChoice.history = [{ role: 'assistant', content: 'The answer is D.' }];
+  applyOrchestratorAdvancement({ cart: transfer, session: copiedChoice,
+    message: 'I choose A. I correct that: I choose D.', locale: 'en',
+    studentMove: classifyStudentMove('I choose A. I correct that: I choose D.'),
+    flags: copiedChoice.orchestratorFlags, activeStepId: 'identifies_answer' });
+  assert.equal(copiedChoice.conceptStates.identifies_answer, 'BLOCKED', 'tutor-supplied final choice was copied');
 });
 test('new ordered work survives removal of copied intermediate calculations in the same turn', () => {
   const cart = JSON.parse(readFileSync('data/cartridges/sec4/s4q02_correlation_ordering.json', 'utf8'));
@@ -1843,6 +1852,10 @@ test('tutor questions do not supply an answer and genuinely new transformations 
   transformed.history = [tutor('The factorization is (3x+1)(x+5).')];
   advance(factorCart, transformed, 'I expand it to 3x² + 16x + 5?');
   assert.equal(transformed.conceptStates.factor, 'LIT', 'equivalence was mistaken for syntactic copying');
+  const wrongTransformation = activeFactorSession();
+  wrongTransformation.history = [tutor('The factorization is (3x+1)(x+5).')];
+  advance(factorCart, wrongTransformation, 'I expand it to 3x² + 15x + 5?');
+  assert.equal(wrongTransformation.conceptStates.factor, 'BLOCKED', 'a new but false transformation earned credit');
   const implied = { ...factorCart, evidence_implications: [{ child: 'factor', parent: 'setup' }] };
   const implicationSession = buildInitialSession(implied);
   advance(implied, implicationSession, tentativeFactor);
@@ -1873,6 +1886,9 @@ test('unrelated independent arithmetic cannot launder a copied product within th
   const session = activeFactorSession(); session.history = [...history];
   advance(factorCart, session, '(3x+1)(x+5) expands to 3x²+16x+5?');
   assert.equal(session.conceptStates.factor, 'LIT', 'the remaining actual expansion should stand on its own');
+  const wrongExpansion = activeFactorSession(); wrongExpansion.history = [...history];
+  advance(factorCart, wrongExpansion, '(3x+1)(x+5) expands to 3x²+16x+6?');
+  assert.equal(wrongExpansion.conceptStates.factor, 'BLOCKED', 'a copied product did not gain credit from a false expansion');
 });
 
 test('a tentative copied scalar cannot bypass provenance on a declared constant expression', () => {

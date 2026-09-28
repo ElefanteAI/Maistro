@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 import { buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
+import { conceptHasEvidence } from '../lib/concept-evidence.js';
 
 const q17 = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
 const q6 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
@@ -37,8 +38,54 @@ check('the trapezoid numeric declarations supply owners throughout the question'
   assert.equal(futureFailure('BC = 70.45 cm.', q17, 'en', null, 'understands_goal')[0]?.concept_id, 'finds_bc_and_ab');
   assert.equal(futureFailure('AB = 49.33 cm.', q17, 'en', null, 'understands_goal')[0]?.concept_id, 'finds_ab');
 });
-assert.equal(futureFailure('sin(A) = 0.7585.', q6, 'en', null, 'recalls_sine_law').length, 0);
-console.log('KNOWN FAILURE: Q6 future sine result has no safe ownership migration yet; not covered by the passing height/area controls.');
+check('Q6 future sine result transfers to its named owner in both locales', () => {
+  for (const [text, locale] of [
+    ['sin(A) = 0.7585.', 'en'], ['sin A = 0.7585.', 'en'],
+    ['The sine of A is 0.7585.', 'en'], ['The sine of angle A is 0.7585.', 'en'],
+    ['sin(A) = 0,7585.', 'fr'], ['sin A = 0,7585.', 'fr'], ['Le sinus A vaut 0,7585.', 'fr'],
+    ['Le sinus de A vaut 0,7585.', 'fr'], ["Le sinus de l'angle A vaut 0,7585.", 'fr'],
+    ['Le sinus de l’angle A vaut 0,7585.', 'fr'],
+  ]) {
+    assert.equal(futureFailure(text, q6, locale, null, 'recalls_sine_law')[0]?.concept_id, 'solves_for_sin_a');
+  }
+});
+check('Q6 sine result is allowed once independently earned', () => {
+  const session = buildSessionAtBlockedConcept(q6, 'recalls_sine_law');
+  session.conceptStates.solves_for_sin_a = 'LIT';
+  assert.equal(futureFailure('The sine of angle A is 0.7585.', q6, 'en', session, 'recalls_sine_law').length, 0);
+  assert.equal(futureFailure('Le sinus de A vaut 0,7585.', q6, 'fr', session, 'recalls_sine_law').length, 0);
+});
+check('Q6 given, intermediate, incidental, false, quoted and questioned values stay unblocked', () => {
+  for (const [text, locale] of [
+    ['sin(126°) = 0.8090.', 'en'], ['97.08 / 128 = 0.7585.', 'en'],
+    ['The number 0.7585 appears here.', 'en'], ['sin(A) = 0.8.', 'en'],
+    ['The learner wrote "sin(A) = 0.7585".', 'en'], ['Is sin(A) = 0.7585?', 'en'],
+    ['sin(126°) = 0,8090.', 'fr'], ['97,08 / 128 = 0,7585.', 'fr'],
+    ['Le nombre 0,7585 apparaît ici.', 'fr'], ['sin(A) = 0,8.', 'fr'],
+    ['L’élève a écrit « le sinus de A vaut 0,7585 ».', 'fr'], ['Est-ce que le sinus de A vaut 0,7585?', 'fr'],
+  ]) assert.equal(futureFailure(text, q6, locale, null, 'recalls_sine_law').length, 0, text);
+});
+check('Q6 inverse-sine result keeps its distinct angle owner', () => {
+  assert.equal(futureFailure('A = sin⁻¹(0.7585) ≈ 49°; ∠BAC is 49°.', q6, 'en', null, 'recalls_sine_law')[0]?.concept_id, 'applies_inverse_sine');
+  assert.equal(futureFailure('A = sin⁻¹(0,7585) ≈ 49°; ∠BAC vaut 49°.', q6, 'fr', null, 'recalls_sine_law')[0]?.concept_id, 'applies_inverse_sine');
+});
+check('Q6 owner aliases preserve learner derivations and reject copied or incidental values as evidence', () => {
+  const node = q6.concepts.solves_for_sin_a;
+  const context = { cart: q6, conceptId: 'solves_for_sin_a' };
+  const derivation = 'sin(A) = 120 × sin(126°) / 128 = 0.7585';
+  const preR421Cart = structuredClone(q6);
+  preR421Cart.concepts.solves_for_sin_a.numeric_validation.required_keywords = { en: ['sin(A)'], fr: ['sin(A)'] };
+  const preR421 = preR421Cart.concepts.solves_for_sin_a;
+  const preR421Context = { cart: preR421Cart, conceptId: 'solves_for_sin_a' };
+  assert.equal(conceptHasEvidence(node, derivation, 'en', context), true);
+  assert.equal(conceptHasEvidence(node, derivation, 'fr', context), true);
+  assert.equal(conceptHasEvidence(node, 'The tutor wrote: "The sine of angle A is 0.7585."', 'en', context), false);
+  assert.equal(conceptHasEvidence(node, 'The number 0.7585 appears in the prompt.', 'en', context), false);
+  const commaDerivation = 'sin(A) = 120 × sin(126°) / 128 = 0,7585';
+  assert.equal(conceptHasEvidence(preR421, commaDerivation, 'fr', preR421Context), false);
+  assert.equal(conceptHasEvidence(node, commaDerivation, 'fr', context), false,
+    'French comma-decimal evidence is already unsupported before the new prose aliases');
+});
 check('partial arithmetic, given data, unknown tasks and non-adopted numbers are not a blacklist', () => {
   for (const text of ['29.25 × sin(45°) = 20.68.', '20.68', 'What is BD × sin(45°)?',
     'The height is not 20.68 cm.', 'The learner wrote "height = 20.68".', 'The height is 19 cm.']) {

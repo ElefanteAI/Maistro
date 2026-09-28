@@ -12,7 +12,7 @@ If you are an AI coding assistant working on this repository, read this file fir
 1. Verify repository identity and inspect the dirty worktree. Preserve changes you did not make.
 2. Classify the task as **product use**, **development**, **release**, **active incident**, or **historical research**.
 3. Follow exactly one route from [docs/README.md](docs/README.md).
-4. For development or active incidents, read [docs/development/current-work.md](docs/development/current-work.md) before editing.
+4. For development, release or active incidents, read the delivery contract, milestone map and resume checkpoint in [docs/development/current-work.md](docs/development/current-work.md) before editing. After a restart or compaction, reconcile that checkpoint with the actual worktree and factory records; do not restart discovery.
 5. Load at most one product contract and one development guide or reusable lesson unless evidence forces another read.
 6. Never use `docs/archive/` or `docs/generated/` as current truth. Load them only for a named artifact, incident, or historical question.
 7. Before editing, state one falsifiable hypothesis, the owning code path, and one focused check.
@@ -28,14 +28,7 @@ See [README.md](README.md) for high-level description. MAESTRO is a live cartrid
 
 **Project identity:** the canonical development checkout is `Maistro`; verify it with `git rev-parse --show-toplevel`. The legitimate Windows installation is `%LOCALAPPDATA%/Programs/Maestro` and is a separate deployed snapshot, not a misspelled repository. A folder's spelling never establishes ownership or authorizes deletion. Use the [workspace map](docs/developer/README.md#workspace-hygiene) before comparing similarly named directories.
 
-**MAESTRO v7 release acceptance contract (2026-06-26):** Do not call v7 ready until all conditions are true:
-
-1. Static guards pass: `node scripts/check_keyword_matching.js` and `node scripts/verify-tutor-claim-guard.js`.
-2. Every selected Sec 4 gate has a green targeted failing persona, green core personas (`lazy`, `normal`, `challenger`), pass-level evaluation rather than concept completion only, and a saved artifact path recorded.
-3. For each fixed failure, the status report records root-cause category, source artifact, exact failing behavior, logic-level fix, positive regression test, negative regression test, verification command, and result.
-4. Before release, explicitly check these failure classes: stale active step, repeated completed scaffold, source drift, evidence over-credit (or under-credit of structural setup), missing equivalent-form evidence, wrong final-answer matching, stale pending evidence, legacy advancement conflict, wrong hint depth, and generic fallback loop. Current evidence system uses shared-lib structural detectors (hasProportionSetupEvidence, productFormulaEvidence, solveRelationEvidence, sineLaw* in lib/proportion-evidence.js + concept-evidence.js; snapshotBlockedStepTurn for shipped getNextBlocked routing tests) with declarative cartridge specs (proportion_validation etc.) as primary. No core-math evidence_keywords additions. Keywords are secondary fallback only. See docs/technical/architecture.md, docs/technical/cartridges.md and SKILL.md §3.
-5. If a gate completes concepts but receives a `fail` or `review` evaluation, it is not green.
-6. Final release output must include green gates, remaining red/review gates, files changed, tests added, known risks, and the next release blocker if any.
+**Historical release checklists:** preserved in the [pre-classification record](docs/archive/incidents/maestro-delivery-checkpoints-through-2026-09-26.md). They are not startup instructions. Use current-work for the release boundary and the applicable engineering-skill/runbook section for checks.
 
 **Tutor auth:** tutor-only APIs require `MAESTRO_TUTOR_TOKEN` via `X-Maestro-Tutor-Token` or `?tutor_token=`. See `docs/technical/api.md`.
 
@@ -45,24 +38,13 @@ See [README.md](README.md) for high-level description. MAESTRO is a live cartrid
 2. **[.github/skills/maestro-v6/SKILL.md](.github/skills/maestro-v6/SKILL.md)** — live development skill. Authoritative for "how to make a change."
 3. **[CHANGELOG.md](CHANGELOG.md)** — historical record. **Immutable** — never rewrite past entries.
 
-## Skills to load (Hermes)
+## Optional Hermes context
 
-When invoking Hermes against this repo, load these skills:
-
-```bash
-hermes chat --skills "maistro-bilingual-rollout,bilingual-i18n,github-release-versioning,documentation-strategy"
-```
-
-- `elefante/maistro-bilingual-rollout` — captured playbook for this repo's adoption
-- `elefante/bilingual-i18n` — EN/fr-CA protocol (cartridge schema, locale flow, audit gate)
-- `elefante/github-release-versioning` — SemVer + immutable tags + the three-script discipline
-- `elefante/documentation-strategy` — audience × lifecycle docs split
-
-(Claude Code: the same content lives at `~/.hermes/skills/elefante/<skill>/SKILL.md` — load via Read.)
+When Hermes is explicitly used, follow the current [simulator](docs/developer/student-simulator.md) or [translation](scripts/i18n/README.md) procedure. External Hermes/Elefante skills and memories may supply referenced background; they do not replace this repository’s engineering rules, authorize provider calls or reactivate historical plans. Do not require unavailable external skills for unrelated repository work.
 
 ## Mandatory rules
 
-These are non-negotiable. Each has caused a regression at least once (see `maistro-bilingual-rollout` skill, "Pitfalls").
+These shared invariants apply when the affected surface changes. Use the linked repository runbook for the operation.
 
 1. **All student-facing strings are `{en, fr}` pairs.** Never bare strings on new content. Resolve via `pick()` / `pickArray()` from `lib/i18n.js` before any string interpolation or response serialization.
 2. **Locale flows end-to-end.** New endpoints returning cartridge content must call `resolveLocaleFromRequest(req)` and tag responses with `meta.locale_fallback` if `fr` is missing. Silent fallback is forbidden.
@@ -99,19 +81,9 @@ node scripts/simulator/document_test_runs.js --write   # → docs/generated/sec4
 | Run automated student simulations | [docs/developer/student-simulator.md](docs/developer/student-simulator.md) |
 | Debug an installer failure | [docs/debug/](docs/debug/) |
 
-## Translation flow
+## Translation routing
 
-Translation runs through `scripts/i18n/translate.js` with Hermes or a configured OpenAI-compatible provider (`xai`, `deepseek`, `openrouter`). Hermes' role is governance + memory + skill curation unless explicitly selected as the translation provider. The pipeline:
-
-```
-1. node scripts/i18n/migrate.js --write          # one-time; idempotent
-2. node scripts/i18n/audit.js                    # baseline
-3. translate batches of fr leaves
-4. node scripts/i18n/audit.js --strict           # gate
-5. (human review) set reviewed:true on provenance entries
-6. set i18n.fr_complete:true on each cartridge once fully reviewed
-7. node scripts/i18n/audit.js --release          # release gate
-```
+For translation work, use the [i18n procedure](scripts/i18n/README.md) and [French review registration](docs/developer/french-review.md). Review evidence is bound to content hashes; do not manually assert reviewed flags. Current-work decides whether a localization wave is active.
 
 ## Don't re-derive
 

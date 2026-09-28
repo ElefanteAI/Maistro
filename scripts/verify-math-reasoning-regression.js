@@ -13,6 +13,8 @@ const bad = [
   '-8 + 3 + 2 = 3',
   '-(8 - 3) = 5',
   '2 + 3 = 1 + 5',
+  '15,000 - 60 = 14,900',
+  '1,500 / 6 = 249',
 ];
 
 const good = [
@@ -28,6 +30,9 @@ const good = [
   '1/3 ≈ 0.33',
   '5 times 16/9, which is about 8.89',
   'Divide 18 by 3; the result is 6.',
+  '15,000 − 60 = 14,940',
+  '14,940 ÷ 10 = 1,494 hours',
+  '1,500 ÷ 6 = 250 (a ratio, not hours remaining)',
 ];
 
 const quotedOrRejected = [
@@ -46,6 +51,10 @@ const recordedBaselineGaps = [
 let checks = 0;
 for (const text of bad) { checks++; assert.equal(hasFalseArithmetic(text), true, `bad arithmetic accepted: ${text}`); }
 for (const text of good) { checks++; assert.equal(hasFalseArithmetic(text), false, `valid arithmetic rejected: ${text}`); }
+// Numeric punctuation is locale-aware: English grouping commas are not decimal
+// points, while French decimal commas remain decimal separators.
+checks++; assert.equal(hasFalseArithmetic('1,5 + 2 = 3,5', 'fr'), false);
+checks++; assert.equal(hasFalseArithmetic('1,5 + 2 = 4,5', 'fr'), true);
 // Legacy parser false-positive baseline; retained as a named diagnostic until
 // the verified-math delivery path supersedes free-form arithmetic claims.
 for (const text of recordedBaselineGaps) {

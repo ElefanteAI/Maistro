@@ -20,6 +20,27 @@
 
 There is no active `planning/` or `agent/` documentation surface. Plans easily become disguised status, and agent prompts duplicate executable skills. Future intent belongs in the roadmap; implementation contracts belong in technical docs; agent execution rules belong only in `.github/skills/maestro-v6/SKILL.md`.
 
+## Durable project memory
+
+Adapted from [OpenAI's long-horizon task example](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex). The roles below are a repository-specific mapping, not four additional files or a new task database.
+
+| Example role | Maestro owner | Responsibility |
+|---|---|---|
+| Prompt.md | [current-work delivery contract](development/current-work.md#delivery-contract) | Stable goal ID, scope, deliverables and done-when boundary; revise only for an explicit user decision. |
+| Plan.md | [current-work release milestones](development/current-work.md#release-milestone-map) and existing factory task packets | Dependencies, acceptance and next eligible task; prose shows the release map, packets carry executable details. |
+| Implement.md | [engineering execution loop](../.github/skills/maestro-v6/SKILL.md#durable-memory-execution-loop), entered through AGENTS.md | Bounded implementation, validation, review, recovery and continuation. |
+| Documentation.md | [resume checkpoint](development/current-work.md#resume-checkpoint), factory events and their linked artifacts | Current result, decisions, evidence, limits and exact next action; history stays in events/Git/archive. |
+
+This file remains the maintenance policy; it is not the example's live status log. The roadmap holds deferred outcomes only. Keep one active checkpoint, at most 200 lines including the rest of current-work, and use evidence links instead of copied logs.
+
+The resume checkpoint must identify the current task and state, baseline, evidence, decisions, blockers, resources and next action. Use explicit unknown/not-run values. Include the last verified gate and what invalidates reused evidence. Historical imported evidence must retain its original identity and date; importing it does not claim a factory execution occurred.
+
+Current user instructions govern intended scope; observed code/artifacts govern factual status; the factory ledger governs recorded attempts and reviews. If they conflict, record the discrepancy and resolve it at its owner. Never silently change the goal or treat a written plan as evidence of execution.
+
+At each material gate or interruption, update the existing checkpoint and relevant task records. Preserve unresolved decisions with reason and evidence; replace superseded decisions with an explicit reference rather than oscillating between them. Never erase a failure, inflate acceptance, or replay an uncertain external call to make the checkpoint look complete.
+
+Validate with `node scripts/verify-documentation-policy.js --self-test` and `node scripts/verify-documentation-policy.js`. These verify routes, required fields and snapshot structure, not semantic truth, automatic persistence, unattended execution or product acceptance. The execution loop is owned only by the engineering skill.
+
 ## One-question rule
 
 Every active document must answer one distinct question declared near its title. If two files answer the same question, consolidate them. Do not solve overlap with cross-references or competing authority statements.
@@ -50,7 +71,7 @@ For every code change:
 
 1. Update the shipped contract or runbook if behavior or operation changed.
 2. Replace current-work facts derived from regenerated evidence.
-3. Archive superseded prose in the same commit.
+3. Preserve superseded prose in the archive in the same change, with an explicit historical-only route. Do not rewrite archived evidence.
 4. Run `npm run verify:docs`; architecture changes also run `npm run verify:all`.
 
 A new active document requires explicit user approval, a unique question, a route in `docs/README.md`, a verification path, and no existing owner that can absorb it.
@@ -64,3 +85,15 @@ A new active document requires explicit user approval, a unique question, a rout
 - append-only progress narration in active docs;
 - generated output edited by hand;
 - duplicate agent prompts or duplicate changelogs.
+
+## File-level classification and freshness
+
+The workspace audit owns the generated file inventory; this contract owns its interpretation. Every first-party documentation surface must have a purpose, audience, effective authority, current owner, retrieval trigger and verification route. Use the existing [workspace audit](generated/workspace-audit.md) for the file-level index; do not introduce a second active plan.
+
+Classify a file as active contract/procedure, current status, future outcome, source original, navigation-only conversion, generated snapshot, historical evidence, agent configuration, or diagnostic/package material. A path being present or a link resolving does not make its claims current. Archived authority assertions are historical quotes, regardless of their original wording. Generated snapshots need matching identities and must disclose known invalidations before acceptance.
+
+The active current-work snapshot is at most 200 lines. Preserve older checkpoint blocks in an explicitly linked archive; never append historical or superseded task headings underneath the live snapshot. A source conflict overrides an older aggregate clearance. Do not turn registry observations into verified mathematics or production readiness.
+
+The archive index points to every archived Markdown file and states its retrieval purpose and present owner. Index maintenance may change; frozen evidence does not. Generated documents are linked to their generators. Working outputs, packaged copies, diagnostic logs and dependency/runtime trees are not active authorities; inventory their metadata without treating them as instructions or reading private logs by default.
+
+The documentation verifier checks routing, bounded live status and known stale-instruction regressions. It does not prove every documented behavior or certify a release. Semantic corrections need direct code, artifact or source evidence; otherwise record the unresolved discrepancy in current-work and its owning contract.

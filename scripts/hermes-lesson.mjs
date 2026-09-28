@@ -12,9 +12,10 @@ import {
   renameSync,
   writeFileSync,
 } from 'node:fs';
-import { dirname, relative, resolve } from 'node:path';
+import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { runtimeContractSha256 } from '../lib/runtime-contract-hash.js';
+import { runDevelopmentFactoryAttempt } from '../lib/development-factory-runner.js';
 import {
   acquireHermesRunLock,
   BASE,
@@ -22,6 +23,8 @@ import {
   HERMES_MODEL,
   OLLAMA_BASE,
   REPO_ROOT,
+  HERMES_PROVIDER,
+  MAX_HERMES_TURNS,
   hermesOnce,
   claimHermesRunAuthorization,
   loadCandidatePin,
@@ -41,6 +44,18 @@ function nowIso(clock) {
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
+}
+
+// The simulator must submit only a student utterance. Some remote models leak
+// their own planning/rule recap into stdout; sending that text to MAESTRO
+// exposes the answer and invalidates the teaching experiment. Reject the
+// synthetic turn instead of trimming it into a fabricated student response.
+export function studentTurnContaminationReason(text) {
+  const value = String(text || '');
+  if (/\bRULE_RECAP\s*:|\bthe user asks me to be the student\b|\bI need to respond as a\b|\bthe tutor's latest message is\b|\blet me write (?:the|my) response\b/i.test(value)) {
+    return 'simulator_planning_exposed';
+  }
+  return null;
 }
 
 function relativeRepoPath(path) {
@@ -193,6 +208,7 @@ function findInventoryEntry(tags, expectedModel) {
 }
 
 function identityFrom(preflight, pin, expectedRuntime, questionId) {
+  const remote = pin.mode === 'remote_development';
   const health = preflight.calls.find(call => call.name === 'maestro_health')?.result?.json || null;
   const tags = preflight.calls.find(call => call.name === 'ollama_tags')?.result?.json || null;
   const inventory = findInventoryEntry(tags, pin.model);
@@ -223,7 +239,7 @@ function identityFrom(preflight, pin, expectedRuntime, questionId) {
     tutor_profile: pin.tutor_profile,
   };
   const mismatches = [];
-  for (const field of ['provider', 'model', 'model_digest', 'runtime_sha256']) {
+  for (const field of ['provider', 'model', ...(remote ? [] : ['model_digest']), 'runtime_sha256']) {
     if (observed[field] == null) mismatches.push(`${field}:unknown`);
     else if (normalizeDigest(observed[field]) !== normalizeDigest(expected[field])) {
       mismatches.push(`${field}:expected=${expected[field]},observed=${observed[field]}`);
@@ -235,7 +251,10 @@ function identityFrom(preflight, pin, expectedRuntime, questionId) {
     }
   }
   if (observed.llm_available !== true) mismatches.push(`llm_available:${observed.llm_available ?? 'unknown'}`);
-  if (observed.ollama_available !== true) mismatches.push(`ollama_available:${observed.ollama_available ?? 'unknown'}`);
+  if (!remote && observed.ollama_available !== true) mismatches.push(`ollama_available:${observed.ollama_available ?? 'unknown'}`);
+  if (remote && (health.tutor_configuration?.remote_service !== 'nous' || health.tutor_configuration?.synthetic_only !== true)) {
+    mismatches.push('synthetic_remote_scope:not_attested');
+  }
   const unknown_fields = ['reasoning_effort', 'tutor_profile'].filter(field => observed[field] == null);
   const identity_matches = mismatches.length === 0;
   return {
@@ -256,12 +275,61 @@ export function hermesLessonHarnessSha256() {
   return sha256(Buffer.concat([readFileSync(CONFIG_FILE), Buffer.from([0]), readFileSync(THIS_FILE)]));
 }
 
+function isDescendantPath(parent, candidate) {
+  const rel = relative(parent, candidate);
+  return rel !== '' && rel !== '..' && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
+}
+
+/** Resolve the artifact destination before consuming an authorized attempt.
+ * Remote-development admission reads only bank-recordings, so its default output
+ * belongs beside the authorization manifest that scopes the run. */
+export function resolveLessonOutputPath({ options, pin, questionId, persona, stamp }) {
+  const authorizationValue = options.authorizationPath || process.env.MAESTRO_HERMES_RUN_AUTHORIZATION;
+  const remoteDevelopment = pin.mode === 'remote_development';
+  let outputDir;
+  let authorizationDir = null;
+
+  if (remoteDevelopment) {
+    if (!authorizationValue) {
+      throw new Error('remote development lesson output requires MAESTRO_HERMES_RUN_AUTHORIZATION before an attempt can be claimed');
+    }
+    const authorizationPath = resolveRepoPath(authorizationValue);
+    const bankRoot = resolveRepoPath('data/benchmarks/bank-recordings');
+    if (!isDescendantPath(bankRoot, authorizationPath)) {
+      throw new Error('remote development authorization must be inside data/benchmarks/bank-recordings');
+    }
+    authorizationDir = dirname(authorizationPath);
+    outputDir = options.outputDir ? resolve(options.outputDir) : authorizationDir;
+  } else {
+    outputDir = resolve(options.outputDir || resolveRepoPath('data/benchmarks/lessons'));
+  }
+
+  const outputPath = resolve(options.outputPath || resolve(outputDir, `${questionId}_${persona}_${stamp}.json`));
+  if (remoteDevelopment) {
+    if (!isDescendantPath(authorizationDir, outputPath)) {
+      throw new Error('remote development lesson output must stay inside the authorization run folder');
+    }
+    const authorizationPath = resolveRepoPath(authorizationValue);
+    const protectedLedgerPaths = new Set([
+      authorizationPath,
+      `${authorizationPath}.claims.json`,
+      `${authorizationPath}.claims.json.lock`,
+    ]);
+    if (protectedLedgerPaths.has(outputPath)) {
+      throw new Error('remote development lesson output cannot overwrite its authorization or claim ledger');
+    }
+  }
+  return outputPath;
+}
+
 function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, cartRaw, pin, expectedRuntime, runAuthorization, clock }) {
   const startedAt = nowIso(clock);
   const cartPath = resolveRepoPath(CARTS[questionId]);
   const runnerFiles = [THIS_FILE, CONFIG_FILE];
   return {
     schema: 'maestro-hermes-lesson-v2',
+    evidence_class: pin.mode === 'remote_development' ? 'remote_development_diagnostic' : 'local_candidate_diagnostic',
+    qualification: false,
     question_id: questionId,
     cartridge_id: cart.cartridge_id || cart.question_id || cart.id || questionId,
     persona: personaInfo.canonical,
@@ -288,8 +356,11 @@ function initialRecord({ questionId, personaInfo, maxTurns, outputPath, cart, ca
     model_identity: null,
     learner_generator: {
       engine: 'hermes',
-      provider: 'nous',
+      provider: HERMES_PROVIDER,
       model: HERMES_MODEL,
+      provider_forced: true,
+      safe_mode: true,
+      toolsets: [],
       saw_solution: false,
       scripted_replies: false,
       diagram_input: 'public_accessibility_description_only; rendered_visual_interpretation_not_tested',
@@ -349,10 +420,11 @@ export async function runLesson(options, deps = {}) {
   const clock = deps.clock || Date.now;
   const questionId = options.questionId;
   const personaInfo = normalizePersona(options.persona, questionId);
-  const maxTurns = Number(options.maxTurns || 14);
+  const maxTurns = Number(options.maxTurns || MAX_HERMES_TURNS);
   if (!CARTS[questionId]) throw new Error(`unsupported question: ${questionId}`);
   if (!personaInfo) throw new Error(`unsupported persona: ${options.persona}`);
   if (!Number.isInteger(maxTurns) || maxTurns < 1) throw new Error('maxTurns must be a positive integer');
+  if (maxTurns > MAX_HERMES_TURNS) throw new Error(`maxTurns cannot exceed the authorized cap of ${MAX_HERMES_TURNS}`);
 
   const cartPath = resolveRepoPath(CARTS[questionId]);
   const cartRaw = readFileSync(cartPath);
@@ -360,9 +432,14 @@ export async function runLesson(options, deps = {}) {
   const pin = deps.pin || loadCandidatePin();
   const expectedRuntime = deps.expectedRuntimeSha256 || runtimeContractSha256();
   const startedMs = clock();
-  const outputDir = resolve(options.outputDir || resolveRepoPath('data/benchmarks/lessons'));
   const stamp = nowIso(clock).replace(/[:.]/g, '-');
-  const outputPath = resolve(options.outputPath || resolve(outputDir, `${questionId}_${personaInfo.canonical}_${stamp}.json`));
+  const outputPath = resolveLessonOutputPath({
+    options,
+    pin,
+    questionId,
+    persona: personaInfo.canonical,
+    stamp,
+  });
   // Claim before any checkpoint, MAESTRO request, or Hermes provider call. The
   // claim is deliberately not rolled back after failure: an attempted live run
   // consumes its predeclared budget and cannot be rerun until explicitly reset
@@ -393,7 +470,7 @@ export async function runLesson(options, deps = {}) {
   checkpoint(record, outputPath, 'initialized', deps);
   for (const spec of [
     { name: 'maestro_health', url: `${base}/api/health` },
-    { name: 'ollama_tags', url: `${ollamaBase}/api/tags` },
+    ...(pin.mode === 'remote_development' ? [] : [{ name: 'ollama_tags', url: `${ollamaBase}/api/tags` }]),
   ]) {
     const call = { name: spec.name, result: null };
     record.preflight.calls.push(call);
@@ -497,6 +574,16 @@ export async function runLesson(options, deps = {}) {
       break;
     }
 
+    const contamination = studentTurnContaminationReason(turn.learner_generation.text);
+    if (contamination) {
+      turn.learner_generation.error = contamination;
+      turn.status = 'simulator_failure';
+      turn.state_after = clone(record.state);
+      turn.finished_at = nowIso(clock);
+      turn.duration_ms = Math.max(0, clock() - turnStartedMs);
+      break;
+    }
+
     // No line cap, quote removal, whitespace collapse, or length truncation.
     // This exact value is copied into the /api/chat JSON request below.
     turn.submitted_message = turn.learner_generation.text;
@@ -582,15 +669,80 @@ export async function runLesson(options, deps = {}) {
 }
 
 export async function main(argv = process.argv.slice(2)) {
-  const [questionId, persona, maxTurnsArg] = argv;
+  const args = [...argv];
+  let factoryTaskId = null;
+  const factoryFlag = args.indexOf('--factory-task');
+  if (factoryFlag >= 0) {
+    if (factoryFlag !== args.lastIndexOf('--factory-task') || !args[factoryFlag + 1]
+      || args[factoryFlag + 1].startsWith('--')) {
+      console.error('usage: node scripts/hermes-lesson.mjs <discovered-question-id> <persona> [maxTurns] [--factory-task <task-id>]');
+      return 2;
+    }
+    factoryTaskId = args[factoryFlag + 1];
+    args.splice(factoryFlag, 2);
+  }
+  const [questionId, persona, maxTurnsArg] = args;
   if (!CARTS[questionId] || !normalizePersona(persona)) {
-    console.error('usage: node scripts/hermes-lesson.mjs <discovered-question-id> <normal|lazy|challenger|misconception|steady|low_engagement> [maxTurns]');
+    console.error('usage: node scripts/hermes-lesson.mjs <discovered-question-id> <normal|lazy|challenger|misconception|steady|low_engagement> [maxTurns] [--factory-task <task-id>]');
     return 2;
   }
   let releaseRunLock = null;
   try {
     releaseRunLock = acquireHermesRunLock();
-    const { record, outputPath } = await runLesson({ questionId, persona, maxTurns: Number(maxTurnsArg || 14) });
+    const lessonOptions = { questionId, persona, maxTurns: Number(maxTurnsArg || 14) };
+    let lessonResult;
+    if (factoryTaskId) {
+      const pin = loadCandidatePin();
+      const expectedRuntime = runtimeContractSha256();
+      const cartPath = resolveRepoPath(CARTS[questionId]);
+      const cartRaw = readFileSync(cartPath);
+      const cart = JSON.parse(cartRaw);
+      lessonResult = (await runDevelopmentFactoryAttempt({
+        directory: resolveRepoPath('data/development-factory'),
+        evidenceRoot: REPO_ROOT,
+        workspaceRoot: REPO_ROOT,
+        taskId: factoryTaskId,
+        actor: 'hermes-lesson-runner',
+        provider: `Hermes ${HERMES_MODEL} + MAESTRO ${pin.model}`,
+        dataScope: 'synthetic-only',
+        runtimeSha256: expectedRuntime,
+        identity: {
+          question_id: questionId,
+          persona: normalizePersona(persona).canonical,
+          locale: 'en',
+          cartridge_sha256: sha256(cartRaw),
+          cartridge_version: cart.cartridge_version ?? null,
+          expected_runtime_sha256: expectedRuntime,
+          model: pin.model,
+          model_digest: pin.model_digest,
+          reasoning_effort: pin.reasoning_effort,
+          hermes_model: HERMES_MODEL,
+        },
+        evidenceFromResult: result => [result.outputPath],
+        evidenceFromCheckpoint: checkpoint => checkpoint?.path ? [checkpoint.path] : [],
+        identityFromResult: result => {
+          const record = result?.record;
+          if (!record) return null;
+          return {
+            question_id: record.question_id,
+            persona: record.persona,
+            locale: record.locale,
+            cartridge_sha256: record.cartridge?.sha256 ?? null,
+            cartridge_version: record.cartridge?.cartridge_version ?? null,
+            expected_runtime_sha256: record.runtime?.expected_sha256 ?? null,
+            observed_runtime_sha256: record.runtime?.observed_sha256 ?? null,
+            model: record.maestro?.model ?? null,
+            model_digest: record.maestro?.model_digest ?? null,
+            tutor_profile: record.maestro?.tutor_profile ?? null,
+            hermes_model: record.learner_generator?.model ?? null,
+          };
+        },
+        execute: ({ onCheckpoint }) => runLesson(lessonOptions, { pin, expectedRuntimeSha256: expectedRuntime, onCheckpoint }),
+      })).result;
+    } else {
+      lessonResult = await runLesson(lessonOptions);
+    }
+    const { record, outputPath } = lessonResult;
     console.log(`${record.status}: lit ${record.concepts_lit}/${record.state.total_concepts}, turns ${record.turn_count}`);
     console.log(`saved: ${relativeRepoPath(outputPath)}`);
     if (record.status === 'aborted_preflight') {

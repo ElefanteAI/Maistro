@@ -327,8 +327,27 @@
       "proportion_validation": {
         "type": "sine_law",
         "pairs": [
-          { "sides": ["120"], "angles": ["A", "BAC", "CAB"] },
-          { "sides": ["128"], "angles": ["126", "B", "ABC", "CBA"] }
+          {
+            "sides": [
+              "120"
+            ],
+            "angles": [
+              "A",
+              "BAC",
+              "CAB"
+            ]
+          },
+          {
+            "sides": [
+              "128"
+            ],
+            "angles": [
+              "126",
+              "B",
+              "ABC",
+              "CBA"
+            ]
+          }
         ]
       },
       "description": {
@@ -409,6 +428,7 @@
         "en": [
           "0.758",
           "0.7585",
+          "sin(A) = 0.7585",
           "sin A = (120",
           "sin(A) = (120",
           "divide by 128",
@@ -417,10 +437,12 @@
         "fr": [
           "0,758",
           "0,7585",
+          "sin(A) = 0.7585",
           "sin A = (120",
           "sin(A) = (120",
           "diviser par 128",
-          "divisé par 128"
+          "divisé par 128",
+          "sin(A) ≈ 0.7585"
         ]
       },
       "depends_on": [
@@ -430,6 +452,22 @@
       "numeric_validation": {
         "expected": 0.7585,
         "tolerance": 0.005,
+        "required_keywords": {
+          "en": [
+            "sin(A)",
+            "sin A",
+            "sine of A",
+            "sine of angle A"
+          ],
+          "fr": [
+            "sin(A)",
+            "sin A",
+            "sinus A",
+            "sinus de A",
+            "sinus de l'angle A",
+            "sinus de l’angle A"
+          ]
+        },
         "feedback_if_wrong": "Check: sin(126°) ≈ 0.8090. Then 120 × 0.8090 = 97.08, divided by 128 ≈ 0.7585."
       },
       "llm_judge_requires_evidence": true,

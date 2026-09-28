@@ -264,6 +264,12 @@
         "en": "(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials",
         "fr": "(4x − 1)² × (3x − 2)² peut être traité en deux étapes :\n1. Développe (4x − 1)² en un trinôme\n2. Développe (3x − 2)² en un trinôme\n3. Multiplie les deux trinômes"
       },
+      "misconception_equations": [
+        {"key": "difference_of_squares", "source_expression": "(4x-1)^2", "wrong_expression": "16x^2-1", "variables": ["x"]},
+        {"key": "square_each_term", "source_expression": "(3x-2)^2", "wrong_expression": "9x^2-4", "variables": ["x"]},
+        {"key": "wrong_factors", "source_expression": "(4x-1)^2*(3x-2)^2", "wrong_expression": "(16x^2-1)*(9x^2-4)", "variables": ["x"], "match_wrong_side_only": true},
+        {"key": "difference_of_squares", "source_expression": "(a-b)^2", "wrong_expression": "a^2-b^2", "variables": ["a", "b"], "question_clarification": "square_binomial"}
+      ],
       "misconceptions": {
         "difference_of_squares": {
           "en": "(a − b)² means (a − b)(a − b), not a² − b². Distributing gives a² − ab − ab + b² = a² − 2ab + b²: the two cross-products create the middle term. The different identity a² − b² = (a − b)(a + b) uses opposite signs, so its cross-products cancel.",
@@ -272,6 +278,10 @@
         "square_each_term": {
           "en": "A binomial square is the repeated product of the whole two-term expression. Since (a − b)² = (a − b)(a − b), distribution gives two cross-products, −ab and −ab, so the middle term is −2ab. Each individual square is positive, but those cross-products remain and have their own signs.",
           "fr": "Le carré d’un binôme est le produit répété de toute l’expression à deux termes. Comme (a − b)² = (a − b)(a − b), la distributivité donne deux produits croisés, −ab et −ab, donc le terme du milieu vaut −2ab. Chaque carré individuel est positif, mais ces produits croisés restent présents avec leurs propres signes."
+        },
+        "wrong_factors": {
+          "en": "Your multiplication is consistent for the factors you wrote, but those factors do not equal the original squared binomials. Expanding (4x − 1)² creates a −8x middle term, and (3x − 2)² creates a −12x middle term. Those missing terms explain why your product has no x³ or x terms. Correct the factors first; then compare the result with the choices.",
+          "fr": "Ta multiplication est cohérente pour les facteurs écrits, mais ces facteurs ne sont pas égaux aux binômes carrés de départ. Le développement de (4x − 1)² produit un terme central −8x, et celui de (3x − 2)² produit un terme central −12x. Ces termes manquants expliquent pourquoi ton produit ne contient ni terme en x³ ni terme en x. Corrige d’abord les facteurs, puis compare le résultat aux choix."
         }
       },
       "recovery_scaffold": {

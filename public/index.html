@@ -633,6 +633,80 @@
         display: none;
       }
 
+      body:not(.developer-mode) .factory-status-toggle,
+      body:not(.developer-mode) .factory-status-panel {
+        display: none !important;
+      }
+
+      .factory-status-toggle {
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--accent-2);
+        padding: 8px 12px;
+        font: 700 11px "Manrope", sans-serif;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .factory-status-toggle:hover { border-color: var(--accent-2); }
+      .factory-status-panel[hidden] { display: none !important; }
+      .factory-status-panel {
+        position: fixed;
+        z-index: 1200;
+        top: 72px;
+        right: 18px;
+        width: min(760px, calc(100vw - 36px));
+        max-height: calc(100vh - 90px);
+        overflow: auto;
+        padding: 18px;
+        border: 1px solid rgba(20, 107, 98, 0.28);
+        border-radius: var(--radius-lg);
+        background: var(--paper-strong);
+        box-shadow: 0 22px 70px rgba(24, 35, 29, 0.26);
+      }
+      .factory-status-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+      .factory-status-heading h2 {
+        margin: 0;
+        font: 700 18px "Fraunces", serif;
+      }
+      .factory-status-actions { display: flex; gap: 8px; }
+      .factory-status-actions button {
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: white;
+        color: var(--ink);
+        padding: 7px 11px;
+        font: 700 11px "Manrope", sans-serif;
+        cursor: pointer;
+      }
+      .factory-status-note {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .factory-status-report {
+        margin: 0;
+        padding: 14px;
+        max-height: min(68vh, 720px);
+        overflow: auto;
+        border-radius: 12px;
+        background: #162923;
+        color: #edf5ef;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font: 11px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+      }
+      @media (max-width: 720px) {
+        .factory-status-panel { top: 12px; right: 10px; width: calc(100vw - 20px); max-height: calc(100vh - 24px); }
+        .factory-status-heading { align-items: flex-start; flex-direction: column; }
+      }
+
       /* Provider credentials are configured outside the student-facing UI. */
       .apikey-modal-backdrop,
       .apikey-modal-backdrop.open,
@@ -3092,6 +3166,7 @@
           <div class="session-controls">
             <button type="button" id="activity-library-toggle" class="activity-library-toggle"></button>
             <button type="button" id="partner-bank-toggle" class="partner-bank-toggle" aria-expanded="false"></button>
+            <button type="button" id="factory-status-toggle" class="factory-status-toggle" aria-expanded="false" aria-controls="factory-status-panel"></button>
             <div class="engine-toggle" id="engine-toggle">
             </div>
             <div class="view-toggle" id="view-toggle">
@@ -3109,6 +3184,18 @@
             <span id="status-progress" class="status-chip"></span>
           </div>
         </section>
+
+        <aside id="factory-status-panel" class="factory-status-panel" hidden aria-labelledby="factory-status-title">
+          <div class="factory-status-heading">
+            <h2 id="factory-status-title"></h2>
+            <div class="factory-status-actions">
+              <button type="button" id="factory-status-refresh"></button>
+              <button type="button" id="factory-status-close"></button>
+            </div>
+          </div>
+          <p id="factory-status-note" class="factory-status-note"></p>
+          <pre id="factory-status-report" class="factory-status-report" role="status" aria-live="polite"></pre>
+        </aside>
 
         <div class="workspace-grid">
           <div class="workspace-stack">
@@ -3436,8 +3523,6 @@
     </div>
 
   <script>
-      const TUTOR_VIEW_PASSWORD = '1234';
-
       const state = {
         sessionId: `session-${Date.now()}`,
         studentId: (function () {
@@ -4981,6 +5066,12 @@
         set('#tracker-tab-history', t('tracker.tab_history'));
         set('#history-title', t('history.title'));
         set('#history-refresh-btn', t('history.refresh'));
+        set('#factory-status-toggle', t('factory_status.toggle'));
+        set('#factory-status-title', t('factory_status.title'));
+        set('#factory-status-refresh', t('factory_status.refresh'));
+        set('#factory-status-close', t('factory_status.close'));
+        set('#factory-status-note', t('factory_status.note'));
+        if (document.getElementById('factory-status-panel')?.hidden) set('#factory-status-report', t('factory_status.open_prompt'));
         set('#tutor-actions-title', t('tutor_actions.title'));
         set('#tutor-note-btn', t('tutor_actions.save_note'));
         setAttr('#tutor-note-input', 'placeholder', t('tutor_actions.note_placeholder'));
@@ -5494,6 +5585,7 @@
         if (reason === 'not_assessed_in_this_lesson') return t('tutor_lens.debrief_reason_not_assessed');
         if (reason === 'tutor_support_unavailable') return t('tutor_lens.debrief_reason_support_unavailable');
         if (reason === 'observed_difficulty_needs_check') return t('tutor_lens.debrief_reason_observed_difficulty');
+        if (reason === 'concern_outcome_unconfirmed') return t('tutor_lens.debrief_reason_concern_unconfirmed');
         return t('tutor_lens.debrief_reason_unknown');
       }
 
@@ -5808,6 +5900,7 @@
             if (reason === 'not_assessed_in_this_lesson') return t('tutor_lens.debrief_reason_not_assessed');
             if (reason === 'tutor_support_unavailable') return t('tutor_lens.debrief_reason_support_unavailable');
             if (reason === 'observed_difficulty_needs_check') return t('tutor_lens.debrief_reason_observed_difficulty');
+            if (reason === 'concern_outcome_unconfirmed') return t('tutor_lens.debrief_reason_concern_unconfirmed');
             return t('tutor_lens.debrief_reason_unknown');
           };
           const lines = [];
@@ -6207,16 +6300,7 @@
         return true;
       }
 
-      els.tutorPasswordForm?.addEventListener('submit', async event => {
-        event.preventDefault();
-        if (els.tutorPasswordInput.value !== TUTOR_VIEW_PASSWORD) {
-          els.tutorPasswordError.textContent = t('tutor_access.incorrect');
-          els.tutorPasswordDialog.classList.remove('invalid');
-          void els.tutorPasswordDialog.offsetWidth;
-          els.tutorPasswordDialog.classList.add('invalid');
-          els.tutorPasswordInput.select();
-          return;
-        }
+      async function submitTutorPassword() {
         if (!state.tutorAuthenticated) {
           saveTutorToken(els.tutorPasswordInput.value);
           if (!await validateTutorToken()) {
@@ -6225,6 +6309,10 @@
           }
         }
         closeTutorPasswordDialog(true);
+      }
+      els.tutorPasswordForm?.addEventListener('submit', async event => {
+        event.preventDefault();
+        await submitTutorPassword();
       });
       els.tutorPasswordInput?.addEventListener('input', () => {
         els.tutorPasswordError.textContent = '';
@@ -6499,9 +6587,72 @@
         }
       }
 
+      function initDevelopmentFactoryStation() {
+        const toggle = document.getElementById('factory-status-toggle');
+        const panel = document.getElementById('factory-status-panel');
+        const report = document.getElementById('factory-status-report');
+        if (!toggle || !panel || !report || !document.body.classList.contains('developer-mode')) return;
+
+        let pollTimer = null;
+        let request = null;
+        const stop = () => {
+          if (pollTimer !== null) clearTimeout(pollTimer);
+          pollTimer = null;
+          request?.abort();
+          request = null;
+        };
+        const close = () => {
+          stop();
+          panel.hidden = true;
+          toggle.setAttribute('aria-expanded', 'false');
+        };
+        const refresh = async () => {
+          if (panel.hidden || document.hidden) return;
+          stop();
+          const current = new AbortController();
+          request = current;
+          const timeout = setTimeout(() => current.abort(), 5000);
+          report.textContent = t('factory_status.loading');
+          try {
+            const response = await fetch('/api/development-factory/status?dev=1', {
+              cache: 'no-store', signal: current.signal,
+            });
+            const body = await response.json();
+            if (!response.ok || !body.ok) throw new Error(body.error || `HTTP ${response.status}`);
+            if (request === current && !panel.hidden) report.textContent = body.report || t('factory_status.empty');
+          } catch (error) {
+            if (request === current && !panel.hidden) {
+              const reason = current.signal.aborted ? t('factory_status.timeout') : error.message;
+              report.textContent = t('factory_status.unavailable', { error: reason });
+            }
+          } finally {
+            clearTimeout(timeout);
+            if (request === current) {
+              request = null;
+              if (!panel.hidden && !document.hidden) pollTimer = setTimeout(refresh, 10000);
+            }
+          }
+        };
+
+        toggle.addEventListener('click', async () => {
+          if (!panel.hidden) return close();
+          panel.hidden = false;
+          toggle.setAttribute('aria-expanded', 'true');
+          await refresh();
+        });
+        document.getElementById('factory-status-refresh')?.addEventListener('click', refresh);
+        document.getElementById('factory-status-close')?.addEventListener('click', close);
+        document.addEventListener('visibilitychange', () => {
+          if (panel.hidden) return;
+          if (document.hidden) stop();
+          else refresh();
+        });
+      }
+
       // ── Startup ─────────────────────────────────────────────────
       async function init() {
         applyDeployModeFromUrl();
+        initDevelopmentFactoryStation();
         // Load locale catalog FIRST so static chrome strings are correct.
         await loadLocaleCatalog(state.locale);
         try {

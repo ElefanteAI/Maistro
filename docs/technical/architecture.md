@@ -5,7 +5,7 @@
 > **Owner modules:** `server.js`, `lib/session-orchestrator.js`, `lib/pedagogy-contract.js`, `lib/concept-evaluator.js`, `lib/tutor-prompt.js`, `lib/tutor-math-guard.js`, `lib/turn-bundle.js`
 > **Verification:** `node scripts/check_keyword_matching.js`, `node scripts/verify-tutor-claim-guard.js`, and the API contract checks
 
-MAESTRO is a **Socratic math tutor**. It guides students through a cartridge-defined concept graph while a locally hosted LLM normally writes the visible tutoring turn. Deterministic evidence, routing, math validation, and leakage guards remain server-owned.
+MAESTRO is a **Socratic math tutor**. It uses a cartridge-defined concept graph and source-authored teaching. The configured local model selects eligible authored support by default; the server renders the selected text unchanged. Bounded generation and recovery remain available where supported. Evidence, routing, math validation, and leakage guards remain server-owned.
 
 This document describes the implemented mechanisms and their intended contracts, not proof that every live reply satisfies them. Observed gaps, experimental flags and exact candidate qualification belong only in [current work](../development/current-work.md). A dependency graph is not a compulsory dialogue script, and ordinary mathematical validation does not establish general semantic understanding.
 
@@ -26,7 +26,7 @@ Introduction  →  Guided Exploration  →  Demonstrated Concept Work  →  Comp
    - **Level 2** — simplified scaffold: the simplest possible version of the problem
    - **Level 3** — direct walkthrough of the formula or method
 
-3. **Mastery** — When the student has demonstrated understanding of every concept, the tutor celebrates, reveals the correct answer, marks the session complete, and invites the student to move on. If a cloud LLM reply was drafted from the old blocked state but the student's latest message lights every concept, the server replaces that stale reply with the deterministic completion response.
+3. **Completion** — The server may complete a lesson when all concepts are LIT or a cartridge-declared solution route has a validated receipt. An unresolved learner concern can keep the session open in either case. Unused methods remain unassessed; completion does not invent their mastery. The completion boundary chooses the visible close or concern response from that verified state.
 
 4. **Complete** — The student chooses a contextual next action: another activity, the next activity in the topic when available, or the next level only at its catalog boundary.
 
@@ -53,12 +53,12 @@ classify → evaluate → apply → target → route → validate → emit
 1. Classify the student move and extract deterministic evidence.
 2. Apply valid evidence to the concept graph before choosing a reply.
 3. Select the next blocked concept and build a bounded tutor brief.
-4. Route normal student-plane tutoring to the LLM using the local Ollama model declared consistently by provider configuration and the Windows runtime manifest. Prepared candidate configuration is not release qualification; model identity and current evidence belong to [current work](../development/current-work.md).
-5. Use cartridge-authored replies only for bounded cases such as opening, misconception interception, mastery close, answer-choice repair, guard rejection, or LLM unavailability.
+4. Build a guard-checked catalog of relevant cartridge-authored support. The configured local model selects among eligible entries; a sole eligible entry may need no model call. Render selected source text unchanged.
+5. Use bounded generation, clarification, completion and recovery where their contracts apply. Provider configuration and the Windows manifest select the model; preparation is not qualification. Exact candidate evidence belongs to [current work](../development/current-work.md).
 6. Validate visible text with math, repetition, internal-language, completion, and leakage guards.
 7. Emit one `TurnBundle` containing reply text, graph delta, mode, pedagogy source, analytics, and input affordances.
 
-The cartridge defines the problem, diagram, concept graph, validations, source-backed facts, and fallback pedagogy. It guides the LLM; it is not the normal visible reply engine. See [llm-primary-delivery.md](llm-primary-delivery.md) for activation and routing details.
+The cartridge defines the problem, diagram, concept graph, validations, source-backed facts and learner-facing teaching support. Source selection changes delivery, not graph authority. See [llm-primary-delivery.md](llm-primary-delivery.md) for activation and routing details.
 
 Direct vocabulary questions can use cartridge-authored clarification responses before affect routing and do not count as mastery evidence. When a learner remains unsure, repeats an incorrect value, or says the tutor already asked, the recovery contract requires a different, relevant teaching action. Smaller calculations are one supported recovery mechanism, not a requirement to reduce every learner to elementary steps. Reply guards check full-step repetition, praise, numeric claims, downstream prompts and internal language; their bounded coverage must not be described as preventing every semantic error.
 
@@ -110,7 +110,7 @@ Concepts may also declare **`proportion_validation`** for setup work that should
 | `trig_ratio` | SOH-CAH-TOA setup such as `sin(55°) = BC/86` | `lib/proportion-evidence.js` |
 | `arithmetic_relation` | A numeric operation that proves a result, including Unicode and localized operation forms | `lib/arithmetic-relation-evidence.js` |
 
-When `evidence_requires_numeric` is set, proportion setup can still credit the concept (for example trig ratio before the decimal BC value). `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. If `numeric_validation.required_keywords` names the active quantity, a differently labelled equation or value is not an active-step error; cartridge evidence may classify it as partial supporting work instead. A bare numeric response still belongs to the active question and can receive correction. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
+When `evidence_requires_numeric` is true, proportion setup alone is partial work and does not complete the result-bearing concept; required numeric or result-bearing evidence must also validate. `findNumericMismatchFeedback` skips messages that match proportion setup so angle/hypotenuse literals are not treated as wrong numeric answers. If `numeric_validation.required_keywords` names the active quantity, a differently labelled equation or value is not an active-step error; cartridge evidence may classify it as partial supporting work instead. A bare numeric response still belongs to the active question and can receive correction. Optional `reject_bands` override tolerance for known lazy-rounding paths (for example `BC = 70`).
 
 ### 3. Server-owned advancement
 
@@ -213,7 +213,7 @@ The guided interface contract is shown below. Its current implementation and ver
 | **Auto-discover level directories** | Adding Sec 5 is just creating `data/cartridges/sec5/` and dropping JSON files |
 | **Dynamic student-safe navigation** | The Activity Library groups safe cartridge metadata by discovered level and topic; it does not hardcode IDs, invent a course schema, or expose answer-bearing fields |
 | **Isolated interaction planes** | Student controls, authenticated Tutor observation, and Developer/provider diagnostics remain separate even though the SPA hosts them |
-| **LLM-primary, server-governed delivery** | Local Ollama writes normal tutoring turns; deterministic graph updates and guards decide what is valid and visible |
+| **Source-selected, server-governed delivery** | The local model selects eligible authored teaching; the server renders it unchanged, with bounded generation/recovery where supported. Deterministic graph updates and guards retain authority |
 | **Multi-provider runtime** | Explicit tutor profiles support cloud providers for development comparison and controlled proof |
 | **Server-owned evidence evaluation** | Authored evidence and shared validators govern every transition; model output cannot create mastery or pending evidence |
 
