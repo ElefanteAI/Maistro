@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildInitialSession } from '../lib/session-fixture.js';
+import { buildInitialSession, buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
 import { assessSolutionCompletion, acceptedSolutionCompletion } from '../lib/solution-completion.js';
 import { getNextBlockedConcept, studentProgressLabel, defaultInputAffordances } from '../lib/session-progress.js';
 import { buildTurnBundle } from '../lib/turn-bundle.js';
@@ -15,6 +15,8 @@ import { equationEvidenceHasEvaluatedNumericPowers } from '../lib/algebraic-equi
 const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
 const waterTank = JSON.parse(readFileSync('data/cartridges/sec3/s3q15_water_tank.json', 'utf8'));
 const cosineLaw = JSON.parse(readFileSync('data/cartridges/sec4/s4q11_cosine_law.json', 'utf8'));
+const coneSphere = JSON.parse(readFileSync('data/cartridges/sec3/s3q07_cone_sphere_volume.json', 'utf8'));
+const pythagorean = JSON.parse(readFileSync('data/cartridges/sec4/s4q10_pythagorean_theorem.json', 'utf8'));
 const message = '(4x-1)(3x-2) = 12x^2-11x+2. (12x^2-11x+2)^2 = 144x^4-264x^3+169x^2-44x+4. My answer is B.';
 const session = buildInitialSession(cart);
 session.history = [{ role: 'assistant', content: 'What would you work out first?' }];
@@ -370,6 +372,35 @@ const unsupportedPrompt = buildTutorPrompt(cart, routeSession, 'en', 'expands_se
   latestMessage: 'I have (12x²-10x+2)².',
 });
 assert.doesNotMatch(unsupportedPrompt, /VERIFIED ROUTE WORK/);
+
+// Contract-guard recovery can safely name the next step after valid work has
+// advanced the graph. Its emitted tutoring metadata must advance with it.
+for (const [sourceCart, nextStepId, nextStepLabel] of [
+  [coneSphere, 'writes_sphere_volume', 'Write sphere volume'],
+  [pythagorean, 'identifies_hypotenuse', 'Identify hypotenuse'],
+]) {
+  const previousStepId = sourceCart.concept_order[sourceCart.concept_order.indexOf(nextStepId) - 1];
+  const advancedSession = buildSessionAtBlockedConcept(sourceCart, nextStepId);
+  const fallbackReply = `Good thinking. Let's keep going with: **${nextStepLabel}**.\n\nUse what you have so far to work out the next step.\n\nWhat is the next value, equation, or relationship you can identify?`;
+  const fallbackBundle = buildTurnBundle({
+    cart: sourceCart,
+    session: advancedSession,
+    locale: 'en',
+    visibleReply: fallbackReply,
+    mode: 'guardrail',
+    options: { coachedStepId: previousStepId, pedagogy_source: 'contract_guard' },
+    litAtTurnStart: advancedSession.litCount - 1,
+    targetIdAtTurnStart: previousStepId,
+    getNextBlockedConcept,
+    buildTutorMeta: () => ({}),
+    buildSessionAnalytics: () => ({}),
+  });
+  assert.equal(fallbackBundle.active_step_id, nextStepId);
+  assert.equal(fallbackBundle.coherence.coached_step_id, nextStepId,
+    `${sourceCart.question_id} contract fallback must record the step it actually presents`);
+  assert.equal(fallbackBundle.coherence.reply_step_aligned, true,
+    `${sourceCart.question_id} contract fallback must stay aligned after valid graph advancement`);
+}
 const exactR402Turn = 'I multiplied the two original binomials first: (4x - 1)(3x - 2) = 12x² - 11x + 2. Can I square that product instead of expanding each square separately?';
 const prefixPrompt = buildTutorPrompt(cart, buildInitialSession(cart), 'en', 'expands_second_square', {
   latestMessage: exactR402Turn,
