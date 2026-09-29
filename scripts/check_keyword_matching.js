@@ -266,6 +266,14 @@ assert.equal(
   true,
   's3q03 should credit the fully specified reciprocal setup',
 );
+const s3q05OptionAHint = s3q05.concepts.identifies_answer.misconceptions.A.en;
+assert.equal(
+  s3q05.guardrails.leakage_patterns.en.some(pattern => leakagePhraseMatch(s3q05OptionAHint, pattern)),
+  false,
+  's3q05 option-A guidance must not disclose the protected perimeter or correct answer',
+);
+assert.match(s3q05OptionAHint, /Which two products contribute to the linear term\?/u,
+  's3q05 option-A guidance should invite the learner to finish the cross-product step');
 const s4q17 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url), 'utf8')
 );
