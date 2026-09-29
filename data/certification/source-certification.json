@@ -13,7 +13,8 @@
     "student-engine/results/sim_s4q07_en_all_2026-06-18T19-37-14.json": "d4407410b7ef1c598c979bf3a7c8293c794f0fad5b17c3003f5d9acf009533a4",
     "student-engine/results/sim_s4q11_en_all_2026-06-27T00-22-47.json": "31adb528326b13e48881530738367b03393b108271972ce86bfe1d8d7ac73db0",
     "student-engine/results/sim_s4q17_en_all_2026-06-26T20-08-15.json": "a89709a75dd5269b1f271c79d232683eeb40b78d12d9e6000bee67c5fcad66cb",
-    "data/certification/evidence/s4q26-source-solution-angle.json": "d6ae48fe22b4ba60e23a1edfc94f2882d7bfebd3312c74af29c9a373ea7c596e"
+    "data/certification/evidence/s4q26-source-solution-angle.json": "d6ae48fe22b4ba60e23a1edfc94f2882d7bfebd3312c74af29c9a373ea7c596e",
+    "data/certification/evidence/s4q14-interval-clarification-20260928.json": "e36fdcd38a9c969960f3f8582cd237568d8db5a1eadd388bd5983ac96548a259"
   },
   "cartridges": {
     "s3q01": {
@@ -752,24 +753,32 @@
       }
     },
     "s4q14": {
-      "verified_on": "2026-07-10",
+      "verified_on": "2026-09-28",
       "prompt_options_diagram": {
-        "status": "PASS",
+        "status": "FAIL",
         "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
-        "locator": "Section 2, question 14; formula-aware DOCX OMML review",
+        "locator": "Section 2, question 14; original DOCX wording and formula-aware review",
         "checks": [
-          "Points (-3, 4) and (5, 2), increasing interval ending at -2, and requested standard rule match the cartridge",
-          "The source question has no diagram"
+          "The booklet states that the function increases over ]−∞, −2], but does not say that this is its full interval of increase",
+          "For a downward-opening parabola, that literal condition allows any vertex coordinate h ≥ −2 and does not determine a unique rule"
         ]
       },
       "solution_math": {
         "status": "PASS",
         "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
-        "locator": "SECTION 2: SHORT ANSWER, question 14; original DOCX OMML",
+        "locator": "SECTION 2: SHORT ANSWER, question 14; original DOCX paragraphs 203–216",
         "checks": [
-          "The official solution gives f(x) = -(1/24)(x + 2)^2 + 97/24",
-          "Substitution of both points and the vertex at x = -2 independently confirms the rule"
+          "The official solution sets h = −2 and derives f(x) = −1/24 (x + 2)^2 + 97/24",
+          "Substitution gives f(−3) = 4 and f(5) = 2; the rule is valid when −2 is the vertex coordinate"
         ]
+      },
+      "adjudication": {
+        "status": "APPROVED",
+        "approved_on": "2026-09-28",
+        "approved_by": "delivery lead after review of the original booklet and official solution",
+        "rationale": "The source solution establishes the intended meaning: ]−∞, −2] is the full interval of increase. Clarify the English and French prompt to say full interval, preserving the official rule and making h = −2 identifiable. Without that clarification the printed wording supports only h ≥ −2 and leaves infinitely many quadratics.",
+        "decision_record": "docs/development/current-work.md",
+        "evidence_artifacts": ["data/certification/evidence/s4q14-interval-clarification-20260928.json"]
       }
     },
     "s4q15": {

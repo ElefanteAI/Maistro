@@ -4,8 +4,8 @@
     "certified": 0,
     "pending": 47,
     "blocked": 0,
-    "l0_source_verified": 41,
-    "l0_source_adjudicated": 6,
+    "l0_source_verified": 40,
+    "l0_source_adjudicated": 7,
     "l0_cleared": 47,
     "l1_verified": 47,
     "l2_verified": 47,
@@ -3734,30 +3734,49 @@
       "level": "sec4",
       "concept_count": 8,
       "l0": {
-        "status": "PASS",
+        "status": "PASS_ADJUDICATED_SOURCE_DEFECT",
         "schema_graph": "PASS",
         "language_static": "PASS",
-        "source_prompt_options_diagram": "PASS_VERIFIED",
+        "source_prompt_options_diagram": "FAIL_VERIFIED",
         "source_solution": "PASS_VERIFIED",
-        "adjudication": null,
+        "adjudication": {
+          "status": "APPROVED",
+          "approved_on": "2026-09-28",
+          "approved_by": "delivery lead after review of the original booklet and official solution",
+          "rationale": "The source solution establishes the intended meaning: ]−∞, −2] is the full interval of increase. Clarify the English and French prompt to say full interval, preserving the official rule and making h = −2 identifiable. Without that clarification the printed wording supports only h ≥ −2 and leaves infinitely many quadratics.",
+          "decision_record": "docs/development/current-work.md",
+          "evidence_artifacts": [
+            "data/certification/evidence/s4q14-interval-clarification-20260928.json"
+          ]
+        },
         "source_evidence": {
-          "verified_on": "2026-07-10",
+          "verified_on": "2026-09-28",
           "prompt_options_diagram": {
-            "status": "PASS",
+            "status": "FAIL",
             "source": "Documentation/Secondary4/Sec 4 Math SO.docx",
-            "locator": "Section 2, question 14; formula-aware DOCX OMML review",
+            "locator": "Section 2, question 14; original DOCX wording and formula-aware review",
             "checks": [
-              "Points (-3, 4) and (5, 2), increasing interval ending at -2, and requested standard rule match the cartridge",
-              "The source question has no diagram"
+              "The booklet states that the function increases over ]−∞, −2], but does not say that this is its full interval of increase",
+              "For a downward-opening parabola, that literal condition allows any vertex coordinate h ≥ −2 and does not determine a unique rule"
             ]
           },
           "solution_math": {
             "status": "PASS",
             "source": "Documentation/Secondary4/Sec 4 Math SO Solutions.docx",
-            "locator": "SECTION 2: SHORT ANSWER, question 14; original DOCX OMML",
+            "locator": "SECTION 2: SHORT ANSWER, question 14; original DOCX paragraphs 203–216",
             "checks": [
-              "The official solution gives f(x) = -(1/24)(x + 2)^2 + 97/24",
-              "Substitution of both points and the vertex at x = -2 independently confirms the rule"
+              "The official solution sets h = −2 and derives f(x) = −1/24 (x + 2)^2 + 97/24",
+              "Substitution gives f(−3) = 4 and f(5) = 2; the rule is valid when −2 is the vertex coordinate"
+            ]
+          },
+          "adjudication": {
+            "status": "APPROVED",
+            "approved_on": "2026-09-28",
+            "approved_by": "delivery lead after review of the original booklet and official solution",
+            "rationale": "The source solution establishes the intended meaning: ]−∞, −2] is the full interval of increase. Clarify the English and French prompt to say full interval, preserving the official rule and making h = −2 identifiable. Without that clarification the printed wording supports only h ≥ −2 and leaves infinitely many quadratics.",
+            "decision_record": "docs/development/current-work.md",
+            "evidence_artifacts": [
+              "data/certification/evidence/s4q14-interval-clarification-20260928.json"
             ]
           }
         },
@@ -3814,7 +3833,7 @@
           "completed": 1,
           "survey_passed": 1,
           "previous_status": "PASS",
-          "current_cartridge_sha256": "c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772",
+          "current_cartridge_sha256": "19758453c305a95b632d730eedbfac7f777fba03300eef9790c0caffd15b4b10",
           "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
         }
       },
@@ -3837,7 +3856,7 @@
           "survey_passed": 2,
           "failure": "Challenger and normal passed; lazy failed at 2.78 after 11 turns.",
           "previous_status": "FAIL",
-          "current_cartridge_sha256": "c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772",
+          "current_cartridge_sha256": "19758453c305a95b632d730eedbfac7f777fba03300eef9790c0caffd15b4b10",
           "invalidation_reason": "Cartridge content changed after this behavioral artifact was recorded."
         }
       },

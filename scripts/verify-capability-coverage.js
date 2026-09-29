@@ -113,6 +113,14 @@ function replyGuard(concept) {
   return guards.join('+');
 }
 
+function equationHasNumericSides(spec) {
+  if (spec?.type !== 'equation_equivalence') return false;
+  const sides = String(spec.expected || '').split('=');
+  if (sides.length !== 2) return false;
+  const numericLiteral = /(?:^|[^A-Za-z0-9_])[+-]?\d+(?:\.\d+)?(?=$|[^A-Za-z0-9_])/;
+  return sides.every(side => numericLiteral.test(side));
+}
+
 function validateConceptContract(cartridge, conceptId, concept, source, issues) {
   const label = `${cartridge.question_id}:${conceptId}`;
   const keywords = concept.evidence_keywords;
@@ -147,11 +155,14 @@ function validateConceptContract(cartridge, conceptId, concept, source, issues) 
       issues.push(`${source}: ${label} numeric_validation requires finite expected and non-negative tolerance`);
     }
   }
-  const typedQuantities = evidenceValidationSpecs(concept).some(spec => spec.type === 'quantity_claims'
+  const evidenceSpecs = evidenceValidationSpecs(concept);
+  const typedQuantities = evidenceSpecs.some(spec => spec.type === 'quantity_claims'
     && spec.claims?.length > 0 && spec.claims.every(claim => Number.isFinite(claim.expected)
       && Number.isFinite(claim.tolerance ?? 0) && (claim.tolerance ?? 0) >= 0));
-  if (concept.evidence_requires_numeric === true && !concept.numeric_validation && !typedQuantities) {
-    issues.push(`${source}: ${label} requires numeric evidence without numeric_validation or typed quantity results`);
+  const typedNumericEquation = evidenceSpecs.some(equationHasNumericSides);
+  if (concept.evidence_requires_numeric === true && !concept.numeric_validation
+    && !typedQuantities && !typedNumericEquation) {
+    issues.push(`${source}: ${label} requires numeric evidence without numeric_validation or a typed numeric result`);
   }
   if (concept.validation_pattern) {
     try {
@@ -310,6 +321,8 @@ for (const [spec, accepted] of [
   [{ type: 'quantity_claims', claims: [{ aliases: ['rate', 'taux'], expected: 4 }] }, true],
   [{ type: 'quantity_claims', claims: [] }, false],
   [{ type: 'quantity_claims', claims: [{ aliases: ['rate'], expected: 'unknown' }] }, false],
+  [{ type: 'equation_equivalence', expected: '81 = 274 - 210*u', variables: ['u'] }, true],
+  [{ type: 'equation_equivalence', expected: 'a = b + c', variables: ['a', 'b', 'c'] }, false],
   [null, false],
 ]) {
   const issues = [];
