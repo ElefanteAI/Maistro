@@ -91,7 +91,7 @@ function heightPrompt(testCart, activeStepId = 'sets_angle_d_sine_law') {
 }
 
 const prompt = heightPrompt(cart);
-assert.match(prompt, /RELEVANT AUTHORED EXPLANATIONS \(reference, not a script or earned learner evidence/);
+assert.match(prompt, /RELEVANT AUTHORED EXPLANATIONS \([^\n]*not a script or earned learner evidence/);
 assert.ok(prompt.includes(heightReference.en),
   'exact recorded learner clarification must receive the source-backed height relationship');
 assert.doesNotMatch(prompt, /20\.68|29\.25|1659\.15/,

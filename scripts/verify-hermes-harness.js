@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -8,6 +9,7 @@ import { assessLesson } from './hermes-assess.mjs';
 import { isLlmPrimaryDelivery } from '../lib/llm-primary-policy.js';
 import {
   acquireHermesRunLock,
+  CARTS,
   claimHermesRunAuthorization,
   HERMES_MODEL,
   HERMES_PROVIDER,
@@ -15,6 +17,7 @@ import {
   MAX_HERMES_TURNS,
   normalizePersona,
 } from './hermes-config.mjs';
+import { HERMES_STUDENT_MODEL, startNousRequestMeter } from './nous-request-meter.mjs';
 
 const MODEL = 'gemma4:e2b-it-qat';
 const DIGEST = '07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c';
@@ -23,6 +26,9 @@ const testRoot = mkdtempSync(join(tmpdir(), 'maestro-hermes-harness-'));
 mkdirSync(resolve('tmp'), { recursive: true });
 const authorizationRoot = mkdtempSync(resolve('tmp/maestro-hermes-authorization-'));
 let checks = 0;
+let requestTestServer;
+let interruptedTestServer;
+let interruptedTestMeter;
 
 function ok(condition, message) {
   assert.ok(condition, message);
@@ -35,14 +41,75 @@ function equal(actual, expected, message) {
 }
 
 const hermesCommandCapture = {};
-const hermesCommandResult = hermesOnce('public problem text only', 1000, {
+const localInferenceRequests = [];
+requestTestServer = createServer((request, response) => {
+  const chunks = [];
+  request.on('data', chunk => chunks.push(chunk));
+  request.on('end', () => {
+    localInferenceRequests.push({
+      method: request.method,
+      url: request.url,
+      authorization: request.headers.authorization,
+      body: Buffer.concat(chunks).toString('utf8'),
+    });
+    const body = JSON.stringify({ error: { message: 'synthetic temporary service failure' } });
+    response.writeHead(503, {
+      'content-type': 'application/json',
+      'content-length': Buffer.byteLength(body),
+      'retry-after': '0',
+    });
+    response.end(body);
+  });
+});
+await new Promise((resolveListen, rejectListen) => {
+  requestTestServer.once('error', rejectListen);
+  requestTestServer.listen(0, '127.0.0.1', resolveListen);
+});
+const inferenceAddress = requestTestServer.address();
+const upstreamBaseUrl = `http://127.0.0.1:${inferenceAddress.port}/v1`;
+const hermesCommandResult = await hermesOnce('public problem text only', 1000, {
   hermesExecutable: 'hermes-test',
-  spawnSync(executable, args, options) {
+  upstreamBaseUrl,
+  meterOptions: { allowInsecureLoopbackUpstream: true },
+  async runHermesProcess(_spawn, executable, args, options) {
     Object.assign(hermesCommandCapture, { executable, args, options });
-    return { status: 0, stdout: 'I will try the next step.', stderr: '' };
+    const localBase = options.env.NOUS_INFERENCE_BASE_URL;
+    const modelResponse = await fetch(`${localBase}/models`);
+    const modelList = await modelResponse.json();
+    const invalidModel = await fetch(`${localBase}/chat/completions`, {
+      method: 'POST',
+      headers: { authorization: 'Bearer harness-secret-must-not-be-saved', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: 'unapproved/model', messages: [{ role: 'user', content: 'local negative test' }] }),
+    });
+    const requestBody = JSON.stringify({
+      model: HERMES_STUDENT_MODEL,
+      messages: [{ role: 'user', content: 'synthetic student prompt must not appear in meter evidence' }],
+      stream: false,
+    });
+    const requestOptions = {
+      method: 'POST',
+      headers: { authorization: 'Bearer harness-secret-must-not-be-saved', 'content-type': 'application/json' },
+      body: requestBody,
+    };
+    const first = await fetch(`${localBase}/chat/completions`, requestOptions);
+    const retry = await fetch(`${localBase}/chat/completions`, requestOptions);
+    const invalidQuery = await fetch(`${localBase}/models?debug=1`);
+    Object.assign(hermesCommandCapture, {
+      modelList,
+      invalidModelStatus: invalidModel.status,
+      firstStatus: first.status,
+      retryStatus: retry.status,
+      invalidQueryStatus: invalidQuery.status,
+    });
+    return {
+      status: 1,
+      signal: null,
+      stdout: '',
+      stderr: `retry at ${localBase}; Authorization: Bearer harness-secret-must-not-be-saved`,
+    };
   },
 });
-equal(hermesCommandResult.ok, true, 'injected Hermes CLI succeeds without a provider call');
+equal(hermesCommandResult.ok, false, 'synthetic upstream failure is retained as a failed Hermes attempt');
 equal(hermesCommandCapture.executable, 'hermes-test', 'injected Hermes executable is used');
 equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('-z') + 1], 'public problem text only', 'prompt is passed as the one-shot input');
 equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('-m') + 1], HERMES_MODEL, 'lesson actor model is pinned');
@@ -51,6 +118,43 @@ ok(hermesCommandCapture.args.includes('--safe-mode'), 'configured fallbacks and 
 equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('--toolsets') + 1], '', 'external student actor receives no tools');
 equal(hermesCommandCapture.args[hermesCommandCapture.args.indexOf('--reasoning') + 1], 'none', 'learner actor reasoning effort is fixed');
 equal(hermesCommandResult.command.args[1], '[PROMPT_REDACTED_FROM_COMMAND]', 'saved command evidence redacts the prompt');
+equal(hermesCommandCapture.options.env.HERMES_STREAM_RETRIES, '0', 'Hermes transport retries are disabled');
+ok(hermesCommandCapture.options.env.NOUS_INFERENCE_BASE_URL.startsWith('http://127.0.0.1:'), 'Hermes inference routes through the local meter');
+equal(hermesCommandCapture.modelList.data[0].id, HERMES_STUDENT_MODEL, 'Hermes model discovery is answered by the local meter');
+equal(hermesCommandCapture.invalidModelStatus, 400, 'a non-qualified model is rejected locally');
+equal(hermesCommandCapture.firstStatus, 503, 'first synthetic completion reaches only the loopback mock');
+equal(hermesCommandCapture.retryStatus, 429, 'retry is stopped locally after the one-request cap');
+equal(hermesCommandCapture.invalidQueryStatus, 400, 'query-bearing meter URLs are rejected');
+equal(localInferenceRequests.length, 1, 'one request reaches the synthetic loopback upstream');
+equal(hermesCommandResult.request_meter.upstream_requests_started, 1, 'meter records the exact upstream request count');
+equal(hermesCommandResult.request_meter.blocked_local_retries, 1, 'meter records the blocked retry');
+ok(!JSON.stringify(hermesCommandResult.request_meter).includes('synthetic student prompt'), 'meter counters do not retain prompt text');
+ok(!JSON.stringify(hermesCommandResult.request_meter).includes('harness-secret'), 'meter counters do not retain credentials');
+ok(!hermesCommandResult.raw_stderr.includes('harness-secret'), 'saved process diagnostics redact authorization values');
+ok(!hermesCommandResult.raw_stderr.includes(upstreamBaseUrl), 'saved process diagnostics redact loopback meter URLs');
+const cliProviderErrorText = 'API call failed after 3 retries: HTTP 429: The one-request lesson-turn cap has been reached.';
+const cliProviderError = await hermesOnce('synthetic prompt with no upstream call', 1000, {
+  upstreamBaseUrl,
+  meterOptions: { allowInsecureLoopbackUpstream: true },
+  async runHermesProcess() {
+    return { status: 0, signal: null, stdout: cliProviderErrorText, stderr: '' };
+  },
+});
+equal(cliProviderError.ok, false, 'successful CLI exit does not make provider-error stdout a learner completion');
+equal(cliProviderError.error, 'provider_error_text', 'provider-error stdout has a stable failure classification');
+equal(cliProviderError.text, cliProviderErrorText, 'the failed provider output remains available for diagnosis');
+equal(cliProviderError.request_meter.upstream_requests_started, 0, 'stdout classification fixture sends no inference request');
+let wrongHostStartedProcess = false;
+const wrongHostRun = await hermesOnce('must not run under a changed host', 1000, {
+  upstreamBaseUrl,
+  meterOptions: { allowInsecureLoopbackUpstream: true },
+  expectedUpstreamHost: 'inference-api.nousresearch.com',
+  runHermesProcess: async () => { wrongHostStartedProcess = true; return { status: 0, stdout: 'unexpected', stderr: '' }; },
+});
+equal(wrongHostStartedProcess, false, 'an unauthorized inference host prevents Hermes from starting');
+equal(wrongHostRun.request_meter.upstream_requests_started, 0, 'host mismatch sends no inference request');
+await assert.rejects(startNousRequestMeter({ upstreamBaseUrl: 'https://unapproved.example/v1' }), /allowlist/);
+checks += 1;
 equal(MAX_HERMES_TURNS, 14, 'one case is capped at fourteen external student turns');
 ok(!hermesCommandResult.command.args.includes('public problem text only'), 'saved command evidence does not expose prompt content');
 
@@ -61,6 +165,11 @@ function response(status, body) {
 const seededPersona = normalizePersona('misconception', 's4q06');
 equal(studentTurnContaminationReason('RULE_RECAP: I need to respond as a student. (4x−1)² = 16x²−1'),
   'simulator_planning_exposed', 'planning leakage cannot become a student message');
+equal(studentTurnContaminationReason(cliProviderErrorText), 'provider_error_text', 'local retry-cap error cannot become a student message');
+equal(studentTurnContaminationReason('HTTP 403 — Attention Required! | Cloudflare — Ray a423f220daf9dfaf'),
+  'provider_error_text', 'upstream Cloudflare rejection cannot become a student message');
+equal(studentTurnContaminationReason('I got 403 square units after my calculation.'), null,
+  'ordinary mathematical text containing an HTTP-like number remains valid');
 equal(studentTurnContaminationReason('I think (4x−1)² = 16x²−1 because I squared each term.'),
   null, 'a genuine wrong mathematical explanation remains a valid student turn');
 equal(seededPersona.scenario.id, 'opposite-side-touches-vertex-v1', 'curated wrong belief is versioned');
@@ -252,9 +361,66 @@ try {
     runtime_sha256: RUNTIME,
     harness_sha256: 'e'.repeat(64),
     candidate_source_sha256: pin.source_sha256,
-    cases: [{ question: 's3q02', persona: 'normal', cartridge_sha256: 'd'.repeat(64), max_attempts: 1 }],
+    requested_limits: {
+      provider: 'nous',
+      model: HERMES_MODEL,
+      cases: 96,
+      max_attempts_per_case: 1,
+      concurrency: 1,
+      max_turns_per_case: MAX_HERMES_TURNS,
+      max_hermes_invocations: 1344,
+      max_upstream_requests: 1344,
+      upstream_host: 'inference-api.nousresearch.com',
+      max_cost_usd: 0,
+      toolsets: [],
+      safe_mode: true,
+      configured_fallbacks: false,
+      failure_action: 'retain; no retry',
+    },
+    data_scope: {
+      sends: [
+        'public problem text',
+        'public diagram accessibility description',
+        'public response options',
+        'full visible student and tutor message history',
+        'synthetic persona instructions and applicable misconception cue',
+      ],
+      excludes: ['learner identity', 'answer key', 'private solution or concept graph', 'tutor-only analytics'],
+    },
+    cases: Object.keys(CARTS).slice(0, 24).flatMap(question => ['normal', 'lazy', 'challenger', 'misconception'].map(persona => ({
+      question,
+      persona,
+      cartridge_sha256: 'd'.repeat(64),
+      max_attempts: 1,
+    }))),
   };
   writeFileSync(authorizationPath, JSON.stringify(realAuthorization));
+  const draftAuthorizationPath = join(authorizationDir, 'draft-not-runnable.json');
+  writeFileSync(draftAuthorizationPath, JSON.stringify({ ...realAuthorization, status: 'DRAFT' }));
+  assert.throws(() => claimHermesRunAuthorization({
+    questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
+    expectedHarnessSha256: 'e'.repeat(64),
+    expectedCartridgeSha256: 'd'.repeat(64), candidateSourceSha256: pin.source_sha256,
+    outputPath: join(authorizationDir, 'draft-lesson.json'),
+    authorizationPath: draftAuthorizationPath,
+    now: () => new Date('2026-09-19T00:00:00.000Z'),
+  }), /not ACTIVE/);
+  checks += 1;
+  const invalidAuthorizationPath = join(authorizationDir, 'invalid-limits.json');
+  const invalidAuthorization = {
+    ...realAuthorization,
+    requested_limits: { ...realAuthorization.requested_limits, max_upstream_requests: 1343 },
+  };
+  writeFileSync(invalidAuthorizationPath, JSON.stringify(invalidAuthorization));
+  assert.throws(() => claimHermesRunAuthorization({
+    questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
+    expectedHarnessSha256: 'e'.repeat(64),
+    expectedCartridgeSha256: 'd'.repeat(64), candidateSourceSha256: pin.source_sha256,
+    outputPath: join(authorizationDir, 'invalid-limits-lesson.json'),
+    authorizationPath: invalidAuthorizationPath,
+    now: () => new Date('2026-09-19T00:00:00.000Z'),
+  }), /requested limits do not match/);
+  checks += 1;
   const realClaim = claimHermesRunAuthorization({
     questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
     expectedHarnessSha256: 'e'.repeat(64),
@@ -263,6 +429,7 @@ try {
     authorizationPath, now: () => new Date('2026-09-19T00:00:00.000Z'),
   });
   equal(realClaim.claim.attempt, 1, 'first authorized attempt is claimed');
+  equal(realClaim.requested_limits.max_upstream_requests, 1344, 'authorization receipt preserves the provider request cap');
   assert.throws(() => claimHermesRunAuthorization({
     questionId: 's3q02', persona: 'normal', expectedRuntimeSha256: RUNTIME,
     expectedHarnessSha256: 'e'.repeat(64),
@@ -288,6 +455,55 @@ try {
   checks += 1;
   releaseLiveLock();
   equal(rmSync(liveLockPath, { force: true }), undefined, 'live-run lock releases cleanly');
+
+  let interruptedRequestSeenResolve;
+  const interruptedRequestSeen = new Promise(resolveSeen => { interruptedRequestSeenResolve = resolveSeen; });
+  interruptedTestServer = createServer((request, _response) => {
+    request.resume();
+    request.once('end', interruptedRequestSeenResolve);
+  });
+  await new Promise((resolveListen, rejectListen) => {
+    interruptedTestServer.once('error', rejectListen);
+    interruptedTestServer.listen(0, '127.0.0.1', resolveListen);
+  });
+  const interruptedAddress = interruptedTestServer.address();
+  interruptedTestMeter = await startNousRequestMeter({
+    upstreamBaseUrl: `http://127.0.0.1:${interruptedAddress.port}/v1`,
+    allowInsecureLoopbackUpstream: true,
+  });
+  const interruptedController = new AbortController();
+  const interruptedBody = JSON.stringify({
+    model: HERMES_STUDENT_MODEL,
+    messages: [{ role: 'user', content: 'synthetic interrupted prompt' }],
+  });
+  const interruptedCall = fetch(`${interruptedTestMeter.baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: { authorization: 'Bearer interrupted-secret', 'content-type': 'application/json' },
+    body: interruptedBody,
+    signal: interruptedController.signal,
+  }).catch(error => error);
+  let interruptedWaitTimeout;
+  await Promise.race([
+    interruptedRequestSeen,
+    new Promise((_resolve, reject) => {
+      interruptedWaitTimeout = setTimeout(() => reject(new Error('loopback interruption fixture did not receive its request')), 2000);
+    }),
+  ]);
+  clearTimeout(interruptedWaitTimeout);
+  interruptedController.abort();
+  await interruptedCall;
+  const afterInterruptionRetry = await fetch(`${interruptedTestMeter.baseUrl}/chat/completions`, {
+    method: 'POST',
+    headers: { authorization: 'Bearer interrupted-secret', 'content-type': 'application/json' },
+    body: interruptedBody,
+  });
+  equal(afterInterruptionRetry.status, 429, 'an interrupted inference remains charged against the one-request cap');
+  await interruptedTestMeter.close();
+  const interruptedSnapshot = interruptedTestMeter.snapshot();
+  equal(interruptedSnapshot.upstream_requests_started, 1, 'interrupted inference is counted once');
+  equal(interruptedSnapshot.upstream_outcome_unknown, 1, 'interrupted inference is retained as outcome-unknown');
+  ok(!JSON.stringify(interruptedSnapshot).includes('interrupted prompt'), 'interruption counters do not retain prompt text');
+  ok(!JSON.stringify(interruptedSnapshot).includes('interrupted-secret'), 'interruption counters do not retain credentials');
 
   const live = successfulFetch();
   const checkpoints = [];
@@ -352,6 +568,29 @@ try {
   ok(checkpoints.some(snapshot => snapshot.checkpoint.stage === 'before:turn:1:chat:2'
     && snapshot.turns[0].chat_attempts[0].http_status === 503), '503 attempt is checkpointed before retry');
   ok(!readFileSync(outputPath, 'utf8').includes('secret-token-must-not-be-saved'), 'saved record contains no auth token');
+
+for (const [index, errorText] of [
+  [1, cliProviderErrorText],
+  [2, 'HTTP 403 — Attention Required! | Cloudflare — Ray a423f220daf9dfaf'],
+]) {
+  const errorFetch = successfulFetch();
+  const result = await runLesson({
+    questionId: 's3q02', persona: 'normal', maxTurns: 1,
+    outputPath: join(testRoot, `provider-error-${index}.json`),
+    baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+  }, {
+    pin,
+    expectedRuntimeSha256: RUNTIME,
+    claimRunAuthorization,
+    fetchImpl: errorFetch.fn,
+    hermesOnce: fakeHermes(errorText),
+  });
+  equal(result.record.status, 'incomplete_with_errors', `provider error ${index} is retained as an incomplete run`);
+  equal(result.record.turns[0].status, 'simulator_failure', `provider error ${index} stops at student generation`);
+  equal(result.record.turns[0].submitted_message, null, `provider error ${index} is not recorded as submitted student work`);
+  equal(errorFetch.calls.some(call => call.url.endsWith('/api/chat')), false,
+    `provider error ${index} sends no learner message to MAESTRO`);
+}
 
   const mismatchFetch = successfulFetch({ wrongModel: true });
   let mismatchHermesCalls = 0;
@@ -478,6 +717,15 @@ BLOCKING: NONE`;
 
   console.log(`Hermes harness verifier: ${checks}/${checks} checks passed`);
 } finally {
+  if (interruptedTestMeter) await interruptedTestMeter.close();
+  if (interruptedTestServer?.listening) {
+    interruptedTestServer.closeAllConnections?.();
+    await new Promise(resolveClose => interruptedTestServer.close(() => resolveClose()));
+  }
+  if (requestTestServer?.listening) {
+    requestTestServer.closeAllConnections?.();
+    await new Promise(resolveClose => requestTestServer.close(() => resolveClose()));
+  }
   const resolvedRoot = resolve(testRoot);
   if (resolvedRoot.startsWith(resolve(tmpdir())) && basename(resolvedRoot).startsWith('maestro-hermes-harness-')) {
     rmSync(resolvedRoot, { recursive: true, force: true });

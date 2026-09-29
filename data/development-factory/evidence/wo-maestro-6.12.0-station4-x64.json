@@ -1,0 +1,57 @@
+{
+  "schema_version": "maestro-work-order-station4-evidence-v1",
+  "work_order": "WO-MAESTRO-6.12.0-DEMO-READINESS",
+  "station": 4,
+  "source_version": "6.12.0",
+  "source_runtime_sha256": "3c0f9d65683caca9139cab1ff284ad28c2e24e294359902d49a722064444f19a",
+  "candidate_model": "gemma4:e2b-it-qat",
+  "superseded_work_order_correction": {
+    "previous_target": "gemma3n:e2b",
+    "current_target": "gemma4:e2b-it-qat",
+    "authority": "data/benchmarks/demo-candidate.json"
+  },
+  "setup": {
+    "path": "dist/Maestro-6.12.0-Windows-x64-Setup.exe",
+    "sha256": "fb90042100b378ef74462fa25f204a16921e3b5ac6773d375c3fea5c1534bdb0",
+    "bytes": 60412917,
+    "authenticode": "NotSigned"
+  },
+  "package_self_test": {
+    "path": "dist/Maestro-6.12.0-Windows-x64-Setup-self-test.json",
+    "sha256": "f68e45d1084b0e2f34d43a01afb253a9de809a20d33c0e9b0bcd0895d9ee59da",
+    "ok": true,
+    "expected_architecture": "x64",
+    "actual_architecture": "x64",
+    "payload_files": 4785,
+    "installed_files": 4785,
+    "cartridges": 47,
+    "engine_import_clean": true,
+    "launcher_import_clean": true,
+    "launch_state": "running",
+    "stop_state": "stopped"
+  },
+  "verified": {
+    "isolated_packaged_payload_and_launch_stop": true,
+    "graphical_install": false,
+    "installed_student_tutor_save_reopen": false,
+    "repair_upgrade_uninstall": false,
+    "pristine_x64_lifecycle": false,
+    "arm64_artifact_and_lifecycle": false,
+    "production_qualification": false,
+    "publication": false
+  },
+  "blocker": "A disposable pristine Windows x64 environment is unavailable. The active host contains a separate 6.11.0 installation and existing model/configuration state; it was preserved. The package self-test does not establish uninstall or model ownership.",
+  "resources": {
+    "setup_bytes": 60412917,
+    "inference_calls_during_package_self_test": 0,
+    "student_data_sent_during_package_self_test": 0,
+    "download_bytes_for_build_dependencies": "unknown",
+    "provider_tokens": "unknown",
+    "account_billing": "unknown",
+    "elapsed_build_and_test_time": "unknown"
+  },
+  "distribution": {
+    "state": "local_candidate_not_published",
+    "authorized_download_url": null
+  }
+}

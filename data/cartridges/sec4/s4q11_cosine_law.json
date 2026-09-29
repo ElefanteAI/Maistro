@@ -313,6 +313,7 @@
       "depends_on": [
         "writes_cosine_law"
       ],
+    "evidence_requires_numeric": true,
       "state": "BLOCKED",
       "validation_pattern": "(?:(?=.*\\ba\\s*=\\s*9\\s*m?\\b)(?=.*\\bb\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\bc\\s*=\\s*(?:7|15)\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*7\\s*m?\\b)(?=.*\\b(?:b|c)\\s*=\\s*15\\s*m?\\b)|(?=.*\\bcos\\s*\\(\\s*A\\s*\\)\\s*=\\s*\\(?\\s*(?:7\\s*(?:\\^\\s*2|²)\\s*\\+\\s*15\\s*(?:\\^\\s*2|²)|15\\s*(?:\\^\\s*2|²)\\s*\\+\\s*7\\s*(?:\\^\\s*2|²))\\s*[-−]\\s*9\\s*(?:\\^\\s*2|²)\\s*\\)?\\s*/\\s*\\(?\\s*2\\s*(?:[·*]\\s*)?(?:7\\s*(?:[·*]\\s*)?15|15\\s*(?:[·*]\\s*)?7)\\s*\\)?))",
       "formula_explanation": {
@@ -322,6 +323,7 @@
       "evidence_validations": [
         {
           "type": "equation_equivalence",
+        "required_form": "evaluated_numeric_powers",
           "expected": "81 = 274 - 210*u",
           "variables": [
             "u"
@@ -336,6 +338,7 @@
         },
         {
           "type": "equation_equivalence",
+        "required_form": "evaluated_numeric_powers",
           "expected": "u=(49+225-81)/(2*7*15)",
           "variables": [
             "u"

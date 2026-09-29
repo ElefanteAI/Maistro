@@ -3,7 +3,7 @@
  * persona-lesson harness. The command runners return evidence rather than
  * throwing so callers can checkpoint failures before deciding whether to stop.
  */
-import { spawnSync as nodeSpawnSync } from 'node:child_process';
+import { spawn as nodeSpawn, spawnSync as nodeSpawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   closeSync,
@@ -17,6 +17,7 @@ import {
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { discoverCartridgeEntries } from '../lib/cartridge-discovery.js';
+import { NOUS_INFERENCE_HOSTS, resolveNousUpstreamBaseUrl, startNousRequestMeter } from './nous-request-meter.mjs';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = resolve(SCRIPT_DIR, '..');
@@ -26,6 +27,22 @@ export const HERMES = process.env.HERMES_EXE
 export const HERMES_PROVIDER = 'nous';
 export const HERMES_MODEL = 'upstage/solar-pro4:free';
 export const MAX_HERMES_TURNS = 14;
+const QUALIFICATION_CASE_COUNT = 96;
+const EXPECTED_DATA_SCOPE = Object.freeze({
+  sends: Object.freeze([
+    'public problem text',
+    'public diagram accessibility description',
+    'public response options',
+    'full visible student and tutor message history',
+    'synthetic persona instructions and applicable misconception cue',
+  ]),
+  excludes: Object.freeze([
+    'learner identity',
+    'answer key',
+    'private solution or concept graph',
+    'tutor-only analytics',
+  ]),
+});
 export const BASE = process.env.MAESTRO_URL || 'http://127.0.0.1:3011';
 export const OLLAMA_BASE = process.env.OLLAMA_BASE_URL || 'http://127.0.0.1:11434';
 
@@ -154,6 +171,7 @@ export function claimHermesRunAuthorization({
   if (manifest.harness_sha256 !== expectedHarnessSha256) throw new Error('Hermes run authorization harness hash mismatch');
   if (manifest.candidate_source_sha256 !== candidateSourceSha256) throw new Error('Hermes run authorization candidate-pin hash mismatch');
   if (!Array.isArray(manifest.cases) || !manifest.cases.length) throw new Error('Hermes run authorization has no cases');
+  validateHermesRequestedLimits(manifest);
   const caseKeys = manifest.cases.map(item => `${item?.question}/${item?.persona}`);
   if (new Set(caseKeys).size !== caseKeys.length) throw new Error('Hermes run authorization contains duplicate cases');
   const selected = manifest.cases.find(item => item?.question === questionId && item?.persona === persona);
@@ -164,6 +182,41 @@ export function claimHermesRunAuthorization({
   return claimAuthorizedCase({
     manifestPath, manifestSha256, manifest, selected, questionId, persona, outputPath: outputFile, now,
   });
+}
+
+function validateHermesRequestedLimits(manifest) {
+  const limits = manifest.requested_limits;
+  if (!limits || typeof limits !== 'object' || Array.isArray(limits)) {
+    throw new Error('Hermes run authorization requires explicit requested limits');
+  }
+  const expectedUpstreamRequests = QUALIFICATION_CASE_COUNT * MAX_HERMES_TURNS;
+  const sameList = (actual, expected) => Array.isArray(actual)
+    && actual.length === expected.length
+    && actual.every((item, index) => item === expected[index]);
+  if (limits.provider !== HERMES_PROVIDER || limits.model !== HERMES_MODEL
+    || limits.cases !== QUALIFICATION_CASE_COUNT
+    || limits.max_attempts_per_case !== 1
+    || limits.concurrency !== 1
+    || limits.max_turns_per_case !== MAX_HERMES_TURNS
+    || limits.max_hermes_invocations !== expectedUpstreamRequests
+    || limits.max_upstream_requests !== expectedUpstreamRequests
+    || limits.max_cost_usd !== 0
+    || !NOUS_INFERENCE_HOSTS.includes(limits.upstream_host)
+    || !sameList(limits.toolsets, [])
+    || limits.safe_mode !== true
+    || limits.configured_fallbacks !== false
+    || limits.failure_action !== 'retain; no retry') {
+    throw new Error('Hermes run authorization requested limits do not match the fixed 96-lesson qualification boundary');
+  }
+  if (manifest.cases.length !== QUALIFICATION_CASE_COUNT
+    || manifest.cases.some(item => item?.max_attempts !== 1)) {
+    throw new Error('Hermes run authorization must contain exactly 96 one-attempt cases');
+  }
+  for (const key of ['sends', 'excludes']) {
+    if (!sameList(manifest.data_scope?.[key], EXPECTED_DATA_SCOPE[key])) {
+      throw new Error(`Hermes run authorization data_scope.${key} differs from the disclosed transfer scope`);
+    }
+  }
 }
 
 function claimAuthorizedCase({
@@ -207,6 +260,7 @@ function claimAuthorizedCase({
       approved_by: manifest.approved_by,
       decision: manifest.decision,
       expires_at: manifest.expires_at,
+      requested_limits: manifest.requested_limits,
       claim,
     };
   } finally {
@@ -295,12 +349,114 @@ function stripAnsi(text) {
   return String(text ?? '').replace(/\u001b\[[0-9;]*m/g, '');
 }
 
+export function hermesProviderErrorTextReason(value) {
+  const text = stripAnsi(value);
+  if (/^\s*API call failed after \d+ retries?:\s*HTTP\s+\d{3}\b/im.test(text)) {
+    return 'provider_error_text';
+  }
+  if (/\bHTTP\s+403\b[^\r\n]*(?:Cloudflare|Attention Required)/i.test(text)) {
+    return 'provider_error_text';
+  }
+  return null;
+}
+
+function redactHermesProcessText(value, localBaseUrl = '') {
+  let text = String(value ?? '');
+  if (localBaseUrl) {
+    text = text.split(localBaseUrl).join('[LOOPBACK_METER]');
+    try {
+      const root = new URL(localBaseUrl).origin;
+      text = text.split(root).join('[LOOPBACK_METER]');
+    } catch { /* The base is generated locally; leave invalid test values untouched. */ }
+  }
+  return text
+    .replace(/\bBearer\s+[^\s"']+/gi, 'Bearer [REDACTED]')
+    .replace(/(^|\n)(authorization\s*:\s*)[^\r\n]+/gi, '$1$2[REDACTED]');
+}
+
+function runHermesProcess(spawn, executable, args, { cwd, env, timeoutMs, maxBufferBytes }) {
+  return new Promise(resolveResult => {
+    let child;
+    let settled = false;
+    let timedOut = false;
+    let bufferExceeded = false;
+    let bufferedBytes = 0;
+    const stdout = [];
+    const stderr = [];
+    let timeout;
+    let forceKill;
+    const finish = result => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      clearTimeout(forceKill);
+      resolveResult(result);
+    };
+    const collect = (target, chunk) => {
+      const value = Buffer.from(chunk);
+      bufferedBytes += value.length;
+      if (bufferedBytes > maxBufferBytes) {
+        bufferExceeded = true;
+        child?.kill();
+        return;
+      }
+      target.push(value);
+    };
+    try {
+      child = spawn(executable, args, {
+        cwd,
+        env,
+        windowsHide: true,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
+    } catch (error) {
+      finish({ status: null, signal: null, stdout: '', stderr: '', error });
+      return;
+    }
+    child.stdout?.on('data', chunk => collect(stdout, chunk));
+    child.stderr?.on('data', chunk => collect(stderr, chunk));
+    child.once('error', error => finish({
+      status: null, signal: null,
+      stdout: Buffer.concat(stdout).toString('utf8'),
+      stderr: Buffer.concat(stderr).toString('utf8'),
+      error,
+    }));
+    child.once('close', (status, signal) => {
+      const error = timedOut
+        ? Object.assign(new Error(`Hermes exceeded its ${timeoutMs} ms process limit`), { name: 'TimeoutError' })
+        : (bufferExceeded ? Object.assign(new Error(`Hermes output exceeded its ${maxBufferBytes} byte process limit`), { name: 'MaxBufferError' }) : null);
+      finish({
+        status,
+        signal,
+        stdout: Buffer.concat(stdout).toString('utf8'),
+        stderr: Buffer.concat(stderr).toString('utf8'),
+        error,
+      });
+    });
+    timeout = setTimeout(() => {
+      timedOut = true;
+      child.kill();
+      forceKill = setTimeout(() => child.kill('SIGKILL'), 2000);
+    }, timeoutMs);
+    timeout.unref?.();
+  });
+}
+
 /** Run one isolated, tool-free Nous completion and preserve raw process evidence. */
-export function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
-  const spawnSync = deps.spawnSync || nodeSpawnSync;
+export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   const clock = deps.clock || Date.now;
   const executable = deps.hermesExecutable || HERMES;
   const model = deps.hermesModel || HERMES_MODEL;
+  const env = deps.env || process.env;
+  const redactedArgs = [
+    '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
+    '-m', model,
+    '--provider', HERMES_PROVIDER,
+    '--reasoning', 'none',
+    '--safe-mode',
+    '--toolsets', '',
+    '--cli', 'chat',
+  ];
   // The public problem and conversation are sent only to the explicitly selected
   // free Nous model. Safe mode removes user-configured fallback providers, and
   // an explicit empty toolset prevents the external student actor from accessing
@@ -316,64 +472,73 @@ export function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   ];
   const startedAt = iso(clock);
   const startedMs = clock();
+  let meter;
   let result;
+  let meterSnapshot = null;
   try {
-    result = spawnSync(executable, args, {
-      encoding: 'utf8',
-      maxBuffer: 16 * 1024 * 1024,
-      timeout: timeoutMs,
+    const upstreamBaseUrl = deps.upstreamBaseUrl || (deps.resolveNousUpstreamBaseUrl || resolveNousUpstreamBaseUrl)({
+      configPath: deps.hermesConfigPath,
+      env,
     });
-  } catch (error) {
-    const finishedAt = iso(clock);
-    return {
-      ok: false,
-      command: { executable, args: [
-        '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
-        '-m', model,
-        '--provider', HERMES_PROVIDER,
-        '--reasoning', 'none',
-        '--safe-mode',
-        '--toolsets', '',
-        '--cli', 'chat',
-      ] },
-      started_at: startedAt,
-      finished_at: finishedAt,
-      duration_ms: Math.max(0, clock() - startedMs),
-      exit_status: null,
-      signal: null,
-      raw_stdout: '',
-      raw_stderr: '',
-      text: '',
-      error: `${error?.name || 'Error'}: ${error?.message || String(error)}`,
+    meter = await (deps.startNousRequestMeter || startNousRequestMeter)({
+      upstreamBaseUrl,
+      ...(deps.meterOptions || {}),
+    });
+    if (deps.expectedUpstreamHost && meter.snapshot().upstream_host !== deps.expectedUpstreamHost) {
+      throw new Error('The resolved Nous inference host differs from the authorized host; no Hermes process was started');
+    }
+    const childEnv = {
+      ...env,
+      NOUS_INFERENCE_BASE_URL: meter.baseUrl,
+      HERMES_STREAM_RETRIES: '0',
     };
+    result = await (deps.runHermesProcess || runHermesProcess)(
+      deps.spawn || nodeSpawn,
+      executable,
+      args,
+      {
+        cwd: deps.cwd || REPO_ROOT,
+        env: childEnv,
+        timeoutMs,
+        maxBufferBytes: 16 * 1024 * 1024,
+      },
+    );
+  } catch (error) {
+    result = {
+      status: null,
+      signal: null,
+      stdout: '',
+      stderr: '',
+      error,
+    };
+  } finally {
+    if (meter) {
+      await meter.close();
+      meterSnapshot = meter.snapshot();
+    }
   }
 
-  const rawStdout = String(result.stdout ?? '');
-  const rawStderr = String(result.stderr ?? '');
+  const rawStdout = redactHermesProcessText(result.stdout, meter?.baseUrl);
+  const rawStderr = redactHermesProcessText(result.stderr, meter?.baseUrl);
   const text = stripAnsi(rawStdout).trim();
-  const ok = result.status === 0 && text.length > 0 && !result.error;
+  const status = result.status ?? null;
+  const providerErrorText = hermesProviderErrorTextReason(text);
+  const ok = status === 0 && text.length > 0 && !result.error && !providerErrorText;
   return {
     ok,
-    command: { executable, args: [
-      '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
-      '-m', model,
-      '--provider', HERMES_PROVIDER,
-      '--reasoning', 'none',
-      '--safe-mode',
-      '--toolsets', '',
-      '--cli', 'chat',
-    ] },
+    command: { executable, args: redactedArgs },
     started_at: startedAt,
     finished_at: iso(clock),
     duration_ms: Math.max(0, clock() - startedMs),
-    exit_status: result.status ?? null,
+    exit_status: status,
     signal: result.signal ?? null,
     raw_stdout: rawStdout,
     raw_stderr: rawStderr,
     text,
     error: result.error
       ? `${result.error.name || 'Error'}: ${result.error.message || String(result.error)}`
-      : (result.status !== 0 ? `hermes exit ${result.status}` : (!text ? 'empty Hermes output' : null)),
+      : (providerErrorText || (status !== 0 ? `hermes exit ${status}` : (!text ? 'empty Hermes output' : null))),
+    request_meter: meterSnapshot,
   };
 }
 

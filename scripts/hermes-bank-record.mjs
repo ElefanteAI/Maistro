@@ -36,7 +36,7 @@ if (process.argv[2] === '--worker') {
   const questionIds=selectionArg.slice('--questions='.length).split(',');
   if(!questionIds.length || new Set(questionIds).size!==questionIds.length || questionIds.some(id=>!CARTS[id]))throw new Error('Invalid or duplicated question selection');
   const frozenCartridges=Object.fromEntries(Object.entries(CARTS).map(([id,file])=>[id,{path:file,sha256:sha256(fs.readFileSync(file)),version:JSON.parse(fs.readFileSync(file)).cartridge_version}]));
-  const harnessHash=()=>sha256(['scripts/hermes-config.mjs','scripts/hermes-lesson.mjs','scripts/hermes-bank-record.mjs'].map(f=>fs.readFileSync(f,'utf8')).join('\0'));
+  const harnessHash=()=>sha256(['scripts/hermes-config.mjs','scripts/nous-request-meter.mjs','scripts/hermes-lesson.mjs','scripts/hermes-bank-record.mjs'].map(f=>fs.readFileSync(f,'utf8')).join('\0'));
   const state=fs.existsSync(manifestPath)?JSON.parse(fs.readFileSync(manifestPath)):{
     schema:'maestro-bank-recording-v1',started_at:now(),locale:'en',review_status:'NOT_REVIEWED',qualification:false,
     runtime_sha256:runtimeContractSha256(),harness_sha256:harnessHash(),git_checkpoint:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),

@@ -307,6 +307,16 @@ assert.equal(
   true,
   's4q06 angle-marker evidence should advance the goal step instead of repeating its scaffold',
 );
+assert.equal(
+  conceptHasEvidence(
+    s4q06.concepts.understands_goal,
+    '∠BAC is at B and ∠BCA is at C.',
+    'en',
+    { cart: s4q06, conceptId: 'understands_goal' },
+  ),
+  false,
+  'a wrong stated vertex must not earn angle-marker evidence',
+);
 const sanitizedSineNudge = sanitizeFormulaForNudge(
   'sin(A) = 120 × sin(126°) / 128\nsin(126°) ≈ 0.8090\n= 120 × 0.8090 / 128\n= 97.08 / 128\n≈ 0.7585',
 );
@@ -1584,6 +1594,16 @@ assert.equal(
 );
 assert.equal(
   conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
+    'what if 9² = 7² + 15² - 2(7)(15)cos(A)?',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  false,
+  'a hypothetical cosine-law equation must not earn learner evidence',
+);
+assert.equal(
+  conceptHasEvidence(
     s4q11.concepts.understands_goal,
     'Uhh opposite BAC would be BC, which is 9. The other sides are 7 and 15.',
     'en',
@@ -1705,6 +1725,16 @@ assert.equal(
 assert.equal(
   conceptHasEvidence(
     s4q11.concepts.writes_cosine_law,
+    'a = 9, b = 7, c = 15, and 9² = 7² + 15² + 2(7)(15)cos(A)',
+    'en',
+    { cart: s4q11, conceptId: 'writes_cosine_law' },
+  ),
+  false,
+  'a correct side mapping must not hide a contradictory cosine-law equation',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.writes_cosine_law,
     "b is 7, c is 15. that's it right?",
     'en',
     { cart: s4q11, conceptId: 'writes_cosine_law' },
@@ -1741,6 +1771,26 @@ assert.equal(
   ),
   false,
   's4q11 substitution step must not advance before the squared values are evaluated',
+);
+assert.deepEqual(
+  classifyStepAttempt(
+    s4q11,
+    'substitutes_values',
+    'So 9² = 7² + 15² - 2(7)(15)·cos(A). Then I guess move stuff around.',
+    'en',
+  ),
+  { level: 'partial', kind: 'proportion_setup' },
+  'valid but unevaluated substitution work should remain partial evidence',
+);
+assert.equal(
+  conceptHasEvidence(
+    s4q11.concepts.substitutes_values,
+    '81 = 274 - 210·cos(A)',
+    'en',
+    { cart: s4q11, conceptId: 'substitutes_values' },
+  ),
+  true,
+  's4q11 substitution step should accept the evaluated numeric equation',
 );
 assert.equal(
   conceptHasEvidence(
@@ -4298,11 +4348,34 @@ assert.equal(
   false,
   's4q03 opener should not credit a first-and-last-terms-only expression'
 );
-assert.equal(
-  classifyStepAttempt(s4q03, 'understands_perfect_square', 'isnt it like x² + 9?', 'en').level,
-  'misconception',
-  's4q03 missing-middle-term opener should route as a misconception instead of an ordinary stale fallback'
-);
+{
+  const message = 'isnt it like x² + 9?';
+  const attempt = classifyStepAttempt(s4q03, 'understands_perfect_square', message, 'en');
+  assert.equal(attempt.level, 'none', 'a tentative question is not an adopted misconception or mastery evidence');
+  const prior = process.env.MAESTRO_LLM_PRIMARY;
+  process.env.MAESTRO_LLM_PRIMARY = 'true';
+  try {
+    const route = resolvePedagogyRoute({
+      studentMove: classifyStudentMove(message, 'en'),
+      message,
+      locale: 'en',
+      req: { headers: { 'x-maestro-response-plane': 'student' } },
+      session: {},
+      turnContext: {
+        activeStepId: 'understands_perfect_square',
+        activeStepHasProportion: false,
+        attempt,
+        graphAdvanced: false,
+        advancedStepIds: [],
+      },
+    });
+    assert.equal(route.route, 'tutor_llm', 'the tentative math question still receives a tutor response');
+    assert.equal(route.reason, 'productive_math');
+  } finally {
+    if (prior === undefined) delete process.env.MAESTRO_LLM_PRIMARY;
+    else process.env.MAESTRO_LLM_PRIMARY = prior;
+  }
+}
 assert.equal(
   isShortcutEvidenceKeyword('understands_perfect_square', 'x² + 6x + 9', s4q03),
   false,

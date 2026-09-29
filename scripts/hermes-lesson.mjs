@@ -25,6 +25,7 @@ import {
   REPO_ROOT,
   HERMES_PROVIDER,
   MAX_HERMES_TURNS,
+  hermesProviderErrorTextReason,
   hermesOnce,
   claimHermesRunAuthorization,
   loadCandidatePin,
@@ -52,6 +53,7 @@ function clone(value) {
 // synthetic turn instead of trimming it into a fabricated student response.
 export function studentTurnContaminationReason(text) {
   const value = String(text || '');
+  if (hermesProviderErrorTextReason(value)) return 'provider_error_text';
   if (/\bRULE_RECAP\s*:|\bthe user asks me to be the student\b|\bI need to respond as a\b|\bthe tutor's latest message is\b|\blet me write (?:the|my) response\b/i.test(value)) {
     return 'simulator_planning_exposed';
   }
@@ -272,7 +274,11 @@ function identityFrom(preflight, pin, expectedRuntime, questionId) {
 }
 
 export function hermesLessonHarnessSha256() {
-  return sha256(Buffer.concat([readFileSync(CONFIG_FILE), Buffer.from([0]), readFileSync(THIS_FILE)]));
+  return sha256(Buffer.concat([
+    readFileSync(CONFIG_FILE), Buffer.from([0]),
+    readFileSync(resolve(REPO_ROOT, 'scripts/nous-request-meter.mjs')), Buffer.from([0]),
+    readFileSync(THIS_FILE),
+  ]));
 }
 
 function isDescendantPath(parent, candidate) {
@@ -564,7 +570,10 @@ export async function runLesson(options, deps = {}) {
     const prompt = buildLearnerPrompt(personaInfo.brief, record.start.public_view, record.messages);
     turn.learner_prompt_sha256 = sha256(prompt);
     await externalCall(record, outputPath, `turn:${turn.n}:hermes`, result => { turn.learner_generation = result; },
-      () => Promise.resolve((deps.hermesOnce || hermesOnce)(prompt, options.hermesTimeoutMs || 300000, deps)), deps);
+      () => Promise.resolve((deps.hermesOnce || hermesOnce)(prompt, options.hermesTimeoutMs || 300000, {
+        ...deps,
+        expectedUpstreamHost: record.run_authorization?.requested_limits?.upstream_host,
+      })), deps);
 
     if (!turn.learner_generation?.ok) {
       turn.status = 'simulator_failure';
