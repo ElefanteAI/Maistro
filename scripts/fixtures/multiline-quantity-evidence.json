@@ -1,0 +1,37 @@
+{
+  "schema": "maestro.multiline-quantity-regression-fixture.v1",
+  "provenance": {
+    "q11": {
+      "path": "data/benchmarks/lessons/s4q11_challenger_2026-09-25T05-51-56-386Z.json",
+      "sha256": "6c78e4f1e4d6ab1ff066f45499dad6a26540251a9f23ebc127a08aecbb499cad"
+    },
+    "q17": {
+      "path": "data/benchmarks/lessons/s4q17_normal_2026-09-12T21-34-21-582Z.json",
+      "sha256": "ffdf0b9279bcc1a3c6e51c01f57a9bed8341a1e971d84a1a75ccd77b93d62553"
+    },
+    "replay": {
+      "path": "data/benchmarks/q17-multiline-student-replay-20260912.json",
+      "sha256": "12ffd7cedd0786c81093318d4287304f086d5c262642e9c412994eaadc72e200"
+    }
+  },
+  "q11FirstMessage": "AB is opposite angle C, AC is opposite angle B, and BC is opposite angle A — so BC = 9 m is the side opposite ∠BAC. Got that.\r\n\r\nSince we've got all three sides (SSS), why not just go straight to the Law of Cosines? cos(∠BAC) = (7² + 15² − 9²) / (2·7·15) = 193/210, then arccos it. That seems like the most direct route — what's the reason for stepping through \"which vertex is which\" first instead of just applying the formula?",
+  "q17StartReply": "Welcome. Start with right triangle ABC: angle ABC = 90°, AC is the hypotenuse, and angle BAC = 55°.\n\nWhat is your first step?",
+  "q17Turns": [
+    {
+      "submitted_message": "I think I should start with triangle ABC since it's a right triangle and I know the hypotenuse AC = 86 cm and angle BAC = 55°.\r\n\r\nIn right triangle ABC:\r\n- cos(55°) = AB/AC, so AB = 86 × cos(55°)\r\n- sin(55°) = BC/AC, so BC = 86 × sin(55°)\r\n\r\nLet me calculate:\r\n- cos(55°) ≈ 0.5736, so AB ≈ 86 × 0.5736 ≈ 49.33 cm\r\n- sin(55°) ≈ 0.8192, so BC ≈ 86 × 0.8192 ≈ 70.45 cm\r\n\r\nSo the base BC of the trapezoid is about 70.45 cm.\r\n\r\nBut then I get stuck on the next part. For the trapezoid, I know DE = 90 cm and BC ≈ 70.45 cm (the two parallel bases), but I need the height. I see that in triangle ABD, AB ≈ 49.33 cm, AD = 73 cm, and angle ABD = 135°. I'm not sure how to use triangle ABD to find the height of the trapezoid — do I need to find BD first, or is there a way to find the height directly from what I have? Can you give me a hint on how to connect triangle ABD to the trapezoid's height?",
+      "tutor_response": "To find the trapezoid's height, you must project BD onto the direction perpendicular to the bases BC and DE. Since AB is perpendicular to BC, BD forms an angle of 45° with BC because angle ABD is 135°. The height h is then calculated as h = BD \\times \\sin(45^\\circ) or BD \\times \\sin(135^\\circ).\n\nDo you have a value for BD?",
+      "coached_step_id": "sets_angle_d_sine_law"
+    },
+    {
+      "submitted_message": "I'll find BD with the Law of Cosines in triangle ABD. I have AB ≈ 49.33 cm, AD = 73 cm, and ∠ABD = 135°:\r\n\r\nBD² = AB² + AD² − 2·AB·AD·cos(135°)\r\ncos(135°) = −cos(45°) ≈ −0.7071\r\n\r\nBD² = (49.33)² + 73² − 2(49.33)(73)(−0.7071)\r\n    = 2433.4 + 5329 + 2(49.33)(73)(0.7071)\r\n\r\n49.33 × 73 ≈ 3601.1 → × 0.7071 ≈ 2546.6 → × 2 ≈ 5093.2\r\n\r\nBD² ≈ 2433.4 + 5329 + 5093.2 = 12855.6\r\nBD ≈ √12855.6 ≈ 113.4 cm\r\n\r\nSo h = BD × sin(45°) = 113.4 × 0.7071 ≈ 80.2 cm.\r\n\r\nArea = (BC + DE)/2 × h = (70.45 + 90)/2 × 80.2\r\n     = 80.225 × 80.2 ≈ 6434 cm².\r\n\r\nI think this works, but I want to check my reasoning on the height — since ∠DBC = 45° and BC ∥ DE, the perpendicular distance from B down to the line DE is BD × sin(45°), right? Or should the height be measured differently because the trapezoid's bases are BC and DE?",
+      "tutor_response": "Cosine law with AB and AD would require the included angle between those two sides. Angle B is opposite AD, so this setup does not find BD here. Use the sine law after finding angle A.",
+      "coached_step_id": "sets_angle_d_sine_law"
+    },
+    {
+      "submitted_message": "I see the issue now — I used angle ABD = 135° as if it were between AB and AD, but it's actually opposite AD, so the Law of Cosines setup was wrong. Let me try the Law of Sines like the tutor suggested.\r\n\r\nIn triangle ABD I know AB ≈ 49.33 cm, AD = 73 cm, and ∠ABD = 135°. Using:\r\n\r\nsin(∠ADB) / AB = sin(∠ABD) / AD\r\n\r\nsin(∠ADB) = 49.33 × sin(135°) / 73\r\n            = 49.33 × 0.7071 / 73\r\n            ≈ 34.88 / 73\r\n            ≈ 0.478\r\n\r\nSo ∠ADB ≈ 28.5°. (I picked the acute value — if I tried 151.5°, then ∠A = 180° − 135° − 151.5° would be negative, which can't be right.)\r\n\r\nThen ∠BAD = 180° − 135° − 28.5° = 16.5°.\r\n\r\nNow for BD:\r\nBD / sin(16.5°) = AD / sin(135°)\r\nBD = 73 × sin(16.5°) / 0.7071\r\n   ≈ 73 × 0.2840 / 0.7071\r\n   ≈ 20.73 / 0.7071\r\n   ≈ 29.3 cm\r\n\r\nThis is way smaller than my earlier 113.4 cm — I must have been completely off before.\r\n\r\nHeight: h = BD × sin(45°) = 29.3 × 0.7071 ≈ 20.7 cm\r\n\r\nArea = (70.45 + 90)/2 × 20.7 ≈ 80.2 × 20.7 ≈ 1660 cm²\r\n\r\nDoes choosing the acute angle for ∠ADB make sense here? And does the overall approach look right to you?",
+      "tutor_response": "Yes, choosing the acute angle for \\angle ADB is correct. The height of the trapezoid is indeed BD multiplied by the sine of the angle it makes with the base BC.\n\nWhat is the angle between BD and the line BC?",
+      "coached_step_id": "computes_sin_d"
+    }
+  ],
+  "q17ReplayT3": "I see the issue now — I used angle ABD = 135° as if it were between AB and AD, but it's actually opposite AD, so the Law of Cosines setup was wrong. Let me try the Law of Sines like the tutor suggested.\r\n\r\nIn triangle ABD I know AB ≈ 49.33 cm, AD = 73 cm, and ∠ABD = 135°. Using:\r\n\r\nsin(∠ADB) / AB = sin(∠ABD) / AD\r\n\r\nsin(∠ADB) = 49.33 × sin(135°) / 73\r\n            = 49.33 × 0.7071 / 73\r\n            ≈ 34.88 / 73\r\n            ≈ 0.478\r\n\r\nSo ∠ADB ≈ 28.5°. (I picked the acute value — if I tried 151.5°, then ∠A = 180° − 135° − 151.5° would be negative, which can't be right.)\r\n\r\nThen ∠BAD = 180° − 135° − 28.5° = 16.5°.\r\n\r\nNow for BD:\r\nBD / sin(16.5°) = AD / sin(135°)\r\nBD = 73 × sin(16.5°) / 0.7071\r\n   ≈ 73 × 0.2840 / 0.7071\r\n   ≈ 20.73 / 0.7071\r\n   ≈ 29.3 cm\r\n\r\nThis is way smaller than my earlier 113.4 cm — I must have been completely off before.\r\n\r\nHeight: h = BD × sin(45°) = 29.3 × 0.7071 ≈ 20.7 cm\r\n\r\nArea = (70.45 + 90)/2 × 20.7 ≈ 80.2 × 20.7 ≈ 1660 cm²\r\n\r\nDoes choosing the acute angle for ∠ADB make sense here? And does the overall approach look right to you?"
+}

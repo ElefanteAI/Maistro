@@ -18,15 +18,19 @@ import { getNextBlockedConcept } from '../lib/session-progress.js';
 const q17 = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
 const q6 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
 const q11 = JSON.parse(readFileSync('data/cartridges/sec4/s4q11_cosine_law.json', 'utf8'));
-const q11Lesson = JSON.parse(readFileSync(
-  'data/benchmarks/lessons/s4q11_challenger_2026-09-25T05-51-56-386Z.json', 'utf8',
+const regressionFixture = JSON.parse(readFileSync(
+  'scripts/fixtures/multiline-quantity-evidence.json', 'utf8',
 ));
-const lesson = JSON.parse(readFileSync(
-  'data/benchmarks/lessons/s4q17_normal_2026-09-12T21-34-21-582Z.json', 'utf8',
-));
-const replay = JSON.parse(readFileSync(
-  'data/benchmarks/q17-multiline-student-replay-20260912.json', 'utf8',
-));
+const q11Lesson = { turns: [{ submitted_message: regressionFixture.q11FirstMessage }] };
+const lesson = {
+  start: { attempt: { json: { response: regressionFixture.q17StartReply } } },
+  turns: regressionFixture.q17Turns.map(turn => ({
+    submitted_message: turn.submitted_message,
+    tutor_response: turn.tutor_response,
+    chat_attempts: [{ json: { coherence: { coached_step_id: turn.coached_step_id } } }],
+  })),
+};
+const replay = { results: [{ source_turn: 3, message: regressionFixture.q17ReplayT3 }] };
 const exact = replay.results.find(result => result.source_turn === 3).message;
 let checks = 0;
 function check(name, run) { run(); checks += 1; console.log(`  ok  ${name}`); }
