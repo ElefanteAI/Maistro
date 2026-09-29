@@ -10,6 +10,7 @@ import { compileCartridge } from '../lib/cartridge-compiler.js';
 import { buildTutorPrompt } from '../lib/tutor-prompt.js';
 import { evaluateTutorReply } from '../lib/tutor-math-guard.js';
 import { applyOrchestratorAdvancement } from '../lib/concept-evaluator.js';
+import { equationEvidenceHasEvaluatedNumericPowers } from '../lib/algebraic-equivalence.js';
 
 const cart = JSON.parse(readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8'));
 const waterTank = JSON.parse(readFileSync('data/cartridges/sec3/s3q15_water_tank.json', 'utf8'));
@@ -221,6 +222,22 @@ assert.notEqual(copiedNamedSideSession.conceptStates.writes_cosine_law, 'LIT',
   'a tutor-supplied symbolic law cannot be copied into mastery');
 
 const observedHermesCosineWork = '∠BAC is at vertex A, and the side opposite it is BC = 9 m. All three sides are labelled 7, 9, 15; why not use the cosine rule directly? cos(A) = (AB² + AC² − BC²) / (2·AB·AC) = (49 + 225 − 81) / (2·7·15) = 193/210, then A = arccos(193/210) ≈ 23°. What does the step-by-step route add?';
+const evaluatedPowersSpec = cosineLaw.concepts.substitutes_values.evidence_validations
+  .find(spec => spec.required_form === 'evaluated_numeric_powers');
+assert.ok(evaluatedPowersSpec, 'the source-backed cosine substitution declares its required form');
+assert.equal(equationEvidenceHasEvaluatedNumericPowers(
+  '9² = 7² + 15² − 2·7·15·u', evaluatedPowersSpec,
+), false, 'the unevaluated numeric squares alone do not satisfy the substituted-work requirement');
+assert.equal(equationEvidenceHasEvaluatedNumericPowers(
+  '81 = 49 + 225 − 210·u', evaluatedPowersSpec,
+), true, 'an explicitly evaluated equality satisfies the substituted-work requirement');
+const evaluatedRatioSpec = { type: 'equation_equivalence', expected: 'u=(49+225-81)/(2*7*15)', variables: ['u'] };
+assert.equal(equationEvidenceHasEvaluatedNumericPowers(
+  'u=(7²+15²−9²)/(2·7·15)', evaluatedRatioSpec,
+), false, 'a mathematically equivalent ratio with unevaluated numeric powers remains incomplete');
+assert.equal(equationEvidenceHasEvaluatedNumericPowers(
+  'u=(7²+15²−9²)/(2·7·15)=(49+225−81)/(2·7·15)', evaluatedRatioSpec,
+), true, 'an equality chain earns the numeric-power form after showing their evaluated values');
 const observedCosineSession = buildInitialSession(cosineLaw);
 observedCosineSession.history = [{ role: 'assistant', content: 'Which side is opposite angle BAC?' }];
 const observedCosineResult = applyOrchestratorAdvancement({

@@ -604,7 +604,7 @@ test('partition task rejects incomplete, overlapping, ambiguous or altered sourc
   ]) {
     const changed = partitionFixture();
     mutate(changed.session.history[0].teachingTask);
-    assert.notEqual(sourceSubtaskAttempt(changed.cartridge, changed.session, changed.id, changed.message).level, 'partial');
+    assert.notEqual(sourceSubtaskAttempt(changed.cartridge, changed.session, changed.id, changed.message)?.level, 'partial');
   }
 });
 
@@ -1076,11 +1076,11 @@ test('a numeric answer is checked against the complete asked subtask, never a ma
   assert.equal(frozenAttempt?.conceptId, sum, 'a frozen task keeps its original concept ownership');
   const changedFrozenQuestion = structuredClone(frozenTask);
   changedFrozenQuestion.history[0].content = 'What is 14 + 14?';
-  assert.equal(sourceSubtaskAttempt(cart, changedFrozenQuestion, comparison, '22')?.level, 'none',
+  assert.equal(sourceSubtaskAttempt(cart, changedFrozenQuestion, comparison, '22'), null,
     'legacy arithmetic metadata cannot override an edited visible task');
   const changedFrozenOperation = structuredClone(frozenTask);
   changedFrozenOperation.history[0].teachingTask.operation = '14 + 14';
-  assert.equal(sourceSubtaskAttempt(cart, changedFrozenOperation, comparison, '28')?.level, 'none',
+  assert.equal(sourceSubtaskAttempt(cart, changedFrozenOperation, comparison, '28'), null,
     'legacy arithmetic metadata must rebind every mathematical field');
 
   const compoundSession = { ...sessionAt(comparison), history: [{

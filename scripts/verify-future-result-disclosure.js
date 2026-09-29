@@ -6,12 +6,14 @@ import { conceptHasEvidence } from '../lib/concept-evidence.js';
 
 const q17 = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
 const q6 = JSON.parse(readFileSync('data/cartridges/sec4/s4q06_sine_law.json', 'utf8'));
+const q7 = JSON.parse(readFileSync('data/cartridges/sec4/s4q07_quadratic_inequality.json', 'utf8'));
+const q3 = JSON.parse(readFileSync('data/cartridges/sec3/s3q03_exponent_simplification.json', 'utf8'));
 let checks = 0;
 function check(name, run) { run(); checks++; console.log(`ok ${name}`); }
-function futureFailure(text, cart = q17, locale = 'en', state = null, active = 'sets_angle_d_sine_law') {
+function futureFailure(text, cart = q17, locale = 'en', state = null, active = 'sets_angle_d_sine_law', studentMessage = '') {
   const session = state || buildSessionAtBlockedConcept(cart, active);
   return evaluateTutorReply(text, { cart, session, activeStepId: active, locale,
-    studentMessage: '', requireActiveQuestion: false }).failures
+    studentMessage, requireActiveQuestion: false }).failures
     .filter(item => item.code === 'blocked_future_step_answer_reveal');
 }
 check('source-owned future result is protected without an affirmation phrase', () => {
@@ -101,5 +103,23 @@ check('declared ownership transfers to another quantity and arbitrary graph name
   } };
   assert.equal(futureFailure('The distance is 37.', cart, 'en', null, 'setup')[0]?.concept_id, 'distance');
   assert.equal(futureFailure('30 + 7 = 37.', cart, 'en', null, 'setup').length, 0);
+});
+check('S3Q03 complete authored power result is blocked at active and future boundaries', () => {
+  assert.equal(q3.concepts.expands_power.numeric_validation, undefined);
+  const result = 'The power expands as (2ab^8)^4 = 2^4 × a^4 × b^32 = 16a^4b^32.';
+  const future = futureFailure(result, q3, 'en', null, 'simplifies_root',
+    'The square root simplifies to ab^3c^2.');
+  assert.equal(future[0]?.concept_id, 'expands_power');
+  const active = evaluateTutorReply(result, { cart: q3,
+    session: buildSessionAtBlockedConcept(q3, 'expands_power'), activeStepId: 'expands_power',
+    locale: 'en', studentMessage: '', requireActiveQuestion: false });
+  assert.ok(active.failures.some(item => item.code === 'blocked_active_step_answer_reveal'));
+  assert.equal(futureFailure(result, q3, 'en', null, 'simplifies_root', result).length, 0);
+});
+check('future method explanation and partial test-point scaffold remain available', () => {
+  const scaffold = 'Use x = 0 in 2x^2 + 3x - 2 >= 0. Is it true or false, and what does that tell us about the interval?';
+  assert.equal(futureFailure(scaffold, q7, 'en', null, 'simplifies_inequality').length, 0);
+  assert.equal(futureFailure('Raising a power to a power means multiplying the exponents.', q3,
+    'en', null, 'simplifies_root').length, 0);
 });
 console.log(`FUTURE RESULT DISCLOSURE: GREEN (${checks} checks). Wrong future claims require their separate mathematics guard.`);
