@@ -10,7 +10,7 @@
       "active_evidence_mismatches": 0,
       "minimum_concepts_per_turn": 1,
       "blocked_misconception_probes": 427,
-      "accepted_correction_evidence_probes": 495
+      "accepted_correction_evidence_probes": 488
     }
   },
   "cartridges": [
@@ -638,20 +638,20 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 5,
+          "turns": 4,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.25
           },
           "transcript": [
             {
               "index": 1,
               "active_concept": "understands_goal",
               "evidence_concept": "understands_goal",
-              "message": "simplify",
+              "message": "simplify the root and power separately",
               "move_class": "productive",
               "lit_before": 0,
               "lit_after": 1,
@@ -685,7 +685,7 @@
               "index": 3,
               "active_concept": "expands_power",
               "evidence_concept": "expands_power",
-              "message": "16a⁴",
+              "message": "16a⁴b³²",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -702,33 +702,28 @@
               "index": 4,
               "active_concept": "performs_division",
               "evidence_concept": "performs_division",
-              "message": "divide",
+              "message": "(ac²/b⁻³) × (c⁻²/16a⁴b³²) = 1/(16a³b²⁹)",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 4,
+              "lit_after": 5,
               "graph_delta": [
                 {
                   "concept_id": "performs_division",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 5,
-              "active_concept": "identifies_answer",
-              "evidence_concept": "identifies_answer",
-              "message": "d",
-              "move_class": "answer_pick",
-              "lit_before": 4,
-              "lit_after": 5,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "identifies_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -736,20 +731,20 @@
         },
         {
           "locale": "fr",
-          "turns": 5,
+          "turns": 4,
           "final_lit": 5,
           "total_concepts": 5,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 1
+            "concepts_per_turn": 1.25
           },
           "transcript": [
             {
               "index": 1,
               "active_concept": "understands_goal",
               "evidence_concept": "understands_goal",
-              "message": "simplifier",
+              "message": "simplifier la racine et la puissance séparément",
               "move_class": "productive",
               "lit_before": 0,
               "lit_after": 1,
@@ -783,7 +778,7 @@
               "index": 3,
               "active_concept": "expands_power",
               "evidence_concept": "expands_power",
-              "message": "16a⁴",
+              "message": "16a⁴b³²",
               "move_class": "productive",
               "lit_before": 2,
               "lit_after": 3,
@@ -800,33 +795,28 @@
               "index": 4,
               "active_concept": "performs_division",
               "evidence_concept": "performs_division",
-              "message": "diviser",
+              "message": "(ac²/b⁻³) × (c⁻²/16a⁴b³²) = 1/(16a³b²⁹)",
               "move_class": "productive",
               "lit_before": 3,
-              "lit_after": 4,
+              "lit_after": 5,
               "graph_delta": [
                 {
                   "concept_id": "performs_division",
                   "from": "BLOCKED",
                   "to": "LIT",
                   "source": "keyword"
-                }
-              ]
-            },
-            {
-              "index": 5,
-              "active_concept": "identifies_answer",
-              "evidence_concept": "identifies_answer",
-              "message": "d",
-              "move_class": "answer_pick",
-              "lit_before": 4,
-              "lit_after": 5,
-              "graph_delta": [
+                },
+                {
+                  "concept_id": "identifies_answer",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
+                },
                 {
                   "concept_id": "identifies_answer",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "keyword"
+                  "source": "pending_evidence"
                 }
               ]
             }
@@ -7551,13 +7541,13 @@
       "replays": [
         {
           "locale": "en",
-          "turns": 3,
+          "turns": 4,
           "final_lit": 6,
           "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 2
+            "concepts_per_turn": 1.5
           },
           "transcript": [
             {
@@ -7584,7 +7574,7 @@
               "message": "9² = 15² + 7² - 2(15)(7)cos(A)",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 4,
+              "lit_after": 2,
               "graph_delta": [
                 {
                   "concept_id": "writes_cosine_law",
@@ -7593,11 +7583,22 @@
                   "source": "keyword"
                 },
                 {
-                  "concept_id": "substitutes_values",
+                  "concept_id": "isolates_cos_a",
                   "from": "UNLIT",
                   "to": "PENDING",
                   "source": "keyword_deferred"
-                },
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "active_concept": "substitutes_values",
+              "evidence_concept": "substitutes_values",
+              "message": "81 = 274 - 210·cos(A)",
+              "move_class": "productive",
+              "lit_before": 2,
+              "lit_after": 4,
+              "graph_delta": [
                 {
                   "concept_id": "isolates_cos_a",
                   "from": "UNLIT",
@@ -7608,7 +7609,13 @@
                   "concept_id": "substitutes_values",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
+                  "source": "keyword"
+                },
+                {
+                  "concept_id": "isolates_cos_a",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
                 },
                 {
                   "concept_id": "isolates_cos_a",
@@ -7619,7 +7626,7 @@
               ]
             },
             {
-              "index": 3,
+              "index": 4,
               "active_concept": "applies_inverse_cosine",
               "evidence_concept": "applies_inverse_cosine",
               "message": "23",
@@ -7651,13 +7658,13 @@
         },
         {
           "locale": "fr",
-          "turns": 3,
+          "turns": 4,
           "final_lit": 6,
           "total_concepts": 6,
           "progression_quality": {
             "stale_turns": 0,
             "active_evidence_mismatches": 0,
-            "concepts_per_turn": 2
+            "concepts_per_turn": 1.5
           },
           "transcript": [
             {
@@ -7684,7 +7691,7 @@
               "message": "9² = 15² + 7² - 2(15)(7)cos(A)",
               "move_class": "productive",
               "lit_before": 1,
-              "lit_after": 4,
+              "lit_after": 2,
               "graph_delta": [
                 {
                   "concept_id": "writes_cosine_law",
@@ -7693,11 +7700,22 @@
                   "source": "keyword"
                 },
                 {
-                  "concept_id": "substitutes_values",
+                  "concept_id": "isolates_cos_a",
                   "from": "UNLIT",
                   "to": "PENDING",
                   "source": "keyword_deferred"
-                },
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "active_concept": "substitutes_values",
+              "evidence_concept": "substitutes_values",
+              "message": "81 = 274 - 210·cos(A)",
+              "move_class": "productive",
+              "lit_before": 2,
+              "lit_after": 4,
+              "graph_delta": [
                 {
                   "concept_id": "isolates_cos_a",
                   "from": "UNLIT",
@@ -7708,7 +7726,13 @@
                   "concept_id": "substitutes_values",
                   "from": "BLOCKED",
                   "to": "LIT",
-                  "source": "pending_evidence"
+                  "source": "keyword"
+                },
+                {
+                  "concept_id": "isolates_cos_a",
+                  "from": "UNLIT",
+                  "to": "PENDING",
+                  "source": "keyword_deferred"
                 },
                 {
                   "concept_id": "isolates_cos_a",
@@ -7719,7 +7743,7 @@
               ]
             },
             {
-              "index": 3,
+              "index": 4,
               "active_concept": "applies_inverse_cosine",
               "evidence_concept": "applies_inverse_cosine",
               "message": "23",

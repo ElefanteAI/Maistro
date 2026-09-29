@@ -9,13 +9,13 @@
 - Active/evidence mismatches: 0
 - Minimum concepts per turn: 1
 - Wrong-claim advancement probes blocked: 427
-- Corrective evidence routing probes accepted: 495
+- Corrective evidence routing probes accepted: 488
 
 | Cartridge | Concepts | EN turns | FR turns | Status |
 |---|---:|---:|---:|---|
 | s3q01 | 7 | 7 | 7 | PASS |
 | s3q02 | 9 | 7 | 7 | PASS |
-| s3q03 | 5 | 5 | 5 | PASS |
+| s3q03 | 5 | 4 | 4 | PASS |
 | s3q04 | 5 | 5 | 5 | PASS |
 | s3q05 | 5 | 5 | 5 | PASS |
 | s3q06 | 4 | 4 | 4 | PASS |
@@ -43,7 +43,7 @@
 | s4q08 | 4 | 4 | 4 | PASS |
 | s4q09 | 5 | 5 | 5 | PASS |
 | s4q10 | 6 | 5 | 6 | PASS |
-| s4q11 | 6 | 3 | 3 | PASS |
+| s4q11 | 6 | 4 | 4 | PASS |
 | s4q12 | 6 | 6 | 6 | PASS |
 | s4q13 | 8 | 8 | 8 | PASS |
 | s4q14 | 8 | 8 | 8 | PASS |

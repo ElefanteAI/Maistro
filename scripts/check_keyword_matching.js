@@ -186,6 +186,9 @@ const s4q18 = JSON.parse(
 const s3q05 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q05_rectangular_prism.json', import.meta.url), 'utf8')
 );
+const s3q03 = JSON.parse(
+  fs.readFileSync(new URL('../data/cartridges/sec3/s3q03_exponent_simplification.json', import.meta.url), 'utf8')
+);
 const s3q04 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q04_two_triangles.json', import.meta.url), 'utf8')
 );
@@ -194,6 +197,74 @@ const s3q01 = JSON.parse(
 );
 const s3q15 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec3/s3q15_water_tank.json', import.meta.url), 'utf8')
+);
+const s3q03PartialRootReply = "It becomes b^6 in the numerator because changing it from denominator to numerator changes the exponent's sign.";
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.understands_goal, s3q03PartialRootReply, 'en', {
+    cart: s3q03,
+    conceptId: 'understands_goal',
+  }),
+  false,
+  's3q03 moving b^-6 to the numerator must not prove the full root-and-power plan',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.simplifies_root, s3q03PartialRootReply, 'en', {
+    cart: s3q03,
+    conceptId: 'simplifies_root',
+  }),
+  false,
+  's3q03 moving b^-6 to b^6 must not prove the completed square-root simplification',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.understands_goal,
+    'I will simplify the root and power separately, then divide.', 'en', {
+      cart: s3q03,
+      conceptId: 'understands_goal',
+    }),
+  true,
+  's3q03 should credit an explicit whole-problem plan',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.simplifies_root,
+    'The square root simplifies to ab^3c^2.', 'en', {
+      cart: s3q03,
+      conceptId: 'simplifies_root',
+    }),
+  true,
+  's3q03 should credit a correct completed square-root result',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.expands_power, 'The 2 becomes 16a^4.', 'en', {
+    cart: s3q03,
+    conceptId: 'expands_power',
+  }),
+  false,
+  's3q03 a coefficient fragment must not prove the full power expansion',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.expands_power, '(2ab^8)^4 = 16a^4b^32.', 'en', {
+    cart: s3q03,
+    conceptId: 'expands_power',
+  }),
+  true,
+  's3q03 should credit a complete correct power expansion',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.performs_division, 'I will divide next.', 'en', {
+    cart: s3q03,
+    conceptId: 'performs_division',
+  }),
+  false,
+  's3q03 naming division must not prove its reciprocal calculation',
+);
+assert.equal(
+  conceptHasEvidence(s3q03.concepts.performs_division,
+    'The reciprocal of 16a^4b^32/c^-2 is c^-2/(16a^4b^32).', 'en', {
+      cart: s3q03,
+      conceptId: 'performs_division',
+    }),
+  true,
+  's3q03 should credit the fully specified reciprocal setup',
 );
 const s4q17 = JSON.parse(
   fs.readFileSync(new URL('../data/cartridges/sec4/s4q17_trapezoid_area.json', import.meta.url), 'utf8')
