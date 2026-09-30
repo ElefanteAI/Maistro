@@ -1,0 +1,20 @@
+{
+  "schema": "maestro.independent-runner-security-review.v1",
+  "reviewed_at": "2026-09-30T20:53:02.6614191Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "BLOCKED_NARROW_CHILD_ENV_ISOLATION",
+  "config_sha256": "f5e6736966a70ade6a2f64aca97718b47d19210e8a6c5f676ae5332a42027362",
+  "meter_sha256": "fffa6368bbfe7594aafb5766ea8c44f4b2f5c643597e411845e23ee3cdddeb56",
+  "passed_source_checks": [
+    "Private meter closure; no credential serialization in counters",
+    "Only approved HTTPS upstream receives override",
+    "Exact key redaction in stdout, stderr and error",
+    "Inference child NOUS_API_KEY removed",
+    "Exact model, one-request cap, retry blocking, safe mode and empty tools unchanged",
+    "Request body including tags forwarded unchanged"
+  ],
+  "blocker": "Default resolveNousUpstreamBaseUrl passes original env to Hermes config-path subprocess before inference child sanitization. NOUS_API_KEY is inherited by that subprocess.",
+  "minimal_correction": "Use key-free env for all Hermes subprocesses, including config-path resolution; retain key only for private meter injection and exact-output redaction.",
+  "scope": "Only runner source security; no product or qualification policy edit reviewed. Provider pilot admission pending this isolation correction or demonstrated resolver bypass.",
+  "method": "Read-only source/hash and retained zero-provider check inspection; no tests/provider calls"
+}

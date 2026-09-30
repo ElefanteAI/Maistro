@@ -360,8 +360,11 @@ export function hermesProviderErrorTextReason(value) {
   return null;
 }
 
-function redactHermesProcessText(value, localBaseUrl = '') {
+function redactHermesProcessText(value, localBaseUrl = '', secrets = []) {
   let text = String(value ?? '');
+  for (const secret of secrets) {
+    if (typeof secret === 'string' && secret.length > 0) text = text.split(secret).join('[REDACTED]');
+  }
   if (localBaseUrl) {
     text = text.split(localBaseUrl).join('[LOOPBACK_METER]');
     try {
@@ -448,6 +451,8 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   const executable = deps.hermesExecutable || HERMES;
   const model = deps.hermesModel || HERMES_MODEL;
   const env = deps.env || process.env;
+  const sdkEnv = { ...env };
+  delete sdkEnv.NOUS_API_KEY;
   const redactedArgs = [
     '-z', '[PROMPT_REDACTED_FROM_COMMAND]',
     '-m', model,
@@ -478,17 +483,18 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
   try {
     const upstreamBaseUrl = deps.upstreamBaseUrl || (deps.resolveNousUpstreamBaseUrl || resolveNousUpstreamBaseUrl)({
       configPath: deps.hermesConfigPath,
-      env,
+      env: sdkEnv,
     });
     meter = await (deps.startNousRequestMeter || startNousRequestMeter)({
       upstreamBaseUrl,
       ...(deps.meterOptions || {}),
+      apiKey: env.NOUS_API_KEY,
     });
     if (deps.expectedUpstreamHost && meter.snapshot().upstream_host !== deps.expectedUpstreamHost) {
       throw new Error('The resolved Nous inference host differs from the authorized host; no Hermes process was started');
     }
     const childEnv = {
-      ...env,
+      ...sdkEnv,
       NOUS_INFERENCE_BASE_URL: meter.baseUrl,
       HERMES_STREAM_RETRIES: '0',
     };
@@ -518,8 +524,9 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
     }
   }
 
-  const rawStdout = redactHermesProcessText(result.stdout, meter?.baseUrl);
-  const rawStderr = redactHermesProcessText(result.stderr, meter?.baseUrl);
+  const secrets = [env.NOUS_API_KEY];
+  const rawStdout = redactHermesProcessText(result.stdout, meter?.baseUrl, secrets);
+  const rawStderr = redactHermesProcessText(result.stderr, meter?.baseUrl, secrets);
   const text = stripAnsi(rawStdout).trim();
   const status = result.status ?? null;
   const providerErrorText = hermesProviderErrorTextReason(text);
@@ -536,7 +543,7 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
     raw_stderr: rawStderr,
     text,
     error: result.error
-      ? `${result.error.name || 'Error'}: ${result.error.message || String(result.error)}`
+      ? redactHermesProcessText(`${result.error.name || 'Error'}: ${result.error.message || String(result.error)}`, meter?.baseUrl, secrets)
       : (providerErrorText || (status !== 0 ? `hermes exit ${status}` : (!text ? 'empty Hermes output' : null))),
     request_meter: meterSnapshot,
   };

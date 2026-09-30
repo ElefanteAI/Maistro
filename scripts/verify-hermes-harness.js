@@ -132,6 +132,40 @@ ok(!JSON.stringify(hermesCommandResult.request_meter).includes('synthetic studen
 ok(!JSON.stringify(hermesCommandResult.request_meter).includes('harness-secret'), 'meter counters do not retain credentials');
 ok(!hermesCommandResult.raw_stderr.includes('harness-secret'), 'saved process diagnostics redact authorization values');
 ok(!hermesCommandResult.raw_stderr.includes(upstreamBaseUrl), 'saved process diagnostics redact loopback meter URLs');
+
+const explicitNousApiKey = 'synthetic-nous-key-never-persist';
+let explicitMeterOptions;
+let explicitChildEnv;
+let explicitResolverEnv;
+const explicitKeyResult = await hermesOnce('synthetic explicit-key prompt', 1000, {
+  env: { NOUS_API_KEY: explicitNousApiKey },
+  resolveNousUpstreamBaseUrl: ({ env }) => {
+    explicitResolverEnv = env;
+    return 'https://inference-api.nousresearch.com/v1';
+  },
+  startNousRequestMeter: async options => {
+    explicitMeterOptions = options;
+    return {
+      baseUrl: 'http://127.0.0.1:12345/v1',
+      snapshot: () => ({ upstream_host: 'inference-api.nousresearch.com', upstream_requests_started: 0 }),
+      async close() {},
+    };
+  },
+  async runHermesProcess(_spawn, _executable, args, options) {
+    explicitChildEnv = options.env;
+    return { status: 0, signal: null, stdout: `synthetic learner response ${explicitNousApiKey}`, stderr: `provider echoed ${explicitNousApiKey}` };
+  },
+});
+equal(explicitMeterOptions.apiKey, explicitNousApiKey, 'authorized Nous API key is supplied only to the one-request meter');
+equal(explicitMeterOptions.upstreamBaseUrl, 'https://inference-api.nousresearch.com/v1', 'API key route remains the approved Nous host');
+equal(explicitResolverEnv.NOUS_API_KEY, undefined, 'Hermes profile resolver subprocess environment omits the raw API key');
+equal(explicitChildEnv.NOUS_API_KEY, undefined, 'raw API key is not exposed to the Hermes child process');
+ok(!explicitKeyResult.command.args.includes(explicitNousApiKey), 'API key is absent from command arguments');
+ok(!JSON.stringify(explicitKeyResult).includes(explicitNousApiKey), 'API key is absent from saved Hermes evidence');
+await assert.rejects(startNousRequestMeter({ upstreamBaseUrl, apiKey: explicitNousApiKey, allowInsecureLoopbackUpstream: true }), /approved HTTPS inference host/);
+checks += 1;
+await assert.rejects(startNousRequestMeter({ upstreamBaseUrl: 'https://inference-api.nousresearch.com/v1', apiKey: 'bad key' }), /non-empty single-line string/);
+checks += 1;
 const cliProviderErrorText = 'API call failed after 3 retries: HTTP 429: The one-request lesson-turn cap has been reached.';
 const cliProviderError = await hermesOnce('synthetic prompt with no upstream call', 1000, {
   upstreamBaseUrl,
@@ -153,7 +187,7 @@ const wrongHostRun = await hermesOnce('must not run under a changed host', 1000,
 });
 equal(wrongHostStartedProcess, false, 'an unauthorized inference host prevents Hermes from starting');
 equal(wrongHostRun.request_meter.upstream_requests_started, 0, 'host mismatch sends no inference request');
-await assert.rejects(startNousRequestMeter({ upstreamBaseUrl: 'https://unapproved.example/v1' }), /allowlist/);
+await assert.rejects(startNousRequestMeter({ upstreamBaseUrl: 'https://unapproved.example/v1', apiKey: explicitNousApiKey }), /allowlist/);
 checks += 1;
 equal(MAX_HERMES_TURNS, 14, 'one case is capped at fourteen external student turns');
 ok(!hermesCommandResult.command.args.includes('public problem text only'), 'saved command evidence does not expose prompt content');
@@ -562,6 +596,31 @@ try {
   }
   equal(live.calls.find(call => call.url.endsWith('/api/chat')).body.message, exactLearner, 'HTTP body contains exact submitted message');
   equal(record.turns[0].chat_attempts.length, 2, 'recoverable 503 creates a second bounded attempt');
+
+  const qualified503 = successfulFetch();
+  const qualifiedResult = await runLesson({
+    questionId: 's3q02', persona: 'normal', maxTurns: 1,
+    outputPath: join(testRoot, 'qualified-recoverable-503.json'),
+    baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+  }, {
+    pin, expectedRuntimeSha256: RUNTIME, claimRunAuthorization: input => ({
+      manifest_path: 'injected-no-retry-authorization.json', manifest_sha256: 'f'.repeat(64),
+      approved_by: 'verify-hermes-harness', decision: 'offline no-retry regression',
+      expires_at: '2099-01-01T00:00:00.000Z',
+      requested_limits: { failure_action: 'retain; no retry' },
+      claim: { question: input.questionId, persona: input.persona, output_file: input.outputPath, attempt: 1, max_attempts: 1 },
+    }),
+    fetchImpl: qualified503.fn, hermesOnce: fakeHermes(exactLearner), retryDelay: async () => {},
+  });
+  equal(qualified503.calls.filter(call => call.url.endsWith('/api/chat')).length, 1, 'authorized recoverable 503 makes exactly one /api/chat request');
+  equal(qualifiedResult.record.turns[0].chat_attempts.length, 1, 'authorized recoverable 503 has zero retries');
+  equal(qualifiedResult.record.turns[0].status, 'runtime_failure', 'authorized recoverable 503 remains a Tutor runtime failure');
+  equal(qualifiedResult.record.status, 'incomplete_with_errors', 'authorized recoverable 503 remains incomplete with errors');
+  equal(qualifiedResult.record.completed, false, 'authorized recoverable 503 cannot complete the case');
+  equal(qualifiedResult.record.messages.at(-1).role, 'tutor', 'provider failure never creates a learner-role error');
+  equal(qualifiedResult.record.messages.at(-1).kind, 'runtime_error', 'provider failure is retained as Tutor runtime_error');
+  equal(qualifiedResult.record.turns[0].chat_attempts[0].http_status, 503, 'authorized failure preserves observed 503');
+  equal(qualifiedResult.record.turns[0].retries_after_recoverable_503, 0, 'authorized failure records zero retries');
   equal(record.turns[0].chat_attempts[0].http_status, 503, 'first retry attempt remains in evidence');
   equal(record.turns[0].chat_attempts[0].raw_body, JSON.stringify({ error: 'temporary', recoverable: true }), 'raw retry error is preserved');
   equal(record.turns[0].chat_attempts[1].http_status, 200, 'successful retry remains separately recorded');
