@@ -1,0 +1,84 @@
+{
+  "task_id": "R4-shared-math-assessment-architecture",
+  "attempt_id": "87fa7555-7db8-4f24-9fb5-1a274ddd5b07",
+  "requirement_id": "R4",
+  "causal_intervention_ordinal": 3,
+  "prior_failed_repairs": 2,
+  "verdict": "NOT_ACCEPTED",
+  "status": "FAIL_MATRIX_STOP",
+  "elapsed_ms_from_claim": 936000,
+  "application_calls": 0,
+  "provider_calls": 0,
+  "local_model_calls": 0,
+  "token_usage": "unknown",
+  "coordination_usage": "unknown",
+  "cost_usd": 0,
+  "hypothesis": "A pure typed learner math assessment preserves adoption, provenance, source ownership and witness through teaching and Tutor event projection.",
+  "scope": [
+    "lib/learner-math-assessment.js",
+    "scripts/verify-learner-math-assessment.js",
+    "lib/solution-completion.js",
+    "lib/authored-teaching-selection.js",
+    "lib/session-orchestrator.js",
+    "lib/session-analytics.js",
+    "public/index.html",
+    "data/i18n/ui/en.json",
+    "data/i18n/ui/fr.json"
+  ],
+  "syntax_checks": "PASS: node --check on JS files and JSON parse for en/fr",
+  "matrix": [
+    {
+      "script": "scripts/verify-learner-math-assessment.js",
+      "exit_code": 1,
+      "elapsed_ms": 111,
+      "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: retained wrong whole result should be owned and contradicted\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-learner-math-assessment.js:21:8 {\n  generatedMessage: false,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}\n\nNode.js v22.23.2"
+    },
+    {
+      "script": "scripts/verify-algebraic-claim-scope.js",
+      "exit_code": 0,
+      "elapsed_ms": 366,
+      "output": "1. OBSERVED MIXED-CLAIM FAILURE\n  ok  saved T1 retains its independently correct first-square assertion\n\n2. TRANSFER AND NOTATION\n  ok  held-out English coefficients and variables\n  ok  held-out French coefficients and variables\n  ok  square brackets remain ordinary algebraic grouping\n\n3. FALSE AND UNKNOWN CLAIMS\n  ok  a separate false target assertion still vetoes a correct one\n  ok  a false target equality chain cannot keep its correct prefix\n  ok  unsupported target syntax cannot be truncated to a correct prefix\n  ok  unsupported foreign-only notation is not evidence\n\n4. PROVENANCE CONTROLS\n\n4a. TUTOR-SUPPLIED FACTOR CLAIMS\n  ok  saved packaged T4 false factor is rejected before delivery\n  ok  valid alternative route remains available\n  ok  an independent lower-degree teaching example is not misread as the original problem\n  ok  quoting a learner error to correct it is not a tutor claim\n  ok  the contract transfers to a different variable and source expression\n  ok  quoted work is not learner evidence\n  ok  a quoted wrong claim does not erase an independently stated correction\n  ok  negated work is not learner evidence\n  ok  copied tutor work remains unavailable as learner evidence\n  ok  inline-code false arithmetic remains visible to tutor guards\n  ok  quoted false arithmetic remains visible to tutor guards\n  ok  correct inline-code arithmetic remains legal\n  ok  explicit square-root arithmetic is checked even after a named quantity\n  ok  unknown trigonometric functions stay outside numeric-only equality checking\n\nALGEBRAIC CLAIM SCOPE: GREEN (22 checks)\n  ok  prose apostrophe remains inside its word, not a foreign variable\n  ok  prose apostrophe remains inside its word, not a foreign variable\n  ok  prose apostrophe remains inside its word, not a foreign variable"
+    },
+    {
+      "script": "scripts/verify-solution-completion.js",
+      "exit_code": 0,
+      "elapsed_ms": 515,
+      "output": "1. CONTRACT\n  ok  the authored route has a valid source-equivalent contract\n  ok  default assertion projection still removes conditional and quoted mathematics\n  ok  route-only projection retains conditional math but still excludes quotations\n  ok  contract rejects empty opt-in route list\n  ok  contract rejects missing bilingual label\n  ok  contract rejects unsupported proof form\n  ok  contract rejects mismatched variables\n  ok  contract rejects wrong source relationship\n  ok  contract rejects missing final conclusion support\n\n2. OBSERVED ROUTE AND LIFECYCLE\n  ok  saved T1 is not a complete solution\n  ok  saved T2 completes the declared route without mutating session or graph\n  ok  fresh receipt validates before current turn is emitted\n  ok  receipt validates after current learner turn is emitted\n  ok  compact outcome survives JSON roundtrip and resume with empty history\n  ok  compact outcome contains hashes and route facts but no transcript text\n  ok  snapshotting an accepted compact outcome remains compact and deterministic\n  ok  historical intermediate and current final proof may compose\n  ok  complete true chain may carry expanded-square witness on its left side\n  ok  receipt survives the runtime thirty-entry history window\n  ok  durable receipt remains valid after resume adds unrelated new turns\n\n3. NEGATIVE PROOF BOUNDARIES\n  ok  rejects option only\n  ok  rejects final polynomial only\n  ok  rejects original factors wrapped in a square\n  ok  rejects hypothetical-only route\n  ok  rejects explicitly rejected route\n  ok  rejects false equality chain\n  ok  rejects wrong intermediate\n  ok  rejects wrong final polynomial\n  ok  rejects missing current conclusion\n  ok  rejects prior option cannot close current proof\n  ok  rejects tutor-supplied proof copied by learner\n  ok  rejects quoted tutor work is not learner proof\n  ok  a later wrong intermediate supersedes an earlier correct intermediate\n\n4. RECEIPT INTEGRITY AND SOURCE BINDING\n  ok  invalidates changed problem text\n  ok  invalidates changed diagram\n  ok  invalidates changed route contract\n  ok  invalidates forged witness\n  ok  invalidates forged conclusion\n  ok  invalidates forged proof context\n  ok  conflicting live history invalidates an otherwise intact receipt\n  ok  compact outcome is invalid after its original problem changes\n  ok  tampered compact route facts fail closed\n\n5. TRANSFER AND DEFAULT COMPATIBILITY\n  ok  held-out English coefficients and question id\n  ok  held-out French coefficients and question id\n  ok  held-out alternate exponent notation\n  ok  cartridges without routes retain literal count completion\n\n6. ALTERNATE-ROUTE TEACHING CONTEXT\n  ok  an expansion-order why question selects authored route teaching without awarding mastery\n  ok  French expansion-order why question selects the same authored route\n  ok  definitions and numeric work do not become route questions\n  ok  fresh saved T1 recognizes the source-valid route without granting completion\n  ok  fresh saved T2 preserves the route choice and identifies its missing proof form\n  ok  fresh saved T3 retains recent independent route work despite canonical tutor turns\n  ok  a conditional learner proposal may guide teaching but still cannot complete\n  ok  the R4-02 verified product prefix selects square-the-whole-trinomial guidance without completion\n  ok  prefix route guidance requires both a valid product and a squaring request\n  ok  teaching context rejects wrong intermediate\n  ok  teaching context rejects quoted intermediate\n  ok  teaching context rejects copied tutor intermediate\n  ok  teaching context rejects final result without route-specific intermediate\n  ok  latest wrong intermediate overrides older verified work\n  ok  held-out coefficients and arbitrary route id transfer without answer phrases\n\n61/61 solution-completion checks passed.\n  ok  fresh complete route with an independently stated choice closes without a method-endorsement interview"
+    },
+    {
+      "script": "scripts/verify-authored-teaching-selection.js",
+      "exit_code": 1,
+      "elapsed_ms": 32679,
+      "output": "ok a sourced quantity-origin question outranks a generic route comparison without revealing future arithmetic\nok a classified numeric prerequisite can select its source correction without a rigid full noun phrase\nok an open concern routes to relationship support without treating a question as an error claim\nok a challenged generalization receives concise source facts and explicit quantity roles\nok wrong equality selects source-owned correction after a different correction was delivered\nok a post-solution identity question outranks incidental method language\nok an attempted wrong quantity receives a source-owned correction, not an unearned answer\nok shared concern priority gives a unit correction before generic rate recovery\nok duration-unit follow-up is grounded in cartridge support, not a free-form unit rule\nok cartridge-owned bilingual intent cues select the right explanation for quantity scaling\nok cartridge-owned elapsed-time cues select remaining-time teaching without hijacking water-at-check questions\nok rate-as-total misconception routes to its own source-grounded cartridge correction\nok unproven method comparison reaches guarded source teaching once\nok authored contrast corrects a misconception rather than adopting its named trigger\nok correction-role recognition transfers without relaxing arithmetic validation\nok confident misconception does not hide unused clarification from model selection\nok a support request need not name the internal topic to expose safe clarification\nok strict selector accepts arbitrary catalog id\nok selector can decline an irrelevant source card and preserve the natural tutor path\nok rejects {\"selection_id\":\"f\nok rejects {\"selection_id\":\"s\nok rejects Here is the answer\nok rejects not json\nok renderer preserves authored text and rejects wrong math\nok repeat is rejected without session mutation\nok real cartridge 1 yields helpful bounded catalog\nok real cartridge 2 yields helpful bounded catalog\nok real cartridge 3 yields helpful bounded catalog\nok real cartridge 4 yields helpful bounded catalog\nok real cartridge 5 yields helpful bounded catalog\nok alternative route teaching is included only for a verified learner route\nok renderer returns the unchanged catalog entry\nok direct learner topic outranks unrelated graph work and hypothetical mistakes\nok author planning overview is never emitted without route-owned teaching\nok explicit method comparison keeps verified route explanation\nok S4Q11 distinguishes both perpendicular constructions without rejecting a valid route\nok a repeated route-necessity concern selects the cartridge follow-up, not generic model prose\nok arbitrary strategy overview never becomes comparison support\nok expansion check without a full redo uses route-owned checking support\nok mere method language without a comparison does not divert teaching\nok a middle-term why-question returns the square explanation only\nok repeated direct concern routes away from unrelated unused step help\nok repeated-concern routing transfers to another cartridge topic\nok a sign-check question returns the matching source-owned explanation only\nok verified strategy work excludes an unrelated sign card while a real sign concern keeps it\nok verified alternative does not offer a compulsory canonical restart\nok unobserved misconceptions are not offered as if the student made them\nok alternating another reply cannot reset an already-delivered explanation\nok metadata errors fail compilation (strict=true)\nok metadata errors fail compilation (strict=false)\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n4 !== 1\n\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-authored-teaching-selection.js:778:10\n    at check (file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-authored-teaching-selection.js:36:31)\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-authored-teaching-selection.js:776:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.23.2"
+    },
+    {
+      "script": "scripts/verify-tutor-debrief.js",
+      "exit_code": 0,
+      "elapsed_ms": 1763,
+      "output": "TUTOR DEBRIEF: GREEN (evidence, support, uncertainty, unassessed, locale, privacy and resume)\nAuthored support is reported, retained on resume, and never mistaken for demonstrated learning.\nFollow-up respects support/evidence order: later help does not discredit earlier independent work.\nUnavailable help, observed difficulty and actual assistance stay distinct across save/reopen.\nLater skill evidence annotates support limitations without hiding unresolved questions."
+    }
+  ],
+  "tested_sha256": {
+    "data/i18n/ui/en.json": "1f33c7d700a1bd6ec478ffc4c14406d7f6b6e8870774ad2f8d2793ba84ed99cd",
+    "lib/solution-completion.js": "a7200460327d537128686fed6627b6ca94e3140fa3f174554cfa8fd368fce191",
+    "public/index.html": "9e3ddcf632c01817835a4a9daac7547ae32dabd298a46d0153196eccfc640dc0",
+    "lib/learner-math-assessment.js": "b391195000a39de4ef4edbb086ba1cc84f19acad92491c89a765c2e5b2175631",
+    "data/i18n/ui/fr.json": "424d4e081c5cc46f64635655d1094188a0347fe5b8f4bef4f3efed0ce98db689",
+    "lib/session-orchestrator.js": "2e93f40f844a1fdd0a204c93dff52f08895a3dfc6b3b3f93491b32946241506e",
+    "scripts/verify-learner-math-assessment.js": "da89b93e25c4be6184f8248debf0152c602d508087a2487edd7e1d07491127ec",
+    "lib/session-analytics.js": "2e59c9ac8a9151dba94d731b7bd4201066908860af237059257af6e3f1dfa8e9",
+    "lib/authored-teaching-selection.js": "038900a0ec463217568e0479b102d2c3fd6a637ef57eadcb8e805116e4b3b315"
+  },
+  "artifacts": {
+    "implementation_patch": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/implementation.patch",
+    "matrix_results": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/matrix-results.json",
+    "logs": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930"
+  },
+  "limitations": [
+    "The new verifier failure is on a paraphrased retained fixture (“The product is …”), not the exact retained turn; root noted that the exact case uses an explicit product equality. Do not infer the assessment architecture is falsified from that fixture alone.",
+    "Existing authored-teaching-selection verifier independently failed its retained one-candidate assertion (4 !== 1, line 778).",
+    "The pure assessment implementation currently recognizes equation-linked operands and explicit square wording only; this is a bounded semantic capability, not general semantic understanding.",
+    "No actual Student→Tutor/save-reopen journey was run; root owns that gate, but this matrix FAIL does not permit qualification."
+  ],
+  "stop_reason": "Required one-shot matrix returned failure; no behavior edits or retries after result."
+}

@@ -1,0 +1,140 @@
+{
+  "schema": "maestro-r4-architectural-discrimination-v1",
+  "purpose": "Discriminate exactretainedcase from alteredverifierfixture and source-ownedfalseeq; notmatrixrerun",
+  "at": "2026-09-30T16:39:29.280Z",
+  "source_sha256": "b391195000a39de4ef4edbb086ba1cc84f19acad92491c89a765c2e5b2175631",
+  "cases": [
+    {
+      "id": "exact_retained_original",
+      "message": "I used U²V² = (UV)² here. (4x−1)(3x−2) = 12x²−11x+2, so the given expression is (12x²−11x+2)². Squaring it gives 144x⁴−264x³+169x²+44x+4; I get +44x for the x term. Is that right?",
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 1,
+        "claims": [
+          {
+            "id": "6936ac89df518685d89c09919f3d71ecfcb836438303c0b3ee6133730e45e4ea",
+            "raw_span": "12x²−11x+2, so the given expression is (12x²−11x+2)²",
+            "raw_clause": "(4x−1)(3x−2) = 12x²−11x+2, so the given expression is (12x²−11x+2)².",
+            "raw_start": 41,
+            "raw_end": 93,
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "declaration_id": "product_then_square",
+            "source_id": "solution_routes.product_then_square.source_expression",
+            "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "antecedent_claim_ids": []
+          },
+          {
+            "id": "eccc180978c88d623493f10e5c7e77af367c84b59556a65e0bc0b4d8264acbc7",
+            "raw_span": "144x⁴−264x³+169x²+44x+4",
+            "raw_clause": "Squaring it gives 144x⁴−264x³+169x²+44x+4;",
+            "raw_start": 113,
+            "raw_end": 136,
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "unbound",
+            "syntax": "supported",
+            "assessment": "unknown",
+            "declaration_id": "product_then_square",
+            "source_id": "solution_routes.product_then_square.source_expression",
+            "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "antecedent_claim_ids": []
+          },
+          {
+            "id": "ebc3e385d8af71c87c708c81162e51916e4d8e7a0e56cf7865763c3e73a037ea",
+            "raw_span": "+44x",
+            "raw_clause": "I get +44x for the x term.",
+            "raw_start": 144,
+            "raw_end": 148,
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "component",
+            "syntax": "supported",
+            "assessment": "unknown",
+            "declaration_id": null,
+            "source_id": null,
+            "source_sha256": null,
+            "antecedent_claim_ids": []
+          },
+          {
+            "id": "6794693cfa895312d26bb9103cde6a71c1291dc09cd2670c3ac8e81bfe3f1c10",
+            "raw_span": "(4x−1)(3x−2) = 12x²−11x+2, so the given expression is (12x²−11x+2)².",
+            "raw_clause": "(4x−1)(3x−2) = 12x²−11x+2, so the given expression is (12x²−11x+2)².",
+            "raw_start": 26,
+            "raw_end": 94,
+            "role": "adopted",
+            "provenance": "unknown",
+            "ownership": "unbound",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "declaration_id": null,
+            "source_id": null,
+            "source_sha256": null,
+            "antecedent_claim_ids": []
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "source_owned_false_equality",
+      "message": "(4x-1)^2*(3x-2)^2 = 144x^4-264x^3+169x^2+44x+4.",
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 1,
+        "claims": [
+          {
+            "id": "e06e0c6572a78a13ed7170c4df3701e84985cbe47ade72bd6f4add61f1a16277",
+            "raw_span": "144x^4-264x^3+169x^2+44x+4",
+            "raw_clause": "(4x-1)^2*(3x-2)^2 = 144x^4-264x^3+169x^2+44x+4.",
+            "raw_start": 20,
+            "raw_end": 46,
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "unknown",
+            "declaration_id": "product_then_square",
+            "source_id": "solution_routes.product_then_square.source_expression",
+            "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "antecedent_claim_ids": []
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "test_fixture_without_equality",
+      "message": "The product is 12x² − 11x + 2. Squaring it gives 144x⁴ − 264x³ + 169x² + 44x + 4. Is that right?",
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 1,
+        "claims": [
+          {
+            "id": "ba4238f2570d22910ba51b570d9607d2f7c2e3b815498d6ac728533dd23e1636",
+            "raw_span": "144x⁴ − 264x³ + 169x² + 44x + 4",
+            "raw_clause": "Squaring it gives 144x⁴ − 264x³ + 169x² + 44x + 4.",
+            "raw_start": 49,
+            "raw_end": 80,
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "unbound",
+            "syntax": "supported",
+            "assessment": "unknown",
+            "declaration_id": "product_then_square",
+            "source_id": "solution_routes.product_then_square.source_expression",
+            "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "antecedent_claim_ids": []
+          }
+        ],
+        "observed_errors": []
+      }
+    }
+  ]
+}
