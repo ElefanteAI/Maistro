@@ -1,0 +1,76 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R4-visible-attribution-coupled-escalation",
+    "title": "R4 invalidate authored correction attribution after visible response replacement",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-09-30-user-architecture-continuation",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Original authored correction retains source/claim link when actually delivered; completion/repeat/guard replacement clears original authored source and addressed claim linkage.",
+      "Observed learner contradiction event remains independent; delivered assistance reflects final visible response only.",
+      "Existing affected Tutor checks pass; independent stronger review; actual Student/Tutor/save-reopen root proof required for scoped product capability, fullR4 remains open."
+    ],
+    "baseline_paths": [
+      "lib/session-orchestrator.js",
+      "scripts/verify-tutor-debrief.js"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integrator"
+      ],
+      "allowed_providers": [
+        "none"
+      ],
+      "data_scope": "synthetic-r4-visible-attribution-coupled-escalation",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 900000,
+        "max_total_tokens": 0,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/attribution-result.json"
+    ],
+    "review_policy": {
+      "criteria_version": "R4-visible-attribution-20260930",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Stop this metadata correction if hypothesis false; preserve prior two bridge/two reader failures, no strategy count reset.",
+    "resume_point": "Observedfailure: replacement preserves old metadata. Hypothesis: metadata lifetimes outlast authored text. One transport invalidation, 7minLuna cap, independentreview then ordinaryUIjourney. Luna dispatch unavailable: agent thread limit reached; existing GPT-6.1 Sol coupled engineer can perform bounded consumer correction, original task zeroattempts retained.",
+    "allowed_paths": [
+      "lib/session-orchestrator.js",
+      "scripts/verify-tutor-debrief.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930"
+    ]
+  }
+}

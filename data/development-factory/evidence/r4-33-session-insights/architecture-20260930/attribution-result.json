@@ -1,0 +1,45 @@
+{
+  "schema": "maestro-visible-attribution-result-v1",
+  "at": "2026-09-30T17:27:06.926Z",
+  "task_id": "R4-visible-attribution-coupled-escalation",
+  "attempt_id": "f40d0eda-6c53-4433-bf64-c3deab82de10",
+  "model": "gpt-6.1-sol",
+  "state": "FAIL_FOCUSED_DEEPER_BRANCH_COVERAGE_STOPPED_AT_7MIN_CAP",
+  "production_patch": "Explicit response replacement invalidates original authoredSourceId/authoredSupportConceptId/addressesClaimIds and authored_selection source; completion/boundary, fallback and repeat/deeper replacement sites. Independent observed_math_error untouched; math/acceptance guards unchanged.",
+  "before_hashes": {
+    "lib/session-orchestrator.js": "2E93F40F844A1FDD0A204C93DFF52F08895A3DFC6B3B3F93491B32946241506E",
+    "scripts/verify-tutor-debrief.js": "01E3E8E11E6F615AE868F764C441AF42426B43AEADE97E466E118F517AAD0986"
+  },
+  "tested_hashes": {
+    "lib/session-orchestrator.js": "E6D8521ED33D28DAE8D5B158080EBB2BB15B7FECD33F002DF2D64E26BB40676D",
+    "scripts/verify-tutor-debrief.js": "4F867FAE524E841511F71B2ABD005A99419409304B599D1C642847874FBFAB2F",
+    "attribution-implementation.patch": "F7B529809064E463212DD3FD80952C6702A3DA8890F7F16E9F262A6613AA9231"
+  },
+  "checks": {
+    "verifier": "scripts/verify-tutor-debrief.js",
+    "exit_code": 1,
+    "elapsed_seconds": 4.735056,
+    "pass_scope": [
+      "Original visible authored reply retains source and addressed claim link",
+      "Completion replacement clears original source and claim link",
+      "Repeat alternative clears original source and claim link",
+      "Independent observation survives all exercised cases",
+      "Caller options not mutated"
+    ],
+    "failure": "Deeper scaffold branch assertion not reached: real finalContractFallback selects a cartridge recovery before the local builder test fixture can control the fallback. Refined approved fixture also misses this path. Full existing Tutor suite not reached because focused block is first; no GREEN claim.",
+    "log": "attribution-verify-tutor-debrief.log",
+    "initial_failure_preserved": "attribution-initial-branch-failure.log and attribution-initial-branch-failure-verifier.js"
+  },
+  "hypothesis_status": "Metadata-loss causal hypothesis supported by observed code and three passing focused transport controls; deeper branch coverage remains unverified, not accepted.",
+  "resources": {
+    "elapsed_ms": 472295,
+    "cap_ms": 420000,
+    "application_calls": 0,
+    "application_tokens": 0,
+    "application_cost_usd": 0,
+    "coordination_tokens": "unknown"
+  },
+  "next": "Independent review of exact source/diff and fixture branch reachability; no further edits or actual journey by engineer under exhausted cap. Root owns next admitted action.",
+  "producer": "54/54 math producer and its files unchanged by attribution package",
+  "history": "Two zeroexecution Luna thread-limit dispatches; initial branch-coverage failure and approved staging-only refinement retained; no historical failures reset."
+}

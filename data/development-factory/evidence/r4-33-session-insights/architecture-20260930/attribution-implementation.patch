@@ -1,0 +1,125 @@
+diff --git a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/attribution-before-orchestrator.js b/lib/session-orchestrator.js
+index b2b1778..21d16d9 100644
+--- a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/attribution-before-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -474,16 +474,29 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+   const newlyCompleted = !wasAllLitAtTurnStart && lessonComplete;
+   let replyMode = mode;
+   let emitOptions = { ...options };
++  // Selection metadata describes the selected authored reply. A completion,
++  // fallback or deeper scaffold replacing it cannot report that reply as help
++  // delivered to the learner. Observed learner errors live in separate events.
++  const invalidateReplacedAuthoredDelivery = replacementSource => {
++    delete emitOptions.authoredSourceId;
++    delete emitOptions.authoredSupportConceptId;
++    delete emitOptions.addressesClaimIds;
++    if (emitOptions.pedagogy_source === 'authored_selection') {
++      emitOptions.pedagogy_source = replacementSource;
++    }
++  };
+   const completionReply = newlyCompleted && replyMode !== 'local-fallback'
+     && !options.completionConcernSupport
+     ? buildLocalTutorReply(cart, session, message, locale)
+     : reply;
+   let boundedReply = lessonComplete ? completionReply : enforcePreMasteryCompletionBoundary(completionReply, cart, session, locale);
++  if (boundedReply !== reply) invalidateReplacedAuthoredDelivery('cartridge');
+ 
+   const [guardStepId] = getNextBlockedConcept(cart, session);
+   const guardActiveId = emitOptions.coachedStepId || guardStepId || targetIdAtTurnStart;
+   const fallbackAfterRejection = (stage, guard, rejectedReply) => {
+     appendGuardDiagnostics(emitOptions, stage, guard, rejectedReply);
++    invalidateReplacedAuthoredDelivery(lessonComplete ? 'contract_fallback' : 'contract_guard');
+     if (ctx.allowContractFallback === false) throw new TutorReplyRejectedError(guardActiveId, emitOptions);
+     const learnerIntent = classifyLearnerIntent(message, locale, classifyStudentMove(message, locale));
+     if (emitOptions.openConcernTurn || learnerIntent.unresolved_concern === true) {
+@@ -658,6 +671,7 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+       }
+     }
+     if (replacement) {
++      invalidateReplacedAuthoredDelivery('contract_guard');
+       visibleReply = replacement;
+       if (replacement === alternative) {
+         replyMode = 'guardrail';
+@@ -701,6 +715,7 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+       // Never let an unrelated active-step handoff replace the learner's open
+       // question. If its concern-specific fallback is not legal, keep the
+       // concern-specific limitation visible rather than silently changing topic.
++      invalidateReplacedAuthoredDelivery('contract_guard');
+       visibleReply = chosen || (emitOptions.openConcernTurn
+         ? limitation
+         : handoffs.find(Boolean) || limitation);
+diff --git a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/attribution-before-verifier.js b/scripts/verify-tutor-debrief.js
+index 790f106..f40612a 100644
+--- a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/attribution-before-verifier.js
++++ b/scripts/verify-tutor-debrief.js
+@@ -2,9 +2,69 @@ import assert from 'node:assert/strict';
+ import { readFileSync } from 'node:fs';
+ import { buildTutorDebrief, buildSessionAnalytics, buildSessionInsightSnapshot, createSessionAnalytics, outstandingOpenConcernTurns, recordMisconceptionInsight } from '../lib/session-analytics.js';
+ import { assessSolutionCompletion, snapshotSolutionCompletion } from '../lib/solution-completion.js';
+-import { buildInitialSession } from '../lib/session-fixture.js';
++import { buildInitialSession, buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
++import { prepareVisibleReply } from '../lib/session-orchestrator.js';
++import { getNextBlockedConcept } from '../lib/session-progress.js';
+ import { numericResultAssertionStatus } from '../lib/numeric-result-evidence.js';
+ 
++// Selected authored help is attributed only if that response survives semantic
++// replacement. Exercise the real delivery guards and repeat/completion owners;
++// the local fallback builder supplies deterministic replies without inference.
++{
++  const attributionCart = JSON.parse(readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json', 'utf8'));
++  const attributionStep = 'sets_angle_d_sine_law';
++  const original = 'The height is the perpendicular distance between the parallel bases. BD has an acute angle of 45° with the base line, so its perpendicular component is BD × sin(45°). AD spans a different vertical distance.';
++  const alternative = 'Which side is opposite angle D in triangle ABD?';
++  const sourceId = 'fixture.authored.correction';
++  const claimId = 'a'.repeat(64);
++  const observation = { type: 'observed_math_error', turn: 1, claim_id: claimId, source_id: 'fixture.route', source_sha256: 'b'.repeat(64),
++    expression_sha256: 'c'.repeat(64), raw_start: 0, raw_end: 4, witness: { variable_values: { x: 1 }, source_value: 9, claimed_value: 97 } };
++  const emit = ({ repeat = false, complete = false, deeper = false } = {}) => {
++    const active = buildSessionAtBlockedConcept(attributionCart, attributionStep);
++    active.analytics = createSessionAnalytics();
++    active.analytics.events = [structuredClone(observation)];
++    if (repeat) active.history = [{ role: 'assistant', content: original }];
++    if (deeper) active.history.push({ role: 'assistant',
++      content: "I can't verify a reply right now. What part of this calculation would you like to check?" });
++    if (complete) {
++      active.conceptStates = Object.fromEntries(Object.keys(attributionCart.concepts).map(id => [id, 'LIT']));
++      active.litCount = active.totalConcepts = Object.keys(attributionCart.concepts).length;
++    }
++    const calls = [];
++    const options = { pedagogy_source: 'authored_selection', authoredSourceId: sourceId,
++      authoredSupportConceptId: attributionStep, addressesClaimIds: [claimId], authoredExplanationSelected: true };
++    const out = prepareVisibleReply(original, 'clarification', options, {
++      cart: attributionCart, session: active, message: 'I am still working.', locale: 'en',
++      litAtTurnStart: active.litCount, targetIdAtTurnStart: attributionStep, wasAllLitAtTurnStart: false,
++      deps: { getNextBlockedConcept, buildLocalTutorReply: (_cart, _session, _message, _locale, request = {}) => {
++        calls.push(request.scaffoldTier || 0);
++        // Exhaust the ordinary fallback once; its real safe prompt is already
++        // in history, so the repeat owner must reach its deeper scaffold loop.
++        if (deeper && calls.length === 1) throw new Error('Synthetic local fallback unavailability');
++        return alternative;
++      }, enforcePreMasteryCompletionBoundary: text => text, redactPreMasteryLeakage: text => text },
++    });
++    assert.deepEqual(active.analytics.events.find(e => e.type === 'observed_math_error'), observation,
++      'response replacement must preserve the independent observation');
++    assert.equal(options.authoredSourceId, sourceId, 'caller selection metadata remains immutable');
++    return { out, calls };
++  };
++  const kept = emit().out;
++  assert.equal(kept.visibleReply, original, 'unchanged visible authored response is retained');
++  assert.equal(kept.emitOptions.authoredSourceId, sourceId);
++  assert.deepEqual(kept.emitOptions.addressesClaimIds, [claimId]);
++  assert.equal(kept.emitOptions.pedagogy_source, 'authored_selection');
++  for (const [name, control] of [['completion', { complete: true }], ['repeat alternative', { repeat: true }],
++    ['deeper scaffold', { repeat: true, deeper: true }]]) {
++    const { out, calls } = emit(control);
++    assert.notEqual(out.visibleReply, original, name + ' replaces the original authored response');
++    assert.equal(out.emitOptions.authoredSourceId, undefined, name + ' clears original authored source');
++    assert.equal(out.emitOptions.addressesClaimIds, undefined, name + ' clears original addressed claim links');
++    assert.notEqual(out.emitOptions.pedagogy_source, 'authored_selection', name + ' cannot claim original help delivery');
++    if (control.deeper) assert.ok(calls.some(tier => tier >= 2), 'deeper scaffold replacement branch is exercised');
++  }
++  console.log('VISIBLE ATTRIBUTION: GREEN (original/completion/repeat/deeper; independent observation retained)');
++}
+ const cart = { concepts: {
+   relation: { description: { en: 'Choose a relationship', fr: 'Choisir une relation' } },
+   result: { description: { en: 'Calculate the result', fr: 'Calculer le résultat' } },
