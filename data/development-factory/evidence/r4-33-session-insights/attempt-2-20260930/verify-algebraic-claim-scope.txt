@@ -1,0 +1,33 @@
+1. OBSERVED MIXED-CLAIM FAILURE
+  ok  saved T1 retains its independently correct first-square assertion
+
+2. TRANSFER AND NOTATION
+  ok  held-out English coefficients and variables
+  ok  held-out French coefficients and variables
+  ok  square brackets remain ordinary algebraic grouping
+
+3. FALSE AND UNKNOWN CLAIMS
+  ok  a separate false target assertion still vetoes a correct one
+  ok  a false target equality chain cannot keep its correct prefix
+  ok  unsupported target syntax cannot be truncated to a correct prefix
+  ok  unsupported foreign-only notation is not evidence
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: [{"text":"foobar(x) + 3","clause":"my expansion is foobar(x) + 3.","span_start":16,"span_end":29,"raw_message":"My expansion is foobar(x) + 3.","fingerprint":null,"parts":[]}]
+    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-algebraic-claim-scope.js:88:10
+    at check (file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-algebraic-claim-scope.js:17:3)
+    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-algebraic-claim-scope.js:86:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

@@ -1,0 +1,78 @@
+{
+  "schema": "maestro-r4-causal-attempt-worker-result-v1",
+  "requirement_id": "R4",
+  "task_id": "R4-owned-claim-repair-attempt-2",
+  "attempt_id": "49c61260-3b64-4175-8fcf-0cc26a63af67",
+  "verdict": "FAIL",
+  "accepted": false,
+  "stopped": true,
+  "stop_reason": "The one post-repair stopping matrix had four failing verifiers. Per attempt-2 stop rule, no repair or rerun was performed.",
+  "elapsed_ms": 838958,
+  "resources": {
+    "application_provider_calls": 0,
+    "application_tokens": 0,
+    "application_cost_usd": 0,
+    "coordination_tokens": "unknown"
+  },
+  "syntax_checks": {
+    "node_check_modified_javascript": "PASS before stopping matrix",
+    "parse_en_fr_ui_json": "PASS before stopping matrix"
+  },
+  "stopping_matrix": [
+    {
+      "verifier": "verify-algebraic-claim-scope",
+      "exit_code": 1,
+      "elapsed_ms": 311,
+      "output": "Assertion at line 88 expected substring foobar(x)+3; complete unknown span was preserved as foobar(x) + 3. No retry was made.",
+      "output_path": "data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/verify-algebraic-claim-scope.txt",
+      "output_sha256": "AA628C3652A1CEAA2D348FE1DE00456A56AEB2ACB4BE2C677C2297E0715E4F12"
+    },
+    {
+      "verifier": "verify-solution-completion",
+      "exit_code": 1,
+      "elapsed_ms": 234,
+      "output": "Assertion observedReceipt at line 128 was null. No retry was made.",
+      "output_path": "data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/verify-solution-completion.txt",
+      "output_sha256": "7BF6820FDD92D5FF632FB687E8D1E715046234550DAE249D6ECDBFEFA5BCE52E"
+    },
+    {
+      "verifier": "verify-authored-teaching-selection",
+      "exit_code": 1,
+      "elapsed_ms": 13563,
+      "output": "ReferenceError routeClaimContext is not defined at lib/authored-teaching-selection.js:467. No retry was made.",
+      "output_path": "data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/verify-authored-teaching-selection.txt",
+      "output_sha256": "41A227EB98DEE2DF75E283FA9B5856E334E02B80E2580323325A179D93253830"
+    },
+    {
+      "verifier": "verify-tutor-debrief",
+      "exit_code": 1,
+      "elapsed_ms": 1830,
+      "output": "Existing verified-route Tutor debrief expectation at line 241 got null. No retry was made.",
+      "output_path": "data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/verify-tutor-debrief.txt",
+      "output_sha256": "D4C2D8D428129A3E646ABC0D7143BF01B3AD648822D355983AD9C06CE3C8C510"
+    }
+  ],
+  "stopping_matrix_path": "data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/stopping-matrix.json",
+  "implementation_patch_path": "data/development-factory/evidence/r4-33-session-insights/attempt-2-20260930/implementation.patch",
+  "implementation_patch_sha256": "F774F51B8545BDCA4E6132DAA7460A49F1CB0C470604CC9D3576B759E5B4DEB3",
+  "tested_runtime_sha256": {
+    "lib/algebraic-equivalence.js": "06423EF9AF39BD6B742B6BBB05095B1DCF39911801B7D8DFA0EF9925DC117C68",
+    "lib/solution-completion.js": "D22AA9898114C8DF1B35FB7BED6AB89A351841E40C31E6758DED38E0F31139A2",
+    "lib/authored-teaching-selection.js": "29386577C99B5206F3DB940416A97F32EE5A3A44CBA65863A576B1DEC0BCB29D",
+    "lib/session-orchestrator.js": "5DDE6614B4650ED38BC486B94F953B2B0F5E9F3BCAA022BBDAB1B4DAD909DE5C",
+    "lib/session-analytics.js": "16A311335D825F7BDA8FD3A96967CC2B6B44540A2607506B78664FC3AE200F7E",
+    "public/index.html": "4E319BCF0685730C0C4DEB0768E09E715C6E9F784ED6D3896063B35ACCF90B98",
+    "data/i18n/ui/en.json": "D553BB91E1047CF535C686D9784525A7A17DC96C817262BE4AF443084BC13C3B",
+    "data/i18n/ui/fr.json": "3E2F0A6BF90E28BE2DEBBC2176DF9A0F3452BE2CF70C5A621403F3F3EDF4604D"
+  },
+  "tested_verifier_sha256": {
+    "scripts/verify-algebraic-claim-scope.js": "D9E2DD7B0C7A7A6C1B925ECC42BEEB524AAAD15371618CC97AC00925A48CD44B",
+    "scripts/verify-solution-completion.js": "00E00A33559BC1E35C87469DE74DF816D85002D4861F71B8ADDB5534E01DE9EF",
+    "scripts/verify-authored-teaching-selection.js": "A37B17394F9198F99CBCC9AC8600382238C3C258FA5D2B15C2E6E606D80EA54F",
+    "scripts/verify-tutor-debrief.js": "BAADBEF0ED74A1AEBBEDB2D263B02FA4039E1FE6F19690939CD22532A91B64F0"
+  },
+  "product_journey": {
+    "performed": false,
+    "reason": "Worker gate requires all stopping verifiers PASS before root runs actual journeys."
+  }
+}
