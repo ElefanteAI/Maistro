@@ -75,9 +75,7 @@ function refreshSummary(record) {
   record.updated_at = record.checkpoint?.at || record.updated_at;
   record.turn_count = record.turns.length;
   record.concepts_lit = Number(record.state?.lit_count) || 0;
-  record.completed = Boolean(record.state?.session_complete || record.state?.all_lit)
-    || (Number(record.state?.total_concepts) > 0
-      && Number(record.state?.lit_count) >= Number(record.state?.total_concepts));
+  record.completed = record.state?.session_complete === true;
   record.errors = [];
   for (const call of record.preflight?.calls || []) {
     if (call.result?.network_error || (call.result?.http_status != null && call.result.http_status !== 200)) {
@@ -607,7 +605,9 @@ export async function runLesson(options, deps = {}) {
     checkpoint(record, outputPath, `turn:${turn.n}:learner_ready`, deps);
 
     let finalAttempt = null;
-    for (let attemptIndex = 0; attemptIndex <= 3; attemptIndex += 1) {
+    const noRetryAuthorizedTurn = record.run_authorization?.requested_limits?.failure_action === 'retain; no retry';
+    const maxChatAttempts = noRetryAuthorizedTurn ? 1 : 4;
+    for (let attemptIndex = 0; attemptIndex < maxChatAttempts; attemptIndex += 1) {
       const chatBody = {
         cartridge_id: record.cartridge_id,
         session_id: record.session_id,
@@ -628,7 +628,7 @@ export async function runLesson(options, deps = {}) {
         body: JSON.stringify(chatBody),
       }), deps);
       finalAttempt = slot;
-      if (!(result.http_status === 503 && result.json?.recoverable === true && attemptIndex < 3)) break;
+      if (!(result.http_status === 503 && result.json?.recoverable === true && !noRetryAuthorizedTurn && attemptIndex < 3)) break;
       if (deps.retryDelay) await deps.retryDelay(attemptIndex + 1);
       else await new Promise(resolveDelay => setTimeout(resolveDelay, 1500 * (attemptIndex + 1)));
     }

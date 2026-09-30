@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { createServer } from 'node:http';
+import { createServer, request as httpRequest } from 'node:http';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -50,6 +50,7 @@ requestTestServer = createServer((request, response) => {
       method: request.method,
       url: request.url,
       authorization: request.headers.authorization,
+      userAgent: request.headers['user-agent'],
       body: Buffer.concat(chunks).toString('utf8'),
     });
     const body = JSON.stringify({ error: { message: 'synthetic temporary service failure' } });
@@ -126,6 +127,7 @@ equal(hermesCommandCapture.firstStatus, 503, 'first synthetic completion reaches
 equal(hermesCommandCapture.retryStatus, 429, 'retry is stopped locally after the one-request cap');
 equal(hermesCommandCapture.invalidQueryStatus, 400, 'query-bearing meter URLs are rejected');
 equal(localInferenceRequests.length, 1, 'one request reaches the synthetic loopback upstream');
+equal(localInferenceRequests[0].userAgent, 'node', 'meter forwards Node user-agent to upstream');
 equal(hermesCommandResult.request_meter.upstream_requests_started, 1, 'meter records the exact upstream request count');
 equal(hermesCommandResult.request_meter.blocked_local_retries, 1, 'meter records the blocked retry');
 ok(!JSON.stringify(hermesCommandResult.request_meter).includes('synthetic student prompt'), 'meter counters do not retain prompt text');
@@ -135,8 +137,9 @@ ok(!hermesCommandResult.raw_stderr.includes(upstreamBaseUrl), 'saved process dia
 
 const explicitNousApiKey = 'synthetic-nous-key-never-persist';
 let explicitMeterOptions;
-let explicitChildEnv;
 let explicitResolverEnv;
+let explicitApiRequest;
+let explicitFetchCount = 0;
 const explicitKeyResult = await hermesOnce('synthetic explicit-key prompt', 1000, {
   env: { NOUS_API_KEY: explicitNousApiKey },
   resolveNousUpstreamBaseUrl: ({ env }) => {
@@ -151,17 +154,79 @@ const explicitKeyResult = await hermesOnce('synthetic explicit-key prompt', 1000
       async close() {},
     };
   },
-  async runHermesProcess(_spawn, _executable, args, options) {
-    explicitChildEnv = options.env;
-    return { status: 0, signal: null, stdout: `synthetic learner response ${explicitNousApiKey}`, stderr: `provider echoed ${explicitNousApiKey}` };
+  async fetchImpl(url, options) {
+    explicitFetchCount += 1;
+    explicitApiRequest = { url, options, body: JSON.parse(options.body) };
+    return { ok: true, status: 200, async text() { return JSON.stringify({
+      model: HERMES_STUDENT_MODEL,
+      choices: [{ finish_reason: 'stop', message: { content: ' synthetic learner response\n' } }],
+      usage: { prompt_tokens: 17, completion_tokens: 4, total_tokens: 21, cost: 0 },
+    }); } };
   },
 });
 equal(explicitMeterOptions.apiKey, explicitNousApiKey, 'authorized Nous API key is supplied only to the one-request meter');
 equal(explicitMeterOptions.upstreamBaseUrl, 'https://inference-api.nousresearch.com/v1', 'API key route remains the approved Nous host');
 equal(explicitResolverEnv.NOUS_API_KEY, undefined, 'Hermes profile resolver subprocess environment omits the raw API key');
-equal(explicitChildEnv.NOUS_API_KEY, undefined, 'raw API key is not exposed to the Hermes child process');
-ok(!explicitKeyResult.command.args.includes(explicitNousApiKey), 'API key is absent from command arguments');
+equal(explicitFetchCount, 1, 'direct key transport sends exactly one metered request');
+equal(explicitKeyResult.transport, 'nous_metered_api_key', 'direct API-key transport is identified explicitly');
+equal(explicitKeyResult.command, null, 'direct API transport is not recorded as a CLI command');
+equal(explicitApiRequest.body.messages[0].content, 'synthetic explicit-key prompt', 'the full exact learner prompt reaches the direct API');
+equal(explicitApiRequest.body.model, HERMES_STUDENT_MODEL, 'direct API keeps the exact approved student model');
+equal(explicitApiRequest.body.max_tokens, 1024, 'direct API response is bounded');
+equal(explicitApiRequest.body.tags[0], 'user=maestro-qualification', 'direct API uses a nonpersonal qualification tag');
+equal(explicitApiRequest.body.tools, undefined, 'direct API exposes no tools');
+equal(explicitApiRequest.options.headers.authorization, 'Bearer local-meter-token', 'local meter credential contains no provider key');
+equal(explicitKeyResult.text, ' synthetic learner response\n', 'direct API response is returned without rewriting the learner reply');
+equal(explicitKeyResult.provider_usage.total_tokens, 21, 'provider token usage is preserved');
+equal(explicitKeyResult.provider_usage.cost_usd, 0, 'provider cost is preserved');
+equal(explicitKeyResult.provider_http_status, 200, 'direct API HTTP status is preserved');
+equal(explicitKeyResult.provider_model, HERMES_STUDENT_MODEL, 'provider-returned model identity is preserved');
+ok(!JSON.stringify(explicitKeyResult.command).includes(explicitNousApiKey), 'API key is absent from command arguments');
 ok(!JSON.stringify(explicitKeyResult).includes(explicitNousApiKey), 'API key is absent from saved Hermes evidence');
+
+for (const failure of [
+  { status: 403, body: `provider echoed ${explicitNousApiKey}`, expected: /HTTP 403/ },
+  { status: 200, body: 'not-json', expected: /JSON was invalid/ },
+  { status: 200, body: JSON.stringify({ model: HERMES_STUDENT_MODEL, choices: [{ finish_reason: 'stop', message: { content: '   ' } }] }), expected: /content was empty/ },
+  { status: 200, body: JSON.stringify({ model: HERMES_STUDENT_MODEL, choices: [{ finish_reason: 'length', message: { content: 'partial' } }] }), expected: /plain student message/ },
+  { status: 200, body: JSON.stringify({ model: HERMES_STUDENT_MODEL, choices: [{ finish_reason: 'tool_calls', message: { content: 'tool output', tool_calls: [{}] } }] }), expected: /plain student message/ },
+  { status: 200, body: JSON.stringify({ model: 'other/model', choices: [{ finish_reason: 'stop', message: { content: 'wrong model' } }] }), expected: /model did not match/ },
+  { status: 200, body: JSON.stringify({ model: HERMES_STUDENT_MODEL, choices: [{ message: { content: 'missing finish' } }] }), expected: /plain student message/ },
+  { status: 200, body: JSON.stringify({ model: HERMES_STUDENT_MODEL, choices: [{ finish_reason: 'content_filter', message: { content: 'filtered' } }] }), expected: /plain student message/ },
+  { status: 200, body: JSON.stringify({ model: HERMES_STUDENT_MODEL, choices: [{ finish_reason: 'stop', message: { content: 'unknown price' } }], usage: { total_tokens: 10 } }), expected: /cost was not explicitly zero/ },
+]) {
+  let failureCalls = 0;
+  const failureResult = await hermesOnce('synthetic full failure prompt', 1000, {
+    env: { NOUS_API_KEY: explicitNousApiKey },
+    upstreamBaseUrl: 'https://inference-api.nousresearch.com/v1',
+    startNousRequestMeter: async () => ({ baseUrl: 'http://127.0.0.1:12346/v1',
+      snapshot: () => ({ upstream_host: 'inference-api.nousresearch.com', upstream_requests_started: failureCalls }),
+      async close() {} }),
+    async fetchImpl() {
+      failureCalls += 1;
+      return { ok: failure.status >= 200 && failure.status < 300, status: failure.status, async text() { return failure.body; } };
+    },
+  });
+  equal(failureCalls, 1, 'failed direct API attempts are never retried');
+  equal(failureResult.ok, false, 'invalid or failed API responses cannot become learner replies');
+  ok(failure.expected.test(failureResult.error), 'direct API failure retains a stable failure reason');
+  ok(!JSON.stringify(failureResult).includes(explicitNousApiKey), 'direct API failures do not retain provider keys');
+}
+
+const cancelledDirect = new AbortController();
+cancelledDirect.abort(new Error('synthetic cancellation'));
+let cancelledDirectCalls = 0;
+const cancelledDirectResult = await hermesOnce('synthetic cancel prompt', 1000, {
+  env: { NOUS_API_KEY: explicitNousApiKey }, signal: cancelledDirect.signal,
+  upstreamBaseUrl: 'https://inference-api.nousresearch.com/v1',
+  startNousRequestMeter: async () => ({ baseUrl: 'http://127.0.0.1:12347/v1',
+    snapshot: () => ({ upstream_host: 'inference-api.nousresearch.com', upstream_requests_started: cancelledDirectCalls }),
+    async close() {} }),
+  async fetchImpl(_url, options) { cancelledDirectCalls += 1; throw options.signal.reason; },
+});
+equal(cancelledDirectCalls, 1, 'cancelled direct attempt is not replayed');
+equal(cancelledDirectResult.ok, false, 'cancellation does not become a learner reply');
+ok(!JSON.stringify(cancelledDirectResult).includes(explicitNousApiKey), 'cancelled direct attempt does not retain provider keys');
 await assert.rejects(startNousRequestMeter({ upstreamBaseUrl, apiKey: explicitNousApiKey, allowInsecureLoopbackUpstream: true }), /approved HTTPS inference host/);
 checks += 1;
 await assert.rejects(startNousRequestMeter({ upstreamBaseUrl: 'https://inference-api.nousresearch.com/v1', apiKey: 'bad key' }), /non-empty single-line string/);
@@ -263,7 +328,7 @@ assert.throws(() => resolveLessonOutputPath({
 }), /cannot overwrite its authorization or claim ledger/);
 checks += 1;
 
-function successfulFetch({ wrongModel = false, configuration = null } = {}) {
+function successfulFetch({ wrongModel = false, configuration = null, allLitButOpen = false, neverComplete = false } = {}) {
   const calls = [];
   const fn = async (url, options = {}) => {
     calls.push({ url, options, body: options.body ? JSON.parse(options.body) : null });
@@ -301,12 +366,16 @@ function successfulFetch({ wrongModel = false, configuration = null } = {}) {
     if (url.endsWith('/api/chat')) {
       const chatCount = calls.filter(call => call.url.endsWith('/api/chat')).length;
       if (chatCount === 1) return response(503, { error: 'temporary', recoverable: true });
+      if (allLitButOpen && chatCount === 2) return response(200, {
+        response: 'All concepts are lit, but the session remains open.', lit_count: 9, total_concepts: 9,
+        all_lit: true, session_complete: false, concept_states: { understands_strategy: 'LIT' }, active_step_id: null,
+      });
       return response(200, {
         response: 'That is enough for this injected check.',
         lit_count: 9,
         total_concepts: 9,
         all_lit: true,
-        session_complete: true,
+        session_complete: neverComplete ? undefined : true,
         concept_states: { understands_strategy: 'LIT' },
         active_step_id: null,
         pedagogy_source: 'cartridge',
@@ -539,6 +608,20 @@ try {
   ok(!JSON.stringify(interruptedSnapshot).includes('interrupted prompt'), 'interruption counters do not retain prompt text');
   ok(!JSON.stringify(interruptedSnapshot).includes('interrupted-secret'), 'interruption counters do not retain credentials');
 
+  const defaultAgentMeter = await startNousRequestMeter({ upstreamBaseUrl, allowInsecureLoopbackUpstream: true });
+  const defaultAgentResponse = await new Promise((resolveResponse, rejectResponse) => {
+    const request = httpRequest(`${defaultAgentMeter.baseUrl}/chat/completions`, {
+      method: 'POST', headers: { authorization: 'Bearer direct-http-secret', 'content-type': 'application/json' },
+    }, response => { response.resume(); response.once('end', () => resolveResponse(response.statusCode)); });
+    request.once('error', rejectResponse);
+    request.end(JSON.stringify({ model: HERMES_STUDENT_MODEL, messages: [{ role: 'user', content: 'synthetic default user-agent prompt' }] }));
+  });
+  equal(defaultAgentResponse, 503, 'missing client user-agent still reaches only the mock upstream');
+  equal(localInferenceRequests.at(-1).userAgent, 'node', 'meter supplies honest Node user-agent when the client omits it');
+  equal(localInferenceRequests.at(-1).authorization, 'Bearer direct-http-secret', 'default user-agent preserves authorization header');
+  equal(JSON.parse(localInferenceRequests.at(-1).body).model, HERMES_STUDENT_MODEL, 'default user-agent preserves exact model');
+  await defaultAgentMeter.close();
+
   const live = successfulFetch();
   const checkpoints = [];
   const outputPath = join(testRoot, 'lesson.json');
@@ -627,6 +710,30 @@ try {
   ok(checkpoints.some(snapshot => snapshot.checkpoint.stage === 'before:turn:1:chat:2'
     && snapshot.turns[0].chat_attempts[0].http_status === 503), '503 attempt is checkpointed before retry');
   ok(!readFileSync(outputPath, 'utf8').includes('secret-token-must-not-be-saved'), 'saved record contains no auth token');
+
+  const openUntilComplete = successfulFetch({ allLitButOpen: true });
+  const openUntilCompleteResult = await runLesson({
+    questionId: 's3q02', persona: 'normal', maxTurns: 3,
+    outputPath: join(testRoot, 'all-lit-session-open.json'),
+    baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+  }, { pin, expectedRuntimeSha256: RUNTIME, claimRunAuthorization, fetchImpl: openUntilComplete.fn,
+    hermesOnce: fakeHermes(exactLearner), retryDelay: async () => {} });
+  equal(openUntilCompleteResult.record.turns.length, 2, 'all-lit but explicitly open session continues until server completion');
+  equal(openUntilCompleteResult.record.turns[0].state_after.all_lit, true, 'open-session case retains all nine lit concepts');
+  equal(openUntilCompleteResult.record.turns[0].state_after.session_complete, false, 'all-lit status does not override explicit open session');
+  equal(openUntilCompleteResult.record.completed, true, 'authoritative later session completion is accepted');
+
+  const staysOpenAtCap = successfulFetch({ neverComplete: true });
+  const staysOpenAtCapResult = await runLesson({
+    questionId: 's3q02', persona: 'normal', maxTurns: MAX_HERMES_TURNS,
+    outputPath: join(testRoot, 'all-lit-session-open-at-cap.json'),
+    baseUrl: 'http://maestro.test', ollamaBaseUrl: 'http://ollama.test',
+  }, { pin, expectedRuntimeSha256: RUNTIME, claimRunAuthorization, fetchImpl: staysOpenAtCap.fn,
+    hermesOnce: fakeHermes(exactLearner), retryDelay: async () => {} });
+  equal(staysOpenAtCapResult.record.turns.length, MAX_HERMES_TURNS, 'open session continues to the existing fourteen-turn cap');
+  equal(staysOpenAtCapResult.record.state.lit_count, 9, 'turn cap preserves full graph counts');
+  equal(staysOpenAtCapResult.record.state.session_complete, false, 'missing server completion remains explicitly incomplete');
+  equal(staysOpenAtCapResult.record.completed, false, 'full graph counts cannot proxy session completion');
 
 for (const [index, errorText] of [
   [1, cliProviderErrorText],

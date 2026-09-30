@@ -1,0 +1,77 @@
+{
+  "task": {
+    "task_id": "R5-b4a6dd65-direct-one-lesson",
+    "title": "Prove actual lesson after reviewed CLI-to-capped-direct transport correction",
+    "requirement_ids": [
+      "R5"
+    ],
+    "requirement_version": "2026-09-30-user-one-before96",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Exact frozen b4a6dd65 runtime, modeldigest07ea59..., 14turncap, freeisolatedHermesstudent, actualStudent responseplane and authenticatedsame-sessionTutor export.",
+      "Independent teaching and truthful evidence review; provider failure never learner message or qualifiedlesson; no graphcounter-only acceptance.",
+      "Candidate source/runtime remains frozen; full96 proceeds only after actualpilotreview passes."
+    ],
+    "baseline_paths": [
+      "scripts/hermes-lesson.mjs",
+      "scripts/hermes-config.mjs",
+      "scripts/nous-request-meter.mjs"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission",
+      "data/benchmarks"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "hermes-lesson-runner"
+      ],
+      "allowed_providers": [
+        "Hermes upstage/solar-pro4:free + MAESTRO gemma4:e2b-it-qat"
+      ],
+      "data_scope": "synthetic-only",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_elapsed_ms": 600000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "locale": "en",
+      "expected_runtime_sha256": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
+    },
+    "expected_evidence": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/direct-pilot-result.json"
+    ],
+    "review_policy": {
+      "criteria_version": "R5-real-pilot-20260930",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Retain first demonstrated failure, stop full96 and independently review; no blind retry or frozen source change.",
+    "resume_point": "Exact direct API source and resource admission15a19032; prior two CLI repair failures closed, not retried. Same public prompts/freemodel/hard14turn oneupstream each. Measure remote usage; aggregate local+remote model calls unknown."
+  },
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  }
+}

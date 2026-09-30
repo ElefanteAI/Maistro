@@ -1,0 +1,27 @@
+{
+  "schema": "maestro.independent-direct-api-source-review.v1",
+  "reviewed_at": "2026-09-30T21:23:59.0315885Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "BLOCKED_NARROW_RESPONSE_IDENTITY_AND_COMPLETENESS",
+  "config_sha256": "80ced011e605947a989ad5be719fa07ae71687ef0a17e52adf8baf493a1598d8",
+  "meter_sha256": "fffa6368bbfe7594aafb5766ea8c44f4b2f5c643597e411845e23ee3cdddeb56",
+  "verifier_sha256": "c5bfe9121fe18f8d32fe9744d58ed1aff43f421b58d4d9a63fef210d3f82e2d9",
+  "passed_source_checks": [
+    "Exact complete prompt sent without shortening",
+    "Required nonpersonal tags array",
+    "No tools, retries or SDK probes; one-request meter",
+    "Private key isolated/redacted and HTTPS authorized host",
+    "Non-200, malformed, empty, explicit refusal, length and tool-call responses fail",
+    "Positive reported cost fails",
+    "Timeout/abort signal covers native fetch and full body read",
+    "Truthful transport and no false CLI command"
+  ],
+  "blockers": [
+    "Returned payload.model is neither validated against requested exact model nor recorded",
+    "Only length/tool_calls are rejected; missing or content_filter finish reason can be treated as completed plain reply"
+  ],
+  "minimal_correction": "Within existing direct response handler require exact returned model and finish_reason stop, record returned model, and retain unknown accounting as unqualified.",
+  "retained_unit_result": "191/191 reported PASS, zero providers; does not establish these absent response guards",
+  "acceptance_boundary": "Source admission pending narrow response guard correction. No actual lesson/96/R4 acceptance.",
+  "method": "Read-only final source/hash/check-artifact review; no providers/tests/source edits"
+}

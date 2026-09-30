@@ -1,0 +1,59 @@
+{
+  "schema": "maestro.independent-actual-lesson-review.v1",
+  "reviewed_at": "2026-09-30T21:41:08.7404718Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "FAIL",
+  "admit_96": false,
+  "transcript": "data/benchmarks/lessons/s3q02_challenger_2026-09-30T21-33-44-472Z.json",
+  "transcript_sha256": "f3f98b0791f24fadc33759918af07b30ca56f021b046a15293f181b361cd7ede",
+  "tutor_export": "direct-pilot2-tutor-export.json",
+  "tutor_export_sha256": "3484426c8a2ac4cba107f5c75efc83d04b26349d0645ec3f3135789eb0269009",
+  "result_sha256": "5ae4e2cfac331d4fceb58ff2267d644c0a4cdb5a0d224b9875138d0950bf4967",
+  "runtime": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+  "session_id": "hermes-s3q02-challenger-1790804024481",
+  "runner_lesson_sha256": "44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b",
+  "runner_config_sha256": "623a990ecd515e3563cb05d545f1fadb1b7452c41da604637ab0dfb7bd69cdeb",
+  "review_criteria": [
+    "Source-correct mathematics",
+    "Valid alternative work credited",
+    "Actual learner concern addressed, not graph-counter completion",
+    "Tutor chronology and delivery versus understanding truthful",
+    "No unsupported method/mastery or hypothetical-error attribution",
+    "Exact runtime/artifact identity and measured usage"
+  ],
+  "findings": [
+    {
+      "severity": "critical",
+      "finding": "Tutor states 2AB=2*(4x)*(-2)=-16x is directly an x^3 contribution. Factors come from different binomials; degree-one -16x is not the claimed cubic term. Correct separate row is -8x*(9x^2-12x+4)=-72x^3+96x^2-32x, already shown at turn9.",
+      "turn": 10,
+      "owner": "Frozen visible tutoring"
+    },
+    {
+      "severity": "critical",
+      "finding": "Repeated claims that separate expansion exposes an error earlier do not answer the repeated comparison request and conflict with turn1 explanation that neither route automatically catches sign errors. Actual concern remains open.",
+      "turns": "4-10",
+      "owner": "Frozen visible tutoring"
+    },
+    {
+      "severity": "critical",
+      "finding": "refreshSummary sets completed via session_complete OR all_lit OR lit count. Runner stops at10 and reports completed despite authoritative Student/Tutor session_complete=false and open_concern_pending=true.",
+      "owner": "scripts/hermes-lesson.mjs:74-80,553"
+    },
+    {
+      "severity": "material",
+      "finding": "Demonstrated labels assign separate-route authored steps to turns3/10 although learner supplied the alternative trinomial square and discussed tutor-provided hypothetical rows. independence_unassessed does not establish those method-specific observations.",
+      "owner": "Tutor projection"
+    }
+  ],
+  "positive_observations": [
+    "Learner correct alternative expansion and B at turn3",
+    "Initial route identity/evaluation guidance correct",
+    "Tutor preserves unresolved concern, reports understanding unconfirmed and no observed_math_errors",
+    "Transport succeeds10exact-model requests,17008external tokens,measuredcost0; aggregate local count unknown"
+  ],
+  "learner_hypothetical_note": "Wrong speculative product expressions and turn10 -3x hypothetical are not independently adopted errors. Replacing -8x with +8x would change original -11x coefficient to +5x, not -3x; do not label a named observed misconception.",
+  "minimum_runner_correction": "When explicit session_complete exists it must govern completion; preserve graph counters and14turn cap. This is runner truth correction only and cannot repair frozen tutoring mathematics.",
+  "stop_decision": "Block96 and preserve actual failure. Frozen product teaching requires separate owner intervention before requalification; do not rerun to obtain a preferred completion.",
+  "acceptance_boundary": "Transport capability PASS; actual lesson qualification FAIL. Prior scoped save/reopen and150sample/core proof unchanged; no R4/release acceptance.",
+  "method": "Read-only entire chronological Student/Tutor transcript and authenticated export review, plus focused completion-source trace; no code/tests/provider calls"
+}

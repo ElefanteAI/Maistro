@@ -265,10 +265,11 @@ export async function startNousRequestMeter({
     const transport = upstream.protocol === 'https:' ? https : http;
     const path = `${upstream.pathname.replace(/\/$/, '')}${INFERENCE_PATH}`;
     const headers = {};
-    for (const name of ['authorization', 'content-type', 'accept']) {
+    for (const name of ['authorization', 'content-type', 'accept', 'user-agent']) {
       const value = request.headers[name];
       if (value != null) headers[name] = value;
     }
+    headers['user-agent'] ||= 'node';
     if (apiKey !== undefined) headers.authorization = `Bearer ${apiKey}`;
     headers.host = upstream.host;
     headers['content-length'] = String(body.length);

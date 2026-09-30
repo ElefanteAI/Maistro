@@ -1,0 +1,25 @@
+{
+  "schema": "maestro.independent-direct-api-header-review.v1",
+  "reviewed_at": "2026-09-30T21:32:27.7760399Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "PASS_SOURCE_ADMIT_ONE_DIRECT_PILOT2",
+  "meter_sha256": "9266de7705808ef24c8348ec52cede3b59952a5216b2646e987b54e1ccf575a7",
+  "config_sha256": "623a990ecd515e3563cb05d545f1fadb1b7452c41da604637ab0dfb7bd69cdeb",
+  "causal_evidence": [
+    "meter-denial-diagnostic.json: same successful body/key through existing HTTPS client yields403 HTML denial",
+    "meter-user-agent-comparison.json: adding only honest Node user-agent yields200,58tokens,cost0"
+  ],
+  "source_change": "Forward existing user-agent header in narrow header list; fall back to honest node client label. No browser impersonation or access-control challenge evasion.",
+  "preserved_controls": [
+    "Exact HTTPS host/model and returned-model/stop/known-zero-cost guards",
+    "Private key isolation/redaction",
+    "Exact full persona/public prompt and nonpersonal user tag",
+    "One request per turn; no retries/tools/SDK probes/fallback",
+    "Timeout/cancellation and truthful direct transport evidence"
+  ],
+  "retained_check": "213/213 local checks reported PASS; zero provider calls",
+  "pilot_limits": "600000ms/$0,14turns,one external request per turn; global authorization unchanged; measured remote usage, aggregate calls unknown",
+  "stop_rule": "If this second actual direct pilot fails, stop this approach and retain/escalate its evidence; no further same repair loop.",
+  "acceptance_boundary": "Source PASS only; real direct pilot2 must pass independently before96. Frozen product b4a6dd65 and qualification criteria unchanged.",
+  "method": "Read-only source/hash and paired evidence inspection; no tests/providers/source edits"
+}

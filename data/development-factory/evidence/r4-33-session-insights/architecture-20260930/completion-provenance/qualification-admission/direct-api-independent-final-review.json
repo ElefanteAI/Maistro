@@ -1,0 +1,35 @@
+{
+  "schema": "maestro.independent-direct-api-source-review.v1",
+  "reviewed_at": "2026-09-30T21:26:07.5903958Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "PASS_SOURCE_AND_RESOURCE_PILOT_ADMISSION",
+  "config_sha256": "623a990ecd515e3563cb05d545f1fadb1b7452c41da604637ab0dfb7bd69cdeb",
+  "meter_sha256": "fffa6368bbfe7594aafb5766ea8c44f4b2f5c643597e411845e23ee3cdddeb56",
+  "verifier_sha256": "b7b56d9c9f8cb0d970811c128ae4883e707fb9ce7932a957ebf9ba99cf6bc4c4",
+  "prior_response_blockers": "CLOSED: exact returned model recorded/required; stop finish required",
+  "source_guards": [
+    "Full constructed learner prompt forwarded exactly",
+    "Required nonpersonal user tags",
+    "One metered request, no tools/probes/retries/fallback",
+    "Private key isolation and redaction with approved HTTPS host",
+    "Non-200/malformed/empty/refusal/truncated/filtered/wrong-model replies fail",
+    "Parsed cost must equal zero; missing/unknown/positive cost fails",
+    "Native-fetch abort/timeout covers full body read; meter closes",
+    "Truthful direct transport, provider model/http/usage provenance"
+  ],
+  "retained_unit_result": "208/208 reported PASS, zero provider/model calls",
+  "resource_admission": {
+    "max_cost_usd": 0,
+    "measurement": "Remote requests and API-reported tokens/cost separate; aggregate local+remote count unknown",
+    "provider_calls": null,
+    "max_elapsed_ms": 600000,
+    "hard_turn_cap": 14,
+    "unknown_outcome_rule": "Every started external request must be accounted for before total cost zero or qualification; unaccounted outcomes stay unknown",
+    "global_authorization_request_cap": 1344,
+    "rationale": "Measurable task limits preserve existing hard authorization caps; no artificial aggregate provider-call claim or instrumentation/policy change",
+    "external_requests_per_turn": 1
+  },
+  "product_runtime": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+  "acceptance_boundary": "Admit one actual bounded pilot under fresh effective-harness authorization; pilot and 96-case qualification require independent actual evidence review",
+  "method": "Read-only final source/hash/check artifact review; no providers/tests/source edits"
+}

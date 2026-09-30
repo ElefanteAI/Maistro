@@ -1,0 +1,26 @@
+{
+  "schema": "maestro.independent-runner-design-review.v1",
+  "reviewed_at": "2026-09-30T21:16:57.0565428Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "ADMIT_BOUNDED_DIRECT_KEY_TRANSPORT_IMPLEMENTATION",
+  "evidence": [
+    "provider-denial-diagnostic.json: exact key/Solar/nonpersonal user tag returned 200",
+    "provider-tag-comparison.json: official Hermes tags lacked required user tag and returned 400",
+    "hermes-loopback-request-metadata.json: SDK auxiliary response-format POST precedes actual student POST"
+  ],
+  "causal_boundary": "Installed SDK multi-request/tag protocol conflicts with the existing one-upstream-request learner-turn contract. Earlier 403 is not fully attributable to tags alone.",
+  "design": "Only supplied API-key branch of maintained hermesOnce sends its full already-constructed public/persona learner prompt directly once through existing meter to exact Nous model; no-key CLI branch unchanged.",
+  "required_invariants": [
+    "Approved HTTPS host and exact Solar free model",
+    "Nonpersonal user tag, no learner identifier",
+    "Same complete public problem/options/history/persona prompt and private-data exclusions",
+    "One request, no retries/fallback/tools/SDK auxiliary calls",
+    "Same per-lesson turn/time/budget and independent review criteria",
+    "Private key handling/redaction, measured provider usage",
+    "Explicit direct_api transport metadata; never claim installed CLI execution",
+    "New authorization bound to actual effective harness hashes"
+  ],
+  "permission_assessment": "Simulator contract requires the approved Nous/Solar synthetic student and maintained runner; CLI discovery does not prescribe exclusive transport. Latest user authorizes evidence-supported different strategy without qualification-policy changes.",
+  "acceptance_boundary": "Design admission only. A bounded real pilot must pass independently before 96 cases. Provider diagnostics are not lesson qualification.",
+  "method": "Read-only retained evidence and simulator contract inspection; no provider calls/tests/source changes"
+}
