@@ -3,7 +3,7 @@
 > **Question answered:** What is the latest verified delivery state, what is retained, and what is stopped?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-09-30, following the user's **STOP NOW, document everything, then update GitHub** instruction. Development and qualification are stopped. The final Windows-English goal is unchanged. **Maestro is not ready for delivery; 0 of 96 lessons are qualified.**
+> **Updated:** 2026-09-30, following the user's explicit resume for **SEC3 Q2 only, version7.0.0**. Bank-wide qualification remains stopped. The final Windows-English goal is unchanged. **Maestro is not ready for delivery; 0 of 96 lessons are qualified.**
 
 ## Delivery contract
 
@@ -15,7 +15,12 @@
 
 ## Current instruction and execution state
 
-- **STOPPED:** No implementation, qualification, provider calls, new repair or architecture work is active. Documentation/GitHub synchronization is the only current task. Do not resume automatically from this checkpoint.
+- **Q2 V7 REPAIR LOOP STOPPED — independently reviewed FAIL:** User resumes only s3q02. Isolated .q2-v7 starts from saved4cecbfc; primary dirty work, original b4 freeze and latest9de failed evidence are preserved. Source originals verify expression/choices/B; Q2 cartridge was6.10.0, app6.12.0.
+- One correction separates the connected official solution, independent typed mathematical observations and method-neutral result/choice completion. No topic-word credit, false first-square credit, new parser, method enumeration or factory redesign. Luna owns bounded runtime wiring; independent GPT-6.1 Sol reviews consequential evidence.
+- Draft7.0.0 runtime17719a0056e9a1def3154e18e8764d842ed98d9e08e959f1d8fb1281a965a254 is UNQUALIFIED. Stopping matrix32/33PASS; correct historical prefix can hide wrong stated final polynomial and falsely complete. After two coherent corrections, edits/actualjourney stopped for independent causal escalation. Source/bilingual/Tutorbrief checks pass; no product teaching pass claimed. [Iteration evidence](../../data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/iteration.json) records failure, hypothesis, scope, checks and resource limit.
+
+
+- **PRIOR RUN STOPPED:** The earlier9de run and96 campaign remain stopped; their services/workers ended. The newer Q2-only user direction grants the bounded work above, not a bank-wide restart.
 - Both existing workers have completed; no worker or lesson is running. Agent-owned qualification services on ports3033/PID14176 and3034/PID12328 were positively identified and stopped. Installed Maestro was not stopped, replaced or changed.
 - The original frozen candidate, primary dirty worktree, working free transport, accepted scoped evidence and all failures are retained. No project reset, release publication, tag rewrite or main-branch merge occurred.
 - Retained authorization manifests may still contain ACTIVE from the captured run. The latest user STOP supersedes them; they grant no permission to run further calls now. Closed historical external development authorization stays closed.
@@ -89,13 +94,16 @@ All latest detailed evidence is under data/development-factory/evidence/r4-33-se
 
 ## Resume checkpoint
 
-- **Task:** STOPPED_AT_USER_REQUEST. Documentation and GitHub synchronization only; no implementation, inference or qualification until the user resumes.
+- **Task:** R3/R4-Q2-V7-ONE-QUESTION; inspect .q2-v7, the exact cartridge and iteration evidence. Use the retained32/33matrix and independent escalation decision. Historical result selection skips terminal-result checking; one complete-witness owner is the reviewed next design. No third patch or actual journey has run. Do not repeat general discovery or old failed repairs. The stopped-run details below retain their original evidence limits.
+
+
+- **Prior task:** STOPPED_AT_USER_REQUEST; closed by documented GitHub recovery4cecbfc. Superseded as an active instruction only by the Q2-only scope above.
 - **Baseline:** Primary HEAD2679bcaf35cce89d7776e19570163e4b47f336d2 and dirty work preserved; original frozen source2381a6c/runtimeb4a6dd65 unchanged; isolated latest runtime9de00654 is unqualified. Installed Maestro is separate.
 - **Evidence:** Latest14-turn transcript SHA1f7ecf237e333b0bcb9fa6d280bdf885ea9cb23ccca08ec26d80ceb7e71d5130, Tutor SHA5176a7138c08e3847facbd80ba745791c8b023f4b527c28a91a1a64a07be0cd8, independent actualFAIL SHAe6cb5397e0a01b32a994c052cae7a4954cc7569a1fa9e06151094808a7034753. See user-stopped-checkpoint.json for full identities/resources/limits.
 - **Decisions:** Preserve actual progress/help chronology, separate verified outcomes and unconfirmed methods. Source/static admission does not establish product success. Do not repeat unchanged handoffs, closed repairs, parser/fixture/factory redesign or weaken acceptance. Engineering owns future technical decisions; no interface-design request to the user.
 - **Blockers:** No genuine concern resolution; pending concern classified chat escapes constrained delivery; false equality uncorrected; turn8 receipt later absent with rejection predicate UNPROVEN; successful new visible restart/reopen UNVERIFIED.0/96qualified. Signing/pristine Windows architecture resources remain separate dependencies.
-- **Resources:** Latestpilot184710ms/14externalrequests/29129reportedtokens/$0reported external cost. Account snapshot71%used/29%remaining,$0credit balance. Aggregate local/development tokens unknown; no new capacity used.
-- **Next action:** Finish requested documentation/GitHub synchronization and remain stopped. If the user later resumes, reconcile this checkpoint with actual source/ledger once; isolate the proven continuing-concern/relevance boundary and capture receipt rejection before another bounded change. Actual independent concern-resolving lesson and durable visible proof must precede96.
+- **Resources:** Latestpilot184710ms/14externalrequests/29129reportedtokens/$0reported external cost. $$0provider cost and0provider calls forQ2; latestaccount72%used/28%remaining,$0credit balance. Aggregate local/development tokens unknown; no new capacity used.
+- **Next action:** Independent review identifies a complete-witness scope error: use one owner for current/history admission and persistence revalidation, with existing terminal-result checking. The two-correction loop remains stopped; no third patch using the failed strategy. Actual Student/Tutor/restart/reopen remains blocked until the stopping matrix passes. Preserve0/96until actual admission. Receipt and unresolved-concern limits from9de remain open; no wider qualification or factory campaign.
 - **Invalidation:** b4 scoped provenance journey and150 proof remain valid for b4. New9de has no150/96 acceptance. Static UI checks, mocks, emitted completion events and invalid404resume attempts cannot qualify an actual journey or demonstrate a persistence defect.
 
 **Recovery:** Existing private branch codex/windows-english-delivery-assessment; pre-stop corrected source checkpoint01d274af3329837581e31674d34942b409906905. Final documentation/evidence update is identified by the GitHub ref and user-stop receipt, not a release tag. main is unchanged. Remaining final delivery includes96, exact-candidate150whereinvalidated, native/browser proof, signed/pristine x64/ARM64 and verified delivery package.

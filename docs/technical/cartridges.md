@@ -395,6 +395,14 @@ The same checked positions supply current-task coverage and conservative remaini
 source context; neither creates mastery. This bounded grammar is not general
 natural-language understanding or proof of live teaching quality.
 
+### Q2 V7 pilot: reference teaching and mathematical observations
+
+The opt-in `solution_path_bindings` object maps existing concept IDs to unique, in-range `solution_path` indices. Path entries remain bilingual pairs. The teaching catalog and Tutor brief consume the bound source explanation; supplying it creates no learner evidence. Unbound legacy cartridges retain their behavior.
+
+A route may opt into `proof_contract: "expanded_result_and_choice"`. It declares one source-equivalent expanded result and requires an independently adopted matching multiple-choice answer. It does not assert which method was used or require unused method observations. Legacy routes retain their expanded-square intermediate and expanded-result requirements. Receipt source/proof identity and original completion provenance remain mandatory.
+
+SEC3 Q2 is the only V7 pilot cartridge. The two individual squares and the product of the original binomials are distinct observations with mathematical validators. Reference order supplies teaching organization, not prerequisites. The pilot remains unqualified until actual teaching and persistence checks pass.
+
 ### Unified evidence declarations
 
 ```json

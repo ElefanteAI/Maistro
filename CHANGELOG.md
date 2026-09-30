@@ -15,6 +15,10 @@ Versioning: [Semantic Versioning](https://semver.org/) — `X.Y.Z`
 
 ## [Unreleased]
 
+## [7.0.0] — 2026-09-30
+
+- Begin the user-authorized SEC3 Q2-only cartridge redesign: preserve the source worked derivation, separate mathematical observations from teaching order, and introduce opt-in source bindings and method-neutral expanded-result completion. This is an unqualified development candidate; no Windows release or bank-wide migration is claimed.
+
 ## [6.12.0] — 2026-09-27
 
 - Replace permanent Astra/ultra development coordination with Sol/medium, Luna workers/reviewers, Sol specialists and a bounded Astra/high advisor. Document Hermes/JEV offloading and explicit model selection; provider/data restrictions and release gates remain unchanged.

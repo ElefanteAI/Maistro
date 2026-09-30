@@ -1,0 +1,216 @@
+{
+  "schema": "maestro.q2-v7-focused-observations.v1",
+  "at": "2026-09-30T23:25:44.289Z",
+  "checks": [
+    {
+      "name": "strict_compilation",
+      "pass": true,
+      "observed": null
+    },
+    {
+      "name": "topic_words",
+      "pass": true,
+      "observed": {
+        "message": "first; square it; x³ terms",
+        "lit_proposals": []
+      }
+    },
+    {
+      "name": "first_square",
+      "pass": true,
+      "observed": {
+        "message": "(4x-1)^2 = 16x^2-8x+1",
+        "lit_proposals": [
+          "expands_first_square"
+        ]
+      }
+    },
+    {
+      "name": "second_before_first",
+      "pass": true,
+      "observed": {
+        "message": "(3x-2)^2 = 9x^2-12x+4",
+        "lit_proposals": [
+          "expands_second_square"
+        ]
+      }
+    },
+    {
+      "name": "alternative_product",
+      "pass": true,
+      "observed": {
+        "message": "(4x-1)(3x-2) = 12x^2-11x+2",
+        "lit_proposals": [
+          "binomial_product"
+        ]
+      }
+    },
+    {
+      "name": "equivalent_notation",
+      "pass": true,
+      "observed": {
+        "message": "(4x − 1)² = 1 + 16x² − 8x",
+        "lit_proposals": [
+          "expands_first_square"
+        ]
+      }
+    },
+    {
+      "name": "quoted_work",
+      "pass": true,
+      "observed": {
+        "message": "My tutor said \"(4x-1)^2 = 16x^2-8x+1\".",
+        "lit_proposals": []
+      }
+    },
+    {
+      "name": "hypothetical_work",
+      "pass": false,
+      "observed": {
+        "message": "If (4x-1)^2 = 16x^2-8x+1, then maybe I can continue.",
+        "lit_proposals": [
+          "expands_first_square"
+        ]
+      }
+    },
+    {
+      "name": "unsupported_syntax",
+      "pass": true,
+      "observed": {
+        "message": "The result is mystery(x).",
+        "lit_proposals": []
+      }
+    },
+    {
+      "name": "direct_whole_and_choice",
+      "pass": true,
+      "observed": {
+        "receipt": true,
+        "witnesses": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "later_intermediate_preserves_receipt",
+      "pass": false,
+      "observed": {
+        "initial": true
+      }
+    },
+    {
+      "name": "later_quote_preserves_receipt",
+      "pass": false,
+      "observed": null
+    },
+    {
+      "name": "two_turn_no_restatement",
+      "pass": true,
+      "observed": {
+        "receipt": true,
+        "witnesses": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "wrong_quartic",
+      "pass": true,
+      "observed": {
+        "receipt": false
+      }
+    },
+    {
+      "name": "substitution_only",
+      "pass": true,
+      "observed": {
+        "receipt": false
+      }
+    },
+    {
+      "name": "copied_whole",
+      "pass": true,
+      "observed": {
+        "receipt": false
+      }
+    },
+    {
+      "name": "quoted_whole",
+      "pass": true,
+      "observed": {
+        "receipt": false
+      }
+    },
+    {
+      "name": "hypothetical_whole",
+      "pass": true,
+      "observed": {
+        "receipt": false
+      }
+    },
+    {
+      "name": "unsupported_whole",
+      "pass": true,
+      "observed": {
+        "receipt": false
+      }
+    },
+    {
+      "name": "retained_false_equality",
+      "pass": true,
+      "observed": {
+        "errors": [
+          "ffe291fe1338d24b3c7b3f8cd9bd827450df863e7eaf452cafe37dfbd7c26c70"
+        ],
+        "claims": [
+          {
+            "role": "adopted",
+            "ownership": "whole_result",
+            "assessment": "contradicted",
+            "syntax": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unequal_exponents",
+      "pass": true,
+      "observed": {
+        "errors": [
+          "6a202d1ee26f39f71d66cd0aacac47fbf5b54c413d198817beb7389cbcfabe4c"
+        ],
+        "claims": [
+          {
+            "role": "adopted",
+            "ownership": "whole_result",
+            "assessment": "contradicted",
+            "syntax": "supported"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unsupported_assessment",
+      "pass": true,
+      "observed": {
+        "errors": [],
+        "claims": [
+          {
+            "role": "adopted",
+            "ownership": "whole_result",
+            "assessment": "unknown",
+            "syntax": "unsupported"
+          }
+        ]
+      }
+    }
+  ],
+  "elapsed_ms": 175,
+  "pass": false,
+  "failed": [
+    "hypothetical_work",
+    "later_intermediate_preserves_receipt",
+    "later_quote_preserves_receipt"
+  ],
+  "cartridge_sha256": "9c1af13ba7859d4d407c15f3d3a84d4a2303e2fc4b8cdb1353446a1b0578c19a"
+}

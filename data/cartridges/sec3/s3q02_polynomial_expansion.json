@@ -1,5 +1,5 @@
 {
-  "cartridge_version": "6.10.0",
+  "cartridge_version": "7.0.0",
   "teaching_delivery": "authored_selection",
   "question_id": "s3q02",
   "question_type": "algebra",
@@ -12,24 +12,17 @@
     "fr": "2. L'expression algébrique suivante est donnée :\n\n$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n\nLaquelle des expressions suivantes est équivalente à l'expression donnée ?\n\nA) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\nB) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\nC) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\nD) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$"
   },
   "strategy_overview": {
-    "en": "Either expand each squared binomial, multiply the resulting trinomials and collect like terms, or multiply the original binomials first and square that product using a²b² = (ab)². Follow the learner's valid route; neither order is compulsory.",
-    "fr": "Développe chaque binôme carré, multiplie les trinômes puis regroupe les termes semblables, ou multiplie d’abord les binômes initiaux et élève leur produit au carré avec a²b² = (ab)². Suis la méthode valide de l’élève; aucun ordre n’est obligatoire."
+    "en": "The booklet rewrites a square as a repeated product, distributes each bracket, multiplies the resulting polynomials and combines like terms. Use that connected explanation to address the learner’s current need. Assess what the learner actually states; the written order is not a list of required demonstrations. Preserve valid intermediate or alternative work without crediting operations the learner did not demonstrate.",
+    "fr": "Le livret réécrit un carré comme un produit répété, distribue chaque parenthèse, multiplie les polynômes obtenus et regroupe les termes semblables. Utilise cette explication suivie selon le besoin actuel de l’élève. Évalue ce que l’élève énonce réellement; l’ordre écrit n’est pas une liste de démonstrations obligatoires. Conserve les étapes intermédiaires et les autres méthodes valides sans attribuer des opérations non démontrées."
   },
   "final_answer": "B",
   "solution_routes": [
     {
-      "id": "product_then_square",
+      "id": "verified_expansion",
+      "proof_contract": "expanded_result_and_choice",
       "label": {
-        "en": "Multiply the binomials, then square",
-        "fr": "Multiplier les binômes, puis élever au carré"
-      },
-      "completion_explanation": {
-        "en": "Your alternative method is valid, and your expanded result matches your choice. Multiplying the binomials first and then squaring works because a²b² = (ab)². Expanding each square first is another valid organization, not an inherently safer one: the two routes expose different intermediate terms, but neither automatically catches a sign error. For this expression, choose the route whose products you can track most reliably. This problem is solved.",
-        "fr": "Ta méthode alternative est valide et ton développement correspond à ton choix. Multiplier les binômes puis élever le produit au carré fonctionne parce que a²b² = (ab)². Développer chaque carré d’abord est une autre organisation, pas une méthode intrinsèquement plus sûre : les deux voies font apparaître des termes intermédiaires différents, mais aucune ne détecte automatiquement une erreur de signe. Pour cette expression, choisis la méthode dont tu peux suivre les produits le plus sûrement. Le problème est résolu."
-      },
-      "teaching_explanation": {
-        "en": "U²V² = (UV)² for any real-valued expressions U and V because both equal U·U·V·V. It works here because both complete factors have exponent 2; it does not turn U²V³ into (UV)². Expanding separately is not inherently better: the trinomial square uses three squares plus three doubled cross-products, versus nine products. Neither catches sign errors automatically. For a quick check without re-expanding, substitute x = 0 or 1 in both forms. A mismatch proves an error; one match is not proof.",
-        "fr": "U²V² = (UV)² pour deux expressions réelles U et V, car les deux valent U·U·V·V. Cela fonctionne ici parce que les deux facteurs complets ont l’exposant 2; cela ne transforme pas U²V³ en (UV)². Développer séparément n’est pas intrinsèquement mieux : le carré du trinôme utilise trois carrés et trois produits croisés doublés, contre neuf produits. Aucune méthode ne détecte automatiquement les erreurs de signe. Pour vérifier rapidement sans tout redévelopper, remplace x par 0 ou 1 dans les deux formes. Une différence prouve une erreur; une égalité ne constitue pas une preuve."
+        "en": "Verified expanded result and matching choice",
+        "fr": "Résultat développé vérifié et choix correspondant"
       },
       "source_expression": "(4*x-1)^2*(3*x-2)^2",
       "variables": [
@@ -42,59 +35,39 @@
           "variables": [
             "x"
           ],
-          "required_form": "expanded_square",
-          "teaching_prompt": {
-            "en": "Multiply the original binomials and keep their product inside the outer square.",
-            "fr": "Multiplie les binômes initiaux et conserve leur produit à l’intérieur du carré."
-          }
-        },
-        {
-          "type": "expression_equivalence",
-          "expected": "144*x^4-264*x^3+169*x^2-44*x+4",
-          "variables": [
-            "x"
-          ],
           "required_form": "expanded",
           "teaching_prompt": {
-            "en": "Continue from your squared trinomial. Square each of its three terms, then add twice each of the three paired products, keeping their signs. You do not need to expand the original binomials separately.",
-            "fr": "Pars du carré de ton trinôme. Élève chacun de ses trois termes au carré, puis ajoute le double de chacun des trois produits de deux termes, en conservant les signes. Tu n’as pas besoin de développer séparément les binômes initiaux."
+            "en": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?",
+            "fr": "Continue à partir de l’expression valide obtenue. Distribue tout produit restant, puis regroupe les termes de même degré en x. Quel polynôme complet obtiens-tu ?"
           }
         }
-      ]
+      ],
+      "completion_explanation": {
+        "en": "The expanded polynomial you stated is equivalent to the given expression and matches B. The result and choice are verified. The steps you did not show remain unassessed.",
+        "fr": "Le polynôme développé énoncé est équivalent à l’expression donnée et correspond à B. Le résultat et le choix sont vérifiés. Les étapes non présentées restent non évaluées."
+      }
     }
   ],
   "solution_path": [
     {
-      "en": "Step 1: Expand (4x − 1)² = (4x)² − 2(4x)(1) + 1² = 16x² − 8x + 1",
-      "fr": "Étape 1 : Développe (4x − 1)² = (4x)² − 2(4x)(1) + 1² = 16x² − 8x + 1"
+      "en": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+      "fr": "Élever au carré signifie multiplier toute la parenthèse par elle-même : (4x − 1)² = (4x − 1)(4x − 1). La distributivité donne 16x² − 4x − 4x + 1 = 16x² − 8x + 1. Les deux produits croisés expliquent le terme du milieu."
     },
     {
-      "en": "Step 2: Expand (3x − 2)² = (3x)² − 2(3x)(2) + 2² = 9x² − 12x + 4",
-      "fr": "Étape 2 : Développe (3x − 2)² = (3x)² − 2(3x)(2) + 2² = 9x² − 12x + 4"
+      "en": "Apply the same repeated-product meaning to the second square: (3x − 2)² = (3x − 2)(3x − 2) = 9x² − 6x − 6x + 4 = 9x² − 12x + 4. Substituting both expansions into the given expression produces (16x² − 8x + 1)(9x² − 12x + 4).",
+      "fr": "Applique le même sens de produit répété au second carré : (3x − 2)² = (3x − 2)(3x − 2) = 9x² − 6x − 6x + 4 = 9x² − 12x + 4. En remplaçant les deux carrés par leurs développements, on obtient (16x² − 8x + 1)(9x² − 12x + 4)."
     },
     {
-      "en": "Step 3: Multiply (16x² − 8x + 1)(9x² − 12x + 4)",
-      "fr": "Étape 3 : Multiplie (16x² − 8x + 1)(9x² − 12x + 4)"
+      "en": "Now distribute every term of the first trinomial across the second: (16x² − 8x + 1)(9x² − 12x + 4) = 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. These nine products come from the three terms multiplied by the three terms.",
+      "fr": "Distribue ensuite chaque terme du premier trinôme sur le second : (16x² − 8x + 1)(9x² − 12x + 4) = 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Ces neuf produits proviennent des trois termes multipliés par les trois termes."
     },
     {
-      "en": "Step 4: 16x² × (9x² − 12x + 4) = 144x⁴ − 192x³ + 64x²",
-      "fr": "Étape 4 : 16x² × (9x² − 12x + 4) = 144x⁴ − 192x³ + 64x²"
+      "en": "Combine terms with the same power: the x³ coefficient is −192 − 72 = −264; the x² coefficient is 64 + 96 + 9 = 169; the x coefficient is −32 − 12 = −44. The result is 144x⁴ − 264x³ + 169x² − 44x + 4.",
+      "fr": "Regroupe les termes de même degré : le coefficient de x³ vaut −192 − 72 = −264; celui de x² vaut 64 + 96 + 9 = 169; celui de x vaut −32 − 12 = −44. Le résultat est 144x⁴ − 264x³ + 169x² − 44x + 4."
     },
     {
-      "en": "Step 5: −8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x",
-      "fr": "Étape 5 : −8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x"
-    },
-    {
-      "en": "Step 6: 1 × (9x² − 12x + 4) = 9x² − 12x + 4",
-      "fr": "Étape 6 : 1 × (9x² − 12x + 4) = 9x² − 12x + 4"
-    },
-    {
-      "en": "Step 7: Add all terms: 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4",
-      "fr": "Étape 7 : Additionne tous les termes : 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4"
-    },
-    {
-      "en": "Step 8: Simplify: 144x⁴ − 264x³ + 169x² − 44x + 4",
-      "fr": "Étape 8 : Simplifie : 144x⁴ − 264x³ + 169x² − 44x + 4"
+      "en": "Compare this polynomial with the original choices: all five coefficients match B.",
+      "fr": "Compare ce polynôme aux choix d’origine : les cinq coefficients correspondent à B."
     }
   ],
   "global_config": {
@@ -103,63 +76,83 @@
   },
   "conversation_anchors": {
     "intro_hook": {
-      "en": "Welcome! Here is the problem we're solving today:\n\n**The Expression**: (4x − 1)² × (3x − 2)²\n\n**The Goal**: Expand this fully and match to one of the options.\n\n**The Strategy**: Handle each square SEPARATELY first, then multiply the two results.\n\nLet's start: What is (4x − 1)² expanded?",
-      "fr": "Bienvenue ! Voici le problème que nous allons résoudre aujourd'hui :\n\n**L'expression** : (4x − 1)² × (3x − 2)²\n\n**L'objectif** : Développe cette expression complètement et trouve l'option correspondante.\n\n**La stratégie** : Traite chaque carré SÉPARÉMENT d'abord, puis multiplie les deux résultats.\n\nCommençons : Quel est le développement de (4x − 1)² ?"
+      "en": "We are looking for an equivalent polynomial. What mathematical work have you tried so far?",
+      "fr": "Nous cherchons un polynôme équivalent. Quel travail mathématique as-tu déjà essayé ?"
     },
     "novice_scaffold": {
       "opening": {
-        "en": "This looks complex, but we'll break it into small steps. Each squared binomial follows a simple pattern.",
-        "fr": "Ça semble complexe, mais nous allons le décomposer en petites étapes. Chaque binôme carré suit une formule simple."
+        "en": "The booklet starts with the meaning of a square.",
+        "fr": "Le livret commence par le sens d’un carré."
       },
       "first_question": {
-        "en": "**What is (a − b)²?**\nIs it a² − b²? Or a² − 2ab + b²? Or a² + b²?",
-        "fr": "**Qu'est-ce que (a − b)² ?**\nEst-ce a² − b² ? Ou a² − 2ab + b² ? Ou a² + b² ?"
+        "en": "How could you write a whole bracket squared as a repeated product?",
+        "fr": "Comment peux-tu écrire toute une parenthèse au carré comme un produit répété ?"
       },
       "options": {
-        "en": "Just pick the pattern. We'll apply it to (4x − 1)².",
-        "fr": "Choisis simplement la formule. Nous allons l'appliquer à (4x − 1)²."
+        "en": "You can start with either squared bracket.",
+        "fr": "Tu peux commencer par l’une ou l’autre des parenthèses au carré."
       }
     },
     "engagement_response": {
       "empathy": {
-        "en": "I hear you — multiplying two trinomials is tedious. There are a lot of terms to track.",
-        "fr": "Je comprends — multiplier deux trinômes est fastidieux. Il y a beaucoup de termes à suivre."
+        "en": "We can work on the part that is giving you trouble.",
+        "fr": "Nous pouvons travailler la partie qui te pose problème."
       },
       "why_it_matters": {
-        "en": "Polynomial expansion is the foundation for factoring, solving quadratics, and simplifying complex expressions. Getting comfortable with it now saves you massive time later.",
-        "fr": "Le développement polynomial est la base de la factorisation, de la résolution d'équations quadratiques et de la simplification d'expressions complexes. Te familiariser avec cette notion maintenant te fera gagner beaucoup de temps plus tard."
+        "en": "Distribution lets us compare expressions written in different forms.",
+        "fr": "La distributivité permet de comparer des expressions écrites sous différentes formes."
       },
       "choices": [
         {
-          "en": "**Skip and move on** — no judgment",
-          "fr": "**Passe à autre chose** — aucun jugement"
+          "en": "Pause this question",
+          "fr": "Faire une pause"
         },
         {
-          "en": "**Try ONE part** — just expand (4x − 1)² and I'll do the rest",
-          "fr": "**Essaie UNE partie** — développe seulement (4x − 1)² et je ferai le reste"
+          "en": "Work on one product",
+          "fr": "Travailler un produit"
         },
         {
-          "en": "**Just the answer** — but you'll miss the practice",
-          "fr": "**Seulement la réponse** — mais tu vas manquer la pratique"
+          "en": "Look at the meaning of a square",
+          "fr": "Revoir le sens d’un carré"
         }
       ]
     },
     "clarification_responses": {
       "square_binomial": {
         "en": "(a − b)² means (a − b)(a − b). Distributing gives a² − ab − ab + b² = a² − 2ab + b². The middle term is there because the two cross-products are both −ab; if one term is zero, those cross-products are zero.",
-        "fr": "(a − b)² signifie (a − b)(a − b). La distributivité donne a² − ab − ab + b² = a² − 2ab + b². Le terme du milieu apparaît parce que les deux produits croisés valent −ab; si un des termes vaut zéro, ces produits croisés valent zéro."
+        "fr": "(a − b)² signifie (a − b)(a − b). La distributivité donne a² − ab − ab + b² = a² − 2ab + b². Le terme du milieu apparaît parce que les deux produits croisés valent −ab; si un des termes vaut zéro, ces produits croisés valent zéro.",
+        "concept_id": "expands_first_square"
       },
       "foil": {
         "en": "FOIL stands for First, Outer, Inner, Last — multiply each pair of terms from the two brackets, then add.",
         "fr": "FOIL signifie First, Outer, Inner, Last (Premiers, Extérieurs, Intérieurs, Derniers) — multiplie chaque paire de termes des deux parenthèses, puis additionne."
       },
       "like_terms": {
-        "en": "Like terms have the same variable and exponent: 64x² + 96x² + 9x² are all x² terms and combine to 169x².",
-        "fr": "Les termes semblables ont la même variable et le même exposant : 64x² + 96x² + 9x² sont tous des termes en x² et se combinent pour donner 169x²."
+        "en": "Like terms have the same variables with the same exponents. Distribution produces the terms; combining like terms then adds their coefficients.",
+        "fr": "Les termes semblables ont les mêmes variables avec les mêmes exposants. La distributivité produit les termes; le regroupement des termes semblables additionne ensuite leurs coefficients."
       },
       "sign_errors": {
-        "en": "Yes. The product −8x × (−12x) is +96x² because a negative times a negative is positive. In that distribution, the three terms are −72x³ + 96x² − 32x.",
-        "fr": "Oui. Le produit −8x × (−12x) vaut +96x², car le produit de deux nombres négatifs est positif. Dans cette distribution, les trois termes sont −72x³ + 96x² − 32x."
+        "en": "A negative times a negative is positive. Keep each sign attached to its term before distributing; for example, (−a)(−b) = ab.",
+        "fr": "Le produit de deux nombres négatifs est positif. Garde chaque signe attaché à son terme avant de distribuer; par exemple, (−a)(−b) = ab."
+      },
+      "equal_powers": {
+        "en": "U²V² = U·U·V·V = (UV)(UV) = (UV)². This groups the same four factors; it does not say either U² or V² equals UV. Unequal exponents cannot be replaced by a common square in this way.",
+        "fr": "U²V² = U·U·V·V = (UV)(UV) = (UV)². Cela regroupe les mêmes quatre facteurs; cela ne signifie pas que U² ou V² égale UV. Des exposants différents ne peuvent pas être remplacés ainsi par un carré commun.",
+        "concept_id": "multiplies_binomials",
+        "trigger_phrases": {
+          "en": [
+            "multiply first",
+            "square the product",
+            "same exponent",
+            "equal powers"
+          ],
+          "fr": [
+            "multiplier d’abord",
+            "carré du produit",
+            "même exposant",
+            "exposants égaux"
+          ]
+        }
       }
     }
   },
@@ -183,116 +176,18 @@
       ]
     }
   },
-  "final_reflection": [
-    {
-      "en": "What pattern did you use to expand (4x − 1)²?",
-      "fr": "Quelle formule as-tu utilisée pour développer (4x − 1)² ?"
-    },
-    {
-      "en": "How many terms did you get when multiplying the two trinomials before combining?",
-      "fr": "Combien de termes as-tu obtenus en multipliant les deux trinômes avant de les regrouper ?"
-    },
-    {
-      "en": "What is the coefficient of x³ and how did you get it?",
-      "fr": "Quel est le coefficient de x³ et comment l'as-tu obtenu ?"
-    }
-  ],
   "concept_order": [
-    "understands_strategy",
     "expands_first_square",
     "expands_second_square",
-    "multiplies_trinomials",
-    "distributes_negative_term",
-    "distributes_constant_term",
-    "collects_x3_terms",
     "collects_like_terms",
-    "identifies_answer"
-  ],
-  "evidence_implications": [
-    {
-      "child": "expands_first_square",
-      "parent": "understands_strategy"
-    }
+    "identifies_answer",
+    "multiplies_binomials"
   ],
   "concepts": {
-    "understands_strategy": {
-      "description": {
-        "en": "recognizes a valid expansion strategy, either expanding the squares separately or multiplying the binomials first",
-        "fr": "reconnaît une stratégie de développement valide : développer les carrés séparément ou multiplier les binômes d’abord"
-      },
-      "evidence_keywords": {
-        "en": [
-          "expand",
-          "square",
-          "first",
-          "then multiply",
-          "FOIL",
-          "stages",
-          "separately",
-          "multiply the two trinomials",
-          "multiply these two trinomials",
-          "two trinomials",
-          "9 terms",
-          "terms before combining",
-          "x³ terms",
-          "x^3 terms",
-          "x² terms",
-          "x^2 terms"
-        ],
-        "fr": [
-          "développe",
-          "carré",
-          "d'abord",
-          "ensuite multiplier",
-          "double distributivité",
-          "étapes",
-          "séparément",
-          "multiplier les deux trinômes",
-          "multiplier ces deux trinômes",
-          "deux trinômes",
-          "9 termes",
-          "termes avant de regrouper",
-          "termes en x³",
-          "termes en x^3",
-          "termes en x²",
-          "termes en x^2"
-        ]
-      },
-      "depends_on": [],
-      "state": "BLOCKED",
-      "formula_explanation": {
-        "en": "(4x − 1)² × (3x − 2)² can be handled in two stages:\n1. Expand (4x − 1)² into a trinomial\n2. Expand (3x − 2)² into a trinomial\n3. Multiply the two trinomials",
-        "fr": "(4x − 1)² × (3x − 2)² peut être traité en deux étapes :\n1. Développe (4x − 1)² en un trinôme\n2. Développe (3x − 2)² en un trinôme\n3. Multiplie les deux trinômes"
-      },
-      "misconception_equations": [
-        {"key": "difference_of_squares", "source_expression": "(4x-1)^2", "wrong_expression": "16x^2-1", "variables": ["x"]},
-        {"key": "square_each_term", "source_expression": "(3x-2)^2", "wrong_expression": "9x^2-4", "variables": ["x"]},
-        {"key": "wrong_factors", "source_expression": "(4x-1)^2*(3x-2)^2", "wrong_expression": "(16x^2-1)*(9x^2-4)", "variables": ["x"], "match_wrong_side_only": true},
-        {"key": "difference_of_squares", "source_expression": "(a-b)^2", "wrong_expression": "a^2-b^2", "variables": ["a", "b"], "question_clarification": "square_binomial"}
-      ],
-      "misconceptions": {
-        "difference_of_squares": {
-          "en": "(a − b)² means (a − b)(a − b), not a² − b². Distributing gives a² − ab − ab + b² = a² − 2ab + b²: the two cross-products create the middle term. The different identity a² − b² = (a − b)(a + b) uses opposite signs, so its cross-products cancel.",
-          "fr": "(a − b)² signifie (a − b)(a − b), et non a² − b². La distributivité donne a² − ab − ab + b² = a² − 2ab + b² : les deux produits croisés créent le terme du milieu. L’autre identité a² − b² = (a − b)(a + b) utilise des signes opposés, donc ses produits croisés s’annulent."
-        },
-        "square_each_term": {
-          "en": "A binomial square is the repeated product of the whole two-term expression. Since (a − b)² = (a − b)(a − b), distribution gives two cross-products, −ab and −ab, so the middle term is −2ab. Each individual square is positive, but those cross-products remain and have their own signs.",
-          "fr": "Le carré d’un binôme est le produit répété de toute l’expression à deux termes. Comme (a − b)² = (a − b)(a − b), la distributivité donne deux produits croisés, −ab et −ab, donc le terme du milieu vaut −2ab. Chaque carré individuel est positif, mais ces produits croisés restent présents avec leurs propres signes."
-        },
-        "wrong_factors": {
-          "en": "Your multiplication is consistent for the factors you wrote, but those factors do not equal the original squared binomials. Expanding (4x − 1)² creates a −8x middle term, and (3x − 2)² creates a −12x middle term. Those missing terms explain why your product has no x³ or x terms. Correct the factors first; then compare the result with the choices.",
-          "fr": "Ta multiplication est cohérente pour les facteurs écrits, mais ces facteurs ne sont pas égaux aux binômes carrés de départ. Le développement de (4x − 1)² produit un terme central −8x, et celui de (3x − 2)² produit un terme central −12x. Ces termes manquants expliquent pourquoi ton produit ne contient ni terme en x³ ni terme en x. Corrige d’abord les facteurs, puis compare le résultat aux choix."
-        }
-      },
-      "recovery_scaffold": {
-        "en": "You can expand the two squares separately, or multiply the binomials first and square the product. Continue the route you have started; use distribution to obtain your next expression.",
-        "fr": "Tu peux développer les deux carrés séparément, ou multiplier les binômes puis élever leur produit au carré. Continue la méthode commencée et utilise la distributivité pour obtenir l’expression suivante."
-      }
-    },
     "expands_first_square": {
       "description": {
-        "en": "finds an expanded intermediate expression by expanding the first square or multiplying the two binomials",
-        "fr": "obtient une expression intermédiaire développée en développant le premier carré ou en multipliant les deux binômes"
+        "en": "states the expanded value of (4x − 1)²",
+        "fr": "énonce le développement de (4x − 1)²"
       },
       "evidence_validations": [
         {
@@ -302,7 +197,137 @@
             "x"
           ],
           "required_form": "expanded"
-        },
+        }
+      ],
+      "evidence_keywords": {
+        "en": [
+          "16*x^2-8*x+1"
+        ],
+        "fr": [
+          "16*x^2-8*x+1"
+        ]
+      },
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": {
+        "en": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+        "fr": "Élever au carré signifie multiplier toute la parenthèse par elle-même : (4x − 1)² = (4x − 1)(4x − 1). La distributivité donne 16x² − 4x − 4x + 1 = 16x² − 8x + 1. Les deux produits croisés expliquent le terme du milieu."
+      },
+      "recovery_scaffold": {
+        "en": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+        "fr": "Un carré est un produit répété de toute la parenthèse. Écris (4x − 1)(4x − 1) et distribue ses termes; quelle expression obtiens-tu ?"
+      }
+    },
+    "expands_second_square": {
+      "description": {
+        "en": "states the expanded value of (3x − 2)²",
+        "fr": "énonce le développement de (3x − 2)²"
+      },
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "9*x^2-12*x+4",
+          "variables": [
+            "x"
+          ],
+          "required_form": "expanded"
+        }
+      ],
+      "evidence_keywords": {
+        "en": [
+          "9*x^2-12*x+4"
+        ],
+        "fr": [
+          "9*x^2-12*x+4"
+        ]
+      },
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": {
+        "en": "The repeated product (3x − 2)(3x − 2) gives 9x² − 6x − 6x + 4 = 9x² − 12x + 4.",
+        "fr": "Le produit répété (3x − 2)(3x − 2) donne 9x² − 6x − 6x + 4 = 9x² − 12x + 4."
+      },
+      "recovery_scaffold": {
+        "en": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?",
+        "fr": "Écris la seconde parenthèse au carré comme un produit répété. Quels produits croisés apparaissent quand tu distribues ?"
+      }
+    },
+    "collects_like_terms": {
+      "description": {
+        "en": "states a fully expanded polynomial equivalent to the given whole expression",
+        "fr": "énonce un polynôme développé équivalent à toute l’expression donnée"
+      },
+      "evidence_validations": [
+        {
+          "type": "expression_equivalence",
+          "expected": "144*x^4-264*x^3+169*x^2-44*x+4",
+          "variables": [
+            "x"
+          ],
+          "required_form": "expanded"
+        }
+      ],
+      "evidence_keywords": {
+        "en": [
+          "144*x^4-264*x^3+169*x^2-44*x+4"
+        ],
+        "fr": [
+          "144*x^4-264*x^3+169*x^2-44*x+4"
+        ]
+      },
+      "depends_on": [],
+      "state": "BLOCKED",
+      "formula_explanation": {
+        "en": "Combine terms with the same power: the x³ coefficient is −192 − 72 = −264; the x² coefficient is 64 + 96 + 9 = 169; the x coefficient is −32 − 12 = −44. The result is 144x⁴ − 264x³ + 169x² − 44x + 4.",
+        "fr": "Regroupe les termes de même degré : le coefficient de x³ vaut −192 − 72 = −264; celui de x² vaut 64 + 96 + 9 = 169; celui de x vaut −32 − 12 = −44. Le résultat est 144x⁴ − 264x³ + 169x² − 44x + 4."
+      },
+      "recovery_scaffold": {
+        "en": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?",
+        "fr": "Continue à partir de l’expression valide obtenue. Distribue tout produit restant, puis regroupe les termes de même degré en x. Quel polynôme complet obtiens-tu ?"
+      }
+    },
+    "identifies_answer": {
+      "description": {
+        "en": "selects the original choice matching the verified expanded polynomial",
+        "fr": "sélectionne le choix d’origine correspondant au polynôme développé vérifié"
+      },
+      "evidence_keywords": {
+        "en": [
+          "option B",
+          "choice B",
+          "answer B"
+        ],
+        "fr": [
+          "option B",
+          "choix B",
+          "réponse B"
+        ]
+      },
+      "validation_pattern": "\\b[Bb]\\b",
+      "requires_choice_letter": true,
+      "depends_on": [
+        "collects_like_terms"
+      ],
+      "state": "UNLIT",
+      "formula_explanation": {
+        "en": "Compare this polynomial with the original choices: all five coefficients match B.",
+        "fr": "Compare ce polynôme aux choix d’origine : les cinq coefficients correspondent à B."
+      },
+      "auto_celebrate": {
+        "en": "Your expanded polynomial matches B. The matching result is verified; that does not establish every method step.",
+        "fr": "Ton polynôme développé correspond à B. Le résultat correspondant est vérifié; cela n’établit pas chaque étape de méthode."
+      },
+      "recovery_scaffold": {
+        "en": "Compare the coefficients of your expanded polynomial with the original choices. Which letter matches?",
+        "fr": "Compare les coefficients de ton polynôme développé aux choix d’origine. Quelle lettre correspond ?"
+      }
+    },
+    "multiplies_binomials": {
+      "description": {
+        "en": "states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+        "fr": "énonce le produit (4x − 1)(3x − 2), sans prétendre avoir développé un des carrés"
+      },
+      "evidence_validations": [
         {
           "type": "expression_equivalence",
           "expected": "12*x^2-11*x+2",
@@ -314,487 +339,21 @@
       ],
       "evidence_keywords": {
         "en": [
-          "16x² − 8x + 1",
-          "16x^2 - 8x + 1",
-          "(4x)^2",
-          "2 times 4x",
-          "2 * 4x",
-          "minus 8x",
-          "-8x + 1",
-          "a is 4x",
-          "b is 1",
-          "first square",
-          "multiply the bases first",
-          "multiply (4x-1)(3x-2)",
-          "multiply (4x - 1)(3x - 2)",
-          "[(4x-1)(3x-2)]^2",
-          "[(4x - 1)(3x - 2)]^2",
-          "12x² - 11x + 2",
-          "12x^2 - 11x + 2",
-          "shortcut works"
+          "12*x^2-11*x+2"
         ],
         "fr": [
-          "16x² − 8x + 1",
-          "16x^2 - 8x + 1",
-          "(4x)^2",
-          "2 fois 4x",
-          "moins 8x",
-          "-8x + 1",
-          "a est 4x",
-          "b est 1",
-          "premier carré",
-          "multiplier les bases d'abord",
-          "multiplier (4x-1)(3x-2)",
-          "multiplier (4x - 1)(3x - 2)",
-          "[(4x-1)(3x-2)]^2",
-          "[(4x - 1)(3x - 2)]^2",
-          "12x² - 11x + 2",
-          "12x^2 - 11x + 2",
-          "le raccourci fonctionne"
+          "12*x^2-11*x+2"
         ]
       },
-      "depends_on": [
-        "understands_strategy"
-      ],
-      "state": "UNLIT",
+      "depends_on": [],
+      "state": "BLOCKED",
       "formula_explanation": {
-        "en": "(4x − 1)² = (4x)² − 2(4x)(1) + 1²\n= 16x² − 8x + 1",
-        "fr": "(4x − 1)² = (4x)² − 2(4x)(1) + 1²\n= 16x² − 8x + 1"
-      },
-      "misconceptions": {
-        "16x² − 4x + 1": {
-          "en": "The middle term uses the double product: 2 × (4x) × (1) = 8x. It's −8x, not −4x. The source shows −4x − 4x = −8x from FOIL.",
-          "fr": "Le terme du milieu utilise le double produit : 2 × (4x) × (1) = 8x. C'est −8x, pas −4x. La source montre −4x − 4x = −8x avec la double distributivité."
-        },
-        "(4x)² = 4x²": {
-          "en": "(4x)² = 16x², not 4x². You must square both the coefficient and the variable.",
-          "fr": "(4x)² = 16x², pas 4x². Tu dois élever au carré à la fois le coefficient et la variable."
-        }
+        "en": "(4x − 1)(3x − 2) = 12x² − 8x − 3x + 2 = 12x² − 11x + 2. This is the product of the two original binomials, not either individual square. The whole given expression still has the outer square: U²V² = (UV)².",
+        "fr": "(4x − 1)(3x − 2) = 12x² − 8x − 3x + 2 = 12x² − 11x + 2. C’est le produit des deux binômes d’origine, pas le carré individuel de l’un d’eux. Toute l’expression donnée conserve le carré extérieur : U²V² = (UV)²."
       },
       "recovery_scaffold": {
-        "en": "Checkpoint: use the pattern (a - b)^2 = a^2 - 2ab + b^2 with a = 4x and b = 1. Write the three terms you get for (4x - 1)^2.",
-        "fr": "Point de contrôle : utilise la formule (a - b)^2 = a^2 - 2ab + b^2 avec a = 4x et b = 1. Écris les trois termes obtenus pour (4x - 1)^2."
-      }
-    },
-    "expands_second_square": {
-      "description": {
-        "en": "expands (3x − 2)² = 9x² − 12x + 4, or recognizes the shortcut trinomial must be squared",
-        "fr": "développe (3x − 2)² = 9x² − 12x + 4, ou reconnaît que le trinôme du raccourci doit être mis au carré"
-      },
-      "evidence_keywords": {
-        "en": [
-          "9x² − 12x + 4",
-          "9x^2 - 12x + 4",
-          "(3x)^2",
-          "2 times 3x times 2",
-          "2 * 3x * 2",
-          "minus 12x",
-          "-12x + 4",
-          "a is 3x",
-          "b is 2",
-          "second square",
-          "(12x² - 11x + 2)^2",
-          "(12x^2 - 11x + 2)^2",
-          "square that whole thing",
-          "square the whole thing",
-          "square the trinomial",
-          "square it"
-        ],
-        "fr": [
-          "9x² − 12x + 4",
-          "9x^2 - 12x + 4",
-          "(3x)^2",
-          "2 fois 3x fois 2",
-          "moins 12x",
-          "-12x + 4",
-          "a est 3x",
-          "b est 2",
-          "deuxième carré",
-          "(12x² - 11x + 2)^2",
-          "(12x^2 - 11x + 2)^2",
-          "mettre tout ça au carré",
-          "mettre le trinôme au carré",
-          "le mettre au carré"
-        ]
-      },
-      "depends_on": [
-        "expands_first_square"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "(3x − 2)² = (3x)² − 2(3x)(2) + 2²\n= 9x² − 12x + 4",
-        "fr": "(3x − 2)² = (3x)² − 2(3x)(2) + 2²\n= 9x² − 12x + 4"
-      },
-      "misconceptions": {
-        "9x² − 6x + 4": {
-          "en": "The middle term is 2 × (3x) × (2) = 12x. It's −12x, not −6x. The source shows −6x − 6x = −12x from FOIL.",
-          "fr": "Le terme du milieu est 2 × (3x) × (2) = 12x. C'est −12x, pas −6x. La source montre −6x − 6x = −12x avec la double distributivité."
-        },
-        "coefficients are 9, -6, and 4": {
-          "en": "The middle term is 2 × (3x) × (2) = 12x. It's −12x, not −6x. The source shows −6x − 6x = −12x from FOIL.",
-          "fr": "Le terme du milieu est 2 × (3x) × (2) = 12x. C'est −12x, pas −6x. La source montre −6x − 6x = −12x avec la double distributivité."
-        },
-        "(−2)² = −4": {
-          "en": "(−2)² = +4, not −4. Squaring a negative gives a positive result.",
-          "fr": "(−2)² = +4, pas −4. Le carré d'un nombre négatif donne un résultat positif."
-        }
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: apply the same pattern to the second bracket, with a = 3x and b = 2. Write the three terms you get for (3x - 2)^2.",
-        "fr": "Point de contrôle : applique la même formule au second binôme, avec a = 3x et b = 2. Écris les trois termes obtenus pour (3x - 2)^2."
-      }
-    },
-    "multiplies_trinomials": {
-      "description": {
-        "en": "distributes 16x² across the second trinomial to get 144x⁴ − 192x³ + 64x²",
-        "fr": "distribue 16x² sur le second trinôme pour obtenir 144x⁴ − 192x³ + 64x²"
-      },
-      "evidence_keywords": {
-        "en": [
-          "144x⁴ − 192x³ + 64x²",
-          "144x^4 - 192x^3 + 64x^2",
-          "144x⁴",
-          "144x^4",
-          "−192x³",
-          "-192x^3",
-          "16x^2 times 9x^2",
-          "16x² times 9x²",
-          "16x^2 times -12x",
-          "16x² times −12x",
-          "16x^2 times 4",
-          "144x⁴ - 132x³ + 24x²",
-          "144x^4 - 132x^3 + 24x^2",
-          "12x² times 12x²",
-          "12x^2 times 12x^2",
-          "12x² times -11x",
-          "12x^2 times -11x",
-          "12x² times 2",
-          "12x^2 times 2"
-        ],
-        "fr": [
-          "144x⁴ − 192x³ + 64x²",
-          "144x^4 - 192x^3 + 64x^2",
-          "144x⁴",
-          "144x^4",
-          "−192x³",
-          "-192x^3",
-          "16x^2 fois 9x^2",
-          "16x² fois 9x²",
-          "16x^2 fois -12x",
-          "16x² fois −12x",
-          "16x^2 fois 4",
-          "144x⁴ - 132x³ + 24x²",
-          "144x^4 - 132x^3 + 24x^2",
-          "12x² fois 12x²",
-          "12x^2 fois 12x^2",
-          "12x² fois -11x",
-          "12x^2 fois -11x",
-          "12x² fois 2",
-          "12x^2 fois 2"
-        ]
-      },
-      "depends_on": [
-        "expands_first_square",
-        "expands_second_square"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "(16x² − 8x + 1)(9x² − 12x + 4)\n\n16x² × each: 144x⁴ − 192x³ + 64x²\n−8x × each: −72x³ + 96x² − 32x\n1 × each: 9x² − 12x + 4\n\nThat's 9 terms total.",
-        "fr": "(16x² − 8x + 1)(9x² − 12x + 4)\n\n16x² × chaque : 144x⁴ − 192x³ + 64x²\n−8x × chaque : −72x³ + 96x² − 32x\n1 × chaque : 9x² − 12x + 4\n\nÇa donne 9 termes au total."
-      },
-      "misconceptions": {
-        "sign_lost_in_distribution": {
-          "en": "When distributing −8x, every product flips sign: −8x × 9x² = −72x³, −8x × (−12x) = +96x² (negative times negative = positive), −8x × 4 = −32x.",
-          "fr": "En distribuant −8x, chaque produit change de signe : −8x × 9x² = −72x³, −8x × (−12x) = +96x² (négatif fois négatif = positif), −8x × 4 = −32x."
-        },
-        "missing_terms": {
-          "en": "You must multiply EVERY term in the first trinomial by EVERY term in the second. That's 3 × 3 = 9 individual products before combining.",
-          "fr": "Tu dois multiplier CHAQUE terme du premier trinôme par CHAQUE terme du second. Ça donne 3 × 3 = 9 produits individuels avant de regrouper."
-        }
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: you now have (16x^2 - 8x + 1) and (9x^2 - 12x + 4). Multiply the two trinomials one term at a time, starting with 16x^2 distributed across the second trinomial.",
-        "fr": "Point de contrôle : tu as maintenant (16x^2 - 8x + 1) et (9x^2 - 12x + 4). Multiplie les deux trinômes terme par terme, en commençant par 16x^2 distribué sur le second trinôme."
-      }
-    },
-    "distributes_negative_term": {
-      "description": {
-        "en": "distributes −8x across the second trinomial to get −72x³ + 96x² − 32x",
-        "fr": "distribue −8x sur le second trinôme pour obtenir −72x³ + 96x² − 32x"
-      },
-      "evidence_keywords": {
-        "en": [
-          "−72x³ + 96x² − 32x",
-          "-72x^3 + 96x^2 - 32x",
-          "−72x³",
-          "-72x^3",
-          "96x²",
-          "96x^2",
-          "-32x",
-          "-8x times 9x^2",
-          "−8x times 9x²",
-          "-8x times -12x",
-          "negative times negative",
-          "-8x times 4",
-          "-132x³ + 121x² - 22x",
-          "-132x^3 + 121x^2 - 22x",
-          "-11x times 12x²",
-          "-11x times 12x^2",
-          "-11x times -11x",
-          "-11x times 2"
-        ],
-        "fr": [
-          "−72x³ + 96x² − 32x",
-          "-72x^3 + 96x^2 - 32x",
-          "−72x³",
-          "-72x^3",
-          "96x²",
-          "96x^2",
-          "-32x",
-          "-8x fois 9x^2",
-          "−8x fois 9x²",
-          "-8x fois -12x",
-          "négatif fois négatif",
-          "-8x fois 4",
-          "-132x³ + 121x² - 22x",
-          "-132x^3 + 121x^2 - 22x",
-          "-11x fois 12x²",
-          "-11x fois 12x^2",
-          "-11x fois -11x",
-          "-11x fois 2"
-        ]
-      },
-      "depends_on": [
-        "multiplies_trinomials"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "−8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x",
-        "fr": "−8x × (9x² − 12x + 4) = −72x³ + 96x² − 32x"
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: keep the negative sign attached to the term. Distribute -8x across (9x^2 - 12x + 4) and write the three resulting terms.",
-        "fr": "Point de contrôle : garde le signe négatif attaché au terme. Distribue -8x sur (9x^2 - 12x + 4) et écris les trois termes obtenus."
-      }
-    },
-    "distributes_constant_term": {
-      "description": {
-        "en": "distributes 1 across the second trinomial to get 9x² − 12x + 4",
-        "fr": "distribue 1 sur le second trinôme pour obtenir 9x² − 12x + 4"
-      },
-      "evidence_keywords": {
-        "en": [
-          "1 times anything",
-          "1 times everything",
-          "1 times 9x^2",
-          "1 times -12x",
-          "1 times 4",
-          "9x² − 12x + 4",
-          "9x^2 - 12x + 4",
-          "itself",
-          "24x² - 22x + 4",
-          "24x^2 - 22x + 4",
-          "2 times 12x²",
-          "2 times 12x^2",
-          "2 times -11x",
-          "2 times 2"
-        ],
-        "fr": [
-          "1 fois n'importe quoi",
-          "1 fois tout",
-          "1 fois 9x^2",
-          "1 fois -12x",
-          "1 fois 4",
-          "9x² − 12x + 4",
-          "9x^2 - 12x + 4",
-          "lui-même",
-          "24x² - 22x + 4",
-          "24x^2 - 22x + 4",
-          "2 fois 12x²",
-          "2 fois 12x^2",
-          "2 fois -11x",
-          "2 fois 2"
-        ]
-      },
-      "depends_on": [
-        "distributes_negative_term"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "1 × (9x² − 12x + 4) = 9x² − 12x + 4",
-        "fr": "1 × (9x² − 12x + 4) = 9x² − 12x + 4"
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: the last term of the first trinomial is +1. Distribute 1 across (9x^2 - 12x + 4) and write what you get.",
-        "fr": "Point de contrôle : le dernier terme du premier trinôme est +1. Distribue 1 sur (9x^2 - 12x + 4) et écris ce que tu obtiens."
-      }
-    },
-    "collects_x3_terms": {
-      "description": {
-        "en": "combines the x³ terms from the trinomial product: −192x³ − 72x³ = −264x³",
-        "fr": "regroupe les termes en x³ du produit des trinômes : −192x³ − 72x³ = −264x³"
-      },
-      "evidence_keywords": {
-        "en": [
-          "−264x³",
-          "-264x^3",
-          "−192x³ − 72x³",
-          "-192x^3 - 72x^3",
-          "−192x³ and −72x³",
-          "-192x^3 and -72x^3",
-          "−192 + (−72)",
-          "-192 + (-72)",
-          "-132x³ - 132x³",
-          "-132x^3 - 132x^3",
-          "-132x³ and -132x³",
-          "-132x^3 and -132x^3",
-          "-132 + (-132)",
-          "x³ terms",
-          "x^3 terms"
-        ],
-        "fr": [
-          "−264x³",
-          "-264x^3",
-          "−192x³ − 72x³",
-          "-192x^3 - 72x^3",
-          "−192x³ et −72x³",
-          "-192x^3 et -72x^3",
-          "−192 + (−72)",
-          "-192 + (-72)",
-          "-132x³ - 132x³",
-          "-132x^3 - 132x^3",
-          "-132x³ et -132x³",
-          "-132x^3 et -132x^3",
-          "-132 + (-132)",
-          "termes en x³",
-          "termes en x^3"
-        ]
-      },
-      "depends_on": [
-        "distributes_constant_term"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "From the 9 distributed terms, the x³ terms are −192x³ and −72x³.\n\n−192x³ − 72x³ = −264x³",
-        "fr": "Parmi les 9 termes distribués, les termes en x³ sont −192x³ et −72x³.\n\n−192x³ − 72x³ = −264x³"
-      },
-      "misconceptions": {
-        "x3_sign_error": {
-          "en": "The x³ terms are −192x³ and −72x³. Both are negative: −192 + (−72) = −264. If you got +264, check your signs from the distribution step.",
-          "fr": "Les termes en x³ sont −192x³ et −72x³. Les deux sont négatifs : −192 + (−72) = −264. Si tu as obtenu +264, vérifie tes signes à l'étape de distribution."
-        }
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: gather only the x^3 terms from your three distributions, which are -192x^3 and -72x^3. Add those two coefficients and write the single x^3 term.",
-        "fr": "Point de contrôle : rassemble seulement les termes en x^3 de tes trois distributions, soit -192x^3 et -72x^3. Additionne ces deux coefficients et écris le terme unique en x^3."
-      }
-    },
-    "collects_like_terms": {
-      "description": {
-        "en": "combines like terms to get 144x⁴ − 264x³ + 169x² − 44x + 4",
-        "fr": "regroupe les termes semblables pour obtenir 144x⁴ − 264x³ + 169x² − 44x + 4"
-      },
-      "evidence_keywords": {
-        "en": [
-          "144x⁴ − 264x³ + 169x² − 44x + 4",
-          "144x^4 - 264x^3 + 169x^2 - 44x + 4",
-          "169x² − 44x",
-          "169x^2 - 44x",
-          "−44x",
-          "-44x",
-          "−32x − 12x",
-          "-32x - 12x",
-          "64 + 96 + 9",
-          "24 + 121 + 24",
-          "-22x - 22x",
-          "169x² - 44x",
-          "169x^2 - 44x"
-        ],
-        "fr": [
-          "144x⁴ − 264x³ + 169x² − 44x + 4",
-          "144x^4 - 264x^3 + 169x^2 - 44x + 4",
-          "169x² − 44x",
-          "169x^2 - 44x",
-          "−44x",
-          "-44x",
-          "−32x − 12x",
-          "-32x - 12x",
-          "64 + 96 + 9",
-          "24 + 121 + 24",
-          "-22x - 22x",
-          "169x² - 44x",
-          "169x^2 - 44x"
-        ]
-      },
-      "depends_on": [
-        "collects_x3_terms"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "x⁴: 144\nx³: −192 − 72 = −264\nx²: 64 + 96 + 9 = 169\nx: −32 − 12 = −44\nconstant: 4\n\nResult: 144x⁴ − 264x³ + 169x² − 44x + 4",
-        "fr": "x⁴ : 144\nx³ : −192 − 72 = −264\nx² : 64 + 96 + 9 = 169\nx : −32 − 12 = −44\nconstante : 4\n\nRésultat : 144x⁴ − 264x³ + 169x² − 44x + 4"
-      },
-      "misconceptions": {
-        "x2_sign_error": {
-          "en": "All three x² contributions are positive: 64 + 96 + 9 = 169. If you got −169, re-check: −8x × (−12x) gives +96x², not −96x².",
-          "fr": "Les trois contributions en x² sont positives : 64 + 96 + 9 = 169. Si tu as obtenu −169, revérifie : −8x × (−12x) donne +96x², pas −96x²."
-        }
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: combine each group of like terms in turn, starting with the x^2 terms 64x^2, 96x^2 and 9x^2. Write the fully simplified polynomial in descending order.",
-        "fr": "Point de contrôle : regroupe chaque groupe de termes semblables, en commençant par les termes en x^2 : 64x^2, 96x^2 et 9x^2. Écris le polynôme entièrement simplifié en ordre décroissant."
-      }
-    },
-    "identifies_answer": {
-      "description": {
-        "en": "selects answer B: 144x⁴ − 264x³ + 169x² − 44x + 4",
-        "fr": "sélectionne la réponse B : 144x⁴ − 264x³ + 169x² − 44x + 4"
-      },
-      "evidence_keywords": {
-        "en": [
-          "option b",
-          "answer b",
-          "answer is b",
-          "choice b",
-          "b is correct"
-        ],
-        "fr": [
-          "option b",
-          "réponse b",
-          "choix b",
-          "b est correct"
-        ]
-      },
-      "validation_pattern": "\\b[Bb]\\b",
-      "auto_celebrate": {
-        "en": "Correct! (4x − 1)² × (3x − 2)² = 144x⁴ − 264x³ + 169x² − 44x + 4. Solid polynomial work!",
-        "fr": "Bravo! (4x − 1)² × (3x − 2)² = 144x⁴ − 264x³ + 169x² − 44x + 4. Beau travail avec les polynômes !"
-      },
-      "depends_on": [
-        "collects_like_terms"
-      ],
-      "state": "UNLIT",
-      "formula_explanation": {
-        "en": "The expanded form matches option B.",
-        "fr": "La forme développée correspond à l'option B."
-      },
-      "misconceptions": {
-        "positive_x3_option_a": {
-          "en": "Option A has +264x³ (positive). Since both binomials have negative second terms, the x³ coefficient must be negative.",
-          "fr": "L'option A a +264x³ (positif). Puisque les deux binômes ont des seconds termes négatifs, le coefficient de x³ doit être négatif."
-        },
-        "negative_x2_option_c": {
-          "en": "Option C has −169x² (negative). All three x² contributions (64, 96, 9) are positive, so the x² coefficient must be positive.",
-          "fr": "L'option C a −169x² (négatif). Les trois contributions en x² (64, 96, 9) sont positives, donc le coefficient de x² doit être positif."
-        },
-        "positive_x_option_d": {
-          "en": "Option D has +44x (positive). Both x contributions (−32 and −12) are negative, so the x coefficient must be negative.",
-          "fr": "L'option D a +44x (positif). Les deux contributions en x (−32 et −12) sont négatives, donc le coefficient de x doit être négatif."
-        }
-      },
-      "recovery_scaffold": {
-        "en": "Checkpoint: compare your simplified polynomial with the four options, looking at the x^3 and x coefficients first. Give the letter of the matching option.",
-        "fr": "Point de contrôle : compare ton polynôme simplifié aux quatre options, en regardant d'abord les coefficients de x^3 et de x. Donne la lettre de l'option correspondante."
+        "en": "Multiply the two original binomials, keeping both cross-products. What polynomial do you get before applying the outer square?",
+        "fr": "Multiplie les deux binômes d’origine, en conservant les deux produits croisés. Quel polynôme obtiens-tu avant d’effectuer le carré extérieur ?"
       }
     }
   },
@@ -1062,5 +621,32 @@
         "reviewed": false
       }
     }
+  },
+  "source_provenance": {
+    "prompt": {
+      "path": "Documentation/Secondary3/Sec 3 Math Booklet.pdf",
+      "locator": "Printed page 13, Question 2 and its algebra tip (PDF page 14)",
+      "sha256": "f584af4a8b6e408b07038ed8447358a751e87a609255fe358981cf21f0db1caf"
+    },
+    "solution": {
+      "path": "Documentation/Secondary3/Sec 3 Math Solutions.docx",
+      "locator": "Section 1, Question 2; repeated products through ANSWER: B",
+      "sha256": "52fa4ca4d34c210b0d982e155c025a143f48cb77c087544f14a8f6b7fb844b2c"
+    }
+  },
+  "solution_path_bindings": {
+    "expands_first_square": [
+      0
+    ],
+    "expands_second_square": [
+      1
+    ],
+    "collects_like_terms": [
+      2,
+      3
+    ],
+    "identifies_answer": [
+      4
+    ]
   }
 }

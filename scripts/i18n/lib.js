@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 import { rectangleModelError } from '../../lib/rectangle-math-workspace.js';
 import { authoredTeachingDeliveryError } from '../../lib/authored-teaching-selection.js';
 import { validateClarificationMetadata } from '../../lib/cartridge-compiler.js';
+import { solutionPathBindingsContractError } from '../../lib/solution-completion.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const REPO_ROOT = join(here, '..', '..');
@@ -19,6 +20,7 @@ export const SUPPORTED_LOCALES = ['en', 'fr'];
 export const NON_TRANSLATABLE_CONTRACTS = [
   {field:'mathematical_model',validate:rectangleModelError},
   {field:'teaching_delivery',validate:cart => authoredTeachingDeliveryError(cart.teaching_delivery)},
+  {field:'solution_path_bindings',validate:solutionPathBindingsContractError},
   {field:'clarification_metadata', validate:cart => {
     try { validateClarificationMetadata(cart); return null; } catch (error) { return error.message; }
   }},
