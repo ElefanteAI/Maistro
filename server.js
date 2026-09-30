@@ -944,6 +944,7 @@ async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
   session.studentLabel = snapshot.student_label || session.studentLabel;
   session.history = [];
   session.solutionCompletion = snapshot.solution_completion || null;
+  session.solutionCompletionProvenance = snapshot.solution_completion?.provenance || null;
   session.openConcernPending = snapshot.open_concern_pending === true;
   if (!acceptedSolutionCompletion(cartridgeCache.get(cartridgeId), session)) session.solutionCompletion = null;
   session.insightSnapshotStatus = isLessonComplete(cartridgeCache.get(cartridgeId), session) ? 'saved' : 'in_progress';

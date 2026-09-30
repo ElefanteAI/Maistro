@@ -1,0 +1,76 @@
+1. CONTRACT
+  ok  the authored route has a valid source-equivalent contract
+  ok  default assertion projection still removes conditional and quoted mathematics
+  ok  route-only projection retains conditional math but still excludes quotations
+  ok  contract rejects empty opt-in route list
+  ok  contract rejects missing bilingual label
+  ok  contract rejects unsupported proof form
+  ok  contract rejects mismatched variables
+  ok  contract rejects wrong source relationship
+  ok  contract rejects missing final conclusion support
+
+2. OBSERVED ROUTE AND LIFECYCLE
+  ok  saved T1 is not a complete solution
+  ok  saved T2 completes the declared route without mutating session or graph
+  ok  fresh receipt validates before current turn is emitted
+  ok  receipt validates after current learner turn is emitted
+  ok  compact outcome survives JSON roundtrip and resume with empty history
+  ok  compact outcome contains hashes and route facts but no transcript text
+  ok  snapshotting an accepted compact outcome remains compact and deterministic
+  ok  verified-solution provenance is content-free, immutable across snapshots, and legacy absence stays unknown
+  ok  historical intermediate and current final proof may compose
+  ok  complete true chain may carry expanded-square witness on its left side
+  ok  receipt survives the runtime thirty-entry history window
+  ok  durable receipt remains valid after resume adds unrelated new turns
+
+3. NEGATIVE PROOF BOUNDARIES
+  ok  rejects option only
+  ok  rejects final polynomial only
+  ok  rejects original factors wrapped in a square
+  ok  rejects hypothetical-only route
+  ok  rejects explicitly rejected route
+  ok  rejects false equality chain
+  ok  rejects wrong intermediate
+  ok  rejects wrong final polynomial
+  ok  rejects missing current conclusion
+  ok  rejects prior option cannot close current proof
+  ok  rejects tutor-supplied proof copied by learner
+  ok  rejects quoted tutor work is not learner proof
+  ok  a later wrong intermediate supersedes an earlier correct intermediate
+
+4. RECEIPT INTEGRITY AND SOURCE BINDING
+  ok  invalidates changed problem text
+  ok  invalidates changed diagram
+  ok  invalidates changed route contract
+  ok  invalidates forged witness
+  ok  invalidates forged conclusion
+  ok  invalidates forged proof context
+  ok  conflicting live history invalidates an otherwise intact receipt
+  ok  compact outcome is invalid after its original problem changes
+  ok  tampered compact route facts fail closed
+
+5. TRANSFER AND DEFAULT COMPATIBILITY
+  ok  held-out English coefficients and question id
+  ok  held-out French coefficients and question id
+  ok  held-out alternate exponent notation
+  ok  cartridges without routes retain literal count completion
+
+6. ALTERNATE-ROUTE TEACHING CONTEXT
+  ok  an expansion-order why question selects authored route teaching without awarding mastery
+  ok  French expansion-order why question selects the same authored route
+  ok  definitions and numeric work do not become route questions
+  ok  fresh saved T1 recognizes the source-valid route without granting completion
+  ok  fresh saved T2 preserves the route choice and identifies its missing proof form
+  ok  fresh saved T3 retains recent independent route work despite canonical tutor turns
+  ok  a conditional learner proposal may guide teaching but still cannot complete
+  ok  the R4-02 verified product prefix selects square-the-whole-trinomial guidance without completion
+  ok  prefix route guidance requires both a valid product and a squaring request
+  ok  teaching context rejects wrong intermediate
+  ok  teaching context rejects quoted intermediate
+  ok  teaching context rejects copied tutor intermediate
+  ok  teaching context rejects final result without route-specific intermediate
+  ok  latest wrong intermediate overrides older verified work
+  ok  held-out coefficients and arbitrary route id transfer without answer phrases
+
+62/62 solution-completion checks passed.
+  ok  fresh complete route with an independently stated choice closes without a method-endorsement interview

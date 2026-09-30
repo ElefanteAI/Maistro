@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildTutorDebrief, buildSessionAnalytics, buildSessionInsightSnapshot, createSessionAnalytics, outstandingOpenConcernTurns, recordMisconceptionInsight } from '../lib/session-analytics.js';
-import { assessSolutionCompletion, snapshotSolutionCompletion } from '../lib/solution-completion.js';
+import { assessSolutionCompletion, createSolutionCompletionProvenance, snapshotSolutionCompletion } from '../lib/solution-completion.js';
 import { buildInitialSession, buildSessionAtBlockedConcept } from '../lib/session-fixture.js';
 import { prepareVisibleReply } from '../lib/session-orchestrator.js';
 import { getNextBlockedConcept } from '../lib/session-progress.js';
@@ -271,6 +271,24 @@ assert.deepEqual(routeDebrief.solution_completion, {
 });
 assert.equal(JSON.stringify(routeSession), routeBefore, 'debrief must not mutate route or graph state');
 assert.ok(!JSON.stringify(routeDebrief).includes(q17Lesson.turns[1].submitted_message), 'debrief must not expose raw learner route text');
+const provenanceRoute = { ...routeSession, analytics: createSessionAnalytics() };
+provenanceRoute.solutionCompletionProvenance = createSolutionCompletionProvenance(
+  routeSession.solutionCompletion, 5, '2026-09-30T18:00:00.000Z');
+provenanceRoute.analytics.events = [
+  { type: 'teaching_support', turn: 3, route_id: provenanceRoute.solutionCompletionProvenance.route_id,
+    source_id: `solution_routes.${routeSession.solutionCompletion.route_id}.teaching_explanation`,
+    source_sha256: provenanceRoute.solutionCompletionProvenance.source_sha256,
+    contract_sha256: provenanceRoute.solutionCompletionProvenance.contract_sha256 },
+  { type: 'verified_solution_completion', turn: 5, route_id: provenanceRoute.solutionCompletionProvenance.route_id,
+    source_sha256: provenanceRoute.solutionCompletionProvenance.source_sha256,
+    contract_sha256: provenanceRoute.solutionCompletionProvenance.contract_sha256,
+    proof_sha256: provenanceRoute.solutionCompletionProvenance.proof_sha256 },
+];
+const provenanceDebrief = buildTutorDebrief(provenanceRoute, q17, 'en');
+assert.equal(provenanceDebrief.solution_completion.original_turn, 5);
+assert.equal(provenanceDebrief.solution_completion.accepted_at, '2026-09-30T18:00:00.000Z');
+assert.equal(provenanceDebrief.support[0].subsequent_solution_evidence_turn, 5,
+  'later route evidence is projected only when source, contract and proof identities match');
 const noReceipt = { ...routeSession, solutionCompletion: null };
 assert.deepEqual(buildTutorDebrief(noReceipt, q17).verified_solution_results, [], 'expected values require an accepted receipt');
 assert.equal(buildTutorDebrief(noReceipt, q17).solution_completion, null);

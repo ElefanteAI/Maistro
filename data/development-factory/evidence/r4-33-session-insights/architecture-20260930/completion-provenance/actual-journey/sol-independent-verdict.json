@@ -1,0 +1,43 @@
+{
+  "schema": "maestro.independent-scoped-review.v1",
+  "reviewed_at": "2026-09-30T18:32:27.5599591Z",
+  "reviewer": "GPT-6.1 Sol independent agent",
+  "verdict": "PASS",
+  "scope": [
+    "original solution completion turn survives restart",
+    "original accepted completion time survives restart",
+    "Tutor reports later matching verified solution after delivered route help without causality or mastery claim"
+  ],
+  "candidate_runtime_sha256": "b4a6dd655ea220bccfc8478f17206ded6bf763f085ce7387061acbf2db7b9d29",
+  "runtime_identity_basis": "Parent frozen candidate identity; four runtime source hashes independently reviewed in preceding source verdict",
+  "session_id": "r4-completion-1790792781773",
+  "completion_turn_before": 2,
+  "completion_turn_after": 2,
+  "completed_at_before": "2026-09-30T18:27:17.247Z",
+  "completed_at_after": "2026-09-30T18:27:17.247Z",
+  "event_count": 8,
+  "events_identical_after_restart": true,
+  "source_contract_proof_identity_identical_after_restart": true,
+  "delivered_help_turn": 1,
+  "later_verified_solution_turn": 2,
+  "help_and_solution_source_contract_bound": true,
+  "tutor_chronology_visible_before_and_after": true,
+  "tutor_explicitly_disclaims_help_causality": true,
+  "student_reopened_complete": true,
+  "original_pid": 14988,
+  "restarted_pid": 14848,
+  "evidence": [
+    "student-wrong.txt",
+    "student-completed.txt",
+    "student-reopened.txt",
+    "tutor-before.txt",
+    "tutor-after.txt",
+    "export-before.json",
+    "export-after.json",
+    "owned-process.json",
+    "owned-restarted-process.json"
+  ],
+  "review_method": "Read-only evidence inspection and before/after artifact comparison; no tests or provider calls",
+  "blockers_for_three_defects": [],
+  "acceptance_boundary": "Only the three scoped defects pass. This is not whole-R4, release, full-verifier or final-model lesson acceptance."
+}
