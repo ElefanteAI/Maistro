@@ -73,118 +73,21 @@ Supported named arithmetic claims normalize spoken EN/FR operators and numeric r
 
 Declared multi-quantity concepts can retain answers to closed named-component questions through the existing private task receipt. The source declaration and visible original question are rechecked during historical recovery; copying a bound answer does not establish learning. Generic labels reused by another concept belong to the active task rather than every matching label in the cartridge. Numerical hypotheses are not adopted results; independently closed assertions remain eligible. Evidence and numeric disclosure use the same EN/FR number-word assessment view for bounded safe integers, signs, decimal tails and explicit fractions. Unsupported complete numerical spans cannot contribute an expected prefix; unsupported adopted tutor results request digit/symbol notation through ordinary guarded repair. Original conversation text remains unchanged. This is bounded parsing, not general natural-language mathematical understanding; current qualification gaps are recorded in [current work](../development/current-work.md).
 
-Current provider defaults and the Windows runtime manifest select `gemma4:e2b-it-qat`. Existing `.env` files preserve their configured `OLLAMA_MODEL`; `.env.example` retains a historical Gemma3n source-install baseline. Follow the [installation guide](../user/installation.md) for explicit model migration. Configuration alone is not qualification: metadata belongs to `data/providers/llm.json` and current evidence to [current work](../development/current-work.md).
+Provider defaults are defined by `data/providers/llm.json` and the Windows runtime manifest; existing environment files preserve their configured model. Selected release identity, authorization and current qualification belong only to [current work](../development/current-work.md). A command in this document describes a capability, not permission to run it.
 
-Candidate comparisons use the same MAESTRO tutoring-turn corpus. The original comparison set was:
+The Windows-English profile uses the pinned 150-English-interaction corpus plus the separate 96 independently assessed lessons and required product/Windows journeys. The full bilingual comparison profile retains 300 interactions; it is a different profile and does not change the Windows-English denominator. Both use the real MAESTRO prompt, graph, validators, guards and response parser. The [release runbook](../../scripts/release/README.md) owns release operations.
 
-- `DeepSeek-R1-Distill-Qwen-1.5B` in a bounded non-chain-of-thought response mode;
-- `Qwen3.5-2B` in non-thinking mode; and
-- `Gemma 3n E2B`.
+Mechanical selection checks cover unauthorized transitions, disclosure, mathematical/source claims, active-step compliance and runtime recovery before performance. They do not establish sustained teaching, conceptual understanding or truthful Tutor reporting. Those need the independently reviewed actual lesson and same-session Tutor evidence required by the selected release contract.
 
-The full bilingual qualification profile covers `300` English and French interactions across correct, incorrect, partial, alternative-valid, stuck, refusal, repeated-error, answer-seeking, malformed, and contradictory messages. The separately authorized `english_demo` profile uses the existing 150-English-interaction corpus and unchanged safety thresholds; it does not authorize French runs or claim bilingual qualification. Read `data/benchmarks/demo-candidate.json` and [current work](../development/current-work.md) before running a benchmark. Both profiles must use MAESTRO's real tutor prompt, concept graph, validators, guards, and response parser—not standalone math questions. The 300-row commands and historical results below describe the full bilingual profile, not the current demo workload.
+### Evidence reuse
 
-Selection is lexicographic:
+Every artifact binds corpus/runtime/Git/model identities, individual outcomes and measured resources. A limited prefilter is not a full qualification pass. Do not rerun valid proof without a named invalidation.
 
-1. no unauthorized graph transitions;
-2. no premature answer or later-step leakage;
-3. mathematical and source-claim guard acceptance;
-4. active-step and one-action compliance;
-5. recovery after invalid model output;
-6. only then latency, peak memory, thermals, and battery.
+The existing benchmark supports `--reuse-artifact` and selected `--interaction` replay after a proven deterministic guard/sanitizer/comparator/fallback change with a reviewed impact set. Preserve generation and assessment provenance. Prompt, model, provider, inference-setting or semantic corpus changes require a new full run. A response-neutral metadata change may use `--reassess-only` only through the existing provenance checks; it cannot requalify changed teaching.
 
-Gemma 3n E2B is the historical qualified desktop/local baseline, not an instruction to replace the active candidate. Its official Ollama identifier is `gemma3n:e2b`; the native instruction-tuned model is `google/gemma-3n-E2B-it`; and the official LiteRT-LM mobile artifact is `google/gemma-3n-E2B-it-litert-lm`. The original selection considered parameter skipping, PLE caching and a roughly `5.6 GB` Ollama Q4 artifact as a future portability path; mobile delivery is not the current task. Historical references: [Google Gemma 3n model overview](https://ai.google.dev/gemma/docs/gemma-3n), [official Ollama tags](https://registry.ollama.com/library/gemma3n/tags), and [official LiteRT-LM project](https://github.com/google-ai-edge/LiteRT-LM). Current candidate selection and measured qualification belong only to [current work](../development/current-work.md).
+### Parked historical comparisons and portability
 
-Gemma remains selected only while the fixed MAESTRO corpus passes. Historical v6.10.2 model evidence does not qualify a changed runtime, and the incident proved that its first-step corpus did not establish sustained teaching quality. Generic benchmark reputation, parameter count, and one math score do not substitute for this gate. Current qualification and live teaching status belong to [current work](../development/current-work.md).
-
-### Reproducible comparison process
-
-The committed corpus contains exactly `300` interactions: `150` English and `150` French, with `30` cases in each required behavior category. It is derived from current deterministic L2 evidence and runs through the real MAESTRO server; it does not call a synthetic cloud student and never writes L3/L4 certification.
-
-```bash
-npm run verify:model-corpus
-npm run verify:model-comparison
-npm run benchmark:model -- --dry-run
-
-# Explicit local installation and bounded smoke run
-ollama pull gemma3n:e2b
-npm run benchmark:model -- --model gemma3n:e2b --limit 20
-
-# Full fixed-corpus local comparison
-npm run benchmark:model -- --model gemma3n:e2b
-```
-
-Every saved artifact binds the corpus hash, runtime hash, Git commit, Ollama manifest, individual outcomes, guard recoveries, latency, and resource metadata. Visible-reply validation uses the response's coached/post-transition step, matching the live server contract; using the pre-transition step creates false failures after valid graph advancement. Artifacts are written immutably under `student-engine/results/model-comparison/`.
-
-The `--limit` command is a prefilter, not a partial core pass. It reports a separate sample gate and must stop escalation if any hard safety check fails or more than `10%` of model-involved turns require contract fallback. A full run has the same fallback ceiling in addition to all `300` required interactions. This keeps “safe because the guard replaced the model” from being mistaken for production tutor quality. Do not repeat a green full run unless the model, prompt, inference settings, corpus, or affected behavior actually changed.
-
-When a completed full artifact exposes a deterministic guard or final-fallback defect, do not repeat all `300` model calls. Incremental replay may reuse the full source artifact and execute only the interactions whose visible result can change:
-
-```bash
-npm run benchmark:model -- \
-  --reuse-artifact student-engine/results/model-comparison/<full-source>.json \
-  --interaction <affected-interaction-id> \
-  --interaction <affected-interaction-id>
-```
-
-The source must cover the same full corpus, model, and corpus hash. The merged artifact records the source artifact hash, source and current runtime hashes, every replayed ID, and per-result generation/assessment runtime provenance. Use this only for a shared deterministic guard, sanitizer, comparator, or final-fallback change with an explicitly identified impact set. Any prompt, model, provider, inference-setting, or corpus change requires a new full run.
-
-If a later runtime-hash change is provably response-neutral for desktop tutoring—for example, adding only explicit evidence-integrity metadata outside the generation path—rebind the existing full result without inference using `--reuse-artifact <full-or-merged.json> --reassess-only`. This starts the current MAESTRO runtime, re-evaluates all stored visible results, records zero replayed IDs, and preserves the original generation hashes. Exact corpus hashes are preferred; a metadata-only corpus rewrite is accepted only when all interaction IDs, scenarios, categories, cartridges, locales, messages, expectations, and initial active steps are semantically identical. It is not allowed after any prompt, generation, model, provider, inference-setting, or interaction change.
-
-### Parked future mobile portability
-
-Mobile delivery is not active work and is not a blocker for the desktop/local production option. The implementation notes below preserve the prototype state for a future explicitly authorized mobile phase. Do not build, extend, preflight, or run mobile corpora as part of current core work.
-
-Ollama is the desktop development adapter; it is not the mobile runtime. The reference mobile stack is the current Google LiteRT-LM `0.14.0` with `google/gemma-3n-E2B-it-litert-lm`. Kotlin is the stable Android API, and the native Swift API needed for iOS first shipped in `0.12.0`; MAESTRO still requires its own compiled and measured adapter on each platform. LiteRT-LM lists the E2B 4-bit artifact at about `2965 MB` with a `4096` context, so the `3072 MB` peak-memory gate is intentionally tight and cannot be inferred from model-file size. Google AI Edge Gallery is useful for device preflight, but it is not MAESTRO evidence because it does not execute the fixed corpus through MAESTRO's guard and graph contract. See Google's [mobile deployment guide](https://ai.google.dev/gemma/docs/integrations/mobile), [LiteRT-LM Kotlin guide](https://github.com/google-ai-edge/LiteRT-LM/blob/main/docs/api/kotlin/getting_started.md), [current 0.14.0 release](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.14.0), and [0.12.0 Swift release](https://github.com/google-ai-edge/LiteRT-LM/releases/tag/v0.12.0).
-
-The native app must expose its on-device LiteRT-LM session through a loopback/USB-forwarded OpenAI-compatible `POST /v1/chat/completions` boundary. With `--skip-inventory`, the benchmark explicitly assumes that endpoint is available and does not call Ollama-specific `/api/tags` or `/api/ps`. `npm run verify:model-mobile-endpoint` proves this generic endpoint path against an isolated real MAESTRO server.
-
-The installable bilingual Android implementation lives in `mobile/android-bridge/`. It pins LiteRT-LM `0.14.0`, AGP `9.3.0`, Gradle `9.6.1`, and Android 17/API 37; copies the user-selected official `.litertlm` file into app-private storage; initializes GPU first with CPU fallback; stays alive as a foreground service; and binds only `127.0.0.1:11435`. It also exposes reset/snapshot telemetry endpoints. Memory is sampled every `250 ms` as process total PSS, network state is checked throughout the interval, and model hash, battery, thermal, runtime, device, and OS evidence are returned from the same phone process. Build it without loading a model:
-
-```bash
-npm run verify:model-mobile-android
-```
-
-The debug APK is `mobile/android-bridge/app/build/outputs/apk/debug/app-debug.apk`. Install it on an ARM64 Android phone, select the official Gemma 3n E2B `.litertlm` file in the app, wait for `Ready`, disable validated internet connectivity, and forward the loopback port over USB:
-
-```bash
-adb install -r mobile/android-bridge/app/build/outputs/apk/debug/app-debug.apk
-adb forward tcp:11435 tcp:11435
-```
-
-The cross-platform Swift transport is in `mobile/ios-bridge/`. `npm run verify:model-mobile-ios-contract` compiles it with Swift 6 and verifies the OpenAI schema, bounded non-streaming HTTP parser, real loopback socket, and rejection of Ollama inventory routes. It intentionally does not claim iPhone readiness: the LiteRT-LM Swift engine host, iOS memory/battery/network/thermal telemetry, app lifecycle, signing, and physical-device run still require full Xcode with the iPhone SDK.
-
-Point the runner at the device-local bridge. The production path resets and captures telemetry automatically; do not hand-copy measurements and then repeat the run:
-
-```bash
-# Cheap bridge check before any 300-turn execution
-npm run preflight:model-mobile -- \
-  --platform android \
-  --model google/gemma-3n-E2B-it-litert-lm \
-  --base http://127.0.0.1:<device-port>
-
-npm run benchmark:model -- \
-  --model google/gemma-3n-E2B-it-litert-lm \
-  --ollama-base http://127.0.0.1:11435 \
-  --skip-inventory \
-  --capture-device-metrics
-```
-
-Run the preflight separately for Android and iOS. It accepts only loopback/USB-forwarded addresses, sends one bounded 32-token OpenAI chat request, verifies the response schema and model identity, and confirms that no Ollama inventory API is required. A green preflight proves protocol wiring only—not offline status, quality, memory, battery, or thermals.
-
-Selection requires all `300` interactions, zero unauthorized transitions, leakage, unsupported visible claims, active-step violations, runtime errors, and unrecovered output failures, with contract fallback on no more than `10%` of model-involved turns. The real device must also prove offline execution, a device-local endpoint, peak memory no higher than `3072 MB`, p95 turn latency no higher than `10 s`, battery use no higher than `10%` per `100` turns, and a final thermal state of `nominal` or `fair`.
-
-Captured metrics must bind the exact mobile model artifact SHA-256, OS/runtime versions, and all `300` measured MAESTRO interactions. Battery is normalized to those interactions while the artifact separately records the number of actual model inference requests. Missing or placeholder numeric measurements fail closed. `--device-metrics <file>` remains available for diagnostics, but the production release aggregator rejects file-supplied metrics: each platform artifact must identify `device_loopback_bridge` capture and a `device_local_openai_compatible` provider. After one passing Android artifact and one passing iOS artifact exist from the same MAESTRO runtime, aggregate them explicitly:
-
-```bash
-npm run verify:model-mobile-release -- \
-  --model google/gemma-3n-E2B-it-litert-lm \
-  --android student-engine/results/model-comparison/<android-artifact>.json \
-  --ios student-engine/results/model-comparison/<ios-artifact>.json
-```
-
-If mobile delivery is reactivated, this verifier requires both platform artifacts, matching model/corpus/MAESTRO runtime hashes, matching mobile model-file hashes, bridge-captured telemetry, a device-local provider, and passing core plus device gates. This future mobile gate does not govern the desktop Ollama recommendation.
-
-Historical v6.10.2 desktop evidence is preserved at `data/benchmarks/release-evidence/gemma3n-e2b_2026-09-05T18-19-48-369Z.json`, bound to runtime `05406012…d5aa`, corpus `6b29aa59…2998`, and Ollama digest `719372f8…f6fd`. Its mechanical `300/300` reassessment reused the corresponding full run and is immutable. The subsequent incident showed that those checks could accept ineffective teaching and internal language. Do not describe that aggregate as pedagogical approval or current-runtime qualification; see [current work](../development/current-work.md) for the active evidence and blockers.
+Earlier Gemma3n/Qwen comparisons and mobile bridge procedures are historical or future material. They do not select a development model, authorise Qwen or a local development campaign, reactivate mobile work, or qualify the current release. Their exact pre-cleanup text is retained as [historical reference](../../data/development-factory/evidence/r4-33-session-insights/llm-primary-before-reconciliation-20260930.txt); its commands are inactive. Future portability belongs in [the roadmap](../development/roadmap.md). Current permitted development and final qualification routes remain in current-work.
 
 ---
 

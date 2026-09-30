@@ -1,0 +1,100 @@
+1. CONTRACT
+  ok  the authored route has a valid source-equivalent contract
+  ok  default assertion projection still removes conditional and quoted mathematics
+  ok  route-only projection retains conditional math but still excludes quotations
+  ok  contract rejects empty opt-in route list
+  ok  contract rejects missing bilingual label
+  ok  contract rejects unsupported proof form
+  ok  contract rejects mismatched variables
+  ok  contract rejects wrong source relationship
+  ok  contract rejects missing final conclusion support
+
+2. OBSERVED ROUTE AND LIFECYCLE
+  ok  saved T1 is not a complete solution
+  ok  saved T2 completes the declared route without mutating session or graph
+  ok  fresh receipt validates before current turn is emitted
+  ok  receipt validates after current learner turn is emitted
+  ok  compact outcome survives JSON roundtrip and resume with empty history
+  ok  compact outcome contains hashes and route facts but no transcript text
+  ok  snapshotting an accepted compact outcome remains compact and deterministic
+  ok  historical intermediate and current final proof may compose
+  ok  complete true chain may carry expanded-square witness on its left side
+  ok  receipt survives the runtime thirty-entry history window
+  ok  durable receipt remains valid after resume adds unrelated new turns
+
+3. NEGATIVE PROOF BOUNDARIES
+  ok  rejects option only
+  ok  rejects final polynomial only
+  ok  rejects original factors wrapped in a square
+  ok  rejects hypothetical-only route
+  ok  rejects explicitly rejected route
+  ok  rejects false equality chain
+  ok  rejects wrong intermediate
+  ok  rejects wrong final polynomial
+  ok  rejects missing current conclusion
+  ok  rejects prior option cannot close current proof
+  ok  rejects tutor-supplied proof copied by learner
+  ok  rejects quoted tutor work is not learner proof
+  ok  a later wrong intermediate supersedes an earlier correct intermediate
+
+4. RECEIPT INTEGRITY AND SOURCE BINDING
+  ok  invalidates changed problem text
+  ok  invalidates changed diagram
+  ok  invalidates changed route contract
+  ok  invalidates forged witness
+  ok  invalidates forged conclusion
+  ok  invalidates forged proof context
+  ok  conflicting live history invalidates an otherwise intact receipt
+  ok  compact outcome is invalid after its original problem changes
+  ok  tampered compact route facts fail closed
+
+5. TRANSFER AND DEFAULT COMPATIBILITY
+  ok  held-out English coefficients and question id
+  ok  held-out French coefficients and question id
+  ok  held-out alternate exponent notation
+  ok  cartridges without routes retain literal count completion
+
+6. ALTERNATE-ROUTE TEACHING CONTEXT
+  ok  an expansion-order why question selects authored route teaching without awarding mastery
+  ok  French expansion-order why question selects the same authored route
+  ok  definitions and numeric work do not become route questions
+  ok  fresh saved T1 recognizes the source-valid route without granting completion
+  ok  an owned false final expansion gets a computed route-source counterexample while valid route work stays verified
+  ok  a different-givens comparable route gets its own safe counterexample
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: (4x−1)(3x−2)=12x²−11x+2, so the expression is (12x² − 11x + 2)². My expansion is an unsupported symbol expression: foobar(x). Is that right?
++ actual - expected
+
++ {
++   claimed_value: 0,
++   requirement_index: 1,
++   source_value: 4,
++   variable_values: {
++     x: 0
++   }
++ }
+- undefined
+
+    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-solution-completion.js:386:12
+    at check (file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-solution-completion.js:33:3)
+    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-solution-completion.js:375:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: {
+    requirement_index: 1,
+    variable_values: { x: 0 },
+    claimed_value: 0,
+    source_value: 4
+  },
+  expected: undefined,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2
