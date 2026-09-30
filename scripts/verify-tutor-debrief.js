@@ -82,10 +82,12 @@ session.analytics.events = [
 session.analytics.tutorUncertainty = 1;
 const before = JSON.stringify(session);
 const debrief = buildTutorDebrief(session, cart);
-assert.equal(debrief.demonstrated[0].support_status, 'independence_unassessed');
-assert.equal(debrief.demonstrated[1].support_status, 'evidence_after_logged_support');
+assert.equal(debrief.demonstrated.length, 0, 'graph progression is not a witnessed method');
+assert.equal(debrief.graph_progress[0].support_status, 'progress_without_prior_logged_support');
+assert.equal(debrief.graph_progress[1].support_status, 'progress_after_logged_support');
 assert.equal(debrief.support[0].subsequent_evidence_turn, 4);
-assert.deepEqual(debrief.unassessed.map(item => item.concept_id), ['other_method']);
+assert.deepEqual(debrief.unassessed.map(item => item.concept_id), ['relation', 'result', 'other_method']);
+assert.match(debrief.unassessed[0].description, /Specific method not recorded/);
 assert.equal(debrief.follow_up[0].reason, 'check_independent_application_after_support');
 assert.equal(debrief.interpretation_uncertainty_count, 1);
 assert.equal(JSON.stringify(session), before);
@@ -102,15 +104,15 @@ assert.equal(openConcernAnalytics.mastery.completed, false,
 assert.equal(openConcernAnalytics.mastery.completion_turn, null);
 const snapshot = buildSessionInsightSnapshot(session, { cart, locale: 'fr' });
 assert.equal(snapshot.analytics.mastery.evidence_scope, 'recorded_progress_not_verified_conceptual_understanding');
-assert.equal(snapshot.analytics.tutor_debrief.demonstrated[0].description, 'Choisir une relation');
+assert.equal(snapshot.analytics.tutor_debrief.graph_progress[0].description, 'Choisir une relation');
 const resumed = { ...session, history: [], analytics: { ...session.analytics, events: snapshot.events } };
 assert.deepEqual(buildTutorDebrief(resumed, cart), debrief);
 const unknown = { ...session, analytics: createSessionAnalytics() };
-assert.ok(buildTutorDebrief(unknown, cart).demonstrated.every(item => item.support_status === 'independence_unassessed'));
+assert.ok(buildTutorDebrief(unknown, cart).graph_progress.every(item => item.support_status === 'progress_without_prior_logged_support'));
 assert.equal(buildTutorDebrief(unknown, cart).follow_up[0].reason, 'not_assessed_in_this_lesson');
 const noGain = { ...session, conceptStates: { relation: 'LIT', result: 'BLOCKED' } };
 assert.equal(buildTutorDebrief(noGain, cart).support[0].subsequent_evidence_turn, null);
-assert.ok(!buildTutorDebrief(noGain, cart).unassessed.some(item => item.concept_id === 'result'));
+assert.ok(buildTutorDebrief(noGain, cart).unassessed.some(item => item.concept_id === 'result'));
 assert.equal(buildTutorDebrief(noGain, cart).unresolved_support[0].concept_id, 'result');
 const unresolvedAtCompletion = structuredClone(session);
 unresolvedAtCompletion.conceptStates = { relation: 'LIT', result: 'LIT', other_method: 'LIT' };
@@ -173,14 +175,14 @@ sameTurn.analytics.events = [
   { type: 'scaffold', concept_id: 'result', turn: 4 },
   { type: 'concept_lit', concept_id: 'result', turn: 4 },
 ];
-assert.equal(buildTutorDebrief(sameTurn, cart).demonstrated[1].support_status, 'evidence_after_logged_support',
+assert.equal(buildTutorDebrief(sameTurn, cart).graph_progress[1].support_status, 'progress_after_logged_support',
   'same-turn support persisted before later learner evidence counts as assistance');
 const sameTurnLateSupport = structuredClone(session);
 sameTurnLateSupport.analytics.events = [
   { type: 'concept_lit', concept_id: 'result', turn: 4 },
   { type: 'scaffold', concept_id: 'result', turn: 4 },
 ];
-assert.equal(buildTutorDebrief(sameTurnLateSupport, cart).demonstrated[1].support_status, 'independence_unassessed',
+assert.equal(buildTutorDebrief(sameTurnLateSupport, cart).graph_progress[1].support_status, 'progress_without_prior_logged_support',
   'same-turn support persisted after learner evidence cannot retroactively claim it');
 
 const deliveredCorrection = structuredClone(session);
@@ -191,8 +193,8 @@ deliveredCorrection.analytics.events = [
   { type: 'concept_lit', concept_id: 'result', turn: 2 },
 ];
 const deliveredCorrectionDebrief = buildTutorDebrief(deliveredCorrection, cart);
-assert.equal(deliveredCorrectionDebrief.demonstrated.find(item => item.concept_id === 'result').support_status,
-  'evidence_after_logged_support', 'delivered misconception correction is linked to later same-index learner evidence');
+assert.equal(deliveredCorrectionDebrief.graph_progress.find(item => item.concept_id === 'result').support_status,
+  'progress_after_logged_support', 'delivered misconception correction is linked to later same-index learner evidence');
 assert.ok(deliveredCorrectionDebrief.support.some(item => item.concept_id === 'result'
   && item.source_id === 'misconception.corrective_response'), 'delivered correction is visible under its actual concept owner');
 const correctiveSnapshot = buildSessionInsightSnapshot(deliveredCorrection, { cart, locale: 'en' });
@@ -218,7 +220,7 @@ const blockedDebrief = buildTutorDebrief(blockedAttempt, cart);
 assert.equal(blockedDebrief.support.length, 0);
 assert.ok(blockedDebrief.unresolved_support.some(item => item.concept_id === 'result'), 'the observed difficulty remains visible');
 assert.equal(blockedDebrief.follow_up.find(item => item.concept_id === 'result').reason, 'observed_difficulty_needs_check');
-assert.ok(!blockedDebrief.unassessed.some(item => item.concept_id === 'result'), 'a recorded attempt is not untouched work');
+assert.ok(blockedDebrief.unassessed.some(item => item.concept_id === 'result'), 'a recorded attempt is not method evidence');
 assert.equal(JSON.stringify(namedAttempt.conceptStates), namedAttemptBefore, 'recorded numeric attempt must not mutate graph state');
 const namedAttemptSnapshot = buildSessionInsightSnapshot(namedAttempt, { cart });
 assert.equal(namedAttemptSnapshot.events[0].misconception_key, 'source_validated_named_quantity_contradiction',
@@ -335,7 +337,7 @@ assert.equal(authoredDebrief.support[0].concept_id, 'finds_height');
 assert.equal(authoredDebrief.support[0].subsequent_evidence_turn, null);
 assert.ok(authoredDebrief.unresolved_support.some(item => item.concept_id === 'finds_height'));
 assert.ok(authoredDebrief.follow_up.some(item => item.concept_id === 'finds_height'));
-assert.equal(authoredDebrief.demonstrated.length, 0, 'teaching does not certify learning');
+assert.equal(authoredDebrief.graph_progress.length, 0, 'teaching does not certify learning');
 assert.deepEqual(buildTutorDebrief(JSON.parse(JSON.stringify(authoredSupport)), q17), authoredDebrief);
 console.log('Authored support is reported, retained on resume, and never mistaken for demonstrated learning.');
 
@@ -355,9 +357,9 @@ lateSupport.analytics.events = [
 ];
 const lateDebrief = buildTutorDebrief(lateSupport, algebraCart, 'en');
 assert.equal(
-  lateDebrief.demonstrated.find(item => item.concept_id === 'expands_first_square').support_status,
-  'independence_unassessed',
-  'evidence preceding support stays independence_unassessed',
+  lateDebrief.graph_progress.find(item => item.concept_id === 'expands_first_square').support_status,
+  'progress_without_prior_logged_support',
+  'evidence preceding support retains literal progress support status',
 );
 assert.ok(
   !lateDebrief.follow_up.some(item => item.concept_id === 'expands_first_square'),
@@ -380,8 +382,8 @@ earlySupport.analytics.events = [
 ];
 const earlyDebrief = buildTutorDebrief(earlySupport, algebraCart, 'en');
 assert.equal(
-  earlyDebrief.demonstrated.find(item => item.concept_id === 'expands_first_square').support_status,
-  'evidence_after_logged_support',
+  earlyDebrief.graph_progress.find(item => item.concept_id === 'expands_first_square').support_status,
+  'progress_after_logged_support',
 );
 assert.ok(
   earlyDebrief.follow_up.some(item => item.concept_id === 'expands_first_square'),
@@ -397,8 +399,8 @@ for (const sourceId of ['completion.open_concern.unresolved', 'recovery.support_
     { type: 'concept_lit', concept_id: 'result', turn: 2 }];
   const report = buildTutorDebrief(limited, cart);
   assert.equal(report.support.length, 0, 'unavailable help cannot be reported as supplied');
-  assert.equal(report.demonstrated.find(item => item.concept_id === 'result').support_status,
-    'independence_unassessed', 'a limitation cannot establish assisted work');
+  assert.equal(report.graph_progress.find(item => item.concept_id === 'result').support_status,
+  'progress_without_prior_logged_support', 'a limitation cannot establish assisted work');
   assert.equal(report.unresolved_support.length, 1, 'a correct result does not erase an open concern');
   assert.equal(report.unresolved_support[0].source_id, sourceId);
   assert.equal(report.support.length, 0, 'an unresolved/repeated handoff is not falsely reported as supplied teaching');
@@ -487,8 +489,8 @@ misconceptionOnly.analytics.events = [
   { type: 'misconception', concept_id: 'result', turn: 1 },
   { type: 'concept_lit', concept_id: 'result', turn: 2 },
 ];
-assert.equal(buildTutorDebrief(misconceptionOnly, cart).demonstrated.find(item => item.concept_id === 'result').support_status,
-  'independence_unassessed', 'an observed mistake is not evidence that help was delivered');
+assert.equal(buildTutorDebrief(misconceptionOnly, cart).graph_progress.find(item => item.concept_id === 'result').support_status,
+  'progress_without_prior_logged_support', 'an observed mistake is not evidence that help was delivered');
 console.log('Unavailable help, observed difficulty and actual assistance stay distinct across save/reopen.');
 
 // Later evidence qualifies an earlier support limitation, without erasing a

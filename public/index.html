@@ -5597,6 +5597,14 @@
           return;
         }
         const lines = [];
+        (debrief.graph_progress || []).forEach(item => {
+          const status = item.support_status === 'progress_after_logged_support'
+            ? t('tutor_lens.debrief_graph_progress_after_support')
+            : t('tutor_lens.debrief_graph_progress_without_support');
+          lines.push(t('tutor_lens.debrief_graph_progress_item', {
+            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), status,
+          }));
+        });
         (debrief.demonstrated || []).forEach(item => {
           const status = item.support_status === 'evidence_after_logged_support'
             ? t('tutor_lens.debrief_status_after_support')
@@ -5904,6 +5912,16 @@
             return t('tutor_lens.debrief_reason_unknown');
           };
           const lines = [];
+          (current.graph_progress || []).forEach(item => {
+            const status = item.support_status === 'progress_after_logged_support'
+              ? t('tutor_lens.debrief_graph_progress_after_support')
+              : t('tutor_lens.debrief_graph_progress_without_support');
+            lines.push(t('tutor_lens.debrief_graph_progress_item', {
+              concept: item.description,
+              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'),
+              status,
+            }));
+          });
           (current.demonstrated || []).forEach(item => {
             const status = item.support_status === 'evidence_after_logged_support'
               ? t('tutor_lens.debrief_status_after_support')
@@ -5949,6 +5967,7 @@
         };
         if (debrief && analytics?.turns?.student > 0) {
           const summary = items => items.slice(0, 3).map(item => item.description).join('; ');
+          const graphProgress = summary(debrief.graph_progress || []);
           const evidence = summary(debrief.demonstrated || []);
           const verifiedResults = (debrief.verified_solution_results || []).map(item => item.quantity_label).join('; ');
           const verifiedRoute = debrief.solution_completion?.status === 'verified'
@@ -5969,9 +5988,11 @@
           }).join('; ');
           const followUp = summary(debrief.follow_up || []);
           setLensDecision(els.lensEvidenceCard, els.lensEvidenceTitle, els.lensEvidenceCopy,
-            t('tutor_lens.debrief_evidence_title'), (evidence
-              ? t('tutor_lens.debrief_evidence_body', { concepts: evidence })
-              : t('tutor_lens.debrief_no_evidence')) + resultSummary, evidence || verifiedResults || verifiedRoute ? 'good' : '');
+            t(graphProgress ? 'tutor_lens.debrief_graph_progress_title' : 'tutor_lens.debrief_evidence_title'),
+            (graphProgress ? t('tutor_lens.debrief_graph_progress_body', { concepts: graphProgress })
+              : (evidence ? t('tutor_lens.debrief_evidence_body', { concepts: evidence })
+                : t('tutor_lens.debrief_no_evidence'))) + resultSummary,
+            graphProgress || evidence || verifiedResults || verifiedRoute ? 'good' : '');
           setLensDecision(els.lensMoveCard, els.lensMoveTitle, els.lensMoveCopy,
             t('tutor_lens.debrief_support_title'), [observedMath, support
               ? t('tutor_lens.debrief_support_body', { concepts: support })

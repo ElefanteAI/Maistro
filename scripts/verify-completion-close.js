@@ -91,7 +91,8 @@ const root = new URL('../', import.meta.url);
     message: lesson.turns[2].submitted_message, locale: 'en', plainClose: 'Your calculation is correct.'});
   assert.match(reply, /smallest.*strongest/s, 'the actual concern must not disappear');
   const brief = buildTutorDebrief(current, cart, 'en');
-  assert.equal(brief.demonstrated.length, 4, 'valid work is retained');
+  assert.equal(brief.graph_progress.length, 4, 'all four literal graph progress items are retained');
+  assert.equal(brief.demonstrated.length, 0, 'graph progress does not claim a specific demonstrated method');
   assert.ok(brief.unresolved_support.length > 0, 'the coexisting concern remains visible to the tutor');
 }
 const load = rel => JSON.parse(readFileSync(new URL(rel, root), 'utf8'));
