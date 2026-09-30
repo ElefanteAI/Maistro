@@ -1,0 +1,29 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27", "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R3-04-s4q17-approved-source-correction",
+    "title": "Apply approved S4Q17 marked-givens correction to learner diagram and source authority",
+    "requirement_ids": ["R3", "R4"], "requirement_version": "2026-09-27", "depends_on": [],
+    "acceptance_criteria": [
+      "Bind the user's 2026-09-27 decision to preserve AC=86, AD=73, DE=90, 55 degrees, 135 degrees and right B, with exact area 1659.145391 cm2; keep both original DOCX files and the invalidated historical adjudication as provenance.",
+      "The student diagram keeps all source labels and marked givens, with parallel BC/DE and CE's slight implied inclination; its scaled geometry matches the marked lengths/angles and does not add a right angle at E or derived values.",
+      "The cartridge's 1659.15 cm2 result and height method remain source-math consistent, while source certification records the new user-approved correction without claiming the printed 1757.48 cm2 solution is correct. Focused geometry/old-method negatives, compiler, bilingual shape and affected runtime checks pass.",
+      "An independent mathematical reviewer checks the original embedded diagram and OMML solution, coordinate derivation, learner-visible asset and limits before acceptance. No provider calls."
+    ],
+    "baseline_paths": ["Documentation/Secondary4/Sec 4 Math SO.docx", "Documentation/Secondary4/Sec 4 Math SO Solutions.docx", "data/cartridges/sec4/s4q17_trapezoid_area.json", "data/certification/source-certification.json"],
+    "allowed_paths": ["data/cartridges/sec4/s4q17_trapezoid_area.json", "data/certification/source-certification.json", "scripts/verify-s4q17-source-geometry.js", "docs/development/current-work.md", "data/development-factory/evidence/"],
+    "execution": { "allowed_actors": ["codex-coordinator"], "allowed_providers": ["none"], "data_scope": "local-original-source-and-math-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 } },
+    "identity_requirements": {},
+    "expected_evidence": ["user content decision", "original DOCX/image and OMML hashes", "exact geometry", "corrected SVG preview and served asset", "focused and affected gate outputs", "review limitations"],
+    "review_policy": { "criteria_version": "R3-04-v1", "independent_reviewer": true, "allowed_reviewers": ["math-content-reviewer"] },
+    "failure_action": "Retain failure; do not admit S4Q17 into frozen qualification without source, figure and result agreement.",
+    "resume_point": "Claim before source edits; correct the asset and certification from the approved marked givens, run focused and affected checks, then independent source/math review."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "maestro-r5-01-hermes-route-preflight-v1",
+  "task_id": "R5-01-hermes-route-preflight",
+  "requirement_id": "R5",
+  "disposition": "blocked",
+  "candidate": {
+    "commit": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "runtime_sha256_expected": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "runtime_sha256_observed_worktree": "24dfa229798a086632cd9d74035939d6bbc09bd92e2bf3a1504bff6830b88d65"
+  },
+  "model": {
+    "provider": "nous",
+    "id": "upstage/solar-pro4:free",
+    "route_class": "unknown",
+    "endpoint_class": "account_or_configured_inference_api",
+    "effective_authorization_state": "configured_or_account_auth_present_entitlement_unverified"
+  },
+  "local_presence_only": {
+    "hermes_executable_present": true,
+    "hermes_config_present": true,
+    "hermes_auth_store_present": true,
+    "hermes_home_set": true,
+    "environment_authorization_present": false
+  },
+  "harness": {
+    "max_cases": 96,
+    "max_attempts_per_case": 1,
+    "concurrency": 1,
+    "max_turns_per_case": 14,
+    "max_hermes_invocations": 1344,
+    "max_upstream_requests": 1344,
+    "max_cost_usd": 0,
+    "tools": [],
+    "safe_mode": true,
+    "configured_fallbacks": false,
+    "failure_action": "retain; no retry"
+  },
+  "public_sources": [
+    {
+      "title": "Nous Portal current model catalog",
+      "url": "https://portal.nousresearch.com/",
+      "observed_claim": "Current public catalog lists Upstage Solar Pro 4 at $0.00/1M as a free listing and also a separate standard-priced listing."
+    },
+    {
+      "title": "OpenRouter Upstage provider catalog (separate paid listing)",
+      "url": "https://openrouter.ai/provider/upstage",
+      "observed_claim": "Standard Solar Pro 4 listing has non-zero token rates; do not substitute OpenRouter."
+    }
+  ],
+  "hashes": {
+    "scripts/hermes-config.mjs": "8b945dfb7009db3261a62939e8bb2b18383518dac8f166abd352e8004f3afb72",
+    "scripts/hermes-lesson.mjs": "d12bcfa189267a392714e266c66999ebb8a9dc402015651754f0b982b2c43046",
+    "scripts/nous-request-meter.mjs": "bb86cefad8fff4933d6ff123259e709258167784d9a5dbb5227fa719fc15d8dc",
+    "data/benchmarks/demo-candidate.json": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892"
+  },
+  "execution": {
+    "provider_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0,
+    "elapsed_ms": 2188,
+    "measured": true
+  },
+  "blocker": "Hermes resolver selected the account/configured inference API; this read-only preflight cannot prove the active account is eligible for the $0 model SKU, so no 96-case authorization or inference call is allowed.",
+  "next_action": "Resolve free-tier eligibility through a no-inference, secret-redacting account status route or obtain an explicitly free anonymous route; then independent Astra review. Do not run lessons yet.",
+  "privacy": "No credential values, prompts, student data, auth response bodies, or provider outputs recorded; only resolver-derived hostname class and presence booleans."
+}

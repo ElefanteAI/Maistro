@@ -1,0 +1,28 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27", "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R1-07-station-catalog-recovery",
+    "title": "Remove duplicate English factory catalog and verify live panel freshness",
+    "requirement_ids": ["R1"], "requirement_version": "2026-09-27", "depends_on": ["R1-04-station-locale-verification"],
+    "acceptance_criteria": [
+      "Retain R1-06 as failed: its focused panel check passed but the UI audit found factory_status.timeout only in the effective French catalog because English has a duplicate factory_status object.",
+      "Make the English factory_status object unique and include the paired timeout key without changing unrelated copy; verify periodic refresh, disconnect replacement, visibility return, timeout and close abort.",
+      "Focused station verifier, strict UI audit, documentation policy and diff check pass with no provider calls; independent reviewer checks the source and retained failure."
+    ],
+    "baseline_paths": ["public/index.html", "data/i18n/ui/en.json", "data/i18n/ui/fr.json", "scripts/verify-development-factory-station.js"],
+    "allowed_paths": ["data/i18n/ui/en.json", "data/development-factory/evidence/"],
+    "execution": { "allowed_actors": ["codex-coordinator"], "allowed_providers": ["none"], "data_scope": "local-factory-station-catalog-recovery", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 600000 } },
+    "identity_requirements": {},
+    "expected_evidence": ["R1-06 failure reference", "unique effective catalog object", "focused station behavior", "strict UI audit", "zero provider calls"],
+    "review_policy": { "criteria_version": "R1-07-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-reviewer"] },
+    "failure_action": "Retain any failed successor and diagnose before further retry.",
+    "resume_point": "Claim before English catalog edit, remove the duplicate object, rerun focused gates, then independent review."
+  }
+}

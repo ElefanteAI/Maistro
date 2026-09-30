@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-16-route-mastery-separation",
+    "title": "Prove solution-route receipt does not manufacture concept mastery",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-14-named-side-evidence"],
+    "acceptance_criteria": [
+      "Diagnose the exact concept deltas in the saved Q17 replay and determine whether each LIT result comes from independent learner evidence or only from the solution-route receipt. The existing blanket assertion against any LIT must be tested against the architecture contract, which permits independently demonstrated work on a completed route.",
+      "Replace a stale assertion only with a stronger counterfactual or source-owned proof that route receipt adds no graph mastery; preserve wrong-divisor, wrong-angle and copied-work negatives. Do not treat this as S4Q17 area-source adjudication or a valid production lesson.",
+      "node scripts/verify-multiline-quantity-evidence.js and npm run verify:clarification exit 0 with actual exit-code inspection and zero model calls; record source hashes and elapsed time. Independent review checks proof limits."
+    ],
+    "baseline_paths": ["lib/concept-evaluator.js", "scripts/verify-multiline-quantity-evidence.js", "data/cartridges/sec4/s4q17_trapezoid_area.json", "docs/technical/architecture.md"],
+    "allowed_paths": ["lib/concept-evaluator.js", "scripts/verify-multiline-quantity-evidence.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"], "allowed_providers": ["none"],
+      "data_scope": "local-route-mastery-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["Q17 delta ownership diagnosis", "counterfactual route-neutral graph check", "full clarification actual exit", "source hashes"],
+    "review_policy": { "criteria_version": "R4-16-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-critic"] },
+    "failure_action": "Retain any unowned LIT or source-conflicted claim as failed; do not greenwash the Q17 area answer.",
+    "resume_point": "Claim before editing the route-mastery assertion; active R4-15 owns selector paths only."
+  }
+}

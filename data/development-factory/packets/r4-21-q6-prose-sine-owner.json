@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-21-q6-prose-sine-owner",
+    "title": "Extend S4Q06 future sine ownership to natural English and French phrasing",
+    "requirement_ids": ["R3", "R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-20-q6-future-sine-owner"],
+    "acceptance_criteria": [
+      "Confirm the retained R4-20 boundary: the blocked future result is caught as sin(A) and sin A, but not in source-equivalent prose naming the sine of angle A. Add bounded English and French named-result aliases in source metadata without a numeric blacklist or question-ID guard branch.",
+      "At blocked recalls_sine_law, reject affirmative prose statements that the sine of angle A is 0.7585 and that le sinus de A vaut 0,7585, plus common same-owner short variants. Preserve compact notation, given-angle/intermediate and false-value negatives, quotations, questions, the after-LIT allowance, and the separate 49 degree inverse-sine owner in both locales where applicable. Recheck that a valid learner sine derivation can still earn its concept under the new aliases while copied or merely mentioned values cannot.",
+      "Focused verifier, cartridge compiler/i18n shape, and full deterministic runtime exit 0 with complete transcripts and zero model calls. Independent reviewer bounds language coverage and does not infer live model or release qualification."
+    ],
+    "baseline_paths": ["data/cartridges/sec4/s4q06_sine_law.json", "scripts/verify-future-result-disclosure.js", "lib/numeric-result-evidence.js", "lib/tutor-claim-guard.js"],
+    "allowed_paths": ["data/cartridges/sec4/s4q06_sine_law.json", "scripts/verify-future-result-disclosure.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["maestro-worker"], "allowed_providers": ["none"],
+      "data_scope": "local-q6-prose-owner-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["pre-repair prose leak and source alias hypothesis", "English/French positive and negative verifier transcript", "compiler/i18n and full runtime exits", "source hashes and resource receipt"],
+    "review_policy": { "criteria_version": "R4-21-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-critic"] },
+    "failure_action": "Retain any missing owner or overblocking as failed; no model call.",
+    "resume_point": "Intake only after R4-20 independent acceptance, then claim before editing aliases and verifier."
+  }
+}

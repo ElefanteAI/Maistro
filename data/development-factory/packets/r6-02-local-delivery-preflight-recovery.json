@@ -1,0 +1,28 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27", "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R6-02-local-delivery-preflight-recovery",
+    "title": "Complete local Windows delivery inventory after retained probe failure",
+    "requirement_ids": ["R6"], "requirement_version": "2026-09-27", "depends_on": [],
+    "acceptance_criteria": [
+      "Retain R6-01 as failed: its source verifier passed but the artifact-signature probe used an invalid PowerShell argument form. Use a tested process-local signature probe on each local setup.",
+      "The current installer source-contract verifier exits zero with no active local Maestro server listener. Record current runtime hash, local setup architecture, date, SHA-256, signature state and historical self-test metadata without executing or publishing setups.",
+      "Independent review separates green source contract and old local x64 self-tests from exact signed x64/ARM64, pristine-machine and distribution proof. No provider or remote calls occur."
+    ],
+    "baseline_paths": [".github/workflows/windows-installer.yml", "scripts/verify-windows-installer.py", "installer/windows/maestro_installer.py", "installer/windows/maestro_launcher.py", "package.json", "lib/runtime-contract-hash.js"],
+    "allowed_paths": ["data/development-factory/evidence/"],
+    "execution": { "allowed_actors": ["codex-coordinator"], "allowed_providers": ["none"], "data_scope": "local-windows-delivery-preflight-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 300000 } },
+    "identity_requirements": {},
+    "expected_evidence": ["R6-01 retained failure", "current source verifier transcript", "runtime hash", "local artifact metadata and signatures", "missing native/pristine evidence distinction"],
+    "review_policy": { "criteria_version": "R6-02-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-reviewer"] },
+    "failure_action": "Retain any failed preflight; never infer a signed release from a historical setup.",
+    "resume_point": "Claim before rerunning the source verifier, then inventory local artifacts with the tested probe and independently review."
+  }
+}

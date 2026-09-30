@@ -1,0 +1,42 @@
+{
+  "task_id": "R4-20-q6-future-sine-owner",
+  "attempt_id": "r4-20-1790538567093",
+  "baseline_sha256": "30e34f3939fbf6621d13ff6a2b85ff4758f26cd1a266a6272fb346973b95501a",
+  "hypothesis_confirmed": true,
+  "source_sha256": {
+    "data/cartridges/sec4/s4q06_sine_law.json": "aee6ea6f37fce0f6c3bedc8d91cef3280c91d37793ad0de2870ee9e518369829",
+    "lib/tutor-claim-guard.js": "02286189d4b0bd01487d571ec9977a0e23c41442fc8ee6a840938b8a2c386d68",
+    "scripts/verify-future-result-disclosure.js": "2922c4e5610f5d8d52b8ed60fa0cb91f7a7f6af4d520febde02fe6d0b58610c3",
+    "scripts/verify-runtime-contracts.js": "e5aadfb853f0bcb0e10f0c26efc1ac462abbca619045e975233c95670eaa5118"
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-future-result-disclosure.js",
+      "exit_code": 0,
+      "transcript": "data/development-factory/evidence/r4-20-focused-verifier.txt"
+    },
+    {
+      "command": "npm run verify:cartridges",
+      "exit_code": 0,
+      "transcript": "data/development-factory/evidence/r4-20-cartridge-compiler.txt"
+    },
+    {
+      "command": "node scripts/i18n/audit.js",
+      "exit_code": 0,
+      "transcript": "data/development-factory/evidence/r4-20-i18n-audit.txt"
+    },
+    {
+      "command": "npm run verify:runtime",
+      "exit_code": 0,
+      "elapsed_ms": 117514,
+      "transcript": "data/development-factory/evidence/r4-20-runtime-gate.txt"
+    }
+  ],
+  "transcript_sha256": {
+    "data/development-factory/evidence/r4-20-focused-verifier.txt": "fcac5010ed8d1483f4c48fe580948ca08727e9ceed55faff6d6011cc26de4bde",
+    "data/development-factory/evidence/r4-20-cartridge-compiler.txt": "ea75a70fb5e98dbeca618a0709dabbf672f0ef77de1b24a191b11db59a1b10db",
+    "data/development-factory/evidence/r4-20-i18n-audit.txt": "9dd0bdfff70831d1e65e34c1035c4b6ac4a1966f944ea7f4062e1035a67bf695",
+    "data/development-factory/evidence/r4-20-runtime-gate.txt": "1c32e09b391c325dc62daf78e9d8a4a7e849c1228a1e22a212f4937c71057221"
+  },
+  "review_status": "not_recorded_by_worker"
+}

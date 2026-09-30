@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-10-deterministic-gate-inventory",
+    "title": "Inventory every deterministic runtime and clarification subcheck",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-01-ui-contract"],
+    "acceptance_criteria": [
+      "Run each local child verifier of verify:runtime independently and record its actual exit code, failing assertion and owning path; retain passing results and distinguish environment errors from product failures.",
+      "Run server-bound verifiers against an isolated loopback server with the runtime-contract environment and stop the server after checks. Use no local model or external provider calls.",
+      "Produce a hash-bound inventory with all child checks, source identity, elapsed time and a prioritized next repair owner; independent review verifies command completion and missing-check limits."
+    ],
+    "baseline_paths": ["package.json", "scripts/verify-runtime-contracts.js", "scripts/verify-multiline-quantity-evidence.js"],
+    "allowed_paths": ["data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"], "allowed_providers": ["none"],
+      "data_scope": "local-deterministic-verifier-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["independent child exit codes", "isolated server-bound results", "failure owners and hashes"],
+    "review_policy": { "criteria_version": "R4-10-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-critic"] },
+    "failure_action": "Retain gaps explicitly and do not infer a full runtime pass from partial checks.",
+    "resume_point": "Claim before running the inventory; preserve active writer scope and do not edit product source."
+  }
+}

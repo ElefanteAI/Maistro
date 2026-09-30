@@ -1,0 +1,24 @@
+{
+  "task_id": "R4-17-runtime-integration",
+  "attempt_id": "4eed456e-ac35-4974-be27-96a64734cf9d",
+  "runtime_sha256": "86dd5e9475e2c8aafa8a78becd297898c1e887d7e71d8bab0760ffb6ac52dc2f",
+  "packet_baseline_sha256": "4042113d8324ef323723cc0b3aa847af0e97c6bbe6729fb79e0bd2c3026990b0",
+  "runtime_command": "npm run verify:runtime",
+  "runtime_exit_code": 0,
+  "runtime_output_path": "data/development-factory/evidence/r4-17-runtime-output.txt",
+  "runtime_output_sha256": "2fc856547648b4a579a581a1ca86f8130eab4026d6d2cfb855a298aa1898f06f",
+  "runtime_output_bytes": 76648,
+  "runtime_groups": {
+    "runtime_contracts": "GREEN",
+    "solution_routes": "GREEN",
+    "clarification": "GREEN"
+  },
+  "additional_checks": [
+    { "command": "node scripts/verify-documentation-policy.js", "exit_code": 0, "result": "GREEN; 23 active Markdown files" },
+    { "command": "node scripts/release/bump_version.js --check", "exit_code": 0, "result": "no drift; version 6.11.0" },
+    { "command": "node scripts/i18n/audit.js", "exit_code": 0, "result": "47 cartridges; zero shape issues" },
+    { "command": "git diff --check", "exit_code": 0, "result": "no whitespace errors; line-ending advisories" }
+  ],
+  "provider_calls": 0,
+  "acceptance_limit": "The factory report detected packet baseline drift after intake. The only baseline file with a post-intake modification time was docs/development/current-work.md at 2026-09-27T19:24:30Z; the packet was created at 19:24:07Z. Product runtime hash stayed constant. Treat this attempt as failed identity control despite passing deterministic checks; a successor packet must rebind a stable baseline and rerun or independently bind this complete transcript."
+}

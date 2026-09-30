@@ -1,0 +1,91 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R5-10-hermes-factory-integration-qualification",
+    "title": "Prove the Hermes batch through the real factory claim and evidence lifecycle",
+    "requirement_ids": ["R1", "R5"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: reliably carry the separate 96-lesson qualification through the existing development factory on the frozen Windows-English candidate, preserving the separate 150-interaction gate and complete Student-to-Tutor evidence. This task verifies machinery only; it does not dispatch lessons, qualify the 96 records, or change release readiness.",
+      "Observed failure: R5-08 failed before verification because its launcher waited on unavailable stdin. R5-09 failed on a fixture missing runner-native turn_count and was never accepted. Source inspection confirms the verifier exercises the batch core without the real outer runner/ledger path; the adapter writes final transcript snapshots under the hardcoded R5-07 directory and constructs its run ID outside the factory callback instead of using the factory attempt ID. Preserve R5-08, R5-09 and their evidence unchanged.",
+      "Revised causal hypothesis: helper-level fixtures concealed defects at the outer boundary. Exercising runHermesQualificationBatch through the real factory runner and an isolated real ledger, with only lesson/provider I/O replaced by deterministic in-process fixtures, will reveal whether claims, checkpoints, cancellation, evidence attachments, IDs, limits and failure records remain truthful end to end.",
+      "Bounded edit scope: scripts/hermes-qualification-batch.mjs and scripts/verify-hermes-qualification-batch.js only, plus data/development-factory/evidence/r5-10-hermes-factory-integration.json. Fixture state must be disposable and outside the frozen candidate; never create a production authorization, claims ledger or lesson record. Do not edit the candidate, its manifest/runtime, the reviewed lesson overlay, shared factory engine, strict release evaluator, qualification thresholds, live authorization, candidate settings, S4Q17 correction or readiness metadata.",
+      "Identity stop check: verify the frozen candidate is clean at commit 2679bcaf35cce89d7776e19570163e4b47f336d2, runtime d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5, manifest SHA-256 ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892 and model digest 07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c. Preserve separate identity fields for frozen candidate lesson SHA-256 d12bcfa189267a392714e266c66999ebb8a9dc402015651754f0b982b2c43046, reviewed overlay SHA-256 44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b, and combined Hermes lesson harness SHA-256 7e65cd60639794d0d81a7adf2041943c616cb20f91bc9c82e44411d2f842cde8. Stop before model or network access on any mismatch.",
+      "Integration stop check: invoke the actual runHermesQualificationBatch entrypoint through the unmodified real runDevelopmentFactoryAttempt, ledger, baseline and evidence attachment logic using disposable fixture ledger state. Mock only lesson/provider I/O; do not mock claim, checkpoint, deadline, callback settlement, attachment or ledger behavior. Prove the factory-generated attempt ID owns all run directories and artifacts; exact event/checkpoint identity; workspace-confined, content-hashed evidence; pending calls remain uncertain; cancellation settles callbacks before exactly-once lock release; no attached evidence is later mutated. If this boundary cannot be exercised without shared-engine changes or candidate/auth bypasses, stop and report the precise blocker.",
+      "Behavior stop check: retain exact 24-question by four-persona matrix enforcement. Deterministic fixtures cover all 96 unique pairs; reject duplicate, missing, substituted and supported-but-out-of-matrix cases before dispatch. Use runner-native records with explicit turn_count and non-empty turns. Preserve useful incomplete learning as incomplete and never qualify it from all_lit or final-answer status. Verify same-session Tutor export identity and all required completion fields. A provider/runtime failure is retained as an error, creates no learner-facing provider-error reply, triggers no retry and stops the next case.",
+      "Failure and usage check: exercise observed, unknown, pending and failed resource states. Unknown token use or billing remains unknown, never zero. Keep prompt/completion/total counts separate, enforce all configured mock request ceilings, retain partial artifacts immutably, and prove a later reconciliation cannot rewrite evidence already attached to a checkpoint.",
+      "Resource limit: one factory attempt, at most 900000 ms, zero network/provider calls, zero local-model calls, zero tokens and $0 provider/model cost. Record actual elapsed time and mock call counts. Do not call Hermes/Nous, Solar, Gemma4/Ollama or Qwen. A syntax check alone is not completion; run the complete focused integration verifier once after the single bounded implementation.",
+      "Independent review: Astra inspects exact adapter/verifier hashes, full output, isolated ledger event chain, attachment hashes, candidate/overlay/harness identities and resource record. Passing machinery evidence does not qualify lessons or authorize the 96-case run. If formal factory reviewer credentials remain unavailable, preserve the result in review and report that dependency; do not self-accept or dispatch live lessons."
+    ],
+    "baseline_paths": [
+      "lib/development-factory-baseline.js",
+      "lib/development-factory-ledger.js",
+      "lib/development-factory-queue.js",
+      "lib/development-factory-runner.js",
+      "scripts/hermes-qualification-batch.mjs",
+      "scripts/verify-hermes-qualification-batch.js",
+      "scripts/verify-demo-candidate.js",
+      "scripts/hermes-config.mjs",
+      "scripts/hermes-lesson.mjs",
+      "scripts/nous-request-meter.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/lib/runtime-contract-hash.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/hermes-lesson.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/hermes-config.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/nous-request-meter.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/data/benchmarks/demo-candidate.json",
+      "data/development-factory/evidence/r5-08-hermes-batch-adapter.json",
+      "data/development-factory/evidence/r5-09-hermes-batch-adapter.json"
+    ],
+    "allowed_paths": [
+      "scripts/hermes-qualification-batch.mjs",
+      "scripts/verify-hermes-qualification-batch.js",
+      "data/development-factory/evidence/r5-10-hermes-factory-integration.json"
+    ],
+    "execution": {
+      "allowed_actors": ["luna-worker"],
+      "allowed_providers": ["no-model"],
+      "data_scope": "synthetic-only",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_total_tokens": 0,
+        "max_cost_usd": 0,
+        "max_elapsed_ms": 900000
+      }
+    },
+    "identity_requirements": {
+      "locale": "en",
+      "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "hermes_model": "upstage/solar-pro4:free",
+      "reasoning_effort": "none",
+      "tutor_profile": "local"
+    },
+    "expected_evidence": [
+      "One hashed evidence receipt containing the exact source/candidate/overlay/harness identities, full focused verifier output and measured mock/resource counts.",
+      "The isolated real factory ledger's complete event chain, actual task/attempt IDs, checkpoints, immutable evidence references and demonstrated callback settlement/lock behavior; no production 96-case authorization, claims or lesson record.",
+      "Exact-matrix and negative-case outputs, truthful unfinished lesson state, same-session Tutor export validation, provider-error stop and observed/unknown/pending usage cases.",
+      "Reconciliation that R5-08 and R5-09 remain unchanged, production remains 0/96, accepted R4-28 remains 150/150, no local or external inference occurred, and the task does not qualify lessons or promote the candidate."
+    ],
+    "review_policy": {
+      "criteria_version": "R5-10-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["astra-advisor"]
+    },
+    "failure_action": "Retain the one task attempt, source hashes, full output and partial evidence. Do not retry, reopen either R5-08 or R5-09, weaken the release evaluator, or dispatch live lessons. Any shared-engine defect or second repair need stops this task and returns to an evidence-specific escalation.",
+    "resume_point": "One Luna-owned zero-provider attempt only. After the complete integration verifier, request Astra review. A pass is machinery evidence only; absent formal reviewer credentials the task remains in review and R5 remains 0/96. Do not create or execute a production 96-case authorization from this task."
+  }
+}

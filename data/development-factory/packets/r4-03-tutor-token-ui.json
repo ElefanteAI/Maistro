@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-03-tutor-token-ui",
+    "title": "Use the configured tutor token for Tutor View login",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-01-ui-contract"],
+    "acceptance_criteria": [
+      "The Tutor password dialog submits the entered token to the existing server validator without a hard-coded client value, enters Tutor View only after a valid 200 response, and clears a rejected token while remaining locked on 401.",
+      "A focused UI regression proves a non-1234 configured token works and an invalid token fails; the existing full deterministic UI journey and UI locale audit pass without model inference.",
+      "Independent review checks exact source and verifier output. Acceptance fixes only configurable UI authentication, not R4 teaching quality or release readiness."
+    ],
+    "baseline_paths": ["public/index.html", "server.js", "scripts/verify-ui-journey.js", "docs/technical/api.md"],
+    "allowed_paths": ["public/index.html", "scripts/verify-ui-journey.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["luna-worker"], "allowed_providers": ["none"],
+      "data_scope": "local-auth-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 900000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["configured token 200 and invalid token 401 UI regression", "full UI journey and locale audit", "source hashes"],
+    "review_policy": { "criteria_version": "R4-03-v1", "independent_reviewer": true, "allowed_reviewers": ["codex-coordinator"] },
+    "failure_action": "Retain the failure and do not claim configurable Tutor UI authentication.",
+    "resume_point": "Claim before editing the client authentication gate; run no model calls."
+  }
+}

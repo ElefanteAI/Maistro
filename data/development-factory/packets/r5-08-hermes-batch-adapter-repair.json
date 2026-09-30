@@ -1,0 +1,97 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7"
+    ],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R5-08-hermes-batch-adapter-repair",
+    "title": "Verify and close the Hermes qualification adapter evidence boundary",
+    "requirement_ids": [
+      "R1",
+      "R5"
+    ],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: carry the separate 96-lesson qualification through the existing development factory on the exact frozen candidate while preserving the separate 150-interaction gate, no-retry provider policy, and complete Student-to-Tutor evidence. This zero-provider task repairs/verifies adapter machinery only; it does not qualify lessons or release the product.",
+      "Observed failure: R5-06 was blocked pre-attempt on a baseline-path rationale that Astra later found incorrect: the factory fingerprints baseline before claim and does not recheck after execute, so editable source targets may be baselined and then changed only inside the claimed callback. R5-07 was blocked pre-attempt because its task packet and task.created identity contained a 65-character Gemma digest, while both frozen and execution candidate manifests contain the same 64-character digest. R5-07 made no attempt or provider call; preserve both blocked tasks and their original packets.",
+      "Causal hypothesis: use the existing one-lesson runner and factory ledger safely when exact candidate identity is derived from the checked manifests, the current editable adapter files are fingerprinted before claim, all changes occur inside the claimed callback, and focused deterministic mocks exercise both evidence and cancellation boundaries.",
+      "Bounded edit scope: scripts/hermes-qualification-batch.mjs and scripts/verify-hermes-qualification-batch.js only, plus data/development-factory/evidence/r5-08-hermes-batch-adapter.json. Baseline both editable files before claim. Do not edit the frozen candidate or its reviewed execution overlay, lesson runner, qualification criteria, candidate manifest, authorization, factory ledger engine, provider/model settings, or product source.",
+      "Candidate identity stop check before claim: execution checkout HEAD must be 2679bcaf35cce89d7776e19570163e4b47f336d2; the only permitted worktree change is reviewed scripts/hermes-lesson.mjs SHA-256 44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b; recompute runtime d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5 while candidate root is current working directory. Both candidate manifests must pin exactly 07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c (64 chars).",
+      "Admission stop check: validate exact candidate pin questions multiplied by four pinned personas (96 unique pairs), each cartridge hash, configured route/scope/turn/request limits, and candidate/head/runtime/harness identity. The verifier may construct synthetic in-memory fixture authorization only; do not create or persist a real authorization, claims ledger, or lesson record.",
+      "Factory evidence stop check: the canonical ledger opens with all prior event/evidence hashes unchanged; attach only the retained summary under its existing canonical evidence root, content-hashed by the factory. Preserve source paths/identities and prove immutable checkpoint hashes and pending-call state propagation. Exercise timeout/abort-shaped callback settlement and assert the Hermes lock releases once, only after callback settlement.",
+      "Behavior stop check: deterministic zero-network mocks exercise all 96 serial slots, configured 1,344 Hermes invocation/upstream and Tutor-chat ceilings, 96 same-session Tutor export captures, exact-matrix rejection, raw 401/wrong-session/wrong-cartridge/missing-or-conflicting completion failures before the next case, useful unfinished records without auto-qualification, and provider/runtime errors retained as errors with no learner-facing reply. Validate all three Tutor completion fields. Leave the strict release verifier and acceptance thresholds unchanged.",
+      "Resource limit: zero provider/network calls, zero local-model calls, zero provider/model tokens, and $0 provider/model cost; at most 900000 ms for the single implementation and focused-verification attempt. Record actual mock counts and elapsed time. Do not call Hermes/Nous, Ollama/Gemma4, Qwen, create a live 96-case authorization, or change release readiness.",
+      "Independent review: Astra inspects the exact runner/verifier hashes, complete retained stdout/stderr, candidate identity, immutable evidence hashes, and factory event attachment. A mock pass is machinery evidence only, not lesson qualification or delivery acceptance."
+    ],
+    "baseline_paths": [
+      "lib/development-factory-runner.js",
+      "lib/development-factory-ledger.js",
+      "scripts/verify-demo-candidate.js",
+      "scripts/hermes-qualification-batch.mjs",
+      "scripts/verify-hermes-qualification-batch.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/hermes-lesson.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/hermes-config.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/lib/runtime-contract-hash.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "scripts/hermes-qualification-batch.mjs",
+      "scripts/verify-hermes-qualification-batch.js",
+      "data/development-factory/evidence/r5-08-hermes-batch-adapter.json"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "codex-coordinator"
+      ],
+      "allowed_providers": [
+        "no-model"
+      ],
+      "data_scope": "synthetic-only",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 900000
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "tutor_profile": "local",
+      "hermes_model": "upstage/solar-pro4:free",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Complete focused verifier source hash, command, stdout/stderr transcript, elapsed time and zero-network/provider/model receipt, bound to actual candidate/head/runtime/harness/model hashes.",
+      "Synthetic mock summary for the 96 exact candidate matrix cases, including request maxima and negative cases; pending external-call checkpoint and content-addressed immutable paths; callback settlement before one-time lock release; canonical factory evidence path/hash and event identity.",
+      "Reconciliation: R5-06 and R5-07 remain preserved blocked pre-attempt with no provider calls; candidate commit/runtime/pinned model remain unchanged; no live authorization or readiness change."
+    ],
+    "review_policy": {
+      "criteria_version": "R5-08-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "astra-advisor"
+      ]
+    },
+    "failure_action": "Retain the single attempt and full evidence without retries. Do not create a live authorization or make provider calls. If a shared factory-engine defect remains, stop and provide the precise evidence to the independent reviewer.",
+    "resume_point": "Stop after one factory attempt or 900000 ms, then obtain independent Astra review. Keep cost-bound provenance and all_lit versus session_complete as separate reviewed prerequisites before live 96-lesson qualification."
+  }
+}

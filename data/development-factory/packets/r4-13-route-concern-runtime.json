@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-13-route-concern-runtime",
+    "title": "Answer a learner's expansion-order concern from the authored route",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-01-ui-contract"],
+    "acceptance_criteria": [
+      "The S3Q02 question 'Why do we expand each square first?' selects the source-authored route explanation that says separate expansion is not inherently required and product-then-square is valid; the API answers the actual concern instead of returning completion_concern_unresolved or a three-step procedure.",
+      "Keep ordinary definition and numeric questions from being misclassified as route comparisons; cover English and French request forms, and preserve the already recognized exact S3Q02 valid-turn route. Do not grant concept mastery from a teaching explanation.",
+      "Update the runtime fixture only to match the evidenced product contract while retaining an independent bank-wide selector fake-provider case, reply guards and private-metadata checks. Focused solution-route and Tutor brief runtime verifiers exit 0; record source hashes, elapsed time and zero real model calls."
+    ],
+    "baseline_paths": ["lib/solution-completion.js", "scripts/verify-solution-completion.js", "scripts/verify-tutor-brief-runtime.js", "data/cartridges/sec3/s3q02_polynomial_expansion.json"],
+    "allowed_paths": ["lib/solution-completion.js", "scripts/verify-solution-completion.js", "scripts/verify-tutor-brief-runtime.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["sol-specialist"], "allowed_providers": ["none"],
+      "data_scope": "local-route-and-fake-provider-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["source-authored route answer", "negative non-route checks", "runtime selector and route exit codes", "source hashes"],
+    "review_policy": { "criteria_version": "R4-13-v1", "independent_reviewer": true, "allowed_reviewers": ["codex-coordinator"] },
+    "failure_action": "Retain red route or selector checks with the actual response and do not count the attempt as live teaching acceptance.",
+    "resume_point": "Claim before editing route detection; preserve active provenance work and use no real model calls."
+  }
+}

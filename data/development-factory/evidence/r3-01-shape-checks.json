@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-factory-r3-shape-v1",
+  "task_id": "R3-01-s3q15-shape",
+  "attempt_id": "b7924448-910f-41d8-8f9e-b6dd5d411ad7",
+  "focused": {
+    "command": "node scripts/verify-cartridge-compiler.js --clarification-only",
+    "exit_code": 0,
+    "stdout": "CLARIFICATION METADATA: GREEN (bilingual replies, variants, trigger terms and rejection cases)\n",
+    "stderr": ""
+  },
+  "audit": {
+    "command": "node scripts/i18n/audit.js --strict",
+    "exit_code": 0,
+    "stdout": "\nAudited 47 cartridges. 0 issue(s). 47 cartridge(s) with fr_complete:false.\nsec3: 20/20 shape-clean; 0/20 fr_complete:true; 0 issue(s).\nsec4: 27/27 shape-clean; 0/27 fr_complete:true; 0 issue(s).\n",
+    "stderr": ""
+  },
+  "full_compiler": {
+    "command": "node scripts/verify-cartridge-compiler.js",
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "file:///C:/Users/PC-02/Documents/Maistro/lib/cartridge-blueprint.js:141\r\n        throw new Error(`${source}: ${conceptId} has no executable ${locale} evidence sample`);\r\n              ^\r\n\r\nError: fixture:blueprint-source-collection: adds_values has no executable fr evidence sample\r\n    at buildCartridgeFromBlueprint (file:///C:/Users/PC-02/Documents/Maistro/lib/cartridge-blueprint.js:141:15)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-cartridge-compiler.js:363:33\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.2\r\n"
+  },
+  "full_compiler_classification": "fails after focused assertions at unrelated blueprint source-collection fixture: adds_values has no executable fr evidence sample",
+  "cartridge_text_changed": false,
+  "french_human_review_claim": false,
+  "provider_calls": 0,
+  "source_sha256": {
+    "data/cartridges/sec3/s3q15_water_tank.json": "e35940a1db32539e61ffb40664deb960331d457458b26816c98d8914a1eaf1b0",
+    "lib/cartridge-compiler.js": "66f5592536caa7375f1e1314458da2ca39db60b1655789bb2cbdab3d402ad5ce",
+    "scripts/i18n/audit.js": "e5e345df40597830c3f0941bcb1d903b931fbb136f240c70d430ad7ce0d4f0ec",
+    "scripts/verify-cartridge-compiler.js": "67ddadf143350bae0b87a8c67474819aca4b208d94200f546faf9ac2d56ca092"
+  }
+}

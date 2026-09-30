@@ -1,0 +1,50 @@
+{
+  "execution_status": "complete",
+  "outcome": "passed",
+  "requirement_id": "R1",
+  "scope": "Bind factory ledger event and lock paths to the absolute directory captured at open time; regression only",
+  "task_id": "R1-08-ledger-cwd-finalization",
+  "attempt_id": "ba1a18b2-b48d-4f9b-9e6f-a79f35549e2a",
+  "observed_failure": "R4-32 attempt f0b8e38b-af27-4404-aecd-1eabcc2056de changed process.cwd inside its no-model callback and threw; runner catch could no longer append attempt.finished because the ledger paths were relative.",
+  "hypothesis": "Confirmed: the open ledger retained relative log and lock paths, resolved against current working directory during later reads/appends.",
+  "change": {
+    "before": "mkdirSync(directory); logPath = join(directory, events.jsonl)",
+    "regression": "The synthetic runner test opens a relative ledger, changes cwd inside its callback, throws the original error, restores test cwd, then verifies original ledger contains the failed attempt.",
+    "after": "absoluteDirectory = resolve(directory); mkdirSync(absoluteDirectory); logPath = join(absoluteDirectory, events.jsonl); lock path derives from absolute log path"
+  },
+  "changed_files": {
+    "scripts/verify-development-factory-runner.js": "f74a8e3d75040ac209e7c340910bae1fefe911c69e82faf84ada711f84a15e25",
+    "lib/development-factory-ledger.js": "b2047e227011cde7ace7e085d7c56d4aee72573fb9afd27ea22a9146dbc053b8"
+  },
+  "retained_failure": {
+    "path": "data/development-factory/evidence/r4-32-clean-candidate-response-diagnostic.json",
+    "sha256": "be806f143e1383cb21fee74e8e589f5f75a15e665c9b754b5eef6dbbb819ee77",
+    "disposition": "preserved; no product or candidate records changed"
+  },
+  "commands": [
+    {
+      "command": "npm run verify:development-factory-runner",
+      "output": "\n> maestro-v6-tutor@6.12.0 verify:development-factory-runner\n> node scripts/verify-development-factory-runner.js\n\nDEVELOPMENT FACTORY RUNNER: GREEN (27 checks; synthetic callbacks only; no model calls)\nEXIT_CODE=0 ELAPSED_MS=1313",
+      "elapsed_ms": 1313,
+      "exit_code": 0
+    },
+    {
+      "command": "npm run verify:development-factory-ledger",
+      "output": "\n> maestro-v6-tutor@6.12.0 verify:development-factory-ledger\n> node scripts/verify-development-factory-ledger.js\n\nDEVELOPMENT FACTORY LEDGER: GREEN (79 checks; local fixtures only, no provider calls)\nEXIT_CODE=0 ELAPSED_MS=1630",
+      "elapsed_ms": 1630,
+      "exit_code": 0
+    }
+  ],
+  "provider_calls": 0,
+  "total_tokens": 0,
+  "cost_usd": 0,
+  "measured_verification_elapsed_ms": 2943,
+  "total_task_elapsed_ms": null,
+  "resource_cap_elapsed_ms": 300000,
+  "limitations": [
+    "No independent review claimed."
+  ],
+  "verdict": "accepted",
+  "next_action": "Return to coordinator for independent review and task-ledger acceptance.",
+  "diff": "diff --git a/lib/development-factory-ledger.js b/lib/development-factory-ledger.js\r\nindex a747cc1..aa2660f 100644\r\n--- a/lib/development-factory-ledger.js\r\n+++ b/lib/development-factory-ledger.js\r\n@@ -273,9 +273,10 @@ function verifyEvidenceFiles(events, evidenceRoot) {\r\n \r\n export function openDevelopmentFactoryLedger({ directory, evidenceRoot = directory, now = () => new Date().toISOString(), id = randomUUID, reviewerCredentials = {} } = {}) {\r\n   if (!isText(directory)) fail('directory_required');\r\n-  mkdirSync(directory, { recursive: true });\r\n+  const absoluteDirectory = resolve(directory);\r\n+  mkdirSync(absoluteDirectory, { recursive: true });\r\n   const evidenceBase = resolve(evidenceRoot);\r\n-  const logPath = join(directory, 'events.jsonl');\r\n+  const logPath = join(absoluteDirectory, 'events.jsonl');\r\n   const lockPath = `${logPath}.lock`;\r\n   const read = () => {\r\n     const events = parseAndVerify(existsSync(logPath) ? readFileSync(logPath, 'utf8') : '');\r\ndiff --git a/scripts/verify-development-factory-runner.js b/scripts/verify-development-factory-runner.js\r\nindex 0bc5436..96119f7 100644\r\n--- a/scripts/verify-development-factory-runner.js\r\n+++ b/scripts/verify-development-factory-runner.js\r\n@@ -187,6 +187,60 @@ try {\r\n   assert.equal(unknownRetryExecuted, false);\r\n   checks += 2;\r\n \r\n+  const originalCwd = process.cwd();\r\n+  const relativeLedgerDirectory = 'relative-cwd-ledger';\r\n+  const relativeLedgerPath = join(root, relativeLedgerDirectory);\r\n+  mkdirSync(join(root, 'nested-cwd'), { recursive: true });\r\n+  try {\r\n+    process.chdir(root);\r\n+    const relativeLedger = openDevelopmentFactoryLedger({ directory: relativeLedgerDirectory, evidenceRoot: root, now: () => stamp });\r\n+    const relativeEvent = (type, taskId, payload = {}, attemptId = null) => ({\r\n+      type, task_id: taskId, payload, attempt_id: attemptId, occurred_at: stamp,\r\n+    });\r\n+    relativeLedger.append(relativeEvent('scope.revised', null, {\r\n+      revision_id: 'relative-scope-1', previous_revision_id: null, version: '1',\r\n+      reason: 'synthetic cwd finalization regression', approved_by: 'test-fixture',\r\n+      added: ['REQ-CWD'], removed: [], deferred: [], reopened: [],\r\n+    }));\r\n+    relativeLedger.append(relativeEvent('task.created', 'relative-cwd-failure', {\r\n+      title: 'Relative ledger cwd failure regression', requirement_ids: ['REQ-CWD'], requirement_version: 'v1',\r\n+      scope_revision_id: 'relative-scope-1', depends_on: [], acceptance_criteria: ['failed attempt is durably recorded'],\r\n+      baseline_paths: ['baseline.js'], allowed_paths: ['scripts/'], baseline_sha256: baseline,\r\n+      execution: { allowed_actors: ['test-runner'], allowed_providers: ['no-model'], data_scope: 'synthetic-only', max_attempts: 1,\r\n+        resource_limits: { max_provider_calls: 0 } },\r\n+      identity_requirements: {}, expected_evidence: ['no-model failure'],\r\n+      review_policy: { criteria_version: 'v1', independent_reviewer: true, allowed_reviewers: ['independent-reviewer'] },\r\n+      failure_action: 'retain failure', resume_point: 'stop after recorded failure',\r\n+    }));\r\n+    relativeLedger.append(relativeEvent('task.ready', 'relative-cwd-failure'));\r\n+\r\n+    let callbackError;\r\n+    try {\r\n+      await runDevelopmentFactoryAttempt({\r\n+        directory: relativeLedgerDirectory, evidenceRoot: root, workspaceRoot: root,\r\n+        taskId: 'relative-cwd-failure', actor: 'test-runner', provider: 'no-model',\r\n+        dataScope: 'synthetic-only', runtimeSha256: 'b'.repeat(64), clock, id: () => 'attempt-relative-cwd-failure',\r\n+        execute: async () => {\r\n+          process.chdir(join(root, 'nested-cwd'));\r\n+          throw new Error('synthetic callback failure after cwd change');\r\n+        },\r\n+      });\r\n+      assert.fail('runner should preserve the callback failure');\r\n+    } catch (error) {\r\n+      callbackError = error;\r\n+    } finally {\r\n+      process.chdir(originalCwd);\r\n+    }\r\n+    assert.equal(callbackError?.message, 'synthetic callback failure after cwd change');\r\n+    const finalized = openDevelopmentFactoryLedger({ directory: relativeLedgerPath, evidenceRoot: root, now: () => stamp })\r\n+      .snapshot().tasks.get('relative-cwd-failure');\r\n+    assert.equal(finalized.status, 'failed');\r\n+    assert.equal(finalized.attempts.get('attempt-relative-cwd-failure').status, 'failed');\r\n+    checks += 3;\r\n+  } finally {\r\n+    process.chdir(originalCwd);\r\n+  }\r\n+\r\n   const resultBytes = readFileSync(join(root, 'evidence', 'successful.json'), 'utf8');\r\n   assert.match(resultBytes, /synthetic/); checks++;\r\n   console.log(`DEVELOPMENT FACTORY RUNNER: GREEN (${checks} checks; synthetic callbacks only; no model calls)`);\r\n"
+}

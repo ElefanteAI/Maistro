@@ -1,0 +1,52 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R1-05-local-model-gateway",
+    "title": "Bound and meter local Ollama requests for final candidate UI checks",
+    "requirement_ids": ["R1", "R4"],
+    "requirement_version": "2026-09-27",
+    "depends_on": ["R1-02-integrity-proof"],
+    "acceptance_criteria": [
+      "A loopback-only diagnostic gateway reserves each model call before forwarding, enforces a declared call ceiling, and writes atomic request/usage state without storing prompts or replies.",
+      "Synthetic mock-upstream checks prove forwarded calls, denied over-limit calls, unsupported route rejection, missing-usage uncertainty and failed/in-flight call retention; no Ollama model call is made by this task.",
+      "An independent reviewer checks the exact source and synthetic evidence. Acceptance is scoped to this gateway, not host-wide metering or release qualification."
+    ],
+    "baseline_paths": [
+      "server.js",
+      "data/providers/llm.json",
+      "lib/development-factory-runner.js"
+    ],
+    "allowed_paths": [
+      "scripts/development-factory-ollama-gateway.js",
+      "scripts/verify-development-factory-ollama-gateway.js",
+      "data/development-factory/evidence/"
+    ],
+    "execution": {
+      "allowed_actors": ["luna-worker"],
+      "allowed_providers": ["none"],
+      "data_scope": "local-mock-upstream-only",
+      "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 600000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["synthetic gateway verifier", "source diff and hashes", "no live Ollama call"],
+    "review_policy": {
+      "criteria_version": "R1-05-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["codex-coordinator"]
+    },
+    "failure_action": "Retain the failure; do not use an unverified gateway for live model calls.",
+    "resume_point": "Claim before code edits, implement only the diagnostic gateway and synthetic test, then independent review."
+  }
+}

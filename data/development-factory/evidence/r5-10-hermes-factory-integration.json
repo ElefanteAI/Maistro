@@ -1,0 +1,105 @@
+{
+  "schema": "maestro-r5-10-hermes-factory-integration-v1",
+  "task_id": "R5-10-hermes-factory-integration-qualification",
+  "attempt_id": "d694d2cf-618f-4183-80d2-75b5740c3c96",
+  "task": {
+    "requirements": [
+      "R1",
+      "R5"
+    ],
+    "release_requirement": "Carry the separate 96-lesson qualification through the operating factory without changing the separate 150-interaction gate or claiming lesson qualification.",
+    "observed_failure": "R5-08 launcher waited on stdin; R5-09 fixture lacked runner-native turn_count; prior proof bypassed the outer runner/ledger, used non-attempt-specific run and snapshot paths.",
+    "causal_hypothesis": "Helper-only tests concealed failures at the real runHermesQualificationBatch to runDevelopmentFactoryAttempt boundary; isolated actual ledger execution with only lesson/provider I/O mocked will expose attempt ID, checkpoint, cancellation, path, attachment and usage defects.",
+    "edit_scope": [
+      "scripts/hermes-qualification-batch.mjs",
+      "scripts/verify-hermes-qualification-batch.js",
+      "data/development-factory/evidence/r5-10-hermes-factory-integration.json"
+    ],
+    "stop_check": "Exact pinned identities and matrix; real runner/ledger/baseline/attachment; failures retain errors without retries or learner provider-error replies; no mutations to R5-08/R5-09 or production candidate/auth/readiness.",
+    "resource_limit": {
+      "max_provider_calls": 0,
+      "max_total_tokens": 0,
+      "max_cost_usd": 0,
+      "max_elapsed_ms": 900000
+    }
+  },
+  "identity": {
+    "packet_sha256": "73cd20098ec26e93c381e2d6d4b5182c7df0082866030afb56d484d11d7c60d6",
+    "intake_baseline_sha256": "b8256d270de0e80c0053ed6cb6933b5504a172a85ee083c24274777bd74cea01",
+    "expected": {
+      "locale": "en",
+      "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+      "hermes_model": "upstage/solar-pro4:free",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "tutor_profile": "local"
+    },
+    "candidate_head": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "candidate_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "candidate_manifest_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+    "candidate_lesson_sha256": "d12bcfa189267a392714e266c66999ebb8a9dc402015651754f0b982b2c43046",
+    "reviewed_overlay_sha256": "44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b",
+    "combined_harness_sha256": "7e65cd60639794d0d81a7adf2041943c616cb20f91bc9c82e44411d2f842cde8"
+  },
+  "source_hashes": {
+    "before": {
+      "adapter": "f97ccc0ffb2ea3b6e0a8b0c17f4af6842b04d07369589f7bf08379f7e6b6005a",
+      "verifier": "e47f1e382165f35689c10910f1d35fbf60af44e24f532d8bad3b42330c491476"
+    },
+    "after": {
+      "adapter": "4bde5bac278d7b19af7bbd6e89d4cc402c5d108e3736d816e99a4b03593de738",
+      "verifier": "e9e286e4c4d9747c7b6d2b15c1f7571ce175a1eb2bb6d30c9034a06985961d58"
+    }
+  },
+  "preserved_evidence": {
+    "before": {
+      "r5_08": "8de201bc92c20d7263d849074a989d9ae82d5c3122935bdd67aacb1fc6ed80dc",
+      "r5_09": "1cf0a3057cbbea74b5629876df09b21cb879f2ccd10ecf288a48da7934f933bc"
+    },
+    "after": {
+      "r5_08": "8de201bc92c20d7263d849074a989d9ae82d5c3122935bdd67aacb1fc6ed80dc",
+      "r5_09": "1cf0a3057cbbea74b5629876df09b21cb879f2ccd10ecf288a48da7934f933bc"
+    }
+  },
+  "factory_events": {
+    "started_event_id": "3923ed69-7b14-45ce-b34e-82362b788512",
+    "claimed_event_id": "89df8356-4160-41e3-913a-bb54d9553a13",
+    "claim_payload": {
+      "actor": "luna-worker",
+      "provider": "no-model",
+      "data_scope": "synthetic-only",
+      "runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+      "baseline_sha256": "b8256d270de0e80c0053ed6cb6933b5504a172a85ee083c24274777bd74cea01",
+      "identity": {
+        "locale": "en",
+        "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+        "hermes_model": "upstage/solar-pro4:free",
+        "model": "gemma4:e2b-it-qat",
+        "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+        "reasoning_effort": "none",
+        "tutor_profile": "local"
+      }
+    }
+  },
+  "focused_verifier": {
+    "stdout": "",
+    "stderr": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '2e61088e5c99212aea704c820484d3c62d98d848b9450125b5546db2afe9c219'\n- '7e65cd60639794d0d81a7adf2041943c616cb20f91bc9c82e44411d2f842cde8'\n\n    at main (file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-hermes-qualification-batch.js:143:10)\n",
+    "summary": null
+  },
+  "resources": {
+    "factory_callback_elapsed_ms": 642,
+    "provider_calls": 0,
+    "local_model_calls": 0,
+    "network_calls": 0,
+    "tokens": 0,
+    "cost_usd": 0,
+    "mock_counts": null,
+    "usage_unknown": false
+  },
+  "outcome": "FAILED",
+  "failure": {
+    "name": "Error",
+    "message": "focused_verifier_exit:1:"
+  }
+}

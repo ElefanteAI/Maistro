@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-08-angle-source-ownership",
+    "title": "Bind named-angle evidence to its source rays",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-01-ui-contract"],
+    "acceptance_criteria": [
+      "Q17 numeric evidence accepts the source angle ∠ADB or ∠BDA while rejecting same-vertex ∠CDB claims, including sin and angle results; generic vertex normalization must not erase source-ray ownership.",
+      "The stale finite-alias fixture is replaced by positive exact-replay, wrong-ray and held-out Q11 angle checks; npm run verify:clarification passes with explicit exit-code inspection and no model calls.",
+      "Independent review checks the exact source guard and negative transfer evidence. Acceptance is limited to angle-source ownership and clarification contract, not S4Q17 area source adjudication or live teaching."
+    ],
+    "baseline_paths": ["lib/numeric-result-evidence.js", "scripts/verify-multiline-quantity-evidence.js", "data/cartridges/sec4/s4q17_trapezoid_area.json", "data/cartridges/sec4/s4q11_cosine_law.json"],
+    "allowed_paths": ["lib/numeric-result-evidence.js", "scripts/verify-multiline-quantity-evidence.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["luna-worker"], "allowed_providers": ["none"],
+      "data_scope": "local-angle-source-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 900000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["Q17 source-ray positives and negatives", "held-out Q11 angle check", "full clarification verifier exit code", "source hashes"],
+    "review_policy": { "criteria_version": "R4-08-v1", "independent_reviewer": true, "allowed_reviewers": ["codex-coordinator"] },
+    "failure_action": "Retain the failure and do not assert angle ownership or a green clarification gate.",
+    "resume_point": "Claim before changing shared numeric evidence; preserve broad existing behavior and test no model calls."
+  }
+}

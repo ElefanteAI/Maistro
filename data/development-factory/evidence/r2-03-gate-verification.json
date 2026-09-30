@@ -1,0 +1,45 @@
+{
+  "schema": "maestro-factory-r2-verification-v1",
+  "task_id": "R2-03-gate-verification",
+  "prior_failed_attempt": "f91f955c-e773-4769-819a-94a593b338d5",
+  "prior_failure_evidence_sha256": "dc9387bbe9ea374f0123ba51a5502a8e3ab2bae93f09d4aeac22f6a215f499d3",
+  "negative": {
+    "exit_code": 0,
+    "stdout": "PASS complete current matrix and benchmark evidence\nPASS partner readiness accepts independently checked qualified evidence\nPASS independently accepted learner stop with valid transcript and Tutor report\nPASS prepared candidate is allowed for nonrelease evidence collection\nPASS historical production record does not qualify prepared candidate\nPASS partner readiness rejects development-only success\nPASS English production gate accepts candidate evidence plus current L0-L2 registry\nPASS English production gate rejects the real development-only candidate\nPASS English production gate rejects changed English interaction rows\nPASS English production gate rejects missing L1 certification\nPASS qualification FAIL\nPASS qualification ERROR\nPASS qualification NOT_RUN\nPASS failed benchmark\nPASS wrong model\nPASS wrong English interaction count\nPASS duplicated English interaction row\nPASS changed English interaction row\nPASS missing digest\nPASS wrong digest\nPASS stale runtime\nPASS mixed prepared runtime planes\nPASS prepared runtime with stale model digest\nPASS stale corpus\nPASS missing runtime\nPASS wrong qualification profile\nPASS wrong effective reasoning setting\nPASS French artifact row\nPASS tampered summary fallback\nPASS missing summary latency\nPASS missing summary fallback\nPASS zero interactions\nPASS missing actual results\nPASS completed but failed label\nPASS one lesson missing\nPASS duplicate case\nPASS outside-scope question\nPASS incomplete transcript\nPASS learner stop missing explicit independent stop review\nPASS errored incomplete lesson cannot qualify as learner stop\nPASS interrupted turn cannot qualify as learner stop\nPASS timeout label cannot qualify as learner stop\nPASS empty transcript\nPASS stale lesson runtime\nPASS changed inference\nPASS missing authenticated Tutor configuration\nPASS Tutor export belongs to another session\nPASS Tutor export belongs to another cartridge\nPASS Tutor export HTTP failure\nPASS Tutor export completion differs\nPASS Tutor export content hash changed\nPASS independent Tutor reporting review missing\nPASS assessment reviewed another Tutor export\nPASS changed transcript bytes\nPASS stale cartridge bytes\nPASS missing transcript\nPASS unverified pass label\nPASS assessment for another transcript\nPASS explicit preparation identity check accepts blocked candidate\nPASS default static identity check accepts blocked candidate without release qualification\nPASS production identity check rejects unqualified prepared candidate\nPASS post-promotion identity accepts docs naming newly qualified model\nPASS post-promotion identity rejects retired model in product docs\nCANDIDATE EVIDENCE: 63/63 contract checks passed (no model calls)\n",
+    "stderr": ""
+  },
+  "staticIdentity": {
+    "exit_code": 0,
+    "stdout": "MODEL IDENTITY: GREEN (candidate contract verified; qualification=IN_DEVELOPMENT; release qualification not requested)\n",
+    "stderr": ""
+  },
+  "production": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: partner delivery requires QUALIFIED candidate evidence\r\n+ actual - expected\r\n\r\n+ 'IN_DEVELOPMENT'\r\n- 'QUALIFIED'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-demo-candidate.js:50:10\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'IN_DEVELOPMENT',\r\n  expected: 'QUALIFIED',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\nnode:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: partner delivery requires QUALIFIED candidate evidence\r\n+ actual - expected\r\n\r\n+ 'IN_DEVELOPMENT'\r\n- 'QUALIFIED'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-demo-candidate.js:50:10\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'IN_DEVELOPMENT',\r\n  expected: 'QUALIFIED',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+  },
+  "releaseIdentity": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: partner delivery requires QUALIFIED candidate evidence\r\n+ actual - expected\r\n\r\n+ 'IN_DEVELOPMENT'\r\n- 'QUALIFIED'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-demo-candidate.js:50:10\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'IN_DEVELOPMENT',\r\n  expected: 'QUALIFIED',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\nnode:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: partner delivery requires QUALIFIED candidate evidence\r\n+ actual - expected\r\n\r\n+ 'IN_DEVELOPMENT'\r\n- 'QUALIFIED'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-demo-candidate.js:50:10\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: false,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'IN_DEVELOPMENT',\r\n  expected: 'QUALIFIED',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+  },
+  "wiring": {
+    "package_qualified_identity": true,
+    "release": true,
+    "pr": true,
+    "windows": true
+  },
+  "source_sha256": {
+    "data/benchmarks/demo-candidate.json": "82a3008ae209ae99fadf5feb1d36b620b6f3e1812d69ff84ce9587e152c8a274",
+    "scripts/verify-english-production.js": "95cac5d538799f3b0dfd361dccc1775fb9cda4f2de51cdbba618356a996cb865",
+    "scripts/verify-model-identity.js": "5ab7c9e2f0067da4f6c9881a5ac0dc5b9fd0c3589231fc439a3c620c150c2b61",
+    "scripts/verify-demo-candidate-negative.js": "94c16d45bffba0a7373168667486aa85ebf948245144d26dda543886b1e73efe",
+    "package.json": "9499bfa07ef86758fbc4862a0b94ba6d6a85cbe2ec972c7725e00ad4b128b86a",
+    ".github/workflows/release.yml": "f18a99469be07ec5952b525daf75bdea084e661ebeefcc7425df3e5fa3b81e7b",
+    ".github/workflows/cartridge-compiler.yml": "685e885d4b64259df3c3e46d2d53da6ac42def686d88ef5094316470a714d8af",
+    ".github/workflows/windows-installer.yml": "6ef69c84d89446ff5c0ffa247a36ad934bea52c3c12bbb101f6713a54c9fa490",
+    "scripts/release/README.md": "929bfca2f0b2512f047bb4762238577239c306f29ae8e3843bf771c7ce255148"
+  },
+  "provider_calls": 0,
+  "qualification_claim": false
+}

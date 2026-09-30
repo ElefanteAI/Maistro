@@ -1,0 +1,63 @@
+{
+  "schema": "maestro-development-factory-attempt-receipt-v1",
+  "task_id": "R5-08-hermes-batch-adapter-repair",
+  "attempt_id": "e8d2af28-1def-440e-93ef-49ef3fb42812",
+  "state": "failed-orchestration",
+  "failure_code": "orchestration_stdin_unreachable",
+  "occurred_at_claimed": "2026-09-30T03:23:16.278Z",
+  "receipt_observed_at": "2026-09-30T03:31:29.129Z",
+  "elapsed_ms_observed": 609699,
+  "candidate": {
+    "head": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
+  },
+  "runner": {
+    "path": "C:/Users/PC-02/AppData/Local/Temp/maestro-r5-08-attempt.mjs",
+    "sha256": "dfb097fc406f21a4a1abe138e6b4a7be07f695c2e069f05998f75f8824a7ab91",
+    "claimed_output": "FACTORY_ATTEMPT_CLAIMED e8d2af28-1def-440e-93ef-49ef3fb42812",
+    "stdin_gate": "The callback awaits process.stdin.once('data') before invoking scripts/verify-hermes-qualification-batch.js. The exec session has closed stdin, so the await cannot settle.",
+    "process_identity": {
+      "pid": 7780,
+      "executable": "C:/Users/PC-02/AppData/Local/hermes/node/node.exe",
+      "started_local": "2026-09-29T23:23:15-04:00"
+    }
+  },
+  "verifier": {
+    "path": "scripts/verify-hermes-qualification-batch.js",
+    "sha256": "af90a3fee821826c81032a68eb33abf85a754deb36999e3f11de54d586f0716e",
+    "status": "NOT_RUN"
+  },
+  "adapter_source": {
+    "path": "scripts/hermes-qualification-batch.mjs",
+    "sha256": "1c89f81cb74f443f5404c8c4b86c2e9b9499722fb522d46299632cd224917db2",
+    "status": "edited-after-claim-by-coordinator; unverified"
+  },
+  "ledger_events": [
+    "d4437eef-e617-4573-9bbf-dcea4975f254",
+    "f71eac17-c6bb-4434-b876-4c947edd6809"
+  ],
+  "resource_receipt": {
+    "provider_calls": 0,
+    "network_calls": 0,
+    "local_model_calls": 0,
+    "provider_tokens": 0,
+    "model_tokens": 0,
+    "model_cost_usd": 0,
+    "codex_usage_status": "not exposed by this host"
+  },
+  "basis": [
+    "The R5-08 task packet authorizes zero provider, network, local-model, and model-token usage.",
+    "The runner printed the claim marker and blocks on stdin before the verifier spawn call.",
+    "No verifier child or evidence attachment was launched before the runner stalled.",
+    "The factory journal contains only task.started and attempt.claimed events for this attempt at receipt time."
+  ],
+  "next_action": "Attempt outcome recorded as failed in the canonical factory ledger; retain current source edits as unverified and review exact hashes before any successor task.",
+  "runner_termination": {
+    "verified": true,
+    "pid": 7780,
+    "terminated_at": "2026-09-30T03:33:25.9769397Z",
+    "verifier_child_present": false
+  }
+}

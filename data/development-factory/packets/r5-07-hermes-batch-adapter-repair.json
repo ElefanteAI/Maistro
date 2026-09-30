@@ -1,0 +1,78 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R5-07-hermes-batch-adapter-repair",
+    "title": "Repair the serial Hermes qualification adapter's factory evidence boundary",
+    "requirement_ids": ["R1", "R5"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Release requirement: carry the separate 96-lesson qualification through the existing development factory on the exact frozen candidate while preserving the existing 150-interaction gate, no-retry provider policy, and complete Student-to-Tutor evidence. This task repairs only the batch adapter; it does not qualify lessons or release the product.",
+      "Observed failure: predecessor task R5-06 was blocked before attempt because its packet incorrectly put an editable file in baseline_paths. The batch-runner draft d609e58ce0b4d870b30c0ac72881e5ffb10483d774cf29afda654bb5e868de33 was rejected by independent Astra review before live use. Findings: it used the candidate directory to reopen the canonical ledger; supplied the wrong pending-call checkpoint shape; lacked immutable interruption evidence and callback settlement before lock release; did not bind the exact 24-question by four-persona matrix; and omitted the release verifier's third Tutor completion field. Its reported mock results have no retained source/output artifact and remain unverified.",
+      "Causal hypothesis: the coordinator can safely reuse the existing one-lesson runner and existing factory ledger if it keeps the candidate checkout, canonical ledger/evidence root, and immutable copied evidence distinct, and validates the exact matrix and Tutor export before any next case.",
+      "Bounded edit scope: scripts/hermes-qualification-batch.mjs and one focused scripts/verify-hermes-qualification-batch.js mock verifier. Do not edit the frozen candidate, hermes-lesson.mjs, qualification verifier/criteria, candidate manifest, local/remote model settings, authorization, factory ledger engine, or product source. Update the existing current-work checkpoint only after this attempt's result is known.",
+      "Candidate identity: before any claim or dispatch, verify Git HEAD 2679bcaf35cce89d7776e19570163e4b47f336d2 in the isolated execution checkout, allow only the separately recorded reviewed harness overlay, recompute runtime d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5 while candidateRoot is the process working directory, and import candidate lesson/config/cartridge code only from that checkout. Canonical factory ledger, workspace baseline, and evidence root remain C:/Users/PC-02/Documents/Maistro.",
+      "Admission stop check: before any case claim or dispatch, reject any matrix other than the exact 24 pinned questions multiplied by the four pinned personas (96 unique pairs), any cartridge hash drift, an expired/changed authorization, candidate/harness/runtime drift, invalid route/scope/resource limits, or a pre-existing claim ledger.",
+      "Factory evidence stop check: the canonical ledger opens with all prior event/evidence hashes unchanged. Every attached new artifact is physically under its existing canonical evidence root and is content-hashed. Candidate transcripts/exports keep their source paths and identities but are atomically copied as immutable checkpoint/final artifacts; a pending external call is attached as pending/uncertain; no finished evidence path is overwritten. An aborted callback is settled before the Hermes run lock is released.",
+      "Behavior stop check: a deterministic no-provider mock exercises all 96 serial case slots, the 1,344 Hermes invocation/upstream and Tutor-chat ceilings, and 96 same-session export captures. Negative fixtures prove pre-claim rejection for wrong matrix membership, 401 export, wrong session/cartridge, and missing or conflicting completion fields, preserving raw status/body and stopping before another case. An unfinished error-free learner record remains available without being auto-qualified; a provider/runtime failure is retained as an error and never inserted as a learner reply. The existing strict verifier remains unchanged.",
+      "Resource limit: zero provider calls, zero local-model calls, zero tokens, $0 model cost, and at most 900000 ms for implementation and focused mock verification. Record elapsed time and actual call counts. Do not create a 96-lesson authorization, invoke Hermes/Nous, call Ollama/Gemma4, use Qwen, or make any release-readiness change.",
+      "Independent review: Astra inspects the exact runner, focused verifier, retained full mock output and hashes. A mock pass is machinery evidence only; no review or factory acceptance may be interpreted as lesson qualification or delivery acceptance."
+    ],
+    "baseline_paths": [
+      "lib/development-factory-runner.js",
+      "lib/development-factory-ledger.js",
+      "scripts/verify-demo-candidate.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/hermes-lesson.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/scripts/hermes-config.mjs",
+      "student-engine/results/model-comparison/.frozen-2679bca/lib/runtime-contract-hash.js",
+      "student-engine/results/model-comparison/.frozen-2679bca/data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "scripts/hermes-qualification-batch.mjs",
+      "scripts/verify-hermes-qualification-batch.js",
+      "data/development-factory/evidence/r5-07-hermes-batch-adapter.json"
+    ],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"],
+      "allowed_providers": ["no-model"],
+      "data_scope": "synthetic-only",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 900000
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a4740134798c6b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "tutor_profile": "local",
+      "hermes_model": "upstage/solar-pro4:free",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "A focused verifier source file, its exact command and complete stdout/stderr transcript, elapsed-time and network/model-call receipt, all bound to the runner/verifier/candidate/harness/runtime hashes. Retain R5-06's pre-attempt packet-block event and corrected successor identity.",
+      "Mock summary and immutable evidence showing 96 serial slots, all configured request maxima, exact-matrix pre-claim rejection, raw 401 and wrong-session/missing-completion exports, error retention without learner-facing provider failure, checkpoint uncertainty, callback settlement, and canonical-root event attachment hashes.",
+      "A short reconciliation confirming that 2679bcaf... remains the candidate commit and d73edd70... the runtime, with no candidate edits, provider calls, tokens, cost, or readiness metadata changes."
+    ],
+    "review_policy": {
+      "criteria_version": "R5-07-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["astra-advisor"]
+    },
+    "failure_action": "Retain the draft, mock failures, and task result without retries. Do not create the live 96-case authorization or make provider calls. Escalate any shared factory-engine defect as a separate bounded diagnosis and review.",
+    "resume_point": "Stop after one factory attempt or 900000 ms. Then independently review the retained source and full mock evidence. Resolve cost-bound provenance and all_lit versus session_complete semantics as separate prerequisites before a live qualification."
+  }
+}

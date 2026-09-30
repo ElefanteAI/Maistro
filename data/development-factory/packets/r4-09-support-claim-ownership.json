@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-09-support-claim-ownership",
+    "title": "Distinguish whole-collection claims from source-group subtotals",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-01-ui-contract"],
+    "acceptance_criteria": [
+      "The claim guard rejects wrong explicit whole-collection additive results such as 245/246 against the authored total, while a source-bound 15s subtotal of 60 is compared with its group target rather than the whole target 234.",
+      "Negative checks preserve unrelated valid calculations, wrong group subtotal rejection, an unbound 'total is 60' rejection and a valid subtotal accompanied by a wrong whole total; node scripts/verify-support-focus.js passes and npm run verify:runtime passes without model calls.",
+      "Independent review inspects source ownership, exact diffs and full gate output. Acceptance is deterministic claim-guard scope only, not live Gemma4 quality."
+    ],
+    "baseline_paths": ["lib/tutor-claim-guard.js", "scripts/verify-support-focus.js", "data/cartridges/sec3/s3q01_statistics_distribution.json"],
+    "allowed_paths": ["lib/tutor-claim-guard.js", "scripts/verify-support-focus.js", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["sol-specialist"], "allowed_providers": ["none"],
+      "data_scope": "local-numeric-support-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["claim-local source-group and whole-collection negatives", "full support-focus and runtime verifiers", "source hashes"],
+    "review_policy": { "criteria_version": "R4-09-v1", "independent_reviewer": true, "allowed_reviewers": ["codex-coordinator"] },
+    "failure_action": "Retain the red gate and diagnose its actual next owner before a model retest.",
+    "resume_point": "Claim before editing the shared claim guard; preserve existing dirty changes and run no model calls."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27",
+    "previous_revision_id": null,
+    "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [],
+    "deferred": [],
+    "reopened": []
+  },
+  "task": {
+    "task_id": "R1-03-station-locale",
+    "title": "Localize the developer factory panel through the UI catalog",
+    "requirement_ids": ["R1"],
+    "requirement_version": "2026-09-27",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Every new factory-panel label and runtime status message resolves through paired English/French UI catalog entries, including after locale switching.",
+      "The strict UI locale audit and focused station verifier pass without exposing the station outside developer mode.",
+      "An independent reviewer inspects the catalog and render changes before acceptance."
+    ],
+    "baseline_paths": [
+      "public/index.html",
+      "data/i18n/ui/en.json",
+      "data/i18n/ui/fr.json",
+      "scripts/i18n/audit_ui.js",
+      "scripts/verify-development-factory-station.js"
+    ],
+    "allowed_paths": [
+      "public/index.html",
+      "data/i18n/ui/en.json",
+      "data/i18n/ui/fr.json",
+      "data/development-factory/evidence/"
+    ],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"],
+      "allowed_providers": ["none"],
+      "data_scope": "local-ui-source-and-fixtures-only",
+      "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 120000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["UI locale audit", "station verifier", "source diff"],
+    "review_policy": {
+      "criteria_version": "R1-03-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": ["luna-reviewer"]
+    },
+    "failure_action": "Retain the UI locale failure and repair catalog or render ownership without relaxing the audit.",
+    "resume_point": "Claim before editing the panel, add paired catalog keys, verify locale rendering and station scope."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "task_id": "R4-18-runtime-stable-source",
+  "attempt_id": "0a4f0257-34a3-4cca-990c-5a88e5b3eb21",
+  "runtime_sha256": "86dd5e9475e2c8aafa8a78becd297898c1e887d7e71d8bab0760ffb6ac52dc2f",
+  "intake_baseline_sha256": "108984e19dfb82a1eac1a73917c942035f2d4e7cff2e90e7e1424be79d30e832",
+  "post_baseline_sha256": "108984e19dfb82a1eac1a73917c942035f2d4e7cff2e90e7e1424be79d30e832",
+  "checks": [
+    {
+      "name": "runtime",
+      "command": "npm run verify:runtime",
+      "exit_code": 0,
+      "output_path": "data/development-factory/evidence/r4-18-runtime-output.txt",
+      "output_sha256": "5d9dc36b76bc2838eec24898ef3e8806f5457b073fba1fa0e62d36e65198c317"
+    },
+    {
+      "name": "docs",
+      "command": "node scripts/verify-documentation-policy.js",
+      "exit_code": 0,
+      "output_path": "data/development-factory/evidence/r4-18-docs-output.txt",
+      "output_sha256": "331f9e02862e2db54dba4d598d6933fd432abd1871308b9d42d530fec44a35ff"
+    },
+    {
+      "name": "version",
+      "command": "node scripts/release/bump_version.js --check",
+      "exit_code": 0,
+      "output_path": "data/development-factory/evidence/r4-18-version-output.txt",
+      "output_sha256": "d4049f2b0f930efa4f1f5fb2d2e15cccfeb5c1d5376befd2a58071354710cf21"
+    },
+    {
+      "name": "i18n",
+      "command": "node scripts/i18n/audit.js",
+      "exit_code": 0,
+      "output_path": "data/development-factory/evidence/r4-18-i18n-output.txt",
+      "output_sha256": "fe2575398e76bcb22894930c908370885aa6a4ee94faba95f7f100a1480dd1ec"
+    },
+    {
+      "name": "diff",
+      "command": "git diff --check",
+      "exit_code": 0,
+      "output_path": "data/development-factory/evidence/r4-18-diff-output.txt",
+      "output_sha256": "66a29fc6ff94654c96b24d6e92e1f9a85e65af6f0da40163671472b16ba5bfcc"
+    }
+  ],
+  "provider_calls": 0,
+  "known_gap": "The future-result-disclosure verifier prints a known Q6 future sine ownership failure; deterministic green does not settle it or establish live/model/release acceptance.",
+  "predecessor": "R4-17 transcript green but attempt retained failed for mutable checkpoint baseline drift."
+}

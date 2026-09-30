@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-17-runtime-integration",
+    "title": "Verify combined deterministic Student and Tutor runtime contracts",
+    "requirement_ids": ["R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-11-evidence-provenance", "R4-13-route-concern-runtime", "R4-14-named-side-evidence", "R4-15-selector-relevance", "R4-16-route-mastery-separation"],
+    "acceptance_criteria": [
+      "Pin the current source runtime hash and run npm run verify:runtime to actual process exit 0, covering runtime contracts, solution routes and clarification, after all scoped source edits settle.",
+      "Preserve every child result and identify any newly exposed failure rather than treating an earlier sequential pass as complete. Verify documentation policy, version drift, i18n shape, and diff whitespace without model calls.",
+      "Independent review accepts deterministic runtime integration only. It cannot qualify Gemma4, settle S4Q17 content authority, prove live Tutor/Student teaching, or authorize Windows release."
+    ],
+    "baseline_paths": ["package.json", "scripts/verify-runtime-contracts.js", "lib/session-orchestrator.js", "lib/concept-evaluator.js", "lib/authored-teaching-selection.js", "lib/solution-completion.js", "lib/concept-evidence.js", "lib/numeric-result-evidence.js", "docs/development/current-work.md"],
+    "allowed_paths": ["data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["codex-coordinator"], "allowed_providers": ["none"],
+      "data_scope": "local-deterministic-runtime-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["full runtime exit and transcript", "mandatory policy check exits", "runtime/source hashes", "resource receipt"],
+    "review_policy": { "criteria_version": "R4-17-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-critic"] },
+    "failure_action": "Retain exact red child and no model retest until deterministic repair ownership is assigned.",
+    "resume_point": "Claim only after R4-16 acceptance and source writers settle; no product edits or provider calls."
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "maestro-factory-integrity-proof-v1",
+  "task_id": "R1-02-integrity-proof",
+  "attempt_id": "bb041905-fc61-419d-b5c9-d24c0386bd79",
+  "checks": [
+    {
+      "name": "baseline",
+      "command": "scripts/verify-development-factory-baseline.js",
+      "exit_code": 0,
+      "stdout": "DEVELOPMENT FACTORY BASELINE: GREEN (7 checks; local fixtures only)\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "ledger",
+      "command": "scripts/verify-development-factory-ledger.js",
+      "exit_code": 0,
+      "stdout": "DEVELOPMENT FACTORY LEDGER: GREEN (79 checks; local fixtures only, no provider calls)\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "queue",
+      "command": "scripts/verify-development-factory-queue.js",
+      "exit_code": 0,
+      "stdout": "DEVELOPMENT FACTORY QUEUE: GREEN (20 checks; synthetic task packets, no providers; locks never modified)\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "runner",
+      "command": "scripts/verify-development-factory-runner.js",
+      "exit_code": 0,
+      "stdout": "DEVELOPMENT FACTORY RUNNER: GREEN (24 checks; synthetic callbacks only; no model calls)\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "control",
+      "command": "scripts/verify-development-factory-control.js",
+      "exit_code": 0,
+      "stdout": "DEVELOPMENT FACTORY CONTROL: GREEN (9 CLI checks; local packet only, no provider calls)\n",
+      "stderr": "",
+      "error": null
+    },
+    {
+      "name": "report",
+      "command": "scripts/verify-development-factory-report.js",
+      "exit_code": 0,
+      "stdout": "DEVELOPMENT FACTORY REPORT: GREEN (15 checks; record-derived, no LLM calls)\n",
+      "stderr": "",
+      "error": null
+    }
+  ],
+  "live_report": {
+    "exit_code": 0,
+    "stdout": "MAESTRO DEVELOPMENT FACTORY — DEVELOPER STATUS\nGenerated: 2026-09-27T17:08:24.977Z\nLedger events: 36\nScope: win-en-release-2026-09-27 (version 2026-09-27)\nLatest recorded event: 2026-09-27T17:08:21.345Z\nTasks: 7 | proposed 0, ready 0, running 1, review 1, accepted 3, failed 1, blocked 1\nResources: elapsed 1319228 ms observed across 5/6 attempts; provider calls 0 observed across 5/6 attempts; tokens 0 observed across 0/6 attempts; unmeasured/in-flight usage stays unknown.\n\nScope history:\n  win-en-release-2026-09-27 v2026-09-27, by user instruction 2026-09-27: User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.; added [R1, R2, R3, R4, R5, R6, R7], removed [], deferred [], reopened [].\n\n[RUNNING] R1-02-integrity-proof: Verify local factory integrity and recovery checks against the live ledger\n  Requirements: R1, R7 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: none.\n  Resource ceilings: {\"max_provider_calls\":0,\"max_elapsed_ms\":120000}.\n  Dependencies: none\n  Acceptance: Focused baseline, ledger, queue, runner, control and report fixtures pass, including unsupported review, stale evidence, source drift, resource and uncertain-retry rejection cases.\n  Acceptance: A live report preserves R2-02 as failed while accepted and blocked tasks remain distinct; source drift and unknown usage are reported truthfully.\n  Acceptance: The result is scoped to local process controls; no claim of host-wide reviewer identity, arbitrary callback metering, paid-call recovery or full factory acceptance.\n  Attempt: bb041905-fc61-419d-b5c9-d24c0386bd79 — claimed; actor=codex-coordinator; elapsed time unknown; usage unknown.\n  Evidence: none recorded.\n  Next: Record the attempt result; reconcile any uncertain external call before retrying.\n\n[ACCEPTED] R2-01-gate-diagnostic: Record the candidate versus executable English release gate mismatch\n  Requirements: R2 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: changed (current eb959148383f0c738df5d8800f75204446e71c0dba377ccdf72caeacba42f5c2).\n  Resource ceilings: {\"max_provider_calls\":0,\"max_elapsed_ms\":30000}.\n  Dependencies: none\n  Acceptance: Hashed evidence identifies the selected model, English interaction target, executable gate values and CI wiring from current source files.\n  Acceptance: An independent reviewer confirms whether the observed mismatch is accurate without claiming qualification or R2 closure.\n  Attempt: 0cc4ebce-f148-4d1b-a8a1-894b60f296b1 — completed; actor=codex-coordinator; 432 ms; usage observed; 0 provider calls.\n  Evidence: data/development-factory/evidence/r2-01-gate-diagnostic.json [a269fd045832965dd1698f52c7cd8eaf5a70bcdd5ce535e9d6478d51a5df32bc]\n  Review: attempt 0cc4ebce-f148-4d1b-a8a1-894b60f296b1, accepted by luna-reviewer against R2-01-v1; evidence a269fd045832965dd1698f52c7cd8eaf5a70bcdd5ce535e9d6478d51a5df32bc.\n  Next: Historical acceptance remains recorded; review changed source before reusing this result.\n\n[FAILED] R2-02-gate-reconciliation: Reconcile the English production gate with the pinned Gemma4 candidate\n  Requirements: R2 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: changed (current 4c63e0dfc3931f1c38cebf032e66e710cc093a076aecc612e37589749b76a608).\n  Resource ceilings: {\"max_provider_calls\":0}.\n  Dependencies: R2-01-gate-diagnostic\n  Acceptance: Executable English production and model identity gates use the pinned Gemma4 candidate, its exact 150-row English projection and 96 assessed lessons as distinct requirements.\n  Acceptance: Release, pull-request and Windows workflows call compatible gates; unqualified or stale evidence fails closed without relabeling readiness metadata.\n  Acceptance: Focused positive fixture and negative cases reject wrong model, count, locale, duplicated or changed rows, missing or stale evidence, and runtime or artifact identity drift.\n  Attempt: f91f955c-e773-4769-819a-94a593b338d5 — failed; actor=luna-worker; 1047460 ms; usage observed; 0 provider calls.\n  Evidence: data/development-factory/evidence/r2-02-attribution-failure.json [dc9387bbe9ea374f0123ba51a5502a8e3ab2bae93f09d4aeac22f6a215f499d3]\n  Next: Review the failure, then explicitly reopen before another attempt.\n\n[ACCEPTED] R2-03-gate-verification: Independently verify the reconciled English gate after retained attribution failure\n  Requirements: R2 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: none.\n  Resource ceilings: {\"max_provider_calls\":0,\"max_elapsed_ms\":120000}.\n  Dependencies: R2-01-gate-diagnostic\n  Acceptance: The current executable gate, identity check, package command and release/Windows/PR workflows all use the pinned Gemma4/150/96 qualification contract while the real candidate remains blocked.\n  Acceptance: The positive synthetic fixture and focused rejection suite pass; the real production gate rejects IN_DEVELOPMENT without any provider call or readiness metadata edit.\n  Acceptance: Independent reviewer inspects the changed source and R2-02 failed attribution record, confirms the verification evidence and limits acceptance to contract reconciliation.\n  Attempt: 1d2c627b-ef7d-48ee-a84c-e919b7335783 — completed; actor=codex-coordinator; 64406 ms; usage observed; 0 provider calls.\n  Evidence: data/development-factory/evidence/r2-03-gate-verification.json [7b8226cbcd6b224670a106a815ad50d39e134e50ddd991582991bbc686d146ef]\n  Review: attempt 1d2c627b-ef7d-48ee-a84c-e919b7335783, accepted by luna-reviewer against R2-03-v1; evidence 7b8226cbcd6b224670a106a815ad50d39e134e50ddd991582991bbc686d146ef.\n  Next: No action; accepted against the recorded criteria and evidence references.\n\n[ACCEPTED] R3-01-s3q15-shape: Validate clarification trigger metadata without false bilingual-shape findings\n  Requirements: R3 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: changed (current c0ef60c40ee6344f5c162842c61a75bd142457190f6302c394f8b36d7b058587).\n  Resource ceilings: {\"max_provider_calls\":0}.\n  Dependencies: none\n  Acceptance: Compiler validates bilingual clarification response text and trigger metadata including trigger_terms with a focused malformed-metadata rejection.\n  Acceptance: i18n audit checks actual English/French response text and variants, reports zero false S3Q15 shape findings, and still rejects a missing French response.\n  Acceptance: No cartridge teaching text is silently changed and no French human-review claim is made.\n  Attempt: b7924448-910f-41d8-8f9e-b6dd5d411ad7 — completed; actor=codex-coordinator; 206342 ms; usage observed; 0 provider calls.\n  Evidence: data/development-factory/evidence/r3-01-shape-checks.json [01f1acf02611f7a0f84d43cf24456036235e7d2797efc4320e8dae554a3e2aa3]\n  Review: attempt b7924448-910f-41d8-8f9e-b6dd5d411ad7, accepted by luna-reviewer against R3-01-v1; evidence 01f1acf02611f7a0f84d43cf24456036235e7d2797efc4320e8dae554a3e2aa3.\n  Next: Historical acceptance remains recorded; review changed source before reusing this result.\n\n[BLOCKED] R3-02-s4q17-source: Adjudicate S4Q17 from the original diagram and official solution\n  Requirements: R3 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: changed (current 1c2b504e054453c0488d6003ff632b254ba885040e3d733ac83ab3b4d4146f24).\n  Resource ceilings: {\"max_provider_calls\":0}.\n  Dependencies: none\n  Acceptance: Content owner records which original-source fact governs the corrected problem after reviewing the 1659.145391 versus 1757.48 conflict.\n  Acceptance: The adopted cartridge, source certification and exact coordinate derivation agree with every adopted given; rejected source interpretation remains preserved.\n  Acceptance: Focused negative and transfer checks reject the old contradictory geometry without silently substituting a different sample.\n  Attempts: none recorded.\n  task.blocked: Awaiting content-owner choice between marked givens (1659.145391 cm2) and the printed key (1757.48 cm2); the official solution assumes an unmarked perpendicular.\n  task.blocked: Await content-owner source decision. Packet baseline also includes mutable current-work.md; a successor packet with stable source-only baseline is required after the decision. Preserve this blocked intake as evidence.\n  Blocker: Await content-owner source decision. Packet baseline also includes mutable current-work.md; a successor packet with stable source-only baseline is required after the decision. Preserve this blocked intake as evidence.\n  Next: Await content-owner source decision. Packet baseline also includes mutable current-work.md; a successor packet with stable source-only baseline is required after the decision. Preserve this blocked intake as evidence.\n\n[REVIEW] R3-03-blueprint-fixture: Repair non-executable French blueprint evidence fixture\n  Requirements: R3 @ 2026-09-27; scope win-en-release-2026-09-27\n  Baseline drift: changed (current 3fd94ae358a9235df827dd7bf347d63a7363b3024e77087f40ba9ba74355158c).\n  Resource ceilings: {\"max_provider_calls\":0,\"max_elapsed_ms\":120000}.\n  Dependencies: R3-01-s3q15-shape\n  Acceptance: The source-collection blueprint fixture supplies an executable French evidence sample with the declared operands and result, without weakening blueprint validation or changing shipped cartridge text.\n  Acceptance: The full cartridge compiler verifier passes, or any later independent failure is retained and assigned its own owner without calling this test green.\n  Acceptance: An independent reviewer inspects the precise fixture change and observed checks before acceptance.\n  Attempt: 2aee8950-41fb-4279-9cae-2c22aeca7a6c — completed; actor=codex-coordinator; 588 ms; usage observed; 0 provider calls.\n  Evidence: data/development-factory/evidence/r3-03-blueprint-fixture.json [cb9769a8877a7007a90c5db5148be26b2590313b8cf6ed78aabb25079b058cf3]\n  Next: Have an independent reviewer inspect the linked evidence and record a verdict.\n",
+    "stderr": ""
+  },
+  "scope": "local process and synthetic fixtures only",
+  "limits": [
+    "reviewer credentials are process-provided",
+    "arbitrary callbacks are not externally metered",
+    "paid-call interruption and host identity remain unproved"
+  ],
+  "provider_calls": 0
+}

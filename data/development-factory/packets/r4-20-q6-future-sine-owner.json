@@ -1,0 +1,33 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "win-en-release-2026-09-27", "previous_revision_id": null, "version": "2026-09-27",
+    "reason": "User authorized the final Windows-English release through the factory; R2 begins with a zero-provider gate diagnosis.",
+    "approved_by": "user instruction 2026-09-27",
+    "added": ["R1", "R2", "R3", "R4", "R5", "R6", "R7"],
+    "removed": [], "deferred": [], "reopened": []
+  },
+  "task": {
+    "task_id": "R4-20-q6-future-sine-owner",
+    "title": "Bind the S4Q06 future sine result to its source-owned step",
+    "requirement_ids": ["R3", "R4"], "requirement_version": "2026-09-27",
+    "depends_on": ["R4-18-runtime-stable-source"],
+    "acceptance_criteria": [
+      "Confirm the falsifiable hypothesis that the Q6 solves_for_sin_a numeric result leaks because its numeric_validation lacks named-result ownership. Repair at the cartridge declaration or a generic guard seam without a numeric blacklist or question-ID branch; preserve paired English/French source metadata.",
+      "At a blocked recalls_sine_law step, the tutor's affirmative sin(A) = 0.7585 is rejected as future solves_for_sin_a disclosure in English and French; it is allowed after that concept is independently LIT. Given/intermediate values, incidental or false numbers, learner quotations and questions remain allowed. The later 49 degree inverse-sine result retains its distinct owner.",
+      "Focused future-result verifier, cartridge compiler/i18n shape, and full deterministic runtime gate exit 0 with complete transcripts, matching source baseline rules and zero model calls. Independent review judges transfer and limits, not live model or release qualification."
+    ],
+    "baseline_paths": ["lib/tutor-claim-guard.js", "scripts/verify-future-result-disclosure.js", "data/cartridges/sec4/s4q06_sine_law.json", "scripts/verify-runtime-contracts.js"],
+    "allowed_paths": ["lib/tutor-claim-guard.js", "scripts/verify-future-result-disclosure.js", "data/cartridges/sec4/s4q06_sine_law.json", "data/development-factory/evidence/"],
+    "execution": {
+      "allowed_actors": ["maestro-worker"], "allowed_providers": ["none"],
+      "data_scope": "local-q6-future-result-fixtures-only", "max_attempts": 1,
+      "resource_limits": { "max_provider_calls": 0, "max_elapsed_ms": 1200000 }
+    },
+    "identity_requirements": {},
+    "expected_evidence": ["Q6 ownership diagnosis and source hash", "focused positive and negative verifier output", "compiler/i18n and full runtime exit", "resource receipt"],
+    "review_policy": { "criteria_version": "R4-20-v1", "independent_reviewer": true, "allowed_reviewers": ["luna-critic"] },
+    "failure_action": "Retain any disclosure leak, overblocking or source/schema drift as failed; no live model call.",
+    "resume_point": "Claim before editing Q6 source or verifier; source owner and critic remain separate."
+  }
+}

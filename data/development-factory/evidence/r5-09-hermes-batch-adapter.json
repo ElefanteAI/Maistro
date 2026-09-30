@@ -1,0 +1,31 @@
+{
+  "schema": "maestro-r5-09-mock-evidence-v1",
+  "task_id": "R5-09-hermes-batch-verifier-repair",
+  "attempt_id": "b086b553-220c-48c1-9698-b2bf510779c4",
+  "verifier_exit_code": 1,
+  "verifier_stdout": "",
+  "verifier_stderr": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(result.batch.cases[0].turn_count === 1)\n\n    at main (file:///C:/Users/PC-02/Documents/Maistro/scripts/verify-hermes-qualification-batch.js:282:5)\n",
+  "source_sha256": {
+    "adapter": "f97ccc0ffb2ea3b6e0a8b0c17f4af6842b04d07369589f7bf08379f7e6b6005a",
+    "verifier": "e47f1e382165f35689c10910f1d35fbf60af44e24f532d8bad3b42330c491476"
+  },
+  "candidate": {
+    "head": "2679bcaf35cce89d7776e19570163e4b47f336d2",
+    "status": "M scripts/hermes-lesson.mjs",
+    "overlay_sha256": "44977006f0429cc5a228821737582ad2ea292f2628cda313e41d53ba20a9366b",
+    "manifest_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+    "runtime_sha256": "d73edd70cd9eb30ce1380596c1a8694c9e09e55e2d88dbc7a761335a1ebb91a5",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "harness_sha256": "7e65cd60639794d0d81a7adf2041943c616cb20f91bc9c82e44411d2f842cde8"
+  },
+  "mock_resources": {
+    "actual_provider_calls": 0,
+    "actual_network_calls": 0,
+    "actual_local_model_calls": 0,
+    "provider_tokens": 0,
+    "provider_cost_usd": 0
+  },
+  "elapsed_ms": 8001,
+  "independent_review": "PENDING ASTRA"
+}
