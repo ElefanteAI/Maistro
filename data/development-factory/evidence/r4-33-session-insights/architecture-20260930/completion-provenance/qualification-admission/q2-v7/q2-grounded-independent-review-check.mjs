@@ -1,0 +1,25 @@
+import fs from 'node:fs';
+import { compileCartridge } from '../../../../../../../../lib/cartridge-compiler.js';
+import { assessSolutionRouteTurn, assessSolutionCompletion } from '../../../../../../../../lib/solution-completion.js';
+import { sourceGroundedConcernCandidate } from '../../../../../../../../lib/authored-teaching-selection.js';
+const here = new URL('./', import.meta.url);
+const read = name => JSON.parse(fs.readFileSync(new URL(name, here), 'utf8'));
+const lesson = read('q2-grounded-pilot-lesson.json');
+const before = read('q2-grounded-tutor-before.json');
+const after = read('q2-grounded-tutor-after.json');
+const cart = compileCartridge(JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json', 'utf8')));
+const actualReplay = lesson.turns.map(turn => {
+  const messageIndex = lesson.messages.findIndex(m => m.role === 'learner' && m.content === turn.submitted_message);
+  const history = lesson.messages.slice(0, messageIndex).map(m => ({role: m.role === 'learner' ? 'user' : 'assistant', content: m.content}));
+  const assessment = assessSolutionRouteTurn(cart, turn.submitted_message, history, 'en', turn.n);
+  const session = {history, analytics: {events: before.events.filter(e => Number(e.turn) < turn.n)}};
+  const candidate = sourceGroundedConcernCandidate({cart, session, studentMessage: turn.submitted_message, activeStepId: turn.state_before.active_step_id, locale:'en', mathAssessment: assessment});
+  const receipt = assessSolutionCompletion(cart, session, turn.submitted_message, 'en');
+  return {turn:turn.n, observed_errors:assessment.observed_errors, claims:assessment.claims, candidate:candidate && {id:candidate.id, kind:candidate.kind, text:candidate.text}, receipt_available:Boolean(receipt), actual_response:turn.tutor_response};
+});
+const paths = ['session_id','cartridge_id','session_complete','completed_at','open_concern_pending','concept_states','events','mastery_summary','analytics.tutor_debrief.graph_progress','analytics.tutor_debrief.verified_solution_results','analytics.tutor_debrief.solution_completion','analytics.tutor_debrief.support','analytics.tutor_debrief.observed_math_errors','analytics.tutor_debrief.unassessed','analytics.tutor_debrief.unresolved_support','analytics.turns.student'];
+const get = (obj,path) => path.split('.').reduce((o,key)=>o?.[key],obj);
+const persistenceChecks=paths.map(path=>({path, before:get(before,path),after:get(after,path),equal:JSON.stringify(get(before,path))===JSON.stringify(get(after,path))}));
+const result = {scope:'No provider calls; current production functions on unchanged full actual learner text and preceding actual history. This does not replay live orchestration or assert internal stored receipt.', actualReplay,persistenceChecks,pending_evidence_count:{before:before.analytics.mastery.pending_evidence_count,after:after.analytics.mastery.pending_evidence_count},source_help:cart.problem_contract.assessment.help,compiled_route_help:cart.solution_routes.find(r=>r.id==='verified_result').teaching_explanation};
+fs.writeFileSync(new URL('q2-grounded-independent-review-reproduction.json',here),JSON.stringify(result,null,2));
+console.log(JSON.stringify({turns:actualReplay.map(r=>({turn:r.turn,observed_errors:r.observed_errors.length,candidate:r.candidate?.id,receipt_available:r.receipt_available,claims:r.claims.map(c=>({raw_span:c.raw_span,assessment:c.assessment,syntax:c.syntax,ownership:c.ownership,role:c.role,provenance:c.provenance}))})), persistence: persistenceChecks.map(r=>({path:r.path,equal:r.equal})),pending_evidence_count:result.pending_evidence_count},null,2));

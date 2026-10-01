@@ -43,7 +43,13 @@
       "scripts/hermes-config.mjs",
       "scripts/hermes-lesson.mjs",
       "scripts/nous-request-meter.mjs",
-      "data/benchmarks/demo-candidate.json"
+      "data/benchmarks/demo-candidate.json",
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/session-progress.js",
+      "public/index.html",
+      "data/i18n/ui/en.json",
+      "data/i18n/ui/fr.json"
     ],
     "allowed_paths": [
       "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7",
@@ -68,12 +74,18 @@
       "question_id": "s3q02",
       "locale": "en",
       "cartridge_version": "7.0.0",
-      "expected_runtime_sha256": "526e9a2b7d0a35f47f7e3e694567bf97e06e0941c09d058f4459322fb8171960",
+      "expected_runtime_sha256": "1a3e0f69f9a6693c668d0768ee5a2e0c8220951c80f7a6294b62ac4f233385be",
       "model": "gemma4:e2b-it-qat",
       "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
       "hermes_model": "upstage/solar-pro4:free"
     },
-    "expected_evidence": [],
+    "expected_evidence": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-grounded-pilot-lesson.json",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-grounded-tutor-before.json",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-grounded-tutor-after.json",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-grounded-restart-reopen.json",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-grounded-independent-review.json"
+    ],
     "review_policy": {
       "criteria_version": "Q2-V7-source-and-evidence-20260930",
       "independent_reviewer": true,
@@ -82,6 +94,6 @@
       ]
     },
     "failure_action": "Retain partial transcript and exact resources; one attempt,14remote requests,0cost,no tools/fallback/retry. No actual productPASS if any admission or teaching/journey criterion fails.",
-    "resume_point": "Prior actualFAIL retained; new independent exact-source admission required before execution. No96 or release publication. Native factory reviewer credential unavailable; independent actual review required separately."
+    "resume_point": "Source4dd95fa8e88d26699558a0f8b1e4f7e307da9051 saved; final-consumer-exact-source-admission.json independently admits one actualchallenger; whole current code frozen for this attempt."
   }
 }
