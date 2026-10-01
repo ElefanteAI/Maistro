@@ -1,0 +1,38 @@
+{
+  "task_id": "R4-Q2-SHARED-TEACHING-CONTEXT-1",
+  "reviewer": "/root/q2_shared_teaching_boundary_review",
+  "model": "GPT-6.1 Sol",
+  "verdict": "REJECT_SOURCE_ADMISSION",
+  "reviewed_baseline_commit": "51015ef77e4bc05762795ceafb69e8957e9f1132",
+  "reviewed_result_sha256": "0f3c4fc6eb000c4e529f69135878121dba65971a9fe758f432ae4af5de42bceb",
+  "findings": [
+    {
+      "failure": "Stale post-evaluation graph and attempt context",
+      "path": "lib/session-orchestrator.js",
+      "lines": [1097, 1247, 1426, 1657],
+      "evidence": "Context is constructed before applyPreLlmAdvancement and reused afterward. Real Q2 deterministic reproduction gives pre-advancement litAfter=0, graphAdvanced=false, first-square active step, no advanced IDs; post-advancement gives litAfter=1, graphAdvanced=true, second-square active step, first-square advanced ID. The patch retains the stale projection."
+    },
+    {
+      "failure": "Retained actual unresolved question still disappears",
+      "path": "lib/session-orchestrator.js",
+      "lines": [1088, 1090],
+      "evidence": "Using q2-persistence-private-before.json real resume history, turn count and events: complete original question and open_concern_pending=true exist, but outstandingOpenConcernTurns returns an empty list. Natural productive continuation and valid second-square work classify plain/productive without explicit resolution. The pending flag is still cleared before focus recovery. The helper owns rejected/unavailable replies, not every learner question still unresolved after delivered teaching."
+    },
+    {
+      "failure": "Shared finalization ownership not implemented",
+      "path": "lib/session-orchestrator.js",
+      "evidence": "Finalization only copies focus and sets openConcernTurn. Graph-derived guardActiveId and current-message guard inputs remain; applicable authored selection and recovery prompt omit retained focus. First matching teaching_support source_id is not explicitly bound to the selected concern."
+    }
+  ],
+  "baseline_comparison_review": "Clarification line152 failure comparison is sufficient for that assertion because it imports tutor-prompt and unchanged dependencies; it does not cover orchestrator defects. Completion-close remains unrun because the existing recording is absent.",
+  "measured_review_resources": {
+    "small_deterministic_reproductions": 3,
+    "inference_calls": 0,
+    "server_calls": 0,
+    "browser_calls": 0,
+    "source_changes": 0,
+    "token_cost": null
+  },
+  "next_action": "One bounded revision: preserve actual pending question independently of the rejected-reply helper, refresh the existing context's assessment projection after advancement, and wire applicable route/finalization/recovery consumers to shared focus. Verify actual retained-session productive continuation and advancing turn through runChatTurn with deterministic dependencies, plus explicit resolution. No inference.",
+  "product_acceptance": "NONE; ordinary Q2 is still the first actual product proof after exact external permission"
+}

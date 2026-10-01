@@ -1,0 +1,197 @@
+diff --git a/lib/pedagogy-contract.js b/lib/pedagogy-contract.js
+index ed151f8..3e8347e 100644
+--- a/lib/pedagogy-contract.js
++++ b/lib/pedagogy-contract.js
+@@ -34,6 +34,7 @@ export function buildTurnPedagogyContext(cart, session, message, locale, options
+     activeStepForceCartridgeTemplate: Boolean(activeConcept?.force_cartridge_template),
+     attempt,
+     attemptConceptId: relevant.conceptId || activeStepId || null,
++    openConcernFocus: options.openConcernFocus || null,
+     graphAdvanced: litAfter > litAtTurnStart,
+     advancedStepIds: graphDelta
+       .filter((delta) => delta?.to === 'LIT')
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 15b2683..b2c4e64 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -84,6 +84,25 @@ function completionConcernReplyOptions(concern) {
+     kind: 'completion_concern', openConcernTurn: true } : {};
+ }
+ 
++export function recoverPendingConcernFocus(session, currentMessage, kind) {
++  if (kind === 'open_concern') return { turn: nextSessionTurn(session),
++    source_id: 'learner.current_open_concern', message: String(currentMessage || '') };
++  if (session.openConcernPending !== true) return null;
++  const events = session.analytics?.events || [];
++  const sources = new Set(['completion.open_concern.tutor', 'completion.open_concern.unresolved',
++    'recovery.open_concern.guard_rejected', 'recovery.open_concern.repeat', 'recovery.student_question.guard_rejected']);
++  const candidates = events.filter(event => event.type === 'teaching_support' && sources.has(event.source_id));
++  for (const event of candidates.slice().reverse()) {
++    if (events.some(item => item.type === 'concern_resolution'
++      && item.source_id === 'learner.confirmed_concern_resolution' && Number(item.turn) > Number(event.turn))) continue;
++    const users = (session.history || []).filter(item => item?.role === 'user');
++    const firstRetainedTurn = (Number(session.analytics?.turns) || 0) - users.length + 1;
++    const message = users[Number(event.turn) - firstRetainedTurn]?.content;
++    if (typeof message === 'string') return { turn: Number(event.turn), source_id: event.source_id, message };
++  }
++  return null;
++}
++
+ function sourceSubtaskMismatchPrompt(attempt, locale) {
+   const operation = String(attempt?.operation || '').trim();
+   const wrongValue = String(attempt?.dependentMessage || '').trim();
+@@ -444,6 +463,9 @@ function buildSupportExhaustedHandoff(activeStepId, locale = DEFAULT_LOCALE, att
+ 
+ /** Phase 5 — validate + shape visible student text before emit. */
+ export function prepareVisibleReply(reply, mode, options, ctx) {
++  const retainedFocus = ctx.turnContext?.openConcernFocus;
++  const guardedStudentMessage = retainedFocus?.message && retainedFocus.message !== message
++    ? `${retainedFocus.message}\n${message}` : message;
+   const {
+     cart,
+     session,
+@@ -498,7 +520,7 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+     appendGuardDiagnostics(emitOptions, stage, guard, rejectedReply);
+     invalidateReplacedAuthoredDelivery(lessonComplete ? 'contract_fallback' : 'contract_guard');
+     if (ctx.allowContractFallback === false) throw new TutorReplyRejectedError(guardActiveId, emitOptions);
+-    const learnerIntent = classifyLearnerIntent(message, locale, classifyStudentMove(message, locale));
++    const learnerIntent = classifyLearnerIntent(guardedStudentMessage, locale, classifyStudentMove(message, locale));
+     if (emitOptions.openConcernTurn || learnerIntent.unresolved_concern === true) {
+       // A rejected answer to an unresolved question must not send the learner
+       // back to whichever graph step happens to be active or repeat unrelated
+@@ -537,7 +559,7 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+       cart,
+       activeStepId: guardActiveId,
+       session,
+-      studentMessage: message,
++      studentMessage: guardedStudentMessage,
+       requireActiveQuestion,
+       locale,
+       enforcePromptFocus,
+@@ -559,12 +581,12 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+     ? boundedReply
+     : neutralizeDesyncPraise(boundedReply, conceptDelta, lessonComplete, acknowledgementSupported);
+   let visibleReply = redactPreMasteryLeakage(stripInternalTrackerLanguage(praiseNeutralized), cart, session, locale,
+-    { studentMessage: message });
++    { studentMessage: guardedStudentMessage });
+   const finalGuard = evaluateTutorReply(visibleReply, {
+     cart,
+     activeStepId: guardActiveId,
+     session,
+-    studentMessage: message,
++    studentMessage: guardedStudentMessage,
+     requireActiveQuestion,
+     locale,
+     enforcePromptFocus,
+@@ -805,6 +827,8 @@ export async function prepareReplyWithRecovery(reply, mode, options, ctx) {
+     const studentMove = classifyStudentMove(message, locale);
+     const contextPrompt = buildTutorPrompt(cart, session, locale, activeStepId, {
+       latestMessage: message, studentMove, graphAdvanced: false, litDelta: 0,
++      openConcern: Boolean(ctx.turnContext?.openConcernFocus),
++      openConcernFocus: ctx.turnContext?.openConcernFocus,
+       stuckCount: deps.getStuckCount(session, activeStepId),
+       recoveryScaffold: deps.conceptRecoveryScaffold(cart.concepts?.[activeStepId], locale),
+       attempt: classifyStepAttempt(cart, activeStepId, message, locale, { session }),
+@@ -865,6 +889,10 @@ function createFinalizeReply(ctx) {
+   const answerTask = answerTaskReceipt(taskAttempt, targetIdAtTurnStart, message, session.history, locale);
+ 
+   return async (reply, mode, options = {}) => {
++    if (ctx.turnContext?.openConcernFocus) {
++      options.openConcernFocus = ctx.turnContext.openConcernFocus;
++      options.openConcernTurn = true;
++    }
+     const { visibleReply, replyMode, emitOptions, leakageRedacted } = await prepareReplyWithRecovery(reply, mode, options, ctx);
+     const tutorClient = deps.getTutorClient(req);
+     const deliveredCompletion = acceptedSolutionCompletion(cart, session);
+@@ -1022,8 +1050,7 @@ export async function runChatTurn(ctx) {
+   // continuation, not a fresh chance to rotate through the cartridge's broad
+   // misconception catalog. Preserve exact source-grounded corrections below;
+   // otherwise let the guarded tutor respond naturally using the conversation.
+-  const continuingOpenConcern = earlyCompletionKind === 'open_concern'
+-    && session.openConcernPending === true;
++  let continuingOpenConcern = false;
+   const openConcernTutorAvailable = deps.isTutorLLMAvailable(req);
+   const routeOpenConcern = shouldTutorHandleOpenConcern({
+     kind: earlyCompletionKind,
+@@ -1063,10 +1090,16 @@ export async function runChatTurn(ctx) {
+       turn: nextSessionTurn(session),
+       basis: 'explicit_learner_confirmation',
+     });
+-  } else if (session.openConcernPending && earlyCompletionKind !== 'open_concern'
+-    && outstandingOpenConcernTurns(session, nextSessionTurn(session)).length === 0) {
+-    session.openConcernPending = false;
+   }
++  const concernFocus = explicitConcernResolution ? null
++    : recoverPendingConcernFocus(session, message, earlyCompletionKind);
++  continuingOpenConcern = Boolean(concernFocus && concernFocus.turn !== nextSessionTurn(session));
++  if (concernFocus && !completionConcern) completionConcern = buildOpenConcernRouteState({ route: null, verifiedClose: false });
++  const turnContext = buildTurnPedagogyContext(cart, session, message, locale, {
++    litAtTurnStart, getNextBlockedConcept: deps.getNextBlockedConcept,
++    graphDelta: turnGraphDelta, openConcernFocus: concernFocus,
++  });
++  ctx.turnContext = turnContext;
+   // An explicit open concern owns the teaching turn, even when the step
+   // evaluator also labels some submitted work as a misconception. Keep that
+   // math judgment for evidence/reporting, but do not let the step correction
+@@ -1211,6 +1244,10 @@ export async function runChatTurn(ctx) {
+   // Evaluate the learner's independent work once, before choosing teaching.
+   // Correcting a separate misconception must not discard demonstrated work.
+   const progressed = applyPreLlmAdvancement();
++  Object.assign(turnContext, buildTurnPedagogyContext(cart, session, message, locale, {
++    litAtTurnStart, getNextBlockedConcept: deps.getNextBlockedConcept,
++    graphDelta: turnGraphDelta, openConcernFocus: concernFocus,
++  }));
+   const completionTurnKind = classifyCompletionTurn({ message, locale, studentMove });
+ 
+   if (mathAssessment.observed_errors.length) {
+@@ -1389,11 +1426,6 @@ export async function runChatTurn(ctx) {
+       });
+     }
+ 
+-    const turnContext = buildTurnPedagogyContext(cart, session, message, locale, {
+-      litAtTurnStart,
+-      getNextBlockedConcept: deps.getNextBlockedConcept,
+-      graphDelta: turnGraphDelta,
+-    });
+     const pedagogyRoute = completionConcern ? { route: 'tutor_llm', reason: 'completion_open_concern' } : resolvePedagogyRoute({
+       studentMove,
+       message,
+@@ -1625,11 +1657,7 @@ export async function runChatTurn(ctx) {
+       const recoveryScaffold = activeStepId
+         ? deps.conceptRecoveryScaffold(cart.concepts?.[activeStepId], locale)
+         : '';
+-      const promptTurnContext = buildTurnPedagogyContext(cart, session, message, locale, {
+-        litAtTurnStart,
+-        getNextBlockedConcept: deps.getNextBlockedConcept,
+-        graphDelta: turnGraphDelta,
+-      });
++      const promptTurnContext = turnContext;
+       if (authoredSelectionDelivery) {
+         const catalog = authoredConcernCatalog
+           || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
+@@ -1640,7 +1668,8 @@ export async function runChatTurn(ctx) {
+           conceptId: null, kind: 'no_relevant_support', conceptDescription: null };
+         const selectionCatalog = [...catalog, noRelevantSupport];
+         const selectionMessages = [
+-          { role: 'system', content: authoredTeachingSelectionPrompt(selectionCatalog, locale) },
++          { role: 'system', content: authoredTeachingSelectionPrompt(selectionCatalog, locale)
++            + (promptTurnContext.openConcernFocus ? `\nPending learner question from turn ${promptTurnContext.openConcernFocus.turn} (${promptTurnContext.openConcernFocus.source_id}):\n${promptTurnContext.openConcernFocus.message}` : '') },
+           ...session.history.slice(-8).map(({ role, content }) => ({ role, content })),
+           { role: 'user', content: message },
+         ];
+@@ -1732,6 +1761,7 @@ export async function runChatTurn(ctx) {
+             graphAdvanced: promptTurnContext.graphAdvanced,
+             litDelta: promptTurnContext.litDelta,
+             attempt: promptTurnContext.attempt,
++            openConcernFocus: promptTurnContext.openConcernFocus,
+             openConcern: true,
+             mathAssessment,
+             openConcernSupport: completionConcern.priorSupport?.explanations || [],
+@@ -1749,6 +1779,7 @@ export async function runChatTurn(ctx) {
+         graphAdvanced: promptTurnContext.graphAdvanced,
+         litDelta: promptTurnContext.litDelta,
+         attempt: promptTurnContext.attempt,
++        openConcernFocus: promptTurnContext.openConcernFocus,
+         openConcern: Boolean(routeConcern),
+         mathAssessment,
+       }) + (mathReference ? verifiedMathPrompt(mathReference) : '');

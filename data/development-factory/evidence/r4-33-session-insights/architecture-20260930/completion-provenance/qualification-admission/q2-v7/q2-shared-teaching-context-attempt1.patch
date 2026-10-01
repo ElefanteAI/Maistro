@@ -1,0 +1,162 @@
+diff --git a/lib/pedagogy-contract.js b/lib/pedagogy-contract.js
+index ed151f8..618e5bc 100644
+--- a/lib/pedagogy-contract.js
++++ b/lib/pedagogy-contract.js
+@@ -34,6 +34,10 @@ export function buildTurnPedagogyContext(cart, session, message, locale, options
+     activeStepForceCartridgeTemplate: Boolean(activeConcept?.force_cartridge_template),
+     attempt,
+     attemptConceptId: relevant.conceptId || activeStepId || null,
++    // Keep the learner's question independently of graph/attempt ownership.
++    // The orchestrator supplies this from the current classifier and retained
++    // concern events/history, never from mathematical syntax.
++    openConcernFocus: options.openConcernFocus || null,
+     graphAdvanced: litAfter > litAtTurnStart,
+     advancedStepIds: graphDelta
+       .filter((delta) => delta?.to === 'LIT')
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 15b2683..f58cfb4 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -84,6 +84,24 @@ function completionConcernReplyOptions(concern) {
+     kind: 'completion_concern', openConcernTurn: true } : {};
+ }
+ 
++function openConcernFocus(session, message, kind) {
++  const currentTurn = nextSessionTurn(session);
++  if (kind === 'open_concern') {
++    return { turn: currentTurn, source_id: 'learner.current_open_concern', message: String(message || '') };
++  }
++  const pendingTurns = outstandingOpenConcernTurns(session, currentTurn);
++  const turn = pendingTurns[0];
++  if (!Number.isFinite(Number(turn))) return null;
++  const userMessages = (session.history || []).filter(item => item?.role === 'user');
++  const priorTurnCount = currentTurn - 1;
++  const retainedTurn = priorTurnCount - userMessages.length;
++  const messageAtTurn = userMessages[Number(turn) - retainedTurn - 1]?.content;
++  if (typeof messageAtTurn !== 'string') return null;
++  const source_id = (session.analytics?.events || []).find(event => Number(event.turn) === Number(turn)
++    && event.type === 'teaching_support')?.source_id || 'learner.open_concern';
++  return { turn: Number(turn), source_id, message: messageAtTurn };
++}
++
+ function sourceSubtaskMismatchPrompt(attempt, locale) {
+   const operation = String(attempt?.operation || '').trim();
+   const wrongValue = String(attempt?.dependentMessage || '').trim();
+@@ -865,6 +883,10 @@ function createFinalizeReply(ctx) {
+   const answerTask = answerTaskReceipt(taskAttempt, targetIdAtTurnStart, message, session.history, locale);
+ 
+   return async (reply, mode, options = {}) => {
++    if (ctx.turnContext?.openConcernFocus) {
++      options.openConcernFocus = ctx.turnContext.openConcernFocus;
++      options.openConcernTurn = true;
++    }
+     const { visibleReply, replyMode, emitOptions, leakageRedacted } = await prepareReplyWithRecovery(reply, mode, options, ctx);
+     const tutorClient = deps.getTutorClient(req);
+     const deliveredCompletion = acceptedSolutionCompletion(cart, session);
+@@ -1067,6 +1089,18 @@ export async function runChatTurn(ctx) {
+     && outstandingOpenConcernTurns(session, nextSessionTurn(session)).length === 0) {
+     session.openConcernPending = false;
+   }
++  const concernFocus = earlyCompletionKind === 'open_concern' || session.openConcernPending
++    ? openConcernFocus(session, message, earlyCompletionKind) : null;
++  if (concernFocus && !completionConcern) {
++    completionConcern = buildOpenConcernRouteState({ route: null, verifiedClose: false });
++  }
++  const turnContext = buildTurnPedagogyContext(cart, session, message, locale, {
++    litAtTurnStart,
++    getNextBlockedConcept: deps.getNextBlockedConcept,
++    graphDelta: turnGraphDelta,
++    openConcernFocus: concernFocus,
++  });
++  ctx.turnContext = turnContext;
+   // An explicit open concern owns the teaching turn, even when the step
+   // evaluator also labels some submitted work as a misconception. Keep that
+   // math judgment for evidence/reporting, but do not let the step correction
+@@ -1389,11 +1423,6 @@ export async function runChatTurn(ctx) {
+       });
+     }
+ 
+-    const turnContext = buildTurnPedagogyContext(cart, session, message, locale, {
+-      litAtTurnStart,
+-      getNextBlockedConcept: deps.getNextBlockedConcept,
+-      graphDelta: turnGraphDelta,
+-    });
+     const pedagogyRoute = completionConcern ? { route: 'tutor_llm', reason: 'completion_open_concern' } : resolvePedagogyRoute({
+       studentMove,
+       message,
+@@ -1625,11 +1654,7 @@ export async function runChatTurn(ctx) {
+       const recoveryScaffold = activeStepId
+         ? deps.conceptRecoveryScaffold(cart.concepts?.[activeStepId], locale)
+         : '';
+-      const promptTurnContext = buildTurnPedagogyContext(cart, session, message, locale, {
+-        litAtTurnStart,
+-        getNextBlockedConcept: deps.getNextBlockedConcept,
+-        graphDelta: turnGraphDelta,
+-      });
++      const promptTurnContext = turnContext;
+       if (authoredSelectionDelivery) {
+         const catalog = authoredConcernCatalog
+           || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
+@@ -1732,6 +1757,7 @@ export async function runChatTurn(ctx) {
+             graphAdvanced: promptTurnContext.graphAdvanced,
+             litDelta: promptTurnContext.litDelta,
+             attempt: promptTurnContext.attempt,
++            openConcernFocus: promptTurnContext.openConcernFocus,
+             openConcern: true,
+             mathAssessment,
+             openConcernSupport: completionConcern.priorSupport?.explanations || [],
+@@ -1749,6 +1775,7 @@ export async function runChatTurn(ctx) {
+         graphAdvanced: promptTurnContext.graphAdvanced,
+         litDelta: promptTurnContext.litDelta,
+         attempt: promptTurnContext.attempt,
++        openConcernFocus: promptTurnContext.openConcernFocus,
+         openConcern: Boolean(routeConcern),
+         mathAssessment,
+       }) + (mathReference ? verifiedMathPrompt(mathReference) : '');
+diff --git a/lib/tutor-prompt.js b/lib/tutor-prompt.js
+index d8cf676..9b48881 100644
+--- a/lib/tutor-prompt.js
++++ b/lib/tutor-prompt.js
+@@ -365,6 +365,9 @@ export function buildTutorPrompt(cart, session, locale = DEFAULT_LOCALE, activeS
+   const teachingPriority = promptTeachingPriority(cart, session, options.latestMessage || '', locale);
+   const { routeTeaching, detectedMisconceptions, numericConflict } = teachingPriority;
+   const contractConcern = options.openConcern === true && Boolean(cart?.problem_contract);
++  const concernFocusReference = options.openConcernFocus?.message
++    ? `PENDING LEARNER QUESTION (turn ${options.openConcernFocus.turn}, source ${options.openConcernFocus.source_id}):\n${options.openConcernFocus.message}\nAnswer this retained question as well as the current message; do not replace it with the latest continuation.\n`
++    : '';
+   const boundConceptIds = cart?.problem_contract
+     ? Object.keys(cart.solution_path_bindings || {})
+     : [];
+@@ -462,6 +465,7 @@ SOURCE-VERIFIED NUMERIC CONFLICT: The learner has stated an incorrect result for
+ SOURCE FACTS: ${diagramFacts || problemText}
+ TEACHER REFERENCES (not learner evidence or answers to copy):
+ ${references.join('\n')}
++${concernFocusReference}
+ Address the learner's actual question while explaining the mathematical relationship that needs correction. A correct earlier step does not make the entire calculation correct. Do not endorse the incorrect result or just ask for it again. ${hasSourceBoundTeachingPath
+         ? 'Preserve valid work and valid alternate mathematics, but teach only from the next bound source step; do not teach an authored extension as a separate route or prerequisite.'
+         : 'Preserve valid work and valid alternative methods; the authored method is not compulsory.'} Offer at most one useful next action, without a reflection interview. Do not give the corrected computed result, a missing intermediate result, or the final answer. Do not infer a specific misconception from a wrong number alone. Use plain Unicode math, no LaTeX, backslashes, or internal field names.`);
+@@ -475,6 +479,7 @@ ${routeTeaching.route_selection_witness
+     : `VERIFIED ROUTE WORK: ${routeTeaching.requirements.filter(item => item.status === 'verified').map(item => item.witness?.expression).filter(Boolean).join('; ')}. These are only the declared requirements that were checked; they do not validate other equations or relationships in the learner's derivation, and are not work to repeat.`}
+ TEACHING REFERENCE: ${routeTeaching.teaching_explanation}
+ CURRENT TASK: ${routeTeaching.teaching_prompt}
++${concernFocusReference}
+ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}This task supersedes earlier tutor requests for another method. Use the verified intermediate already supplied, without asking for it again. Explain the learner's concern before asking one useful next question. Do not require a self-report of understanding. Do not supply missing results or the final answer, and do not praise unverified calculations. Write plain Unicode math, with no dollar signs, backslashes, LaTeX or internal field names.`);
+   }
+   if (clarificationTeaching && !hasDeclaredMisconception && !routeTeaching) {
+@@ -485,6 +490,7 @@ SOURCE FACTS: ${clarificationTeaching.source_facts}
+ ${quantityRoles.length ? `SOURCE-DEFINED QUANTITY ROLES (keep total, elapsed, and remaining quantities distinct; never substitute a total for a remaining value):\n${quantityRoles.map(item => `- ${item}`).join('\n')}\n` : ''}
+ RELEVANT AUTHORED EXPLANATIONS (mathematical facts for this problem, not a script or earned learner evidence; do not contradict or relabel their relationships):
+ ${explanations.join('\n')}
++${concernFocusReference}
+ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}The student's message may contain two payloads: validated mathematical work and the current question. Preserve the valid work without rechecking it; answer the latest question directly. Explain the relevant relationship directly before any next question. If the learner challenges an earlier tutor claim, re-check it against the source and units; plainly correct the tutor if it was wrong instead of defending it. Do not turn a problem-specific relationship into a universal rule. Do not merely redirect to the current graph step or imply that unverified values are mastered. A follow-up question is optional; if useful, ask at most one question tied to the explanation. Do not state a missing computed result, the final answer, or an answer option. Do not praise unverified work. Write plain Unicode math, with no dollar signs, backslashes, LaTeX or internal field names.`);
+   }
+   const unverifiedTask = options.attempt?.kind === 'unverified_task';
+@@ -558,7 +564,7 @@ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}The stud
+     : '';
+ 
+   const openConcernBlock = openConcern
+- ? `\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n${options.openConcernSupport?.length ? `PREVIOUS MATCHED SOURCE SUPPORT (reference, not a script):\n${options.openConcernSupport.join('\n')}\n` : ''}`
++ ? `\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\n${concernFocusReference}The latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n${options.openConcernSupport?.length ? `PREVIOUS MATCHED SOURCE SUPPORT (reference, not a script):\n${options.openConcernSupport.join('\n')}\n` : ''}`
+       + (problemContractReference
+         ? `${pick({
+           en: 'PROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\n',

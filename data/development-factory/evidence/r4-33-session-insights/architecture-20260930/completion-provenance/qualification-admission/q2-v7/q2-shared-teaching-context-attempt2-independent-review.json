@@ -1,0 +1,43 @@
+{
+  "task_id": "R4-Q2-SHARED-TEACHING-CONTEXT-1",
+  "reviewer": "/root/q2_shared_teaching_boundary_review",
+  "model": "GPT-6.1 Sol",
+  "verdict": "REJECT_SOURCE_ADMISSION_CLOSE_STRATEGY",
+  "reviewed_result_sha256": "11751413799479a0eb4dff8f7d58782a0fd6365cc1b17eb9b12b9813eaff8059",
+  "findings": [
+    {
+      "failure": "Shared delivery always throws before initialization",
+      "path": "lib/session-orchestrator.js",
+      "line": 467,
+      "evidence": "Actual exported prepareVisibleReply called with minimal context, with and without retained focus, throws ReferenceError: Cannot access 'message' before initialization. Syntax checks do not cover this consumer failure."
+    },
+    {
+      "failure": "Generated/recovery prompt ignores the passed focus",
+      "path": "lib/tutor-prompt.js",
+      "source_sha256": "f88895e4533faf891088d77c4d2c0d0060f86ad68f6707e84fd0c0abd7293f02",
+      "evidence": "Real Q2 prompt with and without a unique retained-question sentinel is byte-identical, and the sentinel is absent. The unchanged prompt does not consume openConcernFocus."
+    },
+    {
+      "failure": "Later assistance replaces original unresolved question provenance",
+      "path": "lib/session-orchestrator.js",
+      "evidence": "Original question recovered from actual retained snapshot. After adding natural continuation 'I will try the next line.' and the completion.open_concern.tutor event emitted by existing finalization, recovery returns turn2 and the continuation, replacing unresolved turn1. The helper's newer-question test does not exercise this continuation."
+    }
+  ],
+  "unverified_risk": "Combining historical focus and current text as studentMessage changes current-subtask, misconception and leakage inputs. Required contradiction/unknown/planned/quoted matrix is unrun; no specific downstream misgrading is claimed.",
+  "retained_findings": [
+    "Empty rejected-reply queue is not evidence that a learner concern was resolved.",
+    "Graph/attempt projection must reflect completed evaluation before teaching consumes it.",
+    "Original unanswered question, later assistance and current mathematical claim need distinct ownership; support delivery cannot identify or close the question by itself."
+  ],
+  "measured_review_resources": {
+    "independent_consumer_reproductions": 3,
+    "provider_calls": 0,
+    "server_calls": 0,
+    "browser_calls": 0,
+    "source_changes": 0,
+    "tokens": null,
+    "cost": null
+  },
+  "decision": "Preserve both patches and reviews; revert owned source to accepted c84 foundation. No third repair or renamed retry. Ordinary Q2 remains the first actual product proof after exact external transfer permission.",
+  "product_acceptance": "NONE"
+}

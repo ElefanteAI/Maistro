@@ -1,0 +1,54 @@
+{
+  "task_id": "R4-Q2-SHARED-TEACHING-CONTEXT-1",
+  "attempt": 1,
+  "recorded_utc": "2026-10-01T17:22:51Z",
+  "state": "SOURCE_CORRECTION_IMPLEMENTED_CHECKS_LIMITED",
+  "baseline_commit": "51015ef77e4bc05762795ceafb69e8957e9f1132",
+  "causal_hypothesis": "An unresolved concern currently loses ownership when the next message is classified as chat/productive because continuation requires the current turn to remain open_concern; separate rebuilt turn contexts and early returns also omit question provenance.",
+  "correction": "The existing turn context now carries an openConcernFocus {turn, source_id, message} resolved from the current classifier or ordered pending concern turns and retained user history. The same context is created before early returns, reused for delivery and prompt construction, and its focus is handed to finalization. Prompt early-return and ordinary open-concern paths include the retained question, while mathematical attempt/graph data stays separate.",
+  "source_paths": [
+    {
+      "baseline_git_blob": "ed151f8df97bb082b5d91154dc815f53b15dc257",
+      "path": "lib/pedagogy-contract.js",
+      "after_sha256": "f389c20191c141ec8bc223f67af42556a541b2722014edac0aa3955a33e949ed"
+    },
+    {
+      "baseline_git_blob": "15b268312cd9fe05e4df97bb6077f51fadafa156",
+      "path": "lib/session-orchestrator.js",
+      "after_sha256": "1129e1f579e497732d25614a35820ad39508ab644398744df0b15f6d256ee00f"
+    },
+    {
+      "baseline_git_blob": "d8cf67652e6b060b49d5b575ebdff9a0409a07d5",
+      "path": "lib/tutor-prompt.js",
+      "after_sha256": "d3f4613cd989bfd85b08218bfe657463c024b6f1f22ebe8e4af8332137915560"
+    }
+  ],
+  "checks": [
+    {
+      "evidence": "Same focus object survives buildTurnPedagogyContext; built tutor prompt contains original question, source id, and turn.",
+      "result": "PASS",
+      "name": "focused ownership smoke"
+    },
+    {
+      "name": "git diff --check and node --check for three owned files",
+      "result": "PASS"
+    },
+    {
+      "evidence": "The unchanged HEAD baseline was staged temporarily for this verifier and then restored byte-for-byte. It fails the same line 152 assertion with the same source-specific clarification object; the patch does not introduce this failure.",
+      "result": "FAIL",
+      "name": "scripts/verify-clarification-prompt.js",
+      "baseline_result": "FAIL_SAME_LINE_152"
+    },
+    {
+      "evidence": "Cannot start: required data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260926-s3q15-recovery-r5/s3q15_misconception.json is absent.",
+      "result": "BLOCKED_MISSING_FIXTURE_UNRUN",
+      "name": "scripts/verify-completion-close.js"
+    }
+  ],
+  "stopping_limits": [
+    "No provider calls, server, browser, or lesson execution.",
+    "This source evidence does not establish teaching quality or qualification.",
+    "Independent source review remains required before any actual lesson.",
+    "Root-owned docs/development/current-work.md is dirty and preserved."
+  ]
+}
