@@ -511,17 +511,21 @@ function isConfiguredProviderAvailable(ollamaAvailable = true) {
 function isUnusableTutorReply(reply, options = {}) {
   const raw = normalizeUnicode(reply || '').trim();
   const text = raw.toLowerCase();
-  if (!text || text === 'i encountered an issue. please try again.') return true;
+  const reject = (reason) => {
+    options.onUnusableReason?.(reason);
+    return true;
+  };
+  if (!text || text === 'i encountered an issue. please try again.') return reject('empty_or_generic_error');
 
   // Low-spec local models sometimes spend the token budget on concept_eval and
   // leave only a short, non-actionable visible fragment after parsing.
-  if (raw.length < 120 && !/[?？]/.test(raw) && /[,;:]$/.test(raw)) return true;
-  if (raw.length < 400 && !/[?？]/.test(raw) && !/[.!)]$/.test(raw)) return true;
+  if (raw.length < 120 && !/[?？]/.test(raw) && /[,;:]$/.test(raw)) return reject('short_incomplete_clause');
+  if (raw.length < 400 && !/[?？]/.test(raw) && !/[.!)]$/.test(raw)) return reject('short_unfinished_reply');
   if (
     options.provider === LOCAL_PROVIDER_ID
     && Number(options.completionTokens || 0) >= Number(options.maxTokens || localMaxTokens())
     && !/[?؟.!)]$/.test(raw)
-  ) return true;
+  ) return reject('local_token_limit_without_terminal_punctuation');
 
   return false;
 }

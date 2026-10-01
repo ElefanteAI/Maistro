@@ -1,0 +1,40 @@
+{
+  "verdict": "DEMONSTRATED_LENGTH_TERMINATION_BEFORE_TEACHING_DELIVERY; NO_GUARD_WEAKENING",
+  "runtime": "be6356448e7b124e3be3803f5ce4026b984219e5fd0b54e1c86e10cc00549606",
+  "evidence": {
+    "boundary_sha256": "57d61933b70587aa6773b279f2b02171e78bf7a94ed0ed42db805209ea39bf00",
+    "result_sha256": "d6465ce7f16bbc901899ca13a7db33bf72bf06f8a501e8af06f65893c6299edf"
+  },
+  "actual": {
+    "reason": "short_unfinished_reply",
+    "cleaned_reply_preview": "Your method of expanding each square first and then multiplying the resulting trinomials term-by-term is a valid way to solve the",
+    "initial_visible_provider_content_preview": "Your method of expanding each square first and then multiplying the resulting trinomials term-by-term is a valid way to solve the",
+    "finish_reason": "length",
+    "done_reason": "missing"
+  },
+  "usage": {
+    "prompt_tokens": 4069,
+    "completion_tokens": 27,
+    "total_tokens": 4096
+  },
+  "elapsed_ms": 64241,
+  "findings": [
+    "The provider actually began a relevant acknowledgment of the learner's expand-both-squares method, then terminated mid-sentence with finish_reason length. Initial visible content equals cleaned content; cleaning did not erase a complete answer.",
+    "The existing short_unfinished_reply predicate correctly rejects that incomplete draft. The actual shared generation-to-delivery failure precedes usability validation; no mathematics guard failure was recorded.",
+    "Only 27 generated tokens reached the visible draft after 4069 prompt tokens. Their sum equals 4096, but this is not alone proof of the effective local context size or exact truncation cause. Provider finish_reason length establishes length termination, not which server limit caused it.",
+    "The caller requests max_tokens 900; shared local buildCompletionOptions clamps to localMaxTokens (default360; environment override possible). It does not set context capacity or reserve capacity relative to prompt size. Actual effective local context and request output cap are not captured in this packet.",
+    "For open contract concerns, tutor-prompt includes every learner_question question/context/source_fact and every transformation before/after/justification/help, plus JSON.stringify of the full mathAssessment. The caller appends full history and full latest learner message. This is an unbudgeted shared projection; the source facts themselves remain correct."
+  ],
+  "correction_boundary": {
+    "owner": "Shared cartridge/assessment-to-model request projection (buildTutorPrompt + actual completion request), before generation; provider context/output budget is the dependency.",
+    "action": "Establish an explicit usable output reserve within the actual local context, then bound the cartridge teaching/evidence projection using existing semantic sections and current authoritative assessment. Preserve full learner concern, exact relevant source facts/connected transformations, actual claim statuses and provenance; omit redundant witness/diagnostic serialization and unrelated teacher material only with checked reference coverage. No intent phrase matching, comparative card substitution, prompt wording repair or shorter-punctuation acceptance.",
+    "dependency": "Verify the effective local context/output limit from the owned model configuration or exact request metadata before assigning a numeric budget. The retained 4096 total does not authorize guessing it.",
+    "acceptance": "A complete, source-faithful delivered answer on the retained real Student path with existing mathematics/usability guards unchanged; altered source must be separately identified and reviewed. Current record grants no product repair acceptance."
+  },
+  "limits": [
+    "Initial fragment supports method acknowledgment only; it does not establish a complete mathematically correct comparison or booklet-purpose explanation.",
+    "No provider calls or source changes by reviewer. No third purpose strategy is reopened.",
+    "Frozen6b remains UNQUALIFIED; actual FAIL, all RED and0/96 retained."
+  ],
+  "provider_calls": 0
+}

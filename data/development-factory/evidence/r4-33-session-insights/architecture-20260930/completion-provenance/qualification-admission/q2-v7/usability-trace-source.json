@@ -1,0 +1,36 @@
+{
+  "schema": "maestro.q2-usability-trace-source.v1",
+  "causal_finding": "Independent Q2 review found the completion crossed the response path and was rejected as unusable; the exact usability subpredicate and completion metadata were not retained. This package adds diagnostics only and makes no behavior correction.",
+  "hypothesis": "A callback at the existing isUnusableTutorReply rejection branches, gated by the already-existing MAESTRO_TRACE_TUTOR_GUARD flag at the existing completion boundary, can privately log the first matching usability reason, bounded cleaned reply preview, bounded initial visible provider content preview, and available finish_reason/done_reason without changing any decision predicate.",
+  "scope_and_limits": {
+    "workspace": ".q2-usability-diagnostic",
+    "base_commit": "3ebb8cb6c1b3e2cba6869ce7878ded7688f5ec43",
+    "runtime_reference_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+    "runtime_qualification": "Diagnostic source differs from the runtime-6b frozen/qualified source. This copy is not runtime-6b and carries no product qualification.",
+    "production_files_changed": ["server.js", "lib/session-orchestrator.js"],
+    "no_predicate_or_behavior_changes": true,
+    "emission_gate": "MAESTRO_TRACE_TUTOR_GUARD=true and only when an existing unusable-reply predicate rejects the candidate; output is one MAESTRO_TUTOR_USABILITY_REJECT JSON line to the owned server log.",
+    "privacy_boundary": "Logs only bounded visible assistant content previews (360 chars each), reason codes and available finish/done metadata. Does not access/log message.thinking, prompts, learner identity or secrets.",
+    "replay_or_provider_calls": 0,
+    "launcher_or_fixture_changes": 0
+  },
+  "implementation": {
+    "server.js": {
+      "baseline_sha256": "15277b39ddc0a2e50f62d30b3b8428cb1601db01bfa1b6840a28e3a2f004df86",
+      "current_sha256": "43caea8524436f9360ea3e055688f1953454cb6883ec34372a2517595c6cc1c0",
+      "reason_codes": ["empty_or_generic_error", "short_incomplete_clause", "short_unfinished_reply", "local_token_limit_without_terminal_punctuation"]
+    },
+    "lib/session-orchestrator.js": {
+      "baseline_sha256": "640d8775bb339e2497499d91e30f370613d0625191b20dcf8f0fcb41cd3f0552",
+      "current_sha256": "6614522866bb2446c1ced8f895e51ba6b9329e61675bcc40923010055c89c0f2"
+    },
+    "metadata": "Initial completion choice finish_reason and done_reason (including explicit missing markers) are logged when available. The post-cleanup reply is the same candidate used by the usability predicate. Initial provider content is choice.message.content only; no hidden reasoning field is read."
+  },
+  "stopping_check": {
+    "node_check_server": "PASS",
+    "node_check_session_orchestrator": "PASS",
+    "usability_predicate_parity": "7/7 cases match exact HEAD baseline return values: empty, generic error, incomplete clause, unfinished short reply, local token-limit case, complete statement, and question. Each rejected candidate also produced the expected diagnostic callback code.",
+    "provider_calls": 0,
+    "result_limit": "Source-level parity proves the existing usability decisions are preserved for this bounded matrix. It does not prove live diagnostic capture or explain the retained Q2 completion; root owns any later replay and review."
+  }
+}
