@@ -1,0 +1,29 @@
+{
+  "schema": "maestro.independent-infrastructure-classification.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "SECOND_LEARNER_TRANSPORT_404_BEFORE_PRODUCT_TURN; STOP_MODEL_PIN_SWAP_AND_EXTERNAL_INFERENCE_RETRY_STRATEGY",
+  "lesson": "data/benchmarks/lessons/s3q02_challenger_2026-10-01T04-40-03-124Z.json",
+  "lesson_sha256": "96fce3ad204643dff7abcb0bf1ec5e1a8acb3f62c91f3e9f52525b6a3881fcb1",
+  "session_id": "hermes-s3q02-challenger-1790829603132",
+  "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+  "observed": {
+    "status": "incomplete_with_errors",
+    "stage": "learner_generation",
+    "model": "meituan/longcat-2.0:free",
+    "upstream_requests": 1,
+    "http_status": 404,
+    "unknown_outcomes": 0,
+    "learner_text": "",
+    "submitted_student_messages": 0,
+    "tutor_chat_responses": 0,
+    "chat_attempts": [],
+    "duration_ms": 3190,
+    "provider_usage": null,
+    "response_error_body": "not retained in lesson artifact"
+  },
+  "causal_findings": "Both Solar and catalogue-present LongCat return404 before producing any learner text or invoking /api/chat. Product purpose adaptation, mathematical feedback, assistance attribution and completion behavior are unexercised by both attempts. Presence in authenticated catalogue does not establish inference access. The evidence does not identify model routing, endpoint, authorization, request configuration or another transport cause; no cause is assumed without the missing error body or independent transport evidence.",
+  "stop_and_escalation": "Close model-pin swapping and further external inference retries for this strategy. Retain both failed one-request attempts and the zero-product-turn classification. This is an infrastructure escalation, not a demonstrated second product-purpose failure. Do not substitute another provider/model or renew manifests under this review.",
+  "manual_replay_boundary": "Root's proposed unchanged-runtime actual Student UI replay of the retained full learner concern can exercise product-purpose behavior, then authenticated Tutor export and owned restart/reopen. It must be identified as manual retained-case replay. It is not an independent synthetic qualification, a new unseen learner trajectory, a selected finished product lesson, or progress toward96. No manual replay has been reviewed by this packet; its actual teaching transcript and journey require separate independent assessment. An observed product failure there closes purpose attempt2.",
+  "preserved_limits": "Prior actual14-turn FAIL/incomplete,0/96 and every retained RED remain. Catalogue and identity preflight are not successful teaching. No original verified completion chronology is established by these infrastructure attempts.",
+  "review_resources": "Retained artifact inspection only; zero provider/model calls; no source, runner, fixture, policy or settings change; no competing exploration."
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "maestro-bounded-rejection-diagnostic-v1",
+  "requirement": "R4 useful source-grounded teaching",
+  "observed_failure": "Actual retained UI received unsupported handoff; generated draft/rejection predicate absent from retained export",
+  "causal_hypothesis": "Existing post-completion guard metadata can identify whether supported source-grounded teaching was rejected or completion was unusable",
+  "owning_boundary": "session-orchestrator completion-to-delivery; existing Student test-insights projection",
+  "bounded_scope": "No code/model/settings/criteria change; one retained claim through actual existing API with diagnostic header",
+  "stopping_check": "Capture one complete Student response including guard metadata. No retry/repair, noqualificationcredit.",
+  "resource_limit": {
+    "student_chat_requests": 1,
+    "max_elapsed_ms": 120000,
+    "external_learner_requests": 0
+  },
+  "evidence_class": "diagnostic_retained_case_replay_not_qualification",
+  "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+  "source_commit": "ba50fc98839a8a369709a855c1dc02114002f0e7",
+  "session_id": "q2-contextual-guard-diagnostic-20261001",
+  "headers": {
+    "content-type": "application/json",
+    "X-Maestro-Tutor-Profile": "local",
+    "X-Maestro-Response-Plane": "student",
+    "X-Maestro-Test-Insights": "1"
+  },
+  "at": "2026-10-01T05:04:13.910Z"
+}

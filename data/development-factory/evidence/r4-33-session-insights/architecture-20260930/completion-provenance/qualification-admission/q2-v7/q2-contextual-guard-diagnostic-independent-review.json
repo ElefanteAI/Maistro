@@ -1,0 +1,48 @@
+{
+  "schema": "maestro.independent-delivery-predicate-review.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "UNUSABLE_REPLY_PREDICATE_SELECTED; MATHEMATICAL_GUARD_REJECTION_EXCLUDED_BY_CAPTURED_DIAGNOSTICS; NO_FUNCTIONAL_FIX_JUSTIFIED_WITHOUT_DRAFT",
+  "scope": "Read captured whole actual Student test-insights response/request and exact existing branch, diagnostic projection, usage normalizer and usability predicate. No providers, generation, code/fixture/settings edits or additional checks.",
+  "observed": {
+    "kind": "completion_concern_unresolved",
+    "mode": "local-fallback",
+    "usage_source": "maestro_tutor_chat",
+    "tutor_provider": "ollama",
+    "tutor_model": "gemma4:e2b-it-qat",
+    "tutor_profile": "local",
+    "reasoning_effort": "none",
+    "degraded": false,
+    "guard_failures": [],
+    "guard_stage": null,
+    "guard_reply_preview": null,
+    "guard_reply_previews": [],
+    "prompt_tokens": 4069,
+    "completion_tokens": 27,
+    "total_tokens": 4096,
+    "student_turns": 1,
+    "recorded_progress": "1/5",
+    "session_complete": false,
+    "open_concern_pending": true
+  },
+  "definite_source_inference": "The captured usage source is the free tutor-chat generation path, not authored selection. At session-orchestrator.js:1897 the fallback condition is !mathGuard.allow OR isUnusableTutorReply(reply,...). A disallowed math guard unconditionally calls appendGuardDiagnostics at1899, which sets a nonempty guard_stage and failure codes even if no preview exists. shapeStudentTestInsightsResponse forwards those exact fields. Their observed empty/null values exclude that disallowed-guard arm under the captured unchanged code. Consequently this post-completion fallback was selected by isUnusableTutorReply returning true on the cleaned generated reply. The generation path was exercised with the actual local pinned tutor; missing tutor availability, external learner404 or a mathematical guard rejection is not the supported causal classification for this diagnostic.",
+  "actual_usability_owner": {
+    "callee": "server.js:511-528 isUnusableTutorReply",
+    "possible_predicates": [
+      "Cleaned reply is empty or exactly the generic issue string",
+      "Fewer than120 characters, no question mark, ending comma/semicolon/colon",
+      "Fewer than400 characters, no question mark, lacking allowed final punctuation . ! )",
+      "Local completion reaches configured output-token cap and lacks terminal punctuation"
+    ],
+    "output_cap": "localMaxTokens reads OLLAMA_MAX_TOKENS, then MAESTRO_LOCAL_MAX_TOKENS, else default360. The actual effective override was not retained.27 reported completion tokens do not establish hitting the default360 output cap.",
+    "cleaning": "The tested predicate receives reply after cleanGeneratedReply strips internal content and neutralizes unsupported praise. The original provider content and cleaned fragment were not retained, so cleaning versus original unusable output cannot be distinguished."
+  },
+  "specific_unknown": "The exact usability subpredicate, raw/cleaned candidate and provider finish_reason remain unavailable. normalizeTokenUsage retains token counts, not completion finish metadata; the orchestrator's usability fallback emits no rejection diagnostic because it appends diagnostics only for a failed mathematical guard. Reported total4096 is not proof of context exhaustion. Do not infer a punctuation-only false rejection, hidden reasoning, truncation or model inability from these counters alone.",
+  "bounded_different_dependency": "The now-proven owner is generated-reply usability at the existing completion-to-visible-delivery boundary. A functional correction cannot be justified without the rejected fragment and the actual usability reason. The smallest separately attributable boundary work would preserve that specific reason, cleaned candidate preview and available finish metadata in the existing diagnostic evidence when this predicate returns true; it would preserve the current fallback and acceptance criteria. This is a missing diagnosis dependency, not a third prompt/card repair or permission to relax the usability guard, change model/settings, or add inference retries. No implementation is performed or authorized by this review.",
+  "retained_disposition": "Actual retained-case teaching remains FAIL and purpose attempt2 remains closed. Truthful incomplete reporting is preserved. No successful lesson, independent synthetic qualification, completion chronology or0/96 advance follows. All RED and both external404 attempts remain recorded.",
+  "review_provider_calls": 0,
+  "evidence_hashes": {
+    "q2-contextual-guard-diagnostic-result.json": "0B4094B1DA06F8CBA8A8B933BABC8C5FB9362B813674387F1AD9800B98E94DEE",
+    "q2-contextual-guard-diagnostic-request.json": "D02E51F1F78C651D26309B68D44E8D9348904D8B71218EFA8BDFBCAF418BB2E9",
+    "q2-contextual-guard-diagnostic-response.json": "A8C7E69B954C8114D6F8D674F2844EDE1F9531D896A977CDCAFE3CD3302CB147"
+  }
+}

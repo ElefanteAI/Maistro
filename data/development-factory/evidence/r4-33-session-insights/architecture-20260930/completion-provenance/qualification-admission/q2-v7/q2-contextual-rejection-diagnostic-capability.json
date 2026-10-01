@@ -1,0 +1,34 @@
+{
+  "schema": "maestro.q2-rejection-diagnostic-capability.v1",
+  "purpose": "Read-only diagnosis of existing completion-to-visible-delivery diagnostics for the retained Q2 unresolved handoff.",
+  "reviewed_finding": {
+    "decision": "FAIL_ACTUAL_RETAINED_STUDENT_CASE; CLOSE_PURPOSE_ATTEMPT2; EXACT_REJECTION_PREDICATE_UNPROVED",
+    "review_file": "q2-contextual-ui-independent-review.json",
+    "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+    "observed_usage": {"prompt_tokens": 4069, "completion_tokens": 27, "total_tokens": 4096},
+    "unresolved_data": ["actual generated draft", "provider finish reason", "exact request prompt/envelope", "specific rejection or unusable predicate"]
+  },
+  "existing_diagnostic_capability": {
+    "http_path": "For a Student response, the existing x-maestro-test-insights: 1 request header routes shapeResponseForPlane/shapeStudentTestInsightsResponse and can expose guard_failures, guard_stage, guard_reply_preview(s), plus coherence and provider/model/source usage metadata. No source edit or new launcher is required to use the header on an existing server API request.",
+    "guard_trace": "MAESTRO_TRACE_TUTOR_GUARD=true enables existing server logging from appendGuardDiagnostics; the log includes stage, guard failures and a reply preview capped at 360 characters.",
+    "availability_conditions": "Guard metadata is populated when mathGuard rejects a draft (and related diagnostic stages). In the unresolved branch, appendGuardDiagnostics is called only for !mathGuard.allow. If mathGuard allows but isUnusableTutorReply rejects the output, the branch can return the unresolved reply without a recorded guard failure or preview.",
+    "not_available": ["raw full generated draft", "provider finish_reason", "completion response envelope", "reason detail for isUnusableTutorReply rejection"],
+    "why_missing": "The orchestrator reads choices[0].message.content and usage for delivery; the examined path does not retain/log finish_reason or the full completion object. Student test-insights shaping only projects the bounded guard metadata. Session insight export persists counters/events and usage, not rejected completion candidates."
+  },
+  "bounded_source_locations": {
+    "lib/session-orchestrator.js": ["60-66 guard code summaries", "72-74 360-character preview", "136-152 optional guard trace", "1897-1912 final guard/unusable decision and unresolved projection"],
+    "server.js": ["2619 runChatTurn actual API caller", "2343-2346 Student test-insights response shaping"],
+    "lib/tutor-profile.js": ["27-32 Student-plane and test-insights header predicates"],
+    "lib/turn-bundle.js": ["206-212 response-plane shaping"],
+    "lib/student-api.js": ["1-27 test-insights diagnostic projection"]
+  },
+  "source_hashes": {
+    "lib/session-orchestrator.js": "640d8775bb339e2497499d91e30f370613d0625191b20dcf8f0fcb41cd3f0552",
+    "lib/student-api.js": "76f90b6e83c41566d6aab87c7966f7a3fe341b11e2c725c0f1f2d6c71dfce25d",
+    "lib/turn-bundle.js": "f36b9e445e57de4c9db3468e79b5f25b86cdd7defa3d3caba13bfc7ebeec65ea",
+    "server.js": "15277b39ddc0a2e50f62d30b3b8428cb1601db01bfa1b6840a28e3a2f004df86",
+    "lib/tutor-profile.js": "ed14233d85b1c43fb22e705f602b3d09830eaea8c12f0952a79ddce634915abf"
+  },
+  "diagnosis": "There is an existing partial diagnostic path for a one-request replay: request the Student test-insights plane and/or enable the existing guard trace before the replay. It can establish guard stage/failure and bounded rejected text only when the math guard rejects. It cannot, by itself, distinguish all candidate causes asked by the independent review, especially unusable-reply rejection versus allowed-but-unusable output, or reveal finish_reason/raw draft. Complete predicate diagnosis therefore still depends on an unavailable completion-envelope diagnostic or separately retained upstream response evidence.",
+  "execution": {"source_edits": 0, "provider_calls": 0, "tests_run": 0}
+}
