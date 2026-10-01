@@ -1,0 +1,56 @@
+{
+  "schema": "maestro.q2-contextual-transport-correction.v1",
+  "requirement": "Bind the authorized listed free Nous model consistently in the fixed learner runtime and request meter, so the same retained Q2 run can be attempted after the learner-generation 404.",
+  "failure": {
+    "classification": "q2-contextual-infrastructure-review.json",
+    "lesson": "data/benchmarks/lessons/s3q02_challenger_2026-10-01T04-25-16-778Z.json",
+    "lesson_sha256": "750a457852f938d9c53a3943fda1b3bbd26e3f6775d989e46a59f11fde30e10a",
+    "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+    "observed": "Nous learner-generation HTTP 404; 0 generated learner replies, 0 submitted student messages, and 0 Tutor chat responses. The purpose-boundary hypothesis was unexercised.",
+    "classification_sha256": "3840e88b"
+  },
+  "causal_hypothesis": "The frozen learner model upstage/solar-pro4:free is absent from the retained authenticated catalogue, while meituan/longcat-2.0:free is listed with zero prompt/completion pricing and non-mandatory reasoning. Catalogue absence makes a model-ID mismatch plausible but does not establish the 404 cause.",
+  "authorization_and_catalogue": {
+    "user_authorized_any_listed_free_model": true,
+    "selected_model": "meituan/longcat-2.0:free",
+    "catalogue_http_status": 200,
+    "catalogue_models_count": 426,
+    "selected_model_prompt_cost": "0",
+    "selected_model_completion_cost": "0",
+    "selected_model_reasoning_mandatory": false,
+    "catalogue_sha256": "c24a5ea1093b3afafa11b6ce6b65811404e5967743154ab26c8f2aa4295cc4b9"
+  },
+  "scope": {
+    "files": [
+      "scripts/hermes-config.mjs",
+      "scripts/nous-request-meter.mjs"
+    ],
+    "changes": [
+      {"binding": "HERMES_MODEL", "before": "upstage/solar-pro4:free", "after": "meituan/longcat-2.0:free"},
+      {"binding": "HERMES_STUDENT_MODEL", "before": "upstage/solar-pro4:free", "after": "meituan/longcat-2.0:free"}
+    ],
+    "before_sha256": {
+      "scripts/hermes-config.mjs": "f0fce9a7498a51df53bc97c29da85cace71f2b58eeb743dab6bf1405df2a2800",
+      "scripts/nous-request-meter.mjs": "9266de7705808ef24c8348ec52cede3b59952a5216b2646e987b54e1ccf575a7"
+    },
+    "after_sha256": {
+      "scripts/hermes-config.mjs": "cd9a6247c66a641d1fd97519e1f8e1d72e02460d8c114c46598a3f3579b39db5",
+      "scripts/nous-request-meter.mjs": "f69b32ffd4cec134b15281636bc8f8dc72dd18f4287d31996a9e3b8c25c575a8"
+    },
+    "no_other_production_files_changed_by_this_package": true
+  },
+  "checks": {
+    "node_check_hermes_config": "PASS",
+    "node_check_nous_request_meter": "PASS",
+    "verify_hermes_harness": {"result": "PASS", "checks": "221/221", "transport": "fake/local-only; no external provider calls"},
+    "verified_model_bindings_match_exact_selected_id": true,
+    "harness_sha256": "deeea6d3ebaf48de19b41a65b98c916884479536f4b71a31ee1dea4e4aec83dc",
+    "real_provider_calls": 0
+  },
+  "stopping_rule_and_resources": {
+    "limit": "3 minutes; 2 production files; zero provider calls",
+    "stop_rule": "Stop on any syntax or harness failure; do not retry/model-campaign or execute a provider lesson in this package.",
+    "observed_resource_use": {"production_files": 2, "provider_calls": 0},
+    "result_limit": "This corrects the transport binding only. It does not establish the HTTP 404 root cause, product behavior, or teaching quality; a separately authorized run and independent review are still required."
+  }
+}

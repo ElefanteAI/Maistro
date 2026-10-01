@@ -1,0 +1,31 @@
+{
+  "schema": "maestro.q2-contextual-transport-pre.v1",
+  "requirement": "Allow the explicitly user-authorized listed free Nous model to execute the same fixed Q2 learner run after retained learner-generation HTTP 404, before any submitted learner text or Tutor chat.",
+  "observed_failure": {
+    "classification": "q2-contextual-infrastructure-review.json",
+    "lesson": "data\\benchmarks\\lessons\\s3q02_challenger_2026-10-01T04-25-16-778Z.json",
+    "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+    "status": "HTTP 404 before student/Tutor chat; 0 learner replies and 0 submitted messages",
+    "lesson_sha256": "750a457852f938d9c53a3943fda1b3bbd26e3f6775d989e46a59f11fde30e10a"
+  },
+  "causal_hypothesis": "The frozen learner model ID upstage/solar-pro4:free is absent from the retained authenticated Nous catalogue, while meituan/longcat-2.0:free is listed with zero prompt/completion pricing and non-mandatory reasoning. The 404 cause is not established solely by this absence.",
+  "exact_scope": {
+    "new_value": "meituan/longcat-2.0:free",
+    "file2": "scripts/nous-request-meter.mjs",
+    "file1": "scripts/hermes-config.mjs",
+    "binding1": "HERMES_MODEL",
+    "binding2": "HERMES_STUDENT_MODEL",
+    "no_other_edits": true
+  },
+  "prior_file_hashes": {
+    "nous_meter": "9266de7705808ef24c8348ec52cede3b59952a5216b2646e987b54e1ccf575a7",
+    "hermes_config": "f0fce9a7498a51df53bc97c29da85cace71f2b58eeb743dab6bf1405df2a2800"
+  },
+  "catalogue_sha256": "c24a5ea1093b3afafa11b6ce6b65811404e5967743154ab26c8f2aa4295cc4b9",
+  "stopping_check": "Existing hermes harness uses fake/local-only transport and checks pinned model argument, local discovery, exact-model rejection, meter request body, no retry, and zero external upstream calls; run syntax. Do not call a provider. Stop on any failure.",
+  "resource_limit": {
+    "provider_calls": 0,
+    "max_files": 2,
+    "minutes": 3
+  }
+}

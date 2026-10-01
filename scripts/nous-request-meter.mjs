@@ -13,7 +13,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 export const MAX_NOUS_REQUESTS_PER_HERMES_PROCESS = 1;
-export const HERMES_STUDENT_MODEL = 'upstage/solar-pro4:free';
+export const HERMES_STUDENT_MODEL = 'meituan/longcat-2.0:free';
 
 const MAX_REQUEST_BODY_BYTES = 16 * 1024 * 1024;
 const INFERENCE_PATH = '/chat/completions';

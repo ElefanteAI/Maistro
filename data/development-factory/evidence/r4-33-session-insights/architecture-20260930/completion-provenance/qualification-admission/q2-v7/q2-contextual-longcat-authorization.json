@@ -1,0 +1,50 @@
+{
+  "schema": "maestro-hermes-run-authorization-v1",
+  "purpose": "single_activity_validation",
+  "status": "ACTIVE",
+  "approved_by": "user active Q2 delivery and free synthetic learner authorization",
+  "decision": "New explicit single-activity authorization for the independently admitted runtime6b using already user-authorized LongCat2.0 free model after prior0productturn/HTTP404 infrastructure failure. Two binding correction independently reviewed; tutor/criteria/product fixed. Noautomaticfallback/retry,96campaign orspending.",
+  "expires_at": "2026-10-01T04:54:04.8433600Z",
+  "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+  "harness_sha256": "c261c2b0d7a158441cf98dc67c47335bfa490a8bd01c9e4ad3a8be1983e86f65",
+  "candidate_source_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+  "requested_limits": {
+    "provider": "nous",
+    "model": "meituan/longcat-2.0:free",
+    "cases": 1,
+    "max_attempts_per_case": 1,
+    "concurrency": 1,
+    "max_turns_per_case": 14,
+    "max_hermes_invocations": 14,
+    "max_upstream_requests": 14,
+    "upstream_host": "inference-api.nousresearch.com",
+    "max_cost_usd": 0,
+    "toolsets": [],
+    "safe_mode": true,
+    "configured_fallbacks": false,
+    "failure_action": "retain; no retry"
+  },
+  "data_scope": {
+    "sends": [
+      "public problem text",
+      "public diagram accessibility description",
+      "public response options",
+      "full visible student and tutor message history",
+      "synthetic persona instructions and applicable misconception cue"
+    ],
+    "excludes": [
+      "learner identity",
+      "answer key",
+      "private solution or concept graph",
+      "tutor-only analytics"
+    ]
+  },
+  "cases": [
+    {
+      "question": "s3q02",
+      "persona": "challenger",
+      "max_attempts": 1,
+      "cartridge_sha256": "ad6f5cf5bd0f2a68d3d9b53d159dad4f580678ea5d4e817c0f927e17b30d9cba"
+    }
+  ]
+}
