@@ -1,7 +1,7 @@
 {
   "task_id": "R4-Q2-LEARNER-QUESTION-LIFECYCLE",
   "created_utc": "2026-10-01T18:47:54Z",
-  "state": "BASELINE_DELIVERY_FAILURE_REPRODUCED_DISTINCT_IMPLEMENTATION_ADMITTED",
+  "state": "ATTEMPT1_REJECTED_FINAL_BOUNDED_LIFECYCLE_CORRECTION_ADMITTED",
   "requirement": "Retain the learner's original unanswered question independently of current mathematics and subsequent assistance across actual teaching delivery, truthful Tutor status and private save/reopen; demonstrate ordinary Q2 before expansion.",
   "baseline": {
     "commit": "b512392efa1c79f9b9827a3167d7cd6709e3a365",
@@ -39,7 +39,7 @@
   "resource_limit": {
     "baseline_gate_minutes": 15,
     "production_edit_before_executable_baseline": false,
-    "implementation_attempts": 1,
+    "implementation_attempts": 2,
     "implementation_cap_minutes": 25,
     "provider_inference_before_live_admission": 0,
     "additional_spending": 0,
@@ -73,5 +73,46 @@
     "owned_server_stopped": true,
     "limitations": "Actual HTTP/runChatTurn/final-delivery source evidence under fixed fake provider; not a live lesson or pinned tutor qualification."
   },
-  "next_observable_result": "Correction passes the same actual delivery sequence and mathematical/privacy/persistence controls, then independent concrete review and an ordinary actual lesson after exact access admission"
+  "next_observable_result": "Correction passes the same actual delivery sequence and mathematical/privacy/persistence controls, then independent concrete review and an ordinary actual lesson after exact access admission",
+  "attempt1": {
+    "verdict": "REJECT",
+    "source_patch": "q2-learner-question-lifecycle-attempt1.patch",
+    "patch_sha256": "c7ebd81c6124f44dc4c6aad4e074e783a38d13da27f169ad23146c556e493652",
+    "result_sha256": "0a65a143d5f60a5f56006cc31538bee5e899aaa238160bcf94c5b9bd8ac6ac82",
+    "independent_review": "q2-learner-question-lifecycle-attempt1-independent-review.json",
+    "review_sha256": "e887ed951d5d4b1402ff28c3770ce5502aa6d13902dbaf006d62e91f61243bde",
+    "failures": [
+      "Event rotation erases pending status while private original remains",
+      "Malformed null origin restoration throws",
+      "Generic confirmation attributes resolution among multiple questions",
+      "Clarification early-return prompt omits retained origin"
+    ],
+    "restart_and_full_negative_matrix": "UNRUN",
+    "real_inference": 0,
+    "ordinary_lessons": 0
+  },
+  "attempt2_assignment": {
+    "requirement": "Retain the learner's original unanswered question independently of current mathematics and subsequent assistance across actual teaching delivery, truthful Tutor status and private save/reopen; demonstrate ordinary Q2 before expansion.",
+    "observed_failure": "Four independently reproduced boundaries prevent durable question ownership and consistent teaching input",
+    "causal_hypothesis": "Private lifecycle is authoritative independently of bounded event retention; validated coherent restore and unambiguous existing confirmation preserve truth; all applicable teaching consumers receive the same original question separately from current mathematical message",
+    "edit_scope": [
+      "lib/session-analytics.js lifecycle primary state and safe restore only",
+      "lib/session-orchestrator.js truthful resolution event ownership only",
+      "lib/tutor-prompt.js applicable early-return retained input only"
+    ],
+    "additional_path_condition": "No other production path without demonstrated blocker and root approval within original seven-path admission",
+    "stopping_check": [
+      "Reproduce all four review cases and prove correction",
+      "Actual HTTP runChatTurn plus final delivery and current-maths-only guards",
+      "History trim plus owned service restart and same-session resume/private/public comparisons",
+      "Existing valid contradicted unknown planned quoted semantics, resolution/doubt/new/multiple controls and receipt/completion/four-visible-progress",
+      "Independent GPT-6.1 Sol concrete review; real ordinary lesson still requires exact external access"
+    ],
+    "resource_limit_minutes": 20,
+    "implementation_attempt": 2,
+    "maximum_attempts_this_strategy": 2,
+    "no_real_inference": true,
+    "fixed_comparison": "Use unchanged accepted evaluator/grading and attempt1 final controlled fake model/settings/responses; guard-rejected teaching remains unverified",
+    "on_failure": "STOP this strategy; preserve and revert rejected product patch to accepted c84 foundation, publish concise escalation evidence without a renamed third repair"
+  }
 }

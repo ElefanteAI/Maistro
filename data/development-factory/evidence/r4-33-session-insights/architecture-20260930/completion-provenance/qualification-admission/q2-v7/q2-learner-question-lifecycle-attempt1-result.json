@@ -1,0 +1,779 @@
+{
+  "baseline_head": "9efb4011e9f2e499eea3f756f722a8a8424ce731",
+  "sessions": [
+    "q2-retained-baseline",
+    "q2-explicit-resolution",
+    "q2-no-concern-control",
+    "q2-new-origin"
+  ],
+  "allProviderCallsIntercepted": true,
+  "providerCallCount": 10,
+  "model": "deepseek-v4-flash",
+  "originalQuestionPresentInModelHistory": true,
+  "continuationTextInUserMessage": true,
+  "currentMathNotConcatenatedWithHistory": true,
+  "continuation_response_body": {
+    "response": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?",
+    "progress_label": "Step 3/5: Collects like terms",
+    "input_affordances": [
+      {
+        "id": "stuck",
+        "label": "I'm stuck",
+        "payload": "I'm stuck"
+      },
+      {
+        "id": "guided",
+        "label": "Step by step",
+        "payload": "Step by step"
+      },
+      {
+        "id": "hint",
+        "label": "Hint",
+        "payload": "Hint"
+      }
+    ],
+    "lit_count": 2,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false
+  },
+  "continuation_open_concern_pending": true,
+  "continuation_turns": {
+    "student": 2,
+    "productive": 2,
+    "idle": 0,
+    "idle_ratio": 0,
+    "current_idle_streak": 0,
+    "max_idle_streak": 0,
+    "turns_per_lit_concept": 1
+  },
+  "continuation_events": [
+    {
+      "turn": 1,
+      "type": "concept_lit",
+      "concept_id": "expands_first_square"
+    },
+    {
+      "turn": 1,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "completion.open_concern.tutor"
+    },
+    {
+      "turn": 1,
+      "type": "concept_progress",
+      "delta": 1
+    },
+    {
+      "turn": 1,
+      "type": "mode",
+      "mode": "ollama",
+      "delta": 1
+    },
+    {
+      "turn": 2,
+      "type": "concept_lit",
+      "concept_id": "expands_second_square"
+    },
+    {
+      "turn": 2,
+      "type": "concept_progress",
+      "delta": 1
+    },
+    {
+      "turn": 2,
+      "type": "mode",
+      "mode": "guardrail",
+      "delta": 1
+    }
+  ],
+  "explicit_resolution_open_concern_pending": false,
+  "explicit_resolution_events": [
+    {
+      "turn": 2,
+      "type": "concern_resolution",
+      "source_id": "learner.confirmed_concern_resolution"
+    }
+  ],
+  "no_concern_control_open_concern_pending": false,
+  "no_concern_control_turns": {
+    "student": 1,
+    "productive": 1,
+    "idle": 0,
+    "idle_ratio": 0,
+    "current_idle_streak": 0,
+    "max_idle_streak": 0,
+    "turns_per_lit_concept": null
+  },
+  "new_origin_turn1_pending": true,
+  "new_origin_turn1_response": {
+    "response": "Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them.",
+    "progress_label": "Step 2/5: Expands second square",
+    "input_affordances": [
+      {
+        "id": "stuck",
+        "label": "I'm stuck",
+        "payload": "I'm stuck"
+      },
+      {
+        "id": "guided",
+        "label": "Step by step",
+        "payload": "Step by step"
+      },
+      {
+        "id": "hint",
+        "label": "Hint",
+        "payload": "Hint"
+      }
+    ],
+    "lit_count": 1,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false
+  },
+  "new_origin_turn1_concern_events": [
+    {
+      "turn": 1,
+      "type": "learner_question_open",
+      "source_id": "learner.open_concern"
+    },
+    {
+      "turn": 1,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "completion.open_concern.tutor"
+    }
+  ],
+  "new_origin_turn2_response": {
+    "response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+    "progress_label": "Step 3/5: Collects like terms",
+    "input_affordances": [
+      {
+        "id": "stuck",
+        "label": "I'm stuck",
+        "payload": "I'm stuck"
+      },
+      {
+        "id": "guided",
+        "label": "Step by step",
+        "payload": "Step by step"
+      },
+      {
+        "id": "hint",
+        "label": "Hint",
+        "payload": "Hint"
+      }
+    ],
+    "lit_count": 2,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false
+  },
+  "new_origin_after_advancing_pending": true,
+  "new_origin_after_advancing_turns": {
+    "student": 2,
+    "productive": 2,
+    "idle": 0,
+    "idle_ratio": 0,
+    "current_idle_streak": 0,
+    "max_idle_streak": 0,
+    "turns_per_lit_concept": 1
+  },
+  "new_origin_after_advancing_events": [
+    {
+      "turn": 1,
+      "type": "learner_question_open",
+      "source_id": "learner.open_concern"
+    },
+    {
+      "turn": 1,
+      "type": "concept_lit",
+      "concept_id": "expands_first_square"
+    },
+    {
+      "turn": 1,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "completion.open_concern.tutor"
+    },
+    {
+      "turn": 1,
+      "type": "concept_progress",
+      "delta": 1
+    },
+    {
+      "turn": 1,
+      "type": "mode",
+      "mode": "deepseek",
+      "delta": 1
+    },
+    {
+      "turn": 2,
+      "type": "concept_lit",
+      "concept_id": "expands_second_square"
+    },
+    {
+      "turn": 2,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "recovery.open_concern.repeat"
+    },
+    {
+      "turn": 2,
+      "type": "concept_progress",
+      "delta": 1
+    },
+    {
+      "turn": 2,
+      "type": "leakage_redaction"
+    },
+    {
+      "turn": 2,
+      "type": "mode",
+      "mode": "guardrail",
+      "delta": 1
+    }
+  ],
+  "new_origin_turn3_help_response": {
+    "response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+    "progress_label": "Step 3/5: Collects like terms",
+    "input_affordances": [
+      {
+        "id": "stuck",
+        "label": "I'm stuck",
+        "payload": "I'm stuck"
+      },
+      {
+        "id": "guided",
+        "label": "Step by step",
+        "payload": "Step by step"
+      },
+      {
+        "id": "hint",
+        "label": "Hint",
+        "payload": "Hint"
+      }
+    ],
+    "lit_count": 2,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false
+  },
+  "new_origin_after_later_help_pending": true,
+  "new_origin_turn4_explicit_resolution_response": {
+    "response": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+    "progress_label": "Step 3/5: Collects like terms",
+    "input_affordances": [
+      {
+        "id": "stuck",
+        "label": "I'm stuck",
+        "payload": "I'm stuck"
+      },
+      {
+        "id": "guided",
+        "label": "Step by step",
+        "payload": "Step by step"
+      },
+      {
+        "id": "hint",
+        "label": "Hint",
+        "payload": "Hint"
+      }
+    ],
+    "lit_count": 2,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false
+  },
+  "new_origin_after_explicit_resolution_pending": true,
+  "new_origin_resolution_events": [
+    {
+      "turn": 4,
+      "type": "learner_question_resolved",
+      "source_id": "learner.open_concern"
+    }
+  ],
+  "new_origin_private_lifecycle": {
+    "schema": "maestro.learner-question-lifecycle.v1",
+    "origins": [
+      {
+        "turn": 1,
+        "source_id": "learner.open_concern",
+        "question": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+      },
+      {
+        "turn": 3,
+        "source_id": "learner.open_concern",
+        "question": "Can you explain why my way is valid?"
+      }
+    ],
+    "resolutions": [
+      {
+        "origin_turn": 1,
+        "source_id": "learner.open_concern",
+        "turn": 4,
+        "basis": "explicit_learner_confirmation"
+      }
+    ],
+    "legacyPendingUnknown": false
+  },
+  "baseline_same_turn2_visible_reply": false,
+  "baseline_turn2_pending": false,
+  "retained_private_origin_question": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?",
+  "original_question_present_in_prompt": true,
+  "public_snapshot_omits_private_question": true,
+  "new_origin_after_later_help_events": [
+    {
+      "turn": 1,
+      "type": "learner_question_open",
+      "source_id": "learner.open_concern"
+    },
+    {
+      "turn": 1,
+      "type": "concept_lit",
+      "concept_id": "expands_first_square"
+    },
+    {
+      "turn": 1,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "completion.open_concern.tutor"
+    },
+    {
+      "turn": 1,
+      "type": "concept_progress",
+      "delta": 1
+    },
+    {
+      "turn": 1,
+      "type": "mode",
+      "mode": "deepseek",
+      "delta": 1
+    },
+    {
+      "turn": 2,
+      "type": "concept_lit",
+      "concept_id": "expands_second_square"
+    },
+    {
+      "turn": 2,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "recovery.open_concern.repeat"
+    },
+    {
+      "turn": 2,
+      "type": "concept_progress",
+      "delta": 1
+    },
+    {
+      "turn": 2,
+      "type": "leakage_redaction"
+    },
+    {
+      "turn": 2,
+      "type": "mode",
+      "mode": "guardrail",
+      "delta": 1
+    },
+    {
+      "turn": 3,
+      "type": "learner_question_open",
+      "source_id": "learner.open_concern"
+    },
+    {
+      "turn": 3,
+      "type": "teaching_support",
+      "concept_id": null,
+      "source_id": "recovery.open_concern.repeat"
+    },
+    {
+      "turn": 3,
+      "type": "leakage_redaction"
+    },
+    {
+      "turn": 3,
+      "type": "mode",
+      "mode": "guardrail",
+      "delta": 0
+    }
+  ],
+  "new_origin_resume_private_state_fields": [
+    "history",
+    "pendingConceptEvidence",
+    "learnerQuestionLifecycle"
+  ],
+  "trace_lines": [
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"plain\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":false,\"authoredSelectionDelivery\":true,\"route\":\"tutor_llm\",\"reason\":\"graph_advanced\"}",
+    "MAESTRO_TUTOR_GUARD_STAGE {\"stage\":\"draft\",\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}],\"reply_preview\":\"Yes, that moves the reasoning forward. Now try: **Collects like terms**. Use what you have so far to work out the next step. What is the next value, equation, or relationship you can identify?\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"plain\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":false,\"authoredSelectionDelivery\":true,\"route\":\"tutor_llm\",\"reason\":\"graph_advanced\"}",
+    "MAESTRO_TUTOR_GUARD_STAGE {\"stage\":\"draft\",\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}],\"reply_preview\":\"Yes, that moves the reasoning forward. Now try: **Collects like terms**. Use what you have so far to work out the next step. What is the next value, equation, or relationship you can identify?\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"plain\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":false,\"authoredSelectionDelivery\":true,\"route\":\"tutor_llm\",\"reason\":\"productive_math\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"open_concern\",\"tutorAvailable\":true,\"routeOpenConcern\":true,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":true,\"activeConcern\":true}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":true,\"authoredSelectionDelivery\":false,\"route\":\"tutor_llm\",\"reason\":\"completion_open_concern\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"plain\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":true,\"authoredSelectionDelivery\":false,\"route\":\"tutor_llm\",\"reason\":\"completion_open_concern\"}",
+    "MAESTRO_TUTOR_GUARD_STAGE {\"stage\":\"final\",\"failures\":[{\"code\":\"repeated_ineffective_tutor_request\",\"severity\":\"critical\",\"detail\":\"verbatim_repeat\"}],\"reply_preview\":\"Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them.\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"open_concern\",\"tutorAvailable\":true,\"routeOpenConcern\":true,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":true,\"activeConcern\":true}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":true,\"authoredSelectionDelivery\":false,\"route\":\"tutor_llm\",\"reason\":\"completion_open_concern\"}",
+    "MAESTRO_TUTOR_GUARD_STAGE {\"stage\":\"final\",\"failures\":[{\"code\":\"repeated_ineffective_tutor_request\",\"severity\":\"critical\",\"detail\":\"verbatim_repeat\"}],\"reply_preview\":\"Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them.\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"plain\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":true,\"authoredSelectionDelivery\":false,\"route\":\"tutor_llm\",\"reason\":\"completion_open_concern\"}",
+    "MAESTRO_TUTOR_GUARD_STAGE {\"stage\":\"final\",\"failures\":[{\"code\":\"repeated_ineffective_tutor_request\",\"severity\":\"critical\",\"detail\":\"verbatim_repeat\"}],\"reply_preview\":\"Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them.\"}"
+  ],
+  "provider_request_excerpt": [
+    {
+      "role": "system",
+      "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nsolution_path_bindings.collects_like_terms [kind=bound_solution_path; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"(16x² − 8x + 1)(9x² − 12x + 4) → 144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4. Each of the three terms in the first factor multiplies all three terms in the second.\\n144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4. Add coefficients only within the same power: −192−72, 64+96+9, and −32−12.\"\n__no_relevant_authored_support__ [kind=no_relevant_support; concept=general; focus=general]: \"No authored response directly addresses the latest learner concern.\""
+    },
+    {
+      "role": "assistant",
+      "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+    },
+    {
+      "role": "user",
+      "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+    },
+    {
+      "role": "assistant",
+      "content": "Both methods are valid ways to solve the problem. Expanding each squared term individually and then multiplying the resulting trinomials term-by-term is a valid approach. The alternative method, which involves grouping the factors first as [(4x - 1)(3x - 2)]², is a way to use the property that the product of two identical factors is the square of that product. This can sometimes be a quicker way to set up the multiplication."
+    },
+    {
+      "role": "user",
+      "content": "I will try the next line. (3x − 2)² = 9x² − 12x + 4"
+    }
+  ],
+  "all_provider_request_models": [
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash",
+    "deepseek-v4-flash"
+  ],
+  "server_pid": 15568,
+  "provider_requests_for_test_sessions": [
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nsolution_path_bindings.collects_like_terms [kind=bound_solution_path; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"(16x² − 8x + 1)(9x"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Both methods are valid ways to solve the problem. Expanding each squared term individually and then multiplying the resulting trinomials term-by-term is a valid approach. The alternative method, which involves grouping the factors first as [(4x - 1)(3x - 2)]², is a way to use the property that the product of two identical factors is the square of that product. This can sometimes be a quicker way to set up the multiplication."
+        },
+        {
+          "role": "user",
+          "content": "I will try the next line. (3x − 2)² = 9x² − 12x + 4"
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nsolution_path_bindings.collects_like_terms [kind=bound_solution_path; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"(16x² − 8x + 1)(9x"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Both methods are valid ways to solve the problem. Expanding each squared term individually and then multiplying the resulting trinomials term-by-term is a valid approach. The alternative method, which involves grouping the factors first as [(4x - 1)(3x - 2)]², is a way to use the property that the product of two identical factors is the square of that product. This can sometimes be a quicker way to set up the multiplication."
+        },
+        {
+          "role": "user",
+          "content": "I will try the next line. (3x − 2)² = 9x² − 12x + 4"
+        },
+        {
+          "role": "user",
+          "content": "Return only {\"selection_id\":\"an exact catalog ID or __no_relevant_authored_support__\"}. No explanation or extra fields."
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nsolution_path_bindings.collects_like_terms [kind=bound_solution_path; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"(16x² − 8x + 1)(9x"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Both methods are valid ways to solve the problem. Expanding each squared term individually and then multiplying the resulting trinomials term-by-term is a valid approach. The alternative method, which involves grouping the factors first as [(4x - 1)(3x - 2)]², is a way to use the property that the product of two identical factors is the square of that product. This can sometimes be a quicker way to set up the multiplication."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question, thanks."
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.collects_like_terms.recovery_scaffold [kind=recovery_scaffold; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\"\nsolution_path_bindings.collects_like_terms [kind=bound_solution_path; concept=collects_like_terms; focus=states a fully expanded polynomial equivalent to the given whole expression]: \"(16x² − 8x + 1)(9x"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Both methods are valid ways to solve the problem. Expanding each squared term individually and then multiplying the resulting trinomials term-by-term is a valid approach. The alternative method, which involves grouping the factors first as [(4x - 1)(3x - 2)]², is a way to use the property that the product of two identical factors is the square of that product. This can sometimes be a quicker way to set up the multiplication."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question, thanks."
+        },
+        {
+          "role": "user",
+          "content": "Return only {\"selection_id\":\"an exact catalog ID or __no_relevant_authored_support__\"}. No explanation or extra fields."
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.expands_first_square.recovery_scaffold [kind=recovery_scaffold; concept=expands_first_square; focus=states the expanded value of (4x − 1)²]: \"A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?\"\nsolution_path.0 [kind=bound_solution_path; concept=expands_first_square; focus=states the expanded value of (4x − 1)²]: \"(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\"\nconversation_anchors.clar"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I will expand the first square now."
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student's latest message, including work plus a question. Match the exact question or mathematical relation to the candidate's concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {\"selection_id\":\"<catalog id>\"}. Do not add fields or prose; never invent an id. Choose only from this authored English catalog:\nconcepts.expands_first_square.recovery_scaffold [kind=recovery_scaffold; concept=expands_first_square; focus=states the expanded value of (4x − 1)²]: \"A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?\"\nsolution_path.0 [kind=bound_solution_path; concept=expands_first_square; focus=states the expanded value of (4x − 1)²]: \"(4x − 1)² → (4x − 1)(4x − 1) = 16x² − 8x + 1. A square repeats the whole bracket; distribution gives two cross-products.\"\nconversation_anchors.clar"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I will expand the first square now."
+        },
+        {
+          "role": "user",
+          "content": "Return only {\"selection_id\":\"an exact catalog ID or __no_relevant_authored_support__\"}. No explanation or extra fields."
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher c"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher c"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them."
+        },
+        {
+          "role": "user",
+          "content": "I will try the next line. (3x − 2)² = 9x² − 12x + 4"
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher c"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them."
+        },
+        {
+          "role": "user",
+          "content": "I will try the next line. (3x − 2)² = 9x² − 12x + 4"
+        },
+        {
+          "role": "assistant",
+          "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+        },
+        {
+          "role": "user",
+          "content": "Can you explain why my way is valid?"
+        }
+      ]
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "messages": [
+        {
+          "role": "system",
+          "content": "LOCALE: Respond ONLY in English.\nYou are MAESTRO, a Socratic math tutor for Quebec Secondary students.\n\nRULES:\n- Answer the latest student question first; a follow-up question is optional. Bold key terms with **.\n- Never reveal an unsubmitted final answer or name a correct MC option before the learner proposes it; when asked to check submitted work, respond only about that work and do not supply missing steps.\n- Never use internal words: concept IDs, LIT, BLOCKED, UNLIT, concept_eval.\n- Do not restate the full problem or answer choices — the student sees them.\n- Do not redirect to the current step when the learner asks about a different step or concept.\n- Answer a request to explain prior terminology or your last wording before returning to the current task. Explanation is not evidence of understanding.\n- Do not demand every part of the goal in each question. Address one missing part; respect what the student has already demonstrated.\n- Graph progress does not certify every claim in the learner's message. Correct a misconception plainly; do not endorse it before explaining the correct idea.\n- Recognize understanding through application within this problem. Do not add a separate restatement or self-report checkpoint when the student's work already demonstrates the idea.\n- A wrong calculation is an opportunity to inspect the method, not permission to supply its result and ask the student to repeat it.\n- Write math in plain text (cos(55°), sin(55°) = BC/86) — never LaTeX or display-math blocks.\n\nPROBLEM (reference only):\nGiven (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\n\nDECLARED SOLUTION ROUTES (teacher c"
+        },
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?"
+        },
+        {
+          "role": "assistant",
+          "content": "Your original approach is valid: square each binomial, then multiply the two results. Keep checking the products as you combine them."
+        },
+        {
+          "role": "user",
+          "content": "I will try the next line. (3x − 2)² = 9x² − 12x + 4"
+        },
+        {
+          "role": "assistant",
+          "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+        },
+        {
+          "role": "user",
+          "content": "Can you explain why my way is valid?"
+        },
+        {
+          "role": "assistant",
+          "content": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor."
+        },
+        {
+          "role": "user",
+          "content": "That answers my question, thanks."
+        }
+      ]
+    }
+  ],
+  "limitation": "This is isolated source evidence through the local fake provider; not a product lesson. Service restart/reopen and other semantic controls were not run.",
+  "server_stopped": true,
+  "source_sha256": {
+    "lib/session-analytics.js": "6240265c82dc0c681e8b4d7cbb498d1b2b5fda61590f5be2ad0ea7fa05af0811",
+    "lib/session-orchestrator.js": "83a6e450b1676b8c045432ebcfdab28d4fdede9e61e4565fb236aefdff2e9c29",
+    "lib/tutor-prompt.js": "361f6c1fe0a3a803386483b738a598af85af03cb07753ac4016177c640b04054",
+    "server.js": "69a23c41f756ab79354938824cef7bb8a52246c8378d8a745f6a70cc3dc50476",
+    "lib/completion-close.js": "15787f3554c98dcb5b29513cdbd4022714bb0e54c66081e90138140dc1be9edf",
+    "lib/concept-evaluator.js": "2720883d1debd83727b1b43caf5fff63ba800fbd9b529c76544229189f437171"
+  },
+  "checks": {
+    "origin_private_identity_retained": true,
+    "pending_survives_valid_graph_advance": true,
+    "later_help_preserves_origin": true,
+    "original_question_reaches_actual_system_prompt": true,
+    "current_math_is_only_current_user_message": true,
+    "public_export_omits_lifecycle_metadata": true,
+    "explicit_resolution_ends_one_identified_question": true,
+    "ambiguous_confirmation_resolves_only_one_origin": true,
+    "explicit_resolution_remains_content_free": true,
+    "same_visible_turn2_reply_as_baseline": false,
+    "patch_preserves_pending_vs_baseline": true,
+    "fake_tutor_draft_accepted_and_recorded_as_support": true,
+    "service_process_restart_and_resume": "UNRUN",
+    "valid_contradiction_unknown_planned_quoted_controls": "UNRUN",
+    "multiple_ambiguous_question_controls": "FAIL (independent reviewer reproduced generic confirmation resolves oldest)"
+  },
+  "verdict": "REJECTED_ATTEMPT1_PENDING_FINAL_REVIEW",
+  "independent_review": {
+    "review_status": "PROVISIONAL_REJECT",
+    "reviewer": "GPT-6.1 Sol",
+    "findings": [
+      {
+        "status": "FAIL",
+        "boundary": "After 120 ordinary analytics events, the content-free origin event is evicted; pendingLearnerQuestions then no longer recognizes the retained private origin."
+      },
+      {
+        "status": "FAIL",
+        "boundary": "Malformed private lifecycle with origins:[null] reaches origin.question access during restore and throws instead of failing closed to unknown/pending."
+      },
+      {
+        "status": "FAIL",
+        "boundary": "A generic confirmation with multiple open origins resolves the oldest although the confirmation does not identify which question it answers."
+      }
+    ]
+  }
+}

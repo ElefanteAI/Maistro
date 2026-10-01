@@ -1,0 +1,92 @@
+{
+  "task_id": "R4-Q2-LEARNER-QUESTION-LIFECYCLE-1",
+  "reviewer": "independent GPT-6.1 Sol review",
+  "baseline_head": "9efb4011e9f2e499eea3f756f722a8a8424ce731",
+  "verdict": "REJECT_SOURCE_ADMISSION",
+  "scope": "Read-only six-file source diff, retained HTTP artifacts, deterministic public helper and prompt reproductions. Only this evidence JSON written.",
+  "findings": [
+    {
+      "id": "Q-LIFE-1",
+      "severity": "CRITICAL",
+      "path": "lib/session-analytics.js",
+      "lines": [64, 67, 93, 110, 116],
+      "finding": "Pending private question identity depends on its opening event surviving the existing 120-event ring. After event rotation, original private text remains but pending questions becomes empty and projected pending becomes false without learner resolution.",
+      "minimal_causal_correction": "Validated private lifecycle origins/resolutions must own pending state independently of the bounded diagnostic event ring. Keep events as evidence, not ongoing admission to the private identity."
+    },
+    {
+      "id": "Q-LIFE-2",
+      "severity": "HIGH",
+      "path": "lib/session-analytics.js",
+      "lines": [76, 166, 169, 177],
+      "finding": "Outer lifecycle shape admits arrays containing null. Restore dereferences origin.question before validating the element, causing TypeError and preventing safe resume fallback.",
+      "minimal_causal_correction": "Validate every origin/resolution entry before dereferencing, validate matching ownership and chronology, and preserve pending unknown on malformed restore instead of throwing. Report actual acceptance consistently with projection validation."
+    },
+    {
+      "id": "Q-LIFE-3",
+      "severity": "HIGH",
+      "path": "lib/session-analytics.js",
+      "lines": [145, 148, 149, 153],
+      "finding": "A generic explicit confirmation resolves the oldest identified question even when two independent questions are pending. The current predicate does not identify which question was answered. This attributes resolution without evidence; preserving one other question does not make that attribution truthful.",
+      "minimal_causal_correction": "Apply the existing confirmation predicate only to an unambiguous single pending question; preserve multiple-question ambiguity without introducing an intent parser or imposed confirmation task."
+    },
+    {
+      "id": "Q-LIFE-4",
+      "severity": "HIGH",
+      "path": "lib/tutor-prompt.js",
+      "lines": [460, 470, 482, 560, 565],
+      "finding": "The retained-question block is built after numeric-conflict, route and clarification early returns. Direct real-cartridge clarification reproduction omits the supplied original question. Ordinary-path HTTP prompt presence does not cover these consumers.",
+      "minimal_causal_correction": "Consume the already admitted teaching-question role in every applicable existing prompt return without changing current mathematical guard text or adding another prompt policy."
+    }
+  ],
+  "reproductions": [
+    {
+      "command": "PowerShell here-string piped to node --input-type=module, in the isolated checkout",
+      "javascript": [
+        "import {createSessionAnalytics,recordLearnerQuestionOrigin,appendInsightEvent,pendingLearnerQuestions,projectLearnerQuestionPending,restoreLearnerQuestionLifecycle,resolveLearnerQuestion} from './lib/session-analytics.js';",
+        "const s={analytics:createSessionAnalytics(),openConcernPending:false};",
+        "recordLearnerQuestionOrigin(s,{turn:1,question:'Why is my original method valid?'});",
+        "console.log('before event rotation',JSON.stringify({pending:s.openConcernPending,questions:pendingLearnerQuestions(s).length,eventCount:s.analytics.events.length}));",
+        "for(let i=0;i<120;i++)appendInsightEvent(s,{turn:i+2,type:'mode',mode:'test'});",
+        "console.log('after event rotation',JSON.stringify({originalPrivateTextRetained:s.learnerQuestionLifecycle.origins[0].question,pending:projectLearnerQuestionPending(s),questions:pendingLearnerQuestions(s).length,eventCount:s.analytics.events.length}));",
+        "const malformed={schema:'maestro.learner-question-lifecycle.v1',origins:[null],resolutions:[],legacyPendingUnknown:false};",
+        "try{console.log('malformed restore',restoreLearnerQuestionLifecycle({analytics:createSessionAnalytics(),openConcernPending:true},malformed));}catch(e){console.log('malformed restore',e.name,e.message);}",
+        "const m={analytics:createSessionAnalytics(),openConcernPending:false};recordLearnerQuestionOrigin(m,{turn:1,question:'Why did the tutor prefer the booklet method?'});recordLearnerQuestionOrigin(m,{turn:3,question:'What is a coefficient?'});resolveLearnerQuestion(m,{turn:4});",
+        "console.log('ambiguous confirmation',JSON.stringify({resolved:m.learnerQuestionLifecycle.resolutions,pending:pendingLearnerQuestions(m).map(x=>x.question)}));"
+      ],
+      "actual_output": [
+        "before event rotation {\"pending\":true,\"questions\":1,\"eventCount\":1}",
+        "after event rotation {\"originalPrivateTextRetained\":\"Why is my original method valid?\",\"pending\":false,\"questions\":0,\"eventCount\":120}",
+        "malformed restore TypeError Cannot read properties of null (reading 'question')",
+        "ambiguous confirmation {\"resolved\":[{\"origin_turn\":1,\"source_id\":\"learner.open_concern\",\"turn\":4,\"basis\":\"explicit_learner_confirmation\"}],\"pending\":[\"What is a coefficient?\"]}"
+      ]
+    },
+    {
+      "command": "PowerShell here-string piped to node --input-type=module, in the isolated checkout",
+      "javascript": [
+        "import fs from 'node:fs';",
+        "import {buildTutorPrompt} from './lib/tutor-prompt.js';",
+        "import {buildSessionAtBlockedConcept} from './lib/session-fixture.js';",
+        "const cart=JSON.parse(fs.readFileSync('data/cartridges/sec4/s4q17_trapezoid_area.json','utf8'));",
+        "const session=buildSessionAtBlockedConcept(cart,'finds_height');",
+        "const prompt=buildTutorPrompt(cart,session,'en','finds_height',{latestMessage:'Could you explain how to get the height?',openConcern:true,teachingQuestion:{turn:1,question:'UNIQUE_ORIGINAL_QUESTION'}});",
+        "console.log(JSON.stringify({hasRetained:prompt.includes('UNIQUE_ORIGINAL_QUESTION'),earlyClarification:prompt.includes('AUTHORITATIVE CLARIFICATION TASK')}));"
+      ],
+      "actual_output": "{\"hasRetained\":false,\"earlyClarification\":true}"
+    }
+  ],
+  "retained_positive_evidence": [
+    "Retained HTTP/runChatTurn artifacts show new origin identity and pending survive a short 2/5 graph-advance sequence.",
+    "Original question appears in actual ordinary-path system prompt; current user mathematics is not concatenated with historical question text.",
+    "Public export omits the private lifecycle state; it is included in private resume snapshot.",
+    "Source keeps post-evaluation context construction, avoiding the prior stale-context correction regression.",
+    "Inspected production pending writers route through lifecycle owner; server restore initially loads compatibility flag then validates lifecycle."
+  ],
+  "artifact_limits": [
+    "Fake tutor turn2 is rejected as wrong_answer_expression_affirmation; no guard weakening justified.",
+    "Baseline also guards turn2, but same_visible_turn2_reply_as_baseline is false. Identical visible behavior must not be claimed.",
+    "Server restart/reopen, full valid/contradicted/unknown/planned/quoted status controls and complete multiple-question HTTP controls remain unrun in the retained owner result.",
+    "Pure reviewer boundary reproductions are deterministic source checks, not a useful teaching proof or completed lesson.",
+    "No provider inference, server/browser launch or production/source/docs edit was performed by this reviewer."
+  ],
+  "next_action": "One bounded causal revision within the admitted lifecycle scope must correct private authority under event rotation, safe malformed restore, ambiguity attribution and observed early-return consumption, then prove the real consumer boundaries. Root owns retain/revise/revert decision. Ordinary real Q2 remains first product proof after exact transfer authorization."
+}
