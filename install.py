@@ -33,7 +33,7 @@ WINDOWS_RUNTIME_MANIFEST_PATH = SCRIPT_DIR / "installer" / "windows" / "runtime-
 PROVIDER_CATALOG_PATH = SCRIPT_DIR / "data" / "providers" / "llm.json"
 PROVIDER_CATALOG = json.loads(PROVIDER_CATALOG_PATH.read_text(encoding="utf-8"))
 PROVIDERS = {provider["id"]: provider for provider in PROVIDER_CATALOG["providers"]}
-VERSION = "7.0.0"
+VERSION = "6.12.0"
 PORT = 3001
 VALID_PROVIDERS = set(PROVIDERS)
 CLOUD_PROVIDER_ENV_KEYS = {

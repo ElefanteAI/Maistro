@@ -184,17 +184,23 @@ export function claimHermesRunAuthorization({
   });
 }
 
-function validateHermesRequestedLimits(manifest) {
+export function validateHermesRequestedLimits(manifest) {
   const limits = manifest.requested_limits;
   if (!limits || typeof limits !== 'object' || Array.isArray(limits)) {
     throw new Error('Hermes run authorization requires explicit requested limits');
   }
-  const expectedUpstreamRequests = QUALIFICATION_CASE_COUNT * MAX_HERMES_TURNS;
+  const purpose = manifest.purpose;
+  if (purpose !== undefined && purpose !== 'single_activity_validation') {
+    throw new Error('unsupported Hermes run authorization purpose');
+  }
+  const singleActivity = purpose === 'single_activity_validation';
+  const caseCount = singleActivity ? manifest.cases?.length : QUALIFICATION_CASE_COUNT;
+  const expectedUpstreamRequests = caseCount * MAX_HERMES_TURNS;
   const sameList = (actual, expected) => Array.isArray(actual)
     && actual.length === expected.length
     && actual.every((item, index) => item === expected[index]);
   if (limits.provider !== HERMES_PROVIDER || limits.model !== HERMES_MODEL
-    || limits.cases !== QUALIFICATION_CASE_COUNT
+    || limits.cases !== caseCount
     || limits.max_attempts_per_case !== 1
     || limits.concurrency !== 1
     || limits.max_turns_per_case !== MAX_HERMES_TURNS
@@ -206,9 +212,21 @@ function validateHermesRequestedLimits(manifest) {
     || limits.safe_mode !== true
     || limits.configured_fallbacks !== false
     || limits.failure_action !== 'retain; no retry') {
-    throw new Error('Hermes run authorization requested limits do not match the fixed 96-lesson qualification boundary');
+    throw new Error(`Hermes run authorization requested limits do not match the ${singleActivity ? 'single-activity validation' : 'fixed 96-lesson qualification'} boundary`);
   }
-  if (manifest.cases.length !== QUALIFICATION_CASE_COUNT
+  if (singleActivity) {
+    const personas = new Set(['normal', 'lazy', 'challenger', 'misconception']);
+    const cases = manifest.cases;
+    if (!Array.isArray(cases) || cases.length < 1 || cases.length > 2
+      || cases.some(item => !item || item.max_attempts !== 1 || !personas.has(item.persona))
+      || new Set(cases.map(item => item.persona)).size !== cases.length
+      || new Set(cases.map(item => item.question)).size !== 1
+      || new Set(cases.map(item => item.cartridge_sha256)).size !== 1
+      || cases.some(item => typeof item.question !== 'string' || !item.question.trim()
+        || typeof item.cartridge_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(item.cartridge_sha256))) {
+      throw new Error('single-activity validation requires 1–2 distinct canonical personas for one question and cartridge hash, with one attempt each');
+    }
+  } else if (manifest.cases.length !== QUALIFICATION_CASE_COUNT
     || manifest.cases.some(item => item?.max_attempts !== 1)) {
     throw new Error('Hermes run authorization must contain exactly 96 one-attempt cases');
   }

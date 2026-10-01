@@ -1,0 +1,292 @@
+import { createHash } from 'node:crypto';
+import { evaluateMathExpression } from './algebraic-equivalence.js';
+
+const SAMPLES = [0, 1, -1, 2, 3, -2, 5, 7];
+const sha = value => createHash('sha256').update(String(value)).digest('hex');
+function freeze(value) {
+  if (value && typeof value === 'object') { Object.values(value).forEach(freeze); Object.freeze(value); }
+  return value;
+}
+function norm(value) {
+  const sup = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9' };
+  return String(value).toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu, s => '^' + [...s].map(c => sup[c]).join(''))
+    .replace(/[−–—]/gu, '-').replace(/[×·]/gu, '*').replace(/÷/gu, '/')
+    .replace(/[\[{]/gu, '(').replace(/[\]}]/gu, ')').replace(/(\d),(\d)/gu, '$1.$2');
+}
+// Positive ownership uses exact rational polynomial identity, never agreement
+// at sample points. Bounds keep this additive reader predictable. Expressions
+// outside this grammar remain intact and unknown; the established parser is untouched.
+const gcd = (a,b) => b ? gcd(b,a%b) : a < 0n ? -a : a;
+function rational(n,d=1n) {
+  if (!d) throw Error('zero denominator');
+  if (d < 0n) { n=-n; d=-d; }
+  const g=gcd(n,d); return [n/g,d/g];
+}
+const addR = (a,b) => rational(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const mulR = (a,b) => rational(a[0]*b[0],a[1]*b[1]);
+function polynomialReader(raw,variables) {
+  try {
+    const text=norm(raw).replace(/\s+/gu,'');
+    if (!text || text.length>400 || variables.length>4) return null;
+    const input=text.match(/(?:\d+(?:\.\d+)?|\.\d+)|[a-z_][a-z0-9_]*|./gu);
+    const zero=variables.map(()=>0).join(',');
+    const constant = r => new Map(r[0] ? [[zero,r]] : []);
+    const checked = p => {
+      if (p.size>128 || [...p.keys()].some(k=>k.split(',').reduce((a,b)=>a+Number(b),0)>32)) throw Error('polynomial bound');
+      return p;
+    };
+    const add = (a,b) => {
+      const p=new Map(a);
+      for(const [k,r] of b) { const v=addR(p.get(k)||[0n,1n],r); if(v[0]) p.set(k,v); else p.delete(k); }
+      return checked(p);
+    };
+    const scale = (a,r) => new Map([...a].map(([k,v])=>[k,mulR(v,r)]).filter(([,v])=>v[0]));
+    const multiply = (a,b) => {
+      let p=new Map();
+      for (const [ka,ra] of a) for (const [kb,rb] of b) {
+        const k=ka.split(',').map((x,i)=>Number(x)+Number(kb.split(',')[i])).join(',');
+        p=add(p,new Map([[k,mulR(ra,rb)]]));
+      }
+      return checked(p);
+    };
+    let index=0;
+    const peek=()=>input[index];
+    const take=t=>peek()===t ? (index++,true) : false;
+    function primary() {
+      const token=peek();
+      if (/^(?:\d+(?:\.\d+)?|\.\d+)$/u.test(token||'')) {
+        index++; const [a,b='']=token.split('.'); return constant(rational(BigInt((a||'0')+b),10n**BigInt(b.length)));
+      }
+      if (variables.includes(token)) { index++; const powers=variables.map(v=>v===token?1:0).join(','); return new Map([[powers,[1n,1n]]]); }
+      if(take('(')) { const p=expression(); if(!take(')')) throw Error('unbalanced'); return p; }
+      throw Error('unsupported primary');
+    }
+    function power() {
+      let p=primary();
+      if(take('^')) {
+        const exponent=unary();
+        const r=exponent.get(zero)||[0n,1n];
+        if(exponent.size>1 || (exponent.size && !exponent.has(zero)) || r[1]!==1n || r[0]<0n || r[0]>12n) throw Error('unsupported exponent');
+        let q=constant([1n,1n]); for(let i=0;i<Number(r[0]);i++) q=multiply(q,p); p=q;
+      }
+      return p;
+    }
+    function unary() { if(take('+')) return unary(); if(take('-')) return scale(unary(),[-1n,1n]); return power(); }
+    function product() {
+      let p=unary();
+      while(index<input.length) {
+        if(take('*')) p=multiply(p,unary());
+        else if(take('/')) {
+          const q=unary(); if(q.size!==1 || !q.has(zero)) throw Error('nonconstant division');
+          const r=q.get(zero); p=scale(p,rational(r[1],r[0]));
+        } else if(peek()==='(' || variables.includes(peek()) || /^(?:\d|\.)/u.test(peek()||'')) p=multiply(p,power());
+        else break;
+      }
+      return p;
+    }
+    function expression() {
+      let p=product();
+      while(index<input.length) { if(take('+')) p=add(p,product()); else if(take('-')) p=add(p,scale(product(),[-1n,1n])); else break; }
+      return p;
+    }
+    const p=expression(); if(index!==input.length) return null;
+    const key=[...p].sort(([a],[b])=>a.localeCompare(b)).map(([k,r])=>k+':'+r[0]+'/'+r[1]).join('|');
+    return { key, polynomial:p };
+  } catch { return null; }
+}
+const equal = (a,b) => Boolean(a && b && a.key===b.key);
+function polynomialDegree(value) {
+  if (!value?.polynomial?.size) return -1;
+  return Math.max(...[...value.polynomial.keys()].map(key => key.split(',').reduce((sum, exponent) => sum + Number(exponent), 0)));
+}
+
+// Split only structural prose boundaries. Decimal punctuation, grouped syntax
+// and quoted spans cannot be split into independently adopted fragments.
+function frames(raw) {
+  const output=[]; let start=0; let depth=0; let quote=null; let scope=null;
+  const emit = end => {
+    let a=start,b=end;
+    while(a<b && /\s/u.test(raw[a])) a++;
+    while(b>a && /\s/u.test(raw[b-1])) b--;
+    if(a<b) {
+      const frame={text:raw.slice(a,b),start:a,end:b};
+      const ownRole=roleOf(frame);
+      frame.scope=scope || ownRole;
+      output.push(frame);
+      if(frame.scope!=='adopted') scope=frame.scope;
+    }
+  };
+  for(let i=0;i<raw.length;i++) {
+    const c=raw[i];
+    if(quote) { if(c===quote) quote=null; continue; }
+    if(c==='"' || c==='“' || c==='‘') { quote=c==='“'?'”':c==='‘'?'’':'"'; continue; }
+    if('([{'.includes(c)) depth++;
+    if(')]}'.includes(c)) depth=Math.max(0,depth-1);
+    if(depth) continue;
+    const decimal=c==='.' && /\d/u.test(raw[i+1]||'') && (i===0 || /[\d\s=+*/(\-]/u.test(raw[i-1]));
+    // An attached property/foreign tail is mathematical payload, not a new
+    // sentence. An attached exclamation may be an unsupported factorial.
+    const sentence=';\n?？'.includes(c) || (c==='!' && /\s/u.test(raw[i-1]||''))
+      || (c==='.' && !decimal && (!raw[i+1] || /\s/u.test(raw[i+1])));
+    const connective=(c===',' && /^,\s*(?:so|therefore|thus|and|but|donc|ainsi|et|mais)\b/iu.test(raw.slice(i)));
+    if(sentence || connective) { emit(sentence?i+1:i); start=i+1; if(sentence) scope=null; }
+  }
+  emit(raw.length); return output;
+}
+function roleOf(frame) {
+  if(frame.scope && frame.scope!=='adopted') return frame.scope;
+  if(/["“”‘]/u.test(frame.text)) return 'reference';
+  if(/[?？]\s*$/u.test(frame.text) || /\b(?:if|suppose|supposing|would|could|might|hypothetically|si|supposons|pourrait)\b/iu.test(frame.text)) return 'proposed';
+  if(/\b(?:not|never|pas|jamais|rather than|instead of)\b|n['’]est/iu.test(frame.text)) return 'retracted';
+  return 'adopted';
+}
+// Choose a single complete payload using token boundaries, never a valid suffix
+// or prefix. All unknown identifiers/operators after the mathematical start stay.
+function payload(text,base,variables) {
+  let body=String(text);
+  // Recognize a complete, language-bounded copular prefix outside the math
+  // payload. Unknown mathematical calls, including spaced calls, stay intact.
+  const copula=/^(?:[\p{L}][\p{L}'’]*\s+)*(?:is|est)\s+(?=[\d([{+\-−])/iu.exec(body);
+  if(copula) { base+=copula[0].length; body=body.slice(copula[0].length); }
+  const lexemes=[...body.matchAll(/(?:\d+(?:[.,]\d+)?|[.,]\d+)|[\p{L}_][\p{L}\p{N}_]*|[^\s]/gu)];
+  const first=lexemes.findIndex((m,i)=>{
+    const token=m[0], next=lexemes[i+1]?.[0];
+    return /^(?:\d|[([{+\-−])/u.test(token) || variables.includes(token.toLowerCase())
+      || (next==='(' && /^[\p{L}_]/u.test(token)) || (/^[a-z]$/iu.test(token) && /[=+*/^⁰¹²³⁴⁵⁶⁷⁸⁹]/u.test(next||''));
+  });
+  if(first<0) return null;
+  let a=lexemes[first].index,b=body.length;
+  // Only explicit prose framing can terminate a payload; arbitrary tails cannot.
+  const rest=body.slice(a);
+  const boundary=rest.match(/\s+(?:for\s+(?:the\s+)?(?:[a-z]\s+)?(?:term|coefficient)|pour\s+le\s+terme)|\s+(?:here|ici)\s*$/iu);
+  if(boundary) b=a+boundary.index;
+  while(b>a && /\s/u.test(body[b-1])) b--;
+  return {text:body.slice(a,b),start:base+a,end:base+b};
+}
+function copied(text,history) {
+  const syntax=value=>norm(value).replace(/\s+/gu,'').replace(/\*/gu,'');
+  let compact=syntax(text);
+  // Whole wrapping groups do not change expression syntax. Keep all internal
+  // grouping and every operation: provenance never uses polynomial identity.
+  while(compact.startsWith('(') && compact.endsWith(')')) {
+    let depth=0; let whole=true;
+    for(let i=0;i<compact.length;i++) {
+      if(compact[i]==='(') depth++; else if(compact[i]===')') depth--;
+      if(depth===0 && i<compact.length-1) { whole=false; break; }
+    }
+    if(!whole || depth!==0) break;
+    compact=compact.slice(1,-1);
+  }
+  return Boolean(compact && history.some(item=>item?.role==='assistant' && syntax(item.content||'').includes(compact)));
+}
+function witness(expression,source,variables) {
+  for(let i=0;i<SAMPLES.length;i++) {
+    const values=Object.fromEntries(variables.map((v,j)=>[v,SAMPLES[(i+j)%SAMPLES.length]]));
+    try {
+      const claimed=evaluateMathExpression(norm(expression),values), expected=evaluateMathExpression(norm(source),values);
+      if(Math.abs(claimed-expected)>1e-8*Math.max(1,Math.abs(claimed),Math.abs(expected))) return {variable_values:values,claimed_value:claimed,source_value:expected};
+    } catch { /* A domain failure is never a contradiction. Try another defined point. */ }
+  }
+  return null;
+}
+function claimRecord(raw,turn,declaration,frame,span,metadata) {
+  const rawSpan=raw.slice(span.start,span.end);
+  return {id:sha([turn,declaration.id,declaration.source_sha256,span.start,span.end,metadata.provenance,rawSpan].join('|')),
+    raw_span:rawSpan,raw_clause:frame.text,raw_start:span.start,raw_end:span.end,
+    declaration_id:declaration.id||null,source_id:declaration.source_id||null,source_sha256:declaration.source_sha256,
+    antecedent_claim_ids:[],...metadata};
+}
+
+/** Immutable assessment of complete, adopted, source-owned polynomial claims.
+ * Outside the bounded exact grammar or unresolved discourse ownership: unknown.
+ * This augments assessment only; it grants no graph/solution completion evidence.
+ */
+export function assessLearnerMathTurn({message='',history=[],locale='en',turn=null,declarations=[]}={}) {
+  const raw=String(message), claims=[];
+  const prior=Array.isArray(history)?history:[];
+  for(const item of Array.isArray(declarations)?declarations:[]) {
+    const declaration={...item,variables:item.variables?.length?item.variables:['x'],source_sha256:item.source_sha256||sha(item.source_expression||'')};
+    const variables=declaration.variables;
+    const parse=text=>polynomialReader(text,variables);
+    const source=parse(declaration.source_expression);
+    const operands=[];
+    const addClaim=(frame,span,{ownership='unbound',assessment='unknown',syntax='unsupported',antecedents=[],...other}={})=>{
+      const provenance=copied(span.text||raw.slice(span.start,span.end),prior)?'tutor_supplied':'independent';
+      const c=claimRecord(raw,turn,declaration,frame,span,{role:roleOf(frame),provenance,ownership,syntax,assessment,...other,
+        result_scope: ownership === 'whole_result' ? declaration.result_scope || null : null,
+        antecedent_claim_ids:antecedents.map(o=>o.claim.id)});
+      claims.push(c); return c;
+    };
+    const assess=(frame,span,owned,parsed,antecedents=[],component=false)=>{
+      const independent=!copied(span.text,prior);
+      let assessment='unknown', w=null;
+      if(roleOf(frame)==='adopted' && owned && parsed && source && !component) {
+        if(equal(parsed,source)) assessment='validated';
+        else if(independent && (w=witness(span.text,declaration.source_expression,variables))) assessment='contradicted';
+      }
+      return addClaim(frame,span,{ownership:component?'component':owned?'whole_result':'unbound',
+        syntax:parsed?'supported':'unsupported',assessment,antecedents,...(w?{witness:w}:{})});
+    };
+    for(const frame of frames(raw)) {
+      const role=roleOf(frame);
+      const text=frame.text.replace(/[.?？;]\s*$/u,'');
+      const component=/\b(?:term|coefficient|terme)\b/iu.test(text);
+      const indices=[...text.matchAll(/=/gu)];
+      if(indices.length===1) {
+        const at=indices[0].index;
+        const left=payload(text.slice(0,at),frame.start,variables), right=payload(text.slice(at+1),frame.start+at+1,variables);
+        if(left && right) {
+          const lp=parse(left.text),rp=parse(right.text),lo=equal(lp,source),ro=equal(rp,source);
+          const result=ro && !lo?left:right, resultP=ro && !lo?lp:rp;
+          const c=assess(frame,result,lo||ro,resultP && lp && rp?resultP:null,[],component);
+          // Preserve an unsupported opposite side as its own complete unknown
+          // payload. A valid numeric side cannot hide an unknown function.
+          if(!lp && result!==left) addClaim(frame,left);
+          if(!rp && result!==right) addClaim(frame,right);
+          const valid=equal(lp,rp);
+          if(valid && source && role==='adopted' && !component) {
+            if(!lo && !ro) { c.ownership='intermediate'; c.assessment='validated'; }
+            operands.push({expression:right.text,parsed:rp,claim:c,frame,kind:'equation'});
+          }
+          continue;
+        }
+      }
+      const assignment=/\b(?:the\s+)?(given|original|target|product|trinomial|expression)\s*(?:expression\s+|quantity\s+)?is\s+/iu.exec(text);
+      if(assignment) {
+        const offset=assignment.index+assignment[0].length, span=payload(text.slice(offset),frame.start+offset,variables);
+        if(span) {
+          const p=parse(span.text), sourceAssignment=/^(?:given|original|target)$/iu.test(assignment[1]);
+          const c=assess(frame,span,sourceAssignment,p,[],component);
+          if(!sourceAssignment && p && role==='adopted' && !component) { c.ownership='intermediate'; }
+          if(p && role==='adopted' && !component && (!sourceAssignment || equal(p,source))) operands.push({expression:span.text,parsed:p,claim:c,frame,kind:assignment[1]});
+          continue;
+        }
+      }
+      const operation=/\b(squaring|square|expanding|expand)\s+(it|that|this|the\s+(?:product|trinomial|expression))\s+(?:gives|gave|produces|produced|yields|yielded|is)\s+/iu.exec(text);
+      if(operation) {
+        const offset=operation.index+operation[0].length, span=payload(text.slice(offset),frame.start+offset,variables);
+        if(span) {
+          const square=/^squar/iu.test(operation[1]);
+          const eligible=operands.filter(o=>o.frame.start<frame.start
+            && equal(parse(square?'('+o.expression+')^2':o.expression),source));
+          const c=assess(frame,span,eligible.length===1,parse(span.text),eligible.length===1?eligible:[],component);
+          // An unambiguous positively validated operation may supply later work.
+          if(c.assessment==='validated' && role==='adopted') operands.push({expression:span.text,parsed:parse(span.text),claim:c,frame,kind:'operation'});
+          continue;
+        }
+      }
+      const span=payload(text,frame.start,variables);
+      if(span) {
+        const parsed=parse(span.text);
+        const scoped=declaration.result_scope === 'complete_solution' && role === 'adopted' && !component
+          && (!parsed || polynomialDegree(parsed) >= polynomialDegree(source));
+        if (scoped) assess(frame,span,true,parsed);
+        else addClaim(frame,span,{ownership:component || (parsed && polynomialDegree(parsed) < polynomialDegree(source))
+          ? 'component' : 'unbound',syntax:parsed?'supported':'unsupported'});
+      }
+    }
+  }
+  return freeze({schema:'maestro.learner-math-assessment.v1',locale,turn,claims,
+    observed_errors:claims.filter(c=>c.role==='adopted' && c.assessment==='contradicted'
+      && c.provenance==='independent' && c.ownership==='whole_result' && c.syntax==='supported').map(c=>c.id)});
+}
