@@ -1,0 +1,51 @@
+- main:
+  - heading "Choose a question to begin" [level=1]
+  - paragraph
+  - button "Change activity"
+  - button "🎓 Student"
+  - button "📊 Tutor"
+  - button "Product guide"
+  - group "Language":
+    - button "EN"
+    - button "FR"
+  - generic: "Progress: 0 / 0"
+  - heading "Diagram" [level=2]
+  - heading "Tutor" [level=2]
+  - generic: Ask, explain your reasoning, or pick an option
+  - generic "Quick prompts"
+  - textbox "Type your answer or question..."
+  - button "Send"
+  - button "Restart activity"
+- dialog "Choose where to begin" [active]:
+  - banner:
+    - generic: Practice library
+    - heading "Choose where to begin" [level=2]
+    - paragraph: Pick a level, a topic, and one authored exam activity. Maestro will keep your work ready if you return.
+  - generic "Activity selection path":
+    - button "1 Level":
+      - generic: "1"
+      - strong: Level
+    - button "2 Topic":
+      - generic: "2"
+      - strong: Topic
+    - button "3 Activity":
+      - generic: "3"
+      - strong: Activity
+  - generic: Step 1 of 3
+  - heading "Choose your level" [level=3]
+  - paragraph: Start with the mathematics you are practising today.
+  - 'button "Activities: 20 Secondary 3 Choose this level, then narrow the library by topic."':
+    - text: "Activities: 20"
+    - strong: Secondary 3
+    - paragraph: Choose this level, then narrow the library by topic.
+  - 'button "Activities: 27 Secondary 4 Choose this level, then narrow the library by topic."':
+    - text: "Activities: 27"
+    - strong: Secondary 4
+    - paragraph: Choose this level, then narrow the library by topic.
+  - contentinfo:
+    - button "How Maestro works"
+    - complementary:
+      - generic: Tutor access
+      - strong: Supporting a learner?
+      - paragraph: Open the authenticated Tutor View to review evidence and teaching decisions.
+      - button "Review as tutor"

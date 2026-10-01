@@ -1,0 +1,26 @@
+{
+  "schema": "maestro.q2-v7.actual-independent-review.v1",
+  "reviewer": {"agent": "/root/attempt2_causal_review", "model": "gpt-6.1-sol", "role": "independent advisory reviewer"},
+  "verdict": "FAIL_INCOMPLETE",
+  "qualified_lessons": 0,
+  "candidate_commit": "d14f24efc3de46103ff96ef339324ebcd5ee518e",
+  "runtime_sha256": "134e03a849af6e516aa8b729b72214e8afd042ace3ef088abd4a9cb036b2c0c4",
+  "session_id": "hermes-s3q02-challenger-1790816827931",
+  "artifacts": {
+    "q2-challenger-lesson.json": "cd0084a3aed4b30155e643173f82b397ff160b1784a9afe390dc0e0867f1a0a8",
+    "q2-challenger-tutor-before.json": "4704359f3b3ccd4ace25cbb68cf25a7df78f97b7c37e1433c05ff3a0f4652ad6"
+  },
+  "resources": {"elapsed_ms":133427,"external_requests":14,"reported_external_tokens":23716,"reported_external_cost_usd":0,"provider_errors":0,"review_provider_calls":0,"local_tutor_tokens":"not aggregated","development_tokens":"unknown"},
+  "method": "Read complete learner/tutor transcript, same-session authenticated Tutor export, and focused source consumers. Read-only assessment replay of retained turns 1, 5, 13 and 14; no new inference, verifier reruns or product edits.",
+  "findings": [
+    {"turn":1,"boundary":"support selection","fact":"Learner's product-first identity is valid; observed_math_errors is empty. Selected route teaching_explanation nevertheless asks which relationship does not match.","cause":"A mismatch-oriented authored explanation is eligible as general route-comparison support without an established contradiction."},
+    {"turn":14,"boundary":"adopted mathematical framing","raw_span":"of (12x² − 11x + 2)² gives 144x⁴ − 264x³ + 169x² − 44x + 4","assessment":"unknown","syntax":"unsupported","ownership":"whole_result","fact":"Prose and mathematical input/result remain in one payload. The correct expanded result and adopted B are not available as a supported completion witness."},
+    {"turn":14,"boundary":"question support content","source_id":"conversation_anchors.clarification_responses.support_02","fact":"Delivered support confirms equivalent results but does not address the requested practical preference. Concern remains pending."},
+    {"turn":6,"boundary":"reasoning assessment","fact":"Learner independently states 2(12)(2)=44 and 44+121=165, while reporting the correct final coefficient169. The first calculation should be48 and total169; no observed math error or correction is recorded.","limit":"Correct final answer does not validate that reasoning. This is adopted work, not a hypothetical."},
+    {"boundary":"visible status consumers","fact":"Source returns Complete when no blocked graph node exists, despite authoritative session_complete:false. UI focus completion and all_mastered branches also accept all graph nodes LIT.","source_locations":["lib/session-progress.js:studentProgressLabel","public/index.html:4203-4212","public/index.html:6173-6177"],"visible_tutor_evidence":"Additional authenticated Tutor DOM reported by root; exact DOM/restart artifacts are owned by root and not independently read in this packet."}
+  ],
+  "truthful_export_limits": {"session_complete":false,"open_concern_pending":true,"demonstrated":[],"verified_solution_results":[],"observed_math_errors":[],"graph_progress_count":5,"interpretation_uncertainty_count":1},
+  "source_hashes": {"lib/session-progress.js":"863662a3a6d68d7cc1473c03254cbfbaef410c76dd48e0ae74d0f5834d36046a","public/index.html":"1b98101a7c976dc465c839357ba67547520829927cf6c48eba1827b8a80bfc5d"},
+  "bounded_decision": "Retain the existing exact polynomial/arithmetic evaluator, immutable claims, completion owner, source contract and guards. Correct discourse assertion framing in its existing owner; discriminate mathematical truth from the learner's separate support request. Restrict mismatch content to an observed contradiction and route comparison to responsive vetted support. Presentation must consume authoritative completion, pending concerns and demonstrated versus graph progress separately.",
+  "limits": ["No claim that source checks qualified this lesson.","No inferred mastery or help-caused learning.","Restart/reopen review pending root evidence.","No new parser, numeric cartridge declarations, method enumeration, answer-specific matching or factory changes authorized by this review."]
+}
