@@ -1,0 +1,76 @@
+{
+  "schema": "q2-lifecycle-receipt-admission-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT_RECEIPT_PROVENANCE_ADMISSION",
+  "normal_episode_source_admission": "BLOCKED_ON_INTERNAL_CONCEPT_CREDIT_PROVENANCE",
+  "scope": "Read-only retained five-case evidence and existing pending-credit/Tutor/persistence consumers; no rerun, provider, fixture, source or documentation changes.",
+  "prior_reviews": "Prior bounded lifecycle and runtime-continuity admissions remain immutable and are not reversed by this finding.",
+  "findings": [
+    {
+      "status": "DEMONSTRATED",
+      "finding": "All five turn-2 event lists record expands_second_square concept_lit at turn 2 without original learner turn, claim identity or source hash. Every original turn already contains both correct square expansions; therefore the shared credit does not establish that unknown/planned/quoted current messages earned mathematical credit.",
+      "evidence": "q2-lifecycle-runtime-admission-check-result.json: mathControlResults[*].events; all litCount=2 and progress=Step 3/5."
+    },
+    {
+      "status": "SOURCE_SUPPORTED_BUT_ACTUAL_ROUTE_UNVERIFIED",
+      "finding": "Valid historical revalidation/delayed graph adoption is an existing causal route. Advancement rescans prior learner messages before current support-request handling. It preserves recovered answerTask for validation, but the extracted history messages omit their original turn/index; the retained five-case summaries omit graphDelta and original pending state, so they do not identify which route produced this exact second-square credit.",
+      "source": [
+        "lib/concept-evaluator.js:493-510",
+        "lib/concept-evaluator.js:561-591",
+        "lib/concept-evaluator.js:664-675"
+      ]
+    },
+    {
+      "status": "DEMONSTRATED_PROVENANCE_LOSS",
+      "finding": "Pending concept evidence stores true rather than a source-owned receipt. Adoption deletes that boolean and records only concept id at the current application turn; pending_evidence graphDelta also lacks original source-turn/claim identity. No original claim ownership survives through this interface.",
+      "source": [
+        "lib/concept-evaluator.js:468-483",
+        "lib/concept-evaluator.js:195-201",
+        "lib/concept-evaluator.js:224-237",
+        "lib/session-analytics.js:224-229"
+      ]
+    },
+    {
+      "status": "DEMONSTRATED_CONSUMER_LIMIT",
+      "finding": "Tutor graphProgress uses the concept_lit application turn as proof turn, including its support chronology calculation. Private persistence stores history and the boolean pending map, without a binding from the adopted concept credit to a specific original mathematical claim. History is not itself that binding.",
+      "source": [
+        "lib/session-analytics.js:371-389",
+        "server.js:1066-1069"
+      ]
+    },
+    {
+      "status": "DEMONSTRATED_CAPTURE_LIMIT",
+      "finding": "The five-case harness obtains first/final snapshots but retains only origin pending flag, progress/completion, turn-2 events and prompt separation. It does not retain resume_state.pendingConceptEvidence, history answerTask, math assessment/claim receipts or actual Tutor graphProgress for these five cases. The privateSaved record is a separate lifecycle case.",
+      "source": [
+        "q2-lifecycle-runtime-admission-check.mjs:125-126",
+        "q2-lifecycle-runtime-admission-check.mjs:134-136"
+      ]
+    },
+    {
+      "status": "BOUNDED_CURRENT_MESSAGE_CONTROL",
+      "finding": "Only contradicted current text has a scoped observed_math_error with claim_id, source_sha256 and computed mismatch witness. Unknown/planned/quoted have no observed error in retained events, but their unassessed mathematical receipt/status is not captured. No assertion that these current messages earned mastery or were fully unassessed is supported by concept_lit/status alone."
+    }
+  ],
+  "missing_observation": {
+    "existing_private_fields": [
+      "Per-case before/after resume_state.pendingConceptEvidence",
+      "Per-case resume_state.history user entries and existing answerTask/sourceWitness/quantityClaim metadata"
+    ],
+    "existing_runtime_outputs": [
+      "Exact adoption graphDelta/source for expands_second_square",
+      "Existing math assessment/claim receipt classification for sole latest current message",
+      "Same-session Tutor graphProgress before/after adoption and private saved/restored event/credit projection"
+    ],
+    "purpose": "Distinguish historical revalidation/pending adoption from current-message credit and inspect the original proof ownership.",
+    "limit": "These observations can establish the actual route and status. They cannot certify durable original source-turn/receipt identity while the pending-credit/insight interface carries only boolean/concept/current turn. The internal blocker is that interface, not missing prompt context or learner-question lifecycle. No new parser, intent rule, architecture or field is proposed by this review."
+  },
+  "inputs": {
+    "runtime_result_sha256": "c995740de2206060ffa3cb158b359de0dd44dec31dc94ed5be6f488c63c998ff",
+    "runtime_check_sha256": "debc093eee1b4c26a884f168568ba63edbef3e080f1576859c26e8286df277cc"
+  },
+  "limits": [
+    "No current-case private receipt/Tutor proof was retained.",
+    "No evaluator or guard relaxation proposed.",
+    "No real lesson, useful teaching, browser persistence, Q2 completion or release claim."
+  ]
+}

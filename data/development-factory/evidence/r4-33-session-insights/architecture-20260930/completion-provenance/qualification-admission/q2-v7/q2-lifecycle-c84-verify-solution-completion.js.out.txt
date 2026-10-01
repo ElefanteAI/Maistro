@@ -1,0 +1,22 @@
+1. CONTRACT
+  ok  the authored route has a valid source-equivalent contract
+  ok  default assertion projection still removes conditional and quoted mathematics
+  ok  route-only projection retains conditional math but still excludes quotations
+  ok  contract rejects empty opt-in route list
+  ok  contract rejects missing bilingual label
+  ok  contract rejects unsupported proof form
+  ok  contract rejects mismatched variables
+file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:108
+  ['wrong source relationship', value => { value.solution_routes[0].evidence_requirements[1].expected = 'x^2+1'; }, 'not equivalent'],
+                                                                                                      ^
+
+TypeError: Cannot set properties of undefined (setting 'expected')
+    at value.final_answer (file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:108:103)
+    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:113:5
+    at check (file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:35:3)
+    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:111:3
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.23.2

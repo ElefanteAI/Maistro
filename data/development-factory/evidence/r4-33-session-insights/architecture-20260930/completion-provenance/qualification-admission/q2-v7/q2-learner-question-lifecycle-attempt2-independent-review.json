@@ -1,0 +1,118 @@
+{
+  "task_id": "R4-Q2-LEARNER-QUESTION-LIFECYCLE-1",
+  "attempt": 2,
+  "reviewer": "independent GPT-6.1 Sol review",
+  "baseline_head": "5bc5b56 / accepted c84 product source",
+  "verdict": "ACCEPT_BOUNDED_LIFECYCLE_SOURCE_CORRECTION",
+  "admitted_scope": "Learner-origin private identity, pending projection independent of rotated events, safe malformed/legacy restoration, unambiguous resolution and prompt consumption of retained original question. Not full runtime mathematical semantics admission, teaching acceptance, browser persistence, completed Q2, or release qualification.",
+  "source_hashes_verified_against_owner_result": {
+    "lib/session-analytics.js": "5746b0cf6dc07d4cb01aed005bbf2449d123134cea49d81b87ed91e9bd0a0806",
+    "lib/session-orchestrator.js": "aec4b55686f7f90a24e9600f7c902e38c1a93b54737286ce447b81cdd696bf84",
+    "lib/tutor-prompt.js": "7fc644cb22a278d3b6877b54668cabe51613ffc2d002b0e0104478ad5205b5a8",
+    "server.js": "69a23c41f756ab79354938824cef7bb8a52246c8378d8a745f6a70cc3dc50476",
+    "lib/completion-close.js": "15787f3554c98dcb5b29513cdbd4022714bb0e54c66081e90138140dc1be9edf",
+    "lib/concept-evaluator.js": "2720883d1debd83727b1b43caf5fff63ba800fbd9b529c76544229189f437171"
+  },
+  "independently_reproduced_controls": [
+    {
+      "name": "opening event rotates without losing original question",
+      "path": "lib/session-analytics.js",
+      "lines": [93, 98, 103, 109],
+      "procedure": "recordLearnerQuestionOrigin turn1; append 120 ordinary mode events; project pending; inspect pending private origins",
+      "actual": { "pending": true, "questions": 1, "eventCount": 120 },
+      "result": "PASS"
+    },
+    {
+      "name": "null origin restore is safe and pending unknown",
+      "path": "lib/session-analytics.js",
+      "lines": [157, 160, 167, 181, 183],
+      "procedure": "restore lifecycle schema with origins:[null], resolutions:[], legacyPendingUnknown:false into snapshot-pending session",
+      "actual": { "accepted": false, "pending": true },
+      "result": "PASS"
+    },
+    {
+      "name": "two-question generic confirmation refuses attributed resolution",
+      "path": "lib/session-analytics.js",
+      "lines": [138, 146, 150],
+      "procedure": "record independent turn1/turn3 questions, call resolveLearnerQuestion at turn4",
+      "actual": { "resolved": false, "pending": 2, "resolutions": [], "events": ["learner_question_open turn1", "learner_question_open turn3"] },
+      "result": "PASS"
+    },
+    {
+      "name": "actual cartridge clarification early return consumes original",
+      "path": "lib/tutor-prompt.js",
+      "lines": [418, 485],
+      "procedure": "buildTutorPrompt on real S4Q17 finds_height with current question Could you explain how to get the height? and original sentinel UNIQUE_ORIGINAL_QUESTION",
+      "actual": { "hasRetained": true, "earlyClarification": true },
+      "result": "PASS"
+    },
+    {
+      "name": "private pending origin restores with diagnostic events empty",
+      "procedure": "restore cloned valid lifecycle from event-rotation case into pending session with createSessionAnalytics empty events",
+      "actual": { "accepted": true, "questions": 1, "pending": true },
+      "result": "PASS"
+    },
+    {
+      "name": "legacy snapshot without lifecycle preserves unknown",
+      "actual": { "accepted": false, "pending": true, "questions": 0 },
+      "result": "PASS"
+    },
+    {
+      "name": "additional malformed restoration elements and chronology",
+      "procedure": "restore null candidate, empty object, null resolution element, and resolution preceding origin into pending snapshot session",
+      "actual_each": { "accepted": false, "pending": true, "origins": 0 },
+      "result": "PASS"
+    },
+    {
+      "name": "single resolved lifecycle roundtrip without diagnostic events",
+      "procedure": "record turn1 origin; legitimate helper resolution turn2; restore valid private lifecycle with pending snapshot false",
+      "actual": { "resolution": true, "accepted": true, "pending": false, "origins": 0 },
+      "result": "PASS"
+    }
+  ],
+  "independent_current_claim_assessor_controls": {
+    "scope": "Direct assessSolutionRouteTurn on actual Q2, current message only, empty identical histories; compare same assessment with and without separately recorded pending lifecycle. This is not full runChatTurn/finalization matrix.",
+    "result": "PASS_DIRECT_ASSESSOR_ONLY",
+    "assessment_equality_with_and_without_private_lifecycle": [true, true, true, true, true],
+    "cases": [
+      { "name": "valid", "message": "(3x − 2)² = 9x² − 12x + 4", "assessment": ["validated"], "role": ["adopted"], "observed_errors": 0 },
+      { "name": "contradicted", "message": "(3x − 2)² = 9x² − 12x + 5", "assessment": ["contradicted"], "role": ["adopted"], "observed_errors": 1 },
+      { "name": "unknown", "message": "I will try the next line.", "claims": 0, "observed_errors": 0 },
+      { "name": "planned", "message": "I plan to use (3x − 2)² = 9x² − 12x + 4.", "assessment": ["unknown", "unknown"], "observed_errors": 0 },
+      { "name": "quoted", "message": "The tutor wrote \"(3x − 2)² = 9x² − 12x + 4\".", "assessment": ["unknown"], "role": ["reference"], "observed_errors": 0 }
+    ]
+  },
+  "source_consumer_findings": [
+    "Pending identified question depends only on durable private origins/resolutions. Diagnostic events no longer authorize identity.",
+    "Actual origin captured when existing classifier admits open_concern; later help events cannot replace it.",
+    "Inspected production pending writers use lifecycle projection/legacy marker. Restore initially loads snapshot flag then validates private state.",
+    "runChatTurn lines1063-1066 emits compatibility concern_resolution only if lifecycle resolution succeeds; multi-question refusal emits no unsupported resolution.",
+    "Existing post-evaluation pedagogy context construction remains at its original phase; no frozen pre-evaluation projection introduced.",
+    "Math evaluator and final guard inputs remain current message; retained question is not concatenated into current mathematical text.",
+    "Retained question now consumed before numeric-conflict, route-teaching and clarification prompt returns, ordinary prompt, authored selector, completion prompt and applicable recovery prompt.",
+    "Private lifecycle saved only under resume_state; existing public exports strip it."
+  ],
+  "inspected_owner_http_evidence": {
+    "artifact": "q2-learner-question-lifecycle-attempt2-result.json",
+    "scope": "Locally intercepted deterministic fake provider through real HTTP/runChatTurn; inspected artifact and source hashes, not rerun by reviewer.",
+    "verified_reported_controls": [
+      "origin and pending survive short graph advance to2/5",
+      "actual system prompt contains original question",
+      "current user message remains current mathematics only",
+      "single identified natural resolution over HTTP clears pending",
+      "multi-question confirmation over HTTP emits no resolution",
+      "public export omits lifecycle metadata",
+      "history intentionally removed in temporary saved snapshot; owned service restart/resume retains private lifecycle with zero resumed history"
+    ],
+    "limits": [
+      "History removal/restart is a targeted source persistence control, not a browser Student/Tutor/reopen proof or naturally accumulated long lesson.",
+      "Same visible turn2 reply as baseline is false; changed routing intentionally differs. No identical-input baseline equivalence claim.",
+      "Accepted fake response and logged assistance do not demonstrate relevant booklet teaching.",
+      "Owner result full current-message mathematical-status integration matrix remains UNRUN at review time.",
+      "No claim that unrelated verifier failures are baseline-known without exact retained comparison."
+    ]
+  },
+  "admission_limit": "Retain this correction only within the verified learner-origin lifecycle scope. Full HTTP/finalization mathematical-status matrix and any other required checks remain a dependency for broader runtime/inference admission; direct assessor passes and unchanged math source do not close that dependency.",
+  "product_limit": "No actual model inference, useful teaching, completed Q2, browser persistence qualification, 150/96 or Windows release acceptance follows. Ordinary real episode remains first product proof after exact external transfer permission.",
+  "reviewer_resources": "Read-only source/artifact reads and direct deterministic module calls. Zero inference/server/browser launches. Only this evidence JSON written."
+}

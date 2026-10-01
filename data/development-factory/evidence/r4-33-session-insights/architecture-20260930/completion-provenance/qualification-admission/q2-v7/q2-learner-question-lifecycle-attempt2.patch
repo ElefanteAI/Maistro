@@ -1,0 +1,307 @@
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index c85fb5a..3dd6f3c 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -71,6 +71,118 @@ export function nextSessionTurn(session) {
+   return (ensureSessionAnalytics(session).turns || 0) + 1;
+ }
+ 
++const LEARNER_QUESTION_LIFECYCLE = 'maestro.learner-question-lifecycle.v1';
++
++function lifecycleShape(value) {
++  return value?.schema === LEARNER_QUESTION_LIFECYCLE
++    && Array.isArray(value.origins) && Array.isArray(value.resolutions)
++    && typeof value.legacyPendingUnknown === 'boolean';
++}
++
++/** Private lifecycle state; analytics events expose only origin turn/source. */
++export function ensureLearnerQuestionLifecycle(session) {
++  if (!lifecycleShape(session.learnerQuestionLifecycle)) {
++    session.learnerQuestionLifecycle = {
++      schema: LEARNER_QUESTION_LIFECYCLE, origins: [], resolutions: [],
++      legacyPendingUnknown: session.openConcernPending === true,
++    };
++  }
++  return session.learnerQuestionLifecycle;
++}
++
++function originResolved(session, origin, lifecycle) {
++  return lifecycle.resolutions.some(item => Number(item.origin_turn) === Number(origin.turn)
++    && item.source_id === origin.source_id);
++}
++
++export function pendingLearnerQuestions(session) {
++  const lifecycle = ensureLearnerQuestionLifecycle(session);
++  return lifecycle.origins.filter(origin => typeof origin.question === 'string'
++    && origin.question.trim() && origin.source_id === 'learner.open_concern'
++    && Number.isInteger(Number(origin.turn)) && Number(origin.turn) > 0
++    && !originResolved(session, origin, lifecycle))
++    .sort((a, b) => Number(a.turn) - Number(b.turn));
++}
++
++export function projectLearnerQuestionPending(session) {
++  const lifecycle = ensureLearnerQuestionLifecycle(session);
++  session.openConcernPending = lifecycle.legacyPendingUnknown || pendingLearnerQuestions(session).length > 0;
++  return session.openConcernPending;
++}
++
++export function markLegacyLearnerQuestionPending(session, pending = true) {
++  const lifecycle = ensureLearnerQuestionLifecycle(session);
++  if (pending && !pendingLearnerQuestions(session).length) lifecycle.legacyPendingUnknown = true;
++  else if (!pendingLearnerQuestions(session).length) lifecycle.legacyPendingUnknown = false;
++  return projectLearnerQuestionPending(session);
++}
++
++export function recordLearnerQuestionOrigin(session, { turn = nextSessionTurn(session), question, source_id = 'learner.open_concern' } = {}) {
++  const lifecycle = ensureLearnerQuestionLifecycle(session);
++  const originTurn = Number(turn);
++  const text = typeof question === 'string' ? question : '';
++  if (source_id !== 'learner.open_concern' || !Number.isInteger(originTurn) || originTurn < 1 || !text.trim()) {
++    return null;
++  }
++  if (lifecycle.origins.some(item => Number(item.turn) === originTurn && item.source_id === source_id)) {
++    return lifecycle.origins.find(item => Number(item.turn) === originTurn && item.source_id === source_id);
++  }
++  appendInsightEvent(session, { turn: originTurn, type: 'learner_question_open', source_id });
++  const origin = { turn: originTurn, source_id, question: text };
++  lifecycle.origins.push(origin);
++  projectLearnerQuestionPending(session);
++  return origin;
++}
++
++/** Resolve only when the existing confirmation applies to one identified question. */
++export function resolveLearnerQuestion(session, { turn = nextSessionTurn(session), basis = 'explicit_learner_confirmation' } = {}) {
++  const lifecycle = ensureLearnerQuestionLifecycle(session);
++  const pending = pendingLearnerQuestions(session);
++  if (pending.length === 0 && lifecycle.legacyPendingUnknown) {
++    lifecycle.legacyPendingUnknown = false;
++    projectLearnerQuestionPending(session);
++    return true;
++  }
++  if (pending.length !== 1) return false;
++  const origin = pending[0];
++  lifecycle.resolutions.push({ origin_turn: Number(origin.turn), source_id: origin.source_id,
++    turn: Number(turn), basis });
++  appendInsightEvent(session, { turn: Number(turn), type: 'learner_question_resolved',
++    origin_turn: Number(origin.turn), source_id: origin.source_id });
++  projectLearnerQuestionPending(session);
++  return true;
++}
++
++/** Private lifecycle state owns identity; diagnostic events may rotate independently. */
++export function restoreLearnerQuestionLifecycle(session, candidate) {
++  const fallbackLegacy = session.openConcernPending === true;
++  const origins = candidate?.origins;
++  const originValid = origin => Boolean(origin && typeof origin === 'object' && !Array.isArray(origin)
++    && typeof origin.question === 'string' && origin.question.trim()
++    && origin.source_id === 'learner.open_concern' && Number.isInteger(origin.turn) && origin.turn > 0);
++  const resolutionValid = item => Boolean(item && typeof item === 'object' && !Array.isArray(item)
++    && Number.isInteger(item.origin_turn) && item.origin_turn > 0
++    && item.source_id === 'learner.open_concern' && Number.isInteger(item.turn)
++    && item.turn > item.origin_turn && item.basis === 'explicit_learner_confirmation');
++  const valid = lifecycleShape(candidate) && origins.every(originValid)
++    && new Set(origins.map(origin => origin.turn)).size === origins.length
++    && candidate.resolutions.every(resolutionValid)
++    && new Set(candidate.resolutions.map(item => item.origin_turn)).size === candidate.resolutions.length
++    && candidate.resolutions.every(item => origins.some(origin => origin.turn === item.origin_turn
++      && origin.source_id === item.source_id));
++  const hasPendingOrigins = valid && origins.some(origin => !candidate.resolutions.some(item =>
++    Number(item.origin_turn) === Number(origin.turn) && item.source_id === origin.source_id));
++  const projectionMatchesSnapshot = valid && (candidate.legacyPendingUnknown || hasPendingOrigins) === fallbackLegacy;
++  session.learnerQuestionLifecycle = valid && projectionMatchesSnapshot
++    ? { schema: LEARNER_QUESTION_LIFECYCLE, origins: origins.map(origin => ({
++      turn: Number(origin.turn), source_id: origin.source_id, question: origin.question,
++    })), resolutions: candidate.resolutions.map(item => ({ ...item })),
++      legacyPendingUnknown: candidate.legacyPendingUnknown }
++    : { schema: LEARNER_QUESTION_LIFECYCLE, origins: [], resolutions: [], legacyPendingUnknown: fallbackLegacy };
++  projectLearnerQuestionPending(session);
++  return valid && projectionMatchesSnapshot;
++}
++
+ /** Return unanswered concern turns before a proposed reply turn.
+  * A later reply may close the one open concern, but multiple concurrent
+  * concerns remain ambiguous and are deliberately not auto-cleared. */
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 15b2683..b7b3e40 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -4,7 +4,9 @@
+  */
+ 
+ import { emitTurnBundle } from './turn-bundle.js';
+-import { appendInsightEvent, nextSessionTurn, outstandingOpenConcernTurns } from './session-analytics.js';
++import { appendInsightEvent, nextSessionTurn,
++  recordLearnerQuestionOrigin, pendingLearnerQuestions, projectLearnerQuestionPending,
++  resolveLearnerQuestion, markLegacyLearnerQuestionPending } from './session-analytics.js';
+ import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+@@ -506,7 +508,7 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+       // without attributing it to an unrelated concept. A verified solution
+       // does not make a rejected concern answered: keep the session open so
+       // the Student and Tutor views do not claim a clean finish.
+-      session.openConcernPending = true;
++      markLegacyLearnerQuestionPending(session, true);
+       const sourceId = emitOptions.openConcernTurn
+         ? 'recovery.open_concern.guard_rejected'
+         : 'recovery.student_question.guard_rejected';
+@@ -805,6 +807,7 @@ export async function prepareReplyWithRecovery(reply, mode, options, ctx) {
+     const studentMove = classifyStudentMove(message, locale);
+     const contextPrompt = buildTutorPrompt(cart, session, locale, activeStepId, {
+       latestMessage: message, studentMove, graphAdvanced: false, litDelta: 0,
++      openConcern: Boolean(ctx.teachingQuestion), teachingQuestion: ctx.teachingQuestion,
+       stuckCount: deps.getStuckCount(session, activeStepId),
+       recoveryScaffold: deps.conceptRecoveryScaffold(cart.concepts?.[activeStepId], locale),
+       attempt: classifyStepAttempt(cart, activeStepId, message, locale, { session }),
+@@ -914,7 +917,7 @@ function createFinalizeReply(ctx) {
+     // doubt has disappeared. Keep the session open on this mixed answer+concern
+     // turn; a later learner turn can close it without a compulsory reflection
+     // question when no concern remains and no rejected answer is outstanding.
+-    if (emitOptions.openConcernTurn) session.openConcernPending = true;
++    if (emitOptions.openConcernTurn) projectLearnerQuestionPending(session);
+ 
+     // This runs only after the visible reply has passed the shared delivery
+     // boundary. A rejected reply never arms or consumes clarification recovery.
+@@ -1022,8 +1025,9 @@ export async function runChatTurn(ctx) {
+   // continuation, not a fresh chance to rotate through the cartridge's broad
+   // misconception catalog. Preserve exact source-grounded corrections below;
+   // otherwise let the guarded tutor respond naturally using the conversation.
+-  const continuingOpenConcern = earlyCompletionKind === 'open_concern'
+-    && session.openConcernPending === true;
++  if (earlyCompletionKind === 'open_concern') {
++    recordLearnerQuestionOrigin(session, { turn: nextSessionTurn(session), question: message });
++  }
+   const openConcernTutorAvailable = deps.isTutorLLMAvailable(req);
+   const routeOpenConcern = shouldTutorHandleOpenConcern({
+     kind: earlyCompletionKind,
+@@ -1056,24 +1060,25 @@ export async function runChatTurn(ctx) {
+     && clarificationAttempt?.level !== 'misconception'
+     && clarificationAttempt?.kind !== 'numeric_mismatch';
+   if (explicitConcernResolution) {
+-    session.openConcernPending = false;
+-    appendInsightEvent(session, {
+-      type: 'concern_resolution',
+-      source_id: 'learner.confirmed_concern_resolution',
+-      turn: nextSessionTurn(session),
+-      basis: 'explicit_learner_confirmation',
++    const resolved = resolveLearnerQuestion(session, { turn: nextSessionTurn(session) });
++    if (resolved) appendInsightEvent(session, {
++      type: 'concern_resolution', source_id: 'learner.confirmed_concern_resolution',
++      turn: nextSessionTurn(session), basis: 'explicit_learner_confirmation',
+     });
+-  } else if (session.openConcernPending && earlyCompletionKind !== 'open_concern'
+-    && outstandingOpenConcernTurns(session, nextSessionTurn(session)).length === 0) {
+-    session.openConcernPending = false;
+   }
+   // An explicit open concern owns the teaching turn, even when the step
+   // evaluator also labels some submitted work as a misconception. Keep that
+   // math judgment for evidence/reporting, but do not let the step correction
+   // bypass the learner's separate question before the tutor can answer it.
+-  if (clarificationAttempt?.level === 'misconception' && !completionConcern) {
+-    session.openConcernPending = true;
++  if (clarificationAttempt?.level === 'misconception' && !completionConcern) markLegacyLearnerQuestionPending(session, true);
++  let pendingQuestions = pendingLearnerQuestions(session);
++  let teachingQuestion = pendingQuestions[0] || null;
++  const continuingOpenConcern = Boolean(teachingQuestion && Number(teachingQuestion.turn) < nextSessionTurn(session));
++  if (teachingQuestion && !completionConcern) {
++    completionConcern = buildOpenConcernRouteState({ route: null, verifiedClose: false });
+   }
++  projectLearnerQuestionPending(session);
++  ctx.teachingQuestion = teachingQuestion;
+   const clarificationRecovery = selectRepeatedAuthoredClarificationRecovery({
+     cart,
+     session,
+@@ -1301,7 +1306,7 @@ export async function runChatTurn(ctx) {
+       if (solutionCompletion) session.solutionCompletion = solutionCompletion;
+     }
+     if (session.litCount === session.totalConcepts && completionTurnKind === 'open_concern') {
+-      session.openConcernPending = true;
++      markLegacyLearnerQuestionPending(session, true);
+     }
+     deps.syncStuckCounters(session, studentMove, progressed, targetIdAtTurnStart);
+   if (isLessonComplete(cart, session)) {
+@@ -1640,7 +1645,8 @@ export async function runChatTurn(ctx) {
+           conceptId: null, kind: 'no_relevant_support', conceptDescription: null };
+         const selectionCatalog = [...catalog, noRelevantSupport];
+         const selectionMessages = [
+-          { role: 'system', content: authoredTeachingSelectionPrompt(selectionCatalog, locale) },
++          { role: 'system', content: `${authoredTeachingSelectionPrompt(selectionCatalog, locale)}${teachingQuestion?.question
++            ? `\nORIGINAL UNRESOLVED LEARNER QUESTION (turn ${teachingQuestion.turn}; answer this separately from the current message):\n${teachingQuestion.question}\n` : ''}` },
+           ...session.history.slice(-8).map(({ role, content }) => ({ role, content })),
+           { role: 'user', content: message },
+         ];
+@@ -1733,6 +1739,7 @@ export async function runChatTurn(ctx) {
+             litDelta: promptTurnContext.litDelta,
+             attempt: promptTurnContext.attempt,
+             openConcern: true,
++            teachingQuestion,
+             mathAssessment,
+             openConcernSupport: completionConcern.priorSupport?.explanations || [],
+             solutionRouteSupport: solutionRouteTeachingSupport(completionConcern.route, locale),
+@@ -1740,7 +1747,8 @@ export async function runChatTurn(ctx) {
+               id: item.id, text: item.text,
+             })) || [],
+           })
+-          : completionConcernPrompt(cart, locale, completionConcern.route, message))
++          : `${completionConcernPrompt(cart, locale, completionConcern.route, message)}${teachingQuestion?.question
++            ? `\nORIGINAL UNRESOLVED LEARNER QUESTION (turn ${teachingQuestion.turn}; answer this separately from the current message):\n${teachingQuestion.question}\n` : ''}`)
+         : workspace ? workspaceSelectionPrompt(workspace, locale) : buildTutorPrompt(cart, session, locale, activeStepId, {
+         latestMessage: message,
+         studentMove,
+@@ -1750,6 +1758,7 @@ export async function runChatTurn(ctx) {
+         litDelta: promptTurnContext.litDelta,
+         attempt: promptTurnContext.attempt,
+         openConcern: Boolean(routeConcern),
++        teachingQuestion,
+         mathAssessment,
+       }) + (mathReference ? verifiedMathPrompt(mathReference) : '');
+       const modelHistory = session.history.map(({ role, content }) => ({ role, content }));
+diff --git a/lib/tutor-prompt.js b/lib/tutor-prompt.js
+index d8cf676..2c75f54 100644
+--- a/lib/tutor-prompt.js
++++ b/lib/tutor-prompt.js
+@@ -415,6 +415,9 @@ END DECLARED SOLUTION ROUTES\n` : '';
+     pick(cart.concepts[hit.concept_id].misconceptions[hit.key], locale).value,
+   ).filter(Boolean);
+   const openConcern = options.openConcern === true;
++  const retainedQuestionBlock = options.teachingQuestion?.question
++    ? `\nRETAINED ORIGINAL LEARNER QUESTION (turn ${Number(options.teachingQuestion.turn) || '?'}, separate from CURRENT LEARNER MESSAGE):\n${options.teachingQuestion.question}\n`
++    : '';
+   const allLit = !openConcern && session.litCount === session.totalConcepts;
+   const stuckCount = Number(options.stuckCount) || 0;
+   const evidenceBlock = contractConcern ? '' : buildSessionEvidenceBlock(cart, session, locale, {
+@@ -457,7 +460,7 @@ END DECLARED SOLUTION ROUTES\n` : '';
+       pick(node.recovery_scaffold, locale).value,
+       ...Object.values(node.misconceptions || {}).map(value => pick(value, locale).value),
+     ].filter(Boolean).slice(0, 5);
+-    return sanitizeTutorPrompt(`${localePromptPrefix(locale)}You are MAESTRO, a helpful mathematics tutor. Respond in at most 80 words.
++    return sanitizeTutorPrompt(`${localePromptPrefix(locale)}${retainedQuestionBlock}You are MAESTRO, a helpful mathematics tutor. Respond in at most 80 words.
+ SOURCE-VERIFIED NUMERIC CONFLICT: The learner has stated an incorrect result for ${pickArray(node.numeric_validation.required_keywords, locale).value?.join(' / ') || pick(node.description, locale).value}.
+ SOURCE FACTS: ${diagramFacts || problemText}
+ TEACHER REFERENCES (not learner evidence or answers to copy):
+@@ -467,7 +470,7 @@ Address the learner's actual question while explaining the mathematical relation
+         : 'Preserve valid work and valid alternative methods; the authored method is not compulsory.'} Offer at most one useful next action, without a reflection interview. Do not give the corrected computed result, a missing intermediate result, or the final answer. Do not infer a specific misconception from a wrong number alone. Use plain Unicode math, no LaTeX, backslashes, or internal field names.`);
+   }
+   if (routeTeaching?.teaching_prompt && !hasDeclaredMisconception) {
+-    return sanitizeTutorPrompt(`${localePromptPrefix(locale)}You are MAESTRO, a helpful mathematics tutor. Answer the learner's actual question in at most 70 words.
++    return sanitizeTutorPrompt(`${localePromptPrefix(locale)}${retainedQuestionBlock}You are MAESTRO, a helpful mathematics tutor. Answer the learner's actual question in at most 70 words.
+ SOURCE EXPRESSION: ${routeTeaching.source_expression}
+ CHOSEN METHOD: ${routeTeaching.label}
+ ${routeTeaching.route_selection_witness
+@@ -479,7 +482,7 @@ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}This tas
+   }
+   if (clarificationTeaching && !hasDeclaredMisconception && !routeTeaching) {
+     const quantityRoles = sourceQuantityRoles(cart.concepts?.[clarificationTeaching.conceptId], locale);
+-    return sanitizeTutorPrompt(`${localePromptPrefix(locale)}You are MAESTRO, a helpful mathematics tutor. Address the learner's actual concern in at most 70 words.
++    return sanitizeTutorPrompt(`${localePromptPrefix(locale)}${retainedQuestionBlock}You are MAESTRO, a helpful mathematics tutor. Address the learner's actual concern in at most 70 words.
+ AUTHORITATIVE CLARIFICATION TASK:
+ SOURCE FACTS: ${clarificationTeaching.source_facts}
+ ${quantityRoles.length ? `SOURCE-DEFINED QUANTITY ROLES (keep total, elapsed, and remaining quantities distinct; never substitute a total for a remaining value):\n${quantityRoles.map(item => `- ${item}`).join('\n')}\n` : ''}
+@@ -559,6 +562,7 @@ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}The stud
+ 
+   const openConcernBlock = openConcern
+  ? `\nOPEN STUDENT QUESTION — THIS TURN'S PRIORITY:\nThe latest message contains a question or unresolved doubt. Answer that question directly before suggesting any next step, even if it concerns earlier work or the graph has advanced. Treat the learner's mathematical work and their question as separate payloads: preserve/credit valid work, but do not let progress erase the question. Use the conversation and relevant source references; if the same concern was already explained, change the explanation or representation instead of repeating it. If the learner challenges a prior tutor claim, re-check that claim against the source and the stated units before defending it; correct the tutor's earlier mistake plainly. Do not turn a problem-specific relationship into a universal rule, invent unsupported facts, or claim the concern is resolved. If the question goes beyond what the source establishes, distinguish the established result from what is not established. No compulsory reflection/check question.\n${options.openConcernSupport?.length ? `PREVIOUS MATCHED SOURCE SUPPORT (reference, not a script):\n${options.openConcernSupport.join('\n')}\n` : ''}`
++      + retainedQuestionBlock
+       + (problemContractReference
+         ? `${pick({
+           en: 'PROBLEM-CONTRACT TEACHING REFERENCES (grounding only, not a script or evidence of what this learner did):\n',

@@ -1,0 +1,86 @@
+{
+  "schema": "q2-lifecycle-credit-origin-design-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "ADMIT_ONE_BOUNDED_CREDIT_ORIGIN_CORRECTION",
+  "scope": "Preserve the known origin of existing assessment across concept-credit application, Tutor interpretation and save/reopen. Design admission only; no source edits, provider, fixture recreation or tests run by reviewer.",
+  "observation": {
+    "artifact": "q2-lifecycle-receipt-observation-result.json",
+    "sha256": "a7669302d5505c795a259b0f24df38fb47672871179e83c1cf3f0703a34a8238",
+    "facts": [
+      "Origin contains both valid square expansions.",
+      "Pending map is only identifies_answer:true before continuation, after continuation and after reopen; pending-second-square theory is not observed.",
+      "Origin user history entry has answerTask for expands_first_square/scope unverified but no turn stamp; planned continuation has no answerTask or turn stamp.",
+      "First-square event/Tutor graph_progress turn1, second-square turn2; reopened authenticated Tutor preserves those application turns and original question pending/incomplete. No original source-turn/claim receipt identity is exposed."
+    ]
+  },
+  "causal_path": [
+    {
+      "path": "lib/turn-bundle.js:141-165",
+      "finding": "Sole history writer records analytics turn then adds private user history without original turn; trims to 30 entries. Use the same server-owned current learner turn as assessment, not position in trimmed history."
+    },
+    {
+      "path": "lib/session-orchestrator.js:1001,1181-1189",
+      "finding": "Current mathematical assessment already receives nextSessionTurn; advancement receives sole current message. Bind one current server turn for assessment/credit/history and retain current-message semantics; optional wiring only, no new teaching state."
+    },
+    {
+      "path": "lib/concept-evaluator.js:493-510,561-591,664",
+      "finding": "History revalidation recovers original content and task scope but drops entry identity. Pass validated original learner turn through resolved credit application; never use today's active step or answerTask.conceptId to invent origin."
+    },
+    {
+      "path": "lib/concept-evaluator.js:195-201,224-237,292,476,538,605,794",
+      "finding": "All credit paths funnel through lightConcept but discard originating evidence. Current, historical, pending and derived credits must carry either a known source origin or explicit unverified origin. Aggregated/derived evidence must not be assigned an arbitrary last/current turn."
+    },
+    {
+      "path": "lib/session-analytics.js:224-229,371-389,393-394",
+      "finding": "Credit event records application turn; Tutor uses it for proof chronology and later-evidence support. Preserve application turn separately and use known learner-source turn for evidence/support chronology. Unknown origin cannot establish progress after support."
+    },
+    {
+      "path": "server.js:954-960,1066-1069",
+      "finding": "Existing private history copy and snapshot persistence can preserve additive origin metadata without a new persistence framework. Restore consumers must validate origin, preserve valid identity and leave legacy/malformed/unbound entries source-unverified; no reconstruction from truncated array index."
+    }
+  ],
+  "smallest_ownership": {
+    "required": [
+      "lib/turn-bundle.js: private learner history ingress/finalization",
+      "lib/concept-evaluator.js: history/current assessment-to-credit origin propagation",
+      "lib/session-analytics.js: credit event and Tutor chronological projection"
+    ],
+    "conditional": [
+      "lib/session-orchestrator.js: bind/pass stable server current turn when needed",
+      "server.js: only existing resume validation/copy if required for validated roundtrip"
+    ],
+    "excluded": [
+      "tutor-prompt.js",
+      "completion criteria",
+      "mathematical evaluator/parser/intent algorithms",
+      "cartridges",
+      "framework/factory/adapter"
+    ],
+    "note": "Stamping private learner history is necessary for future reliable history adoption; the retained legacy snapshot has no trustworthy per-entry origin and must not be retroactively stamped from position."
+  },
+  "boundaries": [
+    "Source turn is provenance, not mathematical proof. It does not upgrade answerTask scope, certify a claim, establish a demonstrated method or change credit decisions.",
+    "Existing event turn remains the application/recording turn; the original learner-source turn is a distinct explicit role. Tutor projection must identify those roles rather than merely add an ignored field.",
+    "Legacy boolean pending evidence remains credit-algorithm compatible but source-unverified unless an existing trustworthy origin is available. Do not blindly patch pending map as if second-square evidence came from it.",
+    "Historical, pending and composite/cascade paths may have no unique original turn. Report unverified origin rather than infer from content, concept name, last/current turn or syntax.",
+    "No original question/math concatenation, new question IDs, answer matching, imposed method, intent rule, numeric cartridge fields or changed assessment/completion.",
+    "Previously accepted learner-question lifecycle remains frozen."
+  ],
+  "focused_stopping_check": {
+    "must_demonstrate": [
+      "Through actual runChatTurn from a new session: valid squares submitted at learner turn1; planned continuation turn2 receives no new mathematical assessment/credit attributed to turn2, while any historical second-square credit identifies source turn1 and application turn2.",
+      "Exact same source/application interpretation appears in credit events, authenticated Tutor projection, private saved history and actual process restart/reopen; after later history trimming the retained credit projection does not relabel source as current turn.",
+      "Current valid/contradicted/unknown/planned/quoted cases preserve prior math status/credit/guard outcomes; only provenance changes. Unknown/planned/quoted current messages remain unassessed, not retroactively certified by old work.",
+      "Prior support before application but after original work is not reported as preceding learner evidence; unknown origins do not authorize causal support conclusions.",
+      "Legacy/no-stamp, malformed stamp and non-unique derived origin remain unverified without throwing or fabricated turn.",
+      "Application credit counts/progress/completion, immutable mathematical claim/solution receipts and question pending/resolution remain unchanged."
+    ],
+    "stop_rule": "Reject the correction if any provenance is guessed, the field is ignored in Tutor chronology/roundtrip, any mathematical status/credit policy changes, or a required source/application control is unrun. No teaching or lesson acceptance follows from passing this check."
+  },
+  "conclusion": "This is distinct from closed shared-context and syntax/Boolean strategies: it preserves the origin of an assessment already performed. The causal correction is supported; one bounded Luna implementation is admitted. Source/normal-episode admission requires concrete reviewed checks afterward.",
+  "limitations": [
+    "Actual historical second-square graphDelta was not captured; the exact proposal/cascade route is source-supported rather than experimentally attributed.",
+    "No original source identity can be retroactively established for the legacy observation solely from its unnumbered history.",
+    "No useful teaching, ordinary Q2 completion, browser proof or release claim."
+  ]
+}

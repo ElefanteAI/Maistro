@@ -1,0 +1,42 @@
+{
+  "reviewer": "independent GPT-6.1 Sol",
+  "verdict": "ACCEPT_BOUNDED_RUNTIME_CONTINUITY_ONLY",
+  "scope": "Read-only review of five actual HTTP/runChatTurn cases with intercepted fake provider, exact-c84 comparison outputs, and unchanged prior source admission. No new tests or inference.",
+  "prior_source_review_sha256": "b92d85a6e1a5843744f5e98cf662744b600a13ba0cf05aed20c318c6166fa3cc",
+  "reviewed_artifacts": ["q2-lifecycle-runtime-admission-check-result.json", "q2-lifecycle-runtime-admission-result.json"],
+  "admitted_runtime_facts": [
+    "Original private question stays pending across all five cases; all report lit2, Step3/5 and session_complete:false.",
+    "Four generated cases preserve original question in system context and current learner input as the sole latest user message; original text is not concatenated into current mathematical message.",
+    "Contradicted current first-square assertion produces exactly one computed_source_mismatch event with x1 witness, source9 versus claim25, and a scoped correction bound to its claim id. This case requires no provider request.",
+    "Unknown unsupported wording, planned next action and quoted unchecked wrong expression produce no observed_math_error event.",
+    "Generated valid/unknown/planned/quoted fake drafts are rejected into guarded unresolved support; no useful teaching acceptance follows.",
+    "Private origin identity/public-export separation, unambiguous resolution and targeted private restart controls remain within the earlier source review's recorded scope."
+  ],
+  "case_observations": [
+    { "kind": "valid", "current": "(4x − 1)² = 16x² − 8x + 1", "observed_math_errors": 0, "support_source": "recovery.open_concern.repeat", "pending": true, "lit": 2, "complete": false },
+    { "kind": "contradicted", "current": "(4x − 1)² = 16x² + 8x + 1", "observed_math_errors": 1, "reason": "computed_source_mismatch", "witness": { "x": 1, "source": 9, "claim": 25 }, "support_source": "claim-linked scoped correction", "pending": true, "lit": 2, "complete": false },
+    { "kind": "unknown", "current": "the square is blue elephant 7x??", "observed_math_errors": 0, "support_source": "recovery.open_concern.repeat", "pending": true, "lit": 2, "complete": false },
+    { "kind": "planned", "current": "I will expand the second square next.", "observed_math_errors": 0, "support_source": "recovery.open_concern.repeat", "pending": true, "lit": 2, "complete": false },
+    { "kind": "quoted", "current": "Someone wrote \"(4x − 1)² = 16x² + 8x + 1\", but I have not checked it.", "observed_math_errors": 0, "support_source": "recovery.open_concern.repeat", "pending": true, "lit": 2, "complete": false }
+  ],
+  "learning_status_limits": [
+    "Every case also records expands_second_square LIT at turn2, including unknown/planned/quoted cases. The original learner turn already contained second-square work; these outputs do not independently prove why that later graph credit occurred or bind it to an immutable prior claim receipt.",
+    "Therefore do not claim that the five cases prove current planned/quoted work grants zero graph credit, absence of all historical-math credit, full mastery semantics or complete receipt fidelity. They establish input separation, no fabricated observed error in those three cases, and truthful incomplete status.",
+    "The contradiction witness supports actual current contradiction rather than treating unsupported syntax as error. It does not validate all possible mathematical wording.",
+    "No successful lesson, relevant booklet teaching, completion receipt, four-visible-progress Student/Tutor browser proof, or completed-session persistence is demonstrated."
+  ],
+  "baseline_comparisons_independently_verified": [
+    { "script": "verify-solution-completion.js", "byte_identical_outputs": true, "sha256": "5eff34c36e106013a13d9595c6e6c4aba91abc9434292be0f60894a3ebf5ab8a", "retained_failure": "TypeError at line108: evidence_requirements[1] undefined" },
+    { "script": "verify-solution-completion-integration.js", "byte_identical_outputs": true, "sha256": "4f141e26b5eea85ab3c7d91f4b0a4ba4add420f8e754f640171d2648412ae7ed", "retained_failure": "line43: verified_expansion versus product_then_square" },
+    { "script": "verify-claim-adoption-boundary.js", "byte_identical_outputs": true, "sha256": "b00d6eed4984099121e28ed583975bb6462190b9a68fb64375229f13760ff8a0", "retained_failure": "same four failed assertions; original mixed positive/negative outcomes retained" },
+    { "script": "verify-corrected-work-progression.js", "byte_identical_outputs": true, "sha256": "a60a1d884981af8e60d20165489950c5ccf83c2b75c55fb11c0b5661bd91a5e4", "retained_failure": "line86: BLOCKED versus LIT" }
+  ],
+  "baseline_limit": "Exact-c84 comparison summary names archived baseline commit c84cf384e757a44540b6b33f265be5344fbddb98; eight raw outputs inspected and hashes verified. This proves retained failure equivalence at those primary boundaries, not passing verifiers or behavior beyond an early failed assertion. No evaluator/assertion relaxation was found in the six-path source correction.",
+  "artifact_discrepancies": [
+    "Runtime check retains stale UNRUN fields for mathematical controls while its mathControlResults now records five cases. Cite actual cases, not broad green matrix.",
+    "Summary reports10local fake calls for added matrix whereas complete combined runtime artifact reports22. These scopes must not be conflated.",
+    "A summary valid-case description names leakage redaction; actual valid event records recovery.open_concern.repeat plus leakage_redaction. Both are guarded fallback, not accepted relevant teaching."
+  ],
+  "next_required_product_result": "A useful ordinary Q2 lesson with actual visible Student/authenticated Tutor evidence and required save/restart/reopen, after exact external transfer authorization. No release or lesson readiness inference from this addendum.",
+  "reviewer_actions": "Only artifact reads, output hash comparison and this evidence JSON write. No source/docs edits, tests, inference, server or browser launch."
+}
