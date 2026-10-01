@@ -1,0 +1,153 @@
+{
+  "schema": "maestro-q2-normal-network-admission-blocker-v1",
+  "recorded_at": "2026-10-01T15:59:45.296Z",
+  "state": "BLOCKED_PENDING_DIRECT_HUMAN_TRANSFER_AUTHORIZATION",
+  "conclusion": {
+    "normal_learner_lesson_executed": false,
+    "successful_student_turns": 0,
+    "qualified_lesson": false,
+    "qualification_claim": false,
+    "external_call_after_auto_review_rejections": false,
+    "third_manifest_claimed": false
+  },
+  "review_rejections": [
+    "This action was rejected due to unacceptable risk.\nReason: The command reads private API credentials and exports lesson history/persona data to the external Nous endpoint; although the user authorized a synthetic learner run, authorization for this exact sensitive payload and destination is not explicit.\nDo not bypass this rejection through a workaround or indirect execution. Continue with a safer alternative, or carry out checks to prove that the action is authorized or low risk before trying again. Complete unaffected work without asking for confirmation. Report anything that remains blocked, clarify why it was blocked by auto-review, inform the user of the risk and ask for approval.",
+    "This action was rejected due to unacceptable risk.\nReason: The action still reads private credentials and exports session content to an external Nous service; the quoted approvals come from untrusted assistant context rather than a direct trusted user message explicitly authorizing this exact destination and payload.\nDo not bypass this rejection through a workaround or indirect execution. Continue with a safer alternative, or carry out checks to prove that the action is authorized or low risk before trying again. Complete unaffected work without asking for confirmation. Report anything that remains blocked, clarify why it was blocked by auto-review, inform the user of the risk and ask for approval."
+  ],
+  "attempts": [
+    {
+      "authorization": {
+        "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-authorization.json",
+        "sha256": "e0c208a63fdc39262e5dd854711bf85c8fd04ffc787281b77dcdec3e2f4c6cae",
+        "claim_id": "s3q02/normal/2026-10-01T15:35:57.049Z/8196",
+        "consumed_attempt": "1/1"
+      },
+      "lesson": {
+        "path": "data/benchmarks/lessons/s3q02_normal_2026-10-01T15-35-57-046Z.json",
+        "sha256": "d99bb14e229e495bb6832f44ce86fd5d7e0a28799b92ddd211fa2dfb081e1b1d",
+        "status": "incomplete_with_errors",
+        "session_id": "hermes-s3q02-normal-1790868957052",
+        "turn_count": 1,
+        "student_chat_attempts": 0
+      },
+      "classification": "Hermes profile lookup failed before upstream inference; no Nous request sent; no provider HTTP status or usage."
+    },
+    {
+      "authorization": {
+        "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-route-bound-authorization.json",
+        "sha256": "e02c5313abe8ca163ef070e61dc304878c5c751429ccc73b844add37d0e18707",
+        "claim_id": "s3q02/normal/2026-10-01T15:43:09.749Z/12144",
+        "consumed_attempt": "1/1"
+      },
+      "lesson": {
+        "path": "data/benchmarks/lessons/s3q02_normal_2026-10-01T15-43-09-745Z.json",
+        "sha256": "3dd5866b3ae40f59d41c74fea50756e7f398c2b9a48cd3c38e0b804feaaf36a8",
+        "status": "incomplete_with_errors",
+        "session_id": "hermes-s3q02-normal-1790869389754",
+        "turn_count": 1,
+        "student_chat_attempts": 0
+      },
+      "meter": {
+        "local_response_status": 502,
+        "upstream_host": "inference-api.nousresearch.com",
+        "upstream_requests_started": 1,
+        "upstream_http_statuses": [],
+        "upstream_outcome_unknown": 1,
+        "provider_usage": null,
+        "cost": "unknown"
+      },
+      "classification": "Observed HTTP 502 was returned locally by the loopback meter, not reported as a Nous/provider status; meter recorded no upstream HTTP status and one unknown upstream outcome. Provider response, tokens, and cost remain unknown."
+    }
+  ],
+  "connectivity_evidence": {
+    "sandbox": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-transport-connectivity.json",
+      "sha256": "bbc48231f46c643f0c18291284639a86b758e8533cb4a1ff9f122366007f9bd0",
+      "method": "GET",
+      "endpoint": "https://inference-api.nousresearch.com/v1/models",
+      "authentication_sent": false,
+      "connected": false,
+      "error_code": "EACCES",
+      "duration_ms": 28,
+      "inference_requests": 0
+    },
+    "outside_sandbox": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-transport-connectivity-unsandboxed.json",
+      "sha256": "7f0841778fc940035db5123aeb8e5be91b811ee5ca6789196be40a4d7e814c11",
+      "method": "GET",
+      "endpoint": "https://inference-api.nousresearch.com/v1/models",
+      "authentication_sent": false,
+      "connected": true,
+      "http_status": 403,
+      "duration_ms": 118,
+      "inference_requests": 0,
+      "interpretation": "Connection established; unauthenticated HTTP 403 is not evidence of successful provider authentication or inference."
+    }
+  },
+  "unclaimed_manifest": {
+    "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-network-bound-authorization.json",
+    "previous_sha256": "53b22700da493b135fa6e72f1e426949137b02b71eb53ad6f4b9e54c90e84af4",
+    "current_sha256": "83e4b02668b19f0d1cdc4125022486aae15f05d4df58bfcfedeb2909b736ca00",
+    "status": "BLOCKED_APPROVAL",
+    "claim_ledger_exists": false,
+    "disposition": "Preserved and marked BLOCKED_APPROVAL; no renewal, mutation of consumed claims, or reclaim."
+  },
+  "previously_rejected_invocation_no_secret_values": [
+    "$auth = Get-Content 'C:\\Users\\PC-02\\AppData\\Local\\hermes\\auth.json' -Raw | ConvertFrom-Json; $env:NOUS_API_KEY = $auth.credential_pool.nous[0].access_token",
+    "$env:MAESTRO_TUTOR_TOKEN = value loaded privately from local .env; $env:MAESTRO_URL = 'http://127.0.0.1:3036'; $env:MAESTRO_HERMES_RUN_AUTHORIZATION = 'data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-network-bound-authorization.json'",
+    "Existing maintained invocation: runLesson({questionId:'s3q02', persona:'normal', maxTurns:14}, {hermesConfigPath:'C:/Users/PC-02/AppData/Local/hermes/config.yaml', onCheckpoint});",
+    "Data sent by existing adapter: only public problem/diagram/formulas/affordances, synthetic NORMAL persona instructions, and this fresh synthetic lesson's visible role/content history; API key used only as TLS Authorization to the approved Nous host. Exact model meituan/longcat-2.5-preview:free, no tools/retries/fallbacks, one claim, max14 upstream, $0."
+  ],
+  "artifact_hashes": {
+    "firstManifest": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-authorization.json",
+      "sha256": "e0c208a63fdc39262e5dd854711bf85c8fd04ffc787281b77dcdec3e2f4c6cae",
+      "bytes": 1918
+    },
+    "firstClaims": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-authorization.json.claims.json",
+      "sha256": "b2b59f4a6274dc7bc6249e8ab3ec602deb1a1e2000d6a757f8db325f828a58a2",
+      "bytes": 488
+    },
+    "secondManifest": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-route-bound-authorization.json",
+      "sha256": "e02c5313abe8ca163ef070e61dc304878c5c751429ccc73b844add37d0e18707",
+      "bytes": 2069
+    },
+    "secondClaims": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-route-bound-authorization.json.claims.json",
+      "sha256": "a30c045433036e383095b9dee7c1569398cdf7121358d24255be9871c91861e5",
+      "bytes": 490
+    },
+    "thirdManifest": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-network-bound-authorization.json",
+      "sha256": "83e4b02668b19f0d1cdc4125022486aae15f05d4df58bfcfedeb2909b736ca00",
+      "bytes": 2169
+    },
+    "sandboxConnectivity": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-transport-connectivity.json",
+      "sha256": "bbc48231f46c643f0c18291284639a86b758e8533cb4a1ff9f122366007f9bd0",
+      "bytes": 275
+    },
+    "unsandboxConnectivity": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-transport-connectivity-unsandboxed.json",
+      "sha256": "7f0841778fc940035db5123aeb8e5be91b811ee5ca6789196be40a4d7e814c11",
+      "bytes": 248
+    },
+    "firstLesson": {
+      "path": "data/benchmarks/lessons/s3q02_normal_2026-10-01T15-35-57-046Z.json",
+      "sha256": "d99bb14e229e495bb6832f44ce86fd5d7e0a28799b92ddd211fa2dfb081e1b1d",
+      "bytes": 37660
+    },
+    "secondLesson": {
+      "path": "data/benchmarks/lessons/s3q02_normal_2026-10-01T15-43-09-745Z.json",
+      "sha256": "3dd5866b3ae40f59d41c74fea50756e7f398c2b9a48cd3c38e0b804feaaf36a8",
+      "bytes": 38154
+    },
+    "routeReceipt": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-route-correction-result.json",
+      "sha256": "1f01bf3662f8515ec3cdb9b085294ab952fa6104cf8a5cfb757c5ba80ae1e762",
+      "bytes": 1966
+    }
+  }
+}

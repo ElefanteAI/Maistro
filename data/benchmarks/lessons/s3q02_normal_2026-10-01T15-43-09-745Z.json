@@ -1,0 +1,686 @@
+{
+  "schema": "maestro-hermes-lesson-v2",
+  "evidence_class": "local_candidate_diagnostic",
+  "qualification": false,
+  "question_id": "s3q02",
+  "cartridge_id": "s3q02",
+  "persona": "normal",
+  "persona_requested": "normal",
+  "persona_legacy_alias": "steady",
+  "locale": "en",
+  "status": "incomplete_with_errors",
+  "started_at": "2026-10-01T15:43:09.752Z",
+  "updated_at": "2026-10-01T15:43:09.973Z",
+  "finished_at": "2026-10-01T15:43:09.973Z",
+  "duration_ms": 228,
+  "output_file": "data/benchmarks/lessons/s3q02_normal_2026-10-01T15-43-09-745Z.json",
+  "runtime_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+  "maestro": {
+    "base_url": "http://127.0.0.1:3036",
+    "provider": "ollama",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local",
+    "auth": {
+      "supplied": true,
+      "source": "environment",
+      "persisted": false
+    }
+  },
+  "runtime": {
+    "expected_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+    "observed_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+    "matches": true
+  },
+  "model_identity": {
+    "expected": {
+      "provider": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "runtime_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+      "tutor_profile": "local"
+    },
+    "observed": {
+      "provider": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "reasoning_effort": "none",
+      "tutor_profile": "local",
+      "runtime_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+      "llm_available": true,
+      "ollama_available": true,
+      "cartridge_behavior_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+      "ollama_model_metadata": {
+        "name": "gemma4:e2b-it-qat",
+        "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+        "size": 4336358185,
+        "modified_at": "2026-09-21T07:37:52.6450749-04:00",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "gemma4",
+          "families": [
+            "gemma4"
+          ],
+          "parameter_size": "4.6B",
+          "quantization_level": "Q4_0",
+          "context_length": 131072,
+          "embedding_length": 1536
+        }
+      }
+    },
+    "mismatches": [],
+    "unknown_fields": [],
+    "identity_matches": true,
+    "configuration_attested": true,
+    "attested": true,
+    "attestation_level": "full_configuration"
+  },
+  "learner_generator": {
+    "engine": "hermes",
+    "provider": "nous",
+    "model": "meituan/longcat-2.5-preview:free",
+    "provider_forced": true,
+    "safe_mode": true,
+    "toolsets": [],
+    "saw_solution": false,
+    "scripted_replies": false,
+    "diagram_input": "public_accessibility_description_only; rendered_visual_interpretation_not_tested",
+    "scenario": null,
+    "isolated_session_per_turn": true
+  },
+  "candidate_pin": {
+    "source_path": "data/benchmarks/demo-candidate.json",
+    "source_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "tutor_profile": "local"
+  },
+  "run_authorization": {
+    "manifest_path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-route-bound-authorization.json",
+    "manifest_sha256": "e02c5313abe8ca163ef070e61dc304878c5c751429ccc73b844add37d0e18707",
+    "approved_by": "root coordinator; latest user-authorized normal-first scope",
+    "decision": "Falsifiable hypothesis: hermesOnce was blocked by CLI profile discovery; existing deps.hermesConfigPath with the verified current private profile resolves the identical approved endpoint and allows the first metered free request, while product/runtime/persona remain unchanged. Root admits one fresh ordinary s3q02/normal episode under the latest user direction before challenge scenarios. Not a qualification or independent product review.",
+    "expires_at": "2026-10-01T16:05:00.000Z",
+    "requested_limits": {
+      "provider": "nous",
+      "model": "meituan/longcat-2.5-preview:free",
+      "cases": 1,
+      "max_attempts_per_case": 1,
+      "concurrency": 1,
+      "max_turns_per_case": 14,
+      "max_hermes_invocations": 14,
+      "max_upstream_requests": 14,
+      "upstream_host": "inference-api.nousresearch.com",
+      "max_cost_usd": 0,
+      "toolsets": [],
+      "safe_mode": true,
+      "configured_fallbacks": false,
+      "failure_action": "retain; no retry"
+    },
+    "claim": {
+      "id": "s3q02/normal/2026-10-01T15:43:09.749Z/12144",
+      "question": "s3q02",
+      "persona": "normal",
+      "attempt": 1,
+      "max_attempts": 1,
+      "claimed_at": "2026-10-01T15:43:09.749Z",
+      "output_file": "data/benchmarks/lessons/s3q02_normal_2026-10-01T15-43-09-745Z.json",
+      "process_id": 12144
+    }
+  },
+  "runner": {
+    "files_sha256": {
+      "scripts/hermes-lesson.mjs": "71696375ec6670bb60400e77887f9f78bc852f215be79b72a53a66795b9f6022",
+      "scripts/hermes-config.mjs": "b9e49a680fbead137219d2c51c453fc69c0ebfda948d0977f4b517cd2681d212"
+    },
+    "max_turns": 14,
+    "recoverable_503_retries": 3,
+    "serial_lesson": true
+  },
+  "cartridge": {
+    "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+    "sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
+    "cartridge_version": "7.0.0",
+    "concept_count": 5,
+    "observed_behavior_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f"
+  },
+  "preflight": {
+    "passed": true,
+    "calls": [
+      {
+        "name": "maestro_health",
+        "result": {
+          "started_at": "2026-10-01T15:43:09.760Z",
+          "finished_at": "2026-10-01T15:43:09.808Z",
+          "duration_ms": 48,
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:3036/api/health",
+            "body": null
+          },
+          "http_status": 200,
+          "raw_body": "{\"ok\":true,\"cartridges_loaded\":47,\"cartridges_total\":47,\"cartridges_excluded\":[],\"grok_configured\":false,\"deepseek_configured\":false,\"production_tutor_ready\":false,\"cloud_configured\":false,\"provider\":\"ollama\",\"provider_label\":\"Ollama (gemma4:e2b-it-qat)\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_configuration\":{\"provider\":\"ollama\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_profile\":\"local\",\"reasoning_effort\":\"none\"},\"llm_available\":true,\"providerOllamaAvailable\":true,\"local_endpoint_assumed_available\":false,\"tutor_auth_required\":true,\"runtime_contract_sha256\":\"086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab\",\"cartridge_behavior_sha256\":{\"s3q01\":\"ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce\",\"s3q02\":\"5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f\",\"s3q03\":\"1fb7e7afad5284b95f1ba5b5b62690f9a7a208eca059d9a029fc368c65be26b7\",\"s3q04\":\"a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5\",\"s3q05\":\"946ceb83cae805244904b1c9663172444c5b9255b497302738056162586dbcf9\",\"s3q06\":\"7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee\",\"s3q07\":\"6c3f10f4b255a766f7606375f79dec1db1c45d877bd4c3515468d4f6da50a761\",\"s3q08\":\"9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5\",\"s3q09\":\"19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c\",\"s3q10\":\"0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089\",\"s3q11\":\"5a539c2e49e2d2da1fb62c7d38f88d3199deac50d738adeca2a955e7707b6f3c\",\"s3q12\":\"de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d\",\"s3q13\":\"d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6\",\"s3q14\":\"a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb\",\"s3q15\":\"e338557c886f2343034c43578948002032dcf447f4a2c0ce52ae38520996df6d\",\"s3q16\":\"341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27\",\"s3q17\":\"a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86\",\"s3q18\":\"44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c\",\"s3q19\":\"62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a\",\"s3q20\":\"76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0\",\"s4q01\":\"03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e\",\"s4q02\":\"db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c\",\"s4q03\":\"e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c\",\"s4q04\":\"40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc\",\"s4q05\":\"83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619\",\"s4q06\":\"4a36729d74669bd7216ed9c0842eabe9e28d9f0728807ee0dd282e9ea45ba7ec\",\"s4q07\":\"fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8\",\"s4q08\":\"4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646\",\"s4q09\":\"8da7f60d363851c7150ae529393373e7a863ae9c58fd3ee87f7964acad5cf400\",\"s4q10\":\"29357e7e6ed5e47544287a55f903dd6f75bff6eb5e9bfc98e87e523306363020\",\"s4q11\":\"b4434a2e4ba43158a69f2bca4d74d2689be82021bd787bc685b64e986122d2f5\",\"s4q12\":\"1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1\",\"s4q13\":\"be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f\",\"s4q14\":\"c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772\",\"s4q15\":\"247fd6c20e097130eafb6a835968d3deabeb672474ec7be216363ae3c962230d\",\"s4q16\":\"852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a\",\"s4q17\":\"2b9c49704aa80ad3abb93577b06943f22772b7c0af74ba8cb05416b6d6e5b66b\",\"s4q18\":\"9840660e2dcc63143930688c7a0d85e4d2c6709e3f875592ecc8065dfcaa0406\",\"s4q19\":\"8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff\",\"s4q20\":\"bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1\",\"s4q21\":\"f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631\",\"s4q22\":\"06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5\",\"s4q23\":\"985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58\",\"s4q24\":\"9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa\",\"s4q25\":\"5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505\",\"s4q26\":\"4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11\",\"s4q27\":\"fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d\"}}",
+          "json": {
+            "ok": true,
+            "cartridges_loaded": 47,
+            "cartridges_total": 47,
+            "cartridges_excluded": [],
+            "grok_configured": false,
+            "deepseek_configured": false,
+            "production_tutor_ready": false,
+            "cloud_configured": false,
+            "provider": "ollama",
+            "provider_label": "Ollama (gemma4:e2b-it-qat)",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_configuration": {
+              "provider": "ollama",
+              "model": "gemma4:e2b-it-qat",
+              "tutor_profile": "local",
+              "reasoning_effort": "none"
+            },
+            "llm_available": true,
+            "providerOllamaAvailable": true,
+            "local_endpoint_assumed_available": false,
+            "tutor_auth_required": true,
+            "runtime_contract_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+            "cartridge_behavior_sha256": {
+              "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+              "s3q02": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+              "s3q03": "1fb7e7afad5284b95f1ba5b5b62690f9a7a208eca059d9a029fc368c65be26b7",
+              "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+              "s3q05": "946ceb83cae805244904b1c9663172444c5b9255b497302738056162586dbcf9",
+              "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+              "s3q07": "6c3f10f4b255a766f7606375f79dec1db1c45d877bd4c3515468d4f6da50a761",
+              "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+              "s3q09": "19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c",
+              "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+              "s3q11": "5a539c2e49e2d2da1fb62c7d38f88d3199deac50d738adeca2a955e7707b6f3c",
+              "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+              "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+              "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+              "s3q15": "e338557c886f2343034c43578948002032dcf447f4a2c0ce52ae38520996df6d",
+              "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+              "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+              "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+              "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+              "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+              "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+              "s4q02": "db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c",
+              "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+              "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+              "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+              "s4q06": "4a36729d74669bd7216ed9c0842eabe9e28d9f0728807ee0dd282e9ea45ba7ec",
+              "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+              "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+              "s4q09": "8da7f60d363851c7150ae529393373e7a863ae9c58fd3ee87f7964acad5cf400",
+              "s4q10": "29357e7e6ed5e47544287a55f903dd6f75bff6eb5e9bfc98e87e523306363020",
+              "s4q11": "b4434a2e4ba43158a69f2bca4d74d2689be82021bd787bc685b64e986122d2f5",
+              "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+              "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+              "s4q14": "c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772",
+              "s4q15": "247fd6c20e097130eafb6a835968d3deabeb672474ec7be216363ae3c962230d",
+              "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+              "s4q17": "2b9c49704aa80ad3abb93577b06943f22772b7c0af74ba8cb05416b6d6e5b66b",
+              "s4q18": "9840660e2dcc63143930688c7a0d85e4d2c6709e3f875592ecc8065dfcaa0406",
+              "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+              "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+              "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+              "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+              "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+              "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+              "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+              "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+              "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+            }
+          },
+          "parse_error": null,
+          "network_error": null
+        }
+      },
+      {
+        "name": "ollama_tags",
+        "result": {
+          "started_at": "2026-10-01T15:43:09.813Z",
+          "finished_at": "2026-10-01T15:43:09.829Z",
+          "duration_ms": 16,
+          "request": {
+            "method": "GET",
+            "url": "http://127.0.0.1:11434/api/tags",
+            "body": null
+          },
+          "http_status": 200,
+          "raw_body": "{\"models\":[{\"name\":\"gemma4:e2b-it-qat\",\"model\":\"gemma4:e2b-it-qat\",\"modified_at\":\"2026-09-21T07:37:52.6450749-04:00\",\"size\":4336358185,\"digest\":\"07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma4\",\"families\":[\"gemma4\"],\"parameter_size\":\"4.6B\",\"quantization_level\":\"Q4_0\",\"context_length\":131072,\"embedding_length\":1536},\"capabilities\":[\"completion\",\"vision\",\"audio\",\"tools\",\"thinking\"]},{\"name\":\"qwen3.5:4b\",\"model\":\"qwen3.5:4b\",\"modified_at\":\"2026-09-09T09:03:17.9986724-04:00\",\"size\":3389983735,\"digest\":\"2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"qwen35\",\"families\":[\"qwen35\"],\"parameter_size\":\"4.7B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":262144,\"embedding_length\":2560},\"capabilities\":[\"completion\",\"vision\",\"tools\",\"thinking\"]},{\"name\":\"llama3.1:8b\",\"model\":\"llama3.1:8b\",\"modified_at\":\"2026-09-08T19:59:38.2930807-04:00\",\"size\":4920753328,\"digest\":\"46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"llama\",\"families\":[\"llama\"],\"parameter_size\":\"8.0B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":131072,\"embedding_length\":4096},\"capabilities\":[\"completion\",\"tools\"]},{\"name\":\"gemma3n:e2b\",\"model\":\"gemma3n:e2b\",\"modified_at\":\"2026-08-19T18:18:51.3867996-04:00\",\"size\":5621616562,\"digest\":\"719372f8c7deee188821a4dcbaf75efa13a342d7e88a79d4fc2412b24947f6fd\",\"details\":{\"parent_model\":\"\",\"format\":\"gguf\",\"family\":\"gemma3n\",\"families\":[\"gemma3n\"],\"parameter_size\":\"4.5B\",\"quantization_level\":\"Q4_K_M\",\"context_length\":32768,\"embedding_length\":2048},\"capabilities\":[\"completion\"]}]}",
+          "json": {
+            "models": [
+              {
+                "name": "gemma4:e2b-it-qat",
+                "model": "gemma4:e2b-it-qat",
+                "modified_at": "2026-09-21T07:37:52.6450749-04:00",
+                "size": 4336358185,
+                "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "gemma4",
+                  "families": [
+                    "gemma4"
+                  ],
+                  "parameter_size": "4.6B",
+                  "quantization_level": "Q4_0",
+                  "context_length": 131072,
+                  "embedding_length": 1536
+                },
+                "capabilities": [
+                  "completion",
+                  "vision",
+                  "audio",
+                  "tools",
+                  "thinking"
+                ]
+              },
+              {
+                "name": "qwen3.5:4b",
+                "model": "qwen3.5:4b",
+                "modified_at": "2026-09-09T09:03:17.9986724-04:00",
+                "size": 3389983735,
+                "digest": "2a654d98e6fba55d452b7043684e9b57a947e393bbffa62485a7aac05ee4eefd",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "qwen35",
+                  "families": [
+                    "qwen35"
+                  ],
+                  "parameter_size": "4.7B",
+                  "quantization_level": "Q4_K_M",
+                  "context_length": 262144,
+                  "embedding_length": 2560
+                },
+                "capabilities": [
+                  "completion",
+                  "vision",
+                  "tools",
+                  "thinking"
+                ]
+              },
+              {
+                "name": "llama3.1:8b",
+                "model": "llama3.1:8b",
+                "modified_at": "2026-09-08T19:59:38.2930807-04:00",
+                "size": 4920753328,
+                "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "llama",
+                  "families": [
+                    "llama"
+                  ],
+                  "parameter_size": "8.0B",
+                  "quantization_level": "Q4_K_M",
+                  "context_length": 131072,
+                  "embedding_length": 4096
+                },
+                "capabilities": [
+                  "completion",
+                  "tools"
+                ]
+              },
+              {
+                "name": "gemma3n:e2b",
+                "model": "gemma3n:e2b",
+                "modified_at": "2026-08-19T18:18:51.3867996-04:00",
+                "size": 5621616562,
+                "digest": "719372f8c7deee188821a4dcbaf75efa13a342d7e88a79d4fc2412b24947f6fd",
+                "details": {
+                  "parent_model": "",
+                  "format": "gguf",
+                  "family": "gemma3n",
+                  "families": [
+                    "gemma3n"
+                  ],
+                  "parameter_size": "4.5B",
+                  "quantization_level": "Q4_K_M",
+                  "context_length": 32768,
+                  "embedding_length": 2048
+                },
+                "capabilities": [
+                  "completion"
+                ]
+              }
+            ]
+          },
+          "parse_error": null,
+          "network_error": null
+        }
+      }
+    ],
+    "failure_reasons": [],
+    "attestation_level": "full_configuration"
+  },
+  "start": {
+    "attempt": {
+      "started_at": "2026-10-01T15:43:09.834Z",
+      "finished_at": "2026-10-01T15:43:09.875Z",
+      "duration_ms": 41,
+      "request": {
+        "method": "POST",
+        "url": "http://127.0.0.1:3036/api/start",
+        "body": {
+          "cartridge_id": "s3q02",
+          "session_id": "hermes-s3q02-normal-1790869389754",
+          "resume": false
+        }
+      },
+      "http_status": 200,
+      "raw_body": "{\"response\":\"We are looking for an equivalent polynomial.\\n\\nWhat mathematical work have you tried so far?\",\"progress_label\":\"Step 1/5: Expands first square\",\"input_affordances\":[{\"id\":\"stuck\",\"label\":\"I'm stuck\",\"payload\":\"I'm stuck\"},{\"id\":\"guided\",\"label\":\"Step by step\",\"payload\":\"Step by step\"},{\"id\":\"hint\",\"label\":\"Hint\",\"payload\":\"Hint\"}],\"lit_count\":0,\"total_concepts\":5,\"all_lit\":false,\"session_complete\":false,\"resumed\":false,\"resumed_from_snapshot\":false,\"diagram\":null,\"diagram_visible\":false,\"concept_tag\":\"Algebraic expressions — Polynomial expansion\",\"study_tip\":\"When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.\",\"formulas\":null,\"problem_text\":\"Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\\n\\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\\nD) 144x⁴ − 264x³ + 169x² + 44x + 4\",\"active_step_id\":\"expands_first_square\",\"kind\":\"opening\",\"meta\":{\"locale\":\"en\",\"tutor_profile\":\"local\",\"tutor_provider\":\"ollama\",\"tutor_provider_required\":\"ollama\",\"tutor_configuration\":{\"provider\":\"ollama\",\"model\":\"gemma4:e2b-it-qat\",\"tutor_profile\":\"local\",\"reasoning_effort\":\"none\"},\"degraded\":false,\"orchestrator\":\"phase\"},\"concept_states\":{\"expands_first_square\":\"BLOCKED\",\"expands_second_square\":\"BLOCKED\",\"collects_like_terms\":\"BLOCKED\",\"identifies_answer\":\"UNLIT\",\"multiplies_binomials\":\"BLOCKED\"},\"analytics\":{\"tutor_debrief\":{\"demonstrated\":[],\"graph_progress\":[],\"solution_completion\":null,\"verified_solution_results\":[],\"support\":[],\"observed_math_errors\":[],\"unassessed\":[{\"concept_id\":\"expands_first_square\",\"description\":\"Specific method not recorded: states the expanded value of (4x − 1)²\",\"reason\":\"method_evidence_not_recorded\"},{\"concept_id\":\"expands_second_square\",\"description\":\"Specific method not recorded: states the expanded value of (3x − 2)²\",\"reason\":\"method_evidence_not_recorded\"},{\"concept_id\":\"collects_like_terms\",\"description\":\"Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression\",\"reason\":\"method_evidence_not_recorded\"},{\"concept_id\":\"identifies_answer\",\"description\":\"Specific method not recorded: selects the original choice matching the verified expanded polynomial\",\"reason\":\"method_evidence_not_recorded\"},{\"concept_id\":\"multiplies_binomials\",\"description\":\"Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded\",\"reason\":\"method_evidence_not_recorded\"}],\"unresolved_support\":[],\"follow_up\":[{\"concept_id\":\"expands_first_square\",\"description\":\"states the expanded value of (4x − 1)²\",\"reason\":\"not_assessed_in_this_lesson\"},{\"concept_id\":\"expands_second_square\",\"description\":\"states the expanded value of (3x − 2)²\",\"reason\":\"not_assessed_in_this_lesson\"}],\"interpretation_uncertainty_count\":0,\"coverage\":\"recorded_events_only_not_causal_or_exhaustive\"},\"started_at\":\"2026-10-01T15:43:09.856Z\",\"elapsed_seconds\":0,\"mastery\":{\"evidence_scope\":\"recorded_progress_not_verified_conceptual_understanding\",\"lit\":0,\"total\":5,\"percent\":0,\"completed\":false,\"completion_turn\":null,\"active_concept_id\":\"expands_first_square\",\"active_concept_description\":\"states the expanded value of (4x − 1)²\",\"pending_evidence_count\":0,\"last_concept_delta\":0},\"turns\":{\"student\":0,\"productive\":0,\"idle\":0,\"idle_ratio\":0,\"current_idle_streak\":0,\"max_idle_streak\":0,\"turns_per_lit_concept\":null},\"modes\":{\"current\":null,\"counts\":{}},\"interventions\":{\"misconceptions\":0,\"tutor_uncertainty\":0,\"tutor_uncertainty_streak\":0,\"scaffolds\":0,\"scaffold_max_tier\":0,\"engagement_triggers\":0},\"quality\":{\"concepts_per_turn\":null,\"tutor_question_ratio\":null,\"desync_events\":0,\"leakage_redactions\":0,\"idle_ratio_status\":\"pass\",\"max_idle_streak_status\":\"pass\"},\"usage_totals\":{\"prompt_tokens\":0,\"completion_tokens\":0,\"total_tokens\":0},\"last_turn_flags\":{\"desync\":false,\"scaffold_level\":null}},\"coherence\":{\"pre_active_step_id\":\"expands_first_square\",\"post_active_step_id\":\"expands_first_square\",\"coached_step_id\":\"expands_first_square\",\"progress_reply_aligned\":true,\"reply_step_aligned\":true},\"usage\":null}",
+      "json": {
+        "response": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "resumed": false,
+        "resumed_from_snapshot": false,
+        "diagram": null,
+        "diagram_visible": false,
+        "concept_tag": "Algebraic expressions — Polynomial expansion",
+        "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+        "formulas": null,
+        "problem_text": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4",
+        "active_step_id": "expands_first_square",
+        "kind": "opening",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "expands_first_square": "BLOCKED",
+          "expands_second_square": "BLOCKED",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [],
+            "follow_up": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-01T15:43:09.856Z",
+          "elapsed_seconds": 0,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 0,
+            "total": 5,
+            "percent": 0,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "expands_first_square",
+            "active_concept_description": "states the expanded value of (4x − 1)²",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 0,
+            "productive": 0,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": null
+          },
+          "modes": {
+            "current": null,
+            "counts": {}
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": null,
+            "tutor_question_ratio": null,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "coherence": {
+          "pre_active_step_id": "expands_first_square",
+          "post_active_step_id": "expands_first_square",
+          "coached_step_id": "expands_first_square",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true
+        },
+        "usage": null
+      },
+      "parse_error": null,
+      "network_error": null
+    },
+    "public_view": {
+      "problem_text": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4",
+      "diagram": null,
+      "diagram_visible": false,
+      "formulas": null,
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ]
+    }
+  },
+  "session_id": "hermes-s3q02-normal-1790869389754",
+  "state": {
+    "lit_count": 0,
+    "total_concepts": 5,
+    "all_lit": false,
+    "session_complete": false,
+    "concept_states": {
+      "expands_first_square": "BLOCKED",
+      "expands_second_square": "BLOCKED",
+      "collects_like_terms": "BLOCKED",
+      "identifies_answer": "UNLIT",
+      "multiplies_binomials": "BLOCKED"
+    },
+    "active_step_id": "expands_first_square"
+  },
+  "messages": [
+    {
+      "sequence": 1,
+      "role": "tutor",
+      "kind": "opening",
+      "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?",
+      "source": "/api/start",
+      "at": "2026-10-01T15:43:09.875Z"
+    }
+  ],
+  "turns": [
+    {
+      "n": 1,
+      "status": "simulator_failure",
+      "started_at": "2026-10-01T15:43:09.883Z",
+      "finished_at": "2026-10-01T15:43:09.973Z",
+      "duration_ms": 90,
+      "learner_prompt_sha256": "ce4c824a8caae41cdc0ffa11def275c792f740d44b83580fefc4d28111c813f5",
+      "learner_generation": {
+        "ok": false,
+        "transport": "nous_metered_api_key",
+        "command": null,
+        "started_at": "2026-10-01T15:43:09.890Z",
+        "finished_at": "2026-10-01T15:43:09.970Z",
+        "duration_ms": 80,
+        "exit_status": null,
+        "signal": null,
+        "raw_stdout": "",
+        "raw_stderr": "",
+        "text": "",
+        "error": "Error: Nous API request returned HTTP 502",
+        "request_meter": {
+          "upstream_host": "inference-api.nousresearch.com",
+          "model": "meituan/longcat-2.5-preview:free",
+          "max_upstream_requests": 1,
+          "local_completion_requests_seen": 1,
+          "upstream_requests_started": 1,
+          "blocked_local_retries": 0,
+          "rejected_invalid_requests": 0,
+          "upstream_http_statuses": [],
+          "upstream_outcome_unknown": 1
+        },
+        "provider_http_status": 502,
+        "provider_model": null,
+        "provider_usage": null
+      },
+      "submitted_message": null,
+      "chat_attempts": [],
+      "state_before": {
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "expands_first_square": "BLOCKED",
+          "expands_second_square": "BLOCKED",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "active_step_id": "expands_first_square"
+      },
+      "state_after": {
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "concept_states": {
+          "expands_first_square": "BLOCKED",
+          "expands_second_square": "BLOCKED",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "active_step_id": "expands_first_square"
+      },
+      "tutor_response": null
+    }
+  ],
+  "errors": [
+    {
+      "turn": 1,
+      "stage": "learner_generation",
+      "error": "Error: Nous API request returned HTTP 502"
+    }
+  ],
+  "checkpoint": {
+    "sequence": 11,
+    "stage": "finished:incomplete_with_errors",
+    "at": "2026-10-01T15:43:09.973Z"
+  },
+  "active_external_call": null,
+  "turn_count": 1,
+  "concepts_lit": 0,
+  "completed": false
+}
