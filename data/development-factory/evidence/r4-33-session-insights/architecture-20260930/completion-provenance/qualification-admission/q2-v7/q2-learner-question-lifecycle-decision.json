@@ -1,0 +1,77 @@
+{
+  "task_id": "R4-Q2-LEARNER-QUESTION-LIFECYCLE",
+  "created_utc": "2026-10-01T18:47:54Z",
+  "state": "BASELINE_DELIVERY_FAILURE_REPRODUCED_DISTINCT_IMPLEMENTATION_ADMITTED",
+  "requirement": "Retain the learner's original unanswered question independently of current mathematics and subsequent assistance across actual teaching delivery, truthful Tutor status and private save/reopen; demonstrate ordinary Q2 before expansion.",
+  "baseline": {
+    "commit": "b512392efa1c79f9b9827a3167d7cd6709e3a365",
+    "product_source": "c84cf384e757a44540b6b33f265be5344fbddb98",
+    "actual_tested_runtime": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+    "clean_before_work": true
+  },
+  "observed_failure": "The retained session has an unanswered question, but the engine uses an empty rejected/unavailable-reply queue to clear its status. Classification/graph progress then drives unrelated teaching. No durable original question identity is persisted separately from trimmed history and tutor assistance.",
+  "causal_hypothesis": "An explicit learner-question lifecycle recorded at the classifier-admitted originating turn, retained privately, and projected to existing pending status will preserve original identity through delivered assistance, productive continuations, graph advancement and restart. Current mathematical assessment remains separate and occurs before teaching consumes progress.",
+  "distinct_from_closed_strategy": "Create and retain question identity at its learner origin; never reconstruct it from teaching_support events or merge original text into current mathematical guard input. The two failed shared-context injection patches remain reverted and CLOSED.",
+  "smallest_admitted_boundaries": [
+    "lib/session-analytics.js owns lifecycle mutations and compatibility pending projection, with content-free learner-origin event",
+    "lib/session-orchestrator.js admits/resolves under existing classifier and confirmation policy and uses live question for teaching independently of current move",
+    "lib/tutor-prompt.js actually consumes teaching question and existing connected booklet references",
+    "server.js persists/restores original question text only in private resume_state; all public snapshot/export consumers omit it",
+    "Existing post-evaluation pedagogy and finalization use current assessment, while mathematical/claim/leakage guards receive only current learner message"
+  ],
+  "implementation_owner": "/root/q2_normal_pilot_owner (Luna)",
+  "independent_design_review": {
+    "reviewer": "/root/q2_shared_teaching_boundary_review",
+    "model": "GPT-6.1 Sol",
+    "verdict": "ADMIT distinct bounded lifecycle design; no source patch or teaching success admitted",
+    "verified_baseline": "b512392efa1c79f9b9827a3167d7cd6709e3a365",
+    "condition": "Executable actual runChatTurn/final-delivery gate before implementation; unchanged resolution/completion/assessment and privacy; legacy missing identity remains unknown"
+  },
+  "stopping_check": [
+    "Classifier-admitted learner question keeps original identity after help, plain productive continuation and graph-advancing work through actual runChatTurn/final delivery",
+    "Current progress/attempt context reflects completed assessment; old question maths cannot grant current credit or disclosure",
+    "Additional assistance and history trimming cannot replace or remove original question identity; private save/reopen retains it and public exports omit text",
+    "Real prepareVisibleReply works with/without question; generated/recovery prompts actually contain teaching question while math guards retain current message",
+    "Valid, contradicted, unknown, planned and quoted current-claim controls preserve baseline semantics",
+    "Existing legitimate resolution, lingering doubt, new question and ambiguous multiple-question cases preserve truthful pending state without mandatory reflection",
+    "Independent concrete-source review before live normal-lesson admission; source/test passes do not qualify teaching"
+  ],
+  "resource_limit": {
+    "baseline_gate_minutes": 15,
+    "production_edit_before_executable_baseline": false,
+    "implementation_attempts": 1,
+    "implementation_cap_minutes": 25,
+    "provider_inference_before_live_admission": 0,
+    "additional_spending": 0,
+    "two_failed_repairs_close_strategy_across_names": true
+  },
+  "preserved": "Working evaluator, runner, source cartridge, fixed model/settings/grading, accepted scoped persistence, frozen candidates, canonical624dirtyentries, installed snapshot, all retained failures",
+  "scope_exclusions": "No question-ID/answer/phrase matching, numeric fields, method enumeration, intent parser, framework/factory/launcher redesign, bank migration, model campaign or acceptance weakening",
+  "legacy_behavior": "Older pending snapshots without an original private question remain pending/unknown. Do not infer original identity from support events or claim stronger restoration retrospectively.",
+  "external_dependency": "Exact Nous synthetic transfer approval remains pending after two auto-review rejections. User PROCEED admits the bounded repair; it does not bypass that rejection. No external inference until permission and exact candidate admission.",
+  "measured_account_snapshot": {
+    "observed_utc": "2026-10-01T18:47:54Z",
+    "ordinary_usage_allowed": true,
+    "account_used_percent": 2,
+    "window_minutes": 10080,
+    "credit_balance": "0",
+    "reset_credits": 0,
+    "task_token_cost": null
+  },
+  "baseline_delivery_gate": {
+    "result_artifact": "q2-concern-lifecycle-baseline-result.json",
+    "result_sha256": "b1c77603e94a5110568d20b2b5e456729f692c10903cfee84b57d4f07418214e",
+    "script_artifact": "q2-concern-lifecycle-baseline-check.mjs",
+    "script_sha256": "b553004298b67aae104b1a2f3be9fc0095538d35aacc24aaae65c9feecb1bd70",
+    "verdict": "PASS reproducible delivery defect; product behavior FAIL",
+    "observed": "Fresh classifier-admitted turn1 question emits support; turn2 valid work advances graph but pending becomes false without resolution. Legacy pending and no-concern/explicit resolution controls are separately retained.",
+    "controlled_provider_requests": 10,
+    "all_requests_intercepted": true,
+    "simulated_model_identifier": "deepseek-v4-flash",
+    "real_model_inference": 0,
+    "owned_server_pid": 5336,
+    "owned_server_stopped": true,
+    "limitations": "Actual HTTP/runChatTurn/final-delivery source evidence under fixed fake provider; not a live lesson or pinned tutor qualification."
+  },
+  "next_observable_result": "Correction passes the same actual delivery sequence and mathematical/privacy/persistence controls, then independent concrete review and an ordinary actual lesson after exact access admission"
+}
