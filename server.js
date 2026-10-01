@@ -934,7 +934,7 @@ function restoreAnalyticsFromSnapshot(snapshot = {}) {
 async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
   let snapshot;
   try {
-    snapshot = await readInsightSnapshot(sessionId, cartridgeId);
+    snapshot = await readInsightSnapshot(sessionId, cartridgeId, { includeResumeState: true });
   } catch (err) {
     if (err.code === 'ENOENT') return null;
     throw err;
@@ -948,7 +948,16 @@ async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
   session.analytics = restoreAnalyticsFromSnapshot(snapshot);
   session.studentId = snapshot.student_id || session.studentId;
   session.studentLabel = snapshot.student_label || session.studentLabel;
-  session.history = [];
+  const resumeState = snapshot.resume_state && typeof snapshot.resume_state === 'object'
+    ? snapshot.resume_state : {};
+  session.history = Array.isArray(resumeState.history)
+    ? resumeState.history.map(entry => entry && typeof entry === 'object' ? { ...entry } : entry)
+    : [];
+  session.pendingConceptEvidence = resumeState.pendingConceptEvidence
+    && typeof resumeState.pendingConceptEvidence === 'object'
+    && !Array.isArray(resumeState.pendingConceptEvidence)
+    ? { ...resumeState.pendingConceptEvidence }
+    : {};
   session.solutionCompletion = snapshot.solution_completion || null;
   session.solutionCompletionProvenance = snapshot.solution_completion?.provenance || null;
   session.openConcernPending = snapshot.open_concern_pending === true;
@@ -983,9 +992,12 @@ async function writeInsightSnapshot(snapshot) {
   return finalPath;
 }
 
-async function readInsightSnapshot(sessionId, cartridgeId) {
+async function readInsightSnapshot(sessionId, cartridgeId, { includeResumeState = false } = {}) {
   const raw = await readFile(insightSnapshotPath(sessionId, cartridgeId), 'utf-8');
-  return JSON.parse(raw);
+  const snapshot = JSON.parse(raw);
+  if (includeResumeState) return snapshot;
+  const { resume_state, ...publicSnapshot } = snapshot;
+  return publicSnapshot;
 }
 
 function summarizeInsightSnapshot(snapshot) {
@@ -1022,7 +1034,7 @@ async function loadInsightSnapshots({ studentId = '', cartridgeId = '', limit = 
     if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
     try {
       const raw = await readFile(join(SESSION_INSIGHT_DIR, entry.name), 'utf-8');
-      const snapshot = JSON.parse(raw);
+      const { resume_state, ...snapshot } = JSON.parse(raw);
       if (studentId && snapshot.student_id !== studentId) continue;
       if (cartridgeId && snapshot.cartridge_id !== cartridgeId) continue;
       snapshots.push(snapshot);
@@ -1049,6 +1061,10 @@ async function persistSessionInsightSnapshot(session, cart, locale, sessionId, c
     cartridgeId,
     source,
   });
+  snapshot.resume_state = {
+    history: Array.isArray(session.history) ? session.history : [],
+    pendingConceptEvidence: ensurePendingConceptEvidence(session),
+  };
   try {
     const filePath = await writeInsightSnapshot(snapshot);
     session.insightSnapshotStatus = snapshot.session_complete ? 'saved' : 'in_progress';
@@ -2817,6 +2833,9 @@ app.post('/api/start', async (req, res) => {
     session_complete: isLessonComplete(cart, session),
     resumed,
     resumed_from_snapshot: resumedFromSnapshot,
+    ...(resumed ? {
+      history: session.history.map(({ role, content }) => ({ role, content })),
+    } : {}),
     diagram: diagram.value,
     diagram_visible: cart.diagram_visible ?? true,
     concept_tag: r(cart.concept_tag),

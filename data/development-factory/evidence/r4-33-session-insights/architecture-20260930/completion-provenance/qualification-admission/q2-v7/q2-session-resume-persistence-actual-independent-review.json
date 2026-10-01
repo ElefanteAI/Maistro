@@ -1,0 +1,57 @@
+{
+  "schema": "maestro.q2-session-resume-persistence-actual-independent-review.v1",
+  "verdict": "PASS_ACTUAL_SESSION_PERSISTENCE_CONTINUITY",
+  "runtime_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+  "session_id": "q2-persistence-actual-20261001",
+  "reviewed": [
+    "q2-persistence-actual-result.json",
+    "q2-persistence-actual-health.json",
+    "q2-persistence-owned-restart.json",
+    "q2-persistence-private-before.json and private-after.json",
+    "q2-persistence-tutor-before.json and tutor-after.json",
+    "q2-persistence-student-reopened.dom.txt and PNG",
+    "q2-persistence-tutor-reopened.dom.txt and PNG"
+  ],
+  "independent_comparisons": {
+    "private_history_exact": true,
+    "private_pending_map_exact": true,
+    "public_tutor_debrief_exact": true,
+    "public_events_exact": true,
+    "session_identity": true,
+    "cartridge_identity": true,
+    "concern_state": true,
+    "concept_states": true,
+    "mastery_summary": true,
+    "complete_state": true,
+    "completed_timestamp": true,
+    "no_private_resume_state_in_exports": true
+  },
+  "observed": {
+    "pending_before": 1,
+    "pending_after": 1,
+    "history": "Ordered original intro, learner message and Tutor reply retained with private answerTask/teachingTask metadata",
+    "concern_open": true,
+    "session_complete": false,
+    "completed_at": null,
+    "visible_dom": "Both reopened Student and Tutor DOM contain the original conversation plus the existing resume notice",
+    "tutor_screenshot": "Original learner message and reply visibly restored",
+    "student_screenshot": "Captured top narrow question column; chat is not shown in that image, so Student DOM restoration is proved but this screenshot alone is not proof of visible Student chat",
+    "usage": {
+      "prompt": 3632,
+      "completion": 93,
+      "total": 3725
+    },
+    "actual_chat_calls": 1,
+    "external_learner_calls": 0,
+    "latency": "Not measured"
+  },
+  "visual_followup": "If a literal visible Student-chat screenshot is required, capture after scrolling to the restored chat; no generation or replay is needed.",
+  "scope_limits": [
+    "This is an actual incomplete-session persistence result, not completed-solution provenance qualification or a full lesson PASS.",
+    "Known teaching FAIL remains: unsupported alternative-method speed comparison and missing booklet rationale. Successful storage cannot certify the explanation.",
+    "All12persona lessons remain unexecuted and0/96qualified.",
+    "Public privacy findings are from affected before/after exports plus prior narrow source review; no broad security audit is claimed."
+  ],
+  "decision": "Retain this scoped persistence improvement and exact evidence; proceed only to separately admitted composition source review/actual teaching gate, without relabeling the failed reply or running an unchanged retry.",
+  "review_resources": "0provider calls,0tests,0code/fixture edits; exact saved-evidence comparison only."
+}

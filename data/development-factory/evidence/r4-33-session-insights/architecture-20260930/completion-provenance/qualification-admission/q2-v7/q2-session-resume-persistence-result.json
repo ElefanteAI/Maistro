@@ -1,0 +1,43 @@
+{
+  "task": "Q2 session-resume persistence correction",
+  "requirement": "Persist and restore ordered session history and pending concept evidence across a real process restart, while keeping Tutor exports/reports/analytics transcript-free and returning only role/content history to the Student UI.",
+  "observed_defect": {
+    "pending_evidence": "The persisted insight snapshot retained only a pending-evidence count; resume initialized the evidence map empty.",
+    "transcript": "The insight snapshot omitted ordered session history; resume reset history to empty and /api/start returned only its generic resume introduction."
+  },
+  "hypothesis": "A private resume_state stored alongside the existing insight snapshot, restored only by internal resume, plus role/content-only Student hydration, corrects both losses without changing analytics or report/export contracts.",
+  "source_identity": {
+    "base_commit": "d68e587809caa0b09525659b69b8b52887ac82bf",
+    "worktree": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+    "provider_calls": 0
+  },
+  "changed_paths": [
+    "server.js",
+    "lib/student-api.js",
+    "public/index.html"
+  ],
+  "checks": {
+    "student_api_contract": "PASS — STUDENT API CONTRACT: GREEN",
+    "server_syntax": "PASS — node --check server.js",
+    "isolated_real_server_restart_check": {
+      "result": "PASS",
+      "wall_seconds": 5.967,
+      "assertions": [
+        "Fresh start returns no resume history.",
+        "Across server process restart, ordered role/content history and pending evidence count 1 restore.",
+        "Student history omits answerTask/teachingTask metadata.",
+        "Private answerTask/teachingTask metadata survives internal resume and subsequent snapshot write.",
+        "Authenticated export and report omit resume_state and transcript; tutor session list omits private turn metadata.",
+        "Legacy snapshot without resume_state resumes with empty history/evidence and no fabricated transcript."
+      ],
+      "limitation": "Isolated real-server restart exercised using a fixture resume_state; this is not an actual learner-session acceptance claim."
+    },
+    "diff_check": "PASS — git diff --check clean after normalizing line endings on the new public/index.html block."
+  },
+  "resources": {
+    "provider_calls": 0,
+    "integration_runtime_seconds": 5.967,
+    "measured_scope": "Focused contract and restart checks only; no broader suite run."
+  },
+  "status": "focused implementation checks passed; not a product acceptance claim"
+}

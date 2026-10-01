@@ -1,0 +1,37 @@
+{
+  "schema": "maestro.q2-session-resume-persistence-independent-admission.v1",
+  "verdict": "ADMIT_ONE_ACTUAL_RESUME_CONTINUITY_JOURNEY",
+  "scope": "Persistence continuity only. Known teaching failure remains rejected; no challenger or teaching acceptance is authorized by this receipt.",
+  "runtime_sha256": "086f36c3b9933c13a4f605e4fae77104ed13a2589103f688ca68141d343aa9ab",
+  "verified_source_hashes": {
+    "server": "4246500e3c70456570e4af52edb349f07a5645eb5fdf651cc4a92e78e14ff637",
+    "student_api": "60422e91d26771e15d56595391fa887b77753567647a523cfebf44bb1cbddf8e",
+    "ui": "d9b4c6955e875633d1426e32412ef37b4678bb88e5e36b91cff127d63f249872"
+  },
+  "reviewed": [
+    "Frozen three-file diff",
+    "Affected server read/write/export/report/list/roster/topics paths",
+    "q2-session-resume-persistence-check.mjs",
+    "q2-session-resume-persistence-result.json"
+  ],
+  "source_findings": [
+    "Private resume_state is attached only for local persistence; internal resume alone passes includeResumeState:true. Public snapshot/report default reads strip it. Snapshot-list loading also strips it before summary/roster/topic consumers. Live export rebuilds the existing transcript-free insight object.",
+    "Student start returns role/content only; Student response shaping repeats the role/type allowlist and excludes all internal turn/task/source metadata.",
+    "Full internal history entries are restored before subsequent snapshot writes, preserving private metadata. Pending evidence map is restored, while existing solution completion/provenance acceptance rules remain unchanged.",
+    "UI appends ordered historical user/assistant content before the existing resume notice. Legacy snapshots without resume_state yield empty history/evidence rather than invented content."
+  ],
+  "owner_evidence": "Focused Student API/syntax checks and isolated real-server fixture restart PASS in5.967s,0provider calls. Not an actual learner-session acceptance claim; reviewer did not rerun tests.",
+  "actual_gate": [
+    "Create one fresh actual retained-input session on the exact frozen runtime with unchanged Tutor settings; preserve before-restart Student/Tutor evidence and actual usage.",
+    "Restart only the identified owned service, reopen the same legitimate session through the UI, and compare visible role/content ordering, pending evidence continuity, same-session events/progress/usage/concern/completion truth and private metadata retention.",
+    "Authenticated export/report/list responses must remain free of resume_state/transcript/private task metadata; Student hydration must expose only role/content.",
+    "Any continuity/privacy failure stops and retains exact before/after evidence. No automatic additional generation or retry. Teaching response is independently known failing and does not become accepted because persistence passes."
+  ],
+  "limits": [
+    "Existing legacy snapshots cannot recover history/evidence never stored; the fallback is honest.",
+    "Trusted server-written resume entries are assumed well formed; no broad security audit or corruption-repair scope is claimed.",
+    "Completed solution provenance restoration is unchanged by this diff; full completed actual journey remains unverified."
+  ],
+  "state": "Source admission only;Q2teaching/all12personas/fullcompletedjourney remain outstanding;0/96qualified.",
+  "review_resources": "0provider calls,0tests,0source/fixture edits; targeted read-only review plus this receipt."
+}

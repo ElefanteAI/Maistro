@@ -5365,6 +5365,13 @@
         if (options.recycledFromPrevious) {
           appendMessage('tip', t('main_panel.session_recycled_notice'));
         }
+        if (Array.isArray(intro.history)) {
+          for (const message of intro.history) {
+            if (message?.role === 'user' || message?.role === 'assistant') {
+              if (typeof message.content === 'string') appendMessage(message.role, message.content);
+            }
+          }
+        }
         appendMessage('assistant', intro.response);
         try { localStorage.setItem('maestro.welcome_seen', 'true'); } catch (_err) {}
         renderActivityLibrary();
