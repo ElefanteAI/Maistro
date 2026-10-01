@@ -1,0 +1,173 @@
+{
+  "schema": "q2-credit-origin-attempt2-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "baseline": "210bb58",
+  "decision": "REJECT_FULL_SOURCE_TO_VISIBLE_TUTOR_ADMISSION",
+  "bounded_origin_transport": "PASS_ON_DEMONSTRATED_CONTROLS",
+  "reason": "New unverified-origin projection is preserved through the backend but existing visible Tutor consumers interpret it as no earlier help recorded. That does not preserve the same unknown chronology in the required consumer.",
+  "frozen_source_hashes": {
+    "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+    "lib/concept-evaluator.js": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a",
+    "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77"
+  },
+  "source_integrity": "Hashes independently computed at entry, before/after each of 17 deterministic controls, before/after actual UI branch execution and at final source read. No source drift observed. The prior attempt syntax/freeze violation is not repeated.",
+  "blocking_finding": {
+    "path": "public/index.html:5619-5626,5934-5942; data/i18n/ui/en.json:tutor_lens.debrief_graph_progress_without_support",
+    "status": "REPRODUCED_EXACT_EXISTING_CONSUMER",
+    "finding": "Both graph detail consumers choose after-support wording only for progress_after_logged_support; all other states select no-earlier-help wording. Thus progress_origin_unverified is rendered as a factual absence of preceding help. Evidence is not hidden and method is not certified, but unknown support chronology is replaced by a known-negative statement.",
+    "backend_control": {
+      "graph": {
+        "concept_id": "a",
+        "turn": null,
+        "source_turn": null,
+        "application_turn": 4,
+        "support_status": "progress_origin_unverified"
+      },
+      "support": {
+        "turn": 1,
+        "source_id": "sample.help",
+        "subsequent_evidence_turn": null
+      }
+    },
+    "reproducer": "Read public/index.html lines5619-5626 unchanged; execute its exact forEach block via new Function('debrief','t','lines',snippet) using actual data/i18n/ui/en.json labels and the backend graph entry. Translation resolver substitutes the existing strings; no browser/model/source edits.",
+    "rendered": "Recorded progress toward Known concept (turn not recorded): no earlier help recorded. The specific method is not confirmed.",
+    "consequence": "Visible Tutor does not faithfully retain origin-unverified interpretation even though the backend and saved/reopened JSON do. No UI correction or broadened plan is proposed by reviewer."
+  },
+  "independent_controls": [
+    {
+      "name": "future_history999",
+      "status": "PASS",
+      "result": "Mathematical credit remains LIT; event application2 has no source_turn; Tutor turn/source null, application2, progress_origin_unverified."
+    },
+    {
+      "name": "history_known1",
+      "status": "PASS",
+      "result": "History source1 carried to credit at application2 and Tutor source1/application2."
+    },
+    {
+      "name": "legacy_no_stamp",
+      "status": "PASS",
+      "result": "Credit preserved; source unknown."
+    },
+    {
+      "name": "malformed_string_turn",
+      "status": "PASS",
+      "result": "String origin remains unknown."
+    },
+    {
+      "name": "malformed_zero_turn",
+      "status": "PASS",
+      "result": "Zero origin remains unknown."
+    },
+    {
+      "name": "teacher_history_never_origin",
+      "status": "PASS",
+      "result": "Assistant history produces no learner credit/event."
+    },
+    {
+      "name": "current_plus_history_composite",
+      "status": "PASS",
+      "result": "width=2 at turn1 plus current height=3 yields quantity_components credit with unknown source/application2; rejected attempt1 source2 no longer appears."
+    },
+    {
+      "name": "history_only_composite",
+      "status": "PASS",
+      "result": "History components across turns1/2 yield credit source unknown/application3."
+    },
+    {
+      "name": "current_single_origin",
+      "status": "PASS",
+      "result": "Current width=2;height=3 yields source1/application1."
+    },
+    {
+      "name": "persisted_future",
+      "status": "PASS",
+      "result": "Malformed persisted source999/application2 projects source unknown."
+    },
+    {
+      "name": "persisted_legacy",
+      "status": "PASS",
+      "result": "Persisted credit with absent source projects source unknown."
+    },
+    {
+      "name": "persisted_string",
+      "status": "PASS",
+      "result": "Persisted string source projects source unknown."
+    },
+    {
+      "name": "persisted_invalid_application",
+      "status": "PASS",
+      "result": "String application turn makes source unknown; raw application metadata retained, never used as verified chronology."
+    },
+    {
+      "name": "same_source_turn_support_not_causal",
+      "status": "PASS",
+      "result": "Help1/source1/application4 is not prior support; subsequent evidence null."
+    },
+    {
+      "name": "earlier_support_precedes_source",
+      "status": "PASS",
+      "result": "Help1/source2/application4 yields after logged support and subsequent evidence2/application4."
+    },
+    {
+      "name": "unknown_source_no_causal_support",
+      "status": "PASS",
+      "result": "Help1 with unknown source/application4 remains progress_origin_unverified; subsequent evidence null."
+    },
+    {
+      "name": "opening_known_plus_unknown",
+      "status": "PASS",
+      "result": "Known child source3 legitimately supplies any-child orientation credit source3/application5. Unknown child remains unbound; credit algorithm unchanged."
+    }
+  ],
+  "owning_source_findings": [
+    {
+      "path": "lib/turn-bundle.js:141-158",
+      "finding": "New private learner history stamp uses completed analytics turn after single finalizer recordSessionTurn; matches prior nextSessionTurn assessment. Assistant entries are not origin-stamped."
+    },
+    {
+      "path": "lib/concept-evaluator.js:515,605,812",
+      "finding": "History origins are positive integers bounded by recorded learner count; known direct evidence carried; quantity_components are explicitly excluded from single-origin binding."
+    },
+    {
+      "path": "lib/concept-evaluator.js:224-237,465-493,529-559",
+      "finding": "Pending origin is invocation-local and unbound later/legacy pending remains unknown. Historical cascade only assigns a unique known origin when all relevant evidence origins are known and equal; broader cascade runtime matrix was not independently run."
+    },
+    {
+      "path": "lib/session-analytics.js:377-394,423-424,639",
+      "finding": "Tutor graph actually consumes temporally valid source origin, exposes application separately, uses source for support/subsequent evidence, and sanitizer retains the metadata."
+    }
+  ],
+  "recorded_actual_http_restart": {
+    "artifact": "q2-credit-origin-attempt2-result.json",
+    "sha256": "1d5f7a9e9f5ba798494301c1ae5b19a929efa8cd73f01ef58515608e60473eba",
+    "findings": [
+      "Runtime artifact source hashes match frozen candidate.",
+      "Reopened authenticated Tutor graph has both square origins1; second-square application2.",
+      "Private reopened learner history has turns1/2; pending question true and session incomplete.",
+      "Lifecycle private question omitted from public export.",
+      "Controlled fake tutor draft is guard-rejected; safe fallback does not prove useful teaching."
+    ],
+    "independent_status": "Read exact retained transcript/events/snapshots; reviewer did not rerun servers or make provider calls."
+  },
+  "owner_controls": {
+    "artifact": "q2-credit-origin-attempt2-controls-result.json",
+    "sha256": "6ecba95913060410420f80bbae08b71f23c05b8c078201852fc23f69e78242e1",
+    "status": "Five owner controls agree with independently reproduced controls."
+  },
+  "limits": [
+    "No new mathematical algorithm/credit/completion policy change found in the three-file diff; full mathematical-status matrix is not established by source inspection.",
+    "Affected older verifier PASS/FAIL/BLOCKED reports retain their stated scopes; no fixture/assertion relaxation performed by reviewer.",
+    "Four-visible Student/Tutor screen proof, useful normal teaching and ordinary Q2 lesson remain unverified.",
+    "Known pending source preservation through history trimming is not demonstrated by the captured second-square case; later unbound pending remains explicitly unknown.",
+    "No source edits, model/provider calls, server/browser, fixture changes, competing plan or repair."
+  ],
+  "resources": {
+    "independent_deterministic_controls": 17,
+    "exact_ui_branch_controls": 1,
+    "real_provider_calls": 0,
+    "local_model_calls": 0,
+    "source_changes": 0
+  },
+  "conclusion": "The two concrete attempt1 origin defects are corrected. Bounded transport is demonstrated; the required truthful visible Tutor interpretation still fails at an unchanged consumer. Root owns disposition under the final-attempt stop rule; this review authorizes no renamed retry."
+}

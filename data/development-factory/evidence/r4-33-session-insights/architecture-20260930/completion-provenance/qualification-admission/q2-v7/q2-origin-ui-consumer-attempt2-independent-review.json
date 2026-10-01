@@ -1,0 +1,158 @@
+{
+  "schema": "q2-origin-ui-consumer-attempt2-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "ACCEPT_BOUNDED_ENGINE_TO_VISIBLE_STATUS_AND_ORIGIN_INTERPRETATION",
+  "scope": "Exact two embedded renderer paths, paired EN/FR labels and accepted backend-derived origin/status cases. Function/source evidence only.",
+  "source_hashes": {
+    "public/index.html": "ee58252abf26ef13943e59af27478d9bb40caabcaf55d224b7b0e0a7b41440b9",
+    "data/i18n/ui/en.json": "6d7b8f385f743d5135ed29b95795d106e61e8d9473423ceb4da695ab02f38e63",
+    "data/i18n/ui/fr.json": "30fca8b547daf44af591e8785d2488cfe94c1cd5e16e6ac82b5853bb750ccfea",
+    "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+    "lib/concept-evaluator.js": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a",
+    "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77"
+  },
+  "source_integrity": "All UI and accepted engine hashes matched requested freeze and remained stable before/after each28 graph branch cases, both full history function checks and four explicit role/assertion groups. No source drift or engine edit.",
+  "findings": [
+    {
+      "path": "public/index.html:5619-5628,5936-5948",
+      "status": "PASS",
+      "finding": "Each graph row now sends original learner turn and application/recording turn as separate payload values. Neither payload falls back from original source to application."
+    },
+    {
+      "path": "data/i18n/ui/en.json:tutor_lens.debrief_graph_progress_item",
+      "status": "PASS",
+      "finding": "Unknown source with application4 renders learner turn not recorded; recorded turn4. Known original2/application4 renders learner turn2; recorded turn4."
+    },
+    {
+      "path": "data/i18n/ui/fr.json:tutor_lens.debrief_graph_progress_item",
+      "status": "PASS",
+      "finding": "The same distinction is explicit as tour élève non consigné / tour de consignation4, or tour élève2 / tour de consignation4."
+    },
+    {
+      "path": "public/index.html:5620-5624,5937-5941",
+      "status": "PASS",
+      "finding": "Unknown provenance keeps support timing unverified, rather than no earlier help recorded. Known support statuses retain their existing chronological interpretation."
+    },
+    {
+      "path": "public/index.html:5637-5653",
+      "status": "PASS",
+      "finding": "Full actual history renderer retains the help1 row and unassessed method row, with not an error/not proof of mastery language."
+    },
+    {
+      "path": "public/index.html:5991-6022",
+      "status": "SOURCE_UNCHANGED",
+      "finding": "Observed errors, demonstrated work, verified solution/results and support consumers are untouched. No new independent mastery, completed method, help-caused-success or completion claim."
+    }
+  ],
+  "independent_matrix": {
+    "graph_branch_cases": 28,
+    "renderers": [
+      [
+        5619,
+        5628
+      ],
+      [
+        5936,
+        5948
+      ]
+    ],
+    "locales": [
+      "en",
+      "fr"
+    ],
+    "inputs": [
+      "Backend valid origin2/application4 after help1",
+      "Backend unknown source/application4 plus help1",
+      "Known source1/application4 without preceding help",
+      "Backend persisted future source999/application4 projected unknown",
+      "Backend persisted malformed string source/application4 projected unknown",
+      "Missing application and source times",
+      "Four graph rows simultaneously"
+    ],
+    "status": "PASS",
+    "full_history_functions": 2,
+    "four_rows_preserved": true,
+    "help_row_preserved": true,
+    "method_unassessed_preserved": true,
+    "procedure": "Read exact graph forEach blocks and exact renderHistoryDebrief from frozen HTML, execute unchanged sources through new Function with real EN/FR catalogs and accepted buildTutorDebrief projections. Hash all six files before/after each check. No edited source, fixture or test."
+  },
+  "explicit_assertion_groups": [
+    {
+      "locale": "en",
+      "lines": [
+        5619,
+        5628
+      ],
+      "status": "PASS",
+      "unknown": "Recorded progress toward Unknown (learner turn not recorded; recorded turn 4): support timing unverified. The specific method is not confirmed.",
+      "known": "Recorded progress toward After (learner turn 2; recorded turn 4): progress recorded after help. The specific method is not confirmed.",
+      "missing": "Recorded progress toward Unknown (learner turn not recorded; recorded turn not recorded): support timing unverified. The specific method is not confirmed."
+    },
+    {
+      "locale": "en",
+      "lines": [
+        5936,
+        5948
+      ],
+      "status": "PASS",
+      "unknown": "Recorded progress toward Unknown (learner turn not recorded; recorded turn 4): support timing unverified. The specific method is not confirmed.",
+      "known": "Recorded progress toward After (learner turn 2; recorded turn 4): progress recorded after help. The specific method is not confirmed.",
+      "missing": "Recorded progress toward Unknown (learner turn not recorded; recorded turn not recorded): support timing unverified. The specific method is not confirmed."
+    },
+    {
+      "locale": "fr",
+      "lines": [
+        5619,
+        5628
+      ],
+      "status": "PASS",
+      "unknown": "Progression consignée pour Unknown (tour élève non consigné; tour de consignation 4) : chronologie du soutien non vérifiée. Méthode précise non confirmée.",
+      "known": "Progression consignée pour After (tour élève 2; tour de consignation 4) : progression consignée après un soutien. Méthode précise non confirmée.",
+      "missing": "Progression consignée pour Unknown (tour élève non consigné; tour de consignation non consigné) : chronologie du soutien non vérifiée. Méthode précise non confirmée."
+    },
+    {
+      "locale": "fr",
+      "lines": [
+        5936,
+        5948
+      ],
+      "status": "PASS",
+      "unknown": "Progression consignée pour Unknown (tour élève non consigné; tour de consignation 4) : chronologie du soutien non vérifiée. Méthode précise non confirmée.",
+      "known": "Progression consignée pour After (tour élève 2; tour de consignation 4) : progression consignée après un soutien. Méthode précise non confirmée.",
+      "missing": "Progression consignée pour Unknown (tour élève non consigné; tour de consignation non consigné) : chronologie du soutien non vérifiée. Méthode précise non confirmée."
+    }
+  ],
+  "examples": {
+    "unknown_en": "Recorded progress toward Known concept (learner turn not recorded; recorded turn 4): support timing unverified. The specific method is not confirmed.",
+    "known_en": "Recorded progress toward Known concept (learner turn 2; recorded turn 4): progress recorded after help. The specific method is not confirmed.",
+    "unknown_fr": "Progression consignée pour Known concept (tour élève non consigné; tour de consignation 4) : chronologie du soutien non vérifiée. Méthode précise non confirmée.",
+    "missing_en": "Recorded progress toward Known concept (learner turn not recorded; recorded turn not recorded): support timing unverified. The specific method is not confirmed.",
+    "help_en": "Logged help: event on turn 1; no later evidence recorded",
+    "unassessed_en": "Not assessed: Unassessed method — this is not an error or proof of mastery."
+  },
+  "diff_review": {
+    "cr_aware_diff_check": "PASS independently rerun git -c core.whitespace=cr-at-eol diff --check for the three UI paths",
+    "semantic_diff": "19 HTML changed lines;3 catalog changed lines each. Intro-history block difference is line-ending normalization only. No introduced semantic edit outside two graph payload/status mappings and paired graph labels."
+  },
+  "owner_evidence": {
+    "result": "q2-origin-ui-consumer-attempt2-result.json",
+    "sha256": "face88e29e798b1a5a2d24018c97ae126d6ec6d882a248c231066dced4b74ee2",
+    "check": "q2-origin-ui-consumer-attempt2-check.mjs",
+    "check_sha256": "35fab271054a9353ca580cbf2d1cf1a283f3a9df3d7429c874ef1ce8fb2a7eb8",
+    "finding": "Exact source hashes and recorded EN/FR full/current render output agree with independent checks.",
+    "i18n_audit": "Owner reports412-leaf PASS; reviewer did not independently rerun the full audit."
+  },
+  "prior_evidence": "First UI rejection and two prior full transport-admission failures remain immutable under the same R4 task. Their counters are not rewritten. Accepted17-control engine transport remains frozen; this distinct consumer correction closes only the demonstrated enum/turn-role interpretation defects.",
+  "limits": [
+    "No native visible Student/Tutor browser or desktop screen proof was obtained; the four-screen requirement remains open.",
+    "No useful ordinary teaching, real Q2 lesson, completed persistence qualification, Q2 completion or release acceptance follows.",
+    "Underlying mathematical/credit/completion algorithms and open-question lifecycle were not reopened or changed by this UI review.",
+    "Function evidence does not certify UI layout, long-text wrapping or native save/reopen interaction."
+  ],
+  "resources": {
+    "reviewer_node_processes": 2,
+    "source_or_fixture_changes": 0,
+    "provider_model_calls": 0,
+    "server_browser_calls": 0
+  }
+}

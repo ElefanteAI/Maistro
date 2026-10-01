@@ -1,0 +1,69 @@
+diff --git a/data/i18n/ui/en.json b/data/i18n/ui/en.json
+index cdc224b..879cf7c 100644
+--- a/data/i18n/ui/en.json
++++ b/data/i18n/ui/en.json
+@@ -416,7 +416,8 @@
+     "debrief_graph_progress_body": "Progress was recorded toward: {concepts}. Graph progress alone does not confirm which specific method was used.",
+     "debrief_graph_progress_item": "Recorded progress toward {concept} (turn {turn}): {status}. The specific method is not confirmed.",
+     "debrief_graph_progress_after_support": "progress recorded after help",
+-    "debrief_graph_progress_without_support": "no earlier help recorded",
++    "debrief_graph_progress_without_support": "no earlier help recorded",
++    "debrief_graph_progress_origin_unknown": "support timing unverified",
+     "debrief_verified_results": "Validated solution quantities: {quantities}. These results do not establish mastery of an unused method.",
+     "debrief_evidence_body": "Work was recorded for: {concepts}. This does not establish conceptual understanding or independent mastery; review the learner's reasoning alongside it.",
+     "debrief_verified_route": "A complete solution was verified through the {route} route; unused authored method steps remain unassessed.",
+diff --git a/data/i18n/ui/fr.json b/data/i18n/ui/fr.json
+index 1abe009..357aa3f 100644
+--- a/data/i18n/ui/fr.json
++++ b/data/i18n/ui/fr.json
+@@ -416,7 +416,8 @@
+     "debrief_graph_progress_body": "Une progression a été consignée pour : {concepts}. La progression du graphe ne confirme pas à elle seule la méthode précise utilisée.",
+     "debrief_graph_progress_item": "Progression consignée pour {concept} (échange {turn}) : {status}. La méthode précise n’est pas confirmée.",
+     "debrief_graph_progress_after_support": "progression consignée après un soutien",
+-    "debrief_graph_progress_without_support": "aucun soutien antérieur consigné",
++    "debrief_graph_progress_without_support": "aucun soutien antérieur consigné",
++    "debrief_graph_progress_origin_unknown": "chronologie du soutien non vérifiée",
+     "debrief_verified_results": "Grandeurs validées dans la solution : {quantities}. Ces résultats ne prouvent pas la maîtrise d’une méthode non utilisée.",
+     "debrief_evidence_body": "Du travail a été consigné pour : {concepts}. Cela n'établit ni la compréhension conceptuelle ni la maîtrise autonome; examinez aussi le raisonnement de l'élève.",
+     "debrief_verified_route": "Une solution complète a été vérifiée par la méthode « {route} »; les étapes inutilisées de la méthode proposée restent non évaluées.",
+diff --git a/public/index.html b/public/index.html
+index 56c9151..a74a437 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -5617,11 +5617,13 @@
+         }
+         const lines = [];
+         (debrief.graph_progress || []).forEach(item => {
+-          const status = item.support_status === 'progress_after_logged_support'
+-            ? t('tutor_lens.debrief_graph_progress_after_support')
+-            : t('tutor_lens.debrief_graph_progress_without_support');
++          const status = item.support_status === 'progress_origin_unverified'
++            ? t('tutor_lens.debrief_graph_progress_origin_unknown')
++            : item.support_status === 'progress_after_logged_support'
++              ? t('tutor_lens.debrief_graph_progress_after_support')
++              : t('tutor_lens.debrief_graph_progress_without_support');
+           lines.push(t('tutor_lens.debrief_graph_progress_item', {
+-            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), status,
++            concept: item.description, turn: item.turn ?? item.application_turn ?? t('tutor_lens.debrief_not_recorded'), status,
+           }));
+         });
+         (debrief.demonstrated || []).forEach(item => {
+@@ -5932,12 +5934,14 @@
+           };
+           const lines = [];
+           (current.graph_progress || []).forEach(item => {
+-            const status = item.support_status === 'progress_after_logged_support'
+-              ? t('tutor_lens.debrief_graph_progress_after_support')
+-              : t('tutor_lens.debrief_graph_progress_without_support');
++            const status = item.support_status === 'progress_origin_unverified'
++              ? t('tutor_lens.debrief_graph_progress_origin_unknown')
++              : item.support_status === 'progress_after_logged_support'
++                ? t('tutor_lens.debrief_graph_progress_after_support')
++                : t('tutor_lens.debrief_graph_progress_without_support');
+             lines.push(t('tutor_lens.debrief_graph_progress_item', {
+               concept: item.description,
+-              turn: item.turn ?? t('tutor_lens.debrief_not_recorded'),
++              turn: item.turn ?? item.application_turn ?? t('tutor_lens.debrief_not_recorded'),
+               status,
+             }));
+           });

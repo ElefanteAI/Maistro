@@ -1,0 +1,144 @@
+{
+  "schema": "q2-credit-origin-attempt1-review-clarification-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT_SEMANTIC_ADMISSION",
+  "original_review": "Immutable; this addendum distinguishes corrected EOF bytes from independently reproduced semantic causes.",
+  "source_hashes": {
+    "lib/concept-evaluator.js": "29dc759c1950bab257d8fc953c71272eebcc907d8debe1608ef9203b0b04b606",
+    "lib/session-analytics.js": "67cabc1815052a61216f35bd608f57636e6429db94249c21b0bef8ea1fe3e446"
+  },
+  "checks": [
+    {
+      "name": "valid_evaluator_import",
+      "status": "PASS",
+      "finding": "Exact requested valid evaluator imported for all deterministic checks; prior literal EOF syntax failure is a separate post-freeze byte violation, not a continuing syntax failure."
+    },
+    {
+      "name": "future_history_origin999",
+      "status": "FAIL",
+      "reproducer": "Load existing data/cartridges/sec3/s3q02_* cart; buildInitialSession; analytics=createSessionAnalytics with turns=1; history=[{role:'user',content:'(4x − 1)² = 16x² − 8x + 1',turn:999}]; reconcileHistoryEvidence(cart,session,'en',{activeStepId:'expands_first_square'}); buildTutorDebrief.",
+      "result": {
+        "delta": [
+          {
+            "concept_id": "expands_first_square",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          }
+        ],
+        "event": {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square",
+          "source_turn": 999
+        },
+        "Tutor": {
+          "turn": 999,
+          "source_turn": 999,
+          "application_turn": 2,
+          "support_status": "progress_without_prior_logged_support"
+        }
+      },
+      "source": "lib/concept-evaluator.js:515,603-605; lib/session-analytics.js:225,377-389",
+      "finding": "Future invalid private history origin reaches actual history assessment-to-credit-to-Tutor path. Admission still rejected independently of EOF."
+    },
+    {
+      "name": "current_and_history_quantity_composite",
+      "status": "FAIL",
+      "reproducer": "Inline cart measure BLOCKED with quantity_claims [{aliases:['width'],expected:2},{aliases:['height'],expected:3}], concept_order=['measure']; history=[{role:'user',content:'width = 2',turn:1}], analytics.turns=1; applyOrchestratorAdvancement current 'height = 3',studentMove.class='productive',activeStepId='measure'.",
+      "result": {
+        "delta": [
+          {
+            "concept_id": "measure",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "quantity_components"
+          }
+        ],
+        "event": {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "measure",
+          "source_turn": 2
+        },
+        "Tutor": {
+          "turn": 2,
+          "source_turn": 2,
+          "application_turn": 2,
+          "support_status": "progress_without_prior_logged_support"
+        }
+      },
+      "source": "lib/concept-evaluator.js:357-359,379,812-813",
+      "finding": "The disputed line812 path is concretely reproduced. Two distinct learner source turns are stamped as sole source2; history-only aggregation behavior does not protect the history-plus-current path."
+    },
+    {
+      "name": "history_only_quantity_composite",
+      "status": "PASS",
+      "reproducer": "Same inline cart; history width=2 turn1,height=3 turn2; analytics.turns=2; applyOrchestratorAdvancement current 'I will continue next.' productive.",
+      "result": {
+        "delta": [
+          {
+            "concept_id": "measure",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "quantity_components"
+          }
+        ],
+        "event": {
+          "turn": 3,
+          "type": "concept_lit",
+          "concept_id": "measure"
+        },
+        "Tutor": {
+          "turn": null,
+          "source_turn": null,
+          "application_turn": 3,
+          "support_status": "progress_origin_unverified"
+        }
+      },
+      "source": "lib/concept-evaluator.js:615-624",
+      "finding": "History-only composite remains unverified; this path bypasses the current origin wrapper as intended."
+    },
+    {
+      "name": "opening_known_and_unknown_pending",
+      "status": "PASS_WITH_EXACT_SCOPE",
+      "reproducer": "Inline orientation cart understands_goal BLOCKED; a,b UNLIT both depend_on understands_goal; pendingConceptEvidence={b:true}; analytics.turns=4; applyConceptDeltas proposal a UNLIT->PENDING/source keyword_deferred/source_turn3.",
+      "result": {
+        "events": [
+          {
+            "turn": 5,
+            "type": "concept_lit",
+            "concept_id": "understands_goal",
+            "source_turn": 3
+          },
+          {
+            "turn": 5,
+            "type": "concept_lit",
+            "concept_id": "a",
+            "source_turn": 3
+          },
+          {
+            "turn": 5,
+            "type": "concept_lit",
+            "concept_id": "b"
+          }
+        ]
+      },
+      "finding": "Known a alone satisfies the existing any-child orientation rule, so opening source3 is supported; unknown b credit remains unbound. Mixed known/unknown pending is not itself an additional opening defect. No blind pending-map repair warranted.",
+      "source": "lib/concept-evaluator.js:289-297"
+    }
+  ],
+  "minimal_boundary": "A second correction, if root admits it, must validate original turn against application chronology and keep non-unique current/history composite origin unverified while preserving all existing math/credit decisions. The syntax/freeze integrity violation is separate. No parser, algorithm, intent or completion policy change is required or authorized by this clarification.",
+  "resources": {
+    "deterministic_node_processes": 3,
+    "real_provider_calls": 0,
+    "local_model_calls": 0,
+    "source_edits": 0,
+    "fixture_changes": 0
+  },
+  "limits": [
+    "Only named bounded controls reproduced; no full pending/cascade/mathematical-status matrix or real lesson.",
+    "Positive known origin is provenance, not independent method/mastery proof.",
+    "No ordinary Q2, UI, persistence-browser or release claim."
+  ]
+}

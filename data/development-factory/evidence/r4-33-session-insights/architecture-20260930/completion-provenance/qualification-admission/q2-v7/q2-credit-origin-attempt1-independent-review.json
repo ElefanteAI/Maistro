@@ -1,0 +1,99 @@
+{
+  "schema": "q2-credit-origin-attempt1-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT_SOURCE_ADMISSION",
+  "scope": "Frozen three-file diff review and bounded deterministic source consumers only. No source edits, inference, server, model, fixture/assertion changes or new implementation.",
+  "baseline": "210bb58",
+  "findings": [
+    {
+      "priority": "BLOCKING",
+      "status": "REPRODUCED",
+      "path": "lib/concept-evaluator.js:819",
+      "finding": "Current source ends with literal }\\n, making evaluator syntactically invalid and preventing import. Initial diff output showed valid closure plus trailing blank lines; current source differs from runtime-result bound evaluator hash.",
+      "commands": [
+        "node --check lib/concept-evaluator.js",
+        "node --input-type=module < inline read-only reconcileHistoryEvidence/applyConceptDeltas consumer"
+      ],
+      "result": "SyntaxError: Invalid or unexpected token, line819, Node.js v22.23.2",
+      "observed_sha256": "8a8d597dd7ef79d000dd5fdb1b93ed4e9b81803716ce49be56d1f230ef5f3590",
+      "runtime_result_sha256": "acfba175610bc7eb94455baa6f5f183016ae1807fba29c18028c049469ee1582"
+    },
+    {
+      "priority": "BLOCKING",
+      "status": "REPRODUCED",
+      "path": "lib/session-analytics.js:224-230,377-389",
+      "finding": "A future positive integer is accepted as learner source turn and used as Tutor proof chronology. Source turn999 with application turn2 becomes turn/source_turn999 and progress_without_prior_logged_support. Valid original learner origin must not be later than application turn; private restore/history currently provides no such validation either.",
+      "reproducer": "import {createSessionAnalytics,recordConceptLitInsight,buildTutorDebrief} from './lib/session-analytics.js'; const s={analytics:createSessionAnalytics(),conceptStates:{a:'LIT'},litCount:1,totalConcepts:1}; s.analytics.turns=1; recordConceptLitInsight(s,'a',{sourceTurn:999}); const cart={concepts:{a:{description:{en:'Known concept',fr:'Concept connu'}}}}; console.log(JSON.stringify({events:s.analytics.events,graph:buildTutorDebrief(s,cart,'en').graph_progress}));",
+      "result": {
+        "events": [
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "a",
+            "source_turn": 999
+          }
+        ],
+        "graph": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 999,
+            "source_turn": 999,
+            "application_turn": 2,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ]
+      }
+    },
+    {
+      "priority": "CONSEQUENTIAL",
+      "status": "SOURCE_DEMONSTRATED_REPRO_BLOCKED",
+      "path": "lib/concept-evaluator.js:357-359,379,812-813",
+      "finding": "CurrentBound stamps every resolved proposal with currentSourceTurn. quantity_components may depend on multiple history/current statements; the code does not distinguish that composite origin before stamping a single current origin. This violates admitted non-unique-source-unverified boundary. A concrete composite runtime reproduction was not completed because the evaluator import failed; no composite semantic PASS inferred."
+    },
+    {
+      "priority": "LIMITATION",
+      "status": "SOURCE_OBSERVED",
+      "path": "lib/concept-evaluator.js:465-493,224-237",
+      "finding": "Known pending sourceTurns is an invocation-local Map; persisted pending evidence remains boolean. Existing pending adoption without a currently reconstructed owner correctly stays unknown, but preservation of a known pending origin through history trim/restart is not demonstrated by the captured second-square case (that pending map contains identifies_answer only). Required known/legacy pending and derived/composite controls are not established by that case."
+    }
+  ],
+  "demonstrated_positive_findings": [
+    {
+      "path": "lib/turn-bundle.js:141-158; lib/session-analytics.js:748",
+      "finding": "History turn stamp uses analytics.turns after recordSessionTurn increments it; under sole normal finalization this agrees with nextSessionTurn used before evaluation. Private learner entry only is stamped, not assistant history."
+    },
+    {
+      "path": "lib/concept-evaluator.js:512-515,581-606",
+      "finding": "Per-user historical origin is propagated from entry.turn through resolved proposal to lightConcept; answerTask semantic scope is preserved."
+    },
+    {
+      "path": "lib/session-analytics.js:637",
+      "finding": "Sanitizer now permits source_turn through persistence. This repairs the recorded first failed gate but allowlisting alone does not validate it."
+    },
+    {
+      "path": "lib/session-analytics.js:377-394,418-423",
+      "finding": "Tutor genuinely consumes source_turn for graph proof chronology and subsequent evidence while exposing application_turn separately. Same-turn tutor reply is not treated as preceding learner evidence."
+    },
+    {
+      "status": "REPRODUCED",
+      "finding": "Absent sourceTurn yields graph turn/source_turn null, application_turn2 and progress_origin_unverified; no fabricated known origin in this control."
+    },
+    {
+      "artifact": "q2-credit-origin-attempt1-result.json:receiptObservation",
+      "finding": "Recorded authenticated save/reopen case exposes first/second-square source_turn1, second application_turn2; pending/incomplete remains true/false as intended. This positive result binds a different evaluator hash than the current source and covers neither malformed future origins nor composite/pending matrix."
+    }
+  ],
+  "source_hashes": {
+    "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+    "lib/concept-evaluator.js": "8a8d597dd7ef79d000dd5fdb1b93ed4e9b81803716ce49be56d1f230ef5f3590",
+    "lib/session-analytics.js": "67cabc1815052a61216f35bd608f57636e6429db94249c21b0bef8ea1fe3e446"
+  },
+  "minimal_causal_boundary": "Retain the admitted origin/application roles, but source admission requires valid frozen evaluator bytes matching evidence, temporally valid original-source ownership, and non-unique/composite origin staying unknown. No math, credit, parser, intent, completion or learner-question lifecycle change is authorized by this review.",
+  "limits": [
+    "Evaluator/current/history/pending/cascade/composite deterministic matrix could not run on the syntactically invalid frozen evaluator.",
+    "Historical unknown provenance remains explicitly unknown; no independent mastery is established by a source turn.",
+    "Existing older verifier failures are not repaired or relaxed by this review.",
+    "No UI, useful teaching, ordinary lesson, Q2 completion or release acceptance."
+  ]
+}

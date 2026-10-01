@@ -5617,11 +5617,13 @@
         }
         const lines = [];
         (debrief.graph_progress || []).forEach(item => {
-          const status = item.support_status === 'progress_after_logged_support'
-            ? t('tutor_lens.debrief_graph_progress_after_support')
-            : t('tutor_lens.debrief_graph_progress_without_support');
+          const status = item.support_status === 'progress_origin_unverified'
+            ? t('tutor_lens.debrief_graph_progress_origin_unknown')
+            : item.support_status === 'progress_after_logged_support'
+              ? t('tutor_lens.debrief_graph_progress_after_support')
+              : t('tutor_lens.debrief_graph_progress_without_support');
           lines.push(t('tutor_lens.debrief_graph_progress_item', {
-            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), status,
+            concept: item.description, turn: item.turn ?? t('tutor_lens.debrief_not_recorded'), application_turn: item.application_turn ?? t('tutor_lens.debrief_not_recorded'), status,
           }));
         });
         (debrief.demonstrated || []).forEach(item => {
@@ -5932,12 +5934,15 @@
           };
           const lines = [];
           (current.graph_progress || []).forEach(item => {
-            const status = item.support_status === 'progress_after_logged_support'
-              ? t('tutor_lens.debrief_graph_progress_after_support')
-              : t('tutor_lens.debrief_graph_progress_without_support');
+            const status = item.support_status === 'progress_origin_unverified'
+              ? t('tutor_lens.debrief_graph_progress_origin_unknown')
+              : item.support_status === 'progress_after_logged_support'
+                ? t('tutor_lens.debrief_graph_progress_after_support')
+                : t('tutor_lens.debrief_graph_progress_without_support');
             lines.push(t('tutor_lens.debrief_graph_progress_item', {
               concept: item.description,
               turn: item.turn ?? t('tutor_lens.debrief_not_recorded'),
+              application_turn: item.application_turn ?? t('tutor_lens.debrief_not_recorded'),
               status,
             }));
           });

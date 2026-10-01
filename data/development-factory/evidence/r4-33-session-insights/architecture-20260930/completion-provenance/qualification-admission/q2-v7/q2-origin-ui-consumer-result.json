@@ -1,0 +1,38 @@
+{
+  "schema": "q2-origin-ui-consumer-check-v1",
+  "sourceHashes": {
+    "public/index.html": "59fb4e305f345fff03cd65262cebc52f8bb3ba5df4bbb694e6fd58a84a13f000",
+    "data/i18n/ui/en.json": "0cf48d5c1985102b36161edd00b9cef9a6b2e67b8da5138724734cd994b80d95",
+    "data/i18n/ui/fr.json": "5deb2ec92b9245fb4e9c41d0e5edaa8769191648d9124b6f7c831d41d02e9a2b",
+    "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+    "lib/concept-evaluator.js": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a",
+    "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77"
+  },
+  "results": {
+    "en": {
+      "historyRenderer": "Recorded progress toward Unknown-source progress (turn 2): support timing unverified. The specific method is not confirmed.\nRecorded progress toward Known progress after help (turn 2): progress recorded after help. The specific method is not confirmed.\nRecorded progress toward Known progress without earlier help (turn 1): no earlier help recorded. The specific method is not confirmed.\nRecorded progress toward Invalid origin progress (turn 4): support timing unverified. The specific method is not confirmed.\nHelp logged: event on turn 1; no later evidence recorded\nNot assessed: Specific method not recorded — this is not an error or proof of mastery.",
+      "currentRenderer": "Recorded progress toward Unknown-source progress (turn 2): support timing unverified. The specific method is not confirmed.\nRecorded progress toward Known progress after help (turn 2): progress recorded after help. The specific method is not confirmed.\nRecorded progress toward Known progress without earlier help (turn 1): no earlier help recorded. The specific method is not confirmed.\nRecorded progress toward Invalid origin progress (turn 4): support timing unverified. The specific method is not confirmed.",
+      "unknownUsesApplicationTurn": true,
+      "knownStatusesPreserved": true,
+      "helpRowPreserved": true,
+      "methodUnassessedPreserved": true
+    },
+    "fr": {
+      "historyRenderer": "Progression consignée pour Unknown-source progress (échange 2) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.\nProgression consignée pour Known progress after help (échange 2) : progression consignée après un soutien. La méthode précise n’est pas confirmée.\nProgression consignée pour Known progress without earlier help (échange 1) : aucun soutien antérieur consigné. La méthode précise n’est pas confirmée.\nProgression consignée pour Invalid origin progress (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.\nHelp logged : événement à l'échange 1; aucun indice ultérieur consigné\nNon évalué : Specific method not recorded — ce n'est ni une erreur ni une preuve de maîtrise.",
+      "currentRenderer": "Progression consignée pour Unknown-source progress (échange 2) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.\nProgression consignée pour Known progress after help (échange 2) : progression consignée après un soutien. La méthode précise n’est pas confirmée.\nProgression consignée pour Known progress without earlier help (échange 1) : aucun soutien antérieur consigné. La méthode précise n’est pas confirmée.\nProgression consignée pour Invalid origin progress (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.",
+      "unknownUsesApplicationTurn": true,
+      "knownStatusesPreserved": true,
+      "helpRowPreserved": true,
+      "methodUnassessedPreserved": true
+    }
+  },
+  "verdict": "PASS embedded history/current renderer branches for EN/FR unknown, known status, app-turn fallback, help row, and method-unassessed row",
+  "audit": {
+    "command": "node scripts/i18n/audit_ui.js",
+    "result": "PASS 412 paired catalog leaves; no hardcoded visible copy"
+  },
+  "limitations": [
+    "This executes the exact embedded history renderer and the exact current graph-progress loop body with fixed reports and localized catalogs. It is not a native browser/visible Tutor session.",
+    "No provider calls, runtime server, learner lesson, or product completion claim."
+  ]
+}

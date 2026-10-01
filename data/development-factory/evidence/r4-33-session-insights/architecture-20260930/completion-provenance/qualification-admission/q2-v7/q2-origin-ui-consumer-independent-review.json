@@ -1,0 +1,817 @@
+{
+  "schema": "q2-origin-ui-consumer-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT_SOURCE_APPLICATION_ROLE_INTERPRETATION",
+  "status_enum_mapping": "PASS",
+  "frozen_source_hashes": {
+    "public/index.html": "59fb4e305f345fff03cd65262cebc52f8bb3ba5df4bbb694e6fd58a84a13f000",
+    "data/i18n/ui/en.json": "0cf48d5c1985102b36161edd00b9cef9a6b2e67b8da5138724734cd994b80d95",
+    "data/i18n/ui/fr.json": "5deb2ec92b9245fb4e9c41d0e5edaa8769191648d9124b6f7c831d41d02e9a2b",
+    "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+    "lib/concept-evaluator.js": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a",
+    "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77"
+  },
+  "source_integrity": "All six UI/engine hashes stable before/after each of28 exact graph branch checks and full history renderer checks. Engine transport remains frozen and accepted.",
+  "blocking_finding": {
+    "paths": [
+      "public/index.html:5626",
+      "public/index.html:5942",
+      "data/i18n/ui/en.json:tutor_lens.debrief_graph_progress_item",
+      "data/i18n/ui/fr.json:tutor_lens.debrief_graph_progress_item"
+    ],
+    "finding": "Application-turn fallback populates the same generic turn/echange slot that otherwise contains original learner-source turn. Unknown source/null, application4 renders turn4; known source2/application4 renders turn2. Neither unknown row explicitly identifies the displayed number as application/recording turn or states that original learner-source turn is unrecorded. The numeric fallback is a real application timestamp, not an invented number; the failure is silent substitution of semantic roles.",
+    "unknown_backend": {
+      "turn": null,
+      "source_turn": null,
+      "application_turn": 4,
+      "support_status": "progress_origin_unverified"
+    },
+    "unknown_rendered_en": "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed.",
+    "known_backend": {
+      "turn": 2,
+      "source_turn": 2,
+      "application_turn": 4,
+      "support_status": "progress_after_logged_support"
+    },
+    "known_rendered_en": "Recorded progress toward Known concept (turn 2): progress recorded after help. The specific method is not confirmed.",
+    "unknown_rendered_fr": "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.",
+    "cause": "New support-timing uncertainty wording correctly fixes the prior enum-consumer defect but does not qualify the source/application meaning of the fallback turn.",
+    "acceptance_boundary": "Visible original-source turn must remain unknown when backend source is unknown; any displayed application turn must be identified as application/recording separately. Root owns any disposition; reviewer makes no source repair or alternative plan."
+  },
+  "verified_positive_findings": [
+    "Both actual graph branches now render progress_origin_unverified as support timing unverified / chronologie du soutien non vérifiée, never no earlier help recorded.",
+    "Known after-support and known no-prior-support wording remains unchanged.",
+    "Future and malformed source events are projected by accepted backend to unknown source; both graph renderers preserve the unknown timing status.",
+    "Missing both source/application turns displays not recorded / non consigné.",
+    "Four graph rows remain four rows in both branches and locales; no progress is filtered out.",
+    "Every graph row retains specific method not confirmed / méthode précise non confirmée.",
+    "Full actual history renderer retains logged help1 and unassessed method row, with explicit not error/not proof of mastery wording.",
+    "Diff changes only two graph status/turn mappings and paired EN/FR unknown support labels; help, observed-error, solution-result, demonstrated-method and completion consumers are unchanged.",
+    "After-help wording remains chronological, with no new help-caused-success or independent/mastered claim."
+  ],
+  "reproducer": "Read actual HTML graph forEach branches (lines5619-5628 and5936-5947), execute each exact source block with new Function using actual EN/FR catalogs and buildTutorDebrief-projected inputs. Also execute exact renderHistoryDebrief function with unknown-origin credit, recorded help1 and unassessed method. Hash all UI and accepted engine files before/after each check. No edited source or fixtures.",
+  "matrix": {
+    "hashes": {
+      "public/index.html": "59fb4e305f345fff03cd65262cebc52f8bb3ba5df4bbb694e6fd58a84a13f000",
+      "data/i18n/ui/en.json": "0cf48d5c1985102b36161edd00b9cef9a6b2e67b8da5138724734cd994b80d95",
+      "data/i18n/ui/fr.json": "5deb2ec92b9245fb4e9c41d0e5edaa8769191648d9124b6f7c831d41d02e9a2b",
+      "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+      "lib/concept-evaluator.js": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a",
+      "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77"
+    },
+    "checks": [
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "unknown_with_help1",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "known_after_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 2): progress recorded after help. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "known_no_prior_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 1): no earlier help recorded. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "future_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "malformed_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "missing_both_turns",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": null,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn not recorded): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "four_rows",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed.",
+          "Recorded progress toward Known concept (turn 2): progress recorded after help. The specific method is not confirmed.",
+          "Recorded progress toward Known concept (turn 1): no earlier help recorded. The specific method is not confirmed.",
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "unknown_with_help1",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "known_after_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 2): progress recorded after help. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "known_no_prior_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 1): no earlier help recorded. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "future_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "malformed_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "missing_both_turns",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": null,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn not recorded): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "en",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "four_rows",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed.",
+          "Recorded progress toward Known concept (turn 2): progress recorded after help. The specific method is not confirmed.",
+          "Recorded progress toward Known concept (turn 1): no earlier help recorded. The specific method is not confirmed.",
+          "Recorded progress toward Known concept (turn 4): support timing unverified. The specific method is not confirmed."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "unknown_with_help1",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "known_after_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 2) : progression consignée après un soutien. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "known_no_prior_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 1) : aucun soutien antérieur consigné. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "future_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "malformed_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "missing_both_turns",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": null,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange non consigné) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5619,
+          5628
+        ],
+        "name": "four_rows",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.",
+          "Progression consignée pour Known concept (échange 2) : progression consignée après un soutien. La méthode précise n’est pas confirmée.",
+          "Progression consignée pour Known concept (échange 1) : aucun soutien antérieur consigné. La méthode précise n’est pas confirmée.",
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "unknown_with_help1",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "known_after_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 2) : progression consignée après un soutien. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "known_no_prior_support",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 1) : aucun soutien antérieur consigné. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "future_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "malformed_source",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "missing_both_turns",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": null,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange non consigné) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      },
+      {
+        "locale": "fr",
+        "renderer": [
+          5936,
+          5947
+        ],
+        "name": "four_rows",
+        "input": [
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 4,
+            "support_status": "progress_after_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "a",
+            "description": "Known concept",
+            "turn": null,
+            "source_turn": null,
+            "application_turn": 4,
+            "support_status": "progress_origin_unverified"
+          }
+        ],
+        "rendered": [
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.",
+          "Progression consignée pour Known concept (échange 2) : progression consignée après un soutien. La méthode précise n’est pas confirmée.",
+          "Progression consignée pour Known concept (échange 1) : aucun soutien antérieur consigné. La méthode précise n’est pas confirmée.",
+          "Progression consignée pour Known concept (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée."
+        ],
+        "hashesStable": true
+      }
+    ]
+  },
+  "full_history_render": [
+    {
+      "locale": "en",
+      "text": "Recorded progress toward Unbound progress (turn 4): support timing unverified. The specific method is not confirmed.\nLogged help: event on turn 1; no later evidence recorded\nNot assessed: Unassessed method — this is not an error or proof of mastery."
+    },
+    {
+      "locale": "fr",
+      "text": "Progression consignée pour Unbound progress (échange 4) : chronologie du soutien non vérifiée. La méthode précise n’est pas confirmée.\nLogged help : événement à l'échange 1; aucun indice ultérieur consigné\nNon évalué : Unassessed method — ce n'est ni une erreur ni une preuve de maîtrise."
+    }
+  ],
+  "owner_result": {
+    "artifact": "q2-origin-ui-consumer-result.json",
+    "sha256": "5657018cef71d7890dfbfcc19e97b58fe460b85be6eb678b5f37cf7e2948abf9",
+    "finding": "Owner check explicitly expects unknownUsesApplicationTurn and proves current fallback implementation; it does not discriminate between original-source and application roles in displayed turn."
+  },
+  "resources": {
+    "exact_graph_branch_checks": 28,
+    "full_history_renderer_checks": 2,
+    "source_edits": 0,
+    "tests_or_fixture_changes": 0,
+    "server_browser_or_model_calls": 0
+  },
+  "limits": [
+    "Function rendering is source evidence, not four native visible Student/Tutor screen proof.",
+    "Useful ordinary teaching, original real Q2 episode, completion and release remain unverified.",
+    "Both prior full source-to-visible admissions stay FAIL; accepted17-control backend transport is not reopened by this UI finding.",
+    "No broad diagnosis, new plan or engine repair proposed."
+  ]
+}

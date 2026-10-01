@@ -1,0 +1,104 @@
+{
+  "schema": "q2-credit-origin-attempt2-focused-controls-v1",
+  "controls": {
+    "future_history_origin_is_unverified": true,
+    "valid_prior_history_origin_retained": true,
+    "persisted_future_origin_is_unverified": true,
+    "current_plus_history_quantity_composite_unverified": true,
+    "history_only_quantity_composite_remains_unverified": true
+  },
+  "observations": {
+    "future": {
+      "delta": [
+        {
+          "concept_id": "expands_first_square",
+          "from": "BLOCKED",
+          "to": "LIT",
+          "source": "keyword"
+        }
+      ],
+      "event": {
+        "turn": 2,
+        "type": "concept_lit",
+        "concept_id": "expands_first_square"
+      },
+      "tutor": {
+        "concept_id": "expands_first_square",
+        "description": "states the expanded value of (4x − 1)²",
+        "turn": null,
+        "source_turn": null,
+        "application_turn": 2,
+        "support_status": "progress_origin_unverified"
+      }
+    },
+    "valid": {
+      "event": {
+        "turn": 2,
+        "type": "concept_lit",
+        "concept_id": "expands_first_square",
+        "source_turn": 1
+      }
+    },
+    "persisted": {
+      "tutor": {
+        "concept_id": "expands_first_square",
+        "description": "states the expanded value of (4x − 1)²",
+        "turn": null,
+        "source_turn": null,
+        "application_turn": 2,
+        "support_status": "progress_origin_unverified"
+      }
+    },
+    "mixed": {
+      "delta": [
+        {
+          "concept_id": "measure",
+          "from": "BLOCKED",
+          "to": "LIT",
+          "source": "quantity_components"
+        }
+      ],
+      "event": {
+        "turn": 2,
+        "type": "concept_lit",
+        "concept_id": "measure"
+      },
+      "tutor": {
+        "concept_id": "measure",
+        "description": "Measures dimensions",
+        "turn": null,
+        "source_turn": null,
+        "application_turn": 2,
+        "support_status": "progress_origin_unverified"
+      }
+    },
+    "historyOnly": {
+      "delta": [
+        {
+          "concept_id": "measure",
+          "from": "BLOCKED",
+          "to": "LIT",
+          "source": "quantity_components"
+        }
+      ],
+      "event": {
+        "turn": 3,
+        "type": "concept_lit",
+        "concept_id": "measure"
+      },
+      "tutor": {
+        "concept_id": "measure",
+        "description": "Measures dimensions",
+        "turn": null,
+        "source_turn": null,
+        "application_turn": 3,
+        "support_status": "progress_origin_unverified"
+      }
+    }
+  },
+  "sources": {
+    "turn_bundle": "lib/turn-bundle.js",
+    "evaluator": "lib/concept-evaluator.js",
+    "analytics": "lib/session-analytics.js"
+  }
+}
