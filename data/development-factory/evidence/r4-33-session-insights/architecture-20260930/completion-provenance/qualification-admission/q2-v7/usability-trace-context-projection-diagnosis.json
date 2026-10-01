@@ -1,0 +1,52 @@
+{
+  "schema": "maestro.q2-usability-context-projection-diagnosis.v1",
+  "task": "Read-only diagnosis after the sole instrumented local replay; no third purpose/card/ranking repair and no provider calls in this diagnosis.",
+  "failure_observation": {
+    "session": "q2-usability-diagnostic-20261001",
+    "runtime": "be6356448e7b124e3be3803f5ce4026b984219e5fd0b54e1c86e10cc00549606",
+    "qualification_credit": 0,
+    "http_status": 200,
+    "elapsed_ms": 64241,
+    "chat_calls": 1,
+    "reason": "short_unfinished_reply",
+    "finish_reason": "length",
+    "visible_content": "Your method of expanding each square first and then multiplying the resulting trinomials term-by-term is a valid way to solve the",
+    "usage": {"prompt_tokens": 4069, "completion_tokens": 27, "total_tokens": 4096},
+    "meaning": "The generated reply begins with a substantively relevant acknowledgement but is cut off mid-sentence and rejected by the existing usability guard. This is generation truncation; the captured guard result is not a math/source contradiction."
+  },
+  "context_boundary": {
+    "loaded_model_evidence": "usability-trace-loaded-model-metadata.json: read-only Ollama /api/ps after the replay reports exact loaded Gemma digest 07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c and context_length 4096.",
+    "request_code": "server.js builds max_tokens: 900 for the main tutor call; buildCompletionOptions caps local provider max_tokens to localMaxTokens(). localMaxTokens uses OLLAMA_MAX_TOKENS, then MAESTRO_LOCAL_MAX_TOKENS, then default 360.",
+    "context_configuration_limit": "Application source does not set num_ctx. Captured model metadata was observed after the request; exact request payload/max_tokens was not retained in usability-trace-actual-request.json. The 4069+27 usage plus finish_reason=length is consistent with exhaustion of the separately observed 4096 loaded context, but the replay artifact does not independently prove its exact transmitted max_tokens or context metadata at request time.",
+    "do_not_change": ["model identity", "context configuration", "output-token cap", "temperature", "guard thresholds", "acceptance criteria"]
+  },
+  "source_projection_finding": {
+    "code_owner": "lib/tutor-prompt.js, especially problemContractReference/currentAssessmentReference at lines 402-421 and their open-concern insertion in the composed prompt.",
+    "observed_projection": "For an open concern, the prompt renderer flattens every problem_contract learner-question item (question, context, source_fact) and every transformation item (before, after, justification, help), then serializes the full current mathAssessment. The orchestrator separately supplies full session history and the current student message. The standard prompt also includes problem text and its declared solution-route reference/evidence requirements.",
+    "q2_shape": {"learner_question_items": 3, "transformation_items": 6, "legacy_solution_routes": 1, "legacy_route_requirements": 1},
+    "overlap": "The legacy route summary and contract are overlapping source context, but not exact duplicates: the legacy route names the expanded-result route and one required form; the contract includes comparison teaching and multiple transformation justifications/help. Do not drop the route as if it were duplicate evidence.",
+    "relevance_gap": "The renderer has no projection that narrows the contract rows to a current concern while preserving an explicit question-to-transformation relationship. Q2 items have stable support/transform IDs, but the inspected items do not connect support_02 to a specific transformation-ID set. A phrase-ranked subset or arbitrary source deletion would be unsafe and is outside scope.",
+    "causal_hypothesis": "The broad, repeated open-concern context consumes nearly all of the loaded 4096-token window before generation; a cartridge-grounded compact projection that preserves the full learner concern, the validated/unknown/contradicted assessment, and the exact source relationships can reserve the existing output allowance and prevent truncation without changing the model or guard."
+  },
+  "bounded_candidate": {
+    "owner": "lib/tutor-prompt.js open-concern problem_contract projection only, if authorized; no compiler, schema, cartridge, assessment, model, context, output cap, guard, selector, or phrase-matching change.",
+    "correction_direction": "Use a bounded source projection that retains all claims and statuses in the current assessment and the learner's full message, while avoiding transmission of unrelated/redundant contract prose. Preserve the legacy route as its own source/evidence context. Before filtering any contract transformations, an existing explicit structural link must establish the relationship; none was found for support_02 in the inspected source, so do not invent that link or select rows by phrases.",
+    "focused_actual_stopping_check": "Root-authorized single replay on the unchanged loaded model and current settings. Keep the exact full learner concern, assessment distinctions, comparison support and every source relationship needed to answer. Confirm provider usage leaves at least the existing 360-token local output reserve (prompt <= 3736 for the observed 4096 context), finish_reason is not length, and the answer fully explains why the two valid routes are equivalent without assigning the learner the unperformed route. Do not claim success from a smaller prompt alone.",
+    "transfer_negatives": ["validated explicit square equations stay supported and do not receive a contradiction", "unknown/hypothetical equations remain neither error nor demonstrated work", "a source-contradicted equation still receives its owned correction", "completion/provenance and saved assessment status remain unchanged"],
+    "failure_stop": "If no existing explicit structure permits safe compact selection, or a fixed-setting replay still truncates/fails the actual concern, stop and report the dependency; no phrase-based selector, model/context/output tuning, or third purpose repair."
+  },
+  "evidence_hashes": {
+    "usability-trace-actual-pre.json": "11d2b2d6125ef2c4b8ebdd5a0baf0f055ed8b7df43d92632cd4d615b06cfde0d",
+    "usability-trace-actual-request.json": "c18416c68a4be13dc2a99336ebcfc02bb83cab5d85d55357c31f24e578d5b6a9",
+    "usability-trace-actual-response.json": "b3efea09bb72d3993cadd26c08d2753c2682331ca14d392847708179cc92762c",
+    "usability-trace-actual-result.json": "d6465ce7f16bbc901899ca13a7db33bf72bf06f8a501e8af06f65893c6299edf",
+    "usability-trace-actual-private-boundary.json": "57d61933b70587aa6773b279f2b02171e78bf7a94ed0ed42db805209ea39bf00",
+    "usability-trace-loaded-model-metadata.json": "f8c5bec7735aa1b4ce4cc22d2f077fecde2a8ee669745609a0d87830738ca8a0",
+    "lib/tutor-prompt.js": "68f9acc1bc055d6be7d4582ebc6637e0dfd86bb54e0a1027a5c7fce10eb5ae0a",
+    "server.js": "43caea8524436f9360ea3e055688f1953454cb6883ec34372a2517595c6cc1c0",
+    "lib/session-orchestrator.js": "6614522866bb2446c1ced8f895e51ba6b9329e61675bcc40923010055c89c0f2",
+    "data/providers/llm.json": "ef848d5cd0b75e24c1266e34688dd99b888cb0ba5ddb78d997beeecc77397f08",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "ad6f5cf5bd0f2a68d3d9b53d159dad4f580678ea5d4e817c0f927e17b30d9cba"
+  },
+  "execution": {"source_edits": 0, "provider_calls": 0, "tests_run": 0, "frozen_q2_v7_edits": 0}
+}

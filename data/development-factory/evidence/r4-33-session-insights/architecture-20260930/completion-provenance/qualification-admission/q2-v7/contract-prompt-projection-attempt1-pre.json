@@ -1,0 +1,16 @@
+{
+  "schema": "maestro.contract-prompt-projection-attempt1-pre.v1",
+  "release_requirement": "R4 actual Q2 concern response must be complete and source-grounded under the unchanged local model/context/output settings; preserve full student meaning and exact assessment distinctions.",
+  "observed_failure": "Admitted diagnostic replay ended after '...a valid way to solve the' with finish_reason=length; short_unfinished_reply; prompt_tokens=4069, completion_tokens=27; loaded model context_length=4096. No math/source rejection was observed.",
+  "causal_hypothesis": "The open problem-contract path carries the learner's full concern and contract assessment plus generic legacy graph-step/evidence/hint/prerequisite scaffolds that are superseded by the contract concern. Omitting only those generic scaffolds for open contract concerns should reduce prompt use while preserving all three learner questions, all six transformations, legacy route/evidence context, complete current message/history, and full assessment.",
+  "owner": "lib/tutor-prompt.js only, generic openConcern && cart.problem_contract branch.",
+  "scope": "One source projection correction. No schema/parser/guard/selector/cartridge/model/context/output setting/policy or fixture changes. Frozen .q2-v7 is read-only.",
+  "baseline_sha256": "68f9acc1bc055d6be7d4582ebc6637e0dfd86bb54e0a1027a5c7fce10eb5ae0a",
+  "stopping_checks": [
+    "Deterministically render the exact retained question on old/current prompt builders; preserve full learner message, all 3 QA and all 6 transforms verbatim/in order, full exact math assessment statuses/claims, legacy route/evidence and source problem.",
+    "Measure old/new prompt representation size; target prompt <=3736 tokens on the unchanged 4096 model context to reserve the existing 360-token output allowance; do not change model/settings.",
+    "Check changed givens/notation, valid alternative plus intermediate, quoted/planned work, explicit contradiction/unequal exponent and unsupported syntax transfer through existing deterministic checks; legacy non-contract prompt unchanged.",
+    "If source/claim coverage fails, legacy prompts change, or safe budget reserve cannot be established, stop without a second attempt."
+  ],
+  "resource_limit": {"production_files": 1, "minutes": 5, "provider_calls": 0, "attempts": 1}
+}
