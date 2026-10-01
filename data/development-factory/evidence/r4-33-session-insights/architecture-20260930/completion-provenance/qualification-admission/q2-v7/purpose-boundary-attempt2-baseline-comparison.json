@@ -1,0 +1,47 @@
+{
+  "revision": "7e613751e3b794b979f46efc738e11b7630c0495",
+  "sources": {
+    "lib/cartridge-compiler.js": {
+      "baseline_sha256": "5d3b3064d4b016552396e983cdb506b24accbc2d210bce8633e018de1d3a2c58",
+      "candidate_sha256": "01029d922cb01364515e31c6d780d7779ca23edbc37e0772be1bf8c4b542cc0b",
+      "restored_sha256": "01029d922cb01364515e31c6d780d7779ca23edbc37e0772be1bf8c4b542cc0b",
+      "restored_exact": true
+    },
+    "lib/session-orchestrator.js": {
+      "baseline_sha256": "5f70caac4aef1333552ff3687ee8965ea3bd1b3cbc77e3b0ce2cee169a82f2e9",
+      "candidate_sha256": "640d8775bb339e2497499d91e30f370613d0625191b20dcf8f0fcb41cd3f0552",
+      "restored_sha256": "640d8775bb339e2497499d91e30f370613d0625191b20dcf8f0fcb41cd3f0552",
+      "restored_exact": true
+    },
+    "lib/tutor-prompt.js": {
+      "baseline_sha256": "ddcbda2a97f435cfbeabb3e2991e968752b9b9f48ccf2d3bd1aa68860a6eee92",
+      "candidate_sha256": "68f9acc1bc055d6be7d4582ebc6637e0dfd86bb54e0a1027a5c7fce10eb5ae0a",
+      "restored_sha256": "68f9acc1bc055d6be7d4582ebc6637e0dfd86bb54e0a1027a5c7fce10eb5ae0a",
+      "restored_exact": true
+    }
+  },
+  "current": {
+    "scripts/verify-solution-completion-integration.js": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 'verified_expansion'\r\n- 'product_then_square'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-solution-completion-integration.js:43:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'verified_expansion',\r\n  expected: 'product_then_square',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+    },
+    "scripts/verify-clarification-prompt.js": {
+      "exit_code": 1,
+      "stdout": "1. EXACT Q17 SUPPORT SIGNALS\n  ok  recorded Q17 turn 1 selects focused height clarification\n  ok  recorded Q17 turn 2 selects focused height clarification\n  ok  pre-fix Q17 context lacks the source-specific BD projection explanation\n\n2. SHARED SELECTION AND PRIORITY\n  ok  an existing Q6 clarification uses the same focused prompt path\n  ok  a matching topic without an existing support signal keeps ordinary prompt behavior\n  ok  a support signal without a matching authored clarification keeps ordinary behavior\n  ok  default prompt without turn support remains unchanged\n  ok  a declared misconception outranks matching clarification context\n",
+      "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ {\r\n+   conceptId: null,\r\n+   explanations: [\r\n+     'Explain the selected method.'\r\n+   ],\r\n+   source_facts: '2. The following algebraic expression is given:\\n' +\r\n+     '\\n' +\r\n+     '$$(4x - 1)^{2} \\\\times (3x - 2)^{2}$$\\n' +\r\n+     '\\n' +\r\n+     'Which of the following expressions is equivalent to the given expression?\\n' +\r\n+     '\\n' +\r\n+     'A) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n+     'B) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n+     'C) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\\n' +\r\n+     'D) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$',\r\n+   topic: 'why'\r\n+ }\r\n- null\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-clarification-prompt.js:152:10\r\n    at check (file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-clarification-prompt.js:22:3)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-clarification-prompt.js:140:1\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: {\r\n    topic: 'why',\r\n    conceptId: null,\r\n    explanations: [ 'Explain the selected method.' ],\r\n    source_facts: '2. The following algebraic expression is given:\\n' +\r\n      '\\n' +\r\n      '$$(4x - 1)^{2} \\\\times (3x - 2)^{2}$$\\n' +\r\n      '\\n' +\r\n      'Which of the following expressions is equivalent to the given expression?\\n' +\r\n      '\\n' +\r\n      'A) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n      'B) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n      'C) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\\n' +\r\n      'D) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$'\r\n  },\r\n  expected: null,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+    }
+  },
+  "baseline": {
+    "scripts/verify-solution-completion-integration.js": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ 'verified_expansion'\r\n- 'product_then_square'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-solution-completion-integration.js:43:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'verified_expansion',\r\n  expected: 'product_then_square',\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+    },
+    "scripts/verify-clarification-prompt.js": {
+      "exit_code": 1,
+      "stdout": "1. EXACT Q17 SUPPORT SIGNALS\n  ok  recorded Q17 turn 1 selects focused height clarification\n  ok  recorded Q17 turn 2 selects focused height clarification\n  ok  pre-fix Q17 context lacks the source-specific BD projection explanation\n\n2. SHARED SELECTION AND PRIORITY\n  ok  an existing Q6 clarification uses the same focused prompt path\n  ok  a matching topic without an existing support signal keeps ordinary prompt behavior\n  ok  a support signal without a matching authored clarification keeps ordinary behavior\n  ok  default prompt without turn support remains unchanged\n  ok  a declared misconception outranks matching clarification context\n",
+      "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\r\n+ actual - expected\r\n\r\n+ {\r\n+   conceptId: null,\r\n+   explanations: [\r\n+     'Explain the selected method.'\r\n+   ],\r\n+   source_facts: '2. The following algebraic expression is given:\\n' +\r\n+     '\\n' +\r\n+     '$$(4x - 1)^{2} \\\\times (3x - 2)^{2}$$\\n' +\r\n+     '\\n' +\r\n+     'Which of the following expressions is equivalent to the given expression?\\n' +\r\n+     '\\n' +\r\n+     'A) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n+     'B) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n+     'C) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\\n' +\r\n+     'D) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$',\r\n+   topic: 'why'\r\n+ }\r\n- null\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-clarification-prompt.js:152:10\r\n    at check (file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-clarification-prompt.js:22:3)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/scripts/verify-clarification-prompt.js:140:1\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: {\r\n    topic: 'why',\r\n    conceptId: null,\r\n    explanations: [ 'Explain the selected method.' ],\r\n    source_facts: '2. The following algebraic expression is given:\\n' +\r\n      '\\n' +\r\n      '$$(4x - 1)^{2} \\\\times (3x - 2)^{2}$$\\n' +\r\n      '\\n' +\r\n      'Which of the following expressions is equivalent to the given expression?\\n' +\r\n      '\\n' +\r\n      'A) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n      'B) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\\n' +\r\n      'C) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\\n' +\r\n      'D) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$'\r\n  },\r\n  expected: null,\r\n  operator: 'strictEqual',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n"
+    }
+  }
+}

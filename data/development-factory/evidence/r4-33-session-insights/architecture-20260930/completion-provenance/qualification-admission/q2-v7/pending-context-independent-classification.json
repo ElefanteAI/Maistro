@@ -1,0 +1,45 @@
+{
+  "schema": "maestro.independent-classification.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "TRANSIENT_DEFERRED_CONCEPT_QUEUE_NOT_RESTORED; NO_DEMONSTRATED_LOSS_OF_CERTIFIED_LEARNER_EVIDENCE",
+  "session_id": "hermes-s3q02-challenger-1790824823907",
+  "observed": {
+    "analytics.mastery.pending_evidence_count_before": 1,
+    "analytics.mastery.pending_evidence_count_after": 0,
+    "concept_states_before_and_after": {
+      "expands_first_square": "LIT",
+      "expands_second_square": "LIT",
+      "collects_like_terms": "BLOCKED",
+      "identifies_answer": "UNLIT",
+      "multiplies_binomials": "BLOCKED"
+    },
+    "open_concern_pending_before_and_after": true,
+    "session_complete_before_and_after": false,
+    "completed_at_before_and_after": null,
+    "actual_queue_owner_evidence": "Actual response graph_delta records identifies_answer from UNLIT to PENDING with source keyword_deferred beginning turn 1 and repeatedly through turn 14. No other deferred concept is recorded. Its concept state remains UNLIT; PENDING is a queue proposal, not a persisted graph state or earned result. The queue payload itself is not exported, so its owner is attributed from the retained graph_delta plus the single count rather than an internal memory dump."
+  },
+  "exact_causal_owner": {
+    "queue_creation": "lib/concept-evaluator.js:458-488 applyConceptDeltas writes pendingConceptEvidence[id] = true for a PENDING proposal while leaving the actual concept UNLIT. It retains only a Boolean, not learner text, a validated mathematical claim or a proof witness.",
+    "possible_later_effect": "lib/concept-evaluator.js:224-240 applyPendingConceptEvidence can light a queued concept once prerequisites unlock and the concept becomes BLOCKED. lib/concept-evaluator.js:195-201 lightConcept removes the queued entry and records progress. Thus the queue can affect future graph progression, despite having earned no current LIT credit.",
+    "counter": "server.js:854-860 and 880-893 pass Object.keys(ensurePendingConceptEvidence(session)).length into analytics and the saved insight snapshot. lib/session-analytics.js:476 reports that numeric count when no accepted completion receipt exists.",
+    "snapshot": "lib/session-analytics.js:584-615 buildSessionInsightSnapshot persists concept states, insight events, analytics and any accepted solution snapshot; it does not serialize pendingConceptEvidence or its concept IDs. The count is observational analytics only.",
+    "restore": "server.js:803-807 getSession initializes pendingConceptEvidence = {}. server.js:898-927 restoreAnalyticsFromSnapshot restores counters/events but not pendingEvidenceCount or the queue. server.js:930-954 resumeSessionFromSnapshot restores concept states, analytics, completion provenance and open concern, clears conversational history, and does not reconstruct the deferred queue. The next analytics projection therefore counts zero."
+  },
+  "definite_impact": {
+    "certified_evidence": "No demonstrated loss of earned concept credit, accepted solution proof, recorded reasoning/help/error events, or unresolved concern. The 16 independently compared durable semantic fields remain equal. The actual lesson had no retained accepted solution receipt before or after restart.",
+    "deferred_context": "The pre-restart deferred queue entry is lost. This is not merely a cosmetic counter discrepancy: a later prerequisite-unlocking turn may behave differently because there is no queued concept to apply. This review does not execute that hypothetical next turn or assert that it would produce a qualified result.",
+    "acceptance_criterion": "Incomplete-state preservation of credited progress, truthful completion and recorded debrief is supported. Exact continuation of all pending graph-evaluation context is not supported. Do not claim full session-state equivalence or complete continuation fidelity. A criterion requiring reuse of deferred learner evidence after reopening remains unmet; a criterion requiring preservation of already earned credit is not disproved by this counter.",
+    "priority_disposition": "Retain this separately scoped restore limitation. It is not the demonstrated cause of the 14-turn teaching failure and does not justify widening the current compiler/selector purpose correction. No persistence fix is proposed or performed in this packet."
+  },
+  "resources_and_limits": "Read-only existing source and actual exports/graph deltas; zero provider calls, no model lesson, no fixture/policy/product edit, no new behavioral tests. Classification of the single observed counter change only.",
+  "source_hashes": {
+    "server.js": "15277b39ddc0a2e50f62d30b3b8428cb1601db01bfa1b6840a28e3a2f004df86",
+    "lib/concept-evaluator.js": "a8051117dc380c0ec85c88329e8d70d2410ca2a7878ed2c7055190de5d9d8d6b",
+    "lib/session-analytics.js": "cc9c4b67089d5f0c6678c60c49b3858c683ff79ea14f14f401c3b33994740e68"
+  },
+  "evidence_hashes": {
+    "q2-grounded-pilot-lesson.json": "b33871d606a7a53a6c1b75959030a07a7fa314b6719287a4b514886eafa85bce",
+    "q2-grounded-tutor-before.json": "11add2b993681416b1509a06dbe48b0df7ed3ee148863f0047730138fb331d3a",
+    "q2-grounded-tutor-after.json": "f0ac187a26787f63bc719559efc9122c97f669597d3af2df2cfb4aa4d8691536"
+  }
+}

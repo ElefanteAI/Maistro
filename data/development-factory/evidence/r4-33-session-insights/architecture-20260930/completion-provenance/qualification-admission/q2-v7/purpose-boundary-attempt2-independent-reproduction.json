@@ -1,0 +1,182 @@
+{
+  "scope": "Production math-assessor/scoped-correction and prompt construction on bounded inputs; no runChatTurn execution, provider, generated output or actual lesson",
+  "runtime_sha256": "6b7435d569d6b94688e66c635fd86d69d3c3b5c73ac8a33cb48c8db3d64ce6c7",
+  "harness_sha256": "328b6cee3abab3f224ee4afe4038e8e1e50dd55d13fa24414442b349ec3d68c1",
+  "source_hashes": {
+    "lib/cartridge-compiler.js": "01029d922cb01364515e31c6d780d7779ca23edbc37e0772be1bf8c4b542cc0b",
+    "lib/authored-teaching-selection.js": "583cb26a7e754932851d84d5d4a17229cc965c1f482c0244d7a81ebc1a91b221",
+    "lib/session-orchestrator.js": "640d8775bb339e2497499d91e30f370613d0625191b20dcf8f0fcb41cd3f0552",
+    "lib/tutor-prompt.js": "68f9acc1bc055d6be7d4582ebc6637e0dfd86bb54e0a1027a5c7fce10eb5ae0a",
+    "lib/learner-math-assessment.js": "63656d00a80bdb7f7822d6df043ce864b1f44400d646c87234b2bb9ab34a46d7",
+    "lib/solution-completion.js": "a518eab0ef9248d49296273694611afb7fa9562e970bc6b07bdb8bf0e57072ed",
+    "lib/session-analytics.js": "cc9c4b67089d5f0c6678c60c49b3858c683ff79ea14f14f401c3b33994740e68",
+    "public/index.html": "4ebdd7b328b2164c7bc2c76e0fb7cbd9e2184e2c61d5f6cb0e658b84962300c1",
+    "data/i18n/ui/en.json": "f6552e443d8305f3e543e8dd0af9c0d87c38505fce5e032703ca1b993ae95bfd",
+    "data/i18n/ui/fr.json": "5fb9d3e4f59b083fe1f8d19b5746ab2fc9429e4e5ff6ef36ddf837539a3d0595",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "ad6f5cf5bd0f2a68d3d9b53d159dad4f580678ea5d4e817c0f927e17b30d9cba"
+  },
+  "cases": [
+    {
+      "message": "I expanded both factors using (a − b)² = a² − 2ab + b² first:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\nThen I multiplied those two trinomials term-by-term. Why would the tutor want me to combine them as [(4x − 1)(3x − 2)]² and expand first? Isn’t my way valid too?",
+      "observed_errors": [],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "unknown",
+          "raw_span": "− 2ab + b² first:",
+          "ownership": "unbound"
+        },
+        {
+          "role": "adopted",
+          "assessment": "unknown",
+          "raw_span": "using (a − b)²",
+          "ownership": "unbound"
+        },
+        {
+          "role": "adopted",
+          "assessment": "validated",
+          "raw_span": "16x² − 8x + 1",
+          "ownership": "relationship"
+        },
+        {
+          "role": "adopted",
+          "assessment": "validated",
+          "raw_span": "9x² − 12x + 4",
+          "ownership": "relationship"
+        },
+        {
+          "role": "adopted",
+          "assessment": "unknown",
+          "raw_span": "-by-term",
+          "ownership": "component"
+        },
+        {
+          "role": "proposed",
+          "assessment": "unknown",
+          "raw_span": "[(4x − 1)(3x − 2)]² and expand first",
+          "ownership": "unbound"
+        }
+      ],
+      "correction": null
+    },
+    {
+      "message": "(4x-1)^2=(4x-1)*(3x-2). Why does my method work?",
+      "observed_errors": [
+        "8eb8ef60b1184e2889c92dbe478f82aaa84534ccb0d949c18e2df90abd85abd0"
+      ],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "contradicted",
+          "raw_span": "(4x-1)*(3x-2)",
+          "ownership": "relationship"
+        }
+      ],
+      "correction": {
+        "kind": "observed_math_error_correction",
+        "id": "math_assessment.claims.8eb8ef60b1184e2889c92dbe478f82aaa84534ccb0d949c18e2df90abd85abd0.scoped_correction",
+        "text": "For the equality “(4*x-1)^2 = (4x-1)*(3x-2)”, x = 0: the left side evaluates to 1 and the right side to 2. The right-side calculation “(4x-1)*(3x-2) = 2” is correct, but the two sides are not equal. Check their relationship."
+      }
+    },
+    {
+      "message": "(16x²−8x+1)^2=(12x²−11x+2)^2. Why does my method work?",
+      "observed_errors": [
+        "97693e5940fb586ddb873a62bb0cbfaf7547a5644f9d2057773da8e634af3611"
+      ],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "contradicted",
+          "raw_span": "(16x²−8x+1)^2",
+          "ownership": "whole_result"
+        }
+      ],
+      "correction": {
+        "kind": "observed_math_error_correction",
+        "id": "math_assessment.claims.97693e5940fb586ddb873a62bb0cbfaf7547a5644f9d2057773da8e634af3611.scoped_correction",
+        "text": "For the equality “(4*x-1)^2*(3*x-2)^2 = (16x²−8x+1)^2”, x = 0: the left side evaluates to 4 and the right side to 1. The right-side calculation “(16x²−8x+1)^2 = 1” is correct, but the two sides are not equal. Check their relationship."
+      }
+    },
+    {
+      "message": "(4x-1)^2*(3x-2)^2=144x^4-264x^3+169x^2-44x^5+4. Why is this wrong?",
+      "observed_errors": [
+        "161d4782fd904bf2bf44d1ec59376468ec851b238d7b5bd7a30d58d9f3ff3ec9"
+      ],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "contradicted",
+          "raw_span": "144x^4-264x^3+169x^2-44x^5+4",
+          "ownership": "whole_result"
+        }
+      ],
+      "correction": {
+        "kind": "observed_math_error_correction",
+        "id": "math_assessment.claims.161d4782fd904bf2bf44d1ec59376468ec851b238d7b5bd7a30d58d9f3ff3ec9.scoped_correction",
+        "text": "For the equality “(4*x-1)^2*(3*x-2)^2 = 144x^4-264x^3+169x^2-44x^5+4”, x = 2: the left side evaluates to 784 and the right side to -536. The right-side calculation “144x^4-264x^3+169x^2-44x^5+4 = -536” is correct, but the two sides are not equal. Check their relationship."
+      }
+    },
+    {
+      "message": "A classmate wrote '(4x-1)^2=(4x-1)*(3x-2)'. Is that method valid?",
+      "observed_errors": [],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "unknown",
+          "raw_span": "(4x-1)*(3x-2)'",
+          "ownership": "relationship"
+        }
+      ],
+      "correction": null,
+      "recorded_progress": {
+        "lit": 0,
+        "graph_delta": [],
+        "receipt": false
+      }
+    },
+    {
+      "message": "I was going to use [(4x-1)(3x-2)]^2; would that work?",
+      "observed_errors": [],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "validated",
+          "raw_span": "[(4x-1)(3x-2)]^2",
+          "ownership": "whole_result"
+        }
+      ],
+      "correction": null,
+      "recorded_progress": {
+        "lit": 0,
+        "graph_delta": [],
+        "receipt": false
+      }
+    },
+    {
+      "message": "My final answer is mystery(x).",
+      "observed_errors": [],
+      "claim_states": [
+        {
+          "role": "adopted",
+          "assessment": "unknown",
+          "raw_span": "mystery(x)",
+          "ownership": "whole_result"
+        }
+      ],
+      "correction": null,
+      "recorded_progress": {
+        "lit": 0,
+        "graph_delta": [],
+        "receipt": false
+      }
+    }
+  ],
+  "prompt": {
+    "assessment_exact": true,
+    "source_refs": true,
+    "nonattribution_rule": true,
+    "french_evidence_rule": true,
+    "french_nonattribution_rule": true
+  },
+  "compiled_route_has_teaching_explanation": false
+}

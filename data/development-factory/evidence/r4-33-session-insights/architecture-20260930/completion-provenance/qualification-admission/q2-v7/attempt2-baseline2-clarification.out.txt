@@ -1,0 +1,66 @@
+1. EXACT Q17 SUPPORT SIGNALS
+  ok  recorded Q17 turn 1 selects focused height clarification
+  ok  recorded Q17 turn 2 selects focused height clarification
+  ok  pre-fix Q17 context lacks the source-specific BD projection explanation
+
+2. SHARED SELECTION AND PRIORITY
+  ok  an existing Q6 clarification uses the same focused prompt path
+  ok  a matching topic without an existing support signal keeps ordinary prompt behavior
+  ok  a support signal without a matching authored clarification keeps ordinary behavior
+  ok  default prompt without turn support remains unchanged
+  ok  a declared misconception outranks matching clarification context
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ {
++   conceptId: null,
++   explanations: [
++     'Explain the selected method.'
++   ],
++   source_facts: '2. The following algebraic expression is given:\n' +
++     '\n' +
++     '$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n' +
++     '\n' +
++     'Which of the following expressions is equivalent to the given expression?\n' +
++     '\n' +
++     'A) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\n' +
++     'B) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\n' +
++     'C) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\n' +
++     'D) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$',
++   topic: 'why'
++ }
+- null
+
+    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/attempt2-baseline-test-run2/scripts/verify-clarification-prompt.js:152:10
+    at check (file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/attempt2-baseline-test-run2/scripts/verify-clarification-prompt.js:22:3)
+    at file:///C:/Users/PC-02/Documents/Maistro/.q2-v7/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/attempt2-baseline-test-run2/scripts/verify-clarification-prompt.js:140:1
+    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    topic: 'why',
+    conceptId: null,
+    explanations: [ 'Explain the selected method.' ],
+    source_facts: '2. The following algebraic expression is given:\n' +
+      '\n' +
+      '$$(4x - 1)^{2} \\times (3x - 2)^{2}$$\n' +
+      '\n' +
+      'Which of the following expressions is equivalent to the given expression?\n' +
+      '\n' +
+      'A) $144x^{4} + 264x^{3} + 169x^{2} - 44x + 4$\n' +
+      'B) $144x^{4} - 264x^{3} + 169x^{2} - 44x + 4$\n' +
+      'C) $144x^{4} - 264x^{3} - 169x^{2} - 44x + 4$\n' +
+      'D) $144x^{4} - 264x^{3} + 169x^{2} + 44x + 4$'
+  },
+  expected: null,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.23.2

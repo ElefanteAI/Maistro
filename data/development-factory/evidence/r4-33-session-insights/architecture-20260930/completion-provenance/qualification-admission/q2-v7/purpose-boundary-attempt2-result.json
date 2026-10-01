@@ -1,0 +1,80 @@
+{
+  "schema": "maestro.q2-purpose-boundary-attempt2-result.v1",
+  "scope": "Deterministic actual-caller data and prompt wiring check only; no LLM/provider, lesson, rendering, or claim that a generated reply would be correct. Uses full retained actual turn 1 and its actual preceding history.",
+  "actual_turn1": {
+    "message_sha256": "2b39f884857d8d38885decd9c98d1826cfc6253c676ca45162ab10905b4832b9",
+    "observed_errors": [],
+    "validated_square_spans": [
+      "16x² − 8x + 1",
+      "9x² − 12x + 4"
+    ],
+    "unknown_claims": 4
+  },
+  "generation_wiring": {
+    "current_user_message_is_full_exact_text": true,
+    "exact_math_assessment_serialized_in_system_prompt": true,
+    "connected_problem_contract_question_context_and_transformations_present": true,
+    "source_pronouns_explicitly_not_learner_attribution": true,
+    "generic_contract_skips_static_authored_reply": true,
+    "generic_contract_skips_catalog_selection_and_uses_existing_generation": true,
+    "actual_math_assessment_passed_by_orchestrator": true
+  },
+  "attribution_rule": "Only describe the route this learner states using; source wording is reference and does not establish learner ownership/adoption.",
+  "unchanged_logic": {
+    "completion_or_receipt_source_edited": false,
+    "tutor_evidence_or_provenance_source_edited": false,
+    "owned_error_correction_branch_edited": false
+  },
+  "limits": {
+    "provider_calls": 0,
+    "actual_lessons": 0,
+    "model_calls": 0,
+    "new_schema_or_response_interface": false
+  },
+  "actual_turn14_prompt_wire_check": {
+    "turn": 14,
+    "observed_errors": 0,
+    "unknown_claims": 2,
+    "exact_assessment_in_prompt": true,
+    "full_message_passed_as_user_message": true,
+    "source_attribution_guard": true,
+    "scope": "Prompt construction/wiring only; no model output or concern-resolution claim"
+  },
+  "executed_checks": {
+    "node_syntax_session_orchestrator": "PASS",
+    "node_syntax_tutor_prompt": "PASS",
+    "node_syntax_cartridge_compiler": "PASS",
+    "verify_solution_completion_integration": {
+      "status": "FAIL",
+      "assertion": "expected product_then_square route, got verified_expansion at line 43",
+      "baseline_run_before_change": false,
+      "baseline_exit_code": 1,
+      "candidate_exit_code": 1,
+      "baseline_failure_same": true
+    },
+    "verify_clarification_prompt": {
+      "status": "FAIL",
+      "assertion": "expected null authored context, got generic why context with Explain the selected method",
+      "baseline_run_before_change": false,
+      "baseline_exit_code": 1,
+      "candidate_exit_code": 1,
+      "baseline_failure_same": true
+    },
+    "provider_calls": 0,
+    "actual_lessons": 0
+  },
+  "review_limit": "No model output was generated. Deterministic checks prove caller wiring and supplied evidence only. Correct learner-method attribution and concern resolution remain unverified until root conducts one fixed-model free learner run and independent full transcript review.",
+  "baseline_comparison": {
+    "commit": "7e613751e3b794b979f46efc738e11b7630c0495",
+    "method": "temporarily swapped only cartridge-compiler.js, session-orchestrator.js and tutor-prompt.js with git-show bytes; ran the same two unchanged verifier entrypoints against current fixtures and remaining current sources; restored candidate bytes in finally",
+    "comparison_file_sha256": "1a8caf4d14509452b39c854f6a81e5811761fbb2b595583add44bfe541664ab6",
+    "candidate_restoration": "all three candidate SHA-256 values exactly restored after baseline run",
+    "outputs": [
+      "attempt2-current-verify-solution-completion-integration.js.out.txt",
+      "attempt2-baseline-verify-solution-completion-integration.js.out.txt",
+      "attempt2-current-verify-clarification-prompt.js.out.txt",
+      "attempt2-baseline-verify-clarification-prompt.js.out.txt"
+    ]
+  },
+  "production_diff_sha256": "c3b2dd1adc4b1ced7671deab1b96e5a7ce530b6821eb55ba12819df33f973550"
+}
