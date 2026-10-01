@@ -1,0 +1,111 @@
+{
+  "schema": "maestro-q2-normal-actual-observation-v1",
+  "recorded_at": "2026-10-01T23:33:59.583Z",
+  "requirement": "Q2 actual normal teaching and truthful Student/Tutor/save/restart/reopen before reuse or qualification",
+  "verdict": "INFRASTRUCTURE_BLOCKED_NO_STUDENT_TURN",
+  "candidate": {
+    "git_head_before_observation": "9ee545abafaef9fe6b94b3bcbeb64191362b5dd0",
+    "restored_product_source": "d763dc81bb7ad2fbdec22be0ebfbead9675ad100",
+    "runtime_sha256": "f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a",
+    "harness_sha256": "d77c36aec3ba9e3fb45fb142b50bd297c6d5aca60c7b0a046022e0d77a9cec9b",
+    "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
+    "tutor_model": "gemma4:e2b-it-qat",
+    "reasoning": "none"
+  },
+  "session_id": "hermes-s3q02-normal-1790897065693",
+  "observed_failure": "One completed upstream HTTP200; HermesCLI produced no usable student message and made three locally blocked retries. No upstream429 proven; first200body/consumption disposition is unretained.",
+  "teaching_verdict": "UNVERIFIED: no learner message submitted or Tutor chat evaluated",
+  "negative_persistence": {
+    "scope": "Actual opening-only failed synthetic session, visible Student/Tutor before and after owned service restart. This does not establish completed-lesson persistence or four-visible-progress behavior.",
+    "comparisons": [
+      {
+        "field": "session_id",
+        "pass": true
+      },
+      {
+        "field": "complete",
+        "pass": true
+      },
+      {
+        "field": "completion_timestamp",
+        "pass": true
+      },
+      {
+        "field": "completion_turn",
+        "pass": true
+      },
+      {
+        "field": "concept_states",
+        "pass": true
+      },
+      {
+        "field": "debrief",
+        "pass": true
+      },
+      {
+        "field": "events",
+        "pass": true
+      },
+      {
+        "field": "student_turns",
+        "pass": true
+      }
+    ],
+    "no_provider_error_in_student_history": true,
+    "student_turns": 0,
+    "graph_progress": 0,
+    "session_complete": false
+  },
+  "measured_resources": {
+    "lesson_ms": 22674,
+    "learner_call_ms": 22526,
+    "upstream_requests": 1,
+    "upstream_http_statuses": [
+      200
+    ],
+    "blocked_local_retries": 3,
+    "submitted_student_turns": 0,
+    "tutor_chat_calls": 0,
+    "provider_tokens": null,
+    "provider_cost_usd": null,
+    "additional_spending_authorized": false
+  },
+  "diagnostic_derivative": {
+    "state": "REJECTED_AND_REVERTED",
+    "review": "q2-provider-turn-diagnostic-attempt1-independent-review.json",
+    "attempts": 1,
+    "stop_reason": "Independent deadlock and trimmed-history identity failures;20minute cap ended. No second diagnostic repair."
+  },
+  "next_action": {
+    "chosen_route": "Existing metered direct Nous API-key branch; no source change",
+    "owning_path": "scripts/hermes-config.mjs:523",
+    "hypothesis": "Choosing maintained one-request nonstreaming direct route avoids the observed CLI retry/consumption boundary; it does not determine the unknown prior200 payload or prove successful teaching.",
+    "stopping_check": "One fresh unmodified NORMAL lesson; valid plain exactmodel/finishstop/explicitzerocost response only, then actual Student/Tutor/save/restart/reopen and independent teaching review",
+    "limits": {
+      "max_cases": 1,
+      "max_requests": 14,
+      "retries": 0,
+      "fallbacks": 0,
+      "paid_models": false
+    },
+    "external_dependency": "New exact direct human authorization required: previous one-attempt claim consumed. Async request pending; do not launch until answer."
+  },
+  "qualified_lessons": 0,
+  "qualification_total": 96,
+  "hashes": {
+    "data/benchmarks/lessons/s3q02_normal_2026-10-01T23-24-25-686Z.json": "52bee1a99fec2250e7c033d8eef865b3b1dbbdc9b9302b0e8f6c5ec39506046b",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-tutor-before.json": "ce50b04960742830f522a37b3d288675b17212f3a582cd6ee9f210a2cdf7366f",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-tutor-reopened.json": "744e24fc298676a795e65aeca081397beac93c8daa3403e35ec4546a99f99110",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-restart-receipt.json": "ad38596afc40cf132e11afcc1955edf790cea00354973da479ecdaf297f92ee4",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-student-before-dom.txt": "ef6c587e7d7c4413338e96f408255b7c1ff0a213989d79bc557a917385c1680a",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-student-reopened-dom.txt": "1a2f375cc2319bc6be4a10fc12b9f1a7c67aaa71ad7bf0681884f30acf8771fa",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-tutor-before-dom.txt": "803694814f3505f7719284d16bc0e9fec193b7fe3bf2222218838d4d65a51b92",
+    "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-tutor-reopened-dom.txt": "c2f9a11162ad61ed3505e3fb46bd4110d91292ea8d8055514c6e745cbeb556f5"
+  },
+  "independent_review": {
+    "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-human-approved-independent-review.json",
+    "sha256": "c4fcaf21e97ad27918c88a6ee161953351c2f06a802160fe78d16b164446689d",
+    "reviewer": "GPT-6.1 Sol",
+    "verdict": "INFRASTRUCTURE_BLOCKED; PASS only opening-only negative persistence; direct route source ADMIT"
+  }
+}

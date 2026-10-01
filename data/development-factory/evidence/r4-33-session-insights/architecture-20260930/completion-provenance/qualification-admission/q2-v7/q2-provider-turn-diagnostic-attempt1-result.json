@@ -1,0 +1,46 @@
+{
+  "schema": "maestro-q2-provider-turn-diagnostic-attempt1-v1",
+  "recorded_utc": "2026-10-01T23:10:55Z",
+  "baseline_commit": "d763dc81bb7ad2fbdec22be0ebfbead9675ad100",
+  "checkpoint_commit_at_freeze": "9ee545abafaef9fe6b94b3bcbeb64191362b5dd0",
+  "diagnostic_flag": "MAESTRO_TRACE_TUTOR_PROVIDER_TURN=true",
+  "default": "off",
+  "implementation_scope": ["server.js", "lib/session-orchestrator.js"],
+  "source_sha256": {
+    "server.js": "B81AA3B8292414B368C8C4F514C23BB0D59BEDC07C8A7B5A882C994B9643622D",
+    "lib/session-orchestrator.js": "00C89DA4C5D4E548CF76BA654372775323D7650F100787E7651541AB33B0FD11"
+  },
+  "patch": {
+    "path": "q2-provider-turn-diagnostic-attempt1.patch",
+    "sha256": "3404FDDED608A5831BF4FE9346D6ACE8CCE20F8D9548260A81AB8ACD2B7443F2"
+  },
+  "check": {
+    "path": "q2-provider-turn-diagnostic-attempt1-check.mjs",
+    "sha256": "C7A17B48A8D39D9E9DF4D0592A0C6DBD717342FE611921E223E7E260726FC5D6",
+    "command": "node data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-provider-turn-diagnostic-attempt1-check.mjs",
+    "result": "PASS: off/on serialized request bytes, parsed reply/usage, and provider call count identical; exact serialized request body and raw response captured under flag; request-local IDs isolated across two concurrent session contexts; diagnostic logger and response-clone failures nonfatal; final observer ordering structurally checked.",
+    "controlled_provider_calls": {"off": 1, "on": 1, "concurrent": 2},
+    "real_provider_calls": 0
+  },
+  "additional_checks": {
+    "node_syntax_server_and_orchestrator": "PASS",
+    "node_syntax_control_script": "PASS",
+    "git_diff_check": "PASS",
+    "verify_repair_repeat_guard": "PASS 6/6",
+    "verify_chat_failure_containment": "UNRUN in this attempt; it starts an HTTP service, which this admission explicitly forbids the owner from starting"
+  },
+  "frozen_six_byte_identical_to_baseline": {
+    "lib/turn-bundle.js": "618f0feeee308ab6958db8a0b787b3539c83826ee90b82ad0d7cc8b1cb709bb7",
+    "lib/concept-evaluator.js": "52dc0e221f651476c522b63ab806d921a80f46c6f1b9a37d90e8cebed72c935a",
+    "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77",
+    "public/index.html": "ee58252abf26ef13943e59af27478d9bb40caabcaf55d224b7b0e0a7b41440b9",
+    "data/i18n/ui/en.json": "6d7b8f385f743d5135ed29b95795d106e61e8d9473423ceb4da695ab02f38e63",
+    "data/i18n/ui/fr.json": "30fca8b547daf44af591e8785d2488cfe94c1cd5e16e6ac82b5853bb750ccfea"
+  },
+  "limitations": [
+    "The controlled test invokes the installed OpenAI SDK against a local deterministic fetch stub; it is not product server or real provider execution.",
+    "The orchestrator final-delivery observer's ordering and response fields are structurally verified, not exercised by an actual runChatTurn server turn in this attempt.",
+    "No actual model request, lesson, service, browser, or paid/external call was started."
+  ],
+  "freeze": "Source edits ended before recording this result. Independent review required before root runs the user-approved single actual lesson."
+}

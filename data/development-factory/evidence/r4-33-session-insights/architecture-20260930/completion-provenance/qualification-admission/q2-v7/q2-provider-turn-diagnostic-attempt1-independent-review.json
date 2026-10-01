@@ -1,0 +1,103 @@
+{
+  "schema": "q2-provider-turn-diagnostic-attempt1-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT_FOR_NORMAL_OBSERVATION_DIAGNOSTIC_DERIVATIVE",
+  "reviewed_derivative_hashes": {
+    "server.js": "b81aa3b8292414b368c8c4f514c23bb0d59bedc07c8a7b5a882c994b9643622d",
+    "lib/session-orchestrator.js": "00c89da4c5d4e548cf76ba654372775323d7650f100787e7651541ab33b0fd11"
+  },
+  "hashes_after_independent_control": {
+    "server.js": "b81aa3b8292414b368c8c4f514c23bb0d59bedc07c8a7b5a882c994b9643622d",
+    "lib/session-orchestrator.js": "00c89da4c5d4e548cf76ba654372775323d7650f100787e7651541ab33b0fd11"
+  },
+  "blockers": [
+    {
+      "path": "server.js:326-328,363",
+      "status": "REPRODUCED",
+      "finding": "Response clone overflow awaits reader.cancel before returning the original response to SDK. Cancellation of a tee waits for its other branch; SDK cannot consume that branch until this wrapper returns. Oversized raw response therefore deadlocks provider progress instead of making capture unavailable.",
+      "reproducer": "Extract exact diagnostic block from frozen server.js into vm harness, flag true, global fetch stub returns original=new Response('x'.repeat(2*1024*1024+1)). Under AsyncLocalStorage context invoke tutorProviderDiagnosticFetch with body '{}'. Race wrapper return against250ms. Then manually consume original.text() and race again.",
+      "result": {
+        "beforeOriginalConsumed": "BLOCKED_250MS",
+        "returnedAfterConsumption": "RETURNED",
+        "responseBodyCaptured": false
+      },
+      "interpretation": "BLOCKED before original consumption and RETURNED after manual consumption proves circular consumption dependency. No network or model involved."
+    },
+    {
+      "path": "server.js:2731-2733; lib/turn-bundle.js:164-168",
+      "status": "REPRODUCED_EXPRESSION_AND_SOURCE",
+      "finding": "Diagnostic student_turn counts retained user history rather than authoritative completed learner turns. With history trimmed to30 entries,15 user entries yield diagnostic16 even when analytics.turns=40 and actual next turn41. Session/call IDs remain isolated but recorded learner-turn association becomes false.",
+      "result": {
+        "actualAnalyticsTurns": 40,
+        "retainedUserMessages": 15,
+        "diagnosticStudentTurn": 16,
+        "expectedStudentTurn": 41
+      }
+    }
+  ],
+  "retained_partial_controls": {
+    "sdk_harness": {
+      "result": "PASS",
+      "sdk_version": "4.104.0",
+      "checks": {
+        "off_on_request_bytes_identical": true,
+        "off_on_reply_and_usage_identical": true,
+        "exact_body_and_raw_response_captured": true,
+        "request_local_completion_call_id_correlated": true,
+        "concurrent_context_isolation": true,
+        "diagnostic_logging_failure_is_nonfatal": true,
+        "diagnostic_response_clone_failure_is_nonfatal": true,
+        "final_delivery_observer_order_structurally_verified": true
+      },
+      "provider_calls": {
+        "flag_off": 1,
+        "flag_on": 1,
+        "concurrent": 2
+      },
+      "real_provider_calls": 0
+    },
+    "findings": [
+      "Default flag off; request/body/parsed response/usage/call counts equal in the installed SDK stub control.",
+      "Exact small serialized request and raw response captured.",
+      "Two concurrent session contexts remain isolated.",
+      "Logger throw and clone throw are nonfatal in the tested paths.",
+      "Headers/credentials in SDK auth headers are not captured in the tested structure.",
+      "Final observer ordering is structurally checked only, not an executed runChatTurn/final-response join."
+    ],
+    "limits": [
+      "No actual service/runChatTurn integration control was run by owner or reviewer.",
+      "The actual provider-to-guard-to-emitted record is not independently established from the structural string assertions.",
+      "Usability rejection reason is logged through a separate existing guard flag; new finalization records final delivery options rather than a demonstrated exhaustive per-call guard decision history."
+    ]
+  },
+  "finalizer_source_review": {
+    "path": "lib/session-orchestrator.js:872-886; server.js:2846-2853",
+    "finding": "Observer reads prepared visible reply and existing guard options; emitted reply is separately extracted from staged serialized JSON. These are sensible seams but their actual correlation has not been executed. No claim that partial tests establish the missing full turn observation."
+  },
+  "frozen_six": "Owner packet reports six final foundation hashes identical to d763; independent review made no source edits. Reviewed derivative hashes match supplied packet and stayed equal before/after the controlled reproduction.",
+  "owner_inputs": {
+    "result": "q2-provider-turn-diagnostic-attempt1-result.json",
+    "sha256": "3404fdded608a5831bf4fe9346d6ace8cce20f8d9548260a81ab8acd2b7443f2",
+    "check": "q2-provider-turn-diagnostic-attempt1-check.mjs",
+    "patch": "q2-provider-turn-diagnostic-attempt1.patch"
+  },
+  "baseline_observation_decision": {
+    "decision": "MAY_PROCEED_UNDER_ORIGINAL_ACCEPTED_BASELINE_ADMISSION",
+    "baseline": "d763dc81bb7ad2fbdec22be0ebfbead9675ad100",
+    "condition": "Root restores exact accepted source, preserves this failed derivative and evidence, and uses the directly human-approved normal-trial authorization. Reviewer makes no real calls.",
+    "scope": "Actual full Student transcript, same-session authenticated Tutor evidence and actual save/service-restart/reopen can be assessed without joined provider wire capture.",
+    "limits": [
+      "Absent joined wire trace does not permit attribution of poor teaching to missing transmitted source, model omission or a particular guard stage unless other direct evidence proves it.",
+      "No new causal semantic correction is justified by absent trace.",
+      "No lesson/readiness/mastery/release claim inferred from normal HTTP success, existing partial controls or diagnostic work.",
+      "Diagnostic failure does not cancel the separate accepted product-observation scope or stop other Maestro work."
+    ]
+  },
+  "disposition": "Root ended the20-minute package and instructed no further diagnostic repair. Preserve derivative evidence; root owns restore of two files to d763. No further adapter/platform plan proposed.",
+  "resources": {
+    "reviewer_sdk_stub_calls": 4,
+    "reviewer_overflow_fetch_stub_calls": 1,
+    "real_provider_calls": 0,
+    "source_or_fixture_changes": 0
+  }
+}

@@ -1,0 +1,257 @@
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index b7b3e40..7fd42cb 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -821,6 +821,7 @@ export async function prepareReplyWithRecovery(reply, mode, options, ctx) {
+           temperature: 0.2, max_tokens: 300,
+         }), deps.llmRequestOptions(provider),
+       );
++      deps.noteTutorProviderCompletion?.(completion, 'interpretation_clarification');
+     } catch (transportError) {
+       deps.recordProviderFailure(provider);
+       throw transportError;
+@@ -869,6 +870,23 @@ function createFinalizeReply(ctx) {
+ 
+   return async (reply, mode, options = {}) => {
+     const { visibleReply, replyMode, emitOptions, leakageRedacted } = await prepareReplyWithRecovery(reply, mode, options, ctx);
++    try {
++      deps.recordTutorDiagnosticDisposition?.({
++        delivery_source: emitOptions.pedagogy_source || null,
++        provider_reply_relation: emitOptions.pedagogy_source === 'validated_llm'
++          && !['guardrail', 'local-fallback'].includes(replyMode)
++          ? 'provider_reply_delivered'
++          : emitOptions.pedagogy_source === 'authored_selection'
++            ? 'provider_selection_only' : 'not_marked_as_direct_provider_reply',
++        mode: replyMode,
++        visible_reply: visibleReply,
++        guard_stages: emitOptions.guard_stage || null,
++        guard_failures: Array.isArray(emitOptions.guard_failures) ? emitOptions.guard_failures : [],
++        final_delivery_check: 'accepted_for_emit',
++      });
++    } catch {
++      // Diagnostic capture is response-neutral.
++    }
+     const tutorClient = deps.getTutorClient(req);
+     const deliveredCompletion = acceptedSolutionCompletion(cart, session);
+     if (deliveredCompletion?.schema === 'maestro.solution-completion.v1'
+@@ -1660,6 +1678,7 @@ export async function runChatTurn(ctx) {
+               temperature: 0.2, max_tokens: 96, response_format: { type: 'json_object' },
+             }), deps.llmRequestOptions(tutorProvider),
+           );
++          deps.noteTutorProviderCompletion?.(completion, 'authored_teaching_selection');
+           usage = addUsage(usage, deps.normalizeTokenUsage(completion.usage, {
+             provider: tutorProvider, model: tutorClient.model, source: 'maestro_authored_teaching_selection',
+           }));
+@@ -1778,6 +1797,7 @@ export async function runChatTurn(ctx) {
+         }),
+         deps.llmRequestOptions(tutorProvider),
+       );
++      deps.noteTutorProviderCompletion?.(completion, 'tutor_chat');
+       usage = deps.normalizeTokenUsage(completion.usage, {
+         provider: tutorProvider,
+         model: tutorClient.model,
+@@ -1810,6 +1830,7 @@ export async function runChatTurn(ctx) {
+           }),
+           deps.llmRequestOptions(tutorProvider),
+         );
++        deps.noteTutorProviderCompletion?.(repeatRepairCompletion, 'tutor_repeat_repair');
+         const repeatRepairUsage = deps.normalizeTokenUsage(repeatRepairCompletion.usage, {
+           provider: tutorProvider,
+           model: tutorClient.model,
+@@ -1873,6 +1894,7 @@ export async function runChatTurn(ctx) {
+           }),
+           deps.llmRequestOptions(tutorProvider),
+         );
++        deps.noteTutorProviderCompletion?.(repairCompletion, 'tutor_guard_repair');
+         const repairUsage = deps.normalizeTokenUsage(repairCompletion.usage, {
+           provider: tutorProvider,
+           model: tutorClient.model,
+diff --git a/server.js b/server.js
+index a0f92ec..2224d49 100644
+--- a/server.js
++++ b/server.js
+@@ -13,6 +13,7 @@ import { mkdir, readdir, readFile, rename, writeFile, stat } from 'fs/promises';
+ import { join, dirname, basename, resolve } from 'path';
+ import { fileURLToPath } from 'url';
+ import { createRequire } from 'module';
++import { AsyncLocalStorage } from 'node:async_hooks';
+ import OpenAI from 'openai';
+ import { createSyntheticDevelopmentAdmission } from './lib/synthetic-development-admission.js';
+ import { HERMES_DEV_PROVIDER, HERMES_DEV_MODEL, hermesDevelopmentAvailable, createHermesDevelopmentClient } from './lib/hermes-development.js';
+@@ -303,6 +304,89 @@ function providerDefaultHeaders(provider) {
+ }
+ 
+ const cloudClients = {};
++const tutorProviderDiagnosticContext = new AsyncLocalStorage();
++const TUTOR_PROVIDER_DIAGNOSTIC_ENABLED = process.env.MAESTRO_TRACE_TUTOR_PROVIDER_TURN === 'true';
++const TUTOR_PROVIDER_DIAGNOSTIC_MAX_BYTES = 2 * 1024 * 1024;
++
++async function readBoundedDiagnosticBody(response) {
++  const reader = response.clone().body?.getReader();
++  if (!reader) return null;
++  const chunks = [];
++  let totalBytes = 0;
++  try {
++    while (true) {
++      const { done, value } = await reader.read();
++      if (done) return Buffer.concat(chunks, totalBytes).toString('utf8');
++      totalBytes += value.byteLength;
++      if (totalBytes > TUTOR_PROVIDER_DIAGNOSTIC_MAX_BYTES) {
++        await reader.cancel();
++        return null;
++      }
++      chunks.push(Buffer.from(value));
++    }
++  } finally {
++    try { reader.releaseLock(); } catch { /* Diagnostic stream only. */ }
++  }
++}
++
++function tutorProviderDiagnosticFetch(provider) {
++  return async (input, init) => {
++    const context = tutorProviderDiagnosticContext.getStore();
++    if (!TUTOR_PROVIDER_DIAGNOSTIC_ENABLED || !context) return globalThis.fetch(input, init);
++
++    const requestBody = typeof init?.body === 'string' ? init.body : null;
++    const requestBodyCaptured = requestBody !== null
++      && Buffer.byteLength(requestBody, 'utf8') <= TUTOR_PROVIDER_DIAGNOSTIC_MAX_BYTES;
++    const call = {
++      call_id: randomBytes(16).toString('hex'),
++      provider,
++      request_body: requestBodyCaptured ? requestBody : null,
++      request_body_captured: requestBodyCaptured,
++      response_status: null,
++      response_body: null,
++      response_body_captured: false,
++      transport_error: null,
++    };
++    context.provider_calls.push(call);
++    context.selected_provider_call = null;
++    try {
++      const response = await globalThis.fetch(input, init);
++      call.response_status = response.status;
++      try {
++        const responseText = await readBoundedDiagnosticBody(response);
++        if (responseText !== null) {
++          call.response_body = responseText;
++          call.response_body_captured = true;
++        }
++      } catch {
++        // Diagnostic capture is best-effort and cannot change provider behavior.
++      }
++      context.last_provider_call_id = call.call_id;
++      return response;
++    } catch (error) {
++      call.transport_error = error?.name || 'Error';
++      throw error;
++    }
++  };
++}
++
++function publishTutorProviderDiagnostic(context, finalResponse) {
++  if (!TUTOR_PROVIDER_DIAGNOSTIC_ENABLED || !context || !context.provider_calls.length) return;
++  try {
++    console.info(`MAESTRO_TUTOR_PROVIDER_TURN_TRACE ${JSON.stringify({
++      trace_id: context.trace_id,
++      session_ref: context.session_ref,
++      student_turn: context.student_turn,
++      provider_calls: context.provider_calls,
++      selected_provider_call: context.selected_provider_call,
++      finalization: context.finalization,
++      emitted_response: finalResponse,
++    })}`);
++  } catch {
++    // Diagnostics must never change the accepted Tutor reply.
++  }
++}
++
+ function createCloudClient(provider) {
+   const config = PROVIDER_CONFIG[provider];
+   const options = {
+@@ -313,6 +397,7 @@ function createCloudClient(provider) {
+   if (Object.keys(defaultHeaders).length > 0) {
+     options.defaultHeaders = defaultHeaders;
+   }
++  if (TUTOR_PROVIDER_DIAGNOSTIC_ENABLED) options.fetch = tutorProviderDiagnosticFetch(provider);
+   return new OpenAI(options);
+ }
+ 
+@@ -390,6 +475,7 @@ const OLLAMA_MODEL = process.env[OLLAMA_CONFIG.modelEnv] || OLLAMA_CONFIG.defaul
+ const ollama = new OpenAI({
+   apiKey: 'ollama',           // Ollama doesn't need a real key
+   baseURL: `${OLLAMA_BASE}/v1`,
++  ...(TUTOR_PROVIDER_DIAGNOSTIC_ENABLED ? { fetch: tutorProviderDiagnosticFetch(LOCAL_PROVIDER_ID) } : {}),
+ });
+ 
+ // Active provider state (switchable at runtime)
+@@ -2638,8 +2724,18 @@ app.post('/api/chat', async (req, res) => {
+         return this;
+       },
+     };
+-
+-    await runChatTurn({
++    const providerTrace = TUTOR_PROVIDER_DIAGNOSTIC_ENABLED ? {
++      trace_id: randomBytes(16).toString('hex'),
++      session_ref: createHash('sha256').update(String(session_id)).digest('hex').slice(0, 16),
++      student_turn: (Array.isArray(session.history)
++        ? session.history.filter(item => item?.role === 'user').length : 0) + 1,
++      provider_calls: [],
++      selected_provider_call: null,
++      finalization: null,
++      last_provider_call_id: null,
++    } : null;
++
++    const executeChatTurn = () => runChatTurn({
+       req,
+       res: stagedResponse,
+       cart,
+@@ -2699,10 +2795,34 @@ app.post('/api/chat', async (req, res) => {
+         cleanLLMResponse: cleanLlmResponse,
+         isUnusableTutorReply,
+         localMaxTokens,
++        noteTutorProviderCompletion: (_completion, stage) => {
++          if (!providerTrace) return;
++          try {
++            const callId = providerTrace.last_provider_call_id || null;
++            providerTrace.selected_provider_call = callId ? {
++              call_id: callId,
++              stage,
++              correlation: 'request-local awaited completion',
++            } : null;
++          } catch {
++            // Best-effort diagnostic correlation must not affect a turn.
++          }
++        },
++        recordTutorDiagnosticDisposition: disposition => {
++          if (!providerTrace) return;
++          try {
++            providerTrace.finalization = {
++              ...disposition,
++              selected_provider_call_id: providerTrace.selected_provider_call?.call_id || null,
++            };
++          } catch { /* diagnostic only */ }
++        },
+         runPostAdvanceInterceptors: runPostAdvanceInterceptorsForTurn,
+         finalizeProportionReplies: finalizeProportionRepliesForTurn,
+       },
+     });
++    if (providerTrace) await tutorProviderDiagnosticContext.run(providerTrace, executeChatTurn);
++    else await executeChatTurn();
+     if (typeof serializedResponse !== 'string') throw new Error('Chat turn did not emit a response');
+     if (getExistingSession(session_id, cartridge_id) !== committedSession) {
+       return sendChatTurnError(res, locale, 'session_changed', 409);
+@@ -2723,6 +2843,14 @@ app.post('/api/chat', async (req, res) => {
+       session.insightSnapshotStatus = 'failed';
+       logChatTurnFailure(error);
+     }
++    if (providerTrace) {
++      let emittedReply = null;
++      try {
++        const emitted = JSON.parse(serializedResponse);
++        emittedReply = typeof emitted?.response === 'string' ? emitted.response : null;
++      } catch { /* The regular response is already serialized and validated. */ }
++      publishTutorProviderDiagnostic(providerTrace, { status: 'serialized_for_emit', reply: emittedReply });
++    }
+     return res.type('json').send(serializedResponse);
+   } catch (error) {
+     logChatTurnFailure(error);

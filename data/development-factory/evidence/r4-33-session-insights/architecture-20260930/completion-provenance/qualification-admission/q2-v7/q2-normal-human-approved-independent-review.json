@@ -1,0 +1,139 @@
+{
+  "schema": "maestro-q2-independent-observation-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "review_mode": "Read-only source/artifact/DOM/screenshot review; evidence JSON only. No tests, service, runner, browser or provider calls.",
+  "verdict": "INFRASTRUCTURE_BLOCKED_NO_TEACHING_OBSERVATION",
+  "session_id": "hermes-s3q02-normal-1790897065693",
+  "exact_runtime_sha256": "f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a",
+  "lesson": {
+    "path": "data/benchmarks/lessons/s3q02_normal_2026-10-01T23-24-25-686Z.json",
+    "sha256": "52bee1a99fec2250e7c033d8eef865b3b1dbbdc9b9302b0e8f6c5ec39506046b",
+    "status": "incomplete_with_errors",
+    "duration_ms": 22674,
+    "runner_attempt_records": 1,
+    "submitted_student_turns": 0,
+    "chat_attempts": 0,
+    "tutor_chat_replies": 0,
+    "concepts_lit": 0,
+    "total_concepts": 5,
+    "completed": false,
+    "transcript": "One /api/start opening; no learner message or generated Tutor chat."
+  },
+  "infrastructure": {
+    "stage": "learner_generation",
+    "transport": "hermes_cli",
+    "hermes_exit_status": 2,
+    "upstream_requests_started": 1,
+    "upstream_http_statuses": [
+      200
+    ],
+    "upstream_outcome_unknown": 0,
+    "local_completion_requests_seen": 4,
+    "blocked_local_retries": 3,
+    "rejected_invalid_requests": 9,
+    "finding": "The request cap prevented three later local completion requests from reaching upstream. The CLI's rate-limit message describes local HTTP 429 and does not establish Nous upstream rate limiting.",
+    "unknown": "First upstream 200 body, finish reason and Hermes handling are not retained. HTTP 200 alone does not prove a valid learner completion, successful consumption, or zero cost.",
+    "supported_change": "No mathematical, pedagogical, completion or product semantic correction is causally supported by this attempt.",
+    "missing_observation": "The first upstream 200 payload and its same-attempt Hermes consumption/error, if already retained. No new call authorized by this review."
+  },
+  "persistence": {
+    "verdict": "PASS_OPENING_ONLY_NEGATIVE_STATE",
+    "scope": "Native Student and authenticated Tutor screenshots/DOM before and after owned service restart; same-session exports. This is zero-turn incomplete-session persistence only.",
+    "before_export_sha256": "ce50b04960742830f522a37b3d288675b17212f3a582cd6ee9f210a2cdf7366f",
+    "reopened_export_sha256": "744e24fc298676a795e65aeca081397beac93c8daa3403e35ec4546a99f99110",
+    "stable_fields": [
+      "same session_id/cartridge_id/student_id",
+      "session_complete=false",
+      "completed_at=null",
+      "completion_turn=null",
+      "student turns=0",
+      "concept states and 0/5 graph counters",
+      "debrief: no demonstrated work, graph progress, help, errors, solution completion or verified result; method unassessed remains",
+      "events=[]"
+    ],
+    "native_observation": "Both Student images show the opening plus resume notice and Step 1/5. Both Tutor images show 0% recorded progress, 0 turns, no verified progress and awaiting input. No learner work, mastery or help-caused-success claim is created.",
+    "restart": {
+      "old_pid": 4776,
+      "new_pid": 272,
+      "old_start_ticks": "639264935451411119",
+      "new_start_ticks": "639264941821646913",
+      "restart_receipt_sha256": "ad38596afc40cf132e11afcc1955edf790cea00354973da479ecdaf297f92ee4",
+      "health_restarted_sha256": "f24c5af390522aa168d8c6d8c26d93b3eed2cc87563b38f166d5b819929e0f1c",
+      "runtime_matches": true,
+      "model": "gemma4:e2b-it-qat",
+      "reasoning_effort": "none"
+    }
+  },
+  "screens": [
+    {
+      "name": "student-before",
+      "dom_sha256": "ef6c587e7d7c4413338e96f408255b7c1ff0a213989d79bc557a917385c1680a",
+      "png_sha256": "ecfbd9b5ba0e12e92c1a824975bd0700f55aaeba628bdcdd696af751142403df"
+    },
+    {
+      "name": "student-reopened",
+      "dom_sha256": "1a2f375cc2319bc6be4a10fc12b9f1a7c67aaa71ad7bf0681884f30acf8771fa",
+      "png_sha256": "ecfbd9b5ba0e12e92c1a824975bd0700f55aaeba628bdcdd696af751142403df"
+    },
+    {
+      "name": "tutor-before",
+      "dom_sha256": "803694814f3505f7719284d16bc0e9fec193b7fe3bf2222218838d4d65a51b92",
+      "png_sha256": "98310376620083810631e6a59cd55cc2977fbb9a2ec2dec97f88ea21176b53d7"
+    },
+    {
+      "name": "tutor-reopened",
+      "dom_sha256": "c2f9a11162ad61ed3505e3fb46bd4110d91292ea8d8055514c6e745cbeb556f5",
+      "png_sha256": "fbfa48610bdc4ee53f5637b1e125b6fb5502c444e605674fec46b73ceafda80a"
+    }
+  ],
+  "teaching": {
+    "verdict": "UNOBSERVED",
+    "concern_addressed": "UNRUN",
+    "connected_booklet_reasoning": "UNRUN",
+    "learner_reasoning_and_assistance": "UNRUN",
+    "four_visible_progress_rows": "UNRUN: the four opening-only before/after screenshots are not the required four progress-state proofs.",
+    "successful_completed_persistence": "UNRUN",
+    "normal_Q2_acceptance": false,
+    "release_readiness": false
+  },
+  "direct_route": {
+    "decision": "ADMIT_SOURCE_BOUND_NEXT_OBSERVATION_ONLY_AFTER_FRESH_DIRECT_HUMAN_AUTHORIZATION",
+    "production_source_changes_required": 0,
+    "hermes_config_sha256": "b9e49a680fbead137219d2c51c453fc69c0ebfda948d0977f4b517cd2681d212",
+    "request_meter_sha256": "90105dd3c4cd60d72aed83c035ae177ff7e3a2bb08c2dd8b12adb4dfe87891d6",
+    "consumer_lines": {
+      "scripts/hermes-config.mjs": [
+        501,
+        523,
+        528,
+        537,
+        553,
+        577,
+        608,
+        631
+      ],
+      "scripts/nous-request-meter.mjs": [
+        166,
+        171,
+        227,
+        263,
+        273
+      ]
+    },
+    "finding": "Defining the privately loaded stored NOUS_API_KEY selects the existing direct route rather than CLI. It sends one nonstreaming fixed meituan/longcat-2.5-preview:free completion, max_tokens 1024, user prompt only and no tool definitions. It validates exact response model, stop finish reason, no tool/refusal, nonempty content and explicit zero cost; missing/nonzero cost rejects after response. The meter validates key/HTTPS approved host, pins expected upstream host at caller boundary and prevents replay. Credential is redacted from returned process evidence.",
+    "boundaries": [
+      "Consumed original authorization cannot be reused.",
+      "Fresh direct human authorization must identify this second observation, exact host/model/free limit and same public/synthetic data scope.",
+      "Load key privately; do not expose key in output or command arguments.",
+      "Use existing expectedUpstreamHost matching the exact authorized host; preserve frozen Tutor, cartridge, persona and criteria.",
+      "No retry/fallback/alternate model, source changes or larger logging platform.",
+      "Source admission does not prove live route success, provider cost before response, useful teaching or first-200 CLI cause."
+    ],
+    "prior_evidence_limit": "Current-work's older successful Solar direct-transport result is a different learner model and does not certify LongCat success."
+  },
+  "limits": [
+    "No joined provider wire evidence was added or recovered.",
+    "No causal semantic patch, teaching improvement, learning, complete Q2 or release readiness is inferred.",
+    "Prior accepted foundation and prior rejected strategies remain unchanged. Infrastructure failure does not stop unrelated admitted Maestro work."
+  ]
+}
