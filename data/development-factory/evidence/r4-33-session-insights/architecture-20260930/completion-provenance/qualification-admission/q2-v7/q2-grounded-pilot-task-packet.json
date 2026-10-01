@@ -1,0 +1,87 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2V7-GROUNDED-PILOT-20261001",
+    "title": "Actual Q2 meaning-preserving lesson with current-result completion and truthful Student/Tutor restart",
+    "requirement_ids": [
+      "R3",
+      "R4"
+    ],
+    "requirement_version": "2026-09-30-Q2-only",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Full real generated Student transcript, no provider contamination, coherent source-faithful mathematically correct teaching and genuine concern resolution; inspect actual full learner claims, not short fixtures",
+      "Supported current expansion with matching choice establishes correctness separately from method understanding/help; no false mastery or causation",
+      "Authenticated same-session Tutor visibly reports observed claims/progress, support, outcome and remaining uncertainty; save/restart/legitimate reopen preserves original completion turn/date/source",
+      "Independent review accepts actual interaction and reporting; source checks or emitted completion alone are insufficient"
+    ],
+    "baseline_paths": [
+      "lib/learner-math-assessment.js",
+      "lib/solution-completion.js",
+      "lib/authored-teaching-selection.js",
+      "lib/cartridge-compiler.js",
+      "lib/cartridge-discovery.js",
+      "scripts/i18n/lib.js",
+      "server.js",
+      "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+      "scripts/hermes-config.mjs",
+      "scripts/hermes-lesson.mjs",
+      "scripts/nous-request-meter.mjs",
+      "data/benchmarks/demo-candidate.json"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7",
+      "data/benchmarks/lessons",
+      "data/session-insights",
+      "docs/development/current-work.md"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "hermes-lesson-runner"
+      ],
+      "allowed_providers": [
+        "Hermes upstage/solar-pro4:free + MAESTRO gemma4:e2b-it-qat"
+      ],
+      "data_scope": "synthetic-only",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_elapsed_ms": 600000
+      }
+    },
+    "identity_requirements": {
+      "question_id": "s3q02",
+      "locale": "en",
+      "cartridge_version": "7.0.0",
+      "expected_runtime_sha256": "526e9a2b7d0a35f47f7e3e694567bf97e06e0941c09d058f4459322fb8171960",
+      "model": "gemma4:e2b-it-qat",
+      "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+      "hermes_model": "upstage/solar-pro4:free"
+    },
+    "expected_evidence": [],
+    "review_policy": {
+      "criteria_version": "Q2-V7-source-and-evidence-20260930",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Retain partial transcript and exact resources; one attempt,14remote requests,0cost,no tools/fallback/retry. No actual productPASS if any admission or teaching/journey criterion fails.",
+    "resume_point": "Prior actualFAIL retained; new independent exact-source admission required before execution. No96 or release publication. Native factory reviewer credential unavailable; independent actual review required separately."
+  }
+}

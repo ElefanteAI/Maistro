@@ -1,0 +1,56 @@
+{
+  "schema": "maestro.actual-claim-projection-failure.v1",
+  "requirement": "Teaching must show same interpreted assertion and validated witness as learner/Tutor evidence",
+  "observed_failure": "Feedback labels reference169 as value for 44+121, but actual checked input is 2(12)(2)+(-11)^2. Output side alone changes meaning.",
+  "hypothesis": "Selector projects claim raw output span as calculation label instead of preserving checked input→output pair",
+  "owning_path": "lib/authored-teaching-selection.js scoped correction only",
+  "stopping_check": "Full actual turn6 and different-givens compound equality; mathematically valid sum must not be declared false; unknown/hypothetical no error; same claim/source/witness IDs",
+  "resource_limit": {
+    "provider_calls": 0,
+    "max_elapsed_ms": 240000,
+    "max_revisions": 1
+  },
+  "message": "I already did the conjugate-pair route: (3x − 2)² = 9x² − 12x + 4, and when I expand (12x² − 11x + 2)² the cross-terms — 2(12)(−11) = −264 for x³ and 2(12)(2) + (−11)² = 44 + 121 = 165 for x² — give me exactly 144x⁴ − 264x³ + 169x² − 44x + 4, which is B. So my equality ((4x − 1)(3x − 2))² actually holds; can you show me a concrete step where it breaks, or are you just steering me toward the separate-squares expansion because squaring a trinomial is messier?",
+  "claims": [
+    {
+      "id": "db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903",
+      "raw_span": "44 + 121",
+      "raw_clause": "2(12)(2) + (−11)² = 44 + 121 = 165 for x² — give me exactly 144x⁴ − 264x³ + 169x² − 44x + 4, which is B.",
+      "raw_start": 170,
+      "raw_end": 178,
+      "declaration_id": "verified_result",
+      "source_id": "solution_routes.verified_result.source_expression",
+      "source_sha256": "afdaf5c7ce1bc84c013cfbd4860945a8575d3323b2d80735cb8fecae2806e1e6",
+      "source_expression": "2(12)(2) + (−11)²",
+      "canonical_source_id": "solution_routes.verified_result.source_expression",
+      "relationship_source_reference": null,
+      "antecedent_claim_ids": [],
+      "role": "adopted",
+      "provenance": "independent",
+      "ownership": "relationship",
+      "syntax": "supported",
+      "assessment": "contradicted",
+      "witness": {
+        "variable_values": {
+          "x": 0
+        },
+        "claimed_value": 165,
+        "source_value": 169
+      },
+      "reference_expression": "2(12)(2) + (−11)²",
+      "assertion_input": "2(12)(2) + (−11)²",
+      "assertion_input_start": 150,
+      "assertion_input_end": 167,
+      "assertion_output_start": 170,
+      "assertion_output_end": 178,
+      "result_scope": null
+    }
+  ],
+  "support": {
+    "id": "math_assessment.claims.db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903.scoped_correction",
+    "text": "For the calculation “44 + 121”, x = 0: the reference value is 169 and your value is 165. Recheck this calculation step; this feedback is about the calculation shown.",
+    "assessmentClaimId": "db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903"
+  },
+  "source_sha256": "aad8776bf288d02a879b489c17c2abe286208072982ac8f0fc255592e02ca403",
+  "created_at": "2026-10-01T02:37:53.015Z"
+}

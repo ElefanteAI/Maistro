@@ -1,0 +1,45 @@
+{
+  "schema": "maestro.independent-review.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "REJECT_WHOLE_SOURCE_ADMISSION_SELECTOR_FRENCH_WITNESS_PROJECTION; SOURCE_PURPOSE_COPY_ACCEPTED; STOP_DEPENDENT_PILOT",
+  "sources": {
+    "lib/authored-teaching-selection.js": "1b3332506b54d81bd9538f59cbd9afee1ff9180f782b24d653f263bca4739296",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "ad6f5cf5bd0f2a68d3d9b53d159dad4f580678ea5d4e817c0f927e17b30d9cba",
+    "lib/learner-math-assessment.js": "63656d00a80bdb7f7822d6df043ce864b1f44400d646c87234b2bb9ab34a46d7",
+    "lib/solution-completion.js": "a518eab0ef9248d49296273694611afb7fa9562e970bc6b07bdb8bf0e57072ed"
+  },
+  "reproduced_supported_behavior": {
+    "full_actual_turn6": "Original sequence12 from retained lesson assessed and selected through current normalized cartridge, EN/FR. Exactly one independently contradicted relationship: input/reference 2(12)(2)+(-11)^2=169 versus raw output44+121=165. Both feedback languages now preserve true44+121=165 and identify unequal sides rather than treating the output calculation itself as wrong.",
+    "claim_id": "db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903",
+    "source_id": "solution_routes.verified_result.source_expression",
+    "evaluated_reference_source_sha256": "afdaf5c7ce1bc84c013cfbd4860945a8575d3323b2d80735cb8fecae2806e1e6",
+    "retained_false_equalities": "Both complete retained false equations were independently assessed and selected in EN/FR. First witness x=0 gives1versus2. Second compares its selected claim against canonical source at x=0, giving4versus1. Rendered source/claim expressions and values correspond to those actual witnesses. It is source comparison, not a fabricated claim that the learner wrote the canonical equation.",
+    "true_hypothetical_unknown": "Actual44+121=165, hypothetical unequal relation and mystery(x) gives x^2 produce zero observed errors and no selected scoped correction in EN/FR. No guessed unsupported error was observed."
+  },
+  "independent_failure": {
+    "name": "French witness rendering hardcodes x rather than using witness variables",
+    "source_owner": "lib/authored-teaching-selection.js ownedError witness text branch (~235)",
+    "actual_code": "French branch uses ownedError.witness.variable_values?.x ?? 0, although generic substitution is already constructed from Object.entries above it.",
+    "heldout_case": "Changed-variable in-memory source/route to y and actual learner relation (4y-1)^2=(4y-1)*(3y-2). No product or fixture files changed.",
+    "actual_assessment": {"claim_id": "82ac72dcd336f235f9d80b25012c35f91f5b56bd15be10262c7a5d7fd79d4949", "role": "adopted", "assessment": "contradicted", "reference_expression": "(4y-1)^2", "raw_span": "(4y-1)*(3y-2)", "witness": {"variable_values": {"y": 0}, "source_value": 1, "claimed_value": 2}},
+    "delivered_candidate_exact": "Pour x = 0, le côté gauche donne 1 et le côté droit 2. Le calcul (4y-1)*(3y-2) = 2 est exact; examine le lien avec (4y-1)^2.",
+    "why_blocking": "The reported point is not the evaluated variable assignment. x=0 establishes no value for expressions in y. This violates shared witness/source attribution and the requested different-givens transfer; a generic EN-correct helper is insufficient.",
+    "focused_checker_limit": "actual-turn6-claim-projection-attempt2-check.mjs constructs all claims with witness variable x=0, uses fixture-manufactured claims instead of running the actual reader, and does not exercise changed variables. Its pass remains valid for that narrow x-only rendering scope. No fixtures were edited or failure downgraded.",
+    "disposition": "STOP source admission and escalate the exact renderer defect. If a separately authorized correction is eligible, it must project actual reference/raw expressions with actual witness variable_values in both languages, using existing data; no parser, phrase catalogue or learner meaning changes. Do not treat this packet as authorization for a third closed repair."
+  },
+  "context_red_disposition": {
+    "retained_result": "36/39 RED, unchanged and not claimed passing",
+    "two_kind_checks": "Assertions require old alternative_route_expression_mismatch, but current selected observed_math_error_correction still has mathematically validated contradiction, relevant actual expression/witness and claim binding. The kind alone is an implementation-specific evaluator/routing mismatch, not evidence of a new learner-math error. The subsequent wording assertion is not reached because the kind assertion aborts; do not claim its semantic requirement passed. Independent full behavior review here found the French witness defect separately.",
+    "planned_turn1": "The added validated/adopted condition remains failed. Earlier independent disposition allows planned exact work to remain unassessed while guarded general source teaching acknowledges the legitimate route. No exact-span recognition PASS, method credit or completion credit is inferred."
+  },
+  "source_purpose": {
+    "decision": "ACCEPT_APPROVED_EN_COPY_AND_FRENCH_MEANING_SOURCE_ONLY",
+    "source": "Current source_fact reproduces previously independently accepted exact EN. FR preserves valid regrouping identity, repeated-products/middle-products purpose, explicit distribution/collection, no route inferiority, all-term distribution and final expanded result before choices.",
+    "source_identity": "Original solution52fa4ca4... and bookletf584af4a... were independently hash-checked in prior phase; connected original solution mathematics was inspected then. Current package retains those bindings and authored general-math origin.",
+    "packet_limits": "q2-source-purpose-replacement-verification.json reports actual turn1 generic card, EN/FR math/disclosure guards, renamed ID and no turn1 observed errors; these packet results were inspected, not independently all rerun in this phase. No actual delivery qualification follows from them."
+  },
+  "completion_status": "Previously independently admitted revision2 source hash remains verified current. No broader completion rerun required in this phase.",
+  "next_gate": "UI package may receive its independent source review, but actual pilot remains blocked by the French witness projection defect. No whole source admission or actual qualification while false attributed mathematics remains.",
+  "product_status": "Original actual pilot remains FAIL/incomplete; 0/96 qualified.",
+  "resources": {"provider_calls": 0, "model_calls": 0, "production_edits": 0, "fixture_edits": 0, "pure_function_replay_batches": 1, "development_tokens": "unknown", "external_cost_usd": 0}
+}

@@ -1,0 +1,87 @@
+diff --git a/lib/learner-math-assessment.js b/lib/learner-math-assessment.js
+index 2efb6c3..6c88335 100644
+--- a/lib/learner-math-assessment.js
++++ b/lib/learner-math-assessment.js
+@@ -133,7 +133,16 @@ function frames(raw) {
+     const sentence=';\n?？'.includes(c) || (c==='!' && /\s/u.test(raw[i-1]||''))
+       || (c==='.' && !decimal && (!raw[i+1] || /\s/u.test(raw[i+1])));
+     const connective=(c===',' && /^,\s*(?:so|therefore|thus|and|but|donc|ainsi|et|mais)\b/iu.test(raw.slice(i)));
+-    if(sentence || connective) { emit(sentence?i+1:i); start=i+1; if(sentence) scope=null; }
++    const conjunction=/^\s+(?:and|et)\s+/iu.exec(raw.slice(i));
++    const assertionJoin=conjunction&&raw.slice(start,i).includes('=')
++      &&raw.slice(i+conjunction[0].length).includes('=');
++    const assertionBoundary=(c===':'&& !raw.slice(start,i).includes('=')&&raw.slice(i+1).includes('='))
++      || (/[—–]/u.test(c)&&raw.slice(i+1).includes('='));
++    if(sentence || connective || assertionJoin || assertionBoundary) {
++      const end=assertionJoin||assertionBoundary?i:sentence?i+1:i;
++      const next=assertionJoin?i+conjunction[0].length:i+1;
++      emit(end);start=next;if(sentence)scope=null;
++    }
+   }
+   emit(raw.length); return output;
+ }
+@@ -156,13 +165,14 @@ function payload(text,base,variables) {
+   const first=lexemes.findIndex((m,i)=>{
+     const token=m[0], next=lexemes[i+1]?.[0];
+     return /^(?:\d|[([{+\-−])/u.test(token) || variables.includes(token.toLowerCase())
+-      || (next==='(' && /^[\p{L}_]/u.test(token)) || (/^[a-z]$/iu.test(token) && /[=+*/^⁰¹²³⁴⁵⁶⁷⁸⁹]/u.test(next||''));
++      || (next==='(' && /^[\p{L}_]/u.test(token)&&!/^(?:of|de|expand|expanding|expanded|expansion)$/iu.test(token))
++      || (/^[a-z]$/iu.test(token) && /[=+*/^⁰¹²³⁴⁵⁶⁷⁸⁹]/u.test(next||''));
+   });
+   if(first<0) return null;
+   let a=lexemes[first].index,b=body.length;
+   // Only explicit prose framing can terminate a payload; arbitrary tails cannot.
+   const rest=body.slice(a);
+-  const boundary=rest.match(/\s+(?:for\s+(?:the\s+)?(?:[a-z]\s+)?(?:term|coefficient)|pour\s+le\s+terme)|\s+(?:here|ici)\s*$/iu);
++  const boundary=rest.match(/\s+(?:the\s+cross[- ]terms?|for\s+(?:the\s+)?(?:[a-z](?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\s+)?(?:term|coefficient)|pour\s+le\s+terme)|\s+(?:which\s+(?:matches|is)|and\s+(?:it\s+)?matches|so\s+|but\s+|here|ici)\b/iu);
+   if(boundary) b=a+boundary.index;
+   while(b>a && /\s/u.test(body[b-1])) b--;
+   return {text:body.slice(a,b),start:base+a,end:base+b};
+@@ -247,6 +257,47 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+       const context=adoptionContext(text);
+       const component=context==='component';
+       const indices=[...text.matchAll(/=/gu)];
++      const gives=/\b(?:gives?|yields?|produces?|results?\s+in|donne(?:nt)?|produit|produisent)\b/iu.exec(text);
++      if(gives&&indices.length===0) {
++        const input=payload(text.slice(0,gives.index),frame.start,variables);
++        const outputOffset=gives.index+gives[0].length;
++        const output=payload(text.slice(outputOffset),frame.start+outputOffset,variables);
++        if(input&&output) {
++          const inputParsed=parse(input.text),outputParsed=parse(output.text);
++          const pair=selectPair(output,outputParsed,declaration.source_expression,source,declaration);
++          const c=assess(frame,pair,declaration.result_scope==='complete_solution'&&context!=='intermediate',[],component);
++          c.assertion_input=input.text;c.assertion_input_start=input.start;c.assertion_input_end=input.end;
++          c.assertion_output_start=output.start;c.assertion_output_end=output.end;
++          if(!equal(inputParsed,source)&&c.assessment==='validated')c.assessment='unknown';
++          continue;
++        }
++      }
++      if(indices.length>1) {
++        let previous=0;
++        for(let i=0;i<indices.length;i++) {
++          const at=indices[i].index,next=indices[i+1]?.index??text.length;
++          const input=payload(text.slice(previous,at),frame.start+previous,variables);
++          const output=payload(text.slice(at+1,next),frame.start+at+1,variables);
++          if(input&&output) {
++            const inputParsed=parse(input.text),outputParsed=parse(output.text);
++            const owner={...declaration,source_expression:input.text,source_sha256:sha(input.text),
++              canonical_source_id:declaration.source_id};
++            const pair=selectPair(output,outputParsed,input.text,inputParsed,owner);
++            const independent=!copied(pair.span.text,prior);
++            const mismatch=role==='adopted'&&independent&&inputParsed&&outputParsed&&!equal(inputParsed,outputParsed)
++              ?witness(pair.span.text,pair.referenceExpression,variables):null;
++            addClaim(frame,pair.span,{declarationOwner:pair.declarationOwner,ownership:'relationship',
++              syntax:inputParsed&&outputParsed?'supported':'unsupported',
++              assessment:role==='adopted'&&inputParsed&&outputParsed
++                ?equal(inputParsed,outputParsed)?'validated':mismatch?'contradicted':'unknown':'unknown',
++              ...(mismatch?{witness:mismatch}:{}),reference_expression:pair.referenceExpression,
++              assertion_input:input.text,assertion_input_start:input.start,assertion_input_end:input.end,
++              assertion_output_start:output.start,assertion_output_end:output.end});
++          }
++          previous=at+1;
++        }
++        continue;
++      }
+       if(indices.length===1) {
+         const at=indices[0].index;
+         const left=payload(text.slice(0,at),frame.start,variables), right=payload(text.slice(at+1),frame.start+at+1,variables);

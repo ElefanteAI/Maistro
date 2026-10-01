@@ -1,0 +1,41 @@
+{
+  "schema": "maestro.independent-review.v1",
+  "reviewer": "/root/attempt2_causal_review",
+  "model": "GPT-6.1 Sol",
+  "method": "Read-only source trace and existing packet review; no reruns or provider calls",
+  "decision": "RETAIN_PARTIAL_HELD_NOT_PILOT_ADMITTED",
+  "sources": {
+    "lib/authored-teaching-selection.js": "aad8776bf288d02a879b489c17c2abe286208072982ac8f0fc255592e02ca403",
+    "lib/session-orchestrator.js": "5f70caac4aef1333552ff3687ee8965ea3bd1b3cbc77e3b0ce2cee169a82f2e9",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "8020cb6442386d3accbd75159ba78e56aaa1071288dcb1730c4dbcfcab41a9aa",
+    "lib/session-progress.js": "fc8d85ec2c2613c254d149555519a9b063bd234a2392e81af6f1430acfedcde0",
+    "public/index.html": "41c513dfb288e6a7dd97b3a053fcbe2e45f6d17361206799084f183465df510a",
+    "data/i18n/ui/en.json": "dd6a351484da594783a22530e23bcb20fb97f52ca153e606375602fbb8f91c90",
+    "data/i18n/ui/fr.json": "b44af0a7df7f20a88fa2e9ef58dec1a91c4051e259ba6b2b82556990c410b73b"
+  },
+  "status_findings": [
+    "Student Intro, chat and authenticated Tutor refresh call applyAuthoritativeSessionStatus; session_complete is actually supplied top-level by intro/chat/export and pending supplied by export. Intro/chat pending boolean remains absent, but explicit session_complete=false is sufficient for current incomplete-display branches; do not claim pending field is threaded on every response",
+    "Tutor refresh retains current activity/session/request-token/view-epoch/newest-insight guards, then applies analytics, graph and events and rerenders",
+    "verify-ui-journey hydration VM at lines712-714 omits applyAuthoritativeSessionStatus. loadCurrentSessionInsight calls it at6139 inside catch. ReferenceError stops applying all fresh data; exception swallowed; subsequent fresh graph/focus and overlap identity assertions fail. Their criteria are valid, not obsolete; source trace supports evaluator composition defect, not actual stale-session bug",
+    "Student progress guard avoids Complete when no blocked node but isLessonComplete=false. Visible graph progress/details/support rows remain rendered separately from demonstrated method evidence. Actual current-session DOM not reviewed or claimed PASS"
+  ],
+  "support_findings": [
+    "Generic matchedAuthoredClarifications at selector323 replaces engine support_02 matching; renamed-ID transfer is reported in packet, not independently rerun",
+    "Observed supported independent whole/relationship error uses raw claim/witness at selector224-239 and orchestrator1216-1225 before route comparison; addressesClaimIds handed to visible finalization only. Unknown claims do not enter this branch",
+    "Actual first turn6 arithmetic contradiction is 2*12*2=44, reference48. Correcting that earlier supported assertion is relevant;169vs165 secondary correction not established by supplied checks and not claimed",
+    "Valid or unknown comparison can receive matched source-authored help without contradiction or method credit. Required turn1 recognition remains FAIL and framing closed; turn14 support does not replace missing verified result",
+    "EN/FR practical text correctly distinguishes separate-square then product versus product-first then trinomial square, and rejects universal superiority. However each square shows its one cross-product is ambiguous/incorrect if read as expansion product count: the two repeated off-diagonal products combine into one cross term. This wording is held, not accepted as final pedagogical accuracy"
+  ],
+  "limits": [
+    "Current assessor NOT admitted; no overall integrated learner/Tutor/reopen proof",
+    "Different-givens/renamed ID packet checks were not rerun; source has no fixed support ID but actual transfer not independently newly proven",
+    "Five graph progress rows remain available; summary intentionally caps3 while detail loops all. Recorded graph progress is not method mastery",
+    "No approval to weaken UI assertions or stopping matrix, no provider/inference admission, no product edits"
+  ],
+  "recommendation": "Retain held attribution/status wiring and generic matcher as useful partial work. Do not publish or infer from source/packet counts. Preserve RED UI assertions; diagnose their missing-helper extraction as a grader defect. Practical comparison wording and framing remain explicit outstanding product conditions; current strategy receives no overall pilot admission.",
+  "resources": {
+    "provider_calls": 0,
+    "verifier_runs": 0,
+    "product_edits": 0
+  }
+}

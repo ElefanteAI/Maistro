@@ -1,0 +1,32 @@
+{
+  "schema": "maestro.independent-review.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "UI_SOURCE_ADMISSION_PASS_FOR_BOUNDED_PROJECTION; HOLD_WHOLE_PACKAGE_UNTIL_FINAL_CLAIM_PROJECTION_REVIEW",
+  "sources": {
+    "public/index.html": "4ebdd7b328b2164c7bc2c76e0fb7cbd9e2184e2c61d5f6cb0e658b84962300c1",
+    "data/i18n/ui/en.json": "f6552e443d8305f3e543e8dd0af9c0d87c38505fce5e032703ca1b993ae95bfd",
+    "data/i18n/ui/fr.json": "5fb9d3e4f59b083fe1f8d19b5746ab2fc9429e4e5ff6ef36ddf837539a3d0595",
+    "ui-projection-attempt1-result.json": "8e0db680ad35e2fd8a3f4eef1c11ac401c41d6045147741964d9f8f2207f2cf5"
+  },
+  "independent_checks": "Ran unchanged ui-projection-attempt1-check.mjs once, inspected source/diff/EN/FR dictionaries and stale identity/debrief loops. Checker reports16 extracted-function/source assertions and exits0. No fixture/test/product edits.",
+  "findings": [
+    "updateFocusPanel checks explicit pending concern first and preserves verified-result information while saying the question remains open. Correctness cannot close the concern.",
+    "Authoritative session_complete true then selects neutral activity completion or verified-result/unassessed-method copy before BLOCKED/UNLIT. Unused method nodes therefore do not demand another route after valid completion.",
+    "Absent/incomplete status with all-lit renders Still open/Question ouverte. Partial graph work preserves active/unlit focus. Unknown status never infers completion.",
+    "EN/FR result-verified copy accurately separates correctness from unshown reasoning and method evidence. Graph labels use recorded-as-lit/all-graph-lit; existing percentage ring is Recorded Progress/Progression observée, not a mastery percentage.",
+    "renderSessionHistory replaces unsupported solved-by-alternative-method claim with result verified/unassessed-method evidence. It does not claim which route the learner performed.",
+    "Existing details loops render every graph_progress entry with turn and support status, independently from demonstrated methods. Four recorded entries remain source-renderable; summary still intentionally caps3 and detailed list is unbounded. This is source preservation, not independently replayed actual four-row DOM evidence.",
+    "Turn/help chronology and uncertainty rendering remain in current detailed debrief and summary. Help is recorded before/after evidence with no causation claim; uncertainty remains system uncertainty rather than student error.",
+    "loadCurrentSessionInsight retains activity ID, session ID, active request token, tutor view epoch and newest insight request identity before applying insight and rerendering. Existing history request/student/tutor guards remain. No stale identity guard was removed.",
+    "applyAuthoritativeSessionStatus remains shared by intro/chat/Tutor insight and accepts top-level boolean session_complete/open_concern_pending. Legacy authoritative completion without result receipt uses neutral Activity complete; no new backend schema or Student/Tutor role authority is introduced."
+  ],
+  "explicit_limits": [
+    "Source/extracted-function acceptance only; no browser rendering, actual lesson, authenticated Tutor, save, restart or reopen executed here.",
+    "Retained hydration verifier RED remains unchanged: earlier extraction omitted applyAuthoritativeSessionStatus, causing swallowed ReferenceError. Its stale/fresh identity assertions remain meaningful and were neither rerun nor relaxed here.",
+    "The checker does not actually render/replay four graph-progress rows or turn/help binding; its retained boolean is a declared limit. Source loops were independently inspected; actual visible evidence must be supplied by the pilot.",
+    "Unchanged fallback Tutor-lens paths for missing debrief retain historical coverage limits. Current actual Q2 analytics has debrief and uses its separate evidence/help/concern reporting; this scoped review does not certify all legacy/no-debrief combinations.",
+    "Final generic EN/FR witness projection is a separate source gate and remained failed on the last inspected selector1b333250...; its pending revision is not accepted by this UI review.",
+    "No actual admission until whole exact source hashes and final witness correction pass independent review. Original actual pilot remains FAIL/incomplete;0/96 qualified."
+  ],
+  "resources": {"provider_calls": 0, "model_calls": 0, "ui_checker_runs": 1, "product_edits": 0, "fixture_edits": 0, "development_tokens": "unknown", "external_cost_usd": 0}
+}

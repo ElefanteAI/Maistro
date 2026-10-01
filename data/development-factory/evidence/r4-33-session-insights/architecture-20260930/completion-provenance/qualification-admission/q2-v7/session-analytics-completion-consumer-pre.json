@@ -1,0 +1,12 @@
+{
+ "schema":"maestro.session-analytics-completion-consumer-pre.v1",
+ "requirement":"Existing isLessonComplete is the one completion owner for live analytics and real insight snapshots; graph count/progress remain separate; accepted result/provenance survives independently.",
+ "failure":"buildSessionAnalytics.mastery.completed duplicates all-lit/no-pending; buildSessionInsightSnapshot duplicates completed OR accepted receipt; reproduced canonical false but snapshot true with fabricated completed_at.",
+ "hypothesis":"Passing supplied graph counts into the existing isLessonComplete owner for both analytics and insight snapshot removes duplicate completion logic without removing graph progress or accepted solution snapshots.",
+ "owner":"lib/session-analytics.js only; E-only checks",
+ "stopping_check":"Real buildSessionInsightSnapshot Q2 correct→wrong/unknown→B all-lit false/no timestamp/no solution snapshot; answer-only false; wrong→correct and omitted intermediates valid; pending blocks but retains verified receipt; original accepted turn/date persists; reopen; route-only legacy and graph-only unchanged; turn/help/evidence rows remain.",
+ "limits":{"providers":0,"max_revisions":1,"max_elapsed_ms":180000},
+ "stop":"If scope or chronology fails, stop; no second revision.",
+ "source_before_sha256":"4f1bffbf6a33a70ad3b4ec0fdb0d8f98530bbc4807c861625855de7024a66c98",
+ "suspended_phase2":"No provider execution or actual lesson before independent admission."
+}

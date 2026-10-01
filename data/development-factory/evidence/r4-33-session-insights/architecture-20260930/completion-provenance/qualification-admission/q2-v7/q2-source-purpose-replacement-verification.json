@@ -1,0 +1,104 @@
+{
+  "schema": "maestro.q2-source-purpose-check.v1",
+  "task": "R3/R4-Q2-V7-ONE-QUESTION",
+  "status": "PASS_BOUNDED_SOURCE_AND_STATIC_CHECKS_ONLY",
+  "source": {
+    "path": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+    "sha256": "ad6f5cf5bd0f2a68d3d9b53d159dad4f580678ea5d4e817c0f927e17b30d9cba",
+    "original_solution_sha256": "52fa4ca4d34c210b0d982e155c025a143f48cb77c087544f14a8f6b7fb844b2c",
+    "original_booklet_sha256": "f584af4a8b6e408b07038ed8447358a751e87a609255fe358981cf21f0db1caf",
+    "origin": "added_general_math"
+  },
+  "checks": {
+    "compiled": true,
+    "actual_turn1_generic_catalog_card": "conversation_anchors.clarification_responses.support_02",
+    "actual_turn1_claim_assessments": [
+      "unknown",
+      "unknown"
+    ],
+    "actual_turn1_observed_errors": [],
+    "heldout_renamed_id": {
+      "en": {
+        "id": "conversation_anchors.clarification_responses.source_purpose_card",
+        "source_purpose_matched": true
+      },
+      "fr": {
+        "id": "conversation_anchors.clarification_responses.source_purpose_card",
+        "source_purpose_matched": true
+      }
+    },
+    "direct_generic_match_renamed_id": {
+      "en": "conversation_anchors.clarification_responses.source_purpose_card",
+      "fr": "conversation_anchors.clarification_responses.source_purpose_card"
+    },
+    "guard": {
+      "en": {
+        "allow": true,
+        "failures": []
+      },
+      "fr": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    "supported_arithmetic_error": {
+      "observed_errors": [
+        "db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903"
+      ],
+      "selected_kind": "observed_math_error_correction",
+      "selected_id": "math_assessment.claims.db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903.scoped_correction",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    "hypothetical_unknown": [
+      {
+        "message": "If I use (12x² − 11x + 2)², then it expands to 144x⁴ − 264x³ + 169x² − 44x + 4, option B?",
+        "observed_errors": [],
+        "claim_assessments": [
+          "unknown"
+        ],
+        "candidate_kind": null
+      },
+      {
+        "message": "Suppose q(x) = (12x² − 11x + 2)². Why might someone call that a valid route?",
+        "observed_errors": [],
+        "claim_assessments": [
+          "unknown"
+        ],
+        "candidate_kind": "alternative_route_teaching_explanation"
+      }
+    ]
+  },
+  "limits": {
+    "provider_calls": 0,
+    "actual_lesson_runs": 0,
+    "model_calls": 0,
+    "production_wiring": false,
+    "pilot_admission": false,
+    "qualification_claim": false,
+    "verification_scope": "existing compiled cartridge, generic authored matcher, assessment and math/disclosure guards",
+    "retained_context_identity_verifier": {
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/verify-context-identity.mjs",
+      "transcript_path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/source-purpose-retained-context-identity-verifier.txt",
+      "transcript_sha256": "9b2560092bc1f01d8ff4baeda03af97d1f58443e0b60b2bdd3dbc4697ebde6c8",
+      "passed": 36,
+      "failed": 3,
+      "exit_code": 1,
+      "failures": [
+        "shared assessment and guarded correction: (4x-1)^2=(4x-1)*(3x-2). Why does my method work?",
+        "shared assessment and guarded correction: (16x²−8x+1)^2=(12x²−11x+2)^2. Why does my method work?",
+        "retained turn 1 keeps valid assertion separate from its question"
+      ],
+      "scope": "retained verifier/runtime failures; neither verifier nor runtime edited"
+    },
+    "support_origin_remains_added_general_math": true
+  },
+  "measured": {
+    "check_runtime_ms": 445,
+    "development_tokens": "unknown",
+    "external_cost_usd": 0,
+    "content_revisions": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "schema":"maestro.session-analytics-completion-consumer-result.v1",
+ "state":"FOCUSED_REAL_SNAPSHOT_CHECKS_PASS_INDEPENDENT_REVIEW_PENDING",
+ "pre_packet":"session-analytics-completion-consumer-pre.json",
+ "pre_packet_sha256":"022c233c559b2ca409aa3785befabfe3e04ddc2e1cd82688ecf8b347f16a34bd",
+ "failure_packet":"persistence-completion-consumer-failure.json",
+ "source_before_sha256":"4f1bffbf6a33a70ad3b4ec0fdb0d8f98530bbc4807c861625855de7024a66c98",
+ "source_after_sha256":"cc9c4b67089d5f0c6678c60c49b3858c683ff79ea14f14f401c3b33994740e68",
+ "check":"session-analytics-completion-consumer-check.mjs",
+ "check_sha256":"47a476928029ec5eb5a98c715cd485603d3c10792c91dcc15040954a90375145",
+ "results":{"all_lit_correct_then_wrong_then_B":{"canonical":false,"snapshot_complete":false,"mastery_completed":false,"completed_at":null,"solution_snapshot":false},"all_lit_correct_then_unknown_then_B":{"snapshot_complete":false,"mastery_completed":false,"completed_at":null,"solution_snapshot":false},"answer_only_all_lit":{"snapshot_complete":false,"completed_at":null},"wrong_then_correct":{"snapshot_complete":true,"accepted_completion":true},"omitted_intermediates":{"result_receipt":true},"pending_concern":{"snapshot_complete":false,"mastery_completed":false,"completed_at":null,"verified_solution_snapshot_preserved":true},"accepted_result":{"snapshot_complete":true,"completed_at":"2026-10-01T03:00:00.000Z","original_result_turn":7,"provenance_original_turn":7},"snapshot_reopen":{"snapshot_complete":true,"completed_at":"2026-10-01T03:00:00.000Z","original_result_turn":7},"graph_and_help_preserved":{"lit":5,"total":5,"turns":4,"help_events":1,"graph_progress_rows":5},"legacy_route_only":{"s3q15":true,"s4q11":true,"s4q17":true},"graph_only_legacy":true},
+ "change":"Both buildSessionAnalytics.mastery.completed and buildSessionInsightSnapshot.session_complete now consume existing isLessonComplete with the supplied graph counts; graph progress and accepted solution snapshot/provenance remain separate.",
+ "resources":{"provider_calls":0,"network_calls":0,"actual_lessons":0,"production_files_changed":1,"revisions":1},
+ "limits":["Pure API snapshot construction; no running-service export or actual UI journey.","Independent review required before actual lesson or admission.","No fixture, policy, schema, UI, source cartridge, version, or Git changes."]
+}

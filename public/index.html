@@ -4158,12 +4158,25 @@
 
         const analytics = state.sessionAnalytics;
         const pendingCount = analytics?.mastery?.pending_evidence_count ?? 0;
-        if (analytics?.solution?.completed) {
-          els.focusChip.textContent = state.locale === 'fr' ? 'Résolu' : 'Solved';
-          els.focusTitle.textContent = state.locale === 'fr' ? 'Méthode alternative validée' : 'Alternative method verified';
-          els.focusCopy.textContent = state.locale === 'fr'
-            ? 'La solution est validée. Les étapes non démontrées de l’autre méthode restent non évaluées; elles ne constituent pas des erreurs de l’élève.'
-            : 'The solution is verified. Unperformed steps from the other method remain unassessed—not student mistakes.';
+        const resultVerified = analytics?.solution?.completed === true;
+        if (analytics?.open_concern_pending === true) {
+          els.focusChip.textContent = t('tracker.focus_open_concern_chip');
+          els.focusTitle.textContent = t('tracker.focus_open_concern_title');
+          els.focusCopy.textContent = resultVerified
+            ? t('tracker.focus_open_result_copy')
+            : t('tracker.focus_open_concern_copy');
+          return;
+        }
+        if (analytics?.session_complete === true) {
+          if (resultVerified) {
+            els.focusChip.textContent = t('tracker.focus_result_chip');
+            els.focusTitle.textContent = t('tracker.focus_result_title');
+            els.focusCopy.textContent = t('tracker.focus_result_copy');
+          } else {
+            els.focusChip.textContent = t('tracker.focus_complete_chip');
+            els.focusTitle.textContent = t('tracker.focus_complete_title');
+            els.focusCopy.textContent = t('tracker.focus_complete_copy');
+          }
           return;
         }
         const model = state.tutorView ? state.tutorSupport : state.currentCartridge;
@@ -4200,10 +4213,10 @@
           return;
         }
 
-        if (analytics?.mastery?.completed !== true && (!order.length || lit.length !== order.length)) {
-          els.focusChip.textContent = t('sidebar.loading');
-          els.focusTitle.textContent = t('sidebar.loading');
-          els.focusCopy.textContent = t('tracker.focus_default');
+        if (analytics?.session_complete !== true || analytics?.open_concern_pending === true) {
+          els.focusChip.textContent = t('tracker.focus_open_concern_chip');
+          els.focusTitle.textContent = t('tracker.focus_open_concern_title');
+          els.focusCopy.textContent = t('tracker.focus_open_concern_copy');
           return;
         }
 
@@ -5321,7 +5334,7 @@
         hideTypingIndicator();
 
         if (intro.concept_states) state.conceptStates = intro.concept_states;
-        if (intro.analytics) state.sessionAnalytics = intro.analytics;
+        applyAuthoritativeSessionStatus(intro, intro.analytics);
         state.lastLitCount = intro.lit_count || 0;
         if (intro.concept_states) renderConcepts();
         updateProgress(intro.lit_count || 0, intro.total_concepts || 0, intro.progress_label);
@@ -5402,7 +5415,8 @@
           state.studentHasResponded = true;
           appendMessage('user', text);
           if (data.concept_states) state.conceptStates = data.concept_states;
-          if (data.analytics) state.sessionAnalytics = data.analytics;
+          if (data.analytics || typeof data.session_complete === 'boolean'
+            || typeof data.open_concern_pending === 'boolean') applyAuthoritativeSessionStatus(data, data.analytics);
           state.lastTurnDesync = data.coherence?.progress_reply_aligned === false
             || data.analytics?.last_turn_flags?.desync === true;
           const newLit = data.lit_count || 0;
@@ -5550,9 +5564,7 @@
           const turns = item.turns || {};
           const quality = item.quality || {};
           const interventions = item.interventions || {};
-          const solutionNote = item.solution?.completed
-            ? (state.locale === 'fr' ? 'Résolu par une méthode alternative; les autres étapes restent non évaluées.' : 'Solved by an alternative method; other method steps remain unassessed.')
-            : '';
+          const solutionNote = item.solution?.completed ? t('history.result_verified_unassessed') : '';
           return `
             <div class="history-item">
               <div class="history-item-title">${escapeHtml(String(title || ''))}</div>
@@ -6135,7 +6147,7 @@
             `/api/session/export?session_id=${encodeURIComponent(requestedSession)}&cartridge_id=${encodeURIComponent(requestedId)}`
           );
           if (!isCurrent()) return;
-          if (insight.analytics) state.sessionAnalytics = insight.analytics;
+          applyAuthoritativeSessionStatus(insight, insight.analytics);
           if (Array.isArray(insight.events)) state.sessionEvents = insight.events;
           if (insight.concept_states) state.conceptStates = insight.concept_states;
         } catch (error) {
@@ -6170,7 +6182,11 @@
         document.getElementById('ring-text').textContent = `${pct}%`;
         const masteryTag = document.getElementById('kpi-mastery-tag');
         if (litCount === 0) { masteryTag.textContent = t('kpi.not_started'); masteryTag.className = 'kpi-tag'; }
-        else if (litCount >= total) {
+        else if (litCount >= total && (analytics?.session_complete !== true
+          || analytics?.open_concern_pending === true)) {
+          masteryTag.textContent = t('kpi.concepts_lit', { lit: litCount, total });
+          masteryTag.className = 'kpi-tag tag-good';
+        } else if (litCount >= total) {
           const completionTurn = analytics?.mastery?.completion_turn;
           masteryTag.textContent = completionTurn
             ? t('kpi.completed_turn', { turn: completionTurn })
@@ -6253,6 +6269,13 @@
         desyncTag.className = `kpi-tag ${desyncNow || (quality.desync_events || 0) > 0 ? 'tag-warn' : 'tag-good'}`;
         desyncBox.className = `kpi-stat ${desyncNow ? 'warn' : ''}`;
         updateTutorLens();
+      }
+
+      function applyAuthoritativeSessionStatus(payload, analytics) {
+        const current = analytics || state.sessionAnalytics || {};
+        if (typeof payload?.session_complete === 'boolean') current.session_complete = payload.session_complete;
+        if (typeof payload?.open_concern_pending === 'boolean') current.open_concern_pending = payload.open_concern_pending;
+        state.sessionAnalytics = current;
       }
 
       document.getElementById('kpi-export-btn').addEventListener('click', exportSessionReport);

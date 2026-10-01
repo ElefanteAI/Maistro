@@ -1,0 +1,18 @@
+{
+  "schema": "maestro.persistence-completion-consumer-reproduction.v1",
+  "requirement": "ONE shared completion for live/export/save/reopen",
+  "observed_failure": "Snapshot promotes graph all-lit despite core completion rejecting newer wrong final",
+  "hypothesis": "Persisted completion still duplicates graph/result OR instead of consuming canonical current-result check",
+  "owner": "lib/session-analytics.js buildSessionInsightSnapshot",
+  "stopping_check": "core completion equals real insight snapshot session_complete for current correct/contradictory/unknown/pending and legacy; original outcome chronology preserved",
+  "limits": {
+    "max_provider_calls": 0,
+    "max_revisions": 1,
+    "max_elapsed_ms": 180000
+  },
+  "actual_core_complete": false,
+  "actual_snapshot_complete": true,
+  "actual_snapshot_completed_at": "2026-10-01T02:58:21.149Z",
+  "actual_solution_snapshot": false,
+  "created_at": "2026-10-01T02:58:21.176Z"
+}

@@ -1,0 +1,38 @@
+{
+  "requirement_id": "R3-R4-Q2-V7-ASSERTION-FRAMING-ATTEMPT-2-OF-2",
+  "independent_rejection": {
+    "artifact": "q2-consequential-package-independent-review.json",
+    "sha256": "b0732b136d320f65b9b6d402907d160c575589e9db7465f82194608fe7e0de3c",
+    "findings": [
+      "Global prefix/function exclusions made expand(...) and de(...) appear as supported enclosed polynomials.",
+      "mystery(x) gives x^2 became a source-owned contradiction although its input was unsupported.",
+      "Retained turn 6 feedback projected a local arithmetic mismatch through whole-route support."
+    ]
+  },
+  "hypothesis": "Finite assertion productions can consume a discourse introduction locally, preserve complete input/output spans, and require the input to be source-equivalent or owned by a declared relationship before assessing output. Removing global function-name exclusions should keep unknown function syntax complete and unknown.",
+  "scope": {
+    "allowed": [
+      "lib/learner-math-assessment.js",
+      "existing q2-v7 focused evidence verifier(s) and evidence outputs"
+    ],
+    "prohibited": [
+      "completion/compiler/parser/schema/support/UI/status/fixtures",
+      "global prefix/function exclusions",
+      "new parser, numeric fields, answer matching, provider/network calls"
+    ]
+  },
+  "acceptance": [
+    "Replay retained turns 1, 6, 14 with precise input/output/raw offsets and adopted/proposed ownership.",
+    "Unknown full calls expand(correctPolynomial), expand (correctPolynomial), de(correctPolynomial), de (correctPolynomial) remain unverified and cannot complete with B.",
+    "mystery(x) gives x^2 remains unknown and creates no observed source-owned error.",
+    "Held-out changed coefficients and framing; correct-then-wrong-then-B, wrong-then-correct; hypothetical/copied, unequal exponents, unsupported syntax, answer-only and assisted work.",
+    "Existing 26 context plus 67 completion-witness controls remain green."
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "network_calls": 0,
+    "max_minutes": 8,
+    "attempt": "2 of 2"
+  },
+  "stop_condition": "If any required negative promotes unsupported syntax or any retained/history/context control fails, preserve the diff and escalate; no third implementation."
+}

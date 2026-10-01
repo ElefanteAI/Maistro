@@ -1,0 +1,55 @@
+{
+  "schema": "maestro.q2-completion-bypass-result.v1",
+  "state": "FOCUSED_CHECKS_PASS_INDEPENDENT_REVIEW_PENDING",
+  "pre_edit_packet": "q2-completion-bypass-pre-edit.json",
+  "check_harness": "q2-completion-bypass-attempt1-check.mjs",
+  "change": {
+    "file": "lib/solution-completion.js",
+    "summary": "The all-lit graph shortcut now applies only when solution_routes is undefined; any declared completion contract must pass acceptedSolutionCompletion.",
+    "changed_owner_files": ["lib/solution-completion.js"],
+    "no_fixture_or_policy_changes": true
+  },
+  "before_reproduction": {
+    "compiled_route": "verified_expansion",
+    "graph": "5/5 LIT; no pending concern",
+    "correct_current_receipt": "accepted and complete",
+    "correct_then_wrong_then_B": "receipt rejected; all-lit lesson still complete (bypass)",
+    "unknown_final": "receipt rejected; all-lit lesson still complete (bypass)",
+    "pending_concern": "incomplete",
+    "answer_only_all_lit": "complete (bypass)",
+    "legacy_graph_only": "complete"
+  },
+  "after_focused_harness": {
+    "correct_final_omitted_intermediates": "receipt accepted; complete",
+    "pending_concern": "incomplete",
+    "answer_only_no_graph": "incomplete",
+    "answer_only_all_lit": "incomplete",
+    "correct_then_wrong_then_B": "receipt rejected; all-lit lesson incomplete",
+    "wrong_then_correct": "new receipt accepted; complete",
+    "unknown_current_syntax": "no receipt; stale receipt and all-lit session incomplete",
+    "complete_receipt": "accepted",
+    "snapshot_reopen": "complete",
+    "separate_squares_method": "receipt accepted",
+    "product_then_square_method": "receipt accepted",
+    "unrelated_legacy_graph_only": "complete"
+  },
+  "counts": {
+    "pre_edit_reproduced_completion_bypasses": 2,
+    "post_edit_completion_bypasses": 0,
+    "post_edit_required_positive_cases_passed": 6,
+    "post_edit_required_negative_cases_blocked": 5,
+    "retained_67_completion_and_26_context_results": "unchanged and not rerun"
+  },
+  "resource_limits": {"provider_calls":0,"network_calls":0,"actual_lessons":0,"fixture_changes":0,"policy_changes":0,"new_parser":0},
+  "review": "Independent acceptance-boundary review is still required before admission; this focused source/API harness is not product or lesson qualification.",
+  "hashes": {
+    "pre_edit_packet_sha256": "525d69d77dc660b38e4df527752f0422dad228a808887ae7a9a37c6a46565efe",
+    "post_edit_solution_completion_sha256": "09ae4fd1037bbb67dfbfc6860631a4543cdaa3698c1bb1b9755755142a6058da",
+    "check_harness_sha256": "1b79a4f54a5d786ddbcb30676ebf50dfff4ce4d01c700b461e1ea2b6eeba44bc"
+  },
+  "limitations": [
+    "Source/API checks do not prove every live orchestrator path consumes the predicate correctly.",
+    "No actual lesson, UI journey, service restart, or independent reviewer run was performed here.",
+    "The retained 67/67 and 26/26 outcomes were preserved and not rerun."
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "rejected_review_sha256": "b0732b136d320f65b9b6d402907d160c575589e9db7465f82194608fe7e0de3c",
+  "observed_failure": "Review found completion keys top-level on insight snapshot, absent from analytics assigned to UI; Student response only nests analytics builder.",
+  "task": "Task B completion status wiring",
+  "owning_files": [
+    "server.js",
+    "lib/session-analytics.js",
+    "lib/session-progress.js",
+    "public/index.html",
+    "data/i18n/ui/en.json",
+    "data/i18n/ui/fr.json"
+  ],
+  "prior_task_packets": "Absent before this attempt; records created now, not backdated",
+  "source_hashes_before": {
+    "data/i18n/ui/fr.json": "5F7AB9F8E2FF1F96ADA4EC3262BDCA2713805BFD0B64CFAFA62FB32B664C45E9",
+    "data/i18n/ui/en.json": "41890A5F33A39CF24B7879B10321E3A90FB84EB223B9C05BC36C432957C72332",
+    "lib/session-analytics.js": "4F1BFFBF6A33A70AD3B4EC0FDB0D8F98530BBC4807C861625855DE7024A66C98",
+    "lib/authored-teaching-selection.js": "3D7ED47270695B694BEA3821B5102362AD2DF0EF5106F8329362B3EF7D990291",
+    "public/index.html": "1E3ECCEFFFC39A9A044278D7659DDEE7AEAEE632F1625BEC7632CE2ABD8621CB",
+    "lib/session-progress.js": "FC8D85EC2C2613C254D149555519A9B063BD234A2392E81AF6F1430ACFEDCDE0",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "7656A18BC90D03CC00C80E6EF997DDF50819D7C388C0382532501BF7DD050220"
+  },
+  "requirement": "Consume actual authoritative completion in Student and Tutor; all-LIT plus pending stays incomplete; complete solution route may have unperformed optional method nodes and must not force or mark them mastered.",
+  "hypothesis": "Thread explicit server completion/pending booleans into actual Student and Tutor consumer payloads and use those booleans at display decisions.",
+  "baseline_commit": "829e17e8687a7a514fa42ebba9013bb61a9c9463",
+  "created_utc": "2026-10-01T01:48:57.1582479Z",
+  "resources": {
+    "no_commits": true,
+    "provider_calls": 0,
+    "elapsed_minutes": 8,
+    "max_failed_implementations": 1,
+    "network_calls": 0
+  },
+  "focused_checks": [
+    "real analytics builder with all-LIT plus pending",
+    "graph complete control",
+    "route complete with an unperformed optional method node",
+    "Student and Tutor payload wiring"
+  ],
+  "phase": "attempt2of2 pre-edit bounded repair",
+  "source_hashes_final": {
+    "lib/authored-teaching-selection.js": "AAD8776BF288D02A879B489C17C2ABE286208072982AC8F0FC255592E02CA403",
+    "data/i18n/ui/en.json": "DD6A351484DA594783A22530E23BCB20FB97F52CA153E606375602FBB8F91C90",
+    "data/i18n/ui/fr.json": "B44AF0A7DF7F20A88FA2E9EF58DEC1A91C4051E259BA6B2B82556990C410B73B",
+    "lib/session-orchestrator.js": "5F70CAAC4AEF1333552FF3687EE8965EA3BD1B3CBC77E3B0CE2CEE169A82F2E9",
+    "public/index.html": "41C513DFB288E6A7DD97B3A053FCBE2E45F6D17361206799084F183465DF510A",
+    "lib/session-progress.js": "FC8D85EC2C2613C254D149555519A9B063BD234A2392E81AF6F1430ACFEDCDE0",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "8020CB6442386D3ACCBD75159BA78E56AAA1071288DCB1730C4DBCFCAB41A9AA"
+  },
+  "interim_task_boundary_hashes": "Task A/Task B share authored-teaching-selection.js; no exact between-task hash was captured, so final file hash is reported without pretending it is an interim hash.",
+  "validation_results": [
+    "Generic declared-trigger support matched after ID rename in EN; French matched support selected; practical content check passed",
+    "Actual assessSolutionRouteTurn on 44 arithmetic assertion selected scoped correction: source 48 vs claim 44; unknown-math synthetic negative preserved",
+    "i18n audit passed (406 paired leaves)",
+    "verify-ui-journey remains RED on fresh insight graph/focus and overlapping insight analytics identity assertions; no fixture or test changed"
+  ]
+}

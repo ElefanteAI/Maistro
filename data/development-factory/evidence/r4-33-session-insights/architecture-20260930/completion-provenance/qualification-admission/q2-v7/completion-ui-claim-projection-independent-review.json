@@ -1,0 +1,47 @@
+{
+  "schema": "maestro.independent-review.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "ADMIT_COMPLETION_REVISION2_SOURCE_ONLY; AUTHORIZE_BOUNDED_UI_AND_PAIR_PROJECTION_CORRECTIONS; NO_ACTUAL_PILOT_ADMISSION",
+  "sources": {
+    "lib/solution-completion.js": "a518eab0ef9248d49296273694611afb7fa9562e970bc6b07bdb8bf0e57072ed",
+    "lib/authored-teaching-selection.js": "aad8776bf288d02a879b489c17c2abe286208072982ac8f0fc255592e02ca403",
+    "public/index.html": "41c513dfb288e6a7dd97b3a053fcbe2e45f6d17361206799084f183465df510a",
+    "data/i18n/ui/en.json": "dd6a351484da594783a22530e23bcb20fb97f52ca153e606375602fbb8f91c90",
+    "data/i18n/ui/fr.json": "b44af0a7df7f20a88fa2e9ef58dec1a91c4051e259ba6b2b82556990c410b73b"
+  },
+  "completion_review": {
+    "verdict": "SOURCE_ADMISSION_PASS_FOR_Q2_COMPLETION_BOUNDARY",
+    "change": "isLessonComplete rejects pending concerns, preserves all-lit shortcut for cartridges with problem_contract undefined, and requires acceptedSolutionCompletion for declared problem contracts regardless of lit count.",
+    "independently_reproduced": "Ran unchanged q2-completion-bypass-attempt1-check.mjs on revision2 once: correct omitted-intermediate result accepted/complete; pending false; B-only incomplete even all-lit; later wrong final invalidates receipt and complete; unknown current syntax with stale/no receipt false; corrected later result accepted; full/snapshot reopen true; both method histories true; real s3q15/s4q11/s4q17 legacy route-only and graph-only completion preserved.",
+    "limits": "Focused checker prints values rather than asserting them; reviewer inspected actual returned booleans. These are pure function checks, not actual runtime/UI/save/restart journeys. Receipt/source identities remain separately validated by their existing owner. Attempt1 rejection stays preserved; no third change requested."
+  },
+  "ui_disposition": {
+    "verdict": "ACCEPT_MINIMAL_PROJECTION_CORRECTION",
+    "source_correction_to_reported_hypothesis": "Current updateFocusPanel already tests analytics.solution.completed before BLOCKED/UNLIT. Do not claim the inspected current branch checks blocked first. Actual faults are its unconditional Solved/Alternative method verified text despite possible pending concern, its performed-method claim, and count-driven completion/mastery labels elsewhere.",
+    "owners": ["public/index.html:updateFocusPanel (~4151)", "public/index.html:updateKPIs (~6150)", "public/index.html:applyAuthoritativeSessionStatus (~6263)", "public/index.html:renderSessionHistory (~5540) for the same unsupported alternative-method claim", "data/i18n/ui/en.json", "data/i18n/ui/fr.json"],
+    "projection_rules": [
+      "Keep graph counts/ring as recorded progress. Keep kpi.mastery_progress's existing Recorded Progress/Progression observée meaning. Render count labels independent of session completion; do not equate 100% graph with all methods mastered.",
+      "A verified result is analytics.solution.completed === true (or existing server-owned debrief verified result), not a local math inference. It does not on its own close a concern.",
+      "Explicit open_concern_pending true outranks solved/completed focus. Preserve verified-result information when a concern remains open, but say the question is still open. No completion or new-next-action inference from correctness alone.",
+      "Only authoritative session_complete === true with no pending concern can produce a completed-session focus. If result verified, name Result verified and say unshown steps/methods remain unassessed. Do not say Alternative method verified or all concepts mastered.",
+      "When authoritative completion is true, completed focus outranks raw BLOCKED/UNLIT so unused-method graph nodes do not demand more work. Unknown status must not invent completion. Otherwise retain existing active focus and graph details.",
+      "Legacy all-lit authoritative completion remains valid; use neutral Activity complete language, not a verified-result claim when analytics.solution is absent. No server or backend schema changes needed.",
+      "Replace bilingual tracker.progress mastered text, kpi.all_mastered, tracker.focus_complete_title/copy and the raw alternative-method focus/history text with evidence-scoped copy via existing i18n dictionaries. Count/context/help/debrief details remain available. No styling/navigation redesign."
+    ],
+    "keys": ["tracker.progress", "tracker.focus_complete_chip/title/copy", "tracker.focus_open_concern_chip/title/copy", "kpi.all_mastered", "kpi.concepts_count/concepts_lit", "kpi.completed_turn", "new bounded bilingual result-verified and unassessed-step labels to replace raw focus/history strings"],
+    "focused_acceptance": "Check EN/FR: verified complete result with BLOCKED unused steps, verified result plus pending concern, all-lit plus unknown/wrong final/incomplete authoritative status, all-lit legacy complete without result receipt, zero/partial graph progress, absent status, save/reopen hydration, no fabricated demonstrated-method or help-causation claims. Retain existing static UI failure history; no fixture relaxation."
+  },
+  "full_turn6_projection": {
+    "verdict": "CURRENT_DELIVERED_CORRECTION_FAIL; ACCEPT_SHARED_PAIR_RENDERING_CORRECTION",
+    "independent_reproduction": "Read the original actual sequence12 learner text from q2-challenger-lesson.json; ran normalized assessSolutionRouteTurn and sourceGroundedConcernCandidate once, model-free. Reproduced exactly the false-labeled correction reported by root.",
+    "actual_claim_id": "db46add1ae23dabcf0250c8ff5058dbd1c00341e153a3faac6b52b62c8ecb903",
+    "actual_pair": {"input_reference_expression": "2(12)(2) + (−11)²", "input_value": 169, "claimed_output_raw_span": "44 + 121", "output_value": 165, "variable_values": {"x": 0}, "assessment": "contradicted"},
+    "defective_text": "For the calculation “44 + 121”, x = 0: the reference value is 169 and your value is 165. Recheck this calculation step; this feedback is about the calculation shown.",
+    "cause": "Feedback projects only the claimed output beside both values, concealing the evaluated reference/input. 44+121 itself correctly equals165; the wrong relation is 2(12)(2)+(-11)^2=44+121. This is rendering/attribution, not new parsing or wrong learner meaning.",
+    "minimal_shared_change": "In sourceGroundedConcernCandidate ownedError witness branch (~224-239), render BOTH ownedError.reference_expression (the evaluated reference/input) with witness.source_value and ownedError.raw_span (the evaluated claim/output) with witness.claimed_value. If substitution is shown, apply it to both expressions. Name the claimed equality as disagreement, not the output's arithmetic as wrong. Use assertion_input for original asserted-input display only when it is demonstrably the same validated witness reference. Preserve assessmentClaimId, source/claim IDs, observed error owner and finalization binding; no new graph/method evidence.",
+    "example_projection": "In the equality you wrote, “2(12)(2) + (−11)²” evaluates to 169 and “44 + 121” evaluates to 165. Those values do not agree; recheck the transformation between them.",
+    "checks_required_before_admission": "Full retained turn6 EN/FR through real guarded selection/finalization, not shortened fixture; true44+121=165 cannot become an error; correct full final and B remain separate from this local contradiction; hypothetical/copied/unknown inputs receive no independent error; a supported variable-containing mismatch labels both actual evaluated expressions at its witness point."
+  },
+  "product_status": "No current actual pilot admission until pair correction, approved source-purpose delivery, UI projections and independent integrated acceptance pass. Original actual pilot remains FAIL/incomplete, 0/96 qualified.",
+  "resources": {"provider_calls": 0, "focused_completion_checker_runs": 1, "full_retained_turn6_pure_function_replays": 1, "product_edits": 0, "fixture_edits": 0, "external_cost_usd": 0, "development_tokens": "unknown"}
+}

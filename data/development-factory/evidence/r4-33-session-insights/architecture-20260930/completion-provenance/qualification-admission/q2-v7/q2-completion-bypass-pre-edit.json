@@ -1,0 +1,28 @@
+{
+  "schema": "maestro.q2-completion-bypass.pre-edit.v1",
+  "state": "REPRODUCED",
+  "requirement": "For Q2/source-contract lessons, completion reflects a current accepted learner result in live, history, and reopened state. Open concerns still block. Unrelated legacy graph-only cartridges keep prior behavior.",
+  "hypothesis": "The all-lit shortcut in isLessonComplete bypasses the existing compiled solution-route contract and returns complete with a missing or invalid current result receipt.",
+  "owning_path": "lib/solution-completion.js only; evidence in this existing Q2 V7 qualification folder.",
+  "focused_check": "Used current compiled Q2 and assessSolutionCompletion, acceptedSolutionCompletion, snapshotSolutionCompletion, and isLessonComplete APIs; no fixture or provider.",
+  "reproduction": {
+    "runtime": "Node v22.23.2",
+    "route_id": "verified_expansion",
+    "receipt_sha256": "e9ed4a096615efd60315559aafd65661bf3df819766025a4d30bd8d31e7a5823",
+    "session_graph": {"litCount": 5, "totalConcepts": 5},
+    "observations": {
+      "valid_current_receipt_accepted": true,
+      "valid_current_lesson_complete": true,
+      "correct_then_wrong_then_B_receipt_accepted": false,
+      "correct_then_wrong_then_B_lesson_complete": true,
+      "unknown_final_receipt_accepted": false,
+      "unknown_final_lesson_complete": true,
+      "pending_concern_lesson_complete": false,
+      "answer_only_all_lit_lesson_complete": true,
+      "valid_compact_snapshot_reopen_complete": true,
+      "unrelated_legacy_graph_only_complete": true
+    }
+  },
+  "stop_rule": "One attributable code change; at most two repair revisions for this issue; a second failed revision means stop/escalate. No provider calls, fixture/policy changes, other source paths, new fields, or new parser.",
+  "resources_before": {"provider_calls":0,"network_calls":0,"lessons":0,"source_edits":0}
+}

@@ -1,0 +1,33 @@
+{
+  "schema":"maestro.q2-completion-bypass-revision2-result.v1",
+  "state":"FOCUSED_CHECKS_PASS_INDEPENDENT_REVIEW_PENDING",
+  "attempt1":"Preserved exact source and result; attempt1 passed Q2 controls but its solution_routes-presence guard would change route-only legacy cartridge completion. Scope rejected.",
+  "attempt1_source_snapshot":"solution-completion.attempt1-scope-rejected.js",
+  "attempt1_source_sha256":"09ae4fd1037bbb67dfbfc6860631a4543cdaa3698c1bb1b9755755142a6058da",
+  "attempt1_check_snapshot":"q2-completion-bypass-attempt1-check-preserved.mjs",
+  "attempt1_check_sha256":"1b79a4f54a5d786ddbcb30676ebf50dfff4ce4d01c700b461e1ea2b6eeba44bc",
+  "attempt1_result_sha256":"19ffec0732e8609e5ac8a5fc72bc87132a520d64f4af213052b2c28523da3706",
+  "revision2_change":"Only lib/solution-completion.js changed in production: all-lit graph shortcut applies only when problem_contract is undefined. Any declared problem contract must pass acceptedSolutionCompletion.",
+  "revision2_source_sha256":"a518eab0ef9248d49296273694611afb7fa9562e970bc6b07bdb8bf0e57072ed",
+  "revision2_check":"q2-completion-bypass-attempt1-check.mjs",
+  "revision2_check_sha256":"2541274bec0b782e8e99b5f971985be04719389f484748bb76d4191b628288d1",
+  "checks":{
+    "Q2 positive correct final with omitted intermediates":true,
+    "Q2 pending concern blocks":true,
+    "Q2 answer-only blocks with graph incomplete and all-lit":true,
+    "Q2 correct-then-wrong-then-B blocks":true,
+    "Q2 wrong-then-correct yields newly accepted completion":true,
+    "Q2 unknown current syntax blocks and no receipt is accepted":true,
+    "Q2 full receipt and snapshot reopen":true,
+    "Q2 separate-squares and product-then-square histories both supported":true,
+    "legacy s3q15 route-only all-lit remains complete":true,
+    "legacy s4q11 route-only all-lit remains complete":true,
+    "legacy s4q17 route-only all-lit remains complete":true,
+    "unrelated graph-only legacy remains complete":true
+  },
+  "counts":{"attempt1_Q2_bypasses_before":2,"revision2_Q2_bypasses_after":0,"legacy_routed_controls_passed":3},
+  "retained_results":"67/67 completion and 26/26 context results unchanged and not rerun",
+  "resources":{"provider_calls":0,"network_calls":0,"actual_lessons":0,"fixture_changes":0,"policy_changes":0,"production_files_changed":1},
+  "limits":["Source/API harness only; no integrated live/UI/restart journey.","Independent acceptance review remains mandatory.","This is not lesson qualification or product acceptance."],
+  "stop":"Revision 2 is the final scoped attempt for this issue; no third attempt."
+}

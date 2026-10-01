@@ -1,0 +1,45 @@
+{
+  "requirement_id": "R3/R4-Q2-V7-ASSERTION-FRAMING",
+  "baseline": {
+    "source_commit": "829e17e8687a7a514fa42ebba9013bb61a9c9463",
+    "runtime_sha256": "134e03a849af6e516aa8b729b72214e8afd042ace3ef088abd4a9cb036b2c0c4",
+    "actual_independent_verdict": "FAIL_INCOMPLETE",
+    "evidence": "q2-challenger-independent-review.json"
+  },
+  "failure_facts": [
+    {
+      "turn": 14,
+      "finding": "Adopted natural-language expansion assertion has a supported mathematical result but the reader marks it unknown/unsupported and misses the correct expanded result plus B."
+    },
+    {
+      "turn": 1,
+      "finding": "Question prose is mixed with a valid mathematical claim; claim and separate support question must remain distinct."
+    },
+    {
+      "turn": 6,
+      "finding": "Adopted arithmetic contains 2(12)(2)=44; exact constant arithmetic establishes a contradiction because the product is 48."
+    }
+  ],
+  "hypothesis": "The existing frame/payload boundary leaves prose operation and result joined, so the exact polynomial/arithmetic evaluator never receives a complete assertion with correct raw offsets. A reusable bounded assertion frame can separate a complete assertion from its discourse/question, preserving unsupported remainder as unknown.",
+  "allowed_scope": [
+    "lib/learner-math-assessment.js",
+    "existing q2-v7 focused context verifier and new evidence outputs in this directory"
+  ],
+  "prohibited_scope": [
+    "completion/compiler/parser/schema/support/status/fixtures",
+    "question-specific cleanup or answer matching",
+    "new parser, numeric fields, method enumeration, provider/network calls"
+  ],
+  "acceptance_checks": [
+    "Replay retained turns 1, 6, 14 through the existing reader and exact evaluator with claim/reference/raw offsets preserved.",
+    "Held-out different coefficients, varied prose framing, forward/reverse orientations, route variation, and omitted intermediates.",
+    "Correct then wrong then B; wrong then correct; hypothetical and quoted equations; unequal exponents; unsupported syntax; answer-only; assisted work.",
+    "Existing unchanged 67 completion-witness and 26 context-identity stopping checks pass; update only to consume legitimate source claim."
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "network_calls": 0,
+    "max_minutes": 10
+  },
+  "stop_condition": "Stop if the causal hypothesis is disproved or needs unbounded language parsing/new math parsing; preserve old failures and send exact evidence."
+}

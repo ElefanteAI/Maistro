@@ -1,0 +1,76 @@
+{
+  "schema": "maestro.independent-review.v1",
+  "reviewer": "/root/attempt2_causal_review",
+  "model": "GPT-6.1 Sol",
+  "method": "Read-only source trace; no verifier, model or provider calls",
+  "decision": "NOT_ADMITTED_MISSING_TRUSTED_COMPLETE_SPAN_BOUNDARY",
+  "closed_strategy": "Finite discourse cleanup / wording exceptions remain closed",
+  "sources": {
+    "lib/interpretation-clarification.js": "a1184fa33e53f615adb54cc58fc5450488d35eb427ad10afeed48805cff6dd4b",
+    "lib/learner-math-assessment.js": "63656d00a80bdb7f7822d6df043ce864b1f44400d646c87234b2bb9ab34a46d7",
+    "lib/solution-completion.js": "7dca9acfea1220f9266be2d996581f87ca3461e0243535c539aeaff95c2313a6",
+    "lib/session-orchestrator.js": "5f70caac4aef1333552ff3687ee8965ea3bd1b3cbc77e3b0ce2cee169a82f2e9"
+  },
+  "actual_schema": {
+    "reply": "One clarification question, delivery only",
+    "learner_quote": "Exact substring only, not unique offset or whole mathematical assertion"
+  },
+  "actual_order": [
+    "assessSolutionRouteTurn and observed error recording: orchestrator ~998",
+    "assessSolutionCompletion: ~1016",
+    "normal teaching/reply preparation",
+    "optional rejected-delivery recovery: 792-841; explicitly excludes authored selection and forbids re-evaluation"
+  ],
+  "limitation": "No current interpreter proposes complete mathematical spans. Exact substring validation cannot reject a valid inner expression selected from an unsupported surrounding function or establish adoption. polynomialReader normalizes away whitespace and retains no raw token offsets. Adding an early call alone would change evidence authority without supplying the missing guard.",
+  "proposed_untrusted_schema": {
+    "turn": "actual learner turn",
+    "message_sha256": "original message bytes",
+    "assertions": [
+      {
+        "output": {
+          "start": "integer",
+          "end": "integer"
+        },
+        "relation": "equality or result",
+        "assertion": {
+          "start": "integer",
+          "end": "integer"
+        },
+        "proposed_declaration_id": "untrusted optional ID",
+        "input": {
+          "start": "integer",
+          "end": "integer"
+        },
+        "proposed_role": "untrusted adopted/reference/proposed"
+      }
+    ],
+    "questions": [
+      {
+        "start": "integer",
+        "end": "integer"
+      }
+    ],
+    "schema": "maestro.learner-span-proposal.v1"
+  },
+  "trusted_requirements": [
+    "Raw UTF-16 offsets must select unchanged original payloads; message/source/turn hashes bind all records",
+    "Check complete enclosing math tokens, groups, adjacent unknown function names including whitespace and attached tails before parsing either side",
+    "Both complete relation sides must parse under existing exact bounded grammar; input binds to an authored source/relationship by algebraic proof, not answer substring",
+    "Unsupported input or surrounding unknown function blocks assessment, error and new completion; retain entire unknown payload",
+    "Adoption, quote/hypothetical/reference scope remains separately untrusted unless established by trusted scope; mathematical equality does not establish adoption",
+    "Immutable validated span records must be shared by current/history/reopen assessment; later adopted false result supersedes; no reinterpretation of history by a fresh model call"
+  ],
+  "safe_next_engineering_task": "One held, model-free completeness-validator feasibility package in learner-math-assessment.js, reusing the existing lexer/grammar but preserving original token offsets. Consume manually supplied adversarial proposals, no production orchestrator wiring or recovery schema change. Required exact turn1 positive must coexist with all complete unknown-function/input negatives and quote/hypothetical/corrected-later controls. If trusted boundary remains ambiguous, return unknown and retain failing stopping test; do not certify from an LLM proposal.",
+  "minimal_eventual_owners": [
+    "learner-math-assessment.js: trusted complete-span validation and immutable assessment",
+    "interpretation-clarification.js: separate untrusted proposal schema/prompt; existing delivery schema unchanged",
+    "session-orchestrator.js: only after feasibility acceptance, proposal before one shared assessment and observed events",
+    "solution-completion.js plus existing snapshot sanitization: reuse persisted validated assessment rather than re-lex/re-infer history"
+  ],
+  "safe_teaching": "The unresolved turn1 can still receive guarded generic source-grounded practical comparison with no contradiction claim, no route-method credit and no new completion. This does not pass or weaken the retained recognition gate.",
+  "resources": {
+    "provider_calls": 0,
+    "product_edits": 0,
+    "verifier_runs": 0
+  }
+}

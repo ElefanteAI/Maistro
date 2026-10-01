@@ -1,0 +1,25 @@
+{
+  "schema": "maestro.independent-review.v1",
+  "reviewer": "/root/q2_acceptance_boundary_review",
+  "decision": "REJECT_WHOLE_SOURCE_ADMISSION; SHARED_COMPLETION_CONSUMER_MISSING_IN_SNAPSHOT_OWNER",
+  "invalidated_admission": "final-exact-source-independent-admission.json suspended before actual execution. Accepted selector/source-purpose/UI/core helper component checks remain retained but do not admit an actual lesson.",
+  "source": {"lib/session-analytics.js": "4f1bffbf6a33a70ad3b4ec0fdb0d8f98530bbc4807c861625855de7024a66c98", "lib/solution-completion.js": "a518eab0ef9248d49296273694611afb7fa9562e970bc6b07bdb8bf0e57072ed", "runtime_contract_sha256": "526e9a2b7d0a35f47f7e3e694567bf97e06e0941c09d058f4459322fb8171960"},
+  "causal_boundary": "buildSessionAnalytics.mastery.completed (~473) independently uses all-lit/no-pending. buildSessionInsightSnapshot (~579-582) uses that graph-derived completed flag OR receipt presence, rather than isLessonComplete. server.buildInsightSnapshot (~885) passes actual completionCart; source truth is available but ignored for completion. Export/save/reopen top-level status can overwrite truthful incomplete live UI state.",
+  "independent_reproduction": {
+    "method": "Existing normalized actualQ2 cart; accepted correct full result+B receipt; append newer adopted wrong or unknown final; all5conceptsLIT/noPending; invoke actual buildSessionInsightSnapshot with completionCart and metadata cart, no model/API/fixtures.",
+    "wrong_case": {"newer_final": "My final answer is x^2.", "accepted_receipt": false, "canonical_isLessonComplete": false, "snapshot_session_complete": true, "snapshot_mastery_completed": true, "snapshot_completed_at": "2026-10-01T02:57:59.554Z"},
+    "unknown_case": {"newer_final": "My final answer is mystery(x).", "accepted_receipt": false, "canonical_isLessonComplete": false, "snapshot_session_complete": true, "snapshot_mastery_completed": true, "snapshot_completed_at": "2026-10-01T02:57:59.560Z"},
+    "meaning": "Both actual persisted projections falsely report completion and fabricate a new completed_at despite canonical rejection. This is a reproduced product-owner failure, not a kind/adoption evaluator assumption or actual running-service proof."
+  },
+  "smallest_same_canonical_fix": [
+    "Import and consume existing isLessonComplete in lib/session-analytics.js; no new completion policy or schema.",
+    "buildSessionInsightSnapshot must compute sessionComplete from isLessonComplete(completionCart || cart, session), retaining existing accepted receipt/snapshot proof and pending boolean. Do not use completed||receipt as an independent completion authority.",
+    "buildSessionAnalytics.mastery.completed must also project the same canonical outcome when actual cart is available; retain lit/total/percent as recorded graph progress. Preserve graph-only/legacy behavior through the canonical helper, with current counts supplied consistently if this analytics entrypoint receives counts separately.",
+    "Keep original receipt provenance accepted_at and original completion_turn for valid result; incomplete snapshots must have completed_at null. No fabricated timestamp when current typed result is unknown/contradicted.",
+    "Bind new runtime/source identity and independently review actual snapshot-owner controls before re-admission. No model/parser/phrase/catalogue/fixture redesign."
+  ],
+  "focused_required_controls": "Actual buildSessionInsightSnapshot: complete valid receipt/omitted intermediates, newer wrong/unknown current result with all-lit, B-only all-lit, pending concern, wrong-then-correct, valid full receipt and snapshot provenance turn/date, trimmed history invalidation, real legacy s3q15/s4q11/s4q17 and graph-only snapshots; inspect top-level status and analytics.completed together. Existing core helper controls alone are insufficient.",
+  "execution": "No actual pilot while this owner differs from canonical completion. No production changes by reviewer. Root's separately owned correction is required; exact updated runtime invalidates suspended526e admission until rebound.",
+  "resources": {"provider_calls": 0, "model_calls": 0, "actual_snapshot_reproduction_batches": 1, "product_edits": 0, "fixture_edits": 0, "external_cost_usd": 0, "development_tokens": "unknown"},
+  "product_status": "Original actual pilotFAIL remains;0/96qualified; current whole-package actual admissionREJECTED."
+}
