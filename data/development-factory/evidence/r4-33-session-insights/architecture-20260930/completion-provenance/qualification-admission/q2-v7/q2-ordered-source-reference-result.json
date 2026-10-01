@@ -1,0 +1,33 @@
+{
+  "task": "Q2 ordered source-reference composition",
+  "requirement": "For the existing problem_contract route, compose 1–3 exact learner-question facts and source_solution transformation justifications from strict ordered references; preserve legacy selection_id behavior; guard the full reply; never render extension instructions or create learner evidence.",
+  "observed_defect": "The existing selector returned one source passage at a time and flattened source_solution with authored_extension context, so it could acknowledge an alternate approach without connecting it to the booklet explanation.",
+  "hypothesis": "An opt-in typed source-reference catalog, exact source_ids parser and trusted-text composer can connect the relevant neutral math facts to ordered official explanations, while excluding extension text and leaving legacy selection unchanged.",
+  "source_identity": {
+    "base_commit": "c84cf384e757a44540b6b33f265be5344fbddb98",
+    "provider_calls": 0
+  },
+  "changed_paths": [
+    "lib/authored-teaching-selection.js",
+    "lib/session-orchestrator.js",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json"
+  ],
+  "checks": {
+    "focused_reference_check": "PASS — exact lookup and bounded source_ids; rejects empty, unknown, duplicate, extra-field and over-limit responses; enforces official transformation order; excludes authored_extension; renamed question ID still uses same path; EN/FR source facts are neutral; legacy selection_id parser unchanged; composed reply repeat and pre-mastery disclosure guards reject; evidence state unchanged.",
+    "syntax": "PASS — node --check lib/authored-teaching-selection.js and lib/session-orchestrator.js",
+    "cartridge_json": "PASS — Q2 cartridge parses and each learner source_fact has EN/FR text.",
+    "owned_diff_check": "PASS — git diff --check on the three owned source paths.",
+    "whole_worktree_diff_check": "INHERITED FAIL — root-owned docs/development/current-work.md additions contain CRLF trailing-whitespace findings; file left untouched."
+  },
+  "resource_use": {
+    "provider_calls": 0,
+    "focused_check_runtime_seconds": 0.912,
+    "scope": "Focused deterministic checks only; no broad suite or live tutor call."
+  },
+  "limits": [
+    "No actual selector request or learner teaching response was run in this package.",
+    "No optional help reference is offered; help may be omitted and no BLOCKED state alone authorizes a task.",
+    "This is implementation evidence only, not product or persona acceptance."
+  ],
+  "status": "focused source implementation checks pass; awaiting independent source review and the authorized actual teaching gate"
+}

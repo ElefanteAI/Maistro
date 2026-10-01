@@ -1,0 +1,293 @@
+diff --git a/data/cartridges/sec3/s3q02_polynomial_expansion.json b/data/cartridges/sec3/s3q02_polynomial_expansion.json
+index 6d97410..921b047 100644
+--- a/data/cartridges/sec3/s3q02_polynomial_expansion.json
++++ b/data/cartridges/sec3/s3q02_polynomial_expansion.json
+@@ -1030,8 +1030,8 @@
+             "fr": "Le livret montre le sens du produit répété de chaque carré, puis distribue dans les trinômes obtenus avant de regrouper les termes semblables."
+           },
+           "source_fact": {
+-            "en": "The booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This makes both the repeated-product meaning of squaring and the later distribution visible. Use only the work the learner has shown to choose the next booklet step; keep verified steps and do not ask for them again.",
+-            "fr": "Le livret écrit chaque parenthèse au carré comme un produit répété, puis distribue chaque terme d’un trinôme à tous les termes de l’autre avant de regrouper les termes semblables. Cette démarche rend visibles le sens du produit répété d’un carré et la distributivité qui suit. Utilise seulement le travail montré par l’élève pour choisir la prochaine étape du livret; conserve les étapes vérifiées sans les redemander."
++            "en": "The booklet writes each squared bracket as a repeated product, then distributes each term of one resulting trinomial across every term of the other before combining like terms. This sequence shows both the repeated-product meaning of squaring and the distribution that follows.",
++            "fr": "Le livret écrit chaque parenthèse au carré comme un produit répété, puis distribue chaque terme d’un trinôme à tous les termes de l’autre avant de regrouper les termes semblables. Cette séquence montre le sens du produit répété d’un carré et la distributivité qui suit."
+           },
+           "trigger_phrases": {
+             "en": [
+@@ -1058,8 +1058,8 @@
+             "fr": "Le renommage d’expressions peut révéler une identité générale, tandis qu’un seul test numérique ne peut pas prouver l’égalité de deux polynômes; un contre-exemple peut réfuter une identité."
+           },
+           "source_fact": {
+-            "en": "U²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.",
+-            "fr": "U²V² = (UV)² découle du regroupement des mêmes facteurs. Remplacer U et V puis développer prouve l’égalité polynomiale annoncée; un seul point numérique correspondant ne le fait pas."
++            "en": "U²V² = (UV)² follows by grouping the same factors. Substituting the original expressions and expanding establishes polynomial equality; one matching numerical value alone does not establish an identity.",
++            "fr": "U²V² = (UV)² découle du regroupement des mêmes facteurs. Remplacer U et V par les expressions d’origine, puis développer, établit l’égalité des polynômes; une seule valeur numérique correspondante ne démontre pas une identité."
+           },
+           "trigger_phrases": {
+             "en": [
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index af6d983..bf73267 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -204,6 +204,10 @@ function addCandidate(out, seen, candidate, context) {
+   out.push({ id: candidate.id, text, conceptId: candidate.conceptId || null, kind: candidate.kind,
+     ...(candidate.mathAssessment ? { mathAssessment: candidate.mathAssessment } : {}),
+     ...(candidate.assessmentClaimId ? { assessmentClaimId: candidate.assessmentClaimId } : {}),
++    ...(Number.isInteger(candidate.referenceOrder) ? { referenceOrder: candidate.referenceOrder } : {}),
++    ...(candidate.referenceQuestion ? { referenceQuestion: candidate.referenceQuestion } : {}),
++    ...(candidate.referenceContext ? { referenceContext: candidate.referenceContext } : {}),
++    ...(candidate.referenceOrigin ? { referenceOrigin: candidate.referenceOrigin } : {}),
+     conceptDescription: [misconceptionFocus ? `misconception: ${misconceptionFocus}` : '', conceptDescription]
+       .filter(Boolean).join('; ') || null });
+ }
+@@ -595,6 +599,104 @@ export function buildAuthoredTeachingCatalog({
+   return candidates.slice(0, Math.max(0, Number(maxCandidates) || DEFAULT_LIMIT));
+ }
+ 
++/** Ordered source references are available only from the existing opt-in
++ * problem_contract. Question ids do not select or alter this path. */
++export function usesOrderedProblemContractReferences(cart) {
++  return Array.isArray(cart?.problem_contract?.learner_questions?.items)
++    && Array.isArray(cart?.problem_contract?.transformations?.items)
++    && Array.isArray(cart?.problem_contract?.learning_objectives?.observations)
++    && cart.problem_contract.learning_objectives.observations.length > 0;
++}
++
++/** Build exact, renderable source references. Teacher context stays metadata;
++ * only source_fact and source-solution justifications become learner text. */
++export function buildProblemContractReferenceCatalog({ cart, session, studentMessage = '',
++  locale = DEFAULT_LOCALE, mathAssessment = null, maxCandidates = DEFAULT_LIMIT } = {}) {
++  if (!usesOrderedProblemContractReferences(cart)) return [];
++  const events = session?.analytics?.events || [];
++  const deliveredSourceIds = new Set(events.filter(event => event?.type === 'teaching_support')
++    .flatMap(event => [event.source_id, ...(Array.isArray(event.source_ids) ? event.source_ids : [])])
++    .filter(Boolean));
++  const deliveredAuthored = new Set((session?.history || []).filter(entry => entry?.role === 'assistant')
++    .map(entry => replyFingerprint(entry.content)).filter(Boolean));
++  const context = { cart, session, activeStepId: null, studentMessage, locale,
++    deliveredSourceIds, deliveredAuthored };
++  const candidates = [];
++  const seen = new Set();
++  for (const item of cart.problem_contract.learner_questions.items) {
++    const id = `problem_contract.learner_questions.${item.id}.source_fact`;
++    addCandidate(candidates, seen, {
++      id, text: localized(item.source_fact, locale), conceptId: null,
++      kind: 'learner_question_source_fact', referenceQuestion: localized(item.question, locale),
++      referenceContext: localized(item.context, locale), referenceOrigin: item.origin || 'authored',
++      mathAssessment,
++    }, context);
++  }
++  const transformationOrigins = new Map((cart.problem_contract.mathematical_problem?.relationships || [])
++    .map(relationship => [relationship.id, relationship.origin]));
++  const bindings = cart.problem_contract.learning_objectives.observations;
++  for (const [referenceOrder, item] of cart.problem_contract.transformations.items.entries()) {
++    if (item.origin !== 'source_solution' || transformationOrigins.get(item.relationship_id) !== 'source_solution') continue;
++    const binding = bindings.find(candidate => candidate.transformation_id === item.id
++      || candidate.support_transformation_ids?.includes(item.id));
++    if (!binding || !Array.isArray(cart.solution_path_bindings?.[binding.concept_id])
++      || !cart.solution_path_bindings[binding.concept_id].length) continue;
++    const related = cart.problem_contract.mathematical_problem?.relationships
++      ?.find(relationship => relationship.id === item.relationship_id);
++    if (related?.role === 'source_result') continue;
++    addCandidate(candidates, seen, {
++      id: `problem_contract.transformations.${item.id}.justification`,
++      text: localized(item.justification, locale), conceptId: null,
++      kind: 'source_solution_transformation_explanation', referenceOrder,
++      referenceQuestion: localized(related?.source_reference, locale),
++      referenceContext: '', referenceOrigin: 'source_solution', mathAssessment,
++    }, context);
++  }
++  return candidates.slice(0, Math.max(0, Number(maxCandidates) || DEFAULT_LIMIT));
++}
++
++const ORDERED_REFERENCE_KINDS = new Set([
++  'learner_question_source_fact', 'source_solution_transformation_explanation', 'official_help',
++]);
++
++/** Parse exact, unique references; official transformations must remain in authored order. */
++export function parseAuthoredTeachingReferences(output, catalog = []) {
++  let parsed;
++  try { parsed = JSON.parse(String(output ?? '')); } catch { return null; }
++  if (!parsed || Array.isArray(parsed) || typeof parsed !== 'object'
++    || Object.keys(parsed).length !== 1 || !Array.isArray(parsed.source_ids)
++    || parsed.source_ids.length < 1 || parsed.source_ids.length > 4
++    || parsed.source_ids.some(id => typeof id !== 'string')
++    || new Set(parsed.source_ids).size !== parsed.source_ids.length) return null;
++  const byId = new Map((Array.isArray(catalog) ? catalog : []).map(item => [item.id, item]));
++  const selected = parsed.source_ids.map(id => byId.get(id));
++  if (selected.some(item => !item || !ORDERED_REFERENCE_KINDS.has(item.kind))) return null;
++  const help = selected.filter(item => item.kind === 'official_help');
++  const explanations = selected.filter(item => item.kind !== 'official_help');
++  if (explanations.length < 1 || explanations.length > 3 || help.length > 1
++    || (help.length && (selected.at(-1) !== help[0] || help[0].referenceOrigin !== 'source_solution'
++      || help[0].boundOfficialNext !== true))) return null;
++  const transformations = explanations.filter(item => item.kind === 'source_solution_transformation_explanation');
++  if (transformations.some((item, index) => index > 0
++    && transformations[index - 1].referenceOrder > item.referenceOrder)) return null;
++  return selected;
++}
++
++export function selectAuthoredTeachingReferences({ output, catalog, cart, activeStepId,
++  session, studentMessage = '', locale = DEFAULT_LOCALE, repeatContext = {} } = {}) {
++  const selected = parseAuthoredTeachingReferences(output, catalog || []);
++  if (!selected) return { selected: null, allowed: false, reason: 'invalid_references' };
++  const text = selected.map(item => item.text).join('\n\n');
++  const guard = evaluateTutorReply(text, {
++    cart, activeStepId, session, studentMessage, locale, requireActiveQuestion: false,
++  });
++  const repeated = session && (isRepeatedTutorReply(session, text)
++    || ineffectiveRepeatReason(session, text, repeatContext));
++  if (!guard.allow) return { selected: null, allowed: false, reason: 'composed_reply_guard_rejected', guard };
++  if (repeated) return { selected: null, allowed: false, reason: 'repeated_composed_reply', repeatReason: repeated };
++  return { selected, allowed: true, text, source_ids: selected.map(item => item.id), guard };
++}
++
+ /** Strictly parse the model's selector response; no prose or fabricated IDs. */
+ export function parseAuthoredTeachingSelection(output, catalog = []) {
+   let parsed;
+@@ -610,9 +712,17 @@ export const NO_RELEVANT_AUTHORED_SUPPORT_ID = '__no_relevant_authored_support__
+ export const AUTHORED_TEACHING_SELECTION_PROMPT =
+   'You choose the next helpful reply for a math student, not the next compulsory worksheet step. First identify every part of the student\'s latest message, including work plus a question. Match the exact question or mathematical relation to the candidate\'s concept focus; similar words or operations do not make two different quantities the same issue. If the learner asks an explicit question while also including a possibly wrong number, prefer support that answers the explicit question; do not let an incidental mismatch replace the requested explanation. Preserve correct work and valid alternative methods. A student may ask about a possible misconception without asserting it: choose its source explanation only when it directly answers the concern, and never claim the student made or understood an error. Do not repeat help already given. Prefer a direct conceptual explanation when the student asks why or what something means. If no candidate directly answers the latest concern, select the explicit no-relevant-support option so the tutor can respond naturally from the full context. Return strict JSON only: {"selection_id":"<catalog id>"}. Do not add fields or prose; never invent an id.';
+ 
++const ORDERED_REFERENCE_SELECTION_PROMPT =
++  'Select one to three exact explanation source_ids that together answer the learner’s complete latest concern. Use only the provided source facts and source_solution transformation justifications. Preserve authored order among transformation references. Do not treat source references as evidence that the learner performed or understands a step. Do not render context, instructions, results, or mathematics beyond the selected exact text. Return strict JSON only: {"source_ids":["<exact id>"]}. If none directly addresses the complete concern, return {"source_ids":[]} so teaching stops. Never invent or repeat an id.';
++
+ /** Build the complete selector prompt; learner/history context is supplied separately. */
+-export function authoredTeachingSelectionPrompt(catalog = [], locale = DEFAULT_LOCALE) {
++export function authoredTeachingSelectionPrompt(catalog = [], locale = DEFAULT_LOCALE, options = {}) {
+   const language = locale === 'fr' ? 'French' : 'English';
++  if (options.orderedReferences) {
++    const entries = (Array.isArray(catalog) ? catalog : []).map(item =>
++      `${item.id} [kind=${item.kind}; source_order=${item.referenceOrder ?? 'n/a'}; question=${JSON.stringify(item.referenceQuestion || '')}; context=${JSON.stringify(item.referenceContext || '')}]: ${JSON.stringify(item.text)}`).join('\n');
++    return `${ORDERED_REFERENCE_SELECTION_PROMPT}\nSelection context (never render this): ${JSON.stringify(options.selectionContext || {})}\nChoose only from this authored ${language} source catalog:\n${entries}`;
++  }
+   const entries = (Array.isArray(catalog) ? catalog : []).map(item =>
+     `${item.id} [kind=${item.kind || 'source teaching'}; concept=${item.conceptId || 'general'}; focus=${item.conceptDescription || 'general'}]: ${JSON.stringify(item.text)}`).join('\n');
+   return `${AUTHORED_TEACHING_SELECTION_PROMPT} Choose only from this authored ${language} catalog:\n${entries}`;
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 15b2683..41a3e26 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -13,6 +13,11 @@ import { neutralizeDesyncPraise } from './session-metrics.js';
+ import { stripInternalTrackerLanguage } from './matching.js';
+ import { classifyLearnerIntent, classifyStudentMove, studentMoveNeedsSupport } from './student-move-classifier.js';
+ import { findRelevantStepAttempt } from './step-attempt.js';
++import {
++  buildProblemContractReferenceCatalog,
++  selectAuthoredTeachingReferences,
++  usesOrderedProblemContractReferences,
++} from './authored-teaching-selection.js';
+ import { selectPreLlmReply } from './reply-selector.js';
+ import { applyOrchestratorAdvancement } from './concept-evaluator.js';
+ import {
+@@ -892,6 +897,8 @@ function createFinalizeReply(ctx) {
+           source_sha256: routeIdentity.source_sha256, contract_sha256: routeIdentity.contract_sha256 } : {}),
+         ...(Array.isArray(emitOptions.addressesClaimIds) && emitOptions.addressesClaimIds.length
+           ? { addresses_claim_ids: emitOptions.addressesClaimIds } : {}),
++        ...(Array.isArray(emitOptions.authoredSourceIds) && emitOptions.authoredSourceIds.length
++          ? { source_ids: emitOptions.authoredSourceIds.slice() } : {}),
+         ...(emitOptions.completionConcernSupport ? { authored_source_id: emitOptions.authoredSourceId } : {}) });
+     }
+     // Corrective replies are assistance only once the final visible response
+@@ -1334,7 +1341,9 @@ export async function runChatTurn(ctx) {
+     // model answer naturally under the normal math, disclosure and repeat
+     // guards. A static handoff here prevented the model from addressing the
+     // student's evolving concern and repeated identically after support ran out.
+-    const routeConcern = continuingOpenConcern ? null : authoredSolutionRouteSupport(cart, message, locale);
++    const orderedReferenceDelivery = Boolean(completionConcern && usesOrderedProblemContractReferences(cart));
++    const routeConcern = continuingOpenConcern || orderedReferenceDelivery
++      ? null : authoredSolutionRouteSupport(cart, message, locale);
+     if (routeConcern) {
+       const authoredRoute = sourceGroundedConcernCandidate({
+         cart, session, activeStepId: clarificationActiveId,
+@@ -1410,8 +1419,9 @@ export async function runChatTurn(ctx) {
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+         studentMessage: message, locale, focusConcern: true }) : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+-    const authoredSelectionDelivery = contextualProblemContractConcern ? false
+-      : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
++    const authoredSelectionDelivery = orderedReferenceDelivery
++      || (contextualProblemContractConcern ? false
++        : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req)));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+     const recoveryStepId = turnContext.activeStepId || targetIdAtTurnStart;
+@@ -1631,23 +1641,35 @@ export async function runChatTurn(ctx) {
+         graphDelta: turnGraphDelta,
+       });
+       if (authoredSelectionDelivery) {
+-        const catalog = authoredConcernCatalog
+-          || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
+-            locale, graphProgressedThisTurn: progressed });
++        const catalog = orderedReferenceDelivery
++          ? buildProblemContractReferenceCatalog({ cart, session, studentMessage: message,
++            locale, mathAssessment })
++          : authoredConcernCatalog
++            || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
++              locale, graphProgressedThisTurn: progressed });
+         if (!catalog.length) throw new TutorReplyRejectedError(activeStepId);
+         const noRelevantSupport = { id: NO_RELEVANT_AUTHORED_SUPPORT_ID,
+           text: 'No authored response directly addresses the latest learner concern.',
+           conceptId: null, kind: 'no_relevant_support', conceptDescription: null };
+-        const selectionCatalog = [...catalog, noRelevantSupport];
++        const selectionCatalog = orderedReferenceDelivery ? catalog : [...catalog, noRelevantSupport];
++        const selectionContext = orderedReferenceDelivery ? {
++          displayed_question: pick(cart.problem_contract.mathematical_problem?.displayed_problem, locale).value,
++          learner_assessment: mathAssessment,
++          concept_states: session.conceptStates,
++          teacher_instructions: pick(cart.problem_contract.assessment?.reasoning, locale).value,
++          open_concern_guidance: pick(cart.problem_contract.assessment?.open_concerns, locale).value,
++          source_boundary: pick(cart.problem_contract.identity_source?.material_boundary, locale).value,
++        } : null;
+         const selectionMessages = [
+-          { role: 'system', content: authoredTeachingSelectionPrompt(selectionCatalog, locale) },
++          { role: 'system', content: authoredTeachingSelectionPrompt(selectionCatalog, locale,
++            { orderedReferences: orderedReferenceDelivery, selectionContext }) },
+           ...session.history.slice(-8).map(({ role, content }) => ({ role, content })),
+           { role: 'user', content: message },
+         ];
+-        const singleAuthoredChoice = catalog.length === 1
++        const singleAuthoredChoice = !orderedReferenceDelivery && catalog.length === 1
+           && (!completionConcern || hasAuthoredOpenConcernSupport(catalog));
+         let selected = singleAuthoredChoice ? catalog[0] : null;
+-        for (let attempt = 0; attempt < 2 && !selected; attempt += 1) {
++        for (let attempt = 0; attempt < (orderedReferenceDelivery ? 1 : 2) && !selected; attempt += 1) {
+           const completion = await tutorClient.client.chat.completions.create(
+             deps.buildCompletionOptions(tutorProvider, {
+               model: tutorClient.model, messages: selectionMessages,
+@@ -1658,12 +1680,33 @@ export async function runChatTurn(ctx) {
+             provider: tutorProvider, model: tutorClient.model, source: 'maestro_authored_teaching_selection',
+           }));
+           deps.recordProviderSuccess(tutorProvider);
+-          try { selected = renderAuthoredTeachingSelection(completion.choices[0]?.message?.content, selectionCatalog); }
+-          catch {
+-            selectionMessages.push({ role: 'user', content: `Return only {"selection_id":"an exact catalog ID or ${NO_RELEVANT_AUTHORED_SUPPORT_ID}"}. No explanation or extra fields.` });
++          try {
++            if (orderedReferenceDelivery) {
++              const result = selectAuthoredTeachingReferences({
++                output: completion.choices[0]?.message?.content, catalog, cart, activeStepId,
++                session, studentMessage: message, locale,
++              });
++              if (result.allowed) selected = result;
++            } else {
++              selected = renderAuthoredTeachingSelection(completion.choices[0]?.message?.content, selectionCatalog);
++            }
++          } catch {
++            if (!orderedReferenceDelivery) selectionMessages.push({ role: 'user',
++              content: `Return only {"selection_id":"an exact catalog ID or ${NO_RELEVANT_AUTHORED_SUPPORT_ID}"}. No explanation or extra fields.` });
+           }
+         }
+         if (!selected) throw new TutorReplyRejectedError(activeStepId);
++        if (orderedReferenceDelivery) {
++          return finalizeReply(selected.text, tutorProvider, {
++            usage, pedagogy_source: 'authored_selection',
++            authoredSourceId: selected.source_ids[0], authoredSourceIds: selected.source_ids,
++            authoredSupportConceptId: null, authoredExplanationSelected: true,
++            ...completionConcernReplyOptions(completionConcern),
++            openConcernTurn: true,
++            attemptLevel: promptTurnContext.attempt?.level || 'none',
++            attemptKind: promptTurnContext.attempt?.kind || null,
++          });
++        }
+         if (completionConcern && selected.id === NO_RELEVANT_AUTHORED_SUPPORT_ID) {
+           const unresolved = buildCompletionClose({
+             kind: 'open_concern', cart, session, message, locale,

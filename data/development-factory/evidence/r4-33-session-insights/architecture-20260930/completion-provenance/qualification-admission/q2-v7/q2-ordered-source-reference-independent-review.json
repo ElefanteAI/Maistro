@@ -1,0 +1,43 @@
+{
+  "schema": "maestro.q2-ordered-source-reference-independent-review.v1",
+  "verdict": "BLOCKED_FIRST_ACTUAL_ADMISSION",
+  "scope": "Independent read-only source review of the bounded ordered-reference composition package; no implementation, no provider calls, no qualification claim.",
+  "design": "q2-booklet-reference-composition-design-decision.json",
+  "source_sha256": {
+    "lib/authored-teaching-selection.js": "fbedad157079ea08d11fce4657e28e126d95d2993deff58ae3ffc0f0fabc0b48",
+    "lib/session-orchestrator.js": "bce25b367ada4b25dc86d9a0276567b0eff44c04c3f44de76e2fcdb11a9cc8bf",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "89334ae28fc3aa2df4a87a83281edbe73c4a1f054ca118c7d2059440d0c9c107"
+  },
+  "findings": [
+    {
+      "priority": "HIGH",
+      "path": "lib/session-orchestrator.js",
+      "lines": "1698;1998-2012",
+      "finding": "An invalid ordered-reference response throws TutorReplyRejectedError, but the enclosing completionConcern catch finalizes buildCompletionClose as local-fallback. The admitted contract requires invalid protocol to stop with no automatic fallback. This catch also omits the accumulated usage from finalization.",
+      "required_outcome": "The ordered-reference rejection must terminate the bounded attempt without another teaching response or retry, retaining measured usage and failure evidence. Preserve legacy behavior outside this route."
+    },
+    {
+      "priority": "HIGH",
+      "path": "lib/authored-teaching-selection.js",
+      "lines": "634-653",
+      "finding": "The catalog includes matching_choice.justification as source_solution_transformation_explanation: 'Compare all coefficients in the displayed choices.' This is a task instruction, admitted without qualifying the next official step or already completed work. The source_result exclusion does not exclude its choice_match role.",
+      "reproduction": "With every Q2 concept BLOCKED, empty history/events, and learner concern 'Why does the booklet use its method?', buildProblemContractReferenceCatalog contains that entry and selectAuthoredTeachingReferences accepts it alone with allowed=true. Thus the explanation minimum and optional-task qualification are bypassed.",
+      "required_outcome": "Keep task instructions out of the explanation catalog. Any optional task must meet the admitted official-next-step and known-work rules, or be omitted."
+    }
+  ],
+  "accepted_source_properties": [
+    "All three frozen hashes independently verified.",
+    "Exact source_ids lookup, duplicate/unknown rejection and official transformation ordering are implemented.",
+    "New composed replies pass the shared finalization guards, and selection alone does not clear the concern.",
+    "Q2 source_fact cleanup is bilingual and neutral; legacy selection_id implementation remains present."
+  ],
+  "checks_reviewed": "Owner q2-ordered-source-reference-check.mjs and q2-ordered-source-reference-result.json; their PASS does not cover the two findings above.",
+  "review_resources": {
+    "provider_calls": 0,
+    "broad_tests": 0,
+    "focused_independent_probes": 1,
+    "source_edits": 0,
+    "evidence_files_written": 1
+  },
+  "next": "Resolve only these contract violations and obtain source admission before the one authorized actual call. No actual or persona acceptance established."
+}

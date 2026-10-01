@@ -1,0 +1,31 @@
+{
+  "schema": "maestro.q2-ordered-source-reference-independent-review.v1",
+  "revision": 2,
+  "verdict": "BLOCKED_FIRST_ACTUAL_ADMISSION",
+  "scope": "Only closure of the two attempt1 findings; read-only source review and review of the frozen focused-check packet.",
+  "source_sha256": {
+    "lib/authored-teaching-selection.js": "462b6b0993710c31e984494b2e00f0d06d2d1b1a5f91f428516d19ee65f565ce",
+    "lib/session-orchestrator.js": "84110dcf68c344652f1756905ba106d805f7cfe4179d2fb7ccc9cc6417abebf7",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "89334ae28fc3aa2df4a87a83281edbe73c4a1f054ca118c7d2059440d0c9c107"
+  },
+  "closed": [
+    "The structural relationship-role exclusion removes matching_choice and source_result tasks from the explanation catalog; focused check passes.",
+    "Marked ordered-reference rejection is dispatched before the completionConcern fallback and carries usage when usage exists."
+  ],
+  "remaining_finding": {
+    "priority": "HIGH",
+    "path": "lib/session-orchestrator.js",
+    "lines": "1628;2009-2010",
+    "finding": "usage is block-scoped inside try, but catch evaluates err.usage || err.diagnostics.usage || usage || null. If normalized provider usage is null, the catch reads an out-of-scope variable and throws ReferenceError instead of preserving the typed rejection and failure evidence.",
+    "reachability": "lib/usage.js normalizeTokenUsage explicitly returns null when raw usage is absent. The error is created with that null usage on invalid selector output. This is a supported missing-usage condition, not a speculative provider schema.",
+    "required_outcome": "The rejection path must preserve its typed diagnostics when provider usage is absent, without accessing a try-local binding."
+  },
+  "checks": {
+    "frozen_hashes": "Independently matched all three hashes.",
+    "owner_evidence": "q2-ordered-source-reference-attempt2-result.json records focused catalog/reference, syntax and diff checks PASS.",
+    "mocked_orchestrator_check": "NOT RUN; explicitly reported by owner and result artifact."
+  },
+  "resources": { "provider_calls": 0, "tests_run_by_reviewer": 0, "source_edits": 0, "evidence_files_written": 1 },
+  "retained_foundation": "Source c84cf384e757a44540b6b33f265be5344fbddb98 and runtime086f36c3 retain independently proven scoped incomplete-session Student/Tutor restart persistence PASS (review f3aae13c). Teaching remains FAIL; this review does not change either result.",
+  "status": "Second source-repair rejection: ordered-reference strategy STOPPED. No third repair or alternative implementation authorized. No actual calls or teaching acceptance admitted. Preserve both attempt diffs and receipts before restoring the three owned source paths to the verified c84 foundation."
+}
