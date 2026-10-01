@@ -41,7 +41,7 @@
 
 | Requirement | Latest evidence and candidate | State | Remaining action; inactive while stopped |
 |---|---|---|---|
-| R0 Continuity | Canonical dirty work and held codex/q2-v7 preserved. Diagnostic c84cf384e757a44540b6b33f265be5344fbddb98 verified on GitHub, including actual persistence evidence. Both rejected composition patches retained and owned source reverted. | PASS through persistence gate; failure handoff pending push | Save exact rejection/escalation packet and verify the remote handoff. |
+| R0 Continuity | Canonical dirty work and held codex/q2-v7 preserved. Source foundation c84cf38 and complete failure handoff9aa5d5871071fa23e16d033a8f8ae1beff2e17ef verified on GitHub. Both rejected patches retained and owned source reverted. | PASS recovery; product incomplete | Resume from the retained escalation and actual product evidence. |
 | R1 Operating factory | Existing runner executed two separately admitted one-request learner attempts; each HTTP404/zero product turns. Accepted two literal free-model bindings preserve caps. Manual actual UI evidence is separate. | PARTIAL; not product acceptance | Retain journal and failures; no native authenticated factory acceptance asserted. |
 | R2 Qualification contract | Gemma4, separate150/96 gates, actual journeys and exact Windows artifacts remain required. | PASS for retained contract; release BLOCKED | Never substitute graph completion, static checks, mocks or a chosen demo for qualification. |
 | R3 Source/schema | Q2's generic six-section contract is active and source-verified; application6.12.0/cartridge7.0.0. Other46 questions and approved S4Q17 approximately1659.15cm² preserved. | PASS source only | Preserve source hashes, booklet logic and bilingual shape; demonstrate the design in actual use. |
@@ -116,7 +116,7 @@ All latest detailed evidence is under data/development-factory/evidence/r4-33-se
 - **Next action:** Engineering owns the retained escalation decision. Preserve c84 persistence foundation; do not reapply either failed patch or make a third repair of that strategy. Any justified successor must first demonstrate the actual retained concern with fixed tutor/settings, truthful reporting and restart/reopen, then unseen transfer/negative/continuation checks and all12 existing personas. No successful lesson is established now. Broader migration and96 remain deferred; no alternate teaching route.
 - **Invalidation:** Old b4 provenance journey/150 remain valid for b4.6b source admission does not imply useful teaching, successful complete persistence,150 or96.0/96qualified.
 
-**Recovery:** codex/q2-usability-diagnostic remote c84cf384e757a44540b6b33f265be5344fbddb98 verified after push; preserves actual scoped persistence PASS and prior teaching failures. Final rejection/escalation evidence and checkpoint await the next recovery commit; product source restored to c84. Check exact HEAD/remote. Held codex/q2-v7 remains3ebb8cb. Main/tags/publication unchanged; Q2 and full Windows release incomplete.
+**Recovery:** codex/q2-usability-diagnostic remote9aa5d5871071fa23e16d033a8f8ae1beff2e17ef verified after push; includes both rejected patches, complete escalation evidence and restored c84 product source. Sourcec84 preserves actual scoped persistence PASS and prior teaching failures. This checkpoint follow-up changes reporting only; compare HEAD/remote when resuming. Held codex/q2-v7 remains3ebb8cb. Main/tags/publication unchanged; Q2 and full Windows release incomplete.
 
 ## Retained records and inactive instructions
 
