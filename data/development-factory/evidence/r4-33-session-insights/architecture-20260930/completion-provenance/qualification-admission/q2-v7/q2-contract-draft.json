@@ -1,0 +1,454 @@
+{
+  "identity_source": {
+    "question_id": "s3q02",
+    "cartridge_version": "7.0.0",
+    "sources": {
+      "prompt": {
+        "path": "Documentation/Secondary3/Sec 3 Math Booklet.pdf",
+        "locator": "Printed page 13, Question 2 and algebra tip (PDF page 14)",
+        "sha256": "f584af4a8b6e408b07038ed8447358a751e87a609255fe358981cf21f0db1caf"
+      },
+      "solution": {
+        "path": "Documentation/Secondary3/Sec 3 Math Solutions.docx",
+        "locator": "Section 1, Question 2; repeated products through ANSWER: B",
+        "sha256": "52fa4ca4d34c210b0d982e155c025a143f48cb77c087544f14a8f6b7fb844b2c"
+      }
+    },
+    "material_boundary": {
+      "en": "The problem, four choices, and repeated-product expansion below reproduce the cited booklet and solution. The product-first relationship, learner questions, and assessment framing are added mathematical explanations; they are not represented as booklet wording or evidence that a learner understands.",
+      "fr": "Le problème, les quatre choix et le développement par produits répétés ci-dessous reprennent le livret et la solution cités. La relation qui commence par le produit, les questions de l’élève et le cadre d’évaluation sont des explications mathématiques ajoutées; ils ne sont pas présentés comme le texte du livret ni comme une preuve de compréhension de l’élève."
+    }
+  },
+  "mathematical_problem": {
+    "variables": [
+      "x"
+    ],
+    "source_expression": "(4*x-1)^2*(3*x-2)^2",
+    "expanded_result": "144*x^4-264*x^3+169*x^2-44*x+4",
+    "matching_choice_id": "B",
+    "equivalence_contract": "polynomial_equivalence",
+    "required_form": "expanded",
+    "displayed_problem": {
+      "en": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?",
+      "fr": "Étant donné (4x − 1)² × (3x − 2)², laquelle des expressions suivantes est équivalente ?"
+    },
+    "choices": [
+      {
+        "id": "A",
+        "expression": "144*x^4+264*x^3+169*x^2-44*x+4",
+        "display": {
+          "en": "144x⁴ + 264x³ + 169x² − 44x + 4",
+          "fr": "144x⁴ + 264x³ + 169x² − 44x + 4"
+        }
+      },
+      {
+        "id": "B",
+        "expression": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "display": {
+          "en": "144x⁴ − 264x³ + 169x² − 44x + 4",
+          "fr": "144x⁴ − 264x³ + 169x² − 44x + 4"
+        }
+      },
+      {
+        "id": "C",
+        "expression": "144*x^4-264*x^3-169*x^2-44*x+4",
+        "display": {
+          "en": "144x⁴ − 264x³ − 169x² − 44x + 4",
+          "fr": "144x⁴ − 264x³ − 169x² − 44x + 4"
+        }
+      },
+      {
+        "id": "D",
+        "expression": "144*x^4-264*x^3+169*x^2+44*x+4",
+        "display": {
+          "en": "144x⁴ − 264x³ + 169x² + 44x + 4",
+          "fr": "144x⁴ − 264x³ + 169x² + 44x + 4"
+        }
+      }
+    ],
+    "relationships": [
+      {
+        "id": "first_square",
+        "input": "(4*x-1)^2",
+        "output": "16*x^2-8*x+1",
+        "source_reference": "solution: repeated product for the first square",
+        "origin": "source_solution",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "second_square",
+        "input": "(3*x-2)^2",
+        "output": "9*x^2-12*x+4",
+        "source_reference": "solution: repeated product for the second square",
+        "origin": "source_solution",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "multiply_trinomials",
+        "input": "(16*x^2-8*x+1)*(9*x^2-12*x+4)",
+        "output": "144*x^4-192*x^3+64*x^2-72*x^3+96*x^2-32*x+9*x^2-12*x+4",
+        "source_reference": "solution: distribute each term of the first trinomial across the second",
+        "origin": "source_solution",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "full_source",
+        "input": "(4*x-1)^2*(3*x-2)^2",
+        "output": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "source_reference": "solution: combine like powers and compare with the choices",
+        "origin": "source_solution",
+        "role": "source_result",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "product_first",
+        "input": "(4*x-1)*(3*x-2)",
+        "output": "12*x^2-11*x+2",
+        "source_reference": "added_general_math",
+        "origin": "authored_extension",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "product_of_squares",
+        "input": "(4*x-1)^2*(3*x-2)^2",
+        "output": "((4*x-1)*(3*x-2))^2",
+        "source_reference": "added_general_math",
+        "origin": "authored_extension",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "matching_choice",
+        "input": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "output": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "source_reference": "solution: ANSWER B",
+        "origin": "source_solution",
+        "role": "choice_match",
+        "variables": [
+          "x"
+        ]
+      }
+    ]
+  },
+  "learning_objectives": {
+    "items": [
+      {
+        "id": "distribution",
+        "text": {
+          "en": "Use distribution to multiply each term by every term it meets.",
+          "fr": "Utiliser la distributivité pour multiplier chaque terme par chacun des termes de l’autre facteur."
+        }
+      },
+      {
+        "id": "exponent_rules",
+        "text": {
+          "en": "Interpret a square as a repeated product and preserve equivalent powers when regrouping factors.",
+          "fr": "Interpréter un carré comme un produit répété et préserver les puissances équivalentes lors du regroupement des facteurs."
+        }
+      },
+      {
+        "id": "signed_products",
+        "text": {
+          "en": "Track signs in products, including products of two negative terms.",
+          "fr": "Suivre les signes dans les produits, y compris le produit de deux termes négatifs."
+        }
+      },
+      {
+        "id": "like_terms",
+        "text": {
+          "en": "Combine coefficients only for terms with the same variable powers.",
+          "fr": "Regrouper les coefficients seulement pour les termes ayant les mêmes puissances de variables."
+        }
+      }
+    ],
+    "observations": [
+      {
+        "concept_id": "expands_first_square",
+        "relationship_id": "first_square",
+        "transformation_id": "first_square",
+        "evidence_type": "expression_equivalence"
+      },
+      {
+        "concept_id": "expands_second_square",
+        "relationship_id": "second_square",
+        "transformation_id": "second_square",
+        "evidence_type": "expression_equivalence"
+      },
+      {
+        "concept_id": "collects_like_terms",
+        "relationship_id": "full_source",
+        "transformation_id": "full_source",
+        "evidence_type": "expression_equivalence",
+        "support_transformation_ids": [
+          "multiply_trinomials",
+          "full_source"
+        ]
+      },
+      {
+        "concept_id": "identifies_answer",
+        "relationship_id": "matching_choice",
+        "transformation_id": "matching_choice",
+        "evidence_type": "choice_match"
+      },
+      {
+        "concept_id": "multiplies_binomials",
+        "relationship_id": "product_first",
+        "transformation_id": "product_first",
+        "evidence_type": "expression_equivalence"
+      }
+    ]
+  },
+  "transformations": {
+    "items": [
+      {
+        "id": "first_square",
+        "relationship_id": "first_square",
+        "origin": "source_solution",
+        "before": {
+          "en": "(4x − 1)²",
+          "fr": "(4x − 1)²"
+        },
+        "after": {
+          "en": "(4x − 1)(4x − 1) = 16x² − 8x + 1",
+          "fr": "(4x − 1)(4x − 1) = 16x² − 8x + 1"
+        },
+        "justification": {
+          "en": "A square repeats the whole bracket; distribution gives two cross-products.",
+          "fr": "Un carré répète toute la parenthèse; la distributivité donne deux produits croisés."
+        },
+        "help": {
+          "en": "Write the whole bracket twice, then multiply each term across.",
+          "fr": "Écris toute la parenthèse deux fois, puis multiplie chaque terme à travers."
+        }
+      },
+      {
+        "id": "second_square",
+        "relationship_id": "second_square",
+        "origin": "source_solution",
+        "before": {
+          "en": "(3x − 2)²",
+          "fr": "(3x − 2)²"
+        },
+        "after": {
+          "en": "(3x − 2)(3x − 2) = 9x² − 12x + 4",
+          "fr": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+        },
+        "justification": {
+          "en": "The repeated product contains two negative cross-products and a positive constant product.",
+          "fr": "Le produit répété contient deux produits croisés négatifs et un produit constant positif."
+        },
+        "help": {
+          "en": "Keep each negative sign attached to its term as you distribute.",
+          "fr": "Garde chaque signe négatif avec son terme pendant la distributivité."
+        }
+      },
+      {
+        "id": "multiply_trinomials",
+        "relationship_id": "multiply_trinomials",
+        "origin": "source_solution",
+        "before": {
+          "en": "(16x² − 8x + 1)(9x² − 12x + 4)",
+          "fr": "(16x² − 8x + 1)(9x² − 12x + 4)"
+        },
+        "after": {
+          "en": "144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4",
+          "fr": "144x⁴ − 192x³ + 64x² − 72x³ + 96x² − 32x + 9x² − 12x + 4"
+        },
+        "justification": {
+          "en": "Each of the three terms in the first factor multiplies all three terms in the second.",
+          "fr": "Chacun des trois termes du premier facteur multiplie les trois termes du second."
+        },
+        "help": {
+          "en": "Work one term from the first factor at a time and check that it meets all three terms.",
+          "fr": "Traite un terme du premier facteur à la fois et vérifie qu’il rencontre les trois termes."
+        }
+      },
+      {
+        "id": "full_source",
+        "relationship_id": "full_source",
+        "origin": "source_solution",
+        "before": {
+          "en": "144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4",
+          "fr": "144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4"
+        },
+        "after": {
+          "en": "144x⁴ − 264x³ + 169x² − 44x + 4",
+          "fr": "144x⁴ − 264x³ + 169x² − 44x + 4"
+        },
+        "justification": {
+          "en": "Add coefficients only within the same power: −192−72, 64+96+9, and −32−12.",
+          "fr": "Additionne les coefficients seulement pour une même puissance : −192−72, 64+96+9 et −32−12."
+        },
+        "help": {
+          "en": "Group the x³, x², and x terms separately before adding their coefficients.",
+          "fr": "Regroupe séparément les termes en x³, x² et x avant d’additionner leurs coefficients."
+        }
+      },
+      {
+        "id": "matching_choice",
+        "relationship_id": "matching_choice",
+        "origin": "source_solution",
+        "before": {
+          "en": "The full expanded result",
+          "fr": "Le résultat développé complet"
+        },
+        "after": {
+          "en": "The matching original choice",
+          "fr": "Le choix d’origine correspondant"
+        },
+        "justification": {
+          "en": "Compare all coefficients in the displayed choices.",
+          "fr": "Compare tous les coefficients dans les choix affichés."
+        },
+        "help": {
+          "en": "Which displayed choice has the same coefficients?",
+          "fr": "Quel choix affiché a les mêmes coefficients ?"
+        }
+      },
+      {
+        "id": "product_first",
+        "relationship_id": "product_first",
+        "origin": "authored_extension",
+        "before": {
+          "en": "(4x − 1)(3x − 2)",
+          "fr": "(4x − 1)(3x − 2)"
+        },
+        "after": {
+          "en": "12x² − 11x + 2",
+          "fr": "12x² − 11x + 2"
+        },
+        "justification": {
+          "en": "Distribution gives 12x² − 8x − 3x + 2, then like terms combine. This is an added route, not a booklet step.",
+          "fr": "La distributivité donne 12x² − 8x − 3x + 2, puis les termes semblables se regroupent. Cette démarche est ajoutée et ne fait pas partie des étapes du livret."
+        },
+        "help": {
+          "en": "If you multiply the original binomials first, what are both cross-products?",
+          "fr": "Si tu multiplies d’abord les binômes d’origine, quels sont les deux produits croisés ?"
+        }
+      }
+    ]
+  },
+  "learner_questions": {
+    "items": [
+      {
+        "id": "support_01",
+        "origin": "added_general_math",
+        "question": {
+          "en": "Why can U²V² be rewritten as (UV)²?",
+          "fr": "Pourquoi peut-on réécrire U²V² sous la forme (UV)² ?"
+        },
+        "context": {
+          "en": "This asks about regrouping the same four factors, not expanding either square.",
+          "fr": "La question porte sur le regroupement des mêmes quatre facteurs, et non sur le développement de chacun des carrés."
+        },
+        "source_fact": {
+          "en": "U²V² = U·U·V·V = (UV)(UV) = (UV)².",
+          "fr": "U²V² = U·U·V·V = (UV)(UV) = (UV)²."
+        },
+        "trigger_phrases": {
+          "en": [
+            "Why can U²V² be rewritten as (UV)²?",
+            "Do U and V keep the same factors when grouped?"
+          ],
+          "fr": [
+            "Pourquoi peut-on réécrire U²V² sous la forme (UV)² ?",
+            "U et V gardent-ils les mêmes facteurs quand on les regroupe ?"
+          ]
+        }
+      },
+      {
+        "id": "support_02",
+        "origin": "added_general_math",
+        "question": {
+          "en": "How can the repeated-square route and product-first route be compared?",
+          "fr": "Comment comparer la démarche des carrés répétés et celle qui commence par le produit ?"
+        },
+        "context": {
+          "en": "Both must preserve the original factors and produce an equivalent polynomial; one route is not required for credit.",
+          "fr": "Les deux démarches doivent préserver les facteurs d’origine et produire un polynôme équivalent; aucune n’est obligatoire pour obtenir le crédit."
+        },
+        "source_fact": {
+          "en": "The product-first route gives (12x² − 11x + 2)²; expanding it gives the same polynomial as the source expression.",
+          "fr": "La démarche qui commence par le produit donne (12x² − 11x + 2)²; son développement donne le même polynôme que l’expression source."
+        },
+        "trigger_phrases": {
+          "en": [
+            "How do the two methods compare?",
+            "Can I multiply the binomials first?",
+            "Is the product-first route equivalent?"
+          ],
+          "fr": [
+            "Comment comparer les deux méthodes ?",
+            "Puis-je multiplier les binômes d’abord ?",
+            "La démarche qui commence par le produit est-elle équivalente ?"
+          ]
+        }
+      },
+      {
+        "id": "support_03",
+        "origin": "added_general_math",
+        "question": {
+          "en": "What can a substitution U = 4x − 1 and V = 3x − 2 prove?",
+          "fr": "Que peut démontrer la substitution U = 4x − 1 et V = 3x − 2 ?"
+        },
+        "context": {
+          "en": "Renaming expressions can expose a general identity, while testing only one numerical value cannot prove two polynomials identical; a counterexample can refute an identity.",
+          "fr": "Le renommage d’expressions peut révéler une identité générale, tandis qu’un seul test numérique ne peut pas prouver l’égalité de deux polynômes; un contre-exemple peut réfuter une identité."
+        },
+        "source_fact": {
+          "en": "U²V² = (UV)² follows by grouping the same factors. Substituting back and expanding proves the claimed polynomial equality; one matching numerical point alone does not.",
+          "fr": "U²V² = (UV)² découle du regroupement des mêmes facteurs. Remplacer U et V puis développer prouve l’égalité polynomiale annoncée; un seul point numérique correspondant ne le fait pas."
+        },
+        "trigger_phrases": {
+          "en": [
+            "Does one numerical value prove the polynomials are identical?",
+            "Can one matching point prove an identity?",
+            "What does substitution prove in general?",
+            "Does renaming U and V prove the identity?",
+            "Does testing x = 2 prove the identity?"
+          ],
+          "fr": [
+            "Une seule valeur numérique prouve-t-elle que les polynômes sont identiques ?",
+            "Un point correspondant suffit-il pour prouver une identité ?",
+            "Que prouve une substitution en général ?",
+            "Le renommage de U et V prouve-t-il l’identité ?",
+            "Tester x = 2 prouve-t-il l’identité ?"
+          ]
+        }
+      }
+    ]
+  },
+  "assessment": {
+    "route_label": {
+      "en": "Verified expanded result and matching choice",
+      "fr": "Résultat développé vérifié et choix correspondant"
+    },
+    "correct_solution": {
+      "en": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B.",
+      "fr": "Un polynôme complet équivalent à l’expression source est 144x⁴ − 264x³ + 169x² − 44x + 4, ce qui correspond à B."
+    },
+    "reasoning": {
+      "en": "Assess the mathematical relationships the learner actually states. A correct full result and matching choice can establish completion; unshown steps remain unassessed. Accept a mathematically valid route without requiring a fixed operation sequence.",
+      "fr": "Évalue les relations mathématiques que l’élève énonce réellement. Un résultat complet correct et le choix correspondant peuvent établir la réussite; les étapes non présentées restent non évaluées. Accepte une démarche mathématiquement valide sans exiger un ordre fixe d’opérations."
+    },
+    "help": {
+      "en": "Compare the claimed equality with the connected transformations in the official solution: check what each squared bracket becomes, then whether distribution preserves both sides. Which stated relationship does not match?",
+      "fr": "Compare l’égalité proposée aux transformations liées de la solution officielle : vérifie ce que devient chaque parenthèse au carré, puis si la distributivité préserve les deux membres. Quelle relation énoncée ne correspond pas ?"
+    },
+    "open_concerns": {
+      "en": "A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion.",
+      "fr": "Une réponse correcte n’établit pas quelles relations intermédiaires l’élève comprend. Garde ces observations distinctes de la réussite du résultat et du choix."
+    }
+  }
+}

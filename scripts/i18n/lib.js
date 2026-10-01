@@ -5,7 +5,7 @@ import { join, dirname, basename } from 'path';
 import { fileURLToPath } from 'url';
 import { rectangleModelError } from '../../lib/rectangle-math-workspace.js';
 import { authoredTeachingDeliveryError } from '../../lib/authored-teaching-selection.js';
-import { validateClarificationMetadata } from '../../lib/cartridge-compiler.js';
+import { validateClarificationMetadata, problemContractV7Error } from '../../lib/cartridge-compiler.js';
 import { solutionPathBindingsContractError } from '../../lib/solution-completion.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -24,6 +24,7 @@ export const NON_TRANSLATABLE_CONTRACTS = [
   {field:'clarification_metadata', validate:cart => {
     try { validateClarificationMetadata(cart); return null; } catch (error) { return error.message; }
   }},
+  {field:'problem_contract', validate:cart => cart.problem_contract === undefined ? null : problemContractV7Error(cart.problem_contract)},
 ];
 
 // Field paths in a cartridge whose leaves are user-facing strings that must be translated.
@@ -37,6 +38,22 @@ export const TRANSLATABLE_FIELDS = [
   'concept_tag',
   'formulas',
   'final_answer_explanation',
+  'problem_contract.identity_source.material_boundary',
+  'problem_contract.mathematical_problem.displayed_problem',
+  'problem_contract.mathematical_problem.choices[].display',
+  'problem_contract.learning_objectives.items[].text',
+  'problem_contract.transformations.items[].before',
+  'problem_contract.transformations.items[].after',
+  'problem_contract.transformations.items[].justification',
+  'problem_contract.transformations.items[].help',
+  'problem_contract.learner_questions.items[].question',
+  'problem_contract.learner_questions.items[].context',
+  'problem_contract.learner_questions.items[].source_fact',
+  'problem_contract.assessment.correct_solution',
+  'problem_contract.assessment.reasoning',
+  'problem_contract.assessment.help',
+  'problem_contract.assessment.open_concerns',
+  'problem_contract.assessment.route_label',
   // arrays of strings:
   'solution_path[]',
   'final_reflection[]',

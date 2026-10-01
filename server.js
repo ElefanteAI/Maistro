@@ -604,10 +604,12 @@ async function loadCartridges() {
     levelCounts.set(level, files.length);
   }
 
-  compileCartridgeBank(entries);
+  const compiledCartridges = compileCartridgeBank(entries);
   const nextCache = new Map();
   const nextBehaviorHashes = new Map();
-  for (const { cartridge, source, level, rawHash } of entries) {
+  for (const [index, entry] of entries.entries()) {
+    const { source, level, rawHash } = entry;
+    const cartridge = compiledCartridges[index];
     cartridgeSourceSha256Cache.set(cartridge.question_id, rawHash);
     nextBehaviorHashes.set(cartridge.question_id, behavioralCartridgeSha256(source));
     cartridge._level = level;  // e.g. "sec3", "sec4"

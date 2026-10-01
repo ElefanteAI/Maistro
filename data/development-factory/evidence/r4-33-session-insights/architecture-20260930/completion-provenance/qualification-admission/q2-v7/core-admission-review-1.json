@@ -1,0 +1,21 @@
+{
+  "schema": "maestro-q2-v7-independent-admission-review-v1",
+  "requirement": "R4 latest supported conclusion and truthful source identity across live/history/receipt/reopen",
+  "reviewer": "independent GPT-6.1 Sol, /root/attempt2_causal_review",
+  "verdict": "REJECT_PILOT_ADMISSION",
+  "reviewed_source": {
+    "lib/learner-math-assessment.js": "c112784f593fce66a5dbe6aa1eddca0638292dd7694caf6ebd5afc722e882545",
+    "lib/solution-completion.js": "69520cbc9b8e344f4a97ff303b0abda36c6175eb5abeccf6d756fc394260cf4d",
+    "lib/authored-teaching-selection.js": "fab6cbe018de2d2ed9ff430ba38ad2a4c22d3535b9063927156dc0d42c40c142"
+  },
+  "findings": [
+    "True non-source equality demotes an explicit final conclusion to intermediate, allowing earlier correct work to certify the current wrong conclusion.",
+    "A full live receipt skips newer available history when its original conclusion was trimmed; the snapshot branch handles this correctly.",
+    "Generic equality witness evaluates the left-hand expression but retains the whole problem expression source hash."
+  ],
+  "retained_successes": ["Degree is no longer a result-ownership heuristic", "Snapshot supersession uses shared claim-payload identity", "False-equality correction reaches the existing guarded delivery kind"],
+  "bounded_next_change": "Preserve explicit result context, scan newer available history for full receipts, and bind each witness to its evaluated expression while retaining the canonical reference separately.",
+  "stopping_checks": ["Correct prefix plus explicit wrong final identity", "Trimmed full receipt followed by wrong or unknown final", "Both retained false-equality witness source identities", "Existing 67+15 affected controls"],
+  "resources": {"provider_calls": 0, "external_cost_usd": 0, "development_tokens": "unknown"},
+  "limit": "Source admission review only. No actual Q2V7 lesson or product PASS. Native authenticated factory acceptance was not granted."
+}
