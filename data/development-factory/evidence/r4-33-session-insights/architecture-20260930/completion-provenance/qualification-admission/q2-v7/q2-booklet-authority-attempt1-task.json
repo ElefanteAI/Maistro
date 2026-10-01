@@ -1,0 +1,77 @@
+{
+  "task_id": "R3-R4-Q2-BOOKLET-AUTHORITY",
+  "attempt": 1,
+  "requirement": "SEC3 Q2 teaches only the source booklet methodology; preserve valid learner mathematics and truthful Student/Tutor/save-restart-reopen evidence across all existing personas.",
+  "baseline": {
+    "git": "1a0aa39a78928560aa6e60c321b3990a8121934a",
+    "runtime": "3c925c45486fcbe3388710497c76081ebe2161b98c36d554cf9900e87ef1f923",
+    "cartridge_sha256": "ad6f5cf5bd0f2a68d3d9b53d159dad4f580678ea5d4e817c0f927e17b30d9cba"
+  },
+  "observed_failure": "Source and extension origins are flattened in concern prompt; routeBlock explicitly says follow learner route and canonical is optional; graph selector can promote recognition-only extension recovery into teaching. Actual retained reply compares routes without teaching booklet.",
+  "hypothesis": "Existing source_solution provenance must govern teaching eligibility while authored_extension mathematics remains assessable; this removes contradictory teaching instructions without changing mathematical validation or earned evidence.",
+  "bounded_scope": [
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+    "lib/tutor-prompt.js",
+    "lib/session-progress.js if required for canonical teaching selector"
+  ],
+  "owner": "Luna sole implementation owner; coordinator owns run/checkpoint; GPT-6.1 Sol independent review",
+  "excluded": [
+    "parser",
+    "evaluator",
+    "completion",
+    "Tutor analytics",
+    "model/settings",
+    "new schema",
+    "question-ID branching",
+    "example-answer matching",
+    "method enumeration",
+    "factory redesign"
+  ],
+  "stopping_checks": [
+    "Only official booklet transformations teach next operations in ordinary and open-concern paths",
+    "Valid alternative work retained and acknowledged without alternative teaching or forced redo",
+    "unknown/planned/hypothetical work not awarded or marked wrong",
+    "fixed-context input <=3736 tokens in actual retained case",
+    "12 catalog personas real Student/Tutor plus save/restart/reopen, with actual transcript independent review",
+    "No unit or source-only product acceptance"
+  ],
+  "persona_ids": [
+    "lazy",
+    "challenger",
+    "normal",
+    "anxious",
+    "overconfident",
+    "procedural",
+    "messy",
+    "misconception",
+    "answer_fisher",
+    "volume_confused",
+    "epistemic_skeptic",
+    "distressed"
+  ],
+  "resources": {
+    "implementation_minutes": 15,
+    "development_provider_generation_calls": 0,
+    "live_concurrency": 1,
+    "max_turns_per_persona": 14,
+    "max_persona_lessons": 12,
+    "external_cost_ceiling_usd": 0,
+    "subscription_used_percent_observed": 85,
+    "subscription_remaining_percent_observed": 15,
+    "credits_balance_observed": 0,
+    "unknown": "Development tokens/cost not available"
+  },
+  "stop_rules": [
+    "Two failed repairs close this strategy",
+    "No unchanged provider/model retry; diagnose retained 404 first",
+    "Provider failures never become learner text",
+    "No actual run before source admission",
+    "Preserve all failed evidence and original frozen candidates"
+  ],
+  "user_authorization": "Latest direct instruction to change Q2 cartridge and test all existing personas end to end. Single booklet teaching route explicitly reaffirmed.",
+  "source_fingerprints_rechecked": {
+    "booklet": "f584af4a8b6e408b07038ed8447358a751e87a609255fe358981cf21f0db1caf",
+    "solutions": "52fa4ca4d34c210b0d982e155c025a143f48cb77c087544f14a8f6b7fb844b2c"
+  },
+  "product_status": "UNVERIFIED"
+}

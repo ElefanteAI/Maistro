@@ -25,7 +25,7 @@ export const REPO_ROOT = resolve(SCRIPT_DIR, '..');
 export const HERMES = process.env.HERMES_EXE
   || 'C:\\Users\\PC-02\\AppData\\Local\\hermes\\bin\\hermes.exe';
 export const HERMES_PROVIDER = 'nous';
-export const HERMES_MODEL = 'meituan/longcat-2.0:free';
+export const HERMES_MODEL = 'meituan/longcat-2.5-preview:free';
 export const MAX_HERMES_TURNS = 14;
 const QUALIFICATION_CASE_COUNT = 96;
 const EXPECTED_DATA_SCOPE = Object.freeze({

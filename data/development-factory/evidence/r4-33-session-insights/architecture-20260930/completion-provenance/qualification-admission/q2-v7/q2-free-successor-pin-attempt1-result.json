@@ -1,0 +1,53 @@
+{
+  "task_id": "R3-R4-Q2-BOOKLET-AUTHORITY",
+  "attempt": 1,
+  "subtask": "Bind the existing synthetic Student harness and local request meter to the verified free successor after the exact LongCat 2.0 404.",
+  "status": "SOURCE_PIN_CHANGED; LOCAL_HARNESS_PASS; PRODUCT_UNVERIFIED",
+  "diagnosis": {
+    "retained_error_artifact": "q2-nous-error-diagnostic-result.json",
+    "previous_model": "meituan/longcat-2.0:free",
+    "provider_error": "This model is no longer free. To continue using the paid variant, switch to 'meituan/longcat-2.0'.",
+    "free_successor_metadata_artifact": "q2-free-successor-metadata.json",
+    "successor_model": "meituan/longcat-2.5-preview:free",
+    "catalog_canonical_slug": "meituan/longcat-2.5-preview:free",
+    "catalog_price_prompt": "0.0000000000",
+    "catalog_price_completion": "0.0000000000",
+    "catalog_synthesized_free_variant": null
+  },
+  "source_changes": [
+    {
+      "file": "scripts/hermes-config.mjs",
+      "constant": "HERMES_MODEL",
+      "before": "meituan/longcat-2.0:free",
+      "after": "meituan/longcat-2.5-preview:free",
+      "sha256_after": "B9E49A680FBEAD137219D2C51C453FC69C0EBFDA948D0977F4B517CD2681D212"
+    },
+    {
+      "file": "scripts/nous-request-meter.mjs",
+      "constant": "HERMES_STUDENT_MODEL",
+      "before": "meituan/longcat-2.0:free",
+      "after": "meituan/longcat-2.5-preview:free",
+      "sha256_after": "90105DD3C4CD60D72AED83C035AE177FF7E3A2BB08C2DD8B12ADB4DFE87891D6"
+    }
+  ],
+  "verification": {
+    "node_check_hermes_config": "PASS",
+    "node_check_nous_request_meter": "PASS",
+    "runtime_contract_hash_after": "db767ca01694f358880171bc2fb8c1a9f813ea608d1062eff45910be50645a00",
+    "scripts/verify-hermes-harness.js": {
+      "result": "PASS",
+      "checks_passed": 221,
+      "provider_calls": 0,
+      "scope": "Existing offline/mocked harness and request-meter checks only."
+    }
+  },
+  "limits": [
+    "No actual Student inference, product chat, or persona lesson was performed for this subtask.",
+    "Provider listing evidence establishes the catalog entry and listed prices at the time of the retained metadata artifact; the harness result does not establish current availability or successful inference."
+  ],
+  "resources": {
+    "provider_generation_calls_by_implementation_owner": 0,
+    "external_cost_usd_by_implementation_owner": 0,
+    "implementation_tokens": "unknown"
+  }
+}
