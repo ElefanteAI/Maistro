@@ -17,6 +17,8 @@
 <!-- project-control-sha256:4aab98a0e532908da96fe4c55a3d3fdd70c49166d71bce6dbfd8411c1636c452 -->
 ## Project dashboard
 
+**Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
+
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7c4561fd / runtime 4b4810ec; recovery 8c39a55c.
