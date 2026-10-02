@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T20:18:43.475Z",
+  "updated_at": "2026-10-02T20:51:35.108Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,7 +18,7 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "Tracking correction verified; scoped archival reconciled. No product worker is running.",
+  "active_work": "Local board running on127.0.0.1:4317; final browser, decision and independent review in progress. Product worker not running.",
   "next_task_id": "Q2-CONCERN",
   "outcomes": [
     {
@@ -333,7 +333,21 @@
       ],
       "blocker": null,
       "next_action": "Maintain this board at each work gate; advance Q2-CONCERN without reopening historical ready work.",
-      "completion_basis": "22/22control checks; original CLI9/9andreport15/15; scoped independent review; private GitHub exact SHA and18committed evidence files verified. Process completion only."
+      "completion_basis": "22/22control checks; original CLI9/9andreport15/15; scoped independent review; private GitHub exact SHA and18committed evidence files verified. Process completion only.",
+      "human": {
+        "title": "Organizar y conservar el seguimiento",
+        "outcome": "Las tareas, los controles y la evidencia quedan recuperables en GitHub.",
+        "area": "Seguimiento",
+        "cause_status": "Comprobado en su alcance",
+        "symptom": "El trabajo y la evidencia estaban dispersos.",
+        "cause": "Faltaba una vista reconciliada de tareas, dependencias y pruebas.",
+        "change": "Conservar un solo registro activo vinculado a la evidencia original.",
+        "check": "Cada tarea tiene criterio, dueño, dependencia y evidencia; no se inventan ejecuciones.",
+        "next": "Mantener el registro al terminar cada trabajo.",
+        "scope_note": "Esta tarea organiza el trabajo; no prueba enseñanza.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-MATH",
@@ -400,7 +414,20 @@
       ],
       "blocker": null,
       "next_action": "Reuse accepted evidence unless its source or dependencies change.",
-      "completion_basis": "Imported verified evidence with original identity; no fabricated factory attempt."
+      "completion_basis": "Imported verified evidence with original identity; no fabricated factory attempt.",
+      "human": {
+        "title": "Reconocer correctamente las matemáticas de Q2",
+        "outcome": "Aceptar el resultado correcto y conservar los errores reales, sin atribuir razonamiento que no se mostró.",
+        "area": "Motor",
+        "cause_status": "Corrección comprobada",
+        "symptom": "Trabajo matemático válido se interpretaba como un resultado final incorrecto.",
+        "cause": "Se confundían afirmaciones intermedias con la conclusión del alumno.",
+        "change": "Conservar la atribución de cada afirmación y la comprobación matemática ya corregidas.",
+        "check": "Cero errores falsos en controles afectados; conservar detección de errores reales y conclusión actual.",
+        "next": "Reutilizar la prueba mientras no cambien sus dependencias.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-CONCERN",
@@ -458,7 +485,21 @@
       "next_action": "Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.",
       "completion_basis": null,
       "factory_task_id": "R4-Q2-CONCERN-IDENTITY",
-      "packet": "data/development-factory/packets/sdd-q2-concern-identity.json"
+      "packet": "data/development-factory/packets/sdd-q2-concern-identity.json",
+      "human": {
+        "title": "Vincular cada duda con la ayuda y su confirmación",
+        "outcome": "Identificar qué duda recibió respuesta y cuál sigue abierta; no cerrar todas por una sola confirmación.",
+        "area": "Motor",
+        "cause_status": "Causa identificada; corrección pendiente",
+        "symptom": "El alumno confirma una aclaración, pero quedan cuatro dudas abiertas.",
+        "cause": "La ayuda entregada y la confirmación no identifican qué duda atienden. El resolvedor no puede decidir cuál cerrar.",
+        "change": "Vincular origen de duda → ayuda realmente entregada → confirmación, conservando su identidad.",
+        "check": "Cerrar solo la duda atendida; conservar otras dudas, turnos y resultado. Nueve familias de controles y revisión antes de la lección real.",
+        "next": "Luna implementa una corrección acotada; revisión independiente decide si se conserva.",
+        "scope_note": "Resolver este vínculo no demuestra buena enseñanza. Cero llamadas al modelo en esta reparación.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-NORMAL",
@@ -511,7 +552,21 @@
       ],
       "blocker": null,
       "next_action": "Run one admitted normal lesson with the fixed tutor/settings; inspect every actual Student turn and same-session Tutor.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Completar una lección normal de Q2",
+        "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
+        "area": "Producto completo",
+        "cause_status": "Verificación pendiente",
+        "symptom": "Todavía no existe una lección completa aceptada del candidato actual.",
+        "cause": "El bloqueo de dudas impide cerrarla; la enseñanza normal todavía necesita prueba actual.",
+        "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
+        "check": "Cada duda crítica recibe enseñanza correcta y útil; la conclusión es válida; Tutor no inventa aprendizaje.",
+        "next": "Una lección real después de las correcciones; inspeccionar cada turno, no solo el resultado.",
+        "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-PERSONAS",
@@ -561,7 +616,20 @@
       ],
       "blocker": null,
       "next_action": "Use retained normal/novice failures for diagnosis and new independent variations for transfer.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Comprobar Q2 con distintos alumnos sintéticos",
+        "outcome": "La enseñanza también funciona con variaciones nuevas de alumno normal, principiante y competente.",
+        "area": "Enseñanza · causa por confirmar",
+        "cause_status": "Fallos históricos; prueba actual pendiente",
+        "symptom": "Las conversaciones anteriores de alumno normal y principiante recibieron explicaciones insuficientes.",
+        "cause": "No atribuir los fallos del candidato anterior automáticamente al LLM ni al candidato actual.",
+        "change": "Comparar variaciones nuevas de necesidades de aprendizaje después de una lección normal aceptada.",
+        "check": "Matemáticas correctas, respuesta a la duda, ayuda útil y continuidad; mismo modelo y criterio; casos no usados para reparar.",
+        "next": "Usar fallos retenidos para diagnóstico y conversaciones nuevas para probar mejora.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-RATIO",
@@ -612,7 +680,20 @@
       ],
       "blocker": null,
       "next_action": "After concern binding, correct only the proved 0→null restoration defect.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Conservar el informe al reabrir",
+        "outcome": "Corregir el dato del informe que cambia de cero a desconocido después de reiniciar.",
+        "area": "Motor · persistencia",
+        "cause_status": "Fallo demostrado; corrección pendiente",
+        "symptom": "Un dato del informe cambia de cero a desconocido después de reiniciar.",
+        "cause": "La restauración no conserva la distinción entre cero observado y valor ausente.",
+        "change": "Preservar ambos valores correctamente al restaurar el informe.",
+        "check": "El cero sigue siendo cero; un valor realmente desconocido sigue desconocido; comparación antes/después de reiniciar.",
+        "next": "Corregir únicamente esta pérdida cuando termine la tarea de dudas.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-TUTOR",
@@ -663,7 +744,20 @@
       ],
       "blocker": null,
       "next_action": "Inspect native Student/Tutor screens and the authenticated same-session export.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Mostrar lo ocurrido con honestidad en Tutor",
+        "outcome": "Separar lo que hizo el alumno, la ayuda recibida, el resultado correcto y las dudas pendientes.",
+        "area": "Motor · Tutor",
+        "cause_status": "Prueba completa pendiente",
+        "symptom": "El resultado correcto no basta para describir qué aprendió o qué ayuda recibió el alumno.",
+        "cause": "Se debe comprobar cada afirmación del informe contra la sesión real.",
+        "change": "Inspeccionar las cuatro entradas visibles de progreso, sus turnos y el apoyo recibido.",
+        "check": "Separar resultado, razonamiento observado, ayuda y dudas abiertas; sin dominio ni causalidad inventados.",
+        "next": "Revisar pantalla y exportación de la misma lección normal.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-REOPEN",
@@ -715,7 +809,20 @@
       ],
       "blocker": null,
       "next_action": "Capture actual before/after screens and full export comparison; independently review completed-session fidelity.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Guardar, reiniciar y reabrir la lección real",
+        "outcome": "Conservar conversación, resultado, turno, fecha y evidencia sin cambios de significado.",
+        "area": "Motor · persistencia",
+        "cause_status": "Prueba parcial conservada",
+        "symptom": "La sesión parcial conserva evidencia central; la lección completa aún no tiene prueba de reapertura fiel.",
+        "cause": "La restauración del informe tiene una diferencia demostrada; el cierre completo aún está pendiente.",
+        "change": "Guardar la lección real completada, reiniciar el servicio y reabrirla.",
+        "check": "Mismos resultados, evidencias, apoyos y fechas/turnos originales; cero cambios de significado.",
+        "next": "Comparar pantallas y exportaciones de la misma sesión antes y después.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "TRANSFER",
@@ -767,7 +874,20 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Demostrar que la solución sirve para otra pregunta",
+        "outcome": "Usar el mismo motor y contrato sin añadir un parche específico para esa otra pregunta.",
+        "area": "Cartucho + motor",
+        "cause_status": "Pendiente de Q2",
+        "symptom": "Q2 por sí sola no demuestra que la solución sea reutilizable.",
+        "cause": "La reutilización aún no se ha demostrado en otra pregunta.",
+        "change": "Aplicar el mismo contrato y motor a una pregunta comparable, con su contenido propio.",
+        "check": "Otra pregunta funciona sin un parche de motor específico para su ID o respuesta.",
+        "next": "Admitir una pregunta después de cumplir los requisitos de Q2.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "EVAL-CAL",
@@ -820,7 +940,20 @@
         "problem": "No verified human-labeled pedagogical calibration set is recorded."
       },
       "next_action": "Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Comprobar que el evaluador juzga bien",
+        "outcome": "Comparar sus veredictos con juicios humanos sobre conversaciones representativas.",
+        "area": "Evaluación",
+        "cause_status": "Falta juicio experto",
+        "symptom": "Una calificación automática favorable podría no reflejar enseñanza suficiente.",
+        "cause": "No hay calibración conservada con juicios humanos representativos.",
+        "change": "Preparar una muestra pequeña de conversaciones para que un experto juzgue la enseñanza.",
+        "check": "Comparar humano y evaluador; explicar desacuerdos y evitar aceptar fallos críticos.",
+        "next": "Sol prepara las muestras; pedir al humano solo los juicios que faltan.",
+        "owner": "Sol",
+        "blocker": "Una calificación automática favorable podría no reflejar enseñanza suficiente."
+      }
     },
     {
       "id": "EVAL-NOISE",
@@ -868,7 +1001,20 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Medir la variación del evaluador",
+        "outcome": "Repetir la evaluación con configuración fija y registrar los desacuerdos.",
+        "area": "Evaluación",
+        "cause_status": "Pendiente de calibración",
+        "symptom": "No se conoce cuánto varía el veredicto al evaluar la misma respuesta.",
+        "cause": "Falta medir repeticiones con datos, criterio y configuración fijos.",
+        "change": "Evaluar repeticiones y casos reservados usando la calibración comprobada.",
+        "check": "Distinguir mejora real de variación del evaluador; registrar desacuerdos, coste y cobertura.",
+        "next": "Medir tras disponer de los juicios humanos.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "FREEZE",
@@ -911,7 +1057,20 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Freeze only after Q2 and actual reuse pass; bind the qualification packets to that exact identity.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Congelar la versión demostrada",
+        "outcome": "Identificar la versión exacta que pasó Q2 y la reutilización para poder calificarla.",
+        "area": "Entrega",
+        "cause_status": "Pendiente de aceptación",
+        "symptom": "Todavía no hay una versión que haya pasado Q2 y reutilización completas.",
+        "cause": "Persisten requisitos previos sin demostrar.",
+        "change": "Identificar y congelar exactamente la versión que pase.",
+        "check": "Código, cartucho, modelo y configuración quedan identificados y recuperables.",
+        "next": "Congelar después de la prueba de reutilización.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "QUAL-150",
@@ -955,7 +1114,20 @@
       ],
       "blocker": null,
       "next_action": "Run only the admitted exact-candidate gate; preserve the valid historical b4 pass.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Calificar 150 interacciones",
+        "outcome": "Obtener el pase exigido sobre esa versión exacta; conservar el pase anterior con su identidad.",
+        "area": "Calificación",
+        "cause_status": "Pase anterior válido solo para su candidato",
+        "symptom": "El 150/150 conservado pertenece a otra versión.",
+        "cause": "La evidencia antigua no certifica los cambios actuales.",
+        "change": "Calificar las 150 interacciones de la versión finalmente congelada.",
+        "check": "150/150 del candidato exacto, sin mezclarlo con las 96 lecciones.",
+        "next": "Ejecutar únicamente después de congelar la versión.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "QUAL-96",
@@ -998,7 +1170,20 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Admit one exact-candidate pilot first; run the 96 only after its required gates pass.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Calificar 96 lecciones completas",
+        "outcome": "Admitir primero una lección piloto y después comprobar las 96 con evaluación independiente.",
+        "area": "Calificación",
+        "cause_status": "No admitida todavía",
+        "symptom": "Falta la calificación independiente de 96 lecciones completas.",
+        "cause": "Q2, reutilización, candidato y evaluación aún tienen requisitos pendientes.",
+        "change": "Admitir primero un piloto; continuar solo si pasa sus requisitos.",
+        "check": "96 lecciones reales aceptadas de esa versión; errores de proveedor y sesiones incompletas no cuentan.",
+        "next": "Esperar los requisitos; no es el trabajo activo de Q2.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "WIN-BUILD",
@@ -1041,7 +1226,20 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Use existing release/build procedures; record exact artifact identities and hashes.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Construir los instaladores Windows",
+        "outcome": "Generar e identificar los archivos exactos para x64 y ARM64.",
+        "area": "Windows",
+        "cause_status": "Pendiente de calificación",
+        "symptom": "No hay instaladores finales vinculados a una versión calificada.",
+        "cause": "La calificación del producto está pendiente.",
+        "change": "Construir e identificar instaladores x64 y ARM64 reproducibles.",
+        "check": "Cada archivo corresponde al candidato calificado y tiene identificación verificable.",
+        "next": "Construir tras pasar las dos calificaciones.",
+        "owner": "Luna",
+        "blocker": null
+      }
     },
     {
       "id": "WIN-SIGN",
@@ -1087,7 +1285,20 @@
         "problem": "Signing access was unavailable in retained preflight; not reverified this cycle."
       },
       "next_action": "When build-ready, obtain only the missing signing access; sign and verify exact artifacts.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Firmar los instaladores",
+        "outcome": "Firmar y verificar los archivos exactos con acceso de firma autorizado.",
+        "area": "Windows",
+        "cause_status": "Falta acceso externo",
+        "symptom": "Falta firma verificada de los instaladores finales.",
+        "cause": "El último inventario no acreditó el acceso de firma; falta confirmarlo cuando corresponda.",
+        "change": "Firmar los archivos exactos con acceso autorizado.",
+        "check": "Firmas verificadas e identidad de archivos conservada.",
+        "next": "Pedir acceso cuando estén listos los instaladores.",
+        "owner": "Responsable de entrega; acceso del usuario",
+        "blocker": "Falta firma verificada de los instaladores finales."
+      }
     },
     {
       "id": "WIN-X64",
@@ -1132,7 +1343,20 @@
         "problem": "Pristine Windows x64 test access not established."
       },
       "next_action": "Acquire a pristine x64 environment when artifacts are ready; use the existing validation procedure.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Probar en Windows x64 limpio",
+        "outcome": "Comprobar instalación, uso y desinstalación del instalador firmado en una máquina limpia.",
+        "area": "Windows",
+        "cause_status": "Falta entorno externo",
+        "symptom": "Falta prueba final en Windows x64 limpio.",
+        "cause": "No hay evidencia del entorno limpio requerido.",
+        "change": "Probar instalación, uso real, guardado y desinstalación.",
+        "check": "El instalador firmado exacto pasa el ciclo en una máquina limpia.",
+        "next": "Conseguir el entorno cuando el instalador esté listo.",
+        "owner": "Responsable de entrega",
+        "blocker": "Falta prueba final en Windows x64 limpio."
+      }
     },
     {
       "id": "WIN-ARM64",
@@ -1177,7 +1401,20 @@
         "problem": "Native pristine Windows ARM64 test access not established."
       },
       "next_action": "Acquire a native pristine ARM64 environment when artifacts are ready; record exact artifact/machine proof.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Probar en Windows ARM64 limpio",
+        "outcome": "Hacer la prueba correspondiente en una máquina ARM64 real y limpia.",
+        "area": "Windows",
+        "cause_status": "Falta entorno externo",
+        "symptom": "Falta prueba final en Windows ARM64 nativo y limpio.",
+        "cause": "No hay evidencia del equipo ARM64 requerido.",
+        "change": "Probar el instalador firmado en hardware ARM64 real.",
+        "check": "Instalación, uso real, persistencia y desinstalación comprobados.",
+        "next": "Conseguir el entorno cuando el instalador esté listo.",
+        "owner": "Responsable de entrega",
+        "blocker": "Falta prueba final en Windows ARM64 nativo y limpio."
+      }
     },
     {
       "id": "DELIVERY",
@@ -1226,7 +1463,20 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Prepare the concrete package, verify its downloads/instructions, and obtain any missing external publication authority.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Entregar Maestro con instrucciones verificadas",
+        "outcome": "Verificar descargas, integridad e instrucciones y entregar por el canal autorizado.",
+        "area": "Entrega",
+        "cause_status": "Pendiente de producto y artefactos",
+        "symptom": "Maestro aún no está listo para entregar como versión final.",
+        "cause": "Faltan aceptación del producto e instaladores calificados.",
+        "change": "Preparar paquete, descargas e instrucciones verificadas.",
+        "check": "Archivos, integridad e instrucciones comprobados; canal de distribución autorizado.",
+        "next": "Entregar después de las pruebas Windows y la autorización necesaria.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "Q2-RELIABILITY",
@@ -1290,7 +1540,21 @@
       ],
       "blocker": null,
       "next_action": "Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations.",
-      "completion_basis": null
+      "completion_basis": null,
+      "human": {
+        "title": "Comprobar respuestas completas y rendimiento real",
+        "outcome": "Demostrar identidad fija, ausencia de truncación, tratamiento correcto de fallos y mediciones reales de las llamadas.",
+        "area": "Infraestructura y entrega",
+        "cause_status": "Medición incompleta",
+        "symptom": "Faltan pruebas de entrada/salida completas y tiempo real de respuesta del candidato actual.",
+        "cause": "La telemetría conservada no demuestra ausencia de truncación de entrada.",
+        "change": "Medir las llamadas reales de las lecciones ya previstas, con configuración fija.",
+        "check": "Sin recortes de entrada/salida; fallos de proveedor excluidos; latencia y consumo medidos con sus límites.",
+        "next": "Preparar las mediciones antes de la lección normal; cerrarlas tras las variaciones.",
+        "scope_note": "Datos desconocidos no se convierten en cero. No se añade un objetivo de velocidad inventado.",
+        "owner": "Sol",
+        "blocker": null
+      }
     },
     {
       "id": "TRACKING-STORIES",
@@ -1364,7 +1628,106 @@
       ],
       "blocker": null,
       "next_action": "Use this single task/evidence record; proceed only with admitted Q2-CONCERN product work.",
-      "completion_basis": "Eleven focused state/syntax checks, independent scoped review and exact GitHub recovery1b162bd. No product or browser-layout acceptance."
+      "completion_basis": "Eleven focused state/syntax checks, independent scoped review and exact GitHub recovery1b162bd. No product or browser-layout acceptance.",
+      "human": {
+        "title": "Vincular historias, criterios y tareas",
+        "outcome": "Mostrar necesidades y pruebas concretas; impedir que una etapa pase con gates pendientes.",
+        "area": "Seguimiento",
+        "cause_status": "Comprobado en su alcance",
+        "symptom": "Las etapas eran etiquetas vagas y podían aparentar cierre con requisitos pendientes.",
+        "cause": "Faltaban vínculos completos entre necesidad, tarea, criterio y aceptación de etapa.",
+        "change": "Conectar historias y criterios reales; derivar el estado de una sola regla.",
+        "check": "Ninguna etapa pasa con una tarea o criterio requerido pendiente.",
+        "next": "Reutilizar esta estructura en el tablero local.",
+        "scope_note": "La apariencia visual anterior no estaba comprobada en navegador.",
+        "owner": "Sol",
+        "blocker": null
+      }
+    },
+    {
+      "id": "BOARD-LOCAL",
+      "title": "Provide a live localhost project board with curated human decisions",
+      "outcomes": [
+        "R1"
+      ],
+      "owner": "Luna implementation owner",
+      "reviewer": "GPT-6.1 Sol independent review",
+      "depends_on": [
+        "TRACKING-STORIES"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "existing-project-local-live-view",
+      "resources": {
+        "required": [
+          "Existing validated project-control and ledger",
+          "Local loopback service and browser"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0,
+          "max_elapsed_ms": 1200000,
+          "additional_credits_allowed": false,
+          "subscription_tokens": "unknown"
+        },
+        "used_runs": [
+          {
+            "id": "local-board-api-and-browser",
+            "provider_calls": 0,
+            "product_calls": 0,
+            "decision_writes_real_project": 0,
+            "codex_tokens": "unknown",
+            "elapsed_ms": "not centrally measured; no estimate",
+            "cost_usd": "unknown; no paid provider or added-credit purchase"
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "local-live",
+          "check": "One local project view exposes curated stories, tasks, architecture, causal diagnosis and evidence-backed progress from the existing record; file changes appear without manual regeneration.",
+          "status": "PASS",
+          "evidence": [
+            "local-board-verification"
+          ]
+        },
+        {
+          "id": "local-decisions",
+          "check": "Explicit human decisions are persisted against current scope and candidate; stale/cross-origin writes rejected; no automatic execution or invented task completion.",
+          "status": "PASS",
+          "evidence": [
+            "local-board-verification"
+          ]
+        },
+        {
+          "id": "local-visible",
+          "check": "Actual browser review confirms readable navigation and task details; server restart retains recorded fixture decisions; independent review and GitHub recovery retained.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "local-board-verification"
+          ]
+        }
+      ],
+      "evidence": [
+        "local-board-verification"
+      ],
+      "blocker": null,
+      "next_action": "Save and verify exact GitHub recovery, then mark this local tracking task complete.",
+      "completion_basis": null,
+      "human": {
+        "title": "Abrir el proyecto en localhost y seguirlo en vivo",
+        "outcome": "Entender el estado, revisar una tarea y registrar decisiones desde un sitio local.",
+        "area": "Seguimiento",
+        "cause_status": "Comprobaciones aprobadas; guardando recuperación",
+        "symptom": "El tablero estático no permite seguir cambios ni registrar decisiones humanas.",
+        "cause": "Falta una vista local conectada al registro único del proyecto.",
+        "change": "Vista local que lee el mismo registro y guarda decisiones separadas de la aceptación técnica.",
+        "check": "Cambios visibles, decisiones persistentes, rechazo de datos antiguos y revisión en navegador.",
+        "next": "Guardar y verificar el punto de recuperación en GitHub.",
+        "owner": "Luna",
+        "blocker": null,
+        "scope_note": "No cambia el tutor ni califica Q2. Una autorización no ejecuta tareas automáticamente."
+      }
     }
   ],
   "history": [
@@ -4995,6 +5358,14 @@
       "scope": "User-authorized scoped archive with unchanged bytes/history and independent review.",
       "current_use": "CURRENT_TRACKING",
       "current_use_reason": "Explica qué se archivó, por qué y cómo se comprobó que no se perdió trabajo."
+    },
+    {
+      "id": "local-board-verification",
+      "path": "data/development-factory/evidence/sdd-project-control/local-board-verification.json",
+      "sha256": "091bcdfd6b1e578a06727c82aa1d334ad7556e5ed27327e7a2722e7e078b4e31",
+      "scope": "Local board API/fixture, actual browser and independent source review; no Maestro product acceptance.",
+      "current_use": "CURRENT_TRACKING",
+      "current_use_reason": "Comprueba la vista local y el registro de decisiones; no acredita enseñanza ni entrega."
     }
   ],
   "ledger_anchor": {
@@ -5174,12 +5545,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Existing product fixes/evidence retained. Story bindings and completion logic reviewed; exact recovery1b162bd verified. Superseded checkpoint archived unchanged; old execution records excluded from current queue.",
-    "problems": "Q2 remains incomplete: question resolution, sufficient teaching, restored reporting and completed-session proof are pending.",
-    "resources": "No new product/provider calls. Total project/Codex tokens and monetary cost unknown; historical account snapshot is dated.",
-    "performance": "Retained matched false errors 7→0 and unseen controls 14/20→17/20; no new teaching, speed or cost gain measured.",
-    "decision": "One active project record. Reuse current scoped proof; old-candidate passes and historical failures retain only their stated applicability. No product progress claimed from this tracking/archive cycle.",
-    "next_action": "Q2-CONCERN remains the next product task; no96 campaign or broad redesign."
+    "verified_progress": "Local board running with Spanish stories/task/architecture views; fixture decision persistence and negative checks passed; actual browser and independent source review passed. Q2 product unchanged.",
+    "problems": "Local tracking recovery handoff pending. Q2 product concern binding, teaching and completed-session fidelity remain pending.",
+    "resources": "Zero new Tutor or learner provider calls. Development model tokens and monetary cost unknown.",
+    "performance": "Current product measurements unchanged. Local board function and readability under review, not product performance.",
+    "decision": "Reuse one project record; make scope, cause, acceptance and human decisions visible without automatic execution.",
+    "next_action": "Finish independent and visible review of local view, save exact GitHub recovery, retain Q2-CONCERN as next product task."
   },
   "user_stories": [
     {
@@ -5211,7 +5582,8 @@
         "persona-baseline",
         "actual-five-review"
       ],
-      "current_observation": "Las conversaciones normal y principiante conservadas fallaron. Los primeros cuatro turnos competentes recientes pasan en su alcance; todavía no existe una lección actual completa."
+      "current_observation": "Las conversaciones normal y principiante conservadas fallaron. Los primeros cuatro turnos competentes recientes pasan en su alcance; todavía no existe una lección actual completa.",
+      "title": "Recibir ayuda que permita avanzar"
     },
     {
       "id": "Q2-MEANING",
@@ -5243,7 +5615,8 @@
         "math-review-2",
         "actual-five-review"
       ],
-      "current_observation": "La corrección matemática pasa sus controles y reconoce el resultado en la sesión real conservada. Es un pase acotado a esta capacidad."
+      "current_observation": "La corrección matemática pasa sus controles y reconoce el resultado en la sesión real conservada. Es un pase acotado a esta capacidad.",
+      "title": "Que mi trabajo se interprete correctamente"
     },
     {
       "id": "Q2-QUESTION",
@@ -5277,7 +5650,8 @@
         "concern-decision",
         "actual-five-turns"
       ],
-      "current_observation": "La sesión conservada sigue incompleta después de la confirmación del quinto turno. La corrección está admitida para trabajo acotado, todavía sin implementar."
+      "current_observation": "La sesión conservada sigue incompleta después de la confirmación del quinto turno. La corrección está admitida para trabajo acotado, todavía sin implementar.",
+      "title": "Resolver mi duda sin perder el hilo"
     },
     {
       "id": "Q2-TUTOR-EVIDENCE",
@@ -5300,7 +5674,8 @@
         "actual-reopen",
         "actual-five-review"
       ],
-      "current_observation": "Hay evidencia parcial conservada. Falta la comprobación de las pantallas y el informe de una sesión actual completada."
+      "current_observation": "Hay evidencia parcial conservada. Falta la comprobación de las pantallas y el informe de una sesión actual completada.",
+      "title": "Ver qué hizo y qué ayuda recibió el alumno"
     },
     {
       "id": "Q2-RESUME",
@@ -5336,7 +5711,8 @@
         "actual-reopen",
         "actual-reopen-review"
       ],
-      "current_observation": "La reapertura de cinco turnos conserva el resultado y su cronología, pero un indicador cambia de cero a desconocido. Además, esa sesión permanece incompleta."
+      "current_observation": "La reapertura de cinco turnos conserva el resultado y su cronología, pero un indicador cambia de cero a desconocido. Además, esa sesión permanece incompleta.",
+      "title": "Retomar la sesión sin perder evidencia"
     },
     {
       "id": "Q2-RELIABLE",
@@ -5371,7 +5747,8 @@
       "evidence_refs": [
         "actual-usage"
       ],
-      "current_observation": "Se conservan tokens declarados en cinco llamadas. La ausencia de truncación de entrada y la latencia de respuesta actual aún no están comprobadas."
+      "current_observation": "Se conservan tokens declarados en cinco llamadas. La ausencia de truncación de entrada y la latencia de respuesta actual aún no están comprobadas.",
+      "title": "Recibir respuestas completas y fiables"
     },
     {
       "id": "REUSE",
@@ -5394,7 +5771,8 @@
           "criterion_id": "freeze-identity",
           "observable": "Se registra y congela la identidad exacta de fuente, runtime, interfaz, cartucho, idioma, modelo y configuración antes de calificar."
         }
-      ]
+      ],
+      "title": "Reutilizar la solución en otra pregunta"
     },
     {
       "id": "EVALUATION",
@@ -5426,7 +5804,8 @@
       "q2_gates": [
         "Evaluator"
       ],
-      "current_observation": "Faltan etiquetas humanas y medición de variación. Preparar las muestras puede avanzar mientras se repara Q2; la aceptación global sigue pendiente."
+      "current_observation": "Faltan etiquetas humanas y medición de variación. Preparar las muestras puede avanzar mientras se repara Q2; la aceptación global sigue pendiente.",
+      "title": "Confiar en la evaluación de la enseñanza"
     },
     {
       "id": "QUALIFICATION",
@@ -5448,7 +5827,8 @@
       "evidence_refs": [
         "frozen-b4-150"
       ],
-      "current_observation": "Existe un pase histórico de 150 interacciones. No califica el candidato actual ni sustituye las 96 lecciones."
+      "current_observation": "Existe un pase histórico de 150 interacciones. No califica el candidato actual ni sustituye las 96 lecciones.",
+      "title": "Calificar la versión que se entregará"
     },
     {
       "id": "WINDOWS-INSTALL",
@@ -5476,7 +5856,8 @@
           "criterion_id": "win-arm64",
           "observable": "El instalador ARM64 pasa el ciclo en Windows ARM64 nativo limpio; emulación x64 no sustituye esta prueba."
         }
-      ]
+      ],
+      "title": "Instalar y usar Maestro en Windows"
     },
     {
       "id": "DELIVER",
@@ -5494,7 +5875,8 @@
           "criterion_id": "deliver-authority",
           "observable": "Se utiliza un canal autorizado. Una versión limitada de evaluación no se anuncia como entrega final."
         }
-      ]
+      ],
+      "title": "Recibir el producto con instrucciones comprobadas"
     },
     {
       "id": "CONTROL",
@@ -5531,8 +5913,24 @@
           "task_id": "TRACKING-STORIES",
           "criterion_id": "stories-review",
           "observable": "La vinculación pasa revisión independiente y se guarda con las comprobaciones y el traspaso exacto."
+        },
+        {
+          "task_id": "BOARD-LOCAL",
+          "criterion_id": "local-live",
+          "observable": "Puedo ver el proyecto actual, historias, tareas y causas sin reconstruir información dispersa."
+        },
+        {
+          "task_id": "BOARD-LOCAL",
+          "criterion_id": "local-decisions",
+          "observable": "Mi decisión queda guardada para el alcance revisado y no inicia trabajo automáticamente."
+        },
+        {
+          "task_id": "BOARD-LOCAL",
+          "criterion_id": "local-visible",
+          "observable": "El sitio local funciona de forma legible y conserva sus registros al reiniciar."
         }
-      ]
+      ],
+      "title": "Conocer el estado y decidir con evidencia"
     }
   ],
   "delivery_stages": [
@@ -5664,5 +6062,131 @@
     "measurement": "Antes de ejecutar, declarar las necesidades críticas seleccionadas por persona y el denominador de turnos evaluables. Registrar por turno el texto real, veredicto, motivo y revisor; toda necesidad crítica debe recibir enseñanza suficiente. Una muestra sintética no demuestra aprendizaje humano.",
     "comparison": "Mantener candidato, tutor, configuración y rúbrica durante la comparación. Usar fallos retenidos y variaciones reservadas. Una causa por cambio; conservar solo mejora creíble sin regresiones.",
     "scope_limit": "No fija frases exactas ni obliga a cada alumno a recorrer cada necesidad. No renueva autorizaciones externas ni límites antiguos."
+  },
+  "human": {
+    "title": "MAESTRO · Proyecto de entrega",
+    "goal": "Un alumno y un tutor pueden instalar Maestro en Windows, aprender con él y recuperar sus sesiones.",
+    "focus": "Q2 de principio a fin. Una ruta de enseñanza: la del cuadernillo.",
+    "progress": [
+      {
+        "title": "Matemáticas de Q2: corrección comprobada",
+        "detail": "Los controles afectados pasaron de 7 errores falsos a 0; no equivale a una lección terminada.",
+        "evidence_ids": [
+          "math-review-1",
+          "math-review-2"
+        ]
+      },
+      {
+        "title": "Sesión real parcial conservada",
+        "detail": "El resultado correcto y su turno original sobreviven al reinicio. Queda una diferencia en el informe.",
+        "evidence_ids": [
+          "actual-five-turns",
+          "actual-reopen"
+        ]
+      },
+      {
+        "title": "Límite actual: Q2 sigue incompleta",
+        "detail": "Falta resolver correctamente las dudas y demostrar enseñanza suficiente en una lección completa.",
+        "evidence_ids": [
+          "actual-five-review",
+          "concern-trace"
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "id": "EXPERT",
+        "title": "Juicio experto sobre la enseñanza",
+        "need": "Valorar una pequeña muestra de conversaciones que preparará Sol.",
+        "timing": "Cuando la muestra esté lista. No bloquea la reparación actual.",
+        "owner": "Experto humano"
+      },
+      {
+        "id": "WINDOWS-ACCESS",
+        "title": "Acceso para firmar y probar Windows",
+        "need": "Firma de instaladores y equipos limpios x64/ARM64.",
+        "timing": "Después de calificar el producto.",
+        "owner": "Usuario / responsable de entrega"
+      }
+    ],
+    "architecture": [
+      {
+        "id": "cartridge",
+        "title": "Cartucho",
+        "responsibility": "Contiene el problema, sus matemáticas, objetivos y la ruta del cuadernillo.",
+        "failure_signal": "La explicación o relación necesaria falta, es incorrecta o se contradice."
+      },
+      {
+        "id": "engine",
+        "title": "Motor",
+        "responsibility": "Interpreta trabajo y dudas, selecciona contexto, valida, entrega y conserva la evidencia.",
+        "failure_signal": "El contenido existe, pero se selecciona, interpreta, filtra, informa o guarda mal."
+      },
+      {
+        "id": "llm",
+        "title": "LLM",
+        "responsibility": "Adapta una explicación pertinente usando el contexto y la ayuda permitidos.",
+        "failure_signal": "Recibió contexto suficiente y correcto, pero su respuesta original enseña mal."
+      }
+    ],
+    "process": [
+      {
+        "title": "1. Observar",
+        "detail": "Comparar lo que necesitaba el alumno con la respuesta real. Descartar error del evaluador o del proveedor."
+      },
+      {
+        "title": "2. Localizar",
+        "detail": "Seguir el mismo turno: cartucho → contexto enviado → respuesta original → respuesta visible → Tutor → reapertura."
+      },
+      {
+        "title": "3. Atribuir",
+        "detail": "Identificar la primera diferencia demostrada. Sin evidencia suficiente, la causa queda por confirmar."
+      },
+      {
+        "title": "4. Corregir",
+        "detail": "Una causa y un cambio, con modelo, configuración y criterio fijos. Dos reparaciones fallidas cierran esa estrategia."
+      },
+      {
+        "title": "5. Comprobar",
+        "detail": "Caso retenido, variaciones nuevas y ausencia de regresiones. Cerrar solo después del resultado real requerido."
+      }
+    ],
+    "performance": [
+      {
+        "title": "Errores matemáticos falsos",
+        "baseline": "7",
+        "current": "0",
+        "limit": "Solo controles afectados; no demuestra enseñanza completa."
+      },
+      {
+        "title": "Variaciones nuevas",
+        "baseline": "14 de20",
+        "current": "17 de20",
+        "limit": "Sin regresiones; quedan3 límites. No mide aprendizaje humano."
+      },
+      {
+        "title": "Lección Q2 completa",
+        "baseline": "No comprobada",
+        "current": "Aún incompleta",
+        "limit": "La sesión real de5turnos quedó con dudas abiertas."
+      },
+      {
+        "title": "Velocidad actual",
+        "baseline": "Otro candidato; no comparable",
+        "current": "Sin medición suficiente",
+        "limit": "No se afirma una mejora de velocidad."
+      },
+      {
+        "title": "Coste total",
+        "baseline": "Desconocido",
+        "current": "Desconocido",
+        "limit": "Última sesión:18.608tokens reportados; el coste monetario y de desarrollo no está medido."
+      }
+    ],
+    "resources": {
+      "budget": "Solo la suscripción restante. Sin créditos adicionales ni llamadas de pago autorizadas.",
+      "measured": "Última sesión real:5llamadas Tutor y18.608tokens reportados. Este tablero no llama a modelos.",
+      "unknown": "Consumo total de desarrollo, coste monetario y tiempo de respuesta actual: desconocidos."
+    }
   }
 }

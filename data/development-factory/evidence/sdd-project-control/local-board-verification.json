@@ -1,0 +1,87 @@
+{
+  "schema": "maestro-local-board-verification-v1",
+  "observed_at": "2026-10-02T20:51:35.096Z",
+  "scope": "Local project tracking only; not Student/Tutor teaching or release qualification.",
+  "url": "http://127.0.0.1:4317/",
+  "implementation": {
+    "scripts/development-factory-dashboard-server.js": "423bde184c957c04fdecc322b818b56de9f354e365215dea356ec98073b77d4f",
+    "scripts/development-factory-project-ui.html": "f51cb892aa797e14212a30c2884c32f3cd67921ff6f8d5e9f20f6f5f8828b2f8"
+  },
+  "backend_checks": {
+    "executor": "Luna implementation owner",
+    "environment": "Temporary isolated copy of project-control, ledger and referenced evidence",
+    "results": {
+      "project_get": 200,
+      "evidence_get": 200,
+      "foreign_host": 403,
+      "foreign_origin": 403,
+      "stale_revision": 409,
+      "fixture_decision_write": 201,
+      "decision_survives_restart": true,
+      "task_status_unchanged": true,
+      "ledger_bytes_unchanged": true,
+      "only_temporary_decision_written": true,
+      "server_syntax": "PASS",
+      "embedded_ui_script_syntax": "PASS"
+    },
+    "limits": "The successful restart check used Connection: close after a client keep-alive test-harness failure. No operator decision was written to the real project.",
+    "reproducibility": {
+      "execution": "Inline node --input-type=module -e; no retained script/log file; temporary fixture removed in finally.",
+      "recipe": [
+        "Copy project-control.json, events.jsonl, current-work.md, each referenced evidence file, and nested event path/hash artifacts into a temporary root.",
+        "Start exported createApp with that root and a free loopback port.",
+        "Check project/evidence GET, foreign Host with node:http.request, foreign Origin, stale revision and valid fixture decision POST.",
+        "Restart server, read decisions, compare task status and exact ledger bytes; confirm decision file exists only in temporary root."
+      ],
+      "reported_output": {
+        "api": true,
+        "host_rejection": true,
+        "evidence_endpoint": true,
+        "origin_rejection": true,
+        "stale_revision_rejection": true,
+        "decision_recorded": true,
+        "decision_persisted_after_restart": true,
+        "task_status_unchanged": true,
+        "ledger_unchanged": true,
+        "decision_file_isolated": true
+      }
+    }
+  },
+  "browser_checks": {
+    "executor": "Sol integration owner",
+    "surface": "Codex in-app browser; actual running localhost page",
+    "results": [
+      "Summary contains Q2 status, scoped progress and next task; metrics detail collapsed",
+      "Q2 task queue defaults to Q2; story criteria collapsed and in Spanish",
+      "Task detail exposes component, symptom, cause, change, acceptance and responsible owner",
+      "Architecture displays cartridge, engine and LLM responsibilities plus causal investigation steps",
+      "Decision modal inspected and cancelled; no real authorization submitted",
+      "Live data updates observed after saved project changes",
+      "Human decisions page confirms no real recorded decisions"
+    ],
+    "summary_screenshot": {
+      "path": "data/development-factory/evidence/sdd-project-control/local-board-summary.png",
+      "sha256": "7211ef7b167c26e0704c8e1a4053dea3a4a3f1b57e7bf61fd2c5dd063f84114b"
+    }
+  },
+  "independent_review": {
+    "reviewer": "GPT-6.1 Sol",
+    "verdict": "PASS_SCOPED",
+    "method": "Read-only review of exact server/UI sources; no reviewer execution",
+    "findings_closed": [
+      "Host local validation on all GETs; exact Host and Origin for decisions",
+      "Modal sends revision/candidate/scope captured when opened; stale revision rejected",
+      "Decision history distinguishes current scope/candidate from historical authorization"
+    ],
+    "limits": "Does not certify tutoring or product readiness."
+  },
+  "original_acceptance_preserved": true,
+  "unchanged_product_core": {
+    "lib/session-analytics.js": "9915fbd91a1d861196333511daed4296275aed875fdcc65c46a17da63bc97d77",
+    "lib/session-orchestrator.js": "aec4b55686f7f90a24e9600f7c902e38c1a93b54737286ce447b81cdd696bf84",
+    "server.js": "69a23c41f756ab79354938824cef7bb8a52246c8378d8a745f6a70cc3dc50476"
+  },
+  "provider_calls": 0,
+  "whole_development_tokens": "unknown",
+  "whole_development_cost": "unknown"
+}
