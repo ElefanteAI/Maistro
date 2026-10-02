@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T20:12:21.960Z",
+  "updated_at": "2026-10-02T20:18:43.475Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,7 +18,7 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "Tracking correction independently reviewed; saving recovery checkpoint. Q2 product worker not running.",
+  "active_work": "Tracking correction verified; scoped archival reconciled. No product worker is running.",
   "next_task_id": "Q2-CONCERN",
   "outcomes": [
     {
@@ -1303,7 +1303,7 @@
       "depends_on": [
         "TRACKING"
       ],
-      "status": "ACTIVE",
+      "status": "VERIFIED",
       "strategy_id": "dashboard-specification-to-story-bindings",
       "resources": {
         "required": [
@@ -1349,20 +1349,22 @@
         {
           "id": "stories-review",
           "check": "Independent review confirms no weakened or invented product acceptance; focused negative/rendering checks and exact GitHub handoff retained.",
-          "status": "UNVERIFIED",
+          "status": "PASS",
           "evidence": [
             "story-binding-controls",
-            "story-binding-review"
+            "story-binding-review",
+            "story-binding-handoff"
           ]
         }
       ],
       "evidence": [
         "story-binding-controls",
-        "story-binding-review"
+        "story-binding-review",
+        "story-binding-handoff"
       ],
       "blocker": null,
-      "next_action": "Verify exact GitHub recovery, then close this tracking task; no product readiness claim.",
-      "completion_basis": null
+      "next_action": "Use this single task/evidence record; proceed only with admitted Q2-CONCERN product work.",
+      "completion_basis": "Eleven focused state/syntax checks, independent scoped review and exact GitHub recovery1b162bd. No product or browser-layout acceptance."
     }
   ],
   "history": [
@@ -1406,7 +1408,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R2-02-gate-reconciliation",
@@ -1450,7 +1454,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R3-01-s3q15-shape",
@@ -1492,7 +1498,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R3-02-s4q17-source",
@@ -1519,7 +1527,9 @@
       "evidence": [],
       "blocker": "Await content-owner source decision. Packet baseline also includes mutable current-work.md; a successor packet with stable source-only baseline is required after the decision. Preserve this blocked intake as evidence.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R2-03-gate-verification",
@@ -1564,7 +1574,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R3-03-blueprint-fixture",
@@ -1609,7 +1621,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-02-integrity-proof",
@@ -1653,7 +1667,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-03-station-locale",
@@ -1696,7 +1712,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-04-station-locale-verification",
@@ -1739,7 +1757,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-01-ui-contract",
@@ -1782,7 +1802,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-05-local-model-gateway",
@@ -1830,7 +1852,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-02-live-s3q02-ui",
@@ -1892,7 +1916,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-03-tutor-token-ui",
@@ -1939,7 +1965,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-04-valid-route-teaching",
@@ -1986,7 +2014,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-05-clarification-prompt",
@@ -2033,7 +2063,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-06-teaching-integrity",
@@ -2080,7 +2112,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-07-clarification-delivery-fixture",
@@ -2127,7 +2161,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-08-angle-source-ownership",
@@ -2174,7 +2210,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-09-support-claim-ownership",
@@ -2221,7 +2259,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-10-deterministic-gate-inventory",
@@ -2268,7 +2308,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-11-evidence-provenance",
@@ -2319,7 +2361,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-12-authored-selection-runtime",
@@ -2370,7 +2414,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-13-route-concern-runtime",
@@ -2425,7 +2471,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-14-named-side-evidence",
@@ -2480,7 +2528,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-15-selector-relevance",
@@ -2535,7 +2585,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-16-route-mastery-separation",
@@ -2586,7 +2638,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-17-runtime-integration",
@@ -2641,7 +2695,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-18-runtime-stable-source",
@@ -2712,7 +2768,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-19-live-s3q02-retest",
@@ -2785,7 +2843,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-20-q6-future-sine-owner",
@@ -2852,7 +2912,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-21-q6-prose-sine-owner",
@@ -2919,7 +2981,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-06-station-freshness",
@@ -2958,7 +3022,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-07-station-catalog-recovery",
@@ -3021,7 +3087,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R6-01-local-delivery-preflight",
@@ -3058,7 +3126,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R6-02-local-delivery-preflight-recovery",
@@ -3095,7 +3165,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R6-03-local-delivery-shell-preflight",
@@ -3156,7 +3228,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R3-04-s4q17-approved-source-correction",
@@ -3223,7 +3297,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "accepted"
+      "original_recorded_status": "accepted",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-31-confirmation-response-diagnostic",
@@ -3269,7 +3345,9 @@
       ],
       "blocker": "Astra independent review in the task stream rejected R4-31-v1 acceptance: the current main checkout runtime hash differs from the exact frozen worktree only because lib/recovery-directive.js has CRLF versus LF, and the diagnostic artifact copied turn 3 instead of required turn 2. The formal review.recorded event cannot be appended because local reviewer identity, token, and credential mapping are absent. Preserve the attempt; do not retry it. A follow-up must use the clean .frozen-2679bca worktree and the exact turn-2 message. R4-29 model digest is malformed and remains unverified.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-32-clean-candidate-response-diagnostic",
@@ -3317,7 +3395,9 @@
       ],
       "blocker": "Second bounded diagnostic attempt failed before diagnostic evidence: worker changed process.cwd and its callback error prevented the runner from finalizing the attempt. Zero provider/model calls and no product edits; elapsed time is unknown. The two-failure stop condition is reached. Preserve both attempts; do not retry or patch this issue. Independent-review credentials are unavailable locally, and R4-29 model attribution remains unverified.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R1-08-ledger-cwd-finalization",
@@ -3366,7 +3446,9 @@
       ],
       "blocker": "R1-08 evidence quarantined; task remains unverified and cannot be accepted or retried.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-01-hermes-route-preflight",
@@ -3415,7 +3497,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-03-hermes-key-refresh",
@@ -3452,7 +3536,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "proposed"
+      "original_recorded_status": "proposed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-04-hermes-key-refresh",
@@ -3504,7 +3590,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-02-hermes-retry-boundary",
@@ -3555,7 +3643,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-06-hermes-batch-adapter",
@@ -3591,7 +3681,9 @@
       "evidence": [],
       "blocker": "Packet defect retained: baseline_paths includes the permitted edit target scripts/hermes-qualification-batch.mjs, so an in-scope repair would fail the runner baseline check. No attempt or provider call occurred. Create a corrected successor packet with edit targets excluded from baseline_paths.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-07-hermes-batch-adapter-repair",
@@ -3627,7 +3719,9 @@
       "evidence": [],
       "blocker": "Pre-attempt identity mismatch: packet pins the 65-character model digest 07ea59a4740134798c6b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c; both frozen and execution candidate manifests pin 64-character digest 07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c. No attempt or model/provider call was claimed. Preserve packet and correct only in a successor.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-08-hermes-batch-adapter-repair",
@@ -3680,7 +3774,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-09-hermes-batch-verifier-repair",
@@ -3732,7 +3828,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-33-candidate-browser-save-reopen",
@@ -3764,7 +3862,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "ready"
+      "original_recorded_status": "ready",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-10-hermes-factory-integration-qualification",
@@ -3816,7 +3916,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-owned-claim-repair-attempt-2",
@@ -3925,7 +4027,9 @@
       ],
       "blocker": "R4 same causal issue failed repair2of2: independent GPT-6.1 Sol REJECT, exact patch reverted. No repair3 or retry under another task name. Evidence escalation.json SHA c5ee038b11df5aa834ffd992d891de2f416c77c55f21004436b4ded8e6a9ce4b. Formal reviewer credentials unavailable; no formal acceptance/rejection claimed.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-shared-math-assessment-architecture",
@@ -4006,7 +4110,9 @@
       ],
       "blocker": "Two Luna reader implementations failed exactretainedclaim. Oldlexerbridge2failures remainclosed. Escalated coupled implementation toGPT6.1Sol, existingwiringretainedUNVERIFIED; noactualjourney/productacceptance.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-coupled-math-meaning-integration",
@@ -4068,7 +4174,9 @@
       ],
       "blocker": "Scoped reusable claim/teaching/Tutor/save-reopen independentlyPASS; complete task criteria remainFAIL: deeper regression fixture, frozen numericcatalog, completionsemanticmetadata/reporting. No formalreviewcredential available; actual advisoryreview retained, notaccepted.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-final-visible-assistance-attribution",
@@ -4098,7 +4206,9 @@
       "evidence": [],
       "blocker": "Collaboration tool rejected both Luna reactivation and spawn: agent thread limit reached. Zero execution; same metadata issue escalated to existing coupled Sol engineer, no repair count reset.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-visible-attribution-coupled-escalation",
@@ -4142,7 +4252,9 @@
       ],
       "blocker": "Two deeper-fixture staging failures retained; fullverifierFAIL/deepercoverageUNVERIFIED; worker+runner resource limits exceeded. Scopedactualjourney independentlyPASS doesnotcomplete taskcriteria.",
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "blocked"
+      "original_recorded_status": "blocked",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-verified-solution-outcome-provenance",
@@ -4190,7 +4302,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-b4a6dd65-one-lesson-proof",
@@ -4233,7 +4347,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-b4a6dd65-one-lesson-proof-key2",
@@ -4262,7 +4378,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "ready"
+      "original_recorded_status": "ready",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-b4a6dd65-pilot2-final-binding",
@@ -4305,7 +4423,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-b4a6dd65-direct-one-lesson",
@@ -4354,7 +4474,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "failed"
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-b4a6dd65-direct-one-lesson-2",
@@ -4403,7 +4525,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R5-corrected-open-concern-pilot1",
@@ -4453,7 +4577,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R3-R4-Q2-V7-ONE-QUESTION",
@@ -4484,7 +4610,9 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "proposed"
+      "original_recorded_status": "proposed",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-Q2V7-ACTUAL-CHALLENGER-20261001",
@@ -4527,7 +4655,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-Q2V7-GROUNDED-PILOT-20261001",
@@ -4570,7 +4700,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-Q2V7-CONTEXTUAL-PILOT-20261001",
@@ -4613,7 +4745,9 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     },
     {
       "task_id": "R4-Q2V7-CONTEXTUAL-LONGCAT-20261001",
@@ -4656,151 +4790,211 @@
       ],
       "blocker": null,
       "next_action": "Preserve original status/attempts/reviews. Do not execute an obsolete packet; any resumed work needs current scope, identity and authorization.",
-      "original_recorded_status": "review"
+      "original_recorded_status": "review",
+      "archived": true,
+      "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
     }
   ],
   "evidence": [
     {
       "id": "current-checkpoint-before",
-      "path": "data/development-factory/evidence/sdd-project-control/current-work-before-reconciliation.txt",
+      "path": "docs/archive/incidents/current-work-before-sdd-2026-10-02.txt",
       "sha256": "efb61d416c849469ff253c15b4a6ad593e6f9635725561bd1db79a0bb8d8ca6f",
       "scope": "Frozen prior current-work; superseded as current state, all historical prose preserved.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "ARCHIVED_SUPERSEDED",
+      "current_use_reason": "El antiguo estado y sus instrucciones LATEST/NEXT fueron sustituidos por current-work y el registro único; no gobiernan ninguna ejecución."
     },
     {
       "id": "math-review-1",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-correction1-independent-review.json",
       "sha256": "1b804dc79e837aef5e2e5973550fd83e2b43cc4b38da8df8ec4f11837cb5e30c",
       "scope": "Scoped shared attribution correction; retained positives/negatives.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Corrección matemática conservada; solo su alcance comprobado."
     },
     {
       "id": "math-review-2",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-correction2-independent-review.json",
       "sha256": "6f426e114f1c8c6e69dbdf6d1f9399bc22749617adb303d8c48d4a93f2e76b62",
       "scope": "Current result versus unassessed framing; independent unseen controls.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Controles independientes conservados; no prueban enseñanza completa."
     },
     {
       "id": "actual-five-turns",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-live-observation.json",
       "sha256": "5f34b56a9667cc06d8bc10643deda78a3ccbc35a50f8cefc4598afba5e6a4da4",
       "scope": "Actual native Student session; incomplete lesson.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_OBSERVATION",
+      "current_use_reason": "Sesión real del candidato actual: cinco turnos; todavía incompleta."
     },
     {
       "id": "actual-five-review",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-live-independent-review.json",
       "sha256": "2960ffbd2adaaaac99d07cb0a84e164e7ea2a7b9edc41247449acb039c2cc5ce",
       "scope": "AI independent teaching review; not human calibration.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Revisión IA de enseñanza parcial; no calibración humana."
     },
     {
       "id": "actual-reopen",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-live-restart-reopen-result.json",
       "sha256": "95d50cf0eaddbdcb186546a8625319aa5a5dbba120bf951d49d6d3d576d59453",
       "scope": "One full-export difference; primary evidence chronology retained.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_OBSERVATION",
+      "current_use_reason": "Reapertura real parcial; diferencia 0→null pendiente."
     },
     {
       "id": "actual-reopen-review",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-live-restart-independent-review.json",
       "sha256": "40157a8fa178432d1276e5b7b1fc89b808a603543d1f09835568f3804e5783ee",
       "scope": "Independent scoped restart fidelity, ratio discrepancy retained.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Revisión de fidelidad parcial y del defecto retenido."
     },
     {
       "id": "actual-usage",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-live-provider-evidence.json",
       "sha256": "09a5230d3f3cd52ae7c468c833327e223751c9604ed6967ac2c3d9f727b7934b",
       "scope": "Five reported Tutor usage/SDK stop outcomes; input truncation and response latency unknown.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_MEASUREMENT",
+      "current_use_reason": "Consumo de esa ejecución; sin medida de coste total ni latencia actual."
     },
     {
       "id": "concern-trace",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-concern-actual-causal-trace.json",
       "sha256": "a0d04c6cbf1d914aba7d81d6896010f9375ea1bff1e070edcc1ee6b1e9e0fc40",
       "scope": "Actual saved lifecycle plus deterministic pre-T5 reconstruction, not live guard telemetry.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_DIAGNOSIS",
+      "current_use_reason": "Origen del bloqueo actual; reconstrucción, no telemetría en vivo."
     },
     {
       "id": "concern-decision",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-concern-independent-causal-decision.json",
       "sha256": "9a297cb5a901c4106005648c239cb82591314c27ed31f54ede6c227258cfcf32",
       "scope": "Causal boundary and bounded task only; no implementation acceptance.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_DECISION",
+      "current_use_reason": "Admite corrección acotada; no demuestra implementación."
     },
     {
       "id": "persona-baseline",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-persona-repeat-result.json",
       "sha256": "e38af9dc029f751da2b5668d398805e0129b9123ad2205b15a72344d024c7662",
       "scope": "Twelve former source persona turns failed; no current-source qualification.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "HISTORICAL_DIAGNOSTIC",
+      "current_use_reason": "Conversaciones de otro candidato: sirven para diseñar comparación; no certifican el comportamiento actual."
     },
     {
       "id": "r2-contract",
       "path": "data/development-factory/evidence/r2-03-gate-verification.json",
       "sha256": "7b8226cbcd6b224670a106a815ad50d39e134e50ddd991582991bbc686d146ef",
       "scope": "Accepted contract reconciliation; not release acceptance.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CURRENT_CONTRACT",
+      "current_use_reason": "Contrato de aceptación conservado; no aceptación de release."
     },
     {
       "id": "frozen-b4-150",
       "path": "data/benchmarks/release-evidence/frozen-b4a6dd65-20260930/gemma4-e2b-it-qat_2026-09-30T18-38-50-037Z.json",
       "sha256": "636e6e6b84024ad538be7a0c6f948dcc6d37a53dd5d4dccd23af36dd8b6d602c",
       "scope": "150/150 historical frozen b4 only; not current4b or96 lessons.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "PREVIOUS_CANDIDATE_ONLY",
+      "current_use_reason": "150/150 válido exclusivamente para b4; no se transfiere al candidato Q2 actual."
     },
     {
       "id": "current-closed-output-strategy",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-bound-output-ownership-strategy-closure.json",
       "sha256": "b98855b0c84272f56577904163e0d0b0150664668710f074d5ffc0943ac7d729",
       "scope": "Two rejected output-ownership attempts; closed, recovered.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CLOSED_STRATEGY",
+      "current_use_reason": "Dos intentos rechazados: impide repetir la estrategia; no es trabajo pendiente."
     },
     {
       "id": "current-closed-context-strategy",
       "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-shared-teaching-context-escalation-packet.json",
       "sha256": "6970d58365195d3af345c4ab24a672a4ac14ed4310e95a75caac919dbc79f9a3",
       "scope": "Two rejected teaching-context implementations; closed.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "CLOSED_STRATEGY",
+      "current_use_reason": "Dos implementaciones rechazadas: diagnóstico conservado; estrategia cerrada."
     },
     {
       "id": "recovery-identity",
       "path": "data/development-factory/evidence/sdd-project-control/identity-reconciliation.json",
       "sha256": "7d232f3835f70013f58442e6ae5f40d6b46b5f87aacf6d7524845cfa05a3bf3e",
       "scope": "Preserved workspaces and exact current candidate identity, no release claim.",
-      "kind": "retained_evidence_not_new_execution"
+      "kind": "retained_evidence_not_new_execution",
+      "current_use": "RECOVERY_RECORD",
+      "current_use_reason": "Identidad y recuperación conservadas; no prueba pedagógica."
     },
     {
       "id": "tracking-controls",
       "path": "data/development-factory/evidence/sdd-project-control/control-verification.json",
       "sha256": "f98f5ae4d4839b1b72c9f80525110b70454937d98c1d4b4b142bf02541bf7fec",
-      "scope": "22positive/negative tracking checks; no product acceptance or teaching gain"
+      "scope": "22positive/negative tracking checks; no product acceptance or teaching gain",
+      "current_use": "HISTORICAL_BASELINE",
+      "current_use_reason": "Controles del seguimiento anterior; no cubren por sí solos las vinculaciones nuevas."
     },
     {
       "id": "tracking-review",
       "path": "data/development-factory/evidence/sdd-project-control/independent-review.json",
       "sha256": "2be947f0b316e6a105b32af2e84563e9419c07560b1c05e8f9f36cb64c781ce1",
-      "scope": "Independent GPT-6.1 Sol source review; process only, no teaching/release pass"
+      "scope": "Independent GPT-6.1 Sol source review; process only, no teaching/release pass",
+      "current_use": "HISTORICAL_BASELINE",
+      "current_use_reason": "Revisión del seguimiento anterior; alcance original conservado."
     },
     {
       "id": "tracking-handoff",
       "path": "data/development-factory/evidence/sdd-project-control/github-handoff.json",
       "sha256": "9a5887facb5ae90818e501f5e343038195f4b27030e494966cc962dc792de17e",
-      "scope": "Verified private GitHub SDD checkpoint and committed evidence; unchanged product runtime"
+      "scope": "Verified private GitHub SDD checkpoint and committed evidence; unchanged product runtime",
+      "current_use": "RECOVERY_RECORD",
+      "current_use_reason": "Punto anterior de GitHub; historial recuperable, no estado actual."
     },
     {
       "id": "story-binding-controls",
       "path": "data/development-factory/evidence/sdd-project-control/story-binding-checks.json",
-      "sha256": "7685ab4fe9f03aba9c1f549c0c2c5c21a15fe72b255a3b86a6b88b2939e60b75",
-      "scope": "Current acceptance/story bindings and ten focused controls; tracking only, no teaching, browser layout or release claim."
+      "sha256": "42569234aa85cce81c298bb8a430e6d85b011338d5a9e46b121ec51c8f25926b",
+      "scope": "Current acceptance/story bindings and eleven focused controls; tracking only, no teaching, browser layout or release claim.",
+      "current_use": "CURRENT_TRACKING",
+      "current_use_reason": "Once comprobaciones de vinculación y estado; no producto ni render visual."
     },
     {
       "id": "story-binding-review",
       "path": "data/development-factory/evidence/sdd-project-control/story-binding-review.json",
-      "sha256": "e4d58ebfca9d8706aa54db6883aaddd1263af6a6a55feae1e18a85dbc1252eeb",
-      "scope": "Independent final scoped PASS of story and completion bindings; no product or visual rendering acceptance."
+      "sha256": "babbfaf70e019ca208197424fe6829a675cea5360446384bee1d8ab6ef855db3",
+      "scope": "Independent final scoped PASS of story and completion bindings; no product or visual rendering acceptance.",
+      "current_use": "CURRENT_TRACKING",
+      "current_use_reason": "Revisión de lógica de seguimiento; no enseñanza ni entrega."
+    },
+    {
+      "id": "story-binding-handoff",
+      "path": "data/development-factory/evidence/sdd-project-control/story-binding-handoff.json",
+      "sha256": "f14e2f85acc113cb7e6831371788385515ccead9f8846a1164609704200d0906",
+      "scope": "Exact private GitHub story-binding checkpoint verified; not product qualification.",
+      "current_use": "RECOVERY_RECORD",
+      "current_use_reason": "Recuperación verificada del cambio de seguimiento; no una versión entregada."
+    },
+    {
+      "id": "archive-reconciliation",
+      "path": "data/development-factory/evidence/sdd-project-control/archive-reconciliation.json",
+      "sha256": "f4afc5dedfec09996fc2735190d4e84bafdd51f6b18bc462111634e81af65605",
+      "scope": "User-authorized scoped archive with unchanged bytes/history and independent review.",
+      "current_use": "CURRENT_TRACKING",
+      "current_use_reason": "Explica qué se archivó, por qué y cómo se comprobó que no se perdió trabajo."
     }
   ],
   "ledger_anchor": {
@@ -4980,12 +5174,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Existing mathematical corrections, actual partial session, retained teaching failures and original evidence remain intact. Story bindings pass focused tracking checks; no new product progress claimed.",
-    "problems": "Q2 remains incomplete: question resolution, teaching sufficiency and restored reporting still require product proof. Exact GitHub recovery for this tracking correction pending.",
+    "verified_progress": "Existing product fixes/evidence retained. Story bindings and completion logic reviewed; exact recovery1b162bd verified. Superseded checkpoint archived unchanged; old execution records excluded from current queue.",
+    "problems": "Q2 remains incomplete: question resolution, sufficient teaching, restored reporting and completed-session proof are pending.",
     "resources": "No new product/provider calls. Total project/Codex tokens and monetary cost unknown; historical account snapshot is dated.",
     "performance": "Retained matched false errors 7→0 and unseen controls 14/20→17/20; no new teaching, speed or cost gain measured.",
-    "decision": "Reuse accepted work and failed conversations. Bind user needs to observable acceptance and evidence; tracking completion must not certify Q2.",
-    "next_action": "Finish the bounded tracking review and GitHub recovery handoff; the next product task remains Q2-CONCERN."
+    "decision": "One active project record. Reuse current scoped proof; old-candidate passes and historical failures retain only their stated applicability. No product progress claimed from this tracking/archive cycle.",
+    "next_action": "Q2-CONCERN remains the next product task; no96 campaign or broad redesign."
   },
   "user_stories": [
     {

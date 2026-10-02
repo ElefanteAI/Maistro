@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-02T18:27:00.995Z; whole-project SDD tracking verified. Actual product evidence remains runtime4b4810ec, Q2 incomplete.
+> **Updated:** 2026-10-02T20:17:08.858Z; user stories and evidence applicability reconciled. Q2 remains incomplete.
 
 ## Delivery contract
 
@@ -14,7 +14,7 @@
 **SDD authority:** Existing specifications/product contracts define acceptance. [project-control.json](../../data/development-factory/project-control.json) is this owner’s structured task/evidence source; the dashboard below is its checked projection. Factory events retain original executions/reviews. Imported evidence never invents an execution. The engineering skill owns the execution procedure.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:c345b2c3c69b3b7164ae0e0df77e111f94b6b32f968bb8be4ea7144edb047c4d -->
+<!-- project-control-sha256:99ccd8938adb3f96678fdf4ff1954eda2484628fc4747000f06d683686664b4f -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -22,7 +22,7 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7c4561fd / runtime 4b4810ec; recovery 8c39a55c.
-**Active work:** Tracking correction independently reviewed; saving recovery checkpoint. Q2 product worker not running.
+**Active work:** Tracking correction verified; scoped archival reconciled. No product worker is running.
 **Next:** Q2-CONCERN (Luna implementation owner) — Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.
 
 ## Release milestone map
@@ -96,16 +96,16 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | WIN-ARM64 | R6 | Release validation owner | WIN-SIGN | BLOCKED | Acquire a native pristine ARM64 environment when artifacts are ready; record exact artifact/machine proof. |
 | DELIVERY | R7 | Sol release integration owner | WIN-X64, WIN-ARM64 | WAITING | Prepare the concrete package, verify its downloads/instructions, and obtain any missing external publication authority. |
 | Q2-RELIABILITY | R4 | Sol integration owner; Luna measures retained run telemetry | Q2-NORMAL, Q2-PERSONAS | WAITING | Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations. |
-| TRACKING-STORIES | R1 | Sol integration owner | TRACKING | ACTIVE | Verify exact GitHub recovery, then close this tracking task; no product readiness claim. |
+| TRACKING-STORIES | R1 | Sol integration owner | TRACKING | VERIFIED | Use this single task/evidence record; proceed only with admitted Q2-CONCERN product work. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Existing mathematical corrections, actual partial session, retained teaching failures and original evidence remain intact. Story bindings pass focused tracking checks; no new product progress claimed.
-- **Problems:** Q2 remains incomplete: question resolution, teaching sufficiency and restored reporting still require product proof. Exact GitHub recovery for this tracking correction pending.
+- **Verified progress:** Existing product fixes/evidence retained. Story bindings and completion logic reviewed; exact recovery1b162bd verified. Superseded checkpoint archived unchanged; old execution records excluded from current queue.
+- **Problems:** Q2 remains incomplete: question resolution, sufficient teaching, restored reporting and completed-session proof are pending.
 - **Resources:** No new product/provider calls. Total project/Codex tokens and monetary cost unknown; historical account snapshot is dated.
 - **Performance:** Retained matched false errors 7→0 and unseen controls 14/20→17/20; no new teaching, speed or cost gain measured.
-- **Decision:** Reuse accepted work and failed conversations. Bind user needs to observable acceptance and evidence; tracking completion must not certify Q2.
-- **Next action:** Finish the bounded tracking review and GitHub recovery handoff; the next product task remains Q2-CONCERN.
+- **Decision:** One active project record. Reuse current scoped proof; old-candidate passes and historical failures retain only their stated applicability. No product progress claimed from this tracking/archive cycle.
+- **Next action:** Q2-CONCERN remains the next product task; no96 campaign or broad redesign.
 
 **History:** 67 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -125,7 +125,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Evidence retention and conflict resolution
 
-[Former complete checkpoint](../../data/development-factory/evidence/sdd-project-control/current-work-before-reconciliation.txt) preserves all prior snapshots, histories and closed strategies. It is historical context only; its LATEST/NEXT/authorization language is inactive. Current selection is the structured task board, never the oldest ready historical packet. All prior factory tasks remain queryable with original statuses/attempts/reviews and explicit current disposition.
+[Former complete checkpoint](../archive/incidents/current-work-before-sdd-2026-10-02.txt) preserves all prior snapshots, histories and closed strategies. It is historical context only; its LATEST/NEXT/authorization language is inactive. Current selection is the structured task board, never the oldest ready historical packet. All prior factory tasks are archived execution records, queryable with original statuses/attempts/reviews. They are excluded from the active queue. Each referenced evidence item now names its current use: current scoped proof/observation, diagnosis, earlier candidate only, recovery, or superseded history. Age alone neither validates nor invalidates proof.
 
 Preserve primary dirty changes and unrelated isolated work. No project reset, main merge, tag rewrite, public release or partner message. Old external authorization is not renewed by this tracking update; admit data routing/provider use separately when a specific task needs it.
 

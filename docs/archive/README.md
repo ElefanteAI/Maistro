@@ -29,6 +29,7 @@ Every file below is historical evidence only. The title identifies the historica
 
 | Historical question / artifact | Current owner |
 |---|---|
+| [Superseded current-work before SDD reconciliation — 2026-10-02](incidents/current-work-before-sdd-2026-10-02.txt) | [docs/development/current-work.md](../development/current-work.md) |
 | [S4Q07 Source Conflict Audit - 2026-06-04](adjudications/s4q07-source-conflict-2026-06-04.md) | [docs/technical/cartridges.md](../technical/cartridges.md) |
 | [S4Q11 Source-Solution Sign Adjudication](adjudications/s4q11-source-solution-sign-2026-07-10.md) | [docs/technical/cartridges.md](../technical/cartridges.md) |
 | [S4Q17 — Source Booklet Authority (CRITICAL)](adjudications/s4q17-source-booklet-authority-2026-06-25.md) | [docs/technical/cartridges.md](../technical/cartridges.md) |
