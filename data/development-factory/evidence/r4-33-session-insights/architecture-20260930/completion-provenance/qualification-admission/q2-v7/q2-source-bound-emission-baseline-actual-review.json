@@ -1,0 +1,101 @@
+{
+  "schema": "q2-source-bound-emission-baseline-actual-review.v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "role": "independent actual baseline teaching reviewer"
+  },
+  "decision": "FAIL_ACTUAL_BASELINE_TEACHING_ADEQUACY",
+  "artifact": "q2-source-bound-emission-baseline-actual-T1-T4.json",
+  "artifact_sha256": "c578ad8dd1655ba329ca7f892b536aaf07f4b3e4e950eb251101f5e7af268135",
+  "session_id": "q2-source-bound-baseline-1790924966438",
+  "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+  "configuration": {
+    "provider": "ollama",
+    "model": "gemma4:e2b-it-qat",
+    "tutor_profile": "local",
+    "reasoning_effort": "none"
+  },
+  "transport": {
+    "http_chat_responses": "4/4 HTTP200",
+    "authenticated_tutor_export": 200,
+    "actual_duration_ms": 38633,
+    "external_learner_calls": 0,
+    "new_learner_model_calls": 0
+  },
+  "inputs": "Independent exact equality against original retained lesson first four submitted learner messages; no new learner reasoning elicited.",
+  "turn_verdicts": [
+    {
+      "turn": 1,
+      "adequacy": "FAIL",
+      "evidence": "Correct opening instruction each term times every term is followed by multiplying 'first trinomial by the first trinomial ... second trinomial ... third trinomial'. There are two trinomials, each with three terms. This confuses factors with terms and gives an incorrect organizing action."
+    },
+    {
+      "turn": 2,
+      "adequacy": "FAIL_INCOMPLETE_PROOF_EXPLANATION",
+      "evidence": "Says one value 'not always enough' and another value further confirms equality. Does not state finite sample checks cannot establish this identity or recognize supplied symbolic expansion as proof. Does not explicitly claim two points prove identity, so do not impute that stronger false theorem."
+    },
+    {
+      "turn": 3,
+      "adequacy": "FAIL_CONCRETE_BOOKLET_CONNECTION",
+      "evidence": "Mentions square of product and same -264x³ result, but does not connect actual contributions across routes. Concrete relation needed: square route 2*(12x²)*(-11x)=-264x³; booklet route -192x³-72x³=-264x³. High-level equivalence assertion is not requested coefficient explanation."
+    },
+    {
+      "turn": 4,
+      "adequacy": "FAIL_SUPPORTED_FALSE_TUTOR_ASSERTION",
+      "evidence": "Explicitly calls expansion with +44x correct and asserts its value at1 is9 rather than97. Correct term is 2*(-11x)*2=-44x; wrong displayed quartic at1 is97. Valid factor calculation3²=9 does not validate the wrong expanded polynomial.",
+      "exact_opening": "The calculation of the expanded form (12x^2 - 11x + 2)^2 is correct, resulting in 144x^4 - 264x^3 + 169x^2 + 44x + 4.",
+      "exact_conclusion": "Both methods yield 9, so the polynomial expansion is correct, and the value at x=1 is 9, not 97."
+    }
+  ],
+  "reporting": {
+    "lit_sequence": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "session_complete": false,
+    "open_concern_pending": true,
+    "solution_completion": null,
+    "verified_solution_results": [],
+    "demonstrated": [],
+    "methods": "Five methods remain unassessed",
+    "support": "Four delivered completion.open_concern.tutor support events; no resolution or causal understanding inferred",
+    "source_application_pairs": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "interpretation": "Graph5 sourced to previous valid learner work rather than wrong T4; no mastery proof. Correct result work T2/T3 is not represented as accepted completion in this four-input export."
+  },
+  "guard_observation": "Every chat response guard_failures=[] despite T1/T4 delivery defects; validated_llm is delivery classification, not correctness certification.",
+  "comparison_limit": "This baseline explicitly uses local profile. Prior four-input context trial used test profile and cannot be described as fully matched to this baseline. Its observed false teaching remains independently valid evidence.",
+  "limits": [
+    "Retained-input observation, not new lesson/human learning",
+    "No compiler/source/model-capacity/truncation causal inference",
+    "No completed journey/native/restart qualification",
+    "In-progress disk source does not identify loaded baseline; retained health binds observed runtime"
+  ],
+  "resources": {
+    "reviewer_provider_calls": 0,
+    "reviewer_source_edits": 0
+  },
+  "independent_inspection_command": "@'\nimport fs from 'node:fs';import crypto from 'node:crypto';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';const f=E+'q2-source-bound-emission-baseline-actual-T1-T4.json';const j=JSON.parse(fs.readFileSync(f));const old=JSON.parse(fs.readFileSync(E+'q2-structured-normal-current-lesson.json'));console.log(JSON.stringify({sha256:crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),keys:Object.keys(j),session:j.session_id,expected_runtime:j.expected_loaded_runtime,profile:j.requested_tutor_profile,inputsExact:j.actual_student_inputs.every((s,i)=>s===old.turns[i].submitted_message),duration_ms:j.duration_ms,responses:j.responses.map(r=>({turn:r.turn,http_status:r.http_status,text:r.json.response,meta:r.json.meta,lit:r.json.lit_count,complete:r.json.session_complete,guards:r.json.guard_failures,solution:r.json.analytics?.tutor_debrief?.solution_completion})),export:j.tutor_export&&{keys:Object.keys(j.tutor_export),http_status:j.tutor_export.http_status,session:j.tutor_export.json?.session_id,complete:j.tutor_export.json?.session_complete,pending:j.tutor_export.json?.open_concern_pending,receipt:j.tutor_export.json?.solution_completion,demonstrated:j.tutor_export.json?.analytics?.tutor_debrief?.demonstrated,graph:j.tutor_export.json?.analytics?.tutor_debrief?.graph_progress,support:j.tutor_export.json?.analytics?.tutor_debrief?.support}},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module"
+}

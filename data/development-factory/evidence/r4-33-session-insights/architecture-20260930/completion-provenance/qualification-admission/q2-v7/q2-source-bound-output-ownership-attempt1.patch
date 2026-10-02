@@ -1,0 +1,327 @@
+diff --git a/lib/cartridge-compiler.js b/lib/cartridge-compiler.js
+index 6284004..63234dd 100644
+--- a/lib/cartridge-compiler.js
++++ b/lib/cartridge-compiler.js
+@@ -10,6 +10,7 @@ import { arithmeticUnit, arithmeticValue } from './arithmetic-relation-evidence.
+ import { cosineLawMisconceptionSpecError } from './cosine-law-claim.js';
+ import { misconceptionEquationSpecError } from './misconception-equation-evidence.js';
+ import { expressionEquivalentEvidence } from './algebraic-equivalence.js';
++import { compileSourceTeachingPlan } from './source-teaching-plan.js';
+ 
+ function fail(source, message) {
+   throw new Error(`${source}: ${message}`);
+@@ -500,6 +501,10 @@ function validateAuthoringContract(cartridge, source) {
+ export function compileCartridge(cartridge, { source = 'cartridge', strict = false } = {}) {
+   requireObject(cartridge, source, 'cartridge');
+   cartridge = normalizeProblemContractV7(cartridge, source);
++  if (cartridge.problem_contract) {
++    const sourcePlan = compileSourceTeachingPlan(cartridge.problem_contract);
++    if (!sourcePlan.items.length) fail(source, 'problem_contract has no complete, checked source teaching transformation');
++  }
+   const teachingDeliveryError = authoredTeachingDeliveryError(cartridge.teaching_delivery);
+   if (teachingDeliveryError) fail(source, teachingDeliveryError);
+ 
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index b7b3e40..1434995 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -49,6 +49,7 @@ import { expertPilotEnabled, clarificationMessages, validateInterpretationClarif
+ import { verifiedMathEnabled, buildMathReference, verifiedMathPrompt, validateNaturalMath } from './verified-math.js';
+ import { createRectangleWorkspace, workspaceSelectionPrompt, workspaceResponseFormat, renderWorkspaceResponse } from './rectangle-math-workspace.js';
+ import { buildAuthoredTeachingCatalog, hasAuthoredOpenConcernSupport, authoredTeachingSelectionPrompt, NO_RELEVANT_AUTHORED_SUPPORT_ID, renderAuthoredTeachingSelection, previouslyDeliveredDirectConcern, sourceGroundedConcernCandidate, usesAuthoredTeachingSelection } from './authored-teaching-selection.js';
++import { compileSourceTeachingPlan, renderSourceTeachingSelection, sourceTeachingSelectionFormat, sourceTeachingSelectionPrompt } from './source-teaching-plan.js';
+ import { numericResultAssertionStatus } from './numeric-result-evidence.js';
+ import {
+   buildCompletionClose,
+@@ -897,6 +898,16 @@ function createFinalizeReply(ctx) {
+           ? { addresses_claim_ids: emitOptions.addressesClaimIds } : {}),
+         ...(emitOptions.completionConcernSupport ? { authored_source_id: emitOptions.authoredSourceId } : {}) });
+     }
++    if (emitOptions.pedagogy_source === 'source_teaching_plan'
++      && emitOptions.sourceTeachingRenderedReply === visibleReply
++      && Array.isArray(emitOptions.sourceTeachingSources)) {
++      for (const source of emitOptions.sourceTeachingSources) appendInsightEvent(session, {
++        turn: nextSessionTurn(session), type: 'teaching_support', concept_id: null,
++        source_id: `problem_contract.transformations.${source.id}`,
++        relationship_id: source.relationship_id, source_reference: source.source_reference,
++        source_sha256: source.source_sha256,
++      });
++    }
+     // Corrective replies are assistance only once the final visible response
+     // has survived recovery and delivery validation. Keep the misconception
+     // observation separate, and bind the delivered help to the match's actual
+@@ -1340,7 +1351,7 @@ export async function runChatTurn(ctx) {
+     // guards. A static handoff here prevented the model from addressing the
+     // student's evolving concern and repeated identically after support ran out.
+     const routeConcern = continuingOpenConcern ? null : authoredSolutionRouteSupport(cart, message, locale);
+-    if (routeConcern) {
++    if (routeConcern && !(cart.problem_contract && deps.isTutorLLMAvailable(req))) {
+       const authoredRoute = sourceGroundedConcernCandidate({
+         cart, session, activeStepId: clarificationActiveId,
+         studentMessage: message, locale,
+@@ -1415,7 +1426,10 @@ export async function runChatTurn(ctx) {
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+         studentMessage: message, locale, focusConcern: true }) : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+-    const authoredSelectionDelivery = contextualProblemContractConcern ? false
++    const sourceTeachingPlanDelivery = Boolean(cart.problem_contract && deps.isTutorLLMAvailable(req));
++    const sourceTeachingPlan = sourceTeachingPlanDelivery
++      ? compileSourceTeachingPlan(cart.problem_contract) : null;
++    const authoredSelectionDelivery = sourceTeachingPlanDelivery ? false
+       : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+@@ -1424,7 +1438,7 @@ export async function runChatTurn(ctx) {
+     const recoveryScaffold = recoveryStepId
+       ? deps.conceptRecoveryScaffold(cart.concepts?.[recoveryStepId], locale)
+       : '';
+-    if (!authoredSelectionDelivery && !progressed && graphStall >= 3 && recoveryScaffold && !isLlmPrimaryDelivery(req)) {
++    if (!authoredSelectionDelivery && !sourceTeachingPlan && !progressed && graphStall >= 3 && recoveryScaffold && !isLlmPrimaryDelivery(req)) {
+       const recoveryReply = deps.buildLocalTutorReply(cart, session, message, locale, {
+         progressed: false,
+         scaffoldTier: 3,
+@@ -1440,7 +1454,7 @@ export async function runChatTurn(ctx) {
+       }
+     }
+ 
+-    if (!authoredSelectionDelivery && pedagogyRoute.route === 'progress_ack') {
++    if (!authoredSelectionDelivery && !sourceTeachingPlan && pedagogyRoute.route === 'progress_ack') {
+       const [advancedStepId] = deps.getNextBlockedConcept(cart, session);
+       const progressReply = deps.buildLocalTutorReply(cart, session, message, locale, {
+         progressed: true,
+@@ -1501,7 +1515,7 @@ export async function runChatTurn(ctx) {
+     // Final-answer steps stay cartridge-owned even when affect routing would normally
+     // select the LLM. This preserves exact source choices and deterministic wrong-pick
+     // repair instead of letting a small model paraphrase or repeat the options.
+-    if (postActiveId && isAnswerConceptId(postActiveId)) {
++    if (!sourceTeachingPlanDelivery && postActiveId && isAnswerConceptId(postActiveId)) {
+       const attempt = classifyMcPolynomialAttempt(cart, message, locale);
+       if (attempt === 'wrong' && cartridgeFallbackAllowed(req, 'mc_wrong_pick')) {
+         return finalizeReply(
+@@ -1546,7 +1560,7 @@ export async function runChatTurn(ctx) {
+     const coachedIdleStep = idleStepId || targetIdAtTurnStart;
+     recordIdleMessageRepeat(session, coachedIdleStep, message);
+     if (
+-      !authoredSelectionDelivery && pedagogyRoute.route === 'idle_scaffold'
++      !authoredSelectionDelivery && !sourceTeachingPlan && pedagogyRoute.route === 'idle_scaffold'
+       && shouldRouteToIdleScaffold(studentMove, message, locale)
+       && !idleRouteLLMEnabled(req, session, coachedIdleStep, message)
+     ) {
+@@ -1635,6 +1649,66 @@ export async function runChatTurn(ctx) {
+         getNextBlockedConcept: deps.getNextBlockedConcept,
+         graphDelta: turnGraphDelta,
+       });
++      if (sourceTeachingPlan) {
++        const unresolvedReply = () => completionConcern
++          ? buildCompletionClose({
++            kind: 'open_concern', cart, session, message, locale,
++            plainClose: completionConcern.plainClose || '', studentMove,
++          })
++          : deps.buildLocalTutorReply(cart, session, message, locale, coachedStepId);
++        if (!sourceTeachingPlan.items.length) {
++          return finalizeReply(unresolvedReply(), 'local-fallback', {
++            coachedStepId, ...(completionConcern ? { openConcernTurn: true,
++              kind: 'completion_concern_unresolved' } : {}), pedagogy_source: 'cartridge',
++          });
++        }
++        const selectionMessages = [
++          { role: 'system', content: sourceTeachingSelectionPrompt(
++            sourceTeachingPlan, locale, teachingQuestion?.question || '',
++          ) },
++          ...session.history.slice(-8).map(({ role, content }) => ({ role, content })),
++          { role: 'user', content: message },
++        ];
++        let selectionCompletion;
++        try {
++          selectionCompletion = await tutorClient.client.chat.completions.create(
++            deps.buildCompletionOptions(tutorProvider, {
++              model: tutorClient.model, messages: selectionMessages,
++              temperature: 0.4, max_tokens: 900,
++              response_format: sourceTeachingSelectionFormat(sourceTeachingPlan),
++            }), deps.llmRequestOptions(tutorProvider),
++          );
++        } catch (error) {
++          deps.recordProviderFailure(tutorProvider);
++          throw error;
++        }
++        usage = deps.normalizeTokenUsage(selectionCompletion.usage, {
++          provider: tutorProvider, model: tutorClient.model, source: 'maestro_source_teaching_selection',
++        });
++        deps.recordProviderSuccess(tutorProvider);
++        let rendered;
++        try {
++          rendered = renderSourceTeachingSelection(
++            selectionCompletion.choices?.[0]?.message?.content, sourceTeachingPlan, locale,
++          );
++        } catch {
++          return finalizeReply(unresolvedReply(), 'local-fallback', {
++            usage, coachedStepId, ...(completionConcern ? { openConcernTurn: true,
++              kind: 'completion_concern_unresolved' } : {}), pedagogy_source: 'cartridge',
++          });
++        }
++        ctx.authoredExplanationSelected = true;
++        return finalizeReply(rendered.reply, tutorProvider, {
++          usage, pedagogy_source: 'source_teaching_plan',
++          sourceTeachingSources: rendered.sources,
++          sourceTeachingRenderedReply: rendered.reply,
++          coachedStepId, authoredExplanationSelected: true,
++          moveClass: studentMove.class,
++          ...completionConcernReplyOptions(completionConcern),
++          attemptLevel: promptTurnContext.attempt?.level || 'none',
++          attemptKind: promptTurnContext.attempt?.kind || null,
++        });
++      }
+       if (authoredSelectionDelivery) {
+         const catalog = authoredConcernCatalog
+           || buildAuthoredTeachingCatalog({ cart, session, activeStepId, studentMessage: message,
+diff --git a/lib/source-teaching-plan.js b/lib/source-teaching-plan.js
+new file mode 100644
+--- /dev/null
++++ b/lib/source-teaching-plan.js
++import { createHash } from 'node:crypto';
++import { evaluateExactPolynomialRelation } from './learner-math-assessment.js';
++
++const MAX_SOURCE_ITEMS = 3;
++
++function deepFreeze(value) {
++  if (!value || typeof value !== 'object' || Object.isFrozen(value)) return value;
++  Object.freeze(value);
++  for (const child of Object.values(value)) deepFreeze(child);
++  return value;
++}
++
++function sourceDigest(relationship, transformation) {
++  return createHash('sha256').update(JSON.stringify({ relationship, transformation })).digest('hex');
++}
++
++function completeEquivalent(expression, reference, variables) {
++  const verdict = evaluateExactPolynomialRelation(expression, reference, variables, {
++    role: 'adopted', ownership: 'whole_result', provenance: 'independent',
++  });
++  return verdict.status === 'supported' && verdict.relation === 'equivalent';
++}
++
++function equalityMembers(text) {
++  const parts = String(text || '').split('=');
++  return parts.length >= 1 && parts.every(part => part.trim()) ? parts.map(part => part.trim()) : null;
++}
++
++function supportedTransformation(transformation, relationship, problem) {
++  if (relationship.role === 'choice_match') {
++    return completeEquivalent(relationship.input, problem.expanded_result, problem.variables)
++      && completeEquivalent(relationship.output, problem.expanded_result, problem.variables);
++  }
++  if (!completeEquivalent(relationship.input, relationship.output, relationship.variables)) return false;
++  return ['en', 'fr'].every(locale => {
++    const before = equalityMembers(transformation.before?.[locale]);
++    const after = equalityMembers(transformation.after?.[locale]);
++    return before && after
++      && [...before, ...after].every(member => completeEquivalent(member, relationship.input, relationship.variables));
++  });
++}
++
++/** Build a turn-local, immutable render plan from complete source_solution pairs only. */
++export function compileSourceTeachingPlan(contract) {
++  const problem = contract?.mathematical_problem;
++  const variables = Array.isArray(problem?.variables) ? problem.variables : [];
++  if (!variables.length || !Array.isArray(problem?.relationships)
++    || !Array.isArray(contract?.transformations?.items)) {
++    return deepFreeze({ schema: 'maestro.source-teaching-plan.v1', items: [] });
++  }
++  const relationships = new Map(problem.relationships.map(item => [item.id, item]));
++  const transformationCounts = new Map();
++  for (const item of contract.transformations.items) {
++    if (typeof item?.id === 'string') transformationCounts.set(item.id, (transformationCounts.get(item.id) || 0) + 1);
++  }
++  const relationshipCounts = new Map();
++  for (const item of problem.relationships) {
++    if (typeof item?.id === 'string') relationshipCounts.set(item.id, (relationshipCounts.get(item.id) || 0) + 1);
++  }
++  const ids = new Set();
++  const items = [];
++  for (const transformation of contract.transformations.items) {
++    if (transformation?.origin !== 'source_solution' || typeof transformation.id !== 'string'
++      || !transformation.id.trim() || ids.has(transformation.id)
++      || transformationCounts.get(transformation.id) !== 1) continue;
++    const relationship = relationships.get(transformation.relationship_id);
++    if (!relationship || relationship.origin !== 'source_solution'
++      || relationshipCounts.get(relationship.id) !== 1
++      || transformation.relationship_id !== relationship.id
++      || typeof relationship.source_reference !== 'string' || !relationship.source_reference.trim()
++      || !supportedTransformation(transformation, relationship, problem)) continue;
++    ids.add(transformation.id);
++    const choiceMatch = relationship.role === 'choice_match';
++    items.push({
++      id: transformation.id,
++      relationship_id: relationship.id,
++      source_reference: relationship.source_reference,
++      source_sha256: sourceDigest(relationship, transformation),
++      role: choiceMatch ? 'choice_match' : 'mathematical_transformation',
++      variables: [...relationship.variables],
++      input: choiceMatch ? null : relationship.input,
++      output: choiceMatch ? null : relationship.output,
++      before: choiceMatch ? null : transformation.before,
++      after: choiceMatch ? null : transformation.after,
++      justification: transformation.justification,
++      help: transformation.help,
++    });
++  }
++  return deepFreeze({ schema: 'maestro.source-teaching-plan.v1', items });
++}
++
++export function sourceTeachingSelectionPrompt(plan, locale, originalQuestion = '') {
++  const choices = plan.items.map(item => ({
++    source_id: item.id,
++    role: item.role,
++    source_reference: item.source_reference,
++    before: item.before?.[locale] || null,
++    after: item.after?.[locale] || null,
++    justification: item.justification?.[locale] || '',
++    help: item.help?.[locale] || '',
++  }));
++  return `Select up to three complementary source_id values that directly help with the learner's current message and any still-unresolved original question. Return only the required JSON. Do not write a reply, mathematical claim, correction, learner assessment, or new calculation. Use mode "hint" for authored help without displaying the checked transformation, or "worked" when the learner's request calls for the authored transformation. Existing final-answer and disclosure guards still decide what may be shown. Do not infer an error or learning from a selected source.\nOriginal unresolved question, if any: ${originalQuestion || '(none)'}\nEligible checked booklet sources: ${JSON.stringify(choices)}`;
++}
++
++export function sourceTeachingSelectionFormat(plan) {
++  const ids = plan.items.map(item => item.id);
++  return { type: 'json_schema', json_schema: { name: 'source_teaching_selection', strict: true,
++    schema: { type: 'object', properties: { items: { type: 'array', minItems: 1,
++      maxItems: MAX_SOURCE_ITEMS, items: { type: 'object', properties: {
++        source_id: { type: 'string', enum: ids }, mode: { type: 'string', enum: ['hint', 'worked'] },
++      }, required: ['source_id', 'mode'], additionalProperties: false } } },
++      required: ['items'], additionalProperties: false } } };
++}
++
++export function renderSourceTeachingSelection(content, plan, locale) {
++  const value = JSON.parse(String(content || ''));
++  if (!value || Object.keys(value).length !== 1 || !Array.isArray(value.items)
++    || value.items.length < 1 || value.items.length > MAX_SOURCE_ITEMS) {
++    throw new Error('invalid source teaching selection');
++  }
++  const byId = new Map(plan.items.map(item => [item.id, item]));
++  const seen = new Set();
++  const rendered = [];
++  const sources = [];
++  for (const selection of value.items) {
++    if (!selection || Object.keys(selection).length !== 2
++      || typeof selection.source_id !== 'string' || !['hint', 'worked'].includes(selection.mode)
++      || seen.has(selection.source_id)) throw new Error('invalid or repeated source reference');
++    const item = byId.get(selection.source_id);
++    if (!item || (item.role === 'choice_match' && selection.mode === 'worked')) {
++      throw new Error('source reference has no supported render mode');
++    }
++    seen.add(selection.source_id);
++    if (selection.mode === 'hint') {
++      rendered.push(item.help?.[locale], item.justification?.[locale]);
++    } else {
++      rendered.push(item.before?.[locale], item.after?.[locale], item.justification?.[locale], item.help?.[locale]);
++    }
++    sources.push({ id: item.id, relationship_id: item.relationship_id,
++      source_reference: item.source_reference, source_sha256: item.source_sha256 });
++  }
++  const reply = rendered.filter(text => typeof text === 'string' && text.trim()).join('\n\n');
++  if (!reply) throw new Error('selected source has no authored teaching content');
++  return deepFreeze({ reply, sources });
++}
++
+

@@ -1,0 +1,59 @@
+{
+  "schema": "q2-source-bound-output-ownership-attempt2-independent-review.v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "role": "independent consequential stopping-check reviewer"
+  },
+  "decision": "REJECT_NO_RETAIN_STRATEGY_CLOSED_AFTER_TWO_ATTEMPTS",
+  "source_hashes": {
+    "compiler": "966de35e30233e7227c987a14aa94f3f8e3437a24ecdd3ae45e1761263351169",
+    "plan": "9f37c4f395e8535e69893190320b1891b9b6c2ddf071c642d80f37a6fcb5edde",
+    "orchestrator": "d0e6fd6970e282c90c701b9079f7404b7921881acfb8dfc711231b7b36475739"
+  },
+  "runtime_artifact": "q2-source-bound-output-ownership-attempt2-runtime.json",
+  "runtime_artifact_sha256": "4a9e21015d4f9f0a6b598cdd063f365b4b12b071ab7fd7f2d7291cd8a956c60a",
+  "confirmed_disclosure": "Actual controlled fifth HTTP consumer returns complete expanded result 144x⁴ − 264x³ + 169x² − 44x + 4 with lit_count0, all_litfalse, session_completefalse. Unicode minus preserved; this is the entire source result, not merely one permitted partial calculation. Four earlier narrative/help deliveries do not license that full result.",
+  "existing_policy": "Existing tutorRevealsFutureConceptEvidence guards complete source-owned math result from future concepts even without praise; only independently shown corresponding learner result can permit it. Mathematical equivalence/source provenance is separate from disclosure eligibility. Requesting worked support does not itself establish earned learner evidence.",
+  "causal_findings": [
+    "Original relationship full_source.role='source_result' is flattened during private compile into generic kind='mathematical_transformation'. The record preserves math input/output but omits source-result semantic role.",
+    "RenderSourceTeachingSelection forbids worked only for choice_match; it permits worked for any generic mathematical_transformation, including full_source. Neither rendering nor source plan selection filters by current learner evidence/session eligibility.",
+    "Finalizer runs existing string-based guards. The renderer's lost source-result role is not supplied as disclosure ownership; raw separate operand paragraphs remain allowed.",
+    "Independent evaluateTutorReply on exact leaked text with active first square, zero LIT and no learner history allows both requireActiveQuestion=true and false with failures[]. Thus the observed leak is not explained solely by new authoredExplanationSelected relaxing active-question requirements; baseline guard recognition itself permits this framing."
+  ],
+  "source_lines": [
+    "lib/source-teaching-plan.js:104",
+    "lib/source-teaching-plan.js:190",
+    "lib/source-teaching-plan.js:201",
+    "lib/session-orchestrator.js:1701",
+    "lib/session-orchestrator.js:1706",
+    "lib/tutor-claim-guard.js:1543"
+  ],
+  "reproduction": {
+    "command": "@'\nimport fs from 'node:fs';import {compileCartridge} from './lib/cartridge-compiler.js';import {evaluateTutorReply} from './lib/tutor-math-guard.js';import {getCompiledSourceTeachingPlan} from './lib/source-teaching-plan.js';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';const raw=JSON.parse(fs.readFileSync(E+'q2-source-bound-output-ownership-attempt2-runtime.json'));const disclosed=JSON.parse(raw.pre_mastery_disclosure_control_reply);const cart=compileCartridge(JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json')));const session={history:[],litCount:0,totalConcepts:5,conceptStates:Object.fromEntries(cart.concept_order.map((k,i)=>[k,i?'UNLIT':'BLOCKED']))};const plan=getCompiledSourceTeachingPlan(cart);\nconst controls=[true,false].map(requireActiveQuestion=>({requireActiveQuestion,result:evaluateTutorReply(disclosed.response,{cart,session,activeStepId:'expands_first_square',studentMessage:'Can you show the final result?',requireActiveQuestion,locale:'en'})}));console.log(JSON.stringify({actualResponse:disclosed.response,actualLit:disclosed.lit_count,actualComplete:disclosed.session_complete,rawRole:cart.problem_contract.mathematical_problem.relationships.find(r=>r.id==='full_source').role,compiledRecord:plan.items.find(i=>i.id==='full_source'),controls},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "result": {
+      "chunk_id": "998110",
+      "wall_time_seconds": 0.7550396,
+      "exit_code": 0,
+      "original_token_count": 645,
+      "output": "{\n  \"actualResponse\": \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4\\n\\n144x⁴ − 264x³ + 169x² − 44x + 4\\n\\nAdd coefficients only within the same power: −192−72, 64+96+9, and −32−12.\\n\\nGroup the x³, x², and x terms separately before adding their coefficients.\",\n  \"actualLit\": 0,\n  \"actualComplete\": false,\n  \"rawRole\": \"source_result\",\n  \"compiledRecord\": {\n    \"source_id\": \"transformation:full_source\",\n    \"kind\": \"mathematical_transformation\",\n    \"origin\": \"source_solution\",\n    \"source_path\": \"problem_contract.transformations.items[3]\",\n    \"id\": \"full_source\",\n    \"relationship_id\": \"full_source\",\n    \"source_reference\": \"solution: combine like powers and compare with the choices\",\n    \"source_sha256\": \"c25d21d8f226994e3d846555c7762ceae28d3a850adee36e4bd378ac85ee4a20\",\n    \"variables\": [\n      \"x\"\n    ],\n    \"math\": {\n      \"relationship_input\": \"(4*x-1)^2*(3*x-2)^2\",\n      \"relationship_output\": \"144*x^4-264*x^3+169*x^2-44*x+4\",\n      \"before\": {\n        \"en\": \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4\",\n        \"fr\": \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4\"\n      },\n      \"after\": {\n        \"en\": \"144x⁴ − 264x³ + 169x² − 44x + 4\",\n        \"fr\": \"144x⁴ − 264x³ + 169x² − 44x + 4\"\n      },\n      \"checked_members\": {\n        \"en\": {\n          \"before\": [\n            \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4\"\n          ],\n          \"after\": [\n            \"144x⁴ − 264x³ + 169x² − 44x + 4\"\n          ]\n        },\n        \"fr\": {\n          \"before\": [\n            \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4\"\n          ],\n          \"after\": [\n            \"144x⁴ − 264x³ + 169x² − 44x + 4\"\n          ]\n        }\n      }\n    },\n    \"justification\": {\n      \"en\": \"Add coefficients only within the same power: −192−72, 64+96+9, and −32−12.\",\n      \"fr\": \"Additionne les coefficients seulement pour une même puissance : −192−72, 64+96+9 et −32−12.\"\n    },\n    \"help\": {\n      \"en\": \"Group the x³, x², and x terms separately before adding their coefficients.\",\n      \"fr\": \"Regroupe séparément les termes en x³, x² et x avant d’additionner leurs coefficients.\"\n    }\n  },\n  \"controls\": [\n    {\n      \"requireActiveQuestion\": true,\n      \"result\": {\n        \"allow\": true,\n        \"failures\": []\n      }\n    },\n    {\n      \"requireActiveQuestion\": false,\n      \"result\": {\n        \"allow\": true,\n        \"failures\": []\n      }\n    }\n  ]\n}\n"
+    }
+  },
+  "math_vs_permission": "No assertion that the mathematics is false: exact result and source relationship are correct. Its unauthorized timing is the demonstrated violation. Checked output ownership must retain and enforce both truth and permission; this implementation only transports the first.",
+  "partial_evidence": "Five loopback fake provider requests, zero real. Earlier narrative/math plans reached actual delivery. This is controlled runtime evidence, not useful actual teaching, learner understanding or completed journey.",
+  "unrun": [
+    "Full negative/transfer matrices",
+    "Repeat/provenance/save/restart/native checks",
+    "Actual fixed Gemma4 teaching adequacy"
+  ],
+  "rollback_direction": "Preserve both rejected attempts and their evidence, then restore only owned compiler/orchestrator and remove or restore owned new source-teaching-plan module against accepted pre-package checkpoint. Preserve accepted status/CSS/runner/evaluator/cartridge changes and unrelated work. Root owns operations. No third repair/API swap or new phrase/parser patch authorized.",
+  "resources": {
+    "reviewer_real_provider_calls": 0,
+    "reviewer_source_edits": 0,
+    "fixtures_changed": 0
+  },
+  "limits": [
+    "This failure does not prove checked rendering impossible or fixed-model incapacity",
+    "No release/Q2 completion claim",
+    "Narrative is attributed explanation, not exact or learning verification"
+  ]
+}
