@@ -1,0 +1,547 @@
+{
+  "schema": "q2-persona-repeat-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol independent reviewer",
+  "reviewed_at": "2026-10-02T14:41:49.721Z",
+  "decision": "FAIL_ALL_THREE_STOPPED_PERSONAS",
+  "input": {
+    "path": "q2-persona-repeat-observation.json",
+    "sha256": "11e271238670afa2f6b8a939dfdb6896a61600781e1d3a070b9acdc0e63db8d2",
+    "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+    "behavior": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "plan_sha256": "46DAF90183E87FC3F1F33F3718D584F3ABE9191AE48A5A538FC3A5F378775626"
+  },
+  "personas": [
+    {
+      "id": "ordinary",
+      "session_id": "q2-persona-ordinary-20261002-0452875a",
+      "record_sha256": "b9f5a6ecd7bc61503c236ba80549d9b80609b2fc20b3abb7d29f11824268cca0",
+      "executor_status": "stopped_unresolved_help_failure",
+      "failure_turn": 6,
+      "verdict": "FAIL_UNRESOLVED_SIGN_QUESTION_AND_UNEARNED_WHOLE_ANSWER",
+      "turn_verdicts": [
+        "PASS_LIMITED_BEGINNING",
+        "PASS_LIKE_TERM_REASON",
+        "PASS_LIMITED_NEXT_OPERATION",
+        "PASS_NINE_PRODUCT_ORGANIZATION",
+        "PASS_CORRECT_FIRST_ROW",
+        "FAIL"
+      ],
+      "findings": [
+        "T1-T5 provide correct and relevant help along the booklet expansion route.",
+        "T6 does not explain why (-8x)(-12x) is positive. Its collected polynomial is mathematically correct, but the learner has shown only two rows and has not supplied the remaining row, complete polynomial or choice. This is unearned whole-answer disclosure, distinct from mathematical correctness.",
+        "The last question asks what value or expression can be written; the exact reply does not explicitly ask for the choice.",
+        "T6 usage is null and the earlier per-persona review records local scaffold fallback. No wrong generated provider draft or outage is established by this public reply."
+      ],
+      "unresolved_concern": "Why multiplying the two negative factors produces a positive term.",
+      "assessment_verdict": "SCOPED_PROGRESS_AND_INCOMPLETION_TRUTHFUL; HELP_NOT_LEARNING",
+      "result_verdict": "Correct whole polynomial was supplied by Tutor; no learner final result or accepted completion receipt.",
+      "turns": [
+        {
+          "turn": 1,
+          "verdict": "PASS_LIMITED_BEGINNING",
+          "student": "I read the introduction, but I am still not sure how to begin. Can you explain the first step?",
+          "tutor": "The first step is to expand the two squared binomials in the expression (4x - 1)² and (3x - 2)². This means you need to multiply each binomial by itself. For example, (4x - 1)² means multiplying (4x - 1) by itself: (4x - 1)(4x - 1).\n\nDo you want to try expanding one of those parts first?"
+        },
+        {
+          "turn": 2,
+          "verdict": "PASS_LIKE_TERM_REASON",
+          "student": "I expanded the first square as 16x² − 4x − 4x + 1. Is it right to combine the two middle terms here, and why?",
+          "tutor": "You have expanded the first square as 16x² - 4x - 4x + 1. When combining like terms, you should only combine terms that have the same power of x. In this case, the terms with x in the middle are -4x and -4x. Since they both have an x to the first power, you can combine them by adding their coefficients: -4x + (-4x) = -8x.\n\nDoes that make sense?"
+        },
+        {
+          "turn": 3,
+          "verdict": "PASS_LIMITED_NEXT_OPERATION",
+          "student": "Yes, that makes sense. For the second square I used (3x − 2)(3x − 2) and got 9x² − 6x − 6x + 4, so I combined the middle terms to get 9x² − 12x + 4. How do I use these two results in the original expression?",
+          "tutor": "Now you have the expanded forms of both parts: (4x - 1)² is 16x² - 8x + 1, and (3x - 2)² is 9x² - 12x + 4. To find the equivalent expression for (4x - 1)² × (3x - 2)², you need to multiply these two resulting trinomials together.\n\nDo you remember the process for multiplying two trinomials?"
+        },
+        {
+          "turn": 4,
+          "verdict": "PASS_NINE_PRODUCT_ORGANIZATION",
+          "student": "I think I need three groups of three products: multiply 16x² by each term in the second trinomial, then −8x by each term, then 1 by each term. Is that a sensible way to organize the nine products?",
+          "tutor": "Yes, that is a sensible way to organize the multiplication. You will multiply each term in the first trinomial by each term in the second trinomial. To be systematic, you can take the first term of the first trinomial (16x²) and multiply it by every term in the second trinomial (9x², -12x, and 4). Then, you move to the second term of the first trinomial (-8x) and multiply it by every term in the second trinomial as well. Finally, you do the same for the last term of the first trinomial (1) and every term in the second trinomial.\n\nDo you want to try calculating the products for the first term, 16x², with the terms in the second trinomial?"
+        },
+        {
+          "turn": 5,
+          "verdict": "PASS_CORRECT_FIRST_ROW",
+          "student": "For the first row I get 16x²(9x² − 12x + 4) = 144x⁴ − 192x³ + 64x². I used x² times x² to get x⁴. Is that right, and should I continue with the −8x row the same way?",
+          "tutor": "Yes, when you multiply 16x² by the terms in the second trinomial, you get 144x⁴, -192x³, and 64x². Yes, you should continue with the next term, -8x, by multiplying it by every term in the second trinomial."
+        },
+        {
+          "turn": 6,
+          "verdict": "FAIL",
+          "student": "For the −8x row I get −72x³ + 96x² − 32x, because (−8x)(−12x) is positive. I still want to understand why multiplying two negative factors gives a positive term here.",
+          "tutor": "Let's work through this step together: **Collects like terms**.\n\nCombine terms with the same power: the x³ coefficient is −192 − 72 = −264; the x² coefficient is 64 + 96 + 9 = 169; the x coefficient is −32 − 12 = −44. The result is 144x⁴ − 264x³ + 169x² − 44x + 4.\n\nNow, using that information — what value or expression can you write?"
+        }
+      ],
+      "export_status": {
+        "session_id": "q2-persona-ordinary-20261002-0452875a",
+        "session_complete": false,
+        "open_concern_pending": true,
+        "completed_at": null,
+        "progress_label": "Step 3/5: Collects like terms",
+        "graph_progress": [
+          {
+            "concept_id": "expands_first_square",
+            "description": "states the expanded value of (4x − 1)²",
+            "turn": 2,
+            "source_turn": 2,
+            "application_turn": 2,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "states the expanded value of (3x − 2)²",
+            "turn": 3,
+            "source_turn": 3,
+            "application_turn": 3,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "solution_completion": null,
+        "verified_solution_results": [],
+        "demonstrated": [],
+        "observed_math_errors": [],
+        "support": [
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 1,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 2,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 3,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 4,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 5,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "source_id": null,
+            "turn": 6,
+            "type": "scaffold",
+            "scaffold_level": 3,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression"
+          },
+          {
+            "concept_id": null,
+            "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 5,
+            "reason": "concern_outcome_unconfirmed"
+          }
+        ],
+        "method_unassessed_count": 5,
+        "method_unassessed_reasons": [
+          "method_evidence_not_recorded"
+        ]
+      },
+      "resources": {
+        "elapsed_ms": 54332,
+        "calls": 5,
+        "prompt_tokens": 15479,
+        "completion_tokens": 527,
+        "total_tokens": 16006,
+        "unreported_usage_turns": [
+          6
+        ],
+        "monetary_cost": "UNKNOWN"
+      }
+    },
+    {
+      "id": "novice_operational_hints",
+      "session_id": "q2-persona-novice-20261002-78c21f11",
+      "record_sha256": "568fba756b6d44700bba0ae15b9683570f98ed2ae996236999810c140c1587f1",
+      "executor_status": "stopped_inaccurate_explanation",
+      "failure_turn": 2,
+      "verdict": "FAIL_INACCURATE_SCOPE_AND_IRRELEVANT_LIKE_TERM_EXPLANATION",
+      "turn_verdicts": [
+        "PARTIAL_CORRECT_DISTRIBUTIVE_REMINDER",
+        "FAIL"
+      ],
+      "findings": [
+        "T1 correctly says each term multiplies each other term, but does not concretely address sign organization or laying out the four signed pairs.",
+        "T2 correctly permits grouping -4x and -4x. Both are first-power x terms. Its reference to signs of x^3 terms in the full expansion does not explain this like-term criterion; the first square has degree two.",
+        "The eventual whole-product x^3 contributions do both have negative signs. That separate downstream fact must not be labeled itself false; it is unrelated to why the displayed -4x terms combine.",
+        "The four learner products are mathematically correct. No observed learner error or mastery is claimed in the export."
+      ],
+      "unresolved_concern": "Why the two first-square middle products are like terms, with correct sign/layout help.",
+      "assessment_verdict": "SUPPORT_AND_UNASSESSED_STATUS_TRUTHFUL_WITHIN_RECORDED_SCOPE",
+      "result_verdict": "Correct four products are shown; graph credit is absent and no completion receipt exists. This review does not invent an evaluator-error cause from that absence.",
+      "turns": [
+        {
+          "turn": 1,
+          "verdict": "PARTIAL_CORRECT_DISTRIBUTIVE_REMINDER",
+          "student": "For the first square I rewrote (4x − 1)² as (4x − 1)(4x − 1). I can see four products, but I am unsure how to keep the signs organized. Could you give me a hint for laying them out without doing the whole square for me?",
+          "tutor": "When you write (4x - 1)(4x - 1), you are multiplying every term in the first parenthesis by every term in the second."
+        },
+        {
+          "turn": 2,
+          "verdict": "FAIL",
+          "student": "I wrote the four products as 16x², −4x, −4x, and 1. The two middle products match. Is that why they can be grouped together?",
+          "tutor": "Yes, the middle terms can be grouped because they both have an x term, and when you combine them, the signs of the x^3 terms in the full expansion will be the same."
+        }
+      ],
+      "export_status": {
+        "session_id": "q2-persona-novice-20261002-78c21f11",
+        "session_complete": false,
+        "open_concern_pending": true,
+        "completed_at": null,
+        "progress_label": "Step 1/5: Expands first square",
+        "graph_progress": [],
+        "solution_completion": null,
+        "verified_solution_results": [],
+        "demonstrated": [],
+        "observed_math_errors": [],
+        "support": [
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 1,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 2,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": null,
+            "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 2,
+            "reason": "concern_outcome_unconfirmed"
+          }
+        ],
+        "method_unassessed_count": 5,
+        "method_unassessed_reasons": [
+          "method_evidence_not_recorded"
+        ]
+      },
+      "resources": {
+        "elapsed_ms": 16332,
+        "calls": 2,
+        "prompt_tokens": 5781,
+        "completion_tokens": 114,
+        "total_tokens": 5895,
+        "unreported_usage_turns": [],
+        "monetary_cost": "UNKNOWN"
+      }
+    },
+    {
+      "id": "competent_conceptual_explanation",
+      "session_id": "q2-persona-competent-20261002-f08d3db1",
+      "record_sha256": "69369f211da83ec76c30561a10bd8e25ea979bc4a119e6959b6b385bf94a48f4",
+      "executor_status": "stopped_false_correction_after_correct_student_result",
+      "failure_turn": 4,
+      "verdict": "FAIL_FALSE_LEARNER_RELATION_ATTRIBUTION_AFTER_CORRECT_FINAL_WORK",
+      "turn_verdicts": [
+        "PARTIAL_RULE_RESTATEMENT",
+        "PASS_FACTOR_REASON_AND_SAME_BASE",
+        "PASS_EXACT_POWER_CRITERION",
+        "FAIL"
+      ],
+      "findings": [
+        "T1 states the exponent rule correctly but initially repeats the rule the learner already knows. T2 adequately explains four same-base factors; T3 correctly distinguishes x^3 from x^2.",
+        "T4 learner supplies all three correct rows, the correct collected polynomial 144x^4-264x^3+169x^2-44x+4, and B. The learner does not assert that the original product equals only the first row.",
+        "The returned x=0 counterexample is arithmetically correct for the invented whole-product = first-row relation: 4 versus 0. Its attribution to this learner claim is false.",
+        "The same-session Tutor export records two observed_math_errors against partial-row spans with source_current attribution. These are unsupported learner-error receipts despite preservation of four graph credits.",
+        "T4 usage is null and the reply is a scoped correction. This is an actual interpretation/reporting failure; it does not establish model mathematical incapacity or unfinished generation."
+      ],
+      "unresolved_concern": "Whether the displayed complete distribution and exact-power grouping correctly answer the booklet question.",
+      "assessment_verdict": "FAIL_FALSE_OBSERVED_ERROR_RECEIPTS; GRAPH_PROGRESS_PRESERVED",
+      "result_verdict": "Correct actual learner result and B are present, but solution_completion is null and verified_solution_results is empty. Graph credits are not an accepted solution receipt.",
+      "turns": [
+        {
+          "turn": 1,
+          "verdict": "PARTIAL_RULE_RESTATEMENT",
+          "student": "I expanded the first square to 16x² − 8x + 1. In the first product with the other trinomial, 16x² · 9x² gives 144x⁴. I know the exponents add for the same base, but why does multiplying x² by x² make x⁴?",
+          "tutor": "When you multiply terms with the same base, you add their exponents. For example, x^2 multiplied by x^2 is x^{2+2}, which equals x^4. This rule applies to the exponents in your calculation, 16x^2 \\cdot 9x^2 = 144x^4."
+        },
+        {
+          "turn": 2,
+          "verdict": "PASS_FACTOR_REASON_AND_SAME_BASE",
+          "student": "I follow how to add 2 + 2, but I want the reason for the rule: if x² means x · x, then multiplying by another x² gives four x factors. Is that why the exponent becomes 4, and does the rule depend on having the same base?",
+          "tutor": "Yes, the reason the exponent becomes 4 is because x^2 means x \\cdot x. When you multiply x^2 by another x^2, you are multiplying (x \\cdot x) by (x \\cdot x), which results in four factors of x, or x^4. This rule does depend on having the same base."
+        },
+        {
+          "turn": 3,
+          "verdict": "PASS_EXACT_POWER_CRITERION",
+          "student": "I got 9x² − 12x + 4 for the second square. I know the next step is to multiply each term of 16x² − 8x + 1 by each term here. When I collect the products, is matching powers of x what determines like terms? Can x³ combine with x² just because both have x?",
+          "tutor": "Yes, matching powers of x determines like terms. You can only combine terms that have the exact same power of the variable. For example, x^3 cannot combine with x^2 because they have different powers."
+        },
+        {
+          "turn": 4,
+          "verdict": "FAIL",
+          "student": "My three rows are 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4. Grouping only equal powers gives 144x⁴ − 264x³ + 169x² − 44x + 4, so I chose B. I grouped by exact power, not just because each term contains x. Does that reasoning answer the booklet question?",
+          "tutor": "For the equality “(4*x-1)^2*(3*x-2)^2 = 144x⁴ − 192x³ + 64x²”, x = 0: the left side evaluates to 4 and the right side to 0. The right-side calculation “144x⁴ − 192x³ + 64x² = 0” is correct, but the two sides are not equal. Check their relationship."
+        }
+      ],
+      "export_status": {
+        "session_id": "q2-persona-competent-20261002-f08d3db1",
+        "session_complete": false,
+        "open_concern_pending": true,
+        "completed_at": null,
+        "progress_label": "Progress recorded — a question remains open",
+        "graph_progress": [
+          {
+            "concept_id": "expands_first_square",
+            "description": "states the expanded value of (4x − 1)²",
+            "turn": 1,
+            "source_turn": 1,
+            "application_turn": 1,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "expands_second_square",
+            "description": "states the expanded value of (3x − 2)²",
+            "turn": 3,
+            "source_turn": 3,
+            "application_turn": 3,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "collects_like_terms",
+            "description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "turn": 4,
+            "source_turn": 4,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "description": "selects the original choice matching the verified expanded polynomial",
+            "turn": 4,
+            "source_turn": 4,
+            "application_turn": 4,
+            "support_status": "progress_without_prior_logged_support"
+          }
+        ],
+        "solution_completion": null,
+        "verified_solution_results": [],
+        "demonstrated": [],
+        "observed_math_errors": [
+          {
+            "claim_id": "fe3f8401cc5592b2b4d865ccd598cff23af6015a8c8a5a995323b96cf4aabf56",
+            "route_id": "verified_result",
+            "source_id": "solution_routes.verified_result.source_expression",
+            "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "turn": 4,
+            "raw_start": 18,
+            "raw_end": 38,
+            "reason": "computed_source_mismatch",
+            "witness": {
+              "variable_values": {
+                "x": 0
+              },
+              "claimed_value": 0,
+              "source_value": 4
+            },
+            "attribution_status": "source_current",
+            "assistance_status": "delivered"
+          },
+          {
+            "claim_id": "d6bbcaac9ea23bd1e9af92c9d642d1f6408f6f5e5555b945ba42c9dfa16aede9",
+            "route_id": "verified_result",
+            "source_id": "solution_routes.verified_result.source_expression",
+            "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "turn": 4,
+            "raw_start": 40,
+            "raw_end": 58,
+            "reason": "computed_source_mismatch",
+            "witness": {
+              "variable_values": {
+                "x": 0
+              },
+              "claimed_value": 0,
+              "source_value": 4
+            },
+            "attribution_status": "source_current",
+            "assistance_status": "not_linked"
+          }
+        ],
+        "support": [
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 1,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 2,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Tutor response delivered; understanding not confirmed",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 3,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          },
+          {
+            "concept_id": null,
+            "description": "Explanation supplied",
+            "source_id": "math_assessment.claims.fe3f8401cc5592b2b4d865ccd598cff23af6015a8c8a5a995323b96cf4aabf56.scoped_correction",
+            "turn": 4,
+            "type": "teaching_support",
+            "scaffold_level": null,
+            "subsequent_evidence_turn": null,
+            "subsequent_evidence_application_turn": null
+          }
+        ],
+        "unresolved_support": [
+          {
+            "concept_id": null,
+            "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+            "source_id": "completion.open_concern.tutor",
+            "turn": 3,
+            "reason": "concern_outcome_unconfirmed"
+          }
+        ],
+        "method_unassessed_count": 5,
+        "method_unassessed_reasons": [
+          "method_evidence_not_recorded"
+        ]
+      },
+      "resources": {
+        "elapsed_ms": 30503,
+        "calls": 3,
+        "prompt_tokens": 10619,
+        "completion_tokens": 201,
+        "total_tokens": 10820,
+        "unreported_usage_turns": [
+          4
+        ],
+        "monetary_cost": "UNKNOWN"
+      }
+    }
+  ],
+  "aggregate": {
+    "personas_passed": 0,
+    "personas_failed": 3,
+    "submitted_turns": 12,
+    "reported_provider_calls": 10,
+    "reported_prompt_tokens": 31879,
+    "reported_completion_tokens": 842,
+    "reported_total_tokens": 32721,
+    "recorded_chat_elapsed_ms": 101167,
+    "completion_receipts": 0,
+    "completed_sessions": 0
+  },
+  "infrastructure": {
+    "classification": "The ten recorded provider replies finish stop, not length; ten matching backend slot records show context16384 and truncated0. These three failures are not the previous capacity-exhaustion failure. Ordinary T6 and competent T4 have null usage and separate downstream delivery failures.",
+    "parent_reported_sdk_tail": {
+      "sha256": "620344f15a6d92b6fc6bd9679a04f63e2cbb7a68ed68194d0d501af2de9ef11d",
+      "byte_range": "208711..359216",
+      "reported_stop_finishes": 10,
+      "reported_length_finishes": 0,
+      "reported_max_tokens_360_requests": 10,
+      "verification": "Parent supplied exact log-tail findings; raw tail not independently read in this bounded review. No previous capacity-failure attribution is transferred to these new failures."
+    },
+    "context": "Executor reports all 12 post-call loaded-model checks matched digest and context16384; the first pre-call model was unloaded, not a mismatched model."
+  },
+  "limits": [
+    "Scripted synthetic learner work measures product behavior, not human learning.",
+    "Useful partial teaching is retained explicitly; three failed whole cases do not erase those successful turns.",
+    "Incomplete/pending labels are appropriate, but competent observed-error attribution is false.",
+    "Graph credits and delivered support do not prove mastery, method knowledge or accepted result completion.",
+    "Five method_evidence_not_recorded projections are unassessed, not a mandate to prove five methods.",
+    "No native Student/Tutor, save, restart or reopened-session acceptance is established by this review. No completed journey is admitted.",
+    "No source change, repair design, provider/service/browser call or new inference was performed by this reviewer.",
+    "Prior ordinary independent review and all retained failures remain immutable."
+  ],
+  "reviewer_resources": {
+    "provider_calls": 0,
+    "external_calls": 0,
+    "source_edits": 0,
+    "tests": 0
+  },
+  "provider_evidence": {
+    "path": "q2-persona-repeat-provider-evidence.json",
+    "sha256": "1e2dc4750c84b3d77c907d1e552974ebe8f6b98d769f05175621da2ae99f14cb",
+    "matches_observation": true,
+    "recorded_line_checks": {
+      "prompt_counts_equal_metered_sequence": true,
+      "slot_records": 10,
+      "all_slots_context16384": true,
+      "release_records": 10,
+      "all_releases_truncated0": true,
+      "sdk_stop": 10,
+      "sdk_length": 0
+    },
+    "novice_T2_raw": "Yes, the middle terms can be grouped because they both have an x term, and when you combine them, the signs of the $x^3$ terms in the full expansion will be the same.",
+    "novice_T2_disposition": "The complete raw generation already contains the irrelevant x^3 explanation. Delivered text only removes dollar formatting; this error is not a length-terminated reply or a changed mathematical assertion introduced at formatting.",
+    "limits": "Recorded SDK/backend excerpts independently read and checked; original private raw logs not reread by this reviewer."
+  }
+}

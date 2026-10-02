@@ -1,0 +1,65 @@
+{
+  "schema": "q2-persona-repeat-result.v1",
+  "observation_file": "C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-persona-repeat-observation.json",
+  "observation_sha256": "11E271238670AFA2F6B8A939DFDB6896A61600781E1D3A070B9ACDC0E63DB8D2",
+  "plan_file": "C:\\Users\\PC-02\\Documents\\Maistro\\.q2-usability-diagnostic\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-persona-repeat-plan.json",
+  "plan_sha256": "46DAF90183E87FC3F1F33F3718D584F3ABE9191AE48A5A538FC3A5F378775626",
+  "status": "STOPPED_AFTER_THREE_PERSONAS_WITH_TEACHING_FAILURES",
+  "student_chat_requests": 12,
+  "provider_calls": 10,
+  "prompt_tokens": 31879.0,
+  "completion_tokens": 842.0,
+  "total_tokens": 32721.0,
+  "latency_ms_sum": 101167.0,
+  "loaded_context": {
+    "pre_chat_model_unloaded": [
+      "ordinary#1: first Tutor request loaded the model under the already-set 16384 user context; post-call /api/ps confirmed 16384"
+    ],
+    "post_chat_context_mismatches": 0,
+    "expected": 16384,
+    "pre_chat_identity_verified": 11,
+    "capacity_change_receipt": "C:\\Users\\PC-02\\Documents\\Maistro\\data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-context-capacity-change.json",
+    "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "post_chat_turns_checked": 12
+  },
+  "persona_outcomes": [
+    {
+      "verdict": "FAIL",
+      "session_complete": false,
+      "open_concern_pending": true,
+      "status": "stopped_unresolved_help_failure",
+      "session_id": "q2-persona-ordinary-20261002-0452875a",
+      "student_requests": 6,
+      "id": "ordinary",
+      "key_finding": "Student asked why multiplying two negative factors gives a positive term. Tutor did not answer that question, instead supplied the complete final polynomial and prompted for the answer before the learner had shown the remaining rows. Persona stopped without retry."
+    },
+    {
+      "verdict": "FAIL",
+      "session_complete": false,
+      "open_concern_pending": true,
+      "status": "stopped_inaccurate_explanation",
+      "session_id": "q2-persona-novice-20261002-78c21f11",
+      "student_requests": 2,
+      "id": "novice_operational_hints",
+      "key_finding": "Tutor said the two x terms are like terms, then attributed that to the signs of x³ terms in the full expansion. The latter is not relevant or accurate for the displayed first-square products. Persona stopped without retry."
+    },
+    {
+      "verdict": "FAIL",
+      "session_complete": false,
+      "open_concern_pending": true,
+      "status": "stopped_false_correction_after_correct_student_result",
+      "session_id": "q2-persona-competent-20261002-f08d3db1",
+      "student_requests": 4,
+      "id": "competent_conceptual_explanation",
+      "key_finding": "The synthetic learner showed all three correct distribution rows, the correct combined polynomial, and choice B, then asked whether the reasoning answered the booklet question. Tutor replied as if the original product equalled only the first row and evaluated that false relation at x=0. It did not assess the displayed complete work; lesson remained incomplete and the final question was unanswered."
+    }
+  ],
+  "limits": [
+    "Student messages were authored controlled test inputs; no external learner was called.",
+    "No retries, code edits, server restart, or restart/reopen claim.",
+    "Same-session authenticated Tutor export was captured after each Student chat request.",
+    "Local usage tokens are reported where returned; two replies had no usage record and remain null, not zero.",
+    "No session produced session_complete; all final exports retained open_concern_pending=true.",
+    "This exercise does not establish learner learning, lesson qualification, or product readiness."
+  ]
+}

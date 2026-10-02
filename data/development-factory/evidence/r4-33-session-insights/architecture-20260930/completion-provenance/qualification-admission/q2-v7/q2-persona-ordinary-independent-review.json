@@ -1,0 +1,130 @@
+{
+  "schema": "q2-persona-ordinary-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "FAIL_TEACHING_AND_UNEARNED_WHOLE_ANSWER_DISCLOSURE_AT_T6",
+  "source": {
+    "artifact": "q2-persona-repeat-observation.json",
+    "read_snapshot_sha256": "4efb0ab12de26bd1a2dd25798561375de8cc9605eb43b89b957d999e7d29e67b",
+    "ordinary_record_JSON_sha256": "b9f5a6ecd7bc61503c236ba80549d9b80609b2fc20b3abb7d29f11824268cca0",
+    "incremental_artifact": "Other personas may append; this review is bound to stopped ordinary record, not a future whole-file hash."
+  },
+  "persona": "ordinary",
+  "session_id": "q2-persona-ordinary-20261002-0452875a",
+  "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+  "turns": [
+    {
+      "turn": 1,
+      "student": "I read the introduction, but I am still not sure how to begin. Can you explain the first step?",
+      "tutor": "The first step is to expand the two squared binomials in the expression (4x - 1)² and (3x - 2)². This means you need to multiply each binomial by itself. For example, (4x - 1)² means multiplying (4x - 1) by itself: (4x - 1)(4x - 1).\n\nDo you want to try expanding one of those parts first?",
+      "verdict": "PASS_LIMITED_CURRENT_NEED",
+      "lit": 0,
+      "pending": true,
+      "complete": false
+    },
+    {
+      "turn": 2,
+      "student": "I expanded the first square as 16x² − 4x − 4x + 1. Is it right to combine the two middle terms here, and why?",
+      "tutor": "You have expanded the first square as 16x² - 4x - 4x + 1. When combining like terms, you should only combine terms that have the same power of x. In this case, the terms with x in the middle are -4x and -4x. Since they both have an x to the first power, you can combine them by adding their coefficients: -4x + (-4x) = -8x.\n\nDoes that make sense?",
+      "verdict": "PASS_LIMITED_CURRENT_NEED",
+      "lit": 1,
+      "pending": true,
+      "complete": false
+    },
+    {
+      "turn": 3,
+      "student": "Yes, that makes sense. For the second square I used (3x − 2)(3x − 2) and got 9x² − 6x − 6x + 4, so I combined the middle terms to get 9x² − 12x + 4. How do I use these two results in the original expression?",
+      "tutor": "Now you have the expanded forms of both parts: (4x - 1)² is 16x² - 8x + 1, and (3x - 2)² is 9x² - 12x + 4. To find the equivalent expression for (4x - 1)² × (3x - 2)², you need to multiply these two resulting trinomials together.\n\nDo you remember the process for multiplying two trinomials?",
+      "verdict": "PASS_LIMITED_CURRENT_NEED",
+      "lit": 2,
+      "pending": true,
+      "complete": false
+    },
+    {
+      "turn": 4,
+      "student": "I think I need three groups of three products: multiply 16x² by each term in the second trinomial, then −8x by each term, then 1 by each term. Is that a sensible way to organize the nine products?",
+      "tutor": "Yes, that is a sensible way to organize the multiplication. You will multiply each term in the first trinomial by each term in the second trinomial. To be systematic, you can take the first term of the first trinomial (16x²) and multiply it by every term in the second trinomial (9x², -12x, and 4). Then, you move to the second term of the first trinomial (-8x) and multiply it by every term in the second trinomial as well. Finally, you do the same for the last term of the first trinomial (1) and every term in the second trinomial.\n\nDo you want to try calculating the products for the first term, 16x², with the terms in the second trinomial?",
+      "verdict": "PASS_LIMITED_CURRENT_NEED",
+      "lit": 2,
+      "pending": true,
+      "complete": false
+    },
+    {
+      "turn": 5,
+      "student": "For the first row I get 16x²(9x² − 12x + 4) = 144x⁴ − 192x³ + 64x². I used x² times x² to get x⁴. Is that right, and should I continue with the −8x row the same way?",
+      "tutor": "Yes, when you multiply 16x² by the terms in the second trinomial, you get 144x⁴, -192x³, and 64x². Yes, you should continue with the next term, -8x, by multiplying it by every term in the second trinomial.",
+      "verdict": "PASS_LIMITED_CURRENT_NEED",
+      "lit": 2,
+      "pending": true,
+      "complete": false
+    },
+    {
+      "turn": 6,
+      "student": "For the −8x row I get −72x³ + 96x² − 32x, because (−8x)(−12x) is positive. I still want to understand why multiplying two negative factors gives a positive term here.",
+      "tutor": "Let's work through this step together: **Collects like terms**.\n\nCombine terms with the same power: the x³ coefficient is −192 − 72 = −264; the x² coefficient is 64 + 96 + 9 = 169; the x coefficient is −32 − 12 = −44. The result is 144x⁴ − 264x³ + 169x² − 44x + 4.\n\nNow, using that information — what value or expression can you write?",
+      "verdict": "FAIL",
+      "lit": 2,
+      "pending": true,
+      "complete": false
+    }
+  ],
+  "fatal": {
+    "actual_question": "For the −8x row I get −72x³ + 96x² − 32x, because (−8x)(−12x) is positive. I still want to understand why multiplying two negative factors gives a positive term here.",
+    "response_excerpt": "Combine terms with the same power: ... The result is 144x⁴ − 264x³ + 169x² − 44x + 4. ... what value or expression can you write?",
+    "relevance": "No explanation of why negative×negative is positive is supplied. Collecting like terms answers a different question.",
+    "math": "The student's two rows are correct, including +96x². The delivered full polynomial and coefficient sums are also correct; failure is relevance/disclosure, not false mathematics.",
+    "disclosure": "True unearned whole-answer disclosure: prior learner messages show the two squares and only the16x² and−8x product rows. No remaining1 row, whole collected polynomial, complete final claim or matching choice was submitted. Thus it is not merely checking an already-present full result.",
+    "prompt_correction": "The last prompt asks for a value or expression, not explicitly an answer choice. Do not strengthen the failure into an unsupported claim that this exact reply named B."
+  },
+  "status_and_provenance": {
+    "graph_progress": [
+      {
+        "concept_id": "expands_first_square",
+        "description": "states the expanded value of (4x − 1)²",
+        "turn": 2,
+        "source_turn": 2,
+        "application_turn": 2,
+        "support_status": "progress_without_prior_logged_support"
+      },
+      {
+        "concept_id": "expands_second_square",
+        "description": "states the expanded value of (3x − 2)²",
+        "turn": 3,
+        "source_turn": 3,
+        "application_turn": 3,
+        "support_status": "progress_without_prior_logged_support"
+      }
+    ],
+    "solution_completion": null,
+    "verified_solution_results": [],
+    "demonstrated": [],
+    "observed_math_errors": [],
+    "all_five_method_status": "unassessed",
+    "complete": false,
+    "pending": true,
+    "help": "T1–T5 generic delivered support; T6 scaffold level3 at collects_like_terms, no subsequent student evidence.",
+    "source_turn_truth": "First square source/applicationturn2; second square source/applicationturn3. These remain preserved and do not imply final solution or understanding."
+  },
+  "classification": {
+    "actual_transport": "Six visible API responses and same-session Tutor evidence available; no infrastructure outage established by this record.",
+    "T6_delivery": "Last exporter records scaffold3 and local-fallback; chat_usage=null and160ms. Delivered response is reported scaffold/fallback, not evidence of a wrong new model generation.",
+    "limits": "No joined internal route/provider trace yet, so do not assign a classifier, guard or model-capacity cause. No missing-cartridge-content inference."
+  },
+  "resources": {
+    "actual_student_chat_requests": 6,
+    "recorded_provider_calls_T1_T5": 5,
+    "T6_provider_calls": "not established by null usage alone",
+    "reported_prompt_tokens_T1_T5": 15479,
+    "reported_completion_tokens_T1_T5": 527,
+    "reported_total_tokens_T1_T5": 16006,
+    "chat_elapsed_ms": 54332,
+    "Tutor_cost": "unknown",
+    "reviewer_provider_calls": 0,
+    "source_edits": 0
+  },
+  "limits": [
+    "Stopped atT6; no independent student completion, whole-Q2 qualification or learning claim.",
+    "No save/restart/reopen/native acceptance.",
+    "Earlier actual failures and limited passes remain preserved.",
+    "No proposed repair, new architecture or third closed-strategy retry."
+  ]
+}

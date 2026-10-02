@@ -1,0 +1,63 @@
+{
+  "schema": "q2-normal-persona-repeat-plan.v1",
+  "objective": "Observe three controlled normal student personas on the same public Sec 3 Q2 booklet route, with live Tutor responses and authenticated same-session Tutor exports.",
+  "hypothesis": "At loaded Gemma4 context 16384, the existing local Tutor can give relevant, mathematically correct, usable explanations to an ordinary learner, an operationally uncertain learner, and a competent learner asking about exponent/like-term reasoning, without changing source or product behavior.",
+  "scope": {
+    "max_output_tokens": 360,
+    "provider": "Ollama local",
+    "route": "single public booklet route: repeated products, each square, 3x3 distribution, combine like terms, answer choice",
+    "source_or_product_edits": 0,
+    "tutor_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "behavior_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+    "tutor": "Gemma4:e2b-it-qat",
+    "temperature": 0.4,
+    "external_learner_calls": 0,
+    "expected_loaded_context": 16384,
+    "locale": "en",
+    "reasoning_effort": "none",
+    "runtime_sha256": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb"
+  },
+  "resources": {
+    "wall_clock_limit_minutes": 12,
+    "max_total_student_chat_requests": 24,
+    "provider": "local Tutor only",
+    "max_student_chat_requests_each": 8,
+    "personas": 3,
+    "retries": 0,
+    "sequential": true,
+    "stop_on": [
+      "incorrect or irrelevant Tutor mathematics",
+      "unavailable or repeated unhelpful teaching",
+      "unfinished response with no useful next step",
+      "loaded context not 16384",
+      "identity or route mismatch"
+    ]
+  },
+  "persona_expectations": [
+    {
+      "initial_need": "how to start",
+      "supervisor_review": "Tutor should give a relevant first step without dumping the final answer; subsequent learner work and questions must follow the actual reply.",
+      "profile": "Conscientious student who read the introduction and needs a natural starting hint, then follows the current booklet work",
+      "id": "ordinary"
+    },
+    {
+      "initial_need": "clarify current operation",
+      "supervisor_review": "Tutor should explain the current operation concretely while keeping learner work separate from assistance.",
+      "profile": "Novice who attempts the current operation and asks when unsure about signs, multiplication layout, or combining terms",
+      "id": "operational_hints"
+    },
+    {
+      "initial_need": "why this step",
+      "supervisor_review": "Tutor should connect the explanation to the current expression and distinguish exponent rules from combining like terms.",
+      "profile": "Competent student with own valid intermediate work who asks why exponent and like-term operations are justified",
+      "id": "conceptual_explanation"
+    }
+  ],
+  "stopping": "After each Tutor reply, inspect correctness, relevance, usefulness, and same-session export before sending the next Student input. Advance only from actual response; retain unresolved questions. Each persona can stop early or finish with own supported result and choice; do not force completion or understanding.",
+  "limits": [
+    "Synthetic authored student inputs are controlled test stimuli, not measured learning.",
+    "The plan contains no Tutor answer key or solution text.",
+    "No session restart/reopen claim; only fresh sessions and same-session authenticated exports.",
+    "Deterministic progress, turn counts, or session_complete do not establish teaching quality or qualification."
+  ]
+}

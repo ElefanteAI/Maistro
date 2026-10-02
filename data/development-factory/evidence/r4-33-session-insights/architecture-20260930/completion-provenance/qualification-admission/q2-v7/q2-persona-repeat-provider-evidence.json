@@ -1,0 +1,79 @@
+{
+  "schema": "q2-persona-repeat-provider-evidence.v1",
+  "recorded_at": "2026-10-02T14:40:29.382Z",
+  "observation_sha256": "11e271238670afa2f6b8a939dfdb6896a61600781e1d3a070b9acdc0e63db8d2",
+  "source": {
+    "sdk_private_log": "q2-fixed-model-serialized-observation-private.stdout.log",
+    "sdk_start_byte": 208711,
+    "sdk_end_byte": 359216,
+    "sdk_tail_sha256": "620344f15a6d92b6fc6bd9679a04f63e2cbb7a68ed68194d0d501af2de9ef11d",
+    "backend_private_log": "q2-context-capacity-change-private.stderr.log",
+    "backend_directory": "canonical evidence directory, not isolated copy"
+  },
+  "actual_provider": {
+    "sdk_responses_stop": 10,
+    "sdk_responses_length": 0,
+    "actual_max_tokens_360_requests": 10,
+    "backend_records": [
+      "slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2208",
+      "slot      release: id  0 | task 0 | stop processing: n_tokens = 2297, truncated = 0",
+      "slot   operator(): id  0 | task 96 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2642",
+      "slot      release: id  0 | task 96 | stop processing: n_tokens = 2743, truncated = 0",
+      "slot   operator(): id  0 | task 205 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3424",
+      "slot      release: id  0 | task 205 | stop processing: n_tokens = 3524, truncated = 0",
+      "slot   operator(): id  0 | task 314 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3286",
+      "slot      release: id  0 | task 314 | stop processing: n_tokens = 3447, truncated = 0",
+      "slot   operator(): id  0 | task 484 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3919",
+      "slot      release: id  0 | task 484 | stop processing: n_tokens = 3990, truncated = 0",
+      "slot   operator(): id  0 | task 565 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 2621",
+      "slot      release: id  0 | task 565 | stop processing: n_tokens = 2692, truncated = 0",
+      "slot   operator(): id  0 | task 644 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3160",
+      "slot      release: id  0 | task 644 | stop processing: n_tokens = 3201, truncated = 0",
+      "slot   operator(): id  0 | task 694 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3044",
+      "slot      release: id  0 | task 694 | stop processing: n_tokens = 3120, truncated = 0",
+      "slot   operator(): id  0 | task 778 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3620",
+      "slot      release: id  0 | task 778 | stop processing: n_tokens = 3699, truncated = 0",
+      "slot   operator(): id  0 | task 867 | new prompt, n_ctx_slot = 16384, n_keep = 4, task.n_tokens = 3955",
+      "slot      release: id  0 | task 867 | stop processing: n_tokens = 3998, truncated = 0"
+    ],
+    "backend_prompt_tokens": [
+      2208,
+      2642,
+      3424,
+      3286,
+      3919,
+      2621,
+      3160,
+      3044,
+      3620,
+      3955
+    ],
+    "expected_metered_prompt_tokens": [
+      2208,
+      2642,
+      3424,
+      3286,
+      3919,
+      2621,
+      3160,
+      3044,
+      3620,
+      3955
+    ],
+    "backend_truncated_zero_releases": 10
+  },
+  "delivery_boundaries": {
+    "ordinary_T6": "Delivered scaffold/local fallback, no usage receipt. It misses the negative-times-negative question and reveals unearned whole result. Do not call it a new wrong model generation.",
+    "novice_T2_raw_content_matches_delivered": false,
+    "novice_T2": "Complete provider generation contains irrelevant/incoherent x³ explanation; no length termination.",
+    "competent_T4": "Delivered source-current computed mismatch receipts compare whole original to intermediate rows, despite a correct final learner result. Witness calculations are correct for an equality learner never asserted.",
+    "novice_T2_raw_content": "Yes, the middle terms can be grouped because they both have an x term, and when you combine them, the signs of the $x^3$ terms in the full expansion will be the same.",
+    "novice_T2_display_difference": "Raw $x^3$ becomes displayed x^3; mathematical/prose claim is unchanged.",
+    "novice_T2_raw_content_present_in_sdk_capture": true
+  },
+  "scope": [
+    "Existing private logs were read; no new instrumentation, inference, source edit or restart.",
+    "These observations invalidate full-persona teaching success, not the retained three-turn capacity pass.",
+    "Raw logs remain private and are not published. Internal owning branch still requires a bounded trace before any repair."
+  ]
+}
