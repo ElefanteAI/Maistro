@@ -1,0 +1,304 @@
+{
+  "schema": "q2-durable-independent-reserved-controls-v1",
+  "scope": "Actual emitTurnBundle and canonical state/restore functions; mocked boundary dependencies; no provider calls, no real teaching or HTTP persistence proof",
+  "checks": [
+    {
+      "id": "one-ack-resolves-only-bound-origin",
+      "expected": [
+        null,
+        3
+      ],
+      "actual": [
+        null,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "id": "tutor-no-cross-confirmation",
+      "expected": [
+        false,
+        true
+      ],
+      "actual": [
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "id": "rotation-and-history-independent-restore",
+      "expected": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "How do I group y squared terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:2",
+            "origin": {
+              "turn": 2,
+              "source_id": "learner.open_concern",
+              "question": "How do I multiply the z terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 2,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": {
+              "turn": 3,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 2
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false
+      },
+      "actual": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "How do I group y squared terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:2",
+            "origin": {
+              "turn": 2,
+              "source_id": "learner.open_concern",
+              "question": "How do I multiply the z terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 2,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": {
+              "turn": 3,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 2
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false
+      },
+      "pass": true
+    },
+    {
+      "id": "canonical-restore-idempotent",
+      "expected": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "How do I group y squared terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:2",
+            "origin": {
+              "turn": 2,
+              "source_id": "learner.open_concern",
+              "question": "How do I multiply the z terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 2,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": {
+              "turn": 3,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 2
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false
+      },
+      "actual": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "How do I group y squared terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:2",
+            "origin": {
+              "turn": 2,
+              "source_id": "learner.open_concern",
+              "question": "How do I multiply the z terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 2,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "Terms share a variable and exponent.",
+                "content_sha256": "557137526df515408888e96075c962ef6b5d02df6ee22e552270536a271c3ecf"
+              }
+            ],
+            "confirmation": {
+              "turn": 3,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 2
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false
+      },
+      "pass": true
+    },
+    {
+      "id": "generic-unbound-ack",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "failed-request-staging-not-borrowed-by-new-message",
+      "expected": null,
+      "actual": {
+        "turn": 2,
+        "basis": "explicit_learner_confirmation",
+        "delivery_turn": 1
+      },
+      "pass": false
+    },
+    {
+      "id": "confirmation-cannot-precede-later-delivery",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    },
+    {
+      "id": "legacy-record-bytes-preserved",
+      "expected": {
+        "schema": "maestro.learner-question-lifecycle.v1",
+        "origins": [
+          {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "Earlier question?"
+          }
+        ],
+        "resolutions": [
+          {
+            "origin_turn": 1,
+            "source_id": "learner.open_concern",
+            "turn": 2,
+            "basis": "explicit_learner_confirmation"
+          }
+        ],
+        "legacyPendingUnknown": false
+      },
+      "actual": {
+        "schema": "maestro.learner-question-lifecycle.v1",
+        "origins": [
+          {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "Earlier question?"
+          }
+        ],
+        "resolutions": [
+          {
+            "origin_turn": 1,
+            "source_id": "learner.open_concern",
+            "turn": 2,
+            "basis": "explicit_learner_confirmation"
+          }
+        ],
+        "legacyPendingUnknown": false
+      },
+      "pass": true
+    },
+    {
+      "id": "legacy-delivered-support-visible-with-unknown-link",
+      "expected": true,
+      "actual": false,
+      "pass": false
+    }
+  ],
+  "pass_count": 6,
+  "total": 9,
+  "source_hashes": {
+    "lib/session-analytics.js": "b80043d9f13e0fc3188de46d21efe90623904b557f2bd60fb54462dbbc917f17",
+    "lib/session-orchestrator.js": "e917816dcf0ce698f7985609d46859f364b60605f8ef7081ff7ffa4766f3a47e",
+    "lib/turn-bundle.js": "161477ce6ad727b68e684e4d45aa2d3e7b5ee95ae0924e615ff0bcfe18905965",
+    "server.js": "bd65765313b4da64895648299fccce7070e876ad30244590d83c69ddc84fce14"
+  }
+}

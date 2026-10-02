@@ -1,0 +1,42 @@
+{
+  "scope": "Read-only attribution of four incomplete HTTP matrix checks; no product edits or provider calls",
+  "verdict": "ADMIT_EVALUATOR_ONLY_CORRECTION; product task remains UNVERIFIED",
+  "reviewed_result_sha256": "3fb67fe83e23968af54a082bcfa7bd911dc8a3adff79ca907a16404400203d9e",
+  "reviewed_runner_sha256": "fcd36203872549c1a53ea55fbc81e8855c5b8b0273e049cad4034b3c2f076882",
+  "classifier_sha256": "15787f3554c98dcb5b29513cdbd4022714bb0e54c66081e90138140dc1be9edf",
+  "source_identity": {
+    "lib/session-analytics.js": "9baa0a686e9f8887e02638a280ea4dce769eb148938964d087c1f8a3afa121aa",
+    "lib/session-orchestrator.js": "4db891ed0e53192d2eb2707dff13c04bf722820bce9e7fbc5c8e009a0586bfe2",
+    "lib/turn-bundle.js": "4fe2978d03788cefbe424a10baeba930b2e53d1151c2e0a72db4e387197b46b4",
+    "server.js": "6c9aa278ff3f95e290ee5e8008de86b72ff8971b09b26193e6740c30597c52ca"
+  },
+  "measured_matrix": { "checks": 12, "pass": 8, "incomplete_preconditions": 4, "local_mock_calls": 27, "external_calls": 0, "complete_nine_family_gate": false },
+  "executed_classifier_controls": [
+    { "message": "I have a question about how the signs work.", "actual": "plain" },
+    { "message": "I am uncertain about why this step works.", "actual": "plain" },
+    { "message": "I still doubt the other step.", "actual": "plain" },
+    { "message": "How do the signs work?", "actual": "open_concern" },
+    { "message": "Why does this step work?", "actual": "open_concern" },
+    { "message": "I am unsure about the other step.", "actual": "open_concern" }
+  ],
+  "baseline_comparison": "git diff 50ce4d for completion-close.js, student-move-classifier.js and authored-teaching-selection.js is empty. This verifies unchanged classification source; no baseline HTTP run was performed.",
+  "findings": [
+    { "check": "two_origins_one_bound_ack", "attribution": "Invalid evaluator setup plus pre-existing product classification limitation", "actual": "First origin was already confirmed on turn 2; turn 3 classified plain and created no second origin. One thread does not exercise two pending origins with one acknowledgment." },
+    { "check": "new_doubt_or_provider_failure_new_doubt", "attribution": "Evaluator mock repeats one response through repair, preventing accepted second delivery", "actual": "Two origins exist; second has no delivery and target is null. This is not evidence that durable binding dropped accepted help.", "source": "attempt2.mjs:24 and session-orchestrator.js:1796-1838" },
+    { "check": "restart_before_ack", "attribution": "Invalid evaluator setup plus pre-existing product classification limitation", "actual": "Input classifies plain; there was no origin before restart. Empty-state restoration cannot prove preservation of pending concern." },
+    { "check": "restart_after_ack_after_rotation", "attribution": "Invalid second-origin setup plus pre-existing product classification limitation", "actual": "Second doubt classifies plain. The lone first-origin confirmation cannot exercise preservation of two distinct question threads after rotation." }
+  ],
+  "admitted_evaluator_changes": [
+    "Use natural explicit interrogatives and actual supported work from the retained Q2 route. Origin creation is turn-level before mathematical completion, so no phase or completed-polynomial prerequisite is imposed.",
+    "For the two-origin positive control, create two actual pending origins with accepted, distinct question-relevant final replies before sending one acknowledgment. Do not confirm the first origin during setup.",
+    "Replace the constant mock reply with distinct, source-grounded replies keyed to the actual question/context. Do not disable or bypass repetition, mathematical, emission or provider-failure guards.",
+    "Observe exact origin identity, delivered support receipt and awaiting-confirmation target before each positive acknowledgment/restart. Missing setup is INCOMPLETE, never PASS; preserve original records and result hashes.",
+    "Retain all original nine stopping families, negative controls, legacy idempotence and event/history rotation. A new concern with rejected help must leave its target null and pending origins intact; it cannot acknowledge the previous question.",
+    "Derive checked/pass/incomplete counts from actual results rather than the existing families_passed summary counter. Additional legacy checks are not additional primary families."
+  ],
+  "limits": [
+    "Declarative natural-language question/doubt coverage remains an observed pre-existing product limitation. Changing evaluator inputs does not establish that these missed messages work or permit hiding them from product acceptance.",
+    "The repeated mock reply is vague and provides no proof of correct, relevant or proportional teaching. Deterministic lifecycle proof cannot certify teaching.",
+    "No actual Student/Tutor lesson or release qualification is admitted by this diagnosis. Product and nine-family task remain UNVERIFIED until the bounded corrected execution and independent review."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T21:26:22.694Z",
+  "updated_at": "2026-10-02T22:19:09.312Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,8 +18,8 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "Q2-CONCERN: primer parche rechazado y conservado. Luna corrige solo identidad de Tutor, validación histórica y contenido citado; segundo y último intento.",
-  "next_task_id": "Q2-CONCERN",
+  "active_work": "Q2-THREAD: fuente revisada10/10; verificación HTTP8/12. Cuatro casos no acreditaron sus precondiciones. Q2 todavía no terminada.",
+  "next_task_id": "Q2-THREAD",
   "outcomes": [
     {
       "id": "R0",
@@ -332,7 +332,7 @@
         "tracking-handoff"
       ],
       "blocker": null,
-      "next_action": "Maintain this board at each work gate; advance Q2-CONCERN without reopening historical ready work.",
+      "next_action": "Mantener el registro en cada resultado verificado. La prioridad actual es Q2-THREAD, seguida por Q2-RATIO y la lección real.",
       "completion_basis": "22/22control checks; original CLI9/9andreport15/15; scoped independent review; private GitHub exact SHA and18committed evidence files verified. Process completion only.",
       "human": {
         "title": "Organizar y conservar el seguimiento",
@@ -430,89 +430,6 @@
       }
     },
     {
-      "id": "Q2-CONCERN",
-      "title": "Bind question, delivered help and confirmed resolution",
-      "outcomes": [
-        "R4"
-      ],
-      "owner": "Luna implementation owner",
-      "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
-      "depends_on": [
-        "Q2-MATH"
-      ],
-      "status": "ACTIVE",
-      "strategy_id": "Q2-concern-origin-to-delivery-binding",
-      "resources": {
-        "required": [
-          "Existing isolated candidate and retained evidence",
-          "Remaining subscription allowance; no renewal or extra credits"
-        ],
-        "budget": {
-          "admitted": true,
-          "max_attempts": 2,
-          "max_provider_calls": 0,
-          "max_elapsed_ms": 1200000,
-          "max_cost_usd": 0,
-          "additional_credits_allowed": false
-        },
-        "used_runs": []
-      },
-      "acceptance": [
-        {
-          "id": "concern-identity",
-          "check": "Exact question origin, delivered reply/source and learner confirmation remain distinct and linked.",
-          "status": "UNVERIFIED",
-          "evidence": []
-        },
-        {
-          "id": "concern-negative",
-          "check": "All nine reviewed stopping families pass; zero false resolutions, lost chronology or acknowledgment-derived math credit.",
-          "status": "UNVERIFIED",
-          "evidence": []
-        },
-        {
-          "id": "concern-review",
-          "check": "Independent exact-source review accepts before any new actual lesson.",
-          "status": "UNVERIFIED",
-          "evidence": []
-        }
-      ],
-      "evidence": [
-        "concern-trace",
-        "concern-decision",
-        "concern-design-admission",
-        "concern-attempt1-rejected"
-      ],
-      "blocker": null,
-      "next_action": "Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.",
-      "completion_basis": null,
-      "factory_task_id": "R4-Q2-CONCERN-IDENTITY-ATTEMPT2",
-      "packet": "data/development-factory/packets/sdd-q2-concern-identity-attempt2.json",
-      "human": {
-        "title": "Vincular cada duda con la ayuda y su confirmación",
-        "outcome": "Identificar qué duda recibió respuesta y cuál sigue abierta; no cerrar todas por una sola confirmación.",
-        "area": "Motor",
-        "cause_status": "Causa identificada; corrección pendiente",
-        "symptom": "El alumno confirma una aclaración, pero quedan cuatro dudas abiertas.",
-        "cause": "La ayuda entregada y la confirmación no identifican qué duda atienden. El resolvedor no puede decidir cuál cerrar.",
-        "change": "Vincular origen de duda → ayuda realmente entregada → confirmación, conservando su identidad.",
-        "check": "Cerrar solo la duda atendida; conservar otras dudas, turnos y resultado. Nueve familias de controles y revisión antes de la lección real.",
-        "next": "Segundo y último intento: corregir tres consumidores rechazados; después revisión independiente.",
-        "scope_note": "Resolver este vínculo no demuestra buena enseñanza. Cero llamadas al modelo en esta reparación.",
-        "owner": "Luna",
-        "blocker": null
-      },
-      "repair_attempts": {
-        "issue_id": "R4-Q2-CONCERN-IDENTITY",
-        "strategy_id": "Q2-concern-origin-to-delivery-binding",
-        "failed": 1,
-        "maximum": 2,
-        "prior_attempt": "a570f872-9ab3-46eb-bf2d-354bd9e901b9",
-        "current_attempt": "2cf0e0e0-4bae-4435-be87-95e72ef8fec9",
-        "deadline": "2026-10-02T21:29:54Z"
-      }
-    },
-    {
       "id": "Q2-NORMAL",
       "title": "Prove one normal Q2 lesson",
       "outcomes": [
@@ -521,7 +438,7 @@
       "owner": "Sol lesson integration owner",
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [
-        "Q2-CONCERN",
+        "Q2-THREAD",
         "Q2-RATIO"
       ],
       "status": "WAITING",
@@ -651,7 +568,7 @@
       "owner": "Luna implementation owner",
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [
-        "Q2-CONCERN"
+        "Q2-THREAD"
       ],
       "status": "WAITING",
       "strategy_id": "Q2-RATIO",
@@ -1638,7 +1555,7 @@
         "story-binding-handoff"
       ],
       "blocker": null,
-      "next_action": "Use this single task/evidence record; proceed only with admitted Q2-CONCERN product work.",
+      "next_action": "Mantener el registro en cada resultado verificado. La prioridad actual es Q2-THREAD, seguida por Q2-RATIO y la lección real.",
       "completion_basis": "Eleven focused state/syntax checks, independent scoped review and exact GitHub recovery1b162bd. No product or browser-layout acceptance.",
       "human": {
         "title": "Vincular historias, criterios y tareas",
@@ -1723,7 +1640,7 @@
         "local-board-verification"
       ],
       "blocker": null,
-      "next_action": "Keep the local view running and update the existing project record at work gates. Next product task remains Q2-CONCERN.",
+      "next_action": "Mantener el registro en cada resultado verificado. La prioridad actual es Q2-THREAD, seguida por Q2-RATIO y la lección real.",
       "completion_basis": "Local API/isolated decision persistence and negative checks, actual browser review, independent exact-source review, and verified private GitHub recovery01861e8. Tracking capability only; product unchanged.",
       "human": {
         "title": "Abrir el proyecto en localhost y seguirlo en vivo",
@@ -1738,6 +1655,101 @@
         "owner": "Luna",
         "blocker": null,
         "scope_note": "No cambia el tutor ni califica Q2. Una autorización no ejecuta tareas automáticamente."
+      }
+    },
+    {
+      "id": "Q2-THREAD",
+      "title": "Carry question meaning through one durable state and all consumers",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
+      "depends_on": [
+        "Q2-MATH"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "Q2-durable-thread-canonical-authority",
+      "resources": {
+        "required": [
+          "Existing isolated candidate and retained evidence",
+          "Remaining subscription allowance; no renewal or extra credits"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 600000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          "thread-repair1"
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "concern-identity",
+          "check": "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "thread-final-source-review",
+            "thread-http-stopping"
+          ]
+        },
+        {
+          "id": "concern-negative",
+          "check": "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "thread-http-stopping"
+          ]
+        },
+        {
+          "id": "concern-review",
+          "check": "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved.",
+          "status": "PASS",
+          "evidence": [
+            "thread-final-source-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "concern-trace",
+        "concern-attempt1-rejected",
+        "concern-attempt2-rejected",
+        "thread-design-admission",
+        "thread-attempt1-review",
+        "thread-final-source-review",
+        "thread-http-stopping"
+      ],
+      "blocker": "Falta acreditar las precondiciones de cuatro controles HTTP; revisión del código aprobada. Diagnóstico independiente en curso.",
+      "next_action": "Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura.",
+      "completion_basis": null,
+      "factory_task_id": "R4-Q2-DURABLE-THREAD-AUTHORITY-ATTEMPT2",
+      "packet": "data/development-factory/packets/sdd-q2-durable-thread-authority-attempt2.json",
+      "human": {
+        "title": "Conservar cada duda durante toda la lección",
+        "outcome": "Student, Tutor y reapertura usan la misma pregunta, ayuda y confirmación, sin perder su identidad.",
+        "area": "Motor · continuidad y persistencia",
+        "cause_status": "Código revisado; falta completar la prueba HTTP",
+        "symptom": "Los parches anteriores podían atribuir una confirmación a otra duda o perder dudas al reabrir.",
+        "cause": "Los registros temporales se recortan; no pueden ser la autoridad de la evidencia duradera.",
+        "change": "Tres correcciones implementadas y revisadas. No más cambios de esta fuente durante la verificación.",
+        "check": "Revisión independiente10/10; HTTP8/12. No cerrar la tarea hasta acreditar las nueve familias con sus precondiciones.",
+        "next": "Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura.",
+        "owner": "Luna",
+        "blocker": "Falta acreditar las precondiciones de cuatro controles HTTP; revisión del código aprobada. Diagnóstico independiente en curso.",
+        "scope_note": "Revisión de código terminada; Q2 sigue incompleta. El fallo de configuración de una prueba no acredita un fallo del producto."
+      },
+      "repair_attempts": {
+        "issue_id": "R4-Q2-CONCERN",
+        "strategy_id": "Q2-durable-thread-canonical-authority",
+        "prior_closed_strategy_failures": 2,
+        "failed": 1,
+        "maximum": 2,
+        "current_attempt": "1794b0f0-46ac-45b0-8278-30d508e96d71",
+        "deadline": "2026-10-02T22:13:10Z"
       }
     }
   ],
@@ -5213,6 +5225,175 @@
       ],
       "blocker": "Three rejected consumer defects",
       "next_action": "Only explicit lastattempt remains; never repeat thisfailedpatch."
+    },
+    {
+      "task_id": "R4-Q2-CONCERN-IDENTITY-ATTEMPT2",
+      "tracked_task_id": "Q2-CONCERN",
+      "title": "Bind question, delivered help and confirmed resolution",
+      "requirement_ids": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Segundo rechazo de estrategia cerrada; estado y criterios originales conservados. Continuidad del mismo requisito en Q2-THREAD con dirección independiente distinta.",
+      "disposition": "CLOSED_STRATEGY_AFTER_TWO_FAILURES",
+      "depends_on": [
+        "Q2-MATH"
+      ],
+      "acceptance_criteria": [
+        "Exact question origin, delivered reply/source and learner confirmation remain distinct and linked.",
+        "All nine reviewed stopping families pass; zero false resolutions, lost chronology or acknowledgment-derived math credit.",
+        "Independent exact-source review accepts before any new actual lesson."
+      ],
+      "resources": {
+        "required": [
+          "Existing isolated candidate and retained evidence",
+          "Remaining subscription allowance; no renewal or extra credits"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          "concern-repair1",
+          "concern-repair2"
+        ]
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-attempt2-independent-review.json",
+          "sha256": "3151e0c5ae52f20fa3403f8f54557e6a0690554400eb0257a1cbac75fa070df8"
+        }
+      ],
+      "blocker": "Dos implementaciones rechazadas: Tutor/validación/contenido citado, luego pérdida de identidad al rotar eventos y rechazo de estados antiguos. Estrategia cerrada; decisión técnica independiente en curso.",
+      "next_action": "Conservar, no ejecutar ni reabrir esta estrategia.",
+      "original_tracked_record": {
+        "id": "Q2-CONCERN",
+        "title": "Bind question, delivered help and confirmed resolution",
+        "outcomes": [
+          "R4"
+        ],
+        "owner": "Luna implementation owner",
+        "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
+        "depends_on": [
+          "Q2-MATH"
+        ],
+        "status": "FAILED",
+        "strategy_id": "Q2-concern-origin-to-delivery-binding",
+        "resources": {
+          "required": [
+            "Existing isolated candidate and retained evidence",
+            "Remaining subscription allowance; no renewal or extra credits"
+          ],
+          "budget": {
+            "admitted": true,
+            "max_attempts": 2,
+            "max_provider_calls": 0,
+            "max_elapsed_ms": 1200000,
+            "max_cost_usd": 0,
+            "additional_credits_allowed": false
+          },
+          "used_runs": [
+            "concern-repair1",
+            "concern-repair2"
+          ]
+        },
+        "acceptance": [
+          {
+            "id": "concern-identity",
+            "check": "Exact question origin, delivered reply/source and learner confirmation remain distinct and linked.",
+            "status": "UNVERIFIED",
+            "evidence": []
+          },
+          {
+            "id": "concern-negative",
+            "check": "All nine reviewed stopping families pass; zero false resolutions, lost chronology or acknowledgment-derived math credit.",
+            "status": "UNVERIFIED",
+            "evidence": []
+          },
+          {
+            "id": "concern-review",
+            "check": "Independent exact-source review accepts before any new actual lesson.",
+            "status": "UNVERIFIED",
+            "evidence": []
+          }
+        ],
+        "evidence": [
+          "concern-trace",
+          "concern-decision",
+          "concern-design-admission",
+          "concern-attempt1-rejected",
+          "concern-attempt2-rejected"
+        ],
+        "blocker": "Dos implementaciones rechazadas: Tutor/validación/contenido citado, luego pérdida de identidad al rotar eventos y rechazo de estados antiguos. Estrategia cerrada; decisión técnica independiente en curso.",
+        "next_action": "Sol decide una estrategia distinta con estado duradero como autoridad. No tercer parche de la extensión fallida; conservar y restaurar baseline.",
+        "completion_basis": null,
+        "factory_task_id": "R4-Q2-CONCERN-IDENTITY-ATTEMPT2",
+        "packet": "data/development-factory/packets/sdd-q2-concern-identity-attempt2.json",
+        "human": {
+          "title": "Vincular cada duda con la ayuda y su confirmación",
+          "outcome": "Identificar qué duda recibió respuesta y cuál sigue abierta; no cerrar todas por una sola confirmación.",
+          "area": "Motor",
+          "cause_status": "Dos intentos rechazados; estrategia cerrada",
+          "symptom": "El alumno confirma una aclaración, pero quedan cuatro dudas abiertas.",
+          "cause": "La ayuda entregada y la confirmación no identifican qué duda atienden. El resolvedor no puede decidir cuál cerrar.",
+          "change": "Vincular origen de duda → ayuda realmente entregada → confirmación, conservando su identidad.",
+          "check": "Cerrar solo la duda atendida; conservar otras dudas, turnos y resultado. Nueve familias de controles y revisión antes de la lección real.",
+          "next": "Decisión técnica independiente sobre el dueño duradero del estado; sin nuevo parche hasta admitirla.",
+          "scope_note": "Resolver este vínculo no demuestra buena enseñanza. Cero llamadas al modelo en esta reparación.",
+          "owner": "Luna",
+          "blocker": "Dos implementaciones rechazadas: Tutor/validación/contenido citado, luego pérdida de identidad al rotar eventos y rechazo de estados antiguos. Estrategia cerrada; decisión técnica independiente en curso."
+        },
+        "repair_attempts": {
+          "issue_id": "R4-Q2-CONCERN-IDENTITY",
+          "strategy_id": "Q2-concern-origin-to-delivery-binding",
+          "failed": 2,
+          "maximum": 2,
+          "prior_attempt": "a570f872-9ab3-46eb-bf2d-354bd9e901b9",
+          "current_attempt": "2cf0e0e0-4bae-4435-be87-95e72ef8fec9",
+          "deadline": "2026-10-02T21:29:54Z"
+        }
+      }
+    },
+    {
+      "task_id": "R4-Q2-DURABLE-THREAD-AUTHORITY",
+      "title": "Persist question threads as canonical authority independent of rotating history/events",
+      "requirement_ids": [
+        "R4"
+      ],
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Primera implementación de la misma estrategia rechazada; cuenta1/2 conservada. Última corrección en Q2-THREAD.",
+      "disposition": "RETAINED_FAILED_ATTEMPT_NOT_RETRYABLE",
+      "owner": "Luna implementation owner",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
+        "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
+        "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 1800000,
+          "max_cost_usd": 0
+        }
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-reserved-controls.json",
+          "sha256": "3c2fdd3ecc343127ae382b584f57a8a7b80ef50bfba0355de49fd2295a28db33"
+        }
+      ],
+      "blocker": "Tres fallos de integración reproducidos; sin aceptación de producto.",
+      "next_action": "Conservar evidencia; solo intento2final de la misma estrategia autorizado."
     }
   ],
   "evidence": [
@@ -5441,19 +5622,64 @@
       "kind": "independent_ai_source_review",
       "current_use": "RETAINED_FAILURE",
       "current_use_reason": "Conservar el primer fallo y evitar repetirlo; no es progreso de producto."
+    },
+    {
+      "id": "concern-attempt2-rejected",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-attempt2-independent-review.json",
+      "sha256": "3151e0c5ae52f20fa3403f8f54557e6a0690554400eb0257a1cbac75fa070df8",
+      "scope": "IndependentsourceREJECT aftersecondimplementation; two microchecks only, fullmatrixunrun.",
+      "kind": "independent_ai_source_review",
+      "current_use": "CLOSED_STRATEGY",
+      "current_use_reason": "Segundo rechazo; cierra estrategia. No aceptación de producto."
+    },
+    {
+      "id": "thread-design-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-thread-causal-decision.json",
+      "sha256": "498d5c6743b83169bc979cbad6b7b5e13ca771a6bbb0010a099b025ff460a026",
+      "scope": "Independentdifferentstrategydecision: durablecanonicalthreads; no source/productacceptance.",
+      "kind": "independent_ai_architectural_escalation",
+      "current_use": "CURRENT_DECISION",
+      "current_use_reason": "Decisión técnica tras dos fallos; admite implementación acotada distinta."
+    },
+    {
+      "id": "thread-attempt1-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-reserved-controls.json",
+      "sha256": "3c2fdd3ecc343127ae382b584f57a8a7b80ef50bfba0355de49fd2295a28db33",
+      "scope": "Independent exactsource statecontrols:6/9PASS,3reproducedFAIL; no teaching/journey acceptance.",
+      "kind": "independent_ai_review",
+      "current_use": "RETAINED_FAILURE",
+      "current_use_reason": "Tres fallos comprobados limitan la última reparación; no se acepta este candidato."
+    },
+    {
+      "id": "thread-final-source-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-reserved-controls-attempt2.json",
+      "sha256": "9dbdeb3dc459898a12385e0a2b54e0a80f0d70010490c5261f6647e52ab4115e",
+      "scope": "Fixed exactsource: independent actualemitter/restore/debrief10/10PASS; mockedboundarydeps,not actualteaching or fullHTTPqualification.",
+      "kind": "independent_ai_review",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Resultado ejecutado de alcance explícito; no lección aprobada."
+    },
+    {
+      "id": "thread-http-stopping",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-thread-authority-attempt2-result.json",
+      "sha256": "3fb67fe83e23968af54a082bcfa7bd911dc8a3adff79ca907a16404400203d9e",
+      "scope": "FullHTTPmatrix12checks:8PASS/4invalidsetup/preconditions.27localmockcalls0external. NinefamiliesgateUNVERIFIED; cannotcountfamilies_passed12 aspasses.",
+      "kind": "deterministic_http_state_verification",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Resultado ejecutado de alcance explícito; no lección aprobada."
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "f3fb50d88029bcc72c812bbe14c71749166f4f798ce1b03289a8ae1d850a807c",
-    "event_count": 358,
-    "latest_occurred_at": "2026-10-02T21:25:48.186Z"
+    "event_count": 370,
+    "last_event_sha256": "2a57df5445216bed8f2019068aab73a94071186e6eeca5892a2f796212269244",
+    "latest_occurred_at": "2026-10-02T22:05:28.354Z"
   },
   "blockers": [
     {
       "id": "B-Q2-CONTEXT",
       "owner": "Luna implementation / Sol integration",
       "problem": "Four question origins; help and acknowledgment lack target identity; singleton resolver refuses closure.",
-      "next_action": "Bound origin→actual reply→confirmation within existing shared state; review all nine stopping families."
+      "next_action": "Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura."
     },
     {
       "id": "B-Q2-TEACH",
@@ -5511,6 +5737,35 @@
       "usage_coverage": "10/12calls;2usage-null",
       "cost_usd": null,
       "latency_ms_sum": 101167
+    },
+    {
+      "id": "concern-repair1",
+      "evidence": "concern-attempt1-rejected",
+      "tutor_calls": 0,
+      "total_tokens": 0,
+      "external_learner_calls": 0,
+      "cost_usd": 0,
+      "elapsed_ms": 835370,
+      "scope": "Product provider telemetry only; developer/agent costunknown."
+    },
+    {
+      "id": "concern-repair2",
+      "evidence": "concern-attempt2-rejected",
+      "tutor_calls": 0,
+      "total_tokens": 0,
+      "external_learner_calls": 0,
+      "cost_usd": 0,
+      "elapsed_ms": 478599,
+      "scope": "Factorywallclock throughfinalization; toolingstopped earlier. Result-filemtime 2026-10-02T21:30:08.882Z. Originalexecutionbudget exhausted; partialchecksnotacceptance; developer/agentcostunknown."
+    },
+    {
+      "id": "thread-repair1",
+      "evidence": "thread-attempt1-review",
+      "tutor_calls": 0,
+      "external_learner_calls": 0,
+      "total_tokens": 0,
+      "cost_usd": 0,
+      "scope": "Product providers only; mocksstateproof; engineeringtokens/costunknown."
     }
   ],
   "performance": [
@@ -5597,6 +5852,11 @@
       "state": "CLOSED_AFTER_TWO_FAILURES",
       "evidence": "current-checkpoint-before",
       "limits": "Original failed patches/reviews retained in the frozen former owner; do not reset attempts by renaming."
+    },
+    {
+      "id": "Q2-concern-origin-to-delivery-binding",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "evidence": "concern-attempt2-rejected"
     }
   ],
   "cycle_policy": {
@@ -5620,12 +5880,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Primer parche revisado independientemente y rechazado; fallos preservados, fuente restaurada. Ninguna lección nueva aceptada.",
-    "problems": "Cuatro dudas sin vínculo con ayuda/confirmación; ratio0→null retenido. Q2 permanece incompleta.",
-    "resources": "Reparación admitida:20min,2intentos,0llamadas de producto,$0proveedores. Coste de agentes desconocido.",
-    "performance": "Sin nuevas mediciones de producto.",
-    "decision": "Último intento de la misma estrategia, contador1/2 y límite total20min conservados. Sin rediseño de fábrica ni tercera reparación.",
-    "next_action": "Pasar nueve familias y revisión independiente antes de la lección normal."
+    "verified_progress": "Tres defectos corregidos; fuente exacta10/10 en revisión independiente. PruebaHTTP8/12; Q2 no completada.",
+    "problems": "Cuatro pruebas no acreditaron segunda duda/ayuda entregada; causa de evaluación o producto aún en diagnóstico. Ratio al reabrir sigue pendiente.",
+    "resources": "27 llamadas al proveedorHTTP local simulado,0externas,0inferencia de producto nueva. Tokens/coste de ingeniería desconocidos.",
+    "performance": "Fuente10/10; HTTP8/12. No equivalen a enseñanza útil ni sesión completa.",
+    "decision": "Retener fuente revisada; no modificarla ni cerrar Q2-THREAD hasta completar las nueve familias.",
+    "next_action": "Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura."
   },
   "user_stories": [
     {
@@ -5700,17 +5960,17 @@
       "purpose": "Continuar sin repetir aclaraciones ni perder otras dudas que siguen abiertas.",
       "acceptance": [
         {
-          "task_id": "Q2-CONCERN",
+          "task_id": "Q2-THREAD",
           "criterion_id": "concern-identity",
           "observable": "La pregunta, la ayuda realmente entregada y la confirmación del alumno conservan sus identidades y quedan vinculadas."
         },
         {
-          "task_id": "Q2-CONCERN",
+          "task_id": "Q2-THREAD",
           "criterion_id": "concern-negative",
           "observable": "Las nueve familias de controles revisadas pasan: ninguna duda se cierra por error, no se pierde su turno y confirmar una explicación no otorga crédito matemático."
         },
         {
-          "task_id": "Q2-CONCERN",
+          "task_id": "Q2-THREAD",
           "criterion_id": "concern-review",
           "observable": "La modificación exacta pasa revisión independiente antes de una nueva lección."
         },
@@ -5725,7 +5985,7 @@
         "concern-decision",
         "actual-five-turns"
       ],
-      "current_observation": "La sesión conservada sigue incompleta después de la confirmación del quinto turno. La corrección está admitida para trabajo acotado, todavía sin implementar.",
+      "current_observation": "Código final revisado10/10; ocho de doce controlesHTTP pasan. Cuatro casos carecen de precondiciones acreditadas. No hay nueva lección completada.",
       "title": "Resolver mi duda sin perder el hilo"
     },
     {
@@ -6032,7 +6292,7 @@
       ],
       "task_ids": [
         "Q2-MATH",
-        "Q2-CONCERN",
+        "Q2-THREAD",
         "Q2-RATIO",
         "Q2-NORMAL",
         "Q2-TUTOR",
@@ -6166,6 +6426,14 @@
           "actual-five-review",
           "concern-trace"
         ]
+      },
+      {
+        "title": "Continuidad de dudas: corrección revisada",
+        "detail": "Código10/10 en revisión independiente; prueba HTTP8/12. Faltan cuatro casos antes de la lección real.",
+        "evidence_ids": [
+          "thread-final-source-review",
+          "thread-http-stopping"
+        ]
       }
     ],
     "decisions": [
@@ -6260,7 +6528,7 @@
     ],
     "resources": {
       "budget": "Solo la suscripción restante. Sin créditos adicionales ni llamadas de pago autorizadas.",
-      "measured": "Última sesión real:5llamadas Tutor y18.608tokens reportados. Este tablero no llama a modelos.",
+      "measured": "Última lección real:5llamadas Tutor/18.608tokens. Verificación actual:27peticiones a proveedorHTTP simulado local;0nuevas llamadas de producto o externas.",
       "unknown": "Consumo total de desarrollo, coste monetario y tiempo de respuesta actual: desconocidos."
     }
   }

@@ -1,0 +1,80 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-DURABLE-THREAD-AUTHORITY",
+    "title": "Persist question threads as canonical authority independent of rotating history/events",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
+      "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
+      "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/turn-bundle.js",
+      "server.js"
+    ],
+    "allowed_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/turn-bundle.js",
+      "server.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-bounded-worker"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "retained synthetic evidence and source only; no provider calls or live student mutation",
+      "max_attempts": 2,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 1800000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Exact bounded source proposal plus retained/unseen nine-family stopping matrix",
+      "Independent consequential source review; no actual lesson acceptance inferred"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-durable-thread-authority-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer",
+        "astra-read-only-fallback"
+      ]
+    },
+    "failure_action": "Two failedrepairs close this materiallydifferent durable-authority strategy across tasknames. Preserve source/evidence and escalate independently;never retryclosedv1extension or abandonrelease.",
+    "resume_point": "Independent decision q2-durable-thread-causal-decision.json; baseline4b intact. Commit acceptedturn into privatecanonical thread beforepersistence; no reconstructing semantics fromrotatingbuffers. Fullninecases+reservedchecks beforeinference. Rootadmitted30min,0productcalls/$0providers,max2repairs."
+  }
+}

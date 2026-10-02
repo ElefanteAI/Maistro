@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-02T20:54:15.297Z; live local project board verified. Q2 remains incomplete.
+> **Updated:** 2026-10-02T22:19:09.312Z; tablero reconciliado con fuente revisada10/10 y HTTP8/12; Q2 permanece incompleta.
 
 ## Delivery contract
 
@@ -17,7 +17,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:a569efdfc85c77786a076741888223f483de202d459ebda3a0e1a60ae876f2fb -->
+<!-- project-control-sha256:6a45927198fae49920b137562a5fda133af27f3758616bae4d7c3e1a3da3279d -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,8 +25,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7c4561fd / runtime 4b4810ec; recovery 8c39a55c.
-**Active work:** Q2-CONCERN: primer parche rechazado y conservado. Luna corrige solo identidad de Tutor, validación histórica y contenido citado; segundo y último intento.
-**Next:** Q2-CONCERN (Luna implementation owner) — Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.
+**Active work:** Q2-THREAD: fuente revisada10/10; verificación HTTP8/12. Cuatro casos no acreditaron sus precondiciones. Q2 todavía no terminada.
+**Next:** Q2-THREAD (Luna implementation owner) — Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura.
 
 ## Release milestone map
 
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-CONTEXT / Luna implementation / Sol integration:** Four question origins; help and acknowledgment lack target identity; singleton resolver refuses closure. Next: Bound origin→actual reply→confirmation within existing shared state; review all nine stopping families.
+- **B-Q2-CONTEXT / Luna implementation / Sol integration:** Four question origins; help and acknowledgment lack target identity; singleton resolver refuses closure. Next: Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura.
 - **B-Q2-TEACH / Luna teaching evaluation / Sol integration:** Retained normal and novice teaching still fail; current competentT1–T4 passes only its scope. Next: Prove normal Q2 after the shared-state correction, then independent variations.
 - **B-REPORT / Luna implementation:** Actual restart changes tutor_question_ratio0→null. Next: Fix only the observed restore defect before completed-session qualification.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
@@ -79,12 +79,11 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 | Task | Outcome | Owner | Dependency | Status | Next action |
 |---|---|---|---|---|---|
-| TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Maintain this board at each work gate; advance Q2-CONCERN without reopening historical ready work. |
+| TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Mantener el registro en cada resultado verificado. La prioridad actual es Q2-THREAD, seguida por Q2-RATIO y la lección real. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Reuse accepted evidence unless its source or dependencies change. |
-| Q2-CONCERN | R4 | Luna implementation owner | Q2-MATH | ACTIVE | Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review. |
-| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONCERN, Q2-RATIO | WAITING | Run one admitted normal lesson with the fixed tutor/settings; inspect every actual Student turn and same-session Tutor. |
+| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-THREAD, Q2-RATIO | WAITING | Run one admitted normal lesson with the fixed tutor/settings; inspect every actual Student turn and same-session Tutor. |
 | Q2-PERSONAS | R4 | Luna evaluation owner | Q2-NORMAL | WAITING | Use retained normal/novice failures for diagnosis and new independent variations for transfer. |
-| Q2-RATIO | R4 | Luna implementation owner | Q2-CONCERN | WAITING | After concern binding, correct only the proved 0→null restoration defect. |
+| Q2-RATIO | R4 | Luna implementation owner | Q2-THREAD | WAITING | After concern binding, correct only the proved 0→null restoration defect. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | WAITING | Inspect native Student/Tutor screens and the authenticated same-session export. |
 | Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | WAITING | Capture actual before/after screens and full export comparison; independently review completed-session fidelity. |
 | TRANSFER | R3, R4 | Luna implementation owner | Q2-PERSONAS, Q2-REOPEN, Q2-RELIABILITY, EVAL-NOISE | WAITING | Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration. |
@@ -99,32 +98,33 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | WIN-ARM64 | R6 | Release validation owner | WIN-SIGN | BLOCKED | Acquire a native pristine ARM64 environment when artifacts are ready; record exact artifact/machine proof. |
 | DELIVERY | R7 | Sol release integration owner | WIN-X64, WIN-ARM64 | WAITING | Prepare the concrete package, verify its downloads/instructions, and obtain any missing external publication authority. |
 | Q2-RELIABILITY | R4 | Sol integration owner; Luna measures retained run telemetry | Q2-NORMAL, Q2-PERSONAS | WAITING | Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations. |
-| TRACKING-STORIES | R1 | Sol integration owner | TRACKING | VERIFIED | Use this single task/evidence record; proceed only with admitted Q2-CONCERN product work. |
-| BOARD-LOCAL | R1 | Luna implementation owner | TRACKING-STORIES | VERIFIED | Keep the local view running and update the existing project record at work gates. Next product task remains Q2-CONCERN. |
+| TRACKING-STORIES | R1 | Sol integration owner | TRACKING | VERIFIED | Mantener el registro en cada resultado verificado. La prioridad actual es Q2-THREAD, seguida por Q2-RATIO y la lección real. |
+| BOARD-LOCAL | R1 | Luna implementation owner | TRACKING-STORIES | VERIFIED | Mantener el registro en cada resultado verificado. La prioridad actual es Q2-THREAD, seguida por Q2-RATIO y la lección real. |
+| Q2-THREAD | R4 | Luna implementation owner | Q2-MATH | ACTIVE | Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Primer parche revisado independientemente y rechazado; fallos preservados, fuente restaurada. Ninguna lección nueva aceptada.
-- **Problems:** Cuatro dudas sin vínculo con ayuda/confirmación; ratio0→null retenido. Q2 permanece incompleta.
-- **Resources:** Reparación admitida:20min,2intentos,0llamadas de producto,$0proveedores. Coste de agentes desconocido.
-- **Performance:** Sin nuevas mediciones de producto.
-- **Decision:** Último intento de la misma estrategia, contador1/2 y límite total20min conservados. Sin rediseño de fábrica ni tercera reparación.
-- **Next action:** Pasar nueve familias y revisión independiente antes de la lección normal.
+- **Verified progress:** Tres defectos corregidos; fuente exacta10/10 en revisión independiente. PruebaHTTP8/12; Q2 no completada.
+- **Problems:** Cuatro pruebas no acreditaron segunda duda/ayuda entregada; causa de evaluación o producto aún en diagnóstico. Ratio al reabrir sigue pendiente.
+- **Resources:** 27 llamadas al proveedorHTTP local simulado,0externas,0inferencia de producto nueva. Tokens/coste de ingeniería desconocidos.
+- **Performance:** Fuente10/10; HTTP8/12. No equivalen a enseñanza útil ni sesión completa.
+- **Decision:** Retener fuente revisada; no modificarla ni cerrar Q2-THREAD hasta completar las nueve familias.
+- **Next action:** Verificar las cuatro pruebas que no acreditaron sus precondiciones; fuente congelada. Después Q2-RATIO y una lección real Student/Tutor/reinicio/reapertura.
 
-**History:** 68 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 70 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-CONCERN / factory R4-Q2-CONCERN-IDENTITY-ATTEMPT2. Luna is running the second and last repair. The first attempt was independently rejected; source restored and failed evidence retained. Sol integrates; GPT-6.1 Sol reviews consequential evidence, Astra read-only fallback only if unavailable.
+- **Task:** Q2-THREAD / source finalreview10/10PASS; fullHTTPmatrix8/12checksPASS,4preconditions notestablished; whole ninefamiliesgateUNVERIFIED. Productsourcefrozen forverification; nofurtherpatch. Luna owns implementation; GPT-6.1Sol diagnoses evaluator setup againstunchangedbaseline. Then Q2-RATIO and actualnormalStudent/Tutor/restart/reopen.
 - **Baseline:** Exact tested product source7c4561fd811d5d55d90ce9aa49d651251266b1b3; product-evidence recovery8c39a55ce6d1d118be24aebe9038d0c0b27b47a0; runtime4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48. Active isolated checkout .q2-usability-diagnostic / codex/q2-usability-diagnostic. Canonical2679 checkout has624 preserved dirty entries and is not this candidate. Installed Maestro is a separate unchanged snapshot.
 - **Evidence:** Structured evidence IDs actual-five-turns/review, actual-reopen/review, math-review-1/2, concern-trace/decision and frozen-b4-150 point to exact retained files/hashes. Latest actual5turns preserve current correct result, original turn4/date17:03:34.565Z/proof324a19b9 and four progress labels. The session remains incomplete afterT5 acknowledgment; restart changes one derived ratio0→null.
-- **Decisions:** First concern patch rejected for cross-question Tutor confirmation, unproved restored receipts and quoted/planned unknown blocking. Same strategy has one failed repair; one remains before2026-10-02T21:29:54Z. Mathematical corrections retained after scoped independent review. Solve existing question→delivered support→confirmation identity; no bulk or latest-only clearing, keyword mastery, question-ID patch, new numeric fields or closed prompt strategy retry. The exact guard failure is reconstructed from the actual saved state, not captured live telemetry. Source proposal plus9stopping families and independent review precede actual observation.
+- **Decisions:** Two failed concern-identity extension repairs are closed and retained; baseline restored before this separate admission. Durable private threads own origin, accepted final delivery and confirmation; Tutor/events/pending are projections. Restore cannot depend on event120/history30 buffers. Legacy migration preserves facts and unknowns without retrospective links. Nine stopping families and independent frozen-source review precede actual Q2.
 - **Blockers:** Current closure and retained normal/novice teaching failures; ratio restoration; missing human pedagogical calibration labels. Later signing/pristine x64/nativeARM64/distribution dependencies are tracked with their access owners. They do not stop current independent product work.
-- **Resources:** Latest actual5Tutor calls/18608reportedtokens;0externallearnercalls/0retries. No new product inference during tracking. Whole-project/Codex/worker cost and missing telemetry remain unknown. Account26%used is shared allowance, not project cost. No renewal/additional credits.
-- **Next action:** Select Q2-CONCERN through the existing control, make one bounded shared-state correction with exact source/turn identity, pass the reviewed stopping matrix and independent source review, then prove one normal actual Student/Tutor/save/restart/reopen. No96 run, persona expansion or new architecture before its prerequisites.
+- **Resources:** Latest actual5Tutor calls/18608reportedtokens;0externallearnercalls/0retries. No new product inference during tracking. Whole-project/Codex/worker cost and missing telemetry remain unknown. Latest account snapshot0%used is shared allowance, not project cost. No renewal/additional credits.
+- **Next action:** Finish final Q2-THREAD correction, pass exactsource independent review and fullstoppingmatrix, then Q2-RATIO and one normal actual Student/Tutor/save/restart/reopen. No96 run, persona expansion or new architecture before its prerequisites.
 - **Invalidation:** Changed dependencies/runtime/model/cartridge/rubric or contradictory observations invalidate only affected proof. Historical b4/150 remains valid for b4, not current4b. A renamed task does not reset an issue/strategy’s two-failed-repair count. No rerun of unchanged accepted proof.
 
 ## Evidence retention and conflict resolution

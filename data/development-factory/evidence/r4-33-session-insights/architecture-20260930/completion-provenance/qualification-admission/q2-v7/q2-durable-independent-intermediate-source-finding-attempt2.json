@@ -1,0 +1,25 @@
+{
+  "schema": "q2-durable-independent-intermediate-source-finding-v1",
+  "attempt": 2,
+  "scope": "Source observation before final freeze; no execution result for these intermediate hashes is claimed.",
+  "intermediate_source_hashes": {
+    "lib/session-analytics.js": "ad4ec7b6950df481e5e4da295adc0f043a8d6e15e1965cbf8f28a32046eceb21",
+    "lib/session-orchestrator.js": "2b12f2e12ecdf4124458fc339528a7b1bc958cfad29de6267c56510b6b8e5438",
+    "lib/turn-bundle.js": "4fe2978d03788cefbe424a10baeba930b2e53d1151c2e0a72db4e387197b46b4",
+    "server.js": "6c9aa278ff3f95e290ee5e8008de86b72ff8971b09b26193e6740c30597c52ca"
+  },
+  "finding": {
+    "path": "lib/session-analytics.js",
+    "predicate": "delivery.turn > originTurn",
+    "producer": "commitQuestionThreadTurn records origin.turn and delivery.turn in the same learner turn",
+    "consequence": "The intermediate restore predicate rejected legitimately generated same-turn deliveries.",
+    "classification": "source defect observed and reported before final verification; corrected within ongoing attempt2"
+  },
+  "final_source_hashes": {
+    "lib/session-analytics.js": "9baa0a686e9f8887e02638a280ea4dce769eb148938964d087c1f8a3afa121aa",
+    "lib/session-orchestrator.js": "4db891ed0e53192d2eb2707dff13c04bf722820bce9e7fbc5c8e009a0586bfe2"
+  },
+  "final_execution_evidence": "q2-durable-independent-reserved-controls-attempt2.json",
+  "final_execution_evidence_sha256": "9dbdeb3dc459898a12385e0a2b54e0a80f0d70010490c5261f6647e52ab4115e",
+  "provider_calls": 0
+}

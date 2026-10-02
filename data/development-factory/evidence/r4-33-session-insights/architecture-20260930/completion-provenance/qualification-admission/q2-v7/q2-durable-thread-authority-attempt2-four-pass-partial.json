@@ -1,0 +1,888 @@
+{
+  "requirement_id": "R4-Q2-DURABLE-THREAD-AUTHORITY",
+  "attempt": 2,
+  "tests": [
+    {
+      "family": "two_origins_one_bound_ack",
+      "session": "bound-two",
+      "pass": true,
+      "details": {
+        "threadCount": 2,
+        "firstConfirmation": {
+          "turn": 2,
+          "basis": "explicit_learner_confirmation",
+          "delivery_turn": 1
+        },
+        "secondConfirmation": null,
+        "pending": true
+      }
+    },
+    {
+      "family": "generic_ack_multiple_unbound",
+      "session": "unbound-multi",
+      "pass": true,
+      "details": {
+        "confirmations": 0,
+        "pending": true
+      }
+    },
+    {
+      "family": "answer_delivery_without_ack",
+      "session": "delivery-no-ack",
+      "pass": true,
+      "details": {
+        "deliveries": 1,
+        "pending": true
+      }
+    },
+    {
+      "family": "unrelated_help",
+      "session": "unrelated-help",
+      "pass": true,
+      "details": {
+        "deliveries": 0,
+        "target": null
+      }
+    }
+  ],
+  "external_provider_calls": 0,
+  "fake_local_provider_calls": 0,
+  "chat_observations": [
+    {
+      "session": "bound-two",
+      "message": "I am unsure why the two terms can be combined.",
+      "status": 200,
+      "response": {
+        "response": "Let us examine the question you raised and connect it to the example.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "bound-two",
+      "message": "That answers my question, thanks.",
+      "status": 200,
+      "response": {
+        "response": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "bound-two",
+      "message": "I am unsure how the signs work.",
+      "status": 200,
+      "response": {
+        "response": "Let's work through this step together: **Expands first square**.\n\nSquaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\n\nNow, using that information — what value or expression can you write?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "unbound-multi",
+      "message": "That answers my question, thanks.",
+      "status": 200,
+      "response": {
+        "response": "I do not have further verified support to offer for \"Expands first square\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "delivery-no-ack",
+      "message": "I am confused about the example.",
+      "status": 200,
+      "response": {
+        "response": "Let us examine the question you raised and connect it to the example.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "unrelated-help",
+      "message": "I expanded the next expression.",
+      "status": 200,
+      "response": {
+        "response": "I do not have further verified support to offer for \"Expands first square\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "new-doubt",
+      "message": "I am unsure about the first step.",
+      "status": 200,
+      "response": {
+        "response": "Let us examine the question you raised and connect it to the example.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "session": "new-doubt",
+      "message": "I still doubt the other step.",
+      "status": 200,
+      "response": {
+        "response": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    }
+  ],
+  "private_state_observations": [
+    {
+      "session": "bound-two",
+      "analytics_turns": {
+        "student": 1,
+        "productive": 0,
+        "idle": 1,
+        "idle_ratio": 1,
+        "current_idle_streak": 1,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure why the two terms can be combined."
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "Let us examine the question you raised and connect it to the example.",
+              "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+            }
+          ],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": "learner.open_concern:1",
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "Let us examine the question you raised and connect it to the example.",
+          "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I am unsure why the two terms can be combined.",
+          "turn": 1
+        },
+        {
+          "role": "assistant",
+          "content": "Let us examine the question you raised and connect it to the example.",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Let us examine the question you raised and connect it to the example."
+          }
+        }
+      ]
+    },
+    {
+      "session": "bound-two",
+      "analytics_turns": {
+        "student": 2,
+        "productive": 1,
+        "idle": 1,
+        "idle_ratio": 0.5,
+        "current_idle_streak": 0,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": false,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure why the two terms can be combined."
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "Let us examine the question you raised and connect it to the example.",
+              "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+            }
+          ],
+          "confirmation": {
+            "turn": 2,
+            "basis": "explicit_learner_confirmation",
+            "delivery_turn": 1
+          },
+          "legacy_resolution": null
+        }
+      ],
+      "target": null,
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "Let us examine the question you raised and connect it to the example.",
+          "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "I am unsure why the two terms can be combined.",
+          "turn": 1
+        },
+        {
+          "role": "assistant",
+          "content": "Let us examine the question you raised and connect it to the example.",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Let us examine the question you raised and connect it to the example."
+          }
+        },
+        {
+          "role": "user",
+          "content": "That answers my question, thanks.",
+          "turn": 2
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+          }
+        }
+      ]
+    },
+    {
+      "session": "bound-two",
+      "analytics_turns": {
+        "student": 3,
+        "productive": 1,
+        "idle": 2,
+        "idle_ratio": 0.667,
+        "current_idle_streak": 1,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure why the two terms can be combined."
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "Let us examine the question you raised and connect it to the example.",
+              "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+            }
+          ],
+          "confirmation": {
+            "turn": 2,
+            "basis": "explicit_learner_confirmation",
+            "delivery_turn": 1
+          },
+          "legacy_resolution": null
+        },
+        {
+          "thread_id": "learner.open_concern:3",
+          "origin": {
+            "turn": 3,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure how the signs work."
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": null,
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "Let us examine the question you raised and connect it to the example.",
+          "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "That answers my question, thanks.",
+          "turn": 2
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "I am unsure how the signs work.",
+          "turn": 3
+        },
+        {
+          "role": "assistant",
+          "content": "Let's work through this step together: **Expands first square**.\n\nSquaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\n\nNow, using that information — what value or expression can you write?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Now, using that information — what value or expression can you write?"
+          }
+        }
+      ]
+    },
+    {
+      "session": "bound-two",
+      "analytics_turns": {
+        "student": 3,
+        "productive": 1,
+        "idle": 2,
+        "idle_ratio": 0.667,
+        "current_idle_streak": 1,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure why the two terms can be combined."
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": null
+        },
+        {
+          "thread_id": "learner.open_concern:3",
+          "origin": {
+            "turn": 3,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure how the signs work."
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": null,
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "Let us examine the question you raised and connect it to the example.",
+          "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "That answers my question, thanks.",
+          "turn": 2
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "I am unsure how the signs work.",
+          "turn": 3
+        },
+        {
+          "role": "assistant",
+          "content": "Let's work through this step together: **Expands first square**.\n\nSquaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\n\nNow, using that information — what value or expression can you write?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Now, using that information — what value or expression can you write?"
+          }
+        }
+      ]
+    },
+    {
+      "session": "unbound-multi",
+      "analytics_turns": {
+        "student": 4,
+        "productive": 2,
+        "idle": 2,
+        "idle_ratio": 0.5,
+        "current_idle_streak": 0,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure why the two terms can be combined."
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": null
+        },
+        {
+          "thread_id": "learner.open_concern:3",
+          "origin": {
+            "turn": 3,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure how the signs work."
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": null,
+      "deliveries": [],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "I am unsure how the signs work.",
+          "turn": 3
+        },
+        {
+          "role": "assistant",
+          "content": "Let's work through this step together: **Expands first square**.\n\nSquaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\n\nNow, using that information — what value or expression can you write?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Now, using that information — what value or expression can you write?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "That answers my question, thanks.",
+          "turn": 4
+        },
+        {
+          "role": "assistant",
+          "content": "I do not have further verified support to offer for \"Expands first square\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Next action: which rule do you want to apply here?"
+          }
+        }
+      ]
+    },
+    {
+      "session": "delivery-no-ack",
+      "analytics_turns": {
+        "student": 1,
+        "productive": 0,
+        "idle": 1,
+        "idle_ratio": 1,
+        "current_idle_streak": 1,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am confused about the example."
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "Let us examine the question you raised and connect it to the example.",
+              "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+            }
+          ],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": "learner.open_concern:1",
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "Let us examine the question you raised and connect it to the example.",
+          "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "assistant",
+          "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+        },
+        {
+          "role": "user",
+          "content": "I am confused about the example.",
+          "turn": 1
+        },
+        {
+          "role": "assistant",
+          "content": "Let us examine the question you raised and connect it to the example.",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Let us examine the question you raised and connect it to the example."
+          }
+        }
+      ]
+    },
+    {
+      "session": "unrelated-help",
+      "analytics_turns": {
+        "student": 4,
+        "productive": 2,
+        "idle": 2,
+        "idle_ratio": 0.5,
+        "current_idle_streak": 0,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "Older concern"
+          },
+          "deliveries": [],
+          "confirmation": null
+        }
+      ],
+      "target": null,
+      "deliveries": [],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "I am unsure how the signs work.",
+          "turn": 3
+        },
+        {
+          "role": "assistant",
+          "content": "Let's work through this step together: **Expands first square**.\n\nSquaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\n\nNow, using that information — what value or expression can you write?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Now, using that information — what value or expression can you write?"
+          }
+        },
+        {
+          "role": "user",
+          "content": "I expanded the next expression.",
+          "turn": 4
+        },
+        {
+          "role": "assistant",
+          "content": "I do not have further verified support to offer for \"Expands first square\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Next action: which rule do you want to apply here?"
+          }
+        }
+      ]
+    },
+    {
+      "session": "new-doubt",
+      "analytics_turns": {
+        "student": 2,
+        "productive": 1,
+        "idle": 1,
+        "idle_ratio": 0.5,
+        "current_idle_streak": 0,
+        "max_idle_streak": 1,
+        "turns_per_lit_concept": null
+      },
+      "open_concern_pending": true,
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I am unsure about the first step."
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "Let us examine the question you raised and connect it to the example.",
+              "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+            }
+          ],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "target": "learner.open_concern:1",
+      "deliveries": [
+        {
+          "turn": 1,
+          "source_id": "completion.open_concern.tutor",
+          "final_text": "Let us examine the question you raised and connect it to the example.",
+          "content_sha256": "ef95c94e1dfba98e5db46b4a79cbead83fa580b766692bb5c057e9c80e81a1d2"
+        }
+      ],
+      "recent_history": [
+        {
+          "role": "user",
+          "content": "I am unsure about the first step.",
+          "turn": 1
+        },
+        {
+          "role": "assistant",
+          "content": "Let us examine the question you raised and connect it to the example.",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Let us examine the question you raised and connect it to the example."
+          }
+        },
+        {
+          "role": "user",
+          "content": "I still doubt the other step.",
+          "turn": 2
+        },
+        {
+          "role": "assistant",
+          "content": "A square is a repeated product of the whole bracket. Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?",
+          "teachingTask": {
+            "conceptId": "expands_first_square",
+            "kind": "unverified",
+            "scope": "unverified",
+            "question": "Write (4x − 1)(4x − 1) and distribute its terms; what expression do you obtain?"
+          }
+        }
+      ]
+    }
+  ],
+  "failure": {
+    "stage": "family1.snapshot2",
+    "name": "AssertionError",
+    "message": "new_doubt_or_provider_failure_new_doubt: {\"threads\":1,\"target\":\"learner.open_concern:1\"}",
+    "logs": "  sec3: 20 cartridges\n  sec4: 27 cartridges\nLoaded 47 cartridges total\nMAESTRO running on http://localhost:56920\n"
+  },
+  "shutdown": {
+    "pid": 20432,
+    "exit_code": null,
+    "signal": "SIGTERM",
+    "still_running": false
+  },
+  "server_stopped": true,
+  "source_sha256": {
+    "lib/session-analytics.js": "9baa0a686e9f8887e02638a280ea4dce769eb148938964d087c1f8a3afa121aa",
+    "lib/session-orchestrator.js": "4db891ed0e53192d2eb2707dff13c04bf722820bce9e7fbc5c8e009a0586bfe2",
+    "lib/turn-bundle.js": "4fe2978d03788cefbe424a10baeba930b2e53d1151c2e0a72db4e387197b46b4",
+    "server.js": "6c9aa278ff3f95e290ee5e8008de86b72ff8971b09b26193e6740c30597c52ca"
+  }
+}

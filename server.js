@@ -45,7 +45,7 @@ import {
   recordMisconceptionInsight,
   recordScaffoldInsight,
   recordSessionTurn,
-  restoreLearnerQuestionLifecycle,
+  restoreQuestionThreads,
 } from './lib/session-analytics.js';
 import {
   isEngagementAffordance,
@@ -962,7 +962,7 @@ async function resumeSessionFromSnapshot(sessionId, cartridgeId) {
   session.solutionCompletion = snapshot.solution_completion || null;
   session.solutionCompletionProvenance = snapshot.solution_completion?.provenance || null;
   session.openConcernPending = snapshot.open_concern_pending === true;
-  restoreLearnerQuestionLifecycle(session, resumeState.learnerQuestionLifecycle);
+  restoreQuestionThreads(session, resumeState.questionThreads, resumeState.learnerQuestionLifecycle);
   if (!acceptedSolutionCompletion(cartridgeCache.get(cartridgeId), session)) session.solutionCompletion = null;
   session.insightSnapshotStatus = isLessonComplete(cartridgeCache.get(cartridgeId), session) ? 'saved' : 'in_progress';
   return session;
@@ -1066,7 +1066,7 @@ async function persistSessionInsightSnapshot(session, cart, locale, sessionId, c
   snapshot.resume_state = {
     history: Array.isArray(session.history) ? session.history : [],
     pendingConceptEvidence: ensurePendingConceptEvidence(session),
-    ...(session.learnerQuestionLifecycle ? { learnerQuestionLifecycle: session.learnerQuestionLifecycle } : {}),
+    questionThreads: session.questionThreads,
   };
   try {
     const filePath = await writeInsightSnapshot(snapshot);
@@ -2645,6 +2645,7 @@ app.post('/api/chat', async (req, res) => {
       cart,
       session,
       message,
+      turnRequestId: randomBytes(16).toString('hex'),
       locale,
       sessionId: session_id,
       cartridgeId: cartridge_id,
