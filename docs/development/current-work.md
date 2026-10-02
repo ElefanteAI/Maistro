@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-02T20:17:08.858Z; user stories and evidence applicability reconciled. Q2 remains incomplete.
+> **Updated:** 2026-10-02T20:54:15.297Z; live local project board verified. Q2 remains incomplete.
 
 ## Delivery contract
 
@@ -17,7 +17,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:111ebdb8ecfd3c2b4e700bb13c9e0fa631536d97df88e987d217891b0761ba24 -->
+<!-- project-control-sha256:e3efcc7d369e57134169678fad570820de62552327d9da8d213f85eed0aca512 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,7 +25,7 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7c4561fd / runtime 4b4810ec; recovery 8c39a55c.
-**Active work:** Local board running on127.0.0.1:4317; final browser, decision and independent review in progress. Product worker not running.
+**Active work:** Local project board available at127.0.0.1:4317. No product worker is running; Q2-CONCERN remains next.
 **Next:** Q2-CONCERN (Luna implementation owner) — Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.
 
 ## Release milestone map
@@ -100,16 +100,16 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | DELIVERY | R7 | Sol release integration owner | WIN-X64, WIN-ARM64 | WAITING | Prepare the concrete package, verify its downloads/instructions, and obtain any missing external publication authority. |
 | Q2-RELIABILITY | R4 | Sol integration owner; Luna measures retained run telemetry | Q2-NORMAL, Q2-PERSONAS | WAITING | Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations. |
 | TRACKING-STORIES | R1 | Sol integration owner | TRACKING | VERIFIED | Use this single task/evidence record; proceed only with admitted Q2-CONCERN product work. |
-| BOARD-LOCAL | R1 | Luna implementation owner | TRACKING-STORIES | ACTIVE | Save and verify exact GitHub recovery, then mark this local tracking task complete. |
+| BOARD-LOCAL | R1 | Luna implementation owner | TRACKING-STORIES | VERIFIED | Keep the local view running and update the existing project record at work gates. Next product task remains Q2-CONCERN. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Local board running with Spanish stories/task/architecture views; fixture decision persistence and negative checks passed; actual browser and independent source review passed. Q2 product unchanged.
-- **Problems:** Local tracking recovery handoff pending. Q2 product concern binding, teaching and completed-session fidelity remain pending.
+- **Verified progress:** Live local project board verified and exact implementation saved to private GitHub01861e8. Existing Q2 product corrections/evidence preserved; no new lesson or release acceptance.
+- **Problems:** Q2 concern binding, sufficient teaching and completed-session fidelity remain pending. Later expert and Windows access dependencies remain scoped.
 - **Resources:** Zero new Tutor or learner provider calls. Development model tokens and monetary cost unknown.
 - **Performance:** Current product measurements unchanged. Local board function and readability under review, not product performance.
-- **Decision:** Reuse one project record; make scope, cause, acceptance and human decisions visible without automatic execution.
-- **Next action:** Finish independent and visible review of local view, save exact GitHub recovery, retain Q2-CONCERN as next product task.
+- **Decision:** Retain the verified local view of the single project record. Human decisions are recorded against reviewed scope, never execution or technical acceptance.
+- **Next action:** Q2-CONCERN: the next admitted product task remains linking question, delivered help and confirmation.
 
 **History:** 67 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.

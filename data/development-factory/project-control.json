@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T20:51:35.108Z",
+  "updated_at": "2026-10-02T20:54:15.297Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,7 +18,7 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "Local board running on127.0.0.1:4317; final browser, decision and independent review in progress. Product worker not running.",
+  "active_work": "Local project board available at127.0.0.1:4317. No product worker is running; Q2-CONCERN remains next.",
   "next_task_id": "Q2-CONCERN",
   "outcomes": [
     {
@@ -1655,7 +1655,7 @@
       "depends_on": [
         "TRACKING-STORIES"
       ],
-      "status": "ACTIVE",
+      "status": "VERIFIED",
       "strategy_id": "existing-project-local-live-view",
       "resources": {
         "required": [
@@ -1702,7 +1702,7 @@
         {
           "id": "local-visible",
           "check": "Actual browser review confirms readable navigation and task details; server restart retains recorded fixture decisions; independent review and GitHub recovery retained.",
-          "status": "UNVERIFIED",
+          "status": "PASS",
           "evidence": [
             "local-board-verification"
           ]
@@ -1712,18 +1712,18 @@
         "local-board-verification"
       ],
       "blocker": null,
-      "next_action": "Save and verify exact GitHub recovery, then mark this local tracking task complete.",
-      "completion_basis": null,
+      "next_action": "Keep the local view running and update the existing project record at work gates. Next product task remains Q2-CONCERN.",
+      "completion_basis": "Local API/isolated decision persistence and negative checks, actual browser review, independent exact-source review, and verified private GitHub recovery01861e8. Tracking capability only; product unchanged.",
       "human": {
         "title": "Abrir el proyecto en localhost y seguirlo en vivo",
         "outcome": "Entender el estado, revisar una tarea y registrar decisiones desde un sitio local.",
         "area": "Seguimiento",
-        "cause_status": "Comprobaciones aprobadas; guardando recuperación",
+        "cause_status": "Comprobado",
         "symptom": "El tablero estático no permite seguir cambios ni registrar decisiones humanas.",
         "cause": "Falta una vista local conectada al registro único del proyecto.",
         "change": "Vista local que lee el mismo registro y guarda decisiones separadas de la aceptación técnica.",
         "check": "Cambios visibles, decisiones persistentes, rechazo de datos antiguos y revisión en navegador.",
-        "next": "Guardar y verificar el punto de recuperación en GitHub.",
+        "next": "Usar el tablero y avanzar la tarea de Q2 admitida.",
         "owner": "Luna",
         "blocker": null,
         "scope_note": "No cambia el tutor ni califica Q2. Una autorización no ejecuta tareas automáticamente."
@@ -5362,7 +5362,7 @@
     {
       "id": "local-board-verification",
       "path": "data/development-factory/evidence/sdd-project-control/local-board-verification.json",
-      "sha256": "091bcdfd6b1e578a06727c82aa1d334ad7556e5ed27327e7a2722e7e078b4e31",
+      "sha256": "eed6322bf7cea1732013af09090ea99fc8863385a6fbfbe55bb7c904ec767245",
       "scope": "Local board API/fixture, actual browser and independent source review; no Maestro product acceptance.",
       "current_use": "CURRENT_TRACKING",
       "current_use_reason": "Comprueba la vista local y el registro de decisiones; no acredita enseñanza ni entrega."
@@ -5545,12 +5545,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Local board running with Spanish stories/task/architecture views; fixture decision persistence and negative checks passed; actual browser and independent source review passed. Q2 product unchanged.",
-    "problems": "Local tracking recovery handoff pending. Q2 product concern binding, teaching and completed-session fidelity remain pending.",
+    "verified_progress": "Live local project board verified and exact implementation saved to private GitHub01861e8. Existing Q2 product corrections/evidence preserved; no new lesson or release acceptance.",
+    "problems": "Q2 concern binding, sufficient teaching and completed-session fidelity remain pending. Later expert and Windows access dependencies remain scoped.",
     "resources": "Zero new Tutor or learner provider calls. Development model tokens and monetary cost unknown.",
     "performance": "Current product measurements unchanged. Local board function and readability under review, not product performance.",
-    "decision": "Reuse one project record; make scope, cause, acceptance and human decisions visible without automatic execution.",
-    "next_action": "Finish independent and visible review of local view, save exact GitHub recovery, retain Q2-CONCERN as next product task."
+    "decision": "Retain the verified local view of the single project record. Human decisions are recorded against reviewed scope, never execution or technical acceptance.",
+    "next_action": "Q2-CONCERN: the next admitted product task remains linking question, delivered help and confirmation."
   },
   "user_stories": [
     {
