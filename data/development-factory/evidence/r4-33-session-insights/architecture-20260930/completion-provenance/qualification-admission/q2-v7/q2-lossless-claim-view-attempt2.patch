@@ -1,0 +1,369 @@
+diff --git a/lib/learner-math-assessment.js b/lib/learner-math-assessment.js
+index 286a552..7e78f33 100644
+--- a/lib/learner-math-assessment.js
++++ b/lib/learner-math-assessment.js
+@@ -1,5 +1,6 @@
+ import { createHash } from 'node:crypto';
+ import { evaluateMathExpression, expressionHasRequiredFormClaim } from './algebraic-equivalence.js';
++import { buildMathClaimView, mathClaimCandidates } from './math-claim-view.js';
+ 
+ const SAMPLES = [0, 1, -1, 2, 3, -2, 5, 7];
+ const sha = value => createHash('sha256').update(String(value)).digest('hex');
+@@ -193,6 +194,11 @@ function copied(text,history) {
+   }
+   return Boolean(compact && history.some(item=>item?.role==='assistant' && syntax(item.content||'').includes(compact)));
+ }
++function copiedMath(view,history,variables) {
++  if(view?.complete) return history.some(item=>item?.role==='assistant'
++    &&mathClaimCandidates(item.content||'',variables).some(candidate=>candidate.normalized_expression===view.normalized_expression));
++  return false;
++}
+ function witness(expression,source,variables) {
+   for(let i=0;i<SAMPLES.length;i++) {
+     const values=Object.fromEntries(variables.map((v,j)=>[v,SAMPLES[(i+j)%SAMPLES.length]]));
+@@ -228,8 +234,11 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+     const source=parse(declaration.source_expression);
+     const operands=[];
+     const addClaim=(frame,span,{ownership='unbound',assessment='unknown',syntax='unsupported',antecedents=[],declarationOwner=declaration,...other}={})=>{
+-      const provenance=copied(span.text||raw.slice(span.start,span.end),prior)?'tutor_supplied':'independent';
++      const math_view=buildMathClaimView({raw,frame,span,variables});
++      const provenance=copiedMath(math_view,prior,variables)||copied(span.text||raw.slice(span.start,span.end),prior)?'tutor_supplied':'independent';
++      if (!math_view.complete) { syntax='unsupported'; assessment='unknown'; }
+       const c=claimRecord(raw,turn,declarationOwner,frame,span,{role:roleOf(frame),provenance,ownership,syntax,assessment,...other,
++        math_view,
+         result_scope: ownership === 'whole_result' ? declaration.result_scope || null : null,
+         antecedent_claim_ids:antecedents.map(o=>o.claim.id)});
+       claims.push(c); return c;
+@@ -242,13 +251,15 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+     const assess=(frame,pair,owned,antecedents=[],component=false,ownershipOverride=null)=>{
+       let assessment='unknown', w=null;
+       const {span,parsedClaim,parsedReference,referenceExpression,declarationOwner}=pair;
+-      const independent=!copied(span.text,prior);
+-      if(roleOf(frame)==='adopted' && owned && parsedClaim && parsedReference && !component) {
+-        if(equal(parsedClaim,parsedReference)) assessment='validated';
+-        else if(independent && (w=witness(span.text,referenceExpression,variables))) assessment='contradicted';
++      const math_view=buildMathClaimView({raw,frame,span,variables});
++      const viewedClaim=math_view.complete?parse(math_view.normalized_expression):null;
++      const independent=!copiedMath(math_view,prior,variables)&&!copied(span.text,prior);
++      if(roleOf(frame)==='adopted' && owned && viewedClaim && parsedReference && !component) {
++        if(equal(viewedClaim,parsedReference)) assessment='validated';
++        else if(independent && (w=witness(math_view.normalized_expression,referenceExpression,variables))) assessment='contradicted';
+       }
+       return addClaim(frame,span,{declarationOwner,ownership:component?'component':ownershipOverride||(owned?'whole_result':'unbound'),
+-        syntax:parsedClaim&&parsedReference?'supported':'unsupported',assessment,antecedents,
++        syntax:viewedClaim&&parsedReference?'supported':'unsupported',assessment,antecedents,
+         ...(w?{witness:w}:{}),reference_expression:referenceExpression});
+     };
+     for(const frame of frames(raw)) {
+@@ -296,7 +307,8 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+             const owner={...declaration,source_expression:input.text,source_sha256:sha(input.text),
+               canonical_source_id:declaration.source_id};
+             const pair=selectPair(output,outputParsed,input.text,inputParsed,owner);
+-            const independent=!copied(pair.span.text,prior);
++            const pairView=buildMathClaimView({raw,frame,span:pair.span,variables});
++            const independent=!copiedMath(pairView,prior,variables)&&!copied(pair.span.text,prior);
+             const mismatch=role==='adopted'&&independent&&inputParsed&&outputParsed&&!equal(inputParsed,outputParsed)
+               ?witness(pair.span.text,pair.referenceExpression,variables):null;
+             addClaim(frame,pair.span,{declarationOwner:pair.declarationOwner,ownership:'relationship',
+@@ -324,7 +336,8 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+             const owner={...declaration,id:relation.id,source_expression:span.text,source_sha256:sha(span.text),
+               canonical_source_id:declaration.source_id,relationship_source_reference:relation.source_reference};
+             const pair=selectPair(span,p,referenceExpression,reference,owner);
+-            const independent=!copied(span.text,prior);
++            const spanView=buildMathClaimView({raw,frame,span,variables});
++            const independent=!copiedMath(spanView,prior,variables)&&!copied(span.text,prior);
+             const w=role==='adopted' && p && reference && independent && !equal(lp,rp)
+               ? witness(pair.span.text,pair.referenceExpression,variables) : null;
+             addClaim(frame,span,{declarationOwner:owner,ownership:'relationship',syntax:lp&&rp?'supported':'unsupported',
+diff --git a/lib/solution-completion.js b/lib/solution-completion.js
+index 4633dde..830065c 100644
+--- a/lib/solution-completion.js
++++ b/lib/solution-completion.js
+@@ -142,15 +142,19 @@ function completeResultWitness(cart, route, requirement, message, history, local
+     && ['independent', 'tutor_supplied'].includes(claim.provenance));
+   if (!owners.length) return null;
+   const latestOwner = owners.at(-1);
++  if (latestOwner.math_view?.complete !== true || latestOwner.math_view?.status !== 'supported') {
++    return { status: 'unknown', witness: null, claim: latestOwner };
++  }
+   const origin = latestOwner.provenance === 'tutor_supplied' ? 'assisted' : 'independent';
+   if (latestOwner.assessment === 'contradicted') return { status: 'contradicted', witness: null, claim: latestOwner };
+   if (latestOwner.syntax !== 'supported' || latestOwner.assessment !== 'validated') {
+     return { status: 'unknown', witness: null, claim: latestOwner };
+   }
+-  if (!latestOwner.raw_span || !expressionHasRequiredFormClaim(latestOwner.raw_span, requirement)) {
++  const completeMath=latestOwner.math_view.normalized_expression;
++  if (!completeMath || !expressionHasRequiredFormClaim(completeMath, requirement)) {
+     return { status: 'unknown', witness: null };
+   }
+-  if (!conceptHasEvidence(routeNode(requirement), latestOwner.raw_span, locale)) {
++  if (!conceptHasEvidence(routeNode(requirement), completeMath, locale)) {
+     return { status: 'contradicted', witness: null, claim: latestOwner };
+   }
+   return { status: 'validated', witness: {
+diff --git a/lib/tutor-claim-guard.js b/lib/tutor-claim-guard.js
+index 9739785..ff32ddf 100644
+--- a/lib/tutor-claim-guard.js
++++ b/lib/tutor-claim-guard.js
+@@ -29,6 +29,7 @@ import {
+ import { matchesWrongCosineLawSideAssignment } from './cosine-law-claim.js';
+ import { resolveQuantityTaskSubject } from './quantity-task-subject.js';
+ import { isLessonComplete } from './solution-completion.js';
++import { mathClaimCandidates, mathClaimRelations } from './math-claim-view.js';
+ 
+ const LATEX_DISPLAY_RE = /\\\[|\\\]|\\\(|\\\)|\$\$/;
+ const PROHIBITED_ANGLE_RE = /\bnot\s+(\d+)\s*°/gi;
+@@ -1580,7 +1581,7 @@ function tutorRevealsFutureConceptEvidence(text, cart, activeStepId, session,
+ function tutorAffirmsWrongAnswerExpression(text, cart, activeStepId, session, locale) {
+   const entry = answerConceptEntry(cart);
+   const claimsSimplifiedExpression = /\b(?:simplified|equivalent|final)\s+(?:expression|fraction|result)\s+(?:is|=|:)|\bexpression\s+(?:is|=)\s+(?:indeed\s+)?/i.test(String(text || ''));
+-  if (!entry || (!tutorAffirmsPhrase(text) && !claimsSimplifiedExpression)) return null;
++  if (!entry) return null;
+   const [answerId, answerNode] = entry;
+ 
+   const [correctLetter] = correctMcLetters(cart, locale);
+@@ -1600,7 +1601,29 @@ function tutorAffirmsWrongAnswerExpression(text, cart, activeStepId, session, lo
+ 
+   const variables = [...new Set((expected.match(/\b[a-z]\b/gi) || ['x']).map(value => value.toLowerCase()))];
+   const spec = { type: 'expression_equivalence', expected, variables };
+-  if (!expressionHasRequiredFormClaim(text, spec) || expressionEquivalentEvidence(text, spec)) return null;
++  const relationPairs = mathClaimRelations(text, variables);
++  const relationAttempt=/\b(?:simplifies?\s+to|expands?\s+to|leads?\s+to|results?\s+in|equals?|(?:correct\s+)?expansion\s+of|equivalent\s+to)\b/iu.test(String(text||''));
++  if(relationAttempt){
++    const positivePairs=relationPairs.filter(pair=>!(/\bnot\s*$/iu.test(String(text).slice(Math.max(0,pair.relation_start-12),pair.relation_start))));
++    if(positivePairs.length!==1)return {code:'wrong_answer_expression_affirmation',concept_id:answerId};
++    const pair=positivePairs[0];
++    const pairEquivalent=expressionEquivalentEvidence(pair.left.normalized_expression,
++      {...spec,expected:pair.right.normalized_expression});
++    if(!pairEquivalent)return {code:'wrong_answer_expression_affirmation',concept_id:answerId};
++    return null;
++  }
++  if(!tutorAffirmsPhrase(text) && !claimsSimplifiedExpression)return null;
++  const pairedEquivalent = relationPairs.length === 1 && (() => {
++    const pair=relationPairs[0];
++    const leftSpec={...spec,expected:pair.right.normalized_expression};
++    const rightMatches=expressionEquivalentEvidence(pair.left.normalized_expression,leftSpec);
++    const leftMatches=expressionEquivalentEvidence(pair.right.normalized_expression,spec);
++    return rightMatches && leftMatches;
++  })();
++  const completeViews = relationPairs.length ? [] : mathClaimCandidates(text, variables);
++  if (!expressionHasRequiredFormClaim(text, spec)
++    || pairedEquivalent
++    || completeViews.length === 1 && expressionEquivalentEvidence(completeViews[0].normalized_expression, spec)) return null;
+   return { code: 'wrong_answer_expression_affirmation', concept_id: answerId };
+ }
+ 
+diff --git a/lib/math-claim-view.js b/lib/math-claim-view.js
+new file mode 100644
+index 0000000..0af71cb
+--- /dev/null
++++ b/lib/math-claim-view.js
+@@ -0,0 +1,207 @@
++const ORDINALS = new Map([
++  ['first', '1'], ['second', '2'], ['third', '3'], ['fourth', '4'], ['fifth', '5'],
++  ['sixth', '6'], ['seventh', '7'], ['eighth', '8'], ['ninth', '9'], ['tenth', '10'],
++]);
++
++const OPERATORS = new Map([
++  ['plus', '+'], ['add', '+'], ['minus', '-'], ['subtract', '-'],
++  ['times', '*'], ['multiplied', '*'], ['over', '/'], ['divided', '/'],
++]);
++
++function lexicalMath(raw, variables = ['x']) {
++  const tokens = [...String(raw).matchAll(/\d+(?:[.,]\d+)?|[A-Za-z_][A-Za-z_0-9]*|[⁰¹²³⁴⁵⁶⁷⁸⁹]+|[^\s]/gu)]
++    .map(match => ({ raw: match[0], start: match.index, end: match.index + match[0].length }));
++  const output = [];
++  const sourceMap = [];
++  const grouping=[];
++  const put = (value, tokenStart, tokenEnd) => {
++    output.push(value);
++    sourceMap.push({ normalized_start: output.join('').length - value.length,
++      normalized_end: output.join('').length, source_start: tokenStart, source_end: tokenEnd });
++  };
++  for (let i = 0; i < tokens.length; i += 1) {
++    const token = tokens[i];
++    const word = token.raw.toLowerCase();
++    if('([{'.includes(token.raw)) grouping.push(token.raw);
++    if(')]}'.includes(token.raw)) {
++      const expected={')':'(',']':'[','}':'{'}[token.raw];
++      if(grouping.pop()!==expected)return {expression:'',source_map:sourceMap,error:'malformed grouping'};
++    }
++    if (word === 'to' && tokens[i + 1]?.raw.toLowerCase() === 'the') {
++      const ordinal = tokens[i + 2]?.raw.toLowerCase();
++      const exponent = ORDINALS.get(ordinal) || (/^\d+(?:st|nd|rd|th)$/u.test(ordinal || '') ? ordinal.replace(/\D+$/u, '') : null);
++      const powerIndex = exponent && tokens[i + 3]?.raw.toLowerCase() === 'power' ? i + 3 : -1;
++      if (exponent && powerIndex >= 0) {
++        put(`^${exponent}`, token.start, tokens[powerIndex].end);
++        i = powerIndex;
++        continue;
++      }
++      return { expression: '', source_map: sourceMap, error: 'unsupported spoken exponent' };
++    }
++    if (['squared', 'square'].includes(word)) { put('^2', token.start, token.end); continue; }
++    if (['cubed', 'cube'].includes(word)) { put('^3', token.start, token.end); continue; }
++    if (word === 'by' && ['multiplied', 'divided'].includes(tokens[i - 1]?.raw.toLowerCase())) continue;
++    if (word === 'and' && ['multiplied', 'divided'].includes(tokens[i - 1]?.raw.toLowerCase())) continue;
++    if (OPERATORS.has(word)) { put(OPERATORS.get(word), token.start, token.end); continue; }
++    if (/^\d+(?:[.,]\d+)?$/u.test(token.raw)) { put(token.raw.replace(',', '.'), token.start, token.end); continue; }
++    if (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/u.test(token.raw)) {
++      const digits = [...token.raw].map(char => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(char)).join('');
++      put(`^${digits}`, token.start, token.end); continue;
++    }
++    if (/^[A-Za-z_][A-Za-z_0-9]*$/u.test(token.raw)) {
++      if (!variables.includes(token.raw.toLowerCase())) return { expression: '', source_map: sourceMap, error: `unsupported identifier ${token.raw}` };
++      put(token.raw, token.start, token.end); continue;
++    }
++    if ('+-−–—*/^()'.includes(token.raw)) { put(token.raw === '−' || token.raw === '–' || token.raw === '—' ? '-' : token.raw, token.start, token.end); continue; }
++    if (token.raw === '×' || token.raw === '·') { put('*', token.start, token.end); continue; }
++    if (token.raw === '÷') { put('/', token.start, token.end); continue; }
++    return { expression: '', source_map: sourceMap, error: `unsupported token ${token.raw}` };
++  }
++  if(grouping.length)return {expression:'',source_map:sourceMap,error:'malformed grouping'};
++  return { expression: output.join(''), source_map: sourceMap, error: null };
++}
++
++function discourseSuffixIsAccounted(suffix, variables) {
++  const text = String(suffix || '');
++  if (!text.trim()) return true;
++  if (/^\s*[.;:]\s*$/u.test(text)) return true;
++  const match = text.match(/^\s*[,.;:]\s*(?:(?:which|that|and|so|therefore|thus|but|because|as|it)\b[\s\S]*)$/iu);
++  if (!match) return false;
++  const tail = text.replace(/^\s*[,.;:]\s*(?:which|that|and|so|therefore|thus|but|because|as|it)\b/iu, ' ');
++  if (/[=+\-−×÷*/^√!(){}\[\]]/u.test(tail) || /\d/u.test(tail)) return false;
++  const identifiers = tail.match(/[A-Za-z_][A-Za-z_0-9]*/gu) || [];
++  return !identifiers.some(identifier => variables.includes(identifier.toLowerCase()));
++}
++
++function prefixIsAccounted(prefix, variables) {
++  const text=String(prefix||'');
++  if(!text.trim())return true;
++  if(/^\s*[\p{L}\s,.:;!?’'-]*\b(?:expression|result|answer|solution|value|expansion|polynomial)\s+(?:(?:is|equals?)\s*)?[:=]?\s*$/iu.test(text))return true;
++  const equation=text.replace(/\s*=\s*$/u,'');
++  return equation!==text&&Boolean(lexicalMath(equation,variables).expression)&&!lexicalMath(equation,variables).error;
++}
++
++/** A lossless mathematical view tied to the full source and original offsets. */
++export function buildMathClaimView({ raw, frame, span, variables = ['x'] } = {}) {
++  const source = String(raw || '');
++  const frameStart = Number.isInteger(frame?.start) ? frame.start : 0;
++  const frameEnd = Number.isInteger(frame?.end) ? frame.end : source.length;
++  const start = Number.isInteger(span?.start) ? span.start : -1;
++  const end = Number.isInteger(span?.end) ? span.end : -1;
++  if (start < frameStart || end < start || end > frameEnd || frameEnd > source.length) {
++    return Object.freeze({ status: 'unknown', complete: false, reason: 'invalid source offsets' });
++  }
++  let mathEnd = end;
++  let rawMath = source.slice(start, mathEnd);
++  const suffix = source.slice(mathEnd, frameEnd);
++  const normalized = lexicalMath(rawMath, variables);
++  const trimTerminalComma = rawMath.endsWith(',') && discourseSuffixIsAccounted(`,${suffix}`, variables);
++  if (trimTerminalComma) {
++    mathEnd -= 1;
++    rawMath = source.slice(start, mathEnd);
++  }
++  const parsed = lexicalMath(rawMath, variables);
++  const suffixAccounted = discourseSuffixIsAccounted(source.slice(mathEnd, frameEnd), variables);
++  const prefix=source.slice(frameStart,start);
++  const prefixAccounted=prefixIsAccounted(prefix,variables);
++  const complete = !parsed.error && suffixAccounted && prefixAccounted && parsed.expression.length > 0;
++  const sourceMap=parsed.source_map.map(item=>Object.freeze({...item,source_start:item.source_start+start,source_end:item.source_end+start}));
++  Object.freeze(sourceMap);
++  const framingRanges=trimTerminalComma?[Object.freeze({start:mathEnd,end:frameEnd,kind:'discourse'})]:[];
++  Object.freeze(framingRanges);
++  const frozenVariables=Object.freeze([...variables]);
++  return Object.freeze({
++    schema: 'maestro.math-claim-view.v1',
++    status: complete ? 'supported' : 'unknown',
++    complete,
++    raw_source: source,
++    source_start: start,
++    source_end: end,
++    raw_claim: source.slice(start, end),
++    enclosing_clause: source.slice(frameStart, frameEnd),
++    enclosing_start: frameStart,
++    enclosing_end: frameEnd,
++    math_start: start,
++    math_end: mathEnd,
++    raw_math: rawMath,
++    normalized_expression: parsed.expression,
++    source_map: sourceMap,
++    framing_suffix: source.slice(mathEnd, frameEnd),
++    framing_ranges: framingRanges,
++    error: parsed.error || (!prefixAccounted ? 'unaccounted enclosing-clause prefix' : !suffixAccounted ? 'unaccounted enclosing-clause suffix' : null),
++    variables: frozenVariables,
++    prefix,
++    prefix_preserved: true,
++  });
++}
++
++/** Locate math-payload starts without treating a valid substring as proof. */
++export function mathClaimCandidates(raw, variables = ['x']) {
++  const text = String(raw || '');
++  const variablePattern = variables.map(value => String(value).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')).join('|') || 'x';
++  const mathStart = new RegExp(`(?:\\d|\\b(?:${variablePattern})\\b|[([{+\\-−])`, 'giu');
++  const starts = [...text.matchAll(mathStart)].map(match => match.index);
++  if (!starts.length) return [];
++  const relation = /\b(?:simplifies?\s+to|expands?\s+to|equals?|gives?|yields?|is\s+equivalent\s+to)\s+/giu;
++  const relationStarts = [...text.matchAll(relation)].map(match => match.index + match[0].length);
++  const candidates = [...new Set([starts[0], ...relationStarts])].sort((a,b)=>a-b);
++  const views=[];
++  for (const start of candidates) {
++    if (!mathStart.test(text.slice(start))) { mathStart.lastIndex=0; continue; }
++    mathStart.lastIndex=0;
++    let end=text.length;
++    const suffixBoundary=text.slice(start).search(/,\s*(?:which|that|so|therefore|thus)\b/iu);
++    if(suffixBoundary>=0) end=start+suffixBoundary;
++    const terminal=text.slice(start,end).search(/[.!?？;](?:\s|$)/u);
++    if(terminal>=0) end=start+terminal;
++    const frameEnd=end<text.length&&/[.!?？;]/u.test(text[end])?end+1:text.length;
++    const view=buildMathClaimView({raw:text,frame:{start:0,end:frameEnd},span:{start,end},variables});
++    if(view.complete) views.push(view);
++  }
++  return views;
++}
++
++/** Pair both complete sides of an explicit mathematical relation. */
++export function mathClaimRelations(raw, variables = ['x']) {
++  const text=String(raw||'');
++  const relation=/\b(simplifies?\s+to|expands?\s+to|leads?\s+to|results?\s+in|equals?|is\s+(?:the\s+)?(?:correct\s+)?expansion\s+of|is\s+equivalent\s+to)\b/giu;
++  const starts=[...text.matchAll(new RegExp(`(?:\\d|\\b(?:${variables.map(v=>String(v).replace(/[.*+?^${}()|[\]\\]/gu,'\\$&')).join('|')||'x'})\\b|[([{+\\-−])`,'giu'))].map(m=>m.index);
++  const pairs=[];
++  for(const match of text.matchAll(relation)){
++    const relStart=match.index, relEnd=match.index+match[0].length;
++    const leftStarts=starts.filter(start=>start<relStart);
++    if(!leftStarts.length)continue;
++    const makeSide=(candidates,begin,end)=>{
++      for(const start of candidates){
++        const rawMath=text.slice(start,end).trimEnd();
++        const parsed=lexicalMath(rawMath,variables);
++        if(parsed.error||!parsed.expression)return null;
++        return {raw_claim:rawMath,normalized_expression:parsed.expression,source_start:start,source_end:start+rawMath.length,
++          source_map:parsed.source_map.map(item=>({...item,source_start:item.source_start+start,source_end:item.source_end+start}))};
++      }
++      return null;
++    };
++    const left=makeSide(leftStarts,0,relStart);
++    let rightStart=relEnd;while(/\s/u.test(text[rightStart]||''))rightStart++;
++    const rightEndMatch=text.slice(rightStart).search(/[,.;!?？;](?:\s|$)/u);
++    const rightEnd=rightEndMatch<0?text.length:rightStart+rightEndMatch;
++    const right=makeSide([rightStart],rightStart,rightEnd);
++    let negative=null;const contrast=/^,\s*not\s+/iu.exec(text.slice(rightEnd));
++    if(contrast){let negativeStart=rightEnd+contrast[0].length;while(/\s/u.test(text[negativeStart]||''))negativeStart++;
++      const negativeEndMatch=text.slice(negativeStart).search(/[.!?？;](?:\s|$)/u);
++      const negativeEnd=negativeEndMatch<0?text.length:negativeStart+negativeEndMatch;
++      negative=makeSide([negativeStart],negativeStart,negativeEnd);
++    }
++    if(!left||!right||!prefixIsAccounted(text.slice(0,left.source_start),variables)
++      ||(negative&&!discourseSuffixIsAccounted(text.slice(negative.source_end),variables))
++      ||(!negative&&!discourseSuffixIsAccounted(text.slice(right.source_end),variables)))continue;
++    const deepFreeze=value=>{if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(deepFreeze);Object.freeze(value);}return value;};
++    pairs.push(deepFreeze({schema:'maestro.math-claim-relation.v1',status:'supported',raw_source:text,
++      enclosing_clause:text,enclosing_start:0,enclosing_end:text.length,relation:match[1],
++      relation_start:relStart,relation_end:relEnd,left,right,negative,framing_ranges:[
++        {start:left.source_end,end:relStart,kind:'relation'}, {start:relStart,end:relEnd,kind:'relation'},
++        {start:right.source_end,end:negative?.source_start??text.length,kind:negative?'contrast':'discourse'},
++      ],variables:[...variables]}));
++  }
++  return pairs;
++}
+

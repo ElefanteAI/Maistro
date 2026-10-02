@@ -1,0 +1,29 @@
+{
+  "schema": "q2-lossless-claim-view-attempt2-transfer-result-v1",
+  "status": "BLOCKED_REVIEW_STOP",
+  "source_freeze_sha256": {
+    "lib/math-claim-view.js": "e4884105a4294049480525b2b273e5a8cf5a76f78f218a3b569d1a6190a595c0",
+    "lib/learner-math-assessment.js": "853e8a7f9c0a5492c2bc71977283148ed48c3ee88cb06a4de3597525c9efb784",
+    "lib/solution-completion.js": "b2b83cf248a9f7b3adccedc84a7f1d2dbb7ee5902755a918a55a4cb2595813ca",
+    "lib/tutor-claim-guard.js": "038dd2de94037e222e8cc79fce52bcd0204c09d4c5712715bf6f82ce6fe20df7"
+  },
+  "independent_blocker": "Frozen attempt2 review: legitimate Tutor math questions and multi-equation correct replies are blocked as wrong_answer_expression_affirmation; unsupported foo(x)/bar(x) relation is also treated as a false affirmative. The broad relation-attempt branch conflates question, unknown, and affirmative roles.",
+  "owner_transfer_check": {
+    "path": "q2-lossless-claim-view-attempt2-transfer-check.mjs",
+    "sha256": "9c224ee9ee05197da94e0645a2e93fdbd05f6b34f2ae3897bf2aa00161916fd4",
+    "status": "UNVERIFIED",
+    "note": "Initial run failed at held-out test setup before later controls; setup text was then corrected, but the corrected script was not rerun after independent review required stopping. Do not treat any transfer matrix result as passed."
+  },
+  "initial_owner_run": "Assertion expected validated but actual unknown for a plain unbound result. A direct isolated equality form validated; that does not establish the full transfer matrix.",
+  "provider_calls": 0,
+  "source_changes_after_freeze": 0,
+  "unrun": [
+    "held-out variable/givens corrected executable control",
+    "alternative/intermediate executable controls",
+    "quote/hypothetical/planned executable controls",
+    "unequal exponent executable control",
+    "unknown tail matrix executable controls",
+    "correct-then-wrong and wrong-then-correct executable history controls",
+    "serialized provenance and receipt history control"
+  ]
+}

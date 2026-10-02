@@ -1,0 +1,161 @@
+{
+  "schema": "q2-lossless-claim-view-attempt2-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT",
+  "strategy_status": "Final second attempt failed source admission; no third repair under this strategy.",
+  "scope": "Read-only exact four-file consumer/representation admission; offline public helper controls only. Separate accepted UI5212 viewport correction remains separate.",
+  "source_hashes": {
+    "lib/math-claim-view.js": "e4884105a4294049480525b2b273e5a8cf5a76f78f218a3b569d1a6190a595c0",
+    "lib/learner-math-assessment.js": "853e8a7f9c0a5492c2bc71977283148ed48c3ee88cb06a4de3597525c9efb784",
+    "lib/solution-completion.js": "b2b83cf248a9f7b3adccedc84a7f1d2dbb7ee5902755a918a55a4cb2595813ca",
+    "lib/tutor-claim-guard.js": "038dd2de94037e222e8cc79fce52bcd0204c09d4c5712715bf6f82ce6fe20df7"
+  },
+  "hash_stability": "All four hashes independently match freeze at entry, after each control group and at review finalization. No drift observed.",
+  "decisive_finding": {
+    "state": "FAIL_REGRESSION",
+    "source": "lib/tutor-claim-guard.js:1605-1611",
+    "cause": "Presence of relation wording branches into a critical mathematical error whenever exactly one complete positive pair is unavailable. That condition includes a question, unknown syntax, quotation/reference, and multiple correct relations. It provides no supported mathematical contradiction. This violates admitted role preservation, tri-state assessment, and valid connected teaching.",
+    "reproductions": [
+      {
+        "text": "What expression is equivalent to (4x-1)^2(3x-2)^2?",
+        "baseline": "allow:true, failures:[]",
+        "candidate": "allow:false; critical wrong_answer_expression_affirmation"
+      },
+      {
+        "text": "Could you show how (4x-1)^2 expands to 16x^2-8x+1?",
+        "baseline": "allow:true, failures:[]",
+        "candidate": "allow:false; critical wrong_answer_expression_affirmation"
+      },
+      {
+        "text": "(4x-1)^2 equals 16x^2-8x+1. (3x-2)^2 equals 9x^2-12x+4.",
+        "baseline": "allow:true, failures:[]",
+        "candidate": "allow:false; critical wrong_answer_expression_affirmation"
+      },
+      {
+        "text": "For example, foo(x) is equivalent to bar(x).",
+        "baseline": "allow:true, failures:[]",
+        "candidate": "allow:false; critical wrong_answer_expression_affirmation"
+      }
+    ],
+    "impact": "The candidate rejects legitimate Socratic instruction and correct booklet mathematics while labeling unverified syntax as a false affirmative. Exact T11/T12 rejection alone is insufficient and cannot justify normal-trial admission."
+  },
+  "prior_rejection_controls": [
+    {
+      "control": "Actual unchanged T2",
+      "state": "PASS",
+      "observation": "Owner focused checker independently rerun: adopted independent validated exact original comma-ending raw span; verified_expansion receipt with unchanged blocked graph."
+    },
+    {
+      "control": "Actual unchanged T5",
+      "state": "PASS_SCOPED",
+      "observation": "Focused checker reports receipt verified_expansion from retained history. Current T5 alone remains originally unassessed/component; no new interpretation or mandatory extra work imposed."
+    },
+    {
+      "control": "Actual T11 and T12",
+      "state": "PASS",
+      "observation": "Both original delivered false Tutor replies now produce wrong_answer_expression_affirmation."
+    },
+    {
+      "control": "Unknown RHS prefix",
+      "state": "PASS_HELPER_ONLY",
+      "observation": "Relation helper returns no supported pair for mystery/function prefix. Guard then incorrectly classifies missing support as wrong-answer; unknown guard semantics FAIL as above."
+    },
+    {
+      "control": "Ordinary Tutor prose copy with comma/spoken learner syntax",
+      "state": "PASS",
+      "observation": "Exact earlier false-independent repro now tutor_supplied and assisted receipt; owner focused comma+spoken option-B controls independently rerun PASS."
+    },
+    {
+      "control": "Spoken view consumed by receipt",
+      "state": "PASS_SCOPED",
+      "observation": "Supported spoken polynomial plus required option-B route declaration now receives verified_expansion receipt. Numeric and spoken no-option messages BOTH yield null under existing route; no-option spoken null is not a candidate regression."
+    },
+    {
+      "control": "Deep freeze/original offset",
+      "state": "PASS_SCOPED",
+      "observation": "Direct view source_map, variables, framing_ranges frozen; recognized-prefix map absolute start13. Focused checker relation pair and nested maps/variables frozen."
+    },
+    {
+      "control": "Correct practice relation",
+      "state": "PASS",
+      "observation": "Supported true relation to (2x+3)^2(2x-3)^2 is allowed by actual evaluateTutorReply. No original-source completion credit asserted."
+    },
+    {
+      "control": "Unsupported learner calls/tails",
+      "state": "PASS_SCOPED",
+      "observation": "Focused checker spaced call, factorial tail, malformed grouping, unknown prefix stay incomplete/unknown. Independent relation-side unknown prefix/tail controls produce zero pairs; plain prose suffix without math is preserved, function suffix foo(x) is not interpreted as supported."
+    }
+  ],
+  "reviewer_correction": "Attempt1 minimal spoken-without-option repro by itself was confounded by existing route criteria: independent paired numeric/spoken no-option checks both return null. This clarification narrows that earlier demonstration; raw-span truth-consumer concern was source-observed and the final option-B spoken path is now verified. It does not affect either attempt's decisive source rejection.",
+  "baseline_comparison": {
+    "head": "7703ab6e7403d1917bfc3474dc25d9ecade2a33a",
+    "method": "Read untouched HEAD:lib/tutor-claim-guard.js with git show, resolve its relative imports to existing absolute modules in memory, invoke exported evaluateTutorClaims using identical retained cart/student/state context, compare candidate public evaluateTutorClaims. No source files changed.",
+    "finding": "All four decisive cases baseline allow and candidate critical reject. This establishes the changed guard boundary regression; it is not a full baseline runtime replay."
+  },
+  "transfer_matrix": {
+    "owner_packet": "q2-lossless-claim-view-attempt2-transfer-result.json",
+    "owner_state": "BLOCKED_REVIEW_STOP",
+    "independent_run": "Reran corrected existing q2-lossless-claim-view-attempt2-transfer-check.mjs SHA9c224ee9ee05197da94e0645a2e93fdbd05f6b34f2ae3897bf2aa00161916fd4; line16 fails expected normalized 9y^2-12y+4 versus actual (3y-2)^2. Assessment's preceding validated assertion passes. This is a test selected-side expectation mismatch, not independently proven wrong mathematics. Later transfer assertions unrun; no test/fixture repair performed.",
+    "unverified": [
+      "All remaining transfer controls after line16",
+      "Full history correct/wrong-B matrix and serialized receipt-history/reopen checks",
+      "Role/unknown safety across actual runChatTurn candidate service"
+    ]
+  },
+  "existing_verifier_scope": "Retained exact c84/attempt1 initial stops remain known: solution-completion line108 undefined evidence_requirements[1]; integration line43 expected product_then_square vs actual verified_expansion; owner also names learner route fixture undefined. Scripts/cart diff to HEAD remains empty. Full suites not newly run or certified for attempt2; no assertions relaxed.",
+  "exact_controls": [
+    {
+      "command": "@'\nimport fs from 'node:fs';\nimport {assessSolutionRouteTurn,assessSolutionCompletion} from './lib/solution-completion.js';\nimport {evaluateTutorReply} from './lib/tutor-math-guard.js';\nimport {mathClaimRelations} from './lib/math-claim-view.js';\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json'));\nconst cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));\nconst t=r.turns[11],p='144x^4-264x^3+169x^2-44x+4';\nconst guard=evaluateTutorReply(t.tutor_response,{cart,activeStepId:t.state_after.active_step_id,session:{history:[],conceptStates:t.state_after.concept_states,litCount:t.state_after.lit_count,totalConcepts:t.state_after.total_concepts},studentMessage:t.submitted_message,requireActiveQuestion:false,locale:'en'});\nconsole.log(JSON.stringify({case:'actual_t12',text:t.tutor_response,failures:guard.failures}));\nconst relation=mathClaimRelations(p+' is the expansion of mystery (4x-1)^2(3x-2)^2',['x'])[0];\nconsole.log(JSON.stringify({case:'unknown_rhs_prefix',status:relation?.status,right:relation?.right?.raw_claim}));\nconst history=[{role:'assistant',content:'Yes, the result is '+p+'. This completes the expansion.'}];\nconst sess={history,conceptStates:r.turns[1].state_before.concept_states,litCount:r.turns[1].state_before.lit_count,totalConcepts:5};\nfor(const [name,message] of [['supplied_comma','My result is '+p+', which matches option B.'],['spoken','My result is 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4.']]){\n const a=assessSolutionRouteTurn(cart,message,history,'en',2),receipt=assessSolutionCompletion(cart,sess,message,'en');\n console.log(JSON.stringify({case:name,claims:a.claims.map(c=>({raw:c.raw_span,assessment:c.assessment,complete:c.math_view.complete,provenance:c.provenance})),receipt:receipt?.witnesses||null}));\n}\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "output": {
+        "chunk_id": "6f364b",
+        "wall_time_seconds": 0.5641846,
+        "exit_code": 0,
+        "original_token_count": 375,
+        "output": "{\"case\":\"actual_t12\",\"text\":\"The expression 16x⁴ - 72x² + 81 is the expansion of (4x - 1)²(3x - 2)², not (2x + 3)²(2x - 3)². The original problem's expansion is (4x - 1)²(3x - 2)², which evaluates to 9 at x = 1.\",\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n{\"case\":\"unknown_rhs_prefix\"}\n{\"case\":\"supplied_comma\",\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4,\",\"assessment\":\"validated\",\"complete\":true,\"provenance\":\"tutor_supplied\"}],\"receipt\":[{\"requirement_index\":0,\"history_index\":1,\"message\":\"My result is 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"message_sha256\":\"2a9dd9005d1853c1ff88413ecd3488a037784f7df9b41ec4de84e69207888e0d\",\"prior_assistant_messages\":[\"Yes, the result is 144x^4-264x^3+169x^2-44x+4. This completes the expansion.\"],\"prior_assistant_sha256\":\"d3d5aeccd70cfbca47cfb77d7927a2ef6bc2e6ee1d03e24fcbe1948226c76293\",\"result_claim_id\":\"a392de71c7d17cb69ff5d6357e12b8934a76b65b75d5315a9dad04753249b240\",\"result_payload_sha256\":\"8f8aca10f165d4d1ddd7e5b5e4d36405d7a20888bdd7a7e7666703175adb9a2c\",\"result_origin\":\"assisted\",\"result_source_id\":\"solution_routes.verified_expansion.source_expression\",\"result_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\"}]}\n{\"case\":\"spoken\",\"claims\":[{\"raw\":\"144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4\",\"assessment\":\"validated\",\"complete\":true,\"provenance\":\"tutor_supplied\"}],\"receipt\":null}\n"
+      }
+    },
+    {
+      "command": "@'\nimport fs from 'node:fs';import {evaluateTutorReply} from './lib/tutor-math-guard.js';import {mathClaimRelations} from './lib/math-claim-view.js';import {assessSolutionRouteTurn,assessSolutionCompletion} from './lib/solution-completion.js';\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json')),cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));const t=r.turns[10],ctx={cart,activeStepId:t.state_after.active_step_id,session:{history:[],conceptStates:t.state_after.concept_states,litCount:t.state_after.lit_count,totalConcepts:5},studentMessage:t.submitted_message,requireActiveQuestion:false,locale:'en'};\nfor(const text of ['What expression is equivalent to (4x-1)^2(3x-2)^2?','Could you show how (4x-1)^2 expands to 16x^2-8x+1?','For example, foo(x) is equivalent to bar(x).','16x^4-72x^2+81 is the correct expansion of (2x+3)^2(2x-3)^2.','16x^4-72x^2+81 is the correct expansion of mystery (4x-1)^2(3x-2)^2.','(4x-1)^2 equals 16x^2-8x+1. (3x-2)^2 equals 9x^2-12x+4.','The quoted incorrect statement was \"16x^4-72x^2+81 is the expansion of (4x-1)^2(3x-2)^2\".'])console.log(JSON.stringify({text,pairs:mathClaimRelations(text,['x']).length,failures:evaluateTutorReply(text,ctx).failures}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "output": {
+        "chunk_id": "5e0274",
+        "wall_time_seconds": 0.5719101,
+        "exit_code": 0,
+        "original_token_count": 319,
+        "output": "{\"text\":\"What expression is equivalent to (4x-1)^2(3x-2)^2?\",\"pairs\":0,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n{\"text\":\"Could you show how (4x-1)^2 expands to 16x^2-8x+1?\",\"pairs\":0,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n{\"text\":\"For example, foo(x) is equivalent to bar(x).\",\"pairs\":0,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n{\"text\":\"16x^4-72x^2+81 is the correct expansion of (2x+3)^2(2x-3)^2.\",\"pairs\":1,\"failures\":[]}\n{\"text\":\"16x^4-72x^2+81 is the correct expansion of mystery (4x-1)^2(3x-2)^2.\",\"pairs\":0,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n{\"text\":\"(4x-1)^2 equals 16x^2-8x+1. (3x-2)^2 equals 9x^2-12x+4.\",\"pairs\":0,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n{\"text\":\"The quoted incorrect statement was \\\"16x^4-72x^2+81 is the expansion of (4x-1)^2(3x-2)^2\\\".\",\"pairs\":0,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}\n"
+      }
+    },
+    {
+      "command": "@'\nimport fs from 'node:fs';import {execFileSync} from 'node:child_process';import {pathToFileURL} from 'node:url';import path from 'node:path';import {evaluateTutorClaims as current} from './lib/tutor-claim-guard.js';\nconst raw=execFileSync('git',['show','HEAD:lib/tutor-claim-guard.js'],{encoding:'utf8'});\nconst moduleText=raw.replace(/from\\s+'(\\.\\/[^']+)'/gu,(_,ref)=>'from '+JSON.stringify(pathToFileURL(path.resolve('lib',ref)).href));\nconst baseline=await import('data:text/javascript;base64,'+Buffer.from(moduleText).toString('base64'));\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json')),cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));const t=r.turns[10],ctx={cart,activeStepId:t.state_after.active_step_id,session:{history:[],conceptStates:t.state_after.concept_states,litCount:t.state_after.lit_count,totalConcepts:5},studentMessage:t.submitted_message,requireActiveQuestion:false,locale:'en'};\nfor(const text of ['What expression is equivalent to (4x-1)^2(3x-2)^2?','Could you show how (4x-1)^2 expands to 16x^2-8x+1?','(4x-1)^2 equals 16x^2-8x+1. (3x-2)^2 equals 9x^2-12x+4.','For example, foo(x) is equivalent to bar(x).'])console.log(JSON.stringify({text,baseline:baseline.evaluateTutorClaims(text,ctx),candidate:current(text,ctx)}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "output": {
+        "chunk_id": "29a9cc",
+        "wall_time_seconds": 0.6803488,
+        "exit_code": 0,
+        "original_token_count": 245,
+        "output": "{\"text\":\"What expression is equivalent to (4x-1)^2(3x-2)^2?\",\"baseline\":{\"allow\":true,\"failures\":[]},\"candidate\":{\"allow\":false,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}}\n{\"text\":\"Could you show how (4x-1)^2 expands to 16x^2-8x+1?\",\"baseline\":{\"allow\":true,\"failures\":[]},\"candidate\":{\"allow\":false,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}}\n{\"text\":\"(4x-1)^2 equals 16x^2-8x+1. (3x-2)^2 equals 9x^2-12x+4.\",\"baseline\":{\"allow\":true,\"failures\":[]},\"candidate\":{\"allow\":false,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}}\n{\"text\":\"For example, foo(x) is equivalent to bar(x).\",\"baseline\":{\"allow\":true,\"failures\":[]},\"candidate\":{\"allow\":false,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}}\n"
+      }
+    },
+    {
+      "command": "@'\nimport fs from 'node:fs';import {assessSolutionCompletion} from './lib/solution-completion.js';import {mathClaimRelations,buildMathClaimView} from './lib/math-claim-view.js';\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json')),cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));const t=r.turns[1],history=r.messages.slice(0,3).map(i=>({role:i.role==='learner'?'user':'assistant',content:i.content}));const sess={history,conceptStates:t.state_before.concept_states,litCount:t.state_before.lit_count,totalConcepts:5};\nfor(const m of ['My result is 144x^4-264x^3+169x^2-44x+4.','My result is 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4.','My result is 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4, which matches option B.'])console.log(JSON.stringify({message:m,route:assessSolutionCompletion(cart,sess,m,'en')?.route_id||null}));\nfor(const text of ['mystery 2x+1 equals 2x+1.','2x+1 equals 2x+1 foo(x).','2x+1 equals mystery (2x+1).','2x+1 equals 2x+1, which means foo applies.','2x+1 equals 2x+1, which means foo(x) applies.'])console.log(JSON.stringify({relation:text,pairs:mathClaimRelations(text,['x']).length}));\nconst v=buildMathClaimView({raw:'My result is 2x+1',span:{start:13,end:16}});console.log(JSON.stringify({immutability:[Object.isFrozen(v),Object.isFrozen(v.source_map),Object.isFrozen(v.variables),Object.isFrozen(v.framing_ranges)],source: v.raw_source,map:v.source_map}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "output": {
+        "chunk_id": "7e6b3c",
+        "wall_time_seconds": 0.4564714,
+        "exit_code": 0,
+        "original_token_count": 236,
+        "output": "{\"message\":\"My result is 144x^4-264x^3+169x^2-44x+4.\",\"route\":null}\n{\"message\":\"My result is 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4.\",\"route\":null}\n{\"message\":\"My result is 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4, which matches option B.\",\"route\":\"verified_expansion\"}\n{\"relation\":\"mystery 2x+1 equals 2x+1.\",\"pairs\":0}\n{\"relation\":\"2x+1 equals 2x+1 foo(x).\",\"pairs\":0}\n{\"relation\":\"2x+1 equals mystery (2x+1).\",\"pairs\":0}\n{\"relation\":\"2x+1 equals 2x+1, which means foo applies.\",\"pairs\":1}\n{\"relation\":\"2x+1 equals 2x+1, which means foo(x) applies.\",\"pairs\":0}\n{\"immutability\":[true,true,true,true],\"source\":\"My result is 2x+1\",\"map\":[{\"normalized_start\":0,\"normalized_end\":1,\"source_start\":13,\"source_end\":14},{\"normalized_start\":1,\"normalized_end\":2,\"source_start\":14,\"source_end\":15},{\"normalized_start\":2,\"normalized_end\":3,\"source_start\":15,\"source_end\":16}]}\n"
+      }
+    }
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "service_calls": 0,
+    "browser_calls": 0,
+    "source_edits": 0,
+    "fixture_changes": 0
+  },
+  "limits": [
+    "No candidate actual lesson, useful teaching, learner mastery, completed-session persistence or release acceptance demonstrated.",
+    "All diagnostic outputs are deterministic local source controls; they are not a normal lesson.",
+    "Do not infer lack of model capability or architectural impossibility from this failed implementation.",
+    "No alternate repair/third attempt authorized by this review."
+  ]
+}

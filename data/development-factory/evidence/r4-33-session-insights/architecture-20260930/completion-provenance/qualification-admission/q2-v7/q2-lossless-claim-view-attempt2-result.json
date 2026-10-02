@@ -1,0 +1,81 @@
+{
+  "schema": "q2-lossless-claim-view-attempt2-check-v1",
+  "session_id": "hermes-s3q02-normal-1790902549905",
+  "results": {
+    "t2_receipt": "PASS",
+    "spoken_receipt": "PASS",
+    "spoken_and_ordinary_prose_copy": "PASS",
+    "t11_false_assignment_guard": "PASS",
+    "t12_false_assignment_guard": "PASS",
+    "unknown_rhs_prefixes": "PASS",
+    "practice_relation_pair": "PASS",
+    "t5": {
+      "claim_count": 2,
+      "completion_receipt": "verified_expansion"
+    }
+  },
+  "copy_results": [
+    {
+      "provenance": "tutor_supplied",
+      "result_origin": "assisted"
+    },
+    {
+      "provenance": "tutor_supplied",
+      "result_origin": "assisted"
+    }
+  ],
+  "guards": {
+    "t11": [
+      "wrong_answer_expression_affirmation"
+    ],
+    "t12": [
+      "wrong_answer_expression_affirmation"
+    ]
+  },
+  "coverage": {
+    "decimal": {
+      "complete": true,
+      "expression": "1.5x^2",
+      "error": null
+    },
+    "spacedCall": {
+      "complete": false,
+      "expression": "",
+      "error": "unsupported identifier foo"
+    },
+    "operatorTail": {
+      "complete": false,
+      "expression": "",
+      "error": "unsupported token !"
+    },
+    "malformed": {
+      "complete": false,
+      "expression": "",
+      "error": "malformed grouping"
+    },
+    "unknownPrefix": {
+      "complete": false,
+      "expression": "144x^4+1",
+      "error": "unaccounted enclosing-clause prefix"
+    },
+    "recognizedPrefix": {
+      "complete": true,
+      "expression": "2x+1",
+      "error": null
+    }
+  },
+  "limits": {
+    "provider_calls": 0,
+    "actual_lesson_rerun": false,
+    "unrun": [
+      "complete correct-wrong-B history replay",
+      "quote/hypothetical/planned and unequal-exponent matrices",
+      "full persistence/receipt-history verifier controls",
+      "held-out variable/givens and alternate-equation matrix"
+    ]
+  },
+  "baseline_failures": [
+    "verify-solution-completion.js fixture evidence_requirements[1] undefined, retained exact c84 failure",
+    "verify-solution-completion-integration.js expected product_then_square vs verified_expansion, retained exact c84 failure"
+  ]
+}
