@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-02T23:00:14.926Z; reconciled with actual native failure, independent diagnosis and preserved scoped passes.
+> **Updated:** 2026-10-02T23:04:38.372Z; actual native failure and independent diagnosis reconciled with task queue.
 
 ## Delivery contract
 
@@ -17,14 +17,14 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:457c1b649c07cfd76ff932126156feb829af67a173d50151fbce8eade68ba8cf -->
+<!-- project-control-sha256:ccfc4ee698bc26cb76534f84ab93e774ae63d3f281a883e2b24290b31be4180e -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** d60562c6 / runtime 3e28e427; recovery d60562c6.
+**Candidate:** d60562c6 / runtime 3e28e427; recovery 1be5d24e.
 **Active work:** La lección real se detuvo en turno2 por dos fallos del motor, revisados independientemente. Prioridad única: Q2-CONFIRM; después Q2-RESTORE y retomar la lección.
 **Next:** Q2-CONFIRM (Luna implementation owner) — Luna: separar la confirmación de una duda de la evaluación matemática en su consumidor. Un cambio, controles afectados y revisión independiente; sin cambiar parser, cartucho o modelo.
 
@@ -130,7 +130,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 - **Resources:** New actual2Tutorcalls,5168prompt+160completion=5328tokens;0external/retries,$0localprovider. Response51.349s/8.435s. Observation474306ms exceeded420000ms; nonconforming/unqualified. Factoryfinalization wallclock retained separately. Engineeringtokens/cost and backend inputtruncation unknown. No renewal/additionalcredits.
 - **Blockers:** Q2-CONFIRM→Q2-RESTORE→actualQ2-NORMAL/Tutor/completedreopen→personas/reuse→freeze→separate150/96→Windows. Human grader labels and later signing/pristine native x64/ARM64 remain external dependencies; they do not block current engineering. No96campaign, modelchange or thirdclosed-strategyrepair now.
 - **Next action:** Luna Q2-CONFIRM: separate help acknowledgment from mathematical evaluation; retained/unseen checks and independent review before source retention. Then Q2-RESTORE and actual completed native journey.
-- **Invalidation:** Private GitHub branch is the handoff; no mainmerge, publicrelease or tagchange. Retained b4/150PASS remains b4-only. Contradictory actual observations invalidate only affected integration proof; a renamed task does not reset the two-failure count.
+- **Invalidation:** Recovery commit1be5d24 contains the exact source, actual failure evidence and reconciled board. Private GitHub branch is the handoff; no mainmerge, publicrelease or tagchange. Retained b4/150PASS remains b4-only. Contradictory actual observations invalidate only affected integration proof; a renamed task does not reset the two-failure count.
 
 ## Evidence retention and conflict resolution
 
