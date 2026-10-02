@@ -1,0 +1,25 @@
+{
+  "schema": "q2-verdict-attempt1-delivery-check.v1",
+  "status": "UNVERIFIED",
+  "source_frozen": true,
+  "source_sha256": {
+    "lib/learner-math-assessment.js": "48528bc54c15d8513eabf0c797d24cb6b249d9ba77f7fb27b219f5148d8a19e2",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "8a84f2465021f9198c21a4e6552f7d86f56f22a60554bf8f2faa592097199746"
+  },
+  "existing_direct_checks": "q2-verdict-attempt1-result.json confirms assessSolutionCompletion receipt for retained T2 and isLessonComplete false while concern pending; it does not exercise runChatTurn/final-delivery sequence.",
+  "existing_http_harness": "q2-lifecycle-runtime-admission-check.mjs exercises actual runChatTurn with a local fake provider, but its current seeded snapshot does not pair the exact retained T2 mathematical receipt with subsequent explicit resolution; it also writes q2-lifecycle-runtime-admission-check-result.json, so was not rerun or modified in this bounded read-only check.",
+  "exact_delivery_question": "No existing harness was found that seeds retained T2 math receipt, delivers the authenticated same-session Tutor confirmation through runChatTurn/finalizer, then resolves the same concern and asserts session_complete without adding steps.",
+  "known_source_review_findings": [
+    "Reviewer reproduced false receipt for mystery equals [correct polynomial] frame; source remains unchanged.",
+    "Reviewer reproduced Tutor false block for practice-specific final result against original; source remains unchanged."
+  ],
+  "execution": {
+    "runChatTurn_attempted": false,
+    "provider_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "new_server_processes": 0
+  },
+  "conclusion": "UNVERIFIED; no delivery-path PASS or lesson qualification"
+}
