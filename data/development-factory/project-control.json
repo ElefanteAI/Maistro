@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T18:20:46.424Z",
+  "updated_at": "2026-10-02T18:27:00.995Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,7 +18,7 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "SDD controls verified; independent review and GitHub handoff pending. No product worker running.",
+  "active_work": "Tracking reconciliation complete. No product worker running; selected Q2-CONCERN is ready.",
   "next_task_id": "Q2-CONCERN",
   "outcomes": [
     {
@@ -270,7 +270,7 @@
       "owner": "Sol integration owner",
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [],
-      "status": "ACTIVE",
+      "status": "VERIFIED",
       "strategy_id": "TRACKING",
       "resources": {
         "required": [
@@ -317,19 +317,23 @@
         {
           "id": "track-handoff",
           "check": "Dashboard, procedure, packet and evidence are consistent; owned GitHub recovery verified.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "tracking-handoff",
+            "tracking-review"
+          ]
         }
       ],
       "evidence": [
         "current-checkpoint-before",
         "recovery-identity",
         "tracking-controls",
-        "tracking-review"
+        "tracking-review",
+        "tracking-handoff"
       ],
       "blocker": null,
-      "next_action": "Verify the controls and save the reconciled private GitHub checkpoint.",
-      "completion_basis": null
+      "next_action": "Maintain this board at each work gate; advance Q2-CONCERN without reopening historical ready work.",
+      "completion_basis": "22/22control checks; original CLI9/9andreport15/15; scoped independent review; private GitHub exact SHA and18committed evidence files verified. Process completion only."
     },
     {
       "id": "Q2-MATH",
@@ -4633,7 +4637,7 @@
     {
       "id": "tracking-controls",
       "path": "data/development-factory/evidence/sdd-project-control/control-verification.json",
-      "sha256": "2d4fabd578e1b1001d510a33915eeb701e92dd2cbc00303500bc9aa6b66640e7",
+      "sha256": "f98f5ae4d4839b1b72c9f80525110b70454937d98c1d4b4b142bf02541bf7fec",
       "scope": "22positive/negative tracking checks; no product acceptance or teaching gain"
     },
     {
@@ -4641,6 +4645,12 @@
       "path": "data/development-factory/evidence/sdd-project-control/independent-review.json",
       "sha256": "2be947f0b316e6a105b32af2e84563e9419c07560b1c05e8f9f36cb64c781ce1",
       "scope": "Independent GPT-6.1 Sol source review; process only, no teaching/release pass"
+    },
+    {
+      "id": "tracking-handoff",
+      "path": "data/development-factory/evidence/sdd-project-control/github-handoff.json",
+      "sha256": "9a5887facb5ae90818e501f5e343038195f4b27030e494966cc962dc792de17e",
+      "scope": "Verified private GitHub SDD checkpoint and committed evidence; unchanged product runtime"
     }
   ],
   "ledger_anchor": {
@@ -4683,7 +4693,7 @@
   "resources": {
     "budget": "Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.",
     "account_snapshot": {
-      "observed_at": "2026-10-02T17:51:23.526Z",
+      "observed_at": "2026-10-02T18:27:00.995Z",
       "used_percent": 26,
       "window_minutes": 10080,
       "ordinary_usage_allowed": true,
@@ -4820,11 +4830,11 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "22/22SDD admission/evidence/dependency checks; existing control9/9/report15/15; preserved67historical and19current task cards. Product remains incomplete.",
+    "verified_progress": "SDD control verified:22/22checks, independent review, exact GitHub checkpoint and18evidence hashes. All67historical records retained;19current tasks tracked. Product remains incomplete.",
     "problems": "Q2 teaching/closure/reporting fail; human grader labels and later Windows access are missing.",
     "resources": "0new product/provider calls;26%shared account usage; Codex/worker cost unknown.",
     "performance": "Matched false-errors7→0 and unseen14/20→17/20 retained; current response-speed/cost/noise unknown.",
-    "decision": "Keep tested source frozen; retire obsolete ready packets; admit one bounded concern-identity source task.",
-    "next_action": "Finish independent tracking review and verified private GitHub handoff; then Q2-CONCERN."
+    "decision": "Retain reviewed tracking controls; unchanged product source/runtime. Execute only the next admitted Q2 bottleneck.",
+    "next_action": "Q2-CONCERN: one bounded origin→help→confirmation correction, stopping matrix, independent review, then normal actual lesson."
   }
 }

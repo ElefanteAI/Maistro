@@ -18,7 +18,7 @@ const check=(name,fn)=>{fn();checks.push({name,status:'PASS'});};
 const read=(p=project,extra={})=>{writeFileSync(resolve(fixture,'project-control.json'),JSON.stringify(p,null,2)+'\n');return readDevelopmentFactoryProject({directory:fixture,workspaceRoot:root,...snapshot,...extra});};
 const clone=()=>structuredClone(project);
 check('all 67 historical and 19 current cards covered with evidence hashes',()=>{assert.equal(read().project.history.length,67);assert.equal(read().byId.size,19);});
-check('VERIFIED cannot use pending acceptance',()=>{const p=clone();p.tasks[0].status='VERIFIED';p.tasks[0].completion_basis='negative case';assert.throws(()=>read(p),/premature_task/);});
+check('VERIFIED cannot use pending acceptance',()=>{const p=clone();p.tasks[0].status='VERIFIED';p.tasks[0].acceptance[0].status='UNVERIFIED';p.tasks[0].completion_basis='negative case';assert.throws(()=>read(p),/premature_task/);});
 check('VERIFIED cannot use pending dependencies',()=>{const p=clone();const t=p.tasks.find(t=>t.id==='Q2-NORMAL');t.status='VERIFIED';t.completion_basis='negative case';t.acceptance.forEach(c=>{c.status='PASS';c.evidence=['actual-five-turns'];});assert.throws(()=>read(p),/dependency_not_verified/);});
 check('owner is required',()=>{const p=clone();p.tasks[0].owner='';assert.throws(()=>read(p),/invalid_task/);});
 check('READY cannot bypass failed prerequisite',()=>{const p=clone();p.tasks.find(t=>t.id==='Q2-NORMAL').status='READY';assert.throws(()=>read(p),/dependency_not_verified/);});

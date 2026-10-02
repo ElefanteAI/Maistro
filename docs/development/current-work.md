@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-02T18:20:46.424Z; whole-project SDD reconciliation. Actual product evidence remains runtime4b4810ec, Q2 incomplete.
+> **Updated:** 2026-10-02T18:27:00.995Z; whole-project SDD tracking verified. Actual product evidence remains runtime4b4810ec, Q2 incomplete.
 
 ## Delivery contract
 
@@ -14,13 +14,13 @@
 **SDD authority:** Existing specifications/product contracts define acceptance. [project-control.json](../../data/development-factory/project-control.json) is this owner’s structured task/evidence source; the dashboard below is its checked projection. Factory events retain original executions/reviews. Imported evidence never invents an execution. The engineering skill owns the execution procedure.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:b7a1329193caa5c12f58b6bb4fe785cc67f718be27b84918b33b2664bfff4a0f -->
+<!-- project-control-sha256:4aab98a0e532908da96fe4c55a3d3fdd70c49166d71bce6dbfd8411c1636c452 -->
 ## Project dashboard
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7c4561fd / runtime 4b4810ec; recovery 8c39a55c.
-**Active work:** SDD controls verified; independent review and GitHub handoff pending. No product worker running.
+**Active work:** Tracking reconciliation complete. No product worker running; selected Q2-CONCERN is ready.
 **Next:** Q2-CONCERN (Luna implementation owner) — Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.
 
 ## Release milestone map
@@ -54,7 +54,7 @@
 - **B-REPORT / Luna implementation:** Actual restart changes tutor_question_ratio0→null. Next: Fix only the observed restore defect before completed-session qualification.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-02T17:51:23.526Z: 26% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-02T18:27:00.995Z: 26% used; no extra/reset credits. This is shared account allowance, not project spend.
 - **Measured:** Latest actual five-turn Q2:5Tutor calls,18311prompt+297completion=18608reportedtokens;0external learner calls/0retries. Earlier persona run:32721observedtokens across10/12meteredcalls.. Unknowns: Entire-project/Codex/worker tokens and cost, missing old telemetry, current response-only latency and backend input truncation. Do not sum overlapping evidence exports as separate runs..
 
 ### Performance against baseline
@@ -74,7 +74,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 | Task | Outcome | Owner | Dependency | Status | Next action |
 |---|---|---|---|---|---|
-| TRACKING | R0, R1 | Sol integration owner | none | ACTIVE | Verify the controls and save the reconciled private GitHub checkpoint. |
+| TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Maintain this board at each work gate; advance Q2-CONCERN without reopening historical ready work. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Reuse accepted evidence unless its source or dependencies change. |
 | Q2-CONCERN | R4 | Luna implementation owner | Q2-MATH | READY | Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review. |
 | Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONCERN, Q2-RATIO | WAITING | Run one admitted normal lesson with the fixed tutor/settings; inspect every actual Student turn and same-session Tutor. |
@@ -96,12 +96,12 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** 22/22SDD admission/evidence/dependency checks; existing control9/9/report15/15; preserved67historical and19current task cards. Product remains incomplete.
+- **Verified progress:** SDD control verified:22/22checks, independent review, exact GitHub checkpoint and18evidence hashes. All67historical records retained;19current tasks tracked. Product remains incomplete.
 - **Problems:** Q2 teaching/closure/reporting fail; human grader labels and later Windows access are missing.
 - **Resources:** 0new product/provider calls;26%shared account usage; Codex/worker cost unknown.
 - **Performance:** Matched false-errors7→0 and unseen14/20→17/20 retained; current response-speed/cost/noise unknown.
-- **Decision:** Keep tested source frozen; retire obsolete ready packets; admit one bounded concern-identity source task.
-- **Next action:** Finish independent tracking review and verified private GitHub handoff; then Q2-CONCERN.
+- **Decision:** Retain reviewed tracking controls; unchanged product source/runtime. Execute only the next admitted Q2 bottleneck.
+- **Next action:** Q2-CONCERN: one bounded origin→help→confirmation correction, stopping matrix, independent review, then normal actual lesson.
 
 **History:** 67 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
