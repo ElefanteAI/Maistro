@@ -1,0 +1,54 @@
+{
+  "schema": "q2-normal-booklet-square-continuation-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "FAIL_USEFUL_NORMAL_PATH_TEACHING_STOP_CONTINUATION",
+  "evidence": {
+    "artifact": "q2-normal-booklet-square-continuation-observation.json",
+    "sha256": "59439f176d94a07b85e9543049aeb47467d7e2dfa018eb35f160c1a2a83a8f31",
+    "session_id": "q2-normal-booklet-start-1790946647468",
+    "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb"
+  },
+  "learner_work": {
+    "first_square": "16x^2 - 8x + 1",
+    "second_square": "9x^2 - 6x - 6x + 4 = 9x^2 - 12x + 4",
+    "question": "How should I organize multiplying these larger brackets?",
+    "math_finding": "Both shown expansions and combining calculations are correct. First-square result follows previously delivered partial FOIL assistance; no independent learning claim. Second-square unassessed status is not a mathematical error."
+  },
+  "delivered": {
+    "excerpt": "Your question is still open: \"How should I organize multiplying these larger brackets?\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.",
+    "kind": "completion_concern_unresolved",
+    "mode": "local-fallback",
+    "pedagogy_source": "cartridge",
+    "guard_failures": [],
+    "guard_stage": null
+  },
+  "findings": [
+    "No explanation of term-by-term multiplication or useful organizational next action is delivered for the current two trinomials. Honest inability preserves evidence but fails useful teaching.",
+    "HTTP200 is transport success, not teaching success. Earlier limited T1/T2 passes remain scoped and do not make this normal path complete.",
+    "First-square graph progress1 is retained; all other methods remain unassessed, no observed_math_errors, no verified final solution, completefalse/pendingtrue.",
+    "Tutor graph support_status=progress_without_prior_logged_support does not establish independence: actual prior turn2 delivered the four first-square products, but its generic support record has concept_id=null. Keep this reporting limitation separate from the current delivery failure."
+  ],
+  "causal_boundary": {
+    "inspected": "Accepted pre-package f116d289 session-orchestrator completionConcern exception fallback, not current unactivated input-budget drafts.",
+    "observed": "Exception fallback finalizes buildCompletionClose(open_concern) as cartridge/local-fallback/completion_concern_unresolved and does not propagate the exception diagnostics into these API guard fields.",
+    "limit": "Same external outcome can arise through other unresolved paths. Empty guard_failures/stage and this branch inspection do not identify whether a draft was unusable, a guard rejected it, or an API/other exception occurred.",
+    "next_observation": "Recover existing same-turn draft and rejection/exception reason identifying the entered fallback path before a source correction. No new inference, third closed-strategy repair or assumed math/intent error is admitted."
+  },
+  "resources": {
+    "elapsed_ms": 11028,
+    "chat_elapsed_ms": 11024,
+    "external_provider_calls": 0,
+    "new_learner_generator_calls": 0,
+    "tutor_cost": "unknown",
+    "cumulative_reported_total_tokens": 9388,
+    "cumulative_reported_completion_tokens": 278,
+    "internal_call_count": "not separately captured",
+    "reviewer_provider_calls": 0,
+    "source_edits": 0
+  },
+  "limits": [
+    "Three authored synthetic normal-path inputs, not measured human learning.",
+    "No completed Q2, persistence/native/release or persona-fixes-product claim.",
+    "No token, architecture or broad audit undertaken."
+  ]
+}

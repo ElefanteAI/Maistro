@@ -23,12 +23,28 @@ export function createStructuredLearner({ hermesOnce, plan, onStage } = {}) {
     if (!stage || typeof stage.id !== 'string' || typeof stage.instruction !== 'string' || !stage.instruction.trim()) {
       throw new TypeError(`invalid stage at index ${callIndex}`);
     }
-    const augmentedPrompt = `${basePrompt}\n\nCurrent learner behavior for this turn: ${stage.instruction}`;
+    const familyGuidance = plan.question_family_guidance?.[stage.family];
+    const examples = Array.isArray(familyGuidance?.learner_examples)
+      ? familyGuidance.learner_examples.filter(item => typeof item === 'string' && item.trim())
+      : [];
+    const normalPolicy = typeof plan.normal_persona_policy === 'string'
+      ? plan.normal_persona_policy.trim()
+      : '';
+    const policyText = normalPolicy
+      ? `\n\nNormal learner constraints for this turn: ${normalPolicy}`
+      : '';
+    const exampleText = examples.length
+      ? `\nPossible natural wording for this question family (use only if it fits your actual uncertainty; adapt freely):\n${examples.map(item => `- ${item}`).join('\n')}`
+      : '';
+    const augmentedPrompt = `${basePrompt}\n\nCurrent learner behavior for this turn: ${stage.instruction}${policyText}${exampleText}`;
     const record = {
       call_index: callIndex + 1,
       stage_id: stage.id,
       base_prompt_sha256: sha256(basePrompt),
       augmented_prompt_sha256: sha256(augmentedPrompt),
+      ...(familyGuidance?.supervisor_expected_behavior
+        ? { supervisor_expected_behavior: familyGuidance.supervisor_expected_behavior }
+        : {}),
     };
     if (onStage) await onStage(record);
     callIndex += 1;

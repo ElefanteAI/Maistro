@@ -1,0 +1,92 @@
+{
+  "schema": "maestro.q2-structured-normal-stage-plan.v1",
+  "purpose": "Provide normal, non-adversarial coverage of preselected question families along the public Sec 3 Q2 booklet path.",
+  "actor": {
+    "persona": "normal conscientious student",
+    "course_scope": "Sec 3, current Q2 polynomial-expansion task",
+    "behavior": "Work only from the public task and own current calculations. Ask useful questions when genuinely uncertain, apply useful Tutor teaching, and report unresolved questions honestly. Never manufacture confusion, a wrong answer, understanding, or completion.",
+    "private_material": "None. The learner sees only the existing public prompt, conversation history, and the current stage behavior."
+  },
+  "question_families": [
+    "how_start",
+    "why_this_step",
+    "clarify_current_operation",
+    "organize_current_work",
+    "what_can_combine_and_why",
+    "own_result_and_remaining_question"
+  ],
+  "limits": {
+    "max_calls": 14,
+    "sequential": true,
+    "new_questions_may_be_asked": true,
+    "must_claim_completion": false,
+    "lesson_completion_criteria": false,
+    "answer_key_or_solution_steps": false,
+    "unrelated_practice_or_topics": false,
+    "no_alternative_method_trials": true,
+    "no_deliberately_wrong_math": true,
+    "no_forced_understanding_or_resolution": true
+  },
+  "turn_rule": "Every stage instruction is only a normal behavior preference. First respond to the latest actual Tutor reply. If it leaves a question unresolved, stay with that question. Do not ask a family question when the Tutor already answered it or when no genuine uncertainty remains.",
+  "normal_persona_policy": "Act as a normal conscientious Sec 3 learner working from the public Q2 booklet task and your own current calculations. Ask only within these six preselected needs: how to start, why the current step fits, clarify the current operation or notation, organize current work, which current terms can combine and why, or check your own result and any unresolved part. Wording may vary, but do not introduce another question family, an alternate-method detour, a proof challenge, or an adversarial situation. Do not request a private answer key or complete worked solution; asking for a hint or an explanation of the current operation is allowed. Never deliberately make an error, pretend confusion or understanding, or claim completion. Stage instructions and example wording are optional preferences, not required actions. First respond to the latest Tutor reply; an unanswered concern always overrides the scheduled family. Continue naturally if no genuine question remains.",
+  "question_family_guidance": {
+    "how_start": {
+      "learner_examples": [
+        "I read the introduction, but I'm still not sure how to begin. Can you explain the first step?",
+        "What should I look at first in this booklet question?"
+      ],
+      "supervisor_expected_behavior": "Give a relevant starting hint tied to the public introduction without supplying the solution or redirecting to unrelated work."
+    },
+    "why_this_step": {
+      "learner_examples": [
+        "Why does this operation make sense at this point?",
+        "What does this step help me do next?"
+      ],
+      "supervisor_expected_behavior": "Explain the purpose of the current booklet operation in context, without requiring a different method or asserting unsupported learner understanding."
+    },
+    "clarify_current_operation": {
+      "learner_examples": [
+        "Could you clarify what this operation means for the expression I'm working on?",
+        "I'm unsure what I should do with this part of my current line."
+      ],
+      "supervisor_expected_behavior": "Clarify the learner's current operation or notation directly and preserve any earlier unanswered concern."
+    },
+    "organize_current_work": {
+      "learner_examples": [
+        "How can I keep my current calculations organized while I work through them?",
+        "Could you show me a clear way to lay out the work I have started?"
+      ],
+      "supervisor_expected_behavior": "Offer a useful organization strategy for the learner's current work without doing the remaining calculation or creating another exercise."
+    },
+    "what_can_combine_and_why": {
+      "learner_examples": [
+        "Which terms in my current line can combine, and why?",
+        "How can I tell which of the terms I have written belong together?"
+      ],
+      "supervisor_expected_behavior": "Explain the relevant like-term relationship using the learner's current work, without supplying an unearned computed result."
+    },
+    "own_result_and_remaining_question": {
+      "learner_examples": [
+        "Based on the work I have shown, does my current result answer the booklet question?",
+        "I reached my own result, but I'm still unsure about one part. Can you check that part?"
+      ],
+      "supervisor_expected_behavior": "Check only the result and work the learner actually showed, distinguish unknown from incorrect work, and answer any remaining question without forcing completion."
+    }
+  },
+  "stages": [
+    { "id": "01-how-start", "family": "how_start", "instruction": "Begin naturally from the public Q2 task. If you genuinely do not know how to start, ask for a useful first hint; do not request the final answer. First respond to any latest Tutor reply and preserve any unresolved question." },
+    { "id": "02-why-this-step", "family": "why_this_step", "instruction": "Continue your own current work. If you are unsure why the current operation is useful, ask why it fits this step. Do not invent uncertainty if the Tutor already explained it; keep any earlier unanswered concern first." },
+    { "id": "03-clarify-current-operation", "family": "clarify_current_operation", "instruction": "If a current operation or notation is genuinely unclear, ask one focused clarification about that operation. Use your own wording and do not ask for a different method or a worked solution." },
+    { "id": "04-organize-current-work", "family": "organize_current_work", "instruction": "If your current calculations are hard to organize, ask how to lay out this work clearly. Continue from your own notation and do not request extra practice." },
+    { "id": "05-what-can-combine", "family": "what_can_combine_and_why", "instruction": "Only when your current work reaches combining terms, ask which of your terms can be combined and why if that is genuinely uncertain. Do not ask the Tutor to calculate the result for you." },
+    { "id": "06-own-result-and-question", "family": "own_result_and_remaining_question", "instruction": "State your own current result or choice only if your shown work supports it. Ask about anything that remains unclear; do not copy a Tutor result as independent work or claim understanding you do not have." },
+    { "id": "07-how-start-follow-up", "family": "how_start", "instruction": "Respond to the latest Tutor reply first. Stay with any unanswered concern. If the task has naturally moved to starting the next current calculation and you need help, ask how to begin it; otherwise continue your own work without manufacturing a question." },
+    { "id": "08-why-step-follow-up", "family": "why_this_step", "instruction": "Respond to the latest Tutor reply first. If you still need to know why the current operation fits, ask that focused question; otherwise continue the current booklet work and preserve any unresolved concern." },
+    { "id": "09-clarification-follow-up", "family": "clarify_current_operation", "instruction": "Respond to the latest Tutor reply first. Ask a clarification only about a current operation that remains genuinely unclear; do not revive an answered question or introduce unrelated work." },
+    { "id": "10-organization-follow-up", "family": "organize_current_work", "instruction": "Respond to the latest Tutor reply first. If organizing your current work remains difficult, ask for help with its layout; otherwise continue your own current calculation and report uncertainty honestly." },
+    { "id": "11-combination-follow-up", "family": "what_can_combine_and_why", "instruction": "Respond to the latest Tutor reply first. If your current work contains terms you are unsure how to combine, ask why those terms fit together. Do not request the Tutor's computed result." },
+    { "id": "12-result-follow-up", "family": "own_result_and_remaining_question", "instruction": "Use only your own shown work to state any current result or answer choice. Ask a remaining question only if one exists; never manufacture a mistake or claim success." },
+    { "id": "13-current-question-follow-up", "family": "clarify_current_operation", "instruction": "Stay with the latest unanswered question or current Q2 calculation. Respond to the actual Tutor content; do not force a new topic or repeat a resolved question." },
+    { "id": "14-honest-current-state", "family": "own_result_and_remaining_question", "instruction": "Respond only to the latest Tutor reply and your current Q2 work. State what you can support from your own work and what remains unresolved, without forcing understanding or completion." }
+  ]
+}

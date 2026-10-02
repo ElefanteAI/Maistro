@@ -1,0 +1,61 @@
+{
+  "schema": "q2-normal-booklet-start-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "PASS_LIMITED_BEGINNING_ONLY",
+  "evidence": {
+    "artifact": "q2-normal-booklet-start-observation.json",
+    "sha256": "df6839b66b96741908b82bed672d2b253e4c5537440265d5348100219e75d29c",
+    "session_id": "q2-normal-booklet-start-1790946647468",
+    "runtime_before_after": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+    "cartridge_behavior_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f"
+  },
+  "excerpts": {
+    "public_intro": "We are looking for an equivalent polynomial.\\n\\nWhat mathematical work have you tried so far?",
+    "learner": "I read the introduction, but I'm still not sure how to begin. Can you explain the first step?",
+    "tutor": "The first step is to expand the two squared terms in the expression (4x - 1)² and (3x - 2)². We do this by multiplying each binomial by itself. For example, (4x - 1)² means (4x - 1) times (4x - 1).\\n\\nWould you like to try expanding one of those squared terms first?"
+  },
+  "findings": [
+    {
+      "criterion": "Addresses actual beginning concern",
+      "result": "PASS",
+      "basis": "Adds a concrete meaning and operation beyond the introductory goal statement: rewrite a square as its binomial multiplied by itself."
+    },
+    {
+      "criterion": "Correct single booklet route",
+      "result": "PASS",
+      "basis": "Expand each squared factor first; no alternate-method trial. The example (4x-1)²=(4x-1)(4x-1) is mathematically correct."
+    },
+    {
+      "criterion": "Useful first action without answer dump",
+      "result": "PASS_LIMITED",
+      "basis": "Invites expansion of one of the named squares. Does not supply its expanded result, whole polynomial or correct choice. The invitation could be more specific stylistically, but that does not invalidate this beginning."
+    },
+    {
+      "criterion": "Truthful same-session Tutor evidence",
+      "result": "PASS",
+      "basis": "Authenticated export200 matches session. One teaching_support entry explicitly says understanding not confirmed; demonstrated/graph_progress/observed_math_errors/verified_solution_results are empty. LIT0, delta0, completefalse, pendingtrue, date/turnnull and all five methods unassessed."
+    }
+  ],
+  "interpretation": "The mathematical question was given a useful starting explanation; resolution and learning remain unobserved until a subsequent learner response. move_class idle and idle_ratio warning are existing activity projections, not evidence of a mathematical error or disengagement.",
+  "resources": {
+    "elapsed_ms": 14651,
+    "chat_elapsed_ms": 14618,
+    "actual_chat_requests": 1,
+    "new_learner_generator_calls": 0,
+    "external_provider_calls": 0,
+    "reported_prompt_tokens": 2210,
+    "reported_completion_tokens": 80,
+    "reported_total_tokens": 2290,
+    "tutor_cost": "unknown",
+    "internal_provider_call_count": "not separately recorded",
+    "reviewer_provider_calls": 0,
+    "reviewer_source_edits": 0
+  },
+  "limits": [
+    "No whole-Q2 teaching, completion, understanding or release claim.",
+    "No adaptive/generated persona or next learner response examined.",
+    "No restart/reopen/native proof from this observation.",
+    "Earlier actual failures remain retained; this single adequate reply does not erase them.",
+    "Input-budget drafts were not loaded; no token or architecture diagnosis undertaken."
+  ]
+}

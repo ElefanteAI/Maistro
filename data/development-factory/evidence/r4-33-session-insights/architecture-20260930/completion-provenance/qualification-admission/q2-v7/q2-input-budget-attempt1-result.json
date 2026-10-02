@@ -1,0 +1,54 @@
+{
+  "schema": "q2-input-budget-attempt1-result.v1",
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "source": {
+    "head_before_evidence_only_checkpoint": "82d1e4fdc2a31aef95d355eb34ae67e9ad888f45",
+    "files": {
+      "lib/tutor-prompt.js": "112E35576473BF761A843E7A658F7082CA58D551BE66C08BF46B8A7DE0A485D7",
+      "lib/session-orchestrator.js": "CDF4CD37FB8878286BF4C5C3E2661B681A61633A88AA09D87979F35FB1108DC1"
+    },
+    "patch": {
+      "path": "q2-input-budget-attempt1.patch",
+      "sha256": "8E9B6E00DEA0B3E770C71F425C241CC67ACABD8AF1A1F0B93121F97C19C04323"
+    },
+    "test": {
+      "path": "q2-input-budget-attempt1-check.mjs",
+      "sha256": "58DC5AD74A08DF557B319837AB485B3E26EAEC6869BAA44435BFF2FC56001248"
+    }
+  },
+  "checks": {
+    "node_syntax_tutor_prompt": "PASS",
+    "node_syntax_session_orchestrator": "PASS",
+    "focused_prompt_and_assembly": {
+      "status": "PASS",
+      "checks": 18,
+      "current_message_sha256": "b1b2956a09833976747499602d9f555b34421e18ece90fe45f3501283f2ee0a7",
+      "original_question_sha256": "896b7d676d972a98e4eea72d7f71e673f04b7843efff666b7f8b60a97aaa287e",
+      "system_prompt_utf8_bytes": 4208,
+      "assembled_main_utf8_bytes": 5128,
+      "assembled_repair_utf8_bytes": 5943,
+      "ceiling_utf8_bytes": 6144,
+      "token_count_claim": false,
+      "inference_calls": 0
+    },
+    "verify_repair_repeat_guard": "PASS 6/6",
+    "verify_clarification_prompt": {
+      "status": "FAIL_UNTRIAGED",
+      "failure": "Assertion at scripts/verify-clarification-prompt.js:152: expected authoredClarificationTeachingContext to be null for the Q2 route; actual is the existing authored clarification object.",
+      "baseline_comparison": "UNRUN"
+    },
+    "git_diff_check": "PASS"
+  },
+  "change_summary": "For open problem-contract concerns, build one concise source-grounded prompt containing the exact original concern, all existing contract QA and source-solution transformation references, selected route support, and the current compact assessment. Omit duplicate generic route/explanation/catalog prose. Keep the latest whole Tutor reply as the sole optional history record; preserve the exact current learner message as the final user record. Apply a 6,144 UTF-8-byte serialized-input ceiling to authored selection, main, repeat-repair, and guard-repair requests; exceeding the ceiling uses existing local unresolved handling without truncation.",
+  "unrun_or_unverified": [
+    "No tokenizer-based count was available in the offline focused check; UTF-8 bytes do not prove token fit.",
+    "No actual backend interval or no-truncation warning check was run; root must establish it after source review.",
+    "No actual T1-T4 provider comparison or teaching-quality result was run.",
+    "No full runChatTurn fake-provider consumer was executed; assembly evidence is prompt-builder output plus structural checks of the existing request path.",
+    "No oversized-essential-content control was executed; code rejects over-ceiling concern requests rather than cropping them.",
+    "The clarification-prompt verifier failure was not compared to unchanged baseline and remains untriaged."
+  ],
+  "inference_calls": 0,
+  "model_or_settings_changes": 0,
+  "runtime_or_process_changes": 0
+}

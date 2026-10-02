@@ -1,0 +1,138 @@
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index b7b3e40..1527576 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -162,6 +162,33 @@ class TutorReplyRejectedError extends Error {
+   }
+ }
+ 
++// Backend logs show an effective 2,051-token input ceiling for the admitted
++// local tutor run. This byte ceiling is a conservative payload guard, not a
++// token counter; backend tokenization must still be checked on an actual run.
++const MAX_CONCERN_REQUEST_BYTES = 6144;
++
++function historyForTutorRequest(session, compactConcern) {
++  const history = (session.history || []).map(({ role, content }) => ({ role, content }));
++  if (!compactConcern) return history;
++  // The exact original concern is supplied separately in the system prompt;
++  // the current learner message is supplied separately as the final user
++  // message. Keep only the latest tutor reply for repair/repetition context.
++  const priorTutorReply = [...history].reverse().find(item => item.role === 'assistant');
++  return priorTutorReply ? [priorTutorReply] : [];
++}
++
++function enforceConcernRequestBytes(messages, compactConcern, activeStepId) {
++  if (!compactConcern) return;
++  const serializedInputBytes = Buffer.byteLength(JSON.stringify(messages), 'utf8');
++  if (serializedInputBytes > MAX_CONCERN_REQUEST_BYTES) {
++    throw new TutorReplyRejectedError(activeStepId, {
++      input_budget_exceeded: true,
++      serialized_input_bytes: serializedInputBytes,
++      serialized_input_limit_bytes: MAX_CONCERN_REQUEST_BYTES,
++    });
++  }
++}
++
+ /**
+  * A question-free recovery scaffold that still makes exactly one request.
+  *
+@@ -1623,6 +1650,10 @@ export async function runChatTurn(ctx) {
+     let usage = null;
+     let mode = tutorProvider;
+     const llmGuardDiagnostics = {};
++    const compactConcernTurn = Boolean(
++      cart?.problem_contract && (completionConcern || routeConcern || contextualProblemContractConcern),
++    );
++    const modelHistory = historyForTutorRequest(session, compactConcernTurn);
+ 
+     const progressed = session.litCount > litAtTurnStart;
+       const [activeStepId] = deps.getNextBlockedConcept(cart, session);
+@@ -1647,13 +1678,14 @@ export async function runChatTurn(ctx) {
+         const selectionMessages = [
+           { role: 'system', content: `${authoredTeachingSelectionPrompt(selectionCatalog, locale)}${teachingQuestion?.question
+             ? `\nORIGINAL UNRESOLVED LEARNER QUESTION (turn ${teachingQuestion.turn}; answer this separately from the current message):\n${teachingQuestion.question}\n` : ''}` },
+-          ...session.history.slice(-8).map(({ role, content }) => ({ role, content })),
++          ...modelHistory,
+           { role: 'user', content: message },
+         ];
+         const singleAuthoredChoice = catalog.length === 1
+           && (!completionConcern || hasAuthoredOpenConcernSupport(catalog));
+         let selected = singleAuthoredChoice ? catalog[0] : null;
+         for (let attempt = 0; attempt < 2 && !selected; attempt += 1) {
++          enforceConcernRequestBytes(selectionMessages, compactConcernTurn, activeStepId);
+           const completion = await tutorClient.client.chat.completions.create(
+             deps.buildCompletionOptions(tutorProvider, {
+               model: tutorClient.model, messages: selectionMessages,
+@@ -1761,12 +1793,12 @@ export async function runChatTurn(ctx) {
+         teachingQuestion,
+         mathAssessment,
+       }) + (mathReference ? verifiedMathPrompt(mathReference) : '');
+-      const modelHistory = session.history.map(({ role, content }) => ({ role, content }));
+       const messages = [
+         { role: 'system', content: systemPrompt },
+         ...modelHistory,
+         { role: 'user', content: message },
+       ];
++      enforceConcernRequestBytes(messages, compactConcernTurn, activeStepId);
+ 
+       const completion = await tutorClient.client.chat.completions.create(
+         deps.buildCompletionOptions(tutorProvider, {
+@@ -1800,6 +1832,7 @@ export async function runChatTurn(ctx) {
+           ...modelHistory,
+           { role: 'user', content: message },
+         ];
++        enforceConcernRequestBytes(repeatRepairMessages, compactConcernTurn, activeStepId);
+         const repeatRepairCompletion = await tutorClient.client.chat.completions.create(
+           deps.buildCompletionOptions(tutorProvider, {
+             model: tutorClient.model,
+@@ -1863,6 +1896,7 @@ export async function runChatTurn(ctx) {
+           ...modelHistory,
+           { role: 'user', content: message },
+         ];
++        enforceConcernRequestBytes(repairMessages, compactConcernTurn, activeStepId);
+         const repairCompletion = await tutorClient.client.chat.completions.create(
+           deps.buildCompletionOptions(tutorProvider, {
+             model: tutorClient.model,
+diff --git a/lib/tutor-prompt.js b/lib/tutor-prompt.js
+index 2c75f54..47517e8 100644
+--- a/lib/tutor-prompt.js
++++ b/lib/tutor-prompt.js
+@@ -592,6 +592,38 @@ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}The stud
+         : '')
+     : '';
+ 
++  if (contractConcern) {
++    const sourceSupport = [
++      problemContractReference,
++      openConcernRouteSupport
++        ? `CONNECTED ROUTE SUPPORT:\n${openConcernRouteSupport.label || ''}\n${openConcernRouteSupport.teaching_explanation || ''}\n${(openConcernRouteSupport.teaching_followups || []).join('\n')}`
++        : '',
++    ].filter(Boolean).join('\n');
++    const assessment = currentAssessmentReference
++      ? `${pick({
++        en: 'CURRENT MESSAGE ASSESSMENT (preserve supported, unknown, contradicted, and credit distinctions; do not add claims):',
++        fr: 'ÉVALUATION DU MESSAGE ACTUEL (préserve les distinctions entre éléments confirmés, inconnus, contredits et reconnus; n’ajoute aucune affirmation) :',
++      }, locale).value}\n${currentAssessmentReference}\n`
++      : '';
++    const concernInstructions = pick({
++      en: 'You are MAESTRO, a Socratic mathematics tutor. Answer the exact current learner message first. Keep mathematical work separate from the question and prior tutor help. Do not infer performed work from algebraic syntax, call unknown work wrong or correct, or treat source facts as learner evidence. Do not state an unearned result or answer choice. If the source does not settle a question, say so. A follow-up question is optional. Do not redirect to the graph or invent a broader rule. Write plain Unicode mathematics, not LaTeX.',
++      fr: 'Tu es MAESTRO, un tuteur de mathématiques socratique. Réponds d’abord exactement au message actuel de l’élève. Distingue le travail mathématique de sa question et de l’aide antérieure du tuteur. Ne déduis pas le travail effectué à partir de la syntaxe algébrique; ne déclare pas qu’un travail inconnu est faux ou correct et ne présente pas les faits de la source comme preuve du travail de l’élève. Ne donne pas un résultat non acquis ni une option de réponse. Si la source ne permet pas de répondre, indique-le. Une question de suivi est facultative. Ne redirige pas vers le graphe et n’invente pas une règle générale. Écris les mathématiques en Unicode simple, sans LaTeX.',
++    }, locale).value;
++    const sourceLabel = pick({
++      en: 'CONNECTED BOOKLET AND QUESTION REFERENCES (source context, not a script or learner evidence):',
++      fr: 'RÉFÉRENCES CONNECTÉES DU CAHIER ET DES QUESTIONS (contexte source, ni script ni preuve du travail de l’élève) :',
++    }, locale).value;
++    const originalQuestionLabel = pick({
++      en: 'ORIGINAL UNRESOLVED LEARNER QUESTION',
++      fr: 'QUESTION INITIALE DE L’ÉLÈVE ENCORE NON RÉSOLUE',
++    }, locale).value;
++    const problemLabel = pick({ en: 'PROBLEM', fr: 'PROBLÈME' }, locale).value;
++    const originalQuestion = options.teachingQuestion?.question || '(none recorded)';
++    const originalQuestionMarker = '__MAESTRO_ORIGINAL_QUESTION_PRESERVE_EXACTLY__';
++    const compactPrompt = sanitizeTutorPrompt(`${localePromptPrefix(locale)}${concernInstructions}\n${problemLabel}: ${problemText}\n${originalQuestionLabel} (turn ${Number(options.teachingQuestion?.turn) || '?'}; separate from the current message):\n${originalQuestionMarker}\n${sourceLabel}\n${sourceSupport || '(no source text recorded)'}\n${assessment}`);
++    return compactPrompt.replace(originalQuestionMarker, originalQuestion);
++  }
++
+   return sanitizeTutorPrompt(`${localePromptPrefix(locale)}You are MAESTRO, a Socratic math tutor for Quebec Secondary students.
+ 
+ RULES:

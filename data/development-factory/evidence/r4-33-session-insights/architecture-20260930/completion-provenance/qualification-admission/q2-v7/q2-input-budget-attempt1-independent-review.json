@@ -1,0 +1,82 @@
+{
+  "schema": "q2-input-budget-attempt1-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "REJECT_SOURCE_FOR_ACTUAL_FOUR_TURN_COMPARISON",
+  "source_hashes": {
+    "tutor_prompt": "112e35576473bf761a843e7a658f7082ca58d551be66c08bf46b8a7de0a485d7",
+    "session_orchestrator": "cdf4cd37fb8878286bf4c5c3e2661b681a61633a88aa09d87979f35fb1108dc1",
+    "before_after": "MATCHED"
+  },
+  "fatal": {
+    "boundary": "tutor-prompt.js452–453/602–606 retains actual compactAssessmentForPrompt output; session-orchestrator.js1793–1802 rejects serialized requests above6144 before provider call.",
+    "finding": "All four actual retained inputs with real assessSolutionRouteTurn output exceed the cap. This implementation prevents its intended actual teaching comparison, rather than enforcing a usable compact protected payload.",
+    "request_bytes": [
+      8081,
+      22479,
+      14140,
+      13100
+    ],
+    "prompt_bytes": [
+      7301,
+      19722,
+      12560,
+      11579
+    ],
+    "claim_counts": [
+      3,
+      14,
+      7,
+      6
+    ],
+    "byte_cap": 6144
+  },
+  "probe": {
+    "class": "Pure public API deterministic source check, no provider/server calls",
+    "cart": "Actual compileCartridge(s3q02_polynomial_expansion.json)",
+    "inputs": "Exact q2-fixed-model-serialized-observation.json actual_student_inputs",
+    "history": "Forward retained real user/Tutor records; request contains only latest whole assistant plus exact current learner",
+    "session": "Existing buildSessionAtBlockedConcept at multiplies_binomials; not actual runChatTurn graph proof. Assessment size/source-origin does not require claiming actual graph transition.",
+    "command": "@'\nimport fs from 'node:fs'; import {compileCartridge} from './lib/cartridge-compiler.js'; import {assessSolutionRouteTurn} from './lib/solution-completion.js'; import {buildTutorPrompt} from './lib/tutor-prompt.js';import {buildSessionAtBlockedConcept} from './lib/session-fixture.js';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';const a=JSON.parse(fs.readFileSync(E+'q2-fixed-model-serialized-observation.json')); const cart=compileCartridge(JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'))); const history=[]; const out=[];\nfor(let i=0;i<4;i++){const msg=a.actual_student_inputs[i];const session=buildSessionAtBlockedConcept(cart,'multiplies_binomials');session.history=history;const mathAssessment=assessSolutionRouteTurn(cart,msg,history,'en',i+1);const prompt=buildTutorPrompt(cart,session,'en','multiplies_binomials',{latestMessage:msg,openConcern:true,teachingQuestion:{question:a.actual_student_inputs[0],turn:1},mathAssessment});const last=history.filter(x=>x.role==='assistant').at(-1);const messages=[{role:'system',content:prompt},...(last?[last]:[]),{role:'user',content:msg}];out.push({turn:i+1,claims:mathAssessment.claims.length,promptBytes:Buffer.byteLength(prompt),requestBytes:Buffer.byteLength(JSON.stringify(messages)),capExceeded:Buffer.byteLength(JSON.stringify(messages))>6144});history.push({role:'user',content:msg},{role:'assistant',content:a.turns[i].json.response});}console.log(JSON.stringify(out,null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "result": {
+      "chunk_id": "5eacc0",
+      "wall_time_seconds": 0.8600158,
+      "exit_code": 0,
+      "original_token_count": 119,
+      "output": "[\n  {\n    \"turn\": 1,\n    \"claims\": 3,\n    \"promptBytes\": 7301,\n    \"requestBytes\": 8081,\n    \"capExceeded\": true\n  },\n  {\n    \"turn\": 2,\n    \"claims\": 14,\n    \"promptBytes\": 19722,\n    \"requestBytes\": 22479,\n    \"capExceeded\": true\n  },\n  {\n    \"turn\": 3,\n    \"claims\": 7,\n    \"promptBytes\": 12560,\n    \"requestBytes\": 14140,\n    \"capExceeded\": true\n  },\n  {\n    \"turn\": 4,\n    \"claims\": 6,\n    \"promptBytes\": 11579,\n    \"requestBytes\": 13100,\n    \"capExceeded\": true\n  }\n]\n"
+    },
+    "initial_probe_error_retained": {
+      "command": "@'\nimport fs from 'node:fs'; import {compileCartridge} from './lib/cartridge-compiler.js'; import {assessSolutionRouteTurn} from './lib/learner-math-assessment.js'; import {buildTutorPrompt} from './lib/tutor-prompt.js';import {buildSessionAtBlockedConcept} from './lib/session-fixture.js';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';const a=JSON.parse(fs.readFileSync(E+'q2-fixed-model-serialized-observation.json')); const cart=compileCartridge(JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'))); const history=[]; const out=[];\nfor(let i=0;i<4;i++){const msg=a.actual_student_inputs[i];const session=buildSessionAtBlockedConcept(cart,'multiplies_binomials');session.history=history;const mathAssessment=assessSolutionRouteTurn(cart,msg,history,'en',i+1);const prompt=buildTutorPrompt(cart,session,'en','multiplies_binomials',{latestMessage:msg,openConcern:true,teachingQuestion:{question:a.actual_student_inputs[0],turn:1},mathAssessment});const last=history.filter(x=>x.role==='assistant').at(-1);const messages=[{role:'system',content:prompt},...(last?[last]:[]),{role:'user',content:msg}];out.push({turn:i+1,claims:mathAssessment.claims.length,promptBytes:Buffer.byteLength(prompt),requestBytes:Buffer.byteLength(JSON.stringify(messages)),capExceeded:Buffer.byteLength(JSON.stringify(messages))>6144});history.push({role:'user',content:msg},{role:'assistant',content:a.turns[i].json.response});}console.log(JSON.stringify(out,null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "b9f421",
+        "wall_time_seconds": 0.5299918,
+        "exit_code": 1,
+        "original_token_count": 283,
+        "output": "file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/[eval1]:1\r\nimport fs from 'node:fs'; import {compileCartridge} from './lib/cartridge-compiler.js'; import {assessSolutionRouteTurn} from './lib/learner-math-assessment.js'; import {buildTutorPrompt} from './lib/tutor-prompt.js';import {buildSessionAtBlockedConcept} from './lib/session-fixture.js';\r\n                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^\r\nSyntaxError: The requested module './lib/learner-math-assessment.js' does not provide an export named 'assessSolutionRouteTurn'\r\n    at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)\r\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\r\n    at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:282:26)\r\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:278:20)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.2\r\n"
+      },
+      "cause": "Wrong assessment import module; corrected to actual orchestrator's solution-completion.js, no source changes."
+    }
+  },
+  "owner_check_limit": "Owner check supplies invented small assessment with claim_id/raw_text/verdict/credit fields. Real assessed messages have3/14/7/6 full claims; owner5128-byte result is not an actual current-evidence request bound.",
+  "partial_source_findings": [
+    "Main, authored selection and both generated repeat/math repair call sites enforce the same byte gate before create.",
+    "Current message remains a sole exact user record; original question uses marker restoration after sanitization; history omits whole older records.",
+    "Byte limit explicitly is not token counting; no no-truncation proof exists.",
+    "Current completionConcern exception handler builds unresolved close but omits error diagnostics; actual oversized containment and reporting remain unrun."
+  ],
+  "unrun": [
+    "Actual runChatTurn/finalization oversized-essential containment",
+    "All early prompt branches/source-eligibility and full negative matrix",
+    "Actual backend no-truncation and teaching comparison",
+    "Clarification verifier baseline attribution remains separate owner task; reviewer did not duplicate it"
+  ],
+  "next_boundary": "The admitted input-budget design remains one cause: usable compact status/source evidence must be built from actual assessor output. No new teaching/parser/evaluator/guard/provenance logic is justified. Root owns attempt decision and edits.",
+  "resources": {
+    "reviewer_provider_calls": 0,
+    "source_edits": 0,
+    "fixtures_or_assertions_changed": 0
+  },
+  "limits": [
+    "Honest input rejection can prevent truncation but is not useful teaching or a successful normal observation.",
+    "No product/Q2/readiness or model-capacity claim."
+  ]
+}

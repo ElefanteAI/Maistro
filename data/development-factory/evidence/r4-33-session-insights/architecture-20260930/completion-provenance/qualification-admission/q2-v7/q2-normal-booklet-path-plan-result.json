@@ -1,0 +1,60 @@
+{
+  "schema": "q2-normal-booklet-path-plan-result.v1",
+  "status": "PASS_CONTROLLER_CONFIG_ONLY",
+  "plan": {
+    "path": "q2-normal-booklet-path-plan.json",
+    "sha256": "27521A59A74F07266E976CCB8B3A9C539627A545CB6809D70376F0C73F79323D",
+    "schema": "maestro.q2-structured-normal-stage-plan.v1",
+    "max_calls": 14,
+    "families": [
+      "how_start",
+      "why_this_step",
+      "clarify_current_operation",
+      "organize_current_work",
+      "what_can_combine_and_why",
+      "own_result_and_remaining_question"
+    ]
+  },
+  "controller": {
+    "path": "q2-structured-normal-controller.mjs",
+    "sha256": "adef9ea0a54be167d17c22e0a7136fdd1a71525df466c4f416d12f6ab7372783",
+    "changed": true,
+    "change": "Optionally inject normal_persona_policy and family learner_examples; expose supervisor_expected_behavior only to the onStage caller. Historical plans lacking these optional fields retain their exact prior prompt augmentation."
+  },
+  "preserved_historical_plan": {
+    "path": "q2-structured-normal-stage-plan.json",
+    "sha256": "6c51dc8003e1ec2cf9d02ff8a1ef88966ca743568c32343f048122096fca90f1",
+    "modified": false
+  },
+  "compatibility_check": {
+    "method": "Existing controller invoked with deterministic fake hermesOnce for all 14 configured stages, plus stop and historical-plan controls.",
+    "result": "PASS_WITH_FINAL_POLICY_WORDING_UNRERUN",
+    "calls": 14,
+    "stage_events": 14,
+    "base_prompt_preserved": true,
+    "stage_instruction_injected": true,
+    "timeout_and_dependency_identity_preserved": true,
+    "transport_return_identity_preserved": true,
+    "prompt_hashes_only": true,
+    "global_policy_on_every_normal_stage": true,
+    "all_six_family_examples_injected": true,
+    "supervisor_criteria_not_injected_into_learner_prompt": true,
+    "manual_onStage_stop_prevents_next_hermes_call": true,
+    "historical_plan_prompt_augmentation_unchanged": true,
+    "note": "The fake-controller gate passed before the final normal_persona_policy wording clarification. Optional policy forwarding and all stage-family examples were tested; the final wording itself was not re-executed.",
+    "real_inference_calls": 0,
+    "product_or_learning_claim": false
+  },
+  "boundaries": {
+    "learner_visible_scope": "Public Q2 prompt, conversation history, the injected normal-persona policy, the current stage behavior, and optional example wording for one of six preselected question families. Supervisor criteria are passed only to onStage and are not injected into the learner prompt. No private source, answer key, or complete worked solution is supplied by this plan.",
+    "behavior": "Normal conscientious student; questions are preferences, not required actions; current Tutor reply and any unanswered concern take priority.",
+    "manual_stop": "The controller has no semantic tutor-response grader. The existing onStage callback runs before each learner call and can throw to stop before the next stage after the caller reviews the preceding Tutor reply. Stop on incorrect, irrelevant, or unresolved help requiring intervention; do not treat this config check as that review.",
+    "first_input_example": "I read the introduction, but I'm still not sure how to begin. Can you explain the first step?",
+    "historical_plan": "q2-structured-normal-stage-plan.json was not modified."
+  },
+  "limits": [
+    "This validates only plan/controller compatibility with fake Hermes.",
+    "No actual Student or Tutor turn, teaching quality, completion, persistence, or qualification was tested.",
+    "No production, runner transport, Tutor model/settings, or cartridge/source mathematics changes were made. Only the normal-persona test plan and its bounded controller changed."
+  ]
+}

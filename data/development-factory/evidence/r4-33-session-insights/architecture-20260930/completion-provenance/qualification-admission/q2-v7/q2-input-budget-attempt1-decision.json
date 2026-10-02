@@ -1,0 +1,14 @@
+{
+  "schema": "q2-input-budget-attempt1-decision.v1",
+  "status": "IN_PROGRESS",
+  "hypothesis": "The actual Tutor request duplicates source context and full conversation history around an exact current learner message and separately retained original question. A compact open-concern prompt plus optional-history reduction can preserve protected meaning while materially reducing every initial and repair request.",
+  "owners": ["lib/tutor-prompt.js", "lib/session-orchestrator.js"],
+  "baseline": {
+    "head": "82d1e4fdc2a31aef95d355eb34ae67e9ad888f45",
+    "tutor_prompt_sha256": "7FC644CB22A278D3B6877B54668CABE51613FFC2D002B0E0104478AD5205B5A8",
+    "session_orchestrator_sha256": "AEC4B55686F7F90A24E9600F7C902E38C1A93B54737286CE447B81CDD696BF84"
+  },
+  "admission": "q2-consumed-context-budget-design-review.json",
+  "focused_check": "Use the existing prompt builder and final-message assembler with retained Q2 current/original concerns to prove exact protected text and connected source/assessment remain, duplicated history is omitted only for contract concerns, and main plus both repair assemblies share the same bound context. Record UTF-8 payload size as a sizing measure only; only an actual backend interval can establish consumed-token fit.",
+  "limits": ["No provider or inference calls", "No model/settings changes", "No claim that bytes or characters equal tokenizer tokens"]
+}
