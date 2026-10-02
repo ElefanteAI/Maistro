@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T20:54:15.297Z",
+  "updated_at": "2026-10-02T21:26:22.694Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,7 +18,7 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "Local project board available at127.0.0.1:4317. No product worker is running; Q2-CONCERN remains next.",
+  "active_work": "Q2-CONCERN: primer parche rechazado y conservado. Luna corrige solo identidad de Tutor, validación histórica y contenido citado; segundo y último intento.",
   "next_task_id": "Q2-CONCERN",
   "outcomes": [
     {
@@ -440,7 +440,7 @@
       "depends_on": [
         "Q2-MATH"
       ],
-      "status": "READY",
+      "status": "ACTIVE",
       "strategy_id": "Q2-concern-origin-to-delivery-binding",
       "resources": {
         "required": [
@@ -479,13 +479,15 @@
       ],
       "evidence": [
         "concern-trace",
-        "concern-decision"
+        "concern-decision",
+        "concern-design-admission",
+        "concern-attempt1-rejected"
       ],
       "blocker": null,
       "next_action": "Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.",
       "completion_basis": null,
-      "factory_task_id": "R4-Q2-CONCERN-IDENTITY",
-      "packet": "data/development-factory/packets/sdd-q2-concern-identity.json",
+      "factory_task_id": "R4-Q2-CONCERN-IDENTITY-ATTEMPT2",
+      "packet": "data/development-factory/packets/sdd-q2-concern-identity-attempt2.json",
       "human": {
         "title": "Vincular cada duda con la ayuda y su confirmación",
         "outcome": "Identificar qué duda recibió respuesta y cuál sigue abierta; no cerrar todas por una sola confirmación.",
@@ -495,10 +497,19 @@
         "cause": "La ayuda entregada y la confirmación no identifican qué duda atienden. El resolvedor no puede decidir cuál cerrar.",
         "change": "Vincular origen de duda → ayuda realmente entregada → confirmación, conservando su identidad.",
         "check": "Cerrar solo la duda atendida; conservar otras dudas, turnos y resultado. Nueve familias de controles y revisión antes de la lección real.",
-        "next": "Luna implementa una corrección acotada; revisión independiente decide si se conserva.",
+        "next": "Segundo y último intento: corregir tres consumidores rechazados; después revisión independiente.",
         "scope_note": "Resolver este vínculo no demuestra buena enseñanza. Cero llamadas al modelo en esta reparación.",
         "owner": "Luna",
         "blocker": null
+      },
+      "repair_attempts": {
+        "issue_id": "R4-Q2-CONCERN-IDENTITY",
+        "strategy_id": "Q2-concern-origin-to-delivery-binding",
+        "failed": 1,
+        "maximum": 2,
+        "prior_attempt": "a570f872-9ab3-46eb-bf2d-354bd9e901b9",
+        "current_attempt": "2cf0e0e0-4bae-4435-be87-95e72ef8fec9",
+        "deadline": "2026-10-02T21:29:54Z"
       }
     },
     {
@@ -5156,6 +5167,52 @@
       "original_recorded_status": "review",
       "archived": true,
       "archive_reason": "Registro de ejecución de un alcance anterior. Conserva resultado, intentos y evidencia; la cola vigente está en tasks."
+    },
+    {
+      "task_id": "R4-Q2-CONCERN-IDENTITY",
+      "title": "Same issue attempt1 independently rejected",
+      "requirement_ids": [
+        "R4"
+      ],
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Primer intento de la misma estrategia; cuenta1/2. El segundo no reinicia contador ni presupuesto.",
+      "disposition": "RETAINED_FAILED_ATTEMPT_NOT_RETRYABLE",
+      "owner": "luna-bounded-worker",
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Exact question origin, delivered reply/source and learner confirmation remain distinct and linked.",
+        "All nine reviewed stopping families pass; zero false resolutions, lost chronology or acknowledgment-derived math credit.",
+        "Independent exact-source review accepts before any new actual lesson."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0
+        },
+        "attempts": [
+          {
+            "id": "a570f872-9ab3-46eb-bf2d-354bd9e901b9",
+            "status": "completed_rejected",
+            "usage": {
+              "provider_calls": 0,
+              "cost_usd": 0,
+              "agent_cost": null
+            },
+            "elapsed_ms": 835370
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-attempt1-independent-review.json",
+          "sha256": "568e7528cb51ed10b333bfaca540e514735e9775d903d21138161e6a00f1c5dc"
+        }
+      ],
+      "blocker": "Three rejected consumer defects",
+      "next_action": "Only explicit lastattempt remains; never repeat thisfailedpatch."
     }
   ],
   "evidence": [
@@ -5366,12 +5423,30 @@
       "scope": "Local board API/fixture, actual browser and independent source review; no Maestro product acceptance.",
       "current_use": "CURRENT_TRACKING",
       "current_use_reason": "Comprueba la vista local y el registro de decisiones; no acredita enseñanza ni entrega."
+    },
+    {
+      "id": "concern-design-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-design-admission.json",
+      "sha256": "0da521643d0902ba7e6f6c4091635bab1003522149d83074dae4f77370f9d42d",
+      "scope": "GPT6.1 Sol admits explicit final-emission pointer design only; implementation not accepted.",
+      "kind": "independent_ai_design_review",
+      "current_use": "CURRENT_DECISION",
+      "current_use_reason": "Alcance admitido por revisor independiente; pendiente código y producto."
+    },
+    {
+      "id": "concern-attempt1-rejected",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-attempt1-independent-review.json",
+      "sha256": "568e7528cb51ed10b333bfaca540e514735e9775d903d21138161e6a00f1c5dc",
+      "scope": "Independent source rejection; firstfailedrepair ofsameissue. No matrix oractual pass.",
+      "kind": "independent_ai_source_review",
+      "current_use": "RETAINED_FAILURE",
+      "current_use_reason": "Conservar el primer fallo y evitar repetirlo; no es progreso de producto."
     }
   ],
   "ledger_anchor": {
-    "last_event_sha256": "8ad5cb1fd6e905895b9a39efb005fac40799825d26694df1a7a97b18619ee13a",
-    "event_count": 350,
-    "latest_occurred_at": "2026-10-02T18:03:40.441Z"
+    "last_event_sha256": "f3fb50d88029bcc72c812bbe14c71749166f4f798ce1b03289a8ae1d850a807c",
+    "event_count": 358,
+    "latest_occurred_at": "2026-10-02T21:25:48.186Z"
   },
   "blockers": [
     {
@@ -5408,13 +5483,13 @@
   "resources": {
     "budget": "Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.",
     "account_snapshot": {
-      "observed_at": "2026-10-02T18:27:00.995Z",
-      "used_percent": 26,
+      "observed_at": "2026-10-02T21:17:56.523Z",
+      "used_percent": 0,
       "window_minutes": 10080,
       "ordinary_usage_allowed": true,
       "credit_balance": 0,
       "reset_credits": 0,
-      "attribution": "shared account; not task-specific"
+      "attribution": "shared account snapshot; not project spend or token budget; updated window reported by host"
     },
     "measured": "Latest actual five-turn Q2:5Tutor calls,18311prompt+297completion=18608reportedtokens;0external learner calls/0retries. Earlier persona run:32721observedtokens across10/12meteredcalls.",
     "unknowns": "Entire-project/Codex/worker tokens and cost, missing old telemetry, current response-only latency and backend input truncation. Do not sum overlapping evidence exports as separate runs."
@@ -5545,12 +5620,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Live local project board verified and exact implementation saved to private GitHub01861e8. Existing Q2 product corrections/evidence preserved; no new lesson or release acceptance.",
-    "problems": "Q2 concern binding, sufficient teaching and completed-session fidelity remain pending. Later expert and Windows access dependencies remain scoped.",
-    "resources": "Zero new Tutor or learner provider calls. Development model tokens and monetary cost unknown.",
-    "performance": "Current product measurements unchanged. Local board function and readability under review, not product performance.",
-    "decision": "Retain the verified local view of the single project record. Human decisions are recorded against reviewed scope, never execution or technical acceptance.",
-    "next_action": "Q2-CONCERN: the next admitted product task remains linking question, delivered help and confirmation."
+    "verified_progress": "Primer parche revisado independientemente y rechazado; fallos preservados, fuente restaurada. Ninguna lección nueva aceptada.",
+    "problems": "Cuatro dudas sin vínculo con ayuda/confirmación; ratio0→null retenido. Q2 permanece incompleta.",
+    "resources": "Reparación admitida:20min,2intentos,0llamadas de producto,$0proveedores. Coste de agentes desconocido.",
+    "performance": "Sin nuevas mediciones de producto.",
+    "decision": "Último intento de la misma estrategia, contador1/2 y límite total20min conservados. Sin rediseño de fábrica ni tercera reparación.",
+    "next_action": "Pasar nueve familias y revisión independiente antes de la lección normal."
   },
   "user_stories": [
     {

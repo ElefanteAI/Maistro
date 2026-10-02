@@ -1,0 +1,189 @@
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index 3415891..3ce26d9 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -76,7 +76,8 @@ const LEARNER_QUESTION_LIFECYCLE = 'maestro.learner-question-lifecycle.v1';
+ function lifecycleShape(value) {
+   return value?.schema === LEARNER_QUESTION_LIFECYCLE
+     && Array.isArray(value.origins) && Array.isArray(value.resolutions)
+-    && typeof value.legacyPendingUnknown === 'boolean';
++    && typeof value.legacyPendingUnknown === 'boolean'
++    && (value.supportReceipts === undefined || Array.isArray(value.supportReceipts));
+ }
+ 
+ /** Private lifecycle state; analytics events expose only origin turn/source. */
+@@ -84,9 +85,12 @@ export function ensureLearnerQuestionLifecycle(session) {
+   if (!lifecycleShape(session.learnerQuestionLifecycle)) {
+     session.learnerQuestionLifecycle = {
+       schema: LEARNER_QUESTION_LIFECYCLE, origins: [], resolutions: [],
++      supportReceipts: [], awaitingConfirmation: null,
+       legacyPendingUnknown: session.openConcernPending === true,
+     };
+   }
++  if (!Array.isArray(session.learnerQuestionLifecycle.supportReceipts)) session.learnerQuestionLifecycle.supportReceipts = [];
++  if (!Object.hasOwn(session.learnerQuestionLifecycle, 'awaitingConfirmation')) session.learnerQuestionLifecycle.awaitingConfirmation = null;
+   return session.learnerQuestionLifecycle;
+ }
+ 
+@@ -129,26 +133,50 @@ export function recordLearnerQuestionOrigin(session, { turn = nextSessionTurn(se
+   }
+   appendInsightEvent(session, { turn: originTurn, type: 'learner_question_open', source_id });
+   const origin = { turn: originTurn, source_id, question: text };
++  origin.origin_id = `${source_id}:${originTurn}`;
++  // A fresh doubt changes conversational focus. Older doubts and receipts stay
++  // pending; only this new origin can receive the next confirmation pointer.
++  lifecycle.awaitingConfirmation = null;
+   lifecycle.origins.push(origin);
+   projectLearnerQuestionPending(session);
+   return origin;
+ }
+ 
++/** Bind accepted, visible support to the concern raised in this same turn. */
++export function recordLearnerQuestionSupport(session, { originTurn, source_id, response } = {}) {
++  const lifecycle = ensureLearnerQuestionLifecycle(session);
++  const origin = lifecycle.origins.find(item => Number(item.turn) === Number(originTurn)
++    && item.source_id === 'learner.open_concern' && !originResolved(session, item, lifecycle));
++  const turn = nextSessionTurn(session);
++  if (!origin || Number(origin.turn) !== turn || typeof response !== 'string' || !response.trim()
++    || !(source_id === 'completion.concern.authored_selection'
++      || source_id === 'completion.open_concern.tutor'
++      || /^solution_routes\.[a-z0-9_]+\.completion_concern_tutor$/.test(String(source_id || '')))) return null;
++  const responseSha256 = createHash('sha256').update(response).digest('hex');
++  const receiptId = `${origin.origin_id || `${origin.source_id}:${origin.turn}`}:delivery:${turn}`;
++  const receipt = { receipt_id: receiptId, origin_turn: turn, source_id: origin.source_id,
++    delivery_turn: turn, support_source_id: source_id, response_sha256: responseSha256 };
++  if (lifecycle.supportReceipts.some(item => item.receipt_id === receiptId)) return null;
++  lifecycle.supportReceipts.push(receipt);
++  lifecycle.awaitingConfirmation = { receipt_id: receiptId, origin_turn: turn, delivery_turn: turn };
++  return receipt;
++}
++
+ /** Resolve only when the existing confirmation applies to one identified question. */
+ export function resolveLearnerQuestion(session, { turn = nextSessionTurn(session), basis = 'explicit_learner_confirmation' } = {}) {
+   const lifecycle = ensureLearnerQuestionLifecycle(session);
+-  const pending = pendingLearnerQuestions(session);
+-  if (pending.length === 0 && lifecycle.legacyPendingUnknown) {
+-    lifecycle.legacyPendingUnknown = false;
+-    projectLearnerQuestionPending(session);
+-    return true;
+-  }
+-  if (pending.length !== 1) return false;
+-  const origin = pending[0];
++  const focus = lifecycle.awaitingConfirmation;
++  const receipt = lifecycle.supportReceipts.find(item => item.receipt_id === focus?.receipt_id);
++  const origin = lifecycle.origins.find(item => Number(item.turn) === Number(focus?.origin_turn)
++    && item.source_id === 'learner.open_concern');
++  if (!focus || !receipt || !origin || originResolved(session, origin, lifecycle)
++    || Number(receipt.delivery_turn) !== Number(focus.delivery_turn)
++    || Number(turn) <= Number(receipt.delivery_turn)) return false;
+   lifecycle.resolutions.push({ origin_turn: Number(origin.turn), source_id: origin.source_id,
+-    turn: Number(turn), basis });
++    turn: Number(turn), basis, receipt_id: receipt.receipt_id });
++  lifecycle.awaitingConfirmation = null;
+   appendInsightEvent(session, { turn: Number(turn), type: 'learner_question_resolved',
+-    origin_turn: Number(origin.turn), source_id: origin.source_id });
++    origin_turn: Number(origin.turn), source_id: origin.source_id, receipt_id: receipt.receipt_id });
+   projectLearnerQuestionPending(session);
+   return true;
+ }
+@@ -170,13 +198,38 @@ export function restoreLearnerQuestionLifecycle(session, candidate) {
+     && new Set(candidate.resolutions.map(item => item.origin_turn)).size === candidate.resolutions.length
+     && candidate.resolutions.every(item => origins.some(origin => origin.turn === item.origin_turn
+       && origin.source_id === item.source_id));
++  const supportReceipts = Array.isArray(candidate?.supportReceipts) ? candidate.supportReceipts : [];
++  const receiptValid = receipt => Boolean(receipt && typeof receipt === 'object' && !Array.isArray(receipt)
++    && typeof receipt.receipt_id === 'string' && receipt.receipt_id
++    && Number.isInteger(receipt.origin_turn) && Number.isInteger(receipt.delivery_turn)
++    && receipt.origin_turn === receipt.delivery_turn && receipt.source_id === 'learner.open_concern'
++    && (receipt.support_source_id === 'completion.concern.authored_selection'
++      || receipt.support_source_id === 'completion.open_concern.tutor'
++      || /^solution_routes\.[a-z0-9_]+\.completion_concern_tutor$/.test(String(receipt.support_source_id || '')))
++    && /^[a-f0-9]{64}$/.test(receipt.response_sha256)
++    && origins.some(origin => origin.turn === receipt.origin_turn && origin.source_id === receipt.source_id));
++  const receiptsValid = valid && supportReceipts.every(receiptValid)
++    && new Set(supportReceipts.map(item => item.receipt_id)).size === supportReceipts.length
++    && candidate.resolutions.every(item => !item.receipt_id || supportReceipts.some(receipt =>
++      receipt.receipt_id === item.receipt_id && receipt.origin_turn === item.origin_turn
++      && receipt.delivery_turn < item.turn));
+   const hasPendingOrigins = valid && origins.some(origin => !candidate.resolutions.some(item =>
+     Number(item.origin_turn) === Number(origin.turn) && item.source_id === origin.source_id));
++  const focus = candidate?.awaitingConfirmation;
++  const focusValid = focus == null || (typeof focus === 'object' && !Array.isArray(focus)
++    && Number.isInteger(focus.origin_turn) && Number.isInteger(focus.delivery_turn)
++    && supportReceipts.some(receipt => receipt.receipt_id === focus.receipt_id
++      && receipt.origin_turn === focus.origin_turn && receipt.delivery_turn === focus.delivery_turn)
++    && origins.some(origin => origin.turn === focus.origin_turn && !candidate.resolutions.some(item =>
++      item.origin_turn === origin.turn && item.source_id === origin.source_id)));
+   const projectionMatchesSnapshot = valid && (candidate.legacyPendingUnknown || hasPendingOrigins) === fallbackLegacy;
+-  session.learnerQuestionLifecycle = valid && projectionMatchesSnapshot
++  session.learnerQuestionLifecycle = valid && receiptsValid && projectionMatchesSnapshot
+     ? { schema: LEARNER_QUESTION_LIFECYCLE, origins: origins.map(origin => ({
+       turn: Number(origin.turn), source_id: origin.source_id, question: origin.question,
++      origin_id: origin.origin_id || `${origin.source_id}:${origin.turn}`,
+     })), resolutions: candidate.resolutions.map(item => ({ ...item })),
++      supportReceipts: supportReceipts.map(item => ({ ...item })),
++      awaitingConfirmation: focusValid ? (focus ? { ...focus } : null) : null,
+       legacyPendingUnknown: candidate.legacyPendingUnknown }
+     : { schema: LEARNER_QUESTION_LIFECYCLE, origins: [], resolutions: [], legacyPendingUnknown: fallbackLegacy };
+   projectLearnerQuestionPending(session);
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index b7b3e40..2e1bd5d 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -6,7 +6,7 @@
+ import { emitTurnBundle } from './turn-bundle.js';
+ import { appendInsightEvent, nextSessionTurn,
+   recordLearnerQuestionOrigin, pendingLearnerQuestions, projectLearnerQuestionPending,
+-  resolveLearnerQuestion, markLegacyLearnerQuestionPending } from './session-analytics.js';
++  recordLearnerQuestionSupport, resolveLearnerQuestion, markLegacyLearnerQuestionPending } from './session-analytics.js';
+ import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+@@ -887,10 +887,16 @@ function createFinalizeReply(ctx) {
+     if (emitOptions.pedagogy_source === 'authored_selection' && emitOptions.authoredSourceId) {
+       const routeId = /^solution_routes\.([a-z0-9_]+)\./.exec(emitOptions.authoredSourceId)?.[1];
+       const routeIdentity = routeId ? solutionRouteProvenanceIdentity(cart, routeId) : null;
++      const supportSourceId = emitOptions.completionConcernSupport
++        ? 'completion.concern.authored_selection' : emitOptions.authoredSourceId;
++      const supportReceipt = emitOptions.completionConcernSupport
++        ? recordLearnerQuestionSupport(session, { originTurn: nextSessionTurn(session),
++          source_id: supportSourceId, response: visibleReply }) : null;
+       appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'teaching_support',
+         concept_id: emitOptions.authoredSupportConceptId || null,
+-        source_id: emitOptions.completionConcernSupport
+-          ? 'completion.concern.authored_selection' : emitOptions.authoredSourceId,
++        source_id: supportSourceId,
++        ...(supportReceipt ? { origin_turn: supportReceipt.origin_turn,
++          receipt_id: supportReceipt.receipt_id, response_sha256: supportReceipt.response_sha256 } : {}),
+         ...(routeIdentity ? { route_id: routeIdentity.route_id,
+           source_sha256: routeIdentity.source_sha256, contract_sha256: routeIdentity.contract_sha256 } : {}),
+         ...(Array.isArray(emitOptions.addressesClaimIds) && emitOptions.addressesClaimIds.length
+@@ -908,10 +914,15 @@ function createFinalizeReply(ctx) {
+         concept_id: emitOptions.teachingSupportConceptId, source_id: 'misconception.corrective_response' });
+     }
+     if (emitOptions.completionConcernSupport && emitOptions.pedagogy_source === 'validated_llm') {
++      const supportSourceId = emitOptions.completionConcernRouteId
++        ? `solution_routes.${emitOptions.completionConcernRouteId}.completion_concern_tutor`
++        : 'completion.open_concern.tutor';
++      const supportReceipt = recordLearnerQuestionSupport(session, { originTurn: nextSessionTurn(session),
++        source_id: supportSourceId, response: visibleReply });
+       appendInsightEvent(session, { turn: nextSessionTurn(session), type: 'teaching_support',
+-        concept_id: null, source_id: emitOptions.completionConcernRouteId
+-          ? `solution_routes.${emitOptions.completionConcernRouteId}.completion_concern_tutor`
+-          : 'completion.open_concern.tutor' });
++        concept_id: null, source_id: supportSourceId,
++        ...(supportReceipt ? { origin_turn: supportReceipt.origin_turn,
++          receipt_id: supportReceipt.receipt_id, response_sha256: supportReceipt.response_sha256 } : {}) });
+     }
+     // A delivered explanation is support, not proof that the learner's stated
+     // doubt has disappeared. Keep the session open on this mixed answer+concern
+@@ -1058,7 +1069,8 @@ export async function runChatTurn(ctx) {
+     && earlyCompletionKind !== 'open_concern'
+     && learnerConfirmsConcernResolved(message, locale)
+     && clarificationAttempt?.level !== 'misconception'
+-    && clarificationAttempt?.kind !== 'numeric_mismatch';
++    && clarificationAttempt?.kind !== 'numeric_mismatch'
++    && !mathAssessment.claims.some(claim => ['unknown', 'contradicted'].includes(claim.assessment));
+   if (explicitConcernResolution) {
+     const resolved = resolveLearnerQuestion(session, { turn: nextSessionTurn(session) });
+     if (resolved) appendInsightEvent(session, {
