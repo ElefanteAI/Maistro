@@ -1,0 +1,56 @@
+{
+  "schema": "q2-backend-context-causal-observation.v1",
+  "at": "2026-10-02T12:20:49.712Z",
+  "observer": "Luna bounded read-only",
+  "source": "C:/Users/PC-02/AppData/Local/Ollama/server.log",
+  "request_window": "retained q2-fixed-model-wire-1790942855411 observation local-time window",
+  "prompt_truncations": [
+    {
+      "line": 4435,
+      "limit": 2051,
+      "prompt_tokens": 8818,
+      "keep": 5,
+      "new_tokens": 2051
+    },
+    {
+      "line": 4477,
+      "limit": 2051,
+      "prompt_tokens": 6308,
+      "keep": 5,
+      "new_tokens": 2051
+    },
+    {
+      "line": 4521,
+      "limit": 2051,
+      "prompt_tokens": 5733,
+      "keep": 5,
+      "new_tokens": 2051
+    },
+    {
+      "line": 4567,
+      "limit": 2051,
+      "prompt_tokens": 6005,
+      "keep": 5,
+      "new_tokens": 2051
+    }
+  ],
+  "runner": {
+    "launch_line": 4095,
+    "context_flag": 4096,
+    "n_ctx_line": 4265,
+    "n_ctx_seq_line": 4266,
+    "allocated_context": 4096,
+    "slot_line": 4368,
+    "training_context_line": 4194,
+    "training_context": 131072
+  },
+  "causal_finding": "Actual long serialized source-rich requests were truncated before generation; wire availability did not establish consumed source availability.",
+  "limits": [
+    "Backend log lacks request/session/turn IDs; four warnings cannot be individually bound to all five SDK attempts.",
+    "Exact surviving tokens are not known.",
+    "This proves truncation occurred in the observed run, not that truncation explains every teaching error.",
+    "No inference/settings/source/process changes during this read-only check."
+  ],
+  "external_calls": 0,
+  "generation_calls": 0
+}

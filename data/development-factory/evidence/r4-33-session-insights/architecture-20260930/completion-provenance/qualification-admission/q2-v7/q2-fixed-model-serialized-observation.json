@@ -1,0 +1,1606 @@
+{
+  "schema": "q2-fixed-model-serialized-observation.v1",
+  "at": "2026-10-02T12:07:35.411Z",
+  "state": "ACTUAL_BASELINE_OBSERVED_NOT_QUALIFIED",
+  "session_id": "q2-fixed-model-wire-1790942855411",
+  "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+  "model": "gemma4:e2b-it-qat",
+  "profile": "local",
+  "actual_student_inputs": [
+    "I started by expanding each square separately:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4), but I'm worried about making mistakes with so many terms. Could you explain the best way to organize this multiplication step by step?",
+    "I multiplied each term: 16x²·9x² = 144x⁴, 16x²·(−12x) = −192x³, 16x²·4 = 64x², −8x·9x² = −72x³, −8x·(−12x) = 96x², −8x·4 = −32x, 1·9x² = 9x², 1·(−12x) = −12x, and 1·4 = 4. Combining like terms gives 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. I checked by substituting x = 1: the original gives (3)²(1)² = 9, and option B gives 144 − 264 + 169 − 44 + 4 = 9. Is testing one value enough to be certain, or should I test another value like x = 2?",
+    "I tried the multiply-first route: (4x − 1)(3x − 2) = 12x² − 8x − 3x + 2 = 12x² − 11x + 2, then I squared it: (12x² − 11x + 2)² = 144x⁴ + 121x² + 4 − 264x³ + 48x² − 44x = 144x⁴ − 264x³ + 169x² − 44x + 4, which again matches option B. Could you connect this multiply-first route back to the booklet route (squaring each factor first, then multiplying the trinomials)? I want to understand why both routes give the same middle terms, like the −264x³.",
+    "I tried the multiply-first route again: (4x − 1)(3x − 2) = 12x² − 11x + 2, then I squared it as (12x² − 11x + 2)² = 144x⁴ + 121x² + 4 − 264x³ + 48x² + 44x = 144x⁴ − 264x³ + 169x² + 44x + 4, which matches option D instead of B. I know something is off because at x = 1 the original gives 9 but this line gives 144 − 264 + 169 + 44 + 4 = 97 — could you localize the sign error in that line?"
+  ],
+  "inputs_sha256": "3d7a2313d4510d4ee9aeed9d70097ad090d17ecbe8f28998d78d90927bb212b5",
+  "external_calls": 0,
+  "new_learner_generator_calls": 0,
+  "source_changed": false,
+  "turns": [
+    {
+      "turn": 1,
+      "duration_ms": 19371,
+      "log_byte_interval": {
+        "before": {
+          "stdout": 112,
+          "stderr": 0
+        },
+        "after": {
+          "stdout": 16006,
+          "stderr": 0
+        }
+      },
+      "http_status": 200,
+      "json": {
+        "response": "When multiplying two trinomials like (16x² − 8x + 1) and (9x² − 12x + 4), the best way to organize it is to distribute every term in the first polynomial across every term in the second polynomial. This ensures you get every possible product.\n\nYou will take each term from the first set of parentheses and multiply it by each term in the second set, then combine like terms. For example, you would multiply 16x² by 9x², 16x² by -12x, 16x² by 4, and so on, until you have multiplied all nine possible pairs.",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "expands_second_square",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "completion_concern",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "BLOCKED",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "follow_up": [
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-02T12:07:35.447Z",
+          "elapsed_seconds": 19,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 1,
+            "total": 5,
+            "percent": 20,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "expands_second_square",
+            "active_concept_description": "states the expanded value of (3x − 2)²",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 1
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 1
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 3599,
+            "completion_tokens": 143,
+            "total_tokens": 3742
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "expands_first_square",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "expands_first_square",
+          "post_active_step_id": "expands_second_square",
+          "coached_step_id": "expands_second_square",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "complete",
+          "attempt_kind": "evidence"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "duration_ms": 5965,
+      "log_byte_interval": {
+        "before": {
+          "stdout": 16006,
+          "stderr": 0
+        },
+        "after": {
+          "stdout": 45487,
+          "stderr": 0
+        }
+      },
+      "http_status": 200,
+      "json": {
+        "response": "Testing one value is not always enough to be certain. While substituting x=1 yielded the same result for both expressions, you should test another value, such as x=2, to be sure.",
+        "progress_label": "Step 3/5: Collects like terms",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 2,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "collects_like_terms",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "completion_concern",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "LIT",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "follow_up": [
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects the original choice matching the verified expanded polynomial",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-02T12:07:35.447Z",
+          "elapsed_seconds": 26,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 2,
+            "total": 5,
+            "percent": 40,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "collects_like_terms",
+            "active_concept_description": "states a fully expanded polynomial equivalent to the given whole expression",
+            "pending_evidence_count": 1,
+            "last_concept_delta": 1
+          },
+          "turns": {
+            "student": 2,
+            "productive": 2,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 1
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 2
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 5650,
+            "completion_tokens": 187,
+            "total_tokens": 5837
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "expands_second_square",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "expands_second_square",
+          "post_active_step_id": "collects_like_terms",
+          "coached_step_id": "collects_like_terms",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "complete",
+          "attempt_kind": "evidence"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "duration_ms": 5982,
+      "log_byte_interval": {
+        "before": {
+          "stdout": 45487,
+          "stderr": 0
+        },
+        "after": {
+          "stdout": 69849,
+          "stderr": 0
+        }
+      },
+      "http_status": 200,
+      "json": {
+        "response": "Both routes yield the same middle term because they are mathematically equivalent; the multiply-first route calculates the product of the trinomials first, and then squaring that entire trinomial results in the same expansion as squaring each binomial individually and then multiplying the resulting squares.",
+        "progress_label": "Progress recorded — a question remains open",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "active_step_id": "multiplies_binomials",
+        "move_class": "productive",
+        "pedagogy_source": "validated_llm",
+        "kind": "completion_concern",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "LIT",
+          "collects_like_terms": "LIT",
+          "identifies_answer": "LIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 3,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects the original choice matching the verified expanded polynomial",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 3,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 3,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 3,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "follow_up": [
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-02T12:07:35.447Z",
+          "elapsed_seconds": 32,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 4,
+            "total": 5,
+            "percent": 80,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "multiplies_binomials",
+            "active_concept_description": "states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 2
+          },
+          "turns": {
+            "student": 3,
+            "productive": 3,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.75
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 3
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1.333,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 7701,
+            "completion_tokens": 240,
+            "total_tokens": 7941
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "collects_like_terms",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "from": "UNLIT",
+            "to": "PENDING",
+            "source": "keyword_deferred"
+          },
+          {
+            "concept_id": "identifies_answer",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "pending_evidence"
+          }
+        ],
+        "guard_failures": [],
+        "guard_stage": null,
+        "guard_reply_preview": null,
+        "guard_reply_previews": [],
+        "coherence": {
+          "pre_active_step_id": "collects_like_terms",
+          "post_active_step_id": "multiplies_binomials",
+          "coached_step_id": "multiplies_binomials",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": true,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "complete",
+          "attempt_kind": "evidence"
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "duration_ms": 13231,
+      "log_byte_interval": {
+        "before": {
+          "stdout": 69849,
+          "stderr": 0
+        },
+        "after": {
+          "stdout": 118618,
+          "stderr": 0
+        }
+      },
+      "http_status": 200,
+      "json": {
+        "response": "The expression you calculated, 144x^4 - 264x^3 + 169x^2 + 44x + 4, is the correct expansion of (4x - 1)(3x - 2) squared. The discrepancy at x=1 arises because the original expression is (4x-1)(3x-2), which evaluates to 3 at x=1, and squaring that gives 9.",
+        "progress_label": "Progress recorded — a question remains open",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 5,
+        "total_concepts": 5,
+        "all_lit": true,
+        "session_complete": false,
+        "active_step_id": null,
+        "move_class": "answer_pick",
+        "pedagogy_source": "validated_llm",
+        "kind": "completion_concern",
+        "mode": "ollama",
+        "meta": {
+          "locale": "en",
+          "tutor_profile": "local",
+          "tutor_provider": "ollama",
+          "tutor_provider_required": "ollama",
+          "tutor_configuration": {
+            "provider": "ollama",
+            "model": "gemma4:e2b-it-qat",
+            "tutor_profile": "local",
+            "reasoning_effort": "none"
+          },
+          "degraded": false,
+          "orchestrator": "phase"
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "LIT",
+          "collects_like_terms": "LIT",
+          "identifies_answer": "LIT",
+          "multiplies_binomials": "LIT"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 3,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects the original choice matching the verified expanded polynomial",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 3,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "turn": 3,
+                "source_turn": 3,
+                "application_turn": 4,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 3,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 4,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 4,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "follow_up": [],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-02T12:07:35.447Z",
+          "elapsed_seconds": 45,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 5,
+            "total": 5,
+            "percent": 100,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": null,
+            "active_concept_description": null,
+            "pending_evidence_count": 0,
+            "last_concept_delta": 1
+          },
+          "turns": {
+            "student": 4,
+            "productive": 4,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.8
+          },
+          "modes": {
+            "current": "ollama",
+            "counts": {
+              "ollama": 4
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1.25,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 11803,
+            "completion_tokens": 483,
+            "total_tokens": 12286
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "graph_delta": [
+          {
+            "concept_id": "multiplies_binomials",
+            "from": "BLOCKED",
+            "to": "LIT",
+            "source": "keyword"
+          }
+        ],
+        "guard_failures": [
+          "student_contract_bad_arithmetic"
+        ],
+        "guard_stage": "llm_draft",
+        "guard_reply_preview": "The calculation 144x^4 - 264x^3 + 169x^2 + 44x + 4 is correct based on squaring (12x^2 - 11x + 2). The discrepancy at x=1 arises because the original expression (4x-1)(3x-2) evaluates to (4(1)-1)(3(1)-2) = 3 \\cdot 1 = 3, and squaring this gives 3^2 = 9. The line you provided seems to be squaring the result of the multiplication, not the original expression i",
+        "guard_reply_previews": [
+          "The calculation 144x^4 - 264x^3 + 169x^2 + 44x + 4 is correct based on squaring (12x^2 - 11x + 2). The discrepancy at x=1 arises because the original expression (4x-1)(3x-2) evaluates to (4(1)-1)(3(1)-2) = 3 \\cdot 1 = 3, and squaring this gives 3^2 = 9. The line you provided seems to be squaring the result of the multiplication, not the original expression i"
+        ],
+        "coherence": {
+          "pre_active_step_id": "multiplies_binomials",
+          "post_active_step_id": null,
+          "coached_step_id": "multiplies_binomials",
+          "progress_reply_aligned": true,
+          "reply_step_aligned": false,
+          "cognitive_progress": true,
+          "acknowledgement_supported": true,
+          "attempt_level": "none",
+          "attempt_kind": null
+        },
+        "usage": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "source": "maestro_tutor_chat"
+        }
+      }
+    }
+  ],
+  "pending_turn": null,
+  "start": {
+    "http_status": 200,
+    "json": {
+      "response": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?",
+      "progress_label": "Step 1/5: Expands first square",
+      "input_affordances": [
+        {
+          "id": "stuck",
+          "label": "I'm stuck",
+          "payload": "I'm stuck"
+        },
+        {
+          "id": "guided",
+          "label": "Step by step",
+          "payload": "Step by step"
+        },
+        {
+          "id": "hint",
+          "label": "Hint",
+          "payload": "Hint"
+        }
+      ],
+      "lit_count": 0,
+      "total_concepts": 5,
+      "all_lit": false,
+      "session_complete": false,
+      "resumed": false,
+      "resumed_from_snapshot": false,
+      "diagram": null,
+      "diagram_visible": false,
+      "concept_tag": "Algebraic expressions — Polynomial expansion",
+      "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+      "formulas": null,
+      "problem_text": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4",
+      "active_step_id": "expands_first_square",
+      "kind": "opening",
+      "meta": {
+        "locale": "en",
+        "tutor_profile": "local",
+        "tutor_provider": "ollama",
+        "tutor_provider_required": "ollama",
+        "tutor_configuration": {
+          "provider": "ollama",
+          "model": "gemma4:e2b-it-qat",
+          "tutor_profile": "local",
+          "reasoning_effort": "none"
+        },
+        "degraded": false,
+        "orchestrator": "phase"
+      },
+      "concept_states": {
+        "expands_first_square": "BLOCKED",
+        "expands_second_square": "BLOCKED",
+        "collects_like_terms": "BLOCKED",
+        "identifies_answer": "UNLIT",
+        "multiplies_binomials": "BLOCKED"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "reason": "not_assessed_in_this_lesson"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "states the expanded value of (3x − 2)²",
+              "reason": "not_assessed_in_this_lesson"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-10-02T12:07:35.447Z",
+        "elapsed_seconds": 0,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 5,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "expands_first_square",
+          "active_concept_description": "states the expanded value of (4x − 1)²",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 0,
+          "productive": 0,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": null,
+          "counts": {}
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": null,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "coherence": {
+        "pre_active_step_id": "expands_first_square",
+        "post_active_step_id": "expands_first_square",
+        "coached_step_id": "expands_first_square",
+        "progress_reply_aligned": true,
+        "reply_step_aligned": true
+      },
+      "usage": null
+    }
+  },
+  "duration_ms": 45437,
+  "invalid_export_route_attempt": {
+    "route": "/api/tutor-export",
+    "http_status": 404,
+    "error": "Returned HTML; no JSON export or persistence conclusion from this attempt."
+  },
+  "tutor_export": {
+    "route": "/api/session/export",
+    "http_status": 200,
+    "json": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "q2-fixed-model-wire-1790942855411",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-10-02T12:08:47.212Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 1,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "states the expanded value of (3x − 2)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "states a fully expanded polynomial equivalent to the given whole expression",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 3,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects the original choice matching the verified expanded polynomial",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 3,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "turn": 3,
+              "source_turn": 3,
+              "application_turn": 4,
+              "support_status": "progress_without_prior_logged_support"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 3,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 4,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            }
+          ],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 4,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-10-02T12:07:35.447Z",
+        "elapsed_seconds": 72,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 5,
+          "total": 5,
+          "percent": 100,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 1
+        },
+        "turns": {
+          "student": 4,
+          "productive": 4,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.8
+        },
+        "modes": {
+          "current": "ollama",
+          "counts": {
+            "ollama": 4
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 1.25,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 11803,
+          "completion_tokens": 483,
+          "total_tokens": 12286
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "expands_first_square": "LIT",
+        "expands_second_square": "LIT",
+        "collects_like_terms": "LIT",
+        "identifies_answer": "LIT",
+        "multiplies_binomials": "LIT"
+      },
+      "concept_states_summary": {
+        "LIT": 5,
+        "BLOCKED": 0,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 5,
+        "total": 5,
+        "percent": 100,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "ollama": 4
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_second_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 2,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 1
+        },
+        {
+          "turn": 3,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 3,
+          "type": "concept_lit",
+          "concept_id": "collects_like_terms",
+          "source_turn": 2
+        },
+        {
+          "turn": 3,
+          "type": "concept_lit",
+          "concept_id": "identifies_answer",
+          "source_turn": 2
+        },
+        {
+          "turn": 3,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 3,
+          "type": "concept_progress",
+          "delta": 2
+        },
+        {
+          "turn": 3,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 2
+        },
+        {
+          "turn": 4,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 4,
+          "type": "concept_lit",
+          "concept_id": "multiplies_binomials",
+          "source_turn": 3
+        },
+        {
+          "turn": 4,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 4,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 4,
+          "type": "mode",
+          "mode": "ollama",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "finished_at": "2026-10-02T12:08:47.228Z",
+  "provider_capture": {
+    "artifact": "q2-fixed-model-serialized-provider-capture.json",
+    "sha256": "fdc2c264e03c0423f44a9431436029977c3710e435f11eaaf7d1bde98aa22065"
+  },
+  "observed_resources": {
+    "actual_student_turns": 4,
+    "provider_calls": 5,
+    "provider_reported_total_tokens": 12286,
+    "provider_reported_completion_tokens": 483,
+    "tutor_cost": "unknown",
+    "duration_ms": 45437,
+    "external_calls": 0,
+    "new_learner_generator_calls": 0
+  },
+  "product_outcome": "FAIL_TEACHING: T2 finite-sample assurance and T4 wrong positive linear coefficient endorsed; source unchanged. Independent review pending."
+}

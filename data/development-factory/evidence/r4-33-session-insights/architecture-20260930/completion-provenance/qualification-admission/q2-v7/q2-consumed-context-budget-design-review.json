@@ -1,0 +1,46 @@
+{
+  "schema": "q2-consumed-context-budget-design-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "ADMIT_BOUNDED_IMPLEMENTATION_NOT_SOURCE_OR_TEACHING_ACCEPTANCE",
+  "cause": {
+    "observed": "Existing Windows Ollama warnings in the actual serialized run report prompt limit2051 and incoming8818/6308/5733/6005; n_ctx/slot4096. These warnings establish overflow/truncation occurred in this run.",
+    "limits": "No request IDs join individual warnings, and surviving tokens are unobserved. Do not claim a particular source or current learner message was dropped, or intrinsic131072 is the effective allocation."
+  },
+  "distinctness": "This replaces unbounded concatenation with an enforced input-capacity contract at the actual completion consumer, without adding teaching instructions or source context. Prior context stuffing added information without controlling consumed input. It is distinct only if the final sent messages, including repairs, are budgeted and essential content survives verbatim; shortening a prompt by intuition alone is not the admitted mechanism.",
+  "owners": [
+    {
+      "path": "lib/tutor-prompt.js",
+      "boundary": "buildTutorPrompt around364; concise open-concern representation using existing complete source-connected mathematics and learner_questions references plus truthful compact assessment status, not verbose redundant catalogs/graph/claim JSON."
+    },
+    {
+      "path": "lib/session-orchestrator.js",
+      "boundary": "Final messages around1731–1778; preserve exact latest user message and original pending question, select only necessary prior reply/evidence context, enforce budget before actual create. Same obligation for repeatRepairMessages around1791 and repairMessages around1847."
+    },
+    {
+      "path": "server.js",
+      "boundary": "buildCompletionOptions around380 only if needed to carry/verify final serialized-budget enforcement; do not change provider, context allocation, temperature, completion caps, retry or model configuration."
+    }
+  ],
+  "invariants": [
+    "Current learner text and original pending question remain exact; omit optional duplication rather than summarize or crop mathematical operands/unknown tails.",
+    "Source booklet connected route and QA proof/regrouping references remain available; no source/cartridge/intent/assessment/provenance/completion changes.",
+    "Compact evidence distinguishes supported/unknown, credited work, assistance, pending concern and disclosure eligibility; source mathematics is never learner evidence.",
+    "No new selector/planner/module/framework, grammar, keyword teaching obligation, question-ID behavior or fixed answer script.",
+    "Do not silently truncate protected content if it cannot fit. Record existing honest incomplete/recovery outcome; generation from a reduced essential meaning is not acceptable."
+  ],
+  "stopping_check": {
+    "source": "Inspect final serialized requests, main and repairs; exact current text/origin/source/status preservation and optional-only omission. Held-out different coefficients/variables, quoted/planned/unknown tails, prior valid alternative, copying/help and no-earned-full-answer negatives. Include oversized-essential case: no silent cropping or invented status.",
+    "runtime": "Same fixed Gemma4/local/context allocation and other model settings. Four retained actual inputs in one serial observation with complete SDK capture and scoped backend logs: zero truncation warnings within complete interval, bounded prompt usage, no ambiguous unobserved requests. Do not infer fit solely from character count, empty warnings without correct time interval, or a mocked payload.",
+    "product": "T1 correct nine-pair organization; T2 finite tests versus symbolic proof and acknowledgement of supplied derivation; T3 concrete coefficient connection to booklet while acknowledging valid alternative; T4 localized negative linear cross terms without +44 endorsement. Require no new correctness/disclosure regression. Budget proof alone is not teaching improvement.",
+    "after": "Only an admitted exact source and passing actual four-turn comparison can justify a separately authorized real journey. Preserve prior failed sources/counters; no renaming to reopen closed consumer strategies."
+  },
+  "resources": {
+    "design_provider_calls": 0,
+    "design_source_edits": 0
+  },
+  "limits": [
+    "Admission is to one attributable budget correction, not a successful lesson or release.",
+    "Unknown surviving-token identity remains explicit.",
+    "Working evaluator, guards, lifecycle, status/UI, source hashes and learning criteria remain preserved."
+  ]
+}

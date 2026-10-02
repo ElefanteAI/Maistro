@@ -1,0 +1,72 @@
+{
+  "schema": "q2-fixed-model-serialized-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "FAIL_ACTUAL_TEACHING_NO_NEW_SEMANTIC_CORRECTION_ADMITTED",
+  "session_id": "q2-fixed-model-wire-1790942855411",
+  "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+  "evidence": {
+    "observation": "q2-fixed-model-serialized-observation.json",
+    "provider_capture": "q2-fixed-model-serialized-provider-capture.json",
+    "provider_capture_sha256": "fdc2c264e03c0423f44a9431436029977c3710e435f11eaaf7d1bde98aa22065"
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "PASS_BOUNDED_EXPLANATION",
+      "finding": "Raw and delivered reply accurately distribute each of three terms across all three terms, giving nine pairs and a useful first row. This run does not reproduce prior false sixteen-products/term-factor confusion; it does not erase prior failures."
+    },
+    {
+      "turn": 2,
+      "verdict": "FAIL",
+      "finding": "Correct finite-sample versus symbolic-proof source is present in logged request. Raw draft says test x=2 to be sure; final reply preserves that assurance with only display cleanup. It fails to explain that finitely many matching values do not certify identity or acknowledge the learner's supplied symbolic derivation."
+    },
+    {
+      "turn": 3,
+      "verdict": "FAIL",
+      "finding": "Raw and final reply say multiply-first calculates product of trinomials, although learner multiplied binomials. No concrete mapping from the alternative's -264x^3 cross term to the booklet's -192x^3 and -72x^3 is explained."
+    },
+    {
+      "turn": 4,
+      "verdict": "FAIL",
+      "finding": "First raw draft falsely endorses +44x. Observed llm_draft rejection code is student_contract_bad_arithmetic. Repair still calls +44x the correct expansion and reaches final API. Neither draft localizes 2*(-11x)*2=-44x; no downstream rewriting created this false assertion."
+    }
+  ],
+  "causal_findings": [
+    "Current question, source reasoning and correct negative-linear source mathematics are present in SDK request logs. This excludes absence from the captured request; it does not attest backend attention or effective consumed tokens.",
+    "T2/T3 inadequacy and T4 false assertions originate in raw generation; finalization accepts them. The observed repair catches one framing without constraining the false polynomial assertion.",
+    "Validated_llm metadata and empty final failures are not mathematical or pedagogical certification.",
+    "T4 unknown/retracted learner claims and observed_errors=[] must not be turned into learner errors merely to force teaching intervention."
+  ],
+  "unresolved_dependency": {
+    "observed": "T1 prompt_tokens=3599; T2,T3,T4 first draft and T4 repair each prompt_tokens=2051 although logged request content grows.",
+    "required_fact": "Establish effective local backend context consumed for these requests, or the backend accounting explanation for the repeated 2051 value. This is not proof of truncation, nor permission to change context settings.",
+    "necessity": "Distinguishes full received source being available within model computation from wire-only availability. Neither prompt stuffing nor a capacity diagnosis follows from wire presence alone."
+  },
+  "recommendation": "No new semantic production intervention is admitted by this evidence. Resolve the precise backend context/accounting dependency using existing access before selecting a materially distinct fixed-model correction. Do not reopen closed catalog, lexical, verdict, context/prompt or output-ownership repairs under a new name.",
+  "status": {
+    "lit": 5,
+    "session_complete": false,
+    "open_concern_pending": true,
+    "export_route": "/api/session/export",
+    "export_http": 200,
+    "invalid_earlier_route": "/api/tutor-export returned404; no export conclusion from it"
+  },
+  "resources": {
+    "actual_student_inputs": 4,
+    "local_sdk_calls": 5,
+    "reported_total_tokens": 12286,
+    "reported_completion_tokens": 483,
+    "duration_ms": 45437,
+    "external_calls": 0,
+    "new_learner_generator_calls": 0,
+    "reviewer_provider_calls": 0,
+    "source_edits": 0,
+    "tutor_cost": "unknown"
+  },
+  "limits": [
+    "One retained controlled four-input observation; no independent human learning demonstrated.",
+    "No successful complete lesson/native/save-reopen/release claim.",
+    "No model-capacity or architectural impossibility claim.",
+    "Mathematical truth, useful explanation and disclosure permission remain separate requirements."
+  ]
+}
