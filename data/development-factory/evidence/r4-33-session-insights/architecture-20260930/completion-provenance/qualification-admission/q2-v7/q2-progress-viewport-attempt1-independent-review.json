@@ -1,0 +1,62 @@
+{
+  "schema": "q2-progress-viewport-attempt1-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "ACCEPT",
+  "scope": "Single CSS correction for current Tutor progress-panel viewport, on retained incomplete actual session; no mathematical source admission or lesson qualification.",
+  "source": {
+    "path": "public/index.html",
+    "sha256": "5212dbf46fe657f15ec2e0a85bbb99d3f05457a8aaaea8d1587dcd4bd1966b6b",
+    "stable_before_after": true,
+    "lines": "1340-1345",
+    "diff": "Selector becomes #tracker-current-panel.active; third grid track changes minmax(0,1fr) to minmax(min-content,auto). No renderer, label or analytics code changed."
+  },
+  "findings": [
+    {
+      "state": "PASS",
+      "finding": "Independent image inspection of q2-progress-viewport-native-after.png shows four distinct earned rows and all four Already shown labels in the native viewport. Retained old Tutor screenshot showed aggregate progress without these individual rows. The fourth row description extends below the viewport, but its status label is visibly present."
+    },
+    {
+      "state": "PASS",
+      "finding": "Retained measured concept-list viewport rises from0 to664.140625; current panel keeps overflow:auto, so content-based row minimum prevents clipping and outer scrolling accommodates the remaining sections."
+    },
+    {
+      "state": "PASS",
+      "finding": "History active panel still has explicit display:block at1347; restricting the grid selector to the current panel does not suppress the History panel."
+    },
+    {
+      "state": "PASS",
+      "finding": "Recursive comparison of complete before/after Tutor export data finds only exported_at and analytics.elapsed_seconds differences. Session identity, all actual turn records, concept states, debrief including source/application turns, help, methods, usage, completion flag/date and all events are unchanged."
+    },
+    {
+      "state": "PASS",
+      "finding": "Native DOM retains four Already shown labels, still-open status, unassessed-method caveats, help without demonstrated understanding, learner/Tutor role boundary and actual T12 history."
+    }
+  ],
+  "observed_export_differences": [
+    {
+      "path": "data.exported_at",
+      "before": "2026-10-02T01:19:39.055Z",
+      "after": "2026-10-02T01:44:38.103Z"
+    },
+    {
+      "path": "data.analytics.elapsed_seconds",
+      "before": 1429,
+      "after": 2928
+    }
+  ],
+  "artifacts": {
+    "q2-progress-viewport-native-after.png": "2cae436a70ecf772008ad019b06abbd1fb7c1726210d17e48cd2156be5966319",
+    "q2-progress-viewport-native-after.json": "0fa355edfb5e40b21ee2f3c478799cc92fd58b4679604ca0c8b329f25f6c1be9",
+    "q2-progress-viewport-native-after-dom.txt": "b0d4bd33969af5b1d5f709a7c162a5b4a8115953c07cbfdf75133dfffe5e6700",
+    "q2-progress-viewport-tutor-after.json": "178fa2d6da4a041296546f659586539050942df2128b52909cb2057c795bc387",
+    "q2-progress-viewport-analytics-after.png": "ad9062299e602c209c82299312e0bc5162076f50137cc66434a3b6c6abd3132e"
+  },
+  "runtime": "Root retained observation identifies already-loaded mathematical runtime f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a on owned PID16848; this is not the new rejected math-view derivative.",
+  "limits": [
+    "No provider calls, browser operations, source edits or new tests by reviewer.",
+    "Second analytics-after image shows the same visible progress region; it does not independently prove every lower KPI/help section in pixels. Their data/DOM preservation and scrollable structure are established.",
+    "This verifies four earned statuses in the retained failed session, not a successful new lesson, native persistence of a completed session, teaching improvement, mastery or Q2 qualification.",
+    "Responsive widths/locales beyond supplied viewport were not observed."
+  ],
+  "teaching": "FAIL retained; concerns unresolved, completion false. CSS does not change teaching."
+}
