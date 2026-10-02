@@ -1,0 +1,78 @@
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index af6d983..4329b73 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -373,10 +373,15 @@ export function buildAuthoredTeachingCatalog({
+   context.deliveredAuthored = deliveredAuthored;
+   const candidates = [];
+   const seen = new Set();
+-  for (const entry of boundSolutionPathEntries(cart, activeStepId, locale)) {
+-    addCandidate(candidates, seen, {
+-      id: entry.source_id, text: entry.text, conceptId: entry.concept_id, kind: 'bound_solution_path',
+-    }, context);
++  const boundConceptIds = focusConcern
++    ? Object.keys(cart?.solution_path_bindings || {})
++    : [activeStepId].filter(Boolean);
++  for (const conceptId of boundConceptIds) {
++    for (const entry of boundSolutionPathEntries(cart, conceptId, locale)) {
++      addCandidate(candidates, seen, {
++        id: entry.source_id, text: entry.text, conceptId: entry.concept_id, kind: 'bound_solution_path',
++      }, context);
++    }
+   }
+   if (mathAssessment?.observed_errors?.length) {
+     const owned = sourceGroundedConcernCandidate({ cart, session, activeStepId, studentMessage, locale, mathAssessment });
+@@ -433,6 +438,16 @@ export function buildAuthoredTeachingCatalog({
+       }, context));
+     }
+   }
++  if (focusConcern && cart?.problem_contract?.learner_questions?.items) {
++    for (const item of cart.problem_contract.learner_questions.items) {
++      const value = anchors[item.id];
++      if (!value) continue;
++      addCandidate(candidates, seen, {
++        id: `conversation_anchors.clarification_responses.${item.id}`,
++        text: localized(value, locale), conceptId: value.concept_id || null, kind: 'clarification',
++      }, context);
++    }
++  }
+   const directExplanations = candidates.filter(item => [...directTopics].some(topic => (
+     item.id === `conversation_anchors.clarification_responses.${topic}`
+     || item.id.startsWith(`conversation_anchors.clarification_responses.${topic}.variants[`)
+@@ -440,7 +455,8 @@ export function buildAuthoredTeachingCatalog({
+   // A specific, explicitly matched cartridge relationship outranks a broad
+   // route comparison inferred from the same multi-part message. Generic route
+   // comparisons keep their existing owner when no precise trigger fits.
+-  if (focusConcern && directExplanations.length) {
++  const problemContractSelector = Boolean(focusConcern && cart?.problem_contract);
++  if (focusConcern && directExplanations.length && !problemContractSelector) {
+     const focused = [...directExplanations].sort((a, b) => clarificationTriggerSpecificity(b, cart, studentMessage, locale)
+       - clarificationTriggerSpecificity(a, cart, studentMessage, locale)
+       || relevance(b, activeStepId, questionFocusText(studentMessage), cart, { prioritizeActiveStep: false })
+@@ -527,7 +543,7 @@ export function buildAuthoredTeachingCatalog({
+     const routeCandidates = candidates.filter(item => item.kind.startsWith('alternative_route_'));
+     if (routeCandidates.length) return routeCandidates;
+   }
+-  if (directExplanations.length) {
++  if (directExplanations.length && !problemContractSelector) {
+     if (focusConcern) {
+       const focused = [...directExplanations].sort((a, b) => clarificationTriggerSpecificity(b, cart, studentMessage, locale)
+         - clarificationTriggerSpecificity(a, cart, studentMessage, locale)
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index b7b3e40..bc14953 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -1413,10 +1413,10 @@ export async function runChatTurn(ctx) {
+     // (for example, an authored follow-up after the first explanation).
+     const authoredConcernCatalog = completionConcern
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+-        studentMessage: message, locale, focusConcern: true }) : null;
++        studentMessage: message, locale, focusConcern: true, mathAssessment }) : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+-    const authoredSelectionDelivery = contextualProblemContractConcern ? false
+-      : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
++    const authoredSelectionDelivery = Boolean(completionConcern)
++      || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+     const recoveryStepId = turnContext.activeStepId || targetIdAtTurnStart;

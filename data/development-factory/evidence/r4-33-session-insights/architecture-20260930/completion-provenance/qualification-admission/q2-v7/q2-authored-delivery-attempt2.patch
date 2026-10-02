@@ -1,0 +1,129 @@
+diff --git a/lib/authored-teaching-selection.js b/lib/authored-teaching-selection.js
+index af6d983..659a796 100644
+--- a/lib/authored-teaching-selection.js
++++ b/lib/authored-teaching-selection.js
+@@ -1,5 +1,6 @@
+ import { pick, DEFAULT_LOCALE } from './i18n.js';
+ import { evaluateTutorReply } from './tutor-math-guard.js';
++import { expressionEquivalentEvidence } from './algebraic-equivalence.js';
+ import { isRepeatedTutorReply, ineffectiveRepeatReason, replyFingerprint } from './scaffold-escalation.js';
+ import { authoredSolutionRouteSupport, boundSolutionPathEntries, learnerRequestsRouteComparison, solutionRouteTeachingContext } from './solution-completion.js';
+ import { authoredClarificationTriggerSpecificity, matchedAuthoredClarifications } from './tutor-prompt.js';
+@@ -36,6 +37,40 @@ function localized(value, locale) {
+   return String(pick(value, locale).value || '').trim();
+ }
+ 
++function checkedProblemContractTransformations(cart, session, locale) {
++  const contract = cart?.problem_contract;
++  const problem = contract?.mathematical_problem;
++  if (!Array.isArray(contract?.transformations?.items) || !Array.isArray(problem?.relationships)) return [];
++  const relationships = new Map(problem.relationships.map(item => [item.id, item]));
++  const observations = contract.learning_objectives?.observations || [];
++  return contract.transformations.items.flatMap(item => {
++    if (item?.origin !== 'source_solution') return [];
++    const relationship = relationships.get(item.relationship_id);
++    const before = localized(item.before, locale);
++    const after = localized(item.after, locale);
++    const justification = localized(item.justification, locale);
++    const help = localized(item.help, locale);
++    const variables = relationship?.variables;
++    if (!item.id || relationship?.origin !== 'source_solution' || !Array.isArray(variables)
++      || !Array.isArray(problem.variables) || variables.length !== problem.variables.length
++      || !variables.every(variable => problem.variables.includes(variable))
++      || !before || !after || !justification || !help
++      || !expressionEquivalentEvidence(before, { type: 'expression_equivalence', expected: relationship.input, variables })
++      || !expressionEquivalentEvidence(after, { type: 'expression_equivalence', expected: relationship.output, variables })) return [];
++    const observation = observations.find(candidate => candidate.transformation_id === item.id
++      || candidate.support_transformation_ids?.includes(item.id));
++    const conceptId = observation?.concept_id || null;
++    const stepEstablished = Boolean(conceptId && session?.conceptStates?.[conceptId] === 'LIT');
++    // Keep the authored hint available without exposing its worked pair before
++    // the existing graph records that source-supported step.
++    const text = stepEstablished
++      ? `${before} → ${after}. ${justification} ${help}`
++      : `${justification} ${help}`;
++    return [{ id: item.id, source_id: `problem_contract.transformations.${item.id}`,
++      concept_id: conceptId, text }];
++  });
++}
++
+ function words(value) {
+   const stopWords = new Set(['a', 'about', 'after', 'an', 'and', 'are', 'as', 'at', 'be', 'been', 'before',
+     'but', 'by', 'do', 'does', 'for', 'from', 'had', 'has', 'have', 'how', 'i', 'if', 'in', 'into', 'is',
+@@ -373,10 +408,18 @@ export function buildAuthoredTeachingCatalog({
+   context.deliveredAuthored = deliveredAuthored;
+   const candidates = [];
+   const seen = new Set();
+-  for (const entry of boundSolutionPathEntries(cart, activeStepId, locale)) {
+-    addCandidate(candidates, seen, {
+-      id: entry.source_id, text: entry.text, conceptId: entry.concept_id, kind: 'bound_solution_path',
+-    }, context);
++  if (focusConcern && cart?.problem_contract) {
++    for (const entry of checkedProblemContractTransformations(cart, session, locale)) {
++      addCandidate(candidates, seen, {
++        id: entry.source_id, text: entry.text, conceptId: entry.concept_id, kind: 'problem_contract_transformation',
++      }, context);
++    }
++  } else {
++    for (const entry of boundSolutionPathEntries(cart, activeStepId, locale)) {
++      addCandidate(candidates, seen, {
++        id: entry.source_id, text: entry.text, conceptId: entry.concept_id, kind: 'bound_solution_path',
++      }, context);
++    }
+   }
+   if (mathAssessment?.observed_errors?.length) {
+     const owned = sourceGroundedConcernCandidate({ cart, session, activeStepId, studentMessage, locale, mathAssessment });
+@@ -433,6 +476,16 @@ export function buildAuthoredTeachingCatalog({
+       }, context));
+     }
+   }
++  if (focusConcern && cart?.problem_contract?.learner_questions?.items) {
++    for (const item of cart.problem_contract.learner_questions.items) {
++      const value = anchors[item.id];
++      if (!value) continue;
++      addCandidate(candidates, seen, {
++        id: `conversation_anchors.clarification_responses.${item.id}`,
++        text: localized(value, locale), conceptId: value.concept_id || null, kind: 'clarification',
++      }, context);
++    }
++  }
+   const directExplanations = candidates.filter(item => [...directTopics].some(topic => (
+     item.id === `conversation_anchors.clarification_responses.${topic}`
+     || item.id.startsWith(`conversation_anchors.clarification_responses.${topic}.variants[`)
+@@ -440,7 +493,8 @@ export function buildAuthoredTeachingCatalog({
+   // A specific, explicitly matched cartridge relationship outranks a broad
+   // route comparison inferred from the same multi-part message. Generic route
+   // comparisons keep their existing owner when no precise trigger fits.
+-  if (focusConcern && directExplanations.length) {
++  const problemContractSelector = Boolean(focusConcern && cart?.problem_contract);
++  if (focusConcern && directExplanations.length && !problemContractSelector) {
+     const focused = [...directExplanations].sort((a, b) => clarificationTriggerSpecificity(b, cart, studentMessage, locale)
+       - clarificationTriggerSpecificity(a, cart, studentMessage, locale)
+       || relevance(b, activeStepId, questionFocusText(studentMessage), cart, { prioritizeActiveStep: false })
+@@ -527,7 +581,7 @@ export function buildAuthoredTeachingCatalog({
+     const routeCandidates = candidates.filter(item => item.kind.startsWith('alternative_route_'));
+     if (routeCandidates.length) return routeCandidates;
+   }
+-  if (directExplanations.length) {
++  if (directExplanations.length && !problemContractSelector) {
+     if (focusConcern) {
+       const focused = [...directExplanations].sort((a, b) => clarificationTriggerSpecificity(b, cart, studentMessage, locale)
+         - clarificationTriggerSpecificity(a, cart, studentMessage, locale)
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index b7b3e40..bc14953 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -1413,10 +1413,10 @@ export async function runChatTurn(ctx) {
+     // (for example, an authored follow-up after the first explanation).
+     const authoredConcernCatalog = completionConcern
+       ? buildAuthoredTeachingCatalog({ cart, session, activeStepId: turnContext.activeStepId,
+-        studentMessage: message, locale, focusConcern: true }) : null;
++        studentMessage: message, locale, focusConcern: true, mathAssessment }) : null;
+     const contextualProblemContractConcern = Boolean(completionConcern && cart.problem_contract);
+-    const authoredSelectionDelivery = contextualProblemContractConcern ? false
+-      : Boolean(completionConcern) || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
++    const authoredSelectionDelivery = Boolean(completionConcern)
++      || (usesAuthoredTeachingSelection(cart) && deps.isTutorLLMAvailable(req));
+     traceOpenConcernRoute('delivery', { routed: Boolean(completionConcern), authoredSelectionDelivery,
+       route: pedagogyRoute.route, reason: pedagogyRoute.reason || null });
+     const recoveryStepId = turnContext.activeStepId || targetIdAtTurnStart;

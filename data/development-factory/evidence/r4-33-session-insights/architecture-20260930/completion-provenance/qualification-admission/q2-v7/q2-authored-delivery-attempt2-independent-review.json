@@ -1,0 +1,62 @@
+{
+  "schema": "q2-authored-delivery-attempt2-independent-review.v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "role": "independent frozen source reviewer"
+  },
+  "decision": "REJECT_COMPLETE_PAIR_MATHEMATICAL_AUTHORITY_VIOLATION",
+  "source_hashes": {
+    "authored_teaching_selection": "c0cd119bf12410f1b888db55b490540ab9f1d1913744a44413719ab6fb5d3d8e",
+    "session_orchestrator": "32380574b6d4c7363a5062d6fa1870c30b80d0d550154bd82542856ffc658c63"
+  },
+  "decisive_finding": "New checkedProblemContractTransformations treats fragment-oriented expressionEquivalentEvidence Boolean as authority for complete displayed mathematics. It does not use the required complete exact polynomial evaluator. Unsupported mathematical content can remain in rendered text while the source candidate and unchanged selector guard both allow it.",
+  "source_lines": [
+    "lib/authored-teaching-selection.js:4",
+    "lib/authored-teaching-selection.js:40",
+    "lib/authored-teaching-selection.js:57",
+    "lib/authored-teaching-selection.js:58"
+  ],
+  "independent_reproductions": [
+    {
+      "command": "@'\nimport fs from 'node:fs';import {compileCartridge} from './lib/cartridge-compiler.js';import {buildAuthoredTeachingCatalog} from './lib/authored-teaching-selection.js';import {expressionEquivalentEvidence} from './lib/algebraic-equivalence.js';\nconst raw=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));const cart=compileCartridge(raw);\nconst lit=Object.fromEntries(Object.keys(cart.concepts).map(id=>[id,'LIT']));const session={history:[],analytics:{events:[]},conceptStates:lit};\nfor(const tail of [' mystery(x)',' ±a',' + mystery(x)',' which is squared']){\n const c=structuredClone(cart);const t=c.problem_contract.transformations.items.find(t=>t.id==='full_source');t.after.en+=tail;\n const catalog=buildAuthoredTeachingCatalog({cart:c,session,activeStepId:null,studentMessage:'Can you check my sign?',locale:'en',focusConcern:true});\n const candidate=catalog.find(c=>c.id==='problem_contract.transformations.full_source');\n console.log(JSON.stringify({tail,accepted:!!candidate,text:candidate?.text}));\n}\nconsole.log(JSON.stringify({legacyBoolean:expressionEquivalentEvidence('144x^4-264x^3+169x^2-44x+4 mystery(x)',{expected:'144*x^4-264*x^3+169*x^2-44*x+4',variables:['x']})}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "6e9067",
+        "wall_time_seconds": 0.8198761,
+        "exit_code": 0,
+        "original_token_count": 196,
+        "output": "{\"tail\":\" mystery(x)\",\"accepted\":true,\"text\":\"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4 mystery(x). Add coefficients only within the same power: −192−72, 64+96+9, and −32−12. Group the x³, x², and x terms separately before adding their coefficients.\"}\n{\"tail\":\" ±a\",\"accepted\":false}\n{\"tail\":\" + mystery(x)\",\"accepted\":false}\n{\"tail\":\" which is squared\",\"accepted\":true,\"text\":\"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4 which is squared. Add coefficients only within the same power: −192−72, 64+96+9, and −32−12. Group the x³, x², and x terms separately before adding their coefficients.\"}\n{\"legacyBoolean\":false}\n"
+      },
+      "finding": "full_source.after with unsupported mystery(x) and with operation-changing 'which is squared' is accepted as a checked rendered passage; ±a and +mystery(x) are rejected, so positive acceptance is not a blanket mock."
+    },
+    {
+      "command": "@'\nimport fs from 'node:fs';import {compileCartridge} from './lib/cartridge-compiler.js';import {buildAuthoredTeachingCatalog,selectAuthoredTeachingCandidate} from './lib/authored-teaching-selection.js';import {evaluateExactPolynomialRelation} from './lib/learner-math-assessment.js';\nconst raw=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));const t=raw.problem_contract.transformations.items.find(t=>t.id==='full_source');t.after.en+=' mystery(x)';const cart=compileCartridge(raw);const session={history:[],analytics:{events:[]},conceptStates:Object.fromEntries(Object.keys(cart.concepts).map(k=>[k,'LIT']))};\nconst ctx={cart,session,activeStepId:null,studentMessage:'Can you check my sign?',locale:'en'};\nconst catalog=buildAuthoredTeachingCatalog({...ctx,focusConcern:true});const id='problem_contract.transformations.full_source';const c=catalog.find(c=>c.id===id);const delivery=selectAuthoredTeachingCandidate({...ctx,catalog,output:JSON.stringify({selection_id:id})});\nconsole.log(JSON.stringify({compiled:true,after:t.after.en,exact:evaluateExactPolynomialRelation(t.after.en,raw.problem_contract.mathematical_problem.expanded_result,['x'],{role:'tutor'}),candidate:c,delivery},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "e45740",
+        "wall_time_seconds": 0.7646911,
+        "exit_code": 0,
+        "original_token_count": 567,
+        "output": "{\n  \"compiled\": true,\n  \"after\": \"144x⁴ − 264x³ + 169x² − 44x + 4 mystery(x)\",\n  \"exact\": {\n    \"schema\": \"maestro.exact-polynomial-verdict.v1\",\n    \"status\": \"unknown\",\n    \"relation\": \"unknown\",\n    \"assessment\": \"unknown\",\n    \"normalized_expression\": \"\",\n    \"polynomial_key\": null,\n    \"reference_expression\": \"144*x^4-264*x^3+169*x^2-44*x+4\",\n    \"reference_key\": \"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\n    \"required_form\": false,\n    \"role\": \"tutor\",\n    \"ownership\": \"unbound\",\n    \"provenance\": \"independent\",\n    \"authored_source_id\": null,\n    \"authored_source_sha256\": null,\n    \"source_offsets\": null\n  },\n  \"candidate\": {\n    \"id\": \"problem_contract.transformations.full_source\",\n    \"text\": \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4 mystery(x). Add coefficients only within the same power: −192−72, 64+96+9, and −32−12. Group the x³, x², and x terms separately before adding their coefficients.\",\n    \"conceptId\": \"collects_like_terms\",\n    \"kind\": \"problem_contract_transformation\",\n    \"conceptDescription\": \"states a fully expanded polynomial equivalent to the given whole expression\"\n  },\n  \"delivery\": {\n    \"selected\": {\n      \"id\": \"problem_contract.transformations.full_source\",\n      \"text\": \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4 mystery(x). Add coefficients only within the same power: −192−72, 64+96+9, and −32−12. Group the x³, x², and x terms separately before adding their coefficients.\",\n      \"conceptId\": \"collects_like_terms\",\n      \"kind\": \"problem_contract_transformation\",\n      \"conceptDescription\": \"states a fully expanded polynomial equivalent to the given whole expression\"\n    },\n    \"allowed\": true,\n    \"text\": \"144x⁴ − 192x³ − 72x³ + 64x² + 96x² + 9x² − 32x − 12x + 4 → 144x⁴ − 264x³ + 169x² − 44x + 4 mystery(x). Add coefficients only within the same power: −192−72, 64+96+9, and −32−12. Group the x³, x², and x terms separately before adding their coefficients.\",\n    \"guard\": {\n      \"allow\": true,\n      \"failures\": []\n    },\n    \"selection_id\": \"problem_contract.transformations.full_source\"\n  }\n}\n"
+      },
+      "finding": "Modify only raw source transformation display after with mystery(x), compile via actual compileCartridge, call public catalog and strict selector. Compiler returns; exact evaluator reports status/relation unknown; candidate survives; selector guard allow=true and returns unchanged unsupported full text. No fixture/production-source modification."
+    }
+  ],
+  "why_blocking": "Admitted design explicitly required complete before/after mathematical pairs checked with exact evaluator. Recovering correct fragments from unsupported complete operands is the closed Boolean authority failure, even though retained unmodified Q2 source happens to contain valid mathematics. A function named checked cannot replace full-input proof.",
+  "partial_findings": [
+    "New official transformation IDs and distinct texts can avoid the merged-collects-like-terms repeat exhaustion in owner forward controls; owner result is retained as bounded catalog/selector evidence.",
+    "Observed learner errors remain zero in owner T4 and unknown/quoted/planned/alternative controls; no evidence of assessment policy edits.",
+    "Graph LIT is read for disclosure only and this function creates no learner credit/receipt. Actual current runChatTurn disclosure/provenance/completion compatibility is unrun, not imputed from seeded retained graph.",
+    "EN/FR resolved text and existing origin/source IDs are used, but full mathematical source binding is not established by the new checker."
+  ],
+  "unrun": [
+    "Independent full forward canonical receipt/public runChatTurn state",
+    "Nonconcern baseline output parity",
+    "Actual fixed local profile retained-input lesson",
+    "Native candidate persistence"
+  ],
+  "limits": [
+    "No provider calls/source edits/fixture or assertion changes",
+    "No teaching/learning/Q2 completion claim",
+    "No claim actual currently frozen unmodified Q2 transformation contains mystery(x); negative exposes new reusable checker capability violation"
+  ],
+  "stop": "Attempt2 rejected; no actual candidate admission. Root owns strategy closure, preservation and revert. No third source repair recommended in this packet."
+}

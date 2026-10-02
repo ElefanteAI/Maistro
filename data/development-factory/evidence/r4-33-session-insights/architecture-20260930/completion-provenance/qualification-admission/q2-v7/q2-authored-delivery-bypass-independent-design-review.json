@@ -1,0 +1,79 @@
+{
+  "schema": "q2-authored-delivery-bypass-independent-design-review.v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "role": "independent bounded read-only design reviewer"
+  },
+  "decision": "ADMIT_BOUNDED_EXISTING_CONTRACT_CONSUMER_CORRECTION_FOR_SOURCE_REVIEW_ONLY",
+  "finding": "The blanket completionConcern plus problem_contract override makes authoredSelectionDelivery false even though Q2 explicitly declares teaching_delivery authored_selection. The existing focused catalog is already built on that same turn, then the declared exact-text selector is bypassed. This is a demonstrated contract-consumption exception; it is not proof that the excluded catalog can adequately teach every concern.",
+  "source_evidence": [
+    {
+      "path": "lib/session-orchestrator.js",
+      "lines": [
+        1411,
+        1414,
+        1417,
+        1418,
+        1419,
+        1638,
+        1673
+      ],
+      "fact": "Focused catalog exists before override. Selector uses exact catalog IDs and returns selected.text through normal finalizer guards."
+    },
+    {
+      "path": "lib/authored-teaching-selection.js",
+      "lines": [
+        26,
+        31,
+        181,
+        376,
+        377,
+        378,
+        379,
+        380,
+        621,
+        622
+      ],
+      "fact": "authored_selection is declared contract; existing source-bound entries enter catalog; math/disclosure/repeat guards gate candidate; exact text is selected."
+    },
+    {
+      "path": "lib/solution-completion.js",
+      "lines": [
+        450,
+        455
+      ],
+      "fact": "Bound concept path combines all authored indices for that concept; collects_like_terms binds distribution and coefficient reasoning together."
+    }
+  ],
+  "override_origin": {
+    "commit": "bddc7428996eac79fa34ebe99ea64934ee5cf034",
+    "subject": "Carry cartridge references through guarded contextual teaching; unqualified",
+    "interpretation": "The exception was deliberate to permit contextual generated teaching from connected references. Existing comment also legitimately prevents rotating a broad misconception catalog. Removing only the override must preserve focusConcern and all guarded relevance/no-support behavior."
+  },
+  "distinctness": "A one-condition removal consumes an existing declared route/catalog/exact renderer. It adds no fragments, compositional rules or new prompt/math parser. Any catalog expansion, reordered fragment composition or forced replay would leave this admitted scope and risk repeating the closed strategy.",
+  "scope": [
+    "Only authoredSelectionDelivery override removal",
+    "Keep focused catalog, exact-ID selection, no-relevant-support, guards, source/help event identity, question lifecycle and completion policy",
+    "Keep earned alternatives/work; no handoff or delivered-support event may resolve a question by itself"
+  ],
+  "necessary_gates": [
+    "Owner must show actual post-evaluation T1/T4 catalog entries, full selected text, active concept, delivered/repeat exclusions and current guard eligibility under compiled cartridge and actual retained history. Eligibility alone does not prove relevance.",
+    "T1 selected existing connected distribution source must correctly explain three-by-three multiplication and give a useful organizing action.",
+    "T4 must explain the actual negative-times-positive cross term or an adequate source-connected repair of that sign error. Merely saying negative times negative is positive is insufficient.",
+    "T2 one-substitution question and T3 valid alternate-route connection must remain answered or explicitly unresolved; source safety must not hide missing relevance.",
+    "No relevant entry, unknown/planned/quoted work and exhausted support must preserve genuine pending state and avoid learner-error/mastery assertions.",
+    "Actual runChatTurn must consume exact source text, not re-enter generated delivery or report an authored source for replacement text. Then compare fixed local model actual replies; no source-only teaching pass."
+  ],
+  "pedagogical_limits": [
+    "Q2 sign_errors anchor says negative times negative is positive, but retained T4 error is 2*(-11x)*2=-44x. That anchor alone does not localize the actual error.",
+    "Connected booklet distribution/coefficient source contains correct -32-12=-44, but this is a different route from T4's square-of-trinomial step; relevance and redirect must be observed, not presumed.",
+    "T2 asks whether finite substitutions prove identity. The five booklet steps do not by themselves explicitly answer that theorem question.",
+    "Existing hasAuthoredOpenConcernSupport excludes bound_solution_path kind, so removing the override is not a blanket auto-delivery entitlement.",
+    "No adaptive teaching, full question resolution, model capability or completed Q2 qualification inferred."
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "source_edits": 0,
+    "duplicate_owner_checks": 0
+  }
+}
