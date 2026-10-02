@@ -1,0 +1,58 @@
+{
+  "schema": "maestro-hermes-run-authorization-v1",
+  "status": "ACTIVE",
+  "purpose": "single_activity_validation",
+  "approved_by": "Direct human user instruction in this root conversation after exact fresh direct-route question: fix it now; COMPLETE IT NOW; DO WHATEVER IT TAKES; DO NOT STOP UNTIL IS DONE",
+  "decision": "Userexplicit completion authorization; one bounded freshNORMAL direct-route observation using existing deps.fetchImpl to record only actual single text-consumption response disposition. Independently admitted by GPT6.1Sol; exact bytes/parser/cost gates unchanged. No clone, extra read, retry, model/settings/source change. Maximum13requests (14total direct-route requests across current user-triggered execution), no paidfallback. Previous rejected trials retained.",
+  "expires_at": "2026-10-02T02:42:46.051Z",
+  "runtime_sha256": "f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a",
+  "harness_sha256": "d77c36aec3ba9e3fb45fb142b50bd297c6d5aca60c7b0a046022e0d77a9cec9b",
+  "candidate_source_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+  "requested_limits": {
+    "provider": "nous",
+    "model": "meituan/longcat-2.5-preview:free",
+    "cases": 1,
+    "max_attempts_per_case": 1,
+    "concurrency": 1,
+    "max_turns_per_case": 14,
+    "max_hermes_invocations": 14,
+    "max_upstream_requests": 14,
+    "upstream_host": "inference-api.nousresearch.com",
+    "max_cost_usd": 0,
+    "toolsets": [],
+    "safe_mode": true,
+    "configured_fallbacks": false,
+    "failure_action": "retain; no retry"
+  },
+  "data_scope": {
+    "sends": [
+      "public problem text",
+      "public diagram accessibility description",
+      "public response options",
+      "full visible student and tutor message history",
+      "synthetic persona instructions and applicable misconception cue"
+    ],
+    "excludes": [
+      "learner identity",
+      "answer key",
+      "private solution or concept graph",
+      "tutor-only analytics"
+    ]
+  },
+  "cases": [
+    {
+      "question": "s3q02",
+      "persona": "normal",
+      "max_attempts": 1,
+      "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8"
+    }
+  ],
+  "metadata": {
+    "direct_human_authorization_at": "2026-10-02T00:42:46.052Z",
+    "source_admission": "q2-normal-human-approved-independent-review.json SHA c4fcaf21e97ad27918c88a6ee161953351c2f06a802160fe78d16b164446689d",
+    "transport": "Existing nous_metered_api_key",
+    "key_not_in_manifest": true,
+    "observer": "Existing dependency injection; sanitized disposition only; no prompt/key/rawcontent/reasoning",
+    "preceding_direct_calls": 1
+  }
+}

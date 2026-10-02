@@ -1,0 +1,113 @@
+{
+  "schema": "q2-normal-turn2-receipt-boundary-check-v1",
+  "source_record": "data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json",
+  "session_id": "hermes-s3q02-normal-1790902549905",
+  "turn": 2,
+  "retained_message_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+  "prior_history_entries": 3,
+  "actual": {
+    "whole_result_claim": {
+      "role": "adopted",
+      "ownership": "whole_result",
+      "result_scope": "complete_solution",
+      "provenance": "independent",
+      "assessment": "unknown",
+      "syntax": "unsupported",
+      "raw_span": "144x⁴ − 264x³ + 169x² − 44x + 4,"
+    },
+    "receipt": null,
+    "first_rejected_predicate": "completeResultWitness rejects assessment unknown or syntax unsupported at lib/solution-completion.js:147-151"
+  },
+  "punctuation_control": {
+    "change": "comma after final +4 changed to sentence boundary before matching choice",
+    "whole_result_claim": {
+      "assessment": "validated",
+      "syntax": "supported",
+      "raw_span": "144x⁴ − 264x³ + 169x² − 44x + 4"
+    },
+    "receipt": {
+      "route_id": "verified_expansion",
+      "result_origin": "independent"
+    },
+    "frontier_state_before": {
+      "expands_first_square": "LIT",
+      "expands_second_square": "BLOCKED",
+      "collects_like_terms": "BLOCKED",
+      "identifies_answer": "UNLIT",
+      "multiplies_binomials": "BLOCKED"
+    }
+  },
+  "tutor_guard": {
+    "preview_checks": [
+      {
+        "index": 0,
+        "text": "Yes, based on the provided steps, the expression (4x-1)^2(3x-2)^2 simplifies to 144x^4 - 264x^3 + 169x^2 - 44x + 4, which matches option B.",
+        "codes": [
+          "premature_mc_option_affirmation"
+        ]
+      },
+      {
+        "index": 1,
+        "text": "The provided steps correctly show the process of expanding the product of the two binomials and combining like terms. This process leads to the expression 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4.",
+        "codes": [
+          "wrong_answer_expression_affirmation"
+        ]
+      },
+      {
+        "index": 2,
+        "text": "Yes, based on the provided steps, the expression (4x-1)^2(3x-2)^2 simplifies to 144x^4 - 264x^3 + 169x^2 - 44x + 4, which matches option B.",
+        "codes": [
+          "premature_mc_option_affirmation"
+        ]
+      }
+    ],
+    "equivalence_check": {
+      "has_required_form": true,
+      "matches": false,
+      "algebraic_claims": [
+        {
+          "text": "144x",
+          "fingerprint": "expression:144*x",
+          "parts": [
+            "expression:144*x"
+          ]
+        },
+        {
+          "text": "- 264x ^3 + 169x ^2 - 44x + 4",
+          "fingerprint": "expression:-264*x^3+169*x^2-44*x+4",
+          "parts": [
+            "expression:-264*x^3+169*x^2-44*x+4"
+          ]
+        }
+      ]
+    },
+    "source": "lib/tutor-claim-guard.js:1580-1604 and 1674-1702"
+  },
+  "graph_observation": {
+    "turn2_delta": [
+      {
+        "concept_id": "expands_second_square",
+        "from": "BLOCKED",
+        "to": "LIT",
+        "source": "keyword"
+      },
+      {
+        "concept_id": "identifies_answer",
+        "from": "UNLIT",
+        "to": "PENDING",
+        "source": "keyword_deferred"
+      }
+    ],
+    "states_after": {
+      "expands_first_square": "LIT",
+      "expands_second_square": "LIT",
+      "collects_like_terms": "BLOCKED",
+      "identifies_answer": "UNLIT",
+      "multiplies_binomials": "BLOCKED"
+    },
+    "solution_completion_in_saved_debrief": null
+  },
+  "conclusion": "Receipt failure is claim syntax extraction: the whole-result owner is independent and correctly scoped, but its raw span includes the comma and becomes unsupported. A sentence boundary yields an independent receipt with the same pre-turn graph state, so solution receipt is not gated on full concept frontier. Separately, the tutor draft was rejected by answer-frontier affirmation and by expression equivalence on the verbalized polynomial.",
+  "external_calls": 0,
+  "source_edits": 0
+}

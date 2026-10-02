@@ -532,7 +532,7 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
           model: HERMES_STUDENT_MODEL,
           messages: [{ role: 'user', content: prompt }],
           stream: false,
-          max_tokens: 1024,
+          max_tokens: 4096,
           tags: ['user=maestro-qualification'],
         }),
         signal,

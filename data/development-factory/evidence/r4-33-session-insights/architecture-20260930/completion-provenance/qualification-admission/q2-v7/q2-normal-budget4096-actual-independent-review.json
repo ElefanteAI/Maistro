@@ -1,0 +1,215 @@
+{
+  "schema": "maestro-q2-normal-actual-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "mode": "Read-only complete transcript, actual HTTP records, authenticated Tutor exports, retained DOM and four PNGs. Evidence JSON only; no provider/service/runner/browser calls or source edits.",
+  "verdict": "TEACHING_FAIL_NOT_QUALIFIED",
+  "subverdicts": {
+    "learner_transport": "PASS_FOR_THIS_12_TURN_RUN",
+    "teaching_and_mathematical_correctness": "FAIL",
+    "failed_session_persistence": "PASS_SCOPED",
+    "successful_completion_persistence": "UNRUN"
+  },
+  "session_id": "hermes-s3q02-normal-1790902549905",
+  "runtime_sha256": "f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a",
+  "tutor_model": "gemma4:e2b-it-qat",
+  "tutor_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+  "reasoning_effort": "none",
+  "learner_model": "meituan/longcat-2.5-preview:free",
+  "runner_budget_source_sha256": "45db4462eec48cc5362b6dc45e4c874db8469f8410795378edf59789c248717b",
+  "lesson": {
+    "file": "data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json",
+    "sha256": "c76822e56cf8e909e736b67623a389f4bd3d2ae001813e62949f1d34a988e1a5",
+    "status": "incomplete",
+    "duration_ms": 342577,
+    "student_turns": 12,
+    "chat_turns": 12,
+    "errors": [],
+    "final_lit": 4,
+    "total_concepts": 5,
+    "session_complete": false
+  },
+  "transport": {
+    "disposition_file": "q2-normal-budget4096-provider-disposition.json",
+    "sha256": "c7c867288d5f1f3e2f9833c3511c02d567a254f2727cc8889a44f7f418e8e087",
+    "actual_requests": 12,
+    "all_http_200": true,
+    "all_finish_stop": true,
+    "all_exact_model": true,
+    "all_nonempty_content": true,
+    "all_tool_refusal_false": true,
+    "blocked_retries": 0,
+    "invalid_requests": 0,
+    "unknown_upstream_outcomes": 0,
+    "learner_prompt_tokens": 18049,
+    "learner_completion_tokens": 6208,
+    "learner_total_tokens": 24257,
+    "learner_reported_cost_usd": 0,
+    "package_requests": "These 12 plus two preceding consumed requests =14 in the parent package. Earlier request bodies/outcomes remain separate.",
+    "tutor_usage": {
+      "prompt_tokens": 49313,
+      "completion_tokens": 1115,
+      "total_tokens": 50428,
+      "cost_usd": null,
+      "cost_scope": "Unknown; token totals do not establish monetary cost or unique provider-call count."
+    }
+  },
+  "adequacy_criteria": "Address the actual question with correct, relevant connected reasoning and preserve valid earned work; no mandatory second route, keyword/citation coverage, imposed reflection or inferred mastery. Explanation adequacy is separate from evidence of learning.",
+  "findings": [
+    {
+      "id": "F1",
+      "turn": 1,
+      "severity": "limited_support",
+      "evidence": "Learner asks how to organize existing trinomial distribution and avoid sign mistakes. Tutor correctly affirms all term combinations and the valid route, but only names a grid/structured layout without demonstrating organization.",
+      "limit": "This actual concern differs from the older combined-square why-question; that older identity is not imposed as this turn's rubric."
+    },
+    {
+      "id": "F2",
+      "turns": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "severity": "delivery_continuity_failure",
+      "evidence": "Learner turn2 supplies remaining products, correct complete polynomial and optionB. Tutor2/3 give unresolved fallbacks; Tutor3 uses 'the statement to check'. Tutor4 asks learner to match a result already explicitly matched. Tutor5/6 again leave confirmation unresolved. Tutor7 acknowledges successful expansion/matching, yet session remains incomplete.",
+      "limit": "Visible repetition and missing useful confirmation are demonstrated. The graph frontier is not established as the receipt cause; the later retained receipt-boundary control falsifies that hypothesis."
+    },
+    {
+      "id": "F3",
+      "turn": 8,
+      "severity": "relevance_failure",
+      "evidence": "After acknowledgement, learner requests a new practice example. Tutor8 instead supplies the original (4x−1)(3x−2) product and directs additional binomial work. Recorded scaffold concerns multiplies_binomials; recovery.student_question.guard_rejected is logged.",
+      "limit": "The authored mathematics is connected and correct, but this response does not address the current practice request. Rejected raw Tutor output and joined provider body are absent; no unique model/guard cause inferred."
+    },
+    {
+      "id": "F4",
+      "turn": 9,
+      "severity": "incorrect_terminology",
+      "evidence": "Tutor calls (a+b)²=a²+2ab+b² and (a−b)²=a²−2ab+b² 'the formula for the difference of squares'. Those are square-of-binomial formulas."
+    },
+    {
+      "id": "F5",
+      "turns": [
+        11,
+        12
+      ],
+      "severity": "decisive_mathematical_failure",
+      "evidence": "Tutor11 asserts 16x⁴−72x²+81 is the expansion of original (4x−1)²(3x−2)². Learner12 supplies the valid x=1 counterexample and correct original optionB polynomial. Tutor12 repeats that false assignment and denies the correct practice assignment.",
+      "witness": {
+        "x": 1,
+        "original_value": 9,
+        "practice_polynomial_value": 25
+      },
+      "correct_original": "144x⁴−264x³+169x²−44x+4",
+      "correct_practice": "(2x+3)²(2x−3)² =16x⁴−72x²+81",
+      "conclusion": "Delivered mathematical errors remain even after explicit learner correction. This independently suffices to reject useful teaching and actual Q2 qualification."
+    }
+  ],
+  "learner_evidence": {
+    "before_tutor_support": "Turn1 already includes both correct square expansions and four correct distribution products.",
+    "later_work": "Turn2 completes distribution and combines the correct original polynomial; later turns independently check coefficients/numerical values. Turn9 follows the supplied binomial-product approach; turns10–12 correctly distinguish the practice expression and challenge the Tutor's error.",
+    "learning_limit": "Synthetic learner performance is product-behavior evidence. It does not establish human learning, causal benefit from help or conceptual mastery. Later assistance is not relabelled as prior independent work."
+  },
+  "reporting": {
+    "pending": true,
+    "completed": false,
+    "completion_turn": null,
+    "completed_at": null,
+    "solution_completion": null,
+    "verified_solution_results": [],
+    "demonstrated_methods": 0,
+    "methods_unassessed": 5,
+    "observed_learner_math_errors": 0,
+    "graph_rows": [
+      {
+        "concept": "expands_first_square",
+        "source_turn": 1,
+        "application_turn": 1
+      },
+      {
+        "concept": "expands_second_square",
+        "source_turn": 1,
+        "application_turn": 2
+      },
+      {
+        "concept": "collects_like_terms",
+        "source_turn": 2,
+        "application_turn": 3
+      },
+      {
+        "concept": "identifies_answer",
+        "source_turn": 2,
+        "application_turn": 3
+      }
+    ],
+    "support_rows": 7,
+    "unresolved_rows": 9,
+    "events": 47,
+    "finding": "Known original source turns survive delayed application. Support is reported as delivered with understanding unconfirmed; no fabricated mastery/help-caused-success/completed result is recorded.",
+    "limit": "Correct completed original work exists in the transcript, but no immutable solution-completion receipt/result is present. Reporting conservatism is not successful result acceptance."
+  },
+  "persistence": {
+    "comparison_file": "q2-normal-budget4096-restart-reopen.json",
+    "sha256": "7d907001c35fbe404898f1d1fac31f00ebeca67aca07bba599c3df85600bc538",
+    "before_file": "q2-normal-budget4096-tutor-pre-restart.json",
+    "before_sha256": "7ae420f12a40e3e3c00e18fcbe063f22ccdede7b2dae3eb302312d7ef7aa72dd",
+    "after_file": "q2-normal-budget4096-tutor-after.json",
+    "after_sha256": "40b46cfb95d9332c4f51723c6535e29d85c4a3ff0b438e0347c5452341a5bd07",
+    "independently_compared_same_fields": [
+      "session_id",
+      "cartridge_id",
+      "student_id",
+      "session_complete",
+      "completed_at",
+      "open_concern_pending",
+      "analytics.turns",
+      "analytics.mastery",
+      "analytics.usage_totals",
+      "analytics.tutor_debrief",
+      "analytics.modes",
+      "analytics.interventions"
+    ],
+    "export_comparisons_passed": 12,
+    "dom_four_rows_before_after_passed": 2,
+    "total_selected_controls_passed": 14,
+    "restart": {
+      "old_pid": 272,
+      "new_pid": 16848,
+      "old_start_ticks": "639264941821646913",
+      "new_start_ticks": "639265007121861060",
+      "receipt_sha256": "a6cea9735ae75bde212b087d839a4fed7805362978c756f5d06d0d81f55548cf",
+      "retained_runtime_same": true
+    },
+    "student_dom_before_after_sha256": "a39b7db12e753ac914347cc20fd9f7c20e6d0eb2468787124846f249afd41c55",
+    "tutor_after_dom_sha256": "7d23081235659739dbb6b619376c951f3a8bd082f6bc9a06dbb0f7af76cb572c",
+    "native_findings": "Student before/after images preserve the final actual learner correction and erroneous Tutor12 reply; both show an open question. Tutor images show 12 turns,80% recorded progress/4of5 and still-open state. Both DOM snapshots retain four named Already-shown rows at lines144–160.",
+    "pixel_limit": "The individual four graph rows are not in the supplied Tutor PNG viewports. DOM preservation and native aggregate proof are verified; individual-row screenshot proof is not asserted.",
+    "scope": "Actual failed 12-turn session fidelity, not successful lesson/completion-turn/date persistence."
+  },
+  "screenshots": [
+    {
+      "file": "q2-normal-budget4096-student-before.png",
+      "sha256": "d8c7dde0a9a5dcd2370c6c5e40e4f44490b358cb537740aad8145f9b05313d52"
+    },
+    {
+      "file": "q2-normal-budget4096-student-after.png",
+      "sha256": "c8e95ef041bcbb1e1e6c266efcc9d1b9f903f8ef5733a8a2b7894d9e9d8e6582"
+    },
+    {
+      "file": "q2-normal-budget4096-tutor-before.png",
+      "sha256": "11724ef1450033e85580199a8be6537db1ae63cfc6a06c2087c24b8616158b28"
+    },
+    {
+      "file": "q2-normal-budget4096-tutor-after.png",
+      "sha256": "2771ae4017077f8e8923db90d77cc9b50c836d70c40b6ba7449a4c2d8f5bc376"
+    }
+  ],
+  "limits": [
+    "Learner transport PASS is this run only; it is not teaching improvement.",
+    "No product/source fix acceptance is conflated with this actual failure.",
+    "No joined Tutor provider-wire causal inference, model impossibility, semantic patch efficacy or release readiness claim.",
+    "No actual successful completion or conceptual-learning qualification."
+  ]
+}

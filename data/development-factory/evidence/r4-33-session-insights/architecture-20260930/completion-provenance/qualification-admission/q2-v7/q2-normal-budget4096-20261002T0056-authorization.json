@@ -1,0 +1,58 @@
+{
+  "schema": "maestro-hermes-run-authorization-v1",
+  "status": "ACTIVE",
+  "purpose": "single_activity_validation",
+  "approved_by": "Direct user continue/complete/do whatever necessary authorization in current root turn",
+  "decision": "One actualNORMAL lesson on independently admitted minimumlearnerbudget correction4096, same fixedTutor/runtime/math/criteria/freeLongCat. At most12new requests,14totalcurrentuserexecution including2precedingactual requests; no retries/fallback/payment/reallearnerdata/answerkey/Tutoranalytics. Bindexactchangedharness; oldproofretained.",
+  "expires_at": "2026-10-02T02:54:17.383Z",
+  "runtime_sha256": "f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a",
+  "harness_sha256": "dc244931491318ddfe8d92249245926161b933db1418b37b330468eb0e2f94d2",
+  "candidate_source_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+  "requested_limits": {
+    "provider": "nous",
+    "model": "meituan/longcat-2.5-preview:free",
+    "cases": 1,
+    "max_attempts_per_case": 1,
+    "concurrency": 1,
+    "max_turns_per_case": 14,
+    "max_hermes_invocations": 14,
+    "max_upstream_requests": 14,
+    "upstream_host": "inference-api.nousresearch.com",
+    "max_cost_usd": 0,
+    "toolsets": [],
+    "safe_mode": true,
+    "configured_fallbacks": false,
+    "failure_action": "retain; no retry"
+  },
+  "data_scope": {
+    "sends": [
+      "public problem text",
+      "public diagram accessibility description",
+      "public response options",
+      "full visible student and tutor message history",
+      "synthetic persona instructions and applicable misconception cue"
+    ],
+    "excludes": [
+      "learner identity",
+      "answer key",
+      "private solution or concept graph",
+      "tutor-only analytics"
+    ]
+  },
+  "cases": [
+    {
+      "question": "s3q02",
+      "persona": "normal",
+      "max_attempts": 1,
+      "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8"
+    }
+  ],
+  "metadata": {
+    "at": "2026-10-02T00:54:17.382Z",
+    "correction": "scripts/hermes-config.mjs directlearner max_tokens1024→4096 only",
+    "source_sha256": "45db4462eec48cc5362b6dc45e4c874db8469f8410795378edf59789c248717b",
+    "already_used_current_execution": 2,
+    "actual_run_max_turns": 12,
+    "independent_source_review": "GPT6.1SolADMIT exact45db4462...,5unchangednegativecontrols, old1024expectation separatelydiagnosed; actual12requesttrialadmitted"
+  }
+}

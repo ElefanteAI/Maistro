@@ -1,0 +1,13 @@
+diff --git a/scripts/hermes-config.mjs b/scripts/hermes-config.mjs
+index 3708eb5..224410a 100644
+--- a/scripts/hermes-config.mjs
++++ b/scripts/hermes-config.mjs
+@@ -532,7 +532,7 @@ export async function hermesOnce(prompt, timeoutMs = 300000, deps = {}) {
+           model: HERMES_STUDENT_MODEL,
+           messages: [{ role: 'user', content: prompt }],
+           stream: false,
+-          max_tokens: 1024,
++          max_tokens: 4096,
+           tags: ['user=maestro-qualification'],
+         }),
+         signal,

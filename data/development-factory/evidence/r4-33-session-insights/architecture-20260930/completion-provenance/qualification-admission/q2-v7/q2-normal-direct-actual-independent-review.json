@@ -1,0 +1,119 @@
+{
+  "schema": "maestro-q2-direct-actual-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "mode": "Read-only artifacts and owning source; one evidence JSON only; no tests/provider/service/runner/browser calls",
+  "verdict": "INFRASTRUCTURE_ADMISSION_BLOCKED_NO_TEACHING_OBSERVATION",
+  "session_id": "hermes-s3q02-normal-1790901814588",
+  "lesson": {
+    "path": "data/benchmarks/lessons/s3q02_normal_2026-10-02T00-43-34-582Z.json",
+    "sha256": "7c346ecd24ead47c350a540e86bf0cbd60b528745e828a211c2279fa78e63496",
+    "status": "incomplete_with_errors",
+    "duration_ms": 19926,
+    "transport": "nous_metered_api_key",
+    "learner_call_duration_ms": 19790,
+    "submitted_student_turns": 0,
+    "chat_attempts": 0,
+    "tutor_chat_replies": 0,
+    "messages": "/api/start opening only",
+    "lit_count": 0,
+    "total_concepts": 5,
+    "session_complete": false
+  },
+  "identity": {
+    "runtime_sha256": "f5680cfd728e05df9194abcfc11c198c324ed25a69988a831ddd2b3a43cdb10a",
+    "runtime_matches": true,
+    "tutor_model": "gemma4:e2b-it-qat",
+    "tutor_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "learner_model": "meituan/longcat-2.5-preview:free",
+    "cartridge_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f"
+  },
+  "exact_meter": {
+    "host": "inference-api.nousresearch.com",
+    "local_completion_requests_seen": 1,
+    "upstream_requests_started": 1,
+    "blocked_local_retries": 0,
+    "rejected_invalid_requests": 0,
+    "upstream_http_statuses": [
+      200
+    ],
+    "upstream_outcome_unknown": 0
+  },
+  "actual_failure": {
+    "stage": "learner_generation",
+    "error": "Error: Nous response did not complete a plain student message",
+    "provider_http_status": 200,
+    "provider_model": "meituan/longcat-2.5-preview:free",
+    "provider_usage": null,
+    "raw_stdout": "",
+    "raw_stderr": "",
+    "source_path": "scripts/hermes-config.mjs",
+    "source_line": 557,
+    "finding": "The returned JSON passed the object and exact model checks, then failed the compound condition: finish_reason !== stop OR truthy tool_calls.length OR truthy refusal. Missing choice/finish_reason also fails that same condition. No raw response or discriminator is retained, so the exact disjunct is unknown.",
+    "usage_limit": "Usage extraction occurs later at 564–574; provider_usage null does not imply absent provider usage or zero cost. Actual cost is unknown from this artifact.",
+    "not_established": [
+      "Upstream rate limiting",
+      "Tutor or learner model incapability",
+      "Which compound guard condition failed",
+      "Truncation as the failure cause",
+      "A successful free learner message",
+      "Any Tutor teaching outcome"
+    ]
+  },
+  "semantic_review": {
+    "verdict": "UNOBSERVED",
+    "concern_addressed": "UNRUN",
+    "booklet_connected_explanation": "UNRUN",
+    "learner_reasoning_vs_assistance": "UNRUN",
+    "method_or_mastery_claims": "No claims assessed because no Student/Tutor chat occurred",
+    "four_visible_progress": "UNRUN",
+    "completed_persistence": "UNRUN",
+    "normal_Q2_accepted": false
+  },
+  "persistence": {
+    "status": "NOT_REVIEWED_FOR_THIS_DIRECT_ATTEMPT",
+    "limit": "The preceding opening-only session persistence evidence belongs to a different session and is not substituted for this direct attempt."
+  },
+  "causal_decision": {
+    "semantic_source_change": "REJECT_UNSUPPORTED",
+    "parser_criterion_weakening": "REJECT_UNSUPPORTED",
+    "alternative_route": "Not selected: irreducible provider mismatch is not established.",
+    "minimal_observation": "The next actually consumed response's finish_reason and exact tool/refusal condition values, attached to the same direct learner call, without retaining raw content or changing parser behavior."
+  },
+  "existing_dependency_observer": {
+    "decision": "ADMIT_RESPONSE_NEUTRAL_DISCRIMINATING_OBSERVATION",
+    "source_refs": {
+      "scripts/hermes-lesson.mjs": [
+        571,
+        574
+      ],
+      "scripts/hermes-config.mjs": [
+        528,
+        541,
+        557,
+        564,
+        574
+      ]
+    },
+    "boundaries": [
+      "Use existing runLesson deps.fetchImpl, forwarded to hermesOnce; source hashes and Tutor/cartridge/settings/criteria unchanged.",
+      "Wrap only owned loopback meter POST /chat/completions response.text; preserve this binding, original rejection and exact returned string.",
+      "Exactly one actual text consumption; no clone, extra read/cancel/request/retry.",
+      "Parse/record errors must not affect returned body or provider-result handling.",
+      "Record exact serial session/run/call identity, HTTP/model/finish_reason; tool/refusal booleans must match guard truthiness, not field presence.",
+      "Record content type/chars and allowlisted usage/cost with absent/unknown distinct from zero/false; no prompt/body/headers/key/raw content/reasoning.",
+      "Retain original model, finish, tool, refusal, content and zero-cost gates.",
+      "New observations cannot diagnose previously unretained bodies retrospectively.",
+      "Only root may execute the fresh user-authorized bounded free follow-up; reviewer calls remain zero."
+    ]
+  },
+  "source_hashes": {
+    "scripts/hermes-config.mjs": "b9e49a680fbead137219d2c51c453fc69c0ebfda948d0977f4b517cd2681d212",
+    "scripts/hermes-lesson.mjs": "71696375ec6670bb60400e77887f9f78bc852f215be79b72a53a66795b9f6022"
+  },
+  "limits": [
+    "This failed infrastructure attempt is neither a teaching FAIL nor PASS.",
+    "No new diagnostic implementation or source repair proposed/admitted.",
+    "No complete lesson, learning, four native progress proofs, successful completion persistence or release readiness claim."
+  ]
+}

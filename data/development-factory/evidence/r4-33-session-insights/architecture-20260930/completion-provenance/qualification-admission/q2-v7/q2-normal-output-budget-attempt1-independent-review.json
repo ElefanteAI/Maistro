@@ -1,0 +1,90 @@
+{
+  "schema": "maestro-q2-output-budget-independent-review-v1",
+  "reviewer": "GPT-6.1 Sol",
+  "verdict": "ADMIT_FOR_ONE_BOUNDED_12_REQUEST_NORMAL_OBSERVATION",
+  "scope": "One direct synthetic learner max_tokens change; no Tutor/math/credit/completion/parser change. No external calls or source/assertion edits by reviewer.",
+  "source": {
+    "file": "scripts/hermes-config.mjs",
+    "line": 535,
+    "before": 1024,
+    "after": 4096,
+    "sha256_before": "b9e49a680fbead137219d2c51c453fc69c0ebfda948d0977f4b517cd2681d212",
+    "sha256_after": "45db4462eec48cc5362b6dc45e4c874db8469f8410795378edf59789c248717b",
+    "stable_before_after_review": true,
+    "reverse_one_line_bytes_sha256": "b9e49a680fbead137219d2c51c453fc69c0ebfda948d0977f4b517cd2681d212",
+    "diff": "Exactly max_tokens: 1024 -> 4096; all remaining source bytes preserved."
+  },
+  "cause": {
+    "artifact": "q2-normal-direct-provider-disposition.json",
+    "sha256": "019c4289a78decc91bd34edfacab05f4caaa07cfe4b52f33842216ec89e5580d",
+    "actual": "Exact returned free LongCat model, HTTP200, finish_reason length, no tool/refusal, content undefined, 1024 completion tokens of which 1023 reasoning, reported cost0. Budget exhaustion is demonstrated for this observation only.",
+    "limit": "4096 gives a finite larger ceiling; its sufficiency for completed visible content is unproven."
+  },
+  "retained_evidence": {
+    "patch_sha256": "aabf7a644da0d4e7c9863fdec8b6d9ea0649cc167a0dee662cba1a9b67fb5b48",
+    "check_file": "q2-normal-output-budget-check.mjs",
+    "check_sha256": "0edfbff307d623469e8ba0ad7881e3f4e09e79adecd12d9f97da7b797f9d10e3",
+    "result_sha256": "0d1a21c387c140b1de4fffa16783ebf85a8106231dda7570d868d8735114c7ed"
+  },
+  "independently_executed": {
+    "fake_controls": {
+      "status": "PASS",
+      "command": "C:/Users/PC-02/AppData/Local/hermes/node/node.exe data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-output-budget-check.mjs",
+      "exit_code": 0,
+      "fake_calls": 5,
+      "network_calls": 0,
+      "checks": [
+        "Exact request model/user prompt/streamfalse/tags unchanged, max_tokens4096",
+        "Completed nonempty plain response with explicit cost0 accepted",
+        "length rejected",
+        "tool_calls rejected",
+        "refusal rejected",
+        "missing explicit zero cost rejected"
+      ]
+    },
+    "syntax": {
+      "status": "PASS",
+      "command": "node --check scripts/hermes-config.mjs",
+      "exit_code": 0
+    },
+    "diff_check": {
+      "status": "PASS",
+      "command": "git diff --check -- scripts/hermes-config.mjs",
+      "exit_code": 0
+    },
+    "baseline_bytes": {
+      "status": "PASS",
+      "method": "Read candidate; reverse only max_tokens4096 to1024 in memory; UTF8 SHA equals exact accepted source hash. No file write."
+    }
+  },
+  "harness": {
+    "file": "scripts/verify-hermes-harness.js",
+    "sha256": "deeea6d3ebaf48de19b41a65b98c916884479536f4b71a31ee1dea4e4aec83dc",
+    "line": 175,
+    "expected": 1024,
+    "candidate": 4096,
+    "source_comparison": "HEAD and unchanged worktree both assert equal(explicitApiRequest.body.max_tokens,1024). No harness diff. This exact old-budget expectation accounts for the reported 4096 !== 1024 failure.",
+    "status": "FULL_HARNESS_FAIL_AT_KNOWN_EXPECTATION",
+    "classification": "Stale exact budget expectation relative to the intentionally admitted budget correction; no acceptance-rule weakening. This is not a claim that the full harness passes or that all later checks executed.",
+    "fixture_or_assertion_changes": 0
+  },
+  "operational_boundary": {
+    "remaining_requests": 12,
+    "prior_requests_consumed_within_parent_cap": 2,
+    "total_parent_cap": 14,
+    "enforcement": "Existing runLesson options.maxTurns=12 at scripts/hermes-lesson.mjs427 and bounded loop551. One upstream request per learner invocation; no replay/fallback.",
+    "preserve": [
+      "Same free LongCat learner model and original synthetic NORMAL prompt",
+      "Same f568 runtime/Gemma4 none Tutor",
+      "Exact host/model/stop/nonempty/no-tool/no-refusal/explicit-zero-cost gates",
+      "Existing response observer returns same body once",
+      "Existing frozen six accepted source paths"
+    ]
+  },
+  "limits": [
+    "Live success after budget increase unverified.",
+    "No retrospective diagnosis of older unretained bodies.",
+    "No actual lesson, teaching adequacy, learning, four visible progress proof, completed save/reopen or release acceptance.",
+    "Full harness later controls remain unrun beyond its assertion stop; targeted five-control scope is explicit."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "q2-normal-output-budget-attempt1-v1",
+  "scope": "one bounded direct-API output-token correction; no provider calls",
+  "hypothesis": "The one direct API branch capped all completion tokens at 1024; retained 1024 completion tokens split into 1023 reasoning tokens and no message content, with finish_reason=length and explicit zero cost.",
+  "change": {
+    "file": "scripts/hermes-config.mjs",
+    "line": 535,
+    "from": "max_tokens: 1024",
+    "to": "max_tokens: 4096"
+  },
+  "source_sha256": "45db4462eec48cc5362b6dc45e4c874db8469f8410795378edf59789c248717b",
+  "patch_sha256": "aabf7a644da0d4e7c9863fdec8b6d9ea0649cc167a0dee662cba1a9b67fb5b48",
+  "check_sha256": "0edfbff307d623469e8ba0ad7881e3f4e09e79adecd12d9f97da7b797f9d10e3",
+  "checks": {
+    "node --check scripts/hermes-config.mjs": {
+      "status": "PASS"
+    },
+    "node <q2-normal-output-budget-check.mjs>": {
+      "status": "PASS",
+      "fake_calls": 5,
+      "positive_request": {
+        "model": "meituan/longcat-2.5-preview:free",
+        "stream": false,
+        "max_tokens": 4096,
+        "tags": [
+          "user=maestro-qualification"
+        ],
+        "usage_cost_usd": 0
+      },
+      "negative_controls": [
+        "finish_reason=length rejected",
+        "tool_calls rejected",
+        "refusal rejected",
+        "missing explicit zero cost rejected"
+      ]
+    },
+    "node scripts/verify-hermes-harness.js": {
+      "status": "FAIL_EXPECTATION_STALE",
+      "exit_code": 1,
+      "exact": "direct API response is bounded: 4096 !== 1024",
+      "fixture_not_modified": true
+    }
+  },
+  "limitations": [
+    "No actual provider response tested after change.",
+    "The existing Hermes harness stops at its hard-coded old-budget assertion; no assertions were changed.",
+    "The retained single actual request shows finish_reason=length, completion_tokens=1024, reasoning_tokens=1023, content undefined, cost 0. A future success remains unverified until the separately authorized actual run."
+  ],
+  "external_calls": 0
+}
