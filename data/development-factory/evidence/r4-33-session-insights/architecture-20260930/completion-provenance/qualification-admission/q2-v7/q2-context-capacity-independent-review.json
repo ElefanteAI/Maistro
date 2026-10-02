@@ -1,0 +1,106 @@
+{
+  "schema": "q2-context-capacity-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "decision": "PASS_EXACT_THREE_NEEDS_LIMITED_COMPARISON",
+  "session_id": "q2-context-capacity-repeat-1790949651702",
+  "hashes": {
+    "actual_repeat": "2309fe80eaf0dc208c60882774fbb1b310252b7ded8d6fee58df9cd7c1eae317",
+    "capacity_change": "34194ec41e5a10c484ad36f3d67a8ea63abd307b5a9e26b501ccf880a767c8f7",
+    "provider_backend_capture": "3292ebf3b3e430d459c1c78187076aba13528ca5eacb4195d4473354a575ac63",
+    "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+    "cartridge_behavior": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f"
+  },
+  "capacity_artifact_location": "Primary data/development-factory/evidence/.../q2-v7/q2-context-capacity-change.json independently read/hash-verified; isolated copy not yet present at review.",
+  "comparison": {
+    "input_equality": [
+      true,
+      true,
+      true
+    ],
+    "baseline_artifacts": [
+      "q2-normal-booklet-start-observation.json",
+      "q2-normal-booklet-organization-observation.json",
+      "q2-normal-booklet-square-continuation-observation.json"
+    ],
+    "only_intended_change": "Ollama effective context allocation4096→16384",
+    "model": "gemma4:e2b-it-qat",
+    "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "loaded_context_per_turn": [
+      16384,
+      16384,
+      16384
+    ],
+    "binary_sha256": "ecdb9fe1c52a08a0629d8ca658f9577b24f83a1600857fe31646f41b5dec52fc",
+    "ollama_version": "0.35.0",
+    "Maestro_source_change": false
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "verdict": "PASS_LIMITED_BEGINNING",
+      "basis": "Explains repeated multiplication meaning of the square and each-term distribution, tied to (4x-1). No expanded square or whole answer supplied. Optional closing understanding question is not evidence that understanding occurred."
+    },
+    {
+      "turn": 2,
+      "verdict": "PASS_LIMITED_ORGANIZATION",
+      "basis": "Lists exactly the four signed binomial pairs and invites the first calculation. Relevant same booklet distribution; no missing products or final-result disclosure."
+    },
+    {
+      "turn": 3,
+      "verdict": "PASS_LIMITED_TRINOMIAL_ORGANIZATION",
+      "basis": "States3×3=9 products, organizes them into rows for16x²,-8x,1 times9x²,-12x,4, and asks for the first product. All nine pairs are correct, complete and relevant; no calculated whole polynomial/option dump. The delivered response is complete rather than an unresolved fallback.",
+      "minor_display_limit": "Raw API text includes literal \\times; mathematical meaning is correct, native rendering unreviewed."
+    }
+  ],
+  "same_session_tutor": {
+    "session_identity_and_export200": "Verified all three exports match actual repeat session.",
+    "lit_sequence": [
+      0,
+      0,
+      1
+    ],
+    "source_turn_and_application_turn": 3,
+    "source_concept": "expands_first_square",
+    "second_square": "Shown correctly in authored input but remains unassessed by engine, not an observed error.",
+    "demonstrated": [],
+    "observed_math_errors": [],
+    "solution_completion": null,
+    "verified_solution_results": [],
+    "teaching_support_turns": [
+      1,
+      2,
+      3
+    ],
+    "all_five_method_status": "unassessed",
+    "pending": true,
+    "session_complete": false,
+    "completion_turn": null,
+    "completed_at": null,
+    "interpretation": "Tutor separates delivered support from unconfirmed understanding. Graph support_status is a recorded-source projection, not causal independence or mastery proof."
+  },
+  "causal_scope": {
+    "supported": "Earlier T3 was an unfinished draft with length at4084+12=4096 and an actual usability rejection. Enlarged effective allocation now yields a complete useful answer for the exact same T3 need on unchanged model/product source.",
+    "not_supported": "The three observed no-truncation calls do not remove every future truncation mechanism, establish deterministic causal exclusivity or fix unrelated earlier false teaching.",
+    "backend_no_truncation_verified": true,
+    "capture_review": "q2-context-capacity-provider-evidence.json exact hash independently verified. Three serial SDK requests retain exact inputs and unchanged temperature0.4/max_tokens360/reasoningnone. All finish_reason stop. Prompt/completion pairs2210/117,2852/119,4234/319 match backend prompt tasks0/123/249 and slot-release counts2326/2970/4552; all three truncated=0, n_ctx/n_ctx_slot16384. This closes the prior backend proof gap for these three calls only. No new inference."
+  },
+  "resources": {
+    "actual_student_chat_requests": 3,
+    "chat_elapsed_ms": 40733,
+    "reported_prompt_tokens": 9296,
+    "reported_completion_tokens": 555,
+    "reported_total_tokens": 9851,
+    "external_provider_calls": 0,
+    "new_learner_generator_calls": 0,
+    "tutor_cost": "unknown",
+    "reviewer_provider_calls": 0,
+    "reviewer_source_edits": 0
+  },
+  "limits": [
+    "Exact scripted synthetic three inputs, not measured human learning or adaptive persona compliance.",
+    "No whole Q2 completion, Student/native, save/restart/reopen or release claim.",
+    "Unchanged-temperature generations can vary; one attributable comparison is bounded evidence, not a general guarantee.",
+    "Earlier unrelated retained actual teaching failures remain failures.",
+    "Rejected input-budget source was not loaded; no production repair or new architecture selected."
+  ]
+}
