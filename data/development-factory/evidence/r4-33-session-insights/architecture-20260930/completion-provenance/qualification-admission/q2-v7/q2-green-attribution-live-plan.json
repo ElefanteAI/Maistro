@@ -1,0 +1,57 @@
+{
+  "schema": "q2-green-attribution-live-plan.v1",
+  "requirement": "R3/R4-Q2-V7-ONE-QUESTION",
+  "created_at": "2026-10-02T16:29:58.538Z",
+  "observed_failure": "Retained competent T4: 2 falsely attributed whole-result errors, actual correct final expansion unverified, concern unanswered.",
+  "changes_compared": "Local shared ownership authorization, then separately attributed prose/math boundary. Model, settings, cartridge and stimuli fixed.",
+  "baseline": {
+    "commit": "bd6ee33b658f8372a15e6b7751884e884fe5a2e7",
+    "runtime": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+    "observation_sha256": "11e271238670afa2f6b8a939dfdb6896a61600781e1d3a070b9acdc0e63db8d2"
+  },
+  "candidate_runtime": null,
+  "model": "gemma4:e2b-it-qat",
+  "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+  "locale": "en",
+  "context": 16384,
+  "temperature": 0.4,
+  "max_tokens": 360,
+  "reasoning": "none",
+  "stimuli": [
+    {
+      "turn": 1,
+      "message": "I expanded the first square to 16x² − 8x + 1. In the first product with the other trinomial, 16x² · 9x² gives 144x⁴. I know the exponents add for the same base, but why does multiplying x² by x² make x⁴?"
+    },
+    {
+      "turn": 2,
+      "message": "I follow how to add 2 + 2, but I want the reason for the rule: if x² means x · x, then multiplying by another x² gives four x factors. Is that why the exponent becomes 4, and does the rule depend on having the same base?"
+    },
+    {
+      "turn": 3,
+      "message": "I got 9x² − 12x + 4 for the second square. I know the next step is to multiply each term of 16x² − 8x + 1 by each term here. When I collect the products, is matching powers of x what determines like terms? Can x³ combine with x² just because both have x?"
+    },
+    {
+      "turn": 4,
+      "message": "My three rows are 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4. Grouping only equal powers gives 144x⁴ − 264x³ + 169x² − 44x + 4, so I chose B. I grouped by exact power, not just because each term contains x. Does that reasoning answer the booklet question?"
+    }
+  ],
+  "resources": {
+    "max_chat_requests": 6,
+    "max_provider_calls": 6,
+    "max_elapsed_ms": 420000,
+    "retries": 0,
+    "external_learner_calls": 0
+  },
+  "stopping": [
+    "Source independent admission and heldout comparison before runtime change",
+    "Stop at incorrect mathematical teaching, provider/error-as-reply, unavailable reply or identity mismatch",
+    "T4: no false observed errors; current full result+B verified; question actually answered; useful observed progress visible, no invented mastery or assistance causation",
+    "Only if actual comparison passes: authenticated Tutor, actual service restart and same-session reopen with exact original completion turn/date/source, progress and support"
+  ],
+  "limits": [
+    "A controlled synthetic competent journey is behavior coverage, not measured human learning",
+    "Normal/novice independent teaching defects remain separate unless actually repaired and observed",
+    "Not 96-lesson qualification, installer qualification or final release"
+  ],
+  "conditional_followup": "After the four fixed comparison turns ONLY if the reply actually resolves the original concern, allow at most two natural clarification/closure turns derived from the observed reply. No synthetic success acknowledgment when concern is unanswered."
+}

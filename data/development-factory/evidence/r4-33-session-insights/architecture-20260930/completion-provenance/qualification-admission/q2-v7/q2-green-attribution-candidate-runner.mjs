@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import cart from '../../../../../../../cartridges/sec3/s3q02_polynomial_expansion.json' with { type: 'json' };
+import { assessSolutionRouteTurn, assessSolutionCompletion } from '../../../../../../../../lib/solution-completion.js';
+const root='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7';
+const observation=JSON.parse(fs.readFileSync(`${root}/q2-persona-repeat-observation.json`,'utf8'));
+const persona=observation.personas.find(item=>item.id==='competent_conceptual_explanation');
+const final=persona.turns.at(-1);
+const history=[];
+for(const t of persona.turns.slice(0,-1)){history.push({role:'user',content:t.student_message});history.push({role:'assistant',content:t.tutor_response});}
+const route=assessSolutionRouteTurn(cart,final.student_message,history,'en',4);
+const completion=assessSolutionCompletion(cart,{history},final.student_message,'en');
+const routeSpec=cart.solution_routes.find(r=>r.id==='verified_expansion');
+const source=routeSpec.source_expression;
+const expected=routeSpec.evidence_requirements[0].expected;
+const correct=assessSolutionRouteTurn(cart,expected,[],'en',5);
+const wrong=assessSolutionRouteTurn(cart,`Final answer: ${expected.replace('144*x^4','145*x^4')}`,[],'en',5);
+const priorCorrect=`${expected}; option B.`;
+const laterGeneric=`4x; option B.`;
+const chronology=assessSolutionCompletion(cart,{history:[{role:'user',content:priorCorrect}]},laterGeneric,'en');
+const project=r=>({observed_errors:r.observed_errors,claims:r.claims.map(c=>({raw_span:c.raw_span,role:c.role,provenance:c.provenance,syntax:c.syntax,ownership:c.ownership,assessment:c.assessment,result_scope:c.result_scope,witness:c.witness,math_verdict:{status:c.math_verdict.status,relation:c.math_verdict.relation,assessment:c.math_verdict.assessment},source_id:c.source_id,raw_start:c.raw_start,raw_end:c.raw_end}))});
+const out={schema:'q2-green-attribution-candidate.v1',observation_file:'q2-persona-repeat-observation.json',observation_sha256:'11E271238670AFA2F6B8A939DFDB6896A61600781E1D3A070B9ACDC0E63DB8D2',session_id:persona.session_id,turn:4,input:final.student_message,source_expression:source,expected_expansion:expected,after:{actual_T4:project(route),actual_T4_completion:completion?{route_id:completion.route_id,witnesses:completion.witnesses}:null,standalone_exact_source:project(correct),explicit_wrong_final:project(wrong),older_correct_then_later_generic_unknown:{completion:chronology?{route_id:chronology.route_id}:null}},recorded_tutor_export:{observed_math_errors:final.tutor_export?.analytics?.tutor_debrief?.observed_math_errors,verified_solution_results:final.tutor_export?.analytics?.tutor_debrief?.verified_solution_results},interpretation:{actual_T4_errors:route.observed_errors.length,final_complete_result_verdict:route.claims.find(c=>c.raw_span==='144x⁴ − 264x³ + 169x² − 44x + 4')?.math_verdict?.assessment,final_payload_limitation:'The correct polynomial span is present, but assessmentText rejects its preceding phrase, so math_verdict is unknown; correction2 remains separate and open.',later_generic_blocks_older:chronology===null},limitations:['Deterministic assessSolutionRouteTurn/assessSolutionCompletion only; no model inference, server, or product mutation.']};
+fs.writeFileSync(`${root}/q2-green-attribution-candidate.json`,JSON.stringify(out,null,2)+'\n');
+console.log(JSON.stringify({errors:route.observed_errors.length,actual_T4_completion:out.after.actual_T4_completion,final_complete_result_verdict:out.interpretation.final_complete_result_verdict,standalone_exact_source:correct.claims.map(c=>({assessment:c.assessment,ownership:c.ownership,math_verdict:c.math_verdict.assessment})),explicit_wrong_final:wrong.claims.map(c=>({assessment:c.assessment,ownership:c.ownership,math_verdict:c.math_verdict.assessment})),later_generic_blocks_older:out.interpretation.later_generic_blocks_older},null,2));

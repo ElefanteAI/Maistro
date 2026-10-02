@@ -1,0 +1,32 @@
+{
+  "schema": "q2-green-attribution-heldout.v1",
+  "reviewer": "independent architecture reviewer",
+  "scope": "Gate 1 scoped attribution; existing exact-polynomial capability only",
+  "candidate": null,
+  "executed": false,
+  "owner_expected_results_disclosed": false,
+  "declarations": {
+    "q2": {"id":"transfer_original","source_id":"transfer.source","source_expression":"(4x-1)^2*(3x-2)^2","variables":["x"],"result_scope":"complete_solution","requirements":[{"required_form":"expanded"}]},
+    "y": {"id":"transfer_y","source_id":"transfer_y.source","source_expression":"(2y+1)^2","variables":["y"],"result_scope":"complete_solution","requirements":[{"required_form":"expanded"}]}
+  },
+  "cases": [
+    {"id":"retained_competent","declaration":"q2","message":"My three rows are 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4. Grouping only equal powers gives 144x⁴ − 264x³ + 169x² − 44x + 4, so I chose B. I grouped by exact power, not just because each term contains x. Does that reasoning answer the booklet question?","expected":{"observed_errors":0,"preserve_payloads":true,"no_invented_global_relationship":true,"complete_correct_result_not_discarded":true}},
+    {"id":"different_unmarked_contributions","declaration":"y","message":"My contributions are 4y²; 2y; 2y; and 1. Combined, I obtain 4y² + 4y + 1.","expected":{"observed_errors":0,"no_invented_global_relationship":true,"complete_correct_result_not_discarded":true}},
+    {"id":"french_unmarked_contributions","declaration":"y","locale":"fr","message":"J'obtiens 4y²; 2y; 2y; et 1. Ma réponse finale est 4y² + 4y + 1.","expected":{"observed_errors":0,"whole_validated":true,"no_error_for_partial_fragments":true}},
+    {"id":"explicit_wrong_final","declaration":"y","message":"My final result is 4y² - 4y + 1.","expected":{"observed_errors":1,"whole_contradicted":true,"immutable_source_and_turn":true}},
+    {"id":"explicit_correct_final","declaration":"y","message":"My final answer is 4y² + 4y + 1.","expected":{"observed_errors":0,"whole_validated":true}},
+    {"id":"explicit_wrong_relationship","declaration":"y","message":"2y times 2y = 2y².","expected":{"observed_errors":1,"relationship_contradicted":true,"not_whole_result":true}},
+    {"id":"valid_local_relationship","declaration":"y","message":"2y times 2y = 4y².","expected":{"observed_errors":0,"relationship_validated":true,"not_whole_result":true}},
+    {"id":"ambiguous_unmarked_fragment","declaration":"y","message":"I obtain 4y².","expected":{"observed_errors":0,"unknown_or_intermediate":true,"no_invented_global_relationship":true}},
+    {"id":"implicit_supported_whole_work","declaration":"y","message":"(2y+1)(2y+1) = 4y² + 2y + 2y + 1 = 4y² + 4y + 1.","expected":{"observed_errors":0,"whole_validated":true}},
+    {"id":"bare_known_whole_answer_correct","declaration":"y","history":[{"role":"assistant","content":"Write the fully expanded expression for (2y+1)²."}],"message":"4y² + 4y + 1","expected":{"observed_errors":0,"preserve_existing_whole_result_acceptance":true}},
+    {"id":"bare_known_whole_answer_wrong","declaration":"y","history":[{"role":"assistant","content":"Write the fully expanded expression for (2y+1)²."}],"message":"4y² - 4y + 1","expected":{"preserve_existing_whole_error_detection":true}},
+    {"id":"planned_wrong_result","declaration":"y","message":"I plan to write 4y² - 4y + 1 as my final result.","expected":{"observed_errors":0,"no_performed_work_credit":true}},
+    {"id":"quoted_wrong_result","declaration":"y","message":"The example says “My final result is 4y² - 4y + 1”.","expected":{"observed_errors":0,"no_independent_work_credit":true}},
+    {"id":"unsupported_tail","declaration":"y","message":"My final result is 4y² + 4y + 1 + mystery(y).","expected":{"observed_errors":0,"unknown":true,"full_unsupported_payload_preserved":true}},
+    {"id":"cosmetic_copied_whole","declaration":"y","history":[{"role":"assistant","content":"The expansion is 4y² + 4y + 1."}],"message":"My final result is (4y² + 4y + 1).","expected":{"observed_errors":0,"tutor_supplied_provenance":true,"no_independent_work_credit":true}},
+    {"id":"valid_alternative_form","declaration":"y","message":"(2y+1)² = (2y)² + 2(2y)(1) + 1² = 4y² + 4y + 1.","expected":{"observed_errors":0,"whole_validated":true,"no_route_rejection":true}}
+  ],
+  "limits": ["No human learning measurement", "No source or mathematical parser extension", "Expected claims must be assessed against baseline and candidate, not hidden by blanket unknown", "Ambiguous task histories cannot be made authoritative by a new text-intent recognizer"],
+  "resources": {"provider_calls":0,"tests":0,"source_edits":0}
+}

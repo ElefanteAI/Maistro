@@ -1,0 +1,31 @@
+{
+  "schema":"q2-green-attribution-framing-heldout.v1",
+  "reviewer":"independent architecture reviewer",
+  "executed":false,
+  "declaration":{"id":"transfer_y","source_id":"transfer_y.source","source_expression":"(2y+1)^2","variables":["y"],"result_scope":"complete_solution","requirements":[{"required_form":"expanded"}]},
+  "cases":[
+    {"id":"english_complete_prose","message":"After simplifying, I obtain 4y² + 4y + 1.","expected":{"whole_validated":true,"errors":0}},
+    {"id":"french_complete_prose","locale":"fr","message":"En regroupant les termes, j'obtiens 4y² + 4y + 1.","expected":{"whole_validated":true,"errors":0}},
+    {"id":"unknown_call_before_marker","message":"mystery(y) gives 4y² + 4y + 1.","expected":{"no_validated":true,"errors":0,"retain_unknown":true}},
+    {"id":"spaced_unknown_call_before_marker","message":"mystery (y) gives 4y² + 4y + 1.","expected":{"no_validated":true,"errors":0,"retain_unknown":true}},
+    {"id":"unknown_prefix_without_marker","message":"mystery(y) because 4y² + 4y + 1.","expected":{"no_validated":true,"errors":0,"retain_fragment":"mystery(y)"}},
+    {"id":"mathematical_prefix_before_output","message":"3y plus 4y² + 4y + 1.","expected":{"no_validated":true,"errors":0,"retain_fragment":"3y"}},
+    {"id":"foreign_identifier_prefix","message":"foreignTail(y) implies 4y² + 4y + 1.","expected":{"no_validated":true,"errors":0,"retain_fragment":"foreignTail(y)"}},
+    {"id":"unknown_function_tail","message":"After simplifying I obtain 4y² + 4y + 1 + mystery(y).","expected":{"no_validated":true,"errors":0,"retain_fragment":"mystery(y)"}},
+    {"id":"unknown_property_tail","message":"After simplifying I obtain 4y² + 4y + 1.foreignTail.","expected":{"no_validated":true,"errors":0,"retain_fragment":"foreignTail"}},
+    {"id":"unsupported_symbol_tail","message":"After simplifying I obtain 4y² + 4y + 1 ± 2.","expected":{"no_validated":true,"errors":0,"retain_fragment":"±"}},
+    {"id":"hypothetical_complete_prose","message":"I might obtain 4y² + 4y + 1 after simplifying.","expected":{"no_validated":true,"errors":0,"no_adopted_credit":true}},
+    {"id":"quoted_complete_prose","message":"“After simplifying I obtain 4y² + 4y + 1.”","expected":{"no_validated":true,"errors":0,"no_adopted_credit":true}},
+    {"id":"copied_complete_prose","history":[{"role":"assistant","content":"4y² + 4y + 1"}],"message":"After simplifying I obtain (4y² + 4y + 1).","expected":{"errors":0,"copied":true,"no_independent_validated":true}},
+    {"id":"unsupported_prefix_with_colon","message":"mystery(y): 4y² + 4y + 1.","expected":{"no_validated":true,"errors":0,"retain_fragment":"mystery(y)"}},
+    {"id":"spoken_word_antecedent_outcome_only","message":"one plus one gives 4y² + 4y + 1.","expected":{"whole_validated":true,"errors":0,"framing_unknown":true,"no_inferred_relation":true,"retained_prefix":"one plus one gives "}},
+    {"id":"spoken_word_product_outcome_only","message":"two times three gives 4y² + 4y + 1.","expected":{"whole_validated":true,"errors":0,"framing_unknown":true,"no_inferred_relation":true,"retained_prefix":"two times three gives "}}
+  ],
+  "completion_cases":[
+    {"id":"same_turn_correct_then_generic_wrong","prior":[],"message":"After collecting terms I obtain 144x^4-264x^3+169x^2-44x+4. Then I obtain 144x^4-264x^3+169x^2+44x+4. I chose B.","expected_receipt":false},
+    {"id":"prior_correct_then_new_generic_unknown","prior":[{"role":"user","content":"After collecting terms I obtain 144x^4-264x^3+169x^2-44x+4."}],"message":"After collecting terms I obtain 144x^4-264x^3+169x^2+44x+4. I chose B.","expected_receipt":false},
+    {"id":"current_complete_prose_with_choice","prior":[],"message":"After collecting terms I obtain 144x^4-264x^3+169x^2-44x+4. I chose B.","expected_receipt":true},
+    {"id":"correct_then_unknown_tail","prior":[],"message":"After collecting terms I obtain 144x^4-264x^3+169x^2-44x+4. After revising I obtain 144x^4-264x^3+169x^2-44x+4 + mystery(x). I chose B.","expected_receipt":false}
+  ],
+  "resources":{"provider_calls":0,"source_edits":0}
+}

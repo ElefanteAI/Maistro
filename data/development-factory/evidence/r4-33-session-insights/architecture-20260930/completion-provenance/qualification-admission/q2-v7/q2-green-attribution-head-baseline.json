@@ -1,0 +1,46 @@
+{
+  "schema": "q2-green-attribution-head-baseline.v1",
+  "candidate_sha256": "9ea7fd07b684e9ff4c44c8def52036fe92da90aa7772ab40716904ddcaa8eb4f",
+  "head_sha256": "b6b997f46ddad50d91d8c6d2fec6664c23c1e45450fee181434aa2f99f6ac0bc",
+  "checks": [
+    {
+      "command": "node scripts/verify-learner-math-assessment.js",
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-learner-math-assessment.js:7\r\nconst declaration={id:route.id,source_id:'solution_routes.'+route.id+'.source_expression',source_expression:route.source_expression,\r\n                            ^\r\n\r\nTypeError: Cannot read properties of undefined (reading 'id')\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-learner-math-assessment.js:7:29\r\n\r\nNode.js v22.23.2\r\n",
+      "output_sha256": "b4c0f78f08dd9b615b5f09dcd9c8d82896f216086f4b611caa0fff394d2aeb13"
+    },
+    {
+      "command": "node scripts/verify-claim-adoption-boundary.js",
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "PASS neutral reported option\nPASS contracted endorsement is adopted\nPASS agreement is adopted\nPASS disagreement remains reported\nPASS valid solved form\nPASS contradictory solved forms\nPASS mixed ratio and wrong solved form\nPASS quoted solved form grants no evidence\nPASS negated solved form grants no evidence\nPASS wrong sine pairs\nPASS mixed adopted contradiction\nPASS renamed transfer\nPASS saved misconception reaches teaching before its graph step\nPASS rejected wrong option does not create misconception context\nPASS cross-topic authored correction, arbitrary IDs, both locales\n",
+      "stderr": "FAIL valid sine pairs: Expected values to be strictly equal:\n\nfalse !== true\n\nFAIL discussed rejected relation: Expected values to be strictly equal:\n\nfalse !== true\n\nFAIL quoted rejected relation: Expected values to be strictly equal:\n\nfalse !== true\n\nFAIL independent third pair: Expected values to be strictly equal:\n\nfalse !== true\n\n",
+      "output_sha256": "4da792025089d8382fc4c84d6dc70fcd6d2112f6be7c9a6cd537eab1af54a984"
+    },
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "1. CONTRACT\n  ok  the authored route has a valid source-equivalent contract\n  ok  default assertion projection still removes conditional and quoted mathematics\n  ok  route-only projection retains conditional math but still excludes quotations\n  ok  contract rejects empty opt-in route list\n  ok  contract rejects missing bilingual label\n  ok  contract rejects unsupported proof form\n  ok  contract rejects mismatched variables\n",
+      "stderr": "file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:108\r\n  ['wrong source relationship', value => { value.solution_routes[0].evidence_requirements[1].expected = 'x^2+1'; }, 'not equivalent'],\r\n                                                                                                      ^\r\n\r\nTypeError: Cannot set properties of undefined (setting 'expected')\r\n    at value.final_answer (file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:108:103)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:113:5\r\n    at check (file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:35:3)\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion.js:111:3\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)\r\n\r\nNode.js v22.23.2\r\n",
+      "output_sha256": "e8bca1d0027fa10a1b63affd414bd3657e068832e9cb884bd2bbfc3cd40d844c"
+    },
+    {
+      "command": "node scripts/verify-solution-completion-integration.js",
+      "exit_code": 1,
+      "signal": null,
+      "timed_out": false,
+      "stdout": "",
+      "stderr": "node:internal/modules/run_main:123\r\n    triggerUncaughtException(\r\n    ^\r\n\r\nAssertionError [ERR_ASSERTION]: The input did not match the regular expression /Solved/. Input:\r\n\r\n'Solution verified'\r\n\r\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/scripts/verify-solution-completion-integration.js:29:8\r\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\r\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\r\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\r\n  generatedMessage: true,\r\n  code: 'ERR_ASSERTION',\r\n  actual: 'Solution verified',\r\n  expected: /Solved/,\r\n  operator: 'match',\r\n  diff: 'simple'\r\n}\r\n\r\nNode.js v22.23.2\r\n",
+      "output_sha256": "05daafe0ba02537297a425ebd3872dc3a502689f78d6e4cf84fafe3248fcb712"
+    }
+  ],
+  "restored_sha256": "9ea7fd07b684e9ff4c44c8def52036fe92da90aa7772ab40716904ddcaa8eb4f",
+  "restore_verified": true,
+  "head_installed_sha256": "b6b997f46ddad50d91d8c6d2fec6664c23c1e45450fee181434aa2f99f6ac0bc"
+}

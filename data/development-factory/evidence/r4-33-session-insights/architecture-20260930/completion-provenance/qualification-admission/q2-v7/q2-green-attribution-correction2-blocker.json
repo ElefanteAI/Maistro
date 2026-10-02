@@ -1,0 +1,20 @@
+{
+  "schema": "q2-green-attribution-correction2-blocker.v1",
+  "requirement": "Admitted Correction2: safely assess the correct complete result in competent T4 and allow completion.",
+  "status": "BLOCKED_BY_CONTRADICTION_IN_AUTHORIZED_RULE",
+  "correction1_restored_sha256": "9EA7FD07B684E9FF4C44C8DEF52036FE92DA90AA7772AB40716904DDCAA8EB4F",
+  "correction2_experiment_sha256": "AF7FEE68B015F6E6B6D20CAA799D4FD801E01E0A0A009664E236B52B0453340C",
+  "attempt_patch_sha256": "F7E78C96FDFC2ADCB14FCA8EC8D28BC28FF3620BCE2727BE1C69DE49540929D5",
+  "evidence": {
+    "actual_prefix": "Grouping only equal powers gives ",
+    "classifier_call": "classifyMathematicalCoverage(prefix, ['x'], 'en')",
+    "classifier_result": {"kind":"ambiguous","token":"="},
+    "source_locations": ["lib/algebraic-equivalence.js:177-202","lib/learner-math-assessment.js:203-216"],
+    "cause": "The existing complete-prefix classifier normalizes natural-language 'equal' as the equality operator, then rejects that operator as ambiguous when seen alone. The authorized prose-only gate therefore correctly refuses extraction.",
+    "attempted_rule_outcome": {"heldout_cases":16,"passed":14,"framing_correction2":0,"actual_t4_math_verdict":"unknown","actual_t4_completion":null},
+    "decision": "Do not strip or rewrite the prefix, add a keyword exception, or weaken ambiguity handling; each would violate the admitted scope. Correction2 cannot meet its acceptance condition under the specified existing classifier."
+  },
+  "preserved_correction1_packet": "q2-green-attribution-correction2-before.js.txt",
+  "no_inference": true,
+  "no_live_lesson": true
+}

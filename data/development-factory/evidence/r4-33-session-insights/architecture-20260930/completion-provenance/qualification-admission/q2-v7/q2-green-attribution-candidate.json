@@ -1,0 +1,211 @@
+{
+  "schema": "q2-green-attribution-candidate.v1",
+  "observation_file": "q2-persona-repeat-observation.json",
+  "observation_sha256": "11E271238670AFA2F6B8A939DFDB6896A61600781E1D3A070B9ACDC0E63DB8D2",
+  "session_id": "q2-persona-competent-20261002-f08d3db1",
+  "turn": 4,
+  "input": "My three rows are 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4. Grouping only equal powers gives 144x⁴ − 264x³ + 169x² − 44x + 4, so I chose B. I grouped by exact power, not just because each term contains x. Does that reasoning answer the booklet question?",
+  "source_expression": "(4*x-1)^2*(3*x-2)^2",
+  "expected_expansion": "144*x^4-264*x^3+169*x^2-44*x+4",
+  "after": {
+    "actual_T4": {
+      "observed_errors": [],
+      "claims": [
+        {
+          "raw_span": "144x⁴ − 192x³ + 64x²",
+          "role": "adopted",
+          "provenance": "independent",
+          "syntax": "supported",
+          "ownership": "whole_result",
+          "assessment": "unknown",
+          "result_scope": "complete_solution",
+          "math_verdict": {
+            "status": "supported",
+            "relation": "unknown",
+            "assessment": "unknown"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 18,
+          "raw_end": 38
+        },
+        {
+          "raw_span": "−72x³ + 96x² − 32x",
+          "role": "adopted",
+          "provenance": "independent",
+          "syntax": "supported",
+          "ownership": "whole_result",
+          "assessment": "unknown",
+          "result_scope": "complete_solution",
+          "math_verdict": {
+            "status": "supported",
+            "relation": "unknown",
+            "assessment": "unknown"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 40,
+          "raw_end": 58
+        },
+        {
+          "raw_span": "9x² − 12x + 4",
+          "role": "adopted",
+          "provenance": "independent",
+          "syntax": "unsupported",
+          "ownership": "whole_result",
+          "assessment": "unknown",
+          "result_scope": "complete_solution",
+          "math_verdict": {
+            "status": "unknown",
+            "relation": "unknown",
+            "assessment": "unknown"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 64,
+          "raw_end": 77
+        },
+        {
+          "raw_span": "144x⁴ − 264x³ + 169x² − 44x + 4",
+          "role": "adopted",
+          "provenance": "independent",
+          "syntax": "unsupported",
+          "ownership": "whole_result",
+          "assessment": "unknown",
+          "result_scope": "complete_solution",
+          "math_verdict": {
+            "status": "unknown",
+            "relation": "unknown",
+            "assessment": "unknown"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 112,
+          "raw_end": 143
+        },
+        {
+          "raw_span": "x",
+          "role": "retracted",
+          "provenance": "independent",
+          "syntax": "unsupported",
+          "ownership": "component",
+          "assessment": "unknown",
+          "result_scope": null,
+          "math_verdict": {
+            "status": "unknown",
+            "relation": "unknown",
+            "assessment": "unknown"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 221,
+          "raw_end": 222
+        }
+      ]
+    },
+    "actual_T4_completion": null,
+    "standalone_exact_source": {
+      "observed_errors": [],
+      "claims": [
+        {
+          "raw_span": "144*x^4-264*x^3+169*x^2-44*x+4",
+          "role": "adopted",
+          "provenance": "independent",
+          "syntax": "supported",
+          "ownership": "whole_result",
+          "assessment": "validated",
+          "result_scope": "complete_solution",
+          "math_verdict": {
+            "status": "supported",
+            "relation": "equivalent",
+            "assessment": "validated"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 0,
+          "raw_end": 30
+        }
+      ]
+    },
+    "explicit_wrong_final": {
+      "observed_errors": [
+        "0f9b3c6c30aa2d105423bbbdc8b74c9e15dd13e07ea8eb3c086afbe295144de5"
+      ],
+      "claims": [
+        {
+          "raw_span": "145*x^4-264*x^3+169*x^2-44*x+4",
+          "role": "adopted",
+          "provenance": "independent",
+          "syntax": "supported",
+          "ownership": "whole_result",
+          "assessment": "contradicted",
+          "result_scope": "complete_solution",
+          "witness": {
+            "variable_values": {
+              "x": 1
+            },
+            "claimed_value": 10,
+            "source_value": 9
+          },
+          "math_verdict": {
+            "status": "supported",
+            "relation": "different",
+            "assessment": "contradicted"
+          },
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "raw_start": 14,
+          "raw_end": 44
+        }
+      ]
+    },
+    "older_correct_then_later_generic_unknown": {
+      "completion": null
+    }
+  },
+  "recorded_tutor_export": {
+    "observed_math_errors": [
+      {
+        "claim_id": "fe3f8401cc5592b2b4d865ccd598cff23af6015a8c8a5a995323b96cf4aabf56",
+        "route_id": "verified_result",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "turn": 4,
+        "raw_start": 18,
+        "raw_end": 38,
+        "reason": "computed_source_mismatch",
+        "witness": {
+          "variable_values": {
+            "x": 0
+          },
+          "claimed_value": 0,
+          "source_value": 4
+        },
+        "attribution_status": "source_current",
+        "assistance_status": "delivered"
+      },
+      {
+        "claim_id": "d6bbcaac9ea23bd1e9af92c9d642d1f6408f6f5e5555b945ba42c9dfa16aede9",
+        "route_id": "verified_result",
+        "source_id": "solution_routes.verified_result.source_expression",
+        "source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+        "turn": 4,
+        "raw_start": 40,
+        "raw_end": 58,
+        "reason": "computed_source_mismatch",
+        "witness": {
+          "variable_values": {
+            "x": 0
+          },
+          "claimed_value": 0,
+          "source_value": 4
+        },
+        "attribution_status": "source_current",
+        "assistance_status": "not_linked"
+      }
+    ],
+    "verified_solution_results": []
+  },
+  "interpretation": {
+    "actual_T4_errors": 0,
+    "final_complete_result_verdict": "unknown",
+    "final_payload_limitation": "The correct polynomial span is present, but assessmentText rejects its preceding phrase, so math_verdict is unknown; correction2 remains separate and open.",
+    "later_generic_blocks_older": true
+  },
+  "limitations": [
+    "Deterministic assessSolutionRouteTurn/assessSolutionCompletion only; no model inference, server, or product mutation."
+  ]
+}

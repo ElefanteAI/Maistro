@@ -1,0 +1,60 @@
+diff --git a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-correction2-before.js.txt b/lib/learner-math-assessment.js
+index 7e306d7..1b473d3 100644
+--- a/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-attribution-correction2-before.js.txt
++++ b/lib/learner-math-assessment.js
+@@ -200,7 +200,7 @@ function copied(text,history) {
+   }
+   return Boolean(compact && history.some(item=>item?.role==='assistant' && syntax(item.content||'').includes(compact)));
+ }
+-function assessmentText(raw,frame,span,variables=['x']){
++function assessmentText(raw,frame,span,variables=['x'],locale='en'){
+   let text=String(raw).slice(span.start,span.end);
+   const prefix=String(raw).slice(frame.start,span.start);
+   const lastWord=prefix.trimEnd().match(/([\p{L}_][\p{L}\p{N}_]*)$/u)?.[1]?.toLowerCase()||'';
+@@ -208,8 +208,8 @@ function assessmentText(raw,frame,span,variables=['x']){
+     const relation=prefix.match(/\b(?:equals?|equal)\s*$/iu);
+     const left=relation&&payload(prefix.slice(0,relation.index),frame.start,variables);
+     if(!left||!polynomialReader(left.text,variables))return '';
+-  } else if(lastWord&&!/^(?:is|are|was|were|be|namely|yielding|giving)$/u.test(lastWord)
+-    && !/[:=]\s*$/u.test(prefix))return '';
++  } else if(prefix.trim() && !/[:=]\s*$/u.test(prefix)
++    && classifyMathematicalCoverage(prefix,variables,locale).kind!=='prose')return '';
+   const tail=String(raw).slice(span.end,frame.end);
+   if(text.endsWith(',')&&/^\s*(?:which|that|so|therefore|thus)\b/iu.test(tail)
+     && !/[0-9=+*/^√!(){}\[\]]/u.test(tail.replace(/^\s*(?:which|that|so|therefore|thus)\b/iu,'')))text=text.slice(0,-1);
+@@ -276,7 +276,7 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+     const source=parse(declaration.source_expression);
+     const operands=[];
+     const addClaim=(frame,span,{ownership='unbound',assessment='unknown',syntax='unsupported',antecedents=[],declarationOwner=declaration,pair=null,...other}={})=>{
+-      const selected=pair||selectPair(frame,span,parse(assessmentText(raw,frame,span,variables)),
++      const selected=pair||selectPair(frame,span,parse(assessmentText(raw,frame,span,variables,locale)),
+         ownership==='relationship'?other.reference_expression:null,
+         ownership==='relationship'?parse(other.reference_expression):null,declarationOwner,ownership);
+       const mathText=selected.mathText;
+@@ -293,7 +293,7 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+     // Select an immutable reference/claim pair before validation. Every
+     // assessment, witness and provenance field below derives from this pair.
+     const selectPair=(frame,span,parsedClaim,referenceExpression,parsedReference,declarationOwner,ownership='unbound')=>{
+-      const mathText=assessmentText(raw,frame,span,variables);
++      const mathText=assessmentText(raw,frame,span,variables,locale);
+       const provenance=copied(mathText,prior)?'tutor_supplied':'independent';
+       const bound=['whole_result','relationship'].includes(ownership);
+       const math_verdict=exactVerdict(mathText,bound?referenceExpression:null,variables,{role:roleOf(frame),ownership,provenance,
+@@ -355,7 +355,7 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+             const inputParsed=parse(input.text),outputParsed=parse(output.text);
+             const owner={...declaration,canonical_source_id:declaration.source_id};
+             const pair=selectPair(frame,output,outputParsed,input.text,inputParsed,owner,'relationship');
+-            const independent=!copied(assessmentText(raw,frame,pair.span),prior);
++            const independent=!copied(assessmentText(raw,frame,pair.span,variables,locale),prior);
+             const mismatch=role==='adopted'&&independent&&inputParsed&&outputParsed&&!equal(inputParsed,outputParsed)
+               ?witness(pair.span.text,pair.referenceExpression,variables):null;
+             addClaim(frame,pair.span,{declarationOwner:pair.declarationOwner,ownership:'relationship',pair,
+@@ -383,7 +383,7 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+             const owner={...declaration,id:relation.id,canonical_source_id:declaration.source_id,
+               relationship_source_reference:relation.source_reference};
+             const pair=selectPair(frame,span,p,referenceExpression,reference,owner,'relationship');
+-            const independent=!copied(assessmentText(raw,frame,span),prior);
++            const independent=!copied(assessmentText(raw,frame,span,variables,locale),prior);
+             const w=role==='adopted' && p && reference && independent && !equal(lp,rp)
+               ? witness(pair.span.text,pair.referenceExpression,variables) : null;
+             addClaim(frame,span,{declarationOwner:owner,ownership:'relationship',pair,syntax:lp&&rp?'supported':'unsupported',

@@ -1,0 +1,106 @@
+{
+  "schema": "q2-green-attribution-correction1-result.v1",
+  "requirement": "Q2 Green gate1: generic answer fragments must not create false whole-source learner errors; preserve exact full-result positives and explicit contradictions.",
+  "scope": [
+    "lib/learner-math-assessment.js",
+    "q2-green-attribution-* evidence only"
+  ],
+  "candidate_sha256": "9EA7FD07B684E9FF4C44C8DEF52036FE92DA90AA7772AB40716904DDCAA8EB4F",
+  "before_evidence": {
+    "path": "q2-green-attribution-before.json",
+    "sha256": "007559F21E738BFCBCC54886A566E79AA12CFD191F931E86A95AED6F98573834",
+    "errors": 2,
+    "claims": "first two correct rows were contradicted with x=0 witnesses; final combined result stayed unknown"
+  },
+  "candidate_evidence": {
+    "path": "q2-green-attribution-candidate.json",
+    "sha256": "8B57A76C40A3D13C94376A65DB78D09948E601E7D3AD63DF3BBF86D4522886D7",
+    "errors": 0,
+    "generic_fragment_claims": "whole_result eligibility retained; assessment and math_verdict assessment unknown; no witness",
+    "standalone_exact_expansion": "validated",
+    "explicit_wrong_final": "contradicted",
+    "older_correct_then_later_generic_unknown": "completion remains null"
+  },
+  "patch": {
+    "path": "q2-green-attribution-correction1.patch",
+    "sha256": "01A8B68B373AB2CD78FC37E7B5E7E144347B4C63243611BAA6812F0FFCCED680"
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-learner-math-assessment.js",
+      "status": "BLOCKED_BEFORE_CASES",
+      "detail": "fixture lookup yields undefined route.id: the verifier expects proof_contract complete_solution while current S3Q02 declares expanded_result_and_choice"
+    },
+    {
+      "command": "node scripts/verify-claim-adoption-boundary.js",
+      "status": "FAIL_WITH_4_UNRELATED_ASSERTIONS",
+      "detail": "valid sine pairs, discussed rejected relation, quoted rejected relation, independent third pair; remaining checks pass. This patch only changes generic complete_solution claim assessment in learner-math-assessment.js"
+    },
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "status": "BLOCKED_BEFORE_COMPLETION_CASES",
+      "detail": "contract fixture mutates evidence_requirements[1], which is absent in current single-requirement S3Q02 route"
+    },
+    {
+      "command": "node scripts/verify-solution-completion-integration.js",
+      "status": "FAIL_UNRELATED_EXPECTATION",
+      "detail": "expects label /Solved/ but current status label is 'Solution verified'"
+    },
+    {
+      "command": "node q2-green-attribution-candidate-runner.mjs",
+      "status": "PASS_TARGETED_DETERMINISTIC_REPRODUCTION",
+      "detail": "0 false T4 errors; exact full expansion remains validated; explicit wrong final remains contradicted; older correctness is blocked by later generic unknown"
+    }
+  ],
+  "known_limitations": [
+    "Actual T4 full result still receives math_verdict assessment unknown because assessmentText rejects the lead-in 'Grouping only equal powers gives'. This is the independent correction2 payload-prefix defect; intentionally not changed here.",
+    "Actual T4 canonical completion receipt remains null; no inference or live lesson/persistence test was run."
+  ],
+  "resources": {
+    "inference_calls": 0,
+    "live_lesson_calls": 0,
+    "attempts": 1
+  },
+  "verdict": "CORRECTION1_ACCEPTED_AT_SOURCE_LEVEL; FULL_Q2_GREEN_NOT_ESTABLISHED",
+  "unchanged_HEAD_comparison": {
+    "head_source_sha256": "b6b997f46ddad50d91d8c6d2fec6664c23c1e45450fee181434aa2f99f6ac0bc",
+    "candidate_source_sha256": "9ea7fd07b684e9ff4c44c8def52036fe92da90aa7772ab40716904ddcaa8eb4f",
+    "checks": [
+      {
+        "command": "node scripts/verify-learner-math-assessment.js",
+        "head_exit_code": 1,
+        "candidate_exit_code": 1,
+        "head_output_sha256": "b4c0f78f08dd9b615b5f09dcd9c8d82896f216086f4b611caa0fff394d2aeb13",
+        "candidate_output_sha256": "b4c0f78f08dd9b615b5f09dcd9c8d82896f216086f4b611caa0fff394d2aeb13",
+        "identical": true
+      },
+      {
+        "command": "node scripts/verify-claim-adoption-boundary.js",
+        "head_exit_code": 1,
+        "candidate_exit_code": 1,
+        "head_output_sha256": "4da792025089d8382fc4c84d6dc70fcd6d2112f6be7c9a6cd537eab1af54a984",
+        "candidate_output_sha256": "4da792025089d8382fc4c84d6dc70fcd6d2112f6be7c9a6cd537eab1af54a984",
+        "identical": true
+      },
+      {
+        "command": "node scripts/verify-solution-completion.js",
+        "head_exit_code": 1,
+        "candidate_exit_code": 1,
+        "head_output_sha256": "e8bca1d0027fa10a1b63affd414bd3657e068832e9cb884bd2bbfc3cd40d844c",
+        "candidate_output_sha256": "e8bca1d0027fa10a1b63affd414bd3657e068832e9cb884bd2bbfc3cd40d844c",
+        "identical": true
+      },
+      {
+        "command": "node scripts/verify-solution-completion-integration.js",
+        "head_exit_code": 1,
+        "candidate_exit_code": 1,
+        "head_output_sha256": "05daafe0ba02537297a425ebd3872dc3a502689f78d6e4cf84fafe3248fcb712",
+        "candidate_output_sha256": "05daafe0ba02537297a425ebd3872dc3a502689f78d6e4cf84fafe3248fcb712",
+        "identical": true
+      }
+    ],
+    "all_four_identical": true,
+    "restoration_sha256": "9ea7fd07b684e9ff4c44c8def52036fe92da90aa7772ab40716904ddcaa8eb4f",
+    "restoration_verified": true
+  }
+}\n

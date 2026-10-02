@@ -1,0 +1,22 @@
+diff --git a/lib/learner-math-assessment.js b/lib/learner-math-assessment.js
+index b8b3da0..7e306d7 100644
+--- a/lib/learner-math-assessment.js
++++ b/lib/learner-math-assessment.js
+@@ -454,7 +454,16 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+         const parsed=parse(span.text);
+         const scoped=declaration.result_scope === 'complete_solution' && role === 'adopted'
+           && (context==='conclusion' || context==='answer');
+-        if (scoped) assess(frame,selectPair(frame,span,parsed,declaration.source_expression,source,declaration,'whole_result'),true);
++        if (scoped) {
++          // A generic answer frame can own a complete result for completion
++          // ordering, but a fragment is not an assertion that it equals the
++          // source expression. Only compare generic frames to the source when
++          // the complete payload is already exactly source-equivalent.
++          const genericMismatch=context==='answer' && !equal(parsed,source);
++          const pair=selectPair(frame,span,parsed,genericMismatch?null:declaration.source_expression,
++            genericMismatch?null:source,declaration,'whole_result');
++          assess(frame,pair,true);
++        }
+         else addClaim(frame,span,{ownership:component ? 'component' : context==='intermediate' ? 'intermediate' : 'unbound',syntax:parsed?'supported':'unsupported'});
+       }
+     }

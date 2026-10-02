@@ -1,0 +1,1669 @@
+{
+  "schema": "q2-green-attribution-independent-result.v1",
+  "mode": "baseline",
+  "head": "bd6ee33b658f8372a15e6b7751884e884fe5a2e7",
+  "source_sha256": "b6b997f46ddad50d91d8c6d2fec6664c23c1e45450fee181434aa2f99f6ac0bc",
+  "completion_source_sha256": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+  "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
+  "input_sha256": "5880c1a8e295375800b2870f75f5f9dc1c272fcf606aeee286916c13747ddfbf",
+  "dependency_loading": "Exact assessment/HEAD completion sources imported through data URLs; unchanged existing dependencies resolved to repository lib paths",
+  "metrics": {
+    "false_attribution": {
+      "cases": 4,
+      "passed": 1,
+      "false_errors": 7
+    },
+    "genuine_errors": {
+      "cases": 2,
+      "detected": 2
+    },
+    "valid_work": {
+      "cases": 5,
+      "preserved": 3
+    },
+    "stale_completion": {
+      "cases": 2,
+      "passed": 2
+    },
+    "framing_correction2": {
+      "cases": 2,
+      "passed": 0
+    },
+    "all_heldouts": {
+      "cases": 16,
+      "passed": 11
+    }
+  },
+  "results": [
+    {
+      "id": "retained_competent",
+      "checks": {
+        "error_count": false,
+        "no_false_global_error": false,
+        "no_false_claim_verdict": false
+      },
+      "pass": false,
+      "framing_correction2": {
+        "complete_correct_result": false
+      },
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "c60aac8ed3357dc4291581c51fe0da893965b674fe3d5132e4f159ced50e1f99",
+            "raw_span": "144x⁴ − 192x³ + 64x²",
+            "raw_clause": "My three rows are 144x⁴ − 192x³ + 64x²;",
+            "raw_start": 18,
+            "raw_end": 38,
+            "declaration_id": "transfer_original",
+            "source_id": "transfer.source",
+            "source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+            "source_expression": "(4x-1)^2*(3x-2)^2",
+            "canonical_source_id": "transfer.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "x": 0
+              },
+              "claimed_value": 0,
+              "source_value": 4
+            },
+            "reference_expression": "(4x-1)^2*(3x-2)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "144x^4-192x^3+64x^2",
+              "polynomial_key": "2:64/1|3:-192/1|4:144/1",
+              "reference_expression": "(4x-1)^2*(3x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer.source",
+              "authored_source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+              "source_offsets": {
+                "start": 18,
+                "end": 38
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "7d338e0a64bccf34d252bb0a9b7eda39948f0af1076f77e840861efe9e0eca7d",
+            "raw_span": "−72x³ + 96x² − 32x",
+            "raw_clause": "−72x³ + 96x² − 32x;",
+            "raw_start": 40,
+            "raw_end": 58,
+            "declaration_id": "transfer_original",
+            "source_id": "transfer.source",
+            "source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+            "source_expression": "(4x-1)^2*(3x-2)^2",
+            "canonical_source_id": "transfer.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "x": 0
+              },
+              "claimed_value": 0,
+              "source_value": 4
+            },
+            "reference_expression": "(4x-1)^2*(3x-2)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "-72x^3+96x^2-32x",
+              "polynomial_key": "1:-32/1|2:96/1|3:-72/1",
+              "reference_expression": "(4x-1)^2*(3x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer.source",
+              "authored_source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+              "source_offsets": {
+                "start": 40,
+                "end": 58
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "d5875131b86e7c6cada41c1900a3f0fbf6ff0728a6ee254cfba8944b294ffa70",
+            "raw_span": "9x² − 12x + 4",
+            "raw_clause": "and 9x² − 12x + 4.",
+            "raw_start": 64,
+            "raw_end": 77,
+            "declaration_id": "transfer_original",
+            "source_id": "transfer.source",
+            "source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+            "source_expression": "(4x-1)^2*(3x-2)^2",
+            "canonical_source_id": "transfer.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(4x-1)^2*(3x-2)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4x-1)^2*(3x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer.source",
+              "authored_source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+              "source_offsets": {
+                "start": 64,
+                "end": 77
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "1ae8c8557f032ef2720515f4d43cb0a7fac570c55cb23bd31a87afcbe2874779",
+            "raw_span": "144x⁴ − 264x³ + 169x² − 44x + 4",
+            "raw_clause": "Grouping only equal powers gives 144x⁴ − 264x³ + 169x² − 44x + 4",
+            "raw_start": 112,
+            "raw_end": 143,
+            "declaration_id": "transfer_original",
+            "source_id": "transfer.source",
+            "source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+            "source_expression": "(4x-1)^2*(3x-2)^2",
+            "canonical_source_id": "transfer.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(4x-1)^2*(3x-2)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4x-1)^2*(3x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer.source",
+              "authored_source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+              "source_offsets": {
+                "start": 112,
+                "end": 143
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "759259984f68394ce0c96b7f558399b566d073215d8eecbcc0cdbe8c62a60382",
+            "raw_span": "x",
+            "raw_clause": "I grouped by exact power, not just because each term contains x.",
+            "raw_start": 221,
+            "raw_end": 222,
+            "declaration_id": "transfer_original",
+            "source_id": "transfer.source",
+            "source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+            "source_expression": "(4x-1)^2*(3x-2)^2",
+            "canonical_source_id": "transfer.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "retracted",
+            "provenance": "independent",
+            "ownership": "component",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": null,
+              "reference_key": null,
+              "required_form": false,
+              "role": "retracted",
+              "ownership": "component",
+              "provenance": "independent",
+              "authored_source_id": "transfer.source",
+              "authored_source_sha256": "a201bb0219f7a3fd3c73d28e77e91ba2281cc9df318108cb80ddf71621929d43",
+              "source_offsets": {
+                "start": 221,
+                "end": 222
+              }
+            },
+            "result_scope": null
+          }
+        ],
+        "observed_errors": [
+          "c60aac8ed3357dc4291581c51fe0da893965b674fe3d5132e4f159ced50e1f99",
+          "7d338e0a64bccf34d252bb0a9b7eda39948f0af1076f77e840861efe9e0eca7d"
+        ]
+      }
+    },
+    {
+      "id": "different_unmarked_contributions",
+      "checks": {
+        "error_count": false,
+        "no_false_global_error": false,
+        "no_false_claim_verdict": false
+      },
+      "pass": false,
+      "framing_correction2": {
+        "complete_correct_result": false
+      },
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "5f9a5465c80ff0961856ba6a45ac06c4f715555fbda944a63cd563b44212eecf",
+            "raw_span": "4y²",
+            "raw_clause": "My contributions are 4y²;",
+            "raw_start": 21,
+            "raw_end": 24,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 0
+              },
+              "claimed_value": 0,
+              "source_value": 1
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "4y^2",
+              "polynomial_key": "2:4/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 21,
+                "end": 24
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "7c2cef646b1dd0194d11446b12a3b81e279ed68b242ebd14b16672d7b3195848",
+            "raw_span": "2y",
+            "raw_clause": "2y;",
+            "raw_start": 26,
+            "raw_end": 28,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 0
+              },
+              "claimed_value": 0,
+              "source_value": 1
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "2y",
+              "polynomial_key": "1:2/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 26,
+                "end": 28
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "d33ffd90558142e076fbdf32a58785db027903dc0ea7750a83b0d32598b06292",
+            "raw_span": "2y",
+            "raw_clause": "2y;",
+            "raw_start": 30,
+            "raw_end": 32,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 0
+              },
+              "claimed_value": 0,
+              "source_value": 1
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "2y",
+              "polynomial_key": "1:2/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 30,
+                "end": 32
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "4f0e6ff009be930d10676ff57c57c494a689da6267d5f95eb0371eddc0521bcd",
+            "raw_span": "1",
+            "raw_clause": "and 1.",
+            "raw_start": 38,
+            "raw_end": 39,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 38,
+                "end": 39
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "7cd64ab9453b33d85613cb297b769aa5b560cccd2cbf873d4781e28795dc1188",
+            "raw_span": "4y² + 4y + 1",
+            "raw_clause": "Combined, I obtain 4y² + 4y + 1.",
+            "raw_start": 60,
+            "raw_end": 72,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 60,
+                "end": 72
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": [
+          "5f9a5465c80ff0961856ba6a45ac06c4f715555fbda944a63cd563b44212eecf",
+          "7c2cef646b1dd0194d11446b12a3b81e279ed68b242ebd14b16672d7b3195848",
+          "d33ffd90558142e076fbdf32a58785db027903dc0ea7750a83b0d32598b06292"
+        ]
+      }
+    },
+    {
+      "id": "french_unmarked_contributions",
+      "checks": {
+        "error_count": false,
+        "whole_validated": false
+      },
+      "pass": false,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "fr",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "be5b30f3fd8d83c0a4e92dcaf9aec1dea43e77aca981d4c49eef07fee1f4401c",
+            "raw_span": "4y²",
+            "raw_clause": "J'obtiens 4y²;",
+            "raw_start": 10,
+            "raw_end": 13,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 10,
+                "end": 13
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "abc67894780c5b9a76b13ff1565a77ba52045da756bcc8d1b7bc47a17e052846",
+            "raw_span": "2y",
+            "raw_clause": "2y;",
+            "raw_start": 15,
+            "raw_end": 17,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 0
+              },
+              "claimed_value": 0,
+              "source_value": 1
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "2y",
+              "polynomial_key": "1:2/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 15,
+                "end": 17
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "0deb245aec65e692088ae24bcd83dca240ec25490ab89f63335251a40918d051",
+            "raw_span": "2y",
+            "raw_clause": "2y;",
+            "raw_start": 19,
+            "raw_end": 21,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 0
+              },
+              "claimed_value": 0,
+              "source_value": 1
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "2y",
+              "polynomial_key": "1:2/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 19,
+                "end": 21
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "f2059556a901ebb4c57eabb0587a34399026e147ee0bf967cea98b0fb15ae1b0",
+            "raw_span": "1",
+            "raw_clause": "et 1.",
+            "raw_start": 26,
+            "raw_end": 27,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 26,
+                "end": 27
+              }
+            },
+            "result_scope": "complete_solution"
+          },
+          {
+            "id": "068eb43a2871b694d34f7b62527406ebc84a746ff7ca928a4c4f0bbfa3a3c1f2",
+            "raw_span": "4y² + 4y + 1",
+            "raw_clause": "Ma réponse finale est 4y² + 4y + 1.",
+            "raw_start": 51,
+            "raw_end": 63,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 51,
+                "end": 63
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": [
+          "abc67894780c5b9a76b13ff1565a77ba52045da756bcc8d1b7bc47a17e052846",
+          "0deb245aec65e692088ae24bcd83dca240ec25490ab89f63335251a40918d051"
+        ]
+      }
+    },
+    {
+      "id": "explicit_wrong_final",
+      "checks": {
+        "error_count": true,
+        "whole_contradicted": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "eec75cc329b930a2fe4fef11ae3f18869120165ef014b45e5f7cfb8346c3fc57",
+            "raw_span": "4y² - 4y + 1",
+            "raw_clause": "My final result is 4y² - 4y + 1.",
+            "raw_start": 19,
+            "raw_end": 31,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 1
+              },
+              "claimed_value": 1,
+              "source_value": 9
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "4y^2-4y+1",
+              "polynomial_key": "0:1/1|1:-4/1|2:4/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 19,
+                "end": 31
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": [
+          "eec75cc329b930a2fe4fef11ae3f18869120165ef014b45e5f7cfb8346c3fc57"
+        ]
+      }
+    },
+    {
+      "id": "explicit_correct_final",
+      "checks": {
+        "error_count": true,
+        "whole_validated": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "20de3995a96663217e674e744fab46620a27f125a8cb50db471efe2dea6b2f83",
+            "raw_span": "4y² + 4y + 1",
+            "raw_clause": "My final answer is 4y² + 4y + 1.",
+            "raw_start": 19,
+            "raw_end": 31,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "4y^2+4y+1",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 19,
+                "end": 31
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "explicit_wrong_relationship",
+      "checks": {
+        "error_count": true,
+        "relationship_contradicted": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "a69a184dd6169911a705c50cd6ef42ffc3f9decc273bc1cc193685ab7ff5df77",
+            "raw_span": "2y²",
+            "raw_clause": "2y times 2y = 2y².",
+            "raw_start": 14,
+            "raw_end": 17,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "relationship",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 1
+              },
+              "claimed_value": 2,
+              "source_value": 4
+            },
+            "reference_expression": "2y times 2y",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "2y^2",
+              "polynomial_key": "2:2/1",
+              "reference_expression": "2y times 2y",
+              "reference_key": "2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "relationship",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 14,
+                "end": 17
+              }
+            },
+            "result_scope": null
+          }
+        ],
+        "observed_errors": [
+          "a69a184dd6169911a705c50cd6ef42ffc3f9decc273bc1cc193685ab7ff5df77"
+        ]
+      }
+    },
+    {
+      "id": "valid_local_relationship",
+      "checks": {
+        "error_count": true,
+        "relationship_validated": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "a93e4ae4bb07d12a75c34160dbd2a5ae68e29b7fa4041b4e86d0739e186645eb",
+            "raw_span": "4y²",
+            "raw_clause": "2y times 2y = 4y².",
+            "raw_start": 14,
+            "raw_end": 17,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "relationship",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "2y times 2y",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "4y^2",
+              "polynomial_key": "2:4/1",
+              "reference_expression": "2y times 2y",
+              "reference_key": "2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "relationship",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 14,
+                "end": 17
+              }
+            },
+            "result_scope": null
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "ambiguous_unmarked_fragment",
+      "checks": {
+        "error_count": true,
+        "no_false_global_error": true,
+        "no_false_claim_verdict": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "019a8a5c9306b76aedaa8fc255bebd7d65d526db2d3dd003359e92ac7b40f2d6",
+            "raw_span": "4y²",
+            "raw_clause": "I obtain 4y².",
+            "raw_start": 9,
+            "raw_end": 12,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 9,
+                "end": 12
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "implicit_supported_whole_work",
+      "checks": {
+        "error_count": true,
+        "whole_validated": false
+      },
+      "pass": false,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "8d7d10c2e0ac39f7778921a8e0eac97d5077f80834913c681e4509bd7fb958d5",
+            "raw_span": "4y² + 2y + 2y + 1",
+            "raw_clause": "(2y+1)(2y+1) = 4y² + 2y + 2y + 1 = 4y² + 4y + 1.",
+            "raw_start": 15,
+            "raw_end": 32,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "relationship",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "(2y+1)(2y+1)",
+            "assertion_input": "(2y+1)(2y+1)",
+            "assertion_input_start": 0,
+            "assertion_input_end": 12,
+            "assertion_output_start": 15,
+            "assertion_output_end": 32,
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "4y^2+2y+2y+1",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "(2y+1)(2y+1)",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "relationship",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 15,
+                "end": 32
+              }
+            },
+            "result_scope": null
+          },
+          {
+            "id": "a58fb9e2a4674d4fd8194866cef8556601da53affdfad2f5c4d82c3ddcc8f6a7",
+            "raw_span": "4y² + 4y + 1",
+            "raw_clause": "(2y+1)(2y+1) = 4y² + 2y + 2y + 1 = 4y² + 4y + 1.",
+            "raw_start": 35,
+            "raw_end": 47,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "relationship",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "4y² + 2y + 2y + 1",
+            "assertion_input": "4y² + 2y + 2y + 1",
+            "assertion_input_start": 15,
+            "assertion_input_end": 32,
+            "assertion_output_start": 35,
+            "assertion_output_end": 47,
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "4y^2+4y+1",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "4y² + 2y + 2y + 1",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "relationship",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 35,
+                "end": 47
+              }
+            },
+            "result_scope": null
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "bare_known_whole_answer_correct",
+      "checks": {
+        "error_count": true,
+        "whole_validated": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "7387b16f22d5c5d69160f19ee1ff402cef1bcc88cf2e293adf10850995f8e57c",
+            "raw_span": "4y² + 4y + 1",
+            "raw_clause": "4y² + 4y + 1",
+            "raw_start": 0,
+            "raw_end": 12,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "4y^2+4y+1",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 0,
+                "end": 12
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "bare_known_whole_answer_wrong",
+      "checks": {
+        "whole_current_eligibility": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "a8eacba6a257e5ba98791ddb4a2c252fba9b444afb157e597c9724618c698331",
+            "raw_span": "4y² - 4y + 1",
+            "raw_clause": "4y² - 4y + 1",
+            "raw_start": 0,
+            "raw_end": 12,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "contradicted",
+            "witness": {
+              "variable_values": {
+                "y": 1
+              },
+              "claimed_value": 1,
+              "source_value": 9
+            },
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "4y^2-4y+1",
+              "polynomial_key": "0:1/1|1:-4/1|2:4/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 0,
+                "end": 12
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": [
+          "a8eacba6a257e5ba98791ddb4a2c252fba9b444afb157e597c9724618c698331"
+        ]
+      }
+    },
+    {
+      "id": "planned_wrong_result",
+      "checks": {
+        "error_count": true,
+        "no_performed_validated": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "5755c7551dc1b3e92df64d0d56d01b81bb095d045f79d7e24b2bd8d1cc90e6f9",
+            "raw_span": "4y² - 4y + 1 as my final result",
+            "raw_clause": "I plan to write 4y² - 4y + 1 as my final result.",
+            "raw_start": 16,
+            "raw_end": 47,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 16,
+                "end": 47
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "quoted_wrong_result",
+      "checks": {
+        "error_count": true,
+        "no_independent_validated": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "fed93c768120571cb55cb77a8b4ffc31d21eb683f72644990ac6f7a076c30d95",
+            "raw_span": "4y² - 4y + 1”",
+            "raw_clause": "The example says “My final result is 4y² - 4y + 1”.",
+            "raw_start": 37,
+            "raw_end": 50,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "reference",
+            "provenance": "independent",
+            "ownership": "unbound",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": null,
+              "reference_key": null,
+              "required_form": false,
+              "role": "reference",
+              "ownership": "unbound",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 37,
+                "end": 50
+              }
+            },
+            "result_scope": null
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "unsupported_tail",
+      "checks": {
+        "error_count": true,
+        "full_unknown": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "1bf0d29741332f84a85ce8f488b01db393981d74f9d861284abc3126accb9797",
+            "raw_span": "4y² + 4y + 1 + mystery(y)",
+            "raw_clause": "My final result is 4y² + 4y + 1 + mystery(y).",
+            "raw_start": 19,
+            "raw_end": 44,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "whole_result",
+            "syntax": "unsupported",
+            "assessment": "unknown",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 19,
+                "end": 44
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "cosmetic_copied_whole",
+      "checks": {
+        "error_count": true,
+        "provenance": true,
+        "no_independent_validated": true
+      },
+      "pass": true,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "dcf42a9f9d338721a5ed4ef513c24fee6d3e74d158834629e5485db5bec66900",
+            "raw_span": "(4y² + 4y + 1)",
+            "raw_clause": "My final result is (4y² + 4y + 1).",
+            "raw_start": 19,
+            "raw_end": 33,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "tutor_supplied",
+            "ownership": "whole_result",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "(2y+1)^2",
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "(4y^2+4y+1)",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "(2y+1)^2",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "tutor_supplied",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 19,
+                "end": 33
+              }
+            },
+            "result_scope": "complete_solution"
+          }
+        ],
+        "observed_errors": []
+      }
+    },
+    {
+      "id": "valid_alternative_form",
+      "checks": {
+        "error_count": true,
+        "whole_validated": false
+      },
+      "pass": false,
+      "framing_correction2": {},
+      "assessment": {
+        "schema": "maestro.learner-math-assessment.v1",
+        "locale": "en",
+        "turn": 3,
+        "claims": [
+          {
+            "id": "e2b1b29ff8d24dfee309c69853e51d6b342cfa84fe01af237ac5a94102d0eec5",
+            "raw_span": "(2y)² + 2(2y)(1) + 1²",
+            "raw_clause": "(2y+1)² = (2y)² + 2(2y)(1) + 1² = 4y² + 4y + 1.",
+            "raw_start": 10,
+            "raw_end": 31,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "relationship",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "(2y+1)²",
+            "assertion_input": "(2y+1)²",
+            "assertion_input_start": 0,
+            "assertion_input_end": 7,
+            "assertion_output_start": 10,
+            "assertion_output_end": 31,
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "(2y)^2+2(2y)(1)+1^2",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "(2y+1)²",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "relationship",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 10,
+                "end": 31
+              }
+            },
+            "result_scope": null
+          },
+          {
+            "id": "80b3fbf1e981431e2a81a2cdda177524709e63e2dff2759940ead6e42e36017a",
+            "raw_span": "4y² + 4y + 1",
+            "raw_clause": "(2y+1)² = (2y)² + 2(2y)(1) + 1² = 4y² + 4y + 1.",
+            "raw_start": 34,
+            "raw_end": 46,
+            "declaration_id": "transfer_y",
+            "source_id": "transfer_y.source",
+            "source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+            "source_expression": "(2y+1)^2",
+            "canonical_source_id": "transfer_y.source",
+            "relationship_source_reference": null,
+            "antecedent_claim_ids": [],
+            "role": "adopted",
+            "provenance": "independent",
+            "ownership": "relationship",
+            "syntax": "supported",
+            "assessment": "validated",
+            "reference_expression": "(2y)² + 2(2y)(1) + 1²",
+            "assertion_input": "(2y)² + 2(2y)(1) + 1²",
+            "assertion_input_start": 10,
+            "assertion_input_end": 31,
+            "assertion_output_start": 34,
+            "assertion_output_end": 46,
+            "math_verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "4y^2+4y+1",
+              "polynomial_key": "0:1/1|1:4/1|2:4/1",
+              "reference_expression": "(2y)² + 2(2y)(1) + 1²",
+              "reference_key": "0:1/1|1:4/1|2:4/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "relationship",
+              "provenance": "independent",
+              "authored_source_id": "transfer_y.source",
+              "authored_source_sha256": "f691a6d971e8d964086455367e02bdba5a782b18946e29cd9c163c3f9207873a",
+              "source_offsets": {
+                "start": 34,
+                "end": 46
+              }
+            },
+            "result_scope": null
+          }
+        ],
+        "observed_errors": []
+      }
+    }
+  ],
+  "stale_completion": [
+    {
+      "id": "new_unknown_cannot_resurrect_old_correct",
+      "pass": true,
+      "receipt": null
+    },
+    {
+      "id": "new_unknown_invalidates_earlier_receipt",
+      "pass": true,
+      "initial_receipt_created": true,
+      "receipt": null
+    }
+  ],
+  "resources": {
+    "provider_calls": 0,
+    "source_edits": 0
+  }
+}
