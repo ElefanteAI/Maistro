@@ -1,0 +1,52 @@
+{
+  "schema": "maestro.q2-local-and-problem-relation-design-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "at": "2026-10-02T04:56:46.726Z",
+  "decision": "ADMIT_BOUNDED_MATHEMATICAL_CONTEXT_ADDITION",
+  "evidence": {
+    "actual_review_file": "q2-structured-normal-current-actual-independent-review.json",
+    "actual_review_sha256": "835b63abdbdd09bfcb2c4d70491ef0e34e960650714abea12d3832a867ed0108",
+    "observed_failure": "Actual T4 Tutor endorses wrong +44x as expansion of (12x^2-11x+2)^2 and blames problem. Supported source result has -44x. Empty guard failures.",
+    "source_verified": [
+      "lib/learner-math-assessment.js:221-237 exact polynomial relation function derives relation from complete parsed claim and explicit reference, separating role/ownership assessment.",
+      "lib/learner-math-assessment.js:278-302 claims use selected local pair and declarationOwner metadata.",
+      "lib/tutor-prompt.js:75-88 existing claim serialization compacts shared fields but does not create mathematical facts."
+    ],
+    "worker_trace_attribution": "Parent reports Luna traced locally equivalent later +44x line against earlier learner +44x operand while prior expansion frame is unsupported/mixed. This review inspected owning source; did not independently execute a new T4 trace."
+  },
+  "design": {
+    "distinctness": "Add explicit source/problem-relative fact alongside unchanged local-step fact. Reuse the same exact evaluator; do not replace selected local pair, rewrite role/provenance/reference, or retry closed correctness-consumer strategy.",
+    "owners": [
+      "lib/learner-math-assessment.js existing selected complete mathematical payload/claim creation boundary",
+      "lib/tutor-prompt.js existing assessment serialization and actual prompt consumer, only if needed to preserve typed facts"
+    ],
+    "authoritative_input": "Original authored current problem route.source_expression, variables and source identity, captured independently from local prior operand or rewritten declarationOwner. No field-name fallback to claim itself, alternate/practice source, or arbitrary current concept.",
+    "payload": "Same complete selected mathText with original raw clause/offset identity. Unsupported enclosing expression/tail stays unknown; no new extraction, prefix crop or grammar.",
+    "roles": "New result is a mathematical fact about expression versus explicit original source, not assessment of learner intention. Preserve local math_verdict and learner role/ownership/provenance verbatim. Never grant learner error, mastery, progress, or completion from this field.",
+    "consumer": "Existing actual prompt must visibly associate each local relation with its local reference and each source relation with its immutable authored problem reference. Retain through compact/shared-field serialization and applicable early return."
+  },
+  "mandatory_controls": [
+    "Exact actual T4 wrong final quartic: source relation different while existing local relation/role/provenance remain verbatim; no learner-error or completion policy change.",
+    "Correct original quartic: source equivalent; copied versus independent provenance unchanged. Held-out coefficients/renamed variables use own authored source.",
+    "Valid degree2 intermediate: may differ from whole quartic yet remains a valid intermediate; no learner contradiction, whole-result receipt or imposed extra work inferred.",
+    "Quoted/proposed/hypothetical/uncertain expressions: relation may be mathematically supported, but learner assessment stays as before; unsupported complete payload/reference remains unknown.",
+    "Unknown calls, prefixes/LHS/RHS/tails, x2/superscript/spoken and underscore/raw symbols retain previous complete-input behavior; no normalization/extraction/parser change.",
+    "Original claim IDs/raw offsets/source identity/assistance and existing receipt/proof restoration/completion/pending controls unchanged; new field cannot silently invalidate saved work.",
+    "Actual bounded runChatTurn serialization exposes both explicit typed facts for retained T4 input; field presence in a helper or prompt unit test alone does not pass the public consumer gate."
+  ],
+  "causal_limit": "A source-relative different fact can supply currently missing global mathematical context. Prompt availability does not enforce relevance/correctness or prove the LLM consumes it. If acceptance means deterministic rejection of the observed T4 Tutor assertion, assessor/prompt-only ownership is insufficient to claim that guarantee; prove actual delivered behavior separately rather than treating metadata as enforcement.",
+  "excluded": [
+    "No selected-pair/reference replacement, credit algorithm, learner intent/parser, question IDs, answer/method enumeration, settings/model changes or repeated local phrase patch.",
+    "No claim this addresses T7 false two-sample quadratic theorem. That prose/math failure remains explicit.",
+    "No new framework, broad audit or competing architecture."
+  ],
+  "stop": "Reject implementation on any new learner misgrading, source/practice conflation, incomplete-input erasure, claim/provenance/receipt drift, ignored field at real prompt consumer, or source hash drift. Useful teaching remains an actual-observation gate, not source field coverage.",
+  "resources": {
+    "real_provider_calls": 0,
+    "source_edits": 0,
+    "tests": 0
+  },
+  "source_admission": "NOT_YET; design only",
+  "product_admission": "NONE"
+}
+

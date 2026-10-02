@@ -1,0 +1,76 @@
+{
+  "schema": "q2-progress-label-attempt1-native-independent-review.v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "role": "independent actual native reviewer"
+  },
+  "decision": "PASS_SCOPED_VISIBLE_LABEL_AND_CURRENT_INCOMPLETE_SNAPSHOT_PERSISTENCE",
+  "session_id": "hermes-s3q02-normal-1790915457473",
+  "source_sha256": "fa6821d2d551dc86f2de5cdd9db6b8377e5c2580a4eae25848625cb8c00075f1",
+  "runtime_before": "dd571c155030ad781a8b10629fa98e502b1202b87e7fa60b1c72b34d5289736c",
+  "runtime_after": "36822ae27a6b3f03b7cb767b95ba808ee286a7267961b936c7c371c0c13d78cb",
+  "findings": [
+    {
+      "finding": "Actual Student pixels change from 'Solved — alternative method' to 'Solution verified — a question remains open'. Same retained final learner exchange remains visible before and after.",
+      "files": [
+        "q2-progress-label-attempt1-native-student-before.png",
+        "q2-progress-label-attempt1-native-student-reopened.png"
+      ],
+      "method": "independent view_image pixel inspection"
+    },
+    {
+      "finding": "Actual reopened authenticated Tutor pixels show matching new header plus 'This session is still in progress'. Four separate earned rows have visible check marks and ALREADY SHOWN labels; this is pixel proof, not inferred from DOM nodes.",
+      "file": "q2-progress-label-attempt1-native-tutor-reopened.png",
+      "method": "independent view_image pixel inspection"
+    },
+    {
+      "finding": "Full recursive export comparison independently has zero differences after ignoring only exported_at and analytics.elapsed_seconds. Same session ID, pending=true, session_complete=false and completed_at=null. All graph, receipt, events, help, source and turn fields in the current snapshot preserved.",
+      "before_sha256": "075f3cdc09e0b0bec81defc31f832c1987a689cacb18453fe2fa9397ef4a0cb2",
+      "after_sha256": "f111ad763f1ca7cb0f112a99764f9af431423fe5e1ece0da60f6692876f5b03e"
+    },
+    {
+      "finding": "Retained owned-server identity binds reopened runtime to PID2936, executable path and start ticks639265167021239897. Reviewer inspected retained identity/health artifacts, did not operate server or independently witness OS stop/start.",
+      "identity": {
+        "Id": 2936,
+        "Path": "C:\\Users\\PC-02\\AppData\\Local\\hermes\\node\\node.exe",
+        "UTC": "2026-10-02T05:45:02.1239897Z",
+        "Ticks": "639265167021239897"
+      }
+    },
+    {
+      "finding": "Current preserved snapshot remains already degraded: route verified_result, original_turn/accepted_at/completion_turn null; tutor_question_ratio null; LIT5. Current equality does not repair earlier lost chronology or ratio."
+    }
+  ],
+  "independent_comparison": {
+    "command": "@'\nimport fs from 'node:fs';import crypto from 'node:crypto';import assert from 'node:assert/strict';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';const files=['q2-progress-label-attempt1-native-before-tutor-export.json','q2-progress-label-attempt1-native-reopened-tutor-export.json'];const ex=files.map(f=>JSON.parse(fs.readFileSync(E+f)));const ignore=new Set(['exported_at','analytics.elapsed_seconds']);const diffs=[];\nfunction cmp(a,b,p=''){if(ignore.has(p))return;if(a===b)return;if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b)){diffs.push({path:p,before:a,after:b});return;}for(const k of new Set([...Object.keys(a),...Object.keys(b)]))cmp(a[k],b[k],p?p+'.'+k:k);}\ncmp(...ex);assert.equal(diffs.length,0);\nconst hashes={};for(const f of [...files,'q2-progress-label-attempt1-native-restart-reopen.json','q2-progress-label-attempt1-native-server-identity.json','q2-progress-label-attempt1-native-before-health.json','q2-progress-label-attempt1-native-reopened-health.json','q2-progress-label-attempt1-native-student-before.png','q2-progress-label-attempt1-native-student-reopened.png','q2-progress-label-attempt1-native-tutor-reopened.png'])hashes[f]=crypto.createHash('sha256').update(fs.readFileSync(E+f)).digest('hex');\nconsole.log(JSON.stringify({hashes,diffs,ignored:[...ignore],before:{keys:Object.keys(ex[0]),session:ex[0].session_id,complete:ex[0].session_complete,pending:ex[0].open_concern_pending,completed_at:ex[0].completed_at,reported:ex[0].reported_solution},after:{session:ex[1].session_id,complete:ex[1].session_complete,pending:ex[1].open_concern_pending,completed_at:ex[1].completed_at,reported:ex[1].reported_solution},server:JSON.parse(fs.readFileSync(E+'q2-progress-label-attempt1-native-server-identity.json')),beforeHealth:JSON.parse(fs.readFileSync(E+'q2-progress-label-attempt1-native-before-health.json')),afterHealth:JSON.parse(fs.readFileSync(E+'q2-progress-label-attempt1-native-reopened-health.json'))},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "exit_code": 0,
+    "ignored_paths": [
+      "exported_at",
+      "analytics.elapsed_seconds"
+    ],
+    "export_differences": []
+  },
+  "artifact_hashes": {
+    "q2-progress-label-attempt1-native-before-tutor-export.json": "075f3cdc09e0b0bec81defc31f832c1987a689cacb18453fe2fa9397ef4a0cb2",
+    "q2-progress-label-attempt1-native-reopened-tutor-export.json": "f111ad763f1ca7cb0f112a99764f9af431423fe5e1ece0da60f6692876f5b03e",
+    "q2-progress-label-attempt1-native-restart-reopen.json": "f5c65e5d6577d536cc85c32db2882ca31127f02eff6f6ec898b61fb5ade3acad",
+    "q2-progress-label-attempt1-native-server-identity.json": "5c7348c20ac224e1a17f6055b8081e3504598d89c83cfe6439865cf2ef990eea",
+    "q2-progress-label-attempt1-native-before-health.json": "3760818ceb37ef1180b30d06ddc48a1191817df042cda316fcdd8e0983b0604e",
+    "q2-progress-label-attempt1-native-reopened-health.json": "d801aa97495540a2143f1243ffa3aee44add291b35340cfc33935ccf92278a7c",
+    "q2-progress-label-attempt1-native-student-before.png": "044f9442aea75f69b7f4e85516358be5e2875c7d44a7c5458192e9839faed27c",
+    "q2-progress-label-attempt1-native-student-reopened.png": "41bcf9e271279d0a6a1170309be5fd650e433570abafa18d3dad41c69aeed19a",
+    "q2-progress-label-attempt1-native-tutor-reopened.png": "9c677466a85cfc151b94f08c07d78c8b5ef1afd9748a038776efcae330ebbc68"
+  },
+  "authority_note": "Authoritative refreshed same-session before export is 075f3c...; earlier stale q2-verified-status-before artifact and initial unloaded-session404 do not define this comparison.",
+  "limits": [
+    "No completed-session or successful teaching qualification",
+    "Prior T4/T7 false teaching, unresolved concerns and original receipt chronology/question-ratio loss remain open",
+    "No inference that source-referenced verified result is exposed in every Tutor result array",
+    "English native pixels verified; bilingual source behavior independently checked in previous source review, not French native pixels",
+    "No reviewer provider/browser/service calls; root's no-new-inference attestation retained"
+  ],
+  "resources": {
+    "reviewer_provider_calls": 0,
+    "reviewer_source_edits": 0
+  }
+}

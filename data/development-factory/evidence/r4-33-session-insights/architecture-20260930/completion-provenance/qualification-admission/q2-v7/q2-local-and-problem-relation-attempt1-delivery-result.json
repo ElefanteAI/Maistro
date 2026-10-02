@@ -1,0 +1,2796 @@
+{
+  "schema": "q2-verdict-attempt2-delivery-check-v1",
+  "status": "PASS_BOUNDED_FAKE_DELIVERY",
+  "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+  "baseline_input_sha256": "c76822e56cf8e909e736b67623a389f4bd3d2ae001813e62949f1d34a988e1a5",
+  "source_hashes_before": {
+    "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "checks": {
+    "T2_delivered_receipt": {
+      "status": "PASS",
+      "details": {
+        "route": "verified_result"
+      }
+    },
+    "T2_original_turn_and_date": {
+      "status": "PASS",
+      "details": {
+        "schema": "maestro.verified-solution-provenance.v1",
+        "original_turn": 2,
+        "accepted_at": "2026-10-02T05:02:45.272Z",
+        "route_id": "verified_result",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+        "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+      }
+    },
+    "T2_public_export_receipt_chronology": {
+      "status": "PASS",
+      "details": {
+        "solution": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 2,
+          "accepted_at": "2026-10-02T05:02:45.272Z",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        },
+        "results": []
+      }
+    },
+    "pending_truth_after_T2": {
+      "status": "PASS",
+      "details": {
+        "pending": true,
+        "complete": false
+      }
+    },
+    "support_separate_from_independent_result": {
+      "status": "PASS",
+      "details": {
+        "receipt_requirements": [
+          {
+            "requirement_index": 0,
+            "required_form": "expanded",
+            "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+            "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+            "result_origin": "independent",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+          }
+        ]
+      }
+    },
+    "explicit_resolution_complete": {
+      "status": "PASS",
+      "details": {
+        "pending": false,
+        "complete": true,
+        "lifecycle": {
+          "schema": "maestro.learner-question-lifecycle.v1",
+          "origins": [
+            {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?"
+            }
+          ],
+          "resolutions": [
+            {
+              "origin_turn": 1,
+              "source_id": "learner.open_concern",
+              "turn": 3,
+              "basis": "explicit_learner_confirmation"
+            }
+          ],
+          "legacyPendingUnknown": false
+        }
+      }
+    },
+    "receipt_chronology_retained": {
+      "status": "PASS",
+      "details": null
+    },
+    "restart_resume_identity": {
+      "status": "PASS",
+      "details": null
+    },
+    "restart_resume_receipt": {
+      "status": "PASS",
+      "details": null
+    },
+    "restart_resume_pending_complete": {
+      "status": "PASS",
+      "details": null
+    },
+    "restart_resume_turns": {
+      "status": "PASS",
+      "details": null
+    },
+    "no_provider_call_during_resume": {
+      "status": "PASS",
+      "details": {
+        "before": 2,
+        "after": 2
+      }
+    }
+  },
+  "http": [
+    {
+      "path": "/api/start",
+      "status": 200,
+      "body": {
+        "response": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false,
+        "resumed": false,
+        "resumed_from_snapshot": false,
+        "diagram": null,
+        "diagram_visible": false,
+        "concept_tag": "Algebraic expressions — Polynomial expansion",
+        "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+        "formulas": null,
+        "problem_text": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4"
+      }
+    },
+    {
+      "path": "/api/chat",
+      "status": 200,
+      "body": {
+        "response": "Your term-by-term distribution is valid. Each of the three terms in the first expanded square multiplies all three terms in the second. Use three rows, one for each first-square term, and columns for the second-square terms; then collect products of the same degree. For example, the x-cubed terms are -192x^3 and -72x^3, so keeping them in one column makes the negative signs easy to check.",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "path": "/api/session/export?session_id=q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d&cartridge_id=s3q02",
+      "status": 200,
+      "body": {
+        "schema": "maestro-session-insight-v1",
+        "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+        "cartridge_id": "s3q02",
+        "student_id": null,
+        "student_label": null,
+        "source": "session_export",
+        "exported_at": "2026-10-02T05:02:44.913Z",
+        "completed_at": null,
+        "session_complete": false,
+        "open_concern_pending": true,
+        "meta": {
+          "locale": "en",
+          "version": "6.12.0",
+          "cartridge_title": "Polynomial Expansion (S3 Q02)",
+          "concept_tag": "Algebraic expressions — Polynomial expansion"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": null,
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "follow_up": [
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "reason": "not_assessed_in_this_lesson"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "not_assessed_in_this_lesson"
+              }
+            ],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "started_at": "2026-10-02T05:02:44.191Z",
+          "elapsed_seconds": 1,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 1,
+            "total": 5,
+            "percent": 20,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": "expands_second_square",
+            "active_concept_description": "states the expanded value of (3x − 2)²",
+            "pending_evidence_count": 0,
+            "last_concept_delta": 1
+          },
+          "turns": {
+            "student": 1,
+            "productive": 1,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 1
+          },
+          "modes": {
+            "current": "deepseek",
+            "counts": {
+              "deepseek": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 0,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 100,
+            "completion_tokens": 50,
+            "total_tokens": 150
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "BLOCKED",
+          "collects_like_terms": "BLOCKED",
+          "identifies_answer": "UNLIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "concept_states_summary": {
+          "LIT": 1,
+          "BLOCKED": 3,
+          "UNLIT": 1
+        },
+        "mastery_summary": {
+          "lit": 1,
+          "total": 5,
+          "percent": 20,
+          "completed": false,
+          "completion_turn": null
+        },
+        "modes_summary": {
+          "deepseek": 1
+        },
+        "events": [
+          {
+            "turn": 1,
+            "type": "learner_question_open",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 1,
+            "type": "concept_lit",
+            "concept_id": "expands_first_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 1,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 1,
+            "type": "concept_progress",
+            "delta": 1
+          },
+          {
+            "turn": 1,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 1
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/chat",
+      "status": 200,
+      "body": {
+        "response": "Your expansion is correct. The x-cubed terms sum to -264x^3; the x-squared terms sum to 64x^2 + 96x^2 + 9x^2 = 169x^2; and the linear terms sum to -32x - 12x = -44x. The original expression therefore expands to 144x^4 - 264x^3 + 169x^2 - 44x + 4, which matches the expression to check.",
+        "progress_label": "Solved — alternative method",
+        "input_affordances": [],
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "path": "/api/session/export?session_id=q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d&cartridge_id=s3q02",
+      "status": 200,
+      "body": {
+        "schema": "maestro-session-insight-v1",
+        "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+        "cartridge_id": "s3q02",
+        "student_id": null,
+        "student_label": null,
+        "source": "session_export",
+        "exported_at": "2026-10-02T05:02:45.399Z",
+        "completed_at": null,
+        "session_complete": false,
+        "open_concern_pending": true,
+        "solution_completion": {
+          "schema": "maestro.solution-completion.snapshot.v1",
+          "question_id": "s3q02",
+          "route_id": "verified_result",
+          "locale": "en",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "requirements": [
+            {
+              "requirement_index": 0,
+              "required_form": "expanded",
+              "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+              "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+              "result_origin": "independent",
+              "result_source_id": "solution_routes.verified_result.source_expression",
+              "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+            }
+          ],
+          "conclusion_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+          "history_prefix_sha256": "068e3ebcf4f2d493fc5772a58f170299875f25fa2a6191c8856625e32c26f940",
+          "conclusion_history_index": 3,
+          "provenance": {
+            "schema": "maestro.verified-solution-provenance.v1",
+            "original_turn": 2,
+            "accepted_at": "2026-10-02T05:02:45.272Z",
+            "route_id": "verified_result",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+            "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+          },
+          "outcome_sha256": "dce4a1f2c4a8b950392b2d4b3917fa62110961f1af48dcf7b23fcd93ce3db757"
+        },
+        "meta": {
+          "locale": "en",
+          "version": "6.12.0",
+          "cartridge_title": "Polynomial Expansion (S3 Q02)",
+          "concept_tag": "Algebraic expressions — Polynomial expansion"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects the original choice matching the verified expanded polynomial",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": {
+              "status": "verified",
+              "route_id": "verified_result",
+              "route_label": "Verified expanded result and matching choice",
+              "evidence_type": "algebraic_equivalence",
+              "requirement_count": 1,
+              "original_turn": 2,
+              "accepted_at": "2026-10-02T05:02:45.272Z",
+              "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+              "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+              "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+            },
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; understanding not confirmed",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [
+              {
+                "concept_id": null,
+                "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "reason": "concern_outcome_unconfirmed"
+              }
+            ],
+            "follow_up": [],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "solution": {
+            "completed": true,
+            "route_id": "verified_result",
+            "completion_turn": 2,
+            "unassessed_concepts": [
+              "multiplies_binomials"
+            ]
+          },
+          "started_at": "2026-10-02T05:02:44.191Z",
+          "elapsed_seconds": 1,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 4,
+            "total": 5,
+            "percent": 80,
+            "completed": false,
+            "completion_turn": null,
+            "active_concept_id": null,
+            "active_concept_description": null,
+            "pending_evidence_count": 0,
+            "last_concept_delta": 3
+          },
+          "turns": {
+            "student": 2,
+            "productive": 2,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.5
+          },
+          "modes": {
+            "current": "deepseek",
+            "counts": {
+              "deepseek": 2
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 2,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 1,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 200,
+            "completion_tokens": 100,
+            "total_tokens": 300
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "LIT",
+          "collects_like_terms": "LIT",
+          "identifies_answer": "LIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "concept_states_summary": {
+          "LIT": 4,
+          "BLOCKED": 1,
+          "UNLIT": 0
+        },
+        "mastery_summary": {
+          "lit": 4,
+          "total": 5,
+          "percent": 80,
+          "completed": false,
+          "completion_turn": null
+        },
+        "modes_summary": {
+          "deepseek": 2
+        },
+        "events": [
+          {
+            "turn": 1,
+            "type": "learner_question_open",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 1,
+            "type": "concept_lit",
+            "concept_id": "expands_first_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 1,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 1,
+            "type": "concept_progress",
+            "delta": 1
+          },
+          {
+            "turn": 1,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 1
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "expands_second_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "collects_like_terms",
+            "source_turn": 2
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "identifies_answer",
+            "source_turn": 2
+          },
+          {
+            "turn": 2,
+            "type": "verified_solution_completion",
+            "route_id": "verified_result",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576"
+          },
+          {
+            "turn": 2,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 2,
+            "type": "concept_progress",
+            "delta": 3
+          },
+          {
+            "turn": 2,
+            "type": "leakage_redaction"
+          },
+          {
+            "turn": 2,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 3
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/chat",
+      "status": 200,
+      "body": {
+        "response": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion.",
+        "progress_label": "Solved — alternative method",
+        "input_affordances": [],
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": true
+      }
+    },
+    {
+      "path": "/api/session/export?session_id=q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d&cartridge_id=s3q02",
+      "status": 200,
+      "body": {
+        "schema": "maestro-session-insight-v1",
+        "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+        "cartridge_id": "s3q02",
+        "student_id": null,
+        "student_label": null,
+        "source": "session_export",
+        "exported_at": "2026-10-02T05:02:45.766Z",
+        "completed_at": "2026-10-02T05:02:45.272Z",
+        "session_complete": true,
+        "open_concern_pending": false,
+        "solution_completion": {
+          "schema": "maestro.solution-completion.snapshot.v1",
+          "question_id": "s3q02",
+          "route_id": "verified_result",
+          "locale": "en",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "requirements": [
+            {
+              "requirement_index": 0,
+              "required_form": "expanded",
+              "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+              "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+              "result_origin": "independent",
+              "result_source_id": "solution_routes.verified_result.source_expression",
+              "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+            }
+          ],
+          "conclusion_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+          "history_prefix_sha256": "068e3ebcf4f2d493fc5772a58f170299875f25fa2a6191c8856625e32c26f940",
+          "conclusion_history_index": 3,
+          "provenance": {
+            "schema": "maestro.verified-solution-provenance.v1",
+            "original_turn": 2,
+            "accepted_at": "2026-10-02T05:02:45.272Z",
+            "route_id": "verified_result",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+            "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+          },
+          "outcome_sha256": "dce4a1f2c4a8b950392b2d4b3917fa62110961f1af48dcf7b23fcd93ce3db757"
+        },
+        "meta": {
+          "locale": "en",
+          "version": "6.12.0",
+          "cartridge_title": "Polynomial Expansion (S3 Q02)",
+          "concept_tag": "Algebraic expressions — Polynomial expansion"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects the original choice matching the verified expanded polynomial",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": {
+              "status": "verified",
+              "route_id": "verified_result",
+              "route_label": "Verified expanded result and matching choice",
+              "evidence_type": "algebraic_equivalence",
+              "requirement_count": 1,
+              "original_turn": 2,
+              "accepted_at": "2026-10-02T05:02:45.272Z",
+              "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+              "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+              "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+            },
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "resolution_status": "learner_indicated_resolved_not_independently_verified",
+                "learner_resolution_turn": 3,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "resolution_status": "learner_indicated_resolved_not_independently_verified",
+                "learner_resolution_turn": 3,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [],
+            "follow_up": [],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "solution": {
+            "completed": true,
+            "route_id": "verified_result",
+            "completion_turn": 2,
+            "unassessed_concepts": [
+              "multiplies_binomials"
+            ]
+          },
+          "started_at": "2026-10-02T05:02:44.191Z",
+          "elapsed_seconds": 2,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 4,
+            "total": 5,
+            "percent": 80,
+            "completed": true,
+            "completion_turn": null,
+            "active_concept_id": null,
+            "active_concept_description": null,
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 3,
+            "productive": 3,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.75
+          },
+          "modes": {
+            "current": "local-fallback",
+            "counts": {
+              "deepseek": 2,
+              "local-fallback": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1.333,
+            "tutor_question_ratio": 0,
+            "desync_events": 0,
+            "leakage_redactions": 1,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 200,
+            "completion_tokens": 100,
+            "total_tokens": 300
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "LIT",
+          "collects_like_terms": "LIT",
+          "identifies_answer": "LIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "concept_states_summary": {
+          "LIT": 4,
+          "BLOCKED": 1,
+          "UNLIT": 0
+        },
+        "mastery_summary": {
+          "lit": 4,
+          "total": 5,
+          "percent": 80,
+          "completed": true,
+          "completion_turn": null
+        },
+        "modes_summary": {
+          "deepseek": 2,
+          "local-fallback": 1
+        },
+        "events": [
+          {
+            "turn": 1,
+            "type": "learner_question_open",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 1,
+            "type": "concept_lit",
+            "concept_id": "expands_first_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 1,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 1,
+            "type": "concept_progress",
+            "delta": 1
+          },
+          {
+            "turn": 1,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 1
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "expands_second_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "collects_like_terms",
+            "source_turn": 2
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "identifies_answer",
+            "source_turn": 2
+          },
+          {
+            "turn": 2,
+            "type": "verified_solution_completion",
+            "route_id": "verified_result",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576"
+          },
+          {
+            "turn": 2,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 2,
+            "type": "concept_progress",
+            "delta": 3
+          },
+          {
+            "turn": 2,
+            "type": "leakage_redaction"
+          },
+          {
+            "turn": 2,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 3
+          },
+          {
+            "turn": 3,
+            "type": "learner_question_resolved",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 3,
+            "type": "concern_resolution",
+            "source_id": "learner.confirmed_concern_resolution"
+          },
+          {
+            "turn": 3,
+            "type": "mode",
+            "mode": "local-fallback",
+            "delta": 0
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/start",
+      "status": 200,
+      "body": {
+        "response": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion.",
+        "progress_label": "Solved — alternative method",
+        "input_affordances": [],
+        "lit_count": 4,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": true,
+        "resumed": true,
+        "resumed_from_snapshot": true,
+        "history": [
+          {
+            "role": "assistant",
+            "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+          },
+          {
+            "role": "user",
+            "content": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?"
+          },
+          {
+            "role": "assistant",
+            "content": "Your term-by-term distribution is valid. Each of the three terms in the first expanded square multiplies all three terms in the second. Use three rows, one for each first-square term, and columns for the second-square terms; then collect products of the same degree. For example, the x-cubed terms are -192x^3 and -72x^3, so keeping them in one column makes the negative signs easy to check."
+          },
+          {
+            "role": "user",
+            "content": "Continuing the distribution: −8x × (−12x) = 96x², −8x × 4 = −32x, 1 × 9x² = 9x², 1 × (−12x) = −12x, and 1 × 4 = 4. Combining like terms: 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4 = 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. Can I confirm that B is the correct answer?"
+          },
+          {
+            "role": "assistant",
+            "content": "Your expansion is correct. The x-cubed terms sum to -264x^3; the x-squared terms sum to 64x^2 + 96x^2 + 9x^2 = 169x^2; and the linear terms sum to -32x - 12x = -44x. The original expression therefore expands to 144x^4 - 264x^3 + 169x^2 - 44x + 4, which matches the expression to check."
+          },
+          {
+            "role": "user",
+            "content": "That answers my question, thanks."
+          },
+          {
+            "role": "assistant",
+            "content": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion."
+          }
+        ],
+        "diagram": null,
+        "diagram_visible": false,
+        "concept_tag": "Algebraic expressions — Polynomial expansion",
+        "study_tip": "When multiplying two trinomials, organize your work by distributing one term at a time and writing each row separately before combining.",
+        "formulas": null,
+        "problem_text": "Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n\nA) 144x⁴ + 264x³ + 169x² − 44x + 4\nB) 144x⁴ − 264x³ + 169x² − 44x + 4\nC) 144x⁴ − 264x³ − 169x² − 44x + 4\nD) 144x⁴ − 264x³ + 169x² + 44x + 4"
+      }
+    },
+    {
+      "path": "/api/session/export?session_id=q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d&cartridge_id=s3q02",
+      "status": 200,
+      "body": {
+        "schema": "maestro-session-insight-v1",
+        "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+        "cartridge_id": "s3q02",
+        "student_id": null,
+        "student_label": null,
+        "source": "session_export",
+        "exported_at": "2026-10-02T05:02:46.815Z",
+        "completed_at": "2026-10-02T05:02:45.272Z",
+        "session_complete": true,
+        "open_concern_pending": false,
+        "solution_completion": {
+          "schema": "maestro.solution-completion.snapshot.v1",
+          "question_id": "s3q02",
+          "route_id": "verified_result",
+          "locale": "en",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "requirements": [
+            {
+              "requirement_index": 0,
+              "required_form": "expanded",
+              "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+              "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+              "result_origin": "independent",
+              "result_source_id": "solution_routes.verified_result.source_expression",
+              "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+            }
+          ],
+          "conclusion_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+          "history_prefix_sha256": "068e3ebcf4f2d493fc5772a58f170299875f25fa2a6191c8856625e32c26f940",
+          "conclusion_history_index": 3,
+          "provenance": {
+            "schema": "maestro.verified-solution-provenance.v1",
+            "original_turn": 2,
+            "accepted_at": "2026-10-02T05:02:45.272Z",
+            "route_id": "verified_result",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+            "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+          },
+          "outcome_sha256": "dce4a1f2c4a8b950392b2d4b3917fa62110961f1af48dcf7b23fcd93ce3db757"
+        },
+        "meta": {
+          "locale": "en",
+          "version": "6.12.0",
+          "cartridge_title": "Polynomial Expansion (S3 Q02)",
+          "concept_tag": "Algebraic expressions — Polynomial expansion"
+        },
+        "analytics": {
+          "tutor_debrief": {
+            "demonstrated": [],
+            "graph_progress": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "states the expanded value of (4x − 1)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 1,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "states the expanded value of (3x − 2)²",
+                "turn": 1,
+                "source_turn": 1,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "states a fully expanded polynomial equivalent to the given whole expression",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "selects the original choice matching the verified expanded polynomial",
+                "turn": 2,
+                "source_turn": 2,
+                "application_turn": 2,
+                "support_status": "progress_without_prior_logged_support"
+              }
+            ],
+            "solution_completion": {
+              "status": "verified",
+              "route_id": "verified_result",
+              "route_label": "Verified expanded result and matching choice",
+              "evidence_type": "algebraic_equivalence",
+              "requirement_count": 1,
+              "original_turn": 2,
+              "accepted_at": "2026-10-02T05:02:45.272Z",
+              "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+              "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+              "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+            },
+            "verified_solution_results": [],
+            "support": [
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 1,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "resolution_status": "learner_indicated_resolved_not_independently_verified",
+                "learner_resolution_turn": 3,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              },
+              {
+                "concept_id": null,
+                "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+                "source_id": "completion.open_concern.tutor",
+                "turn": 2,
+                "type": "teaching_support",
+                "scaffold_level": null,
+                "resolution_status": "learner_indicated_resolved_not_independently_verified",
+                "learner_resolution_turn": 3,
+                "subsequent_evidence_turn": null,
+                "subsequent_evidence_application_turn": null
+              }
+            ],
+            "observed_math_errors": [],
+            "unassessed": [
+              {
+                "concept_id": "expands_first_square",
+                "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "expands_second_square",
+                "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "collects_like_terms",
+                "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "identifies_answer",
+                "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+                "reason": "method_evidence_not_recorded"
+              },
+              {
+                "concept_id": "multiplies_binomials",
+                "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+                "reason": "method_evidence_not_recorded"
+              }
+            ],
+            "unresolved_support": [],
+            "follow_up": [],
+            "interpretation_uncertainty_count": 0,
+            "coverage": "recorded_events_only_not_causal_or_exhaustive"
+          },
+          "solution": {
+            "completed": true,
+            "route_id": "verified_result",
+            "completion_turn": 2,
+            "unassessed_concepts": [
+              "multiplies_binomials"
+            ]
+          },
+          "started_at": "2026-10-02T05:02:44.191Z",
+          "elapsed_seconds": 3,
+          "mastery": {
+            "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+            "lit": 4,
+            "total": 5,
+            "percent": 80,
+            "completed": true,
+            "completion_turn": null,
+            "active_concept_id": null,
+            "active_concept_description": null,
+            "pending_evidence_count": 0,
+            "last_concept_delta": 0
+          },
+          "turns": {
+            "student": 3,
+            "productive": 3,
+            "idle": 0,
+            "idle_ratio": 0,
+            "current_idle_streak": 0,
+            "max_idle_streak": 0,
+            "turns_per_lit_concept": 0.75
+          },
+          "modes": {
+            "current": "local-fallback",
+            "counts": {
+              "deepseek": 2,
+              "local-fallback": 1
+            }
+          },
+          "interventions": {
+            "misconceptions": 0,
+            "tutor_uncertainty": 0,
+            "tutor_uncertainty_streak": 0,
+            "scaffolds": 0,
+            "scaffold_max_tier": 0,
+            "engagement_triggers": 0
+          },
+          "quality": {
+            "concepts_per_turn": 1.333,
+            "tutor_question_ratio": null,
+            "desync_events": 0,
+            "leakage_redactions": 1,
+            "idle_ratio_status": "pass",
+            "max_idle_streak_status": "pass"
+          },
+          "usage_totals": {
+            "prompt_tokens": 200,
+            "completion_tokens": 100,
+            "total_tokens": 300
+          },
+          "last_turn_flags": {
+            "desync": false,
+            "scaffold_level": null
+          }
+        },
+        "concept_states": {
+          "expands_first_square": "LIT",
+          "expands_second_square": "LIT",
+          "collects_like_terms": "LIT",
+          "identifies_answer": "LIT",
+          "multiplies_binomials": "BLOCKED"
+        },
+        "concept_states_summary": {
+          "LIT": 4,
+          "BLOCKED": 1,
+          "UNLIT": 0
+        },
+        "mastery_summary": {
+          "lit": 4,
+          "total": 5,
+          "percent": 80,
+          "completed": true,
+          "completion_turn": null
+        },
+        "modes_summary": {
+          "deepseek": 2,
+          "local-fallback": 1
+        },
+        "events": [
+          {
+            "turn": 1,
+            "type": "learner_question_open",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 1,
+            "type": "concept_lit",
+            "concept_id": "expands_first_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 1,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 1,
+            "type": "concept_progress",
+            "delta": 1
+          },
+          {
+            "turn": 1,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 1
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "expands_second_square",
+            "source_turn": 1
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "collects_like_terms",
+            "source_turn": 2
+          },
+          {
+            "turn": 2,
+            "type": "concept_lit",
+            "concept_id": "identifies_answer",
+            "source_turn": 2
+          },
+          {
+            "turn": 2,
+            "type": "verified_solution_completion",
+            "route_id": "verified_result",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576"
+          },
+          {
+            "turn": 2,
+            "type": "teaching_support",
+            "concept_id": null,
+            "source_id": "completion.open_concern.tutor"
+          },
+          {
+            "turn": 2,
+            "type": "concept_progress",
+            "delta": 3
+          },
+          {
+            "turn": 2,
+            "type": "leakage_redaction"
+          },
+          {
+            "turn": 2,
+            "type": "mode",
+            "mode": "deepseek",
+            "delta": 3
+          },
+          {
+            "turn": 3,
+            "type": "learner_question_resolved",
+            "source_id": "learner.open_concern"
+          },
+          {
+            "turn": 3,
+            "type": "concern_resolution",
+            "source_id": "learner.confirmed_concern_resolution"
+          },
+          {
+            "turn": 3,
+            "type": "mode",
+            "mode": "local-fallback",
+            "delta": 0
+          }
+        ]
+      }
+    }
+  ],
+  "provider_calls": [
+    {
+      "ordinal": 1,
+      "model": "deepseek-v4-flash",
+      "current_user": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?",
+      "draft_index": 0,
+      "system_contains_original_question": true,
+      "draft": "Your term-by-term distribution is valid. Each of the three terms in the first expanded square multiplies all three terms in the second. Use three rows, one for each first-square term, and columns for the second-square terms; then collect products of the same degree. For example, the x-cubed terms are -192x^3 and -72x^3, so keeping them in one column makes the negative signs easy to check."
+    },
+    {
+      "ordinal": 2,
+      "model": "deepseek-v4-flash",
+      "current_user": "Continuing the distribution: −8x × (−12x) = 96x², −8x × 4 = −32x, 1 × 9x² = 9x², 1 × (−12x) = −12x, and 1 × 4 = 4. Combining like terms: 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4 = 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. Can I confirm that B is the correct answer?",
+      "draft_index": 1,
+      "system_contains_original_question": true,
+      "draft": "Your expansion is correct. The x-cubed terms sum to -264x^3; the x-squared terms sum to 64x^2 + 96x^2 + 9x^2 = 169x^2; and the linear terms sum to -32x - 12x = -44x. The original expression therefore expands to 144x^4 - 264x^3 + 169x^2 - 44x + 4, which matches option B."
+    }
+  ],
+  "resolution_input": {
+    "text": "That answers my question, thanks.",
+    "provenance": "Controlled explicit natural-language confirmation from existing lifecycle HTTP control; not a learner utterance from the retained 12-turn lesson."
+  },
+  "limits": [
+    "Controlled local fake Tutor drafts are not useful real-model teaching or human learning proof.",
+    "No manual session flags, receipt injection, history trimming, source/fixture edits or external provider calls."
+  ],
+  "health": [
+    {
+      "ok": true,
+      "cartridges_loaded": 47,
+      "cartridges_total": 47,
+      "cartridges_excluded": [],
+      "grok_configured": false,
+      "deepseek_configured": true,
+      "production_tutor_ready": true,
+      "cloud_configured": true,
+      "provider": "deepseek",
+      "provider_label": "DeepSeek (deepseek-v4-flash)",
+      "model": "deepseek-v4-flash",
+      "tutor_configuration": {
+        "provider": "ollama",
+        "model": "gemma4:e2b-it-qat",
+        "tutor_profile": "local",
+        "reasoning_effort": "none"
+      },
+      "llm_available": true,
+      "providerOllamaAvailable": false,
+      "local_endpoint_assumed_available": false,
+      "tutor_auth_required": true,
+      "runtime_contract_sha256": "dd571c155030ad781a8b10629fa98e502b1202b87e7fa60b1c72b34d5289736c",
+      "cartridge_behavior_sha256": {
+        "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+        "s3q02": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+        "s3q03": "1fb7e7afad5284b95f1ba5b5b62690f9a7a208eca059d9a029fc368c65be26b7",
+        "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+        "s3q05": "946ceb83cae805244904b1c9663172444c5b9255b497302738056162586dbcf9",
+        "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+        "s3q07": "6c3f10f4b255a766f7606375f79dec1db1c45d877bd4c3515468d4f6da50a761",
+        "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+        "s3q09": "19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c",
+        "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+        "s3q11": "5a539c2e49e2d2da1fb62c7d38f88d3199deac50d738adeca2a955e7707b6f3c",
+        "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+        "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+        "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+        "s3q15": "e338557c886f2343034c43578948002032dcf447f4a2c0ce52ae38520996df6d",
+        "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+        "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+        "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+        "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+        "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+        "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+        "s4q02": "db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c",
+        "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+        "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+        "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+        "s4q06": "4a36729d74669bd7216ed9c0842eabe9e28d9f0728807ee0dd282e9ea45ba7ec",
+        "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+        "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+        "s4q09": "8da7f60d363851c7150ae529393373e7a863ae9c58fd3ee87f7964acad5cf400",
+        "s4q10": "29357e7e6ed5e47544287a55f903dd6f75bff6eb5e9bfc98e87e523306363020",
+        "s4q11": "b4434a2e4ba43158a69f2bca4d74d2689be82021bd787bc685b64e986122d2f5",
+        "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+        "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+        "s4q14": "c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772",
+        "s4q15": "247fd6c20e097130eafb6a835968d3deabeb672474ec7be216363ae3c962230d",
+        "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+        "s4q17": "2b9c49704aa80ad3abb93577b06943f22772b7c0af74ba8cb05416b6d6e5b66b",
+        "s4q18": "9840660e2dcc63143930688c7a0d85e4d2c6709e3f875592ecc8065dfcaa0406",
+        "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+        "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+        "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+        "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+        "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+        "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+        "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+        "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+        "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+      }
+    },
+    {
+      "ok": true,
+      "cartridges_loaded": 47,
+      "cartridges_total": 47,
+      "cartridges_excluded": [],
+      "grok_configured": false,
+      "deepseek_configured": true,
+      "production_tutor_ready": true,
+      "cloud_configured": true,
+      "provider": "deepseek",
+      "provider_label": "DeepSeek (deepseek-v4-flash)",
+      "model": "deepseek-v4-flash",
+      "tutor_configuration": {
+        "provider": "ollama",
+        "model": "gemma4:e2b-it-qat",
+        "tutor_profile": "local",
+        "reasoning_effort": "none"
+      },
+      "llm_available": true,
+      "providerOllamaAvailable": false,
+      "local_endpoint_assumed_available": false,
+      "tutor_auth_required": true,
+      "runtime_contract_sha256": "dd571c155030ad781a8b10629fa98e502b1202b87e7fa60b1c72b34d5289736c",
+      "cartridge_behavior_sha256": {
+        "s3q01": "ad5cef206b9e768e204576b852d2f0cb2bc0c8ee743a16b6db7c619858c823ce",
+        "s3q02": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+        "s3q03": "1fb7e7afad5284b95f1ba5b5b62690f9a7a208eca059d9a029fc368c65be26b7",
+        "s3q04": "a9ccbce090feef5efc3b02a1e93cd11f29419c2baf45e8fad101c8b89e3d8cd5",
+        "s3q05": "946ceb83cae805244904b1c9663172444c5b9255b497302738056162586dbcf9",
+        "s3q06": "7b33528e516ad1b401781526a2c5818de1d48ad046e0abc4b98e49ae9da379ee",
+        "s3q07": "6c3f10f4b255a766f7606375f79dec1db1c45d877bd4c3515468d4f6da50a761",
+        "s3q08": "9e57c459d0654dd18e83434ee3a5287651c85922c8a3f5968e1816d13caa67f5",
+        "s3q09": "19efd155c3bdba7bacb6c2b1c74a0b06c119bbf2cd88691c4cb98eaf76d0fe5c",
+        "s3q10": "0dd5d35250e71a0a23ea824632e917245c9a3dcc46a43b09859e42f29449f089",
+        "s3q11": "5a539c2e49e2d2da1fb62c7d38f88d3199deac50d738adeca2a955e7707b6f3c",
+        "s3q12": "de6ec892f3a2c1346cc5c820a13faf0b9e45c0da6c87f08fd4eb99fe8420cf5d",
+        "s3q13": "d49afe659447864227a66c5f707a5cc8976127bcb387a70898a797da98a473b6",
+        "s3q14": "a86677135c19f957b26bf97bad48f15ffa68c6bbd49a69260b3a272e06e4c0bb",
+        "s3q15": "e338557c886f2343034c43578948002032dcf447f4a2c0ce52ae38520996df6d",
+        "s3q16": "341c707ad3204f7c008027adc78d727b2536ee82d942f9891fa5f89f84ee7a27",
+        "s3q17": "a9d1cf72c9efd2332286114af7837f4cb127633b60ea9e3c6b35dee380d69b86",
+        "s3q18": "44e3e3af206d72d4ac05d39d835fc08554a3d08c6d3c2c5911a1304926a4ba4c",
+        "s3q19": "62ccff715c598eb5e5afcecbaf6275c811cda8f3c024cc831685c523dc7e1a5a",
+        "s3q20": "76bd2af667d7b272a70f8dc4bd5746859359f7308c5f9f184951e57707aa69c0",
+        "s4q01": "03c66d2ca3c73759e1f6811eb4b0901c91e266c5ceee7e76a0901dddfa962f6e",
+        "s4q02": "db2b27cf15fedb3f1f9a75ce6abf3fcf9e4bf500323913c0e495026411636e8c",
+        "s4q03": "e10f2fee225a6d7349f9823b33e26065d22fcb2388c966acb3ac30b4c0c87d8c",
+        "s4q04": "40ea45fd45042e0058b4cb4e355ec6d09d22d397696e8dcf4e393ff1587da9cc",
+        "s4q05": "83d3326a8e3a518b990e391ae085561c4c427ef67501f13b263a244425505619",
+        "s4q06": "4a36729d74669bd7216ed9c0842eabe9e28d9f0728807ee0dd282e9ea45ba7ec",
+        "s4q07": "fb7bad4e6e5fb1267059f3dfbcd0a7b68016a7b754f310c1f48e712b0ef730c8",
+        "s4q08": "4a3c1614c240a71810ce427748443f7002faec1a89e7d8f875dddf4c34135646",
+        "s4q09": "8da7f60d363851c7150ae529393373e7a863ae9c58fd3ee87f7964acad5cf400",
+        "s4q10": "29357e7e6ed5e47544287a55f903dd6f75bff6eb5e9bfc98e87e523306363020",
+        "s4q11": "b4434a2e4ba43158a69f2bca4d74d2689be82021bd787bc685b64e986122d2f5",
+        "s4q12": "1830e3dc54584022533c764e64a47ba9d6267762510daccdbfcfc2f8aa62ceb1",
+        "s4q13": "be6e7a97e91744d99b3dc33d2668874162bc17705eb2eef4efef726cb656897f",
+        "s4q14": "c0e8cde356a96f9da7fb5ad0688bbe2c75d329e95f04729d6a86e70cb31ef772",
+        "s4q15": "247fd6c20e097130eafb6a835968d3deabeb672474ec7be216363ae3c962230d",
+        "s4q16": "852aa992e7f55f44ff9e0e91ef0b1883a367fb194373a8e32a33b509a5003f0a",
+        "s4q17": "2b9c49704aa80ad3abb93577b06943f22772b7c0af74ba8cb05416b6d6e5b66b",
+        "s4q18": "9840660e2dcc63143930688c7a0d85e4d2c6709e3f875592ecc8065dfcaa0406",
+        "s4q19": "8bb9ee0aab2af2e193d4926876470d34742bb1a6f4f8cf917f04d8ddd6f16aff",
+        "s4q20": "bbbee10c57ce1e05aa745355c4b32b09d4f6dd5ee932e618cd894925fd128df1",
+        "s4q21": "f7b60ce3f20a461aabccf156a3d5d5487c0e7aa0847533a021f7e827ac452631",
+        "s4q22": "06484a9c9e77d9a7d6e0cbc6d401335f659b3482a562efbf880c7eac94806db5",
+        "s4q23": "985c107490df5c633f4961af35496c4c6c622705ffc330e5a9dd13ae43750b58",
+        "s4q24": "9326b2398ae4bb7d361e279a38c0cd25934675099fe982d2f8cefca61c20e3aa",
+        "s4q25": "5e456819efcd0b71f03e56b94a6b1e8b73a573b4b9d423117d333ad243fff505",
+        "s4q26": "4db7082cefacca59c6e088cb0112ceadcb55e1414f094eccf36da79664de0e11",
+        "s4q27": "fbcdcea9438150b4b1130c3681fd46983d13a13b301608e021f5bf90420bf37d"
+      }
+    }
+  ],
+  "before_resolution": {
+    "public": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-10-02T05:02:45.399Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "solution_completion": {
+        "schema": "maestro.solution-completion.snapshot.v1",
+        "question_id": "s3q02",
+        "route_id": "verified_result",
+        "locale": "en",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+        "requirements": [
+          {
+            "requirement_index": 0,
+            "required_form": "expanded",
+            "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+            "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+            "result_origin": "independent",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+          }
+        ],
+        "conclusion_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+        "history_prefix_sha256": "068e3ebcf4f2d493fc5772a58f170299875f25fa2a6191c8856625e32c26f940",
+        "conclusion_history_index": 3,
+        "provenance": {
+          "schema": "maestro.verified-solution-provenance.v1",
+          "original_turn": 2,
+          "accepted_at": "2026-10-02T05:02:45.272Z",
+          "route_id": "verified_result",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+        },
+        "outcome_sha256": "dce4a1f2c4a8b950392b2d4b3917fa62110961f1af48dcf7b23fcd93ce3db757"
+      },
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 1,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "states the expanded value of (3x − 2)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "states a fully expanded polynomial equivalent to the given whole expression",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects the original choice matching the verified expanded polynomial",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            }
+          ],
+          "solution_completion": {
+            "status": "verified",
+            "route_id": "verified_result",
+            "route_label": "Verified expanded result and matching choice",
+            "evidence_type": "algebraic_equivalence",
+            "requirement_count": 1,
+            "original_turn": 2,
+            "accepted_at": "2026-10-02T05:02:45.272Z",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+          },
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            }
+          ],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 2,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "solution": {
+          "completed": true,
+          "route_id": "verified_result",
+          "completion_turn": 2,
+          "unassessed_concepts": [
+            "multiplies_binomials"
+          ]
+        },
+        "started_at": "2026-10-02T05:02:44.191Z",
+        "elapsed_seconds": 1,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 4,
+          "total": 5,
+          "percent": 80,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 3
+        },
+        "turns": {
+          "student": 2,
+          "productive": 2,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.5
+        },
+        "modes": {
+          "current": "deepseek",
+          "counts": {
+            "deepseek": 2
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 2,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 1,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 200,
+          "completion_tokens": 100,
+          "total_tokens": 300
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "expands_first_square": "LIT",
+        "expands_second_square": "LIT",
+        "collects_like_terms": "LIT",
+        "identifies_answer": "LIT",
+        "multiplies_binomials": "BLOCKED"
+      },
+      "concept_states_summary": {
+        "LIT": 4,
+        "BLOCKED": 1,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 4,
+        "total": 5,
+        "percent": 80,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "deepseek": 2
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "deepseek",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_second_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "collects_like_terms",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "identifies_answer",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "verified_solution_completion",
+          "route_id": "verified_result",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576"
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 2,
+          "type": "concept_progress",
+          "delta": 3
+        },
+        {
+          "turn": 2,
+          "type": "leakage_redaction"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "deepseek",
+          "delta": 3
+        }
+      ]
+    },
+    "private_lifecycle": {
+      "schema": "maestro.learner-question-lifecycle.v1",
+      "origins": [
+        {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?"
+        }
+      ],
+      "resolutions": [],
+      "legacyPendingUnknown": false
+    }
+  },
+  "after_resolution": {
+    "public": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-10-02T05:02:45.766Z",
+      "completed_at": "2026-10-02T05:02:45.272Z",
+      "session_complete": true,
+      "open_concern_pending": false,
+      "solution_completion": {
+        "schema": "maestro.solution-completion.snapshot.v1",
+        "question_id": "s3q02",
+        "route_id": "verified_result",
+        "locale": "en",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+        "requirements": [
+          {
+            "requirement_index": 0,
+            "required_form": "expanded",
+            "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+            "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+            "result_origin": "independent",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+          }
+        ],
+        "conclusion_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+        "history_prefix_sha256": "068e3ebcf4f2d493fc5772a58f170299875f25fa2a6191c8856625e32c26f940",
+        "conclusion_history_index": 3,
+        "provenance": {
+          "schema": "maestro.verified-solution-provenance.v1",
+          "original_turn": 2,
+          "accepted_at": "2026-10-02T05:02:45.272Z",
+          "route_id": "verified_result",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+        },
+        "outcome_sha256": "dce4a1f2c4a8b950392b2d4b3917fa62110961f1af48dcf7b23fcd93ce3db757"
+      },
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 1,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "states the expanded value of (3x − 2)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "states a fully expanded polynomial equivalent to the given whole expression",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects the original choice matching the verified expanded polynomial",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            }
+          ],
+          "solution_completion": {
+            "status": "verified",
+            "route_id": "verified_result",
+            "route_label": "Verified expanded result and matching choice",
+            "evidence_type": "algebraic_equivalence",
+            "requirement_count": 1,
+            "original_turn": 2,
+            "accepted_at": "2026-10-02T05:02:45.272Z",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+          },
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "resolution_status": "learner_indicated_resolved_not_independently_verified",
+              "learner_resolution_turn": 3,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "resolution_status": "learner_indicated_resolved_not_independently_verified",
+              "learner_resolution_turn": 3,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            }
+          ],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "solution": {
+          "completed": true,
+          "route_id": "verified_result",
+          "completion_turn": 2,
+          "unassessed_concepts": [
+            "multiplies_binomials"
+          ]
+        },
+        "started_at": "2026-10-02T05:02:44.191Z",
+        "elapsed_seconds": 2,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 4,
+          "total": 5,
+          "percent": 80,
+          "completed": true,
+          "completion_turn": null,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 3,
+          "productive": 3,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.75
+        },
+        "modes": {
+          "current": "local-fallback",
+          "counts": {
+            "deepseek": 2,
+            "local-fallback": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 1.333,
+          "tutor_question_ratio": 0,
+          "desync_events": 0,
+          "leakage_redactions": 1,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 200,
+          "completion_tokens": 100,
+          "total_tokens": 300
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "expands_first_square": "LIT",
+        "expands_second_square": "LIT",
+        "collects_like_terms": "LIT",
+        "identifies_answer": "LIT",
+        "multiplies_binomials": "BLOCKED"
+      },
+      "concept_states_summary": {
+        "LIT": 4,
+        "BLOCKED": 1,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 4,
+        "total": 5,
+        "percent": 80,
+        "completed": true,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "deepseek": 2,
+        "local-fallback": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "deepseek",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_second_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "collects_like_terms",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "identifies_answer",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "verified_solution_completion",
+          "route_id": "verified_result",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576"
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 2,
+          "type": "concept_progress",
+          "delta": 3
+        },
+        {
+          "turn": 2,
+          "type": "leakage_redaction"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "deepseek",
+          "delta": 3
+        },
+        {
+          "turn": 3,
+          "type": "learner_question_resolved",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 3,
+          "type": "concern_resolution",
+          "source_id": "learner.confirmed_concern_resolution"
+        },
+        {
+          "turn": 3,
+          "type": "mode",
+          "mode": "local-fallback",
+          "delta": 0
+        }
+      ]
+    },
+    "private_lifecycle": {
+      "schema": "maestro.learner-question-lifecycle.v1",
+      "origins": [
+        {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?"
+        }
+      ],
+      "resolutions": [
+        {
+          "origin_turn": 1,
+          "source_id": "learner.open_concern",
+          "turn": 3,
+          "basis": "explicit_learner_confirmation"
+        }
+      ],
+      "legacyPendingUnknown": false
+    }
+  },
+  "reopened": {
+    "public": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "q2-verdict-delivery-932131c5-7f97-4eea-a688-eab4eb1d246d",
+      "cartridge_id": "s3q02",
+      "student_id": null,
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-10-02T05:02:46.815Z",
+      "completed_at": "2026-10-02T05:02:45.272Z",
+      "session_complete": true,
+      "open_concern_pending": false,
+      "solution_completion": {
+        "schema": "maestro.solution-completion.snapshot.v1",
+        "question_id": "s3q02",
+        "route_id": "verified_result",
+        "locale": "en",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+        "requirements": [
+          {
+            "requirement_index": 0,
+            "required_form": "expanded",
+            "result_claim_id": "2225d9ca604de073231c927b2aee55439ff0e6cca802737f09901fd766f4d042",
+            "result_payload_sha256": "c007e34e4dfe5c7b330d775a64c4dce2fde3a13b5091ba7a1add98cccd2aa01b",
+            "result_origin": "independent",
+            "result_source_id": "solution_routes.verified_result.source_expression",
+            "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+            "witness_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59"
+          }
+        ],
+        "conclusion_sha256": "cfffda22a9b20a2a71898d43bd475ac603b46dc389523da0ca8bae3aa7f99a59",
+        "history_prefix_sha256": "068e3ebcf4f2d493fc5772a58f170299875f25fa2a6191c8856625e32c26f940",
+        "conclusion_history_index": 3,
+        "provenance": {
+          "schema": "maestro.verified-solution-provenance.v1",
+          "original_turn": 2,
+          "accepted_at": "2026-10-02T05:02:45.272Z",
+          "route_id": "verified_result",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+          "provenance_sha256": "f0aa44a5ebdefd31da2df77f34c601c154703579d79e91ed69d2160b19f8e16a"
+        },
+        "outcome_sha256": "dce4a1f2c4a8b950392b2d4b3917fa62110961f1af48dcf7b23fcd93ce3db757"
+      },
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 1,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "states the expanded value of (3x − 2)²",
+              "turn": 1,
+              "source_turn": 1,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "states a fully expanded polynomial equivalent to the given whole expression",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "selects the original choice matching the verified expanded polynomial",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_without_prior_logged_support"
+            }
+          ],
+          "solution_completion": {
+            "status": "verified",
+            "route_id": "verified_result",
+            "route_label": "Verified expanded result and matching choice",
+            "evidence_type": "algebraic_equivalence",
+            "requirement_count": 1,
+            "original_turn": 2,
+            "accepted_at": "2026-10-02T05:02:45.272Z",
+            "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576",
+            "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+            "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+          },
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "resolution_status": "learner_indicated_resolved_not_independently_verified",
+              "learner_resolution_turn": 3,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            },
+            {
+              "concept_id": null,
+              "description": "Tutor response delivered; learner indicated the concern was resolved at turn 3 (not independently verified).",
+              "source_id": "completion.open_concern.tutor",
+              "turn": 2,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "resolution_status": "learner_indicated_resolved_not_independently_verified",
+              "learner_resolution_turn": 3,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            }
+          ],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [],
+          "follow_up": [],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "solution": {
+          "completed": true,
+          "route_id": "verified_result",
+          "completion_turn": 2,
+          "unassessed_concepts": [
+            "multiplies_binomials"
+          ]
+        },
+        "started_at": "2026-10-02T05:02:44.191Z",
+        "elapsed_seconds": 3,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 4,
+          "total": 5,
+          "percent": 80,
+          "completed": true,
+          "completion_turn": null,
+          "active_concept_id": null,
+          "active_concept_description": null,
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 3,
+          "productive": 3,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 0.75
+        },
+        "modes": {
+          "current": "local-fallback",
+          "counts": {
+            "deepseek": 2,
+            "local-fallback": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 1.333,
+          "tutor_question_ratio": null,
+          "desync_events": 0,
+          "leakage_redactions": 1,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 200,
+          "completion_tokens": 100,
+          "total_tokens": 300
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "expands_first_square": "LIT",
+        "expands_second_square": "LIT",
+        "collects_like_terms": "LIT",
+        "identifies_answer": "LIT",
+        "multiplies_binomials": "BLOCKED"
+      },
+      "concept_states_summary": {
+        "LIT": 4,
+        "BLOCKED": 1,
+        "UNLIT": 0
+      },
+      "mastery_summary": {
+        "lit": 4,
+        "total": 5,
+        "percent": 80,
+        "completed": true,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "deepseek": 2,
+        "local-fallback": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 1,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 1,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "deepseek",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_second_square",
+          "source_turn": 1
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "collects_like_terms",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "identifies_answer",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "verified_solution_completion",
+          "route_id": "verified_result",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "proof_sha256": "1b1f3ea306a7de76e4c108874e0f18e3c3bf5d54d648d6e0ad17312760a92576"
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "completion.open_concern.tutor"
+        },
+        {
+          "turn": 2,
+          "type": "concept_progress",
+          "delta": 3
+        },
+        {
+          "turn": 2,
+          "type": "leakage_redaction"
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "deepseek",
+          "delta": 3
+        },
+        {
+          "turn": 3,
+          "type": "learner_question_resolved",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 3,
+          "type": "concern_resolution",
+          "source_id": "learner.confirmed_concern_resolution"
+        },
+        {
+          "turn": 3,
+          "type": "mode",
+          "mode": "local-fallback",
+          "delta": 0
+        }
+      ]
+    },
+    "private_lifecycle": {
+      "schema": "maestro.learner-question-lifecycle.v1",
+      "origins": [
+        {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?"
+        }
+      ],
+      "resolutions": [
+        {
+          "origin_turn": 1,
+          "source_id": "learner.open_concern",
+          "turn": 3,
+          "basis": "explicit_learner_confirmation"
+        }
+      ],
+      "legacyPendingUnknown": false
+    }
+  },
+  "actual_external_provider_calls": 0,
+  "runtime_contract_sha256": "dd571c155030ad781a8b10629fa98e502b1202b87e7fa60b1c72b34d5289736c",
+  "private_T1_lifecycle": {
+    "schema": "maestro.learner-question-lifecycle.v1",
+    "origins": [
+      {
+        "turn": 1,
+        "source_id": "learner.open_concern",
+        "question": "I started by expanding each square separately:\n\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4). I began distributing term by term: 16x² × 9x² = 144x⁴, 16x² × (−12x) = −192x³, 16x² × 4 = 64x², and −8x × 9x² = −72x³. It's getting long and I'm worried about making sign mistakes — should I just keep going term by term like this, or is there a faster way to organize the multiplication?"
+      }
+    ],
+    "resolutions": [],
+    "legacyPendingUnknown": false
+  },
+  "source_hashes_after": {
+    "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "source_hashes_stable": true,
+  "owned_server_processes": [
+    {
+      "pid": 11604,
+      "started_utc": "2026-10-02T05:02:43.287Z",
+      "stopped": true,
+      "exit_code": null,
+      "signal": "SIGTERM"
+    },
+    {
+      "pid": 10312,
+      "started_utc": "2026-10-02T05:02:45.844Z",
+      "stopped": true,
+      "exit_code": null,
+      "signal": "SIGTERM"
+    }
+  ],
+  "local_elapsed_ms": 3621,
+  "local_fake_provider_calls": 2,
+  "real_provider_calls": 0,
+  "cost_usd": 0,
+  "trace_lines": [
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"open_concern\",\"tutorAvailable\":true,\"routeOpenConcern\":true,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":true,\"activeConcern\":true}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":true,\"authoredSelectionDelivery\":false,\"route\":\"tutor_llm\",\"reason\":\"completion_open_concern\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"confirm\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":true}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"delivery\",\"routed\":true,\"authoredSelectionDelivery\":false,\"route\":\"tutor_llm\",\"reason\":\"completion_open_concern\"}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight\",\"kind\":\"plain\",\"tutorAvailable\":true,\"routeOpenConcern\":false,\"verifiedClose\":false}",
+    "MAESTRO_OPEN_CONCERN_TRACE {\"stage\":\"preflight_result\",\"routed\":false,\"activeConcern\":false}"
+  ]
+}

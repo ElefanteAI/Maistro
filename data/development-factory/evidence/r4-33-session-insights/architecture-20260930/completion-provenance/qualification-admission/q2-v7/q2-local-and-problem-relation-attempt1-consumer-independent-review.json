@@ -1,0 +1,79 @@
+{
+  "schema": "maestro.q2-local-and-problem-relation-public-consumer-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "at": "2026-10-02T05:17:15.773Z",
+  "decision": "ADMIT_FOR_NEXT_BOUNDED_ACTUAL_FIXED_MODEL_OBSERVATION",
+  "retained_prior_review": {
+    "file": "q2-local-and-problem-relation-attempt1-independent-review.json",
+    "sha256": "09ee17c48458c688cf2a4058a5d6534e5240dacb707b508f98ad88b09f021029",
+    "unchanged": true,
+    "original_decision": "REJECT_ADMISSION_REQUIRED_PUBLIC_T4_PROMPT_CONSUMER_UNRUN",
+    "closure": "The one missing actual public T4 prompt-consumer observation is now demonstrated on the same frozen source, without source repair or repeat calls."
+  },
+  "captured_artifact": {
+    "file": "q2-local-and-problem-relation-attempt1-T4-consumer-result.json",
+    "sha256": "bef176373090a6b14ee27bddc42c50bb54bfc6b79e68ead8f73884a810228df9",
+    "status": "FAIL",
+    "error": {
+      "name": "TypeError",
+      "message": "assessSolutionRouteTurn is not a function"
+    },
+    "scope": "Raw actual loopback captures preserved despite harness post-capture import error. Independent read-only computation does not rewrite its status/result or relax its assertions."
+  },
+  "independent_proof": {
+    "command": "@'\nimport fs from'node:fs';import assert from'node:assert/strict';import{createHash}from'node:crypto';import{compileCartridgeBank}from'./lib/cartridge-compiler.js';import{assessSolutionRouteTurn}from'./lib/solution-completion.js';const e='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7',p=e+'/q2-local-and-problem-relation-attempt1-T4-consumer-result.json',r=JSON.parse(fs.readFileSync(p)),call=r.provider_calls[3],payload=call.request_payload,system=payload.messages.filter(m=>m.role==='system').map(m=>m.content).join('\\n'),message=call.current_user,raw=fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json','utf8'),cart=compileCartridgeBank([{cartridge:JSON.parse(raw),source:'data/cartridges/sec3/s3q02_polynomial_expansion.json',level:'sec3',rawHash:createHash('sha256').update(raw).digest('hex')}])[0];const history=payload.messages.filter(m=>m.role!=='system').slice(0,-1);const expected=assessSolutionRouteTurn(cart,message,history,'en',4),target=expected.claims.find(c=>c.raw_span.includes('144x⁴ − 264x³ + 169x² + 44x + 4'));const start=system.indexOf('{\"schema\":\"maestro.learner-math-assessment.v1\"');assert.ok(start>=0,'assessment JSON not found');let depth=0,quote=false,escape=false,end=-1;for(let i=start;i<system.length;i++){const c=system[i];if(quote){if(escape)escape=false;else if(c==='\\\\')escape=true;else if(c==='\"')quote=false;}else if(c==='\"')quote=true;else if(c==='{')depth++;else if(c==='}'&&--depth===0){end=i+1;break;}}const serialized=JSON.parse(system.slice(start,end)),projected=serialized.claims.map(c=>({...serialized.shared_claim_fields,...c})),captured=projected.find(c=>c.id===target.id);assert.ok(captured,'wrong final claim ID missing');assert.equal(captured.raw_span,target.raw_span);assert.equal(captured.role,target.role);assert.deepEqual(captured.math_verdict,target.math_verdict);assert.deepEqual(captured.original_problem_math_fact,target.original_problem_math_fact);assert.equal(captured.math_verdict.relation,'equivalent');assert.equal(captured.original_problem_math_fact.relation,'different');assert.equal(captured.math_verdict.assessment,'unknown');assert.equal(captured.role,'retracted');assert.equal(payload.messages.filter(m=>m.role==='user').at(-1).content,message);assert.equal(r.real_provider_calls,0);const hashes=Object.fromEntries(Object.keys(r.source_hashes_before).map(p=>[p,createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));assert.deepEqual(hashes,r.source_hashes_before);assert.deepEqual(r.source_hashes_after,r.source_hashes_before);console.log(JSON.stringify({status:'PASS_EXACT_T4_PUBLIC_PROMPT_FACT_CONSUMPTION',raw_artifact_status:r.status,raw_artifact_error:r.error,raw_artifact_sha256:createHash('sha256').update(fs.readFileSync(p)).digest('hex'),session_id:r.session_id,provider_calls:r.provider_calls.length,local_fake_provider_calls:r.local_fake_provider_calls,real_provider_calls:r.real_provider_calls,system_chars:system.length,compiled_route_ids:cart.solution_routes.map(r=>r.id),expected_claim_id:target.id,captured_claim:captured,full_local_deepequal:true,full_original_deepequal:true,root_assessment_present:Object.hasOwn(captured,'assessment'),nested_assessment:captured.math_verdict.assessment,source_hashes:hashes,compiled_cartridge_raw_sha256:createHash('sha256').update(raw).digest('hex'),limitation:'Actual loopback fetch body capture before model; no Gemma context/token attestation or real teaching uptake.'}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "result": {
+      "chunk_id": "56e6d7",
+      "wall_time_seconds": 0.644702,
+      "exit_code": 0,
+      "original_token_count": 973,
+      "output": "{\"status\":\"PASS_EXACT_T4_PUBLIC_PROMPT_FACT_CONSUMPTION\",\"raw_artifact_status\":\"FAIL\",\"raw_artifact_error\":{\"name\":\"TypeError\",\"message\":\"assessSolutionRouteTurn is not a function\"},\"raw_artifact_sha256\":\"bef176373090a6b14ee27bddc42c50bb54bfc6b79e68ead8f73884a810228df9\",\"session_id\":\"q2-verdict-delivery-dda6ef04-7bb9-42aa-86b3-3a9ff0a647b0\",\"provider_calls\":4,\"local_fake_provider_calls\":4,\"real_provider_calls\":0,\"system_chars\":20764,\"compiled_route_ids\":[\"verified_result\"],\"expected_claim_id\":\"781ca033f22df899014f64725ca541529a95cdfbcbc267cead69c93b12da8cd8\",\"captured_claim\":{\"declaration_id\":\"verified_result\",\"source_id\":\"solution_routes.verified_result.source_expression\",\"source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"canonical_source_id\":\"solution_routes.verified_result.source_expression\",\"relationship_source_reference\":null,\"antecedent_claim_ids\":[],\"provenance\":\"independent\",\"syntax\":\"unsupported\",\"assessment\":\"unknown\",\"id\":\"781ca033f22df899014f64725ca541529a95cdfbcbc267cead69c93b12da8cd8\",\"raw_span\":\"144x⁴ − 264x³ + 169x² + 44x + 4,\",\"raw_clause\":\"(4x − 1)(3x − 2) = 12x² − 11x + 2, then I squared it as (12x² − 11x + 2)² = 144x⁴ + 121x² + 4 − 264x³ + 48x² + 44x = 144x⁴ − 264x³ + 169x² + 44x + 4, which matches option D instead of B.\",\"raw_start\":157,\"raw_end\":189,\"role\":\"retracted\",\"ownership\":\"relationship\",\"reference_expression\":\"144x⁴ + 121x² + 4 − 264x³ + 48x² + 44x\",\"assertion_input\":\"144x⁴ + 121x² + 4 − 264x³ + 48x² + 44x\",\"assertion_input_start\":116,\"assertion_input_end\":154,\"assertion_output_start\":157,\"assertion_output_end\":189,\"math_verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"unknown\",\"normalized_expression\":\"144x^4-264x^3+169x^2+44x+4\",\"polynomial_key\":\"0:4/1|1:44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"144x⁴ + 121x² + 4 − 264x³ + 48x² + 44x\",\"reference_key\":\"0:4/1|1:44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"retracted\",\"ownership\":\"relationship\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_result.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":157,\"end\":189}},\"original_problem_math_fact\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"different\",\"assessment\":\"unknown\",\"normalized_expression\":\"144x^4-264x^3+169x^2+44x+4\",\"polynomial_key\":\"0:4/1|1:44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"reference\",\"ownership\":\"original_problem_comparison\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_result.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":157,\"end\":189}},\"result_scope\":null},\"full_local_deepequal\":true,\"full_original_deepequal\":true,\"root_assessment_present\":true,\"nested_assessment\":\"unknown\",\"source_hashes\":{\"lib/algebraic-equivalence.js\":\"718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213\",\"lib/learner-math-assessment.js\":\"23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f\",\"lib/tutor-prompt.js\":\"d7f7dc733d1fa9781a11fe796a6327598cf88f46324c059723b9d4a7e8f6ed96\",\"lib/solution-completion.js\":\"613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80\",\"lib/tutor-claim-guard.js\":\"aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9\"},\"compiled_cartridge_raw_sha256\":\"fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8\",\"limitation\":\"Actual loopback fetch body capture before model; no Gemma context/token attestation or real teaching uptake.\"}\n"
+    },
+    "status": "PASS_EXACT_T4_PUBLIC_PROMPT_FACT_CONSUMPTION",
+    "compiled_route": "verified_result",
+    "claim_id": "781ca033f22df899014f64725ca541529a95cdfbcbc267cead69c93b12da8cd8",
+    "raw_span": "144x⁴ − 264x³ + 169x² + 44x + 4,",
+    "local_relation": "equivalent",
+    "original_problem_relation": "different",
+    "role": "retracted",
+    "nested_assessment": "unknown",
+    "complete_objects": "Both captured full nested verdict objects deep-equal independently recomputed expected objects using compiled current cartridge and actual captured preceding history. This verifies final +44x claim, not another intermediate or field-name presence."
+  },
+  "compact_projection_correction": {
+    "finding": "Individual entry omits shared root fields, but reconstructed shared_claim_fields + claim entry DOES include root assessment:'unknown'. Baseline compaction is lossless for this field in captured payload. The previous unmerged extra assertion is not proof of omitted assessment.",
+    "root_assessment_present_after_merge": true
+  },
+  "frozen_source": {
+    "lib/algebraic-equivalence.js": "718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213",
+    "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+    "lib/tutor-prompt.js": "d7f7dc733d1fa9781a11fe796a6327598cf88f46324c059723b9d4a7e8f6ed96",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "prior_controls": "All42 unchanged baseline assessment/receipt comparisons, held-out source/role facts, complete-input notation/tail controls, copied/independent origins, receipt/history restoration, source/practice guard negatives and 12-check exact public delivery remain retained in prior review. No retest/source change required for this consumer-only closure.",
+  "actual_run_gate": {
+    "scope": "The exact additive context source is admitted for the next root-owned bounded English fixed-model structured observation under existing direct human authorization, unchanged candidate/model/settings/actor and free cap. Reviewer starts no run.",
+    "purpose": "Observe whether the newly available original-source relation improves actual error repair and explanation; source admission is not an effective-teaching claim."
+  },
+  "limits": [
+    "Captured system prompt is20,764characters; no actual Gemma context-window/token budget attestation or real-model uptake is established.",
+    "Four loopback fake calls, zero real; actual useful teaching, concern resolution, completed session and native journey remain required.",
+    "New fact remains mathematical context only, never learner error, mastery or completion credit; unchanged guard does not acquire deterministic T4 response enforcement.",
+    "T7 theorem error, Student misleading solved status, receipt chronology/reporting and full export metric loss remain retained actual failures.",
+    "Raw failed checker and previous missing-observation review remain immutable; this is independently justified closure of an evidence dependency, not a production repair."
+  ],
+  "resources": {
+    "review_provider_calls": 0,
+    "review_source_edits": 0,
+    "new_original_loopback_fake_calls": 4,
+    "new_original_real_calls": 0
+  },
+  "source_hashes_after": {
+    "lib/algebraic-equivalence.js": "718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213",
+    "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+    "lib/tutor-prompt.js": "d7f7dc733d1fa9781a11fe796a6327598cf88f46324c059723b9d4a7e8f6ed96",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "source_hashes_stable": true
+}

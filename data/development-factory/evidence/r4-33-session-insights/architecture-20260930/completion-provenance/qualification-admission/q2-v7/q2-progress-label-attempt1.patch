@@ -1,0 +1,15 @@
+diff --git a/lib/session-progress.js b/lib/session-progress.js
+index 7664aee..16e6bd7 100644
+--- a/lib/session-progress.js
++++ b/lib/session-progress.js
+@@ -53,7 +53,9 @@ export function humanizeConceptId(id, locale = DEFAULT_LOCALE) {
+ 
+ export function studentProgressLabel(cart, session, locale = DEFAULT_LOCALE) {
+   if (acceptedSolutionCompletion(cart, session)) {
+-    return locale === 'fr' ? 'Problème résolu — méthode alternative' : 'Solved — alternative method';
++    return isLessonComplete(cart, session)
++      ? pick({ en: 'Solution verified', fr: 'Résultat vérifié' }, locale).value
++      : pick({ en: 'Solution verified — a question remains open', fr: 'Résultat vérifié — une question reste ouverte' }, locale).value;
+   }
+   const order = cart.concept_order || Object.keys(cart.concepts || {});
+   const total = order.length || session.totalConcepts || 0;

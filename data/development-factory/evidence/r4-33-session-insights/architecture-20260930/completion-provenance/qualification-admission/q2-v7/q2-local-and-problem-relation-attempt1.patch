@@ -1,0 +1,48 @@
+diff --git a/lib/learner-math-assessment.js b/lib/learner-math-assessment.js
+index b8b3da0..2638753 100644
+--- a/lib/learner-math-assessment.js
++++ b/lib/learner-math-assessment.js
+@@ -282,10 +282,12 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+       const mathText=selected.mathText;
+       const provenance=selected.math_verdict.provenance;
+       const math_verdict=selected.math_verdict;
++      const original_problem_math_fact=selected.original_problem_math_fact;
+       if(math_verdict.status!=='supported'){syntax='unsupported';assessment='unknown';}
+       else assessment=math_verdict.assessment;
+       const c=claimRecord(raw,turn,declarationOwner,frame,span,{role:roleOf(frame),provenance,ownership,syntax,assessment,...other,
+         math_verdict,
++        original_problem_math_fact,
+         result_scope: ownership === 'whole_result' ? declaration.result_scope || null : null,
+         antecedent_claim_ids:antecedents.map(o=>o.claim.id)});
+       claims.push(c); return c;
+@@ -299,7 +301,15 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+       const math_verdict=exactVerdict(mathText,bound?referenceExpression:null,variables,{role:roleOf(frame),ownership,provenance,
+         sourceOffsets:{start:span.start,end:span.end},sourceId:declarationOwner.source_id||declarationOwner.id,
+         sourceSha256:declarationOwner.source_sha256||null,requiredForms:declarationOwner.requirements||[]});
+-      return Object.freeze({span,parsedClaim,referenceExpression,parsedReference,declarationOwner,ownership,mathText,math_verdict});
++      // Preserve the selected local verdict and independently compare this same
++      // complete payload with the original authored problem source.
++      const original_problem_math_fact=exactVerdict(mathText,declaration.source_expression,variables,{
++        role:'reference',ownership:'original_problem_comparison',provenance,
++        sourceOffsets:{start:span.start,end:span.end},sourceId:declaration.source_id||declaration.id,
++        sourceSha256:declaration.source_sha256||null,
++      });
++      return Object.freeze({span,parsedClaim,referenceExpression,parsedReference,declarationOwner,ownership,mathText,math_verdict,
++        original_problem_math_fact});
+     };
+     const assess=(frame,pair,owned,antecedents=[],component=false,ownershipOverride=null)=>{
+       let w=null;
+diff --git a/lib/tutor-prompt.js b/lib/tutor-prompt.js
+index 2c75f54..2ecfdfd 100644
+--- a/lib/tutor-prompt.js
++++ b/lib/tutor-prompt.js
+@@ -579,6 +579,9 @@ ${sourceBoundTeachingGuidance ? `${sourceBoundTeachingGuidance}\n` : ''}The stud
+         }, locale).value}${currentAssessmentReference}\n${pick({
+           en: 'Shared claim fields apply unchanged to every claim entry; claim order is preserved.',
+           fr: 'Les champs communs s’appliquent sans changement à chaque affirmation; leur ordre est conservé.',
++        }, locale).value}\n${pick({
++          en: 'For each claim, math_verdict.relation compares it only with its local reference_expression, which may be a preceding step. original_problem_math_fact.relation compares the same complete claim with the immutable authored original problem source. Keep these relations distinct. A different original-problem relation is mathematical context only; it does not establish learner intent, an error, or credit.',
++          fr: 'Pour chaque affirmation, math_verdict.relation la compare uniquement à sa référence locale reference_expression, qui peut être une étape précédente. original_problem_math_fact.relation compare la même affirmation complète à la source immuable du problème d’origine. Garde ces relations distinctes. Une relation différente avec le problème d’origine est seulement un contexte mathématique; elle ne prouve ni l’intention de l’élève, ni une erreur, ni un acquis.',
+         }, locale).value}\n${pick({
+           en: 'This assessment applies to the current learner message. Preserve its validated, unknown, and contradicted distinctions. Unknown or hypothetical work is neither an error nor demonstrated work. Do not infer intent or performed steps from algebraic syntax; do not change assessment, completion, or provenance.',
+           fr: 'Cette évaluation porte sur le message actuel de l’élève. Préserve les distinctions entre éléments validés, inconnus et contredits. Un travail inconnu ou hypothétique n’est ni une erreur ni un acquis démontré. Ne déduis pas l’intention ni les étapes effectuées de la syntaxe algébrique; ne modifie ni l’évaluation, ni la réussite, ni la provenance.',

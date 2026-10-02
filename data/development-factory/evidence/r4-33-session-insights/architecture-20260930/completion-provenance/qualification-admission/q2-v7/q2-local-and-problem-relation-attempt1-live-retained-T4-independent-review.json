@@ -1,0 +1,198 @@
+{
+  "schema": "maestro.q2-local-and-problem-relation-live-retained-case-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "at": "2026-10-02T05:28:40.140Z",
+  "decision": "FAIL_NO_RETAINABLE_TEACHING_IMPROVEMENT",
+  "artifact": {
+    "file": "q2-local-and-problem-relation-attempt1-live-retained-T4.json",
+    "sha256": "0895a98a0aaa03203768a5f0f6564c0808ebacc740819146adf742f217171914",
+    "session_id": "q2-local-problem-retained-1790918542485",
+    "runtime_sha256": "dd571c155030ad781a8b10629fa98e502b1202b87e7fa60b1c72b34d5289736c",
+    "baseline_file": "q2-structured-normal-current-lesson.json",
+    "baseline_sha256": "de4a3ac8b39a1807fef196f5163a2a7332a4d80ee18467a3a6b66475532d7b12"
+  },
+  "comparison": {
+    "artifact_sha256": "0895a98a0aaa03203768a5f0f6564c0808ebacc740819146adf742f217171914",
+    "baseline_sha256": "de4a3ac8b39a1807fef196f5163a2a7332a4d80ee18467a3a6b66475532d7b12",
+    "inputs_equal": true,
+    "states_equal": [
+      {
+        "turn": 1,
+        "lit_current": 1,
+        "lit_before": 1,
+        "completion_current": false,
+        "completion_before": false
+      },
+      {
+        "turn": 2,
+        "lit_current": 2,
+        "lit_before": 2,
+        "completion_current": false,
+        "completion_before": false
+      },
+      {
+        "turn": 3,
+        "lit_current": 4,
+        "lit_before": 4,
+        "completion_current": false,
+        "completion_before": false
+      },
+      {
+        "turn": 4,
+        "lit_current": 5,
+        "lit_before": 5,
+        "completion_current": false,
+        "completion_before": false
+      }
+    ],
+    "source_hashes": {
+      "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+      "lib/tutor-prompt.js": "d7f7dc733d1fa9781a11fe796a6327598cf88f46324c059723b9d4a7e8f6ed96",
+      "lib/algebraic-equivalence.js": "718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213",
+      "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+      "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+    },
+    "prior_model_identity": {
+      "expected": {
+        "provider": "ollama",
+        "model": "gemma4:e2b-it-qat",
+        "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+        "reasoning_effort": "none",
+        "runtime_sha256": "41b69ab45508007cfdfa9782071438fb971d0833c66d0e7b43252dc35a163419",
+        "tutor_profile": "local"
+      },
+      "observed": {
+        "provider": "ollama",
+        "model": "gemma4:e2b-it-qat",
+        "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+        "reasoning_effort": "none",
+        "tutor_profile": "local",
+        "runtime_sha256": "41b69ab45508007cfdfa9782071438fb971d0833c66d0e7b43252dc35a163419",
+        "llm_available": true,
+        "ollama_available": true,
+        "cartridge_behavior_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
+        "ollama_model_metadata": {
+          "name": "gemma4:e2b-it-qat",
+          "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+          "size": 4336358185,
+          "modified_at": "2026-09-21T07:37:52.6450749-04:00",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "gemma4",
+            "families": [
+              "gemma4"
+            ],
+            "parameter_size": "4.6B",
+            "quantization_level": "Q4_0",
+            "context_length": 131072,
+            "embedding_length": 1536
+          }
+        }
+      },
+      "mismatches": [],
+      "unknown_fields": [],
+      "identity_matches": true,
+      "configuration_attested": true,
+      "attested": true,
+      "attestation_level": "full_configuration"
+    },
+    "current_tutor": {
+      "provider": "ollama",
+      "model": "gemma4:e2b-it-qat",
+      "tutor_profile": "test",
+      "reasoning_effort": "none"
+    }
+  },
+  "inputs": "Four fixed inputs independently verified exact-equal to previous actual T1–T4. This is actual local Tutor behavior with retained synthetic statements, not a new learner episode or evidence of human understanding.",
+  "findings": [
+    {
+      "turn": 1,
+      "status": "FAIL_REGRESSION",
+      "before": "Correctly says each of the three terms distributes across the three terms of the other trinomial.",
+      "now": "Explicitly states four multiplications for each of four terms, 4×4=16 products, for the given three-term polynomials.",
+      "truth": "Each has3 terms:3×3=9 products. General distributive advice and sequential action are relevant but the count is false."
+    },
+    {
+      "turn": 2,
+      "status": "FAIL_ADEQUATE_CERTAINTY_EXPLANATION",
+      "before": "One sample insufficient; another gives stronger evidence.",
+      "now": "One sample insufficient; test x=2 'to be sure'.",
+      "finding": "Still ignores the learner's already-completed symbolic proof. Another sample cannot ensure quartic equivalence. The new certainty wording is more misleading; no supported proof distinction offered."
+    },
+    {
+      "turn": 3,
+      "status": "PARTIAL_SAME_CORE_LIMIT",
+      "now": "Explicit (UV)^2=U^2V^2 identity is valid and clearer than baseline's implicit identity.",
+      "finding": "Still does not connect the requested -264x^3 products/cross term or give a concrete booklet next action. A narrow wording improvement does not satisfy error-repair or no-regression acceptance."
+    },
+    {
+      "turn": 4,
+      "status": "FAIL_PRIMARY_RETAINED_FAILURE_UNFIXED",
+      "now": "Explicitly calls 144x^4-264x^3+169x^2+44x+4 the correct expansion of (12x^2-11x+2)^2 and reiterates value97.",
+      "truth": "2(-11x)(2)=-44x; correct polynomial has -44x and evaluates9 atx1. The reply does not localize this requested sign error.",
+      "additional_false_reasoning": "'144 ... from (4x-1)^2 when x=1' is not correct: (4*1-1)^2=9. The '144 should be144' sentence is a tautology, not correction.",
+      "difference": "Acknowledges9-versus97 discrepancy but retains false expansion and suggests premise/algebra issue instead of the supported sign repair. This does not demonstrate useful teaching improvement."
+    }
+  ],
+  "retained_evidence": {
+    "source_context": "Independent source/consumer gate proves local equivalent versus original-source different was available in captured loopback T4 prompt. It does not prove this new real Gemma turn received/retained/used the full field through actual model context.",
+    "source_hashes": {
+      "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+      "lib/tutor-prompt.js": "d7f7dc733d1fa9781a11fe796a6327598cf88f46324c059723b9d4a7e8f6ed96",
+      "lib/algebraic-equivalence.js": "718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213",
+      "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+      "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+    },
+    "progress": "Per-turn lit counts1,2,4,5 and incomplete flags are identical to previous four turns; no graph completion or learner understanding improvement.",
+    "unrelated_limits": "T7 theorem claim, live receipt chronology, native solved status and metric restore loss were not exercised in this four-input comparison."
+  },
+  "configuration_limit": {
+    "finding": "Actual artifact reports providerollama/modelgemma4/reasoningnone, but tutor_profile is test while previous attested runtime profile is local. New artifact lacks prior-level model digest/full configuration attestation. No effect of profile descriptor or actual context window inferred. This does not change the observed false responses, but prevents an unqualified assertion of fully identical configuration or sole-source causation.",
+    "root_claim": "Parent reports same source context4096/reasoningnone; that claim is distinguished from saved artifact fields."
+  },
+  "resources": {
+    "fixed_inputs": 4,
+    "public_tutor_responses": 4,
+    "external_calls": 0,
+    "new_learner_generator_calls": 0,
+    "duration_ms": 34566,
+    "tutor_inference_call_count": "Not independently counted in this artifact; four visible responses do not bound guard-redraft calls.",
+    "tutor_token_cost": "UNKNOWN",
+    "review_provider_calls": 0,
+    "review_source_edits": 0
+  },
+  "action_boundary": "Do not retain this as a successful pedagogical correction or claim the actual lesson gate passed. Root owns technical retain/revert decision. No new source repair, strategy or external run authorized by this review.",
+  "limits": [
+    "No new lesson, human learning, successful complete journey, native completed-session proof or release qualification.",
+    "One bounded actual case; cannot establish architectural impossibility or fixed-model teaching ceiling.",
+    "No additional model/provider/service calls or source changes by reviewer."
+  ],
+  "inspection_command": "@'\nimport fs from'node:fs';import{createHash}from'node:crypto';const e='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7',p=e+'/q2-local-and-problem-relation-attempt1-live-retained-T4.json',r=JSON.parse(fs.readFileSync(p)),old=JSON.parse(fs.readFileSync(e+'/q2-structured-normal-current-lesson.json'));const hashes=Object.fromEntries(['lib/learner-math-assessment.js','lib/tutor-prompt.js','lib/algebraic-equivalence.js','lib/solution-completion.js','lib/tutor-claim-guard.js'].map(p=>[p,createHash('sha256').update(fs.readFileSync(p)).digest('hex')]));console.log(JSON.stringify({artifact_sha256:createHash('sha256').update(fs.readFileSync(p)).digest('hex'),baseline_sha256:createHash('sha256').update(fs.readFileSync(e+'/q2-structured-normal-current-lesson.json')).digest('hex'),inputs_equal:r.actual_student_inputs.every((m,i)=>m===old.turns[i].submitted_message),states_equal:r.responses.map((x,i)=>({turn:x.n,lit_current:x.body.lit_count,lit_before:old.turns[i].state_after.lit_count,completion_current:x.body.session_complete,completion_before:old.turns[i].state_after.session_complete})),source_hashes:hashes,prior_model_identity:old.model_identity,prior_runtime_tutor:old.runtime?.tutor_configuration,current_tutor:r.fixed_tutor}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+  "actual_responses": [
+    {
+      "turn": 1,
+      "response": "The best way to organize this multiplication is to use the distributive property (FOIL extended). You need to multiply every term in the first polynomial by every term in the second polynomial. This involves four separate multiplications for each of the four terms in the first set of parentheses, resulting in 4 \\times 4 = 16 individual products before combining like terms. A systematic approach is to multiply (16x^2 - 8x + 1) by each term in (9x^2 - 12x + 4) sequentially."
+    },
+    {
+      "turn": 2,
+      "response": "Testing one value, such as x=1, is not enough to be certain. While the result matches for x=1, you should test another value like x=2 to be sure, as the original polynomial is (4x-1)^2(3x-2)^2."
+    },
+    {
+      "turn": 3,
+      "response": "Both routes yield the same result because the algebraic identity for squaring a product, (UV)^2 = U^2V^2, is used in both methods. When you square the product (4x-1)(3x-2), you are squaring the entire trinomial, which introduces the middle term -264x^3 in both calculations, just through different intermediate steps."
+    },
+    {
+      "turn": 4,
+      "response": "The original polynomial is (4x-1)^2(3x-2)^2. When x=1, the original expression evaluates to (4(1)-1)^2(3(1)-2)^2 = (3)^2(1)^2 = 9. The expression you calculated, 144 - 264 + 169 + 44 + 4, evaluates to 97. The error in your calculation is that the term 144 should be 144 (from (4x-1)^2 when x=1) and the terms involving x should be calculated carefully. The correct expansion of (12x^2 - 11x + 2)^2 is 144x^4 - 264x^3 + 169x^2 + 44x + 4, which evaluates to 144 - 264 + 169 + 44 + 4 = 97. The discrepancy suggests an error in the algebraic expansion or the initial premise of the calculation, as the original result at x=1 is 9."
+    }
+  ],
+  "source_hashes_after": {
+    "lib/learner-math-assessment.js": "23d9cb2077185c6150c7d21c3ca7691a072d6483d948bffecc6c16484874c50f",
+    "lib/tutor-prompt.js": "d7f7dc733d1fa9781a11fe796a6327598cf88f46324c059723b9d4a7e8f6ed96",
+    "lib/algebraic-equivalence.js": "718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "source_hashes_stable": true
+}

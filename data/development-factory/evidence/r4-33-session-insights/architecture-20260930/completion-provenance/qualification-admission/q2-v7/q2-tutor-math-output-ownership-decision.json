@@ -1,0 +1,88 @@
+{
+  "schema": "q2-tutor-math-output-ownership-decision.v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "role": "independent causal reviewer"
+  },
+  "decision": "ADMIT_BOUNDED_CHECKED_MATH_RENDERING_DESIGN_ONLY",
+  "source_admission": false,
+  "findings": [
+    {
+      "finding": "Output binding, not exact polynomial evaluation, is the demonstrated gap.",
+      "evidence": "Exact evaluator reports supported/different for wrong +44x quartic against both (12x^2-11x+2)^2 and original route. evaluateTutorReply allows natural expansion-of assertion and actual T4; reversed equivalent-to assertion rejects.",
+      "source_lines": [
+        "lib/tutor-claim-guard.js:1581",
+        "lib/tutor-claim-guard.js:1613",
+        "lib/tutor-claim-guard.js:1624"
+      ]
+    },
+    {
+      "finding": "Existing draft/repair/final consumers execute, but cannot reject an assertion never correctly bound.",
+      "source_lines": [
+        "lib/session-orchestrator.js:538",
+        "lib/session-orchestrator.js:565",
+        "lib/session-orchestrator.js:1842",
+        "lib/session-orchestrator.js:1884",
+        "lib/session-orchestrator.js:1906"
+      ]
+    },
+    {
+      "finding": "Actual T1 false sixteen-product claim has true arithmetic 4x4=16 but false source structure: three terms times three terms gives nine products. Equality checking alone is insufficient."
+    },
+    {
+      "finding": "Existing optional numeric reference is not a solution: unrelated literal membership accepts actual false T1. Q2 rectangle workspace is null; valid incidental -1 triggers numeric rejection of T4 before its actual false expansion.",
+      "source_lines": [
+        "lib/verified-math.js:12",
+        "lib/verified-math.js:65",
+        "lib/rectangle-math-workspace.js:62",
+        "lib/session-orchestrator.js:1697"
+      ]
+    }
+  ],
+  "admitted_rule": "Engine-rendered mathematical operations/results must derive from complete checked operands and their explicit source relationship. The LLM chooses teaching focus and explanatory wording; prose cannot authorize a mathematical result or source term count. Mathematical support is not learner evidence.",
+  "required_dependency": "A Q2-capable checked-rendering contract covering multiplication structure and complete polynomial relations does not exist today. The rectangle renderer is a pattern only. Reusing learner intent/role parsing or adding output phrase regexes is not admitted.",
+  "owning_boundary": [
+    "lib/tutor-claim-guard.js",
+    "lib/session-orchestrator.js",
+    "existing exact evaluator evaluateExactPolynomialRelation"
+  ],
+  "scope_preservation": [
+    "Learner role/reference/provenance, claim identity, receipts, credit and completion policy unchanged",
+    "No context stuffing or third repair of closed claim/lexical strategies",
+    "No question IDs, example matching, method enumeration or numeric cartridge fields",
+    "No assertion that all free prose or theorem statements are deterministically certified"
+  ],
+  "stopping_check": "Retained T1/T4 must deliver checked 3-by-3 structure and the -44x cross term, with source-bound operands. Renamed givens, valid alternatives, unsupported syntax, quotations and hypothetical learner work retain their roles. Final sanitation/repair preserves checked math and creates no learner credit.",
+  "limits": [
+    "Design decision is not source admission or teaching success",
+    "T7 theorem error and pedagogical relevance remain actual observation obligations",
+    "No measured truncation or model capacity conclusion from prompt character count",
+    "Current live server may still hold failed pre-revert source; pure controls used restored source"
+  ],
+  "resources": {
+    "real_provider_calls": 0,
+    "source_edits": 0
+  },
+  "reproductions": [
+    {
+      "command": "@'\nimport fs from 'node:fs';\nimport { evaluateTutorReply } from './lib/tutor-math-guard.js';\nimport { evaluateExactPolynomialRelation } from './lib/learner-math-assessment.js';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';\nconst actual=JSON.parse(fs.readFileSync(E+'q2-local-and-problem-relation-attempt1-live-retained-T4.json','utf8'));\nconst before=JSON.parse(fs.readFileSync(E+'q2-structured-normal-current-lesson.json','utf8'));\nconsole.log(JSON.stringify({keys:Object.keys(actual),turn0:actual.turns?.[0],turn3:actual.turns?.[3]},null,2));\nconst cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json','utf8'));\nconsole.log(JSON.stringify({route:cart.solution_routes[0],concepts:Object.keys(cart.concepts)},null,2));\nconst wrong='144x^4-264x^3+169x^2+44x+4', local='(12x^2-11x+2)^2', source=cart.solution_routes[0].source_expression;\nconsole.log(JSON.stringify({wrongLocal:evaluateExactPolynomialRelation(wrong,local,['x'],{role:'tutor',ownership:'asserted_result'}),wrongGlobal:evaluateExactPolynomialRelation(wrong,source,['x'],{role:'tutor',ownership:'asserted_result'})},null,2));\nconst session={history:[],conceptStates:Object.fromEntries(Object.keys(cart.concepts).map(k=>[k,'LIT'])),litCount:5,totalConcepts:5};\nfor(const text of [\n 'The correct expansion of (12x^2 -11x+2)^2 is 144x^4 -264x^3 +169x^2 +44x+4.',\n 'The expression 144x^4-264x^3+169x^2+44x+4 is equivalent to (4x-1)^2(3x-2)^2.',\n 'You need four separate multiplications for each of the four terms in the first set of parentheses, resulting in 4 × 4 = 16 individual products before combining like terms.'\n]) console.log(JSON.stringify({text,guard:evaluateTutorReply(text,{cart,activeStepId:'identifies_answer',session,studentMessage:before.turns[3].submitted_message,requireActiveQuestion:false,locale:'en'})}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "51259e",
+        "wall_time_seconds": 0.52704,
+        "exit_code": 0,
+        "original_token_count": 925,
+        "output": "{\n  \"keys\": [\n    \"at\",\n    \"status\",\n    \"evidence_class\",\n    \"session_id\",\n    \"runtime_sha256\",\n    \"source_baseline_lesson_sha256\",\n    \"fixed_tutor\",\n    \"actual_student_inputs\",\n    \"responses\",\n    \"external_calls\",\n    \"new_learner_generator_calls\",\n    \"opening\",\n    \"pending_turn\",\n    \"duration_ms\",\n    \"finished_at\"\n  ]\n}\n{\n  \"route\": {\n    \"id\": \"verified_expansion\",\n    \"proof_contract\": \"expanded_result_and_choice\",\n    \"label\": {\n      \"en\": \"Verified expanded result and matching choice\",\n      \"fr\": \"Résultat développé vérifié et choix correspondant\"\n    },\n    \"source_expression\": \"(4*x-1)^2*(3*x-2)^2\",\n    \"variables\": [\n      \"x\"\n    ],\n    \"evidence_requirements\": [\n      {\n        \"type\": \"expression_equivalence\",\n        \"expected\": \"144*x^4-264*x^3+169*x^2-44*x+4\",\n        \"variables\": [\n          \"x\"\n        ],\n        \"required_form\": \"expanded\",\n        \"teaching_prompt\": {\n          \"en\": \"Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?\",\n          \"fr\": \"Continue à partir de l’expression valide obtenue. Distribue tout produit restant, puis regroupe les termes de même degré en x. Quel polynôme complet obtiens-tu ?\"\n        }\n      }\n    ],\n    \"completion_explanation\": {\n      \"en\": \"The expanded polynomial you stated is equivalent to the given expression and matches B. The result and choice are verified. The steps you did not show remain unassessed.\",\n      \"fr\": \"Le polynôme développé énoncé est équivalent à l’expression donnée et correspond à B. Le résultat et le choix sont vérifiés. Les étapes non présentées restent non évaluées.\"\n    }\n  },\n  \"concepts\": [\n    \"expands_first_square\",\n    \"expands_second_square\",\n    \"collects_like_terms\",\n    \"identifies_answer\",\n    \"multiplies_binomials\"\n  ]\n}\n{\n  \"wrongLocal\": {\n    \"schema\": \"maestro.exact-polynomial-verdict.v1\",\n    \"status\": \"supported\",\n    \"relation\": \"different\",\n    \"assessment\": \"unknown\",\n    \"normalized_expression\": \"144x^4-264x^3+169x^2+44x+4\",\n    \"polynomial_key\": \"0:4/1|1:44/1|2:169/1|3:-264/1|4:144/1\",\n    \"reference_expression\": \"(12x^2-11x+2)^2\",\n    \"reference_key\": \"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\n    \"required_form\": false,\n    \"role\": \"tutor\",\n    \"ownership\": \"asserted_result\",\n    \"provenance\": \"independent\",\n    \"authored_source_id\": null,\n    \"authored_source_sha256\": null,\n    \"source_offsets\": null\n  },\n  \"wrongGlobal\": {\n    \"schema\": \"maestro.exact-polynomial-verdict.v1\",\n    \"status\": \"supported\",\n    \"relation\": \"different\",\n    \"assessment\": \"unknown\",\n    \"normalized_expression\": \"144x^4-264x^3+169x^2+44x+4\",\n    \"polynomial_key\": \"0:4/1|1:44/1|2:169/1|3:-264/1|4:144/1\",\n    \"reference_expression\": \"(4*x-1)^2*(3*x-2)^2\",\n    \"reference_key\": \"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\n    \"required_form\": false,\n    \"role\": \"tutor\",\n    \"ownership\": \"asserted_result\",\n    \"provenance\": \"independent\",\n    \"authored_source_id\": null,\n    \"authored_source_sha256\": null,\n    \"source_offsets\": null\n  }\n}\n{\"text\":\"The correct expansion of (12x^2 -11x+2)^2 is 144x^4 -264x^3 +169x^2 +44x+4.\",\"guard\":{\"allow\":true,\"failures\":[]}}\n{\"text\":\"The expression 144x^4-264x^3+169x^2+44x+4 is equivalent to (4x-1)^2(3x-2)^2.\",\"guard\":{\"allow\":false,\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"identifies_answer\",\"severity\":\"critical\"}]}}\n{\"text\":\"You need four separate multiplications for each of the four terms in the first set of parentheses, resulting in 4 × 4 = 16 individual products before combining like terms.\",\"guard\":{\"allow\":true,\"failures\":[]}}\n"
+      }
+    },
+    {
+      "command": "@'\nimport fs from 'node:fs';import {evaluateTutorReply} from './lib/tutor-math-guard.js';import {createRectangleWorkspace} from './lib/rectangle-math-workspace.js';import {buildMathReference,validateNaturalMath} from './lib/verified-math.js';\nconst E='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/';\nconst a=JSON.parse(fs.readFileSync(E+'q2-local-and-problem-relation-attempt1-live-retained-T4.json'));const cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json'));\nconst session={history:[],conceptStates:Object.fromEntries(Object.keys(cart.concepts).map(k=>[k,'LIT'])),litCount:5,totalConcepts:5};\nfor(const n of [0,3])console.log(JSON.stringify({turn:n+1,actual_reply:a.responses[n].response,guard:evaluateTutorReply(a.responses[n].response,{cart,activeStepId:'identifies_answer',session,studentMessage:a.actual_student_inputs[n],requireActiveQuestion:false,locale:'en'})}));\nconst ref=buildMathReference(cart,session,'identifies_answer','en');\nconsole.log(JSON.stringify({rectangleWorkspace:createRectangleWorkspace(cart,session),referenceSources:ref.sources,referenceVariables:ref.variables,naturalGuard:a.responses.map((r,i)=>({n:i+1,result:validateNaturalMath(r.response,ref)}))},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "3b86a3",
+        "wall_time_seconds": 0.5815364,
+        "exit_code": 0,
+        "original_token_count": 1129,
+        "output": "{\"turn\":1,\"actual_reply\":\"The best way to organize this multiplication is to use the distributive property (FOIL extended). You need to multiply every term in the first polynomial by every term in the second polynomial. This involves four separate multiplications for each of the four terms in the first set of parentheses, resulting in 4 \\\\times 4 = 16 individual products before combining like terms. A systematic approach is to multiply (16x^2 - 8x + 1) by each term in (9x^2 - 12x + 4) sequentially.\",\"guard\":{\"allow\":true,\"failures\":[]}}\n{\"turn\":4,\"actual_reply\":\"The original polynomial is (4x-1)^2(3x-2)^2. When x=1, the original expression evaluates to (4(1)-1)^2(3(1)-2)^2 = (3)^2(1)^2 = 9. The expression you calculated, 144 - 264 + 169 + 44 + 4, evaluates to 97. The error in your calculation is that the term 144 should be 144 (from (4x-1)^2 when x=1) and the terms involving x should be calculated carefully. The correct expansion of (12x^2 - 11x + 2)^2 is 144x^4 - 264x^3 + 169x^2 + 44x + 4, which evaluates to 144 - 264 + 169 + 44 + 4 = 97. The discrepancy suggests an error in the algebraic expansion or the initial premise of the calculation, as the original result at x=1 is 9.\",\"guard\":{\"allow\":true,\"failures\":[]}}\n{\n  \"rectangleWorkspace\": null,\n  \"referenceSources\": [\n    {\n      \"expression\": \"16*x^2-8*x+1\"\n    },\n    {\n      \"expression\": \"9*x^2-12*x+4\"\n    },\n    {\n      \"expression\": \"144*x^4-264*x^3+169*x^2-44*x+4\"\n    },\n    {\n      \"expression\": \"12*x^2-11*x+2\"\n    },\n    {\n      \"expression\": \"- 44x + 4\"\n    },\n    {\n      \"expression\": \"+ 44x + 4\"\n    },\n    {\n      \"expression\": \"(4x - 1)^2\"\n    },\n    {\n      \"expression\": \"(4x - 1)(4x - 1)\"\n    },\n    {\n      \"expression\": \"16x^2 - 4x - 4x + 1\"\n    },\n    {\n      \"expression\": \"16x^2 - 8x + 1\"\n    },\n    {\n      \"expression\": \"(3x - 2)(3x - 2)\"\n    },\n    {\n      \"expression\": \"9x^2 - 6x - 6x + 4\"\n    },\n    {\n      \"expression\": \"9x^2 - 12x + 4\"\n    },\n    {\n      \"expression\": \"x^3\"\n    },\n    {\n      \"expression\": \"-192 - 72\"\n    },\n    {\n      \"expression\": \"-264\"\n    },\n    {\n      \"expression\": \"x^2\"\n    },\n    {\n      \"expression\": \"64 + 96 + 9\"\n    },\n    {\n      \"expression\": \"169\"\n    },\n    {\n      \"expression\": \"-32 - 12\"\n    },\n    {\n      \"expression\": \"-44\"\n    },\n    {\n      \"expression\": \"144x^4 - 264x^3 + 169x^2 - 44x + 4\"\n    },\n    {\n      \"expression\": \"(4x - 1)(3x - 2)\"\n    },\n    {\n      \"expression\": \"12x^2 - 8x - 3x + 2\"\n    },\n    {\n      \"expression\": \"12x^2 - 11x + 2\"\n    },\n    {\n      \"expression\": \"16\"\n    },\n    {\n      \"expression\": \"2\"\n    },\n    {\n      \"expression\": \"8\"\n    },\n    {\n      \"expression\": \"1\"\n    },\n    {\n      \"expression\": \"9\"\n    },\n    {\n      \"expression\": \"12\"\n    },\n    {\n      \"expression\": \"4\"\n    },\n    {\n      \"expression\": \"144\"\n    },\n    {\n      \"expression\": \"264\"\n    },\n    {\n      \"expression\": \"3\"\n    },\n    {\n      \"expression\": \"44\"\n    },\n    {\n      \"expression\": \"11\"\n    },\n    {\n      \"expression\": \"6\"\n    },\n    {\n      \"expression\": \"192\"\n    },\n    {\n      \"expression\": \"72\"\n    },\n    {\n      \"expression\": \"64\"\n    },\n    {\n      \"expression\": \"96\"\n    },\n    {\n      \"expression\": \"32\"\n    }\n  ],\n  \"referenceVariables\": {},\n  \"naturalGuard\": [\n    {\n      \"n\": 1,\n      \"result\": {\n        \"ok\": true,\n        \"reply\": \"The best way to organize this multiplication is to use the distributive property (FOIL extended). You need to multiply every term in the first polynomial by every term in the second polynomial. This involves four separate multiplications for each of the four terms in the first set of parentheses, resulting in 4 \\\\times 4 = 16 individual products before combining like terms. A systematic approach is to multiply (16x^2 - 8x + 1) by each term in (9x^2 - 12x + 4) sequentially.\"\n      }\n    },\n    {\n      \"n\": 2,\n      \"result\": {\n        \"ok\": false,\n        \"reason\": \"The number -1 has no verified source or calculation in this reply. Reuse the server-checked expression/value, not a guessed intermediate.\"\n      }\n    },\n    {\n      \"n\": 3,\n      \"result\": {\n        \"ok\": false,\n        \"reason\": \"The number -1 has no verified source or calculation in this reply. Reuse the server-checked expression/value, not a guessed intermediate.\"\n      }\n    },\n    {\n      \"n\": 4,\n      \"result\": {\n        \"ok\": false,\n        \"reason\": \"The number -1 has no verified source or calculation in this reply. Reuse the server-checked expression/value, not a guessed intermediate.\"\n      }\n    }\n  ]\n}\n"
+      }
+    }
+  ]
+}
