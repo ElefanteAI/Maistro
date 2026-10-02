@@ -1,0 +1,82 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-INDEPENDENT-CONCERN-CONFIRMATION-ATTEMPT2",
+    "title": "Authorize only present learner concern self-report outside quoted or embedded frames",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Retained actualT1/T2 records only exact supported-help learner self-report, with unknownmathematics stillunknown, noindependentunderstanding/mastery orwholecompletion.",
+      "Independent transfer/negative cases: othergivens/notation/validalternative/intermediatework, quoted/plannedACK,newdoubt,twoorigins,unknownmath,supportedcontradiction,unrelatedhelp,provider/guardfailure. Zero falsecredit/incorrectcompletion/crossquestionbinding.",
+      "Existing completion/currentcontradiction and source/turn/request/delivery-boundary safeguards preserved. Prior ACK+unknown no-confirmation fixture expectation adjudicated explicitly; no changed fixture or qualificationpolicy.",
+      "Independent exact-source review before retention or product lesson. No source/runtime/model/cartridge or scope change outside named consumer.",
+      "Existing self-report cues are accepted only in original own independent declarative surface outside quotes; referenced/prospective cues no longer authorize acknowledgment. Valid EN/FR direct statements and own new sentence after quoted material remain supported; unsupported embedding staysunverified.",
+      "Accurate source/input identity: exact native T1/T2 replay uses original savedturntext. Misboundfixture/malformedpreviousreplay are retained asinvalidexact-caseevidence, never mislabeled passing."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/turn-bundle.js",
+      "server.js",
+      "lib/completion-close.js"
+    ],
+    "allowed_paths": [
+      "lib/completion-close.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-bounded-worker"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "RetainedsyntheticnativeQ2 and deterministic/mocked transport only;0product/externalprovider calls, norealstudent or paiddata.",
+      "max_attempts": 2,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 600000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "67f7eec71920765a2a5f896b24cd854cbf7f2613c332e13a713479d6edbffa5e",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Retainedactualfailure replay andunchangedmathverdicts",
+      "Independent unseen positive-negative transfer checks andsource review",
+      "Attributable consumer-only patch plus beforeafteridentity"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-independent-concern-selfreport-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer",
+        "astra-read-only-fallback"
+      ]
+    },
+    "failure_action": "Retainfailure/revertownedsource whenhypothesisfalse orguardregression; max2repairattempts sameissue/strategy acrossnames thenclose/escalate. No phrase or parserpatch.",
+    "resume_point": "SameR4-Q2-CONCERNstrategy independent-dialogue-and-math-decisions,attempt2/2. Keeporchestrator7547 source-retaineddelta frozen. Candidate13/15vsbaseline10/15,0newregressions; existingquoted/planned false-selfreport needsseparateverbalassertionproveniencecorrection. Existing CONCERN_RESOLVED vocabulary reused, original-surface quoteaware top-levelclauseauthorization; no phrase/actorcatalog/mathsyntaxintentparser. DirectT1/T2 exactscriptinput required; fix onlybindinginworkingHTTPmachinery, notanothermalformedharness. Noactualmodel/providercalls; independentreview before retention. Stop aftersecondfailure acrossnames, no thirdsameapproach."
+  }
+}

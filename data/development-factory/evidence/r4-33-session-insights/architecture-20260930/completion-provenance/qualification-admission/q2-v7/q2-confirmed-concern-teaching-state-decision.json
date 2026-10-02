@@ -1,0 +1,30 @@
+{
+  "decision": "Current-turn teaching must observe valid staged learner self-report without prematurely mutating durable confirmation",
+  "source_identity": { "completion_close": "928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734", "orchestrator": "7547d01a0d13168b386bb0796f39ff0e032658e1ec793df8a625eb839ea0879b" },
+  "retained_review": { "file": "q2-independent-concern-confirmation-review-attempt2.json", "sha256": "96b5a8f904bca42c24eae8b01b236ae8e662bb478408d91a8491f7467196d1fd" },
+  "causal_chain": [
+    { "file": "lib/session-orchestrator.js", "line": 1073, "fact": "Recognized authorized own ACK calls resolveLearnerQuestion with currentturn, originalmessage, requestidentity." },
+    { "file": "lib/session-analytics.js", "line": 135, "fact": "Resolver onlystages exact thread target. Durableconfirmation remainsnull untilaccepted emission." },
+    { "file": "lib/session-analytics.js", "line": 100, "fact": "pendingLearnerQuestions tests committedconfirmation only; stage doesnot removeT1." },
+    { "file": "lib/session-orchestrator.js", "line": 1078, "fact": "Immediately reads oldpending list, choosesT1 as teachingQuestion and builds completionConcern at1082." },
+    { "file": "lib/session-orchestrator.js", "line": 1757, "fact": "Tutor context labels that sameT1 ORIGINAL UNRESOLVED LEARNER QUESTION." },
+    { "file": "lib/turn-bundle.js", "line": 137, "fact": "Accepted emissioncommits stagedACK against exact message/request/turn/delivery; T1 becomesconfirmed andpendingfalse." }
+  ],
+  "observed_conflict": "Exact native input HTTP replay preserves mathunknown, records confirmation2/delivery1, yet visible product fallback says questionstillopen. Fakeprovider didnot containthat text. Stale routing beforecommit explains shared disagreement; exact selected guard/catch branch wasnot retained.",
+  "bounded_owner_boundary": "Existing orchestrator teachingconsumer only: omit a currentvalidlystaged exact target from current pendingteaching selection; durablequestionauthority remainsunchanged untilaccepted emitter. Do not suppress another unresolvedorigin, globallyclear state, or act on recognitionboolean when staging failed.",
+  "must_preserve": ["Original question/support text/source/hash identity", "Same currentmessage/request/turn and strictly preceding supportdelivery", "Every otherpendingorigin and unanswerednewquestion", "Missing/rejected/providerfail delivery cannot invent supportedreceipt", "Quoted/planned/prospective/newdoubt authorizations remainblocked", "Currentunsupportedmath remainsunknown; supportedcontradiction guarded; no mastery/wholecompletion credit", "No canonicalrestore/eventmigration change in this task"],
+  "reserved_controls": [
+    { "id": "valid_current_target", "expected": "Recognized ownACK withacceptedhelp removes onlythat target from thisturn teaching context; durableconfirmation stillnull beforeemit andcorrect afteracceptedemit." },
+    { "id": "two_origins_one_staged", "expected": "Excludeexactstagedtarget; anotheroldpendingorigin remains selected/pending. No bulkclose or mostrecentorder substitution." },
+    { "id": "wrong_request", "expected": "A stale stage from a differentrequest doesnot suppress teaching or commitconfirmation." },
+    { "id": "wrong_message_or_turn", "expected": "Mismatch in originalmessage or currentturn leavesquestion in teachingcontext andunconfirmed." },
+    { "id": "missing_receipt_or_unbound_stage", "expected": "No supported bounddelivery means no teaching exclusion orconfirmation." },
+    { "id": "failed_delivery", "expected": "Rejected provider/guard support cannotcreate a receipt or consume unrelatedpendingquestion. Failure duringcurrentturn cannot prematurelypersiststage asconfirmation." },
+    { "id": "new_question_or_doubt", "expected": "No stagedresolution; neworigin andalloldunconfirmed origins retained for appropriate teaching." },
+    { "id": "unsupported_math_selfreport", "expected": "Validoldhelp self-report permits targetedcontext transition only; mathunknown/currentanswer/completion remainunverified." },
+    { "id": "different_given_locale", "expected": "Sameauthority rule on differentmathematicalgiven/variable andEN/FR recognizedownACK, no question-specificconditions." }
+  ],
+  "acceptance_limits": "Successful source/state controls do not certify actual teaching. Native Student/Tutor coherent normal journey andactual restart afterseparate canonicalrestore correction remain required. Earlier33/33 controls immutable and unaffected.",
+  "resources": { "source_edits": 0, "provider_calls": 0, "new_tests_executed_for_addendum": 0 },
+  "admission": "Root owns ownerassignment and bounded execution; this read-only causaldecision introduces no competingplan."
+}

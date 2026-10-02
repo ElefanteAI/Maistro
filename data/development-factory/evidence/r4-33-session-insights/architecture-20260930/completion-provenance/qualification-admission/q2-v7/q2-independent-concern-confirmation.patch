@@ -1,0 +1,13 @@
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index 0a302e6..20be859 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -1068,7 +1068,7 @@ export async function runChatTurn(ctx) {
+     && clarificationAttempt?.level !== 'misconception'
+     && clarificationAttempt?.kind !== 'numeric_mismatch'
+     && !mathAssessment.claims.some(claim => claim.role === 'adopted'
+-      && ['unknown', 'contradicted'].includes(claim.assessment));
++      && claim.assessment === 'contradicted');
+   if (explicitConcernResolution) {
+     resolveLearnerQuestion(session, { turn: nextSessionTurn(session), message, request_id: turnRequestId });
+   }

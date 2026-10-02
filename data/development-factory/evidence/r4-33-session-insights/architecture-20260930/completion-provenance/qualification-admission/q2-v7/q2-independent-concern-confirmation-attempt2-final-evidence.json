@@ -1,0 +1,49 @@
+{
+  "requirement_id": "R4-Q2-INDEPENDENT-CONCERN-CONFIRMATION-ATTEMPT2",
+  "source_sha256": "928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734",
+  "actual_input_sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986",
+  "exact_native_input": [
+    "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+    "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+  ],
+  "observed": {
+    "observed_math_errors": [],
+    "whole_session_complete": false,
+    "pending": false,
+    "unknown_claims": [
+      {
+        "raw_span": "in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1",
+        "role": "adopted",
+        "assessment": "unknown",
+        "ownership": "component"
+      },
+      {
+        "raw_span": "16x² − 8x + 1",
+        "role": "adopted",
+        "assessment": "unknown",
+        "ownership": "intermediate"
+      }
+    ],
+    "progress_label": "Step 2/5: Expands second square",
+    "confirmation_turn": 2,
+    "api_reply": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+    "accepted_support_turn1": 1
+  },
+  "local_http_fake_provider_calls": 2,
+  "product_external_calls": 0,
+  "reply_disposition": {
+    "exact_branch": "unknown; guard/exception telemetry is absent from retained HTTP result",
+    "call_sites": [
+      "session-orchestrator.js:531-534 guard rejection fallback",
+      "session-orchestrator.js:1930+ / 1975+ completionConcern rejection/error fallback"
+    ],
+    "risk": "Tutor-visible response says concern is open although persisted thread is confirmed and open_concern_pending=false",
+    "returned_text_origin": "completion-close.js:239-240 buildOpenConcernRepeatHandoff; not mock response"
+  },
+  "checks": {
+    "helper_cases": "14/14 PASS",
+    "node_syntax": "PASS",
+    "verify_completion_close": "BLOCKED: missing data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260926-s3q15-recovery-r5/s3q15_misconception.json"
+  },
+  "decision": "SOURCE CHANGE READY FOR INDEPENDENT REVIEW; PACKET NOT GREEN pending reviewer and disposition of Tutor-response/state mismatch"
+}

@@ -1,0 +1,40 @@
+{
+  "requirement_id": "R4-Q2-INDEPENDENT-CONCERN-CONFIRMATION",
+  "attempt_id": "004d268b-b643-4dec-9b17-8fed266de072",
+  "scope": [
+    "lib/session-orchestrator.js",
+    "q2-v7/q2-independent-concern-confirmation*"
+  ],
+  "baseline_sha256": "4db891ed0e53192d2eb2707dff13c04bf722820bce9e7fbc5c8e009a0586bfe2",
+  "hypothesis": "The ACK consumer vetoes an explicit useful-help self-report whenever any adopted math claim is unknown; that couples separate decision scopes.",
+  "source_condition": "explicitConcernResolution requires no adopted claim assessment in {unknown, contradicted}.",
+  "bounded_rule": "Allow unknown math to remain unassessed without vetoing learner self-report; preserve the adopted contradicted veto and all existing attempt/request/open-concern guards. ACK is not mastery or whole lesson completion.",
+  "supplied_evidence": [
+    "retained actual result 32a8ec7a",
+    "independent decision 026412cd",
+    "private snapshot trace a0d04c6c"
+  ],
+  "expected_before": {
+    "lesson_complete": false,
+    "ack_resolved": false,
+    "unknown_claim": "unknown"
+  },
+  "expected_after": {
+    "lesson_complete": false,
+    "ack_resolved": true,
+    "mastery_added": false,
+    "unknown_claim": "unknown"
+  },
+  "accepted_checks": [
+    "retained actual T1/T2 consumer replay",
+    "varied unknown, supported contradiction, intermediate/alternative math",
+    "quoted/planned ACK, new doubt, multiple origins, unrelated help, provider/guard failure",
+    "existing focused verifiers"
+  ],
+  "stop_condition": "Stop if the observed math cause is not present, an existing guard changes, scope needs another file, or 10-minute cap is reached.",
+  "resources": {
+    "external_calls": 0,
+    "cost_usd": 0,
+    "product_provider_calls": 0
+  }
+}

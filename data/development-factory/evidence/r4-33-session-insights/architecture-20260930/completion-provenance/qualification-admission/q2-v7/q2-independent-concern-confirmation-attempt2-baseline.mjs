@@ -1,0 +1,3 @@
+import { learnerConfirmsConcernResolved as check } from '../../../../../../../../lib/completion-close.js';
+const cases=[['direct_en','That answers my question.','en'],['direct_fr','Ça répond à ma question.','fr'],['quoted_en','She wrote, “That answers my question.”','en'],['planned_en','I will say that answers my question later.','en'],['own_after_quote','She wrote, “That answers my question.” I understand now.','en'],['direct_en_contraction',"I'm satisfied now.",'en'],['fr_direct','Je comprends maintenant.','fr']];
+console.log(JSON.stringify(cases.map(([id,text,locale])=>({id,text,locale,result:check(text,locale)})),null,2));
