@@ -32,7 +32,7 @@ for(const c of input.cases){
  if(e.retain_fragment)checks.retain_fragment=r.claims.some(p=>p.raw_span.includes(e.retain_fragment)||p.assertion_input?.includes(e.retain_fragment));
  if(e.framing_unknown)checks.framing_unknown=r.claims.some(p=>p.assessment==='validated'&&(p.framing_assessment==='unknown'||p.framing?.assessment==='unknown'));
  if(e.no_inferred_relation)checks.no_inferred_relation=r.claims.every(p=>p.ownership!=='relationship'&&p.antecedent_claim_ids.length===0);
- if(e.retained_prefix)checks.retained_prefix=r.claims.some(p=>p.raw_clause.startsWith(e.retained_prefix)&&p.raw_start===c.message.indexOf(p.raw_span)&&p.raw_end===p.raw_start+p.raw_span.length);
+ if(e.retained_prefix)checks.retained_prefix=r.claims.some(p=>p.framing_prefix===e.retained_prefix&&p.framing_start===0&&p.framing_end===e.retained_prefix.length&&p.raw_clause.startsWith(e.retained_prefix)&&p.raw_start===c.message.indexOf(p.raw_span)&&p.raw_end===p.raw_start+p.raw_span.length);
  results.push({id:c.id,pass:Object.values(checks).every(Boolean),checks,assessment:r});
 }
 const cartBytes=await fs.readFile(path.join(root,'data/cartridges/sec3/s3q02_polynomial_expansion.json'),'utf8'),cart=JSON.parse(cartBytes),complete=[];

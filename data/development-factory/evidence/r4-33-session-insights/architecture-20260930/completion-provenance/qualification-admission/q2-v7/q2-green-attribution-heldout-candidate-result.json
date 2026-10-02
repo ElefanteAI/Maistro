@@ -1,8 +1,8 @@
 {
   "schema": "q2-green-attribution-independent-result.v1",
   "mode": "candidate",
-  "head": "bd6ee33b658f8372a15e6b7751884e884fe5a2e7",
-  "source_sha256": "af7fee68b015f6e6b6d20caa799d4fd801e01e0a0a009664e236b52b0453340c",
+  "head": "5d5b8848d1a17cff8611331f3d139b0eb6b3668c",
+  "source_sha256": "3c69ba7d03aada7a4798cdf2ae5dfb41d6b5aa0aca70f40ad5c80983dfb47ec1",
   "completion_source_sha256": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
   "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
   "input_sha256": "5880c1a8e295375800b2870f75f5f9dc1c272fcf606aeee286916c13747ddfbf",
@@ -27,7 +27,7 @@
     },
     "framing_correction2": {
       "cases": 2,
-      "passed": 0
+      "passed": 1
     },
     "all_heldouts": {
       "cases": 16,
@@ -44,7 +44,7 @@
       },
       "pass": true,
       "framing_correction2": {
-        "complete_correct_result": false
+        "complete_correct_result": true
       },
       "assessment": {
         "schema": "maestro.learner-math-assessment.v1",
@@ -190,16 +190,20 @@
             "role": "adopted",
             "provenance": "independent",
             "ownership": "whole_result",
-            "syntax": "unsupported",
-            "assessment": "unknown",
+            "syntax": "supported",
+            "assessment": "validated",
+            "framing_assessment": "unknown",
+            "framing_prefix": "Grouping only equal powers gives ",
+            "framing_start": 79,
+            "framing_end": 112,
             "reference_expression": "(4x-1)^2*(3x-2)^2",
             "math_verdict": {
               "schema": "maestro.exact-polynomial-verdict.v1",
-              "status": "unknown",
-              "relation": "unknown",
-              "assessment": "unknown",
-              "normalized_expression": "",
-              "polynomial_key": null,
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
               "reference_expression": "(4x-1)^2*(3x-2)^2",
               "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
               "required_form": false,
@@ -457,6 +461,10 @@
             "ownership": "whole_result",
             "syntax": "unsupported",
             "assessment": "unknown",
+            "framing_assessment": "unknown",
+            "framing_prefix": "Combined, I obtain ",
+            "framing_start": 41,
+            "framing_end": 60,
             "reference_expression": "(2y+1)^2",
             "math_verdict": {
               "schema": "maestro.exact-polynomial-verdict.v1",
@@ -1155,6 +1163,10 @@
             "ownership": "whole_result",
             "syntax": "supported",
             "assessment": "validated",
+            "framing_assessment": "unknown",
+            "framing_prefix": "",
+            "framing_start": 0,
+            "framing_end": 0,
             "reference_expression": "(2y+1)^2",
             "math_verdict": {
               "schema": "maestro.exact-polynomial-verdict.v1",

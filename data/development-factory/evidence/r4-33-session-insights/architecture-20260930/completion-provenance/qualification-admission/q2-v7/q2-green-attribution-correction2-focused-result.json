@@ -1,0 +1,187 @@
+{
+  "schema": "q2-green-attribution-correction2-focused-result.v1",
+  "candidate_sha256": "3c69ba7d03aada7a4798cdf2ae5dfb41d6b5aa0aca70f40ad5c80983dfb47ec1",
+  "coverage_helper_sha256": "8fb7de314ed87244c07296482930fd10d24575e8c2e45e93d3d90a3e586d5bb6",
+  "observation_sha256": "11e271238670afa2f6b8a939dfdb6896a61600781e1d3a070b9acdc0e63db8d2",
+  "cases": [
+    {
+      "id": "actual_T4_complete_result_and_B_receipt",
+      "pass": true,
+      "detail": {
+        "errors": 0,
+        "outcome": {
+          "assessment": "validated",
+          "framing_assessment": "unknown",
+          "framing_prefix": "Grouping only equal powers gives ",
+          "raw_clause": "Grouping only equal powers gives 144x⁴ − 264x³ + 169x² − 44x + 4",
+          "raw_span": "144x⁴ − 264x³ + 169x² − 44x + 4",
+          "offset_valid": true,
+          "prefix_offsets_valid": true
+        },
+        "receipt": {
+          "route_id": "verified_expansion",
+          "witnesses": 1
+        }
+      }
+    },
+    {
+      "id": "surface_prose_without_normalized_intent",
+      "pass": true,
+      "detail": {
+        "surface": {
+          "kind": "prose"
+        },
+        "normalized": {
+          "kind": "ambiguous",
+          "token": "="
+        }
+      }
+    },
+    {
+      "id": "different_prose_wording_output_only",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "144*x^4-264*x^3+169*x^2-44*x+4",
+            "assessment": "validated",
+            "framing_assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "french_variable_y_output_only",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "4y^2+4y+1",
+            "assessment": "validated",
+            "framing_assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "math_bearing_prefix_stays_unknown",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "144*x^4-264*x^3+169*x^2-44*x+4",
+            "syntax": "unsupported",
+            "assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unknown_function_prefix_stays_unknown",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "mystery(x) 144*x^4-264*x^3+169*x^2-44*x+4",
+            "syntax": "unsupported",
+            "assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "numeric_prefix_stays_unknown",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "2 144*x^4-264*x^3+169*x^2-44*x+4",
+            "syntax": "supported",
+            "assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "spoken_prefix_only_credits_output_not_arithmetic",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "4y^2+4y+1",
+            "assessment": "validated",
+            "framing_assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "unsupported_output_tail_preserved_unknown",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "raw_span": "144*x^4-264*x^3+169*x^2-44*x+4+mystery(x)",
+            "syntax": "unsupported",
+            "assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit_correct_and_wrong_final",
+      "pass": true,
+      "detail": {
+        "correct": [
+          "validated"
+        ],
+        "wrong": [
+          "contradicted"
+        ],
+        "wrong_errors": 1
+      }
+    },
+    {
+      "id": "quoted_and_planned_remain_nonclaims",
+      "pass": true,
+      "detail": {
+        "quoted": [
+          {
+            "role": "reference",
+            "assessment": "unknown"
+          }
+        ],
+        "planned": [
+          {
+            "role": "proposed",
+            "assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "copied_correct_keeps_provenance_and_unknown_framing",
+      "pass": true,
+      "detail": {
+        "claims": [
+          {
+            "assessment": "validated",
+            "provenance": "tutor_supplied",
+            "framing_assessment": "unknown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "later_generic_unknown_blocks_prior_correct",
+      "pass": true,
+      "detail": {
+        "receipt": null
+      }
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "provider_calls": 0,
+  "live_lesson_calls": 0
+}

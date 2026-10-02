@@ -1,0 +1,107 @@
+{
+  "schema": "q2-green-attribution-correction2-attempt2-result.v1",
+  "attempt": 2,
+  "requirement": "Q2 Green gate1 correction2: recognize a source-equivalent complete outcome while preserving task-method/framing as unknown.",
+  "hypothesis": "When the standalone adopted complete output is exactly source-equivalent, original-surface prose framing may permit assessing that output even if operator normalization makes the prefix ambiguous; the prefix remains explicitly unassessed.",
+  "scope": {
+    "source": [
+      "lib/learner-math-assessment.js",
+      "lib/algebraic-equivalence.js (original-surface coverage helper only)"
+    ],
+    "evidence": "q2-green-attribution-* in supplied q2-v7 evidence directory",
+    "excluded": [
+      "math parser/grammar/normalizer changes",
+      "fixtures",
+      "prompts",
+      "lesson inference",
+      "transport/runtime",
+      "claiming method/reasoning credit"
+    ]
+  },
+  "before": {
+    "learner_sha256": "9ea7fd07b684e9ff4c44c8def52036fe92da90aa7772ab40716904ddcaa8eb4f",
+    "coverage_sha256": "8fb7de314ed87244c07296482930fd10d24575e8c2e45e93d3d90a3e586d5bb6"
+  },
+  "candidate": {
+    "learner_sha256": "3c69ba7d03aada7a4798cdf2ae5dfb41d6b5aa0aca70f40ad5c80983dfb47ec1",
+    "coverage_sha256": "8fb7de314ed87244c07296482930fd10d24575e8c2e45e93d3d90a3e586d5bb6",
+    "coverage_helper_preexisted_attempt2_snapshot": true,
+    "correction1_sha256": "9EA7FD07B684E9FF4C44C8DEF52036FE92DA90AA7772AB40716904DDCAA8EB4F"
+  },
+  "targeted": {
+    "cases": 13,
+    "total": 13,
+    "packet": "q2-green-attribution-correction2-focused-result.json",
+    "sha256": "9c38f1a2af462f2abbb6b2cfb40b245aff2803f325650a68e3aff19c03d9246c"
+  },
+  "heldout": {
+    "cases": 16,
+    "passed": 14,
+    "false_attributions": {
+      "cases": 4,
+      "passed": 4,
+      "false_errors": 0
+    },
+    "genuine_errors": {
+      "cases": 2,
+      "detected": 2
+    },
+    "valid_work": {
+      "cases": 5,
+      "preserved": 3
+    },
+    "stale_completion": {
+      "cases": 2,
+      "passed": 2
+    },
+    "framing": {
+      "cases": 2,
+      "passed": 1
+    },
+    "relative_to_correction1": {
+      "all_cases_passed_delta": 1,
+      "framing_passed_delta": 1,
+      "false_attribution_unchanged": true,
+      "genuine_errors_unchanged": true,
+      "valid_work_unchanged": true,
+      "stale_completion_unchanged": true
+    },
+    "packet": "q2-green-attribution-heldout-candidate-result.json",
+    "sha256": "b5ef7eed50cae8dc87db148bf6dfe74d620a685fa11a7ee0e87c2c2cd1afabf9"
+  },
+  "four_focused_verifiers": {
+    "all_exit_1": true,
+    "outputs_identical_to_HEAD": true,
+    "packet": "q2-green-attribution-candidate-verifiers.json",
+    "sha256": "8a4a3507ea7fd02f2f4d8fe5e21a4b150ac14d4d2fe525cf34850f8070624b74"
+  },
+  "patches": [
+    {
+      "file": "q2-green-attribution-correction2-attempt2-learner.patch",
+      "sha256": "fc5cbc7dad19798696f4f170fe6db6a4a11cb607cfbfbcbacb8e320a09b185c1"
+    },
+    {
+      "file": "q2-green-attribution-correction2-attempt2-coverage.patch",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "actual_T4": {
+    "complete_source_equivalent_result_validated": true,
+    "booklet_choice_B_receipt": true,
+    "framing_assessment": "unknown",
+    "raw_clause_and_exact_prefix_offsets_retained": true,
+    "math_error_count": 0
+  },
+  "stop_condition": "Stop on any false math-bearing prefix acceptance, loss of unsupported tails/provenance/quoted/planned uncertainty, regression in correction1 heldouts or failure to preserve prior-correct-then-current-unknown chronology; one attempt maximum; no same-strategy third attempt.",
+  "resources": {
+    "time_ceiling_minutes": 8,
+    "attempts": 1,
+    "inference_calls": 0,
+    "live_lesson_calls": 0
+  },
+  "limits": [
+    "Deterministic route assessment only; no runtime save/reopen or lesson qualification.",
+    "Outcome recognition does not establish pedagogical quality, method evidence, or a green Q2 gate."
+  ],
+  "verdict": "FROZEN_FOR_INDEPENDENT_REVIEW; Q2 GREEN NOT ESTABLISHED"
+}\n
