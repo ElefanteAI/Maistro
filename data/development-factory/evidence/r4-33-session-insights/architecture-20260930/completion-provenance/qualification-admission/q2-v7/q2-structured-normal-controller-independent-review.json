@@ -1,0 +1,51 @@
+{
+  "schema": "q2-structured-normal-controller-independent-review-v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "agent": "/root/q2_shared_teaching_boundary_review"
+  },
+  "decision": "REJECT_EXACT_PLAN_PENDING_SOURCE_SCOPE_CORRECTION",
+  "controller_decision": "ADMIT_BOUNDED_SEQUENTIAL_TEST_WRAPPER",
+  "source_hashes_before_after": {
+    "plan": "9d81c79da83d9c23d056c350ff4b4d893e78250cf0e38fea6d2c81c308e27ec9",
+    "controller": "742e251e7b9aefddb16e0e66c4a22d764e2df26beddcb4537d0aa2c66a4ced64"
+  },
+  "identity_discrepancy": "Parent supplied controller digest 742e251e7b9aeafdde16e0e66c4a22d764e2df26beddc4537d0aa2c66a4ced64 differs from actual independently stable bytes 742e251e7b9aefddb16e0e66c4a22d764e2df26beddcb4537d0aa2c66a4ced64. No source drift was observed; exact attribution must use measured digest.",
+  "blocker": {
+    "stage": "01-start-and-complement",
+    "instruction": "Begin naturally from the public task. Introduce the complement idea in your own words and ask the Tutor to clarify anything you genuinely do not understand.",
+    "finding": "Complement idea is not grounded in the public polynomial-expansion Q2 task or the declared orientation/clarification sequence supplied to this reviewer. It can introduce unrelated-topic drift despite plan.limits.unrelated_practice_or_topics=false. Root must reconcile this wording against direct user intent before this exact plan is admitted; reviewer does not infer an intended polynomial meaning."
+  },
+  "verified_controls": {
+    "status": "PASS",
+    "command": "@'\nimport fs from 'node:fs';import {createHash} from 'node:crypto';import {createStructuredLearner} from './data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-structured-normal-controller.mjs';\nconst e='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7',plan=JSON.parse(fs.readFileSync(e+'/q2-structured-normal-stage-plan.json')),base='PUBLIC TASK\\nPUBLIC HISTORY',deps={sentinel:true},response={content:'synthetic stub'},records=[],calls=[];\nconst actor=createStructuredLearner({hermesOnce:async(prompt,timeout,arg)=>{calls.push({prompt,timeout,sameDeps:arg===deps});return response;},plan,onStage:r=>records.push(r)});\nlet identity=true;for(let n=0;n<14;n++)identity=identity&&(await actor(base,123456,deps))===response;\nlet capped=false;try{await actor(base,123456,deps)}catch(e){capped=e instanceof RangeError;}\nconst sha=s=>createHash('sha256').update(s).digest('hex');\nconsole.log(JSON.stringify({providerStubCalls:calls.length,realCalls:0,cap15Rejects:capped,promptPrefixPreserved:calls.every(c=>c.prompt.startsWith(base+'\\n\\nCurrent learner behavior for this turn: ')),timeoutAndDepsPreserved:calls.every(c=>c.timeout===123456&&c.sameDeps),responseIdentity:identity,callbackCount:records.length,callbackHashes:records.every((r,i)=>r.call_index===i+1&&r.base_prompt_sha256===sha(base)&&r.augmented_prompt_sha256===sha(calls[i].prompt)),distinctStages:new Set(records.map(r=>r.stage_id)).size,hashes:{plan:sha(fs.readFileSync(e+'/q2-structured-normal-stage-plan.json')),controller:sha(fs.readFileSync(e+'/q2-structured-normal-controller.mjs'))}}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "result": {
+      "chunk_id": "7fa784",
+      "wall_time_seconds": 0.2992036,
+      "exit_code": 0,
+      "original_token_count": 93,
+      "output": "{\"providerStubCalls\":14,\"realCalls\":0,\"cap15Rejects\":true,\"promptPrefixPreserved\":true,\"timeoutAndDepsPreserved\":true,\"responseIdentity\":true,\"callbackCount\":14,\"callbackHashes\":true,\"distinctStages\":14,\"hashes\":{\"plan\":\"9d81c79da83d9c23d056c350ff4b4d893e78250cf0e38fea6d2c81c308e27ec9\",\"controller\":\"742e251e7b9aefddb16e0e66c4a22d764e2df26beddcb4537d0aa2c66a4ced64\"}}\n"
+    },
+    "scope": "14 sequential in-memory stub calls, 15th rejected, full base prompt prefix intact, same timeout/deps object, exact returned response object, 14 stage/callback identities and correct base/augmented prompt hashes; 0 actual provider calls."
+  },
+  "source_findings": [
+    "Controller imports only node:crypto; performs no fetch/launch/tools/fallback action.",
+    "Only stage behavior is appended; original transport implementation and options remain responsible for provider/no-tools/free-model/meter/parser policy.",
+    "Stage selection is by actual call index, not mathematical answer or completion policy. It does not ensure all stages execute if runLesson stops early.",
+    "Cap applies to this sequential wrapper. Plan is a mutable object and the wrapper is not concurrency-safe; use only the declared sequential run plus existing meter hard cap, without mutation.",
+    "Callback is awaited before the provider call; callback failure aborts without that provider request. Callback hash is attempted-stage attribution, not proof of learner content or successful response."
+  ],
+  "test_interpretation": [
+    "Stage04 deliberately induces a plausible signed-product slip; label this controlled repair coverage, not spontaneous confusion or human learning.",
+    "Fixed stage advancement may exercise behavior but cannot claim understanding, resolved concerns, or all-stage coverage from indices alone.",
+    "Unresolved earlier concerns and any incomplete outcome must remain actual transcript/Tutor reporting facts; no forced success.",
+    "No answer key or solved polynomial is present in this plan; wording/calculations remain provider-generated from the public prompt/history.",
+    "This artifact admits no production source, model teaching, human learning, native persistence or Q2 completion. Actual transcript and reached stages require independent review."
+  ],
+  "resources": {
+    "real_provider_calls": 0,
+    "cost_usd": 0,
+    "source_edits": 0
+  },
+  "scope_limit": "Read-only exact test-data/controller review. No competing test plan or source implementation."
+}

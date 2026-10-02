@@ -1,0 +1,8 @@
+--- a/lib/learner-math-assessment.js (attempt 1: b5a67e3e183b06b31fc10f40295c6439c0d9398a28797a6a317058369dfb1b23)
++++ b/lib/learner-math-assessment.js (attempt 2)
+@@
+-import { evaluateMathExpression, expressionHasRequiredFormClaim } from './algebraic-equivalence.js';
++import { evaluateMathExpression, expressionHasRequiredFormClaim, normalizeSpokenOperators } from './algebraic-equivalence.js';
+@@
+-    const remainder=norm(rest.slice(boundary.index));
++    const remainder=normalizeSpokenOperators(norm(rest.slice(boundary.index)));

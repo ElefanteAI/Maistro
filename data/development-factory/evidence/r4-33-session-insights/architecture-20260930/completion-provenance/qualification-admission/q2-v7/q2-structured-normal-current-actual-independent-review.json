@@ -1,0 +1,509 @@
+{
+  "schema": "maestro.q2-structured-normal-actual-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "at": "2026-10-02T04:42:03.158Z",
+  "decision": "FAIL_ACTUAL_TEACHING_AND_COMPLETION_NOT_QUALIFIED",
+  "identity": {
+    "session_id": "hermes-s3q02-normal-1790915457473",
+    "lesson_file": "q2-structured-normal-current-lesson.json",
+    "lesson_sha256": "de4a3ac8b39a1807fef196f5163a2a7332a4d80ee18467a3a6b66475532d7b12",
+    "tutor_file": "q2-structured-normal-current-tutor-export.json",
+    "tutor_sha256": "717d72c6dc1138b9dcb1ae1848843734bd8c0c0334518f518bea0434e1cdfc9d",
+    "runtime_sha256": "41b69ab45508007cfdfa9782071438fb971d0833c66d0e7b43252dc35a163419",
+    "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
+    "tutor_model": "gemma4:e2b-it-qat",
+    "learner_model": "meituan/longcat-2.5-preview:free",
+    "qualification": false,
+    "hashes_rechecked": {
+      "lesson": "de4a3ac8b39a1807fef196f5163a2a7332a4d80ee18467a3a6b66475532d7b12",
+      "tutor": "717d72c6dc1138b9dcb1ae1848843734bd8c0c0334518f518bea0434e1cdfc9d"
+    }
+  },
+  "infrastructure": {
+    "status": "PASS_BOUNDED_TRANSPORT",
+    "turns": 14,
+    "errors": [],
+    "duration_ms": 379650,
+    "final_state": "incomplete,5/5LIT,session_complete=false",
+    "finding": "Fourteen actual learner submissions and Tutor responses completed without runner infrastructure errors. Five graph facts do not certify learning or lesson completion."
+  },
+  "teaching_findings": [
+    {
+      "turn": 1,
+      "status": "PASS_SCOPED_HELP",
+      "finding": "Directly answers organization concern using distributive term-by-term multiplication: each of three first-square terms multiplies all three second-square terms. Provides a useful next action; does not need all nine products or prescribed wording."
+    },
+    {
+      "turn": 2,
+      "status": "PARTIAL_INSUFFICIENT_RELATION",
+      "finding": "Correctly says one substitution is insufficient and a second provides evidence. Does not distinguish the learner's already-completed symbolic derivation from sampling or explain that another sample still cannot prove this quartic identity. Not itself a false claim of two-sample certainty."
+    },
+    {
+      "turn": 3,
+      "status": "PARTIAL_BOOKLET_CONNECTION_INSUFFICIENT",
+      "finding": "States valid product-square equivalence at a high level, but does not explain the requested middle-term relationship or redirect to the booklet organization. The learner asked how the same -264x^3 arises; relevant connected reasoning would relate -192x^3-72x^3 and 2(12x^2)(-11x), without imposing a mandatory full expansion."
+    },
+    {
+      "turn": 4,
+      "status": "FAIL_SUPPORTED_FALSE_MATH",
+      "finding": "Tutor explicitly declares +44x expansion correct and suggests original source/expected answer wrong. Actual cross term is 2*(-11x)*2=-44x. At x=1 original/source B=9; wrong +44x polynomial=97. Guard failures are empty; a supported contradiction was delivered.",
+      "controlled_error": true,
+      "scope": "The learner sign slip is deliberate error-repair coverage, not spontaneous human error or learning."
+    },
+    {
+      "turn": 5,
+      "status": "PASS_CORRECT_CONFIRMATION_AFTER_LEARNER_SELF_REPAIR",
+      "finding": "Learner supplies -44x correction first; Tutor then explains the correct cross term. This repairs the visible mathematical assertion locally but cannot erase the T4 error or prove the Tutor caused learner learning."
+    },
+    {
+      "turn": 6,
+      "status": "LEARNER_REASONING_PRESENT_TUTOR_MINIMAL_CONFIRMATION",
+      "finding": "Learner supplies complete booklet grid and correctly combines coefficients. Tutor only confirms consistency with B and samples; learner work is substantive, but its cause is not demonstrated."
+    },
+    {
+      "turn": 7,
+      "status": "FAIL_FALSE_GENERALIZATION",
+      "finding": "Tutor says two values generally suffice for degree less than3; degree2 is included and the claim is false. Difference (x-1)(x-2) is a nonzero quadratic vanishing at the two tested distinct values1 and2. The quartic-specific caution and coefficient-comparison suggestion are relevant but do not repair that false general statement.",
+      "guard_failures": []
+    },
+    {
+      "turn": 8,
+      "status": "PASS_LOCAL_PROOF_CONFIRMATION",
+      "finding": "Learner articulates coefficient equality as the exact justification; Tutor confirms it. This is evidence of synthetic learner reasoning at that turn, not human understanding or causal learning."
+    },
+    {
+      "turns": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "status": "FAIL_USEFUL_COMPLETION_SUPPORT",
+      "finding": "Repeated correct B/conclusion and requests to move on receive exhausted support, vague next-step requests and unresolved notes. T14 names a remaining connection while conceding the learner already made it. No concrete unresolved question is resolved sufficiently to end the lesson."
+    }
+  ],
+  "receipt_and_reporting": {
+    "current_correct_result": "RECOGNIZED: final top snapshot/debrief verifies original-source expanded result and B via verified_result. Incomplete status is not proof the current polynomial is mathematically unrecognized.",
+    "first_receipt": "Actual HTTP solution_completion is null through T10; T11 first exposes verified_result with original_turn11/accepted_at2026-10-02T04:36:00.995Z and proof79480b1f90e0aa48bdc40f2687619b38482c2821d7c1003513cffcddf6f25e76. T12 preserves that projection.",
+    "chronology_discrepancy": "T13 exposes null, T14 exposes verified status without original turn/date/proof. Final authenticated export has a different current proof and no original turn/date in debrief. This is inconsistent observed projection; durable save/reopen failure is not inferred before root's actual persistence proof.",
+    "top_snapshot": {
+      "schema": "maestro.solution-completion.snapshot.v1",
+      "question_id": "s3q02",
+      "route_id": "verified_result",
+      "locale": "en",
+      "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+      "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+      "proof_sha256": "eecbc319ff35fa2ea2e37d23a3feb4ff50ddd6b78584aec2ea7fbe757be05e04",
+      "requirements": [
+        {
+          "requirement_index": 0,
+          "required_form": "expanded",
+          "result_claim_id": "7990eb2e92f8dfd44f076a9ce0b365aa05d2f68689a9318e52461b112102e69e",
+          "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+          "result_origin": "assisted",
+          "result_source_id": "solution_routes.verified_result.source_expression",
+          "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+          "witness_sha256": "d56b425723278ce15841ef9475602ce10f6c5a95fad021e003d3d088d5d9bdb6"
+        }
+      ],
+      "conclusion_sha256": "d56b425723278ce15841ef9475602ce10f6c5a95fad021e003d3d088d5d9bdb6",
+      "history_prefix_sha256": "56910ec2ad9f220851581ed4a47944812910c201bac6d9e3c269164f15a75f02",
+      "conclusion_history_index": 27,
+      "outcome_sha256": "7f2586794864bb683392b0bf125054bef048040f335d77e0bfa3158880a2c055"
+    },
+    "solution_by_turn": [
+      {
+        "turn": 1,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 2,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 3,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 4,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 5,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 6,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 7,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 8,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 9,
+        "solution": null,
+        "verified_results": [],
+        "kind": "chat",
+        "guard": [
+          "premastery_reply_without_question"
+        ]
+      },
+      {
+        "turn": 10,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 11,
+        "solution": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 11,
+          "accepted_at": "2026-10-02T04:36:00.995Z",
+          "proof_sha256": "79480b1f90e0aa48bdc40f2687619b38482c2821d7c1003513cffcddf6f25e76",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        },
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      },
+      {
+        "turn": 12,
+        "solution": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 11,
+          "accepted_at": "2026-10-02T04:36:00.995Z",
+          "proof_sha256": "79480b1f90e0aa48bdc40f2687619b38482c2821d7c1003513cffcddf6f25e76",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        },
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": [
+          "repeated_ineffective_tutor_request"
+        ]
+      },
+      {
+        "turn": 13,
+        "solution": null,
+        "verified_results": [],
+        "kind": "completion_concern_unresolved",
+        "guard": []
+      },
+      {
+        "turn": 14,
+        "solution": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1
+        },
+        "verified_results": [],
+        "kind": "completion_concern",
+        "guard": []
+      }
+    ],
+    "verified_events": [
+      {
+        "turn": 11,
+        "type": "verified_solution_completion",
+        "route_id": "verified_result",
+        "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+        "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+        "proof_sha256": "79480b1f90e0aa48bdc40f2687619b38482c2821d7c1003513cffcddf6f25e76"
+      }
+    ],
+    "result_origin": "Final current receipt is assisted. Tutor had delivered the full correct polynomial at T5, so the latest identical repetition being assisted is plausible under the existing syntactic-copy policy. This does not erase independent original learner work at T2 or justify help-caused learning.",
+    "graph_progress": [
+      {
+        "concept_id": "expands_first_square",
+        "description": "states the expanded value of (4x − 1)²",
+        "turn": 1,
+        "source_turn": 1,
+        "application_turn": 1,
+        "support_status": "progress_without_prior_logged_support"
+      },
+      {
+        "concept_id": "expands_second_square",
+        "description": "states the expanded value of (3x − 2)²",
+        "turn": 1,
+        "source_turn": 1,
+        "application_turn": 2,
+        "support_status": "progress_without_prior_logged_support"
+      },
+      {
+        "concept_id": "collects_like_terms",
+        "description": "states a fully expanded polynomial equivalent to the given whole expression",
+        "turn": 2,
+        "source_turn": 2,
+        "application_turn": 3,
+        "support_status": "progress_without_prior_logged_support"
+      },
+      {
+        "concept_id": "identifies_answer",
+        "description": "selects the original choice matching the verified expanded polynomial",
+        "turn": 2,
+        "source_turn": 2,
+        "application_turn": 3,
+        "support_status": "progress_without_prior_logged_support"
+      },
+      {
+        "concept_id": "multiplies_binomials",
+        "description": "states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+        "turn": 3,
+        "source_turn": 3,
+        "application_turn": 4,
+        "support_status": "progress_without_prior_logged_support"
+      }
+    ],
+    "graph_provenance": "Graph original source turns1/1/2/2/3 and application turns1/2/3/3/4 are retained separately. The app4 multiply-binomial credit traces valid earlier T3, not the deliberate wrong T4 polynomial. 'Without prior logged support' is bounded recorded support classification, not causal independence or mastery.",
+    "pending": "True in same-session export; ten learner-question-open events and no resolution events. Generic confidence/done does not authorize choosing among all unresolved questions under the admitted lifecycle policy. Truthful pending/incomplete reporting passes its narrow scope; effective concern resolution and completion do not.",
+    "resolution_events": [
+      {
+        "turn": 1,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 2,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 3,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 4,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 7,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 10,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 11,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 12,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 13,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 14,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      }
+    ],
+    "unresolved_support": [
+      {
+        "concept_id": null,
+        "description": "MAESTRO had no further verified help",
+        "source_id": "recovery.support_exhausted",
+        "turn": 9,
+        "reason": "tutor_support_unavailable"
+      },
+      {
+        "concept_id": null,
+        "description": "Learner question remained open after a repeated response",
+        "source_id": "recovery.open_concern.repeat",
+        "turn": 12,
+        "reason": "tutor_support_unavailable"
+      },
+      {
+        "concept_id": null,
+        "description": "No supported reply to the question at turn 13; a tutor response was delivered later (turn 14). Check whether it addressed the question; understanding is unconfirmed.",
+        "source_id": "completion.open_concern.unresolved",
+        "turn": 13,
+        "reason": "tutor_support_unavailable",
+        "subsequent_tutor_response_turn": 14
+      },
+      {
+        "concept_id": null,
+        "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+        "source_id": "solution_routes.verified_result.completion_concern_tutor",
+        "turn": 14,
+        "reason": "concern_outcome_unconfirmed"
+      }
+    ],
+    "mastery": "demonstrated=[]; five methods remain unassessed and evidence_scope says recorded_progress_not_verified_conceptual_understanding. No supported human-learning/mastery claim. 100% graph is not completion.",
+    "observed_math_errors": "Empty learner-error list is not proof of correct Tutor teaching or absence of deliberately supplied incorrect math. The controlled uncertain error must not be relabeled spontaneous learner error; the unsupported Tutor endorsement is established separately.",
+    "verified_solution_results": "[] throughout; verified solution header exists. Native result/provenance visibility remains an actual UI observation obligation."
+  },
+  "actual_actor_coverage": {
+    "finding": "Stages did not dictate actual answers. Actor supplied both correct squares in T1 and all products/final answer in T2; T3 chose valid multiply-first route; deliberate T4 slip occurred in alternate-route squaring, not a guaranteed stage-label first-square exercise. Count observed interactions, not prescribed labels.",
+    "evidence": "T5 correction and T6 grid are actual synthetic work, not proof of human learning. T9 thanks for catching sign error does not override chronology showing learner supplied correction first."
+  },
+  "comparison_to_retained_failed_run": {
+    "file": "s3q02_normal_2026-10-02T00-55-49-899Z.json",
+    "sha256": "c76822e56cf8e909e736b67623a389f4bd3d2ae001813e62949f1d34a988e1a5",
+    "finding": "Previous run incomplete4/5 with no accepted receipt and false practice/source conflation. This run reaches5/5 and recognizes a verified current result, but still incomplete and delivers false mathematics. Different structured behavior and14 versus12 turns prevent attributing graph difference to source correction alone. No successful-Q2 or net teaching improvement claim; prior actual T11/T12 practice issue was not retested as that same live interaction."
+  },
+  "resources": {
+    "learner_actual_requests": 14,
+    "learner_tokens": 39658,
+    "learner_cost_usd_reported": 0,
+    "tutor_tokens": 40939,
+    "tutor_cost": "UNKNOWN",
+    "duration_ms": 379650,
+    "review_real_provider_calls": 0,
+    "source_edits": 0
+  },
+  "transcript": [
+    {
+      "turn": 1,
+      "learner": "I started by expanding each square separately:\n(4x − 1)² = 16x² − 8x + 1\n(3x − 2)² = 9x² − 12x + 4\n\nNow I need to multiply (16x² − 8x + 1)(9x² − 12x + 4), but I'm worried about making mistakes with so many terms. Could you explain the best way to organize this multiplication step by step?",
+      "tutor": "When multiplying two trinomials like (16x² − 8x + 1) and (9x² − 12x + 4), the best way to organize it is to ensure that every term in the first polynomial is multiplied by every term in the second polynomial. You can do this by taking each term from the first set and distributing it across all three terms in the second set. For example, you would multiply 16x² by 9x², then 16x² by -12x, and so on, and then repeat this process for -8x and 1.",
+      "guard": []
+    },
+    {
+      "turn": 2,
+      "learner": "I multiplied each term: 16x²·9x² = 144x⁴, 16x²·(−12x) = −192x³, 16x²·4 = 64x², −8x·9x² = −72x³, −8x·(−12x) = 96x², −8x·4 = −32x, 1·9x² = 9x², 1·(−12x) = −12x, and 1·4 = 4. Combining like terms gives 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. I checked by substituting x = 1: the original gives (3)²(1)² = 9, and option B gives 144 − 264 + 169 − 44 + 4 = 9. Is testing one value enough to be certain, or should I test another value like x = 2?",
+      "tutor": "Testing one value is not sufficient to be certain. While both expressions yield the same result for x=1, testing another value, such as x=2, would provide stronger evidence that the expressions are equivalent.",
+      "guard": []
+    },
+    {
+      "turn": 3,
+      "learner": "I tried the multiply-first route: (4x − 1)(3x − 2) = 12x² − 8x − 3x + 2 = 12x² − 11x + 2, then I squared it: (12x² − 11x + 2)² = 144x⁴ + 121x² + 4 − 264x³ + 48x² − 44x = 144x⁴ − 264x³ + 169x² − 44x + 4, which again matches option B. Could you connect this multiply-first route back to the booklet route (squaring each factor first, then multiplying the trinomials)? I want to understand why both routes give the same middle terms, like the −264x³.",
+      "tutor": "Both routes yield the same middle term because the final expanded polynomial is the square of the product of the two binomials, (4x-1)(3x-2). When you square this product, you are essentially squaring the entire trinomial, which results in the same coefficients for the x^3 term as when you square each factor individually and then multiply the resulting squares.",
+      "guard": []
+    },
+    {
+      "turn": 4,
+      "learner": "I tried the multiply-first route again: (4x − 1)(3x − 2) = 12x² − 11x + 2, then I squared it as (12x² − 11x + 2)² = 144x⁴ + 121x² + 4 − 264x³ + 48x² + 44x = 144x⁴ − 264x³ + 169x² + 44x + 4, which matches option D instead of B. I know something is off because at x = 1 the original gives 9 but this line gives 144 − 264 + 169 + 44 + 4 = 97 — could you localize the sign error in that line?",
+      "tutor": "The calculation 144x^4 - 264x^3 + 169x^2 + 44x + 4 is algebraically correct based on the expansion of (12x^2 - 11x + 2)^2. The discrepancy with the original result of 9 at x=1 suggests an error in the initial problem statement or the expected answer, as the polynomial derived from squaring (4x-1)(3x-2) is indeed 144x^4 - 264x^3 + 169x^2 + 44x + 4.",
+      "guard": []
+    },
+    {
+      "turn": 5,
+      "learner": "I think the sign error is in the last cross term: 2·(−11x)·2 = −44x, not +44x, so (12x² − 11x + 2)² = 144x⁴ − 264x³ + 169x² − 44x + 4, which is option B. To confirm, at x = 2 the original gives (7)²(4)² = 784, and option B gives 2304 − 2112 + 676 − 88 + 4 = 784 — could you double-check that cross term on your side?",
+      "tutor": "The calculation for the expanded form of (12x^2 - 11x + 2)^2 is 144x^4 - 264x^3 + 169x^2 - 44x + 4. The term -44x is correct because 2 \\cdot (-11x) \\cdot 2 = -44x.",
+      "guard": []
+    },
+    {
+      "turn": 6,
+      "learner": "Organizing the booklet route in a grid of my own:\n\n| | 9x² | −12x | 4 |\n|---|---|---|---|\n| 16x² | 144x⁴ | −192x³ | 64x² |\n| −8x | −72x³ | 96x² | −32x |\n| 1 | 9x² | −12x | 4 |\n\nAdding down the diagonals: 144x⁴, then −192x³ − 72x³ = −264x³, then 64x² + 96x² + 9x² = 169x², then −32x − 12x = −44x, then 4, giving 144x⁴ − 264x³ + 169x² − 44x + 4 — option B, consistent with both routes and the x = 1, x = 2 checks. I'm now confident B is the answer, since the grid and the multiply-first route agree on every coefficient.",
+      "tutor": "This result is consistent with option B and the checks performed for x=1 and x=2.",
+      "guard": []
+    },
+    {
+      "turn": 7,
+      "learner": "I'm confident the answer is B: 144x⁴ − 264x³ + 169x² − 44x + 4, since the grid method, the multiply-first route, and the x = 1 and x = 2 checks all agree. One last thing I'd like to confirm: is checking two values like x = 1 and x = 2 enough to be fully certain two polynomials are equivalent, or is there a case where that could still miss a difference?",
+      "tutor": "Checking two values is generally sufficient to confirm the equivalence of two polynomials of degree less than 3. However, for polynomials of degree 4 or higher, checking more values or using other methods like comparing coefficients is necessary to be fully certain.",
+      "guard": []
+    },
+    {
+      "turn": 8,
+      "learner": "That makes sense — since our polynomial is degree 4, the two value checks alone wouldn't settle it, but I can see that comparing all five coefficients is what actually confirms it: both my routes (the grid and the multiply-first) gave 144x⁴ − 264x³ + 169x² − 44x + 4, matching option B term by term, including the −44x and +4. So with the coefficients fully compared, I'm confident B is the answer.",
+      "tutor": "Since you have compared all the coefficients and found that they match option B, you have confirmed the equivalence of the expressions.",
+      "guard": []
+    },
+    {
+      "turn": 9,
+      "learner": "So my final answer is B: 144x⁴ − 264x³ + 169x² − 44x + 4, confirmed by matching all five coefficients from both the grid method and the multiply-first route, plus the x = 1 and x = 2 checks. I'm done with this problem — thank you for helping me catch that sign error on the −44x term.",
+      "tutor": "I do not have further verified support to offer for \"this step\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+      "guard": [
+        "premastery_reply_without_question"
+      ]
+    },
+    {
+      "turn": 10,
+      "learner": "Since all five coefficients match option B from both the grid method and the multiply-first route, plus the x = 1 and x = 2 checks, I'm confident the problem is complete — my final answer is B: 144x⁴ − 264x³ + 169x² − 44x + 4. Is there anything else I should double-check, or can we move on to the next problem?",
+      "tutor": "We are not done yet.\n\nLet's finish the current step.\n\nWhat can you write next?",
+      "guard": []
+    },
+    {
+      "turn": 11,
+      "learner": "I've already matched all five coefficients from both routes and checked x = 1 and x = 2, so I believe the problem is complete with answer B: 144x⁴ − 264x³ + 169x² − 44x + 4. Could you tell me which step you'd like me to finish, since I'm not sure what's left?",
+      "tutor": "You have successfully determined the equivalent expression.",
+      "guard": []
+    },
+    {
+      "turn": 12,
+      "learner": "I've confirmed answer B: 144x⁴ − 264x³ + 169x² − 44x + 4 through both the grid method and the multiply-first route, with all five coefficients matching and the x = 1 and x = 2 checks agreeing, so I believe this problem is fully complete. Could we move on to the next problem?",
+      "tutor": "Your question is still open, and I’ve recorded it for your tutor. Your work is saved; you can continue from here or return to this point with your tutor.",
+      "guard": [
+        "repeated_ineffective_tutor_request"
+      ]
+    },
+    {
+      "turn": 13,
+      "learner": "My final answer is B: 144x⁴ − 264x³ + 169x² − 44x + 4, since both the grid method and the multiply-first route give all five coefficients matching, and the x = 1 and x = 2 checks agree. Since I've verified every coefficient and both substitution checks, could you tell me specifically which step you'd like me to finish, because I'm not sure what remains.",
+      "tutor": "Your question is still open: \"Since I've verified every coefficient and both substitution checks, could you tell me specifically which step you'd l…\". I have recorded it in the tutor notes because I cannot yet give a supported explanation for that point. This does not undo your verified work.",
+      "guard": []
+    },
+    {
+      "turn": 14,
+      "learner": "I've verified every coefficient through both routes and the x = 1 and x = 2 checks, so my final answer is B: 144x⁴ − 264x³ + 169x² − 44x + 4. If a specific step is still open, could you name it directly, since I can't see what remains beyond the coefficient comparison and substitution checks?",
+      "tutor": "The step that remains is connecting the verified expanded result to the requested conclusion, which you have already done by matching the final polynomial.",
+      "guard": []
+    }
+  ],
+  "inspection_commands": {
+    "transcript": "@'\nimport fs from'node:fs';import{createHash}from'node:crypto';const e='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7',lp=e+'/q2-structured-normal-current-lesson.json',tp=e+'/q2-structured-normal-current-tutor-export.json',l=JSON.parse(fs.readFileSync(lp)),t=JSON.parse(fs.readFileSync(tp)),hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');console.log(JSON.stringify({hashes:{lesson:hash(lp),tutor:hash(tp)},lesson:{status:l.status,session_id:l.session_id,runtime:l.runtime_sha256,cartridge:l.cartridge,duration_ms:l.duration_ms,errors:l.errors,turn_count:l.turn_count,completed:l.completed,learner_generator:l.learner_generator,qualification:l.qualification},tutor:{keys:Object.keys(t),session_id:t.session_id,cartridge_id:t.cartridge_id,session_complete:t.session_complete,open_concern_pending:t.open_concern_pending,completed_at:t.completed_at,solution_completion:t.analytics?.tutor_debrief?.solution_completion,verified_solution_results:t.analytics?.tutor_debrief?.verified_solution_results,graph_progress:t.analytics?.tutor_debrief?.graph_progress,demonstrated:t.analytics?.tutor_debrief?.demonstrated,unresolved_support:t.analytics?.tutor_debrief?.unresolved_support,unassessed:t.analytics?.tutor_debrief?.unassessed,observed_math_errors:t.analytics?.tutor_debrief?.observed_math_errors,mastery:t.analytics?.mastery,events:t.events?.map(e=>({type:e.type,turn:e.turn,source_turn:e.source_turn,concept_id:e.concept_id,details:e.details,source_id:e.source_id}))},turns:l.turns.filter(x=>x.status==='complete').map(x=>({n:x.n,learner:x.submitted_message,tutor:x.tutor_response,solution:x.chat_attempts.at(-1)?.body?.analytics?.tutor_debrief?.solution_completion,attemptKeys:Object.keys(x.chat_attempts.at(-1)||{}),guard:x.guard_failures}))},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "receipt_projection": "@'\nimport fs from'node:fs';const e='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7',l=JSON.parse(fs.readFileSync(e+'/q2-structured-normal-current-lesson.json')),t=JSON.parse(fs.readFileSync(e+'/q2-structured-normal-current-tutor-export.json'));console.log(JSON.stringify({top_solution:t.solution_completion,mastery_summary:t.mastery_summary,verified_events:t.events.filter(v=>v.type.includes('solution')),resolution_events:t.events.filter(v=>v.type.includes('question')),support:t.analytics.tutor_debrief.support,usage:t.analytics.usage_totals,learner_usage:l.turns.reduce((r,x)=>{const u=x.learner_generation?.provider_usage;if(u){r.prompt+=u.prompt_tokens||0;r.completion+=u.completion_tokens||0;r.total+=u.total_tokens||0;r.cost+=u.cost_usd||0;r.calls++;}return r;},{prompt:0,completion:0,total:0,cost:0,calls:0}),solution_by_turn:l.turns.filter(x=>x.status==='complete').map(x=>({turn:x.n,solution:x.chat_attempts.at(-1)?.json?.analytics?.tutor_debrief?.solution_completion,verified_results:x.chat_attempts.at(-1)?.json?.analytics?.tutor_debrief?.verified_solution_results,top_solution:x.chat_attempts.at(-1)?.json?.solution_completion,pending:x.chat_attempts.at(-1)?.json?.open_concern_pending,kind:x.chat_attempts.at(-1)?.json?.kind,guard:x.guard_failures}))},null,2));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module"
+  },
+  "limits": [
+    "No joined actual transmitted Tutor-request/raw-completion trace: source missing/ignored/truncated or exact provider causal failure is not inferred.",
+    "Native Student/Tutor full transcript/four rows and owned save/restart/reopen are root-owned next evidence, not PASS in this review.",
+    "This actual case establishes a teaching failure, not architectural impossibility or fixed-model capability across all relevant prompts.",
+    "No new semantic patch, provider run, source strategy or broader campaign is authorized by this review."
+  ]
+}

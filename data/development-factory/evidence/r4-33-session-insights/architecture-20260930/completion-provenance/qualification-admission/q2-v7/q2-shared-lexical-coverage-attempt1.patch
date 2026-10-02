@@ -1,0 +1,56 @@
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\attempt1-algebraic-before.tmp" b/lib/algebraic-equivalence.js
+index 2f0a7dd..73a2868 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\attempt1-algebraic-before.tmp"
++++ b/lib/algebraic-equivalence.js
+@@ -156,6 +156,25 @@ export function normalizeSpokenOperators(text) {
+     .replace(/(?<!\p{L})(?:cubed|au\s+cube)(?!\p{L})/gu, '^3');
+ }
+ 
++/** Classify whether a complete remainder is safe to treat as prose framing. */
++export function classifyMathematicalCoverage(raw, variables = []) {
++  const text = normalize(normalizeSpokenOperators(String(raw ?? '').toLowerCase()));
++  const declared = new Set(variables.map(variable => normalize(String(variable))));
++  let mathematical = false;
++  for (const match of text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d*)?|\.\d+|[\s\S]/gu)) {
++    const token = match[0];
++    if (/^\s+$/u.test(token)) continue;
++    if (/^\d/u.test(token) || /^\.\d/u.test(token)) { mathematical = true; continue; }
++    if (/^[\p{L}_][\p{L}\p{N}_]*$/u.test(token)) {
++      if (declared.has(normalize(token))) mathematical = true;
++      continue;
++    }
++    if ('+-*/^()'.includes(token)) { mathematical = true; continue; }
++    return { kind: 'ambiguous', token };
++  }
++  return { kind: mathematical ? 'mathematical' : 'prose' };
++}
++
+ // Keep each complete mathematical span: prose may surround an assertion, but an
+ // operator or an unknown mathematical variable must never truncate it to a
+ // correct prefix. Only whole-word identifiers are recognized, not letters in prose.
+
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\attempt1-assessor-before.tmp" b/lib/learner-math-assessment.js
+index b29b847..b8b3da0 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\attempt1-assessor-before.tmp"
++++ b/lib/learner-math-assessment.js
+@@ -1,5 +1,5 @@
+ import { createHash } from 'node:crypto';
+-import { evaluateMathExpression, expressionHasRequiredFormClaim, normalizeSpokenOperators } from './algebraic-equivalence.js';
++import { classifyMathematicalCoverage, evaluateMathExpression, expressionHasRequiredFormClaim } from './algebraic-equivalence.js';
+ 
+ const SAMPLES = [0, 1, -1, 2, 3, -2, 5, 7];
+ const sha = value => createHash('sha256').update(String(value)).digest('hex');
+@@ -178,11 +178,8 @@ function payload(text,base,variables) {
+   const rest=body.slice(a);
+   const boundary=rest.match(/\s+(?:the\s+cross[- ]terms?|for\s+(?:the\s+)?(?:[a-z](?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\s+)?(?:term|coefficient)|pour\s+le\s+terme)|\s+(?:which\s+(?:matches|is)|and\s+(?:it\s+)?matches|so\s+|but\s+|here|ici)\b/iu);
+   if(boundary) {
+-    const remainder=normalizeSpokenOperators(norm(rest.slice(boundary.index)));
+-    const identifiers=[...remainder.matchAll(/[\p{L}_][\p{L}\p{N}_]*/gu)].map(match=>match[0].toLowerCase());
+-    const declaredVariable=identifiers.some(identifier=>variables.some(variable=>norm(variable).toLowerCase()===identifier));
+-    const mathematicalSyntax=/\d|[=+\-*/^√!()]|[\[\]{}]/u.test(remainder);
+-    if(!declaredVariable&&!mathematicalSyntax) b=a+boundary.index;
++    const coverage=classifyMathematicalCoverage(rest.slice(boundary.index),variables);
++    if(coverage.kind==='prose') b=a+boundary.index;
+   }
+   while(b>a && /\s/u.test(body[b-1])) b--;
+   return {text:body.slice(a,b),start:base+a,end:base+b};

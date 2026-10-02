@@ -1,0 +1,34 @@
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\attempt2-algebraic-equivalence.js.before.tmp" b/lib/algebraic-equivalence.js
+index 73a2868..22c6a56 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\attempt2-algebraic-equivalence.js.before.tmp"
++++ b/lib/algebraic-equivalence.js
+@@ -157,8 +157,7 @@ export function normalizeSpokenOperators(text) {
+ }
+ 
+ /** Classify whether a complete remainder is safe to treat as prose framing. */
+-export function classifyMathematicalCoverage(raw, variables = []) {
+-  const text = normalize(normalizeSpokenOperators(String(raw ?? '').toLowerCase()));
++function classifyCoverageView(text, variables) {
+   const declared = new Set(variables.map(variable => normalize(String(variable))));
+   let mathematical = false;
+   for (const match of text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d*)?|\.\d+|[\s\S]/gu)) {
+@@ -175,6 +174,19 @@ export function classifyMathematicalCoverage(raw, variables = []) {
+   return { kind: mathematical ? 'mathematical' : 'prose' };
+ }
+ 
++export function classifyMathematicalCoverage(raw, variables = []) {
++  const source = String(raw ?? '').toLowerCase();
++  const spoken = normalizeSpokenOperators(source);
++  const rawCoverage = classifyCoverageView(spoken, variables);
++  const normalizedCoverage = classifyCoverageView(normalize(spoken), variables);
++  if (rawCoverage.kind === 'ambiguous') return rawCoverage;
++  if (normalizedCoverage.kind === 'ambiguous') return normalizedCoverage;
++  if (rawCoverage.kind === 'mathematical' || normalizedCoverage.kind === 'mathematical') {
++    return { kind: 'mathematical' };
++  }
++  return { kind: 'prose' };
++}
++
+ // Keep each complete mathematical span: prose may surround an assertion, but an
+ // operator or an unknown mathematical variable must never truncate it to a
+ // correct prefix. Only whole-word identifiers are recognized, not letters in prose.

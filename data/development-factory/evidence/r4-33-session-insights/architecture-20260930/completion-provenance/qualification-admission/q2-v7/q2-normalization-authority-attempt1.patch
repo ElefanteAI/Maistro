@@ -1,0 +1,316 @@
+diff --git a/lib/algebraic-equivalence.js b/lib/algebraic-equivalence.js
+index 2f0a7dd..35fa39c 100644
+--- a/lib/algebraic-equivalence.js
++++ b/lib/algebraic-equivalence.js
+@@ -156,11 +156,8 @@ export function normalizeSpokenOperators(text) {
+     .replace(/(?<!\p{L})(?:cubed|au\s+cube)(?!\p{L})/gu, '^3');
+ }
+ 
+-// Keep each complete mathematical span: prose may surround an assertion, but an
+-// operator or an unknown mathematical variable must never truncate it to a
+-// correct prefix. Only whole-word identifiers are recognized, not letters in prose.
+-function mathStatements(message, variables, { learnerCandidate = false, recognizedIdentifiers = [], locale = 'en' } = {}) {
+-  const text = normalizeSpokenOperators(String(message || '').toLowerCase()).replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/')
++export function normalizeMathEvidenceText(message, variables, locale = 'en') {
++  return normalizeSpokenOperators(String(message || '').toLowerCase()).replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/')
+     .replace(/\[/g, '(').replace(/\]/g, ')')
+     .replace(/≤/g, '<=').replace(/≥/g, '>=')
+     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, digits => `^${[...digits].map(d => SUPERSCRIPTS[d]).join('')}`)
+@@ -174,6 +171,42 @@ function mathStatements(message, variables, { learnerCandidate = false, recogniz
+     // This shared view also supplies provenance and disclosure checks.
+     .replace(/(?<![\p{L}_])([a-z])(\d+)(?![\p{L}\p{N}_])/gu, (whole, variable, exponent) =>
+       variables.includes(variable) && !variables.includes(whole) ? `${variable}^${exponent}` : whole);
++}
++
++/** Classify whether a complete remainder is safe to treat as prose framing. */
++function classifyCoverageView(text, variables) {
++  const declared = new Set(variables.map(variable => normalize(String(variable))));
++  let mathematical = false;
++  for (const match of text.matchAll(/\s+|[\p{L}_][\p{L}\p{N}_]*|\d+(?:\.\d*)?|\.\d+|[\s\S]/gu)) {
++    const token = match[0];
++    if (/^\s+$/u.test(token)) continue;
++    if (/\p{N}/u.test(token)) { mathematical = true; continue; }
++    if (/^[\p{L}_][\p{L}\p{N}_]*$/u.test(token)) {
++      if (declared.has(normalize(token))) mathematical = true;
++      continue;
++    }
++    if ('+-*/^()'.includes(token)) { mathematical = true; continue; }
++    return { kind: 'ambiguous', token };
++  }
++  return { kind: mathematical ? 'mathematical' : 'prose' };
++}
++
++export function classifyMathematicalCoverage(raw, variables = [], locale = 'en') {
++  const rawCoverage = classifyCoverageView(String(raw ?? '').toLowerCase(), variables);
++  const normalizedCoverage = classifyCoverageView(normalizeMathEvidenceText(raw, variables, locale), variables);
++  if (rawCoverage.kind === 'ambiguous') return rawCoverage;
++  if (normalizedCoverage.kind === 'ambiguous') return normalizedCoverage;
++  if (rawCoverage.kind === 'mathematical' || normalizedCoverage.kind === 'mathematical') {
++    return { kind: 'mathematical' };
++  }
++  return { kind: 'prose' };
++}
++
++// Keep each complete mathematical span: prose may surround an assertion, but an
++// operator or an unknown mathematical variable must never truncate it to a
++// correct prefix. Only whole-word identifiers are recognized, not letters in prose.
++function mathStatements(message, variables, { learnerCandidate = false, recognizedIdentifiers = [], locale = 'en' } = {}) {
++  const text = normalizeMathEvidenceText(message, variables, locale);
+   const statements = [];
+   // A subsequent question must not erase an earlier assertion (the same parser
+   // is used to detect tutor disclosure). Decimal points are not sentence breaks.
+diff --git a/lib/learner-math-assessment.js b/lib/learner-math-assessment.js
+index 286a552..b8b3da0 100644
+--- a/lib/learner-math-assessment.js
++++ b/lib/learner-math-assessment.js
+@@ -1,5 +1,5 @@
+ import { createHash } from 'node:crypto';
+-import { evaluateMathExpression, expressionHasRequiredFormClaim } from './algebraic-equivalence.js';
++import { classifyMathematicalCoverage, evaluateMathExpression, expressionHasRequiredFormClaim } from './algebraic-equivalence.js';
+ 
+ const SAMPLES = [0, 1, -1, 2, 3, -2, 5, 7];
+ const sha = value => createHash('sha256').update(String(value)).digest('hex');
+@@ -9,7 +9,11 @@ function freeze(value) {
+ }
+ function norm(value) {
+   const sup = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9' };
+-  return String(value).toLowerCase().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu, s => '^' + [...s].map(c => sup[c]).join(''))
++  return String(value).toLowerCase()
++    .replace(/(?<![a-z_])([a-z])\s+to\s+the\s+(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|\d+(?:st|nd|rd|th))\s+power\b/giu, (_,v,n)=>`${v}^${({first:1,second:2,third:3,fourth:4,fifth:5,sixth:6,seventh:7,eighth:8,ninth:9,tenth:10})[n]||n.replace(/\D+$/u,'')}`)
++    .replace(/(?<![a-z_])([a-z])\s+(?:squared|square)\b/giu,'$1^2').replace(/(?<![a-z_])([a-z])\s+(?:cubed|cube)\b/giu,'$1^3')
++    .replace(/\bplus\b/giu,'+').replace(/\bminus\b/giu,'-').replace(/\b(?:multiplied\s+by|times)\b/giu,'*').replace(/\bdivided\s+by\b/giu,'/')
++    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu, s => '^' + [...s].map(c => sup[c]).join(''))
+     .replace(/[−–—]/gu, '-').replace(/[×·]/gu, '*').replace(/÷/gu, '/')
+     .replace(/[\[{]/gu, '(').replace(/[\]}]/gu, ')').replace(/(\d),(\d)/gu, '$1.$2');
+ }
+@@ -173,7 +177,10 @@ function payload(text,base,variables) {
+   // Only explicit prose framing can terminate a payload; arbitrary tails cannot.
+   const rest=body.slice(a);
+   const boundary=rest.match(/\s+(?:the\s+cross[- ]terms?|for\s+(?:the\s+)?(?:[a-z](?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\s+)?(?:term|coefficient)|pour\s+le\s+terme)|\s+(?:which\s+(?:matches|is)|and\s+(?:it\s+)?matches|so\s+|but\s+|here|ici)\b/iu);
+-  if(boundary) b=a+boundary.index;
++  if(boundary) {
++    const coverage=classifyMathematicalCoverage(rest.slice(boundary.index),variables);
++    if(coverage.kind==='prose') b=a+boundary.index;
++  }
+   while(b>a && /\s/u.test(body[b-1])) b--;
+   return {text:body.slice(a,b),start:base+a,end:base+b};
+ }
+@@ -193,6 +200,47 @@ function copied(text,history) {
+   }
+   return Boolean(compact && history.some(item=>item?.role==='assistant' && syntax(item.content||'').includes(compact)));
+ }
++function assessmentText(raw,frame,span,variables=['x']){
++  let text=String(raw).slice(span.start,span.end);
++  const prefix=String(raw).slice(frame.start,span.start);
++  const lastWord=prefix.trimEnd().match(/([\p{L}_][\p{L}\p{N}_]*)$/u)?.[1]?.toLowerCase()||'';
++  if(/^(?:equals?|equal)$/u.test(lastWord)){
++    const relation=prefix.match(/\b(?:equals?|equal)\s*$/iu);
++    const left=relation&&payload(prefix.slice(0,relation.index),frame.start,variables);
++    if(!left||!polynomialReader(left.text,variables))return '';
++  } else if(lastWord&&!/^(?:is|are|was|were|be|namely|yielding|giving)$/u.test(lastWord)
++    && !/[:=]\s*$/u.test(prefix))return '';
++  const tail=String(raw).slice(span.end,frame.end);
++  if(text.endsWith(',')&&/^\s*(?:which|that|so|therefore|thus)\b/iu.test(tail)
++    && !/[0-9=+*/^√!(){}\[\]]/u.test(tail.replace(/^\s*(?:which|that|so|therefore|thus)\b/iu,'')))text=text.slice(0,-1);
++  return text;
++}
++
++function freezeDeep(value){if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.values(value).forEach(freezeDeep);Object.freeze(value);}return value;}
++
++function exactVerdict(expression,reference,variables,{role='adopted',ownership='unbound',provenance='independent',sourceOffsets=null,sourceId=null,sourceSha256=null,requiredForms=[]}={}){
++  const parsed=polynomialReader(expression,variables),expected=reference?polynomialReader(reference,variables):null;
++  const same=Boolean(parsed&&expected&&parsed.key===expected.key);
++  const different=Boolean(parsed&&expected&&!same);
++  const relation=!expected?'unknown':same?'equivalent':different?'different':'unknown';
++  const assessment=role==='adopted'&&['whole_result','relationship'].includes(ownership)
++    ? relation==='equivalent'?'validated':relation==='different'&&provenance==='independent'?'contradicted':'unknown'
++    : 'unknown';
++  return freezeDeep({schema:'maestro.exact-polynomial-verdict.v1',status:parsed?'supported':'unknown',
++    relation,assessment,
++    normalized_expression:parsed?norm(expression).replace(/\s+/gu,''):'',
++    polynomial_key:parsed?.key||null,
++    reference_expression:reference||null,
++    reference_key:expected?.key||null,
++    required_form:parsed?requiredForms.some(form=>expressionHasRequiredFormClaim(norm(expression),form)):false,
++    role,ownership,provenance,authored_source_id:sourceId,authored_source_sha256:sourceSha256,
++    source_offsets:sourceOffsets?{...sourceOffsets}:null});
++}
++
++/** One exact-rational verdict shared with Tutor guards for an explicitly bound pair. */
++export function evaluateExactPolynomialRelation(claim,reference,variables=['x'],metadata={}){
++  return exactVerdict(claim,reference,variables,metadata);
++}
+ function witness(expression,source,variables) {
+   for(let i=0;i<SAMPLES.length;i++) {
+     const values=Object.fromEntries(variables.map((v,j)=>[v,SAMPLES[(i+j)%SAMPLES.length]]));
+@@ -227,28 +275,39 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+     const parse=text=>polynomialReader(text,variables);
+     const source=parse(declaration.source_expression);
+     const operands=[];
+-    const addClaim=(frame,span,{ownership='unbound',assessment='unknown',syntax='unsupported',antecedents=[],declarationOwner=declaration,...other}={})=>{
+-      const provenance=copied(span.text||raw.slice(span.start,span.end),prior)?'tutor_supplied':'independent';
++    const addClaim=(frame,span,{ownership='unbound',assessment='unknown',syntax='unsupported',antecedents=[],declarationOwner=declaration,pair=null,...other}={})=>{
++      const selected=pair||selectPair(frame,span,parse(assessmentText(raw,frame,span,variables)),
++        ownership==='relationship'?other.reference_expression:null,
++        ownership==='relationship'?parse(other.reference_expression):null,declarationOwner,ownership);
++      const mathText=selected.mathText;
++      const provenance=selected.math_verdict.provenance;
++      const math_verdict=selected.math_verdict;
++      if(math_verdict.status!=='supported'){syntax='unsupported';assessment='unknown';}
++      else assessment=math_verdict.assessment;
+       const c=claimRecord(raw,turn,declarationOwner,frame,span,{role:roleOf(frame),provenance,ownership,syntax,assessment,...other,
++        math_verdict,
+         result_scope: ownership === 'whole_result' ? declaration.result_scope || null : null,
+         antecedent_claim_ids:antecedents.map(o=>o.claim.id)});
+       claims.push(c); return c;
+     };
+     // Select an immutable reference/claim pair before validation. Every
+     // assessment, witness and provenance field below derives from this pair.
+-    const selectPair=(span,parsedClaim,referenceExpression,parsedReference,declarationOwner)=>Object.freeze({
+-      span,parsedClaim,referenceExpression,parsedReference,declarationOwner,
+-    });
++    const selectPair=(frame,span,parsedClaim,referenceExpression,parsedReference,declarationOwner,ownership='unbound')=>{
++      const mathText=assessmentText(raw,frame,span,variables);
++      const provenance=copied(mathText,prior)?'tutor_supplied':'independent';
++      const bound=['whole_result','relationship'].includes(ownership);
++      const math_verdict=exactVerdict(mathText,bound?referenceExpression:null,variables,{role:roleOf(frame),ownership,provenance,
++        sourceOffsets:{start:span.start,end:span.end},sourceId:declarationOwner.source_id||declarationOwner.id,
++        sourceSha256:declarationOwner.source_sha256||null,requiredForms:declarationOwner.requirements||[]});
++      return Object.freeze({span,parsedClaim,referenceExpression,parsedReference,declarationOwner,ownership,mathText,math_verdict});
++    };
+     const assess=(frame,pair,owned,antecedents=[],component=false,ownershipOverride=null)=>{
+-      let assessment='unknown', w=null;
++      let w=null;
+       const {span,parsedClaim,parsedReference,referenceExpression,declarationOwner}=pair;
+-      const independent=!copied(span.text,prior);
+-      if(roleOf(frame)==='adopted' && owned && parsedClaim && parsedReference && !component) {
+-        if(equal(parsedClaim,parsedReference)) assessment='validated';
+-        else if(independent && (w=witness(span.text,referenceExpression,variables))) assessment='contradicted';
+-      }
+-      return addClaim(frame,span,{declarationOwner,ownership:component?'component':ownershipOverride||(owned?'whole_result':'unbound'),
+-        syntax:parsedClaim&&parsedReference?'supported':'unsupported',assessment,antecedents,
++      const assessment=pair.math_verdict.assessment;
++      if(assessment==='contradicted')w=witness(span.text,referenceExpression,variables);
++      return addClaim(frame,span,{declarationOwner,ownership:pair.ownership,
++        syntax:pair.math_verdict.status==='supported'?'supported':'unsupported',assessment,antecedents,pair,
+         ...(w?{witness:w}:{}),reference_expression:referenceExpression});
+     };
+     for(const frame of frames(raw)) {
+@@ -270,13 +329,14 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+           const sourceOwned=equal(inputParsed,source);
+           const referenceExpression=sourceOwned?declaration.source_expression:relation?.output||null;
+           const parsedReference=sourceOwned?source:relation?parse(relation.output):null;
+-          const owner=relation&&!sourceOwned?{...declaration,id:relation.id,source_expression:referenceExpression,
+-            source_sha256:sha(referenceExpression),canonical_source_id:declaration.source_id,
++          const owner=relation&&!sourceOwned?{...declaration,id:relation.id,
++            canonical_source_id:declaration.source_id,
+             relationship_source_reference:relation.source_reference}:declaration;
+-          const pair=selectPair(output,outputParsed,referenceExpression,parsedReference,owner);
++          const pair=selectPair(frame,output,outputParsed,referenceExpression,parsedReference,owner,
++            sourceOwned?'whole_result':relation?'relationship':'unbound');
+           let c;
+           if(sourceOwned||relation) c=assess(frame,pair,true,[],component,relation&&!sourceOwned?'relationship':null);
+-          else c=addClaim(frame,output,{declarationOwner:declaration,ownership:'unbound',
++          else c=addClaim(frame,output,{declarationOwner:declaration,ownership:'unbound',pair,
+             syntax:inputParsed&&outputParsed?'supported':'unsupported',assessment:'unknown',
+             reference_expression:null,assertion_input:input.text,assertion_input_start:input.start,assertion_input_end:input.end,
+             assertion_output_start:output.start,assertion_output_end:output.end});
+@@ -293,13 +353,12 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+           const output=payload(text.slice(at+1,next),frame.start+at+1,variables);
+           if(input&&output) {
+             const inputParsed=parse(input.text),outputParsed=parse(output.text);
+-            const owner={...declaration,source_expression:input.text,source_sha256:sha(input.text),
+-              canonical_source_id:declaration.source_id};
+-            const pair=selectPair(output,outputParsed,input.text,inputParsed,owner);
+-            const independent=!copied(pair.span.text,prior);
++            const owner={...declaration,canonical_source_id:declaration.source_id};
++            const pair=selectPair(frame,output,outputParsed,input.text,inputParsed,owner,'relationship');
++            const independent=!copied(assessmentText(raw,frame,pair.span),prior);
+             const mismatch=role==='adopted'&&independent&&inputParsed&&outputParsed&&!equal(inputParsed,outputParsed)
+               ?witness(pair.span.text,pair.referenceExpression,variables):null;
+-            addClaim(frame,pair.span,{declarationOwner:pair.declarationOwner,ownership:'relationship',
++            addClaim(frame,pair.span,{declarationOwner:pair.declarationOwner,ownership:'relationship',pair,
+               syntax:inputParsed&&outputParsed?'supported':'unsupported',
+               assessment:role==='adopted'&&inputParsed&&outputParsed
+                 ?equal(inputParsed,outputParsed)?'validated':mismatch?'contradicted':'unknown':'unknown',
+@@ -321,13 +380,13 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+             const inputOnLeft=equal(lp,parse(relation.input));
+             const span=inputOnLeft?right:left, referenceExpression=relation.input;
+             const p=inputOnLeft?rp:lp, reference=parse(referenceExpression);
+-            const owner={...declaration,id:relation.id,source_expression:span.text,source_sha256:sha(span.text),
+-              canonical_source_id:declaration.source_id,relationship_source_reference:relation.source_reference};
+-            const pair=selectPair(span,p,referenceExpression,reference,owner);
+-            const independent=!copied(span.text,prior);
++            const owner={...declaration,id:relation.id,canonical_source_id:declaration.source_id,
++              relationship_source_reference:relation.source_reference};
++            const pair=selectPair(frame,span,p,referenceExpression,reference,owner,'relationship');
++            const independent=!copied(assessmentText(raw,frame,span),prior);
+             const w=role==='adopted' && p && reference && independent && !equal(lp,rp)
+               ? witness(pair.span.text,pair.referenceExpression,variables) : null;
+-            addClaim(frame,span,{declarationOwner:owner,ownership:'relationship',syntax:lp&&rp?'supported':'unsupported',
++            addClaim(frame,span,{declarationOwner:owner,ownership:'relationship',pair,syntax:lp&&rp?'supported':'unsupported',
+               assessment:role==='adopted'&&lp&&rp ? equal(lp,rp)?'validated':w?'contradicted':'unknown':'unknown',
+               ...(w?{witness:w}:{}),relationship_input:relation.input,reference_expression:referenceExpression});
+             continue;
+@@ -346,27 +405,19 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+           else if(lo&&!ro) { span=right;parsedClaim=rp;referenceExpression=declaration.source_expression;parsedReference=source; }
+           else if(ro&&!lo) { span=left;parsedClaim=lp;referenceExpression=declaration.source_expression;parsedReference=source; }
+           else if(complete) { span=right;parsedClaim=rp;referenceExpression=declaration.source_expression;parsedReference=source; }
+-          if(lp&&rp) equationOwner={...declaration,source_expression:span.text,source_sha256:sha(span.text),canonical_source_id:declaration.source_id};
+-          const pair=selectPair(span,parsedClaim,referenceExpression,parsedReference,equationOwner);
++          if(lp&&rp) equationOwner={...declaration,canonical_source_id:declaration.source_id};
++          const pairOwnership=component?'component':complete?'whole_result':lo||ro?'whole_result':lp&&rp?'relationship':'unbound';
++          const pair=selectPair(frame,span,parsedClaim,referenceExpression,parsedReference,equationOwner,pairOwnership);
+           const c=assess(frame,pair,lo||ro||complete,[],component);
+           // A declared relationship owns its equation; an independently
+           // asserted equation in the supported grammar also owns both sides.
+           // It is not a complete-problem conclusion merely because it is false.
+-          if (!lo && !ro && lp && rp && role==='adopted' && declaration.result_scope==='complete_solution' && context!=='conclusion') {
+-            c.ownership='relationship'; c.result_scope=null;
+-            if(equal(lp,rp)) c.assessment='validated';
+-            else if(c.provenance==='independent') {
+-              const mismatch=witness(pair.span.text,pair.referenceExpression,variables);
+-              if(mismatch) { c.assessment='contradicted'; c.witness=mismatch; c.relationship_input=pair.referenceExpression; }
+-            }
+-          }
+           // Preserve an unsupported opposite side as its own complete unknown
+           // payload. A valid numeric side cannot hide an unknown function.
+           if(!lp && span!==left) addClaim(frame,left);
+           if(!rp && span!==right) addClaim(frame,right);
+           const valid=equal(lp,rp);
+           if(valid && source && role==='adopted' && !component) {
+-            if(!lo && !ro && context!=='conclusion') { c.ownership='intermediate'; c.assessment='validated'; }
+             if(context!=='conclusion') operands.push({expression:right.text,parsed:rp,claim:c,frame,kind:'equation'});
+           }
+           continue;
+@@ -377,9 +428,8 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+         const offset=assignment.index+assignment[0].length, span=payload(text.slice(offset),frame.start+offset,variables);
+         if(span) {
+           const p=parse(span.text), sourceAssignment=/^(?:given|original|target)$/iu.test(assignment[1]);
+-          const pair=selectPair(span,p,declaration.source_expression,source,declaration);
++          const pair=selectPair(frame,span,p,declaration.source_expression,source,declaration,sourceAssignment?'whole_result':'intermediate');
+           const c=assess(frame,pair,sourceAssignment,[],component);
+-          if(!sourceAssignment && p && role==='adopted' && !component) { c.ownership='intermediate'; }
+           if(p && role==='adopted' && !component && (!sourceAssignment || equal(p,source))) operands.push({expression:span.text,parsed:p,claim:c,frame,kind:assignment[1]});
+           continue;
+         }
+@@ -391,8 +441,8 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+           const square=/^squar/iu.test(operation[1]);
+           const eligible=operands.filter(o=>o.frame.start<frame.start
+             && equal(parse(square?'('+o.expression+')^2':o.expression),source));
+-          const pair=selectPair(span,parse(span.text),eligible.length===1?eligible[0].expression:declaration.source_expression,
+-            eligible.length===1?eligible[0].parsed:source,declaration);
++          const pair=selectPair(frame,span,parse(span.text),eligible.length===1?eligible[0].expression:declaration.source_expression,
++            eligible.length===1?eligible[0].parsed:source,declaration,eligible.length===1?'whole_result':'unbound');
+           const c=assess(frame,pair,eligible.length===1,eligible.length===1?eligible:[],component);
+           // An unambiguous positively validated operation may supply later work.
+           if(c.assessment==='validated' && role==='adopted') operands.push({expression:span.text,parsed:parse(span.text),claim:c,frame,kind:'operation'});
+@@ -404,7 +454,7 @@ export function assessLearnerMathTurn({message='',history=[],locale='en',turn=nu
+         const parsed=parse(span.text);
+         const scoped=declaration.result_scope === 'complete_solution' && role === 'adopted'
+           && (context==='conclusion' || context==='answer');
+-        if (scoped) assess(frame,selectPair(span,parsed,declaration.source_expression,source,declaration),true);
++        if (scoped) assess(frame,selectPair(frame,span,parsed,declaration.source_expression,source,declaration,'whole_result'),true);
+         else addClaim(frame,span,{ownership:component ? 'component' : context==='intermediate' ? 'intermediate' : 'unbound',syntax:parsed?'supported':'unsupported'});
+       }
+     }

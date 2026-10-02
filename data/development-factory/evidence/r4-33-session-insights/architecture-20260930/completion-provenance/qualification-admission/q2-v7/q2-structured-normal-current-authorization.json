@@ -1,0 +1,64 @@
+{
+  "schema": "maestro-hermes-run-authorization-v1",
+  "status": "ACTIVE",
+  "purpose": "single_activity_validation",
+  "approved_by": "Direct current user authorization to complete Q2, use exact free Nous model and structured synthetic persona",
+  "decision": "One14-request maximum structured synthetic public Q2 observation, after exact independent source and actor admission; unchanged fixed Tutor/model/settings/criteria. No retries, fallback, paid models, hidden solution or private Tutor data.",
+  "expires_at": "2026-10-02T06:30:57.427Z",
+  "runtime_sha256": "41b69ab45508007cfdfa9782071438fb971d0833c66d0e7b43252dc35a163419",
+  "harness_sha256": "dc244931491318ddfe8d92249245926161b933db1418b37b330468eb0e2f94d2",
+  "candidate_source_sha256": "ce90ee7ce9e9d20212f2d4bd541cfdad32e75706eac413060867368a0f9b4892",
+  "requested_limits": {
+    "provider": "nous",
+    "model": "meituan/longcat-2.5-preview:free",
+    "cases": 1,
+    "max_attempts_per_case": 1,
+    "concurrency": 1,
+    "max_turns_per_case": 14,
+    "max_hermes_invocations": 14,
+    "max_upstream_requests": 14,
+    "upstream_host": "inference-api.nousresearch.com",
+    "max_cost_usd": 0,
+    "toolsets": [],
+    "safe_mode": true,
+    "configured_fallbacks": false,
+    "failure_action": "retain; no retry"
+  },
+  "data_scope": {
+    "sends": [
+      "public problem text",
+      "public diagram accessibility description",
+      "public response options",
+      "full visible student and tutor message history",
+      "synthetic persona instructions and applicable misconception cue"
+    ],
+    "excludes": [
+      "learner identity",
+      "answer key",
+      "private solution or concept graph",
+      "tutor-only analytics"
+    ]
+  },
+  "cases": [
+    {
+      "question": "s3q02",
+      "persona": "normal",
+      "max_attempts": 1,
+      "cartridge_sha256": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8"
+    }
+  ],
+  "metadata": {
+    "at": "2026-10-02T04:30:57.428Z",
+    "source_sha256": {
+      "lib/algebraic-equivalence.js": "718e5f3eea5688c46975295132e6e85069c50ff24bbdd6ad24fa5fc6d8d09213",
+      "lib/learner-math-assessment.js": "b6b997f46ddad50d91d8c6d2fec6664c23c1e45450fee181434aa2f99f6ac0bc",
+      "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+      "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+    },
+    "source_independent_review_sha256": "747418e2f043f93f7c5e31b1cb54341065ffd746cda6806548ca91839db3ec0e",
+    "actor_plan_sha256": "6c51dc8003e1ec2cf9d02ff8a1ef88966ca743568c32343f048122096fca90f1",
+    "actor_controller_sha256": "742e251e7b9aefddb16e0e66c4a22d764e2df26beddcb4537d0aa2c66a4ced64",
+    "actor_independent_review_sha256": "3fcd4687dbecb5331c7566a0ba1ff4b8d1efb944f8674697223f3772804ddbb8",
+    "max_actual_upstream_requests": 14
+  }
+}

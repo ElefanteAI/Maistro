@@ -1,0 +1,136 @@
+{
+  "schema": "maestro.q2-structured-normal-native-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "at": "2026-10-02T04:50:03.833Z",
+  "decision": "FAIL_VISIBLE_STATUS_AND_FULL_EXPORT_PRESERVATION; PASS_SCOPED_FAILED_SESSION_STATE_PRESERVATION",
+  "session_id": "hermes-s3q02-normal-1790915457473",
+  "runtime_sha256": "41b69ab45508007cfdfa9782071438fb971d0833c66d0e7b43252dc35a163419",
+  "binding_file": "q2-structured-normal-current-restart-reopen.json",
+  "binding_sha256": "d1e4dd930a3eed72ce99cedcb2df85676f87d0e22f6ad5b14130d4a3bdb64941",
+  "retained_actual_review": {
+    "file": "q2-structured-normal-current-actual-independent-review.json",
+    "sha256": "835b63abdbdd09bfcb2c4d70491ef0e34e960650714abea12d3832a867ed0108",
+    "decision": "FAIL_ACTUAL_TEACHING_AND_COMPLETION_NOT_QUALIFIED",
+    "unchanged": true
+  },
+  "independent_comparison": {
+    "binding_sha256": "d1e4dd930a3eed72ce99cedcb2df85676f87d0e22f6ad5b14130d4a3bdb64941",
+    "screen_hashes": {
+      "q2-structured-normal-current-student-before-restart.dom.txt": {
+        "actual": "1956d673c3077bb8160087e386449c46c00db2b7396f488915d55363f1e095ab",
+        "expected": "1956d673c3077bb8160087e386449c46c00db2b7396f488915d55363f1e095ab",
+        "pass": true
+      },
+      "q2-structured-normal-current-student-before-restart.png": {
+        "actual": "044f9442aea75f69b7f4e85516358be5e2875c7d44a7c5458192e9839faed27c",
+        "expected": "044f9442aea75f69b7f4e85516358be5e2875c7d44a7c5458192e9839faed27c",
+        "pass": true
+      },
+      "q2-structured-normal-current-tutor-before-restart.dom.txt": {
+        "actual": "f63a7dd7769ce9c9a09c900407e82a9c3d52a2496cc5243fcd845c7973877ea9",
+        "expected": "f63a7dd7769ce9c9a09c900407e82a9c3d52a2496cc5243fcd845c7973877ea9",
+        "pass": true
+      },
+      "q2-structured-normal-current-tutor-before-restart.png": {
+        "actual": "911aa7eb1143a398dc3a141c75c82a91c76761ee390aa5fab14b818036b13f5f",
+        "expected": "911aa7eb1143a398dc3a141c75c82a91c76761ee390aa5fab14b818036b13f5f",
+        "pass": true
+      },
+      "q2-structured-normal-current-student-reopened.dom.txt": {
+        "actual": "1956d673c3077bb8160087e386449c46c00db2b7396f488915d55363f1e095ab",
+        "expected": "1956d673c3077bb8160087e386449c46c00db2b7396f488915d55363f1e095ab",
+        "pass": true
+      },
+      "q2-structured-normal-current-student-reopened.png": {
+        "actual": "176ba342c63d811d734cad025424d19f379f5e0461c2b29d913c4acd12a974d3",
+        "expected": "176ba342c63d811d734cad025424d19f379f5e0461c2b29d913c4acd12a974d3",
+        "pass": true
+      },
+      "q2-structured-normal-current-tutor-reopened.dom.txt": {
+        "actual": "88c1ae773410976984137725cf482984c9e448db2191b03158fa773fabf2e74e",
+        "expected": "88c1ae773410976984137725cf482984c9e448db2191b03158fa773fabf2e74e",
+        "pass": true
+      },
+      "q2-structured-normal-current-tutor-reopened.png": {
+        "actual": "911aa7eb1143a398dc3a141c75c82a91c76761ee390aa5fab14b818036b13f5f",
+        "expected": "911aa7eb1143a398dc3a141c75c82a91c76761ee390aa5fab14b818036b13f5f",
+        "pass": true
+      }
+    },
+    "export_hashes": {
+      "before": "8e88ee31a7def32961217ac53a0d82bd35b8b47f985ae40d2fc6be24c8c98c7a",
+      "after": "0608495165ed43df7c75df82cf5b31146df0803cdac2daa477afef85f890eaab"
+    },
+    "diffs": [
+      {
+        "path": "analytics.quality.tutor_question_ratio",
+        "before": 0.143,
+        "after": null
+      }
+    ],
+    "identity_same": true,
+    "completion": {
+      "before": false,
+      "after": false
+    },
+    "pending": {
+      "before": true,
+      "after": true
+    },
+    "solution_snapshots_identical": true,
+    "graph_identical": true,
+    "support_identical": true,
+    "events_identical": true,
+    "student_DOM_identical": true,
+    "tutor_already_shown_nodes": 5,
+    "student_solved_label": true,
+    "tutor_in_progress": true,
+    "reopened_server_identity": {
+      "pid": 15848,
+      "utc": "2026-10-02T04:43:38.4337810Z",
+      "ticks": 639265130184337800
+    }
+  },
+  "command": "@'\nimport fs from'node:fs';import{createHash}from'node:crypto';const e='data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7',hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex'),bp=e+'/q2-structured-normal-current-restart-reopen.json',b=JSON.parse(fs.readFileSync(bp)),before=JSON.parse(fs.readFileSync(e+'/q2-structured-normal-current-native-before-restart-tutor-export.json')),after=JSON.parse(fs.readFileSync(e+'/q2-structured-normal-current-tutor-reopened-export.json')),diffs=[];function walk(a,z,p=''){if(['exported_at','analytics.elapsed_seconds'].includes(p))return;if(a&&z&&typeof a==='object'&&typeof z==='object'){for(const k of new Set([...Object.keys(a),...Object.keys(z)]))walk(a[k],z[k],p?p+'.'+k:k)}else if(JSON.stringify(a)!==JSON.stringify(z))diffs.push({path:p,before:a,after:z});}walk(before,after);const sd=fs.readFileSync(e+'/q2-structured-normal-current-student-reopened.dom.txt','utf8'),td=fs.readFileSync(e+'/q2-structured-normal-current-tutor-reopened.dom.txt','utf8');console.log(JSON.stringify({binding_sha256:hash(bp),screen_hashes:Object.fromEntries(Object.entries(b.screens_and_DOM).map(([n,h])=>[n,{actual:hash(e+'/'+n),expected:h,pass:hash(e+'/'+n)===h}])),export_hashes:{before:hash(e+'/q2-structured-normal-current-native-before-restart-tutor-export.json'),after:hash(e+'/q2-structured-normal-current-tutor-reopened-export.json')},diffs,identity_same:before.session_id===after.session_id&&after.session_id===b.session_id,completion:{before:before.session_complete,after:after.session_complete},pending:{before:before.open_concern_pending,after:after.open_concern_pending},solution_snapshots_identical:JSON.stringify(before.solution_completion)===JSON.stringify(after.solution_completion),graph_identical:JSON.stringify(before.analytics.tutor_debrief.graph_progress)===JSON.stringify(after.analytics.tutor_debrief.graph_progress),support_identical:JSON.stringify(before.analytics.tutor_debrief.support)===JSON.stringify(after.analytics.tutor_debrief.support),events_identical:JSON.stringify(before.events)===JSON.stringify(after.events),student_DOM_identical:hash(e+'/q2-structured-normal-current-student-before-restart.dom.txt')===hash(e+'/q2-structured-normal-current-student-reopened.dom.txt'),tutor_already_shown_nodes:(td.match(/generic: Already shown/g)||[]).length,student_solved_label:sd.includes('Solved — alternative method'),tutor_in_progress:td.includes('This session is still in progress'),reopened_server_identity:JSON.parse(fs.readFileSync(e+'/q2-structured-normal-current-reopened-server-identity.json'))}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+  "scoped_pass": {
+    "status": "PASS",
+    "finding": "Same-session authoritative incomplete/pending status, current assisted solution snapshot, five graph source/application turns, support and event lists preserved exactly across root-owned restart/reopen. Student DOM exact; Tutor native before/reopened PNG byte-identical. This preserves an already failed session, not a completed journey."
+  },
+  "export_failure": {
+    "status": "FAIL",
+    "finding": "Recursive before/after comparison excluding only exported_at and analytics.elapsed_seconds finds one non-ephemeral difference: analytics.quality.tutor_question_ratio 0.143 becomes null. Complete export evidence fidelity fails; do not relabel this as an ephemeral time field.",
+    "diffs": [
+      {
+        "path": "analytics.quality.tutor_question_ratio",
+        "before": 0.143,
+        "after": null
+      }
+    ]
+  },
+  "native_status_failure": {
+    "status": "FAIL",
+    "finding": "Inspected Student before and reopened PNGs show 'Solved — alternative method'. Authenticated Tutor screenshot also has this global header while its current panel explicitly states 'This session is still in progress' and 'A result is verified, but the learner’s question remains open. Unshown steps and methods remain unassessed.' The header suggests a solved journey and asserted method while authoritative state is incomplete. Contradiction exists before and after restart; not a restart-created defect.",
+    "student_DOM_line": 17,
+    "tutor_DOM_current_heading_line": 147,
+    "tutor_DOM_current_description_line": 148
+  },
+  "visible_progress": {
+    "status": "PASS_BOUNDED_NATIVE_VISIBILITY",
+    "finding": "Reopened Tutor PNG visibly contains four 'Already shown' marks with current concept rows; same before/reopened image SHA proves same viewport. Tutor DOM exposes five Already shown graph rows (lines151,155,159,163,167). Fifth row is accessible in DOM, not claimed visible within this screenshot viewport. No native source/application/support detail visibility inferred beyond pixels and recorded export."
+  },
+  "result_presentation": {
+    "finding": "Student reopened screenshot shows actual final learner/Tutor exchange and an additional correct source-result statement distinguishing result-and-choice from intermediate understanding. The presence of this statement does not fix the conflicting Solved header or qualify T4/T7 teaching. Current solution snapshot and verified-results-empty state are preserved; independent original receipt chronology was already inconsistent before this restart and is not newly blamed on restore."
+  },
+  "scope": [
+    "No completed session, completed Q2, successful lesson or release proof.",
+    "Teaching FAIL at T4/T7 and unresolved completion remain as prior immutable review.",
+    "Review independently read saved exports/DOM and inspected three PNGs; no browser/API/provider/server call or process mutation.",
+    "Root binding supplies server restart/runtime identity; reviewer did not rerun service or add inference."
+  ],
+  "resources": {
+    "review_real_provider_calls": 0,
+    "review_source_edits": 0,
+    "review_fixture_edits": 0
+  }
+}
+

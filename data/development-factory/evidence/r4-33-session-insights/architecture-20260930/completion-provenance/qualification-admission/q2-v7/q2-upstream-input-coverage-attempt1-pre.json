@@ -1,0 +1,20 @@
+{
+  "task": "R4-Q2 learner math upstream input coverage correction attempt 1 of 2",
+  "started_at_utc": "2026-10-02T03:22:53.2592081Z",
+  "baseline_head": "4b1cb1dbe9488ad9d9152e668ec5a1347905f096",
+  "baseline_assessor_sha256": "d7f2a854d7804ae9fa543805c1b004c58daff3d892fe65ac29ab4da7e0df7eac",
+  "frozen_completion_sha256": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+  "frozen_guard_sha256": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9",
+  "hypothesis": "payload() accepts an existing prose boundary before checking whether the complete remainder contains mathematical syntax. A boundary such as “which is divided by mystery(x)” can therefore remove an unknown mathematical tail and allow the supported prefix to be assessed. Inspect the complete normalized remainder with existing norm() and declared-variable tokens; if it contains math operators, digits, grouping/call punctuation, or declared variables, retain the full original payload and offsets so the existing evaluator returns unknown.",
+  "owner": "lib/learner-math-assessment.js payload() boundary only",
+  "focused_check": "Reproduce with/without comma; after correction both unknown with no validated whole-result claim/receipt; benign “which matches option B” remains eligible; T2/T5 and retained T11/T12 controls unchanged.",
+  "cap_minutes": 12,
+  "provider_calls": 0,
+  "external_calls": 0,
+  "constraints": [
+    "preserve copied() baseline bytes",
+    "no changes to completion or Tutor guard",
+    "no model, cart, fixture, policy, launcher, or documentation changes",
+    "stop on unsafe prefix credit or scope growth"
+  ]
+}

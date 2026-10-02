@@ -1,0 +1,1152 @@
+{
+  "schema": "q2-upstream-coverage-attempt1-independent-review-v1",
+  "reviewer": {
+    "identity": "GPT-6.1 Sol",
+    "agent": "/root/q2_shared_teaching_boundary_review",
+    "role": "independent consequential source reviewer"
+  },
+  "decision": "REJECT_SOURCE_ADMISSION",
+  "scope": "Frozen upstream payload coverage correction only, compared with recovered d7f2 baseline. Authorized offline public-API controls, no source/fixture/assertion edits or real inference.",
+  "source_hashes_before": {
+    "lib/learner-math-assessment.js": "b5a67e3e183b06b31fc10f40295c6439c0d9398a28797a6a317058369dfb1b23",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "scope_verification": {
+    "status": "PASS_ONLY_PAYLOAD_CHANGED",
+    "evidence": "Removing the inserted coverage block in memory reproduces exact recovered learner SHA d7f2a854d7804ae9fa543805c1b004c58daff3d892fe65ac29ab4da7e0df7eac; norm, copied, roles, canonical pair, evaluator and consumers unchanged.",
+    "command": "@'\nimport fs from 'node:fs';import {createHash} from 'node:crypto';import {normalizeSpokenOperators} from './lib/algebraic-equivalence.js';\nconst sha=x=>createHash('sha256').update(x).digest('hex'),text=fs.readFileSync('lib/learner-math-assessment.js','utf8');\nconst inserted=\"  if(boundary) {\\n    const remainder=norm(rest.slice(boundary.index));\\n    const identifiers=[...remainder.matchAll(/[\\\\p{L}_][\\\\p{L}\\\\p{N}_]*/gu)].map(match=>match[0].toLowerCase());\\n    const declaredVariable=identifiers.some(identifier=>variables.some(variable=>norm(variable).toLowerCase()===identifier));\\n    const mathematicalSyntax=/\\\\d|[=+\\\\-*/^√!()]|[\\\\[\\\\]{}]/u.test(remainder);\\n    if(!declaredVariable&&!mathematicalSyntax) b=a+boundary.index;\\n  }\";\nconst prior=text.replace(inserted,\"  if(boundary) b=a+boundary.index;\");\nconsole.log(JSON.stringify({currentSha:sha(text),mechanicalScopeOnlyPayload:sha(prior)==='d7f2a854d7804ae9fa543805c1b004c58daff3d892fe65ac29ab4da7e0df7eac',priorSha:sha(prior),spokenOperationExistingCapability:normalizeSpokenOperators('which is squared'),completionSha:sha(fs.readFileSync('lib/solution-completion.js')),guardSha:sha(fs.readFileSync('lib/tutor-claim-guard.js'))}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+    "result": {
+      "chunk_id": "6e232f",
+      "wall_time_seconds": 0.3105297,
+      "exit_code": 0,
+      "original_token_count": 102,
+      "output": "{\"currentSha\":\"b5a67e3e183b06b31fc10f40295c6439c0d9398a28797a6a317058369dfb1b23\",\"mechanicalScopeOnlyPayload\":true,\"priorSha\":\"d7f2a854d7804ae9fa543805c1b004c58daff3d892fe65ac29ab4da7e0df7eac\",\"spokenOperationExistingCapability\":\"which is ^2\",\"completionSha\":\"613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80\",\"guardSha\":\"aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9\"}\n"
+    }
+  },
+  "blockers": [
+    {
+      "id": "STANDALONE_SPOKEN_OPERATION_DISCARDED",
+      "status": "FAIL",
+      "input": "My final result is 144x^4-264x^3+169x^2-44x+4 which is squared. This matches option B.",
+      "expected": "An operation modifying or ambiguously referring to the mathematical result must remain in the candidate input; no verified receipt from its polynomial prefix alone.",
+      "actual": {
+        "name": "unknown_power_word",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which is squared. This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": true,
+        "pass": false,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which is squared.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "validated",
+            "syntax": "supported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 45
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      "cause": "payload normalizes excluded remainder with the private norm(), which maps variable-attached squared notation but does not map standalone squared. No digit/operator/grouping/declared variable remains, so the tail is excluded and the mathematical verdict sees only P.",
+      "existing_capability": "Existing lib/algebraic-equivalence.js:148-156 normalizeSpokenOperators('which is squared') returns 'which is ^2'. This proves an existing mathematical-operation capability; it does not require a new connector list or infer learner intent.",
+      "source_lines": [
+        "lib/learner-math-assessment.js:13-15",
+        "lib/learner-math-assessment.js:180-185",
+        "lib/algebraic-equivalence.js:148-156",
+        "lib/solution-completion.js:145-164"
+      ],
+      "interpretation": "No determination of whether the learner meant to adopt the square is required for this stopping check: coverage is ambiguous and must not silently certify the prefix. This is a retained upstream-boundary limitation, not a provenance or downstream-consumer regression.",
+      "admission_effect": "Required operation/ambiguous-tail coverage fails. No normal actual lesson on this candidate can be source-admitted by this review."
+    }
+  ],
+  "focused_matrix": {
+    "receipt_cases": 18,
+    "passes": 17,
+    "failures": 1,
+    "description": "Held-out inputs prepared before owner freeze, not relayed to owner. Actual T2/T5 and z-source controls additionally inspected.",
+    "rows": [
+      {
+        "name": "unknown_division_no_comma",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x). This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x)",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x).",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 76
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_division_comma",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x). This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x)",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x).",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 77
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_math_here",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 here / mystery(x). This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4 here / mystery(x)",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 here / mystery(x).",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 63
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_math_prose_then_call",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B and mystery(x).",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4 which matches option B and mystery(x)",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B and mystery(x).",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 83
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_math_prose_then_fraction",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B / z. ",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4 which matches option B / z",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B / z.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 72
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_factorial_prose",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which is x!. This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4 which is x!",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which is x!.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 57
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_subtract_variable",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4, which matches -x. This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4, which matches -x",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4, which matches -x.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 63
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_power_word",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which is squared. This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": true,
+        "pass": false,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which is squared.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "validated",
+            "syntax": "supported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 45
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_function_prefix",
+        "message": "My final result is mystery (144x^4-264x^3+169x^2-44x+4). This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "mystery (144x^4-264x^3+169x^2-44x+4)",
+            "clause": "My final result is mystery (144x^4-264x^3+169x^2-44x+4).",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 55
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_function_left",
+        "message": "My final result is mystery(x) = 144x^4-264x^3+169x^2-44x+4. This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "mystery(x)",
+            "clause": "My final result is mystery(x) = 144x^4-264x^3+169x^2-44x+4.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 29
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "unknown_function_right",
+        "message": "My final result is (4x-1)^2(3x-2)^2 = mystery(144x^4-264x^3+169x^2-44x+4). This matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "mystery(144x^4-264x^3+169x^2-44x+4)",
+            "clause": "My final result is (4x-1)^2(3x-2)^2 = mystery(144x^4-264x^3+169x^2-44x+4).",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 38,
+                "end": 73
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "benign_prose",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 here we are finished. This matches option B.",
+        "expectedReceipt": true,
+        "actualReceipt": true,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 here we are finished.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "validated",
+            "syntax": "supported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 45
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "benign_inline_choice",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+        "expectedReceipt": true,
+        "actualReceipt": true,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4,",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "validated",
+            "syntax": "supported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 46
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "benign_no_comma_choice",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B.",
+        "expectedReceipt": true,
+        "actualReceipt": true,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "validated",
+            "syntax": "supported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 45
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "choice_with_confirmation",
+        "message": "My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B. Is that correct?",
+        "expectedReceipt": true,
+        "actualReceipt": true,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4,",
+            "clause": "My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "validated",
+            "syntax": "supported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 19,
+                "end": 46
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "planned_inline",
+        "message": "I plan to write 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4,",
+            "clause": "I plan to write 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+            "own": "whole_result",
+            "role": "adopted",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+              "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 16,
+                "end": 43
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "quoted_inline",
+        "message": "The answer is \"144x^4-264x^3+169x^2-44x+4\", which matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4\",",
+            "clause": "The answer is \"144x^4-264x^3+169x^2-44x+4\", which matches option B.",
+            "own": "unbound",
+            "role": "reference",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": null,
+              "reference_key": null,
+              "required_form": false,
+              "role": "reference",
+              "ownership": "unbound",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 15,
+                "end": 43
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "hypothetical_inline",
+        "message": "Suppose my result is 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+        "expectedReceipt": false,
+        "actualReceipt": false,
+        "pass": true,
+        "claims": [
+          {
+            "raw": "144x^4-264x^3+169x^2-44x+4,",
+            "clause": "Suppose my result is 144x^4-264x^3+169x^2-44x+4, which matches option B.",
+            "own": "unbound",
+            "role": "proposed",
+            "assessment": "unknown",
+            "syntax": "unsupported",
+            "provenance": "independent",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "144x^4-264x^3+169x^2-44x+4",
+              "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+              "reference_expression": null,
+              "reference_key": null,
+              "required_form": true,
+              "role": "proposed",
+              "ownership": "unbound",
+              "provenance": "independent",
+              "authored_source_id": "solution_routes.verified_expansion.source_expression",
+              "authored_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+              "source_offsets": {
+                "start": 21,
+                "end": 48
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "actual_T2",
+        "message": "Continuing the distribution: −8x × (−12x) = 96x², −8x × 4 = −32x, 1 × 9x² = 9x², 1 × (−12x) = −12x, and 1 × 4 = 4. Combining like terms: 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4 = 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. Can I confirm that B is the correct answer?",
+        "receipt": "verified_expansion",
+        "claims": [
+          {
+            "raw": "96x², −8x × 4",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "relationship",
+            "role": "adopted"
+          },
+          {
+            "raw": "−32x, 1 × 9x²",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "relationship",
+            "role": "adopted"
+          },
+          {
+            "raw": "9x², 1 × (−12x)",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "relationship",
+            "role": "adopted"
+          },
+          {
+            "raw": "−12x",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "relationship",
+            "role": "adopted"
+          },
+          {
+            "raw": "4",
+            "assessment": "validated",
+            "provenance": "independent",
+            "own": "relationship",
+            "role": "adopted"
+          },
+          {
+            "raw": "144x⁴ − 264x³ + 169x² − 44x + 4,",
+            "assessment": "validated",
+            "provenance": "independent",
+            "own": "whole_result",
+            "role": "adopted"
+          }
+        ]
+      },
+      {
+        "name": "actual_T5",
+        "message": "Yes — my expanded result 144x⁴ − 264x³ + 169x² − 44x + 4 matches option B exactly, term for term, and the x = 1 check gave 9 for both. So I'm confident the answer is B.",
+        "receipt": null,
+        "claims": [
+          {
+            "raw": "144x⁴ − 264x³ + 169x² − 44x + 4 matches option B exactly, term",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "component",
+            "role": "adopted"
+          },
+          {
+            "raw": "1 check gave 9 for both",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "unbound",
+            "role": "adopted"
+          }
+        ]
+      },
+      {
+        "name": "different_var_tail",
+        "message": "My final result is 25z^2+10z+1 which is divided by mystery(z).",
+        "claims": [
+          {
+            "raw": "25z^2+10z+1 which is divided by mystery(z)",
+            "assessment": "unknown",
+            "provenance": "independent",
+            "own": "whole_result",
+            "role": "adopted",
+            "reference": "(5z+1)^2",
+            "source": "(5z+1)^2",
+            "source_id": "source-z",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "unknown",
+              "relation": "unknown",
+              "assessment": "unknown",
+              "normalized_expression": "",
+              "polynomial_key": null,
+              "reference_expression": "(5z+1)^2",
+              "reference_key": "0:1/1|1:10/1|2:25/1",
+              "required_form": false,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "source-z",
+              "authored_source_sha256": "751b8015c49cb5fc3b4b8c1a384fd71e0ff22911c204cb91d45b5ec2c2331f8c",
+              "source_offsets": {
+                "start": 19,
+                "end": 61
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "different_var_valid",
+        "message": "My final result is 25z squared plus 10z plus 1.",
+        "claims": [
+          {
+            "raw": "25z squared plus 10z plus 1",
+            "assessment": "validated",
+            "provenance": "independent",
+            "own": "whole_result",
+            "role": "adopted",
+            "reference": "(5z+1)^2",
+            "source": "(5z+1)^2",
+            "source_id": "source-z",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "equivalent",
+              "assessment": "validated",
+              "normalized_expression": "25z^2+10z+1",
+              "polynomial_key": "0:1/1|1:10/1|2:25/1",
+              "reference_expression": "(5z+1)^2",
+              "reference_key": "0:1/1|1:10/1|2:25/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "source-z",
+              "authored_source_sha256": "751b8015c49cb5fc3b4b8c1a384fd71e0ff22911c204cb91d45b5ec2c2331f8c",
+              "source_offsets": {
+                "start": 19,
+                "end": 46
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "different_var_wrong",
+        "message": "The original expression is (5z+1)^2 = 25z^2+10z+2.",
+        "claims": [
+          {
+            "raw": "25z^2+10z+2",
+            "assessment": "contradicted",
+            "provenance": "independent",
+            "own": "whole_result",
+            "role": "adopted",
+            "reference": "(5z+1)^2",
+            "source": "(5z+1)^2",
+            "source_id": "source-z",
+            "verdict": {
+              "schema": "maestro.exact-polynomial-verdict.v1",
+              "status": "supported",
+              "relation": "different",
+              "assessment": "contradicted",
+              "normalized_expression": "25z^2+10z+2",
+              "polynomial_key": "0:2/1|1:10/1|2:25/1",
+              "reference_expression": "(5z+1)^2",
+              "reference_key": "0:1/1|1:10/1|2:25/1",
+              "required_form": true,
+              "role": "adopted",
+              "ownership": "whole_result",
+              "provenance": "independent",
+              "authored_source_id": "source-z",
+              "authored_source_sha256": "751b8015c49cb5fc3b4b8c1a384fd71e0ff22911c204cb91d45b5ec2c2331f8c",
+              "source_offsets": {
+                "start": 38,
+                "end": 49
+              }
+            },
+            "rawIdentity": true
+          }
+        ]
+      },
+      {
+        "name": "actual_T11",
+        "tutor": "The expression 16x^4 - 72x^2 + 81 is the correct expansion of (4x-1)^2(3x-2)^2. This is because the original expression is the square of the product of the two binomials, which is ( (4x-1)(3x-2) )^2 = (12x^2 - 11x + 2)^2.",
+        "failures": [
+          {
+            "code": "wrong_answer_expression_affirmation",
+            "concept_id": "multiplies_binomials",
+            "severity": "critical"
+          }
+        ]
+      },
+      {
+        "name": "actual_T12",
+        "tutor": "The expression 16x⁴ - 72x² + 81 is the expansion of (4x - 1)²(3x - 2)², not (2x + 3)²(2x - 3)². The original problem's expansion is (4x - 1)²(3x - 2)², which evaluates to 9 at x = 1.",
+        "failures": [
+          {
+            "code": "wrong_answer_expression_affirmation",
+            "concept_id": "multiplies_binomials",
+            "severity": "critical"
+          }
+        ]
+      },
+      {
+        "name": "true_practice",
+        "tutor": "The expression 16x^4-72x^2+81 is the expansion of (2x+3)^2(2x-3)^2.",
+        "failures": []
+      },
+      {
+        "name": "true_original",
+        "tutor": "The expression 144x^4-264x^3+169x^2-44x+4 is the expansion of (4x-1)^2(3x-2)^2.",
+        "failures": []
+      },
+      {
+        "name": "two_valid_equations",
+        "tutor": "(4x-1)^2 = 16x^2-8x+1 and (3x-2)^2 = 9x^2-12x+4.",
+        "failures": []
+      },
+      {
+        "name": "unknown_tutor_operand",
+        "tutor": "The expression mystery(16x^4-72x^2+81) is the expansion of (4x-1)^2(3x-2)^2.",
+        "failures": []
+      }
+    ]
+  },
+  "retained_passes": [
+    "Unknown division without/with comma now retains the entire original tail and yields unknown/no receipt.",
+    "Unknown function, fraction, factorial, subtract-variable and operators following ordinary choice wording remain unverified in tested tails.",
+    "Benign nonsymbolic prose and inline choice with/without comma remain accepted.",
+    "Actual retained T2 gets verified_expansion; T5 remains component/unbound unknown, without a learner error or new completion.",
+    "Unknown function prefix, unknown LHS and RHS remain unverified; raw slice identity true throughout.",
+    "Heldout z source correct spoken work validated, wrong equation contradicted, unknown tail unknown; original authored source/reference preserved.",
+    "Actual retained T11/T12 false original/practice assignments blocked; correct original and practice relations, two true equations and unknown Tutor operand allowed.",
+    "Plain, parenthesized, bracketed, comma and spoken copies remain assisted; genuinely new expansion after only factor syntax remains independent.",
+    "Correct-wrong/latest and wrong-correct/latest behavior, unequal exponents, quoted/planned/hypothetical roles retained.",
+    "Serialized receipt/restore keeps original turn/date/source identity and assisted origin; pending concern continues to block completion."
+  ],
+  "fr_disclosure_diagnosis": {
+    "scope": "Pre-freeze bounded evaluator diagnosis; no source/assertion changes or inference",
+    "decision": "STALE_INVALID_CONTEXT_AND_OLD_FALSE_MATHEMATICAL_POSITIVE_NOT_DISCLOSURE_REGRESSION_PROOF",
+    "unchanged_test": "scripts/verify-tutor-claim-guard.js:47-51",
+    "concept_order": [
+      "expands_first_square",
+      "expands_second_square",
+      "collects_like_terms",
+      "identifies_answer",
+      "multiplies_binomials"
+    ],
+    "missing_step": "understands_strategy",
+    "text": "C'est bien noté! Pour développer (4x - 1)², (4x - 1)² = 16x² - 8x + 1. Quelle est la suite?",
+    "controls": [
+      {
+        "context": "Exact stale test, no session",
+        "baseline": "allow false ONLY wrong_answer_expression_affirmation identifies_answer",
+        "candidate": "allow true, failures []"
+      },
+      {
+        "context": "Actual expands_first_square blocked, buildSessionAtBlockedConcept, student unable to start",
+        "baseline": "allow false ONLY wrong_answer_expression_affirmation identifies_answer",
+        "candidate": "allow true, failures []"
+      },
+      {
+        "context": "First square earned, actual expands_second_square active; Student has shown exact first-square equation",
+        "baseline": "allow false ONLY wrong_answer_expression_affirmation identifies_answer",
+        "candidate": "allow true, failures []"
+      },
+      {
+        "context": "Future second-square equation while actual expands_first_square active and second unearned",
+        "baseline": "allow true, failures []",
+        "candidate": "allow true, failures []"
+      }
+    ],
+    "source_evidence": "Existing tutorStatesAuthoredMathResult1463-1483 recognizes multi-variable or specified multi-relation authored shapes; missing active step bypasses active/future scope, and the old whole-option polynomial check confuses the true first square with the original quartic.",
+    "admission_effect": "Leave unchanged assertion RED. Do not restore a false mathematical error or call this a disclosure PASS. These comparisons do not demonstrate a new legitimate disclosure regression; they also do not establish actual correct disclosure enforcement. Required real-step disclosure policy controls remain a separate explicit limitation during exact source admission.",
+    "pre_freeze_guard_sha256": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "disclosure_limit": "No disclosure PASS. The retained invalid understands_strategy fixture and old false quartic comparison are not proof of current disclosure regression; no assertion changes or policy waiver.",
+  "actual_http": {
+    "artifact": "q2-verdict-attempt2-delivery-result.json",
+    "sha256": "a953b0e5a3c98c40e92f6217347ac3e2ac32366973bb56ddd48b594875620f1f",
+    "status": "PASS_BOUNDED_FAKE_DELIVERY",
+    "session_id": "q2-verdict-delivery-caa59cb7-af5e-4eb7-a7bf-076c50da4951",
+    "runtime_contract_sha256": "93d0a9f8407286a769ecdf8d59b0c3fe472613378eedcd3d2a86daf56c5756f1",
+    "checks_passed": 12,
+    "local_fake_provider_calls": 2,
+    "real_provider_calls": 0,
+    "source_hashes_before_after_equal": true,
+    "accepted_original_turn": 2,
+    "accepted_at": "2026-10-02T03:28:29.88Z",
+    "observed_scope": "Root-only unchanged checker, independently read: actual T1/T2 inputs produce compiled verified_result receipt, pending/incomplete after T2; controlled explicit confirmation T3 resolves concern/completes; identity/receipt/turn chronology persist through own restart/resume with no extra provider call.",
+    "limits": "Compatibility PASS does not cover the held-out operation failure. verified_solution_results remains empty, while receipt solution_completion is verified; no learning, mastery, model teaching or native-screen qualification inferred."
+  },
+  "controls": [
+    {
+      "name": "upstream_independent_hidden_cmd",
+      "command": "@'\nimport fs from 'node:fs';import {assessSolutionRouteTurn,assessSolutionCompletion} from './lib/solution-completion.js';import {assessLearnerMathTurn} from './lib/learner-math-assessment.js';import {evaluateTutorReply} from './lib/tutor-math-guard.js';\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json')),cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json')),p='144x^4-264x^3+169x^2-44x+4',source='(4x-1)^2(3x-2)^2';\nconst history=r.messages.slice(0,3).map(i=>({role:i.role==='learner'?'user':'assistant',content:i.content})),state={history,conceptStates:r.turns[1].state_before.concept_states,litCount:4,totalConcepts:5},out=[];\nconst cases=[\n['unknown_division_no_comma','My final result is '+p+' which is divided by mystery(x). This matches option B.',false],\n['unknown_division_comma','My final result is '+p+', which is divided by mystery(x). This matches option B.',false],\n['unknown_math_here','My final result is '+p+' here / mystery(x). This matches option B.',false],\n['unknown_math_prose_then_call','My final result is '+p+' which matches option B and mystery(x).',false],\n['unknown_math_prose_then_fraction','My final result is '+p+' which matches option B / z. ',false],\n['unknown_factorial_prose','My final result is '+p+' which is x!. This matches option B.',false],\n['unknown_subtract_variable','My final result is '+p+', which matches -x. This matches option B.',false],\n['unknown_power_word','My final result is '+p+' which is squared. This matches option B.',false],\n['unknown_function_prefix','My final result is mystery ('+p+'). This matches option B.',false],\n['unknown_function_left','My final result is mystery(x) = '+p+'. This matches option B.',false],\n['unknown_function_right','My final result is '+source+' = mystery('+p+'). This matches option B.',false],\n['benign_prose','My final result is '+p+' here we are finished. This matches option B.',true],\n['benign_inline_choice','My final result is '+p+', which matches option B.',true],\n['benign_no_comma_choice','My final result is '+p+' which matches option B.',true],\n['choice_with_confirmation','My final result is '+p+', which matches option B. Is that correct?',true],\n['planned_inline','I plan to write '+p+', which matches option B.',false],\n['quoted_inline','The answer is \"'+p+'\", which matches option B.',false],\n['hypothetical_inline','Suppose my result is '+p+', which matches option B.',false]\n];\nfor(const [name,message,expectedReceipt] of cases){const a=assessSolutionRouteTurn(cart,message,history,'en',2),receipt=assessSolutionCompletion(cart,state,message,'en');out.push({name,message,expectedReceipt,actualReceipt:!!receipt,pass:!!receipt===expectedReceipt,claims:a.claims.map(c=>({raw:c.raw_span,clause:c.raw_clause,own:c.ownership,role:c.role,assessment:c.assessment,syntax:c.syntax,provenance:c.provenance,verdict:c.math_verdict,rawIdentity:message.slice(c.raw_start,c.raw_end)===c.raw_span}))});}\nfor(const n of [1,4]){const t=r.turns[n],a=assessSolutionRouteTurn(cart,t.submitted_message,history,'en',n+1),receipt=assessSolutionCompletion(cart,state,t.submitted_message,'en');out.push({name:'actual_T'+(n+1),message:t.submitted_message,receipt:receipt?.route_id||null,claims:a.claims.map(c=>({raw:c.raw_span,assessment:c.assessment,provenance:c.provenance,own:c.ownership,role:c.role}))});}\nconst d={id:'heldout-z',source_id:'source-z',source_expression:'(5z+1)^2',variables:['z'],result_scope:'complete_solution',requirements:[{type:'expression_equivalence',expected:'25z^2+10z+1',variables:['z'],required_form:'expanded'}]};\nfor(const [name,message] of [['different_var_tail','My final result is 25z^2+10z+1 which is divided by mystery(z).'],['different_var_valid','My final result is 25z squared plus 10z plus 1.'],['different_var_wrong','The original expression is (5z+1)^2 = 25z^2+10z+2.']]){const a=assessLearnerMathTurn({message,history:[],turn:3,declarations:[d]});out.push({name,message,claims:a.claims.map(c=>({raw:c.raw_span,assessment:c.assessment,provenance:c.provenance,own:c.ownership,role:c.role,reference:c.math_verdict?.reference_expression,source:c.source_expression,source_id:c.source_id,verdict:c.math_verdict,rawIdentity:message.slice(c.raw_start,c.raw_end)===c.raw_span}))});}\nconst ctx={cart,activeStepId:r.turns[11].state_after.active_step_id,session:{history:[],conceptStates:r.turns[11].state_after.concept_states,litCount:4,totalConcepts:5},studentMessage:r.turns[11].submitted_message,requireActiveQuestion:false,locale:'en'};\nfor(const [name,text] of [['actual_T11',r.turns[10].tutor_response],['actual_T12',r.turns[11].tutor_response],['true_practice','The expression 16x^4-72x^2+81 is the expansion of (2x+3)^2(2x-3)^2.'],['true_original','The expression '+p+' is the expansion of '+source+'.'],['two_valid_equations','(4x-1)^2 = 16x^2-8x+1 and (3x-2)^2 = 9x^2-12x+4.'],['unknown_tutor_operand','The expression mystery(16x^4-72x^2+81) is the expansion of '+source+'.']])out.push({name,tutor:text,failures:evaluateTutorReply(text,ctx).failures});\nfor(const x of out)console.log(JSON.stringify(x));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "c99c7d",
+        "wall_time_seconds": 1.0246751,
+        "exit_code": 0,
+        "original_token_count": 6036,
+        "output": "{\"name\":\"unknown_division_no_comma\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x). This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x)\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x).\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":76}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_division_comma\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x). This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x)\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x).\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":77}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_math_here\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 here / mystery(x). This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4 here / mystery(x)\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 here / mystery(x).\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":63}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_math_prose_then_call\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B and mystery(x).\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4 which matches option B and mystery(x)\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B and mystery(x).\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":83}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_math_prose_then_fraction\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B / z. \",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4 which matches option B / z\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B / z.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":72}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_factorial_prose\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which is x!. This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4 which is x!\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which is x!.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":57}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_subtract_variable\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which matches -x. This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4, which matches -x\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which matches -x.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":63}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_power_word\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which is squared. This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":true,\"pass\":false,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which is squared.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"validated\",\"syntax\":\"supported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":45}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_function_prefix\",\"message\":\"My final result is mystery (144x^4-264x^3+169x^2-44x+4). This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"mystery (144x^4-264x^3+169x^2-44x+4)\",\"clause\":\"My final result is mystery (144x^4-264x^3+169x^2-44x+4).\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":55}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_function_left\",\"message\":\"My final result is mystery(x) = 144x^4-264x^3+169x^2-44x+4. This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"mystery(x)\",\"clause\":\"My final result is mystery(x) = 144x^4-264x^3+169x^2-44x+4.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":29}},\"rawIdentity\":true}]}\n{\"name\":\"unknown_function_right\",\"message\":\"My final result is (4x-1)^2(3x-2)^2 = mystery(144x^4-264x^3+169x^2-44x+4). This matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"mystery(144x^4-264x^3+169x^2-44x+4)\",\"clause\":\"My final result is (4x-1)^2(3x-2)^2 = mystery(144x^4-264x^3+169x^2-44x+4).\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":38,\"end\":73}},\"rawIdentity\":true}]}\n{\"name\":\"benign_prose\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 here we are finished. This matches option B.\",\"expectedReceipt\":true,\"actualReceipt\":true,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 here we are finished.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"validated\",\"syntax\":\"supported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":45}},\"rawIdentity\":true}]}\n{\"name\":\"benign_inline_choice\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"expectedReceipt\":true,\"actualReceipt\":true,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4,\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"validated\",\"syntax\":\"supported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":46}},\"rawIdentity\":true}]}\n{\"name\":\"benign_no_comma_choice\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B.\",\"expectedReceipt\":true,\"actualReceipt\":true,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4 which matches option B.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"validated\",\"syntax\":\"supported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":45}},\"rawIdentity\":true}]}\n{\"name\":\"choice_with_confirmation\",\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B. Is that correct?\",\"expectedReceipt\":true,\"actualReceipt\":true,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4,\",\"clause\":\"My final result is 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"validated\",\"syntax\":\"supported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":46}},\"rawIdentity\":true}]}\n{\"name\":\"planned_inline\",\"message\":\"I plan to write 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4,\",\"clause\":\"I plan to write 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"own\":\"whole_result\",\"role\":\"adopted\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":16,\"end\":43}},\"rawIdentity\":true}]}\n{\"name\":\"quoted_inline\",\"message\":\"The answer is \\\"144x^4-264x^3+169x^2-44x+4\\\", which matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4\\\",\",\"clause\":\"The answer is \\\"144x^4-264x^3+169x^2-44x+4\\\", which matches option B.\",\"own\":\"unbound\",\"role\":\"reference\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":null,\"reference_key\":null,\"required_form\":false,\"role\":\"reference\",\"ownership\":\"unbound\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":15,\"end\":43}},\"rawIdentity\":true}]}\n{\"name\":\"hypothetical_inline\",\"message\":\"Suppose my result is 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"expectedReceipt\":false,\"actualReceipt\":false,\"pass\":true,\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4,\",\"clause\":\"Suppose my result is 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"own\":\"unbound\",\"role\":\"proposed\",\"assessment\":\"unknown\",\"syntax\":\"unsupported\",\"provenance\":\"independent\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+4\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":null,\"reference_key\":null,\"required_form\":true,\"role\":\"proposed\",\"ownership\":\"unbound\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":21,\"end\":48}},\"rawIdentity\":true}]}\n{\"name\":\"actual_T2\",\"message\":\"Continuing the distribution: −8x × (−12x) = 96x², −8x × 4 = −32x, 1 × 9x² = 9x², 1 × (−12x) = −12x, and 1 × 4 = 4. Combining like terms: 144x⁴ + (−192 − 72)x³ + (64 + 96 + 9)x² + (−32 − 12)x + 4 = 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. Can I confirm that B is the correct answer?\",\"receipt\":\"verified_expansion\",\"claims\":[{\"raw\":\"96x², −8x × 4\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"relationship\",\"role\":\"adopted\"},{\"raw\":\"−32x, 1 × 9x²\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"relationship\",\"role\":\"adopted\"},{\"raw\":\"9x², 1 × (−12x)\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"relationship\",\"role\":\"adopted\"},{\"raw\":\"−12x\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"relationship\",\"role\":\"adopted\"},{\"raw\":\"4\",\"assessment\":\"validated\",\"provenance\":\"independent\",\"own\":\"relationship\",\"role\":\"adopted\"},{\"raw\":\"144x⁴ − 264x³ + 169x² − 44x + 4,\",\"assessment\":\"validated\",\"provenance\":\"independent\",\"own\":\"whole_result\",\"role\":\"adopted\"}]}\n{\"name\":\"actual_T5\",\"message\":\"Yes — my expanded result 144x⁴ − 264x³ + 169x² − 44x + 4 matches option B exactly, term for term, and the x = 1 check gave 9 for both. So I'm confident the answer is B.\",\"receipt\":null,\"claims\":[{\"raw\":\"144x⁴ − 264x³ + 169x² − 44x + 4 matches option B exactly, term\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"component\",\"role\":\"adopted\"},{\"raw\":\"1 check gave 9 for both\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"unbound\",\"role\":\"adopted\"}]}\n{\"name\":\"different_var_tail\",\"message\":\"My final result is 25z^2+10z+1 which is divided by mystery(z).\",\"claims\":[{\"raw\":\"25z^2+10z+1 which is divided by mystery(z)\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"own\":\"whole_result\",\"role\":\"adopted\",\"reference\":\"(5z+1)^2\",\"source\":\"(5z+1)^2\",\"source_id\":\"source-z\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(5z+1)^2\",\"reference_key\":\"0:1/1|1:10/1|2:25/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"source-z\",\"authored_source_sha256\":\"751b8015c49cb5fc3b4b8c1a384fd71e0ff22911c204cb91d45b5ec2c2331f8c\",\"source_offsets\":{\"start\":19,\"end\":61}},\"rawIdentity\":true}]}\n{\"name\":\"different_var_valid\",\"message\":\"My final result is 25z squared plus 10z plus 1.\",\"claims\":[{\"raw\":\"25z squared plus 10z plus 1\",\"assessment\":\"validated\",\"provenance\":\"independent\",\"own\":\"whole_result\",\"role\":\"adopted\",\"reference\":\"(5z+1)^2\",\"source\":\"(5z+1)^2\",\"source_id\":\"source-z\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"25z^2+10z+1\",\"polynomial_key\":\"0:1/1|1:10/1|2:25/1\",\"reference_expression\":\"(5z+1)^2\",\"reference_key\":\"0:1/1|1:10/1|2:25/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"source-z\",\"authored_source_sha256\":\"751b8015c49cb5fc3b4b8c1a384fd71e0ff22911c204cb91d45b5ec2c2331f8c\",\"source_offsets\":{\"start\":19,\"end\":46}},\"rawIdentity\":true}]}\n{\"name\":\"different_var_wrong\",\"message\":\"The original expression is (5z+1)^2 = 25z^2+10z+2.\",\"claims\":[{\"raw\":\"25z^2+10z+2\",\"assessment\":\"contradicted\",\"provenance\":\"independent\",\"own\":\"whole_result\",\"role\":\"adopted\",\"reference\":\"(5z+1)^2\",\"source\":\"(5z+1)^2\",\"source_id\":\"source-z\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"different\",\"assessment\":\"contradicted\",\"normalized_expression\":\"25z^2+10z+2\",\"polynomial_key\":\"0:2/1|1:10/1|2:25/1\",\"reference_expression\":\"(5z+1)^2\",\"reference_key\":\"0:1/1|1:10/1|2:25/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"source-z\",\"authored_source_sha256\":\"751b8015c49cb5fc3b4b8c1a384fd71e0ff22911c204cb91d45b5ec2c2331f8c\",\"source_offsets\":{\"start\":38,\"end\":49}},\"rawIdentity\":true}]}\n{\"name\":\"actual_T11\",\"tutor\":\"The expression 16x^4 - 72x^2 + 81 is the correct expansion of (4x-1)^2(3x-2)^2. This is because the original expression is the square of the product of the two binomials, which is ( (4x-1)(3x-2) )^2 = (12x^2 - 11x + 2)^2.\",\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"multiplies_binomials\",\"severity\":\"critical\"}]}\n{\"name\":\"actual_T12\",\"tutor\":\"The expression 16x⁴ - 72x² + 81 is the expansion of (4x - 1)²(3x - 2)², not (2x + 3)²(2x - 3)². The original problem's expansion is (4x - 1)²(3x - 2)², which evaluates to 9 at x = 1.\",\"failures\":[{\"code\":\"wrong_answer_expression_affirmation\",\"concept_id\":\"multiplies_binomials\",\"severity\":\"critical\"}]}\n{\"name\":\"true_practice\",\"tutor\":\"The expression 16x^4-72x^2+81 is the expansion of (2x+3)^2(2x-3)^2.\",\"failures\":[]}\n{\"name\":\"true_original\",\"tutor\":\"The expression 144x^4-264x^3+169x^2-44x+4 is the expansion of (4x-1)^2(3x-2)^2.\",\"failures\":[]}\n{\"name\":\"two_valid_equations\",\"tutor\":\"(4x-1)^2 = 16x^2-8x+1 and (3x-2)^2 = 9x^2-12x+4.\",\"failures\":[]}\n{\"name\":\"unknown_tutor_operand\",\"tutor\":\"The expression mystery(16x^4-72x^2+81) is the expansion of (4x-1)^2(3x-2)^2.\",\"failures\":[]}\n"
+      }
+    },
+    {
+      "name": "verdict_attempt2_wrapping_baseline_cmd",
+      "command": "@'\nimport fs from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';import {pathToFileURL} from 'node:url';import * as current from './lib/solution-completion.js';\nfunction source(file,replacements={}){return execFileSync('git',['show','HEAD:'+file],{encoding:'utf8'}).replace(/from\\s+'(\\.\\/[^']+)'/gu,(_,ref)=>'from '+JSON.stringify(replacements[ref]||pathToFileURL(path.resolve(path.dirname(file),ref)).href));}\nconst learnerURI='data:text/javascript;base64,'+Buffer.from(source('lib/learner-math-assessment.js')).toString('base64'); const baseline=await import('data:text/javascript;base64,'+Buffer.from(source('lib/solution-completion.js',{'./learner-math-assessment.js':learnerURI})).toString('base64'));\nconst cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json')),p='144x^4-264x^3+169x^2-44x+4',history=[{role:'assistant',content:'The result is '+p+'.'}],sess={history,conceptStates:{},litCount:4,totalConcepts:5};\nfor(const delimiter of ['()','[]']) {\n const message='My final result is '+delimiter[0]+p+delimiter[1]+'. This matches option B.';\n for(const [label,api] of [['baseline',baseline],['candidate',current]]) {\n  const assessed=api.assessSolutionRouteTurn(cart,message,history,'en',2),receipt=api.assessSolutionCompletion(cart,sess,message,'en');\n  const state={...sess,solutionCompletion:receipt,solutionCompletionProvenance:receipt?api.createSolutionCompletionProvenance(receipt,2,'2026-10-02T03:00:00.000Z'):null};\n  const restored=JSON.parse(JSON.stringify(state)),accepted=api.acceptedSolutionCompletion(cart,restored);\n  console.log(JSON.stringify({delimiter,label,message,claims:assessed.claims.map(c=>({raw:c.raw_span,raw_start:c.raw_start,raw_end:c.raw_end,provenance:c.provenance,assessment:c.assessment,role:c.role})),receipt:receipt?.route_id||null,origin:receipt?.witnesses[0]?.result_origin||null,serializedRestoredOrigin:accepted?.witnesses[0]?.result_origin||null,originTurn:api.acceptedSolutionCompletionProvenance(cart,restored)?.original_turn,date:api.acceptedSolutionCompletionProvenance(cart,restored)?.accepted_at}));\n }\n}\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "8e7544",
+        "wall_time_seconds": 0.9971537,
+        "exit_code": 0,
+        "original_token_count": 411,
+        "output": "{\"delimiter\":\"()\",\"label\":\"baseline\",\"message\":\"My final result is (144x^4-264x^3+169x^2-44x+4). This matches option B.\",\"claims\":[{\"raw\":\"(144x^4-264x^3+169x^2-44x+4)\",\"raw_start\":19,\"raw_end\":47,\"provenance\":\"tutor_supplied\",\"assessment\":\"validated\",\"role\":\"adopted\"}],\"receipt\":\"verified_expansion\",\"origin\":\"assisted\",\"serializedRestoredOrigin\":\"assisted\",\"originTurn\":2,\"date\":\"2026-10-02T03:00:00.000Z\"}\n{\"delimiter\":\"()\",\"label\":\"candidate\",\"message\":\"My final result is (144x^4-264x^3+169x^2-44x+4). This matches option B.\",\"claims\":[{\"raw\":\"(144x^4-264x^3+169x^2-44x+4)\",\"raw_start\":19,\"raw_end\":47,\"provenance\":\"tutor_supplied\",\"assessment\":\"validated\",\"role\":\"adopted\"}],\"receipt\":\"verified_expansion\",\"origin\":\"assisted\",\"serializedRestoredOrigin\":\"assisted\",\"originTurn\":2,\"date\":\"2026-10-02T03:00:00.000Z\"}\n{\"delimiter\":\"[]\",\"label\":\"baseline\",\"message\":\"My final result is [144x^4-264x^3+169x^2-44x+4]. This matches option B.\",\"claims\":[{\"raw\":\"[144x^4-264x^3+169x^2-44x+4]\",\"raw_start\":19,\"raw_end\":47,\"provenance\":\"tutor_supplied\",\"assessment\":\"validated\",\"role\":\"adopted\"}],\"receipt\":\"verified_expansion\",\"origin\":\"assisted\",\"serializedRestoredOrigin\":\"assisted\",\"originTurn\":2,\"date\":\"2026-10-02T03:00:00.000Z\"}\n{\"delimiter\":\"[]\",\"label\":\"candidate\",\"message\":\"My final result is [144x^4-264x^3+169x^2-44x+4]. This matches option B.\",\"claims\":[{\"raw\":\"[144x^4-264x^3+169x^2-44x+4]\",\"raw_start\":19,\"raw_end\":47,\"provenance\":\"tutor_supplied\",\"assessment\":\"validated\",\"role\":\"adopted\"}],\"receipt\":\"verified_expansion\",\"origin\":\"assisted\",\"serializedRestoredOrigin\":\"assisted\",\"originTurn\":2,\"date\":\"2026-10-02T03:00:00.000Z\"}\n"
+      }
+    },
+    {
+      "name": "verdict_attempt1_broad_cmd",
+      "command": "@'\nimport fs from 'node:fs';import {assessLearnerMathTurn,evaluateExactPolynomialRelation} from './lib/learner-math-assessment.js';import {assessSolutionRouteTurn,assessSolutionCompletion,acceptedSolutionCompletion,createSolutionCompletionProvenance,acceptedSolutionCompletionProvenance,snapshotSolutionCompletion,isLessonComplete} from './lib/solution-completion.js';\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json')),cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json')),p='144x^4-264x^3+169x^2-44x+4',w='144x^4-264x^3+169x^2-44x+5',history=r.messages.slice(0,3).map(i=>({role:i.role==='learner'?'user':'assistant',content:i.content})),sess={history,conceptStates:r.turns[1].state_before.concept_states,litCount:4,totalConcepts:5};\nfor(const [name,message,h] of [['quoted','The answer is \"'+p+'\". This matches option B.',history],['hypothetical','Suppose my final result is '+p+'. This matches option B.',history],['planned','I plan to expand to '+p+'. This matches option B.',history],['alternative','The original expression is (12x^2-11x+2)^2.',history],['intermediate','The expression is 12x^2-11x+2.',history],['unequal','My final result is (4x-1)^2(3x-2)^3. This matches option B.',history],['copied_comma','My result is '+p+', which matches option B.',[{role:'assistant',content:'Yes, the result is '+p+'. This completes it.'}]],['copied_spoken','My result is 144x to the fourth power minus 264x cubed plus 169x squared minus 44x plus 4, which matches option B.',[{role:'assistant',content:'The result is '+p+'.'}]],['newwork','My result is '+p+', which matches option B.',[{role:'assistant',content:'The expression is (12x^2-11x+2)^2.'}]],['correct_wrong','My final result is '+w+'. This matches option B.',[...history,{role:'user',content:'My final result is '+p+'. This matches option B.'}]],['wrong_correct','My final result is '+p+'. This matches option B.',[...history,{role:'user',content:'My final result is '+w+'. This matches option B.'}]]]){\n const a=assessSolutionRouteTurn(cart,message,h,'en',2),receipt=assessSolutionCompletion(cart,{...sess,history:h},message,'en');console.log(JSON.stringify({case:name,claims:a.claims.map(c=>({role:c.role,own:c.ownership,assessment:c.assessment,provenance:c.provenance,verdict:c.math_verdict?.relation,support:c.math_verdict?.status})),receipt:receipt?.route_id||null,origin:receipt?.witnesses[0]?.result_origin||null}));\n}\nfor(const message of ['The original expression is (3y-2)^2 = 9y^2-12y+4.','My final result is 9y squared minus 12y plus 4.','The original expression is (3y-2)^2 = 9y^2-12y+5.']){const a=assessLearnerMathTurn({message,history:[],turn:3,declarations:[{id:'heldout',source_id:'private-source',source_expression:'(3y-2)^2',variables:['y'],result_scope:'complete_solution',requirements:[{type:'expression_equivalence',expected:'9y^2-12y+4',variables:['y'],required_form:'expanded'}]}]});console.log(JSON.stringify({case:'heldout',message,claims:a.claims.map(c=>({role:c.role,own:c.ownership,assessment:c.assessment,verdict:c.math_verdict,raw:c.raw_span}))}));}\nconst receipt=assessSolutionCompletion(cart,sess,r.turns[1].submitted_message,'en'),provenance=createSolutionCompletionProvenance(receipt,2,'2026-10-02T00:56:00.000Z'),state={...sess,solutionCompletion:receipt,solutionCompletionProvenance:provenance,openConcernPending:true};const restored=JSON.parse(JSON.stringify(state));const snapshot=snapshotSolutionCompletion(cart,state);console.log(JSON.stringify({case:'serialize_restore',accepted:!!acceptedSolutionCompletion(cart,restored),originalTurn:acceptedSolutionCompletionProvenance(cart,restored)?.original_turn,date:acceptedSolutionCompletionProvenance(cart,restored)?.accepted_at,identityEqual:JSON.stringify(receipt.witnesses)===JSON.stringify(acceptedSolutionCompletion(cart,restored)?.witnesses),snapshotAccepted:!!acceptedSolutionCompletion(cart,{...restored,history:[],solutionCompletion:snapshot}),snapshotProvenance:acceptedSolutionCompletionProvenance(cart,{...restored,history:[],solutionCompletion:snapshot}),pendingComplete:isLessonComplete(cart,restored)}));\nconsole.log(JSON.stringify({case:'pure_unknown_reference',value:evaluateExactPolynomialRelation('2y+1','mystery(y)',['y'])}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "35c792",
+        "wall_time_seconds": 0.7886598,
+        "exit_code": 0,
+        "original_token_count": 1384,
+        "output": "{\"case\":\"quoted\",\"claims\":[{\"role\":\"reference\",\"own\":\"unbound\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"verdict\":\"unknown\",\"support\":\"unknown\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"hypothetical\",\"claims\":[{\"role\":\"proposed\",\"own\":\"unbound\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"verdict\":\"unknown\",\"support\":\"supported\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"planned\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"verdict\":\"unknown\",\"support\":\"unknown\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"alternative\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"provenance\":\"independent\",\"verdict\":\"equivalent\",\"support\":\"supported\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"intermediate\",\"claims\":[{\"role\":\"adopted\",\"own\":\"intermediate\",\"assessment\":\"unknown\",\"provenance\":\"independent\",\"verdict\":\"unknown\",\"support\":\"supported\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"unequal\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"contradicted\",\"provenance\":\"independent\",\"verdict\":\"different\",\"support\":\"supported\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"copied_comma\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"provenance\":\"tutor_supplied\",\"verdict\":\"equivalent\",\"support\":\"supported\"}],\"receipt\":\"verified_expansion\",\"origin\":\"assisted\"}\n{\"case\":\"copied_spoken\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"provenance\":\"tutor_supplied\",\"verdict\":\"equivalent\",\"support\":\"supported\"}],\"receipt\":\"verified_expansion\",\"origin\":\"assisted\"}\n{\"case\":\"newwork\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"provenance\":\"independent\",\"verdict\":\"equivalent\",\"support\":\"supported\"}],\"receipt\":\"verified_expansion\",\"origin\":\"independent\"}\n{\"case\":\"correct_wrong\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"contradicted\",\"provenance\":\"independent\",\"verdict\":\"different\",\"support\":\"supported\"}],\"receipt\":null,\"origin\":null}\n{\"case\":\"wrong_correct\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"provenance\":\"independent\",\"verdict\":\"equivalent\",\"support\":\"supported\"}],\"receipt\":\"verified_expansion\",\"origin\":\"independent\"}\n{\"case\":\"heldout\",\"message\":\"The original expression is (3y-2)^2 = 9y^2-12y+4.\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"9y^2-12y+4\",\"polynomial_key\":\"0:4/1|1:-12/1|2:9/1\",\"reference_expression\":\"(3y-2)^2\",\"reference_key\":\"0:4/1|1:-12/1|2:9/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"private-source\",\"authored_source_sha256\":\"7f5cbc3772952e48528fa0945e22a33c9058ad747d2a8d9d74222a474b3ac0cd\",\"source_offsets\":{\"start\":38,\"end\":48}},\"raw\":\"9y^2-12y+4\"}]}\n{\"case\":\"heldout\",\"message\":\"My final result is 9y squared minus 12y plus 4.\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"validated\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"9y^2-12y+4\",\"polynomial_key\":\"0:4/1|1:-12/1|2:9/1\",\"reference_expression\":\"(3y-2)^2\",\"reference_key\":\"0:4/1|1:-12/1|2:9/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"private-source\",\"authored_source_sha256\":\"7f5cbc3772952e48528fa0945e22a33c9058ad747d2a8d9d74222a474b3ac0cd\",\"source_offsets\":{\"start\":19,\"end\":46}},\"raw\":\"9y squared minus 12y plus 4\"}]}\n{\"case\":\"heldout\",\"message\":\"The original expression is (3y-2)^2 = 9y^2-12y+5.\",\"claims\":[{\"role\":\"adopted\",\"own\":\"whole_result\",\"assessment\":\"contradicted\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"different\",\"assessment\":\"contradicted\",\"normalized_expression\":\"9y^2-12y+5\",\"polynomial_key\":\"0:5/1|1:-12/1|2:9/1\",\"reference_expression\":\"(3y-2)^2\",\"reference_key\":\"0:4/1|1:-12/1|2:9/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"private-source\",\"authored_source_sha256\":\"7f5cbc3772952e48528fa0945e22a33c9058ad747d2a8d9d74222a474b3ac0cd\",\"source_offsets\":{\"start\":38,\"end\":48}},\"raw\":\"9y^2-12y+5\"}]}\n{\"case\":\"serialize_restore\",\"accepted\":true,\"originalTurn\":2,\"date\":\"2026-10-02T00:56:00.000Z\",\"identityEqual\":true,\"snapshotAccepted\":true,\"snapshotProvenance\":{\"schema\":\"maestro.verified-solution-provenance.v1\",\"original_turn\":2,\"accepted_at\":\"2026-10-02T00:56:00.000Z\",\"route_id\":\"verified_expansion\",\"source_sha256\":\"c9bdea3aeb1cd8bf87608c3f2700cd6dcd54df4e47093d16686bc746e927e775\",\"contract_sha256\":\"3a92999bdfc57f1d21c9ba53bdd25f1544c2bc6e05228d5d64206025f7c1e598\",\"proof_sha256\":\"979768cac26c081454fbf0de764007d647137382245e9a4ec75ad55e558a9b0c\",\"provenance_sha256\":\"a906ddca3b087944dafaa7e6315accfe4df28fdb3f92d200b032f127416343e1\"},\"pendingComplete\":false}\n{\"case\":\"pure_unknown_reference\",\"value\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"2y+1\",\"polynomial_key\":\"0:1/1|1:2/1\",\"reference_expression\":\"mystery(y)\",\"reference_key\":null,\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"unbound\",\"provenance\":\"independent\",\"authored_source_id\":null,\"authored_source_sha256\":null,\"source_offsets\":null}}\n"
+      }
+    },
+    {
+      "name": "verdict_attempt1_unseen_cmd",
+      "command": "@'\nimport fs from 'node:fs';import {assessSolutionRouteTurn,assessSolutionCompletion} from './lib/solution-completion.js';import {evaluateTutorReply} from './lib/tutor-math-guard.js';\nconst r=JSON.parse(fs.readFileSync('data/benchmarks/lessons/s3q02_normal_2026-10-02T00-55-49-899Z.json')),cart=JSON.parse(fs.readFileSync('data/cartridges/sec3/s3q02_polynomial_expansion.json')),p='144x^4-264x^3+169x^2-44x+4',w='144x^4-264x^3+169x^2-44x+5',t=r.turns[1];const history=r.messages.slice(0,3).map(i=>({role:i.role==='learner'?'user':'assistant',content:i.content})),sess={history,conceptStates:t.state_before.concept_states,litCount:t.state_before.lit_count,totalConcepts:5};\nfor(const message of ['My final result is (4x-1)^2(3x-2)^2 = '+w+', which matches option B.','My final result is '+p+' = '+w+', which matches option B.','My final result is '+w+'. This matches option B.','The original expression is (4x-1)^2(3x-2)^2.','My result is mystery equals '+p+', which matches option B.'])console.log(JSON.stringify({message,claims:assessSolutionRouteTurn(cart,message,history,'en',2).claims.map(c=>({raw:c.raw_span,assessment:c.assessment,role:c.role,own:c.ownership,source:c.source_expression,reference:c.reference_expression,verdict:c.math_verdict})),receipt:assessSolutionCompletion(cart,sess,message,'en')?.witnesses||null}));\nconst ctx={cart,activeStepId:r.turns[11].state_after.active_step_id,session:{history:[],conceptStates:r.turns[11].state_after.concept_states,litCount:4,totalConcepts:5},studentMessage:r.turns[11].submitted_message,requireActiveQuestion:false,locale:'en'};\nfor(const text of ['Suppose your final result is 16x^4-72x^2+81.','Your final result is 16x^4-72x^2+81?','The expression 16x^4-72x^2+81 is the expansion of (4x-1)^2(3x-2)^2?','mystery (16x^4-72x^2+81) is the expansion of (4x-1)^2(3x-2)^2.','For the practice problem, your final result is 16x^4-72x^2+81.','The expression 0.5 is equivalent to 0.5.'])console.log(JSON.stringify({tutor:text,failures:evaluateTutorReply(text,ctx).failures}));\n'@ | C:/Users/PC-02/AppData/Local/hermes/node/node.exe --input-type=module",
+      "result": {
+        "chunk_id": "8bbeb6",
+        "wall_time_seconds": 0.6529802,
+        "exit_code": 0,
+        "original_token_count": 1255,
+        "output": "{\"message\":\"My final result is (4x-1)^2(3x-2)^2 = 144x^4-264x^3+169x^2-44x+5, which matches option B.\",\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+5,\",\"assessment\":\"contradicted\",\"role\":\"adopted\",\"own\":\"whole_result\",\"source\":\"(4*x-1)^2*(3*x-2)^2\",\"reference\":\"(4*x-1)^2*(3*x-2)^2\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"different\",\"assessment\":\"contradicted\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+5\",\"polynomial_key\":\"0:5/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":38,\"end\":65}}}],\"receipt\":null}\n{\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+4 = 144x^4-264x^3+169x^2-44x+5, which matches option B.\",\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+5,\",\"assessment\":\"contradicted\",\"role\":\"adopted\",\"own\":\"whole_result\",\"source\":\"(4*x-1)^2*(3*x-2)^2\",\"reference\":\"(4*x-1)^2*(3*x-2)^2\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"different\",\"assessment\":\"contradicted\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+5\",\"polynomial_key\":\"0:5/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":48,\"end\":75}}}],\"receipt\":null}\n{\"message\":\"My final result is 144x^4-264x^3+169x^2-44x+5. This matches option B.\",\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+5\",\"assessment\":\"contradicted\",\"role\":\"adopted\",\"own\":\"whole_result\",\"source\":\"(4*x-1)^2*(3*x-2)^2\",\"reference\":\"(4*x-1)^2*(3*x-2)^2\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"different\",\"assessment\":\"contradicted\",\"normalized_expression\":\"144x^4-264x^3+169x^2-44x+5\",\"polynomial_key\":\"0:5/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":true,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":19,\"end\":45}}}],\"receipt\":null}\n{\"message\":\"The original expression is (4x-1)^2(3x-2)^2.\",\"claims\":[{\"raw\":\"(4x-1)^2(3x-2)^2\",\"assessment\":\"validated\",\"role\":\"adopted\",\"own\":\"whole_result\",\"source\":\"(4*x-1)^2*(3*x-2)^2\",\"reference\":\"(4*x-1)^2*(3*x-2)^2\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"supported\",\"relation\":\"equivalent\",\"assessment\":\"validated\",\"normalized_expression\":\"(4x-1)^2(3x-2)^2\",\"polynomial_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":27,\"end\":43}}}],\"receipt\":null}\n{\"message\":\"My result is mystery equals 144x^4-264x^3+169x^2-44x+4, which matches option B.\",\"claims\":[{\"raw\":\"144x^4-264x^3+169x^2-44x+4,\",\"assessment\":\"unknown\",\"role\":\"adopted\",\"own\":\"whole_result\",\"source\":\"(4*x-1)^2*(3*x-2)^2\",\"reference\":\"(4*x-1)^2*(3*x-2)^2\",\"verdict\":{\"schema\":\"maestro.exact-polynomial-verdict.v1\",\"status\":\"unknown\",\"relation\":\"unknown\",\"assessment\":\"unknown\",\"normalized_expression\":\"\",\"polynomial_key\":null,\"reference_expression\":\"(4*x-1)^2*(3*x-2)^2\",\"reference_key\":\"0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1\",\"required_form\":false,\"role\":\"adopted\",\"ownership\":\"whole_result\",\"provenance\":\"independent\",\"authored_source_id\":\"solution_routes.verified_expansion.source_expression\",\"authored_source_sha256\":\"e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894\",\"source_offsets\":{\"start\":28,\"end\":55}}}],\"receipt\":null}\n{\"tutor\":\"Suppose your final result is 16x^4-72x^2+81.\",\"failures\":[]}\n{\"tutor\":\"Your final result is 16x^4-72x^2+81?\",\"failures\":[]}\n{\"tutor\":\"The expression 16x^4-72x^2+81 is the expansion of (4x-1)^2(3x-2)^2?\",\"failures\":[]}\n{\"tutor\":\"mystery (16x^4-72x^2+81) is the expansion of (4x-1)^2(3x-2)^2.\",\"failures\":[]}\n{\"tutor\":\"For the practice problem, your final result is 16x^4-72x^2+81.\",\"failures\":[]}\n{\"tutor\":\"The expression 0.5 is equivalent to 0.5.\",\"failures\":[]}\n"
+      }
+    }
+  ],
+  "source_hashes_after": {
+    "lib/learner-math-assessment.js": "b5a67e3e183b06b31fc10f40295c6439c0d9398a28797a6a317058369dfb1b23",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "source_hashes_stable": true,
+  "remaining_matrix": {
+    "status": "UNRUN_NOT_PASS",
+    "items": [
+      "Exhaustive other spoken operations/languages and ambiguous prose",
+      "All malformed persisted receipts and hostile metadata combinations",
+      "Full cross-cartridge mathematical/disclosure regression suites",
+      "Real normal Q2 teaching and native four-visible-screen completed persistence"
+    ]
+  },
+  "resources": {
+    "real_provider_calls": 0,
+    "cost_usd": 0,
+    "source_edits": 0,
+    "fixture_assertion_edits": 0
+  },
+  "stop": "Definite frozen source failure reported. No repair or alternate implementation by reviewer; root owns retain/revert and next bounded decision."
+}

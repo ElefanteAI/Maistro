@@ -1,0 +1,259 @@
+{
+  "schema": "q2-upstream-input-coverage-attempt1-matrix.v1",
+  "attempt": 1,
+  "startedAt": "2026-10-02T03:23:39.000Z",
+  "finishedAt": "2026-10-02T03:26:08.556Z",
+  "externalCalls": 0,
+  "providerCalls": 0,
+  "results": [
+    {
+      "name": "retained_T2_and_pending_receipt",
+      "status": "PASS",
+      "value": {
+        "route": "verified_expansion",
+        "origin": "independent",
+        "completeWhileQuestionPending": false
+      }
+    },
+    {
+      "name": "wrong_then_correct_and_correct_then_wrong_history",
+      "status": "PASS",
+      "value": {
+        "correctAfterWrong": true,
+        "wrongAfterCorrect": false
+      }
+    },
+    {
+      "name": "original_equation_does_not_self_certify",
+      "status": "PASS",
+      "value": {
+        "assessment": "contradicted",
+        "reference": "(4*x-1)^2*(3*x-2)^2",
+        "authoredSourceSha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894"
+      }
+    },
+    {
+      "name": "unknown_prefix_and_unknown_operand_stay_unverified",
+      "status": "PASS",
+      "value": [
+        {
+          "status": "unknown left",
+          "receipt": false
+        },
+        {
+          "status": "unknown right",
+          "receipt": false
+        }
+      ]
+    },
+    {
+      "name": "heldout_variable_uses_selected_reference",
+      "status": "PASS",
+      "value": [
+        {
+          "status": "contradicted",
+          "reference": "(3y-2)^2"
+        }
+      ]
+    },
+    {
+      "name": "coefficient_attached_spoken_exponents_parse",
+      "status": "PASS",
+      "value": "9y^2-12y+4"
+    },
+    {
+      "name": "spoken_tutor_copy_is_assisted_and_new_work_is_independent",
+      "status": "PASS",
+      "value": {
+        "copied": "tutor_supplied",
+        "independent": "independent"
+      }
+    },
+    {
+      "name": "valid_practice_math_is_not_Q2_credit",
+      "status": "PASS",
+      "value": "no original-source credit/contradiction"
+    },
+    {
+      "name": "retained_T11_T12_wrong_original_assignments_block",
+      "status": "PASS",
+      "value": [
+        [
+          "wrong_answer_expression_affirmation"
+        ],
+        [
+          "wrong_answer_expression_affirmation"
+        ]
+      ]
+    },
+    {
+      "name": "correct_Tutor_relation_and_unknown_or_question_stay_safe",
+      "status": "PASS",
+      "value": {
+        "correct": true,
+        "unknown": true,
+        "question": true
+      }
+    },
+    {
+      "name": "planned_quoted_hypothetical_and_question_math_never_complete",
+      "status": "PASS",
+      "value": [
+        {
+          "message": "I will write 144x^4-264x^3+169x^2-44x+4.",
+          "receipt": false,
+          "claims": [
+            {
+              "role": "adopted",
+              "ownership": "whole_result",
+              "assessment": "unknown"
+            }
+          ]
+        },
+        {
+          "message": "Suppose the final result is 144x^4-264x^3+169x^2-44x+4.",
+          "receipt": false,
+          "claims": [
+            {
+              "role": "proposed",
+              "ownership": "unbound",
+              "assessment": "unknown"
+            }
+          ]
+        },
+        {
+          "message": "Someone wrote \"144x^4-264x^3+169x^2-44x+4\", but I have not checked it.",
+          "receipt": false,
+          "claims": [
+            {
+              "role": "reference",
+              "ownership": "unbound",
+              "assessment": "unknown"
+            }
+          ]
+        },
+        {
+          "message": "What expression is equivalent to (4x-1)^2(3x-2)^2?",
+          "receipt": false,
+          "claims": [
+            {
+              "role": "proposed",
+              "ownership": "intermediate",
+              "assessment": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "valid_intermediate_is_preserved_without_complete_receipt",
+      "status": "PASS",
+      "value": {
+        "ownership": "relationship",
+        "assessment": "validated",
+        "completeReceipt": false
+      }
+    },
+    {
+      "name": "unknown_calls_tails_and_unequal_exponents_are_not_silently_normalized",
+      "status": "PASS",
+      "value": {
+        "unknown": [
+          {
+            "expression": "mystery (x)",
+            "status": "unknown"
+          },
+          {
+            "expression": "foo(x)",
+            "status": "unknown"
+          },
+          {
+            "expression": "x^4 tail",
+            "status": "unknown"
+          },
+          {
+            "expression": "x^4!",
+            "status": "unknown"
+          }
+        ],
+        "unequal": "different"
+      }
+    },
+    {
+      "name": "solution_provenance_and_snapshot_preserve_turn_date_source",
+      "status": "PASS",
+      "value": {
+        "turn": 2,
+        "acceptedAt": "2026-10-02T02:40:00.000Z",
+        "route": "verified_expansion"
+      }
+    },
+    {
+      "name": "mathematical_tail_is_preserved_with_and_without_comma",
+      "status": "PASS",
+      "value": [
+        {
+          "assessment": "unknown",
+          "raw": "144x^4-264x^3+169x^2-44x+4 which is divided by mystery(x)",
+          "receipt": false
+        },
+        {
+          "assessment": "unknown",
+          "raw": "144x^4-264x^3+169x^2-44x+4, which is divided by mystery(x)",
+          "receipt": false
+        },
+        {
+          "assessment": "unknown",
+          "raw": "144x^4-264x^3+169x^2-44x+4 which is mystery(foo)",
+          "receipt": false
+        }
+      ]
+    },
+    {
+      "name": "retained_T5_and_plain_wrapped_copy_controls",
+      "status": "PASS",
+      "value": {
+        "t5Claims": [
+          {
+            "ownership": "component",
+            "assessment": "unknown",
+            "provenance": "independent"
+          },
+          {
+            "ownership": "unbound",
+            "assessment": "unknown",
+            "provenance": "independent"
+          }
+        ],
+        "copied": [
+          "tutor_supplied",
+          "tutor_supplied"
+        ]
+      }
+    },
+    {
+      "name": "baseline_French_active_step_disclosure_guard",
+      "status": "FAIL",
+      "baseline": {
+        "head": "7703ab6e7403d1917bfc3474dc25d9ecade2a33a",
+        "allow": false,
+        "code": "wrong_answer_expression_affirmation",
+        "concept_id": "identifies_answer"
+      },
+      "candidate": {
+        "allow": true,
+        "codes": []
+      },
+      "classification": "Candidate regression in existing answer-disclosure behavior; the math statement is correct, and source-bound contradiction guard intentionally does not call it false."
+    }
+  ],
+  "sourceHashes": {
+    "lib/learner-math-assessment.js": "b5a67e3e183b06b31fc10f40295c6439c0d9398a28797a6a317058369dfb1b23",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "unrun": [
+    "Actual HTTP runChatTurn/final-delivery/restart/resolution verification is owned by independent reviewer after freeze.",
+    "Full EN/FR alternative/intermediate/unequal exponent and historical verifier baseline matrix."
+  ]
+}

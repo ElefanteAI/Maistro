@@ -1,0 +1,19 @@
+diff --git "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-upstream-input-coverage-attempt1-before.js" b/lib/learner-math-assessment.js
+index ca65259..a873d89 100644
+--- "a/data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-upstream-input-coverage-attempt1-before.js"
++++ b/lib/learner-math-assessment.js
+@@ -177,7 +177,13 @@ function payload(text,base,variables) {
+   // Only explicit prose framing can terminate a payload; arbitrary tails cannot.
+   const rest=body.slice(a);
+   const boundary=rest.match(/\s+(?:the\s+cross[- ]terms?|for\s+(?:the\s+)?(?:[a-z](?:\s*\^\s*\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?\s+)?(?:term|coefficient)|pour\s+le\s+terme)|\s+(?:which\s+(?:matches|is)|and\s+(?:it\s+)?matches|so\s+|but\s+|here|ici)\b/iu);
+-  if(boundary) b=a+boundary.index;
++  if(boundary) {
++    const remainder=norm(rest.slice(boundary.index));
++    const identifiers=[...remainder.matchAll(/[\p{L}_][\p{L}\p{N}_]*/gu)].map(match=>match[0].toLowerCase());
++    const declaredVariable=identifiers.some(identifier=>variables.some(variable=>norm(variable).toLowerCase()===identifier));
++    const mathematicalSyntax=/\d|[=+\-*/^√!()]|[\[\]{}]/u.test(remainder);
++    if(!declaredVariable&&!mathematicalSyntax) b=a+boundary.index;
++  }
+   while(b>a && /\s/u.test(body[b-1])) b--;
+   return {text:body.slice(a,b),start:base+a,end:base+b};
+ }

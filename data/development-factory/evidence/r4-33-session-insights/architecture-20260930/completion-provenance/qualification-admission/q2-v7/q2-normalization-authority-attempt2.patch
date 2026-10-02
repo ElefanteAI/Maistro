@@ -1,0 +1,61 @@
+diff --git a/lib/algebraic-equivalence.js b/lib/algebraic-equivalence.js
+index 2f0a7dd..ca3170b 100644
+--- a/lib/algebraic-equivalence.js
++++ b/lib/algebraic-equivalence.js
+@@ -156,11 +156,8 @@ export function normalizeSpokenOperators(text) {
+     .replace(/(?<!\p{L})(?:cubed|au\s+cube)(?!\p{L})/gu, '^3');
+ }
+ 
+-// Keep each complete mathematical span: prose may surround an assertion, but an
+-// operator or an unknown mathematical variable must never truncate it to a
+-// correct prefix. Only whole-word identifiers are recognized, not letters in prose.
+-function mathStatements(message, variables, { learnerCandidate = false, recognizedIdentifiers = [], locale = 'en' } = {}) {
+-  const text = normalizeSpokenOperators(String(message || '').toLowerCase()).replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/')
++export function normalizeMathEvidenceText(message, variables, locale = 'en') {
++  return normalizeSpokenOperators(String(message || '').toLowerCase()).replace(/[−–—]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/')
+     .replace(/\[/g, '(').replace(/\]/g, ')')
+     .replace(/≤/g, '<=').replace(/≥/g, '>=')
+     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, digits => `^${[...digits].map(d => SUPERSCRIPTS[d]).join('')}`)
+@@ -174,6 +171,42 @@ function mathStatements(message, variables, { learnerCandidate = false, recogniz
+     // This shared view also supplies provenance and disclosure checks.
+     .replace(/(?<![\p{L}_])([a-z])(\d+)(?![\p{L}\p{N}_])/gu, (whole, variable, exponent) =>
+       variables.includes(variable) && !variables.includes(whole) ? `${variable}^${exponent}` : whole);
++}
++
++/** Classify whether a complete remainder is safe to treat as prose framing. */
++function classifyCoverageView(text, variables) {
++  const declared = new Set(variables.map(variable => normalize(String(variable))));
++  let mathematical = false;
++  for (const match of text.matchAll(/\s+|[\p{L}][\p{L}\p{N}]*|\d+(?:\.\d*)?|\.\d+|[\s\S]/gu)) {
++    const token = match[0];
++    if (/^\s+$/u.test(token)) continue;
++    if (/\p{N}/u.test(token)) { mathematical = true; continue; }
++    if (/^[\p{L}][\p{L}\p{N}]*$/u.test(token)) {
++      if (declared.has(normalize(token))) mathematical = true;
++      continue;
++    }
++    if ('+-*/^()'.includes(token)) { mathematical = true; continue; }
++    return { kind: 'ambiguous', token };
++  }
++  return { kind: mathematical ? 'mathematical' : 'prose' };
++}
++
++export function classifyMathematicalCoverage(raw, variables = [], locale = 'en') {
++  const rawCoverage = classifyCoverageView(String(raw ?? '').toLowerCase(), variables);
++  const normalizedCoverage = classifyCoverageView(normalizeMathEvidenceText(raw, variables, locale), variables);
++  if (rawCoverage.kind === 'ambiguous') return rawCoverage;
++  if (normalizedCoverage.kind === 'ambiguous') return normalizedCoverage;
++  if (rawCoverage.kind === 'mathematical' || normalizedCoverage.kind === 'mathematical') {
++    return { kind: 'mathematical' };
++  }
++  return { kind: 'prose' };
++}
++
++// Keep each complete mathematical span: prose may surround an assertion, but an
++// operator or an unknown mathematical variable must never truncate it to a
++// correct prefix. Only whole-word identifiers are recognized, not letters in prose.
++function mathStatements(message, variables, { learnerCandidate = false, recognizedIdentifiers = [], locale = 'en' } = {}) {
++  const text = normalizeMathEvidenceText(message, variables, locale);
+   const statements = [];
+   // A subsequent question must not erase an earlier assertion (the same parser
+   // is used to detect tutor disclosure). Decimal points are not sentence breaks.
