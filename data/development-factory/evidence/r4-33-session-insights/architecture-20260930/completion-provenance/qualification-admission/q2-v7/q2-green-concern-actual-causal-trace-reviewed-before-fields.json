@@ -1,0 +1,109 @@
+{
+  "requirement_id": "Q2-GREEN-CONCERN-CLOSURE-TRACE",
+  "scope": "Read-only trace of synthetic session q2-green-competent-1790960335806 only",
+  "evidence": {
+    "session_id": "q2-green-competent-1790960335806",
+    "runtime": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
+    "status": "STOPPED_AT5_LEARNER_ACKNOWLEDGED_BUT_ENGINE_PENDING",
+    "observation_sha256": "5F34B56A9667CC06D8BC10643DEDA78A3CCBC35A50F8CEFC4598AFBA5E6A4DA4",
+    "origins": [
+      {
+        "turn": 1,
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 2,
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 3,
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 4,
+        "source_id": "learner.open_concern"
+      }
+    ],
+    "support_receipts": [
+      {
+        "turn": 1,
+        "source_id": "completion.open_concern.tutor",
+        "description": "Tutor response delivered; understanding not confirmed"
+      },
+      {
+        "turn": 2,
+        "source_id": "completion.open_concern.tutor",
+        "description": "Tutor response delivered; understanding not confirmed"
+      },
+      {
+        "turn": 3,
+        "source_id": "completion.open_concern.tutor",
+        "description": "Tutor response delivered; understanding not confirmed"
+      },
+      {
+        "turn": 4,
+        "source_id": "solution_routes.verified_result.completion_concern_tutor",
+        "description": "Tutor response delivered; understanding not confirmed"
+      },
+      {
+        "turn": 5,
+        "source_id": "completion.open_concern.tutor",
+        "description": "Tutor response delivered; understanding not confirmed"
+      }
+    ],
+    "acknowledgment": {
+      "turn": 5,
+      "message": "That answers my question. I can combine terms only when the variable and exponent both match. I am finished with the polynomial I gave and choice B.",
+      "classifier_evidence": "Previously independently observed: learnerConfirmsConcernResolved=true; classifyCompletionTurn=confirm",
+      "persisted_resolution_event": 0
+    },
+    "current_open_concern_pending": true,
+    "current_session_complete": false,
+    "events_have_origin_turn": false,
+    "export_contains_private_lifecycle": false,
+    "stdout_guard_trace_available": false,
+    "private_stdout_match_count": 0,
+    "private_snapshot_path": "q2-green-attribution-live-private-synthetic-snapshot.json",
+    "private_snapshot_sha256": "4CEDF532EE27C4810A3479988C4F825E4E6F0ACADC9CBDD7CDDA585F32E84B3F",
+    "private_lifecycle": {
+      "origin_turns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "origin_source_ids": [
+        "learner.open_concern"
+      ],
+      "resolution_turns": [],
+      "legacyPendingUnknown": false,
+      "history_entries": 11,
+      "last_user_turn": 5
+    },
+    "reconstructed_preT5_guard": {
+      "history_entries_after_excluding_T5_user_assistant_pair": 9,
+      "acknowledgment_detector": null,
+      "completion_kind": "confirm",
+      "relevant_attempt_concept": "multiplies_binomials",
+      "relevant_attempt_level": "none",
+      "relevant_attempt_kind": null,
+      "clarification_guard_passes": null,
+      "pending_origin_count": 4,
+      "resolveLearnerQuestion_returns": null,
+      "resolution_events_after_T5": 0,
+      "capture_status": "deterministically reconstructed from actual private snapshot and compiled local cartridge; not captured live guard telemetry"
+    }
+  },
+  "source_contract": {
+    "orchestrator": "lib/session-orchestrator.js:1023-1067; origin captured on every open_concern; ack gate then clarificationAttempt guards then resolver",
+    "resolver": "lib/session-analytics.js:120-153; origins keyed by turn+source_id, but resolveLearnerQuestion returns false unless exactly one pending origin",
+    "support_projection": "lib/session-analytics.js:200-221; delivered teaching support can discharge only one earlier pending event when queue size is exactly one; no event origin-turn binding"
+  },
+  "diagnosis": "Private synthetic snapshot now confirms origins at turns 1-4, no resolutions, and legacyPendingUnknown=false. Each origin has the same generic source_id, while all five support receipts have only their support turn/source and no origin_turn/question_id; T5 acknowledgment names no bound origin. Reconstructing pre-T5 history from the actual persisted snapshot (first 9 history entries, excluding T5 user+assistant pair), and running the existing compiled S3Q02 findRelevantStepAttempt against the actual T5 message with active blocked concept multiplies_binomials yields level=none, kind=null. Existing learner confirmation detector=true and completion classification=confirm. Thus the earlier clarificationAttempt misconception/numeric_mismatch gate passes on the deterministic reconstruction; the first failing source condition is resolveLearnerQuestion pending.length !== 1 at session-analytics.js:146 (actual queue has 4). The live clarificationAttempt itself was not captured, so label this a deterministic reconstruction, not captured telemetry. No origin can be safely selected from the ack/support evidence.",
+  "one_lowest_risk_direction": "Instrument or retain the actual preflight guard trace on a subsequent permitted diagnostic, then add explicit stable origin binding for delivered support and learner acknowledgment. Resolve only an explicitly bound origin; preserve other pending origins. Do not clear latest/all origins from wording or turn order alone.",
+  "allowed_files": [
+    "data\\development-factory\\evidence\\r4-33-session-insights\\architecture-20260930\\completion-provenance\\qualification-admission\\q2-v7\\q2-green-concern-actual-causal-trace.json"
+  ],
+  "acceptance_check": "Actual T5 private lifecycle and clarificationAttempt trace identifies bound origin; only that origin gets resolution event; other origins remain pending; confirmed resolution no longer blocks completion unless another open origin remains.",
+  "stop_condition": "No lifecycle/guard trace available: stop without code change or origin selection; do not infer from topic wording."
+}
