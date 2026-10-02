@@ -16,7 +16,7 @@ During ordinary development, do not scan folders. An explicitly requested docume
 
 ## Durable project memory
 
-The adapted Prompt / Plan / Implement / Documentation roles use existing owners; see the [memory contract](documentation.md#durable-project-memory). Resume from [current-work](development/current-work.md#resume-checkpoint), then the [engineering execution loop](../.github/skills/maestro-v6/SKILL.md#durable-memory-execution-loop). The factory ledger owns recorded attempts and evidence; prose cannot grant acceptance.
+The adapted Prompt / Plan / Implement / Documentation roles use existing owners; see the [memory contract](documentation.md#durable-project-memory). Resume from [current-work](development/current-work.md#resume-checkpoint), then the [engineering execution loop](../.github/skills/maestro-v6/SKILL.md#durable-memory-execution-loop). The factory ledger owns recorded attempts and evidence; prose cannot grant acceptance. Whole-project SDD tracking is the checked dashboard in current-work: `npm run factory:report`; complete task cards: `--task <ID>`; original execution history: `--history`. The existing engineering skill owns the cycle procedure.
 
 ## Canonical owners
 

@@ -1,0 +1,78 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-CONCERN-IDENTITY",
+    "title": "Bind exact learner-question identity through delivered support and confirmation",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Exact question origin, delivered reply/source and learner confirmation remain distinct and linked.",
+      "All nine reviewed stopping families pass; zero false resolutions, lost chronology or acknowledgment-derived math credit.",
+      "Independent exact-source review accepts before any new actual lesson."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "server.js"
+    ],
+    "allowed_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "server.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-bounded-worker"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "retained synthetic evidence and source only; no provider calls or live student mutation",
+      "max_attempts": 2,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 1200000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Exact bounded source proposal plus retained/unseen nine-family stopping matrix",
+      "Independent consequential source review; no actual lesson acceptance inferred"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-concern-identity-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer",
+        "astra-read-only-fallback"
+      ]
+    },
+    "failure_action": "Two failed repairs close this strategy across task names. Preserve failures, restore owned bytes, independently diagnose a different justified strategy; do not stop the whole release.",
+    "resume_point": "Read project dashboard and retained concern trace/decision. No bulk or latest-only resolution; no syntax intent inference or closed prompt strategy retry."
+  }
+}
