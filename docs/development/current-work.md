@@ -14,7 +14,7 @@
 **SDD authority:** Existing specifications/product contracts define acceptance. [project-control.json](../../data/development-factory/project-control.json) is this owner’s structured task/evidence source; the dashboard below is its checked projection. Factory events retain original executions/reviews. Imported evidence never invents an execution. The engineering skill owns the execution procedure.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:4aab98a0e532908da96fe4c55a3d3fdd70c49166d71bce6dbfd8411c1636c452 -->
+<!-- project-control-sha256:c345b2c3c69b3b7164ae0e0df77e111f94b6b32f968bb8be4ea7144edb047c4d -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -22,7 +22,7 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 7c4561fd / runtime 4b4810ec; recovery 8c39a55c.
-**Active work:** Tracking reconciliation complete. No product worker running; selected Q2-CONCERN is ready.
+**Active work:** Tracking correction independently reviewed; saving recovery checkpoint. Q2 product worker not running.
 **Next:** Q2-CONCERN (Luna implementation owner) — Make one bounded proposal in lifecycle/orchestrator/private persistence; run the nine stopping families and obtain independent source review.
 
 ## Release milestone map
@@ -84,7 +84,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-RATIO | R4 | Luna implementation owner | Q2-CONCERN | WAITING | After concern binding, correct only the proved 0→null restoration defect. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | WAITING | Inspect native Student/Tutor screens and the authenticated same-session export. |
 | Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | WAITING | Capture actual before/after screens and full export comparison; independently review completed-session fidelity. |
-| TRANSFER | R3, R4 | Luna implementation owner | Q2-PERSONAS, Q2-REOPEN | WAITING | Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration. |
+| TRANSFER | R3, R4 | Luna implementation owner | Q2-PERSONAS, Q2-REOPEN, Q2-RELIABILITY, EVAL-NOISE | WAITING | Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration. |
 | EVAL-CAL | R5-96 | Sol evaluation owner | none | BLOCKED | Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels. |
 | EVAL-NOISE | R5-96 | Luna evaluation owner | EVAL-CAL | WAITING | Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain. |
 | FREEZE | R3, R4 | Sol integration owner | TRANSFER | WAITING | Freeze only after Q2 and actual reuse pass; bind the qualification packets to that exact identity. |
@@ -95,15 +95,17 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | WIN-X64 | R6 | Release validation owner | WIN-SIGN | BLOCKED | Acquire a pristine x64 environment when artifacts are ready; use the existing validation procedure. |
 | WIN-ARM64 | R6 | Release validation owner | WIN-SIGN | BLOCKED | Acquire a native pristine ARM64 environment when artifacts are ready; record exact artifact/machine proof. |
 | DELIVERY | R7 | Sol release integration owner | WIN-X64, WIN-ARM64 | WAITING | Prepare the concrete package, verify its downloads/instructions, and obtain any missing external publication authority. |
+| Q2-RELIABILITY | R4 | Sol integration owner; Luna measures retained run telemetry | Q2-NORMAL, Q2-PERSONAS | WAITING | Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations. |
+| TRACKING-STORIES | R1 | Sol integration owner | TRACKING | ACTIVE | Verify exact GitHub recovery, then close this tracking task; no product readiness claim. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** SDD control verified:22/22checks, independent review, exact GitHub checkpoint and18evidence hashes. All67historical records retained;19current tasks tracked. Product remains incomplete.
-- **Problems:** Q2 teaching/closure/reporting fail; human grader labels and later Windows access are missing.
-- **Resources:** 0new product/provider calls;26%shared account usage; Codex/worker cost unknown.
-- **Performance:** Matched false-errors7→0 and unseen14/20→17/20 retained; current response-speed/cost/noise unknown.
-- **Decision:** Retain reviewed tracking controls; unchanged product source/runtime. Execute only the next admitted Q2 bottleneck.
-- **Next action:** Q2-CONCERN: one bounded origin→help→confirmation correction, stopping matrix, independent review, then normal actual lesson.
+- **Verified progress:** Existing mathematical corrections, actual partial session, retained teaching failures and original evidence remain intact. Story bindings pass focused tracking checks; no new product progress claimed.
+- **Problems:** Q2 remains incomplete: question resolution, teaching sufficiency and restored reporting still require product proof. Exact GitHub recovery for this tracking correction pending.
+- **Resources:** No new product/provider calls. Total project/Codex tokens and monetary cost unknown; historical account snapshot is dated.
+- **Performance:** Retained matched false errors 7→0 and unseen controls 14/20→17/20; no new teaching, speed or cost gain measured.
+- **Decision:** Reuse accepted work and failed conversations. Bind user needs to observable acceptance and evidence; tracking completion must not certify Q2.
+- **Next action:** Finish the bounded tracking review and GitHub recovery handoff; the next product task remains Q2-CONCERN.
 
 **History:** 67 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.

@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-02T18:27:00.995Z",
+  "updated_at": "2026-10-02T20:12:21.960Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -18,7 +18,7 @@
     "model": "gemma4:e2b-it-qat",
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c"
   },
-  "active_work": "Tracking reconciliation complete. No product worker running; selected Q2-CONCERN is ready.",
+  "active_work": "Tracking correction independently reviewed; saving recovery checkpoint. Q2 product worker not running.",
   "next_task_id": "Q2-CONCERN",
   "outcomes": [
     {
@@ -728,7 +728,9 @@
       "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
       "depends_on": [
         "Q2-PERSONAS",
-        "Q2-REOPEN"
+        "Q2-REOPEN",
+        "Q2-RELIABILITY",
+        "EVAL-NOISE"
       ],
       "status": "WAITING",
       "strategy_id": "TRANSFER",
@@ -1224,6 +1226,142 @@
       "evidence": [],
       "blocker": null,
       "next_action": "Prepare the concrete package, verify its downloads/instructions, and obtain any missing external publication authority.",
+      "completion_basis": null
+    },
+    {
+      "id": "Q2-RELIABILITY",
+      "title": "Comprobar fiabilidad real de las conversaciones Q2",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Sol integration owner; Luna measures retained run telemetry",
+      "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
+      "depends_on": [
+        "Q2-NORMAL",
+        "Q2-PERSONAS"
+      ],
+      "status": "WAITING",
+      "strategy_id": "Q2-existing-reliability-gate-observation",
+      "resources": {
+        "required": [
+          "Actual normal/persona Q2 transcripts and complete request/response telemetry on the same candidate",
+          "Pinned tutor identity/settings; remaining subscription only"
+        ],
+        "budget": {
+          "admitted": false,
+          "max_attempts": 2,
+          "max_provider_calls": null,
+          "max_elapsed_ms": null,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "reliability-config",
+          "check": "The actual Q2 cohort has the same recorded candidate, cartridge, locale, model digest and tutor settings.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "reliability-truncation",
+          "check": "Every actual cohort request/response has evidence of no input or output truncation. Missing telemetry remains UNVERIFIED; a stop finish reason alone does not prove no input truncation.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "reliability-failure",
+          "check": "No provider error is delivered as learner content or counted as useful teaching or a qualified lesson.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "reliability-timing",
+          "check": "Response-only latency and call/token coverage are recorded for the actual cohort; missing values stay explicit. No new numerical speed target or invented cost.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "actual-usage",
+        "actual-five-turns",
+        "persona-baseline"
+      ],
+      "blocker": null,
+      "next_action": "Require identity, context and response instrumentation before admitting the normal run; close this evidence task only after inspecting actual normal/persona observations.",
+      "completion_basis": null
+    },
+    {
+      "id": "TRACKING-STORIES",
+      "title": "Vincular historias de usuario con pruebas y tareas del tablero",
+      "outcomes": [
+        "R1"
+      ],
+      "owner": "Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent read-only review",
+      "depends_on": [
+        "TRACKING"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "dashboard-specification-to-story-bindings",
+      "resources": {
+        "required": [
+          "Existing specification, task criteria, retained failures and user feedback"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 0,
+          "max_cost_usd": 0,
+          "max_elapsed_ms": 1200000,
+          "additional_credits_allowed": false,
+          "subscription_tokens": "unknown"
+        },
+        "used_runs": [
+          {
+            "id": "story-binding-checks",
+            "checks_passed": 11,
+            "checks_required": 11,
+            "provider_calls": 0,
+            "product_calls": 0,
+            "codex_tokens": "unknown",
+            "cost_usd": "unknown; no paid provider or extra-credit purchase"
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "stories-trace",
+          "check": "Every displayed story names a role, needed behavior and purpose, and binds Spanish acceptance statements to existing task criterion IDs and applicable Q2 gates; all current tasks remain visible.",
+          "status": "PASS",
+          "evidence": [
+            "story-binding-controls"
+          ]
+        },
+        {
+          "id": "stories-truth",
+          "check": "Story/stage completion requires every bound criterion, owning task and applicable gate to pass; missing reliability/evaluator proof cannot produce Q2 complete.",
+          "status": "PASS",
+          "evidence": [
+            "story-binding-controls"
+          ]
+        },
+        {
+          "id": "stories-review",
+          "check": "Independent review confirms no weakened or invented product acceptance; focused negative/rendering checks and exact GitHub handoff retained.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "story-binding-controls",
+            "story-binding-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "story-binding-controls",
+        "story-binding-review"
+      ],
+      "blocker": null,
+      "next_action": "Verify exact GitHub recovery, then close this tracking task; no product readiness claim.",
       "completion_basis": null
     }
   ],
@@ -4651,6 +4789,18 @@
       "path": "data/development-factory/evidence/sdd-project-control/github-handoff.json",
       "sha256": "9a5887facb5ae90818e501f5e343038195f4b27030e494966cc962dc792de17e",
       "scope": "Verified private GitHub SDD checkpoint and committed evidence; unchanged product runtime"
+    },
+    {
+      "id": "story-binding-controls",
+      "path": "data/development-factory/evidence/sdd-project-control/story-binding-checks.json",
+      "sha256": "7685ab4fe9f03aba9c1f549c0c2c5c21a15fe72b255a3b86a6b88b2939e60b75",
+      "scope": "Current acceptance/story bindings and ten focused controls; tracking only, no teaching, browser layout or release claim."
+    },
+    {
+      "id": "story-binding-review",
+      "path": "data/development-factory/evidence/sdd-project-control/story-binding-review.json",
+      "sha256": "e4d58ebfca9d8706aa54db6883aaddd1263af6a6a55feae1e18a85dbc1252eeb",
+      "scope": "Independent final scoped PASS of story and completion bindings; no product or visual rendering acceptance."
     }
   ],
   "ledger_anchor": {
@@ -4830,11 +4980,495 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "SDD control verified:22/22checks, independent review, exact GitHub checkpoint and18evidence hashes. All67historical records retained;19current tasks tracked. Product remains incomplete.",
-    "problems": "Q2 teaching/closure/reporting fail; human grader labels and later Windows access are missing.",
-    "resources": "0new product/provider calls;26%shared account usage; Codex/worker cost unknown.",
-    "performance": "Matched false-errors7→0 and unseen14/20→17/20 retained; current response-speed/cost/noise unknown.",
-    "decision": "Retain reviewed tracking controls; unchanged product source/runtime. Execute only the next admitted Q2 bottleneck.",
-    "next_action": "Q2-CONCERN: one bounded origin→help→confirmation correction, stopping matrix, independent review, then normal actual lesson."
+    "verified_progress": "Existing mathematical corrections, actual partial session, retained teaching failures and original evidence remain intact. Story bindings pass focused tracking checks; no new product progress claimed.",
+    "problems": "Q2 remains incomplete: question resolution, teaching sufficiency and restored reporting still require product proof. Exact GitHub recovery for this tracking correction pending.",
+    "resources": "No new product/provider calls. Total project/Codex tokens and monetary cost unknown; historical account snapshot is dated.",
+    "performance": "Retained matched false errors 7→0 and unseen controls 14/20→17/20; no new teaching, speed or cost gain measured.",
+    "decision": "Reuse accepted work and failed conversations. Bind user needs to observable acceptance and evidence; tracking completion must not certify Q2.",
+    "next_action": "Finish the bounded tracking review and GitHub recovery handoff; the next product task remains Q2-CONCERN."
+  },
+  "user_stories": [
+    {
+      "id": "Q2-LEARN",
+      "role": "Alumno",
+      "need": "Quiero recibir una explicación que me permita avanzar en Q2 siguiendo el cuadernillo.",
+      "purpose": "Entender la operación que estoy haciendo y realizar el siguiente paso por mí mismo.",
+      "acceptance": [
+        {
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-teaching",
+          "observable": "Dada una necesidad real del alumno, la respuesta es matemáticamente correcta, responde esa duda y ofrece una explicación o pista utilizable en el paso actual."
+        },
+        {
+          "task_id": "Q2-PERSONAS",
+          "criterion_id": "persona-variation",
+          "observable": "Las variantes normal, principiante y competente cubren necesidades declaradas antes de ejecutar; cada turno crítico pasa la misma rúbrica."
+        },
+        {
+          "task_id": "Q2-PERSONAS",
+          "criterion_id": "persona-no-overfit",
+          "observable": "Variaciones de redacción y trabajo no usadas para reparar también pasan, sin respuestas ni ramas de motor hechas para un ejemplo."
+        }
+      ],
+      "q2_gates": [
+        "Teaching"
+      ],
+      "evidence_refs": [
+        "persona-baseline",
+        "actual-five-review"
+      ],
+      "current_observation": "Las conversaciones normal y principiante conservadas fallaron. Los primeros cuatro turnos competentes recientes pasan en su alcance; todavía no existe una lección actual completa."
+    },
+    {
+      "id": "Q2-MEANING",
+      "role": "Alumno",
+      "need": "Quiero que Maestro interprete mi trabajo matemático tal como lo presenté.",
+      "purpose": "Recibir una corrección cuando hay una contradicción demostrada y conservar el mérito de mi trabajo válido.",
+      "acceptance": [
+        {
+          "task_id": "Q2-MATH",
+          "criterion_id": "math-no-false-error",
+          "observable": "Una fila intermedia correcta no se interpreta como si fuese mi respuesta final; las contradicciones reales siguen detectándose."
+        },
+        {
+          "task_id": "Q2-MATH",
+          "criterion_id": "math-current-result",
+          "observable": "Mi polinomio correcto y la opción B se reconocen sin atribuirme automáticamente razonamiento, dominio ni pasos que no mostré."
+        },
+        {
+          "task_id": "Q2-MATH",
+          "criterion_id": "math-transfer",
+          "observable": "Los controles nuevos conservan los errores reales y la sintaxis no comprendida queda sin evaluar."
+        }
+      ],
+      "q2_gates": [
+        "Mathematics"
+      ],
+      "evidence_refs": [
+        "math-review-1",
+        "math-review-2",
+        "actual-five-review"
+      ],
+      "current_observation": "La corrección matemática pasa sus controles y reconoce el resultado en la sesión real conservada. Es un pase acotado a esta capacidad."
+    },
+    {
+      "id": "Q2-QUESTION",
+      "role": "Alumno",
+      "need": "Quiero que mi duda reciba una respuesta pertinente y que Maestro recuerde cuál se resolvió.",
+      "purpose": "Continuar sin repetir aclaraciones ni perder otras dudas que siguen abiertas.",
+      "acceptance": [
+        {
+          "task_id": "Q2-CONCERN",
+          "criterion_id": "concern-identity",
+          "observable": "La pregunta, la ayuda realmente entregada y la confirmación del alumno conservan sus identidades y quedan vinculadas."
+        },
+        {
+          "task_id": "Q2-CONCERN",
+          "criterion_id": "concern-negative",
+          "observable": "Las nueve familias de controles revisadas pasan: ninguna duda se cierra por error, no se pierde su turno y confirmar una explicación no otorga crédito matemático."
+        },
+        {
+          "task_id": "Q2-CONCERN",
+          "criterion_id": "concern-review",
+          "observable": "La modificación exacta pasa revisión independiente antes de una nueva lección."
+        },
+        {
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-resolution",
+          "observable": "En la lección real, el resultado actual respaldado y las dudas resueltas permiten una finalización honesta. Una derivación pendiente no cuenta como resolución."
+        }
+      ],
+      "evidence_refs": [
+        "concern-trace",
+        "concern-decision",
+        "actual-five-turns"
+      ],
+      "current_observation": "La sesión conservada sigue incompleta después de la confirmación del quinto turno. La corrección está admitida para trabajo acotado, todavía sin implementar."
+    },
+    {
+      "id": "Q2-TUTOR-EVIDENCE",
+      "role": "Tutor",
+      "need": "Necesito ver qué hizo el alumno, qué ayuda recibió y qué sigue sin demostrar.",
+      "purpose": "Decidir cómo acompañarlo con un informe que no invente aprendizaje ni causas de éxito.",
+      "acceptance": [
+        {
+          "task_id": "Q2-TUTOR",
+          "criterion_id": "tutor-visible",
+          "observable": "Veo las cuatro entradas de progreso exigidas, con turnos originales y contexto de ayuda. Resultado correcto, razonamiento, asistencia y dudas se muestran por separado."
+        },
+        {
+          "task_id": "Q2-TUTOR",
+          "criterion_id": "tutor-no-invention",
+          "observable": "Los métodos no utilizados quedan sin evaluar. El informe no inventa dominio, una dificultad nombrada ni afirma que la ayuda causó el éxito."
+        }
+      ],
+      "evidence_refs": [
+        "actual-reopen",
+        "actual-five-review"
+      ],
+      "current_observation": "Hay evidencia parcial conservada. Falta la comprobación de las pantallas y el informe de una sesión actual completada."
+    },
+    {
+      "id": "Q2-RESUME",
+      "role": "Alumno y tutor",
+      "need": "Queremos guardar una lección completada y recuperarla fielmente después de reiniciar Maestro.",
+      "purpose": "Continuar y revisar el mismo trabajo sin perder conversación, resultado ni contexto.",
+      "acceptance": [
+        {
+          "task_id": "Q2-REOPEN",
+          "criterion_id": "reopen-complete",
+          "observable": "Una sesión real completada recorre Student → Tutor → guardar → reiniciar el servicio → reabrir en ambas vistas."
+        },
+        {
+          "task_id": "Q2-REOPEN",
+          "criterion_id": "reopen-exact",
+          "observable": "Se conservan el resultado, turno y fecha originales, fuentes, vínculos de ayuda y todos los campos semánticos; solo se excluyen los campos volátiles ya autorizados."
+        },
+        {
+          "task_id": "Q2-RATIO",
+          "criterion_id": "ratio-fidelity",
+          "observable": "El valor observado del indicador de preguntas y sus recuentos se conservan, incluido el cero."
+        },
+        {
+          "task_id": "Q2-RATIO",
+          "criterion_id": "ratio-safety",
+          "observable": "Lo desconocido sigue siendo desconocido; no se inventan recuentos ni se amplían las exclusiones."
+        }
+      ],
+      "q2_gates": [
+        "Tutor/reopen"
+      ],
+      "evidence_refs": [
+        "actual-reopen",
+        "actual-reopen-review"
+      ],
+      "current_observation": "La reapertura de cinco turnos conserva el resultado y su cronología, pero un indicador cambia de cero a desconocido. Además, esa sesión permanece incompleta."
+    },
+    {
+      "id": "Q2-RELIABLE",
+      "role": "Desarrollador",
+      "need": "Necesito demostrar que las respuestas observadas llegan completas y pertenecen al mismo candidato y configuración.",
+      "purpose": "Distinguir un fallo de enseñanza de un fallo de transporte y medir el rendimiento real.",
+      "acceptance": [
+        {
+          "task_id": "Q2-RELIABILITY",
+          "criterion_id": "reliability-config",
+          "observable": "La misma identidad de producto, cartucho, idioma y configuración del tutor está registrada en toda la observación."
+        },
+        {
+          "task_id": "Q2-RELIABILITY",
+          "criterion_id": "reliability-truncation",
+          "observable": "Hay prueba de entrada y salida sin truncar en cada llamada; si falta telemetría, este punto no pasa."
+        },
+        {
+          "task_id": "Q2-RELIABILITY",
+          "criterion_id": "reliability-failure",
+          "observable": "Ningún fallo de proveedor se muestra como respuesta del alumno ni cuenta como enseñanza o lección calificada."
+        },
+        {
+          "task_id": "Q2-RELIABILITY",
+          "criterion_id": "reliability-timing",
+          "observable": "Se registran latencias de respuesta y cobertura de llamadas y tokens, sin inventar valores ni un objetivo de velocidad nuevo."
+        }
+      ],
+      "q2_gates": [
+        "Reliability"
+      ],
+      "evidence_refs": [
+        "actual-usage"
+      ],
+      "current_observation": "Se conservan tokens declarados en cinco llamadas. La ausencia de truncación de entrada y la latencia de respuesta actual aún no están comprobadas."
+    },
+    {
+      "id": "REUSE",
+      "role": "Desarrollador",
+      "need": "Necesito que la capacidad demostrada funcione en otra pregunta sin un parche específico en el motor.",
+      "purpose": "Poder ampliar Maestro con un contrato reutilizable y una versión identificable.",
+      "acceptance": [
+        {
+          "task_id": "TRANSFER",
+          "criterion_id": "reuse-one",
+          "observable": "Otra pregunta respaldada por sus fuentes enseña, completa y reabre usando el mismo motor compartido."
+        },
+        {
+          "task_id": "TRANSFER",
+          "criterion_id": "reuse-review",
+          "observable": "La enseñanza y la evidencia reales pasan revisión independiente; la migración es reversible y se rechazan versiones no soportadas."
+        },
+        {
+          "task_id": "FREEZE",
+          "criterion_id": "freeze-identity",
+          "observable": "Se registra y congela la identidad exacta de fuente, runtime, interfaz, cartucho, idioma, modelo y configuración antes de calificar."
+        }
+      ]
+    },
+    {
+      "id": "EVALUATION",
+      "role": "Responsable de calidad",
+      "need": "Necesito saber si el evaluador distingue enseñanza suficiente de una respuesta que parece buena.",
+      "purpose": "Confiar en las decisiones de conservar cambios y en la calificación posterior.",
+      "acceptance": [
+        {
+          "task_id": "EVAL-CAL",
+          "criterion_id": "cal-human",
+          "observable": "Conversaciones representativas tienen juicios humanos y sus motivos. Una revisión de IA no se presenta como juicio humano."
+        },
+        {
+          "task_id": "EVAL-CAL",
+          "criterion_id": "cal-agreement",
+          "observable": "Se miden desacuerdos y falsos pases; en la muestra de calibración no hay falsos pases críticos."
+        },
+        {
+          "task_id": "EVAL-NOISE",
+          "criterion_id": "noise-repeat",
+          "observable": "Al repetir los mismos textos y configuración se registran cambios de veredicto y dispersión, sin declararlos estables por suposición."
+        },
+        {
+          "task_id": "EVAL-NOISE",
+          "criterion_id": "noise-heldout",
+          "observable": "Cada comparación modifica una sola causa, incluye casos reservados y no acepta una mejora que queda dentro del ruido medido."
+        }
+      ],
+      "q2_gates": [
+        "Evaluator"
+      ],
+      "current_observation": "Faltan etiquetas humanas y medición de variación. Preparar las muestras puede avanzar mientras se repara Q2; la aceptación global sigue pendiente."
+    },
+    {
+      "id": "QUALIFICATION",
+      "role": "Responsable de entrega",
+      "need": "Necesito comprobar la versión exacta con los dos grupos de pruebas acordados.",
+      "purpose": "Entregar un producto calificado y conservar la identidad de cada prueba.",
+      "acceptance": [
+        {
+          "task_id": "QUAL-150",
+          "criterion_id": "gate-150",
+          "observable": "El candidato congelado pasa las 150 interacciones. El pase antiguo de otra versión conserva su alcance y no se renombra."
+        },
+        {
+          "task_id": "QUAL-96",
+          "criterion_id": "gate-96",
+          "observable": "Tras admitir el piloto, pasan las 96 lecciones completas según corrección, enseñanza, evidencia y persistencia. Los fallos de proveedor no cuentan."
+        }
+      ],
+      "evidence_refs": [
+        "frozen-b4-150"
+      ],
+      "current_observation": "Existe un pase histórico de 150 interacciones. No califica el candidato actual ni sustituye las 96 lecciones."
+    },
+    {
+      "id": "WINDOWS-INSTALL",
+      "role": "Alumno y tutor",
+      "need": "Queremos instalar y utilizar Maestro con confianza en nuestro Windows x64 o ARM64.",
+      "purpose": "Empezar una lección, revisar Tutor y recuperar sesiones en la aplicación entregada.",
+      "acceptance": [
+        {
+          "task_id": "WIN-BUILD",
+          "criterion_id": "win-build",
+          "observable": "Las compilaciones reproducibles corresponden al producto en inglés y a la fuente/runtime calificados."
+        },
+        {
+          "task_id": "WIN-SIGN",
+          "criterion_id": "win-sign",
+          "observable": "Ambos instaladores tienen firmas de confianza comprobadas e identidades y sumas registradas."
+        },
+        {
+          "task_id": "WIN-X64",
+          "criterion_id": "win-x64",
+          "observable": "El instalador x64 firmado pasa instalación limpia, primer uso, Student/Tutor, guardar/reabrir y desinstalación."
+        },
+        {
+          "task_id": "WIN-ARM64",
+          "criterion_id": "win-arm64",
+          "observable": "El instalador ARM64 pasa el ciclo en Windows ARM64 nativo limpio; emulación x64 no sustituye esta prueba."
+        }
+      ]
+    },
+    {
+      "id": "DELIVER",
+      "role": "Usuario final",
+      "need": "Quiero descargar el instalador correcto y seguir instrucciones comprobadas.",
+      "purpose": "Usar la versión que realmente fue calificada, con sus límites declarados.",
+      "acceptance": [
+        {
+          "task_id": "DELIVERY",
+          "criterion_id": "deliver-package",
+          "observable": "Descargas y sumas corresponden a los instaladores firmados y calificados; las instrucciones de instalación y uso están verificadas."
+        },
+        {
+          "task_id": "DELIVERY",
+          "criterion_id": "deliver-authority",
+          "observable": "Se utiliza un canal autorizado. Una versión limitada de evaluación no se anuncia como entrega final."
+        }
+      ]
+    },
+    {
+      "id": "CONTROL",
+      "role": "Desarrollador y responsable del proyecto",
+      "need": "Necesitamos conservar decisiones, fallos, recursos y pruebas de cada tarea.",
+      "purpose": "Retomar el trabajo sin repetir estrategias cerradas ni confundir actividad con aceptación.",
+      "acceptance": [
+        {
+          "task_id": "TRACKING",
+          "criterion_id": "track-coverage",
+          "observable": "Toda tarea tiene responsable, dependencia, criterio, recursos, prueba, bloqueo y siguiente acción."
+        },
+        {
+          "task_id": "TRACKING",
+          "criterion_id": "track-guard",
+          "observable": "El control rechaza pruebas alteradas, cierre sin aceptación y dependencias sin verificar."
+        },
+        {
+          "task_id": "TRACKING",
+          "criterion_id": "track-handoff",
+          "observable": "Estado, procedimiento y evidencia quedan reconciliados y recuperables en GitHub."
+        },
+        {
+          "task_id": "TRACKING-STORIES",
+          "criterion_id": "stories-trace",
+          "observable": "Las historias explican necesidades observables y se vinculan con los criterios reales."
+        },
+        {
+          "task_id": "TRACKING-STORIES",
+          "criterion_id": "stories-truth",
+          "observable": "Una etapa no se completa mientras falte un criterio, tarea o gate requerido."
+        },
+        {
+          "task_id": "TRACKING-STORIES",
+          "criterion_id": "stories-review",
+          "observable": "La vinculación pasa revisión independiente y se guarda con las comprobaciones y el traspaso exacto."
+        }
+      ]
+    }
+  ],
+  "delivery_stages": [
+    {
+      "id": "q2",
+      "title": "Q2: enseñar, terminar y recuperar una lección real",
+      "story_ids": [
+        "Q2-LEARN",
+        "Q2-MEANING",
+        "Q2-QUESTION",
+        "Q2-TUTOR-EVIDENCE",
+        "Q2-RESUME",
+        "Q2-RELIABLE"
+      ],
+      "required_story_ids": [
+        "EVALUATION"
+      ],
+      "q2_gates": [
+        "Mathematics",
+        "Teaching",
+        "Evaluator",
+        "Reliability",
+        "Tutor/reopen"
+      ],
+      "task_ids": [
+        "Q2-MATH",
+        "Q2-CONCERN",
+        "Q2-RATIO",
+        "Q2-NORMAL",
+        "Q2-TUTOR",
+        "Q2-REOPEN",
+        "Q2-PERSONAS",
+        "Q2-RELIABILITY"
+      ],
+      "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
+      "approach": [
+        "Conservar la corrección matemática ya comprobada.",
+        "Vincular duda → ayuda entregada → confirmación con nueve familias de controles y revisión.",
+        "Corregir el cero que cambia al restaurar el informe.",
+        "Admitir una lección normal con configuración e instrumentación fijas; revisar cada turno y la resolución real.",
+        "Inspeccionar Tutor, guardar, reiniciar y reabrir esa sesión completada.",
+        "Comprobar variaciones nuevas de normal, principiante y competente; cerrar fiabilidad y evaluación con evidencia."
+      ],
+      "parallel": "Sol puede preparar las muestras para juicio humano mientras Luna trabaja en la reparación actual."
+    },
+    {
+      "id": "reuse",
+      "title": "Reutilizar la capacidad y congelar la versión",
+      "story_ids": [
+        "REUSE"
+      ],
+      "required_story_ids": [],
+      "q2_gates": [],
+      "task_ids": [
+        "TRANSFER",
+        "FREEZE"
+      ],
+      "closure": "Una segunda pregunta pasa con el mismo motor y revisión real; solo entonces se congela la identidad.",
+      "approach": [
+        "Esperar la aceptación completa de Q2, incluidos fiabilidad y evaluador.",
+        "Probar una pregunta comparable sin parche específico de motor.",
+        "Revisar la lección real y registrar la versión exacta que se calificará."
+      ]
+    },
+    {
+      "id": "qualification",
+      "title": "Calificar el candidato exacto",
+      "story_ids": [
+        "EVALUATION",
+        "QUALIFICATION"
+      ],
+      "required_story_ids": [],
+      "q2_gates": [],
+      "task_ids": [
+        "EVAL-CAL",
+        "EVAL-NOISE",
+        "QUAL-150",
+        "QUAL-96"
+      ],
+      "closure": "Ambas calificaciones pasan por separado sobre el candidato congelado, con evaluación admitida.",
+      "approach": [
+        "Preparar y calibrar el evaluador; esta preparación puede avanzar en paralelo a Q2.",
+        "Tras congelar, pasar las 150 interacciones.",
+        "Admitir un piloto real y después completar las 96 lecciones."
+      ]
+    },
+    {
+      "id": "windows",
+      "title": "Entregar los instaladores realmente probados",
+      "story_ids": [
+        "WINDOWS-INSTALL",
+        "DELIVER"
+      ],
+      "required_story_ids": [],
+      "q2_gates": [],
+      "task_ids": [
+        "WIN-BUILD",
+        "WIN-SIGN",
+        "WIN-X64",
+        "WIN-ARM64",
+        "DELIVERY"
+      ],
+      "closure": "Los archivos entregados son los mismos que se firmaron y pasaron el ciclo completo en Windows nativo limpio.",
+      "approach": [
+        "Construir desde la versión calificada y registrar ambos archivos.",
+        "Firmar y verificar los instaladores exactos.",
+        "Comprobar instalación, uso, persistencia y desinstalación en x64 y ARM64 nativos limpios.",
+        "Verificar descargas e instrucciones y entregar por el canal autorizado."
+      ]
+    }
+  ],
+  "teaching_evaluation": {
+    "source": "Current delivery contract and retained q2-normal-persona-repeat-plan.v1; historical configuration is not new run authorization.",
+    "need_families": [
+      "Cómo empezar después de leer la introducción",
+      "Cómo organizar la operación actual",
+      "Por qué es válida una relación o regla matemática en este paso",
+      "Cómo revisar una contradicción realmente demostrada",
+      "Cómo reconocer trabajo válido y volver a la única ruta del cuadernillo",
+      "Cómo concluir sin ocultar dudas pendientes"
+    ],
+    "rubric": [
+      "Matemáticas correctas",
+      "Respuesta a la duda y expresión actuales",
+      "Explicación o pista utilizable y ajustada al alumno",
+      "Continuidad con el trabajo y la ruta del cuadernillo",
+      "Evaluación que separa trabajo propio de ayuda recibida"
+    ],
+    "measurement": "Antes de ejecutar, declarar las necesidades críticas seleccionadas por persona y el denominador de turnos evaluables. Registrar por turno el texto real, veredicto, motivo y revisor; toda necesidad crítica debe recibir enseñanza suficiente. Una muestra sintética no demuestra aprendizaje humano.",
+    "comparison": "Mantener candidato, tutor, configuración y rúbrica durante la comparación. Usar fallos retenidos y variaciones reservadas. Una causa por cambio; conservar solo mejora creíble sin regresiones.",
+    "scope_limit": "No fija frases exactas ni obliga a cada alumno a recorrer cada necesidad. No renueva autorizaciones externas ni límites antiguos."
   }
 }

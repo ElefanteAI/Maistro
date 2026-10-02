@@ -26,7 +26,7 @@
   <section id="maestro-now" role="tabpanel" aria-labelledby="maestro-now-tab" class="dashboard-section">
     <h3 id="maestro-product-status">Entrega final pendiente</h3>
     <dl id="maestro-current-summary"></dl>
-    <h3>Camino hasta entregar</h3>
+    <h3>Historias que deben hacerse realidad</h3>
     <div id="maestro-road"></div>
   </section>
   <section id="maestro-tasks" role="tabpanel" aria-labelledby="maestro-tasks-tab" class="dashboard-section" hidden>
@@ -53,6 +53,8 @@
       TRACKING: ['Organizar y conservar el seguimiento', 'Las tareas, los controles y la evidencia quedan recuperables en GitHub.'],
       'Q2-MATH': ['Reconocer correctamente las matemáticas de Q2', 'Aceptar el resultado correcto y conservar los errores reales, sin atribuir razonamiento que no se mostró.'],
       'Q2-CONCERN': ['Vincular cada duda con la ayuda y su confirmación', 'Identificar qué duda recibió respuesta y cuál sigue abierta; no cerrar todas por una sola confirmación.'],
+      'Q2-RELIABILITY': ['Comprobar respuestas completas y rendimiento real', 'Demostrar identidad fija, ausencia de truncación, tratamiento correcto de fallos y mediciones reales de las llamadas.'],
+      'TRACKING-STORIES': ['Vincular historias, criterios y tareas', 'Mostrar necesidades y pruebas concretas; impedir que una etapa pase con gates pendientes.'],
       'Q2-RATIO': ['Conservar el informe al reabrir', 'Corregir el dato del informe que cambia de cero a desconocido después de reiniciar.'],
       'Q2-NORMAL': ['Completar una lección normal de Q2', 'El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.'],
       'Q2-TUTOR': ['Mostrar lo ocurrido con honestidad en Tutor', 'Separar lo que hizo el alumno, la ayuda recibida, el resultado correcto y las dudas pendientes.'],
@@ -73,11 +75,11 @@
     const names = id => copy[id]?.[0] || byId.get(id)?.title || id;
     const state = { VERIFIED:'Comprobada', READY:'Lista para iniciar', WAITING:'Espera otra tarea', BLOCKED:'Falta un recurso o acceso', FAILED:'Falló', ACTIVE:'En curso', DEFERRED:'Aplazada' };
     const phases = [
-      ['Terminar Q2 de principio a fin', ['Q2-MATH','Q2-CONCERN','Q2-RATIO','Q2-NORMAL','Q2-TUTOR','Q2-REOPEN','Q2-PERSONAS']],
+      ['Terminar Q2 de principio a fin', ['Q2-MATH','Q2-CONCERN','Q2-RATIO','Q2-NORMAL','Q2-TUTOR','Q2-REOPEN','Q2-PERSONAS','Q2-RELIABILITY']],
       ['Demostrar reutilización y congelar la versión', ['TRANSFER','FREEZE']],
       ['Calificar el producto: 150 interacciones y 96 lecciones', ['EVAL-CAL','EVAL-NOISE','QUAL-150','QUAL-96']],
       ['Construir, firmar, probar y entregar Windows', ['WIN-BUILD','WIN-SIGN','WIN-X64','WIN-ARM64','DELIVERY']],
-      ['Seguimiento del trabajo', ['TRACKING']]
+      ['Seguimiento del trabajo', ['TRACKING','TRACKING-STORIES']]
     ];
     const mapped = new Set(phases.flatMap(([,ids])=>ids));
     const additional = p.tasks.filter(t=>!mapped.has(t.id)).map(t=>t.id);
@@ -86,21 +88,44 @@
     const field = (dl,label,value) => { dl.append(node('dt',label),node('dd',value)); };
     const criterion = id => p.q2_acceptance.find(c=>c.id===id)?.status;
     const summary = root.querySelector('#maestro-current-summary');
-    const q2Done = p.q2_acceptance.every(c=>c.status==='PASS') && phases[0][1].every(id=>byId.get(id)?.status==='VERIFIED');
+    const q2Done = p.stage_states.q2.status === 'VERIFIED';
     root.querySelector('#maestro-product-status').textContent = byId.get('DELIVERY')?.status==='VERIFIED' ? 'Entrega comprobada' : 'Maestro todavía no está listo para entregar';
     field(summary,'Prioridad actual',q2Done ? 'Q2 comprobada. Continuar con la siguiente tarea admitida.' : 'Terminar Q2: enseñar bien, resolver las dudas y conservar la sesión.');
     field(summary,'Qué sí funciona',criterion('Mathematics')==='PASS' ? 'La corrección matemática de Q2 pasa sus comprobaciones. Esto no demuestra una lección completa.' : 'La matemática de Q2 aún necesita comprobación.');
     field(summary,'Qué falta',q2Done ? 'Reutilización, calificación y entrega según las tareas pendientes.' : 'Una lección completa con enseñanza útil, Tutor honesto y reapertura sin diferencias.');
     field(summary,'Siguiente tarea',names(p.next_task_id)+' · '+(state[byId.get(p.next_task_id)?.status]||'Estado desconocido'));
-    if(p.next_task_id==='Q2-CONCERN') field(summary,'Fallo que elimina','El alumno confirmó una aclaración, pero quedaron cuatro dudas abiertas. Hay que vincular la respuesta y la confirmación a la duda correspondiente.');
+    if(p.next_task_id==='Q2-CONCERN') field(summary,'Fallo que se busca corregir','El alumno confirmó una aclaración, pero quedaron cuatro dudas abiertas. Hay que vincular la respuesta y la confirmación a la duda correspondiente.');
     if(p.next_task_id==='Q2-CONCERN') field(summary,'Cómo sabremos que funciona','Cerrar únicamente la duda atendida, conservar las demás y demostrarlo después en una lección real.');
     if(p.warnings?.length) field(summary,'Estado pendiente de reconciliar',p.warnings.join(' '));
     root.querySelector('#maestro-dashboard-date').textContent='Estado registrado: '+new Intl.DateTimeFormat('es-CL',{dateStyle:'medium',timeStyle:'short',timeZone:'America/Toronto'}).format(new Date(p.updated_at))+' · Toronto';
-    phases.slice(0,4).forEach(([title,ids],index)=>{
-      const row=node('div',undefined,'phase'); const complete=ids.every(id=>byId.get(id)?.status==='VERIFIED');
-      row.append(node('strong',(index+1)+'. '+title),node('span',complete?'Comprobado':ids.includes(p.next_task_id)?'Prioridad actual':'Después; faltan requisitos'));
-      root.querySelector('#maestro-road').append(row);
+    const gateNames = {Mathematics:'Matemáticas',Teaching:'Enseñanza',Evaluator:'Evaluador',Reliability:'Fiabilidad','Tutor/reopen':'Tutor y reapertura'};
+    const storyStateLabel = status => status==='VERIFIED'?'Comprobada en su alcance':status==='FAIL'?'Hay fallos conservados':'Falta demostrar';
+    const taskJump = id => { root.querySelector('#maestro-tasks-tab').click();const target=root.querySelector('[data-task-id="'+id+'"]');if(target){target.open=true;target.scrollIntoView({block:'nearest'});} };
+    const renderStory = story => {
+      const details=node('details');details.dataset.storyId=story.id;
+      const summary=node('summary');const line=node('span',undefined,'task-summary');
+      line.append(node('span','Como '+story.role.toLowerCase()+', '+story.need.charAt(0).toLowerCase()+story.need.slice(1)),node('span',storyStateLabel(p.story_states[story.id]?.status)));
+      summary.append(line);details.append(summary);const dl=node('dl');field(dl,'Para qué',story.purpose);
+      if(story.current_observation)field(dl,'Lo observado hasta ahora',story.current_observation);details.append(dl);
+      details.append(node('strong','Comportamiento exigido y prueba de cierre'));
+      const acceptance=node('ul');story.acceptance.forEach(binding=>{const task=byId.get(binding.task_id);const c=task.acceptance.find(c=>c.id===binding.criterion_id);const li=node('li');li.append(node('span',binding.observable+' '),node('strong',c.status==='PASS'?'Comprobado.':c.status==='FAIL'?'No pasa.':'Prueba pendiente.'));li.append(node('div','Responsable: '+task.owner+' · Tarea: '+names(task.id),'text-small'));acceptance.append(li);});details.append(acceptance);
+      if(story.q2_gates?.length)details.append(node('div','También exige: '+story.q2_gates.map(id=>gateNames[id]+' ('+(criterion(id)==='PASS'?'pasa':criterion(id)==='FAIL'?'fallo conservado':'sin verificar')+')').join('; ')));
+      const actions=node('div',undefined,'viz-row');p.story_states[story.id].task_ids.forEach(id=>{const button=node('button','Ver '+names(id),'btn');button.type='button';button.addEventListener('click',()=>taskJump(id));actions.append(button);});details.append(actions);
+      if(story.evidence_refs?.length){const refs=node('details');refs.append(node('summary','Evidencia de partida y límites'));const list=node('ul');story.evidence_refs.forEach(id=>{const e=p.evidence.find(e=>e.id===id);list.append(node('li',id+' — '+(e.scope||e.path)));});refs.append(list);details.append(refs);}return details;
+    };
+    p.delivery_stages.forEach((stage,index)=>{
+      const stageNode=node('details');stageNode.open=stage.id==='q2';stageNode.dataset.stageId=stage.id;
+      const heading=node('summary');const line=node('span',undefined,'task-summary');line.append(node('strong',(index+1)+'. '+stage.title),node('span',p.stage_states[stage.id].status==='VERIFIED'?'Comprobada':'Pendiente de pruebas'));heading.append(line);stageNode.append(heading);
+      const dd=node('dl');field(dd,'Solo se completa cuando',stage.closure);if(stage.parallel)field(dd,'Trabajo que puede avanzar en paralelo',stage.parallel);stageNode.append(dd);
+      stageNode.append(node('strong','Cómo se realizará'));const steps=node('ol');stage.approach.forEach(s=>steps.append(node('li',s)));stageNode.append(steps);
+      stage.story_ids.forEach(id=>stageNode.append(renderStory(p.user_stories.find(s=>s.id===id))));
+      if(stage.required_story_ids.length){const dependencies=node('dl');field(dependencies,'Historias adicionales necesarias',stage.required_story_ids.map(id=>{const s=p.user_stories.find(s=>s.id===id);return 'Como '+s.role.toLowerCase()+', '+s.need.charAt(0).toLowerCase()+s.need.slice(1)+' — '+storyStateLabel(p.story_states[id].status);}).join(' '));stageNode.append(dependencies);}
+      if(p.stage_states[stage.id].missing_gates.length)stageNode.append(node('div','Gates que aún no pasan: '+p.stage_states[stage.id].missing_gates.map(id=>gateNames[id]).join(', ')));
+      root.querySelector('#maestro-road').append(stageNode);
     });
+    const controls=p.user_stories.find(s=>s.id==='CONTROL');if(controls)root.querySelector('#maestro-road').append(renderStory(controls));
+    const teach=node('details');teach.append(node('summary','Cómo evaluaremos la enseñanza, sin memorizar respuestas'));
+    const tdl=node('dl');field(tdl,'Necesidades que pueden aparecer',p.teaching_evaluation.need_families.join('; '));field(tdl,'Rúbrica',p.teaching_evaluation.rubric.join('; '));field(tdl,'Medición',p.teaching_evaluation.measurement);field(tdl,'Comparación',p.teaching_evaluation.comparison);field(tdl,'Límite',p.teaching_evaluation.scope_limit);teach.append(tdl);root.querySelector('#maestro-road').append(teach);
     const owner = t => t.owner.startsWith('Luna') ? 'Luna — implementación o comprobación asignada' : t.owner.startsWith('Sol') ? 'Sol — coordinación y verificación asignada' : t.owner;
     const simpleBlocker = t => t.status==='VERIFIED' ? 'Ninguno para el alcance comprobado.' : t.status==='READY' ? 'Puede iniciarse. Aún no se ha ejecutado.' : t.status==='WAITING' ? 'Primero deben comprobarse: '+t.depends_on.map(names).join('; ')+'.' : t.id==='EVAL-CAL' ? 'Faltan juicios humanos para comprobar el evaluador. Sol prepara las muestras; un experto las juzga.' : t.id==='WIN-SIGN' ? 'Falta acceso autorizado para firmar.' : ['WIN-X64','WIN-ARM64'].includes(t.id) ? 'Falta la máquina limpia de esta arquitectura.' : typeof t.blocker==='string' ? t.blocker : t.blocker ? JSON.stringify(t.blocker) : 'Consultar el estado y los requisitos de esta tarea.';
     root.querySelector('#maestro-task-count').textContent=p.tasks.length+' tareas actuales';
@@ -111,6 +136,7 @@
         const s=node('summary');const line=node('span',undefined,'task-summary');line.append(node('span',names(id)),node('span',id===p.next_task_id?'SIGUIENTE · '+state[t.status]:state[t.status]));s.append(line);details.append(s);
         const dl=node('dl');field(dl,'Resultado que debe demostrar',copy[id]?.[1]||t.title);field(dl,'Responsable',owner(t));field(dl,'Depende de',t.depends_on.length?t.depends_on.map(names).join('; '):'Ninguna otra tarea.');field(dl,'Estado y bloqueo',simpleBlocker(t));
         const budget=t.resources.budget;field(dl,'Recursos y límite',budget.admitted ? (budget.max_elapsed_ms ? (budget.max_elapsed_ms/60000)+' minutos para este intento. ' : '')+(budget.max_provider_calls===0?'Sin llamadas a modelos del producto. ':'')+'Sin créditos ni gasto adicional autorizado.' : 'Antes de ejecutar: admitir recursos y límites. Sin créditos ni gasto adicional autorizado.');
+        const linked=p.user_stories.filter(s=>s.acceptance.some(a=>a.task_id===id));field(dl,'Historia de usuario',linked.map(s=>'Como '+s.role.toLowerCase()+', '+s.need.charAt(0).toLowerCase()+s.need.slice(1)).join(' '));
         field(dl,'Evidencia disponible',t.evidence.length ? t.evidence.length+' referencias conservadas; ver detalle original.' : 'Todavía no hay evidencia de cierre.');details.append(dl);
         const exact=node('details');exact.append(node('summary','Criterios y evidencia originales (detalle técnico)'),node('pre',JSON.stringify({id:t.id,owner:t.owner,acceptance:t.acceptance,next_action:t.next_action,resources:t.resources,evidence:t.evidence.map(e=>p.evidence.find(r=>r.id===e))},null,2),'source-text'));details.append(exact);group.append(details);
       });root.querySelector('#maestro-task-list').append(group);
