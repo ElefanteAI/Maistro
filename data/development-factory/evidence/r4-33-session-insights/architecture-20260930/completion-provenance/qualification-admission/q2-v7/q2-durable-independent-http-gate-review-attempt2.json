@@ -1,0 +1,34 @@
+{
+  "verdict": "ACCEPT_SCOPED_DURABLE_CONCERN_HTTP_GATE",
+  "review_type": "Independent read-only review of retained actual HTTP transcripts, private saved-file observations, runner and unchanged source identity; no duplicated execution",
+  "reviewed_result_sha256": "2fda2b634341e6ac0a271ab8b5cebf6b631185f7581632060aa625b92874517a",
+  "preserved_prior_matrix_sha256": "3fb67fe83e23968af54a082bcfa7bd911dc8a3adff79ca907a16404400203d9e",
+  "preserved_independent_controls_sha256": "9dbdeb3dc459898a12385e0a2b54e0a80f0d70010490c5261f6647e52ab4115e",
+  "source_hashes_verified_current": {
+    "lib/session-analytics.js": "9baa0a686e9f8887e02638a280ea4dce769eb148938964d087c1f8a3afa121aa",
+    "lib/session-orchestrator.js": "4db891ed0e53192d2eb2707dff13c04bf722820bce9e7fbc5c8e009a0586bfe2",
+    "lib/turn-bundle.js": "4fe2978d03788cefbe424a10baeba930b2e53d1151c2e0a72db4e387197b46b4",
+    "server.js": "6c9aa278ff3f95e290ee5e8008de86b72ff8971b09b26193e6740c30597c52ca"
+  },
+  "accepted_counts": { "checks_passed": 12, "checks_total": 12, "original_families_covered": 9, "original_families_total": 9, "external_provider_calls": 0, "local_mock_calls_in_reviewed_run": 23, "reviewer_provider_calls": 0 },
+  "decisive_observations": [
+    "Family1: private snapshots show two simultaneously unconfirmed origins, delivered help on turns1 and2 with distinct content hashes, and target thread2. Turn3 acknowledgment confirms only origin2 against delivery2; origin1 remains pending and whole session remains pending.",
+    "Generic acknowledgment over two restored unbound origins creates zero confirmations. Accepted delivery without acknowledgment remains pending. Unrelated help creates no question delivery or confirmation target.",
+    "New question creates a distinct second origin and receives its own accepted delivery/target. Provider-failure control records no delivery and remains pending. Unsupported mathematics embedded in acknowledgment creates no confirmation. Existing correct polynomial cannot clear an old unsupported pending concern or complete session.",
+    "Before-ack restart compares complete canonical questionThreads by JSON equality after actual server stop/launch/private-file restore. Accepted same-turn origin/delivery and awaiting target survive event/history replacement.",
+    "After-ack restart retains both exact origins, both support texts/hashes and only second-origin confirmation atturn3/delivery2. First origin remains pending after actual stop/launch/restore.",
+    "Rotation inputs contain128,133,148events, plus253events for legacy-pending, and30history entries. Runner appends36 synthetic history entries before slice(-30), so originating conversations are evicted; canonical authority survives independently of these buffers.",
+    "Legacy pending migration repeats identically across two actual restores, preserving original question without inventing support or confirmation. Legacy resolved migration preserves the original resolution as uncertified with support_link unknown, no canonical confirmation, pendingtrue, and identical repeated migration."
+  ],
+  "reporting_precision": [
+    "Retained result calls its12 passing checks families_passed:12. Correct gate coverage is9 original families/9 with12 checks/12; these are not12 distinct original families.",
+    "Rotation uses deliberately modified private files plus actual server restoration. It proves independence from bounded buffers, not a148turn natural lesson.",
+    "Original incomplete8/12 run and source-control10/10 review remain immutable; this new evidence does not overwrite or relabel them."
+  ],
+  "limits": [
+    "Acceptance is the durable origin-to-accepted-delivery-to-bound-confirmation lifecycle and its conservative persistence only.",
+    "Replies come from a local mock. Their acceptance is not evidence of correct or sufficient teaching, student learning, mastery or completed real journey.",
+    "Pre-existing declarative question/doubt classifier misses remain explicitly retained in the evaluator diagnosis; this corrected matrix does not prove those inputs work.",
+    "Actual Student/Tutor lesson, restart/reopen fidelity, report ratio, other Q2 gates, personas, transfer and Windows release qualification remain separately required."
+  ]
+}

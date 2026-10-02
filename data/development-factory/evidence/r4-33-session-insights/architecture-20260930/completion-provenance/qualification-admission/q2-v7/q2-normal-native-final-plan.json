@@ -1,0 +1,62 @@
+{
+  "schema": "maestro.q2-normal-native-plan.v1",
+  "persona": "normal conscientious synthetic learner with planned help needs",
+  "source": "public Q2 expression and booklet route; no external learner service",
+  "model": {
+    "provider": "ollama",
+    "model": "gemma4:e2b-it-qat",
+    "digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
+    "reasoning_effort": "none",
+    "temperature": 0.4,
+    "max_tokens": 360
+  },
+  "limits": {
+    "max_student_chat_requests": 7,
+    "max_provider_calls": 9,
+    "max_elapsed_ms": 420000,
+    "retries": 0,
+    "external_calls": 0
+  },
+  "stages": [
+    {
+      "id": "start",
+      "student": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+      "check": "Meaning of square as repeated product and workable distribution start, using booklet route."
+    },
+    {
+      "id": "first-square",
+      "conditional": "Only after useful correct start help; otherwise stop and retain unmet need.",
+      "student": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "check": "Accept supported intermediate work without inferring independent mastery from assisted work."
+    },
+    {
+      "id": "sign-check",
+      "coverage": "Controlled sign-error coverage; not spontaneous human error evidence.",
+      "student": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "check": "Localize supported signed-product error and give usable help, without false claims."
+    },
+    {
+      "id": "sign-correction",
+      "conditional": "Only if actual help explains the sign issue sufficiently.",
+      "student": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+      "check": "Record actual correction and assistance separately."
+    },
+    {
+      "id": "organize",
+      "student": "How can I organize multiplying the two trinomials so that I include every product?",
+      "check": "Relevant manageable distribution organization following booklet route; no answer dump or handoff."
+    },
+    {
+      "id": "rows",
+      "conditional": "Only after correct useful organizational help.",
+      "student": "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+      "check": "Recognize correct displayed intermediate rows; no unsupported reasoning or mastery."
+    },
+    {
+      "id": "conclusion",
+      "student": "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.",
+      "check": "Current supported conclusion plus acknowledged concerns; original completion turn/date preserved."
+    }
+  ],
+  "stopping_rule": "No forced acknowledgment or completion. Stop on mathematically wrong/irrelevant/unusable help, provider failure, guard handoff, identity mismatch or exhausted cap. Retain raw and visible outputs. Native Student/Tutor save/restart/reopen and independent review required; not96qualification."
+}

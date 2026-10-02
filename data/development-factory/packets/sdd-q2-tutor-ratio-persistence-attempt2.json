@@ -1,0 +1,76 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-TUTOR-RATIO-PERSISTENCE-ATTEMPT2",
+    "title": "Preserve observed Tutor question ratio and counts across actual restart",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [],
+    "acceptance_criteria": [
+      "Actual before/after export retains observed question-ratio value and supportingcounts includingzero whereknown.",
+      "Legacy observedratio andunknowncounts stay truthful; no invented historicalcounts; unknownratio staysunknown; no acceptance/exclusion change.",
+      "Positive/negative ratio checks and exact-source independentreview; actualnormalStudent/Tutor/restart proof stillrequired."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "server.js"
+    ],
+    "allowed_paths": [
+      "lib/session-analytics.js",
+      "server.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-bounded-worker"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "retained synthetic snapshots and local deterministic tooling only; no product or external provider calls",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 300000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "c9e0f2d1714f131ee2e816805bcc33ab273d8e8e84b0df01dbe06caecc4e31c0",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Exact bounded source proposal plus retained/unseen nine-family stopping matrix",
+      "Independent consequential source review; no actual lesson acceptance inferred"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-tutor-ratio-persistence-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer",
+        "astra-read-only-fallback"
+      ]
+    },
+    "failure_action": "Retain/revert exact bounded ratio correction fromevidence; twofailedrepairs close thisstrategy acrossnames. No questionstate/parser/cartridge/model/factorychanges.",
+    "resume_point": "Sameissue/strategy Q2-RATIO, failed1/2, FINALattempt2. Sourceknownzero/unknownpass; independentlyrejected out-of-range ratios andnoninteger/impossiblecounts. Only sharedvalidation correction; sourcefinishwithin originaldeadline~22:37Z, thenindependentreview. No thirdrepair."
+  }
+}

@@ -46,6 +46,8 @@ import {
   recordScaffoldInsight,
   recordSessionTurn,
   restoreQuestionThreads,
+  isValidTutorQuestionCounts,
+  isValidTutorQuestionRatio,
 } from './lib/session-analytics.js';
 import {
   isEngagementAffordance,
@@ -926,6 +928,17 @@ function restoreAnalyticsFromSnapshot(snapshot = {}) {
   restored.engagementTriggers = Number(interventions.engagement_triggers) || 0;
   restored.desyncEvents = Number(quality.desync_events) || 0;
   restored.leakageRedactions = Number(quality.leakage_redactions) || 0;
+  const hasTutorCounts = isValidTutorQuestionCounts(quality.tutor_questions, quality.tutor_turns);
+  if (hasTutorCounts) {
+    restored.tutorQuestions = quality.tutor_questions;
+    restored.tutorTurns = quality.tutor_turns;
+    restored.tutorQuestionRatioObserved = null;
+  } else {
+    restored.tutorQuestions = null;
+    restored.tutorTurns = null;
+    restored.tutorQuestionRatioObserved = isValidTutorQuestionRatio(quality.tutor_question_ratio)
+      ? quality.tutor_question_ratio : null;
+  }
   restored.usageTotals = { ...(analytics.usage_totals || restored.usageTotals) };
   restored.lastTurnFlags = { ...(analytics.last_turn_flags || restored.lastTurnFlags) };
   restored.events = Array.isArray(snapshot.events) ? snapshot.events.slice(-120) : [];

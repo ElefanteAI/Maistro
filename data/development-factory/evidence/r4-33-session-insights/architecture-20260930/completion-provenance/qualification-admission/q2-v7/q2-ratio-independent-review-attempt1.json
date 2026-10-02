@@ -1,0 +1,18 @@
+{
+  "verdict": "REJECT_RATIO_VALIDATION_ONLY",
+  "source": { "analytics": "9e925f5e4b0d02b985c79192faca800e5feb31e15d707f423cf4f13b169355bd", "server": "914b28037f02462b594b2ebfaaed22ca6cbe154cf2bac808f130bc42fa994259" },
+  "controls_file": "q2-ratio-independent-controls-attempt1.json",
+  "controls_sha256": "d7cff6d6230ac5641461a480e90aa8379e15d3a59d48987bb8224ba79696bb57",
+  "executed": { "checks": 11, "pass": 7, "fail": 4, "external_provider_calls": 0 },
+  "method": "Actual server restore function extracted without edits and passed actual imported createSessionAnalytics; actual candidate buildSessionAnalytics and recordSessionTurn used. This is deterministic state verification, not an actual HTTP/restart run.",
+  "blocking_finding": {
+    "locations": ["server.js:929", "server.js:940", "lib/session-analytics.js:674", "lib/session-analytics.js:677"],
+    "cause": "Finite/nonnegative checks accept impossible or fractional count pairs, and finite legacy ratios have no0..1 validation.",
+    "observed": ["Legacy -0.5 exported as legacy_observed_counts_unknown", "Legacy1.5 exported as legacy_observed_counts_unknown", "5questions/2turns exports2.5 computed_from_counts", "0.5questions/2turns exports0.25 computed_from_counts"],
+    "minimum_correction": "At these existing restore/summary validations, accept only valid nonnegative integer count pairs with questions<=turns and finite observed ratios within0..1; invalid data staysunknown rather than clamped, fabricated or certified. Keep legitimate knownzero and observedlegacyzero."
+  },
+  "preserved_passes": ["Knownzero andnonzero counts", "Legacy observedzero/nonzero with unknown counts", "Explicit nullcounts remainunknown", "Nonfinite observedratio remainsunknown", "Negativecounts remainunknown", "Future visible reply does not create a denominator for unknown historical counts"],
+  "scope_preservation": "Diff againsta854070 changes ratio summary, count recording guard and restore only. Orchestrator4db891ed... andturnbundle4fe2978d... remain unchanged; no completion receipt/thread/date/turn logic edited.",
+  "harness_precision": "Initial relative module import resolved to parent checkout and produced an invalid0/11 observation. Corrected to process.cwd absolute file URL before retained11candidatechecks; initial observation is not a product failure or acceptance result.",
+  "limits": "No teaching/mastery/realjourney acceptance. Owner actual HTTP/private-file evidence and final source identity remain required after bounded correction."
+}

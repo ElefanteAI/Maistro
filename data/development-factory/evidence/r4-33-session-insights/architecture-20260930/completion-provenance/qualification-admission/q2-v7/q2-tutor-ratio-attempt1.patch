@@ -1,0 +1,72 @@
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index aa6c67a..fd248c5 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -32,6 +32,7 @@ export function createSessionAnalytics() {
+     leakageRedactions: 0,
+     tutorQuestions: 0,
+     tutorTurns: 0,
++    tutorQuestionRatioObserved: null,
+     conceptsAdvancedTotal: 0,
+     usageTotals: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+     lastTurnFlags: { desync: false, scaffold_level: null },
+@@ -670,6 +671,10 @@ export function buildSessionAnalytics(session, {
+   totalConcepts = 0,
+ } = {}) {
+   const a = ensureSessionAnalytics(session);
++  const tutorCountsKnown = Number.isFinite(a.tutorQuestions) && a.tutorQuestions >= 0
++    && Number.isFinite(a.tutorTurns) && a.tutorTurns >= 0;
++  const observedTutorRatio = Number.isFinite(a.tutorQuestionRatioObserved)
++    ? a.tutorQuestionRatioObserved : null;
+   const total = Number(totalConcepts) || 0;
+   const lit = Number(litCount) || 0;
+   const turns = a.turns || 0;
+@@ -724,7 +729,11 @@ export function buildSessionAnalytics(session, {
+     },
+     quality: {
+       concepts_per_turn: computeConceptsPerTurn(lit, turns),
+-      tutor_question_ratio: computeTutorQuestionRatio(a.tutorQuestions, a.tutorTurns),
++      tutor_question_ratio: tutorCountsKnown ? computeTutorQuestionRatio(a.tutorQuestions, a.tutorTurns) : observedTutorRatio,
++      tutor_questions: tutorCountsKnown ? a.tutorQuestions : null,
++      tutor_turns: tutorCountsKnown ? a.tutorTurns : null,
++      tutor_question_ratio_basis: tutorCountsKnown ? 'computed_from_counts'
++        : observedTutorRatio !== null ? 'legacy_observed_counts_unknown' : 'unknown',
+       desync_events: a.desyncEvents || 0,
+       leakage_redactions: a.leakageRedactions || 0,
+       idle_ratio_status: idleRatioStatus(turns ? idle / turns : 0),
+@@ -892,8 +901,10 @@ export function recordSessionTurn(session, {
+   }
+ 
+   if (visibleReply) {
+-    a.tutorTurns++;
+-    if (tutorReplyHasQuestion(visibleReply)) a.tutorQuestions++;
++    if (Number.isFinite(a.tutorTurns) && Number.isFinite(a.tutorQuestions)) {
++      a.tutorTurns++;
++      if (tutorReplyHasQuestion(visibleReply)) a.tutorQuestions++;
++    }
+   }
+ 
+   if (leakageRedacted) {
+diff --git a/server.js b/server.js
+index 4261633..c6736f8 100644
+--- a/server.js
++++ b/server.js
+@@ -926,6 +926,18 @@ function restoreAnalyticsFromSnapshot(snapshot = {}) {
+   restored.engagementTriggers = Number(interventions.engagement_triggers) || 0;
+   restored.desyncEvents = Number(quality.desync_events) || 0;
+   restored.leakageRedactions = Number(quality.leakage_redactions) || 0;
++  const hasTutorCounts = Number.isFinite(quality.tutor_questions) && quality.tutor_questions >= 0
++    && Number.isFinite(quality.tutor_turns) && quality.tutor_turns >= 0;
++  if (hasTutorCounts) {
++    restored.tutorQuestions = quality.tutor_questions;
++    restored.tutorTurns = quality.tutor_turns;
++    restored.tutorQuestionRatioObserved = null;
++  } else {
++    restored.tutorQuestions = null;
++    restored.tutorTurns = null;
++    restored.tutorQuestionRatioObserved = Number.isFinite(quality.tutor_question_ratio)
++      ? quality.tutor_question_ratio : null;
++  }
+   restored.usageTotals = { ...(analytics.usage_totals || restored.usageTotals) };
+   restored.lastTurnFlags = { ...(analytics.last_turn_flags || restored.lastTurnFlags) };
+   restored.events = Array.isArray(snapshot.events) ? snapshot.events.slice(-120) : [];
