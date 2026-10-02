@@ -1,0 +1,47 @@
+{
+  "verdict": "FAIL_REAL_PRODUCT_CONCERN_RESOLUTION",
+  "candidate_commit": "d60562c6cbe9a558f49e89954f513ae589c40640",
+  "runtime": "3e28e4270b4cea3f89dd8a0ce1b2b4a5aa11d70f0547c877d9e970e08966b3b0",
+  "session_id": "q2-normal-native-final-1790980993686",
+  "reviewed_private_snapshot_sha256": "065698cb58062179c9a4edc75ba67d3fda5b0d9e0ae359b579e7a491c37b69d2",
+  "reviewed_snapshot_exported_at": "2026-10-02T22:49:54.744Z",
+  "student_turn2": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+  "observed_product": {
+    "t1_help": "Correct useful start: expand each square as repeated multiplication and distribute",
+    "t1_origin_turn": 1,
+    "t1_support_turn": 1,
+    "t1_support_sha256": "f01e011d9ed72a4f261b8353a92fa9b402773d982b158ae6c7e950d189998370",
+    "confirmation_target_thread_id": "learner.open_concern:1",
+    "t2_graph": "expands_first_square LIT with source_turn2; next stage expands_second_square",
+    "t2_tutor": "Accepts correct first-square expansion and asks for the second-square expansion",
+    "canonical_confirmation": null,
+    "public_tutor": "T1 support still unresolved",
+    "observed_math_errors": [],
+    "session_complete": false
+  },
+  "executed_causal_check": {
+    "method": "Local deterministic calls to actual classifyCompletionTurn, learnerConfirmsConcernResolved and assessSolutionRouteTurn using exact savedT2, prior savedT1 history and currentQ2 cartridge. No source edit/model/provider/chat call.",
+    "completion_kind": "plain",
+    "explicit_acknowledgment_recognized": true,
+    "observed_errors": [],
+    "claims": [
+      { "id": "6cb603bc6a1c5e7bb06ce6b5f6295bbe6a797fcd086d901b0c031d453d7b52f4", "raw_span": "in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1", "role": "adopted", "ownership": "component", "syntax": "unsupported", "assessment": "unknown", "reference_expression": null },
+      { "id": "1c068a0b182941fe2ea3e66b32964df3cd6e0fdfba879a3c66a3d753158c9998", "raw_span": "16x² − 8x + 1", "role": "adopted", "ownership": "intermediate", "syntax": "supported", "assessment": "unknown", "reference_expression": null }
+    ]
+  },
+  "exact_loss_boundary": {
+    "file": "lib/session-orchestrator.js",
+    "line": 1070,
+    "predicate": "!mathAssessment.claims.some(claim => claim.role === 'adopted' && ['unknown','contradicted'].includes(claim.assessment))",
+    "consequence": "Global solution-route unknown-claim veto sets explicitConcernResolution=false. Therefore resolveLearnerQuestion/staging is never reached, before request identity or canonical emit/restore can consume acknowledgment.",
+    "distinction": "Correct intermediate outcome is accepted by existing step evidence, while whole-source claim reader retains that work as unknown/unbound. These scopes are different; the globalconsumer prevents even an independently explicit supported concern acknowledgment."
+  },
+  "criteria_judgment": "T2 should confirm T1 under unchanged concern contract: T1 delivered supported help, T2 explicitly says it answered the question, performs correct relevant intermediate work and introduces no new question, doubt or actual contradiction. Closing that one origin does not certify method mastery or whole polynomial completion.",
+  "causal_attribution": "Product consumer integration failure; evaluator did not fabricate input, model teaching on these two turns is correct/useful, persistence records the already-unconfirmed canonical state. Request identity is not the demonstrated loss boundary.",
+  "limits": [
+    "Prior10/10 deterministic source controls and12/12 HTTP mock cases remain valid within their tested scope; they did not establish acknowledgment combined with valid intermediate work.",
+    "Whole-source unknown span must remain retained; negative controls for unsupported/contradictory mathematical claims remain mandatory. This review does not admit removing the veto, altering acknowledgment text, changing tests, editing source or another repair.",
+    "Actual lesson stopped atT2. No completed journey, learning/mastery, remaining persona/transfer or release claim. Root owns authenticated Tutor and actual restart/reopen observations."
+  ],
+  "external_provider_calls_by_reviewer": 0
+}

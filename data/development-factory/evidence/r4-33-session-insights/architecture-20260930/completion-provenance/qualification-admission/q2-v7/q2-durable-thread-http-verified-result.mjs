@@ -18,10 +18,13 @@ const fake = http.createServer(async (req, res) => {
   let raw = ''; for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw); received.push(body);
   const current = body.messages?.filter(item => item.role === 'user').at(-1)?.content || '';
+  const help = /sign/i.test(String(current))
+    ? 'For the signs, trace each negative term through distribution before combining like terms.'
+    : 'Expand each factor and keep the cross-products visible as you combine like terms.';
   if (String(current).includes('SIMULATED_PROVIDER_FAILURE')) { res.writeHead(503); res.end('{}'); return; }
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ id: 'local-q2', object: 'chat.completion', model: body.model,
-    choices: [{ index: 0, message: { role: 'assistant', content: 'Let us examine the question you raised and connect it to the example.' }, finish_reason: 'stop' }],
+    choices: [{ index: 0, message: { role: 'assistant', content: help }, finish_reason: 'stop' }],
     usage: { prompt_tokens: 8, completion_tokens: 12, total_tokens: 20 } }));
 });
 const listen = server => new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port)));
@@ -96,28 +99,29 @@ function check(id, family, condition, details) { result.tests.push({ family, ses
 try {
   stage = 'launch';
   await launch();
-  // 1. A delivered concern is acknowledged; a later distinct concern stays open.
+  // 1. Two real question turns receive distinct accepted help; one ACK binds only to the second.
   stage = 'family1.start';
   await start(ids[0]); await chat(ids[0], 'I am unsure why the two terms can be combined.');
   stage = 'family1.snapshot1';
   const first = await snap(ids[0]);
+  stage = 'family1.second_question';
+  await chat(ids[0], 'How do the signs work?');
+  stage = 'family1.snapshot2';
+  const second = await snap(ids[0]);
   stage = 'family1.acknowledgment';
   await chat(ids[0], 'That answers my question, thanks.');
   const afterAck = await snap(ids[0]);
-  stage = 'family1.second_question';
-  await chat(ids[0], 'I have a question about how the signs work.');
-  stage = 'family1.snapshot2';
-  const second = await snap(ids[0]);
   const firstThreads = first.resume_state.questionThreads.threads;
   const secondThreads = second.resume_state.questionThreads.threads;
-  const resolvedFirst = afterAck.resume_state.questionThreads.threads.find(item => item.origin.turn === 1);
-  const pendingSecond = second.resume_state.questionThreads.threads.find(item => item.origin.turn === 3);
-  check(ids[0], 'two_origins_one_bound_ack', firstThreads[0]?.deliveries.length === 1
-    && firstThreads[1]?.deliveries.length === 1
-    && resolvedFirst?.confirmation?.turn === 2 && secondThreads.length === 2
-    && !pendingSecond?.confirmation && second.open_concern_pending === true,
-    { threadCount: secondThreads.length, firstConfirmation: resolvedFirst?.confirmation,
-      secondConfirmation: pendingSecond?.confirmation, pending: second.open_concern_pending });
+  const resolvedSecond = afterAck.resume_state.questionThreads.threads.find(item => item.origin.turn === 2);
+  check(ids[0], 'two_origins_two_deliveries_one_bound_ack', firstThreads.length === 1
+    && firstThreads[0]?.deliveries.length === 1 && secondThreads.length === 2
+    && secondThreads[1]?.deliveries.length === 1 && resolvedSecond?.confirmation?.turn === 3
+    && !afterAck.resume_state.questionThreads.threads.find(item => item.origin.turn === 1)?.confirmation
+    && afterAck.open_concern_pending === true,
+    { originsBeforeAck: secondThreads.length, deliveriesBeforeAck: secondThreads.map(item => item.deliveries.length),
+      confirmationsAfterAck: afterAck.resume_state.questionThreads.threads.map(item => item.confirmation),
+      pending: afterAck.open_concern_pending });
 
   // 2. Restored multiple unbound origins cannot be targeted by generic acknowledgment.
   const unbound = await snap(ids[0]); const unboundState = unbound.resume_state.questionThreads;
@@ -149,7 +153,7 @@ try {
       target: unrelatedAfter.resume_state.questionThreads.confirmation_target_thread_id });
 
   // 5. New doubt replaces focus; provider failure cannot emit a receipt.
-  await start(ids[4]); await chat(ids[4], 'I am unsure about the first step.'); await chat(ids[4], 'I am unsure about the other step.');
+  await start(ids[4]); await chat(ids[4], 'Why does the first step work?'); await chat(ids[4], 'How do the signs work?');
   const doubt = await snap(ids[4]);
   check(ids[4], 'new_doubt_or_provider_failure_new_doubt', doubt.resume_state.questionThreads.threads.length === 2
     && doubt.resume_state.questionThreads.confirmation_target_thread_id === 'learner.open_concern:2'
@@ -182,7 +186,7 @@ try {
     { pending: oldCorrect.open_concern_pending, complete: oldCorrect.session_complete });
 
   // 8. Private thread survives event/history rotation; legacy pending migration is idempotent.
-  await start(ids[7]); await chat(ids[7], 'I am uncertain about why this step works.'); const beforeRestart = await snap(ids[7]);
+  await start(ids[7]); await chat(ids[7], 'Why does this step work?'); const beforeRestart = await snap(ids[7]);
   await seed(ids[7], rotate(beforeRestart, 'family8')); await stop(); await launch(); await start(ids[7], true); const reopenedBefore = await snap(ids[7]);
   check(ids[7], 'restart_before_ack', JSON.stringify(beforeRestart.resume_state.questionThreads)
     === JSON.stringify(reopenedBefore.resume_state.questionThreads)
@@ -202,8 +206,8 @@ try {
     { thread: legacyPendingTwice.resume_state.questionThreads.threads[0], pending: legacyPendingTwice.open_concern_pending });
 
   // 9. Confirmed canonical state survives rotation; v1 resolved migration remains uncertified.
-  await start(ids[8]); await chat(ids[8], 'I am unsure about the first step.');
-  await chat(ids[8], 'I still doubt the other step.'); await chat(ids[8], 'That answers my question, thanks.');
+  await start(ids[8]); await chat(ids[8], 'Why does the first step work?');
+  await chat(ids[8], 'How do the signs work?'); await chat(ids[8], 'That answers my question, thanks.');
   const beforeAckRestart = await snap(ids[8]); const rotatedConfirmed = rotate(beforeAckRestart, 'family9');
   await seed(ids[8], rotatedConfirmed); await stop(); await launch(); await start(ids[8], true);
   const afterAckRestart = await snap(ids[8]); const threadsAfterAck = afterAckRestart.resume_state.questionThreads.threads;
@@ -226,7 +230,9 @@ try {
     && JSON.stringify(legacyResolvedOnce.resume_state.questionThreads) === JSON.stringify(migrated),
     { thread: migrated.threads[0], pending: legacyResolvedTwice.open_concern_pending });
   result.fake_local_provider_calls = received.length;
-  result.families_passed = result.tests.length;
+  result.cases_executed = result.tests.length;
+  result.families_passed = result.tests.filter(test => test.pass).length;
+  result.families_failed = result.tests.filter(test => !test.pass).length;
   result.server_stopped = false;
 } catch (error) {
   result.failure = { stage, name: error?.name || 'Error', message: String(error?.message || error), logs };
@@ -238,6 +244,6 @@ try {
   result.source_sha256 = Object.fromEntries(await Promise.all(['lib/session-analytics.js', 'lib/session-orchestrator.js', 'lib/turn-bundle.js', 'server.js']
   .map(async path => { const { createHash } = await import('node:crypto'); return [path,
     createHash('sha256').update(await readFile(join(root, path))).digest('hex')]; })));
-await writeFile(join(evidence, 'q2-durable-thread-authority-attempt2-result.json'), JSON.stringify(result, null, 2) + '\n');
+await writeFile(join(evidence, 'q2-durable-thread-http-verified-result.json'), JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify(result, null, 2));
 

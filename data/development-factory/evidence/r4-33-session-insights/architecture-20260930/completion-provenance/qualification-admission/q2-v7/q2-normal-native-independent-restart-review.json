@@ -1,0 +1,24 @@
+{
+  "verdict": "FAIL_REAL_PRODUCT_RESTART_EVIDENCE_FIDELITY",
+  "candidate_commit": "d60562c6cbe9a558f49e89954f513ae589c40640",
+  "runtime": "3e28e4270b4cea3f89dd8a0ce1b2b4a5aa11d70f0547c877d9e970e08966b3b0",
+  "session_id": "q2-normal-native-final-1790980993686",
+  "reviewed_actual_result_sha256": "a53123e075422a94ab2113c7d74919b559d4f9a9d9695484d7c1e9f4e0c34e40",
+  "root_actual_restart": "PID4976 to20456; authenticated Tutor/public export, native Student/Tutor and private state before/after retained in actual result",
+  "passes": ["History identical", "Tutor questionratio1 andcounts2/2 identical", "Canonical T1 origin and support text/hash retained", "No completed session falsely claimed"],
+  "failures": [
+    "Canonical unbound_deliveries changes from[] to teaching_supportT1 andT2 with relation_status unbound_unknown after restart.",
+    "T1 newunbound record duplicates an already valid canonicalT1 delivery; both now appear in Tutor support.",
+    "Public Tutor support rows change from1 to3: original canonical response plus two newly classified legacy-help rows. This is semantically visible drift, not harmless private metadata."
+  ],
+  "cause": {
+    "file": "lib/session-analytics.js",
+    "line": 263,
+    "boundary": "After canonicalValid branch restores accepted questionThreads, unconditional event-to-unbound collection reads every teaching_support without thread_id. Persisted event projection lacks those canonical IDs. It does not exclude already canonical deliveries before adding legacyunknown entries.",
+    "projection": "questionThreadProjectionEvents at313–328 combines linked deliveries and newunbound rows; Tutor description handling473 labels new rows as legacyhelp with unknown questionrelation.",
+    "judgment": "Current valid canonical state is being enriched from stripped event projections as if it were legacy input. This violates the admitted independent canonical authority and pure Tutor projection boundary. Legitimate v1 migration must remain separately conservative."
+  },
+  "relation_to_turn2_failure": "Separate from previously demonstrated acknowledgment veto in orchestrator1070–1071. The real T2 acknowledgment was recognized but global adoptedunknown math claims prevented staging; restart then preserved that unresolved state and additionally changed support reporting.",
+  "limits": ["Prior mocked12/12 and independent10/10 remain scoped evidence; actual real-session integration exposes two missing cases, so Q2 is notGREEN.", "No source edit, new provider/chat call, forced acknowledgment, criteria change or repair admission performed.", "Correct/useful teaching and relevant first-square work onT1/T2 do not establish full lesson/mastery or release acceptance."],
+  "reviewer_external_provider_calls": 0
+}
