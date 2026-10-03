@@ -1,0 +1,359 @@
+{
+  "schema": "maestro.q2-check-truth-attempt2-owner-controls.v1",
+  "sources": {
+    "lib/tutor-claim-guard.js": "2276fd17e3053ce5d37154d6ff3cf817eac2a2aaa726e87dfe220f0481bd14ca",
+    "lib/tutor-math-guard.js": "bc7a41d9882a35c9ca7f88fdc1d42a5d2edcae6dcf350cd9758c5d8dde3ed314",
+    "lib/session-orchestrator.js": "095141a05132144b6f934955aae6e461deccc042ed075e8631532978e53d8824"
+  },
+  "reserved_sha256": "d9ef8913f0ce6fa822cde9c71bfc080601e28cf8bfeea95609da812a013b5a49",
+  "records": [
+    {
+      "id": "request-observed-false",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "selected": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "transfer-false",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "unseen_local",
+        "transformationId": "unseen_transform",
+        "requestedRelation": "different",
+        "sourceInput": "(2y - 5)^2",
+        "sourceOutput": "4y^2 - 20y + 25",
+        "correction": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25 Distribute each factor over every term. Keep each sign attached to its term."
+      },
+      "selected": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25 Distribute each factor over every term. Keep each sign attached to its term.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "transfer-equivalent-reorder",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "unseen_local",
+        "transformationId": "unseen_transform",
+        "requestedRelation": "equivalent",
+        "sourceInput": "(2y - 5)^2",
+        "sourceOutput": "4y^2 - 20y + 25",
+        "correction": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25 Distribute each factor over every term. Keep each sign attached to its term."
+      },
+      "selected": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25 Distribute each factor over every term. Keep each sign attached to its term.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "rational-notation",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "unseen_local",
+        "transformationId": "unseen_transform",
+        "requestedRelation": "equivalent",
+        "sourceInput": "(z/2 + 3)^2",
+        "sourceOutput": "z^2/4 + 3z + 9",
+        "correction": "(z/2 + 3)(z/2 + 3) = z^2/4 + 3z + 9 Distribute each factor over every term. Keep each sign attached to its term."
+      },
+      "selected": "(z/2 + 3)(z/2 + 3) = z^2/4 + 3z + 9 Distribute each factor over every term. Keep each sign attached to its term.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "yes-preface-correction",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "selected": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "correct-component-wrong-overall",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "selected": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "correct-equation-false-prose",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "selected": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "correct-equation-unrelated-false-fact",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "selected": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "unsupported-tail",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "Everything is correct.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "multiple-request-targets",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "Yes, all of it is correct.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "reported-only",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "That quoted expansion has a sign issue.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "hypothetical-only",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "The source expansion has a negative middle term.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "future-only",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "Keep your planned question for review.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "quoted-plus-own-current",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": {
+        "relationId": "unseen_local",
+        "transformationId": "unseen_transform",
+        "requestedRelation": "different",
+        "sourceInput": "(2y - 5)^2",
+        "sourceOutput": "4y^2 - 20y + 25",
+        "correction": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25 Distribute each factor over every term. Keep each sign attached to its term."
+      },
+      "selected": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25 Distribute each factor over every term. Keep each sign attached to its term.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "uncertain-scope",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "Your answer is correct.",
+      "guard": {
+        "allow": false,
+        "failures": [
+          {
+            "code": "wrong_numeric_attempt_praise",
+            "concept_id": null,
+            "severity": "critical"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stale-request-identity",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "Yes, that is right.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "whole-source-at-zero",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "The complete correct result is 144x^4 − 264x^3 + 169x^2 − 44x + 4, choice B.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "authored-extension-unavailable",
+      "executed": true,
+      "pass": true,
+      "scope": "Production bound-source helper and final tutor math guard; not a full emitter run",
+      "resolution": null,
+      "selected": "It is correct.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "t2-already-delivered-t3-local-help",
+      "executed": false,
+      "reason": "Full consumer/emitter case; not exercised by this production API matrix."
+    },
+    {
+      "id": "rejected-emission-no-support",
+      "executed": false,
+      "reason": "Full consumer/emitter case; not exercised by this production API matrix."
+    },
+    {
+      "id": "correct-request-false-prose-output",
+      "executed": true,
+      "pass": true,
+      "expect": "Eligible correct equality uses the same checked source output and removes contradictory draft prose.",
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "equivalent",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "selected": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "transform-render-conflict",
+      "executed": true,
+      "pass": true,
+      "expect": "Incorrect authored after equality must not be selected.",
+      "resolution": null,
+      "selected": "Yes, the middle term is positive 12x.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    },
+    {
+      "id": "duplicate-transform-authority",
+      "executed": true,
+      "pass": true,
+      "expect": "Duplicate source transformation authority abstains.",
+      "resolution": null,
+      "selected": "Yes, the middle term is positive 12x.",
+      "guard": {
+        "allow": true,
+        "failures": []
+      }
+    }
+  ],
+  "counts": {
+    "executed": 21,
+    "passed": 21,
+    "failed": 0,
+    "unrun": 2
+  },
+  "mock_provider_calls": 0,
+  "real_provider_calls": 0,
+  "external_calls": 0,
+  "cost_usd": 0
+}

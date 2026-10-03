@@ -1,0 +1,186 @@
+{
+  "sources": {
+    "lib/tutor-claim-guard.js": "2276fd17e3053ce5d37154d6ff3cf817eac2a2aaa726e87dfe220f0481bd14ca",
+    "lib/tutor-math-guard.js": "bc7a41d9882a35c9ca7f88fdc1d42a5d2edcae6dcf350cd9758c5d8dde3ed314",
+    "lib/session-orchestrator.js": "095141a05132144b6f934955aae6e461deccc042ed075e8631532978e53d8824"
+  },
+  "records": [
+    {
+      "id": "render-unsupported-function-tail",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 + sin(x)",
+      "claims": [
+        {
+          "text": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 +",
+          "fingerprint": null,
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)"
+          ]
+        },
+        {
+          "text": "(x)",
+          "fingerprint": "expression:x",
+          "parts": [
+            "expression:x"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-unknown-variable-tail",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 + theta",
+      "claims": [
+        {
+          "text": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 +",
+          "fingerprint": null,
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-unknown-prose-tail",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 plus an additional term",
+      "claims": [
+        {
+          "text": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 +",
+          "fingerprint": null,
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-unsupported-function-prose",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 plus sine of x",
+      "claims": [
+        {
+          "text": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4 +",
+          "fingerprint": null,
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-conflicting-second-equality",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4; (3x-2)(3x-2) = 9x^2+12x+4",
+      "claims": [
+        {
+          "text": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+          "fingerprint": "equation:expression:(3*x-2)*(3*x-2)=expression:9*x^2-12*x+4",
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)",
+            "expression:9*x^2-12*x+4"
+          ]
+        },
+        {
+          "text": "(3x-2)(3x-2) = 9x^2+12x+4",
+          "fingerprint": "equation:expression:(3*x-2)*(3*x-2)=expression:9*x^2+12*x+4",
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)",
+            "expression:9*x^2+12*x+4"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-contradictory-math-prose",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4. The middle term is positive 12x.",
+      "claims": [
+        {
+          "text": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+          "fingerprint": "equation:expression:(3*x-2)*(3*x-2)=expression:9*x^2-12*x+4",
+          "parts": [
+            "expression:(3*x-2)*(3*x-2)",
+            "expression:9*x^2-12*x+4"
+          ]
+        },
+        {
+          "text": "12x",
+          "fingerprint": "expression:12*x",
+          "parts": [
+            "expression:12*x"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-unknown-prefix",
+      "after": "sin(x) + (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+      "claims": [
+        {
+          "text": "(x) + (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+          "fingerprint": "equation:expression:(x)+(3*x-2)*(3*x-2)=expression:9*x^2-12*x+4",
+          "parts": [
+            "expression:(x)+(3*x-2)*(3*x-2)",
+            "expression:9*x^2-12*x+4"
+          ]
+        }
+      ],
+      "resolution": null,
+      "pass": true,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "render-uncertain-prose-prefix",
+      "after": "An additional unspecified term plus (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+      "claims": [
+        {
+          "text": "+ (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+          "fingerprint": "equation:expression:+(3*x-2)*(3*x-2)=expression:9*x^2-12*x+4",
+          "parts": [
+            "expression:+(3*x-2)*(3*x-2)",
+            "expression:9*x^2-12*x+4"
+          ]
+        }
+      ],
+      "resolution": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "An additional unspecified term plus (3x - 2)(3x - 2) = 9x^2 - 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "pass": false,
+      "scope": "Complete-rendered-math coverage negative. No product source mutation."
+    },
+    {
+      "id": "rejected-emission-no-support",
+      "outcome": {
+        "rejected": true,
+        "name": "TutorReplyRejectedError"
+      },
+      "state_unchanged": true,
+      "pass": true,
+      "scope": "Actual exported precommit emitter rejection, not full HTTP."
+    }
+  ],
+  "counts": {
+    "executed": 9,
+    "passed": 8,
+    "failed": 1
+  },
+  "provider_calls": 0
+}

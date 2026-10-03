@@ -1,0 +1,74 @@
+{
+  "records": [
+    {
+      "after": "An additional unspecified term plus (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+      "extracted": [
+        {
+          "text": "+ (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+          "fingerprint": "equation:expression:+(3*x-2)*(3*x-2)=expression:9*x^2-12*x+4",
+          "parts": [
+            "expression:+(3*x-2)*(3*x-2)",
+            "expression:9*x^2-12*x+4"
+          ]
+        }
+      ],
+      "out": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "An additional unspecified term plus (3x - 2)(3x - 2) = 9x^2 - 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "guard": {
+        "allow": true,
+        "failures": []
+      },
+      "prepared": {
+        "error": "TypeError",
+        "message": "enforcePreMasteryCompletionBoundary is not a function"
+      },
+      "pass": false,
+      "support_receipt_committed": false,
+      "scope": "Actual exported final-visible preparation API; no HTTP final commit/provider"
+    },
+    {
+      "after": "cos(0) + (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+      "extracted": [
+        {
+          "text": "(0) + (3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+          "fingerprint": "equation:expression:(0)+(3*x-2)*(3*x-2)=expression:9*x^2-12*x+4",
+          "parts": [
+            "expression:(0)+(3*x-2)*(3*x-2)",
+            "expression:9*x^2-12*x+4"
+          ]
+        }
+      ],
+      "out": {
+        "relationId": "second_square",
+        "transformationId": "second_square",
+        "requestedRelation": "different",
+        "sourceInput": "(3*x-2)^2",
+        "sourceOutput": "9*x^2-12*x+4",
+        "correction": "cos(0) + (3x - 2)(3x - 2) = 9x^2 - 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      },
+      "guard": {
+        "allow": true,
+        "failures": []
+      },
+      "prepared": {
+        "error": "TypeError",
+        "message": "enforcePreMasteryCompletionBoundary is not a function"
+      },
+      "pass": false,
+      "support_receipt_committed": false,
+      "scope": "Actual exported final-visible preparation API; no HTTP final commit/provider"
+    }
+  ],
+  "provider_calls": 0,
+  "counts": {
+    "executed": 2,
+    "passed": 0,
+    "failed": 2
+  }
+}

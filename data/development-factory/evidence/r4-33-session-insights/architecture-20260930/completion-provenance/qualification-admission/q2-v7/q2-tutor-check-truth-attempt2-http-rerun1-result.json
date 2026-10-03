@@ -1,0 +1,34 @@
+{
+  "requirement_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+  "attempt": 2,
+  "stage": "direct_heldout_variable",
+  "tests": [],
+  "fake_local_provider_calls": 0,
+  "external_provider_calls": 0,
+  "cost_usd": 0,
+  "input_identity": {
+    "t1": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+    "t2": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+    "t3": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+  },
+  "chat_observations": [],
+  "failure": {
+    "stage": "direct_heldout_variable",
+    "name": "AssertionError",
+    "message": "Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'different'\n",
+    "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'different'\n\n    at file:///C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic/data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-tutor-check-truth-attempt2-http.mjs:123:10\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)",
+    "logs": ""
+  },
+  "shutdown": {
+    "pid": null,
+    "exit_code": null,
+    "signal": null,
+    "still_running": false
+  },
+  "server_stopped": true,
+  "outbound_model_requests": [],
+  "source_sha256": {
+    "lib/tutor-claim-guard.js": "2276fd17e3053ce5d37154d6ff3cf817eac2a2aaa726e87dfe220f0481bd14ca",
+    "lib/session-orchestrator.js": "095141a05132144b6f934955aae6e461deccc042ed075e8631532978e53d8824"
+  }
+}

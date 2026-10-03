@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T04:14:00Z; T3 real FAIL, primer parche rechazado/restaurado; último intento2/2 activo.
+> **Updated:** 2026-10-03T04:31:00Z; T3 real FAIL; extractor cerrado2de2; autoridad matemática completa admitida tras escalación.
 
 ## Delivery contract
 
@@ -17,7 +17,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:6e32487d423d6bf2af1cd6c98baf82e6785f58bdb53464a6093dea5548f4c549 -->
+<!-- project-control-sha256:e300fc156e8def99ae32ff6cc73c9ce7b9f0ae990657f02b6ce561cc37365412 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,8 +25,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** 673b93b2 / runtime 741e9218; recovery 101e41d3.
-**Active work:** Q2-TEACH-MATH: último intento2/2; verdad matemática y permiso de enseñanza separados, fuente validada y única.
-**Next:** Q2-TEACH-MATH (Luna implementation owner; Sol owns causal decision) — Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real.
+**Active work:** Q2-TEACH-FACTS: un solo intento tras decisión independiente; matemática completa y texto explicativo separados.
+**Next:** Q2-TEACH-FACTS (Luna implementation owner; Sol integration owner) — Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real.
 
 ## Release milestone map
 
@@ -54,11 +54,11 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; GPT-6.1 Sol independent reviewer:** Maestro afirmó +12x aunque fuente e historial muestran −12x. Next: Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Maestro afirmó +12x aunque fuente e historial muestran −12x. Next: Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T00:03:25.353Z: 6% used; no extra/reset credits. This is shared account allowance, not project spend.
-- **Measured:** Última lección real3localcalls/6375tokens/24,16s-1,93s-9,48s, detenidaT3. Intento1:17mocks/0reales/externos; independiente18/22,4FAIL,2sin ejecutar; revertido. $0proveedores; ingeniería desconocida.. Unknowns: Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas..
+- **Measured:** Producto real:3llamadas locales/6375tokens,24,16s/1,93s/9,48s; T3FAIL. Dos parches rechazados:17+4=21mocks,0reales/externos/$0proveedores; ingeniería desconocida.. Unknowns: Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas..
 
 ### Performance against baseline
 
@@ -106,16 +106,17 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-INQUIRY | R4 | Luna evidence owner | CONTROL-SYNC, Q2-VIEW, Q2-RESTORE | VERIFIED | Diagnóstico conservado; Q2-INTERPRET cerró su reparación. Actual falla de enseñanza matemática en Q2-TEACH-MATH. |
 | Q2-INTERPRET | R4 | Luna implementation owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | BLOCKED | Conservar fuente útil y límites del packet; no tercerparche de propiedad. Consumidores pendientes se verifican durante cierre real posterior a Q2-TEACH-MATH. |
 | Q2-T3-PROOF | R4 | Sol native integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar fallo real; corregir validación matemática de la explicación en Q2-TEACH-MATH. No forzar confirmación ni continuar la lección fallida. |
-| Q2-TEACH-MATH | R4 | Luna implementation owner; Sol owns causal decision | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | ACTIVE | Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real. |
+| Q2-TEACH-MATH | R4 | Luna implementation owner; Sol owns causal decision | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | No repetir este extractor. Decisión independiente 07fa77d7 abre una frontera distinta: Q2-TEACH-FACTS. |
+| Q2-TEACH-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | ACTIVE | Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** T3correcto en ensayo HTTPsimulado; no prueba real nueva. Revisión detectó divulgaciónprematura antes de desplegar; fuente rechazada y restauradaexacta.
-- **Problems:** Igualdadmatemática confundida con permiso de mostrar solución; otros3fallos de fuente/autoridad comprobados.
-- **Resources:** Última lección real3localcalls/6375tokens/24,16s-1,93s-9,48s, detenidaT3. Intento1:17mocks/0reales/externos; independiente18/22,4FAIL,2sin ejecutar; revertido. $0proveedores; ingeniería desconocida.
-- **Performance:** T3focalmockPASS; fuente18/22REJECT. Producto realT3sigueFAIL.
-- **Decision:** Revertirintento1. Independiente80c4admite último2/2 sobre misma incidencia y cuatro requisitos; criterios/countersintactos.
-- **Next action:** Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real.
+- **Verified progress:** Ninguna lección nueva completada. Fuente anterior restaurada; fallo de autoridad matemática demostrado y preservado.
+- **Problems:** El extractor podía convertir cos(0) en0 y aprobar el texto original falso.
+- **Resources:** Producto real:3llamadas locales/6375tokens,24,16s/1,93s/9,48s; T3FAIL. Dos parches rechazados:17+4=21mocks,0reales/externos/$0proveedores; ingeniería desconocida.
+- **Performance:** Segundo parche:33ejecuciones independientes30PASS3FAIL deuna misma causa; T3real sigueFAIL.
+- **Decision:** Cerrar estrategia tras2fallos. Escalación07fa77d7 admite autoridad de campos matemáticos completos, un intento acotado.
+- **Next action:** Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real.
 
 **History:** 77 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -124,16 +125,16 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-TEACH-MATH ACTIVE; Luna única propietaria de los tres paths admitidos. FactoryR4-Q2-TUTOR-CHECK-TRUTH último intento2/2 9b0df256, inicio2026-10-03T04:06:05Z/deadline04:31:05Z;25min,24mocks totales en este intento,0modelos reales/externos/pago.
-- **Baseline:** Fuente673b93b2/runtime741e9218; HEAD recuperación d7647f93 verificado en GitHub. Q2V7hash lógico5482ddd7 y bytesfbf20814, Gemma4digest07ea59a4. Primary2679dirty e instalación preservados. Nueva fuente en edición aún no calificada.
-- **Evidence:** T3 real99b48d81, provider-capture34e0acd8 y revisióne930fa50: sesiónq2-t3-bound-native-1790997139890. Primer parche rechazadob6336004; fuente mala preservada943e3b45 y baseline restaurado66ac113a. Admisión independiente último2/2:80c4a8ea.
-- **Verified foundation:** T1 ayuda útil, T2 ACKpropio y primer cuadrado válido. T3 pregunta/turno/apoyo preservados pero explicación falsa. Evaluador/ratio/ACK/vista/restore y40/40fuente son pruebas acotadas; no lección completa.
-- **First divergence:** T3 consulta9x²+12x+4. Fuente e historial muestran−12x; modelo afirma+12x y guard acepta. Salida stop, sin truncación de salida. No aprendizaje/error observado atribuido.
-- **Decisions:** Primer parche fue rechazado: filtró resultado completo en cero progreso, no cubrió igualdad correcta con prosa falsa, no verificó transformación completa y seleccionó fuente ambigua. Revertido exacto. Último2/2 separa equivalencia de permiso de enseñanza, comprueba before/after completo, exige relación/transformación únicas y conserva IDreal; igualdad correcta/incorrecta reciben la misma ayuda local verificada. Otros pedidos siguen contextuales. Sin nuevos parsers/cartuchos/modelos/settings/fábrica.
-- **Resources:** Producto real3llamadaslocales/6375tokens(6122entrada253salida),latencias24162.60/1928.59/9479.21ms,0externas/reintentos/$0proveedor. Primer parche17mocks; revisión22controles18PASS4FAIL,2reservadossin ejecutar,0providers. Segundo intento25min/24mocks cap; cifras actuales al finalizar. Ingeniería/truncación de entrada backend desconocidas.
-- **Blockers:** T3enseña signo falso. Último parche sin revisión ni nueva prueba real. Cierre/Tutor/reinicio/personas/reuso/freeze/150/96/Windows siguen pendientes. Calibración humana/firma/máquinas son dependencias posteriores.
-- **Next action:** Congelar corrección2, revisiónGPT-6.1Sol de los cuatro fallos y controles independientes; solo si pasa, recorrido real fijo7turnos Student→Tutor→save→restart→reopen sobre identidad nueva exacta.
-- **Invalidation:** Q2-INTERPRET packetcompletoUNVERIFIED/capagotado, estrategia2de2cerrada. Intento nuevo1/2REJECTED_REVERTED; no renombrar para borrar fallos. Segundo fallo cierra este enfoque, requiere evidencia de otro diagnóstico; no tercerparche. Historicalb4/150 solo b4. T3realFAILED/event456; no continuación ni calificación.
+- **Task:** Q2-TEACH-FACTS ACTIVE. FactoryR4-Q2-SEMANTIC-FACT-ASSISTANCE349d302b, inicio04:29:48Z/deadline04:54:48Z; UNAcorrección distinta después de escalación independiente07fa77d7. Luna única propietaria de tutor-claim-guard/session-orchestrator; revisiónGPT-6.1Sol antes de prueba real.25min/24mocks incluidos8revisión,0modelos reales/externos/pago.
+- **Baseline:** Fuente realmente observada673b93b2/runtime741e9218, Q2V7lógico5482ddd7/bytesfbf20814, Gemma4digest07ea59a4; modelo/settingssin cambios. RecuperaciónGitHub5ce6899verificada. Primary2679dirty, instalación y candidatosfrozen preservados. Código anterior recuperadoAA90E25A/9F417F46; nueva edición sin calificar.
+- **Evidence:** T3real99b48d81/provider34e0acd8/revisióne930fa50; sesiónq2-t3-bound-native-1790997139890. Dos parches descartados: review1b6336004/recovery66ac113a, review27b814332/recoverye6a96d36. Malafuente2a9c1a4c0guardada. Decisión distintadeautoridad matemática07fa77d7; no producto aprobado.
+- **Verified foundation:** T1 ayuda útil; T2 ACKpropio y primer cuadrado válido. Pregunta/turno/apoyo deT3 conservados, pero enseñanza falsa. Matemáticas del alumno/ratio/ACK/vista/restore y40/40fuente siguen pruebas acotadas; no lección completa.
+- **First divergence:** ProductoT3afirma+12x aunque fuente/historial muestran−12x, sin truncación de salida. Segundo parche podía extraer cos(0)+cuadrado como0+cuadrado y aprobartexto completo falso. FuenteQ2real no está corrupta; el negativo del contrato expone autoridad incorrecta.
+- **Decisions:** Extracción+certificación de texto mixto CERRADA2de2/event468; no tercerparche de cobertura ni resets. Nueva frontera validará CADA campo matemático COMPLETO relation.input/output y su equivalencia; mostrará exactamente esepar. after conserva límite explícito como referencia rechazable/no evaluada, nunca certificado por extracción. Ayuda/proveniencia separadas; solicitud desconocida no se recorta ni se juzga error del alumno. Rol/divulgación/pregunta actual y único cuadernillo preservados.
+- **Resources:** Producto3llamadaslocales/6375tokens,latencias24,16s/1,93s/9,48s,0externas/reintentos/$0proveedor. Reparaciones descartadas17+4=21mocks; revisión2:33ejecuciones30PASS3FAIL deuna causa,0providers. Dos probesfullemitter no llegaron por setupdeharness; T2apoyo previo→T3 consumidorreservado aún sin prueba. Ingeniería/truncaciónentrada desconocidas. Nuevo cap25min24mocks/un intento.
+- **Blockers:** T3real matemáticamente falso. Nueva autoridad completa sin implementación/revisión/prueba real. Cierre/Tutor/reinicio/personas/reuso/freeze/150/96/Windows pendientes; firma/máquinas/criterio experto son dependencias posteriores, no elección técnica del usuario.
+- **Next action:** Luna implementa par completo y verifica source/math/help/rechazo; Sol revisa fuentescongeladas+controlesreservados. Si pasa, congelar nuevo candidato exacto y probar siete necesidades originales Student→Tutor→guardar→reiniciar→reabrir. Sin otra arquitectura/fábrica/parser.
+- **Invalidation:** Q2-INTERPRET packetcompletoUNVERIFIED/capagotado,estrategia2de2cerrada. R4-Q2-TUTOR-CHECK-TRUTH FAILED2de2,CERRADA; prueba nativa preparada NOADMITIDA. Nueva frontera admite solo1intento, fallo→stop/escalación. Historicalb4/150solob4; fuente/proxy/mocksno prueban enseñanza ni release.
 
 ## Evidence retention and conflict resolution
 

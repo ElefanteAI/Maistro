@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T04:09:03.425Z",
+  "updated_at": "2026-10-03T04:31:38.235Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -22,8 +22,8 @@
     "state": "IN_DEVELOPMENT; T3 real matemáticoFAIL. Fuente/componentes conservados; no lección completa/calificación/release.",
     "working_tree_state": "Baseline741 restaurado; Luna ejecuta último intento de dos sobre mismos3archivos. No nuevo candidato validado."
   },
-  "active_work": "Q2-TEACH-MATH: último intento2/2; verdad matemática y permiso de enseñanza separados, fuente validada y única.",
-  "next_task_id": "Q2-TEACH-MATH",
+  "active_work": "Q2-TEACH-FACTS: un solo intento tras decisión independiente; matemática completa y texto explicativo separados.",
+  "next_task_id": "Q2-TEACH-FACTS",
   "outcomes": [
     {
       "id": "R0",
@@ -2602,7 +2602,7 @@
         "Q2-VIEW",
         "Q2-RESTORE"
       ],
-      "status": "ACTIVE",
+      "status": "FAILED",
       "strategy_id": "source-bound-tutor-mathematical-truth",
       "resources": {
         "required": [
@@ -2618,7 +2618,8 @@
           "additional_credits_allowed": false
         },
         "used_runs": [
-          "check-truth-attempt1"
+          "check-truth-attempt1",
+          "check-truth-attempt2"
         ]
       },
       "acceptance": [
@@ -2658,23 +2659,30 @@
         "check-truth-q2-tutor-check-truth-attempt1-owner-disposition",
         "check-truth-q2-tutor-check-truth-attempt1-rejected-source",
         "check-truth-q2-tutor-check-truth-attempt1-recovery-receipt",
-        "check-truth-q2-check-truth-attempt2-independent-admission"
+        "check-truth-q2-check-truth-attempt2-independent-admission",
+        "check-truth-review2",
+        "closure2-q2-check-truth-independent-controls-attempt2-result",
+        "closure2-q2-check-truth-independent-additional-attempt2-result",
+        "closure2-q2-check-truth-independent-render-final-attempt2-result",
+        "closure2-q2-tutor-check-truth-attempt2-http-rerun2-result",
+        "closure2-q2-tutor-check-truth-attempt2-rejected-source",
+        "closure2-q2-tutor-check-truth-attempt2-recovery-receipt"
       ],
-      "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-      "next_action": "Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real.",
+      "blocker": "El extractor verifica otra expresión y puede aprobar texto matemático falso. Segundo intento rechazado y revertido.",
+      "next_action": "No repetir este extractor. Decisión independiente 07fa77d7 abre una frontera distinta: Q2-TEACH-FACTS.",
       "completion_basis": null,
       "human": {
         "title": "Que Maestro no enseñe un signo falso",
         "outcome": "El alumno recibe una explicación matemática correcta de su duda.",
         "area": "Motor + explicación del LLM + fuente del cartucho",
-        "cause_status": "Intento1 rechazado/revertido; cuatro fallos de autoridad comprobados",
+        "cause_status": "Causa comprobada; estrategia cerrada tras dos fallos",
         "symptom": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-        "cause": "Equivalencia algebraica no autoriza divulgar la solución completa. Falta validar texto fuente y unicidad; el cálculo correcto no valida prosa del modelo.",
-        "change": "Validar la afirmación usando la relación de la fuente y el evaluador existentes.",
+        "cause": "Se verifica una parte extraída, pero se muestra el texto entero. cos(0) se convirtió en 0 durante esa extracción.",
+        "change": "Parche rechazado. Fuente anterior restaurada; toda la evidencia preservada.",
         "check": "Misma duda real resuelta correctamente, transferencia y Tutor/reapertura verificados.",
-        "next": "Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real.",
+        "next": "No repetir este extractor. Decisión independiente 07fa77d7 abre una frontera distinta: Q2-TEACH-FACTS.",
         "owner": "Luna; Sol decide y revisa",
-        "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x."
+        "blocker": "El extractor verifica otra expresión y puede aprobar texto matemático falso. Segundo intento rechazado y revertido."
       },
       "admission_scope": "Read-only diagnosis of actual FAILED Q2-T3-PROOF from retained evidence. Verified technical foundations are execution dependencies; failed T3 is diagnosis input, not an admission PASS.",
       "factory_task_id": "R4-Q2-TUTOR-CHECK-TRUTH",
@@ -2699,14 +2707,138 @@
           "independent_unrun": 2,
           "review": "b6336004",
           "recovery": "66ac113a"
+        },
+        {
+          "phase": "source_attempt2",
+          "factory_task_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+          "attempt_id": "9b0df256-aeba-47cd-9d37-94be0d1fe58e",
+          "started_at": "2026-10-03T04:06:05.910Z",
+          "deadline": "2026-10-03T04:31:05.910Z",
+          "status": "REJECTED_REVERTED",
+          "provider_calls": 4,
+          "provider_class": "MOCK",
+          "real_provider_calls": 0,
+          "independent_checks": 33,
+          "pass": 30,
+          "fail": 3,
+          "unique_failures": 1,
+          "unrun": "Full-emitter probes setupfailed; T2previoussourcehelp consumerunrun",
+          "review": "7b814332",
+          "recovery": "e6a96d36"
         }
       ],
       "repair_context": {
         "issue_id": "R4-Q2-CHECK-TRUTH-GOVERNANCE",
-        "failed_attempts": 1,
+        "failed_attempts": 2,
         "attempt": 2,
         "max_attempts": 2,
+        "same_issue_across_names": true,
+        "state": "CLOSED_AFTER_TWO_FAILURES"
+      }
+    },
+    {
+      "id": "Q2-TEACH-FACTS",
+      "title": "Mostrar exactamente la matemática que el motor ha comprobado",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-INQUIRY",
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "complete-semantic-source-pair-authority",
+      "factory_task_id": "R4-Q2-SEMANTIC-FACT-ASSISTANCE",
+      "packet": "data/development-factory/packets/sdd-q2-semantic-fact-assistance.json",
+      "attempt_id": "349d302b-5249-4e0c-9367-902ab60d6a23",
+      "started_at": "2026-10-03T04:29:48.090Z",
+      "deadline": "2026-10-03T04:54:48.090Z",
+      "resources": {
+        "required": [
+          "Decisión independiente07fa77d7; fuente anterior restaurada",
+          "Dos archivos existentes; una propietaria Luna; revisión Sol",
+          "25min/24mocks incluidos8revisión;0reales/externos/pago"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 24,
+          "max_elapsed_ms": 1500000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "fact-source",
+          "check": "Each COMPLETE raw source relation input/output is supported by existing exact math and independently equivalent to each other; the rendered mathematical fact is exactly that checked pair. No extracted fragment certifies mixed transform.after.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "fact-limits",
+          "check": "Current-own raw quote/turn/request/hash, unique relation AND actual teaching transformation identity, whole-problem disclosure rules and unknown/quoted/hypothetical/stale negatives survive. Unsupported learner/source mathematics remains explicit and unverified; no false learner error/credit/mastery. Mixed source display discrepancy (cos(0),unknown prefix/tail,wrong equation) is retained as rejected/unassessed reference; never emitted/certified as checked math or silently removed. Valid source math and teaching support identities remain distinct. Actual final guard/preparation and accepted/rejected assistance consumer checks pass, including prior T2sourcehelp→T3check.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "fact-consumers",
+          "check": "Probar entrega/recepción real del API, dos apoyos consecutivos y rechazo sin efectos; revisión independiente y controles reservados.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "fact-product",
+          "check": "T3 útil y matemáticamente correcto; después las siete necesidades originales con Student→Tutor→guardar→reiniciar→reabrir, sobre fuente/modelo/configuración congelados.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "semantic-authority-escalation"
+      ],
+      "blocker": "T3 real todavía afirma +12x. Falta implementar y verificar la autoridad matemática completa.",
+      "next_action": "Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4 effective teaching and truthful Tutor/persistence",
+        "observed_failure": "ActualT3affirms+12x despite−12xsource; rawsource extractor later convertscos0 to0 and certifies false display",
+        "hypothesis": "Complete source math fields evaluated and rendered together remove mathematical proof of a different displayed surface; teaching prose and learner evidence have separate authority.",
+        "owning_code_path": [
+          "lib/tutor-claim-guard.js",
+          "lib/session-orchestrator.js"
+        ],
+        "bounded_scope": "Twoexistingfiles only; no parser/schema/model/evaluator/factory change.",
+        "stopping_check": "All4acceptances + definite independentreview; then actual7stageStudent/Tutor/restart/reopen separately",
+        "resource_limit": "25min24mocks0real/external/$0; ONEnewattempt",
+        "issue_id": "R4-Q2-CHECK-TRUTH-GOVERNANCE",
+        "prior_strategy": "extracting-and-certifying-mixed-after CLOSED2of2",
+        "escalation_sha256": "07fa77d7fdf5155db1347d6efa1ed37214d05eb8dbe97e403d59c40f4860be34"
+      },
+      "repair_context": {
+        "issue_id": "R4-Q2-CHECK-TRUTH-GOVERNANCE",
+        "prior_strategy_failed_attempts": 2,
+        "prior_strategy_state": "CLOSED",
+        "new_boundary": "complete semantic source pair authority",
+        "escalation_evidence": "07fa77d7",
+        "max_attempts_this_boundary": 1,
         "same_issue_across_names": true
+      },
+      "human": {
+        "title": "Que lo comprobado sea exactamente lo que Maestro muestra",
+        "outcome": "Una explicación matemática correcta para la duda del alumno.",
+        "area": "Cartucho: hechos matemáticos; motor: comprobación y entrega",
+        "cause_status": "Decisión escalada y admitida; implementación pendiente",
+        "symptom": "Maestro respondió con un signo falso en T3.",
+        "cause": "La expresión que se valida debe ser la misma que recibe el alumno; el texto explicativo no puede sustituirla.",
+        "change": "Usar las entradas/salidas matemáticas completas del cartucho; mantener explicación y evidencia separadas.",
+        "check": "Control retenido y variaciones, recepción de ayuda, luego Student/Tutor/reinicio/reapertura reales.",
+        "next": "Una corrección acotada, revisión independiente y prueba real si pasa.",
+        "owner": "Luna implementa; Sol decide, revisa e integra",
+        "blocker": "Aún no hay nuevo resultado real correcto."
       }
     }
   ],
@@ -8183,20 +8315,92 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Currentmath/scopefailure retained; no criteria/counterreset or closedstrategyreactivation."
+    },
+    {
+      "id": "check-truth-review2",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-check-truth-independent-review-attempt2.json",
+      "sha256": "7b81433256431fe611722937981f31ab36aeeca9f30ffa0a1f93b06ee273cc99",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "closure2-q2-check-truth-independent-controls-attempt2-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-check-truth-independent-controls-attempt2-result.json",
+      "sha256": "cf7eb7d0035dafb30fb0104b156af1656fa500663d601836d981deec31b4ba84",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "closure2-q2-check-truth-independent-additional-attempt2-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-check-truth-independent-additional-attempt2-result.json",
+      "sha256": "bfd460ebee1aa6513923afbca3c644679e518fb219d97b21bf8d053cfbc5e66b",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "closure2-q2-check-truth-independent-render-final-attempt2-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-check-truth-independent-render-final-attempt2-result.json",
+      "sha256": "0ee274b89ff1ce43cf4291d4f2828203bec967ab2817fdfb79e8732ff7f18b2f",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "closure2-q2-tutor-check-truth-attempt2-http-rerun2-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-tutor-check-truth-attempt2-http-rerun2-result.json",
+      "sha256": "32c2b6b7b15c948bd43fa5cbeca45e881c053a9992f20999738b929490231317",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "closure2-q2-tutor-check-truth-attempt2-rejected-source",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-tutor-check-truth-attempt2-rejected-source.json",
+      "sha256": "a9c1a4c09ff6b6dbfe73dfe49e71c412cd88f21d54b6f1c0f2d4da1d6185add6",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "closure2-q2-tutor-check-truth-attempt2-recovery-receipt",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-tutor-check-truth-attempt2-recovery-receipt.json",
+      "sha256": "e6a96d36bc19e1f45348cea8ae071e27aa6e09d341d8952028b17396263c7431",
+      "scope": "Retained source rejection/recovery; no actual new product proof.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
+    },
+    {
+      "id": "semantic-authority-escalation",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-check-truth-semantic-authority-escalation-decision.json",
+      "sha256": "07fa77d7fdf5155db1347d6efa1ed37214d05eb8dbe97e403d59c40f4860be34",
+      "scope": "Independent causal decision only; implementation/native unverified.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Preserva fallo y frontera de autoridad; no reinicia contadores ni certifica enseñanza."
     }
   ],
   "ledger_anchor": {
-    "event_count": 466,
-    "last_event_sha256": "33e16a02973ecd4565c3d49691823911ff69b51424ecb161ed2987f7f4183606",
-    "latest_occurred_at": "2026-10-03T04:06:05.910Z"
+    "event_count": 472,
+    "last_event_sha256": "3cfd3a31853f6e32c485771308edde26705fc3772197e9f8a3d5083d54984f1f",
+    "latest_occurred_at": "2026-10-03T04:29:48.090Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
-      "owner": "Luna implementation owner; GPT-6.1 Sol independent reviewer",
+      "owner": "Luna implementation owner; Sol integration owner",
       "problem": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-      "next_action": "Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real.",
-      "description": "Modelo contradijo fuente; control de afirmaciones matemáticas no cubrió el término referido. Propiedad de pregunta preservada."
+      "next_action": "Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real.",
+      "description": "T3 real todavía afirma +12x. Falta implementar y verificar la autoridad matemática completa."
     },
     {
       "id": "B-HUMAN",
@@ -8223,7 +8427,7 @@
       "reset_credits": 0,
       "attribution": "Sharedaccountallowance, notprojecttokens/spend. No renewal or additional credits."
     },
-    "measured": "Última lección real3localcalls/6375tokens/24,16s-1,93s-9,48s, detenidaT3. Intento1:17mocks/0reales/externos; independiente18/22,4FAIL,2sin ejecutar; revertido. $0proveedores; ingeniería desconocida.",
+    "measured": "Producto real:3llamadas locales/6375tokens,24,16s/1,93s/9,48s; T3FAIL. Dos parches rechazados:17+4=21mocks,0reales/externos/$0proveedores; ingeniería desconocida.",
     "unknowns": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
   },
   "resource_runs": [
@@ -8420,6 +8624,21 @@
       "independent_pass": 18,
       "independent_fail": 4,
       "independent_unrun": 2
+    },
+    {
+      "id": "check-truth-attempt2",
+      "task_id": "Q2-TEACH-MATH",
+      "kind": "mock_source_integration",
+      "provider_calls": 4,
+      "real_provider_calls": 0,
+      "external_calls": 0,
+      "cost_usd": 0,
+      "engineering_usage": "unknown",
+      "independent_checks": 33,
+      "independent_pass": 30,
+      "independent_fail": 3,
+      "unique_failure": 1,
+      "independent_unrun": "Full-emitter setupfailure; T2sourcehelp repeated consumerunrun"
     }
   ],
   "performance": [
@@ -8529,6 +8748,12 @@
       "state": "CLOSED_AFTER_TWO_FAILURES",
       "evidence": "bound-independent-review-final",
       "limits": "Sameissuefirstguardrejected +secondlimitedcodeattemptendedwithoutfullconsumerproof. No thirdcodepatch; retainedsourcemay beobserved underindependentnativeadmission."
+    },
+    {
+      "id": "extracting-and-certifying-mixed-after",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "evidence": "check-truth-review2",
+      "limits": "Misma incidencia R4-Q2-CHECK-TRUTH-GOVERNANCE; sin tercer parche de cobertura del extractor. Decisión07fa77d7 distingue autoridad matemática completa del texto mixto."
     }
   ],
   "cycle_policy": {
@@ -8555,12 +8780,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "T3correcto en ensayo HTTPsimulado; no prueba real nueva. Revisión detectó divulgaciónprematura antes de desplegar; fuente rechazada y restauradaexacta.",
-    "problems": "Igualdadmatemática confundida con permiso de mostrar solución; otros3fallos de fuente/autoridad comprobados.",
-    "resources": "Última lección real3localcalls/6375tokens/24,16s-1,93s-9,48s, detenidaT3. Intento1:17mocks/0reales/externos; independiente18/22,4FAIL,2sin ejecutar; revertido. $0proveedores; ingeniería desconocida.",
-    "performance": "T3focalmockPASS; fuente18/22REJECT. Producto realT3sigueFAIL.",
-    "decision": "Revertirintento1. Independiente80c4admite último2/2 sobre misma incidencia y cuatro requisitos; criterios/countersintactos.",
-    "next_action": "Separar verdad matemática de permiso para mostrar resultados; validar referencia completa y unicidad. Último intento2/2; después revisión y solo entonces prueba real."
+    "verified_progress": "Ninguna lección nueva completada. Fuente anterior restaurada; fallo de autoridad matemática demostrado y preservado.",
+    "problems": "El extractor podía convertir cos(0) en0 y aprobar el texto original falso.",
+    "resources": "Producto real:3llamadas locales/6375tokens,24,16s/1,93s/9,48s; T3FAIL. Dos parches rechazados:17+4=21mocks,0reales/externos/$0proveedores; ingeniería desconocida.",
+    "performance": "Segundo parche:33ejecuciones independientes30PASS3FAIL deuna misma causa; T3real sigueFAIL.",
+    "decision": "Cerrar estrategia tras2fallos. Escalación07fa77d7 admite autoridad de campos matemáticos completos, un intento acotado.",
+    "next_action": "Evaluar y mostrar el par matemático completo del cartucho; verificar fuente, ayuda y recepción antes de la prueba real."
   },
   "user_stories": [
     {
@@ -8588,6 +8813,11 @@
           "task_id": "Q2-TEACH-MATH",
           "criterion_id": "math-product",
           "observable": "La explicación entregada respeta la matemática de la fuente y resuelve la duda real; un guard que solo bloquea no basta."
+        },
+        {
+          "task_id": "Q2-TEACH-FACTS",
+          "criterion_id": "fact-product",
+          "observable": "T3 útil y matemáticamente correcto; después las siete necesidades originales con Student→Tutor→guardar→reiniciar→reabrir, sobre fuente/modelo/configuración congelados."
         }
       ],
       "q2_gates": [
@@ -9129,7 +9359,8 @@
         "Q2-INQUIRY",
         "Q2-INTERPRET",
         "Q2-T3-PROOF",
-        "Q2-TEACH-MATH"
+        "Q2-TEACH-MATH",
+        "Q2-TEACH-FACTS"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
@@ -9266,11 +9497,11 @@
         ]
       },
       {
-        "title": "Último intento: rechazado y revertido",
-        "detail": "12/15 controles; tres falsas preguntas actuales. Fuente anterior restaurada. Ninguna enseñanza nueva certificada.",
+        "title": "T3: falló la enseñanza matemática real",
+        "detail": "Pregunta/turno conservados; +12x es incorrecto. Dos parches rechazados y revertidos. Fuente anterior recuperable en GitHub.",
         "evidence_ids": [
-          "check-question-review",
-          "check-question-reversion"
+          "t3-actual-native",
+          "check-truth-review2"
         ]
       }
     ],
@@ -9349,24 +9580,24 @@
         "title": "Lección Q2 completa",
         "baseline": "No comprobada",
         "current": "Aún incompleta",
-        "limit": "Nueva sesión real detenida en turno3; no completada. El intento posterior fue revertido."
+        "limit": "Lección real detenida en T3 por signo falso. Las pruebas simuladas posteriores no son una lección completa."
       },
       {
         "title": "Velocidad actual",
         "baseline": "Otro candidato; no comparable",
-        "current": "16,14s / 2,17s / 2,71s",
+        "current": "24,16s / 1,93s / 9,48s",
         "limit": "Tres llamadas de la sesión actual; sin afirmar mejora."
       },
       {
         "title": "Coste total",
         "baseline": "Desconocido",
         "current": "Desconocido",
-        "limit": "Última sesión4.141tokens; intento posterior simulado$0. Ingeniería desconocida."
+        "limit": "Última lección6.375tokens; dos intentos21llamadas simuladas/$0proveedores. Coste de ingeniería desconocido."
       }
     ],
     "resources": {
       "budget": "Solo la suscripción restante. Sin créditos adicionales ni llamadas de pago autorizadas.",
-      "measured": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
+      "measured": "Producto real:3llamadas locales/6375tokens,24,16s/1,93s/9,48s; T3FAIL. Dos parches rechazados:17+4=21mocks,0reales/externos/$0proveedores; ingeniería desconocida.",
       "unknown": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
     }
   }

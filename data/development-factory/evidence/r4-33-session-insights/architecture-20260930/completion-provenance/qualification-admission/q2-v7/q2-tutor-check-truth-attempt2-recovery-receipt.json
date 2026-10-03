@@ -1,0 +1,35 @@
+{
+  "requirement_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+  "attempt": 2,
+  "status": "reverted after independent frozen-source rejection",
+  "head": "5ce6899d77329a7865856171be993ff6a367f9c2",
+  "rejected_candidate_artifact": "q2-tutor-check-truth-attempt2-rejected-source.json",
+  "rejected_candidate_artifact_sha256": "A9C1A4C09FF6B6DBFE73DFE49E71C412CD88F21D54B6F1C0F2D4DA1D6185ADD6",
+  "candidate_hashes": {
+    "claim_guard": "2276FD17E3053CE5D37154D6FF3CF817EAC2A2AAA726E87DFE220F0481BD14CA",
+    "math_guard_unchanged": "BC7A41D9882A35C9CA7F88FDC1D42A5D2EDCAE6DCF350CD9758C5D8DDE3ED314",
+    "orchestrator": "095141A05132144B6F934955AAE6E461DECCC042ED075E8631532978E53D8824"
+  },
+  "restored_hashes": {
+    "claim_guard": "AA90E25A2B5E68592BF2F5FF8D47B0333E9080FE83F3B8AE203260054CD8D3C9",
+    "math_guard": "BC7A41D9882A35C9CA7F88FDC1D42A5D2EDCAE6DCF350CD9758C5D8DDE3ED314",
+    "orchestrator": "9F417F46CFA85D7BABA6A736972DFD6C30D0B619DA9E79C532A02DBC81A2161D"
+  },
+  "owned_source_diff_after_restore": [],
+  "attempt2_checks": {
+    "api_controls": "21/21 pass; 0 mocks",
+    "http_retained_t1_t2_t3": "passed candidate expectation; 4 local fake-provider calls; 0 real/external; USD 0",
+    "review_final": "Frozen source rejected: output prefix “cos(0) +” was partly stripped by algebraic extraction; helper emitted the contaminated equality as source-backed correction and final guard allowed it.",
+    "additional_reserved_controls": "22/22 prior controls pass; new render cases 8/9 pass, 1 failed on unsupported prefixed term.",
+    "failed_http_harness": "0 local calls; preserved; invalid heldout synthetic source fixture"
+  },
+  "mock_calls": {
+    "attempt1": 17,
+    "attempt2": 4,
+    "paid": 0,
+    "external": 0,
+    "cumulative": 21
+  },
+  "baseline_guard_verifier": "Known failure French affirmed active-step reveal should block, reproduced on unchanged baseline",
+  "recovery_scope": "Only lib/tutor-claim-guard.js and lib/session-orchestrator.js restored; all other worktree changes preserved"
+}
