@@ -1,0 +1,85 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-T3-NATIVE-BOUND-OBSERVATION",
+    "title": "Actual T3 native teaching/meaning observation with conditional original journey",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-CURRENT-INQUIRY-SEMANTIC-BASELINE",
+      "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+      "R4-Q2-CANONICAL-RESTORE-AUTHORITY"
+    ],
+    "acceptance_criteria": [
+      "T1–T3 reales reciben ayuda matemática correcta/relevante/útil. T3 explica la relación de signos y productos de la fuente; no cuenta un aviso pendiente como resolución.",
+      "Student/Tutor y snapshot mantienen la misma pregunta actual/turno/ayuda; sin convertir asistencia o matemática desconocida en dominio o error observado.",
+      "Solo tras T3 útil/coherente continuar plan original T4–T7; conservar confirmación y conclusión matemática, luego Student→Tutor→save→restart→reopen. Si no se alcanza, dejar explícitamente sin verificar, nunca completar Q2.",
+      "Fuente/cartridge/modelo/configuración congelados; medir solicitudes/latencias/tokens/salida/fallos. Sin tercerparche ni calificación de96/150; revisión independiente de transcript y Tutor."
+    ],
+    "baseline_paths": [
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js",
+      "lib/turn-bundle.js",
+      "server.js"
+    ],
+    "allowed_paths": [
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "sol-integration-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling",
+        "ollama"
+      ],
+      "data_scope": "Only original controlled synthetic normalStudentT1–T3 and conditionalT4–T7 in actual local finalproductGemma4, exactreviewedsource741/model/settings. No realstudent/externalprovider/paid/devmodelhook/retry.14calls20min. Restricteddiagnostic, notqualification orsourcefullacceptance.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 14,
+        "max_elapsed_ms": 1200000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "741e9218deb2ccc3bd3fa08d3bbb5545760611be8d1bbe744baefbfeaafb2c8a",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Actual full native Student transcript and same-session authenticated Tutor/public/private exports",
+      "Raw sanitized provider request+output+fixedsettings+usage and runtime identity; no provider failure as help",
+      "Actual owned restart/reopen semantic comparison, original completion turn/date",
+      "Independent actual teaching/reporting/persistence review, retained failure if unmet"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-T3-native-observation-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Stopandretainactualfailure, no thirdrepair. Sourcepacketandreleasecriteriaunchanged. No native/mocks labels as qualification.",
+    "resume_point": "Independent023b898e admitsrestrictednativeonly source673b93b/runtime741. Sourcefullpacketunverifiedwithmissingpriorverifiedcurrentinquiryconsumerproof. Sourcecodeclosedatsecondattempt; no furtheredits."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T02:22:31.566Z",
+  "updated_at": "2026-10-03T03:30:38.020Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,9 +9,9 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "4de3c31f101ea90f804527008db240bda40f0372",
-    "recovery_commit": "807855ec87ddb86b280f7c2e8d0b9a789f096678",
-    "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+    "source_commit": "673b93b2a1970d8209c2645bd2292e1c7e8ccec9",
+    "recovery_commit": "3f551d4248b23c3757f3892c108207a88851fde0",
+    "runtime_sha256": "741e9218deb2ccc3bd3fa08d3bbb5545760611be8d1bbe744baefbfeaafb2c8a",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
@@ -19,10 +19,11 @@
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
-    "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
+    "state": "IN_DEVELOPMENT; T3 real matemáticoFAIL. Fuente/componentes conservados; no lección completa/calificación/release.",
+    "working_tree_state": "Cinco archivos congelados para observación nativa; no nuevo parche."
   },
-  "active_work": "Q2-INTERPRET: segundo intento, interpretación y respuesta en una llamada existente; revisión antes de una nueva lección real.",
-  "next_task_id": "Q2-INTERPRET",
+  "active_work": "Q2-TEACH-MATH: impedir afirmaciones matemáticas falsas en la explicación. T3 real falló; propiedad de la pregunta ya funciona.",
+  "next_task_id": "Q2-TEACH-MATH",
   "outcomes": [
     {
       "id": "R0",
@@ -454,7 +455,8 @@
         "Q2-CONFIRM",
         "Q2-RESTORE",
         "Q2-RATIO",
-        "Q2-VIEW"
+        "Q2-VIEW",
+        "Q2-INTERPRET"
       ],
       "status": "FAILED",
       "strategy_id": "Q2-NORMAL",
@@ -579,7 +581,7 @@
         "normal-owned-state-review",
         "normal-owned-state-provider"
       ],
-      "blocker": "T3 real pide comprobar el signo; recibe una ayuda genérica. La nueva corrección de registro fue rechazada y revertida.",
+      "blocker": "T3 no responde la duda del signo; segundo intento Q2-INTERPRET en curso, sin aprobar aún.",
       "next_action": "Reanudar una nueva lección completa solo después de una corrección causal revisada; mantener modelo, configuración y necesidades previstas.",
       "completion_basis": null,
       "human": {
@@ -594,7 +596,7 @@
         "next": "Reanudar una nueva lección completa solo después de una corrección causal revisada; mantener modelo, configuración y necesidades previstas.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": "T3 real pide comprobar el signo; recibe una ayuda genérica. La nueva corrección de registro fue rechazada y revertida."
+        "blocker": "T3 no responde la duda del signo; segundo intento Q2-INTERPRET en curso, sin aprobar aún."
       },
       "factory_task_id": "R4-Q2-NORMAL-NATIVE-OWNED-STATE",
       "packet": "data/development-factory/packets/sdd-q2-normal-native-owned-state.json",
@@ -2367,7 +2369,7 @@
         "Q2-VIEW",
         "Q2-RESTORE"
       ],
-      "status": "ACTIVE",
+      "status": "BLOCKED",
       "strategy_id": "single-response-bound-current-inquiry",
       "resources": {
         "required": [
@@ -2382,32 +2384,43 @@
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
-        "used_runs": []
+        "used_runs": [
+          "bound-inquiry-source-attempt2"
+        ]
       },
       "acceptance": [
         {
           "id": "interpret-path",
           "check": "Antes de editar, demostrar inferencia única, staging de la misma interpretación y consumidores Tutor/persistencia; sin llamada previa ni controlador nuevo.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "bound-first-reply-source-path"
+          ]
         },
         {
           "id": "interpret-consumer",
           "check": "La misma interpretación validada y ligada al mensaje/turno/solicitud distingue propia presente, reportada no actual e incierta en generación, registro y proyección. T3 y variaciones positivas/negativas ejecutan el consumidor real. Matemática UNKNOWN no es error ni veto de ayuda.",
           "status": "UNVERIFIED",
-          "evidence": []
+          "evidence": [
+            "bound-independent-review-final",
+            "bound-first-reply-verified-close-http-result"
+          ]
         },
         {
           "id": "interpret-safety",
           "check": "Cita ajena, hipótesis, futuro, incertidumbre, JSON incorrecto, cita fuera del mensaje, identidad obsoleta y fallo/rechazo no crean duda/ayuda/resolución falsas ni borran dudas anteriores. ACK, matemáticas, finalización y restauración vigentes conservados; sin dominio inventado.",
           "status": "UNVERIFIED",
-          "evidence": []
+          "evidence": [
+            "bound-independent-review-final"
+          ]
         },
         {
           "id": "interpret-review",
           "check": "Código exacto y controles afectados pasan revisión independiente. Los mocks prueban consumidores, nunca precisión semántica del modelo ni Q2 completo. Nueva lección real obligatoria en Q2-NORMAL.",
           "status": "UNVERIFIED",
-          "evidence": []
+          "evidence": [
+            "bound-independent-review-final"
+          ]
         }
       ],
       "evidence": [
@@ -2415,31 +2428,50 @@
         "inquiry-independent-review",
         "inquiry-semantic-baseline-controls-result",
         "inquiry-semantic-baseline-controls",
-        "inquiry-semantic-baseline-result"
+        "inquiry-semantic-baseline-result",
+        "bound-first-reply-controls-result",
+        "bound-first-reply-controls",
+        "bound-first-reply-final-identity",
+        "bound-first-reply-http-result",
+        "bound-first-reply-http",
+        "bound-first-reply-source-path",
+        "bound-first-reply-verified-close-http-result",
+        "bound-first-reply-verified-close-http",
+        "bound-independent-consumers-compiled-baseline-result",
+        "bound-independent-consumers-frozen-final-result",
+        "bound-independent-consumers-mutable-result",
+        "bound-independent-consumers-retained-outcome-result",
+        "bound-independent-consumers",
+        "bound-independent-review-final",
+        "bound-independent-uncertainty-frozen-final-result",
+        "bound-independent-uncertainty-mutable-thaw-result",
+        "bound-independent-uncertainty",
+        "bound-native-assessment-admission"
       ],
-      "blocker": null,
-      "next_action": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real.",
+      "blocker": "Fuente retenida40/40; faltó prueba de consumidor con solución ya verificada+p ropia pregunta válida/rechazada. Límite40min agotado; ninguna tercera reparación.",
+      "next_action": "Evaluar T3 real sobre fuente congelada, sin otro parche; pendientes de consumidor conservados y sin calificación.",
       "completion_basis": null,
       "repair_context": {
         "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
-        "failed_repairs": 1,
+        "failed_repairs": 2,
         "max_failed_repairs": 2,
         "attempt_number": 2,
         "scope": "Nueva estrategia justificada por diagnóstico; mismo contador. Tras segundo fallo parar esa incidencia y escalar.",
-        "archived_attempt_card": "Q2-CHECK"
+        "archived_attempt_card": "Q2-CHECK",
+        "state": "CODE_REPAIR_STOPPED_AT_SECOND_ATTEMPT"
       },
       "human": {
         "title": "Entender qué pregunta el alumno ahora",
         "outcome": "La ayuda responde a esa pregunta y Tutor conserva la misma duda y su turno.",
         "area": "Motor · interpretación → enseñanza → evidencia",
-        "cause_status": "Causa comprobada; segundo intento pendiente",
+        "cause_status": "Fuente conservada; corrección completa sin verificar",
         "symptom": "T3 pide revisar un signo y recibe una instrucción repetida.",
         "cause": "Las señales actuales reconocen palabras de pregunta, pero no representan quién pregunta ni si lo pregunta ahora.",
         "change": "Interpretación y respuesta juntas en la primera inferencia existente; registro/proyección usan esa misma interpretación.",
         "check": "Preguntas propias reciben ayuda; citas, futuros e hipótesis no se convierten en dudas actuales. Sin crédito matemático del modelo.",
-        "next": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real.",
+        "next": "Evaluar T3 real sobre fuente congelada, sin otro parche; pendientes de consumidor conservados y sin calificación.",
         "owner": "Luna",
-        "blocker": null
+        "blocker": "Fuente retenida40/40; faltó prueba de consumidor con solución ya verificada+p ropia pregunta válida/rechazada. Límite40min agotado; ninguna tercera reparación."
       },
       "admission_scope": "Cinco archivos existentes; una capacidad coherente.0llamadas reales/externas/pago; máximo64mocks/40min. Código y controles; lección nativa separada después de revisión.",
       "factory_task_id": "R4-Q2-BOUND-INQUIRY-FIRST-REPLY",
@@ -2447,6 +2479,186 @@
       "attempt_id": "d2ddff71-5566-4ebd-a728-7d7d4ac349a3",
       "started_at": "2026-10-03T02:21:15.687Z",
       "deadline": "2026-10-03T03:01:15.687Z"
+    },
+    {
+      "id": "Q2-T3-PROOF",
+      "title": "Probar T3 en Student y Tutor reales",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Sol native integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-INQUIRY",
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "status": "FAILED",
+      "strategy_id": "frozen-native-T3-observation-no-edits",
+      "resources": {
+        "required": [
+          "Fuente congelada673b93b/runtime741e9218, mismaGemma4/configuración",
+          "Admisión independiente023b898e; navegador y accesoTutorlocal",
+          "Máximo14llamadas locales finales,20min,0externas/reintentos/pago"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 14,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          "actual-t3-741"
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "t3-actual",
+          "check": "T1–T3 reales reciben ayuda matemática correcta/relevante/útil. T3 explica la relación de signos y productos de la fuente; no cuenta un aviso pendiente como resolución.",
+          "status": "FAIL",
+          "evidence": [
+            "t3-actual-native",
+            "t3-actual-capture",
+            "t3-actual-review"
+          ]
+        },
+        {
+          "id": "t3-meaning",
+          "check": "Student/Tutor y snapshot mantienen la misma pregunta actual/turno/ayuda; sin convertir asistencia o matemática desconocida en dominio o error observado.",
+          "status": "PASS",
+          "evidence": [
+            "t3-actual-native",
+            "t3-actual-capture",
+            "t3-actual-review"
+          ]
+        },
+        {
+          "id": "t3-continuation",
+          "check": "Solo tras T3 útil/coherente continuar plan original T4–T7; conservar confirmación y conclusión matemática, luego Student→Tutor→save→restart→reopen. Si no se alcanza, dejar explícitamente sin verificar, nunca completar Q2.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "t3-actual-native",
+            "t3-actual-capture",
+            "t3-actual-review"
+          ]
+        },
+        {
+          "id": "t3-fixed",
+          "check": "Fuente/cartridge/modelo/configuración congelados; medir solicitudes/latencias/tokens/salida/fallos. Sin tercerparche ni calificación de96/150; revisión independiente de transcript y Tutor.",
+          "status": "PASS",
+          "evidence": [
+            "t3-actual-native",
+            "t3-actual-capture",
+            "t3-actual-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "bound-independent-review-final",
+        "bound-native-assessment-admission",
+        "t3-actual-native",
+        "t3-actual-capture",
+        "t3-actual-review"
+      ],
+      "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+      "next_action": "Conservar fallo real; corregir validación matemática de la explicación en Q2-TEACH-MATH. No forzar confirmación ni continuar la lección fallida.",
+      "completion_basis": null,
+      "human": {
+        "title": "Ver si T3 enseña correctamente en el producto",
+        "outcome": "El alumno obtiene explicación útil del signo y Tutor conserva su duda y el apoyo.",
+        "area": "Student → Tutor → guardar/reabrir",
+        "cause_status": "Causa confirmada por revisión independiente",
+        "symptom": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+        "cause": "La pregunta llegó correctamente; el modelo inventó el signo y el guard aceptó esa afirmación local.",
+        "change": "Probar exactacorrección congelada con lección original, no modificar código.",
+        "check": "Ayuda útil sobre signos, mismo origen y apoyo en Tutor; continuar y reabrir solo con resultados reales favorables.",
+        "next": "Conservar fallo real; corregir validación matemática de la explicación en Q2-TEACH-MATH. No forzar confirmación ni continuar la lección fallida.",
+        "owner": "Sol",
+        "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x."
+      },
+      "admission_scope": "Native product diagnostic, not qualification. Strongreview admits restrictedT1–T3 and conditionaloriginalfull7; allpreviousmissinggates retained.",
+      "factory_task_id": "R4-Q2-T3-NATIVE-BOUND-OBSERVATION",
+      "packet": "data/development-factory/packets/sdd-q2-t3-native-bound-observation.json",
+      "attempt_id": "29d90896-ea2f-4818-936b-5bba96ff7bda",
+      "started_at": "2026-10-03T03:10:47.592Z",
+      "deadline": "2026-10-03T03:30:47.592Z"
+    },
+    {
+      "id": "Q2-TEACH-MATH",
+      "title": "Validar la matemática de la explicación antes de mostrarla",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol owns causal decision",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-INQUIRY",
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "source-bound-tutor-mathematical-truth",
+      "resources": {
+        "required": [
+          "FuenteQ2V7 y evaluador exacto existentes",
+          "Revisión del fallo realT3 y elección causal, sin otra reparación de propiedad"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 600000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "math-cause",
+          "check": "Demostrar cómo la afirmación entregada se comprueba contra la operación matemática de la fuente; elegir una corrección reusable acotada con transferencia y negativos.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "t3-actual-native",
+            "t3-actual-capture",
+            "t3-actual-review"
+          ]
+        },
+        {
+          "id": "math-behavior",
+          "check": "Rechazar afirmación falsa retenida y preservar explicaciones correctas/equivalentes/desconocidas/discutidas; probar distintos datos sin rama por pregunta.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "math-product",
+          "check": "T3 real correcto, relevante y útil; después lección Student→Tutor→save→restart→reopen sin evidencia inventada. Fuente/modelo/configuración fijos por comparación.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "t3-actual-native",
+        "t3-actual-capture",
+        "t3-actual-review"
+      ],
+      "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+      "next_action": "Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.",
+      "completion_basis": null,
+      "human": {
+        "title": "Que Maestro no enseñe un signo falso",
+        "outcome": "El alumno recibe una explicación matemática correcta de su duda.",
+        "area": "Motor + explicación del LLM + fuente del cartucho",
+        "cause_status": "Fallo real confirmado; diseño mínimo en revisión",
+        "symptom": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+        "cause": "El guard comprueba resultados completos, pero dejó pasar una afirmación sobre un término de la operación.",
+        "change": "Validar la afirmación usando la relación de la fuente y el evaluador existentes.",
+        "check": "Misma duda real resuelta correctamente, transferencia y Tutor/reapertura verificados.",
+        "next": "Elegir y admitir corrección mínima; no otro parche de palabras.",
+        "owner": "Luna; Sol decide y revisa",
+        "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x."
+      },
+      "admission_scope": "Read-only diagnosis of actual FAILED Q2-T3-PROOF from retained evidence. Verified technical foundations are execution dependencies; failed T3 is diagnosis input, not an admission PASS."
     }
   ],
   "history": [
@@ -7652,20 +7864,209 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Causa comprobada y límite de siguiente corrección; no PASS pedagógico."
+    },
+    {
+      "id": "bound-first-reply-controls-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-controls-result.json",
+      "sha256": "65dcc6d767c4cf3461c0341f1ccdc3b8681617b62de6205e58440a3c640c89f5",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-controls.mjs",
+      "sha256": "de70243a9982b72bdba807259e8d2949784701121ac003f4eb6209361348852e",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-final-identity",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-final-identity.json",
+      "sha256": "6018e26b1c2c809a33ad3cdf41b273dc6b1f203fd099b31c92b7f8df54e69115",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-http-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-http-result.json",
+      "sha256": "f663cd69be7839c196c6ec7ad302dea91e4fd889ef0d494840b791bca07fb181",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-http",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-http.mjs",
+      "sha256": "a64d12aa30eb4fc069d376b70a5a0f319bb30fb361c0c278a1da7f3fba92b2f6",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-source-path",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-source-path.json",
+      "sha256": "9f1fcc20a6a6c54dcf11cf9eae0e3f48689bae35b4d0d25e55febcb93cf12a6e",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-verified-close-http-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-verified-close-http-result.json",
+      "sha256": "d0da103064363d22efd9db3a0f51aeac38c4247f4244684a3d2e5ad108f4bd37",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-first-reply-verified-close-http",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-first-reply-verified-close-http.mjs",
+      "sha256": "345ec7fb16e612fc27d0a6166b98ac2a65a1ea7af5e8285a1cbb586f3ad59a51",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-consumers-compiled-baseline-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-consumers-compiled-baseline-result.json",
+      "sha256": "96e42ad16a3fc1cc035b2002b15fff63224f108b47926563868593ce903a4a40",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-consumers-frozen-final-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-consumers-frozen-final-result.json",
+      "sha256": "ac02738c913ed3cbc3dac6afef7afcb7b0ac4745538481761cf1a50d0556aeba",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-consumers-mutable-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-consumers-mutable-result.json",
+      "sha256": "96e42ad16a3fc1cc035b2002b15fff63224f108b47926563868593ce903a4a40",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-consumers-retained-outcome-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-consumers-retained-outcome-result.json",
+      "sha256": "6058f207f150e004a76b0ee1fb3500207a43bac20de4049b8a8a7817629c2eb7",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-consumers",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-consumers.mjs",
+      "sha256": "759315c3be5fabe558ceba811215b2e5a3169908de0df4d0080783dc26ef54f8",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-review-final",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-review-final.json",
+      "sha256": "de31f024b4b483ea29140c264d6c06a2219e04706c472079c610c0d390f5691b",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-uncertainty-frozen-final-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-uncertainty-frozen-final-result.json",
+      "sha256": "9b5338e0bb6d68e6eb475b7efbcfde0c4d8500cbd2c603a816f761911996603d",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-uncertainty-mutable-thaw-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-uncertainty-mutable-thaw-result.json",
+      "sha256": "877b4e3115eb190d7ae5bee6e931c8dff0666956ed0fd8a604863dacb6d20d91",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "DIAGNOSTIC",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-independent-uncertainty",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-independent-uncertainty.mjs",
+      "sha256": "d63b24e4ff1f82ffcb28b2c48b72617b3024984d0760fe149e1317f9cf3f0daa",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "bound-native-assessment-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-bound-inquiry-native-assessment-admission.json",
+      "sha256": "023b898efe244571bda54edb77d415c7f4c611b3f31a84a3f9eef8da33c5ba5c",
+      "scope": "Second same-issue repair; source/API/mock proof only, fullpacketunverified. Earlier mutable variants are retaineddiagnosis, not finalPASS.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exactfrozen/sourcebound evidence; no modelsemantic/teaching/releasequalification."
+    },
+    {
+      "id": "t3-actual-native",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-bound-native-observation-result.json",
+      "sha256": "99b48d816872fac29af14b2e521f08b75dffdbb3dfa99e243644df5d813fa5bf",
+      "scope": "Actual T1–T3 Student/authenticatedTutor/rawprovider teaching failure on673b93b/runtime741. Not full lesson/restart/qualification.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
+    },
+    {
+      "id": "t3-actual-capture",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-bound-native-provider-capture.json",
+      "sha256": "34e0acd86d5f0facb3440e56647bb288ccc3af225723fdfc568562f83883a14e",
+      "scope": "Actual T1–T3 Student/authenticatedTutor/rawprovider teaching failure on673b93b/runtime741. Not full lesson/restart/qualification.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
+    },
+    {
+      "id": "t3-actual-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-bound-native-independent-review.json",
+      "sha256": "e930fa508923fbd41653ccf6e01fddf9951bf49d3f09a3ccee0e66cb566bbffd",
+      "scope": "Actual T1–T3 Student/authenticatedTutor/rawprovider teaching failure on673b93b/runtime741. Not full lesson/restart/qualification.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
     }
   ],
   "ledger_anchor": {
-    "event_count": 448,
-    "last_event_sha256": "432af26d15d007e05c8f3a70e69568d99851619de6ee9d7e514112ab06e73a59",
-    "latest_occurred_at": "2026-10-03T02:21:15.687Z"
+    "event_count": 456,
+    "latest_occurred_at": "2026-10-03T03:28:22.333Z",
+    "last_event_sha256": "d9e6056b0a17f295b8e1c8472fa543267b787fc74547e57939ddab12f5ed0520"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; GPT-6.1 Sol independent reviewer",
-      "problem": "T3 real sigue sin respuesta pertinente; el guard posterior produjo tres falsas dudas actuales y se revirtió.",
-      "next_action": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real.",
-      "description": "Motor: clasificación de cierre usada para registro universal de preguntas. Indicador de pregunta no demuestra autoría/tiempo actual. El catálogo permanece conservado; no se admitió ampliación."
+      "problem": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+      "next_action": "Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.",
+      "description": "Modelo contradijo fuente; control de afirmaciones matemáticas no cubrió el término referido. Propiedad de pregunta preservada."
     },
     {
       "id": "B-HUMAN",
@@ -7692,7 +8093,7 @@
       "reset_credits": 0,
       "attribution": "Sharedaccountallowance, notprojecttokens/spend. No renewal or additional credits."
     },
-    "measured": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido. Diagnóstico:23 controles de preinscripción,0 llamadas de producto; sin nueva lección.",
+    "measured": "T3 actual:3 llamadas locales,6.375tokens,24,16s/1,93s/9,48s;$0externo,0reintentos. Se detuvo antesT4 por matemática falsa. Revisores0llamadas; ingeniería desconocida.",
     "unknowns": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
   },
   "resource_runs": [
@@ -7841,6 +8242,40 @@
       "total_tokens": null,
       "cost_usd": 0,
       "scope": "23 observaciones de preinscripción:6/15 y6/8.0producto/modelos/mocks/externas; controles propietario0.957s; ingeniería desconocida."
+    },
+    {
+      "id": "bound-inquiry-source-attempt2",
+      "evidence": "bound-independent-review-final",
+      "tutor_calls": 0,
+      "mock_provider_calls": null,
+      "external_learner_calls": 0,
+      "total_tokens": null,
+      "cost_usd": 0,
+      "scope": "FinalretainedHTTP4calls +extension9; earlier reruns cumulativeunknown. Sourceattempt40mincapelapsed.0real/externalpaid; engineeringunknown."
+    },
+    {
+      "id": "actual-t3-741",
+      "task_id": "Q2-T3-PROOF",
+      "kind": "actual_local_product_observation",
+      "provider_calls": 3,
+      "total_tokens": 6375,
+      "prompt_tokens": 6122,
+      "completion_tokens": 253,
+      "external_calls": 0,
+      "retries": 0,
+      "cost_usd": 0,
+      "latencies_ms": [
+        24162.5992,
+        1928.5879,
+        9479.2109
+      ],
+      "elapsed_ms": 372002,
+      "engineering_usage": "unknown",
+      "evidence": [
+        "t3-actual-native",
+        "t3-actual-capture",
+        "t3-actual-review"
+      ]
     }
   ],
   "performance": [
@@ -7859,8 +8294,8 @@
     {
       "metric": "Actual Q2 lesson closure",
       "baseline": "Retained personas failed",
-      "current": "Nueva lección normal detenida en T3; T1/T2 pasan en su alcance. No hay cierre real completo.",
-      "noise_and_limits": "T3 falla ayuda pertinente; el guard posterior se rechazó y revirtió. No resultado final ni reinicio de lección completada."
+      "current": "T1/T2 útiles en su alcance; T3 afirmó +12x cuando debe ser −12x. Lección detenida, sin cierre/reinicio.",
+      "noise_and_limits": "Pregunta actual correctamente ligada. Nuevo fallo de verdad matemática de la explicación; revisión independiente e930fa50."
     },
     {
       "metric": "Grader validity/variance",
@@ -7871,13 +8306,13 @@
     {
       "metric": "Response speed",
       "baseline": "Historical b4/150 median1688ms,p955497ms",
-      "current": "3 llamadas: 16,14s / 2,17s / 2,71s",
+      "current": "3 llamadas:24,16s/1,93s/9,48s (n=3, sin comparación equivalente).",
       "noise_and_limits": "n=3; candidatos/corpus diferentes del histórico. No afirmar mejora, percentiles ni causa de latencia."
     },
     {
       "metric": "Cost",
       "baseline": "Historical free learner $0 reported; Tutor/Codex cost unknown",
-      "current": "4.141 tokens de la lección real; $0 de proveedor local. Nuevo intento: 3 llamadas simuladas/$0; ingeniería desconocida.",
+      "current": "6.375tokens locales del producto; costeproveedor$0. Ingeniería desconocida.",
       "noise_and_limits": "No paid learner calls or extra-credit purchase; tokens and dollars are separate."
     }
   ],
@@ -7944,6 +8379,12 @@
       "state": "CLOSED_AFTER_TWO_FAILURES",
       "evidence": "flow-verify2-review",
       "limits": "Source-retain2cc13; partialsourceextractthenAPI-onlymatrixfailedfullacceptance. No thirdsameapproach acrossnames. Nextownershipstrategyjustifiedby20ba75ae."
+    },
+    {
+      "id": "single-response-bound-current-inquiry",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "evidence": "bound-independent-review-final",
+      "limits": "Sameissuefirstguardrejected +secondlimitedcodeattemptendedwithoutfullconsumerproof. No thirdcodepatch; retainedsourcemay beobserved underindependentnativeadmission."
     }
   ],
   "cycle_policy": {
@@ -7970,12 +8411,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Diagnóstico y revisión independientes aceptados:señales actuales pierden la propiedad presente. Fundación y evidencias conservadas. No nuevo PASS de enseñanza.",
-    "problems": "T3 real sigue fallida. Citas/futuro/hipótesis comparten señales de pregunta propia; una regla superficial no puede resolverlo.",
-    "resources": "23 controles reales de preinscripción;0modelos/mocks/externas/$0. Última lección real3llamadas/4141tokens, sin cierre.",
-    "performance": "Baseline6/15; independiente6/8. Son diagnóstico, no ganancia ni precisión del modelo.",
-    "decision": "Admitir segundo intento de la misma incidencia, una interpretación ligada al mensaje en la primera respuesta existente; cinco archivos, sin controlador adicional.",
-    "next_action": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real."
+    "verified_progress": "Pregunta actual y apoyo conservados de Student a Tutor; T1/T2 útiles. Fallo matemático real deT3 identificado con fuente/request/salida.",
+    "problems": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+    "resources": "T3 actual:3 llamadas locales,6.375tokens,24,16s/1,93s/9,48s;$0externo,0reintentos. Se detuvo antesT4 por matemática falsa. Revisores0llamadas; ingeniería desconocida.",
+    "performance": "T3 útil/correctoFAIL; no fulljourney. Verificación40/40 fuente no demuestra enseñanza.",
+    "decision": "Detener lección fallida; conservar corrección depropiedad. Elegir otra intervención en validación matemática de la explicación, no tercerparche depropiedad.",
+    "next_action": "Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas."
   },
   "user_stories": [
     {
@@ -7998,6 +8439,11 @@
           "task_id": "Q2-PERSONAS",
           "criterion_id": "persona-no-overfit",
           "observable": "Variaciones de redacción y trabajo no usadas para reparar también pasan, sin respuestas ni ramas de motor hechas para un ejemplo."
+        },
+        {
+          "task_id": "Q2-TEACH-MATH",
+          "criterion_id": "math-product",
+          "observable": "La explicación entregada respeta la matemática de la fuente y resuelve la duda real; un guard que solo bloquea no basta."
         }
       ],
       "q2_gates": [
@@ -8007,7 +8453,7 @@
         "persona-baseline",
         "actual-five-review"
       ],
-      "current_observation": "Última lección normal: T1/T2 útiles en su alcance; T3 no responde la pregunta del signo. Personas anteriores conservadas como diagnóstico. No existe una lección actual completa.",
+      "current_observation": "Última lección actual: T1/T2 útiles; T3 dice+12x cuando la fuente exige−12x. La pregunta sí quedó conservada. Se detuvo sin forzar confirmación ni cierre.",
       "title": "Recibir ayuda que permita avanzar"
     },
     {
@@ -8153,6 +8599,26 @@
           "task_id": "Q2-INTERPRET",
           "criterion_id": "interpret-review",
           "observable": "Código exacto y controles afectados pasan revisión independiente. Los mocks prueban consumidores, nunca precisión semántica del modelo ni Q2 completo. Nueva lección real obligatoria en Q2-NORMAL."
+        },
+        {
+          "task_id": "Q2-T3-PROOF",
+          "criterion_id": "t3-actual",
+          "observable": "T1–T3 reales reciben ayuda matemática correcta/relevante/útil. T3 explica la relación de signos y productos de la fuente; no cuenta un aviso pendiente como resolución."
+        },
+        {
+          "task_id": "Q2-T3-PROOF",
+          "criterion_id": "t3-meaning",
+          "observable": "Student/Tutor y snapshot mantienen la misma pregunta actual/turno/ayuda; sin convertir asistencia o matemática desconocida en dominio o error observado."
+        },
+        {
+          "task_id": "Q2-T3-PROOF",
+          "criterion_id": "t3-continuation",
+          "observable": "Solo tras T3 útil/coherente continuar plan original T4–T7; conservar confirmación y conclusión matemática, luego Student→Tutor→save→restart→reopen. Si no se alcanza, dejar explícitamente sin verificar, nunca completar Q2."
+        },
+        {
+          "task_id": "Q2-T3-PROOF",
+          "criterion_id": "t3-fixed",
+          "observable": "Fuente/cartridge/modelo/configuración congelados; medir solicitudes/latencias/tokens/salida/fallos. Sin tercerparche ni calificación de96/150; revisión independiente de transcript y Tutor."
         }
       ],
       "evidence_refs": [
@@ -8517,7 +8983,9 @@
         "Q2-RESTORE",
         "Q2-VIEW",
         "Q2-INQUIRY",
-        "Q2-INTERPRET"
+        "Q2-INTERPRET",
+        "Q2-T3-PROOF",
+        "Q2-TEACH-MATH"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
