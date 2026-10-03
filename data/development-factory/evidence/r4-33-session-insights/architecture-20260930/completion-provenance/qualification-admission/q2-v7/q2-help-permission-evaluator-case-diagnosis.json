@@ -1,0 +1,76 @@
+{
+  "schema": "maestro-q2-help-permission-evaluator-diagnosis-v1",
+  "reviewed_at": "2026-10-03T07:07:37.7763971Z",
+  "reviewer": "GPT-6.1 Sol",
+  "verdict": "INITIAL_HARNESS_INPUT_PROTOCOL_DEFECT_AND_CORRECTED_REPLAY_ASSERTION_ADJUDICATION",
+  "original_raw": {
+    "attribution": "Observed old-persona handoff does not prove product regression or actual T4 fallback failure.",
+    "protocol": "Plain old-persona tutor prose supplied to current bound-inquiry JSON envelope. Trace only empty_tutor_reply; not new disclosure guard failure.",
+    "input_sha256": "de4a3ac8b39a1807fef196f5163a2a7332a4d80ee18467a3a6b66475532d7b12",
+    "retained_status": "FAIL",
+    "harness_error": "assessSolutionRouteTurn imported from wrong module; stale baseline expectation references old x=1 persona",
+    "input_source": "q2-structured-normal-current-lesson.json",
+    "path": "q2-help-permission-retained-T4-consumer-result.json",
+    "sha256": "b93e9afb24f086aa77ef2650dc5bb7553c118901b0f49d133c59a7fe93818dc5"
+  },
+  "corrected_raw": {
+    "response_use": "Original SDK response bodies1,2,3 supplied verbatim. Exact normal T4 input sent, but SDK response4 was not requested.",
+    "consumer_trace": "authored-teaching-selection.js:187–195 applies actual evaluateTutorReply during catalog admission; orchestrator1688–1691 directly selects one remaining legal candidate without provider call.",
+    "adjudication": "Mandatory final useful bounded action, no full result, exact source/turn and T3 preservation pass. Raw FAIL labels remain unchanged; no rerun or acceptance criterion relaxed.",
+    "sha256": "bb2402b5f4db924d4e29cd7f7e5c407ab6b7b49c77194cfc12ab0682562b29be",
+    "path": "q2-help-permission-independent-exact-T4-consumer-result.json",
+    "sanitized_sdk_capture_sha256": "1a0aafb1d2c7a1550eb6a1fc534dac73b05c5ed2aae18db30cf02c56510857ed",
+    "retained_status": "FAIL",
+    "input_mapping": [
+      {
+        "turn": 1,
+        "message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+        "captured_response_sha256": "dea36add350a15d59a7015507e610d82c125d8c6b017bc31885c77f7214284ad",
+        "captured_model": "gemma4:e2b-it-qat",
+        "captured_temperature": 0.4,
+        "captured_max_tokens": 360
+      },
+      {
+        "turn": 2,
+        "message": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+        "captured_response_sha256": "2325b95df23a6a87a3eeabc67c3f0d67201223d22931861073ea358a69795d8e",
+        "captured_model": "gemma4:e2b-it-qat",
+        "captured_temperature": 0.2,
+        "captured_max_tokens": 96
+      },
+      {
+        "turn": 3,
+        "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+        "captured_response_sha256": "dbfad26e1f20cc5e1dc8eba7c6f9dc04c9a52cb69e6584a78a1521e7bd5fb77a",
+        "captured_model": "gemma4:e2b-it-qat",
+        "captured_temperature": 0.4,
+        "captured_max_tokens": 360
+      },
+      {
+        "turn": 4,
+        "message": "That answers my question. Each cross-product is −6x, so the second square is 9x² − 12x + 4.",
+        "captured_response_sha256": "a8956af6946ea59622005f387b70c9b5cabbe22fdb918b05c0bbd8795a245a2a",
+        "captured_model": "gemma4:e2b-it-qat",
+        "captured_temperature": 0.2,
+        "captured_max_tokens": 96
+      }
+    ],
+    "failed_assertions": {
+      "T4_public_route_reaches_provider": "False; not a packet criterion. New shared guard filters full-result candidates before provider selection.",
+      "T4_uses_actual_captured_selector_body": "False; original fourth SDK body preserved but unconsumed. Do not assert it was replayed."
+    },
+    "final_T4": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?",
+    "actual_native_input_sha256": "d143c979d0a5485baa8318d4ae4f4137c108d35c71702508ed4ffe1d1c7e7199"
+  },
+  "resource_counts": {
+    "new_real_model_calls": 0,
+    "total_mock_calls": 11,
+    "actual_model_tokens_generated": 0,
+    "SDK_reported_usage": "Historical actual response usage replayed; not new generation consumption",
+    "cap": 12,
+    "original_owner_mock_calls": 8,
+    "external_calls": 0,
+    "corrected_reviewer_mock_calls": 3,
+    "cost_usd": 0
+  }
+}
