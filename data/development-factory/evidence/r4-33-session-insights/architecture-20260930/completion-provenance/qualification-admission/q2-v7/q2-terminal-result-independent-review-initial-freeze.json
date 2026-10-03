@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol / q2_plan_independent_architecture",
+  "verdict": "REJECT_ANNOUNCED_FROZEN_SOURCE",
+  "scope": "Production redaction API and source review; no new provider execution",
+  "frozen_sources": {
+    "lib/session-orchestrator.js": "3bf539d2c86766f64d32787d1fec5c437f35620d72fbb4961b385ddbc63dd284",
+    "lib/leakage-redaction.js": "1c3b4cd18389380390df921d2d8929cbbcb458fe92ca06f84fbff0dd723dc7c1"
+  },
+  "design_sha256": "bcb3a48e4cc0e18cad9a63a974789f54d074bea00b5674942728cae308eac317",
+  "checks": {
+    "executed": 26,
+    "pass": 7,
+    "fail": 19,
+    "reference_errors": 18,
+    "classifier_exclusion_failures": 1
+  },
+  "findings": [
+    {
+      "priority": "blocking",
+      "source": "lib/leakage-redaction.js:155,194,253",
+      "finding": "Helper references undeclared studentMessage, which is neither its parameter nor local variable. Actual redactPreMasteryLeakage -> buildLitConceptLeakageExceptions throws ReferenceError.",
+      "observed": "18 actual production API checks throw; accepted current/saved EN/FR result, no proof, source mismatch, renamed givens and existing numeric path affected.",
+      "consequence": "Final reply preparation can fail instead of preserving verified result; existing numeric replies regress. Mandatory no-regression/consumer criterion fails."
+    },
+    {
+      "priority": "existing-boundary-limit",
+      "source": "lib/student-move-classifier.js:356-378",
+      "finding": "Existing classifier returns student_asked_question=false for 'My result matches B. Please help me check the reasoning I used.'",
+      "observed": "Independent production classifier call executed.",
+      "consequence": "Conservative no-question signal is not comprehensive semantic proof; source terminal path for an accepted mixed utterance requires consequential consumer evidence before qualification.",
+      "attribution": "Classifier source unchanged. This control alone does not prove actual terminal dispatch for that string."
+    }
+  ],
+  "evidence": {
+    "result": "q2-terminal-result-independent-controls-result.json",
+    "driver": "q2-terminal-result-independent-controls.mjs",
+    "reserved": "q2-terminal-result-independent-reserved.json"
+  },
+  "resources": {
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost": 0
+  },
+  "execution_precision": [
+    "First launch stopped before checks because announced leakage hash omitted a character; actual 64-character leaf verified separately and bound in result.",
+    "Second launch fresh process executed all 26 checks; process exit0 is runner completion, not product PASS.",
+    "Owner subsequently patched helper parameter after explicit freeze and supplied new ddf0fd80 source. That source has not been reviewed/executed; stop-rule adjudication belongs to parent.",
+    "No original result overwritten; no source edits by reviewer."
+  ],
+  "unproved": [
+    "Full seven-turn production HTTP integration not executed at review freeze.",
+    "Actual native T7 and save/restart/reopen not performed for candidate.",
+    "Pending/uncertain/stale-current terminal branch claims are source review only here."
+  ],
+  "disposition": "Stop acceptance of announced frozen pair. Preserve previous accepted T4, facts, inquiry and persistence work. No automatic repair admission or full Q2 claim."
+}

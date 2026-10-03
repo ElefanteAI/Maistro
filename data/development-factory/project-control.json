@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T07:15:14.840Z",
+  "updated_at": "2026-10-03T07:38:25.952Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -10,7 +10,7 @@
   },
   "candidate": {
     "source_commit": "d08ec9859a798eddfccfb42ab2dbb192439cb33f",
-    "recovery_commit": "7b09457244bebc265c97e4dc16b35da5bd146147",
+    "recovery_commit": "12a2ab74aa3d9234dbdc7a27834d6dbf26e20745",
     "runtime_sha256": "f084b2254d30e72859c0d744cc6265449bc925392373c76323f8061f310121a7",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -23,8 +23,8 @@
     "working_tree_state": "Guard8e27 aceptado sin recargar app; runtimef084 es último probado nativamente.",
     "working_tree": "Guard8e27 aceptado sin recargar app; runtimef084 es último probado nativamente."
   },
-  "active_work": "T3 y Tutor/reapertura verificados; T4 aceptado en consumidor controlado. Siguiente: cierre T7 veraz.",
-  "next_task_id": "Q2-FINAL-DISCLOSURE",
+  "active_work": "T3 desbloqueado. T7 primer intento rechazado y revertido; diagnóstico acotado para último intento, mismo contador1/2.",
+  "next_task_id": "Q2-VERIFIED-CLOSE",
   "outcomes": [
     {
       "id": "R0",
@@ -600,7 +600,7 @@
         "t3-frozen-native-review"
       ],
       "blocker": "Faltan dos hechos visibles en Tutor y corregir la entrega anticipada del resultado.",
-      "next_action": "Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION.",
+      "next_action": "Completar cierre T7 y etiqueta de seguimiento; nueva lección real con las mismas necesidades y reinicio.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
@@ -828,7 +828,7 @@
         "normal-native-restart-review"
       ],
       "blocker": "Falta la lección completada; la reapertura actual duplica apoyo.",
-      "next_action": "Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio.",
+      "next_action": "Conservar cuatro hechos ya verificados; comprobar mismos hechos, ayuda y pendientes en nueva sesión completa.",
       "completion_basis": null,
       "human": {
         "title": "Mostrar lo ocurrido con honestidad en Tutor",
@@ -898,7 +898,7 @@
         "normal-native-restart-review"
       ],
       "blocker": "Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan.",
-      "next_action": "Preservar el estado canónico actual; volver a probar después de completar la lección.",
+      "next_action": "Conservar reapertura actual; repetir sobre la nueva sesión después de T7 sin perder turno/fecha/ayuda.",
       "completion_basis": null,
       "human": {
         "title": "Guardar, reiniciar y reabrir la lección real",
@@ -3084,7 +3084,9 @@
       "owner": "Sol scopes; Luna implementation owner",
       "reviewer": "GPT-6.1 Sol independent reviewer",
       "depends_on": [
-        "Q2-FINAL-DISCLOSURE"
+        "Q2-FINAL-DISCLOSURE",
+        "Q2-VERIFIED-CLOSE",
+        "Q2-SUPPORT-LABEL"
       ],
       "status": "WAITING",
       "strategy_id": "unadmitted-actual-disclosure-and-derivation-guard",
@@ -3408,6 +3410,199 @@
         "mandatory_consumer_check": "PASS_MANDATORY_T4_CONSUMER; rawnoncriterionFAILretained",
         "remaining_mock_budget": 1,
         "no_source_iteration": true
+      }
+    },
+    {
+      "id": "Q2-VERIFIED-CLOSE",
+      "title": "Cerrar la solución sin inventar pasos demostrados",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-FINAL-DISCLOSURE"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-VERIFIED-CONCLUSION-CONSUMERS",
+      "packet": "data/development-factory/packets/sdd-q2-verified-conclusion-consumers.json",
+      "strategy_id": "canonical-current-result-consumer-permission",
+      "resources": {
+        "required": [
+          "Existingtruthfulcartridgeclose/currentcanonicalproof/questioninterpretation",
+          "OriginalnormalT7transcript/capturedSDKresponses"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 8,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "provider_calls": 0,
+            "real_model_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "elapsed_ms": 920388,
+            "pure_checks": 26,
+            "passed": 7,
+            "failed": 19
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "truthful-current-close",
+          "check": "Retained actualnormalT7 current supported P+B and explicit closure uses existing cartridgecompletion_explanation, verifying onlyresult/choice and preservingunassessedsteps; no unearnedall-workpraise, Bnotredacted.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "t3-frozen-native-journey",
+            "t3-frozen-native-review"
+          ]
+        },
+        {
+          "id": "fresh-question-retained",
+          "check": "Mixed correctresult+newcurrentmethod/why question retains currentquestion/inference/assistanceownership; existingcompletionreceiptnevercertifiesmethodmastery.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "certified-result-redaction",
+          "check": "Existing redactionprotectsonly certifiable exact acceptedresult/choicephrasesequivalence; unsubmitted/inconsistent/unsupportedwholefields stillnotprivileged; partialsourcehelp/T3 remainvalid; differentgivenssamecontract transfer.",
+          "status": "FAIL",
+          "evidence": []
+        },
+        {
+          "id": "actual-consumer-transfer",
+          "check": "Independent review on frozenexactsource plus controlledoriginal7turnHTTP confirms truthfulusefulclose, completion7/date andsupport/graphunchanged. WholeQ2native still separate.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "t3-frozen-native-journey",
+        "t3-frozen-native-review",
+        "q2-terminal-design",
+        "q2-terminal-result-independent-review-initial-freeze",
+        "q2-terminal-result-independent-controls-result",
+        "q2-terminal-result-rejected-frozen-redactor.js",
+        "q2-terminal-result-rejected-frozen-orchestrator.js",
+        "q2-terminal-result-post-freeze-unreviewed"
+      ],
+      "blocker": "Código congelado rechazado: studentMessage fuera de alcance; afecta redactor, incluido camino numérico.",
+      "next_action": "Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4 truthfulteaching/Tutor/completion fromsamecanonicalinterpretation",
+        "observed_failure": "ActualT7confirmsunobservedderivation; finalredactorerasesacceptedBdespitevalidcurrentcompletion",
+        "hypothesis": "Existingterminalandredactionconsumersdo nothonor acceptedcurrentcanonicalresult aslimitedauthority; consumingthiscertificate corrects both withoutcertifyingmethods.",
+        "owning_code_path": "session-orchestrator preflight/qualifiedterminalclose; leakage-redaction exactacceptedresult exceptions",
+        "bounded_scope": "Twoexistingconsumerfilesonly; no newquestionclassifier/parser/source/model/graph/schema",
+        "stopping_check": "RetainedT7truthfulclose+B; currentfreshquestion/quote/unknown/stale/heldout controls; independentreview; native nextseparate",
+        "resource_limit": "ONE20minattempt <=8mocksincludingreview,0real/external/$0"
+      },
+      "human": {
+        "title": "Confirmar el resultado, sin decir que todo el método fue demostrado",
+        "outcome": "El alumno ve resultado y B verificados; Tutor conserva los pasos sin evaluar y las dudas auténticas.",
+        "area": "Motor · consumidores del resultado certificado",
+        "cause_status": "Primer intento rechazado · base restaurada",
+        "symptom": "El cierre atribuye pasos no observados y oculta B.",
+        "cause": "La ruta de preguntas intercepta el cierre; el redactor usa privilegios numéricos y omite el certificado algebraico.",
+        "change": "Ningún cambio T7 retenido; T3/T4 y Tutor/reinicio preservados.",
+        "check": "T7 actual, preguntas nuevas y variantes nuevas; después Student/Tutor/reinicio.",
+        "next": "Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador.",
+        "owner": "Luna; Sol integra",
+        "blocker": "Código congelado rechazado: studentMessage fuera de alcance; afecta redactor, incluido camino numérico."
+      },
+      "attempt_id": "8a08822c-178f-46c7-afba-bbca170629d3",
+      "started_at": "2026-10-03T07:21:18.578Z",
+      "deadline": "2026-10-03T07:41:18.578Z",
+      "repair_context": {
+        "issue_id": "R4-Q2-CERTIFIED-TERMINAL-CONSUMERS",
+        "strategy_id": "canonical-current-result-consumer-permission",
+        "failed_repairs": 1,
+        "maximum": 2,
+        "original_task_max_attempts": 1,
+        "first_attempt": "8a08822c-178f-46c7-afba-bbca170629d3",
+        "state": "FIRST_TASK_STOPPED_SECOND_NOT_ADMITTED",
+        "no_counter_reset": true
+      }
+    },
+    {
+      "id": "Q2-SUPPORT-LABEL",
+      "title": "Distinguir ayuda pendiente de evaluar y dudas abiertas",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-VERIFIED-CLOSE"
+      ],
+      "status": "WAITING",
+      "strategy_id": "neutral-support-review-label-preserve-reasons",
+      "resources": {
+        "required": [
+          "Existingconfirmedquestionrecords and supportfollowupdebrief",
+          "ThreeexistingEN/FRcopykeys only"
+        ],
+        "budget": {
+          "admitted": false,
+          "max_attempts": 1,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 300000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "truthful-support-category",
+          "check": "Title/count/itemheading say supportrequiresreview; explicitunconfirmedquestion/systemreasons remainvisibleandunchanged. All4facts/turns/help/assistedoutcomes/unknownmethods retained. Noanalytics/count/evidencechange.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "q2-support-label-design"
+          ]
+        },
+        {
+          "id": "visible-real-report",
+          "check": "ActualTutor onnewnormalcandidate distinguishesconfirmedquestionsfromindependentapplicationtoassess, retaining4visiblefacts andsupport/source/turncontext beforereopenandafter.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-support-label-design",
+        "q2-canonical-result-facts-native-journey-result"
+      ],
+      "blocker": null,
+      "next_action": "Después de T7 revisado, cambiar solo tres etiquetas EN/FR; comprobar pantalla real.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4 truthfulvisibleTutorreport",
+        "observed_failure": "Tutor labels all unresolved_support items as unconfirmedlearnerconcerns although supported-but-unassesseditems also occur; currentcanonicalquestions confirmed2/4/6 remainclosed.",
+        "hypothesis": "Genericunresolvedquestioncopyfalselycategorizesmixedsupportitems; neutralheadingwithunchangedreasonpreservestruth.",
+        "owning_code_path": "data/i18n/ui/{en,fr}.json tutor_lens threeexistingkeys",
+        "bounded_scope": "Threecopykeyspairs only; noanalytics/graph/assessment/persistence/collectionchange",
+        "stopping_check": "Exactkeydiff; i18nUIaudit; independentcopyreview; nativeTutor4facts/supportreasonspre/postrestart",
+        "resource_limit": "ONE5minsourceattempt0model/externalcalls/$0"
+      },
+      "human": {
+        "title": "Que Tutor no confunda seguimiento con una duda abierta",
+        "outcome": "La ayuda recibida permanece visible; su motivo distingue evaluación pendiente, duda abierta y fallo de soporte.",
+        "area": "Tutor · etiquetas de evidencia",
+        "cause_status": "Causa y corrección mínima admitidas",
+        "symptom": "Tutor llama dudas sin resolver a elementos no evaluados.",
+        "cause": "Una etiqueta genérica agrupa razones distintas.",
+        "change": "Tres etiquetas neutrales; motivos y evidencia se conservan.",
+        "check": "Cuatro hechos y apoyos intactos; dudas abiertas siguen identificadas.",
+        "next": "Después del cierre T7, etiquetas y pantalla real.",
+        "owner": "Luna; Sol integra",
+        "blocker": null
       }
     }
   ],
@@ -9219,12 +9414,61 @@
       "sha256": "591736ece51ee1ade4b25a365073c033601ef061511c81ccb96585eef9e9484e",
       "classification": "current_scoped_controlled_product_consumer_evidence",
       "use": "T4sourceandexactHTTPconsumer independently accepted; not new native lesson"
+    },
+    {
+      "id": "q2-terminal-design",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-terminal-result-permission-design-review.json",
+      "sha256": "bcb3a48e4cc0e18cad9a63a974789f54d074bea00b5674942728cae308eac317",
+      "classification": "current_independent_scoped_design_admission",
+      "use": "Twoexistingterminalconsumers only; noimplementation/nativeacceptance"
+    },
+    {
+      "id": "q2-support-label-design",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-support-followup-label-design-review.json",
+      "sha256": "f944e67643863f8426b8e0c020ccf858ee2780989beb464293c1d10671ce25fa",
+      "classification": "current_independent_scoped_design_admission",
+      "use": "SeparatethreeexistingENFRcopykeys; actualvisiblecriterionstillpending"
+    },
+    {
+      "id": "q2-terminal-result-independent-review-initial-freeze",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-terminal-result-independent-review-initial-freeze.json",
+      "sha256": "3a79e31ef8daf9f2882dec1e5dd7d5b25e6db4d36d1541b7b32a10df3e0827b7",
+      "classification": "retained_failed_repair_and_separate_unreviewed_state",
+      "use": "Firstterminalstrategyrepair REJECT; originalbaseline restored; no currentproductPASS"
+    },
+    {
+      "id": "q2-terminal-result-independent-controls-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-terminal-result-independent-controls-result.json",
+      "sha256": "485287af765945ff0abdb015956b788c7487238a174e00bd521d92b390ffb7f3",
+      "classification": "retained_failed_repair_and_separate_unreviewed_state",
+      "use": "Firstterminalstrategyrepair REJECT; originalbaseline restored; no currentproductPASS"
+    },
+    {
+      "id": "q2-terminal-result-rejected-frozen-redactor.js",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-terminal-result-rejected-frozen-redactor.js.txt",
+      "sha256": "1c3b4cd18389380390df921d2d8929cbbcb458fe92ca06f84fbff0dd723dc7c1",
+      "classification": "retained_failed_repair_and_separate_unreviewed_state",
+      "use": "Firstterminalstrategyrepair REJECT; originalbaseline restored; no currentproductPASS"
+    },
+    {
+      "id": "q2-terminal-result-rejected-frozen-orchestrator.js",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-terminal-result-rejected-frozen-orchestrator.js.txt",
+      "sha256": "3bf539d2c86766f64d32787d1fec5c437f35620d72fbb4961b385ddbc63dd284",
+      "classification": "retained_failed_repair_and_separate_unreviewed_state",
+      "use": "Firstterminalstrategyrepair REJECT; originalbaseline restored; no currentproductPASS"
+    },
+    {
+      "id": "q2-terminal-result-post-freeze-unreviewed",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-terminal-result-post-freeze-unreviewed.patch",
+      "sha256": "04c8914dde9dad8a5661b36ac296126b7555baa4a3002e37eaf4db7922576b2a",
+      "classification": "retained_failed_repair_and_separate_unreviewed_state",
+      "use": "Firstterminalstrategyrepair REJECT; originalbaseline restored; no currentproductPASS"
     }
   ],
   "ledger_anchor": {
-    "event_count": 507,
-    "last_event_sha256": "520b27ebc35a1644ec309a80db3ee3214b057fabb897bead9e161f122febc855",
-    "last_event_at": "2026-10-03T07:13:26.929Z"
+    "event_count": 512,
+    "last_event_sha256": "eaacfdac396f6cdf9ea905a82e83b36ebc30f797ac9187a7c5346b405e968013",
+    "last_event_at": "2026-10-03T07:36:38.136Z"
   },
   "blockers": [
     {
@@ -9653,12 +9897,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "T3correcto; Tutor4hechos/reinicio0diferencias; T4útil sinrespuesta completa enHTTPcontrolado.",
-    "problems": "El cierre atribuye operaciones no demostradas y oculta B ya verificada; la etiqueta confunde aplicación independiente pendiente con duda sin resolver.",
-    "resources": "T4:11mocks,0modelosreales/externos/$0; ejecución1009325ms. Registroledgerposterior explícito.",
-    "performance": "20guardcontroles+originalT4consumerindependientemente aceptados; rawfailuresretained.",
-    "decision": "Retener corrección T4; cierre T7 limitado a dos consumidores existentes sujeto a revisión independiente.",
-    "next_action": "Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real."
+    "verified_progress": "T3real/Tutor4hechos/reinicio permanecenverificados; T4controlledacceptedguard8e intacto.",
+    "problems": "Código congelado rechazado: studentMessage fuera de alcance; afecta redactor, incluido camino numérico.",
+    "resources": "26controles:7pass/18scopeerrors/1classifierlimit;0mocks/real/external/$0;920388ms.",
+    "performance": "Regresión detectada antesdeappreload; nuevocierre noaceptado.",
+    "decision": "Revertir solo2consumidores; conservar ambosestados/receipt. Primerintento cerrado, mismostrategy1of2.",
+    "next_action": "Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador."
   },
   "user_stories": [
     {
@@ -9706,6 +9950,11 @@
           "task_id": "Q2-FINAL-DISCLOSURE",
           "criterion_id": "useful-t4-consumer",
           "observable": "El alumno recibe una acción útil, sin bloqueo artificial ni respuesta completa."
+        },
+        {
+          "task_id": "Q2-VERIFIED-CLOSE",
+          "criterion_id": "truthful-current-close",
+          "observable": "Al terminar, resultado y B verificados; ningún paso no observado se certifica."
         }
       ],
       "q2_gates": [
@@ -9715,7 +9964,7 @@
         "persona-baseline",
         "actual-five-review"
       ],
-      "current_observation": "T1, T3 y T5 recibieron ayuda útil en la sesión real. T4 anticipó el resultado y T7 atribuyó una derivación no verificada; la lección completa sigue sin aprobar.",
+      "current_observation": "T1/T3/T5 útiles en la lección real; T3 correcto. T4 corregido y revisado en consumidor controlado. T7 pendiente; falta nueva lección completa real.",
       "title": "Recibir ayuda que permita avanzar"
     },
     {
@@ -9738,6 +9987,11 @@
           "task_id": "Q2-MATH",
           "criterion_id": "math-transfer",
           "observable": "Los controles nuevos conservan los errores reales y la sintaxis no comprendida queda sin evaluar."
+        },
+        {
+          "task_id": "Q2-VERIFIED-CLOSE",
+          "criterion_id": "certified-result-redaction",
+          "observable": "El resultado y B ya certificados permanecen visibles; trabajo sin prueba no recibe ese permiso."
         }
       ],
       "q2_gates": [
@@ -9881,6 +10135,11 @@
           "task_id": "Q2-T3-PROOF",
           "criterion_id": "t3-fixed",
           "observable": "Fuente/cartridge/modelo/configuración congelados; medir solicitudes/latencias/tokens/salida/fallos. Sin tercerparche ni calificación de96/150; revisión independiente de transcript y Tutor."
+        },
+        {
+          "task_id": "Q2-VERIFIED-CLOSE",
+          "criterion_id": "fresh-question-retained",
+          "observable": "Una pregunta auténtica nueva sigue recibiendo ayuda, aun con resultado correcto."
         }
       ],
       "evidence_refs": [
@@ -9938,6 +10197,11 @@
           "task_id": "Q2-CANONICAL-FACTS",
           "criterion_id": "canonical-facts-native",
           "observable": "El mismo informe con cuatro hechos y ayuda se conserva tras reiniciar y reabrir."
+        },
+        {
+          "task_id": "Q2-SUPPORT-LABEL",
+          "criterion_id": "truthful-support-category",
+          "observable": "Tutor conserva la ayuda y distingue lo no evaluado de una pregunta todavía abierta."
         }
       ],
       "evidence_refs": [
@@ -9946,7 +10210,7 @@
         "t3-frozen-native-journey",
         "t3-frozen-native-review"
       ],
-      "current_observation": "Sesión real de siete turnos: resultado correcto y reapertura conservada; Tutor solo muestra dos de cuatro hechos porque omite los resultados algebraicos. Corrección del informe en curso.",
+      "current_observation": "Tutor real conserva cuatro hechos: dos observaciones del grafo y dos resultados asistidos verificados; mismo turno/fecha tras reinicio. Pendiente etiqueta y nueva sesión completa.",
       "title": "Ver qué hizo y qué ayuda recibió el alumno"
     },
     {
@@ -9995,7 +10259,7 @@
         "normal-native-current",
         "normal-native-decision"
       ],
-      "current_observation": "Reinicio real sobre6117f07/runtime22582: mismo turno7 y fecha de cierre, mismas preguntas y apoyos, cero diferencias semánticas en exportaciones. Falta aceptar el informe completo.",
+      "current_observation": "Runtimef084: cuatro hechos, turno7/fecha original, preguntas y apoyos preservados; cero diferencias semánticas públicas/privadas. Nueva sesión tras T7 todavía pendiente.",
       "title": "Retomar la sesión sin perder evidencia"
     },
     {
@@ -10031,7 +10295,7 @@
       "evidence_refs": [
         "actual-usage"
       ],
-      "current_observation": "Última lección real:3llamadas,4141tokens,stop en las tres,16,14s/2,17s/2,71s. No prueba truncación interna de entrada ni fiabilidad completa. Antiguo exceso de límite conservado en su ejecución original.",
+      "current_observation": "Última lección real:7llamadas/15780tokens; salida sin cortes ni fallos de proveedor. Latencias15.60/2.15/9.95/2.70/9.22/3.33/10.69s; truncación interna de entrada desconocida.",
       "title": "Recibir respuestas completas y fiables"
     },
     {
@@ -10281,7 +10545,9 @@
         "Q2-HELP-PERMISSION",
         "Q2-FACT-AUTHORITY",
         "Q2-CANONICAL-FACTS",
-        "Q2-FINAL-DISCLOSURE"
+        "Q2-FINAL-DISCLOSURE",
+        "Q2-VERIFIED-CLOSE",
+        "Q2-SUPPORT-LABEL"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [

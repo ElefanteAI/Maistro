@@ -1,0 +1,170 @@
+diff --git a/lib/leakage-redaction.js b/lib/leakage-redaction.js
+index a82b859..1a0fc45 100644
+--- a/lib/leakage-redaction.js
++++ b/lib/leakage-redaction.js
+@@ -1,8 +1,9 @@
+ import { pick, pickArray, DEFAULT_LOCALE } from './i18n.js';
+ import { leakagePhraseSource, leakagePhraseRegExp, normalizeUnicode } from './matching.js';
+ import { isAnswerConceptId } from './concept-evidence.js';
+-import { acceptedSolutionCompletion } from './solution-completion.js';
++import { acceptedAlgebraicResultFacts, acceptedSolutionCompletion, createSolutionCompletionProvenance } from './solution-completion.js';
+ import { numericResultAssertionStatus } from './numeric-result-evidence.js';
++import { nextSessionTurn } from './session-analytics.js';
+ 
+ function buildPreMasteryLeakagePhrases(cart, locale = DEFAULT_LOCALE) {
+   const localized = pickArray(cart.guardrails?.leakage_patterns, locale).value;
+@@ -151,7 +152,7 @@ function protectEarnedPhrases(reply, phrases) {
+   };
+ }
+ 
+-export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT_LOCALE) {
++export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT_LOCALE, studentMessage = '') {
+   if (!cart?.concepts || !session?.conceptStates) return new Set();
+   const phrases = new Set();
+   const owners = directEvidenceOwners(cart, locale);
+@@ -178,6 +179,7 @@ export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT
+   const receipt = acceptedSolutionCompletion(cart, session);
+   const route = receipt && cart.solution_routes?.find(item => item.id === receipt.route_id);
+   const verifiedKeys = new Set();
++  const certifiedAlgebraicPhraseKeys = new Set();
+   for (const requirement of route?.evidence_requirements || []) {
+     if (requirement.type !== 'concept_numeric_result') continue;
+     const expected = cart.concepts?.[requirement.concept_id]?.numeric_validation?.expected;
+@@ -186,7 +188,44 @@ export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT
+       verifiedKeys.add(looseNumericKey(phrase));
+     }
+   }
++  const currentReceipt = acceptedSolutionCompletion(cart, session);
++  const receiptConclusionIndex = currentReceipt?.conclusion?.history_index
++    ?? currentReceipt?.conclusion_history_index;
++  const currentMessageReceipt = currentReceipt?.conclusion?.message === String(studentMessage || '')
++    && Number.isInteger(receiptConclusionIndex)
++    && receiptConclusionIndex === (Array.isArray(session.history) ? session.history.length : 0);
++  const previewProvenance = currentMessageReceipt
++    && !currentReceipt?.provenance && !session.solutionCompletionProvenance
++    ? createSolutionCompletionProvenance(currentReceipt, nextSessionTurn(session)) : null;
++  const algebraicFactsSession = previewProvenance
++    ? { ...session, solutionCompletionProvenance: previewProvenance } : session;
++  const algebraicFacts = acceptedAlgebraicResultFacts(cart, algebraicFactsSession, locale);
++  const sourceResult = algebraicFacts.find(fact => fact.role === 'source_result');
++  const choiceMatch = algebraicFacts.find(fact => fact.role === 'choice_match');
++  const sameAcceptedProof = algebraicFacts.length === 2 && sourceResult && choiceMatch
++    && sourceResult.route_id === choiceMatch.route_id
++    && sourceResult.proof_sha256 === choiceMatch.proof_sha256
++    && sourceResult.source_sha256 === choiceMatch.source_sha256
++    && sourceResult.value === choiceMatch.value
++    && typeof sourceResult.value === 'string' && sourceResult.value.trim()
++    && typeof choiceMatch.choice_id === 'string' && choiceMatch.choice_id.trim();
++  if (sameAcceptedProof) {
++    phrases.add(sourceResult.value);
++    certifiedAlgebraicPhraseKeys.add(earnedPhraseKey(sourceResult.value));
++    phrases.add(choiceMatch.choice_id);
++    certifiedAlgebraicPhraseKeys.add(earnedPhraseKey(choiceMatch.choice_id));
++    // Reuse only existing, cartridge-derived choice phrase variants that name
++    // the exact certified choice. The proof does not exempt the surrounding reply.
++    const choiceKey = choiceMatch.choice_id.toLocaleLowerCase();
++    for (const phrase of buildPreMasteryLeakagePhrases(cart, locale)) {
++      const words = earnedPhraseKey(phrase).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
++      if (!words.includes(choiceKey)) continue;
++      phrases.add(phrase);
++      certifiedAlgebraicPhraseKeys.add(earnedPhraseKey(phrase));
++    }
++  }
+   return new Set([...phrases].filter((phrase) => {
++    if (certifiedAlgebraicPhraseKeys.has(earnedPhraseKey(phrase))) return true;
+     if (verifiedKeys.has(looseNumericKey(phrase))) return true;
+     const owner = owners.get(earnedPhraseKey(phrase));
+     return !owner || session.conceptStates?.[owner] === 'LIT';
+@@ -211,7 +250,7 @@ export function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_L
+   // noun phrase in a numeric position, which produced broken sentences such as
+   // "y = 15 000 − 10(6) = the expression to check litres left."
+   const valueReplacement = locale === 'fr' ? '[valeur à calculer]' : '[value to compute]';
+-  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale);
++  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale, studentMessage);
+   // Disclosure and mastery are different questions. A source-validated number
+   // the learner already wrote in a prior turn is no longer hidden, even if the
+   // graph has not yet credited its concept. Keep that history out of graph
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index a58eab6..a1b9363 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -7,7 +7,7 @@ import { emitTurnBundle } from './turn-bundle.js';
+ import { appendInsightEvent, nextSessionTurn,
+   pendingLearnerQuestions, projectLearnerQuestionPending,
+   resolveLearnerQuestion, markLegacyLearnerQuestionPending } from './session-analytics.js';
+-import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
++import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, acceptedAlgebraicResultFacts, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+ import { boundSemanticFactAssistance, tutorTeachesListedMisconception } from './tutor-claim-guard.js';
+@@ -1035,6 +1035,7 @@ export async function runChatTurn(ctx) {
+   }
+   const orchFlags = deps.ensureOrchestratorFlags(session);
+   const studentMove = classifyStudentMove(message, locale);
++  const learnerIntent = classifyLearnerIntent(message, locale, studentMove);
+   orchFlags.lastMoveClass = studentMove.class;
+ 
+   // Detect an independently verified complete solution before early teaching
+@@ -1049,10 +1050,42 @@ export async function runChatTurn(ctx) {
+   const acceptedEarlyReceipt = acceptedSolutionCompletion(cart, session);
+   const currentTurnSolutionVerified = acceptedEarlyReceipt?.conclusion?.message === String(message || '');
+   const earlyCompletionKind = classifyCompletionTurn({ message, locale, studentMove });
++  const currentTurn = nextSessionTurn(session);
++  const completionConclusionIndex = acceptedEarlyReceipt?.conclusion?.history_index
++    ?? acceptedEarlyReceipt?.conclusion_history_index;
++  const liveConclusionForCurrentMessage = currentTurnSolutionVerified
++    && Number.isInteger(completionConclusionIndex)
++    && completionConclusionIndex === (Array.isArray(session.history) ? session.history.length : 0);
++  const previewCompletionProvenance = liveConclusionForCurrentMessage
++    && !acceptedEarlyReceipt?.provenance && !session.solutionCompletionProvenance
++    ? createSolutionCompletionProvenance(acceptedEarlyReceipt, currentTurn) : null;
++  const resultFactsSession = previewCompletionProvenance
++    ? { ...session, solutionCompletionProvenance: previewCompletionProvenance } : session;
+   const uncertainTarget = (session.questionThreads?.inquiry_interpretations || [])
+     .filter(item => item.scope === 'uncertain' && item.status === 'unassessed' && !item.resolved_by)
+     .sort((a, b) => a.turn - b.turn)[0] || null;
+-  const boundInquiryOpportunity = ['confirm', 'open_concern'].includes(earlyCompletionKind) || Boolean(uncertainTarget);
++  const currentAlgebraicFacts = liveConclusionForCurrentMessage
++    ? acceptedAlgebraicResultFacts(cart, resultFactsSession, locale) : [];
++  const currentFactRoles = new Set(currentAlgebraicFacts.map(fact => fact.role));
++  const hasCurrentAcceptedResultFacts = currentAlgebraicFacts.length === 2
++    && currentFactRoles.has('source_result') && currentFactRoles.has('choice_match')
++    && currentAlgebraicFacts.every(fact => fact.turn === currentTurn
++      && fact.route_id === acceptedEarlyReceipt?.route_id
++      && fact.proof_sha256 === currentAlgebraicFacts[0]?.proof_sha256
++      && fact.source_sha256 === currentAlgebraicFacts[0]?.source_sha256);
++  const pendingCanonicalQuestions = pendingLearnerQuestions(session);
++  const hasPendingQuestionState = pendingCanonicalQuestions.length > 0
++    || session.openConcernPending === true
++    || session.questionThreads?.legacy_pending_unknown === true;
++  const terminalResultConfirmation = earlyCompletionKind === 'confirm'
++    && learnerIntent.student_asked_question === false
++    && currentTurnSolutionVerified
++    && hasCurrentAcceptedResultFacts
++    && !hasPendingQuestionState
++    && !uncertainTarget
++    && Boolean(pick(cart.solution_routes?.find(item => item.id === acceptedEarlyReceipt?.route_id)?.completion_explanation, locale).value);
++  const boundInquiryOpportunity = (['confirm', 'open_concern'].includes(earlyCompletionKind)
++    && !terminalResultConfirmation) || Boolean(uncertainTarget);
+   // A concern already left open by the prior delivered tutor turn is a
+   // continuation, not a fresh chance to rotate through the cartridge's broad
+   // misconception catalog. Preserve exact source-grounded corrections below;
+@@ -1083,7 +1116,6 @@ export async function runChatTurn(ctx) {
+   const relevantAttempt = findRelevantStepAttempt(cart, session, message, locale, blockedStepId);
+   const clarificationActiveId = relevantAttempt.conceptId || blockedStepId;
+   const clarificationAttempt = relevantAttempt.attempt;
+-  const currentTurn = nextSessionTurn(session);
+   const explicitConcernResolution = session.openConcernPending === true
+     && earlyCompletionKind !== 'open_concern'
+     && !boundInquiryOpportunity
+@@ -1355,7 +1387,9 @@ export async function runChatTurn(ctx) {
+       // keeping the solution receipt and graph entirely server-owned.
+       completionConcern = { route, plainClose };
+     } else {
+-      const closing = completionTurnKind === 'open_concern'
++      const closing = terminalResultConfirmation
++        ? plainClose
++        : completionTurnKind === 'open_concern'
+         ? buildCompletionClose({ kind: completionTurnKind, cart, session, message, locale, plainClose, studentMove })
+         : route ? buildCompletionClose({ kind: completionTurnKind, cart, session, message, locale, plainClose, studentMove })
+           : plainClose;

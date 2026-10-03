@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:322e6a8ec539d0fd2cbdad5240056a3214e4ff7061959be3671aff29b8e2394d -->
+<!-- project-control-sha256:03ff7da1e9c95034a1da1e38a0700b45de3eda29ffb81ff2c32e91e61b06f4e4 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** d08ec985 / runtime f084b225; recovery 7b094572.
-**Active work:** T3 y Tutor/reapertura verificados; T4 aceptado en consumidor controlado. Siguiente: cierre T7 veraz.
-**Next:** Q2-FINAL-DISCLOSURE (Luna implementation owner; Sol integration owner) — Conservar el permiso aceptado; comprobarlo en el siguiente recorrido real después del cierre T7.
+**Candidate:** d08ec985 / runtime f084b225; recovery 12a2ab74.
+**Active work:** T3 desbloqueado. T7 primer intento rechazado y revertido; diagnóstico acotado para último intento, mismo contador1/2.
+**Next:** Q2-VERIFIED-CLOSE (Luna implementation owner; Sol integration owner) — Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador.
 
 ## Release milestone map
 
@@ -79,11 +79,11 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 |---|---|---|---|---|---|
 | TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
-| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW, Q2-FACT-PERSIST | FAILED | Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION. |
+| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW, Q2-FACT-PERSIST | FAILED | Completar cierre T7 y etiqueta de seguimiento; nueva lección real con las mismas necesidades y reinicio. |
 | Q2-PERSONAS | R4 | Luna evaluation owner | Q2-NORMAL | WAITING | Use retained normal/novice failures for diagnosis and new independent variations for transfer. |
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
-| Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | BLOCKED | Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio. |
-| Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | BLOCKED | Preservar el estado canónico actual; volver a probar después de completar la lección. |
+| Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | BLOCKED | Conservar cuatro hechos ya verificados; comprobar mismos hechos, ayuda y pendientes en nueva sesión completa. |
+| Q2-REOPEN | R4 | Sol integration owner | Q2-TUTOR, Q2-RATIO | BLOCKED | Conservar reapertura actual; repetir sobre la nueva sesión después de T7 sin perder turno/fecha/ayuda. |
 | TRANSFER | R3, R4 | Luna implementation owner | Q2-PERSONAS, Q2-REOPEN, Q2-RELIABILITY, EVAL-NOISE | WAITING | Select one comparable source-backed question after Q2 acceptance; prove reuse before any wider migration. |
 | EVAL-CAL | R5-96 | Sol evaluation owner | none | BLOCKED | Prepare the smallest representative labeled-review packet; request human expert judgment only for missing labels. |
 | EVAL-NOISE | R5-96 | Luna evaluation owner | EVAL-CAL | WAITING | Fix dataset, rubric, grader and settings; measure repeats before interpreting a performance gain. |
@@ -110,19 +110,21 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-TEACH-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar matemática congelada y corregir únicamente su transporte en Q2-FACT-PERSIST. |
 | Q2-FACT-PERSIST | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | VERIFIED | Conservar código congelado; verificar ahora el recorrido real en Q2-NORMAL. |
 | Q2-ALG-REPORT | R4 | Luna implementation owner | Q2-FACT-PERSIST | FAILED | Estrategia cerrada y retirada; seguir decisión canónica independiente en Q2-CANONICAL-FACTS. |
-| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-FINAL-DISCLOSURE | WAITING | Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real. |
+| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-FINAL-DISCLOSURE, Q2-VERIFIED-CLOSE, Q2-SUPPORT-LABEL | WAITING | Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real. |
 | Q2-FACT-AUTHORITY | R4 | GPT-6.1 Sol independent diagnosis; Sol owns technical decision | Q2-FACT-PERSIST | VERIFIED | Implementar una sola corrección en la autoridad existente de finalización. |
 | Q2-CANONICAL-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-FACT-PERSIST, Q2-FACT-AUTHORITY | VERIFIED | Conservar cuatro hechos y reparar el permiso de ayuda que aún entrega el resultado demasiado pronto. |
 | Q2-FINAL-DISCLOSURE | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar el permiso aceptado; comprobarlo en el siguiente recorrido real después del cierre T7. |
+| Q2-VERIFIED-CLOSE | R4 | Luna implementation owner; Sol integration owner | Q2-FINAL-DISCLOSURE | FAILED | Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador. |
+| Q2-SUPPORT-LABEL | R4 | Luna implementation owner; Sol integration owner | Q2-VERIFIED-CLOSE | WAITING | Después de T7 revisado, cambiar solo tres etiquetas EN/FR; comprobar pantalla real. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** T3correcto; Tutor4hechos/reinicio0diferencias; T4útil sinrespuesta completa enHTTPcontrolado.
-- **Problems:** El cierre atribuye operaciones no demostradas y oculta B ya verificada; la etiqueta confunde aplicación independiente pendiente con duda sin resolver.
-- **Resources:** T4:11mocks,0modelosreales/externos/$0; ejecución1009325ms. Registroledgerposterior explícito.
-- **Performance:** 20guardcontroles+originalT4consumerindependientemente aceptados; rawfailuresretained.
-- **Decision:** Retener corrección T4; cierre T7 limitado a dos consumidores existentes sujeto a revisión independiente.
-- **Next action:** Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real.
+- **Verified progress:** T3real/Tutor4hechos/reinicio permanecenverificados; T4controlledacceptedguard8e intacto.
+- **Problems:** Código congelado rechazado: studentMessage fuera de alcance; afecta redactor, incluido camino numérico.
+- **Resources:** 26controles:7pass/18scopeerrors/1classifierlimit;0mocks/real/external/$0;920388ms.
+- **Performance:** Regresión detectada antesdeappreload; nuevocierre noaceptado.
+- **Decision:** Revertir solo2consumidores; conservar ambosestados/receipt. Primerintento cerrado, mismostrategy1of2.
+- **Next action:** Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -131,7 +133,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-FINAL-DISCLOSURE VERIFIED (factory R4-Q2-CONTRACT-RESULT-PERMISSION, attempt768f4af6). Próximo: cierre T7 veraz, revisión de diseño en curso; no edición admitida todavía.
+- **Task:** Q2-VERIFIED-CLOSE FAILED, factory8a08822c stopped920388ms; frozenpair3bf/1c3 rejected26checks(7pass,18ReferenceError,1classifierlimit). Sameissue/strategyfailed1of2; secondnotadmitted. Twoconsumers restored31db/3f08; guard8e acceptedintact.
 - **Baseline:** Código d08ec985/recovery7b094572; último runtime nativo f084b225. Guard8e27cd69 congelado y aceptado, aún sin recarga nativa. Cartucho7.0.0/hash5482ddd7, modelo/settings/context16384 intactos; primario2679dirty e instalación preservados.
 - **Evidence:** T3 real conserva −12x. Tutor real cuatro hechos (2grafo+2resultados asistidos); turn7/date2026-10-03T05:28:27.771Z y ayuda/source/threads preservados tras save/restart/reopen,0diferencias semánticas (4e62b71f/review1b1be0b5).
 - **T4 evidence:** Independiente c36d04d2 acepta guard20 y consumidor original T1..T4 (bb2402b5), orientación útil sin revelar resultado. 11mocks total,0generación/externas/$0. Verificación terminó07:07:37.803Z,1009325ms<20min; registroledgerposterior porcompactación explícito. CasoantiguoFAIL y etiquetas inheritednoncriterionFAIL conservados, diagnóstico591736ec separado. No nuevo recorrido nativo.
