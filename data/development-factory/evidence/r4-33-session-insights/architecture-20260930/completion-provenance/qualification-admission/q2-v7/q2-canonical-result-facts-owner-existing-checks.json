@@ -1,0 +1,41 @@
+{
+  "requirement_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
+  "scope": "Owner-run existing adjacent verification commands; captured without rerun",
+  "source_sha256_at_check": {
+    "lib/solution-completion.js": "6958c8498334d074f8fb4b6c9c0c822d031b524e91c8e0f49bf743cddf338a42",
+    "lib/session-analytics.js": "ee1aa6d8cdbf266df5940bc0f71a6ddf059f18194721870422a13864d3b70991"
+  },
+  "runtime": {
+    "node_version": "v22.23.2",
+    "retained_native_runtime_sha256": "22582b87372fe8c799f139528119bd631b7b163bafaf6d047a27c4f57ed9567f"
+  },
+  "checks": [
+    {
+      "command": "node scripts/verify-numeric-solution-completion.js",
+      "exit_code": 0,
+      "result": "42/42 pass"
+    },
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "exit_code": 1,
+      "result": "Fixture setup TypeError at line 108: wrong-source mutation writes evidence_requirements[1].expected, but index 1 is undefined."
+    },
+    {
+      "command": "node scripts/verify-solution-completion-integration.js",
+      "exit_code": 1,
+      "result": "Assertion at line 29 expected studentProgressLabel to match /Solved/; actual label was 'Solution verified'."
+    },
+    {
+      "command": "node scripts/verify-tutor-debrief.js",
+      "exit_code": 1,
+      "result": "Assertion at line 64 reported its deeper-scaffold replacement fixture was not exercised."
+    }
+  ],
+  "resources": {
+    "product_provider_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0,
+    "mock_call_count": "not instrumented in these command outputs; not asserted as zero"
+  },
+  "attribution": "The verifier failures are preserved verbatim as observed. They were not repaired or classified against an unchanged-source shadow in this task."
+}

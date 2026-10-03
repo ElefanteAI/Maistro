@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:41382990698631a4717c2aaeb727955138ac332952fe269cbf5c88750159c7d3 -->
+<!-- project-control-sha256:7da568e44135b945bad179cce92c79e696b88049991fea293f21cd41f10282d3 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 6117f07a / runtime 22582b87; recovery c8eeb5b8.
-**Active work:** Q2-FACT-AUTHORITY: diagnóstico independiente de validador completo frente a extracción de fragmentos; T3 y reapertura conservados.
-**Next:** Q2-FACT-AUTHORITY (GPT-6.1 Sol independent diagnosis; Sol owns technical decision) — Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código.
+**Candidate:** 6117f07a / runtime f084b225; recovery 651d9767.
+**Active work:** Q2-HELP-PERMISSION: separar permiso de mostrar un resultado de matemáticas correctas; causa realT4 conservada, sin otroparcheadmitido aún.
+**Next:** Q2-HELP-PERMISSION (Sol scopes; Luna implementation owner) — Admitir únicamente detector de resultado completo declarado que hoy omite polinomios de una variable; T7 y seguimiento se conservan separados.
 
 ## Release milestone map
 
@@ -109,18 +109,19 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-TEACH-MATH | R4 | Luna implementation owner; Sol owns causal decision | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | No repetir este extractor. Decisión independiente 07fa77d7 abre una frontera distinta: Q2-TEACH-FACTS. |
 | Q2-TEACH-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar matemática congelada y corregir únicamente su transporte en Q2-FACT-PERSIST. |
 | Q2-FACT-PERSIST | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | VERIFIED | Conservar código congelado; verificar ahora el recorrido real en Q2-NORMAL. |
-| Q2-ALG-REPORT | R4 | Luna implementation owner | Q2-FACT-PERSIST | FAILED | Diagnóstico independiente de la frontera de validación completa; ninguna tercera reparación del mismo enfoque. |
-| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-ALG-REPORT | WAITING | Despuésdeproyección, trazar permiso existente en consumidoresdelivered y admitirúnicamente causa comprobada; nocambiarfuente/matemáticas. |
-| Q2-FACT-AUTHORITY | R4 | GPT-6.1 Sol independent diagnosis; Sol owns technical decision | Q2-FACT-PERSIST | ACTIVE | Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código. |
+| Q2-ALG-REPORT | R4 | Luna implementation owner | Q2-FACT-PERSIST | FAILED | Estrategia cerrada y retirada; seguir decisión canónica independiente en Q2-CANONICAL-FACTS. |
+| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-CANONICAL-FACTS | WAITING | Admitir únicamente detector de resultado completo declarado que hoy omite polinomios de una variable; T7 y seguimiento se conservan separados. |
+| Q2-FACT-AUTHORITY | R4 | GPT-6.1 Sol independent diagnosis; Sol owns technical decision | Q2-FACT-PERSIST | VERIFIED | Implementar una sola corrección en la autoridad existente de finalización. |
+| Q2-CANONICAL-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-FACT-PERSIST, Q2-FACT-AUTHORITY | VERIFIED | Conservar cuatro hechos y reparar el permiso de ayuda que aún entrega el resultado demasiado pronto. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** T3real−12xcorrecto y recorrido siete turnos/reinicio conservado. Dos reparaciones de informe rechazadas y retiradas.
-- **Problems:** Informe sigue2/4; comparador extrae fragmentos y puede certificar una opción distinta de lo que se ve. Entregaanticipada sigue separada.
-- **Resources:** Correcciones de informe0llamadasproveedor/externas/$0; ingeniería desconocida. Producto7llamadas15780tokens guardado.
-- **Performance:** Primer intento14/17; segundo24/27adjudicado; ningunoaceptado. No nueva lección ni falsa aprobación.
-- **Decision:** Cerrar estrategia2/2 y restaurar fuente617. Diagnóstico de la API compartida antes de otra modificación.
-- **Next action:** Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código.
+- **Verified progress:** T3signocorrecto; Tutor4hechos(2grafo+2resultados) originales7/fecha conreapertura real y0diferenciassemánticas.
+- **Problems:** T4anticiparesultado;T7sobreafirma/redactaB;seguimientodeindependenciaetiquetadocomo duda.
+- **Resources:** Correccióncanónica958927ms<1200000;0nuevasllamadas/tokenproducto/$0. Ingeniería desconocida; mockslegacyunknown.
+- **Performance:** Independiente40API+15nativePASS;owner8/numeric42PASS;3falloslegacyigual6117.
+- **Decision:** Retenercorreccióncanónica revisada; no reiniciar arquitectura; cerrarunfallocadavez.
+- **Next action:** Admitir únicamente detector de resultado completo declarado que hoy omite polinomios de una variable; T7 y seguimiento se conservan separados.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -129,14 +130,14 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-FACT-AUTHORITY ACTIVE; independent whole-field diagnosis d9b88539 identifies existing evaluateExactPolynomialRelation. Inline algebraic reporting strategy CLOSED 2/2: attempts828e4e02/b1a4be05 rejected, both failedsources retained and analytics restored706454be. No new code admitted until independently reviewed ownership decision. Q2-HELP-PERMISSION remains separate.
+- **Task:** Q2-CANONICAL-FACTS VERIFIED, factoryc3487600 accepted501events, source6958c849/ee1aa6d8 and runtimef084b225. Independent40API+15native PASS; elapsed958927ms/20min,0newprovider. NEXT Q2-HELP-PERMISSION; no patchadmitted yet. Failedinline2/2 remainsclosed.
 - **Baseline:** Fuente6117f07a/runtime22582b87/Q2V7lógico5482ddd7/bytesfbf20814, Gemma4digest07ea59a4/context16384/settings0.4/360/json_object sin cambios.6117f07a guardado y verificado en GitHub. Primario2679dirty/instalación/candidatoshistóricos preservados. Guardd27e43b1/orchestrator31dbc26c congelados; analytics706454be base de comparación.
-- **Evidence:** Recorrido real q2-t3-frozen-native-1791005082260: observaciónd143c979/provider1a0aafb1/revisión9a657bc7 FAILcompleto. T1/T3/T5útiles, resultadoasistido correcto en turno7/date2026-10-03T05:28:27.771Z; mismo Student/Tutor/autosave/reinicio/reapertura,0diferenciassemánticas. Criterio4progresosFAIL2/4. Factorycb669528 terminalFAILED incluye revisión comoevidencia; política no admite review.recorded despuésde ejecuciónfailed, no volver a finalizar ni inventarevento.
-- **Observed failure:** analyticsverifiedSolutionResults retornaresults[] para pruebaalgebraic_equivalence. Prueba de conclusión actual y elección existe pero no se muestra como resultado observado, alerta del concepto permanece. T4 muestra cuarticafinal antesdepropuesta; T7sobreafirma derivación y redactaB introducida; tareas separadas, no aprobarenseñanzacompleta.
+- **Evidence:** Originalnativeactual7turn d143c979/sessionq2-t3-frozen-native-1791005082260: T3correct; completion7/date2026-10-03T05:28:27.771Z. Canonicalnative4e62b71f/review1b1be0b5 shows4facts, sameStudent/Tutor/save/restart/reopen,0public/private semanticdiff,assistedorigin/proof/source/threadsunchanged. Sourcebefab983/addendumadbaa367;3adjacentchecks failidenticallyin6117baseline0b942803. T4/T7notfixed byreportchange.
+- **Observed failure:** Canonicalprojection now4visiblefacts(2graph+2assistedoutcomes), graph2/5 andmethods remainunassessed. Remaining: T4authoredpath2/3 revealsunsubmittedwholequartic becauseguardcomplete-expressionheuristic missesonevariablepolynomial; T7rawmodeloverclaimsderivation andnumericonlyredactorerasesalready-proposedB. ExistingindependencefollowupUI conflatesunassessedworkwithunresolvedquestion. No fullQ2PASS.
 - **Decisions:** Fuente/campos completos+transportetruth aceptados1a659006; T3real ahora−12xcorrecto y ayudacorrespondiente conserva source/turn/context. Cierre7/date y tresACK2/4/6 exactos. Proyecciónnueva usa roles source_result/choice_match y pruebaaceptada, no grafo/mastery/métodos inferidos, no camposnuméricos nuevos/parser/cartridge/ejemplos. Estrategiasanteriores cerradas2de2 intactas.
 - **Resources:** Recorrido7llamadaslocales reales,15153input+627output=15780tokens,0failprovider/outputtrunc/external/retry/$0; latencias15.60/2.15/9.95/2.70/9.22/3.33/10.69s. Productoanterior3llamadas6375T3FAIL retenido;36mocks de reparaciones previas. Ingeniería y truncación interna de entrada desconocidas; máximo prompt3670<context16384 no prueba interna.
 - **Blockers:** Dos resultados observados omitidos en Tutor; entregaanticipada/derivaciónnoverificada separadas. Q2completo/personas/reuso/freezecalificación/150/96/Windows pendientes. Firma/máquinas/labels expertos son dependencias posteriores, no detener este arreglo técnico.
-- **Next action:** Independently review bounded canonical completion-owned result facts using existing snapshotSolutionCompletion and strict whole-field evaluator; analytics only projects proof. No third inline comparator repair, parser/cartridge/model changes or new provider calls. Keep graph2/5 separate from four observable facts and assisted outcome.
+- **Next action:** Luna implements existing canonical completion fact producer; independent reserved matrix and wholefield/source/numeric/chronology invariants before actual retained Tutor/read/restart fourfacts. No newmodelcalls; T4/T7permission remains separate fullQ2 blocker.
 - **Invalidation:** NativewholepacketFAILED, no Q2/calificación/release de siete turnos. Fuente/proxy/mocks no reemplazanreal. No rerun de150b4válido. Dos fallos cierran estrategia porcausa,nocambiar nombre parareset; sin tercerparche deextracción/intentomatemático.
 
 ## Evidence retention and conflict resolution
