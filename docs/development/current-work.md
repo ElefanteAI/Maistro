@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T08:47:38.113Z; T3 y base recuperable intactos; dos reparaciones T7 cerradas, escalación de fuente/opción activa.
+> **Updated:** 2026-10-03T08:57:11.727Z; T3 correcto; fuente/opción certificada en corrección mínima, con base y fallos conservados.
 
 ## Delivery contract
 
@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:476ad48bfb589367e734602e61425bbeaba34d14964f6db1f22fa0185c1a727c -->
+<!-- project-control-sha256:efb3570265040e5f27b60103864618d3a37e9a1be01a2cad3d8dedd47cc44048 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** fafca6c7 / runtime 0a2cd6e3; recovery fafca6c7.
-**Active work:** T3 desbloqueado. Dos reparaciones T7 rechazadas; cinco fuentes restauradas. Revisor fuerte decide permiso desde identidad matemática de fuente/opción.
-**Next:** Q2-DISCLOSURE-DECISION (Luna implementation owner; Sol integration owner) — Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación.
+**Candidate:** 1426e26 / runtime 0a2cd6e3; recovery 1426e26.
+**Active work:** La locale quedó aceptada en alcance acotado (11/11 owner, 11/11 independiente; sobrecarrera declarada). La nueva lección nativa se detuvo en T1: Gemma4 produjo una explicación de binomios distintos aunque la fuente de los cuadrados estaba presente. Sin ACK/T2/Tutor/reapertura. Próximo paso: diagnóstico read-only del límite final; no hay reparación admitida. Q2 no está verde.
+**Next:** Q2-HELP-PERMISSION (Sol scopes; Luna implementation owner) — Esperar el packet admitido para un diagnóstico read-only del límite final con la respuesta T1; no editar código antes de esa admisión.
 
 ## Release milestone map
 
@@ -54,11 +54,11 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Cierre T7 necesita significado sin nueva pregunta y permiso de respuesta desde identidad certificada; dos reparaciones rechazadas, no tercera excepción de frases. Next: Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** La lección nativa falló en T1: el borrador real del modelo cambió los dos cuadrados por el producto de binomios distintos. Tutor/reapertura no se ejecutaron; la atribución a un guard específico sigue sin demostrarse. Next: Diagnóstico read-only del límite de aceptación final con el borrador exacto; no editar fuente hasta una nueva admisión.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T08:33:30Z: 21% used; no extra/reset credits. This is shared account allowance, not project spend.
-- **Measured:** Última lección real:7llamadas/15780tokens; T3 correcto. Tutor4hechos y reapertura0diferencias; nueva corrección T4:11mocks/0llamadas reales/$0. Ingeniería desconocida.. Unknowns: Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas..
+- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T09:53:39Z: 23% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Measured:** Locale: 11/11 owner +11/11 independiente;831335ms frente a300000ms, sobrecarrera531335ms;0 llamadas/modelos/externas y costo cero. Nuevo intento nativo: detenido en T1 tras1 llamada Gemma4,2333+134=2467 tokens,23.803s;0 externas/reintentos, salida no truncada, truncación de entrada desconocida, costo cero. Sin ACK/T2/Tutor/reinicio.. Unknowns: Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas..
 
 ### Performance against baseline
 
@@ -66,7 +66,7 @@
 |---|---|---|---|
 | False mathematical errors (matched scope) | 7 false errors; genuine2/2 and stale2/2 detected | 0 false errors; genuine2/2 and stale2/2 preserved | Deterministic paired controls; actual result accepted. Not whole Q2 teaching acceptance. |
 | Independent unseen controls | 14/20 | 17/20; zero regressions; safety11/11 | 3existing syntax/framing limits remain; synthetic controls, not human learning. |
-| Actual Q2 lesson closure | Retained personas failed | Lección real completa en turno7; T3 correcto. Paquete falla por T4/T7; Tutor cuatro hechos y reinicio ya verificados. | Cambios posteriores de T4 probados con conversación retenida en HTTP controlado; falta nueva lección real completa. |
+| Actual Q2 lesson closure | Retained personas failed | Nueva lección real falló en T1 por desviación del modelo respecto a la ruta de cuadrados; no hubo ACK/T2 ni Tutor/reapertura. Evidencia previa T3/four facts/reopen preservada. | Una llamada real; no es una medida de variabilidad. Fuente correcta presente; el reviewer no atribuye el fallo a un guard concreto. Q2 no verde. |
 | Grader validity/variance | Human calibration and repeat noise unknown | Unknown; tasks EVAL-CAL/EVAL-NOISE | AI independent review cannot substitute human labels; no invented precision. |
 | Response speed | Historical b4/150 median1688ms,p955497ms | Última lección n=7:15.60/2.15/9.95/2.70/9.22/3.33/10.69s. Sin comparación equivalente. | n=3; candidatos/corpus diferentes del histórico. No afirmar mejora, percentiles ni causa de latencia. |
 | Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | Última lección real15.780tokens locales; corrección T4 sin generación nueva. Proveedor$0; ingeniería desconocida. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
@@ -110,7 +110,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-TEACH-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar matemática congelada y corregir únicamente su transporte en Q2-FACT-PERSIST. |
 | Q2-FACT-PERSIST | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | VERIFIED | Conservar código congelado; verificar ahora el recorrido real en Q2-NORMAL. |
 | Q2-ALG-REPORT | R4 | Luna implementation owner | Q2-FACT-PERSIST | FAILED | Estrategia cerrada y retirada; seguir decisión canónica independiente en Q2-CANONICAL-FACTS. |
-| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-FINAL-DISCLOSURE, Q2-NO-INQUIRY, Q2-SUPPORT-LABEL | WAITING | Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real. |
+| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-FINAL-DISCLOSURE, Q2-SOURCE-PERMISSION, Q2-SUPPORT-LABEL | WAITING | Esperar el packet admitido para un diagnóstico read-only del límite final con la respuesta T1; no editar código antes de esa admisión. |
 | Q2-FACT-AUTHORITY | R4 | GPT-6.1 Sol independent diagnosis; Sol owns technical decision | Q2-FACT-PERSIST | VERIFIED | Implementar una sola corrección en la autoridad existente de finalización. |
 | Q2-CANONICAL-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-FACT-PERSIST, Q2-FACT-AUTHORITY | VERIFIED | Conservar cuatro hechos y reparar el permiso de ayuda que aún entrega el resultado demasiado pronto. |
 | Q2-FINAL-DISCLOSURE | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar el permiso aceptado; comprobarlo en el siguiente recorrido real después del cierre T7. |
@@ -118,16 +118,19 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-SUPPORT-LABEL | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar etiquetas y prueba de pantalla; no repetir hasta que un cambio afecte este informe. |
 | Q2-LABEL-REOPEN | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar esta prueba; repetir nueva lección completa únicamente tras corregir el contrato de interpretación. |
 | Q2-NO-INQUIRY | R4 | Luna implementation owner; Sol integration owner | Q2-LABEL-REOPEN, Q2-FINAL-DISCLOSURE | FAILED | Estrategia de consumidores cerrada tras dos reparaciones del mismo T7. Revisión fuerte decide autorización propia de fuente; no tercer parche de frases. |
-| Q2-DISCLOSURE-DECISION | R4 | Luna implementation owner; Sol integration owner | none | ACTIVE | Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación. |
+| Q2-DISCLOSURE-DECISION | R4 | Sol engineering owner; GPT-6.1 Sol independent diagnosis | none | VERIFIED | Ejecutar solo el alcance mínimo admitido en Q2-SOURCE-PERMISSION. |
+| Q2-SOURCE-PERMISSION | R4 | Luna implementation owner; Sol integration owner | Q2-DISCLOSURE-DECISION, Q2-FINAL-DISCLOSURE, Q2-CANONICAL-FACTS | FAILED | Conservar el rechazo histórico de este paquete. La corrección de locale se aceptó por separado; el paso actual es diagnosticar read-only el fallo nativo T1. |
+| Q2-LIVE-LOCALE | R4 | Luna implementation owner; Sol integration owner | Q2-DISCLOSURE-DECISION | VERIFIED | La transferencia de locale fue aceptada. La nueva lección se detuvo en T1; sigue un diagnóstico read-only, no otra corrección. |
+| Q2-SOURCE-NATIVE | R4 | Sol integration owner | Q2-LIVE-LOCALE, Q2-FINAL-DISCLOSURE, Q2-LABEL-REOPEN | FAILED | Conservar el fallo; preparar solo un diagnóstico read-only del límite de aceptación final con esta respuesta exacta. No hay reparación de código admitida. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** T3 correcto, cuatro hechos Tutor, apoyos y turno/fecha tras reinicio conservados; GitHubfafca6c verificado.
-- **Problems:** CambioT7 rechazado54/60,6 pérdidas de opción certificada; cinco archivos restaurados.
-- **Resources:** 27min02s de intento;0mocks/modelo/externas/providerUSD; ingeniería desconocida. Cuenta21% usado en08:33.
-- **Performance:** 12ownerchecks y54/60independientes; no HTTP ni nueva lección, no green.
-- **Decision:** Dos reparaciones del mismo consumidor cerradas. Preservar foundation y efectuar escalación técnica a autoridad de fuente/opción.
-- **Next action:** Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación.
+- **Verified progress:** Transferencia de locale aceptada en alcance: owner11/11 e independiente11/11. T3, cuatro hechos Tutor y reapertura previa siguen conservados.
+- **Problems:** La nueva lección nativa falló críticamente en T1: la respuesta del modelo cambió los cuadrados por el producto de dos binomios distintos con la fuente correcta presente. Sin ACK/T2/Tutor/reapertura; T6 no alcanzado.
+- **Resources:** Locale:831335ms frente al límite300000ms,0 llamadas/costo cero. Native:1 llamada Gemma4,2333+134=2467tokens,23.803s, costo cero,0 externas/reintentos; truncación de entrada desconocida.
+- **Performance:** Native stopped at T1; una respuesta no estima variabilidad. Fuente/revisión/gates siguen en alcance acotado.
+- **Decision:** Conservar el fallo y evitar atribuirlo a un guard concreto sin evidencia. No iniciar reparación de código.
+- **Next action:** Diagnóstico read-only del límite final de aceptación con la respuesta exacta T1; una nueva edición requiere otra admisión.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -136,14 +139,14 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-NO-INQUIRY FAILED; attemptbb559472, elapsed1622170ms(<30min),0mock/real/externalcalls. Q2-DISCLOSURE-DECISION ACTIVE; attempt2fbf6963,8min/0calls/sourceedits,deadline08:52:24.254Z. Independent strong reviewer decides technically distinct source-owned disclosure authority; no third consumer-label exception patch.
+- **Task:** Q2-SOURCE-PERMISSION ACTIVE; factoryR4-Q2-SOURCE-CANDIDATE-DISCLOSURE-AUTHORITY / attemptf92d43b8-d622-4e9a-96a2-ae6b7a2e50e2,started08:50:15.387Z,freeze09:05:15,deadline09:15:15.387Z. Strongc8d7a3e1 admits source-owned candidate permission, ONE25min/10mocks(7owner+3review)/0realexternal; four prior semanticfiles exactprovisional, redactor sole new mechanism. Two old consumer repairs remain closed.
 - **Baseline:** Accepted/recoverable GitHubfafca6c7920f745ecd4f4b26e93c3ff8a60b21fa; five rejected source files restored byte-for-byte. Source/runtime again0a2cd6e3, matching livePID2972/3036. Guard8e27, canonicalproducer6958 and UIlabels7c96/1ff intact. Cartridge7.0.0/hash5482ddd7 and finalGemma4/settings unchanged; primary2679dirty and installation preserved.
 - **Evidence:** ActualT3−12x/source teaching correct. Retained Student→authenticatedTutor→save→restart→reopen acceptedef20eac7/d83ba697: fourfacts(2graph+2assistedresults),originalturn7/date2026-10-03T05:28:27.771Z and source/help preserved,0public/private semanticdiff,0newcalls. T4 controlledguard20/originalconsumer acceptedc36d04d2/bb2402b5, but originalfullnative remainsFAIL T4/T7. No newnative aftersource rejection.
 - **Blockers:** Certifiedchoice identity becomes Tutorquantity_label in outputpermission, strippingB/FRréponseB/held-outD. Final-boundary control11/17 fails6; canonical validator/lifecycle43/43 are limited mechanics, not emission/model semantic proof. Missing no-current meaning and typed outputpermission both remain necessary for truthfulT7.
 - **Decisions:** Independentreviewbf51db70 rejects allfive source; exactsnapshots+indexb06d86b8+patch retained. SameT7consumerissue now TWOsource repairs acrossnames: previous8a08822c pluscurrentbb559472. PrevioussecondshortcutNOT_ADMITTED remainshistoricallyaccurate; no counterreset. Strongescalation455b79c8: source candidate producer +canonical role/choice/sourcecertificate ownpermission, independentlyofgraph/reportlabels. No newimplementation admitted by thatescalation.
 - **Invalidation:** WholeQ2 isnotGREEN. No HTTP/newmodelnative run aftermandatoryfailure; four provisional semanticfiles can be reused only after distinct reviewed admission. Prior2/2closedstrategies, frozen150pass/S4Q17/evaluator/runner retained. Twolegacy failures matchunchanged6117; missingS3Q15recording infrastructure NOT_PASSED. No test/fixture/policyweakening.
 - **Resources:** Originalreal7calls/15780localtokens,$0provider/0external; currentfailedsource12ownerAPI+60independent(54PASS/6FAIL),0mock/real/external/producttokens,27min02s. Engineeringtokens/costunknown. Account21%used/79%remaining observed08:33:30Z,sharedallowance,0credits.
-- **Next action:** Strongreview admits/rejects bounded source-owned authorization; only distinct acceptedapproach may implement. Then affectedactualconsumers/heldout and independentreview, followed original7stage Student→Tutor→save→restart→reopen. Never close from source/tests alone.
+- **Next action:** Luna runs all six retained permission failures plus exactoriginal7HTTP and transfer/negative boundaries; strong review on frozenhashes. No source expansion or postfreezepatch. Only after acceptance: actualfixedGemmaoriginal7stage Student→Tutor→save→restart→reopen. Dashboard human summaries now correctly show T3PASS/fourfacts/reopen0diff; old failures remain historical.
 
 ## Evidence retention and conflict resolution
 

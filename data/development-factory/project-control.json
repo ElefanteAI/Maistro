@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T08:46:13.337Z",
+  "updated_at": "2026-10-03T09:54:15.509Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,8 +9,8 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "fafca6c7920f745ecd4f4b26e93c3ff8a60b21fa",
-    "recovery_commit": "fafca6c7920f745ecd4f4b26e93c3ff8a60b21fa",
+    "source_commit": "1426e26",
+    "recovery_commit": "1426e26",
     "runtime_sha256": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -20,11 +20,11 @@
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT. T3/Tutor4hechos/etiquetas/reinicio verificadas; T4consumercontroladoPASS; Q2nuevo completo pendiente.",
-    "working_tree_state": "Cinco fuentes rechazadas restauradas; runtime0a2cd6e3 coincide con producto que conserva T3/Tutor/reinicio verificados.",
-    "working_tree": "Cinco fuentes rechazadas restauradas; runtime0a2cd6e3 coincide con producto que conserva T3/Tutor/reinicio verificados."
+    "working_tree_state": "Runtime0a2cd6e3 probado; nueva fuente de permiso en edición, no cargada ni aceptada.",
+    "working_tree": "Runtime0a2cd6e3 probado; nueva fuente de permiso en edición, no cargada ni aceptada."
   },
-  "active_work": "T3 desbloqueado. Dos reparaciones T7 rechazadas; cinco fuentes restauradas. Revisor fuerte decide permiso desde identidad matemática de fuente/opción.",
-  "next_task_id": "Q2-DISCLOSURE-DECISION",
+  "active_work": "La locale quedó aceptada en alcance acotado (11/11 owner, 11/11 independiente; sobrecarrera declarada). La nueva lección nativa se detuvo en T1: Gemma4 produjo una explicación de binomios distintos aunque la fuente de los cuadrados estaba presente. Sin ACK/T2/Tutor/reapertura. Próximo paso: diagnóstico read-only del límite final; no hay reparación admitida. Q2 no está verde.",
+  "next_task_id": "Q2-HELP-PERMISSION",
   "outcomes": [
     {
       "id": "R0",
@@ -599,22 +599,22 @@
         "t3-frozen-native-provider",
         "t3-frozen-native-review"
       ],
-      "blocker": "Faltan dos hechos visibles en Tutor y corregir la entrega anticipada del resultado.",
+      "blocker": "Falta nueva lección de candidata corregida: cierreT7 y permiso de salida aún no aceptados.",
       "next_action": "Completar cierre T7 y etiqueta de seguimiento; nueva lección real con las mismas necesidades y reinicio.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
         "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
         "area": "Producto completo",
-        "cause_status": "Dos fallos actuales comprobados",
-        "symptom": "T3 corrigió el signo y la sesión reabrió correctamente. Tutor muestra dos de cuatro hechos; T4 anticipa el resultado final.",
-        "cause": "El informe omite los resultados algebraicos ya verificados. La ayuda también anticipó el resultado antes de que el alumno lo propusiera.",
-        "change": "Primero conservar los resultados comprobados en Tutor. Después corregir el permiso de entrega de ayuda, en una comparación separada.",
+        "cause_status": "Bloqueo actual localizado en T7",
+        "symptom": "T3 correcto; Tutor cuatro hechos y reapertura verificados. El cierre aún atribuye pasos no mostrados y puede ocultar B.",
+        "cause": "Ausencia de nueva petición y permiso de opción certificada no se conservan correctamente hasta la respuesta.",
+        "change": "Permiso desde fuente/opción certificada en Q2-SOURCE-PERMISSION; resto preservado.",
         "check": "Ayuda correcta y pertinente, cuatro hechos visibles con sus límites, cierre y reapertura conservados.",
-        "next": "Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION.",
+        "next": "Después de revisión, nueva lección original de siete etapas y Tutor/reinicio.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": "Faltan dos hechos visibles en Tutor y corregir la entrega anticipada del resultado."
+        "blocker": "Falta nueva lección de candidata corregida: cierreT7 y permiso de salida aún no aceptados."
       },
       "factory_task_id": "R4-Q2-TUTOR-CHECK-NATIVE-JOURNEY",
       "packet": "data/development-factory/packets/sdd-q2-tutor-check-native-journey.json",
@@ -827,21 +827,21 @@
         "normal-native-current",
         "normal-native-restart-review"
       ],
-      "blocker": "Falta la lección completada; la reapertura actual duplica apoyo.",
+      "blocker": "Informe actual de sesión conservada verificado; falta comprobar la nueva sesión en candidata corregida.",
       "next_action": "Conservar cuatro hechos ya verificados; comprobar mismos hechos, ayuda y pendientes en nueva sesión completa.",
       "completion_basis": null,
       "human": {
         "title": "Mostrar lo ocurrido con honestidad en Tutor",
         "outcome": "Separar lo que hizo el alumno, la ayuda recibida, el resultado correcto y las dudas pendientes.",
         "area": "Motor · Tutor",
-        "cause_status": "Prueba completa pendiente",
-        "symptom": "El resultado correcto no basta para describir qué aprendió o qué ayuda recibió el alumno.",
-        "cause": "Se debe comprobar cada afirmación del informe contra la sesión real.",
-        "change": "Inspeccionar las cuatro entradas visibles de progreso, sus turnos y el apoyo recibido.",
+        "cause_status": "Cuatro hechos reales verificados; próxima sesión pendiente",
+        "symptom": "La sesión conservada muestra cuatro hechos, apoyos y métodos no evaluados.",
+        "cause": "No hay fallo actual demostrado de este informe; un nuevo cambio exige comprobar la nueva sesión.",
+        "change": "Conservar pruebaef20/d83 y verificar solo nueva sesión después del cierre corregido.",
         "check": "Separar resultado, razonamiento observado, ayuda y dudas abiertas; sin dominio ni causalidad inventados.",
         "next": "Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio.",
         "owner": "Sol",
-        "blocker": "Falta la lección completada; la reapertura actual duplica apoyo."
+        "blocker": "Informe actual de sesión conservada verificado; falta comprobar la nueva sesión en candidata corregida."
       }
     },
     {
@@ -884,11 +884,19 @@
         {
           "id": "reopen-exact",
           "check": "Original result/completion turn, time, source, question/help identities and all semantic export fields remain equal; only existing volatile exclusions.",
-          "status": "FAIL",
+          "status": "UNVERIFIED",
           "evidence": [
-            "normal-native-current",
-            "normal-native-restart-review"
-          ]
+            "q2-support-native-result",
+            "q2-support-native-review"
+          ],
+          "retained_prior_failure": {
+            "evidence": [
+              "normal-native-current",
+              "normal-native-restart-review"
+            ],
+            "status": "FAIL"
+          },
+          "current_scope": "Prior runtime reopen verified; new in-progress candidate requires its actual session."
         }
       ],
       "evidence": [
@@ -897,21 +905,30 @@
         "normal-native-current",
         "normal-native-restart-review"
       ],
-      "blocker": "Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan.",
+      "blocker": "Reinicio actual0diferencias verificado; falta la nueva sesión tras corregir T7.",
       "next_action": "Conservar reapertura actual; repetir sobre la nueva sesión después de T7 sin perder turno/fecha/ayuda.",
       "completion_basis": null,
       "human": {
         "title": "Guardar, reiniciar y reabrir la lección real",
         "outcome": "Conservar conversación, resultado, turno, fecha y evidencia sin cambios de significado.",
         "area": "Motor · persistencia",
-        "cause_status": "Reapertura real parcial: un fallo demostrado",
-        "symptom": "La sesión parcial conserva evidencia central; la lección completa aún no tiene prueba de reapertura fiel.",
-        "cause": "La restauración añade ayuda derivada como si fuese legado; no es pérdida de la conversación.",
-        "change": "Guardar la lección real completada, reiniciar el servicio y reabrirla.",
+        "cause_status": "Reinicio real aceptado; nueva candidata pendiente",
+        "symptom": "La última reapertura conserva turno7, fecha original, cuatro hechos y apoyos.",
+        "cause": "La duplicación antigua de apoyo ya fue reparada; no es el bloqueo actual.",
+        "change": "Conservar reaperturaef20/d83; nueva sesión después de la corrección de cierre.",
         "check": "Mismos resultados, evidencias, apoyos y fechas/turnos originales; cero cambios de significado.",
         "next": "Preservar el estado canónico actual; volver a probar después de completar la lección.",
         "owner": "Sol",
-        "blocker": "Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan."
+        "blocker": "Reinicio actual0diferencias verificado; falta la nueva sesión tras corregir T7."
+      },
+      "current_scope_evidence": {
+        "accepted_runtime": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
+        "semantic_differences": 0,
+        "evidence": [
+          "q2-support-native-result",
+          "q2-support-native-review"
+        ],
+        "new_candidate": "UNVERIFIED after in-progress interpretation/source-permission change"
       }
     },
     {
@@ -2484,11 +2501,11 @@
         "outcome": "La ayuda responde a esa pregunta y Tutor conserva la misma duda y su turno.",
         "area": "Motor · interpretación → enseñanza → evidencia",
         "cause_status": "Fuente conservada; corrección completa sin verificar",
-        "symptom": "T3 pide revisar un signo y recibe una instrucción repetida.",
+        "symptom": "La fuente inicial tuvo fallos; T3 actual ya recibe ayuda y conserva su pregunta.",
         "cause": "Las señales actuales reconocen palabras de pregunta, pero no representan quién pregunta ni si lo pregunta ahora.",
         "change": "Interpretación y respuesta juntas en la primera inferencia existente; registro/proyección usan esa misma interpretación.",
         "check": "Preguntas propias reciben ayuda; citas, futuros e hipótesis no se convierten en dudas actuales. Sin crédito matemático del modelo.",
-        "next": "Fuente parcial conservada; estrategia cerrada. T3 real ya conserva la pregunta, pero falla matemáticas. Consumidores pendientes se comprueban en el nuevo recorrido tras Q2-TEACH-FACTS.",
+        "next": "Mecánica parcial conservada. T3 actual ya pasa; nuevos consumidores y cierre se verifican en Q2-SOURCE-PERMISSION y la próxima lección.",
         "owner": "Luna",
         "blocker": "Packet completo sin verificar. No otro parche de esta estrategia."
       },
@@ -2580,7 +2597,7 @@
         "t3-actual-capture",
         "t3-actual-review"
       ],
-      "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+      "blocker": "Fallo histórico +12x conservado; T3 actual−12x verificado. No repetir esa reparación.",
       "next_action": "Conservar fallo de candidata anterior. T3 actual ya pasa en6117 y f084; próximos defectosT4/T7, no repetir T3como reparación.",
       "completion_basis": null,
       "human": {
@@ -2588,7 +2605,7 @@
         "outcome": "El alumno obtiene explicación útil del signo y Tutor conserva su duda y el apoyo.",
         "area": "Student → Tutor → guardar/reabrir",
         "cause_status": "Fallo histórico; T3 actual correcto verificado",
-        "symptom": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
+        "symptom": "Histórico: candidata anterior afirmó +12x. La sesión real posterior enseña −12x correctamente.",
         "cause": "La pregunta llegó correctamente; el modelo inventó el signo y el guard aceptó esa afirmación local.",
         "change": "Probar exactacorrección congelada con lección original, no modificar código.",
         "check": "Ayuda útil sobre signos, mismo origen y apoyo en Tutor; continuar y reabrir solo con resultados reales favorables.",
@@ -3085,7 +3102,7 @@
       "reviewer": "GPT-6.1 Sol independent reviewer",
       "depends_on": [
         "Q2-FINAL-DISCLOSURE",
-        "Q2-NO-INQUIRY",
+        "Q2-SOURCE-PERMISSION",
         "Q2-SUPPORT-LABEL"
       ],
       "status": "WAITING",
@@ -3122,8 +3139,8 @@
         "t3-frozen-native-journey",
         "t3-frozen-native-review"
       ],
-      "blocker": null,
-      "next_action": "Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real.",
+      "blocker": "La primera respuesta nativa fue matemáticamente fuera de la ruta del cuadernillo; el reviewer no atribuyó el desvío a una rama concreta del guard. Tutor/reapertura no ejecutados.",
+      "next_action": "Esperar el packet admitido para un diagnóstico read-only del límite final con la respuesta T1; no editar código antes de esa admisión.",
       "completion_basis": null,
       "human": {
         "title": "Dar ayuda sin anticipar el resultado ni inventar aprendizaje",
@@ -3134,9 +3151,9 @@
         "cause": "La comprobación de divulgación omite resultados completos de una variable; el cartucho sí contiene la matemática correcta.",
         "change": "Evaluar el resultado completo declarado por el cartucho; preservar ayudas parciales y trabajo ya propuesto.",
         "check": "Source mathematics is only delivered within existing help/disclosure permission; no unsubmitted full answer, no deriving mastery/steps from correctresult. Preserve usefulbookletguidance.",
-        "next": "Revisión del cambio acotado, controles y respuesta útil de T4 antes de otra lección real.",
+        "next": "Esperar el packet admitido para un diagnóstico read-only del límite final con la respuesta T1; no editar código antes de esa admisión.",
         "owner": "Luna",
-        "blocker": "Al finalizar, se atribuyen pasos no observados y se oculta la opción verificada."
+        "blocker": "La primera respuesta nativa fue matemáticamente fuera de la ruta del cuadernillo; el reviewer no atribuyó el desvío a una rama concreta del guard. Tutor/reapertura no ejecutados."
       }
     },
     {
@@ -3866,10 +3883,10 @@
       "outcomes": [
         "R4"
       ],
-      "owner": "Luna implementation owner; Sol integration owner",
+      "owner": "Sol engineering owner; GPT-6.1 Sol independent diagnosis",
       "reviewer": "GPT-6.1 Sol independent reviewer",
       "depends_on": [],
-      "status": "ACTIVE",
+      "status": "VERIFIED",
       "factory_task_id": "R4-Q2-SOURCE-DISCLOSURE-AUTHORITY-DECISION",
       "packet": "data/development-factory/packets/sdd-q2-source-disclosure-authority-decision.json",
       "strategy_id": "source-owned-certificate-decision",
@@ -3885,14 +3902,25 @@
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
-        "used_runs": []
+        "used_runs": [
+          {
+            "elapsed_ms": 342920,
+            "provider_calls": 0,
+            "source_edits": 0,
+            "cost_usd": 0,
+            "scope": "Read-only stronger admission; not product progress"
+          }
+        ]
       },
       "acceptance": [
         {
           "id": "source-authority-decision",
           "check": "Identify the exact semantic loss and distinguish valid provisional discourse foundation from failed mathematical disclosure authority. No source/model/native acceptance from diagnosis. Definite ADMIT/REJECT for minimal source-generated candidate authorization bound to existing canonical role/choice/source certificate, independently of graph/mastery/reporting labels; no new phrase variants, canned answer, parser/controller/schema or revived exception-loop repair. Preserve two underlying failed consumer repairs across names, exact frozen/source failure evidence and working runtime. Specify unchanged-source, held-out, stale/unknown, actual final emission and native stopping checks before any new source admission.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "q2-source-candidate-disclosure-authority-admission",
+            "q2-no-current-inquiry-output-authority-escalation"
+          ]
         }
       ],
       "evidence": [
@@ -3902,11 +3930,12 @@
         "q2-no-current-inquiry-independent-redaction-controls-result",
         "q2-no-current-inquiry-output-authority-escalation",
         "q2-no-current-inquiry-rejected-frozen-source-index",
-        "q2-no-current-inquiry-verifier-failure-classification"
+        "q2-no-current-inquiry-verifier-failure-classification",
+        "q2-source-candidate-disclosure-authority-admission"
       ],
-      "blocker": "Las dos reparaciones de consumo fallaron; hace falta decisión verificable sobre autoridad de fuente/opción, sin etiquetas de informe.",
-      "next_action": "Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación.",
-      "completion_basis": null,
+      "blocker": null,
+      "next_action": "Ejecutar solo el alcance mínimo admitido en Q2-SOURCE-PERMISSION.",
+      "completion_basis": "Strong reviewer exactc8d7a3e1 ADMIT distinct minimalsource approach; no product pass.",
       "causal_task_record": {
         "release_requirement": "R4: respuesta matemática certificada visible, con evidencia veraz",
         "observed_failure": "Seis variantes pierden la opción certificada: permiso basado en etiqueta, no en identidad de fuente/opción.",
@@ -3938,6 +3967,320 @@
         "prior_strategy_state": "CLOSED_AFTER_TWO_FAILURES",
         "read_only": true,
         "no_source_admission": true
+      }
+    },
+    {
+      "id": "Q2-SOURCE-PERMISSION",
+      "title": "Mostrar solo la respuesta que la fuente y la prueba autorizan",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-DISCLOSURE-DECISION",
+        "Q2-FINAL-DISCLOSURE",
+        "Q2-CANONICAL-FACTS"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-SOURCE-CANDIDATE-DISCLOSURE-AUTHORITY",
+      "packet": "data/development-factory/packets/sdd-q2-source-candidate-disclosure-authority.json",
+      "strategy_id": "source-origin-candidate-typed-certificate",
+      "resources": {
+        "required": [
+          "Luna: un mecanismo nuevo en redactor; cuatro archivos provisionales idénticos; reviewerGPT-6.1 Sol"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 10,
+          "max_elapsed_ms": 1500000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 1834623,
+            "provider_calls": 6,
+            "mock_calls": 6,
+            "real_model_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "independent_api_passed": 27,
+            "independent_api_required": 28,
+            "http_adjudicated_passed": 13,
+            "resource_limit_exceeded_ms": 334623,
+            "scope": "Fullpacketfailed; partialtypedsource17/17 preserved; totalfinalization30m34exceeds25mcap"
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "truthful-current-close",
+          "check": "Retained actualnormalT7 current supported P+B and explicit closure uses existing cartridgecompletion_explanation, verifying onlyresult/choice and preservingunassessedsteps; no unearnedall-workpraise, Bnotredacted.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "fresh-question-retained",
+          "check": "Mixed correctresult+newcurrentmethod/why question retains currentquestion/inference/assistanceownership; existingcompletionreceiptnevercertifiesmethodmastery.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "certified-result-redaction",
+          "check": "Existing redactionprotectsonly certifiable exact acceptedresult/choicephrasesequivalence; unsubmitted/inconsistent/unsupportedwholefields stillnotprivileged; partialsourcehelp/T3 remainvalid; differentgivenssamecontract transfer.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "actual-consumer-transfer",
+          "check": "Independent review on frozenexactsource plus controlledoriginal7turnHTTP confirms truthfulusefulclose, completion7/date andsupport/graphunchanged. WholeQ2native still separate.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "none-no-credit",
+          "check": "Ausencia de nueva petición no crea pregunta, resolución, ayuda ni crédito; apoyos realmente emitidos conservan fuente/turno.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "none-old-uncertainty",
+          "check": "No elimina dudas, incertidumbre ni pendientes antiguos; entradas inválidas no se convierten en ausencia de pregunta.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "source-owned-permission",
+          "check": "Source-generated candidate provenance plus exact canonical role/choice/source/proof authorizes disclosure independent of graph/report labels; no added answer variants or generic exemption.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "q2-source-candidate-disclosure-authority-admission",
+        "q2-no-current-inquiry-output-authority-escalation"
+      ],
+      "blocker": "Permiso17/17 y cierreinglés13/13 pasan; emisor10/11: fuentevalidadaENcuandorespondeFR.",
+      "next_action": "Conservar el rechazo histórico de este paquete. La corrección de locale se aceptó por separado; el paso actual es diagnosticar read-only el fallo nativo T1.",
+      "completion_basis": null,
+      "causal_task_record": {
+        "release_requirement": "R4: matematica certificada visible y cierre/Tutor veraces",
+        "observed_failure": "B queda certificada pero el consumidor la borra al autorizar por etiqueta del informe.",
+        "hypothesis": "Conservar origen de candidatos de divulgación y autorizarlos con role/choice_id/source/proof permite mostrar exactamente lo certificado sin atribuir método ni dominio.",
+        "owning_code_path": "leakage-redaction existing source-candidate producer → canonical acceptedAlgebraicResultFacts → final emission",
+        "bounded_scope": "Redactor único mecanismo nuevo; cuatro archivos semánticos exactos provisionales; otros dueños/modelo/cartucho intactos.",
+        "stopping_check": "6fallos originales +held-out/locale/unknown/stale y7turnosHTTP; review fuerte; luegoStudent/Tutor/reinicio real.",
+        "resource_limit": "Un intento25min; freeze15+review10; máximo10mocks,0real/externalUSD0"
+      },
+      "human": {
+        "title": "Conservar B porque está probada, sin inventar aprendizaje",
+        "outcome": "Al terminar, resultado y opción visibles; la ayuda y los pasos no evaluados siguen separados.",
+        "area": "Motor · permiso basado en cartucho y certificado",
+        "cause_status": "Avance parcial verificado; identidad de idioma falla",
+        "symptom": "El sistema sabe que B es correcta pero la borra.",
+        "cause": "Una etiqueta de Tutor reemplazó la identidad de opción y fuente.",
+        "change": "El generador de divulgación conserva su origen; el certificado de esa misma opción autoriza mostrarla.",
+        "check": "Con prueba exacta conserva B/D/idioma; sin prueba o con fuente cambiada no permite la respuesta.",
+        "next": "Conservar el rechazo histórico de este paquete. La corrección de locale se aceptó por separado; el paso actual es diagnosticar read-only el fallo nativo T1.",
+        "owner": "Luna implementa; Sol integra; GPT-6.1 Sol revisa",
+        "blocker": "Permiso17/17 y cierreinglés13/13 pasan; emisor10/11: fuentevalidadaENcuandorespondeFR."
+      },
+      "attempt_id": "f92d43b8-d622-4e9a-96a2-ae6b7a2e50e2",
+      "started_at": "2026-10-03T08:50:15.387Z",
+      "deadline": "2026-10-03T09:15:15.387Z",
+      "repair_context": {
+        "same_issue_prior_failed_repairs": 2,
+        "prior_strategy": "q2-terminal-consumer-display-permission",
+        "prior_strategy_state": "CLOSED_AFTER_TWO_FAILURES",
+        "no_counter_reset": true,
+        "new_strategy": "source-origin-candidate-typed-certificate",
+        "technical_distinction": "The failed strategies guessed no-question from classifier flags or reconstructed disclosure from report labels. This admission keeps semantic inference and assigns permission to the origin-bearing source candidates matched with canonical typed fact identity. If implemented merely as an extra string exception around the old label loop, it fails the design before testing.",
+        "maximum_attempts": 1
+      }
+    },
+    {
+      "id": "Q2-LIVE-LOCALE",
+      "title": "Validar la misma fuente que se muestra al alumno",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner; Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-DISCLOSURE-DECISION"
+      ],
+      "status": "VERIFIED",
+      "factory_task_id": "R4-Q2-LIVE-FACT-LOCALE-PROPAGATION",
+      "packet": "data/development-factory/packets/sdd-q2-live-fact-locale-propagation.json",
+      "strategy_id": "active-request-locale-proof-propagation",
+      "resources": {
+        "required": [
+          "Luna: helper y dos llamadas existentes; revisorGPT-6.1 Sol"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 300000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 831335,
+            "resource_limit_ms": 300000,
+            "resource_limit_exceeded_ms": 531335,
+            "provider_calls": 0,
+            "mock_calls": 0,
+            "external_calls": 0,
+            "cost_usd": 0,
+            "owner_controls": "11/11",
+            "independent_controls": "11/11",
+            "scope": "Corrección acotada de transferencia del locale y controles del emisor. Sobrepasó el límite de tiempo; aceptada solo en su alcance. Lección nativa sigue pendiente."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "active-locale-authority",
+          "check": "Repeat exact prior failed unknown-whole-fr-display-no-certification case: active French unsupported complete display yields no certificate and no accepted authorized garbled closure. Complete supported English and French fields with current exact proof pass actual final preparation; held-out variable/option/reordered result retain the source-generated choice phrase. English unsupported whole display, missing/tampered/stale proof, changed source, wrong current message and rejected emission remain fail-closed with no session/provenance mutation. Use the same existing producer for whole input/output/display validation; no fragment extraction, display ignoring or math-UNKNOWN credit. Other four semantic files and source-candidate redactor remain at their exact previously reviewed bytes. Numeric authority, prior pending/uncertainty and original turn/date semantics remain unchanged. Original retained English HTTP consumer remains explicitly reused only on source reasoning unaffected by locale propagation; do not report a fresh HTTP run or French whole-lifecycle execution that did not occur. If actual no-current/no-certificate consumer emits a false certified finish, stop; do not broaden to source/math/closure redesign under this admission.",
+          "status": "PASS",
+          "evidence": [
+            "q2-live-locale-owner-controls",
+            "q2-live-locale-independent-emitter",
+            "q2-live-locale-independent-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-live-fact-locale-propagation-admission",
+        "q2-live-locale-owner-controls",
+        "q2-live-locale-independent-emitter",
+        "q2-live-locale-independent-review"
+      ],
+      "blocker": null,
+      "next_action": "La transferencia de locale fue aceptada. La nueva lección se detuvo en T1; sigue un diagnóstico read-only, no otra corrección.",
+      "completion_basis": "Revisión independiente1940b79a aceptada; owner11/11 e independiente11/11. Un cambio exacto de locale en helper y dos llamadas. El cierre fue 831335 ms frente al límite300000 (sobrecarrera531335 ms, declarada). No demuestra la lección nativa ni Q2 completo.",
+      "causal_task_record": {
+        "release_requirement": "R4 y localeend-to-end: mismacertidumbre enrespuesta yfuente",
+        "observed_failure": "FRsourceunknown conENvalid recibe authorizedresultclose.",
+        "hypothesis": "Trasladar idiomareal alecturadehechos hace fallarcerrado fuenteunknown sin alterar matemáticas/enseñanza/relato.",
+        "owning_code_path": "session-orchestrator.liveCurrentAlgebraicProofView and2callers",
+        "bounded_scope": "Una función y dos llamadas; otros4archivos exactos",
+        "stopping_check": "FalloFRunknown y11emisor/ENFRheldout/stale/source/rejected; revisiónindependiente",
+        "resource_limit": "5mininclreview,0calls"
+      },
+      "human": {
+        "title": "Usar la misma fuente para comprobar y responder",
+        "outcome": "Una fuente sin validar no puede aparecer como respuesta verificada.",
+        "area": "Motor · fuente e idioma",
+        "cause_status": "Aceptada en alcance acotado; tiempo excedido declarado",
+        "symptom": "Se valida inglés mientras se emite francés.",
+        "cause": "Una llamada omite el idioma ya resuelto y toma el idioma por defecto.",
+        "change": "Conservar el locale activo al consultar el certificado en el helper y sus dos llamadas.",
+        "check": "Owner11/11 e independiente11/11; fuente EN/FR validada con el locale usado.",
+        "next": "La lección nativa falló T1. Esperar diagnóstico read-only antes de admitir cualquier edición.",
+        "owner": "Luna; revisiónGPT-6.1 Sol",
+        "blocker": null
+      },
+      "attempt_id": "38468143-6e4f-4fb8-b5d6-f88b4881c527",
+      "started_at": "2026-10-03T09:20:58.257Z",
+      "deadline": "2026-10-03T09:25:58.257Z",
+      "repair_context": {
+        "new_causal_boundary": "Existing request locale lost in live source certificate read",
+        "closed_prior_two_consumer_repairs": true,
+        "source_candidate_full_packet": "FAILED partial17/17permission retained",
+        "max_attempts": 1
+      }
+    },
+    {
+      "id": "Q2-SOURCE-NATIVE",
+      "title": "Completar la lección Q2 y verificar Tutor y reapertura",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Sol integration owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-LIVE-LOCALE",
+        "Q2-FINAL-DISCLOSURE",
+        "Q2-LABEL-REOPEN"
+      ],
+      "status": "FAILED",
+      "factory_task_id": "R4-Q2-SOURCE-PERMISSION-NATIVE-JOURNEY",
+      "attempt_id": "c585ff6c-f5bf-43d8-b96c-9a43a60d5c13",
+      "packet": "data/development-factory/packets/sdd-q2-source-permission-native-journey.json",
+      "strategy_id": "reviewed-source-permission-native-seven-stage",
+      "resources": {
+        "required": [
+          "Final Gemma4 runtime and frozen source",
+          "Original seven Student turns, authenticated Tutor, save/restart/reopen",
+          "Independent review"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 14,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": [
+          {
+            "elapsed_ms": 716018,
+            "limit_ms": 1200000,
+            "provider_calls": 1,
+            "total_tokens": 2467,
+            "prompt_tokens": 2333,
+            "completion_tokens": 134,
+            "response_latency_ms": 23803.4566,
+            "cost_usd": 0,
+            "external_calls": 0,
+            "retries": 0,
+            "output_truncated": false,
+            "input_truncation": "unknown",
+            "stopped_at": "T1; no ACK/T2/Tutor/restart/reopen",
+            "scope": "Respuesta real Gemma4 no sigue la operación del cuadernillo; fuente correcta presente. Revisión independiente confirma primer desvío en el borrador del modelo; no se atribuye fallo a un guard concreto."
+          }
+        ]
+      },
+      "acceptance": [
+        {
+          "id": "native-seven-stage-and-reopen",
+          "check": "Completar las siete necesidades originales con ayuda correcta y útil; confirmar solo cuando corresponda; mostrar Tutor fiel; guardar, reiniciar servidor propio y reabrir la misma sesión con evidencia y cronología conservadas. Detener ante ayuda crítica incorrecta o no útil. Riesgo T6 abierto.",
+          "status": "FAIL",
+          "evidence": [
+            "q2-source-permission-native-result",
+            "q2-source-permission-native-review"
+          ]
+        }
+      ],
+      "evidence": [
+        "q2-live-locale-independent-review",
+        "q2-live-locale-owner-controls",
+        "q2-source-permission-native-result",
+        "q2-source-permission-native-sdk-capture",
+        "q2-source-permission-native-review"
+      ],
+      "blocker": "T1 falló: la respuesta real del modelo sustituyó los cuadrados por el producto no cuadrado de dos binomios distintos, aunque la expresión y la ruta correcta del cartucho estaban en la solicitud. Tutor y reapertura no se ejecutaron.",
+      "next_action": "Conservar el fallo; preparar solo un diagnóstico read-only del límite de aceptación final con esta respuesta exacta. No hay reparación de código admitida.",
+      "completion_basis": null,
+      "started_at": "2026-10-03T09:35:52.091Z",
+      "runtime_sha256": "7866e5d81ed58086312f258e768d1db1ec69135af945c0817879e4fe77aaa427",
+      "human": {
+        "title": "Comprobar la lección completa en el producto real",
+        "outcome": "El alumno recibe ayuda útil en sus siete pasos; Tutor y la sesión reabierta conservan lo ocurrido.",
+        "area": "Producto · Student, Tutor y persistencia",
+        "cause_status": "Falló en T1; causa inicial observada en la respuesta del modelo, sin atribución a un guard individual.",
+        "symptom": "El alumno preguntó cómo expandir dos cuadrados; la respuesta distribuyó dos binomios distintos sin explicar cada cuadrado como producto repetido.",
+        "cause": "La fuente correcta estaba en el contexto; la respuesta del modelo cambió el objeto matemático de la pregunta.",
+        "change": "No hay cambio de código admitido. Diagnosticar read-only el límite de aceptación con el borrador exacto antes de proponer otra reparación.",
+        "check": "Se conserva el fallo crítico T1. Sin ACK, turno2, Tutor, guardado o reapertura.",
+        "next": "Diagnóstico read-only del límite de aceptación final; conservar estrategias cerradas y no modificar prompt/código.",
+        "owner": "Sol integration owner; GPT-6.1 Sol reviewer",
+        "blocker": "T1 falló: la respuesta real del modelo sustituyó los cuadrados por el producto no cuadrado de dos binomios distintos, aunque la expresión y la ruta correcta del cartucho estaban en la solicitud. Tutor y reapertura no se ejecutaron."
       }
     }
   ],
@@ -9875,20 +10218,104 @@
       "sha256": "774a114c4f904e0828dba80a0172d0b5b1fbf4b5fa42a5dbea98b8d520a5ebcc",
       "classification": "current_retained_failed_strategy_and_escalation",
       "use": "Rechazo exacto y restauración; diagnóstico no es producto completo."
+    },
+    {
+      "id": "q2-source-candidate-disclosure-authority-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-candidate-disclosure-authority-admission.json",
+      "sha256": "c8d7a3e1c9d7c8c5f34069a19f5a96f1d76d57435a1c7e5a22314c6ddfcf608e",
+      "classification": "current_scoped_strong_engineering_admission",
+      "use": "Different typed source-owned approach admitted; not source/native/product acceptance."
+    },
+    {
+      "id": "q2-source-candidate-independent-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-candidate-independent-review.json",
+      "sha256": "7e9a01f6ce79021c8a256e61212570a8a1ddea6b6bb56c72bd7ab11ab002a679",
+      "classification": "current_partial_source_and_evaluator_review",
+      "use": "Fuente/cierreinglésparcialverificados; todoelpaqueteREJECTporidentidaddeidioma; native pendiente."
+    },
+    {
+      "id": "q2-source-candidate-independent-http-adjudication",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-candidate-independent-http-adjudication.json",
+      "sha256": "079d3be390e3ac015f7715fc4e14bf313b3d6cda54b2c2dc600048832fbc46e6",
+      "classification": "current_partial_source_and_evaluator_review",
+      "use": "Fuente/cierreinglésparcialverificados; todoelpaqueteREJECTporidentidaddeidioma; native pendiente."
+    },
+    {
+      "id": "q2-source-candidate-independent-evaluator-diagnosis",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-candidate-independent-evaluator-diagnosis.json",
+      "sha256": "84e3518be5a8a023b756e25005dabd748bd2f0411ab96b9503bfbd69cb323867",
+      "classification": "current_partial_source_and_evaluator_review",
+      "use": "Fuente/cierreinglésparcialverificados; todoelpaqueteREJECTporidentidaddeidioma; native pendiente."
+    },
+    {
+      "id": "q2-live-fact-locale-propagation-admission",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-live-fact-locale-propagation-admission.json",
+      "sha256": "49a6e22db92527533b9c2b8792fcbbfae770766eca64e09212d8dc37bc3110bf",
+      "classification": "current_partial_source_and_evaluator_review",
+      "use": "Fuente/cierreinglésparcialverificados; todoelpaqueteREJECTporidentidaddeidioma; native pendiente."
+    },
+    {
+      "id": "q2-live-locale-owner-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-live-fact-locale-propagation-owner-controls-result.json",
+      "sha256": "b3904bfd031e92bd647857238345ff1ced9172d37364d2939fd74e686b837f4d",
+      "classification": "accepted_scoped_source_emitter_verification",
+      "use": "Controles propios 11/11; ejecución limitada al permiso/emisor, no a enseñanza nativa."
+    },
+    {
+      "id": "q2-live-locale-independent-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-live-fact-locale-independent-review.json",
+      "sha256": "1940b79a97ee612e72ec5612bf25a7698e13a1b3add1e812407db9009bd20cbc",
+      "classification": "accepted_scoped_source_emitter_review",
+      "use": "Revisión independiente acepta la transferencia del idioma, 11/11; viaje nativo aún pendiente."
+    },
+    {
+      "id": "q2-live-locale-independent-emitter",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-live-fact-locale-independent-emitter-controls-result.json",
+      "sha256": "de8c52c5b5a8d01c65de1d5d65a6fd3d78887ba1de76873464e6056f9bcda316",
+      "classification": "accepted_scoped_source_emitter_verification",
+      "use": "Emisor independiente 11/11; no prueba el recorrido HTTP/Tutor/reapertura."
+    },
+    {
+      "id": "q2-source-permission-native-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-permission-native-journey-result.json",
+      "sha256": "dd0b572ad103ee1a6a1c7823ff63669e9929daedf7bef48b1caf4816eb213bc1",
+      "classification": "current_native_failure_observation",
+      "use": "Lección nativa real detenida tras T1 crítico; contiene la respuesta y el estado observado, no acredita Tutor/reapertura."
+    },
+    {
+      "id": "q2-source-permission-native-sdk-capture",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-permission-native-sdk-capture.json",
+      "sha256": "4a518bc3c04c5d11e6c97902d3bf27e9213d47f1ad6f523c650ccd7c226ddc0e",
+      "classification": "sanitized_native_provider_capture",
+      "use": "Solicitud/respuesta reales y uso; credenciales omitidas. La fuente estaba disponible; la respuesta original ya diverge."
+    },
+    {
+      "id": "q2-source-permission-native-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-source-permission-native-independent-review.json",
+      "sha256": "247ad31c1b01ab3fbbdfc769c9cd753ea647c09b164eb3e12f4013a23e4f36eb",
+      "classification": "independent_native_failure_review",
+      "use": "Revisión independiente confirma el fallo crítico T1 y delimita el primer desvío en la respuesta del modelo."
+    },
+    {
+      "id": "q2-source-permission-native-packet",
+      "path": "data/development-factory/packets/sdd-q2-source-permission-native-journey.json",
+      "sha256": "0a48d13eba54503af789723b80c189f154790851d1c33f6b45ab71045edd6f71",
+      "classification": "admitted_native_task_packet",
+      "use": "Especificación de la lección nativa; no es evidencia de ejecución exitosa."
     }
   ],
   "ledger_anchor": {
-    "event_count": 533,
-    "last_event_sha256": "8eb7f509bddc21b9ebd2be66fca7756601a8c313a58f1280e659584c6b66c8f2",
-    "last_event_at": "2026-10-03T08:44:24.254Z"
+    "event_count": 551,
+    "last_event_sha256": "6b5cf976763346e4241f25920435d1267ccf0e01829bc203ce5a69b6b98463ce",
+    "last_event_at": "2026-10-03T09:47:48.551Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
-      "problem": "Cierre T7 necesita significado sin nueva pregunta y permiso de respuesta desde identidad certificada; dos reparaciones rechazadas, no tercera excepción de frases.",
-      "next_action": "Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación.",
-      "description": "T3, Tutor/cuatro hechos, etiquetas y reinicio aceptados; T4 consumidor controlado aceptado. Falta nueva lección completa real."
+      "problem": "La lección nativa falló en T1: el borrador real del modelo cambió los dos cuadrados por el producto de binomios distintos. Tutor/reapertura no se ejecutaron; la atribución a un guard específico sigue sin demostrarse.",
+      "next_action": "Diagnóstico read-only del límite de aceptación final con el borrador exacto; no editar fuente hasta una nueva admisión.",
+      "description": "T3, cuatro hechos Tutor y reapertura de la sesión anterior se conservan. Esta nueva lección no avanzó más allá de T1 y no da evidencia de la calidad de T6/Tutor/reinicio."
     },
     {
       "id": "B-HUMAN",
@@ -9906,16 +10333,17 @@
   "resources": {
     "budget": "Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.",
     "account_snapshot": {
-      "observed_at": "2026-10-03T08:33:30Z",
-      "used_percent": 21,
-      "remaining_percent": 79,
+      "observed_at": "2026-10-03T09:53:39Z",
+      "used_percent": 23,
+      "remaining_percent": 77,
       "window_minutes": 10080,
       "ordinary_usage_allowed": true,
       "credit_balance": 0,
       "reset_credits": 0,
-      "attribution": "Shared account allowance, not project tokens/spend. No renewal or additional credits."
+      "attribution": "Shared account allowance, not project spend or engineering tokens. No added credits or reset credits.",
+      "has_credits": false
     },
-    "measured": "Última lección real:7llamadas/15780tokens; T3 correcto. Tutor4hechos y reapertura0diferencias; nueva corrección T4:11mocks/0llamadas reales/$0. Ingeniería desconocida.",
+    "measured": "Locale: 11/11 owner +11/11 independiente;831335ms frente a300000ms, sobrecarrera531335ms;0 llamadas/modelos/externas y costo cero. Nuevo intento nativo: detenido en T1 tras1 llamada Gemma4,2333+134=2467 tokens,23.803s;0 externas/reintentos, salida no truncada, truncación de entrada desconocida, costo cero. Sin ACK/T2/Tutor/reinicio.",
     "unknowns": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
   },
   "resource_runs": [
@@ -10173,8 +10601,8 @@
     {
       "metric": "Actual Q2 lesson closure",
       "baseline": "Retained personas failed",
-      "current": "Lección real completa en turno7; T3 correcto. Paquete falla por T4/T7; Tutor cuatro hechos y reinicio ya verificados.",
-      "noise_and_limits": "Cambios posteriores de T4 probados con conversación retenida en HTTP controlado; falta nueva lección real completa."
+      "current": "Nueva lección real falló en T1 por desviación del modelo respecto a la ruta de cuadrados; no hubo ACK/T2 ni Tutor/reapertura. Evidencia previa T3/four facts/reopen preservada.",
+      "noise_and_limits": "Una llamada real; no es una medida de variabilidad. Fuente correcta presente; el reviewer no atribuye el fallo a un guard concreto. Q2 no verde."
     },
     {
       "metric": "Grader validity/variance",
@@ -10315,12 +10743,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "T3 correcto, cuatro hechos Tutor, apoyos y turno/fecha tras reinicio conservados; GitHubfafca6c verificado.",
-    "problems": "CambioT7 rechazado54/60,6 pérdidas de opción certificada; cinco archivos restaurados.",
-    "resources": "27min02s de intento;0mocks/modelo/externas/providerUSD; ingeniería desconocida. Cuenta21% usado en08:33.",
-    "performance": "12ownerchecks y54/60independientes; no HTTP ni nueva lección, no green.",
-    "decision": "Dos reparaciones del mismo consumidor cerradas. Preservar foundation y efectuar escalación técnica a autoridad de fuente/opción.",
-    "next_action": "Revisor fuerte admite o rechaza mínimo alcance; solo una decisión técnica distinta permite nueva implementación."
+    "verified_progress": "Transferencia de locale aceptada en alcance: owner11/11 e independiente11/11. T3, cuatro hechos Tutor y reapertura previa siguen conservados.",
+    "problems": "La nueva lección nativa falló críticamente en T1: la respuesta del modelo cambió los cuadrados por el producto de dos binomios distintos con la fuente correcta presente. Sin ACK/T2/Tutor/reapertura; T6 no alcanzado.",
+    "resources": "Locale:831335ms frente al límite300000ms,0 llamadas/costo cero. Native:1 llamada Gemma4,2333+134=2467tokens,23.803s, costo cero,0 externas/reintentos; truncación de entrada desconocida.",
+    "performance": "Native stopped at T1; una respuesta no estima variabilidad. Fuente/revisión/gates siguen en alcance acotado.",
+    "decision": "Conservar el fallo y evitar atribuirlo a un guard concreto sin evidencia. No iniciar reparación de código.",
+    "next_action": "Diagnóstico read-only del límite final de aceptación con la respuesta exacta T1; una nueva edición requiere otra admisión."
   },
   "user_stories": [
     {
@@ -10378,6 +10806,16 @@
           "task_id": "Q2-NO-INQUIRY",
           "criterion_id": "truthful-current-close",
           "observable": "Al terminar, resultado y B verificados; ningún paso no observado se certifica."
+        },
+        {
+          "task_id": "Q2-SOURCE-PERMISSION",
+          "criterion_id": "truthful-current-close",
+          "observable": "Al terminar, resultado y B verificados; ningún paso no observado se certifica."
+        },
+        {
+          "task_id": "Q2-SOURCE-NATIVE",
+          "criterion_id": "native-seven-stage-and-reopen",
+          "observable": "La lección real completa enseña los siete pasos; Tutor, guardado y reapertura conservan el mismo resultado y la cronología."
         }
       ],
       "q2_gates": [
@@ -10425,6 +10863,21 @@
           "task_id": "Q2-DISCLOSURE-DECISION",
           "criterion_id": "source-authority-decision",
           "observable": "Localizar pérdida de identidad certificada y decidir corrección desde los dueños existentes; no prueba enseñanza ni producto."
+        },
+        {
+          "task_id": "Q2-SOURCE-PERMISSION",
+          "criterion_id": "certified-result-redaction",
+          "observable": "El resultado y B ya certificados permanecen visibles; trabajo sin prueba no recibe ese permiso."
+        },
+        {
+          "task_id": "Q2-SOURCE-PERMISSION",
+          "criterion_id": "source-owned-permission",
+          "observable": "Source-generated candidate provenance plus exact canonical role/choice/source/proof authorizes disclosure independent of graph/report labels; no added answer variants or generic exemption."
+        },
+        {
+          "task_id": "Q2-LIVE-LOCALE",
+          "criterion_id": "active-locale-authority",
+          "observable": "Validar la fuente en el idioma realmente usado; fuenteunknown no autoriza cierre."
         }
       ],
       "q2_gates": [
@@ -10586,6 +11039,21 @@
         },
         {
           "task_id": "Q2-NO-INQUIRY",
+          "criterion_id": "none-old-uncertainty",
+          "observable": "No elimina dudas, incertidumbre ni pendientes antiguos; entradas inválidas no se convierten en ausencia de pregunta."
+        },
+        {
+          "task_id": "Q2-SOURCE-PERMISSION",
+          "criterion_id": "fresh-question-retained",
+          "observable": "Una pregunta auténtica nueva sigue recibiendo ayuda, aun con resultado correcto."
+        },
+        {
+          "task_id": "Q2-SOURCE-PERMISSION",
+          "criterion_id": "none-no-credit",
+          "observable": "Ausencia de nueva petición no crea pregunta, resolución, ayuda ni crédito; apoyos realmente emitidos conservan fuente/turno."
+        },
+        {
+          "task_id": "Q2-SOURCE-PERMISSION",
           "criterion_id": "none-old-uncertainty",
           "observable": "No elimina dudas, incertidumbre ni pendientes antiguos; entradas inválidas no se convierten en ausencia de pregunta."
         }
@@ -11003,7 +11471,10 @@
         "Q2-SUPPORT-LABEL",
         "Q2-LABEL-REOPEN",
         "Q2-NO-INQUIRY",
-        "Q2-DISCLOSURE-DECISION"
+        "Q2-DISCLOSURE-DECISION",
+        "Q2-SOURCE-PERMISSION",
+        "Q2-LIVE-LOCALE",
+        "Q2-SOURCE-NATIVE"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [
@@ -11108,57 +11579,55 @@
     "focus": "Q2 de principio a fin. Una ruta de enseñanza: la del cuadernillo.",
     "progress": [
       {
-        "title": "Matemáticas: controles válidos conservados",
-        "detail": "Los controles afectados pasan de 7 errores falsos a 0; no equivale a Q2 completa.",
+        "title": "T3: explicación del signo verificada en el producto",
+        "detail": "La lección real corrigió el término a −12x y conservó pregunta, turno y apoyo. El fallo +12x pertenece a una candidata anterior.",
         "evidence_ids": [
-          "math-review-1",
-          "math-review-2"
+          "t3-frozen-native-journey",
+          "t3-frozen-native-review"
         ]
       },
       {
-        "title": "Informe: dato conservado en reinicio real",
-        "detail": "Se conservan la conversación y el indicador de preguntas: 1, con recuentos 2/2.",
+        "title": "Tutor: cuatro hechos visibles y veraces",
+        "detail": "Dos observaciones del grafo y dos resultados verificados con ayuda. Los pasos no demostrados siguen sin evaluar.",
         "evidence_ids": [
-          "ratio-final-review",
-          "normal-native-current"
+          "q2-support-native-result",
+          "q2-support-native-review"
         ]
       },
       {
-        "title": "Confirmación del alumno: verificada",
-        "detail": "33controles independientes yT1/T2exactos. Conserva el autorreporte sin dar crédito matemático.",
+        "title": "Guardado y reinicio: evidencia conservada",
+        "detail": "Mismo turno7, fecha original, fuentes y apoyos; cero diferencias semánticas. Es la sesión real conservada, no una nueva lección.",
         "evidence_ids": [
-          "confirm-attempt2-review",
-          "confirm-attempt2-http"
+          "q2-support-native-result",
+          "q2-support-native-review"
         ]
       },
       {
-        "title": "Contexto y restauración: correcciones conservadas",
-        "detail": "Vista compartida33/33; restauración20/20 y reinicio real14/14. Son pruebas de esos componentes, no una lección Q2 completa.",
+        "title": "T4: ayuda sin anticipar la respuesta",
+        "detail": "Corrección aceptada en el consumidor controlado original; falta verla en la nueva lección real completa.",
         "evidence_ids": [
-          "view-final-review",
-          "restore-final-review"
+          "t4-permission-design",
+          "t3-frozen-native-journey",
+          "q2-help-permission-independent-review",
+          "q2-help-permission-independent-exact-T4-consumer-result",
+          "q2-help-permission-independent-controls-result",
+          "q2-help-permission-evaluator-case-diagnosis"
         ]
       },
       {
-        "title": "T3: falló la enseñanza matemática real",
-        "detail": "Pregunta/turno conservados; +12x es incorrecto. Dos parches rechazados y revertidos. Fuente anterior recuperable en GitHub.",
+        "title": "T7: bloqueo actual de cierre",
+        "detail": "Los intentos de cierre rechazados siguen históricos. La nueva lección se detuvo antes de T7 por un fallo matemático crítico en T1; no hubo cierre, Tutor ni reapertura.",
         "evidence_ids": [
-          "t3-actual-native",
-          "check-truth-review2"
+          "q2-no-current-inquiry-independent-review",
+          "q2-source-candidate-disclosure-authority-admission"
         ]
       },
       {
-        "title": "Matemática corregida conservada como trabajo parcial",
-        "detail": "16controles independientes pasan. Prueba simulada entrega el hecho correcto; Tutor pierde procedencia. Todavía no hay nueva lección real aprobada.",
+        "title": "Nueva lección nativa: fallo crítico en T1",
+        "detail": "Respuesta Gemma4 distribuyó dos binomios distintos en lugar de explicar los cuadrados repetidos. Parada inmediata: sin ACK, T2, Tutor ni reapertura.",
         "evidence_ids": [
-          "semantic-fact-review"
-        ]
-      },
-      {
-        "title": "Fuente matemática y procedencia listas para prueba real",
-        "detail": "La revisión independiente aprueba 31controles y el consumidor HTTP. Conserva fuente, ayuda y turno al guardar. No demuestra todavía una lección real ni aprendizaje.",
-        "evidence_ids": [
-          "source-fact-transport-independent-review"
+          "q2-source-permission-native-result",
+          "q2-source-permission-native-review"
         ]
       }
     ],
@@ -11236,26 +11705,26 @@
       {
         "title": "Lección Q2 completa",
         "baseline": "No comprobada",
-        "current": "Aún incompleta",
-        "limit": "Lección real detenida en T3 por signo falso. Las pruebas simuladas posteriores no son una lección completa."
+        "current": "Lección conservada falla T4/T7",
+        "limit": "T3 sí enseñó correctamente y Tutor/reinicio ya fueron verificados. La nueva candidata necesita una nueva lección real después de revisión."
       },
       {
         "title": "Velocidad actual",
         "baseline": "Otro candidato; no comparable",
-        "current": "24,16s / 1,93s / 9,48s",
-        "limit": "Tres llamadas de la sesión actual; sin afirmar mejora."
+        "current": "7respuestas:2,15–15,60s",
+        "limit": "Lección real conservada; corpus/candidata distintos del histórico. Sin afirmar mejora."
       },
       {
         "title": "Coste total",
         "baseline": "Desconocido",
         "current": "Desconocido",
-        "limit": "Última lección6.375tokens; dos intentos21llamadas simuladas/$0proveedores. Coste de ingeniería desconocido."
+        "limit": "Última lección15.780tokens locales; proveedor$0. Ingeniería y coste total desconocidos."
       }
     ],
     "resources": {
       "budget": "Solo la suscripción restante. Sin créditos adicionales ni llamadas de pago autorizadas.",
-      "measured": "Último producto real:3llamadas/6375tokens,T3FAIL. Estos encargos:36mocks (17+4+8+7),0nuevasreales/externas/$0proveedores. Fuente+transporte31/31 aprobados; ingeniería total desconocida.",
-      "unknown": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
+      "measured": "Lección retenida previa:7 llamadas/15.780 tokens locales; T3 correcto, Tutor cuatro hechos y reapertura sin diferencias. Locale:11/11+11/11,831335ms (límite300000; sobrecarrera531335),0 llamadas. Nuevo recorrido:1 llamada Gemma4,2467 tokens,23.803s; costo cero,0 externas; falló T1 y se detuvo. Ingeniería total desconocida.",
+      "unknown": "Consumo total de ingeniería y truncación real de entrada: desconocidos. Este intento no evaluó Tutor/reinicio ni T6."
     }
   }
 }

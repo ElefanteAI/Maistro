@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol",
+  "verdict": "PASS_SCOPED_T7_ACTUAL_PRODUCTION_CONSUMER_EVALUATOR_ERRORS_ADJUDICATED",
+  "raw_result": "q2-source-candidate-disclosure-authority-owner-http-result.json",
+  "raw_result_sha256": "c7998aa1cbb8fbd52503f0bf7d6cb53201e0d7771313dc4e2d659a37e93f4d40",
+  "raw_status": "FAIL",
+  "raw_failures_preserved": true,
+  "source_sha256": {
+    "lib/interpretation-clarification.js": "dc5316b176e8b389a1bda78a520d171d6375181077ec962c5b7daab971004f3f",
+    "lib/tutor-prompt.js": "4308b8eb33dc57127a0fe781932111f3605c469cfbe85a5e2f40ffb7c4f7f182",
+    "lib/session-analytics.js": "10fd2715a532953137f66e22385638d5db42cc23a12504449dea753368da3954",
+    "lib/session-orchestrator.js": "0115d086b053acf139eddfe3bd493eef180c4e9b993ce0ce628b0e612ee19497",
+    "lib/leakage-redaction.js": "c8a5eea61b22a39849876192b065bd9a2a7560f2b8b51196d74fa05d4d3fd2d8"
+  },
+  "compiled_route": {
+    "id": "verified_result",
+    "proof_contract": "expanded_result_and_choice",
+    "label": {
+      "en": "Verified expanded result and matching choice",
+      "fr": "Résultat développé vérifié et choix correspondant"
+    },
+    "source_expression": "(4*x-1)^2*(3*x-2)^2",
+    "variables": [
+      "x"
+    ],
+    "relationships": [
+      {
+        "id": "first_square",
+        "input": "(4*x-1)^2",
+        "output": "16*x^2-8*x+1",
+        "source_reference": "solution: repeated product for the first square",
+        "origin": "source_solution",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "second_square",
+        "input": "(3*x-2)^2",
+        "output": "9*x^2-12*x+4",
+        "source_reference": "solution: repeated product for the second square",
+        "origin": "source_solution",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "multiply_trinomials",
+        "input": "(16*x^2-8*x+1)*(9*x^2-12*x+4)",
+        "output": "144*x^4-192*x^3+64*x^2-72*x^3+96*x^2-32*x+9*x^2-12*x+4",
+        "source_reference": "solution: distribute each term of the first trinomial across the second",
+        "origin": "source_solution",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "full_source",
+        "input": "(4*x-1)^2*(3*x-2)^2",
+        "output": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "source_reference": "solution: combine like powers and compare with the choices",
+        "origin": "source_solution",
+        "role": "source_result",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "product_first",
+        "input": "(4*x-1)*(3*x-2)",
+        "output": "12*x^2-11*x+2",
+        "source_reference": "added_general_math",
+        "origin": "authored_extension",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "product_of_squares",
+        "input": "(4*x-1)^2*(3*x-2)^2",
+        "output": "((4*x-1)*(3*x-2))^2",
+        "source_reference": "added_general_math",
+        "origin": "authored_extension",
+        "variables": [
+          "x"
+        ]
+      },
+      {
+        "id": "matching_choice",
+        "input": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "output": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "source_reference": "solution: ANSWER B",
+        "origin": "source_solution",
+        "role": "choice_match",
+        "variables": [
+          "x"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      {
+        "type": "expression_equivalence",
+        "expected": "144*x^4-264*x^3+169*x^2-44*x+4",
+        "variables": [
+          "x"
+        ],
+        "required_form": "expanded"
+      }
+    ],
+    "completion_explanation": {
+      "en": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion.",
+      "fr": "Un polynôme complet équivalent à l’expression source est 144x⁴ − 264x³ + 169x² − 44x + 4, ce qui correspond à B. Une réponse correcte n’établit pas quelles relations intermédiaires l’élève comprend. Garde ces observations distinctes de la réussite du résultat et du choix."
+    }
+  },
+  "checks": {
+    "exact_original_seven_inputs": true,
+    "compiled_receipt_route_selected": true,
+    "exact_compiled_completion_explanation": true,
+    "truthful_result_and_choice": true,
+    "no_performed_derivation_or_understanding_credit": true,
+    "pending_false_and_complete_true": true,
+    "actual_three_questions_confirmed_only_by_ack": true,
+    "accepted_none_preserved_without_fourth_query": true,
+    "correct_T3_source_help_preserved": true,
+    "useful_bounded_T4_preserved": true,
+    "original_turn_date_and_source_preserved": true,
+    "no_observed_learner_error": true,
+    "resource_count_bounded": true
+  },
+  "counts": {
+    "executed": 13,
+    "passed": 13,
+    "failed": 0
+  },
+  "evaluator_defects": [
+    {
+      "check": "T7_uses_exact_existing_locale_completion_explanation",
+      "cause": "Harness compares raw route verified_expansion with runtime compiled route verified_result. Compiler lines215-224 construct the actual route and its completion text from problem_contract.assessment."
+    },
+    {
+      "check": "T7_retains_method_unassessed_limit",
+      "cause": "Exact literal for raw route is not the compiled wording. Actual compiled reply explicitly denies understanding inference and Tutor retains five method-unassessed records."
+    },
+    {
+      "check": "T3_partial_source_help_remains_visible",
+      "cause": "chatReplies[3] is T4, not T3; ASCII multiplication/power notation also differs from the literal expected unicode substring. Actual T3 source correction and source relationship identity are retained."
+    },
+    {
+      "check": "T1_to_T6_plus_T7_bound_interpretation_use_seven_local_sdk_responses",
+      "cause": "Exactly seven calls is not an acceptance criterion. Actual T4 has an accepted authored bounded reply and uses no SDK call; six total is within the allowed cap."
+    }
+  ],
+  "real_limit": {
+    "turn": 6,
+    "reply": "I do not have further verified support to offer for \"Collects like terms\". This point is recorded as unresolved for your tutor. Next action: which rule do you want to apply here?",
+    "diagnosis": "Actual guard rejects an authored complete-result draft before submission, then delivers an exhausted-support reply. This is a separate teaching/fallback observation, not proof that T7 remains pending or no-current closure is ineligible.",
+    "native_teaching_not_qualified": true
+  },
+  "resources": {
+    "new_mock_calls": 0,
+    "new_real_provider_calls": 0,
+    "owner_mock_calls_observed": 6,
+    "external_calls": 0
+  },
+  "limits": [
+    "Read-only adjudication of retained executed HTTP artifacts, not a new replay.",
+    "All source/API holdouts and independent final-emitter controls are still required before whole-packet acceptance.",
+    "No model semantic accuracy, native seven-stage quality or full Q2 GREEN claim.",
+    "Graph four reflects the existing independently shown result/choice evaluator after T4 disclosure was removed; none adds no graph authority. Five methods remain unassessed."
+  ]
+}

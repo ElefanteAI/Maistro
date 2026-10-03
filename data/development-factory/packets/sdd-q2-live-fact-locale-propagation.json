@@ -1,0 +1,82 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-LIVE-FACT-LOCALE-PROPAGATION",
+    "title": "Carry active emission locale into the existing live mathematical proof view",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-SOURCE-DISCLOSURE-AUTHORITY-DECISION"
+    ],
+    "acceptance_criteria": [
+      "Carry actual emission locale into liveCurrentAlgebraicProofView and its two callers; never silently validate another locale source.",
+      "Unsupported whole display in active locale yields no authorized result-close; EN/FR current/heldout validsource stays correct, readonly and chronology unchanged.",
+      "Current/stale/wrong/unknown/invalidsource/rejected-emission and all four immutablesource hashes preserve existing limits; no broadening. Independent actualsource/emitterreview; native remainsmandatory."
+    ],
+    "baseline_paths": [
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js",
+      "lib/session-analytics.js",
+      "lib/session-orchestrator.js",
+      "lib/leakage-redaction.js",
+      "lib/solution-completion.js",
+      "lib/tutor-claim-guard.js"
+    ],
+    "allowed_paths": [
+      "lib/session-orchestrator.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-implementation-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "Strong49a6e22d admits ONLY active-locale propagation existing helper andtwo callers. All other four sourcebytes fixed from3b6bfe08 candidate; source-owned redactorc8a17/17 retainedprovisionally. No phraseexception/math/parser/model/schema/fixtures/factory expansion. ONE5minincludingreview,0mock/real/external/USD0. ExactfailedFRunknownwhole display +EN/FR/heldout/stale/current/rejected/readonlyemittermatrix; widerfailureSTOP.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 300000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "49a6e22d locale identity diagnosis/admission; single helper+two callers minimaldiff, others exactimmutable",
+      "FailedFRunsupportedsource refusescertificate; EN/FRpositive/heldout/stale/wrong/unknown/source/failure/readonlymatrix",
+      "Independentfrozenreview; actualnative originalsevenincludingT6quality remainsseparate"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-live-fact-locale-propagation-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Stopat5min orany mandatoryfailure; no sourcebroadening. EarlierTWOconsumerrepairstrategy remainsclosed andsourcecandidatefullpacketFAIL retained.",
+    "resume_point": "17/17 sourcepermission + scopedEnglishHTTP13/13, fullpacketREJECT emitter locale checksENbydefault. Only active locale propagation admitted; T6mockhandoff retained asqualitylimit; native teaching/modelaccuracy unknown."
+  }
+}

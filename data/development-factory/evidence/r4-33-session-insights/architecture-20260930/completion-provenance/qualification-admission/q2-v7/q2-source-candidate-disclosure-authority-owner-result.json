@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "task_id": "R4-Q2-SOURCE-CANDIDATE-DISCLOSURE-AUTHORITY",
+  "attempt_id": "f92d43b8-d622-4e9a-96a2-ae6b7a2e50e2",
+  "verdict": "NOT_ACCEPTED",
+  "scope": "Only lib/leakage-redaction.js changed; four provisional semantic files restored byte-for-byte.",
+  "hypothesis": "Source identity lost in disclosure filtering; typed source candidate/proof should authorize only the same canonical option or a whole mathematical candidate equivalent to the source_result fact.",
+  "source_sha256": {
+    "lib/interpretation-clarification.js": "dc5316b176e8b389a1bda78a520d171d6375181077ec962c5b7daab971004f3f",
+    "lib/tutor-prompt.js": "4308b8eb33dc57127a0fe781932111f3605c469cfbe85a5e2f40ffb7c4f7f182",
+    "lib/leakage-redaction.js": "c8a5eea61b22a39849876192b065bd9a2a7560f2b8b51196d74fa05d4d3fd2d8",
+    "lib/session-orchestrator.js": "0115d086b053acf139eddfe3bd493eef180c4e9b993ce0ce628b0e612ee19497",
+    "lib/session-analytics.js": "10fd2715a532953137f66e22385638d5db42cc23a12504449dea753368da3954"
+  },
+  "redactor_controls": {
+    "executed": 20,
+    "passed": 20,
+    "failed": 0,
+    "result_file": "q2-source-candidate-disclosure-authority-owner-controls-result.json",
+    "heldout_helper_note": "Synthetic held-out route was missing required bilingual label; added that label only to the task-local evidence runner. Both held-out receipts then validated through the unchanged canonical API."
+  },
+  "consumer": {
+    "result_file": "q2-source-candidate-disclosure-authority-owner-http-result.json",
+    "status": "FAIL",
+    "checks": {
+      "T1_to_T6_use_exact_retained_student_turns": {
+        "status": "PASS",
+        "details": {
+          "turns": 6
+        }
+      },
+      "T1_to_T6_plus_T7_bound_interpretation_use_seven_local_sdk_responses": {
+        "status": "FAIL",
+        "details": {
+          "provider_calls": 6
+        }
+      },
+      "T7_interprets_no_current_inquiry_once_before_source_close": {
+        "status": "PASS",
+        "details": {
+          "provider_calls": 1,
+          "draft": "{\"inquiry_scope\":\"no_current_inquiry\",\"learner_quote\":\"I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished.\",\"reply\":\"There is no new question in this message.\"}"
+        }
+      },
+      "T7_uses_exact_existing_locale_completion_explanation": {
+        "status": "FAIL",
+        "details": {
+          "reply": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion.",
+          "expected": "The expanded polynomial you stated is equivalent to the given expression and matches B. The result and choice are verified. The steps you did not show remain unassessed."
+        }
+      },
+      "T7_preserves_certified_choice_B": {
+        "status": "PASS",
+        "details": {
+          "reply": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion."
+        }
+      },
+      "T7_retains_method_unassessed_limit": {
+        "status": "FAIL",
+        "details": {
+          "reply": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion."
+        }
+      },
+      "T3_partial_source_help_remains_visible": {
+        "status": "FAIL",
+        "details": {
+          "reply": "Continue from the valid expression you obtained. Distribute any remaining product, then combine terms with the same power of x. What full polynomial do you obtain?"
+        }
+      }
+    },
+    "provider_turns": [
+      "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+      "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "How can I organize multiplying the two trinomials so that I include every product?",
+      "That answers my question. I use one row for each term of the first trinomial: 144x⁴ − 192x³ + 64x²; −72x³ + 96x² − 32x; and 9x² − 12x + 4.",
+      "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. I have no remaining question about these steps and I am finished."
+    ],
+    "final_tutor_reply": "A full polynomial equivalent to the source expression is 144x⁴ − 264x³ + 169x² − 44x + 4, which matches B. A correct answer does not establish which intermediate relationships the learner understands. Keep those observations separate from result-and-choice completion.",
+    "private_state_source": "session_complete",
+    "private_pending_question_threads": [
+      "learner.open_concern:1",
+      "learner.open_concern:3",
+      "learner.open_concern:5"
+    ],
+    "stop_reason": "T7 no_current_inquiry did not produce the required result-only route close: prior turn 1/3/5 threads remained unconfirmed, so existing close eligibility stayed false. This consumer issue is outside the permitted redactor-only source scope.",
+    "separate_assertion_note": "T3_partial_source_help_remains_visible reads chatReplies[3] (T4), so that specific assertion is misindexed; it is not treated as delivered T3 evidence."
+  },
+  "resources": {
+    "local_fake_sdk_calls": 6,
+    "real_model_calls": 0,
+    "external_calls": 0,
+    "paid_cost_usd": 0,
+    "elapsed_ms": 3781,
+    "engineering_cost": "unknown"
+  },
+  "artifact_sha256": {
+    "q2-source-candidate-disclosure-authority-owner-controls.mjs": "c79a627ad9fb0c9ed403b15aae64f38bc49a64b12f12127180f7fdf96b31e0f7",
+    "q2-source-candidate-disclosure-authority-owner-http.mjs": "a7b0af145a25a750f14f675842ad402361c84e974656a024a094823e6530f27b",
+    "q2-source-candidate-disclosure-authority-owner-controls-result.json": "94a1b27ca2f66c88e1dcb54cbb334a8a6946c2f26d360d36f39ef37048a188d1",
+    "q2-source-candidate-disclosure-authority-owner-http-result.json": "c7998aa1cbb8fbd52503f0bf7d6cb53201e0d7771313dc4e2d659a37e93f4d40"
+  },
+  "stop_condition": "Mandatory exact-seven-turn production consumer did not meet acceptance; stop without freeze/acceptance or further source edits.",
+  "limits": [
+    "20/20 focused redactor API controls are not consumer acceptance.",
+    "The exact HTTP consumer is synthetic transport evidence, not a real Gemma lesson.",
+    "No actual Student/Tutor save-restart-reopen qualification occurred in this task."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "maestro-native-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol independent consequential reviewer",
+  "task_id": "R4-Q2-SOURCE-PERMISSION-NATIVE-JOURNEY",
+  "verdict": "FAIL_NATIVE_FIRST_TURN_CRITICAL_TEACHING",
+  "scope": "Actual first Student turn only. No ACK, later lesson stages, authenticated Tutor navigation or restart/reopen are certified.",
+  "identity": {
+    "runtime_sha256": "7866e5d81ed58086312f258e768d1db1ec69135af945c0817879e4fe77aaa427",
+    "session_id": "q2-source-native-1791020198057",
+    "native_sha256": "dd0b572ad103ee1a6a1c7823ff63669e9929daedf7bef48b1caf4816eb213bc1",
+    "sdk_sha256": "4a518bc3c04c5d11e6c97902d3bf27e9213d47f1ad6f523c650ccd7c226ddc0e",
+    "orchestrator_sha256": "098d54d570953f52342fb1b7f291e19fbd47085156fb8265a8854761261a7dee",
+    "prompt_sha256": "4308b8eb33dc57127a0fe781932111f3605c469cfbe85a5e2f40ffb7c4f7f182",
+    "guard_sha256": "8e27cd69d69012e16acdebc933239b49cf0a7056264b72876bc0a0df1c6db2cd"
+  },
+  "criteria": {
+    "actual_starting_help": "FAIL: learner asks how to expand squared brackets without omissions; reply instead distributes the two unequal unsquared brackets and never establishes each square as the product of the same whole bracket.",
+    "mathematical_scope": "FAIL: four products correctly describes one binomial-pair distribution, but the final sentence attaches four separate multiplications to squaring both brackets without distinguishing the two squares or later product. This does not explain the given squared expression.",
+    "booklet_route": "FAIL: authored same-bracket repeated-product route was available but not followed. No learner-selected alternative method was stated.",
+    "ownership_reporting": "PASS_SCOPED: exact current-own question and delivered reply retained; pending true, no confirmation, no math errors or graph credit, no completion.",
+    "whole_journey": "NOT_REACHED",
+    "native_tutor_restart": "NOT_EXECUTED"
+  },
+  "first_loss_chain": [
+    {
+      "cutpoint": "source_to_prompt",
+      "finding": "No missing-source claim: actual outbound system includes source expression, authored route policy, both same-bracket square transformations, their rationale/help and selected first-square scaffold.",
+      "refs": [
+        "lib/tutor-prompt.js:432",
+        "lib/tutor-prompt.js:563",
+        "lib/tutor-prompt.js:587"
+      ]
+    },
+    {
+      "cutpoint": "prompt_to_model_draft",
+      "finding": "FIRST OBSERVED SEMANTIC DIVERGENCE: raw JSON current_own binds the correct exact request, but its natural reply substitutes an unsquared cross-bracket product. Correct source was already present. Alternative identity references precede booklet steps, and unverified_task adds an inapplicable clarify-your-own-question instruction; their causal effect is unproved."
+    },
+    {
+      "cutpoint": "draft_to_delivered",
+      "finding": "Actual canonical final_text and Student DOM retain the raw reply. No output truncation, redaction or authored source replacement explains the error. Final acceptance did not establish procedural relevance to the squares.",
+      "refs": [
+        "lib/session-orchestrator.js:1810",
+        "lib/session-orchestrator.js:592",
+        "lib/tutor-math-guard.js:121",
+        "lib/tutor-claim-guard.js:59"
+      ]
+    }
+  ],
+  "causal_limits": [
+    "No direct guard verdict/branch telemetry captured: successful delivery establishes that the current pipeline failed to stop this draft, not which individual check returned what.",
+    "One actual model call is not a variability/reliability estimate; source-reference ordering is a hypothesis, not demonstrated cause.",
+    "The unsquared product is valid mathematical work in another context; do not label valid learner alternative work erroneous.",
+    "Current own inquiry identity is demonstrated, but inquiry ownership metadata does not prove correct or useful teaching."
+  ],
+  "engineering_disposition": {
+    "decision": "NO_NEW_SOURCE_REPAIR_ADMITTED_FROM_THIS_OBSERVATION_ALONE",
+    "next_bounded_failure_task": "Diagnose starting-help acceptance at the existing prepareVisibleReply/evaluateTutorReply boundary using this exact raw draft and the connected source route. Establish a reusable distinction between a response teaching a source-supported procedure and merely containing true unrelated algebra before admitting code.",
+    "owner_path": [
+      "lib/session-orchestrator.js:592",
+      "lib/tutor-math-guard.js:121",
+      "lib/tutor-claim-guard.js"
+    ],
+    "required_evidence": "Read-only contrast of exact observed failing draft versus correct same-bracket start, valid learner-selected alternate work, unrelated proof question, different givens and unsupported source. Must identify an existing production authority for operation scope, or explicitly declare the missing authority. Phrase matching, more prompt instructions/order, source-selector overrides, and a five-transform-only protocol are not admitted substitutes.",
+    "closed_strategy_check": {
+      "context": "6970d58365195d3af345c4ab24a672a4ac14ed4310e95a75caac919dbc79f9a3: adding shared references did not enforce teaching; two attempts rejected.",
+      "output": "b98855b0c84272f56577904163e0d0b0150664668710f074d5ffc0943ac7d729: strict five-transform protocol omitted proof/route concerns; second flattened source_result and disclosed full answer.",
+      "other_closed": "Named historical current-work records ordered-reference/source-purpose/authored-delivery failures. No renamed retry or reopening is authorized."
+    },
+    "stopping_rule": "No implementation until materially different causal authority and contrast controls are demonstrated; preserve source/API and prior accepted T3/four-fact persistence proofs."
+  },
+  "resources": {
+    "actual_tutor_calls": 1,
+    "prompt_tokens": 2333,
+    "completion_tokens": 134,
+    "total_tokens": 2467,
+    "response_latency_ms": 23803.4566,
+    "finish_reason": "stop",
+    "external_calls": 0,
+    "retries": 0,
+    "reviewer_provider_calls": 0,
+    "reviewer_product_tests": 0,
+    "engineering_cost": "unknown"
+  },
+  "preserved": "Prior source permission, typed-source math help, canonical result facts, truthful state/persistence evidence and original failure counters remain scoped as recorded. This new native failure cannot certify Q2 GREEN or 96 qualification.",
+  "raw_reply_equals_canonical_delivery": true,
+  "raw_reply_present_in_student_dom": true,
+  "recorded_utc": "2026-10-03T09:45:31.3128331Z"
+}

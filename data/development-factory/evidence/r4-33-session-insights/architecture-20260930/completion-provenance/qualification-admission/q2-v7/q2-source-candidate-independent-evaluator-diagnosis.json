@@ -1,0 +1,123 @@
+{
+  "reviewer": "GPT-6.1 Sol",
+  "scope": "Immutable existing mathematical producer diagnosis only; no mutable redactor execution",
+  "records": [
+    {
+      "id": "original-incomplete-evaluator-route",
+      "message": "My result is 25z^2-30z+9. I choose D.",
+      "contract_error": "solution_routes[0].label must contain non-empty en/fr strings",
+      "completion_present": false,
+      "accepted_facts": [],
+      "receipt": null
+    },
+    {
+      "id": "label-only-complete-evaluator-route",
+      "message": "My result is 25z^2-30z+9. I choose D.",
+      "contract_error": null,
+      "completion_present": true,
+      "accepted_facts": [
+        {
+          "role": "source_result",
+          "turn": 1
+        },
+        {
+          "role": "choice_match",
+          "choice_id": "D",
+          "turn": 1
+        }
+      ],
+      "receipt": {
+        "schema": "maestro.solution-completion.v1",
+        "question_id": "independent-terminal-z",
+        "route_id": "z_result",
+        "locale": "en",
+        "source_sha256": "0d2f9f529134217228d075ff8074b14a503cbd7715b77a2189d73e73bb66f08d",
+        "contract_sha256": "fd027f1926625647e95eabed392664b38c049b64e40bee5ce5b36eb5101b9a2f",
+        "history_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "witnesses": [
+          {
+            "requirement_index": 0,
+            "history_index": 0,
+            "message": "My result is 25z^2-30z+9. I choose D.",
+            "message_sha256": "9f871d6d096d6d8c7e375fbf34dd805c54161c57cea8ec08f21fdd09ea417446",
+            "prior_assistant_messages": [],
+            "prior_assistant_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "result_claim_id": "39fdac4d1324d843ae8f220b1b06c41f8e8c67fb2064b013d375a74c71b81155",
+            "result_payload_sha256": "ae3ea3b69cade67464e2dfd0f443b9209da23336d9350a52a7956b2acdde22ca",
+            "result_origin": "independent",
+            "result_source_id": "solution_routes.z_result.source_expression",
+            "result_source_sha256": "3b7ca1cc4d23d85ac140bcb9801086e46ec7bb300145c9a1da8ffe93a3cd7399"
+          }
+        ],
+        "conclusion": {
+          "history_index": 0,
+          "message": "My result is 25z^2-30z+9. I choose D.",
+          "message_sha256": "9f871d6d096d6d8c7e375fbf34dd805c54161c57cea8ec08f21fdd09ea417446"
+        },
+        "receipt_sha256": "9e527f1f649169098700103209ccdbfcec4fb62c575f449f5e5d18a82904ffb3"
+      }
+    },
+    {
+      "id": "label-only-equivalent-reordering",
+      "message": "My result is 9-30z+25z^2. I choose D.",
+      "contract_error": null,
+      "completion_present": true,
+      "accepted_facts": [
+        {
+          "role": "source_result",
+          "turn": 1
+        },
+        {
+          "role": "choice_match",
+          "choice_id": "D",
+          "turn": 1
+        }
+      ],
+      "receipt": {
+        "schema": "maestro.solution-completion.v1",
+        "question_id": "independent-terminal-z",
+        "route_id": "z_result",
+        "locale": "en",
+        "source_sha256": "0d2f9f529134217228d075ff8074b14a503cbd7715b77a2189d73e73bb66f08d",
+        "contract_sha256": "fd027f1926625647e95eabed392664b38c049b64e40bee5ce5b36eb5101b9a2f",
+        "history_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "witnesses": [
+          {
+            "requirement_index": 0,
+            "history_index": 0,
+            "message": "My result is 9-30z+25z^2. I choose D.",
+            "message_sha256": "9ad4071999b29f9d9abc35cbf5dc52e31789db2ab7d2ad929859c4b617872d01",
+            "prior_assistant_messages": [],
+            "prior_assistant_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "result_claim_id": "39c816cda66b1f384ba8ddfc2e2e9b643cbe69077b40a8f538be4429fc37b58e",
+            "result_payload_sha256": "376377cfac158da1171a17ba9dda8beae027ed69b83c5c195f4a6f15e1cadcfb",
+            "result_origin": "independent",
+            "result_source_id": "solution_routes.z_result.source_expression",
+            "result_source_sha256": "3b7ca1cc4d23d85ac140bcb9801086e46ec7bb300145c9a1da8ffe93a3cd7399"
+          }
+        ],
+        "conclusion": {
+          "history_index": 0,
+          "message": "My result is 9-30z+25z^2. I choose D.",
+          "message_sha256": "9ad4071999b29f9d9abc35cbf5dc52e31789db2ab7d2ad929859c4b617872d01"
+        },
+        "receipt_sha256": "f1d1e7449085d7ae4e8fe06b8652dac3ba8f5f1da6d6fb798402946f5b828b4d"
+      }
+    }
+  ],
+  "source_sha256": {
+    "lib/solution-completion.js": "6958c8498334d074f8fb4b6c9c0c822d031b524e91c8e0f49bf743cddf338a42",
+    "lib/cartridge-compiler.js": "01029d922cb01364515e31c6d780d7779ca23edbc37e0772be1bf8c4b542cc0b"
+  },
+  "resources": {
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "product_source_edits": 0
+  },
+  "verdict": "EVALUATOR_PRECONDITION_MISSING_ROUTE_LABEL",
+  "limits": [
+    "Old raw FAIL receipts remain unchanged. No product pass claimed for cases without an accepted proof.",
+    "Adding the mandatory bilingual label to the isolated evidence helper does not change mathematics, assertion or grading.",
+    "The four other actual certified-choice redactor failures remain genuine; earlier packet rejection stands."
+  ]
+}
