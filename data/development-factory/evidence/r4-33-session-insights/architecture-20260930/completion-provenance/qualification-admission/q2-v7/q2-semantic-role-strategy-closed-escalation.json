@@ -1,0 +1,642 @@
+{
+  "schema": "maestro-q2-semantic-role-escalation-v1",
+  "at": "2026-10-03T23:00:26.355Z",
+  "task_id": "R4-Q2-ACTUAL-PRODUCER-DELIVERY-INTEGRATION",
+  "attempt_id": "c45228a5-bab3-4cd4-87a7-0b5952f68cff",
+  "runtime": "3b504ec039d53c56f7624696ccea56361b1e4cc9d33b40d54ea0346e29e2f283",
+  "session": "q2-role2-final-1791068122399",
+  "issue": "Joint source selection interprets learner acknowledgment plus supported submitted mathematics as new own inquiry.",
+  "strategy": "classification-and-source-retrieval-in-one-model-call",
+  "failed_repairs": 2,
+  "closed": true,
+  "attempts": [
+    {
+      "runtime": "471376996cb61bc618c1df27d8a9e428b6ed2992cb1eb1621946c429e34117bd",
+      "artifact": "q2-classification-envelope-actual-failure.json",
+      "failure": "current_own on T2 assertion despite explicit no-new-request guidance"
+    },
+    {
+      "runtime": "3b504ec039d53c56f7624696ccea56361b1e4cc9d33b40d54ea0346e29e2f283",
+      "artifact": "q2-current-inquiry-role-prompt-repair2-result.json",
+      "failure": "same actual scope error after classification-first/conditional retrieval prompt"
+    }
+  ],
+  "turn1": {
+    "turn": 1,
+    "input": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+    "student_dom": "- main:\n  - navigation \"Current practice\":\n    - button \"Secondary 3\"\n    - generic: /\n    - button \"Algebra and functions\"\n    - generic: /\n    - generic: Polynomial Expansion (S3 Q02)\n  - heading \"Polynomial Expansion (S3 Q02)\" [level=1]\n  - paragraph: S3Q02 · Algebra and functions · Algebraic expressions — Polynomial expansion\n  - button \"Change activity\"\n  - button \"🎓 Student\"\n  - button \"📊 Tutor\"\n  - button \"Product guide\"\n  - group \"Language\":\n    - button \"EN\"\n    - button \"FR\"\n  - generic: \"Step 1/5: Expands first square\"\n  - generic: Algebraic expressions — Polynomial expansion\n  - generic: Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n  - button \"A 144x⁴ + 264x³ + 169x² − 44x + 4\":\n    - generic: A\n    - generic: 144x⁴ + 264x³ + 169x² − 44x + 4\n  - button \"B 144x⁴ − 264x³ + 169x² − 44x + 4\":\n    - generic: B\n    - generic: 144x⁴ − 264x³ + 169x² − 44x + 4\n  - button \"C 144x⁴ − 264x³ − 169x² − 44x + 4\":\n    - generic: C\n    - generic: 144x⁴ − 264x³ − 169x² − 44x + 4\n  - button \"D 144x⁴ − 264x³ + 169x² + 44x + 4\":\n    - generic: D\n    - generic: 144x⁴ − 264x³ + 169x² + 44x + 4\n  - heading \"Tutor\" [level=2]\n  - generic: Ask, explain your reasoning, or pick an option\n  - text: We are looking for an equivalent polynomial.\n  - text: What mathematical work have you tried so far?\n  - generic: I see that both brackets are squared. How can I start expanding them without losing any terms?\n  - generic: \"Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\"\n  - generic \"Quick prompts\":\n    - button \"I'm stuck\"\n    - button \"Step by step\"\n    - button \"Hint\"\n  - textbox \"Type your answer or question...\" [active]\n  - button \"Send\"\n  - button \"Restart activity\"",
+    "tutor_export": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "q2-role2-final-1791068122399",
+      "cartridge_id": "s3q02",
+      "student_id": "c7a9f91c-c267-4e89-a02d-29346942ba4a",
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-10-03T22:57:06.587Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "concepts.expands_first_square.formula_explanation",
+              "delivered_support_fact": {
+                "schema": "maestro.delivered-support-fact.v1",
+                "source_id": "concepts.expands_first_square.formula_explanation",
+                "role": "formula_explanation",
+                "source_path": "concepts.expands_first_square.formula_explanation",
+                "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c",
+                "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+                "concept_id": "expands_first_square",
+                "locale": "en",
+                "text": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+                "text_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725",
+                "turn": 1,
+                "binding_sha256": "f29577e79e6d05ea5632df5b5b8b4534c0df28112a8f39df584e9ea8665e44ab"
+              },
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": null,
+              "subsequent_evidence_application_turn": null
+            }
+          ],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²"
+            },
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "concepts.expands_first_square.formula_explanation",
+              "delivered_support_fact": {
+                "schema": "maestro.delivered-support-fact.v1",
+                "source_id": "concepts.expands_first_square.formula_explanation",
+                "role": "formula_explanation",
+                "source_path": "concepts.expands_first_square.formula_explanation",
+                "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c",
+                "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+                "concept_id": "expands_first_square",
+                "locale": "en",
+                "text": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+                "text_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725",
+                "turn": 1,
+                "binding_sha256": "f29577e79e6d05ea5632df5b5b8b4534c0df28112a8f39df584e9ea8665e44ab"
+              },
+              "turn": 1,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "inquiry_interpretations": [
+            {
+              "turn": 1,
+              "scope": "current_own",
+              "quote": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+              "status": "unverified_model_interpretation"
+            }
+          ],
+          "system_support_limitations": [],
+          "follow_up": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "reason": "check_independent_application_after_support"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-10-03T22:55:26.506Z",
+        "elapsed_seconds": 100,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 0,
+          "total": 5,
+          "percent": 0,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "expands_first_square",
+          "active_concept_description": "states the expanded value of (4x − 1)²",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 0
+        },
+        "turns": {
+          "student": 1,
+          "productive": 1,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": null
+        },
+        "modes": {
+          "current": "clarification",
+          "counts": {
+            "clarification": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 0,
+          "tutor_question_ratio": 0,
+          "tutor_questions": 0,
+          "tutor_turns": 1,
+          "tutor_question_ratio_basis": "computed_from_counts",
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 1437,
+          "completion_tokens": 52,
+          "total_tokens": 1489
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "expands_first_square": "BLOCKED",
+        "expands_second_square": "BLOCKED",
+        "collects_like_terms": "BLOCKED",
+        "identifies_answer": "UNLIT",
+        "multiplies_binomials": "BLOCKED"
+      },
+      "concept_states_summary": {
+        "LIT": 0,
+        "BLOCKED": 4,
+        "UNLIT": 1
+      },
+      "mastery_summary": {
+        "lit": 0,
+        "total": 5,
+        "percent": 0,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": "expands_first_square",
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "concepts.expands_first_square.formula_explanation",
+          "delivered_support_fact": {
+            "schema": "maestro.delivered-support-fact.v1",
+            "source_id": "concepts.expands_first_square.formula_explanation",
+            "role": "formula_explanation",
+            "source_path": "concepts.expands_first_square.formula_explanation",
+            "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c",
+            "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+            "concept_id": "expands_first_square",
+            "locale": "en",
+            "text": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+            "text_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725",
+            "turn": 1,
+            "binding_sha256": "f29577e79e6d05ea5632df5b5b8b4534c0df28112a8f39df584e9ea8665e44ab"
+          },
+          "content_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725"
+        },
+        {
+          "turn": 1,
+          "type": "learner_inquiry_interpretation",
+          "source_id": "learner.inquiry.first_reply"
+        },
+        {
+          "turn": 1,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        }
+      ]
+    }
+  },
+  "turn2": {
+    "input": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+    "student_dom": "- main:\n  - navigation \"Current practice\":\n    - button \"Secondary 3\"\n    - generic: /\n    - button \"Algebra and functions\"\n    - generic: /\n    - generic: Polynomial Expansion (S3 Q02)\n  - heading \"Polynomial Expansion (S3 Q02)\" [level=1]\n  - paragraph: S3Q02 · Algebra and functions · Algebraic expressions — Polynomial expansion\n  - button \"Change activity\"\n  - button \"🎓 Student\"\n  - button \"📊 Tutor\"\n  - button \"Product guide\"\n  - group \"Language\":\n    - button \"EN\"\n    - button \"FR\"\n  - generic: \"Step 2/5: Expands second square\"\n  - generic: Algebraic expressions — Polynomial expansion\n  - generic: Given (4x − 1)² × (3x − 2)², which of the following expressions is equivalent?\n  - button \"A 144x⁴ + 264x³ + 169x² − 44x + 4\":\n    - generic: A\n    - generic: 144x⁴ + 264x³ + 169x² − 44x + 4\n  - button \"B 144x⁴ − 264x³ + 169x² − 44x + 4\":\n    - generic: B\n    - generic: 144x⁴ − 264x³ + 169x² − 44x + 4\n  - button \"C 144x⁴ − 264x³ − 169x² − 44x + 4\":\n    - generic: C\n    - generic: 144x⁴ − 264x³ − 169x² − 44x + 4\n  - button \"D 144x⁴ − 264x³ + 169x² + 44x + 4\":\n    - generic: D\n    - generic: 144x⁴ − 264x³ + 169x² + 44x + 4\n  - heading \"Tutor\" [level=2]\n  - generic: Ask, explain your reasoning, or pick an option\n  - text: We are looking for an equivalent polynomial.\n  - text: What mathematical work have you tried so far?\n  - generic: I see that both brackets are squared. How can I start expanding them without losing any terms?\n  - generic: \"Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.\"\n  - generic: \"That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.\"\n  - generic: I cannot verify a source-backed response to this message right now. Please try again.\n  - generic \"Quick prompts\":\n    - button \"I'm stuck\"\n    - button \"Step by step\"\n    - button \"Hint\"\n  - textbox \"Type your answer or question...\" [active]\n  - button \"Send\"\n  - button \"Restart activity\"",
+    "model_reply": {
+      "id": "chatcmpl-247",
+      "object": "chat.completion",
+      "created": 1791068229,
+      "model": "gemma4:e2b-it-qat",
+      "system_fingerprint": "fp_ollama",
+      "choices": [
+        {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.\",\"selection_id\":\"concepts.expands_first_square.formula_explanation\"}"
+          },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1578,
+        "prompt_tokens_details": {
+          "cached_tokens": 1437
+        },
+        "completion_tokens": 86,
+        "total_tokens": 1664
+      }
+    },
+    "tutor_export": {
+      "schema": "maestro-session-insight-v1",
+      "session_id": "q2-role2-final-1791068122399",
+      "cartridge_id": "s3q02",
+      "student_id": "c7a9f91c-c267-4e89-a02d-29346942ba4a",
+      "student_label": null,
+      "source": "session_export",
+      "exported_at": "2026-10-03T23:00:26.352Z",
+      "completed_at": null,
+      "session_complete": false,
+      "open_concern_pending": true,
+      "meta": {
+        "locale": "en",
+        "version": "6.12.0",
+        "cartridge_title": "Polynomial Expansion (S3 Q02)",
+        "concept_tag": "Algebraic expressions — Polynomial expansion"
+      },
+      "analytics": {
+        "tutor_debrief": {
+          "demonstrated": [],
+          "graph_progress": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "turn": 2,
+              "source_turn": 2,
+              "application_turn": 2,
+              "support_status": "progress_after_logged_support"
+            }
+          ],
+          "solution_completion": null,
+          "verified_solution_results": [],
+          "support": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Tutor response delivered; understanding not confirmed",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "concepts.expands_first_square.formula_explanation",
+              "delivered_support_fact": {
+                "schema": "maestro.delivered-support-fact.v1",
+                "source_id": "concepts.expands_first_square.formula_explanation",
+                "role": "formula_explanation",
+                "source_path": "concepts.expands_first_square.formula_explanation",
+                "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c",
+                "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+                "concept_id": "expands_first_square",
+                "locale": "en",
+                "text": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+                "text_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725",
+                "turn": 1,
+                "binding_sha256": "f29577e79e6d05ea5632df5b5b8b4534c0df28112a8f39df584e9ea8665e44ab"
+              },
+              "turn": 1,
+              "type": "teaching_support",
+              "scaffold_level": null,
+              "subsequent_evidence_turn": 2,
+              "subsequent_evidence_application_turn": 2
+            }
+          ],
+          "observed_math_errors": [],
+          "unassessed": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "Specific method not recorded: states the expanded value of (4x − 1)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "expands_second_square",
+              "description": "Specific method not recorded: states the expanded value of (3x − 2)²",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "collects_like_terms",
+              "description": "Specific method not recorded: states a fully expanded polynomial equivalent to the given whole expression",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "identifies_answer",
+              "description": "Specific method not recorded: selects the original choice matching the verified expanded polynomial",
+              "reason": "method_evidence_not_recorded"
+            },
+            {
+              "concept_id": "multiplies_binomials",
+              "description": "Specific method not recorded: states the product (4x − 1)(3x − 2), without claiming either square was expanded",
+              "reason": "method_evidence_not_recorded"
+            }
+          ],
+          "unresolved_support": [
+            {
+              "concept_id": null,
+              "description": "Learner question remained open after a repeated response",
+              "source_id": "recovery.open_concern.repeat",
+              "turn": 2,
+              "reason": "tutor_support_unavailable"
+            },
+            {
+              "concept_id": null,
+              "description": "The learner’s question remains open; a tutor response was delivered, but resolution and understanding are unconfirmed.",
+              "source_id": "completion.concern.authored_selection",
+              "authored_source_id": "concepts.expands_first_square.formula_explanation",
+              "delivered_support_fact": {
+                "schema": "maestro.delivered-support-fact.v1",
+                "source_id": "concepts.expands_first_square.formula_explanation",
+                "role": "formula_explanation",
+                "source_path": "concepts.expands_first_square.formula_explanation",
+                "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c",
+                "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+                "concept_id": "expands_first_square",
+                "locale": "en",
+                "text": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+                "text_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725",
+                "turn": 1,
+                "binding_sha256": "f29577e79e6d05ea5632df5b5b8b4534c0df28112a8f39df584e9ea8665e44ab"
+              },
+              "turn": 1,
+              "reason": "concern_outcome_unconfirmed"
+            }
+          ],
+          "inquiry_interpretations": [
+            {
+              "turn": 1,
+              "scope": "current_own",
+              "quote": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+              "status": "unverified_model_interpretation"
+            },
+            {
+              "turn": 2,
+              "scope": "current_own",
+              "quote": "I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+              "status": "unverified_model_interpretation"
+            }
+          ],
+          "system_support_limitations": [
+            {
+              "turn": 2,
+              "notice": "source_unavailable",
+              "reason": "system_source_support_unavailable",
+              "learning_effect": "none_recorded"
+            }
+          ],
+          "follow_up": [
+            {
+              "concept_id": "expands_first_square",
+              "description": "states the expanded value of (4x − 1)²",
+              "reason": "check_independent_application_after_support"
+            }
+          ],
+          "interpretation_uncertainty_count": 0,
+          "coverage": "recorded_events_only_not_causal_or_exhaustive"
+        },
+        "started_at": "2026-10-03T22:55:26.506Z",
+        "elapsed_seconds": 300,
+        "mastery": {
+          "evidence_scope": "recorded_progress_not_verified_conceptual_understanding",
+          "lit": 1,
+          "total": 5,
+          "percent": 20,
+          "completed": false,
+          "completion_turn": null,
+          "active_concept_id": "expands_second_square",
+          "active_concept_description": "states the expanded value of (3x − 2)²",
+          "pending_evidence_count": 0,
+          "last_concept_delta": 1
+        },
+        "turns": {
+          "student": 2,
+          "productive": 2,
+          "idle": 0,
+          "idle_ratio": 0,
+          "current_idle_streak": 0,
+          "max_idle_streak": 0,
+          "turns_per_lit_concept": 2
+        },
+        "modes": {
+          "current": "guardrail",
+          "counts": {
+            "clarification": 1,
+            "guardrail": 1
+          }
+        },
+        "interventions": {
+          "misconceptions": 0,
+          "tutor_uncertainty": 0,
+          "tutor_uncertainty_streak": 0,
+          "scaffolds": 0,
+          "scaffold_max_tier": 0,
+          "engagement_triggers": 0
+        },
+        "quality": {
+          "concepts_per_turn": 0.5,
+          "tutor_question_ratio": 0,
+          "tutor_questions": 0,
+          "tutor_turns": 2,
+          "tutor_question_ratio_basis": "computed_from_counts",
+          "desync_events": 0,
+          "leakage_redactions": 0,
+          "idle_ratio_status": "pass",
+          "max_idle_streak_status": "pass"
+        },
+        "usage_totals": {
+          "prompt_tokens": 3015,
+          "completion_tokens": 138,
+          "total_tokens": 3153
+        },
+        "last_turn_flags": {
+          "desync": false,
+          "scaffold_level": null
+        }
+      },
+      "concept_states": {
+        "expands_first_square": "LIT",
+        "expands_second_square": "BLOCKED",
+        "collects_like_terms": "BLOCKED",
+        "identifies_answer": "UNLIT",
+        "multiplies_binomials": "BLOCKED"
+      },
+      "concept_states_summary": {
+        "LIT": 1,
+        "BLOCKED": 3,
+        "UNLIT": 1
+      },
+      "mastery_summary": {
+        "lit": 1,
+        "total": 5,
+        "percent": 20,
+        "completed": false,
+        "completion_turn": null
+      },
+      "modes_summary": {
+        "clarification": 1,
+        "guardrail": 1
+      },
+      "events": [
+        {
+          "turn": 1,
+          "type": "teaching_support",
+          "concept_id": "expands_first_square",
+          "source_id": "completion.concern.authored_selection",
+          "authored_source_id": "concepts.expands_first_square.formula_explanation",
+          "delivered_support_fact": {
+            "schema": "maestro.delivered-support-fact.v1",
+            "source_id": "concepts.expands_first_square.formula_explanation",
+            "role": "formula_explanation",
+            "source_path": "concepts.expands_first_square.formula_explanation",
+            "source_sha256": "028eb5354b448926b49af699f92f261b28f6e227f3b1137e2ef1a9643837216c",
+            "catalog_sha256": "b9ce96ad40ab8e220c04f6350dbab4c5e0851ac672bee01a0e13810ffe7f083c",
+            "concept_id": "expands_first_square",
+            "locale": "en",
+            "text": "Squaring means multiplying the whole bracket by itself: (4x − 1)² = (4x − 1)(4x − 1). Distribution gives 16x² − 4x − 4x + 1 = 16x² − 8x + 1. The two cross-products explain the middle term.",
+            "text_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725",
+            "turn": 1,
+            "binding_sha256": "f29577e79e6d05ea5632df5b5b8b4534c0df28112a8f39df584e9ea8665e44ab"
+          },
+          "content_sha256": "0871ce7d965a887bcfc4338b2dcd1d943a116c26ff9d038747bcca6a9eabe725"
+        },
+        {
+          "turn": 1,
+          "type": "learner_inquiry_interpretation",
+          "source_id": "learner.inquiry.first_reply"
+        },
+        {
+          "turn": 1,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 1,
+          "type": "mode",
+          "mode": "clarification",
+          "delta": 0
+        },
+        {
+          "turn": 2,
+          "type": "concept_lit",
+          "concept_id": "expands_first_square",
+          "source_turn": 2
+        },
+        {
+          "turn": 2,
+          "type": "teaching_support",
+          "concept_id": null,
+          "source_id": "recovery.open_concern.repeat"
+        },
+        {
+          "turn": 2,
+          "type": "system_support_unavailable",
+          "source_id": "system.student_copy_unavailable"
+        },
+        {
+          "turn": 2,
+          "type": "learner_inquiry_interpretation",
+          "source_id": "learner.inquiry.first_reply"
+        },
+        {
+          "turn": 2,
+          "type": "learner_question_open",
+          "source_id": "learner.open_concern"
+        },
+        {
+          "turn": 2,
+          "type": "concept_progress",
+          "delta": 1
+        },
+        {
+          "turn": 2,
+          "type": "mode",
+          "mode": "guardrail",
+          "delta": 1
+        }
+      ]
+    }
+  },
+  "measured": {
+    "current_actual_calls": 2,
+    "current_tokens": 3153,
+    "intervention_actual_calls": 7,
+    "intervention_tokens": 10843,
+    "local_mock_calls": 14,
+    "external_calls": 0
+  },
+  "unrun": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    "visible Tutor",
+    "restart/reopen",
+    "held-out personas"
+  ],
+  "preserved": [
+    "working mathematical validation",
+    "T1 genuine source teaching",
+    "T2 observed first-square result",
+    "canonical source/turn evidence",
+    "no phantom discarded scaffold"
+  ],
+  "decision": "No third mixed-role wording repair. Strong independent causal escalation pending; no budget reset.",
+  "verdict": "FAIL"
+}

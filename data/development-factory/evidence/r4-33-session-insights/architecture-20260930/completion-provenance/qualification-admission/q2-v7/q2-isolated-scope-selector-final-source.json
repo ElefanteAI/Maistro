@@ -1,0 +1,18 @@
+{
+  "approach": "independent scope classification followed by conditional existing authored selector",
+  "hypothesis": "Mixed retrieval and inquiry-scope generation caused source-topic selection to influence whether a new current request existed.",
+  "source_frozen": true,
+  "provider_calls": 0,
+  "scope_order": ["scope only with exact quote and current turn binding", "existing authored selector only when scope is current_own", "existing finalizer and guards"],
+  "invariants": ["No selection call for reported_noncurrent, uncertain, or no_current_inquiry", "No selector fallback/retry", "Existing legacy no-catalog free-reply route unchanged", "Existing ACK/continuation and close logic unchanged", "Selector cannot change validated scope"],
+  "sha256": {
+    "lib/tutor-prompt.js": "EE7C32C2DD059FF5777458044B14F548F98156EEB608D33955A450788F767E5A",
+    "lib/interpretation-clarification.js": "CF58DC322026CD5102DB180C69C0B64D6C83A0AFBA544E668748DC96C8C2152B",
+    "lib/session-orchestrator.js": "0D555747FF26E0A5ABB8D2BEFAC9C33DC7CB658CA901EDE5CC7A630748B4A840"
+  },
+  "checks": {
+    "syntax": "PASS all three files",
+    "focused_EN_FR_scope_legacy_validator_controls": "PASS; exact quote and turn binding, optional target, no catalog fields, legacy free reply retained; 0 provider calls"
+  },
+  "actual_lesson": "root owns actual request and controls; not run by implementation owner"
+}

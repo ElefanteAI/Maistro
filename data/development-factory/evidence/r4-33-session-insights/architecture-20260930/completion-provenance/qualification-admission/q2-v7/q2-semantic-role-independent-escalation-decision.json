@@ -1,0 +1,71 @@
+{
+  "schema": "maestro.q2-independent-semantic-role-escalation.v1",
+  "created_at": "2026-10-03T23:03:43.306Z",
+  "evidence": {
+    "file": "q2-semantic-role-strategy-closed-escalation.json",
+    "sha256": "26663db97a6dad2243d40a4b97b44451bb2af1f4774d988c5229c0c8614e3908",
+    "runtime": "3b504ec039d53c56f7624696ccea56361b1e4cc9d33b40d54ea0346e29e2f283"
+  },
+  "observed": {
+    "original_T2": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+    "model_response": "{\"inquiry_scope\":\"current_own\",\"learner_quote\":\"I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.\",\"selection_id\":\"concepts.expands_first_square.formula_explanation\"}",
+    "visible_system_notice": true,
+    "forced_acknowledgment": false,
+    "observation_basis": "Retained input is original seven-turn T2 with original acknowledgment and work; no added follow-up or forced interpretation is recorded.",
+    "T1": "Useful correct authored first-square guidance",
+    "T2": "New-request scope incorrectly current_own on submitted work; source repeats first-square; notice delivered; valid first-square graph evidence preserved"
+  },
+  "closed_strategy": {
+    "name": "classification-and-source-retrieval-in-one-model-call",
+    "failed_repairs": 2,
+    "closed": true,
+    "third_mixed_prompt_patch": false,
+    "Q2_complete": false
+  },
+  "scaffold": {
+    "narrow_actual_negative": "PASS",
+    "basis": "T2 discarded reply adds no scaffold event/counter/tier; prior genuine T1 source fact preserved",
+    "limits": [
+      "Genuine/deeper scaffold positive unverified",
+      "EN/FR non-Q2 controls incomplete",
+      "Competing final candidate and staged rollback controls incomplete",
+      "Not whole source or lesson acceptance"
+    ]
+  },
+  "causal_finding": "Exact-quote binding proves provenance, not speech-act meaning. A false current_own sets boundInquiryOpportunity, prevents existing explicit ACK resolution, forces projected pending and creates a new canonical question. Joint catalog retrieval is a plausible contributing cause; isolation remains an unproven intervention.",
+  "decision": {
+    "disposition": "ADMIT_DIFFERENT_ISOLATED_SCOPE_THEN_EXISTING_SELECTOR_COMPARISON",
+    "difference": "First inference has no source catalog or selection task; only a current own request triggers separate selection. Source retrieval can no longer alter the inquiry scope it consumes.",
+    "owner_paths": [
+      "lib/tutor-prompt.js",
+      "lib/interpretation-clarification.js",
+      "lib/session-orchestrator.js"
+    ],
+    "reuse": "Existing authoredTeachingSelectionPrompt and renderAuthoredTeachingSelection; existing canonical finalizer/receipt and engine ACK/progress rules",
+    "requirements": [
+      "Strict scope-only current quote/turn/request binding; optional existing uncertain-target flag",
+      "Legacy free-reply path unchanged",
+      "Only current_own invokes catalog selector; no source catalog, selection ID, grading task or evaluator judgment in classifier request",
+      "Same model gemma4:e2b-it-qat, temperature0.4,max360; strict schemas; one call per phase, no retries/default source",
+      "Math/source/receipt/disclosure/unknown semantics unchanged; selector cannot override scope",
+      "Reported and uncertain are not minted as own questions; no math-syntax or phrase-based intent override"
+    ],
+    "first_discriminant": "Actual original T2 must return no_current_inquiry, permit existing ACK resolution, preserve earned first-square fact, create no new own inquiry and deliver useful connected next booklet action.",
+    "stop": "If actual T2 scope is again wrong, stop this approach immediately; no forced ACK, scope override, third mixed-role wording repair or budget reset."
+  },
+  "resources": {
+    "deadline_utc": "2026-10-03T23:36:00Z",
+    "intervention_actual_calls_used": 7,
+    "intervention_actual_tokens": 10843,
+    "local_mock_calls_used": 14,
+    "actual_calls_remaining": 14,
+    "review_provider_calls": 0,
+    "expected_original_seven_turn_calls": 10,
+    "remaining_four_calls_scope": "At most two isolated held-out help turns; insufficient for complete persona journeys"
+  },
+  "qualification": {
+    "source_gate": "INCOMPLETE",
+    "actual_Q2": "FAIL_TO_DATE",
+    "release": "NOT_QUALIFIED"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "task": "Q2 final-current-inquiry machine-envelope bounded correction",
+  "source_frozen": true,
+  "provider_calls": 0,
+  "changes": [
+    "Catalog/V7 classifier prompt and schema expose inquiry_scope, exact learner_quote, and selection_id; clarifies_target remains optional only for an existing uncertain target.",
+    "Catalog-mode validation enforces dynamic allowed selection IDs and exact current-message binding without requiring or returning free reply prose; no-catalog legacy mode retains its required reply.",
+    "V7 selected authored source cannot preempt no_current_inquiry verified-close/continuation handling; reported/uncertain behavior and final guards remain in place.",
+    "Removed duplicate staging in the guided-step server consumer and pre-LLM orchestration wrapper so buildLocalTutorReply's actual tier remains authoritative."
+  ],
+  "sha256": {
+    "lib/tutor-prompt.js": "34345A73389BE9ABFB407A46475B4546C378F1124616E4F2BC8A7EB000970D5A",
+    "lib/interpretation-clarification.js": "95162252D23D7DF7762096347087CD6530F4FE60B05524844A54ED3BF296AADE",
+    "lib/session-orchestrator.js": "E73B745C6E8613D9C484D0663A559F09CE84AC25BE3C8378B786F554ABC03CE8",
+    "server.js": "40D133C9FDE9F6214935B09CD656A3312018A8323F89A983D3138C88B4B837C7"
+  },
+  "checks": {
+    "node_syntax_all_four_files": "PASS",
+    "EN_FR_catalog_and_legacy_prompt_validator_dynamic_ids_sentinel_reply_boundary": "PASS; 0 provider calls",
+    "verify_clarification_delivery": "PASS; 5 checks and repeated-clarification recovery controls",
+    "verify_scaffold_last_resort": "PARTIAL/FAIL at s3q02 multiplies_binomials transfer guard precondition premastery_reply_without_question; s4q06 and s4q17 checks passed before failure; not evidence of a tier regression",
+    "actual_student_turns": "not run by implementation owner; root owns T1-T3"
+  }
+}

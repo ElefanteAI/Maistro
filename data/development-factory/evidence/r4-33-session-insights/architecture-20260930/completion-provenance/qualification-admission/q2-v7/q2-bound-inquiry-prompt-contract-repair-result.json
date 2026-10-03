@@ -1,0 +1,23 @@
+{
+  "evidence_id": "q2-bound-inquiry-prompt-contract-repair",
+  "created_at_utc": "2026-10-03T22:09:16.1692912Z",
+  "source": "lib/tutor-prompt.js",
+  "source_sha256": "74E401CB0DEA6C0B88797C21C16486C31BC8EF14177537619F70F70507AB406B",
+  "scope": "Prompt-only source freeze; no model/provider calls",
+  "change": "When sourceCatalog is present, the single required JSON contract has inquiry_scope, learner_quote, reply, and selection_id; catalog response guidance no longer also requests the legacy natural-response contract. No-catalog contract remains three-key.",
+  "checks": [
+    {
+      "name": "node --check lib/tutor-prompt.js",
+      "result": "PASS"
+    },
+    {
+      "name": "EN/FR focused catalog and no-catalog contract assertions",
+      "result": "PASS"
+    },
+    {
+      "name": "scripts/verify-clarification-prompt.js",
+      "result": "FAIL at pre-existing S3Q02 assertion line 152: actual authored clarification context vs expected null; prior 8 assertions passed"
+    }
+  ],
+  "limitation": "The broader verifier failure coincides with already-dirty data/cartridges/sec3/s3q02_polynomial_expansion.json; this task did not modify that file. Prompt change has not been tested with a model; root owns actual T1."
+}

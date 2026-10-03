@@ -1,0 +1,45 @@
+{
+  "evidence_id": "q2-final-delivery-scaffold-staging-result",
+  "created_at_utc": "2026-10-03T22:41:30.3192029Z",
+  "source_sha256": {
+    "server.js": "998D64FA560892FF024CCA26E894D0F0D55E5927E3A618CBF58D36FA2A623488",
+    "lib/session-orchestrator.js": "907C50F10FFB1B3A3AD701794C7DBBA6DF2DC808667D0500788887B3A3511B57"
+  },
+  "change": "All scaffold-producing buildLocalTutorReply branches and server proposal sites now stage exact {reply,conceptId,level} candidates on the request-cloned session. Finalization removes pending metadata and commits one unique candidate only when its exact text is final, reply mode is local-fallback/guardrail, and it is not a notice, authored replacement, misconception, clarification, or delivery failure. Reply-selector guided-step callback is staged and committed only at finalization. Misconception observations and delivered authored-support facts untouched.",
+  "checks": [
+    {
+      "result": "PASS",
+      "name": "node --check server.js"
+    },
+    {
+      "result": "PASS",
+      "name": "node --check lib/session-orchestrator.js"
+    },
+    {
+      "result": "PASS twice; 5 fault stages, serialization/finalization rollback, overlap/isolation/retry/Tutor controls; two runs, 14 mock provider requests from runner 7-request inventory",
+      "name": "scripts/verify-chat-failure-containment.js"
+    },
+    {
+      "result": "PASS; 5 delivery checks and future-disclosure controls",
+      "name": "scripts/verify-clarification-delivery.js"
+    },
+    {
+      "result": "FAIL preexisting runner assertion line 64: expected fake fallback request tier >=2 in deeper scaffold replacement; earlier replacement checks passed; test calls prepareVisibleReply without finalizer",
+      "name": "scripts/verify-tutor-debrief.js"
+    },
+    {
+      "result": "SETUP ERROR missing historical lesson fixture s4q17_challenger_2026-09-25T05-10-26-483Z.json",
+      "name": "scripts/verify-authored-teaching-selection.js"
+    }
+  ],
+  "requested_specific_coverage": {
+    "authored_replacement_only_source_committed": "UNRUN",
+    "missing_selection_notice_zero_scaffold": "UNRUN",
+    "rollback": "general containment runner PASS; scaffold-specific staged-candidate rollback UNRUN",
+    "two_candidates_only_final_committed": "UNRUN",
+    "EN_FR_nonQ2": "EN clarification delivery PASS; scaffold-specific EN/FR and non-Q2 matrix UNRUN",
+    "genuine_scaffold_single_commit": "UNRUN"
+  },
+  "actual_or_external_calls": 0,
+  "note": "No model/provider calls. Source frozen pending independent review; do not claim scaffold matrix completion from these controls."
+}

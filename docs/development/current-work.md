@@ -2,7 +2,7 @@
 
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot. **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T20:23:59.807Z; Q2 real FAIL T1: dos contratos de salida y ayuda fantasma en Tutor. Candidata1a170155 congelada, no calificada; intervención global cerrada.
+> **Updated:** 2026-10-03T23:54:08.386Z; candidata explícita congelada y no verificada. Git7a1e2b6 es su base de recuperación; runtime51320c8d pertenece al fallo anterior. Nueva fuente sin lanzar; identidad exacta en Resume checkpoint.
 
 ## Delivery contract
 
@@ -15,16 +15,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:ca3f1dcbf245d435b58764c05b3209783e0a7d18c57e192a36f7972967914ac0 -->
+<!-- project-control-sha256:a034bfd8c06e7be43a1d6b1e09b369a25d75652688398db15963aec7d7a2b1cf -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** c53fe29d / runtime 1a170155; recovery c53fe29d.
-**Active work:** Q2 no terminado: prueba real falla en el primer turno. Intervención cerrada; candidata y evidencia conservadas. Sin código ni prueba en ejecución.
-**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — En la candidata corregida, T1 debe enseñar desde la fuente y Tutor registrar únicamente ayuda entregada; después continuar la misma lección hasta guardar, reiniciar y reabrir. Esta intervención está cerrada; sin nuevo parche ni presupuesto.
+**Candidate:** 7a1e2b6f / runtime 51320c8d; recovery 7a1e2b6f.
+**Active work:** Verificación pendiente de la candidata explícita congelada; no Q2 completo.
+**Next:** Q2-FEEDBACK (Luna sole implementation owner; Sol integration owner) — Verificar la candidata explícita congelada: controles afectados y revisión independiente; después Q2 real → Tutor visible → guardar → reiniciar → reabrir. Sin otra reparación antes del resultado.
 
 ## Release milestone map
 
@@ -52,11 +52,11 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Q2 real falla en T1: el prompt pide dos formatos incompatibles; falta selection_id y el alumno recibe un aviso. Tutor cuenta una ayuda descartada como entregada. Next: En la candidata corregida, T1 debe enseñar desde la fuente y Tutor registrar únicamente ayuda entregada; después continuar la misma lección hasta guardar, reiniciar y reabrir. Esta intervención está cerrada; sin nuevo parche ni presupuesto.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** La fuente explícita está congelada y sus 15copias coinciden, pero no tiene controles negativos ejecutados, revisión final ni recorrido real. El intento terminó incompleto al vencer su límite global. Next: Verificar la candidata explícita congelada: controles afectados y revisión independiente; después Q2 real → Tutor visible → guardar → reiniciar → reabrir. Sin otra reparación antes del resultado.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
-- **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot undefined: 39% used; no extra/reset credits. This is shared account allowance, not project spend.
-- **Measured:** Desde18:31:51solicitudes mock identificadas +otras del verificador sin contador;1llamada real,1.520tokens,33,223s;0leccionesQ2 completas nuevas. Cuota45%usada/55%restante: instantánea histórica compartida, no consumo del proyecto.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
+- **Budget:** Una intervención compartida: máximo90min/20mocks/21solicitudes al modelo final; sin créditos nuevos ni reinicios de presupuesto. Límite vencido; desarrollo detenido. El próximo resultado debe ser verificación, sin reiniciar una estrategia cerrada.. Account snapshot 2026-10-03T18:06:07Z: 39% used; no extra/reset credits. This is shared account allowance, not project spend.
+- **Measured:** 14llamadas al tutorGemma local:18.548tokens;14mocks;0externas. Tokens/coste de agentes de desarrollo desconocidos. Fuente explícita sin llamadas.. Unknowns: Coste facturado y reparto exacto de11h entre tareas no medidos. Los tiempos por intento incluyen solapamientos, revisiones y cierre..
 
 ### Performance against baseline
 
@@ -64,10 +64,10 @@
 |---|---|---|---|
 | False mathematical errors (matched scope) | 7 false errors; genuine2/2 and stale2/2 detected | 0 false errors; genuine2/2 and stale2/2 preserved | Deterministic paired controls; actual result accepted. Not whole Q2 teaching acceptance. |
 | Independent unseen controls | 14/20 | 17/20; zero regressions; safety11/11 | 3existing syntax/framing limits remain; synthetic controls, not human learning. |
-| Actual Q2 lesson closure | Retained personas failed | Candidata1a170155: FAIL T1 real; T2–T7 y guardado/reinicio/reapertura UNRUN. | Conservar éxitos parciales anteriores; sin inferir mejora global. |
+| Actual Q2 lesson closure | Retained personas failed | Runtime anterior51320c8d: T2PASS, T4FAIL; ninguna lección completa. Fuente explícita actual: cero llamadas y recorrido sin ejecutar. | Éxitos parciales se conservan con su identidad; no califican la nueva fuente. Faltan Student7/Tutor/reinicio/reapertura. |
 | Grader validity/variance | Human calibration and repeat noise unknown | Unknown; tasks EVAL-CAL/EVAL-NOISE | AI independent review cannot substitute human labels; no invented precision. |
-| Response speed | Historical b4/150 median1688ms,p955497ms | Última prueba real: n=1,33,223s. Sin percentiles ni comparación equivalente. | Una observación; no atribuir mejora o degradación de velocidad. |
-| Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | Última prueba real:1.428entrada+92salida=1.520tokens locales;0USD de API externa; ingeniería/factura desconocidas. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
+| Response speed | Historical b4/150 median1688ms,p955497ms | Nueva candidata sin medir; no hay comparación de velocidad equivalente. | No extrapolar percentiles o mejora desde turnos parciales de otras candidatas. |
+| Cost | Historical free learner $0 reported; Tutor/Codex cost unknown | Intervención actual:14llamadas al tutor local/18548tokens;14mocks;0externas. Agentes/factura desconocidos. | No paid learner calls or extra-credit purchase; tokens and dollars are separate. |
 
 ### Task board
 
@@ -141,33 +141,33 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-EXACT-BINDING | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-CONTRACT-ESCALATION | VERIFIED | Corregir roles de contenido y límite de entrega solo tras admisión técnica concreta. |
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
 | Q2-DELIVER-COPY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar catálogo y fallo; decisión independiente sobre continuidad de enseñanza separada de crédito. Ningún tercer parche del catálogo. |
-| Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar continuidad parcial; corregir permiso de feedback verificado y sus dos proyecciones probadas en Q2-FEEDBACK. |
-| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | En la candidata corregida, T1 debe enseñar desde la fuente y Tutor registrar únicamente ayuda entregada; después continuar la misma lección hasta guardar, reiniciar y reabrir. Esta intervención está cerrada; sin nuevo parche ni presupuesto. |
+| Q2-CONTINUITY | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Conservar comparación parcial histórica; su reparación anterior está sustituida por la candidata explícita de Q2-FEEDBACK. No ejecutar otra reparación desde esta tarjeta. |
+| Q2-FEEDBACK | R4 | Luna sole implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | FAILED | Verificar la candidata explícita congelada: controles afectados y revisión independiente; después Q2 real → Tutor visible → guardar → reiniciar → reabrir. Sin otra reparación antes del resultado. |
 
 **Latest cycle:**
-- **Goal:** Deliver Q2 actualStudentTutorSaveRestartReopen
-- **Verified progress:** One actual first-turn response and matching Tutor API/snapshot inspected independently; partial source/locale/fact proof retained. NO complete Q2.
-- **Problems:** Q2 real falla en T1: el prompt pide dos formatos incompatibles; falta selection_id y el alumno recibe un aviso. Tutor cuenta una ayuda descartada como entregada.
-- **Resources:** Desde18:31:51solicitudes mock identificadas +otras del verificador sin contador;1llamada real,1.520tokens,33,223s;0leccionesQ2 completas nuevas. Cuota45%usada/55%restante: instantánea histórica compartida, no consumo del proyecto.
-- **Performance:** ActualT1 FAIL, correct untruncated model mathematics; no usable teaching delivered;0new completedQ2.
-- **Decision:** Global intervention closed; preserve candidate and actual rejection; no renewed patch/strategy/budget.
-- **Next action:** En la candidata corregida, T1 debe enseñar desde la fuente y Tutor registrar únicamente ayuda entregada; después continuar la misma lección hasta guardar, reiniciar y reabrir. Esta intervención está cerrada; sin nuevo parche ni presupuesto.
+- **Goal:** Q2 real y recuperable
+- **Verified progress:** T1–T3 prior isolated runtime useful, T2concern resolved; T4scope transfer failed. No Q2 completed.
+- **Problems:** Candidata explícita congelada, sin verificación real; límite global agotado antes de Student/Tutor/reapertura.
+- **Resources:** 14solicitudes reales/18.548tokens;14mocks;0externas. Límite90min excedido por fuente/cierre; ninguna llamada en candidata explícita.
+- **Performance:** 0Q2 completos; no mejora genérica certificada.
+- **Decision:** Conservar corrección de autoridad declarada sin etiquetarla lista; detener reparación y verificar antes de tocar código.
+- **Next action:** Verificar la candidata explícita congelada: controles afectados y revisión independiente; después Q2 real → Tutor visible → guardar → reiniciar → reabrir. Sin otra reparación antes del resultado.
 
-**History:** 88 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 91 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** Q2-FEEDBACK FAILED; source attempt3dd3391f and actual observation29d4aca8 both closed. No source or product run active.
-- **Baseline:** Exact runtime1a170155/UI f6c89626, app6.12.0/Q2cart7.0.0; frozen19:50:13, loaded ownPID584/3036. PriorGitHub3a39db83; recoveryc53fe29d. Dirty foundation preserved.
-- **Evidence:** [Student/provider/Tutor/snapshot](../../data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-final-delivery-fact-actual-observation-result.json) SHA f3863e8d; [independent reject](../../data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-final-delivery-fact-actual-independent-review.json) SHA b90dffeb.
-- **Decisions:** Actual prompt asks incompatible three-key natural reply and four-key selected-source reply. Correct model mathematics omits selection_id and is not delivered. Tutor logs discarded scaffold as assistance. Contract correction sufficiency remains unproven.
-- **Invalidation:** Partial reporting/locale/fact controls retained; full12 source matrix rejected. T2–T7, visible authenticated Tutor and actual save/restart/reopen UNRUN; Q2 0/5 gates PASS.
-- **Blockers:** T1 has no delivered teaching; Tutor claims discarded support. No learner-math or token-truncation failure observed; complete Q2/reopen unrun.
-- **Resources:**1actual call,1.428input+92output=1.520tokens,33.223s,finish stop;7known mocks in final global intervention, other transaction-verifier count unknown. Global19:27–20:12 closed; actual stopped20:10:29, later administrative closure/overrun recorded; no budget reset.
-- **Next action:** One producer/delivery contract and logging only actual delivered assistance must make realT1 useful and Tutor truthful, then complete the same lesson/reopen. No third patch, framework, fixture or renewed strategy started in this closure.
+- **Task:** Q2-FEEDBACK/R4-Q2-EXPLICIT-LEARNER-ACTION-DELIVERY/f049d1ac FAILED_INCOMPLETE; fuente congelada, sin prueba real. OwnerLuna, revisiónGPT6.1Sol.
+- **Baseline:** GitHub7a1e2b6; runtime51320c8d último observado fallaT4, servidor11380 detenido. Nueva fuente15archivos: q2-explicit-final-candidate-recovery.json; runtime nuevo desconocido.
+- **Evidence:** T2 aisladoPASS2514tokens; T4FAIL: q2-isolated-scope-actual-t4-failure.json. DecisiónSol142df1d1; nueva fuente controles estáticos/sintaxis únicamente, sin aceptación del recorrido.
+- **Decisions:** Enviar trabajo/Pedir ayuda declara intención; matemáticas ambasacciones, ACK independiente. No nuevo prompt de scope, no inferir intención de sintaxis. Candidata explícita no lista.
+- **Blockers:** Faltan revisión final de hashes/negativos y Student7→Tutor→save→reiniciar→reabrir en fuente explícita. Límite global agotado; ninguna llamada nueva después.
+- **Resources:** 14llamadas Gemma local/18548tokens,14mocks,0externas; agentes/coste desarrollo no medidos. Límite90min excedido por fuente/cierre, sin reinicio de presupuesto.
+- **Next action:** Verificar la fuente explícita congelada sin desarrollar: ayuda1/3/5, trabajo2/4/6/7, Tutorvisible, persistencia/reinicio/reapertura; conservar4hechos/proveniencia, sin dominio inferido.
+- **Invalidation:** Runtime51320c8d y pruebas anteriores no califican fuente nueva. Preservar evidencia matemática/transportes inalterados y fallos; 150/96/Windows siguen separados y abiertos.
 
 ## Evidence retention and conflict resolution
 

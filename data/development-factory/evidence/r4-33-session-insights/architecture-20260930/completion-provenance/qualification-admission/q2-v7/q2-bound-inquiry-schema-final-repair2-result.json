@@ -1,0 +1,18 @@
+{
+  "evidence_id": "q2-bound-inquiry-schema-final-repair2",
+  "created_at_utc": "2026-10-03T22:22:48.3281713Z",
+  "owned_source": "lib/session-orchestrator.js",
+  "owned_source_sha256": "2101BECD35CE514F93916EBACEC86B86DFCA866286AC4B1C57A6B32BD292663A",
+  "supporting_sha256": {
+    "lib/tutor-prompt.js": "74E401CB0DEA6C0B88797C21C16486C31BC8EF14177537619F70F70507AB406B",
+    "lib/interpretation-clarification.js": "99A1AEB577BD5CBE51C8BC61DBDF4FB2A8BA98487D2F365EA48228E06ABDE609"
+  },
+  "change": "Classifier completion now sends strict json_schema requiring inquiry_scope, learner_quote, reply, and selection_id; inquiry_scope enum is the existing four values; selection_id enum is this request allowedSelectionIds; additionalProperties false. clarifies_target boolean is available only with uncertainTarget and remains optional.",
+  "checks": [
+    "node --check lib/session-orchestrator.js PASS",
+    "32 focused assertions: extracted actual inline schema, required keys/scope enum/additionalProperties, dynamic catalogs, empty catalog sentinel, target optional flag, EN/FR prompt, existing validator positive and negatives"
+  ],
+  "provider_requests": 0,
+  "model_calls": 0,
+  "note": "No fallback format or source selection fallback added. Validators, prompt, exact quote checks, and final rendering unchanged."
+}

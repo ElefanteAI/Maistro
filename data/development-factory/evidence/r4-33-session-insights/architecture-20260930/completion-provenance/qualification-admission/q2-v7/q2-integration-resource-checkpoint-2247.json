@@ -1,0 +1,58 @@
+{
+  "schema": "maestro-q2-integration-resource-observation-v1",
+  "observed_at": "2026-10-03T22:47:04.487Z",
+  "task_id": "R4-Q2-ACTUAL-PRODUCER-DELIVERY-INTEGRATION",
+  "attempt_id": "c45228a5-bab3-4cd4-87a7-0b5952f68cff",
+  "deadline": "2026-10-03T23:36:36.115Z",
+  "shared_caps": {
+    "actual": 21,
+    "mock": 20,
+    "elapsed_ms": 5400000,
+    "external": 0,
+    "new_credits": false
+  },
+  "measured": {
+    "actual_model_calls": 3,
+    "total_tokens": 4588,
+    "local_mock_calls": 14,
+    "external_calls": 0
+  },
+  "comparisons": [
+    {
+      "artifact": "q2-actual-prompt-only-comparison.json",
+      "verdict": "FAIL",
+      "tokens": 1462,
+      "latency_ms": 34888
+    },
+    {
+      "artifact": "q2-actual-required-schema-comparison.json",
+      "verdict": "PASS_T1_ONLY",
+      "tokens": 1473,
+      "latency_ms": 15539
+    },
+    {
+      "artifact": "q2-actual-second-turn-rejection.json",
+      "verdict": "FAIL_T2",
+      "tokens": 1653,
+      "latency_ms": 48669
+    }
+  ],
+  "not_proven": [
+    "complete Q2",
+    "current actual Tutor/restart/reopen",
+    "held-out personas"
+  ],
+  "scope_amendment": {
+    "at": "2026-10-03T22:44:14.578Z",
+    "reason": "Actual T2 rejects unused generated grading prose and selects source before no-current continuation. Independent reviewer admits V7 classification-only envelope and existing continuation precedence; metadata validation only, no mathematical parser changes.",
+    "reviewer": "q2_delivery_director_astra",
+    "paths": [
+      "lib/tutor-prompt.js",
+      "lib/interpretation-clarification.js",
+      "lib/session-orchestrator.js"
+    ],
+    "same_task": true,
+    "budget_reset": false,
+    "acceptance_unchanged": true
+  }
+}
