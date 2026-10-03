@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol / q2_plan_independent_architecture",
+  "verdict": "REJECT_MECHANICAL_SECOND_REPAIR_ADMISSION",
+  "question": "Is optional studentMessage transport plus the existing negative question classifier sufficient for safe terminal bypass?",
+  "answer": "Transport fixes the ReferenceError, but cannot establish absence of a current request. The proposed fast-close authority remains incomplete.",
+  "baseline_sources": {
+    "lib/session-orchestrator.js": "31dbc26c25029326d21e8462451eac5d288939254910c34facd7aec12882bd32",
+    "lib/leakage-redaction.js": "3f084f2ae02e5691c70be16eb94ac4ffa77e0b83735df171dc9f09f915541ad7"
+  },
+  "first_failed_pair": {
+    "lib/session-orchestrator.js": "3bf539d2c86766f64d32787d1fec5c437f35620d72fbb4961b385ddbc63dd284",
+    "lib/leakage-redaction.js": "1c3b4cd18389380390df921d2d8929cbbcb458fe92ca06f84fbff0dd723dc7c1"
+  },
+  "evidence": {
+    "first_reject": "q2-terminal-result-independent-review-initial-freeze.json",
+    "new_execution": "q2-terminal-result-attempt2-admission-controls-result.json",
+    "driver": "q2-terminal-result-attempt2-admission-controls.mjs"
+  },
+  "findings": [
+    {
+      "type": "mechanical",
+      "ref": "lib/leakage-redaction.js:155,194,253 in failed pair",
+      "finding": "An optional current message parameter with default empty plus explicit caller transport is necessary to remove undefined access and support a current-only read view. It does not solve terminal conversational authority."
+    },
+    {
+      "type": "evaluator_precision",
+      "finding": "The retained 'Please help me check...' classifier failure was a no-question signal failure, not proven dispatch suppression.",
+      "executed": "With the whole correct polynomial and B, production completion kind is open_concern; move is productive with uncertain=true, needsSupport=true, and current result facts are valid. The failed candidate would keep this message interpreted through early kind."
+    },
+    {
+      "type": "blocking_request_authority",
+      "ref": "failed orchestrator terminalResultConfirmation guard; unchanged classifyCompletionTurn and classifyLearnerIntent",
+      "finding": "Two distinct natural fresh requests meet all mathematical/current preconditions and receive confirm/no-question/no-support from existing classifiers.",
+      "executed_inputs": [
+        "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. Please check the reasoning I used.",
+        "I combine terms with the same power: 144x⁴ − 264x³ + 169x² − 44x + 4. This matches choice B. Explain the reasoning behind the middle coefficient."
+      ],
+      "executed_outputs": {
+        "completion_kind": "confirm",
+        "student_asked_question": false,
+        "needs_support": false,
+        "accepted_current_receipt": true,
+        "canonical_fact_count": 2,
+        "conclusion_history_index": 13,
+        "history_length": 13
+      },
+      "consequence": "Given preserved confirmed prior inquiries and no uncertainty, the failed candidate's literal guard authorizes deterministic plainClose and bypasses the existing current inquiry interpretation. This is a new suppression risk, not an acceptable baseline limit.",
+      "precision": "Production classifier, receipt and fact APIs executed; actual orchestrator dispatch for these two inputs was not run. Guard conjunction is source proof, not fabricated HTTP transcript."
+    }
+  ],
+  "executed_cases": 8,
+  "resources": {
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost": 0
+  },
+  "technical_decision": "Retain the baseline inference for mathematically complete confirm turns until current terminal permission has explicit conversational authority. Existing math certificate can authorize visibility of result/choice, but cannot authorize skipping interpretation by absence of lexical question flags. No phrase list or math-as-intent repair is admitted.",
+  "minimum_next_admission_boundary": "One existing interpretation path must explicitly bind terminal versus current request meaning to the current raw turn before consumers close it; reported/uncertain/current-own inquiry are not interchangeable with terminal authority. A revised boundary must be separately admitted under the same issue/counters. No implementation permission is granted by this receipt.",
+  "safe_separable_scope": "Certificate-backed redaction transport remains mechanically viable with the existing fact producer, preserving saved/current outcome visibility and old numeric behavior. It is not accepted or qualified until execution and does not by itself fix T7 overclaim.",
+  "stopping_requirements": [
+    "Exact retained T7 cannot overclaim unshown method and must preserve B.",
+    "The two demonstrated imperative requests plus recognized check/help/different questions must remain handled as current help, with proof and pending identity retained.",
+    "Uncertain/canonical or legacy pending, stale identical receipt, wrong/unknown source cannot force terminal close.",
+    "Read-only preview provenance is never persisted before accepted emission; all historical counters remain.",
+    "Actual native Student/Tutor/save/restart/reopen remains mandatory after any accepted source/API implementation."
+  ],
+  "limits": [
+    "No new intent parser, schema, model call or source implementation proposed/started.",
+    "No second failed source attempt counted by this diagnosis; first remains failed1/max2.",
+    "Eight API cases are evidence about current boundary mechanics, not universal semantic or human pedagogy calibration."
+  ]
+}

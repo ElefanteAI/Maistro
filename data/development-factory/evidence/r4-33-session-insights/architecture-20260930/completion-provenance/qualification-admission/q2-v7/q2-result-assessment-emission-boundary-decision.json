@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol / q2_plan_independent_architecture",
+  "verdict": "MISSING_EXPLICIT_CONVERSATIONAL_TERMINAL_AUTHORITY; THREE_CONSUMER_SCOPE_INSUFFICIENT",
+  "mode": "Source-only engineering decision, 0 model/test calls",
+  "technical_choice": "Keep existing inference for every mixed confirm/open turn. Do not admit another terminal shortcut or a guard-only flip. Mathematical proof may authorize result disclosure; a separately bound explicit no-current-request/terminal meaning is required before a consumer can close rather than retain the current inquiry.",
+  "demonstrated_causes": [
+    {
+      "ref": "lib/interpretation-clarification.js:64-70; lib/tutor-prompt.js:643-650",
+      "fact": "Existing bound reply contract represents current_own inquiry, reported_noncurrent inquiry or uncertain attribution only. It contains no explicit meaning for an own terminal statement without a current request."
+    },
+    {
+      "ref": "actual q2-t3-frozen-native-provider-capture.json T7; lib/session-analytics.js:217-229,265-269",
+      "fact": "Actual T7 whole finished result is labeled current_own by the model. Accepted current-own interpretation creates a question origin. Reusing it unchanged after correcting reply text can add an erroneous pending inquiry."
+    },
+    {
+      "ref": "lib/session-orchestrator.js:875-883,508-534",
+      "fact": "Replacing reply drops its inquiry interpretation; rejecting openConcernTurn marks pending and emits unresolved handoff. Dropping identity would also drop genuine fresh requests. These consumers lack an authority to distinguish the two cases."
+    },
+    {
+      "ref": "lib/tutor-claim-guard.js:2082-2106",
+      "fact": "Existing whole-work detector does not detect 'You have successfully expanded...combined...'. Generic grammatical learner-performance credit detection could be appropriate as an output permission, but it cannot establish terminal intent."
+    },
+    {
+      "ref": "lib/session-orchestrator.js:568,869-894; lib/solution-completion.js:1126-1133",
+      "fact": "Live result provenance is persisted only after guarded preparation/redaction. A nonpersisted current-proof view can consult existing fact producer before emission; it must never mutate chronology or become conversational authority."
+    }
+  ],
+  "minimum_missing_authority": {
+    "meaning": "An explicit bound interpretation that the current learner utterance contains no current request and is terminal, distinct from reported/noncurrent inquiry and from uncertainty.",
+    "binding": "Raw current message/quote, current turn/request identity; mathematical receipt is an independent result authority, never meaning proof.",
+    "existing_reuse_point": "The existing single bound first-reply interpretation path. Adding an extra inference controller/call or lexical/math-based absence test is unnecessary and unsafe.",
+    "admission_limit": "This authority is not expressible by changing only guard, orchestrator and redactor under the current three-value interpretation contract. It requires an independently admitted contract/consumer scope; no schema/source change is authorized by this receipt."
+  },
+  "once_authority_exists": {
+    "flow": "Same existing inference supplies bound meaning; existing exact receipt supplies current result; output permission prevents unobserved performed-method credit; final consumer may emit existing truthful completion_explanation only for explicit terminal meaning, while genuine inquiries retain identity and honest pending/help state.",
+    "output_permission": "Generic grammatical credit-speech-act detection must be demonstrated on actual 'You have successfully...' and held-out EN/FR performance judgments, negation, quotation, instructions and truthful result-only verification. No method verb list, QID or phrase-example match.",
+    "math_visibility": "Use existing acceptedAlgebraicResultFacts in a nonpersisted current proof view if necessary before finalization, saved certificate afterward; exact result/choice only. Finalizer owns chronology."
+  },
+  "stopping_matrix": [
+    "Exact actual T7: correct result/choice visible, unshown steps explicitly unassessed, no fabricated question or performed method; original proof/turn/date and graph2 preserved.",
+    "Accepted P+B plus direct 'Please check...' or 'Explain...' request, recognized questions, unpunctuated request: current help interpretation survives; never forced close.",
+    "Current-own, reported/noncurrent, uncertain and explicit terminal meanings remain distinct in production commit, Tutor and restart.",
+    "Other pending/legacy/uncertainty cannot be cleared by current correct result or terminal message.",
+    "Output credit guard rejects actual and reusable grammatical performance assertions without rejecting supported result or harmless quoted/negated/instructional speech.",
+    "Guard/provider failure records unavailable response honestly, never converts current request into clean finish or falsely unresolved terminal concern.",
+    "No pre-emission persistence/method credit; whole unknown source/display cannot be certified.",
+    "Actual fixed-model semantic interpretation and useful native Student/Tutor/save/restart proof required; manufactured scopes prove only state transport."
+  ],
+  "resources": {
+    "source_reads": true,
+    "pure_tests": 0,
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost": 0
+  },
+  "limits": [
+    "No implementation or new process proposed; this is the precise missing authority root must account for in one bounded engineering admission.",
+    "Closed bypass/math/output strategy counters remain closed; no renamed third patch.",
+    "Existing T3, T4, four verified outcome observations and persistence evidence remain valid within their accepted scopes; whole Q2 still fails."
+  ]
+}

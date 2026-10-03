@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol",
+  "scope": "Existing retained native session label/read/save/restart/reopen only; not new model lesson",
+  "artifact_sha256": "ef20eac7bf8195f2540e024acb81d7bd7e64c624dc46afff5dae4fa8a69a7eae",
+  "verdict": "ACCEPT_SCOPED_LABEL_NATIVE_PERSISTENCE",
+  "checks": [
+    {
+      "id": "public-semantic-fidelity",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "id": "private-semantic-fidelity",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "id": "same-runtime-after-restart",
+      "pass": true,
+      "actual": {
+        "expected": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
+        "after": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
+        "pids": [
+          18768,
+          2972
+        ]
+      }
+    },
+    {
+      "id": "zero-new-model-calls",
+      "pass": true,
+      "actual": {
+        "actual_provider_calls": 0,
+        "external_calls": 0,
+        "retries": 0,
+        "provider_cost_usd": 0,
+        "elapsed_ms": 361898,
+        "engineering_tokens": "unknown"
+      }
+    },
+    {
+      "id": "visible-neutral-support-label",
+      "pass": true,
+      "actual": "Support to review\n    - paragraph: \"1 support item(s) need review; check the learner's next application before drawing conclusions.Check independent application of: states the expanded value of (3x − 2)²; states a fully expanded polynomial equivalent to the given whole expression. Unassessed methods are not student mistakes.\"\n  - gener"
+    },
+    {
+      "id": "visible-four-distinct-outcome-observations",
+      "pass": true,
+      "actual": [
+        {
+          "turn": 7,
+          "accepted_at": "2026-10-03T05:28:27.771Z",
+          "route_id": "verified_result",
+          "result_origin": "assisted",
+          "result_claim_id": "827e40fccc84ca3dd4be398a33b1a7e7dca342229dadb57d6edc4b7a3a32f7eb",
+          "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+          "result_source_id": "solution_routes.verified_result.source_expression",
+          "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+          "proof_sha256": "88feed1affe8dcaa7c4a78c5d5f6d0f26f01c445ac9bef472e35ad056e18e2cc",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "role": "source_result",
+          "relationship_id": "full_source",
+          "source_reference": "solution: combine like powers and compare with the choices",
+          "value": "144*x^4-264*x^3+169*x^2-44*x+4",
+          "quantity_label": "Expanded result: 144*x^4-264*x^3+169*x^2-44*x+4"
+        },
+        {
+          "turn": 7,
+          "accepted_at": "2026-10-03T05:28:27.771Z",
+          "route_id": "verified_result",
+          "result_origin": "assisted",
+          "result_claim_id": "827e40fccc84ca3dd4be398a33b1a7e7dca342229dadb57d6edc4b7a3a32f7eb",
+          "result_payload_sha256": "a604018abbb464bb52b47804ecd535e5cdcba03109a7e1685abda88ef3ce3262",
+          "result_source_id": "solution_routes.verified_result.source_expression",
+          "result_source_sha256": "e59e9bf130d5db47ca6c798ff55da30f867b212bbcc545d3460bd19b81079894",
+          "proof_sha256": "88feed1affe8dcaa7c4a78c5d5f6d0f26f01c445ac9bef472e35ad056e18e2cc",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b",
+          "role": "choice_match",
+          "relationship_id": "matching_choice",
+          "source_reference": "solution: ANSWER B",
+          "choice_id": "B",
+          "value": "144*x^4-264*x^3+169*x^2-44*x+4",
+          "quantity_label": "Matching choice B"
+        }
+      ]
+    },
+    {
+      "id": "graph-and-method-limits",
+      "pass": true,
+      "actual": {
+        "graph": {
+          "LIT": 2,
+          "BLOCKED": 2,
+          "UNLIT": 1
+        },
+        "completion": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 7,
+          "accepted_at": "2026-10-03T05:28:27.771Z",
+          "proof_sha256": "88feed1affe8dcaa7c4a78c5d5f6d0f26f01c445ac9bef472e35ad056e18e2cc",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        }
+      }
+    },
+    {
+      "id": "original-completion-chronology",
+      "pass": true,
+      "actual": {
+        "completion": {
+          "status": "verified",
+          "route_id": "verified_result",
+          "route_label": "Verified expanded result and matching choice",
+          "evidence_type": "algebraic_equivalence",
+          "requirement_count": 1,
+          "original_turn": 7,
+          "accepted_at": "2026-10-03T05:28:27.771Z",
+          "proof_sha256": "88feed1affe8dcaa7c4a78c5d5f6d0f26f01c445ac9bef472e35ad056e18e2cc",
+          "contract_sha256": "3428567c61b756b9f7e11502716d234023ea6f522e3caa506b61539763eb4ba8",
+          "source_sha256": "00002001795fb8e09d6b4a5f2d9ba8f3e74d2f7a92f5a321675c3077cb0fce4b"
+        }
+      }
+    },
+    {
+      "id": "recorded-questions-remain-confirmed-not-causal-mastery",
+      "pass": true,
+      "actual": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+                "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+                "request_id": "809e301a7a441a8b40b91e99345ac261",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "To expand the expression (4x - 1)² × (3x - 2)², you should first expand each squared bracket individually. For example, (4x - 1)² means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). You can use the FOIL method or the distributive property to multiply these two binomials, which will give you the expanded form of the first part. Then, you repeat this process for the second bracket, (3x - 2)², and finally, multiply the two resulting polynomials together. This method ensures you account for all terms.",
+                "content_sha256": "1a4c5a9d1696bcac0c74b648d794cd5d523e8b8707fbe3213c2f85ebb2df2c29"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:3",
+            "origin": {
+              "turn": 3,
+              "source_id": "learner.open_concern",
+              "question": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+                "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+                "request_id": "d78b5889c0b43e10e12968231cf263a6",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 3,
+                "source_id": "completion.concern.authored_selection",
+                "final_text": "(3*x-2)^2 = 9*x^2-12*x+4. The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+                "content_sha256": "3ecfbeb5d50d9d8e483605cca5ce28c266d922c84fb7304885f9ed3ce0556662",
+                "authored_source_id": "problem_contract.transformations.second_square",
+                "source_relationship_id": "second_square",
+                "source_fact_sha256": "a591385e22dca35db64a2be0a1ddada4c9b5f57c0b07c6e47ba9ffef0c24688e",
+                "source_display_reference_status": "verified_reference",
+                "source_display_reference": "(3x − 2)(3x − 2) = 9x² − 12x + 4"
+              }
+            ],
+            "confirmation": {
+              "turn": 4,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 3
+            },
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:5",
+            "origin": {
+              "turn": 5,
+              "source_id": "learner.open_concern",
+              "question": "How can I organize multiplying the two trinomials so that I include every product?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "How can I organize multiplying the two trinomials so that I include every product?",
+                "message_sha256": "15a0967e9c34e388e3a90619c85d6309d6a19090d4a8a7196737b2cfe51f902a",
+                "request_id": "8b540e83e91f7e0b5103d3f88a28bbae",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 5,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "You can organize the multiplication by ensuring every term in the first trinomial is multiplied by every term in the second trinomial. This involves taking each term from (16x² − 8x + 1) and multiplying it by each term in (9x² − 12x + 4). For instance, you would multiply 16x² by 9x², 16x² by -12x, and so on, before combining like terms.",
+                "content_sha256": "8a92e8175b54d6a836a6943b90ce69e822f05b790841a08e350cf96e18cea0c5"
+              }
+            ],
+            "confirmation": {
+              "turn": 6,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 5
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "809e301a7a441a8b40b91e99345ac261",
+            "scope": "current_own",
+            "quote": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+            "message": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+            "message_sha256": "5605a1b64cdaa68f2b5245c7f2edf31d31faab5a8997566a4965a73fc46c1965",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 3,
+            "request_id": "d78b5889c0b43e10e12968231cf263a6",
+            "scope": "current_own",
+            "quote": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+            "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+            "message_sha256": "4f4e0149ebd3acaa25b23f0100c045f267a9c7f98260a6a29fe603331e91879f",
+            "status": "unverified_model_interpretation"
+          },
+          {
+            "turn": 5,
+            "request_id": "8b540e83e91f7e0b5103d3f88a28bbae",
+            "scope": "current_own",
+            "quote": "How can I organize multiplying the two trinomials so that I include every product?",
+            "message": "How can I organize multiplying the two trinomials so that I include every product?",
+            "message_sha256": "15a0967e9c34e388e3a90619c85d6309d6a19090d4a8a7196737b2cfe51f902a",
+            "status": "unverified_model_interpretation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "retained-old-T4-T7-failure-visible",
+      "pass": true,
+      "actual": [
+        "No new7turnlesson; changedlabels/read/restartonly",
+        "OriginalretainedwholeQ2T4/T7failure remainsvisible; not newlessonGREEN",
+        "T4newguardacceptedincontrolledHTTP notexercisedinnewactualtutorturnhere",
+        "Q2qualification/reuse/Windowsrelease stillpending"
+      ]
+    },
+    {
+      "id": "unchanged-source-label-identity",
+      "pass": true,
+      "actual": {
+        "en": "7c96b34f2f3d0ffc64fb7c58a978292a6285d240615abe5326630ce011422ede",
+        "fr": "1ff7b78d04e48665aa464fd3b55bc0aca3a7e8dd13dc8eb19866baaf18986dad"
+      }
+    },
+    {
+      "id": "same-session-reopen",
+      "pass": true,
+      "actual": {
+        "session": "q2-t3-frozen-native-1791005082260",
+        "pids": [
+          18768,
+          2972
+        ]
+      }
+    }
+  ],
+  "counts": {
+    "executed": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "comparison_exclusions": {
+    "public": [
+      "exported_at",
+      "analytics.elapsed_seconds"
+    ],
+    "private": [
+      "exported_at",
+      "analytics.elapsed_seconds",
+      "source"
+    ],
+    "learning_fields": []
+  },
+  "resources": {
+    "review_mock_calls": 0,
+    "review_real_provider_calls": 0,
+    "review_external_calls": 0,
+    "observed": {
+      "actual_provider_calls": 0,
+      "external_calls": 0,
+      "retries": 0,
+      "provider_cost_usd": 0,
+      "elapsed_ms": 361898,
+      "engineering_tokens": "unknown"
+    }
+  },
+  "limits": [
+    "Actual native observations belong to root; reviewer executes comparison/reads captured DOM and exports only.",
+    "Earlier announced artifact hash3238 differs from current bytes; this receipt binds current full leaf explicitly.",
+    "Original full Q2 T4/T7 failure remains visible and unresolved; scoped acceptance cannot qualify new teaching or release.",
+    "French copy accepted at source; this actual native DOM is English."
+  ]
+}

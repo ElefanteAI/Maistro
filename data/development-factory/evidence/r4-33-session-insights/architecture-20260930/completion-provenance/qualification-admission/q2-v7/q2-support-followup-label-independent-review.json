@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol / q2_plan_independent_architecture",
+  "verdict": "ACCEPT_SCOPED_SIX_VALUE_COPY",
+  "scope": "Read-only source diff of three existing UI keys per locale; no product/provider/test execution",
+  "reviewed_sources": {
+    "data/i18n/ui/en.json": "7c96b34f2f3d0ffc64fb7c58a978292a6285d240615abe5326630ce011422ede",
+    "data/i18n/ui/fr.json": "1ff7b78d04e48665aa464fd3b55bc0aca3a7e8dd13dc8eb19866baaf18986dad"
+  },
+  "checks": [
+    {
+      "id": "six_values_only",
+      "pass": true,
+      "observed": "git diff for the two locale files shows exactly debrief_unresolved_title, debrief_unresolved_notice, debrief_unresolved_item changed in each language (3 insertions/3 deletions per file)."
+    },
+    {
+      "id": "neutral_item_semantics",
+      "pass": true,
+      "observed": "Support to review / Soutien à revoir does not claim every support item is an unresolved learner question. It fits unassessed independence, unavailable help or unconfirmed concern."
+    },
+    {
+      "id": "reason_and_context_retained",
+      "pass": true,
+      "observed": "Item still interpolates {turn}, {concept}, {reason}. Count remains {count}. Existing debrief_unresolved_system_notice, method-limit copy and surrounding reason/status keys unchanged."
+    },
+    {
+      "id": "no_acceptance_state_change",
+      "pass": true,
+      "observed": "Neither label diff changes analytics, question records, source receipts, count, graph, completion or classification. Current analytics leaf remains ee1aa6d8cdbf266df5940bc0f71a6ddf059f18194721870422a13864d3b70991; orchestrator remains restored31dbc."
+    },
+    {
+      "id": "EN_FR_shape",
+      "pass": true,
+      "observed": "Both locales contain paired equivalent meanings and unchanged placeholders. Owner audit 412 pairs is retained owner evidence, not independently rerun here."
+    }
+  ],
+  "values": {
+    "en": {
+      "debrief_unresolved_title": "Support to review",
+      "debrief_unresolved_notice": "{count} support item(s) need review; check the learner's next application before drawing conclusions.",
+      "debrief_unresolved_item": "Support to review (turn {turn}): {concept} — {reason}"
+    },
+    "fr": {
+      "debrief_unresolved_title": "Soutien à revoir",
+      "debrief_unresolved_notice": "{count} élément(s) de soutien nécessitent une vérification; examiner la prochaine application de l'élève avant de tirer des conclusions.",
+      "debrief_unresolved_item": "Soutien à revoir (échange {turn}) : {concept} — {reason}"
+    }
+  },
+  "resources": {
+    "tests_run": 0,
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost": 0
+  },
+  "limits": [
+    "Copy-only acceptance; no new native UI/runtime proof and no claim that an actual concern is resolved.",
+    "Actual stored reasons and question evidence remain the truth consumers must read; neutral heading does not replace those distinctions.",
+    "T7 permission/overclaim remains separately unresolved. Unrelated dirty work and evidence preserved."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-SUPPORT-REVIEW-LABEL",
+    "title": "Report support follow-up without claiming every item is an unresolved question",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-02-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-CANONICAL-RESULT-FACTS"
+    ],
+    "acceptance_criteria": [
+      "Title/count/itemheading say supportrequiresreview; explicitunconfirmedquestion/systemreasons remainvisibleandunchanged. All4facts/turns/help/assistedoutcomes/unknownmethods retained. Noanalytics/count/evidencechange.",
+      "Only threeexistingkeys inEN/FR changed; itemreasons/questionrecords/counts/assistedoutcomes/completion untouched. Independentexactcopyreview andUIi18naudit pass. RealTutorcriterion remainsnativejourney."
+    ],
+    "baseline_paths": [
+      "data/i18n/ui/en.json",
+      "data/i18n/ui/fr.json"
+    ],
+    "allowed_paths": [
+      "data/i18n/ui/en.json",
+      "data/i18n/ui/fr.json",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-implementation-owner"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "ThreeexistingTutorcopykeysEN/FR only; nosemanticdatachange orremovedusefulevidence. Independentcopyscopeadmitted inq2-support-followup-label-design-review.json. No newmodel/externalcalls; existingUIaudit only.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 0,
+        "max_elapsed_ms": 300000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "0a2cd6e32ba7cc2b0c82b93c05aa3fb14bf5c363fc6f7d402901926e617f3903",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Threekeydiff; existingquestion/unavailability/unknownmethods records retained",
+      "UIi18naudit andindependentreview onfrozenexactfiles; fullnative separate"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-support-review-label-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "ONEcopyattempt only; noanalytics/collection/removals/newUIpaths. OnmandatoryfailureSTOPretain/revert.",
+    "resume_point": "Independentcopyscopeadmitted; header/notice/item miscategorize mixeddebriefsupport. Nochange to actualunconfirmedconcern orsystemreasons."
+  }
+}

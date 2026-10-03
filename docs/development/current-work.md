@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T07:15:14.840Z; T3 y Tutor/reinicio verificados; T4 controlado aceptado; cierre T7 pendiente.
+> **Updated:** 2026-10-03T08:26:01.393Z; T3, Tutor y reinicio aceptados; corrección de cierre Q2 en ejecución.
 
 ## Delivery contract
 
@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:03ff7da1e9c95034a1da1e38a0700b45de3eda29ffb81ff2c32e91e61b06f4e4 -->
+<!-- project-control-sha256:9edd35fc83dbdfdebc636020847926cf64bc222b1623123ea9ebb626ae0b7707 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** d08ec985 / runtime f084b225; recovery 12a2ab74.
-**Active work:** T3 desbloqueado. T7 primer intento rechazado y revertido; diagnóstico acotado para último intento, mismo contador1/2.
-**Next:** Q2-VERIFIED-CLOSE (Luna implementation owner; Sol integration owner) — Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador.
+**Candidate:** d08ec985 / runtime 0a2cd6e3; recovery 12a2ab74.
+**Active work:** T3 desbloqueado; Tutor muestra cuatro hechos y apoyos verificados tras reiniciar. Luna corrige el cierre sin nueva pregunta; luego nueva lección real.
+**Next:** Q2-NO-INQUIRY (Luna implementation owner; Sol integration owner) — Corregir el significado en sus cinco consumidores, ejecutar controles y revisión independiente; después una nueva lección real.
 
 ## Release milestone map
 
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** El cierre atribuye operaciones no demostradas y oculta B ya verificada; la etiqueta confunde aplicación independiente pendiente con duda sin resolver. Next: Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** La interpretación solo distingue pregunta propia, reportada o incierta; falta una declaración sin nueva pregunta. Next: Corregir el significado en sus cinco consumidores, ejecutar controles y revisión independiente; después una nueva lección real.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T00:03:25.353Z: 6% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -110,21 +110,23 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-TEACH-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar matemática congelada y corregir únicamente su transporte en Q2-FACT-PERSIST. |
 | Q2-FACT-PERSIST | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | VERIFIED | Conservar código congelado; verificar ahora el recorrido real en Q2-NORMAL. |
 | Q2-ALG-REPORT | R4 | Luna implementation owner | Q2-FACT-PERSIST | FAILED | Estrategia cerrada y retirada; seguir decisión canónica independiente en Q2-CANONICAL-FACTS. |
-| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-FINAL-DISCLOSURE, Q2-VERIFIED-CLOSE, Q2-SUPPORT-LABEL | WAITING | Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real. |
+| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-FINAL-DISCLOSURE, Q2-NO-INQUIRY, Q2-SUPPORT-LABEL | WAITING | Cerrar T7 sin certificar pasos no observados; después corregir etiqueta de seguimiento y repetir lección real. |
 | Q2-FACT-AUTHORITY | R4 | GPT-6.1 Sol independent diagnosis; Sol owns technical decision | Q2-FACT-PERSIST | VERIFIED | Implementar una sola corrección en la autoridad existente de finalización. |
 | Q2-CANONICAL-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-FACT-PERSIST, Q2-FACT-AUTHORITY | VERIFIED | Conservar cuatro hechos y reparar el permiso de ayuda que aún entrega el resultado demasiado pronto. |
 | Q2-FINAL-DISCLOSURE | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar el permiso aceptado; comprobarlo en el siguiente recorrido real después del cierre T7. |
-| Q2-VERIFIED-CLOSE | R4 | Luna implementation owner; Sol integration owner | Q2-FINAL-DISCLOSURE | FAILED | Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador. |
-| Q2-SUPPORT-LABEL | R4 | Luna implementation owner; Sol integration owner | Q2-VERIFIED-CLOSE | WAITING | Después de T7 revisado, cambiar solo tres etiquetas EN/FR; comprobar pantalla real. |
+| Q2-VERIFIED-CLOSE | R4 | Luna implementation owner; Sol integration owner | Q2-FINAL-DISCLOSURE | FAILED | Atajo cerrado: no repetir. Investigar autoridad de evaluación en emisión; la interpretación de preguntas se conserva. |
+| Q2-SUPPORT-LABEL | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar etiquetas y prueba de pantalla; no repetir hasta que un cambio afecte este informe. |
+| Q2-LABEL-REOPEN | R4 | Luna implementation owner; Sol integration owner | Q2-CANONICAL-FACTS | VERIFIED | Conservar esta prueba; repetir nueva lección completa únicamente tras corregir el contrato de interpretación. |
+| Q2-NO-INQUIRY | R4 | Luna implementation owner; Sol integration owner | Q2-LABEL-REOPEN, Q2-FINAL-DISCLOSURE | ACTIVE | Corregir el significado en sus cinco consumidores, ejecutar controles y revisión independiente; después una nueva lección real. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** T3real/Tutor4hechos/reinicio permanecenverificados; T4controlledacceptedguard8e intacto.
-- **Problems:** Código congelado rechazado: studentMessage fuera de alcance; afecta redactor, incluido camino numérico.
-- **Resources:** 26controles:7pass/18scopeerrors/1classifierlimit;0mocks/real/external/$0;920388ms.
-- **Performance:** Regresión detectada antesdeappreload; nuevocierre noaceptado.
-- **Decision:** Revertir solo2consumidores; conservar ambosestados/receipt. Primerintento cerrado, mismostrategy1of2.
-- **Next action:** Diagnóstico independiente del mismo fallo de integración; máximo un segundo intento, sin reiniciar contador.
+- **Verified progress:** T3/Tutor4hechos/etiquetas/reinicioactual ef20+d83ACCEPT12/12,0semánticodiff/0nuevasllamadas.
+- **Problems:** Q2T7interpretacióncarecedeno_current_inquiry; no nuevalessonqualified.
+- **Resources:** 0nuevasllamadas/producttokens/externas/$0; actualread/restartscope.
+- **Performance:** Cero diferencias públicas/privadas; turn7/date/source/help preservados.
+- **Decision:** Conservar lo verificado. Atajo anterior cerrado; corregir significado ausente en la ruta existente, sin reiniciar contadores.
+- **Next action:** Corregir el significado en sus cinco consumidores, ejecutar controles y revisión independiente; después una nueva lección real.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -133,15 +135,15 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-VERIFIED-CLOSE FAILED, factory8a08822c stopped920388ms; frozenpair3bf/1c3 rejected26checks(7pass,18ReferenceError,1classifierlimit). Sameissue/strategyfailed1of2; secondnotadmitted. Twoconsumers restored31db/3f08; guard8e acceptedintact.
-- **Baseline:** Código d08ec985/recovery7b094572; último runtime nativo f084b225. Guard8e27cd69 congelado y aceptado, aún sin recarga nativa. Cartucho7.0.0/hash5482ddd7, modelo/settings/context16384 intactos; primario2679dirty e instalación preservados.
-- **Evidence:** T3 real conserva −12x. Tutor real cuatro hechos (2grafo+2resultados asistidos); turn7/date2026-10-03T05:28:27.771Z y ayuda/source/threads preservados tras save/restart/reopen,0diferencias semánticas (4e62b71f/review1b1be0b5).
-- **T4 evidence:** Independiente c36d04d2 acepta guard20 y consumidor original T1..T4 (bb2402b5), orientación útil sin revelar resultado. 11mocks total,0generación/externas/$0. Verificación terminó07:07:37.803Z,1009325ms<20min; registroledgerposterior porcompactación explícito. CasoantiguoFAIL y etiquetas inheritednoncriterionFAIL conservados, diagnóstico591736ec separado. No nuevo recorrido nativo.
-- **Blockers:** T7 generado atribuye derivación no observada; redactor oculta opción B certificada. EtiquetaTutor llama duda sin resolver al seguimiento independiente aun confirmado. Resolver solamente estos consumidores; no nueva arquitectura/parser/cartucho/grafo.
-- **Invalidation:** Contadores cerrados2/2 conservados; no tercer intento de la estrategia inline. Fuente/mocks/revisión no certifican Q2 completo; próximo recorrido nuevo exige Student→Tutor→save→restart→reopen. Sin150/96 ahora, firma/máquinas/labels son dependencias posteriores.
-- **Decisions:** Retener T4 por evidencia independiente; conservar fallos del evaluador y todas las estrategias cerradas. Q2 completo sigue sin aceptar.
-- **Resources:** Última lección real7llamadas/15153input+627output=15780tokens,0fallosproveedor/truncaciónsalida/externas/reintentos/$0. Backend inputtrunc e ingeniería desconocidos.
-- **Next action:** Cierre verifica solución/opción sin adjudicar método y conserva preguntas actuales; después etiqueta veraz y lección normal real. Decisiones técnicas pertenecen al agente.
+- **Task:** Q2-NO-INQUIRY ACTIVE; factory R4-Q2-NO-CURRENT-INQUIRY-AUTHORITY / attempt bb559472-92d1-4864-b727-91cdcc7c86bc. Luna alone owns five admitted consumers; started08:13:56.147Z, deadline08:43:56.147Z; one30min attempt, ≤10mocks including3reviewer,0real/external/paidcalls during source work.
+- **Causal boundary:** Existing single interpretation omits a statement with no new inquiry. Add explicit no_current_inquiry through prompt/validation/commit/projection/emission; it is neither math correctness nor learning/ACK/closure permission. Current supported receipt plus validated absence of a new inquiry and no old pending/uncertainty allows existing truthful cartridge close. Preserve genuinely delivered guidance provenance. Strong design ea0f4350; reserved independent matrix5401f7ca.
+- **Evidence:** T3 correctly teaches −12x. Actual retained Student→authenticated Tutor→saved file→restart→reopen preserves originalturn7/date2026-10-03T05:28:27.771Z, four visible facts(2graph+2assisted outcomes), source/turn/support and unassessed methods. Exact public/private semanticdiff0; actual neutral support labels accepted ef20eac7 / independentd83ba697(12/12). This is scoped reporting/persistence proof, not a newly qualified lesson.
+- **Baseline:** Reopened product runtime0a2cd6e3, PID2972/port3036; accepted guard8e27 and EN7c96/FR1ff loaded. Current five source files under correction are not yet accepted or loaded. Cartridge7.0.0/hash5482ddd7, Gemma4/settings/context16384 unchanged. Primary2679dirty and installed snapshot preserved.
+- **Invalidation:** T4 remains controlled-only proof; whole Q2 requires a fresh actual lesson. Accepted guard20 and controlled originalT1..T4 consumer bb2402b5/reviewc36d04d2; useful next action without whole result. Eleven mocks,0new generation/external/$0. New actual seven-stage lesson still required after present correction.
+- **Decisions:** Q2-VERIFIED-CLOSE FAILED; one source repair rejected(26controls:7PASS/18ReferenceError/1classifierlimit), badfreeze and unreviewedpostfreeze retained, two consumers restored. Second shortcut repair was NOT ADMITTED: new direct requests invalidate its lexical no-question hypothesis. Strategy CLOSED_CAUSAL_HYPOTHESIS_FALSE, failed1/2 preserved; no counter reset/renamed retry. All earlier2/2 closed strategies retained.
+- **Blockers:** T7 can invent a new inquiry and certify unshown derivation; redactor hides certified B. Neutral Tutor-label defect is now verified fixed. Do not re-open parser/cartridge/architecture/factory work.
+- **Resources:** Original real lesson7calls/15153input+627output=15780localtokens;0providerfailures/outputtruncation/external/retries/providerUSD. New scoped labels/restart0modelcalls; native682380ms. Copy source/review finished within5min; immutable bookkeeping313123ms exceeded5min by13123ms, disclosed. Engineering and actual backend input truncation unknown.
+- **Next action:** Freeze minimal source after affected API checks; independent review exact hashes and negatives. Only if accepted: new actual fixed-Gemma originalseven stages, Student→Tutor→save→restart→reopen, truthful outcomes and useful resolved help. Keep old failed native transcript. WholeQ2, reuse,150/96 and final Windows delivery remain unverified.
 
 ## Evidence retention and conflict resolution
 
