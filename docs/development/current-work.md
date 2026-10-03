@@ -17,14 +17,14 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:012efd435846ebc2a1e1b4369a8f0d0831f4eb06c2cd9e5402bbbb44c1937bc4 -->
+<!-- project-control-sha256:b30850d30e31c940e5d1fd1ed2eaf537afa7cc5d82267e1047647204d3f4e5d6 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 875aea20 / runtime 7866e5d8; recovery 875aea20.
+**Candidate:** c53fe29d / runtime 7866e5d8; recovery c53fe29d.
 **Active work:** Q2: ubicar autoridad común de la duda antes de todas las respuestas. Segundo parche retirado; fuente/base/evidencia preservadas.
 **Next:** Q2-TURN-AUTHORITY (Luna bounded evidence owner; Sol engineering owner) — Identificar una autoridad común alcanzable antes de todas las respuestas; revisar una corrección mínima distinta. Sin editar ni llamar modelos.
 
@@ -140,7 +140,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 - **Resources:** 19ownerrequests+14reviewHTTP=33requests,6fake500separados,0modelo/externas/USD0; elapsed939167/1200000ms.
 - **Performance:** No nueva lección/modelo ni estimación de aprendizaje; T1realanterior2467tokens/23.803s.
 - **Decision:** Estrategia2/2cerrada. Revisión79b792 rechazaotro gatepatch; dependencia concreta de contrato de respuesta, diagnóstico específico sin código/modelos.
-- **Next action:** Complete exact currentQ2 producer/response/earlyexit inventory required by79b792; reviewer admits a technicallydifferent minimal correction only if allproducers sharereachablemeaning and permissions. No thirdgate/source-core patch. PreserveprivateGitHub/checkpoint now; nextnewnative onlyafterconsumeracceptance, original7Student/Tutor/save/ownedrestart/reopen fixedmodel. No96whileQ2unproven.
+- **Next action:** Identificar una autoridad común alcanzable antes de todas las respuestas; revisar una corrección mínima distinta. Sin editar ni llamar modelos.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -150,7 +150,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 ## Resume checkpoint
 
 - **Task:** Q2-TURN-AUTHORITY ACTIVE / R4-Q2-TURN-RESPONSE-AUTHORITY-INVENTORY /0c1287db-4036-4c8a-9959-3aed05a16783;started12:21:54.796Z,harddeadline12:31:54.796Z. Luna read-only actualproducer/exit map, reviewerSol; no code/mocks/inference. Source-core strategyCLOSED2/2.
-- **Baseline:** PrivateGitHub875aea20b7c17e39a76cfd7f1472d30c82de9cf9, runtime7866e5d8/PID9584/3036 unchanged. Two teacherfiles restored exact875: orchestrator098d54d5 / selector583cb26a. ONLY remaining codechange ledger06aaacea accepted10/10; never revert it with rejectedteacherfiles. Cartridge7.0.0/5482ddd7, fixedfinalGemma4/settings, canonical6958/math/source/redactor/locale preserved; primarydirty2679 and installedsnapshot untouched.
+- **Baseline:** RecoverableLOCALc53fe29da3a66727fc5c5d941dad0d565f96c76c; GitHublastverified875aea20, runtime7866e5d8/PID9584/3036 unchanged. Two teacherfiles restored exact875: orchestrator098d54d5 / selector583cb26a. ONLY remaining codechange ledger06aaacea accepted10/10; never revert it with rejectedteacherfiles. Cartridge7.0.0/5482ddd7, fixedfinalGemma4/settings, canonical6958/math/source/redactor/locale preserved; primarydirty2679 and installedsnapshot untouched.
 - **Evidence:** Oldnative0a: T3−12x/source teaching, Tutor4facts(2graph+2assistedresults),turn7/date2026-10-03T05:28:27.771Z, save/restart/reopen0semanticdiff acceptedef20/d83; fulloldlessonFAILT4/T7. Latestactualnative7866 failedT1 dd0b572a/safeSDK4a518bc3/review247ad31c, noACK/T2–7/Tutor/restart. Currentcontrolledsourceattempt2 independent75c428 rejects mixedcurrent second-squarequestion: plain classifier skips interpretation and sends first-square catalog; actualcorrectprotocol1a75103a proves absentorigin/pendingfalse. OwnerT1limitedgain36d7/c0e112 preserved, full7mockstopped503 after6inputs/16requests, T7UNRUN; addendum8c4e4b60.
 - **Blockers:** Existing current-meaning authority unreachable for a legitimate own inquiry; firstloss orchestrator1072 boundInquiryOpportunity lexicalgate. Requiredsource exists. Assignmentfix doesnotrepairthisrule. WholeQ2andnewnative remainunverified. OldfailedsessionTutorclick auto-reviewdenied; no bypass. Signing/pristine x64/ARM64 and humanpedagogycalibration are later externaldependencies.
 - **Decisions:** Source-core-single-current-transaction failed1/2(nullassignment3f40) and2/2(semanticreachabilitybedb/c502); both exactrejectedsnapshots retained and teacher2restored875. Independentdecisionmust distinguish newrepair from closed single-response-bound-current-inquiry/source-core strategies before implementation. Historicalsourceproof recovery06aa accepted30b20/6ec83210/10 after evaluatoridentityconfiguration repair, original2failedpackets retained; no policywaiver/historyrewrite. Futureimmutableevidence uses copies, never live mutablelib paths.
