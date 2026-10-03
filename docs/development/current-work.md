@@ -17,14 +17,14 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:7da568e44135b945bad179cce92c79e696b88049991fea293f21cd41f10282d3 -->
+<!-- project-control-sha256:d882cbbc31d31a82e0af59d625151476861bda0c3b278ba7d50747c0010d4a91 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 6117f07a / runtime f084b225; recovery 651d9767.
+**Candidate:** d08ec985 / runtime f084b225; recovery d08ec985.
 **Active work:** Q2-HELP-PERMISSION: separar permiso de mostrar un resultado de matemáticas correctas; causa realT4 conservada, sin otroparcheadmitido aún.
 **Next:** Q2-HELP-PERMISSION (Sol scopes; Luna implementation owner) — Admitir únicamente detector de resultado completo declarado que hoy omite polinomios de una variable; T7 y seguimiento se conservan separados.
 
@@ -131,7 +131,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 ## Resume checkpoint
 
 - **Task:** Q2-CANONICAL-FACTS VERIFIED, factoryc3487600 accepted501events, source6958c849/ee1aa6d8 and runtimef084b225. Independent40API+15native PASS; elapsed958927ms/20min,0newprovider. NEXT Q2-HELP-PERMISSION; no patchadmitted yet. Failedinline2/2 remainsclosed.
-- **Baseline:** Fuente6117f07a/runtime22582b87/Q2V7lógico5482ddd7/bytesfbf20814, Gemma4digest07ea59a4/context16384/settings0.4/360/json_object sin cambios.6117f07a guardado y verificado en GitHub. Primario2679dirty/instalación/candidatoshistóricos preservados. Guardd27e43b1/orchestrator31dbc26c congelados; analytics706454be base de comparación.
+- **Baseline:** Currentsource d08ec985/runtimef084b225; preservedbaseline6117f07a/runtime22582b87/Q2V7lógico5482ddd7/bytesfbf20814, Gemma4digest07ea59a4/context16384/settings0.4/360/json_object sin cambios.d08ec985 guardado y verificado en GitHub; original6117 retained. Primario2679dirty/instalación/candidatoshistóricos preservados. Guardd27e43b1/orchestrator31dbc26c congelados; analytics706454be base de comparación.
 - **Evidence:** Originalnativeactual7turn d143c979/sessionq2-t3-frozen-native-1791005082260: T3correct; completion7/date2026-10-03T05:28:27.771Z. Canonicalnative4e62b71f/review1b1be0b5 shows4facts, sameStudent/Tutor/save/restart/reopen,0public/private semanticdiff,assistedorigin/proof/source/threadsunchanged. Sourcebefab983/addendumadbaa367;3adjacentchecks failidenticallyin6117baseline0b942803. T4/T7notfixed byreportchange.
 - **Observed failure:** Canonicalprojection now4visiblefacts(2graph+2assistedoutcomes), graph2/5 andmethods remainunassessed. Remaining: T4authoredpath2/3 revealsunsubmittedwholequartic becauseguardcomplete-expressionheuristic missesonevariablepolynomial; T7rawmodeloverclaimsderivation andnumericonlyredactorerasesalready-proposedB. ExistingindependencefollowupUI conflatesunassessedworkwithunresolvedquestion. No fullQ2PASS.
 - **Decisions:** Fuente/campos completos+transportetruth aceptados1a659006; T3real ahora−12xcorrecto y ayudacorrespondiente conserva source/turn/context. Cierre7/date y tresACK2/4/6 exactos. Proyecciónnueva usa roles source_result/choice_match y pruebaaceptada, no grafo/mastery/métodos inferidos, no camposnuméricos nuevos/parser/cartridge/ejemplos. Estrategiasanteriores cerradas2de2 intactas.
