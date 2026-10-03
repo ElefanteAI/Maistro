@@ -1,0 +1,216 @@
+{
+  "source_sha256": {
+    "analytics": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+    "orchestrator": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+    "server": "111155e9f0a0a49c3706a328b98a2e16b1bbea97ff1f73eaf41763fe108e825a"
+  },
+  "actual_native_input_sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986",
+  "method": "Actual restoreQuestionThreads import and canonical/origin/delivery APIs; no copied restore guard. Includes actual native recorded state and meaningful legacy/invalid-source controls.",
+  "cases": [
+    {
+      "id": "actual_native_canonical_no_new_help",
+      "pass": true,
+      "scope": "Actual native recorded canonical state and raw exported event stream; component restore, not server restart",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "actual_native_idempotent",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "explicit_canonical_unbound_preserved",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 1,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "canonical_confirmed_receipt_and_turn_preserved",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "canonical_empty_no_raw_event_reinterpretation",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 0,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "canonical_legacy_unknown_flag_preserved",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "canonical_legacy_source_uncertified_preserved",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "legacy_unresolved_migrates_help_as_unknown",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "legacy_resolved_no_retrospective_confirmed_receipt",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "legacy_migration_then_canonical_idempotence",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "invalid_current_hash_keeps_original_unknown",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 0,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "invalid_current_confirmation_chronology_conservative",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 0,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "invalid_current_duplicate_identity_retained",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 0,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "invalid_schema_original_retained",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 0,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "legacy_bound_event_not_invented_as_unbound",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 1,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "canonical_rotation_200events_30history",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "canonical_explicit_unbound_idempotent_with_raw_duplicates",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 1,
+      "legacy_pending_unknown": false
+    },
+    {
+      "id": "legacy_duplicate_events_deduplicate_without_binding",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "legacy_quoted_planned_help_preserved_unknown",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 2,
+      "legacy_pending_unknown": true
+    },
+    {
+      "id": "canonical_missing_unbound_array_normalization_only",
+      "pass": true,
+      "scope": "actual imported restore API",
+      "raw_events_preserved": true,
+      "non_lifecycle_evidence_preserved": true,
+      "threads": 1,
+      "unbound": 0,
+      "legacy_pending_unknown": false
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "provider_calls": 0,
+  "product_edits": 0,
+  "scope": "Component persistence-authority proof, not actual server restart, real teaching or mathematical completion qualification"
+}

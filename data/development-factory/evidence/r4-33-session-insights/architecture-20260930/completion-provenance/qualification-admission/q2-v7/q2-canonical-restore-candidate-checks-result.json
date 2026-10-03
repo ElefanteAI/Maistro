@@ -1,0 +1,222 @@
+{
+  "requirement_id": "R4-Q2-CANONICAL-RESTORE-AUTHORITY",
+  "scope": "production restoreQuestionThreads/projection inputs; synthetic replay from retained private/public native snapshot; no provider calls",
+  "cases": [
+    {
+      "id": "canonical_native_case_does_not_import_derived_events",
+      "pass": true,
+      "details": {
+        "canonical_valid": true,
+        "canonical_before_unbound": 0,
+        "restored_unbound": [],
+        "origin_and_receipts_preserved": true,
+        "raw_events_unchanged": true,
+        "public_support_before": 1,
+        "public_support_after_expected": 1
+      }
+    },
+    {
+      "id": "canonical_restore_idempotent",
+      "pass": true,
+      "details": {
+        "state_equal_after_second_restore": true,
+        "unbound_count": 0
+      }
+    },
+    {
+      "id": "explicit_canonical_unbound_preserved_without_event_duplicates",
+      "pass": true,
+      "details": {
+        "unbound": [
+          {
+            "turn": 7,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "raw_event_count": 7
+      }
+    },
+    {
+      "id": "canonical_authority_survives_event_rotation",
+      "pass": true,
+      "details": {
+        "remaining_event_turns": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "canonical_delivery_count": 1,
+        "unbound_count": 0
+      }
+    },
+    {
+      "id": "legacy_v1_preserves_uncertified_origin_resolution_and_unbound_help",
+      "pass": true,
+      "details": {
+        "thread": {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": {
+            "records": [
+              {
+                "origin_turn": 1,
+                "source_id": "learner.open_concern",
+                "turn": 2,
+                "basis": "explicit_learner_confirmation"
+              }
+            ],
+            "support_link": "unknown",
+            "status": "uncertified"
+          }
+        },
+        "legacy_pending_unknown": true,
+        "unbound": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "relation_status": "unbound_unknown"
+          },
+          {
+            "turn": 2,
+            "source_id": "completion.open_concern.tutor",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "raw_events_unchanged": true
+      }
+    },
+    {
+      "id": "invalid_canonical_falls_back_conservatively_to_v1",
+      "pass": true,
+      "details": {
+        "legacy_source_status": "uncertified",
+        "legacy_pending_unknown": true,
+        "thread": {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          "deliveries": [],
+          "confirmation": null,
+          "legacy_resolution": {
+            "records": [
+              {
+                "origin_turn": 1,
+                "source_id": "learner.open_concern",
+                "turn": 2,
+                "basis": "explicit_learner_confirmation"
+              }
+            ],
+            "support_link": "unknown",
+            "status": "uncertified"
+          }
+        },
+        "unbound_count": 2
+      }
+    },
+    {
+      "id": "absent_state_keeps_pending_unknown_and_unbound_events",
+      "pass": true,
+      "details": {
+        "legacy_pending_unknown": true,
+        "unbound_count": 2
+      }
+    },
+    {
+      "id": "v1_migration_idempotent",
+      "pass": true,
+      "details": {
+        "state_equal_after_second_migration": true,
+        "unbound_count": 2
+      }
+    }
+  ],
+  "provider_calls": 0,
+  "native_input": {
+    "file": "q2-normal-native-final-result.json",
+    "sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986",
+    "session_id": "q2-normal-native-final-1790980993686",
+    "private_before_canonical": {
+      "schema": "maestro.question-threads.v1",
+      "threads": [
+        {
+          "thread_id": "learner.open_concern:1",
+          "origin": {
+            "turn": 1,
+            "source_id": "learner.open_concern",
+            "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+          },
+          "deliveries": [
+            {
+              "turn": 1,
+              "source_id": "completion.open_concern.tutor",
+              "final_text": "To expand the expression (4x - 1)^2 \\times (3x - 2)^2, you can first expand each squared bracket individually. For example, (4x - 1)^2 means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). Then, you would distribute those terms.\n\nWhat happens when you multiply (4x - 1) by (4x - 1)?",
+              "content_sha256": "f01e011d9ed72a4f261b8353a92fa9b402773d982b158ae6c7e950d189998370"
+            }
+          ],
+          "confirmation": null,
+          "legacy_resolution": null
+        }
+      ],
+      "confirmation_target_thread_id": "learner.open_concern:1",
+      "legacy_pending_unknown": false,
+      "unbound_deliveries": []
+    },
+    "public_after_events": [
+      {
+        "turn": 1,
+        "type": "learner_question_open",
+        "source_id": "learner.open_concern"
+      },
+      {
+        "turn": 1,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "completion.open_concern.tutor"
+      },
+      {
+        "turn": 1,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 0
+      },
+      {
+        "turn": 2,
+        "type": "concept_lit",
+        "concept_id": "expands_first_square",
+        "source_turn": 2
+      },
+      {
+        "turn": 2,
+        "type": "teaching_support",
+        "concept_id": null,
+        "source_id": "completion.open_concern.tutor"
+      },
+      {
+        "turn": 2,
+        "type": "concept_progress",
+        "delta": 1
+      },
+      {
+        "turn": 2,
+        "type": "mode",
+        "mode": "ollama",
+        "delta": 1
+      }
+    ]
+  },
+  "source_sha256": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+  "passed": 8,
+  "failed": 0
+}

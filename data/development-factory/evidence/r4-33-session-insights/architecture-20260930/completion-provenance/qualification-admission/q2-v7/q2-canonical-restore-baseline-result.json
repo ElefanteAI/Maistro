@@ -1,0 +1,74 @@
+{
+  "requirement_id": "R4-Q2-CANONICAL-RESTORE-AUTHORITY",
+  "phase": "prechange_retained_case_baseline",
+  "native_result": "q2-normal-native-final-result.json",
+  "native_result_sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986",
+  "source_sha256": "a0485a7aa0e35f2a742682949351050f41e34b1bf5ed795d7a83dce59acb96e4",
+  "canonical_restore_valid": true,
+  "events_count": 7,
+  "canonical_before": {
+    "threads": [
+      {
+        "thread_id": "learner.open_concern:1",
+        "origin": {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        "deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "final_text": "To expand the expression (4x - 1)^2 \\times (3x - 2)^2, you can first expand each squared bracket individually. For example, (4x - 1)^2 means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). Then, you would distribute those terms.\n\nWhat happens when you multiply (4x - 1) by (4x - 1)?",
+            "content_sha256": "f01e011d9ed72a4f261b8353a92fa9b402773d982b158ae6c7e950d189998370"
+          }
+        ],
+        "confirmation": null,
+        "legacy_resolution": null
+      }
+    ],
+    "unbound_deliveries": []
+  },
+  "restored": {
+    "threads": [
+      {
+        "thread_id": "learner.open_concern:1",
+        "origin": {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        "deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "final_text": "To expand the expression (4x - 1)^2 \\times (3x - 2)^2, you can first expand each squared bracket individually. For example, (4x - 1)^2 means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). Then, you would distribute those terms.\n\nWhat happens when you multiply (4x - 1) by (4x - 1)?",
+            "content_sha256": "f01e011d9ed72a4f261b8353a92fa9b402773d982b158ae6c7e950d189998370"
+          }
+        ],
+        "confirmation": null,
+        "legacy_resolution": null
+      }
+    ],
+    "unbound_deliveries": [
+      {
+        "turn": 1,
+        "source_id": "completion.open_concern.tutor",
+        "relation_status": "unbound_unknown"
+      },
+      {
+        "turn": 2,
+        "source_id": "completion.open_concern.tutor",
+        "relation_status": "unbound_unknown"
+      }
+    ]
+  },
+  "unbound_rows_added": 2,
+  "expected_retained_native": {
+    "support_rows_before": 1,
+    "support_rows_after": 3,
+    "history_equal": true,
+    "quality_equal": true,
+    "completed_session": false
+  }
+}

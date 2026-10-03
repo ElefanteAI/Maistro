@@ -1,0 +1,94 @@
+{
+  "requirement_id": "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+  "scope": "production pendingLearnerQuestions API smoke; synthetic canonical analytics records, not teaching evidence",
+  "cases": [
+    {
+      "id": "default-canonical-and-read-does-not-mutate",
+      "pass": true,
+      "canonical": [
+        1
+      ],
+      "unchanged": true
+    },
+    {
+      "id": "valid-scoped-target-omitted-without-commit",
+      "pass": true,
+      "view": [],
+      "unchanged": true,
+      "confirmation": null
+    },
+    {
+      "id": "missing-context",
+      "pass": true,
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "wrong-turn",
+      "pass": true,
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "wrong-message",
+      "pass": true,
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "wrong-request",
+      "pass": true,
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "failed-stage",
+      "pass": true,
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "two-origins-preserve-only-bound-target-view",
+      "pass": true,
+      "canonical": [
+        1,
+        2
+      ],
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "corrupt-prior-receipt-fails-closed",
+      "pass": true,
+      "view": [
+        1
+      ]
+    },
+    {
+      "id": "zero-turn-origin-fails-closed",
+      "pass": true,
+      "view": [
+        0
+      ]
+    },
+    {
+      "id": "thread-id-origin-mismatch-fails-closed",
+      "pass": true,
+      "view": [
+        2
+      ]
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "source_sha256": {
+    "lib/session-analytics.js": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+    "lib/session-orchestrator.js": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "maestro-independent-restore-review-v1",
+  "reviewed_at": "2026-10-03T00:44:29.1469627Z",
+  "task": "R4-Q2-CANONICAL-RESTORE-AUTHORITY",
+  "verdict": "ACCEPT_SCOPED_RESTORE_AUTHORITY",
+  "analytics_sha256": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+  "orchestrator_sha256": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+  "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+  "source_finding": {
+    "ref": "lib/session-analytics.js:296",
+    "cause": "Raw teaching_support events were reimported even after a valid canonical questionThreads clone was restored, inventing duplicate unknown unbound help rows.",
+    "correction": "Existing event migration executes only when canonicalValid is false. Current canonical explicit unbound evidence remains exact; raw events remain unchanged. Legitimate v1/invalid-state migration remains conservative and unchanged.",
+    "scope": "One guard around existing migration; no parser, teaching, schema, completion or model changes."
+  },
+  "evidence": [
+    {
+      "sha256": "690a0838d90224f62912f8baf0617dcb9d9a49d9a9f257aa9b693f03a4d65d8d",
+      "scope": "20/20 actual imported restore API controls",
+      "file": "q2-restore-independent-controls-result.json"
+    },
+    {
+      "sha256": "dc54328d2cb7c5b357062609386cf08a39891f17e56bf569ac2ecfd770b8f888",
+      "scope": "Unseen current/legacy/corrupt/idempotence/rotation controls, no copied guard",
+      "file": "q2-restore-independent-controls.mjs"
+    },
+    {
+      "sha256": "6bbb7e11ad9ae5e6f38b8d4f90c11f98e5abe2e1365aa4b73b22c92c72935bbf",
+      "scope": "Actual same-session native Student/authenticatedTutor/server restart recovery replay; PID20456→20156",
+      "file": "q2-canonical-restore-native-recovery-result.json"
+    },
+    {
+      "sha256": "002d894dffc140b47995b10fea1f2a58981fa6deac828f4b7c3940a1c8b835bd",
+      "scope": "Independent14/14 recomputed original-versus-native export/persistence/DOM/runtime comparisons",
+      "file": "q2-restore-native-independent-comparison-result.json"
+    },
+    {
+      "sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986",
+      "scope": "Immutable original actual lesson state before the failed restart; no completed journey",
+      "file": "q2-normal-native-final-result.json"
+    }
+  ],
+  "denominators": {
+    "native_recovery_artifact_checks_total": 14,
+    "new_lessons": 0,
+    "external_calls": 0,
+    "new_model_calls": 0,
+    "independent_restore_component_total": 20,
+    "native_recovery_artifact_checks_passed": 14,
+    "independent_restore_component_passed": 20
+  },
+  "preservation": [
+    "Actual original canonical origin1, delivered support1/text/hash and confirmation null retained byte-for-byte semantically.",
+    "Actual Student saved two turns visible; Tutor shows only original unconfirmed support. Support1→1, no retrospective ACK.",
+    "Full Tutor debrief, raw events, ratio1/counts2/2, completefalse and completed_at null independently match original actual evidence.",
+    "Component controls preserve explicit canonical unbound records; genuine legacy unresolved/resolved help migrates as unbound_unknown without invented receipt links or mathematical error.",
+    "Corrupt schema/hash/identity/chronology retains original invalid candidate under legacy_source with conservative uncertainty.",
+    "Repeated restore and203events/30history controls do not duplicate help or erase useful evidence."
+  ],
+  "recovery_adjudication": {
+    "reason": "Same actual recorded session restored from exact captured pre-restart resume_state; immutable polluted snapshot backed up; other persisted fields/raw events retained. Candidate server then restarted and real Student/Tutor reopened.",
+    "admissible": true,
+    "seed_record_sha256": "b2868130e2fddfe6e89c7be0278de26b45905e557769b79c67f9fba039ec2186",
+    "qualification": "Recovery/fidelity proof only, not fresh teaching, native completed lesson or learner understanding qualification",
+    "previous_record_sha256": "d00524712dbc330997cc8c212a62176bac5001e7508c61e7b66287add9311647"
+  },
+  "criteria": [
+    {
+      "id": "canonical-authority/no duplicate help",
+      "state": "PASS"
+    },
+    {
+      "id": "legacy/unbound evidence preserved truthfully",
+      "state": "PASS"
+    },
+    {
+      "id": "idempotence/invalid-state/rotation",
+      "state": "PASS_COMPONENT"
+    },
+    {
+      "id": "actual native hydration same saved state",
+      "state": "PASS_RECOVERY_REPLAY"
+    },
+    {
+      "id": "new full native lesson",
+      "state": "NOT_RUN_SEPARATE_REQUIRED_GATE"
+    }
+  ],
+  "resources": {
+    "retries": 0,
+    "reviewer_new_browser_calls": 0,
+    "agent_token_cost": "not independently measured",
+    "provider_calls": 0,
+    "deadline": "2026-10-03T00:54:54Z",
+    "reviewer_product_edits": 0,
+    "external_calls": 0,
+    "actual_native_observation_elapsed_ms": 63125,
+    "cost_usd": 0
+  },
+  "limits": [
+    "Already polluted valid canonical unbound rows are preserved intentionally; the guard prevents future reimport, not heuristic deletion. Recovery of this named session used a known original checkpoint.",
+    "The saved natural ACK remains historically unconfirmed; current cue fixes are not reapplied retrospectively.",
+    "Original normal lesson remains FAILED/incomplete; this scoped RESTORE pass does not certify teaching, full session closure, reliability, transfer or release readiness.",
+    "No new mathematical completion receipt was created. Component retained completion metadata is preservation evidence, not mathematical qualification."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "maestro.q2-canonical-restore-native-recovery.v1",
+  "session_id": "q2-normal-native-final-1790980993686",
+  "source_runtime_before": "3e28e4270b4cea3f89dd8a0ce1b2b4a5aa11d70f0547c877d9e970e08966b3b0",
+  "candidate_runtime": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+  "analytics_sha256": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+  "started_at": "2026-10-03T00:38:38.258Z",
+  "recovery": "Restore exact captured actual pre-restart resume_state from immutable32a8 native result into same owned persisted session. Current other persisted fields/events preserved. Corrupt previous record saved immutably. This is a retained failure recovery replay, not fresh teaching or completed lesson.",
+  "source_evidence_sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986",
+  "previous_record_sha256": "d00524712dbc330997cc8c212a62176bac5001e7508c61e7b66287add9311647",
+  "seed_record_sha256": "b2868130e2fddfe6e89c7be0278de26b45905e557769b79c67f9fba039ec2186",
+  "provider_capture_before_sha256": "bb083db0b14a9fc6373e55b440ecb887aeb92b2c0c69c434a67bb10e1244a8d0",
+  "expected_question_threads": {
+    "schema": "maestro.question-threads.v1",
+    "threads": [
+      {
+        "thread_id": "learner.open_concern:1",
+        "origin": {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+        },
+        "deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "final_text": "To expand the expression (4x - 1)^2 \\times (3x - 2)^2, you can first expand each squared bracket individually. For example, (4x - 1)^2 means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). Then, you would distribute those terms.\n\nWhat happens when you multiply (4x - 1) by (4x - 1)?",
+            "content_sha256": "f01e011d9ed72a4f261b8353a92fa9b402773d982b158ae6c7e950d189998370"
+          }
+        ],
+        "confirmation": null,
+        "legacy_resolution": null
+      }
+    ],
+    "confirmation_target_thread_id": "learner.open_concern:1",
+    "legacy_pending_unknown": false,
+    "unbound_deliveries": []
+  },
+  "expected_history": [
+    {
+      "role": "assistant",
+      "content": "We are looking for an equivalent polynomial.\n\nWhat mathematical work have you tried so far?"
+    },
+    {
+      "role": "user",
+      "content": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+      "turn": 1,
+      "answerTask": {
+        "conceptId": "expands_first_square",
+        "level": "none",
+        "scope": "unverified",
+        "independentMessage": "I see that both brackets are squared.",
+        "dependentMessage": "",
+        "conflictedConceptId": null
+      }
+    },
+    {
+      "role": "assistant",
+      "content": "To expand the expression (4x - 1)^2 \\times (3x - 2)^2, you can first expand each squared bracket individually. For example, (4x - 1)^2 means multiplying (4x - 1) by itself, which gives you (4x - 1)(4x - 1). Then, you would distribute those terms.\n\nWhat happens when you multiply (4x - 1) by (4x - 1)?",
+      "teachingTask": {
+        "conceptId": "expands_first_square",
+        "kind": "unverified",
+        "scope": "unverified",
+        "question": "What happens when you multiply (4x - 1) by (4x - 1)?"
+      }
+    },
+    {
+      "role": "user",
+      "content": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+      "turn": 2
+    },
+    {
+      "role": "assistant",
+      "content": "That is correct. So, the first part of the expression is (16x² - 8x + 1).\n\nNow, you need to do the same for the second squared bracket, (3x - 2)^2. What would that expansion be?",
+      "teachingTask": {
+        "conceptId": "expands_second_square",
+        "kind": "unverified",
+        "scope": "unverified",
+        "question": "What would that expansion be?"
+      }
+    }
+  ],
+  "expected_quality": {
+    "concepts_per_turn": 0.5,
+    "tutor_question_ratio": 1,
+    "tutor_questions": 2,
+    "tutor_turns": 2,
+    "tutor_question_ratio_basis": "computed_from_counts",
+    "desync_events": 0,
+    "leakage_redactions": 0,
+    "idle_ratio_status": "pass",
+    "max_idle_streak_status": "pass"
+  },
+  "expected_support": [
+    {
+      "description": "Tutor response delivered; understanding not confirmed",
+      "source_id": "completion.open_concern.tutor",
+      "turn": 1,
+      "type": "teaching_support",
+      "scaffold_level": null,
+      "subsequent_evidence_turn": null,
+      "subsequent_evidence_application_turn": null
+    }
+  ]
+}

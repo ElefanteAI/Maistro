@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T00:32:44.407Z",
+  "updated_at": "2026-10-03T00:46:07.482Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -9,9 +9,9 @@
     "acceptance_policy": "Existing production contract preserved; task completion requires evidence, not documentation or counts."
   },
   "candidate": {
-    "source_commit": "33d58bd1ccdf3a084ae172396f259926df1c5e62",
-    "recovery_commit": "33d58bd1ccdf3a084ae172396f259926df1c5e62",
-    "runtime_sha256": "e69a7840418178a9a61b4c7cf41c94a2046356c9d60371d5bcd24937d19886cc",
+    "source_commit": "d128ff5aca7fa1a3d81067a60243508cbf808dc1",
+    "recovery_commit": "d128ff5aca7fa1a3d81067a60243508cbf808dc1",
+    "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
     "cartridge_sha256": "5482ddd74528062e3e0a6d4fbaf33ca2bec2b8e3b2a223baefdde2ccb2355b1f",
@@ -19,10 +19,10 @@
     "model_digest": "07ea59a474013479c8b6b802bef095c40e964a1d776ba02f264c0e30e1aede0c",
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
-    "state": "IN_DEVELOPMENT; regla de contexto verificada; duplicación al reabrir y lección real pendientes"
+    "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
   },
-  "active_work": "Q2-RESTORE: conservar la evidencia canónica al reabrir. Vista compartida de enseñanza ya revisada; Q2 real sigue pendiente.",
-  "next_task_id": "Q2-RESTORE",
+  "active_work": "Q2-NORMAL: comprobar la lección completa. Las tres correcciones del motor están revisadas; falta demostrar enseñanza, cierre y Tutor/reapertura completos.",
+  "next_task_id": "Q2-NORMAL",
   "outcomes": [
     {
       "id": "R0",
@@ -452,7 +452,7 @@
         "Q2-RATIO",
         "Q2-VIEW"
       ],
-      "status": "FAILED",
+      "status": "READY",
       "strategy_id": "Q2-NORMAL",
       "resources": {
         "required": [
@@ -499,22 +499,22 @@
         "normal-native-current",
         "normal-native-decision"
       ],
-      "blocker": "La prueba real anterior fallóT2. Confirmación corregida en fuente; selección de enseñanza y restauración aún deben pasar antes de repetir.",
-      "next_action": "Reanudar solo después de corregir los dos fallos demostrados del motor; mantener modelo, ruta y criterios.",
+      "blocker": null,
+      "next_action": "Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
         "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
         "area": "Producto completo",
-        "cause_status": "Prueba real fallida",
+        "cause_status": "Correcciones del motor verificadas; nueva lección pendiente",
         "symptom": "Todavía no existe una lección completa aceptada del candidato actual.",
-        "cause": "Confirmación ya corregida. La enseñanza lee la duda anterior; la reapertura añade ayuda desde eventos derivados.",
+        "cause": "Confirmación, contexto compartido y restauración pasan sus controles. Su eficacia conjunta necesita la lección real.",
         "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
         "check": "Cada duda crítica recibe enseñanza correcta y útil; la conclusión es válida; Tutor no inventa aprendizaje.",
-        "next": "Reanudar solo después de corregir los dos fallos demostrados del motor; mantener modelo, ruta y criterios.",
+        "next": "Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": "La prueba real anterior fallóT2. Confirmación corregida en fuente; selección de enseñanza y restauración aún deben pasar antes de repetir."
+        "blocker": null
       },
       "factory_task_id": "R4-Q2-NORMAL-NATIVE-FINAL",
       "packet": "data/development-factory/packets/sdd-q2-normal-native-final.json"
@@ -1981,7 +1981,7 @@
       "depends_on": [
         "Q2-VIEW"
       ],
-      "status": "WAITING",
+      "status": "VERIFIED",
       "strategy_id": "current-authority-versus-genuine-legacy",
       "resources": {
         "required": [
@@ -1990,48 +1990,69 @@
           "No externalprovider,paidinference oraddedcredits"
         ],
         "budget": {
-          "admitted": false,
+          "admitted": true,
           "max_attempts": 2,
           "max_provider_calls": 0,
-          "max_elapsed_ms": 600000,
+          "max_elapsed_ms": 1200000,
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
-        "used_runs": []
+        "used_runs": [
+          "restore-native-recovery"
+        ]
       },
       "acceptance": [
         {
           "id": "restore-authority",
           "check": "El estado canónico válido conserva identidad, ayuda, confirmación y turnos; no se enriquece desde eventos derivados. El caso real mantiene1apoyo, no3.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "restore-final-review",
+            "restore-native-current"
+          ]
         },
         {
           "id": "restore-legacy",
           "check": "Legado genuino conserva hechos y desconocidos sin inventar vínculos; controles de rotación e idempotencia y reinicio real no muestran regresiones.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "restore-final-review",
+            "restore-native-current"
+          ]
         }
       ],
       "evidence": [
         "normal-native-current",
-        "normal-native-decision"
+        "normal-native-decision",
+        "restore-final-review",
+        "restore-native-current"
       ],
       "blocker": null,
-      "next_action": "Después de Q2-VIEW: impedir que reabrir añada ayuda desde eventos derivados; conservar el legado real.",
-      "completion_basis": null,
+      "next_action": "Conservar la restauración revisada; realizar la lección normal completa en el candidato exacto.",
+      "completion_basis": "Independent actualrestore20/20, recoverednative14/14; support1→1, no semanticloss/retrospectiveACK. Existingpollutedrecordsnotheuristicallydeleted. Newnormal/completedjourney stillrequired.",
       "human": {
         "title": "Reabrir sin duplicar ayuda ya registrada",
         "outcome": "El Tutor muestra la misma ayuda y evidencia antes y después de reiniciar.",
         "area": "Motor · evidencia y continuidad",
-        "cause_status": "Pendiente de implementación",
+        "cause_status": "Causa comprobada; corrección revisada y reinicio real verificado",
         "symptom": "Al reiniciar, la ayuda visible aumenta de1a3 sin una conversación nueva.",
         "cause": "La restauración añade eventos del informe a una sesión que ya tenía su evidencia conservada.",
         "change": "Usar la evidencia actual guardada; reconstruirla solo cuando sea una sesión antigua que no la tenía.",
-        "check": "La ayuda no pasa de una entrada a tres; se conservan preguntas, turnos y evidencias originales.",
-        "next": "Después de Q2-VIEW: impedir que reabrir añada ayuda desde eventos derivados; conservar el legado real.",
+        "check": "La ayuda se conserva1→1.20/20 controles; historial, turnos e informe original iguales tras reiniciar.",
+        "next": "Conservar la restauración revisada; realizar la lección normal completa en el candidato exacto.",
         "owner": "Luna",
         "blocker": null
+      },
+      "factory_task_id": "R4-Q2-CANONICAL-RESTORE-AUTHORITY",
+      "packet": "data/development-factory/packets/sdd-q2-canonical-restore-authority.json",
+      "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+      "repair_attempts": {
+        "issue_id": "R4-Q2-RESTORE-AUTHORITY",
+        "strategy_id": "current-authority-versus-genuine-legacy",
+        "failed": 0,
+        "maximum": 2,
+        "current_attempt": "4b0ad63b-c773-4097-ac97-9c300443a279",
+        "deadline": "2026-10-03T00:54:54Z"
       }
     },
     {
@@ -6617,20 +6638,32 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Product scope explicit; actual completed native lesson remains mandatory."
+    },
+    {
+      "id": "restore-final-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-restore-independent-review-final.json",
+      "sha256": "21ccd0518c88fad2e65fb5a22ad98fcccb76ea515e51d4d67956d3e2dfc3253d",
+      "scope": "Independent scopedcanonical restore20/20 and actual recoverednative14/14; support1→1. No new/completed lesson.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Persistence recovery proof; no new teaching or completed lesson qualification."
+    },
+    {
+      "id": "restore-native-current",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-canonical-restore-native-recovery-result.json",
+      "sha256": "6bbb7e11ad9ae5e6f38b8d4f90c11f98e5abe2e1365aa4b73b22c92c72935bbf",
+      "scope": "Actual ownednative recovery of original32a8 beforestate, Student/Tutor/restart; fullhistory/support/quality/chronology unchanged; polluted backup retained.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Persistence recovery proof; no new teaching or completed lesson qualification."
     }
   ],
   "ledger_anchor": {
-    "event_count": 420,
-    "last_event_sha256": "425eb348d417bf9eb3189ab7e7f5a43d7f464f3bd968fbcea73c38ac39e39fc7",
-    "latest_occurred_at": "2026-10-03T00:31:25.073Z"
+    "event_count": 426,
+    "last_event_sha256": "f1f68f0896a92943c2e421dba6f00ccfd5b2700b3aef821ff70d6feb4a1831ee",
+    "latest_occurred_at": "2026-10-03T00:45:09.897Z"
   },
   "blockers": [
-    {
-      "id": "B-Q2-RESTORE",
-      "owner": "Luna implementation owner / Sol independent review",
-      "problem": "Sesión incompleta. La ayuda visible cambia1→3 aunque conversación e indicador de preguntas se conservan.",
-      "next_action": "Corregir solo la importación de eventos derivados cuando ya existe evidencia canónica válida; después reinicio real."
-    },
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna teaching evaluation / Sol integration",
@@ -6761,6 +6794,15 @@
       "total_tokens": 0,
       "cost_usd": 0,
       "scope": "11/12 llamadas mock;0modelo/externo. Ingeniería/tokens/coste total desconocidos. Fuente y revisión dentro del límite20min; el recorrido real no está calificado."
+    },
+    {
+      "id": "restore-native-recovery",
+      "evidence": "restore-final-review",
+      "tutor_calls": 0,
+      "external_learner_calls": 0,
+      "total_tokens": 0,
+      "cost_usd": 0,
+      "scope": "0modelo/externo/mock/reintentos. Reinicio real recuperado63125ms; ingeniería total desconocida. No nueva lección."
     }
   ],
   "performance": [
@@ -6888,12 +6930,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Regla compartida de contexto aceptada:33/33 controles reales,2/2 estados capturados; conserva origen/turno y confirmación tras entrega.",
-    "problems": "La reapertura añade ayuda1→3 sin nuevos mensajes. Lección Q2 completa aún no demostrada.",
-    "resources": "11/12 mocks;0modelo/externo/$0 adicional. Ingeniería total desconocida.",
-    "performance": "Pruebas deterministas pasan en su alcance; no se atribuye eficacia docente ni velocidad al modelo.",
-    "decision": "Conservar la corrección del dueño del estado; siguiente fallo: restauración canónica. No repetir estrategia inline/harness cerrada2/2.",
-    "next_action": "Q2-RESTORE: impedir duplicación al reabrir, revisar; luego realizar Student→Tutor→save→restart→reopen."
+    "verified_progress": "Restauración revisada:20/20 controles y14/14 comparaciones reales de reapertura; ayuda1→1, evidencia original intacta.",
+    "problems": "Todavía falta una lección nueva completa con enseñanza útil, cierre y Tutor/reapertura; no se declara Q2 GREEN.",
+    "resources": "0modelo/externo/mocks/$0 en restauración;63125ms observación real. Ingeniería total desconocida.",
+    "performance": "Desaparece la duplicación1→3 en el caso real recuperado; legado y controles nuevos conservados. No afirma mejora docente del modelo.",
+    "decision": "Conservar la regla de autoridad canónica. Iniciar únicamente la lección Q2 normal con el mismo modelo, configuración y criterio.",
+    "next_action": "Ejecutar las siete etapas normales existentes con necesidades reales de ayuda; parar si la enseñanza no responde o el cierre/informe falla."
   },
   "user_stories": [
     {
