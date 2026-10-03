@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:8ab008ee3e02d6210f5745ff6acb89a6fefc7b4c4bb54ab6aa51774e24b6222c -->
+<!-- project-control-sha256:41382990698631a4717c2aaeb727955138ac332952fe269cbf5c88750159c7d3 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 6117f07a / runtime 22582b87; recovery 6117f07a.
-**Active work:** Q2-NORMAL: siete turnos y reapertura realizados; revisar pérdida de dos resultados observados en Tutor.
-**Next:** Q2-NORMAL (Sol lesson integration owner) — Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura.
+**Candidate:** 6117f07a / runtime 22582b87; recovery c8eeb5b8.
+**Active work:** Q2-FACT-AUTHORITY: diagnóstico independiente de validador completo frente a extracción de fragmentos; T3 y reapertura conservados.
+**Next:** Q2-FACT-AUTHORITY (GPT-6.1 Sol independent diagnosis; Sol owns technical decision) — Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código.
 
 ## Release milestone map
 
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Maestro afirmó +12x aunque fuente e historial muestran −12x. Next: Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Maestro afirmó +12x aunque fuente e historial muestran −12x. Next: Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T00:03:25.353Z: 6% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -79,7 +79,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 |---|---|---|---|---|---|
 | TRACKING | R0, R1 | Sol integration owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-MATH | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
-| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW, Q2-FACT-PERSIST | ACTIVE | Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura. |
+| Q2-NORMAL | R4 | Sol lesson integration owner | Q2-CONFIRM, Q2-RESTORE, Q2-RATIO, Q2-VIEW, Q2-FACT-PERSIST | FAILED | Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION. |
 | Q2-PERSONAS | R4 | Luna evaluation owner | Q2-NORMAL | WAITING | Use retained normal/novice failures for diagnosis and new independent variations for transfer. |
 | Q2-RATIO | R4 | Luna implementation owner | none | VERIFIED | Conservar evidencia verificada de esta tarea. No requiere repetición; prioridad actual Q2-TEACH-MATH. |
 | Q2-TUTOR | R4 | Sol integration owner | Q2-NORMAL | BLOCKED | Después del cierre real, comprobar cuatro progresos visibles y los mismos apoyos antes/después del reinicio. |
@@ -109,15 +109,18 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-TEACH-MATH | R4 | Luna implementation owner; Sol owns causal decision | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | No repetir este extractor. Decisión independiente 07fa77d7 abre una frontera distinta: Q2-TEACH-FACTS. |
 | Q2-TEACH-FACTS | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar matemática congelada y corregir únicamente su transporte en Q2-FACT-PERSIST. |
 | Q2-FACT-PERSIST | R4 | Luna implementation owner; Sol integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | VERIFIED | Conservar código congelado; verificar ahora el recorrido real en Q2-NORMAL. |
+| Q2-ALG-REPORT | R4 | Luna implementation owner | Q2-FACT-PERSIST | FAILED | Diagnóstico independiente de la frontera de validación completa; ninguna tercera reparación del mismo enfoque. |
+| Q2-HELP-PERMISSION | R4 | Sol scopes; Luna implementation owner | Q2-ALG-REPORT | WAITING | Despuésdeproyección, trazar permiso existente en consumidoresdelivered y admitirúnicamente causa comprobada; nocambiarfuente/matemáticas. |
+| Q2-FACT-AUTHORITY | R4 | GPT-6.1 Sol independent diagnosis; Sol owns technical decision | Q2-FACT-PERSIST | ACTIVE | Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** T3real corrige−12x; siete turnos resuelven preguntas; resultado correcto en turno7 y timestamp original conservados trasreinicio. Revisiónfinalpendiente.
-- **Problems:** Tutor muestra2de4progresos exigidos y alerta pendiente pese a resultado verificado. T3signo ya correcto; revisión independiente del fallo de informe pendiente.
-- **Resources:** Producto nuevo:7llamadaslocales/15780tokens,0fallosproveedor/truncaciónsalida/externas/reintentos/$0proveedores. T3correcto; reapertura0diferenciassemánticas; Tutor2/4progresos:FAIL. Ingeniería/desgloseentrada desconocidos.
-- **Performance:** AntesT3falso y recorridoincompleto; ahoraT3correcto/conclusión/reinicio, pero4progresos no pasan.
-- **Decision:** Conservar fuente corregida y prueba real; no llamarQ2completo ni recalificarproducto.
-- **Next action:** Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura.
+- **Verified progress:** T3real−12xcorrecto y recorrido siete turnos/reinicio conservado. Dos reparaciones de informe rechazadas y retiradas.
+- **Problems:** Informe sigue2/4; comparador extrae fragmentos y puede certificar una opción distinta de lo que se ve. Entregaanticipada sigue separada.
+- **Resources:** Correcciones de informe0llamadasproveedor/externas/$0; ingeniería desconocida. Producto7llamadas15780tokens guardado.
+- **Performance:** Primer intento14/17; segundo24/27adjudicado; ningunoaceptado. No nueva lección ni falsa aprobación.
+- **Decision:** Cerrar estrategia2/2 y restaurar fuente617. Diagnóstico de la API compartida antes de otra modificación.
+- **Next action:** Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código.
 
 **History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -126,14 +129,14 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-ALG-REPORT ACTIVE. FactoryR4-Q2-ALGEBRAIC-RESULT-PROJECTION828e4e02,05:41:21Z/deadline05:56:21Z, Luna única dueña de session-analytics.js. Una corrección de consumidor numérico que omite resultado algebraico; revisiónGPT-6.1Sol reservada;15min/0modelcalls/$0. Q2-HELP-PERMISSION conserva dos defectos separados sin parche admitido.
+- **Task:** Q2-FACT-AUTHORITY ACTIVE; independent whole-field diagnosis d9b88539 identifies existing evaluateExactPolynomialRelation. Inline algebraic reporting strategy CLOSED 2/2: attempts828e4e02/b1a4be05 rejected, both failedsources retained and analytics restored706454be. No new code admitted until independently reviewed ownership decision. Q2-HELP-PERMISSION remains separate.
 - **Baseline:** Fuente6117f07a/runtime22582b87/Q2V7lógico5482ddd7/bytesfbf20814, Gemma4digest07ea59a4/context16384/settings0.4/360/json_object sin cambios.6117f07a guardado y verificado en GitHub. Primario2679dirty/instalación/candidatoshistóricos preservados. Guardd27e43b1/orchestrator31dbc26c congelados; analytics706454be base de comparación.
 - **Evidence:** Recorrido real q2-t3-frozen-native-1791005082260: observaciónd143c979/provider1a0aafb1/revisión9a657bc7 FAILcompleto. T1/T3/T5útiles, resultadoasistido correcto en turno7/date2026-10-03T05:28:27.771Z; mismo Student/Tutor/autosave/reinicio/reapertura,0diferenciassemánticas. Criterio4progresosFAIL2/4. Factorycb669528 terminalFAILED incluye revisión comoevidencia; política no admite review.recorded despuésde ejecuciónfailed, no volver a finalizar ni inventarevento.
 - **Observed failure:** analyticsverifiedSolutionResults retornaresults[] para pruebaalgebraic_equivalence. Prueba de conclusión actual y elección existe pero no se muestra como resultado observado, alerta del concepto permanece. T4 muestra cuarticafinal antesdepropuesta; T7sobreafirma derivación y redactaB introducida; tareas separadas, no aprobarenseñanzacompleta.
 - **Decisions:** Fuente/campos completos+transportetruth aceptados1a659006; T3real ahora−12xcorrecto y ayudacorrespondiente conserva source/turn/context. Cierre7/date y tresACK2/4/6 exactos. Proyecciónnueva usa roles source_result/choice_match y pruebaaceptada, no grafo/mastery/métodos inferidos, no camposnuméricos nuevos/parser/cartridge/ejemplos. Estrategiasanteriores cerradas2de2 intactas.
 - **Resources:** Recorrido7llamadaslocales reales,15153input+627output=15780tokens,0failprovider/outputtrunc/external/retry/$0; latencias15.60/2.15/9.95/2.70/9.22/3.33/10.69s. Productoanterior3llamadas6375T3FAIL retenido;36mocks de reparaciones previas. Ingeniería y truncación interna de entrada desconocidas; máximo prompt3670<context16384 no prueba interna.
 - **Blockers:** Dos resultados observados omitidos en Tutor; entregaanticipada/derivaciónnoverificada separadas. Q2completo/personas/reuso/freezecalificación/150/96/Windows pendientes. Firma/máquinas/labels expertos son dependencias posteriores, no detener este arreglo técnico.
-- **Next action:** Luna implementa solo proyección basadaenprueba y controles de fuente/current/assisted/negativos/transferencia; revisar fuente exacta y reservados; luego vista real de sesión retenida+restart. Conservargraph2/5 separado de cuatrohechos; no dominioinventado. Después atender permisode entrega antesdenuevaadmisiónfullQ2.
+- **Next action:** Independently review bounded canonical completion-owned result facts using existing snapshotSolutionCompletion and strict whole-field evaluator; analytics only projects proof. No third inline comparator repair, parser/cartridge/model changes or new provider calls. Keep graph2/5 separate from four observable facts and assisted outcome.
 - **Invalidation:** NativewholepacketFAILED, no Q2/calificación/release de siete turnos. Fuente/proxy/mocks no reemplazanreal. No rerun de150b4válido. Dos fallos cierran estrategia porcausa,nocambiar nombre parareset; sin tercerparche deextracción/intentomatemático.
 
 ## Evidence retention and conflict resolution

@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T05:43:53.014Z",
+  "updated_at": "2026-10-03T06:13:26.962Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -10,7 +10,7 @@
   },
   "candidate": {
     "source_commit": "6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0",
-    "recovery_commit": "6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0",
+    "recovery_commit": "c8eeb5b849f61a5db5ae73b29c81e181293ca7f1",
     "runtime_sha256": "22582b87372fe8c799f139528119bd631b7b163bafaf6d047a27c4f57ed9567f",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -23,8 +23,8 @@
     "working_tree_state": "Tres fuentes congeladas y guardadas en GitHub; sin ediciones durante prueba real.",
     "working_tree": "Tres fuentes congeladas y guardadas en GitHub; sin ediciones durante prueba real."
   },
-  "active_work": "Q2-ALG-REPORT: conservar resultadosalgebraicos ya probados en informe; T3matemático/reapertura conservados.",
-  "next_task_id": "Q2-ALG-REPORT",
+  "active_work": "Q2-FACT-AUTHORITY: diagnóstico independiente de validador completo frente a extracción de fragmentos; T3 y reapertura conservados.",
+  "next_task_id": "Q2-FACT-AUTHORITY",
   "outcomes": [
     {
       "id": "R0",
@@ -494,7 +494,9 @@
             "normal-owned-state-current",
             "normal-owned-state-review",
             "t3-actual-native",
-            "t3-actual-review"
+            "t3-actual-review",
+            "t3-frozen-native-journey",
+            "t3-frozen-native-review"
           ]
         },
         {
@@ -597,22 +599,22 @@
         "t3-frozen-native-provider",
         "t3-frozen-native-review"
       ],
-      "blocker": "T3/T5yreiniciopasan. Tutor2/4progresos por omisión de resultadosalgebraicos; T4revelaresultado antesdepropuesta/T7sobreafirmaderivación, tareas separadas.",
-      "next_action": "Q2-ALG-REPORT corrige solo proyección de resultado algebraico ya probado; Q2-HELP-PERMISSION atiende permiso de ayuda por separado.",
+      "blocker": "Faltan dos hechos visibles en Tutor y corregir la entrega anticipada del resultado.",
+      "next_action": "Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION.",
       "completion_basis": null,
       "human": {
         "title": "Completar una lección normal de Q2",
         "outcome": "El alumno recibe ayuda útil, resuelve sus dudas y termina Q2 siguiendo la guía del cuadernillo.",
         "area": "Producto completo",
-        "cause_status": "Fallo real localizado en informe; causa compartida bajo revisión independiente",
-        "symptom": "Lección completa y reapertura real: signoT3 correcto, resultadoB correcto; Tutor deja dos resultados observados sin mostrar.",
-        "cause": "La fuente y el historial contienen el signo correcto; el modelo afirma el signo contrario y el motor acepta la respuesta.",
-        "change": "Ejecutar una lección normal con necesidades previstas y redacciones naturales; modelo y evaluación fijos.",
-        "check": "T3correcto y reinicio conservan evidencia; falta cuatro progresos visibles y alerta consistente.",
-        "next": "Q2-ALG-REPORT corrige solo proyección de resultado algebraico ya probado; Q2-HELP-PERMISSION atiende permiso de ayuda por separado.",
+        "cause_status": "Dos fallos actuales comprobados",
+        "symptom": "T3 corrigió el signo y la sesión reabrió correctamente. Tutor muestra dos de cuatro hechos; T4 anticipa el resultado final.",
+        "cause": "El informe omite los resultados algebraicos ya verificados. La ayuda también anticipó el resultado antes de que el alumno lo propusiera.",
+        "change": "Primero conservar los resultados comprobados en Tutor. Después corregir el permiso de entrega de ayuda, en una comparación separada.",
+        "check": "Ayuda correcta y pertinente, cuatro hechos visibles con sus límites, cierre y reapertura conservados.",
+        "next": "Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION.",
         "scope_note": "Si falla, seguir el turno desde cartucho hasta respuesta visible antes de asignar la causa.",
         "owner": "Sol",
-        "blocker": "T3/T5yreiniciopasan. Tutor2/4progresos por omisión de resultadosalgebraicos; T4revelaresultado antesdepropuesta/T7sobreafirmaderivación, tareas separadas."
+        "blocker": "Faltan dos hechos visibles en Tutor y corregir la entrega anticipada del resultado."
       },
       "factory_task_id": "R4-Q2-TUTOR-CHECK-NATIVE-JOURNEY",
       "packet": "data/development-factory/packets/sdd-q2-tutor-check-native-journey.json",
@@ -2992,7 +2994,7 @@
       "depends_on": [
         "Q2-FACT-PERSIST"
       ],
-      "status": "ACTIVE",
+      "status": "FAILED",
       "strategy_id": "receipt-proven-source-driven-algebraic-result-projection",
       "factory_task_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
       "packet": "data/development-factory/packets/sdd-q2-algebraic-result-projection.json",
@@ -3040,32 +3042,37 @@
       ],
       "evidence": [
         "t3-frozen-native-journey",
-        "t3-frozen-native-review"
+        "t3-frozen-native-review",
+        "projection-review1",
+        "projection-review2",
+        "projection-recovery"
       ],
-      "blocker": "Resultadosalgebraicos certificados no llegan a filas del informe; no falta prueba matemática.",
-      "next_action": "Luna corrigeúnicamenteanalytics; controlesafuentes/negativos/transferencia; revisiónantesde vista/reinicio real.",
+      "blocker": "Dos reparaciones rechazadas: el comparador acepta solo una parte de una opción. Cambios retirados; T3 y reapertura conservados.",
+      "next_action": "Diagnóstico independiente de la frontera de validación completa; ninguna tercera reparación del mismo enfoque.",
       "completion_basis": null,
       "human": {
         "title": "Mostrar en Tutor los cuatro hechos aportados",
         "outcome": "Mostrar los dos cuadrados, el resultado y la elección comprobados. La ayuda recibida y los métodos no demostrados quedan separados.",
         "area": "Motor · informe de evidencia",
-        "cause_status": "Causa comprobada en la sesión real",
+        "cause_status": "Estrategia cerrada tras dos reparaciones rechazadas",
         "symptom": "El resultado B está verificado, pero Tutor solo muestra los dos cuadrados.",
-        "cause": "El informe admite resultados numéricos y omite los algebraicos.",
-        "change": "Mostrar los hechos del resultado ya certificado, con su turno, fuente y ayuda recibida.",
-        "check": "Cuatro hechos visibles, sin atribuir dominio ni pasos no demostrados. Conservación exacta tras reiniciar.",
-        "next": "Luna corrige el informe; revisión independiente; comprobar Tutor y reapertura.",
+        "cause": "Se reutilizó un comparador que puede extraer parte de un texto para certificar una expresión completa.",
+        "change": "Cambios retirados. Volvimos al candidato que corrigió T3.",
+        "check": "Los controles independientes encontraron texto no validado que podía aparecer como opción certificada.",
+        "next": "Diagnóstico independiente de la frontera de validación completa; ninguna tercera reparación del mismo enfoque.",
         "owner": "Luna",
-        "blocker": "Falta transportar el resultado algebraico al informe."
+        "blocker": "Dos reparaciones rechazadas: el comparador acepta solo una parte de una opción. Cambios retirados; T3 y reapertura conservados."
       },
       "repair_attempts": {
         "issue_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
         "strategy_id": "receipt-proven-source-driven-algebraic-result-projection",
-        "failed": 0,
+        "failed": 2,
         "maximum": 2,
         "prior_closed_strategies": "Allpriorfailedmixedsurface/intentstrategies remainclosed; currentdifferentobservedconsumerissue.",
-        "current_attempt": "828e4e02-7c0e-4843-b5d0-eabee6a700a5",
-        "deadline": "2026-10-03T05:56:21.739Z"
+        "current_attempt": null,
+        "deadline": "2026-10-03T05:56:21.739Z",
+        "closed": true,
+        "closed_by": "projection-review2"
       }
     },
     {
@@ -3128,6 +3135,70 @@
         "next": "Después de corregir el informe, comprobar dónde se omite el permiso de entrega.",
         "owner": "Luna",
         "blocker": "Falta corregir la entrega anticipada y las afirmaciones sobre pasos no demostrados."
+      }
+    },
+    {
+      "id": "Q2-FACT-AUTHORITY",
+      "title": "Separar validación de expresión completa de extracción de un fragmento",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "GPT-6.1 Sol independent diagnosis; Sol owns technical decision",
+      "reviewer": "GPT-6.1 Sol independent source review",
+      "depends_on": [
+        "Q2-FACT-PERSIST"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "read-only-existing-whole-field-authority-diagnosis",
+      "resources": {
+        "required": [
+          "Retained native and two failed reporting receipts",
+          "Existing strict source guard and mathematical evaluator"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_attempts": 1,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 600000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "whole-authority-decision",
+          "check": "Identify exact existing whole-field source-validation capability and learner-fragment API from retained failures; choose a genuinely different reusable boundary with transfer/negative checks and migration risk. No code or new repair until that decision is reviewed; closedissue2/2 remainsclosed.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "projection-review2",
+            "projection-recovery"
+          ]
+        }
+      ],
+      "evidence": [
+        "t3-frozen-native-journey",
+        "t3-frozen-native-review",
+        "projection-review1",
+        "projection-review2",
+        "projection-recovery",
+        "whole-fact-diagnosis"
+      ],
+      "blocker": "Hay que confirmar el contrato del validador antes de proponer otro cambio.",
+      "next_action": "Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código.",
+      "completion_basis": null,
+      "human": {
+        "title": "Elegir el validador adecuado para todo el contenido",
+        "outcome": "Una expresión completa no puede certificarse porque solo un fragmento sea correcto.",
+        "area": "Motor · autoridad matemática compartida",
+        "cause_status": "Dos fallos reproducibles conservados",
+        "symptom": "Un prefijo incorrecto podía desaparecer antes de comparar la opción.",
+        "cause": "El consumidor usó una herramienta de extracción de fragmentos como validador de la expresión completa.",
+        "change": "Diagnóstico de las capacidades existentes; todavía no hay una nueva reparación admitida.",
+        "check": "Decisión basada en APIs reales, con límites y negativos; sin otra lista de ejemplos.",
+        "next": "Determinar la capacidad compartida correcta y el cambio mínimo.",
+        "owner": "Sol",
+        "blocker": "Validación de campo completo por confirmar."
       }
     }
   ],
@@ -8534,7 +8605,9 @@
       "scope": "Actual T1–T3 Student/authenticatedTutor/rawprovider teaching failure on673b93b/runtime741. Not full lesson/restart/qualification.",
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
-      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
+      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained.",
+      "classification": "retained_failure_baseline_candidate",
+      "use": "FalloT3 conservado del candidato673b93b2; el recorrido actual6117f07 corrigió el signo. No repetir como estado actual."
     },
     {
       "id": "t3-actual-capture",
@@ -8543,7 +8616,9 @@
       "scope": "Actual T1–T3 Student/authenticatedTutor/rawprovider teaching failure on673b93b/runtime741. Not full lesson/restart/qualification.",
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
-      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
+      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained.",
+      "classification": "retained_failure_baseline_candidate",
+      "use": "FalloT3 conservado del candidato673b93b2; el recorrido actual6117f07 corrigió el signo. No repetir como estado actual."
     },
     {
       "id": "t3-actual-review",
@@ -8552,7 +8627,9 @@
       "scope": "Actual T1–T3 Student/authenticatedTutor/rawprovider teaching failure on673b93b/runtime741. Not full lesson/restart/qualification.",
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
-      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
+      "current_use_reason": "Current source-bound product failure; foundation ownership proof retained.",
+      "classification": "retained_failure_baseline_candidate",
+      "use": "FalloT3 conservado del candidato673b93b2; el recorrido actual6117f07 corrigió el signo. No repetir como estado actual."
     },
     {
       "id": "t3-bound-check-decision",
@@ -8835,20 +8912,48 @@
       "sha256": "9a657bc7f5c8db822e5a5ca16e101d284b519173ffd24e80f2f1e6f41cb3d472",
       "classification": "current_actual_independent_review",
       "use": "FAILfullnative;T3/T5/currentassistedresult/originalchronology/reopenPASS. Differentnumeric-onlyreportingconsumer identified."
+    },
+    {
+      "id": "projection-review1",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-algebraic-result-projection-independent-review-attempt1.json",
+      "sha256": "ddf91400da27983143d9982c4ebfacbf433087607d6bb75c42f0ef872ba0dde7",
+      "classification": "retained_current_issue_failure",
+      "use": "Mismo issue:2/2reparaciones rechazadas; no tercera bajo otro nombre. Revisión y recuperaciónexactas."
+    },
+    {
+      "id": "projection-review2",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-algebraic-result-projection-independent-review-attempt2.json",
+      "sha256": "4922b994f30111263f27584cc9eb348dfa05ee6d85132b04fba974b3db48136f",
+      "classification": "retained_current_issue_failure",
+      "use": "Mismo issue:2/2reparaciones rechazadas; no tercera bajo otro nombre. Revisión y recuperaciónexactas."
+    },
+    {
+      "id": "projection-recovery",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-algebraic-result-projection-recovery-receipt.json",
+      "sha256": "2b458387e0ce8f0b2018c094eb226f55132ee12c5f7dde61e8ec3ae1f759d475",
+      "classification": "retained_current_issue_failure",
+      "use": "Mismo issue:2/2reparaciones rechazadas; no tercera bajo otro nombre. Revisión y recuperaciónexactas."
+    },
+    {
+      "id": "whole-fact-diagnosis",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-algebraic-result-projection-independent-whole-field-diagnosis.json",
+      "sha256": "d9b885396e65dd89c114f4b0d7f6d695f9328176fdcc26cd138287a9fc5f7c5e",
+      "classification": "current_independent_causal_diagnosis",
+      "use": "APIexistente evaluateExactPolynomialRelation validaDOS camposcompletos; expressionEquivalentEvidence extrae fragmentos. Ningún tercer parche admitido."
     }
   ],
   "ledger_anchor": {
-    "event_count": 489,
-    "last_event_sha256": "4561784c3ca5efd4411049f09782e671f9d329902cd3f0b608f72ec9046f608a",
-    "latest_occurred_at": "2026-10-03T05:41:21.739Z"
+    "event_count": 495,
+    "last_event_sha256": "b6f194fa5f89458b97966c23046482a80ea7caca9a285cd7bfa834fae9e840f7",
+    "latest_occurred_at": "2026-10-03T06:08:37.968Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; Sol integration owner",
       "problem": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-      "next_action": "Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura.",
-      "description": "Tutor muestra2de4progresos exigidos y alerta pendiente pese a resultado verificado. T3signo ya correcto; revisión independiente del fallo de informe pendiente."
+      "next_action": "Corregir el informe en Q2-ALG-REPORT; luego comprobar el permiso de entrega en Q2-HELP-PERMISSION.",
+      "description": "Faltan dos hechos visibles en Tutor y corregir la entrega anticipada del resultado."
     },
     {
       "id": "B-HUMAN",
@@ -9230,6 +9335,18 @@
       "state": "CLOSED_AFTER_TWO_FAILURES",
       "evidence": "check-truth-review2",
       "limits": "Misma incidencia R4-Q2-CHECK-TRUTH-GOVERNANCE; sin tercer parche de cobertura del extractor. Decisión07fa77d7 distingue autoridad matemática completa del texto mixto."
+    },
+    {
+      "issue_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
+      "strategy_id": "inline-algebraic-projection-with-extracting-equivalence-comparator",
+      "failed_repairs": 2,
+      "maximum": 2,
+      "closed_at": "2026-10-03T06:10:43.115Z",
+      "reason": "Whole-field source certification used a fragment-extracting equivalence comparator; unsupportedprefixfalsechoice stillcertified. No thirdsameapproach.",
+      "id": "inline-algebraic-projection-with-extracting-equivalence-comparator",
+      "state": "CLOSED_AFTER_TWO_FAILURES",
+      "evidence": "projection-review2",
+      "limits": "Misma incidencia de proyección, dos reparaciones fallidas. El comparador de fragmentos no puede certificar el campo completo. No tercera corrección del adaptador bajo otro nombre."
     }
   ],
   "cycle_policy": {
@@ -9256,12 +9373,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "T3real corrige−12x; siete turnos resuelven preguntas; resultado correcto en turno7 y timestamp original conservados trasreinicio. Revisiónfinalpendiente.",
-    "problems": "Tutor muestra2de4progresos exigidos y alerta pendiente pese a resultado verificado. T3signo ya correcto; revisión independiente del fallo de informe pendiente.",
-    "resources": "Producto nuevo:7llamadaslocales/15780tokens,0fallosproveedor/truncaciónsalida/externas/reintentos/$0proveedores. T3correcto; reapertura0diferenciassemánticas; Tutor2/4progresos:FAIL. Ingeniería/desgloseentrada desconocidos.",
-    "performance": "AntesT3falso y recorridoincompleto; ahoraT3correcto/conclusión/reinicio, pero4progresos no pasan.",
-    "decision": "Conservar fuente corregida y prueba real; no llamarQ2completo ni recalificarproducto.",
-    "next_action": "Revisar el transcript/export real y localizar por qué dos resultados verificados no llegan al informe; conservar T3 y reapertura."
+    "verified_progress": "T3real−12xcorrecto y recorrido siete turnos/reinicio conservado. Dos reparaciones de informe rechazadas y retiradas.",
+    "problems": "Informe sigue2/4; comparador extrae fragmentos y puede certificar una opción distinta de lo que se ve. Entregaanticipada sigue separada.",
+    "resources": "Correcciones de informe0llamadasproveedor/externas/$0; ingeniería desconocida. Producto7llamadas15780tokens guardado.",
+    "performance": "Primer intento14/17; segundo24/27adjudicado; ningunoaceptado. No nueva lección ni falsa aprobación.",
+    "decision": "Cerrar estrategia2/2 y restaurar fuente617. Diagnóstico de la API compartida antes de otra modificación.",
+    "next_action": "Sol independiente compara ambos consumidores y entrega una decisión técnica acotada; sin modificar código."
   },
   "user_stories": [
     {
@@ -9294,6 +9411,11 @@
           "task_id": "Q2-TEACH-FACTS",
           "criterion_id": "fact-product",
           "observable": "T3 útil y matemáticamente correcto; después las siete necesidades originales con Student→Tutor→guardar→reiniciar→reabrir, sobre fuente/modelo/configuración congelados."
+        },
+        {
+          "task_id": "Q2-HELP-PERMISSION",
+          "criterion_id": "disclosure-governance",
+          "observable": "Recibo una ayuda pertinente sin que Maestro entregue el resultado antes de mi propuesta ni me atribuya pasos que no mostré."
         }
       ],
       "q2_gates": [
@@ -9303,7 +9425,7 @@
         "persona-baseline",
         "actual-five-review"
       ],
-      "current_observation": "Última lección actual: T1/T2 útiles; T3 dice+12x cuando la fuente exige−12x. La pregunta sí quedó conservada. Se detuvo sin forzar confirmación ni cierre.",
+      "current_observation": "T1, T3 y T5 recibieron ayuda útil en la sesión real. T4 anticipó el resultado y T7 atribuyó una derivación no verificada; la lección completa sigue sin aprobar.",
       "title": "Recibir ayuda que permita avanzar"
     },
     {
@@ -9483,7 +9605,7 @@
         "inquiry-semantic-baseline-controls",
         "inquiry-semantic-baseline-result"
       ],
-      "current_observation": "Diagnóstico aceptado:6/15 y6/8; las señales no distinguen propiedad actual. Segundo intento usará una interpretación ligada al turno; Q2 sigue fallidaT3.",
+      "current_observation": "Las tres dudas originales conservaron su pregunta y apoyo; el alumno indicó resolución en turnos 2, 4 y 6. T3 corrigió el signo en el producto real. Esto no certifica dominio.",
       "title": "Resolver mi duda sin perder el hilo"
     },
     {
@@ -9506,13 +9628,25 @@
           "task_id": "Q2-FACT-PERSIST",
           "criterion_id": "transport-roundtrip",
           "observable": "Existing in-memory source_relationship_id/source_fact_sha256/source_display_reference_status/source_display_reference survive accepted teaching support →canonical delivery→snapshot→restore→Tutor with original source/turn/content identities. Legacy missing fields remain unknown/absent; no fabricated certificate."
+        },
+        {
+          "task_id": "Q2-ALG-REPORT",
+          "criterion_id": "algebraic-result-1",
+          "observable": "El resultado y la elección ya comprobados aparecen como hechos observados, con turno, fuente y ayuda recibida. No se atribuye comprensión por acertar."
+        },
+        {
+          "task_id": "Q2-FACT-AUTHORITY",
+          "criterion_id": "whole-authority-decision",
+          "observable": "El informe certifica el significado completo de cada expresión, usando la misma autoridad matemática de la fuente. No basta encontrar un fragmento correcto."
         }
       ],
       "evidence_refs": [
         "actual-reopen",
-        "actual-five-review"
+        "actual-five-review",
+        "t3-frozen-native-journey",
+        "t3-frozen-native-review"
       ],
-      "current_observation": "T2 registra solo el autorreporte de resolución; T3 conserva una ayuda genérica pendiente, sin origen propio de pregunta. Restauración corregida en su alcance. Cuatro progresos de lección completa siguen sin comprobar.",
+      "current_observation": "Sesión real de siete turnos: resultado correcto y reapertura conservada; Tutor solo muestra dos de cuatro hechos porque omite los resultados algebraicos. Corrección del informe en curso.",
       "title": "Ver qué hizo y qué ayuda recibió el alumno"
     },
     {
@@ -9561,7 +9695,7 @@
         "normal-native-current",
         "normal-native-decision"
       ],
-      "current_observation": "Reinicio real de sesión parcial recuperada conserva apoyo1→1, conversación y ratio/cuentas. La antigua duplicación1→3 queda como fallo histórico. Reapertura de una lección nueva completada sigue pendiente.",
+      "current_observation": "Reinicio real sobre6117f07/runtime22582: mismo turno7 y fecha de cierre, mismas preguntas y apoyos, cero diferencias semánticas en exportaciones. Falta aceptar el informe completo.",
       "title": "Retomar la sesión sin perder evidencia"
     },
     {
@@ -9842,7 +9976,10 @@
         "Q2-T3-PROOF",
         "Q2-TEACH-MATH",
         "Q2-TEACH-FACTS",
-        "Q2-FACT-PERSIST"
+        "Q2-FACT-PERSIST",
+        "Q2-ALG-REPORT",
+        "Q2-HELP-PERMISSION",
+        "Q2-FACT-AUTHORITY"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [

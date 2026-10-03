@@ -1,0 +1,51 @@
+{
+  "schema": "maestro-source-consumer-whole-field-diagnosis-v1",
+  "reviewed_at": "2026-10-03T06:09:52.396Z",
+  "reviewer": "GPT-6.1 Sol",
+  "scope": "READ_ONLY_DIAGNOSIS_NO_NEW_EXECUTIONS_OR_REPAIR_ADMISSION",
+  "closed_projection_strategy": {
+    "attempts_failed": 2,
+    "review_sha256": "4922b994f30111263f27584cc9eb348dfa05ee6d85132b04fba974b3db48136f"
+  },
+  "finding": "Reporting used learner prose evidence extraction plus a framing classifier as a whole declared-mathematics certificate. Those APIs intentionally locate mathematical claims inside larger text; their true result cannot establish whole field coverage.",
+  "existing_whole_field_authority": {
+    "api": "evaluateExactPolynomialRelation(claim, reference, variables, metadata)",
+    "source": "lib/learner-math-assessment.js:243",
+    "source_sha256": "3c69ba7d03aada7a4798cdf2ae5dfb41d6b5aa0aca70f40ad5c80983dfb47ec1",
+    "implementation": "exactVerdict calls polynomialReader on both full arguments (:223–227). Reader keeps all tokens (:31–35), accepts only declared variables/constants/operators (:59–66), and rejects leftovers (:96) or unsupported grammar (:99). Rational polynomial identity owns relation, not sample agreement. No mathStatements or candidate extraction.",
+    "metadata_contract": "Use relation/status as mathematical truth, with tutor/source provenance. assessment remains unknown for source/tutor roles, so no learner grading/error/mastery is inferred."
+  },
+  "proven_existing_consumer": {
+    "path": "lib/tutor-claim-guard.js",
+    "sha256": "d27e43b1dd1cf2be921614ec2cf6406bf12550626a3c3db655fadbec858af87e",
+    "lines": "50–52,78–82,98–108",
+    "behavior": "Typed input/output individually compared whole and jointly equivalent; display before compared whole. Complete source display equality operands assessed separately; false/unknown after becomes rejected_unassessed. Delivered math renders typed relation, never mixed after.",
+    "evidence": "Retained source math16/16, independent31 component checks plus actual T3 correct final source help; source foundation unchanged."
+  },
+  "misapplied_consumer": {
+    "path": "lib/session-analytics.js",
+    "failed_sha256": "42bdee34a5508480590f8a199866c7665d64c3a6f21392936d41d2da78ae88dc",
+    "lines": "632–640",
+    "apis": [
+      {
+        "api": "classifyMathematicalCoverage",
+        "source": "lib/algebraic-equivalence.js:177–202",
+        "purpose": "Classify prose/mathematical framing presence; nondeclared letter words are skipped (:184–186). Presence of any mathematical token yields mathematical. This is not whole syntax validity."
+      },
+      {
+        "api": "expressionEquivalentEvidence",
+        "source": "lib/algebraic-equivalence.js:439–451,525–526",
+        "purpose": "Remove quoted material, extract mathStatements from message, and match a candidate witness. Designed for evidence inside learner discourse; not whole authored-field validation."
+      }
+    ],
+    "retained_execution": "cos(0)+P, sin(0)+P and ω+P each coverage mathematical and evidence equivalent true, reporting emits two certified facts. Correct typed P emission does not settle whether displayed original choice represents P."
+  },
+  "engineering_boundary": "Existing exported exact relation API supplies whole declared-expression authority without a new parser, phrase catalogue, model call or schema. Its source/tutor usage must keep correctness separate from learner evidence. The failed report adapter strategy remains CLOSED2/2; this diagnosis does not authorize a third inline filter or replacement call under a renamed task.",
+  "remaining_proof": "Any subsequently admitted materially different source-authority integration must retain complete raw field/source identity, exact role mapping/current accepted proof, unknown rejection, typed-only rendering and live/snapshot provenance parity, then actual Tutor/restart visibility. This receipt is diagnosis only; root owns strategy/admission.",
+  "resources": {
+    "new_api_test_executions": 0,
+    "provider_calls": 0,
+    "mock_calls": 0,
+    "source_edits": 0
+  }
+}

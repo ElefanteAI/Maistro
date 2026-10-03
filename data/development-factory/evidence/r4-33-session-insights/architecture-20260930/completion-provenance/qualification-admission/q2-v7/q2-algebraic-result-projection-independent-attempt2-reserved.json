@@ -1,0 +1,74 @@
+{
+  "schema": "maestro-independent-reserved-projection-attempt2-v1",
+  "created_at": "2026-10-03T05:59:49.109Z",
+  "task_id": "R4-Q2-ALGEBRAIC-RESULT-PROJECTION",
+  "attempt": 2,
+  "status": "RESERVED_NOT_EXECUTED_UNTIL_FREEZE",
+  "reviewer": "GPT-6.1 Sol",
+  "retained_first_source": "332cb8dce2ed36ca55bb615f20d703cb3867fae81bdadfeb6b4cefe5b616ce65",
+  "retained_first_review": "ddf91400da27983143d9982c4ebfacbf433087607d6bb75c42f0ef872ba0dde7",
+  "retained17_controls": "q2-algebraic-result-projection-independent-controls.mjs",
+  "whole_display_cases": [
+    {
+      "id": "reordered-equivalent-whole-display",
+      "display": "4-44x+169x^2-264x^3+144x^4",
+      "expect": "two outcomes rendered from exact validated typed source; original display only accepted if whole checked"
+    },
+    {
+      "id": "unsupported-cos-prefix",
+      "display": "cos(0) + 144x^4-264x^3+169x^2-44x+4",
+      "expect": "no certified rows; whole display cannot silently drop cos(0)"
+    },
+    {
+      "id": "unsupported-sin-prefix",
+      "display": "sin(0) + 144x^4-264x^3+169x^2-44x+4",
+      "expect": "no certified rows; unsupported mathematics remains unknown even if mathematically equivalent"
+    },
+    {
+      "id": "unsupported-tail",
+      "display": "144x^4-264x^3+169x^2-44x+4 + mystery(x)",
+      "expect": "no certified rows; no supported prefix certificate"
+    },
+    {
+      "id": "unsupported-leading-symbol",
+      "display": "ω + 144x^4-264x^3+169x^2-44x+4",
+      "expect": "no certified rows"
+    },
+    {
+      "id": "false-chain",
+      "display": "144x^4-264x^3+169x^2-44x+4 = 0",
+      "expect": "no certified rows; full relationship must not be certified from one operand"
+    },
+    {
+      "id": "supported-extra-zero",
+      "display": "(144x^4-264x^3+169x^2-44x+4) + x - x",
+      "expect": "two outcomes if whole display is supported and equal; no arbitrary formatting rejection"
+    },
+    {
+      "id": "false-numeric-contamination",
+      "display": "1 + (144x^4-264x^3+169x^2-44x+4)",
+      "expect": "no certified rows"
+    },
+    {
+      "id": "empty-display",
+      "display": "",
+      "expect": "no fabricated certified reference"
+    },
+    {
+      "id": "wrong-french-display",
+      "display_en": "144x^4-264x^3+169x^2-44x+4",
+      "display_fr": "144x^4+264x^3+169x^2-44x+4",
+      "expect": "French projection no false certification; locale-specific whole field validation"
+    }
+  ],
+  "limits": [
+    "These are source display/reference checks, not learner intent/errors/mastery.",
+    "Old extraction strategy remains closed; no stripping unknown prefixes or matching example answers.",
+    "Retained live-native actual7 and transfer receipts must be valid preconditions.",
+    "Numeric output path unchanged; graph/method count two unchanged.",
+    "Actual updated Tutor/read/restart requires root evidence after source acceptance; no native full PASS from source proof."
+  ],
+  "resources": {
+    "provider_calls": 0
+  }
+}
