@@ -132,13 +132,14 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 ## Resume checkpoint
 
 - **Task:** Q2-FINAL-DISCLOSURE VERIFIED (factory R4-Q2-CONTRACT-RESULT-PERMISSION, attempt768f4af6). Próximo: cierre T7 veraz, revisión de diseño en curso; no edición admitida todavía.
-- **Candidate:** Código d08ec985/recovery7b094572; último runtime nativo f084b225. Guard8e27cd69 congelado y aceptado, aún sin recarga nativa. Cartucho7.0.0/hash5482ddd7, modelo/settings/context16384 intactos; primario2679dirty e instalación preservados.
-- **Verified product:** T3 real conserva −12x. Tutor real cuatro hechos (2grafo+2resultados asistidos); turn7/date2026-10-03T05:28:27.771Z y ayuda/source/threads preservados tras save/restart/reopen,0diferencias semánticas (4e62b71f/review1b1be0b5).
+- **Baseline:** Código d08ec985/recovery7b094572; último runtime nativo f084b225. Guard8e27cd69 congelado y aceptado, aún sin recarga nativa. Cartucho7.0.0/hash5482ddd7, modelo/settings/context16384 intactos; primario2679dirty e instalación preservados.
+- **Evidence:** T3 real conserva −12x. Tutor real cuatro hechos (2grafo+2resultados asistidos); turn7/date2026-10-03T05:28:27.771Z y ayuda/source/threads preservados tras save/restart/reopen,0diferencias semánticas (4e62b71f/review1b1be0b5).
 - **T4 evidence:** Independiente c36d04d2 acepta guard20 y consumidor original T1..T4 (bb2402b5), orientación útil sin revelar resultado. 11mocks total,0generación/externas/$0. Verificación terminó07:07:37.803Z,1009325ms<20min; registroledgerposterior porcompactación explícito. CasoantiguoFAIL y etiquetas inheritednoncriterionFAIL conservados, diagnóstico591736ec separado. No nuevo recorrido nativo.
-- **Remaining product failure:** T7 generado atribuye derivación no observada; redactor oculta opción B certificada. EtiquetaTutor llama duda sin resolver al seguimiento independiente aun confirmado. Resolver solamente estos consumidores; no nueva arquitectura/parser/cartucho/grafo.
-- **Stop rules:** Contadores cerrados2/2 conservados; no tercer intento de la estrategia inline. Fuente/mocks/revisión no certifican Q2 completo; próximo recorrido nuevo exige Student→Tutor→save→restart→reopen. Sin150/96 ahora, firma/máquinas/labels son dependencias posteriores.
+- **Blockers:** T7 generado atribuye derivación no observada; redactor oculta opción B certificada. EtiquetaTutor llama duda sin resolver al seguimiento independiente aun confirmado. Resolver solamente estos consumidores; no nueva arquitectura/parser/cartucho/grafo.
+- **Invalidation:** Contadores cerrados2/2 conservados; no tercer intento de la estrategia inline. Fuente/mocks/revisión no certifican Q2 completo; próximo recorrido nuevo exige Student→Tutor→save→restart→reopen. Sin150/96 ahora, firma/máquinas/labels son dependencias posteriores.
+- **Decisions:** Retener T4 por evidencia independiente; conservar fallos del evaluador y todas las estrategias cerradas. Q2 completo sigue sin aceptar.
 - **Resources:** Última lección real7llamadas/15153input+627output=15780tokens,0fallosproveedor/truncaciónsalida/externas/reintentos/$0. Backend inputtrunc e ingeniería desconocidos.
-- **Next observable result:** Cierre verifica solución/opción sin adjudicar método y conserva preguntas actuales; después etiqueta veraz y lección normal real. Decisiones técnicas pertenecen al agente.
+- **Next action:** Cierre verifica solución/opción sin adjudicar método y conserva preguntas actuales; después etiqueta veraz y lección normal real. Decisiones técnicas pertenecen al agente.
 
 ## Evidence retention and conflict resolution
 
