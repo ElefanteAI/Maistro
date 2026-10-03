@@ -1,0 +1,59 @@
+{
+  "schema": "maestro.independent-consequential-review.v1",
+  "task_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-CONTRACT",
+  "reviewer": "/root/q2_delivery_director_astra",
+  "reviewed_at": "2026-10-03T16:34:00Z",
+  "verdict": "REJECT_FROZEN_IMPLEMENTATION",
+  "product_status": "UNQUALIFIED; native Q2 execution is not admitted by this source",
+  "admission_sha256": "b15786af5a02d956bd1699f352dab9371e255ae76a8af37361eefe6d2aa4b30f",
+  "method": "Independent static review of exact frozen files against existing admitted criteria. The seven submitted hashes were independently recomputed and matched. No source edits, mock requests or model calls.",
+  "source_sha256": {
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "0a00e8bc55b73df9be3aeb9a25b3c4e132c008bf85309cac4f527a00584284fc",
+    "lib/cartridge-compiler.js": "3f8f12df6a07b6d5e514a35542cad71910a55fae3ad1efbfa6f9e8081b07b066",
+    "lib/authored-teaching-selection.js": "d4a77b9ccacb86b00d5889ab84e53898cff0015248ada7e74be28a2247c50f88",
+    "lib/session-orchestrator.js": "aa08d4549782370f45a706ab5ffa3421fb012db1cadacac25b49b0fe48c2992a",
+    "lib/turn-bundle.js": "e60dd270fdff1a2e54a6e7b688bd3cf3aa78e38ebaf3f284eac3b3e3ef887fb3",
+    "server.js": "c3315e59daaa8a61f7b41ad34b1c78c3f4c750889361736a94127a7d9dda011e",
+    "scripts/i18n/lib.js": "af7d03c78c674188702a7387c0fa2a792013df2e97ff6bb30512a8703df83de8",
+    "lib/session-analytics.js": "d1b63c7249afb75444d7e3f758e59cebaba28a9d3115aa5253f8bb6a443b0f16"
+  },
+  "critical_findings": [
+    {
+      "id": "CANONICAL_TUTOR_DISTINCTION_OMITTED",
+      "owner": "lib/session-analytics.js:883",
+      "evidence": "buildTutorDebrief still tests only session.openConcernPending===true and emits 'The learner's question remains open'. projectLearnerQuestionPending at 176-182 sets that same aggregate true for uncertain/unassessed attribution or legacy_pending_unknown, even with zero own-question threads. This unchanged consumer therefore still asserts learner ownership from aggregate pending state.",
+      "violated_requirement": "Admitted mandatory_contract[4]: Tutor export and saved/reloaded analytics distinguish own pending, attribution uncertainty, system support unavailable and confirmed concerns. Public aggregate Boolean never authorizes owned-question prose.",
+      "consequence": "An uncertain attribution or restored unknown pending state is reported as the learner's own unresolved question; the required Student/Tutor agreement is absent."
+    },
+    {
+      "id": "EARNED_COMPLETION_HAS_NO_DELIVERY_REFERENCE",
+      "owner": "lib/session-orchestrator.js:1160",
+      "evidence": "The exactVerifiedClose branch copies reply/mode but sets neither studentDeliverySourceId nor authoredSourceId. The ordinary solution-close caller likewise passes pedagogy_source and kind without a source reference. Terminal preparation at 794-816 requires one of those IDs to resolve correct_solution and otherwise renders source_unavailable. The resolver supports verified_result.completion_explanation, but this producer does not bind it.",
+      "violated_requirement": "Admitted mandatory_contract[0-1]: completion student copy uses correct_solution, and every V7 producer passes compiled student-deliverable reference or truthful canonical notice.",
+      "consequence": "The earned-completion producer cannot deliver its authorized result copy through the new boundary; the normal lesson cannot be accepted solely because unsafe text is suppressed."
+    },
+    {
+      "id": "FINAL_REPLACEMENT_NOT_GUARDED",
+      "owner": "lib/session-orchestrator.js:794",
+      "evidence": "Last evaluateTutorReply on visibleReply occurs at line618. Repeat/fallback replacements and the new terminal source/notice replacement occur later, ending with receipt creation at810. verifyStudentDeliveryReceipt validates identity/text and selected canonical attribution; it does not run the existing math/disclosure guard.",
+      "violated_requirement": "Admitted mandatory_contract[2]: after all sanitation, guard fallback and repetition replacement, rerun the existing math/disclosure guard on actual delivery.",
+      "consequence": "The final delivery check does not enforce the full mandatory admitted guard. A valid source identity alone is not stage-appropriate delivery permission."
+    }
+  ],
+  "confirmed_early_fixes": [
+    "Receipt creation moved from solutionRouteTeachingSupport to final preparation.",
+    "Emit and server receipt requirements are now scoped to problem-contract cartridges, preserving the legacy branch structurally.",
+    "Source resolver namespaces no longer use match-or-equals fallthrough.",
+    "Server prepublication compares serialized response.response with receipt text and independently captured turnRequestId."
+  ],
+  "unverified_requirements": "Complete owner controlled normal7 and adversarial matrix were not available to this reviewer at disposition. Post-ACK useful next action, EN/FR behavior, restore/transfer/tamper/rollback and actual Student/Tutor/save/restart/reopen remain unqualified. Owner-reported syntax/i18n results are not independent product evidence. No human grader acceptance inferred.",
+  "resources": {
+    "source_edits": 0,
+    "mock_requests": 0,
+    "actual_model_calls": 0,
+    "external_calls": 0,
+    "direct_paid_spending_usd": 0,
+    "engineering_tokens_and_cost": "unknown"
+  },
+  "stop": "Reject this frozen attempt and preserve source/evidence. No native run and no acceptance waiver. This receipt does not authorize another attempt or a different architecture; integration owner applies the existing admitted failure and two-repair rules."
+}

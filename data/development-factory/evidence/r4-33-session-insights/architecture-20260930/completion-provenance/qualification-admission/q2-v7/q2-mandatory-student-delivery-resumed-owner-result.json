@@ -1,0 +1,39 @@
+{
+  "schema": "maestro.q2-mandatory-student-delivery-owner-result.v1",
+  "task_id": "R4-Q2-MANDATORY-STUDENT-DELIVERY-RESUMED",
+  "attempt_id": "a56ba16c-231d-4fa1-9530-dfd641451d87",
+  "verdict": "NOT_ACCEPTED",
+  "frozen_source": true,
+  "source_hashes_sha256": {
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "0a00e8bc55b73df9be3aeb9a25b3c4e132c008bf85309cac4f527a00584284fc",
+    "lib/cartridge-compiler.js": "3f8f12df6a07b6d5e514a35542cad71910a55fae3ad1efbfa6f9e8081b07b066",
+    "lib/authored-teaching-selection.js": "d4a77b9ccacb86b00d5889ab84e53898cff0015248ada7e74be28a2247c50f88",
+    "lib/session-orchestrator.js": "aa08d4549782370f45a706ab5ffa3421fb012db1cadacac25b49b0fe48c2992a",
+    "lib/turn-bundle.js": "e60dd270fdff1a2e54a6e7b688bd3cf3aa78e38ebaf3f284eac3b3e3ef887fb3",
+    "server.js": "c3315e59daaa8a61f7b41ad34b1c78c3f4c750889361736a94127a7d9dda011e",
+    "scripts/i18n/lib.js": "af7d03c78c674188702a7387c0fa2a792013df2e97ff6bb30512a8703df83de8"
+  },
+  "verification": {
+    "syntax": "PASS: node --check on authored-teaching-selection.js, cartridge-compiler.js, session-orchestrator.js, turn-bundle.js, server.js",
+    "i18n": "PASS: node scripts/i18n/audit.js --strict; 47/47 shape-clean, 0 issues",
+    "diff_check": "PASS: git diff --check on owned changed files returned no output",
+    "original_seven_http": {
+      "artifact": "q2-joint-turn-knowledge-authority-last-owner-seven-turn-http-result.json",
+      "sha256": "f97a5e780047a0a7d1e0a62a8074683961e8d4c62f608048b88dcefa7c4e9cfc",
+      "status": "FAIL",
+      "simulated_provider_requests": 7,
+      "actual_model_calls": 0,
+      "external_calls": 0,
+      "cost_usd": 0,
+      "first_failed_assertion": "t3_negative_cross_products at runner line 138",
+      "actual_t3_reply": "Keep each negative sign attached to its term as you distribute.",
+      "assessment": "The literal −6x string criterion conflicts with the admitted instruction not to require that exact wording. The visible reply is relevant but the source-specific delivery matrix remains unaccepted; turns 2, 4, 6 and 7 returned the deterministic source-unavailable notice."
+    }
+  },
+  "unverified": [
+    "Independent review of the frozen source",
+    "Required negative, stale/tampered receipt, rollback, EN/FR transfer, legacy restore, Tutor/export and restart controls",
+    "Native pinned-model Student-to-Tutor save/restart/reopen journey"
+  ],
+  "resource_note": "No real model, external, or paid calls. The owner HTTP run used exactly 7 local mock requests."
+}

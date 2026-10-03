@@ -3,7 +3,7 @@
 > **Question answered:** What is the current goal, verified status, controlled task queue and next product result?
 > **Type:** Mutable current-state snapshot
 > **Authority:** Sole documentation authority for active engineering priorities and resume context
-> **Updated:** 2026-10-03T14:07:29.053Z; corrección del dueño canónico en ejecución, ninguna nueva lección real aprobada.
+> **Updated:** 2026-10-03T16:41:56.409Z; último intento2de2 de integración Q2. Estado y evidencia actualizados en tablero.
 
 ## Delivery contract
 
@@ -17,7 +17,7 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:625d9d6b4fb463d85593d902cd91dcff48c68744d0deb68079c6109b2b127ccc -->
+<!-- project-control-sha256:da4b99791ee31c4f53cf8283e775702d37754b404a79afef3532de6ff31e21a7 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
@@ -25,8 +25,8 @@
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
 **Candidate:** c53fe29d / runtime 7866e5d8; recovery c53fe29d.
-**Active work:** DESARROLLO DETENIDO por el usuario. Q2 sigue sin entregar; no hay trabajadores ni pruebas activas.
-**Next:** Q2-DELIVER-COPY (Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner) — Ninguna ejecución durante la pausa. Al reanudar: implementar el alcance admitido y demostrar Q2 real, sin más diagnósticos generales.
+**Active work:** Q2: último intento de integración. Primer cambio rechazado; ningún avance de lección real declarado.
+**Next:** Q2-DELIVER-COPY (Luna implementation owner; Sol integration owner) — Completar integración mínima y controles; si pasan, lección realQ2→Tutor→guardar→reiniciar→reabrir.
 
 ## Release milestone map
 
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Q2 no completado: roles de enseñanza/evaluación no están impuestos al entregar la respuesta. Next: Ninguna ejecución durante la pausa. Al reanudar: implementar el alcance admitido y demostrar Q2 real, sin más diagnósticos generales.
+- **B-Q2-TEACH / Luna implementation owner; Sol integration owner:** Permiso de enseñanza para alumno todavía no implementado ni verificado en una lección real. Next: Luna corrige el contrato común; Astra revisa código y enseñanza; después Student→Tutor→guardar→reiniciar→reabrir.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T15:18:00Z: 31% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -142,32 +142,31 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-CONTRACT-ESCALATION | R4 | GPT-6.1 Sol independent reviewer; Luna static evidence owner; Sol integration owner | none | VERIFIED | Corregir solo ID simulado y comprobar ayuda real del catálogo; mantener fuente congelada. |
 | Q2-EXACT-BINDING | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-CONTRACT-ESCALATION | VERIFIED | Corregir roles de contenido y límite de entrega solo tras admisión técnica concreta. |
 | Q2-DELIVERY-CONTRACT | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-EXACT-BINDING | VERIFIED | Ejecutar Q2-DELIVER-COPY y verificar todos sus criterios antes de la lección real. |
-| Q2-DELIVER-COPY | R4 | Luna bounded evaluator owner; GPT-6.1 Sol independent reviewer; Sol integration owner | Q2-DELIVERY-CONTRACT | WAITING | Ninguna ejecución durante la pausa. Al reanudar: implementar el alcance admitido y demostrar Q2 real, sin más diagnósticos generales. |
+| Q2-DELIVER-COPY | R4 | Luna implementation owner; Sol integration owner | Q2-DELIVERY-CONTRACT | ACTIVE | Completar integración mínima y controles; si pasan, lección realQ2→Tutor→guardar→reiniciar→reabrir. |
 
 **Latest cycle:**
-- **Goal:** MAESTRO-WIN-EN-RELEASE
-- **Verified progress:** Guardado/reapertura y cuatro hechos Tutor de sesión anterior preservados. T3 válido. Causa estructural e invalidez de prueba T5 comprobadas. Ninguna Q2 completa aprobada.
-- **Problems:** Muchas correcciones parciales y revisiones sin imponer los roles en los consumidores finales. Se atribuyó erróneamente al producto un ID incompleto del runner.
-- **Resources:** Contador del objetivo:11h17m20s y8.780.986tokens registrados; no coste facturado calculado.36intentos finalizados en ventana; duraciones pueden solaparse. Última implementación interrumpida sin editar código.
-- **Performance:** Q2 no entregado; última lección real fallaT1. Pruebas aisladas y documentos no prueban enseñanza efectiva.
-- **Decision:** Desarrollo detenido por el usuario. Preservar trabajo y evidencia; no nuevo parche ni prueba.
-- **Next action:** Ninguna ejecución durante la pausa. Al reanudar: implementar el alcance admitido y demostrar Q2 real, sin más diagnósticos generales.
+- **Goal:** MAESTRO-WIN-EN-RELEASE;Q2actualprimero
+- **Verified progress:** T1 yT5 muestran copia de ayuda; no lección completa. Fallo reproducido y revisión independiente conservados.
+- **Problems:** El primer cambio no conectó continuación, cierre y Tutor. Último intento corrige esas conexiones; Q2 aún no aprobado.
+- **Resources:** Primer intento1293353ms/7mocks/0modelos reales/externos; segundo≤25min/40mocks, sin gasto nuevo autorizado.
+- **Performance:** T2,T4,T6,T7 avisos faltafuente; T3 ayuda insuficiente. Sintaxis/i18n PASS no califican enseñanza.
+- **Decision:** Un último cambio de integración del mismo contrato; no nueva arquitectura ni prueba nativa antes de aceptación.
+- **Next action:** Completar integración mínima y controles; si pasan, lección realQ2→Tutor→guardar→reiniciar→reabrir.
 
-**History:** 78 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 80 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** DESARROLLO PAUSADO por instrucción del usuario2026-10-03T15:36UTC. Objetivo pausado. Q2-DELIVER-COPY WAITING; intento8f5d0b2a interrumpido sin editar fuentes, ejecutar pruebas ni llamar a modelos. No agentes trabajando.
-- **Baseline:** GitHub2e4c1953 verificado; recuperaciónc53fe29d. Cambios anteriores y fuentes fallidas conservados. Runtime real7866/PID9584/3036 antiguo; cartucho7.0.0/5482ddd7; Gemma4/max360/temp0.4. No candidata nueva aceptada.
-- **Evidence:** Guardado/reinicio/reapertura y cuatro hechos Tutor de sesión anterior conservados; Q2 completa nunca aprobada. T3 fue correcto; T5 con ID válido sí entrega fuente. Revisiones76c024/b157/0b8e prueban exposición de reglas internas. Última lección real7866 fallóT1; no se repitió.
-- **Blockers:** El contrato no separa obligatoriamente texto para alumno de conocimiento/reglas internas. Una señal agregada de pendiente permite afirmaciones propias sin origen. La corrección todavía NO está implementada.
-- **Decisions:** Pausa solicitada; no continuar código/pruebas/arquitectura. Dieciocho estrategias fallidas permanecen cerradas. Se preserva admisiónb157+748e: permiso obligatorio de texto para alumno en compilación, emisión y publicación; reutilizar transacción existente. No otro diagnóstico general al reanudar.
-- **Invalidation:** Diagnósticos, pruebas simuladas, documentos y conteos no completan Q2. Debe probarse enseñanza útil y veraz en Student→Tutor→guardar→reiniciar→reabrir; luego transferencia,150+96 y Windows. Nada de eso se declara aprobado por esta pausa.
-- **Resources:** Contador del objetivo pausado:40640s(11h17m20s),8780986tokens registrados; coste facturado desconocido. Treinta y seis intentos finalizados desde04:20:29UTC; sus duraciones pueden solaparse. Intento interrumpido349419ms,0ediciones/pruebas/modelos/externas. Cuenta última medición31%usado/69%restante,0créditos.
-- **Next action:** Ninguna ejecución durante la pausa. Solo si el usuario reanuda: aplicar una corrección admitida con un dueño, probar roles/negativos/transferencia y realizar Q2 real; no presentar otra revisión de fuente como entrega.
+- **Task:** Q2-DELIVER-COPY ACTIVE; R4-Q2-MANDATORY-STUDENT-DELIVERY-REPAIR2 / f3e0aa64-c343-4488-bf03-fa56e6ccdfb8. Start2026-10-03T16:38:20.262Z;freeze16:53:20;hard17:03:20 inclusive independent review/root. Luna soleowner; Astra director/reviewer; Sol integration/native/Git. Immediate productresult:actualQ2Student→Tutor→save→ownedrestart→reopen. T3isnotgoal.
+- **Baseline:** GitHubd177b4bd226e9c4d5d891efaf1ff9b5030cc65da verified; recoveryc53fe29d. Actual oldruntime7866 on3036 unchanged. Repair1 frozen source runtime716c3bb4 rejected; exactseven sourcecopies/patch retained underq2-student-delivery-attempt1-*; not qualifiedcandidate. Booklet/math/evaluator/primarydirty/frozencandidates preserved.
+- **Evidence:** Originaladmissionb157+i18n748e; AstraKEEPdfc938. Repair1 ownerc44e/raw7f97a andindependentREJECTbe5eff retained. Sevenmockcalls,0actual/external,1293353ms within1500000ms. Historical overwrittensharedresult restored exact73af8199 fromGit; currentfailedresult keptunique. Original userinterruptiond829 beforeedits isnotfailedrepair.
+- **Cause/correction:** Compileddelivery permission omittedcontinuation/earnedclose andcanonicalTutorconsumer; terminalreplacement followedlastguard. Repair2 connects these existingconsumers. T3must substantively explaincrossproductsigns frompermittedauthoredsource; literal−6x predicateinvalid, genericnegativehintdoesnotestablishteachingPASS. ACK closesexactconcernonly; nextbookletaction comesfromverifiedwork.
+- **Acceptance:** Unchanged8criteria/fullmatrix, ENFR/legacy/quotedunknown/differentgivensnotation/tamper503/rollback/sourceidentity/fourvisiblefacts/originalcompletionturn/date. Sourceunavailable inplannedteachableturnFAILS. Fullsourcecheck+independentacceptance BEFOREfreshnative original7. No forcedACK orselecteddemoasQ2GREEN.
+- **Stop/resources:** Same mandatory-compiled-student-delivery-permission strategy;1failed/currentrepair2maximum2. Firstcriticalfailureorcap closesstrategy; no renamedthirdpatch. Owner≤30+review≤10mocks,40total;0actualmodel/external/USD0 atsourcegate. Prior18closedstrategies remainclosed. Separatefreshnative≤14finalGemma4calls/20min fixedmax360/temp0.4/json/none, no retries. Engineeringcostunknown; pausedoldgoalcounternotcurrentusage.
+- **Next:** Luna minimalintegration+fullmatrix/freeze; Astra exactsourceaccept/reject; rootregisterandpreserveGit thenactualStudent/authTutor/save/ownedrestart/reopen. ReusequestionafterQ2;150/96andWindowsrequirementsremainseparate, notstartedhere.
 
 ## Evidence retention and conflict resolution
 
