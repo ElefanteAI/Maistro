@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T01:48:24.932Z",
+  "updated_at": "2026-10-03T01:51:14.271Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -10,7 +10,7 @@
   },
   "candidate": {
     "source_commit": "4de3c31f101ea90f804527008db240bda40f0372",
-    "recovery_commit": "1b4c32fa9e45581065075c7ce2b97aaa0ab293ab",
+    "recovery_commit": "807855ec87ddb86b280f7c2e8d0b9a789f096678",
     "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -21,8 +21,8 @@
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
   },
-  "active_work": "CONTROL-SYNC: corregir dependencia de intentos históricos, cerrar revisión y checkpoint. Ninguna reparación de producto activa.",
-  "next_task_id": "CONTROL-SYNC",
+  "active_work": "CONTROL-SYNC cerrada. Q2-INQUIRY lista: comprobar el significado de las señales en la base, sin nueva reparación admitida.",
+  "next_task_id": "Q2-INQUIRY",
   "outcomes": [
     {
       "id": "R0",
@@ -2139,7 +2139,7 @@
         "TRACKING-STORIES",
         "BOARD-LOCAL"
       ],
-      "status": "ACTIVE",
+      "status": "VERIFIED",
       "strategy_id": "project-gate-reconciliation",
       "resources": {
         "required": [
@@ -2199,8 +2199,13 @@
         {
           "id": "sync-handoff",
           "check": "Tablero visible y checkpoint coinciden; el commit de recuperación se verifica en GitHub privado.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "jira-sync-final-github",
+            "jira-sync-visible",
+            "jira-acceptance-review",
+            "jira-sync-final-visible"
+          ]
         }
       ],
       "evidence": [
@@ -2212,21 +2217,23 @@
         "jira-acceptance-history",
         "jira-acceptance-review",
         "jira-acceptance-checks",
-        "jira-sync-github"
+        "jira-sync-github",
+        "jira-sync-final-github",
+        "jira-sync-final-visible"
       ],
       "blocker": null,
-      "next_action": "Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta.",
-      "completion_basis": null,
+      "next_action": "Mantener tarjetas/evidencia por cada gate. Prioridad: Q2-INQUIRY, solo diagnóstico previo sin edición.",
+      "completion_basis": "Reconciliación y revisión independientes;27/27 tareas enlazadas,5obligaciones iguales y fallos intactos; tablero visible y recuperación privada807855e verificados. No prueba de producto completo.",
       "human": {
         "title": "Mostrar el estado real, sin tareas fuera del tablero",
         "outcome": "Cada trabajo conserva su resultado, evidencia y siguiente acción; ningún fallo figura como éxito.",
         "area": "Seguimiento del proyecto",
-        "cause_status": "Reconciliación en curso",
+        "cause_status": "Reconciliación verificada en su alcance",
         "symptom": "El tablero mantiene un intento activo y métricas de una prueba anterior.",
         "cause": "El rechazo y la prueba más reciente aún no se reflejan en todas las proyecciones.",
         "change": "Actualizar el registro existente y sus vistas; conservar resultados históricos.",
         "check": "Ledger, tarjetas, métricas, checkpoint y revisión independiente concuerdan.",
-        "next": "Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta.",
+        "next": "Mantener tarjetas/evidencia por cada gate. Prioridad: Q2-INQUIRY, solo diagnóstico previo sin edición.",
         "owner": "Sol",
         "blocker": null
       },
@@ -2244,7 +2251,8 @@
           "cause": "Control del ensayo incompleto; el cálculo conservó correctamente ese bloqueo. No se eliminan esos requisitos.",
           "correction": "Proyección de cierre completo sobre copia no persistida; controles actuales siguen obligatorios."
         }
-      ]
+      ],
+      "closed_at": "2026-10-03T01:49:48.856Z"
     },
     {
       "id": "Q2-INQUIRY",
@@ -2259,7 +2267,7 @@
         "Q2-VIEW",
         "Q2-RESTORE"
       ],
-      "status": "WAITING",
+      "status": "READY",
       "strategy_id": "pre-edit-present-question-semantics",
       "resources": {
         "required": [
@@ -2268,7 +2276,7 @@
           "Revisión independiente de variaciones no vistas"
         ],
         "budget": {
-          "admitted": false,
+          "admitted": true,
           "max_provider_calls": 0,
           "max_elapsed_ms": 1200000,
           "max_cost_usd": 0,
@@ -2297,7 +2305,7 @@
         "check-question-review",
         "check-question-reversion"
       ],
-      "blocker": "Esperar cierre verificado de CONTROL-SYNC; ningún parche autorizado por esta tarjeta.",
+      "blocker": null,
       "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
       "completion_basis": null,
       "repair_context": {
@@ -2318,8 +2326,9 @@
         "check": "T3 propio conservado; citas, planes e hipótesis no crean duda actual; ACK y matemática desconocida sin cambios.",
         "next": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
         "owner": "Luna",
-        "blocker": "Cierre de CONTROL-SYNC"
-      }
+        "blocker": null
+      },
+      "admission_scope": "Solo evidencia/baseline y revisión. Prohíbe código, nuevas reglas de frases, arquitectura, parser, modelo y llamadas de producto."
     }
   ],
   "history": [
@@ -7462,6 +7471,24 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Commit1b4c32f del guard rechazado y primera reconciliación verificado en GitHub privado; actualización de archivo/aceptación aún pendiente."
+    },
+    {
+      "id": "jira-sync-final-github",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-final-handoff.json",
+      "sha256": "8ca25aa7ccef8281de986deb947e0796d31218b1acf8c44961837eb558639ecc",
+      "scope": "Private source/evidence recovery; completion metadata saved next. No product source edits or release.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Exact private remote identity verified after archive reconciliation."
+    },
+    {
+      "id": "jira-sync-final-visible",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-final-visible.json",
+      "sha256": "38677ff34efd30a99af2004fc51b182b14b66d0b14cebb6aab5177edbbfb9990",
+      "scope": "Vista final de resumen/archivo; siguiente prueba sin edición y Q2 incompleta visibles.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Estado actual leído en el navegador tras archivo de intentos."
     }
   ],
   "ledger_anchor": {
@@ -7770,11 +7797,11 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Base revertida a fb6/fcf3; confirmación, vista, restauración y matemáticas anteriores conservadas. Ningún nuevo resultado pedagógico completo.",
+    "verified_progress": "Base revertida a fb6/fcf3; confirmación, vista, restauración y matemáticas anteriores conservadas. Ningún nuevo resultado pedagógico completo. Tablero corregido:27tareas actuales; cinco requisitos transferidos intactos; fallos archivados y GitHub807855e verificado.",
     "problems": "Q2-CHECK rechazado:12/15; citas, planes e hipótesis se convierten en dudas propias actuales. Lección real sigue fallidaT3.",
     "resources": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
     "performance": "Ganancia positiva de ruta solo en replay simulado; tres regresiones invalidan el parche. No éxito de Q2 ni mejora de enseñanza demostrada.",
-    "decision": "REJECT_REVERT. No nueva reparación mientras la propiedad actual no esté demostrada en baseline y revisada. Todas las actividades quedan en tarjetas.",
+    "decision": "CONTROL-SYNC VERIFIED solo como reconciliación. Q2-CHECK rechazado y archivado; cinco obligaciones permanecen UNVERIFIED en Q2-NORMAL. Q2-INQUIRY READY solo para prueba semántica sin editar.",
     "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche."
   },
   "user_stories": [
