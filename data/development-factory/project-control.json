@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T01:51:14.271Z",
+  "updated_at": "2026-10-03T02:22:31.566Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -21,8 +21,8 @@
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
   },
-  "active_work": "CONTROL-SYNC cerrada. Q2-INQUIRY lista: comprobar el significado de las señales en la base, sin nueva reparación admitida.",
-  "next_task_id": "Q2-INQUIRY",
+  "active_work": "Q2-INTERPRET: segundo intento, interpretación y respuesta en una llamada existente; revisión antes de una nueva lección real.",
+  "next_task_id": "Q2-INTERPRET",
   "outcomes": [
     {
       "id": "R0",
@@ -2267,7 +2267,7 @@
         "Q2-VIEW",
         "Q2-RESTORE"
       ],
-      "status": "READY",
+      "status": "VERIFIED",
       "strategy_id": "pre-edit-present-question-semantics",
       "resources": {
         "required": [
@@ -2282,20 +2282,34 @@
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
-        "used_runs": []
+        "used_runs": [
+          "inquiry-semantic-baseline"
+        ]
       },
       "acceptance": [
         {
           "id": "inquiry-baseline",
           "check": "Identificar significado real y consumidores de las señales existentes; registrar para cada control pregunta actual propia, cita/plan/hipótesis y conservación de ACK/orígenes. Sin editar producto ni convertir UNKNOWN matemático en error.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "inquiry-independent-cases",
+            "inquiry-independent-review",
+            "inquiry-semantic-baseline-controls-result",
+            "inquiry-semantic-baseline-controls",
+            "inquiry-semantic-baseline-result"
+          ]
         },
         {
           "id": "inquiry-rule",
           "check": "Proponer una regla reusable sustentada en representaciones existentes, con prueba discriminante para T3 y las tres regresiones; revisión independiente con variaciones nuevas antes de admitir una implementación.",
-          "status": "UNVERIFIED",
-          "evidence": []
+          "status": "PASS",
+          "evidence": [
+            "inquiry-independent-cases",
+            "inquiry-independent-review",
+            "inquiry-semantic-baseline-controls-result",
+            "inquiry-semantic-baseline-controls",
+            "inquiry-semantic-baseline-result"
+          ]
         }
       ],
       "evidence": [
@@ -2303,11 +2317,16 @@
         "normal-owned-state-provider",
         "check-question-controls",
         "check-question-review",
-        "check-question-reversion"
+        "check-question-reversion",
+        "inquiry-independent-cases",
+        "inquiry-independent-review",
+        "inquiry-semantic-baseline-controls-result",
+        "inquiry-semantic-baseline-controls",
+        "inquiry-semantic-baseline-result"
       ],
       "blocker": null,
-      "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
-      "completion_basis": null,
+      "next_action": "Conservar diagnóstico; siguiente tarea Q2-INTERPRET, segundo intento de la misma incidencia.",
+      "completion_basis": "Diagnóstico fuente exacta:6/15 y6/8; señales no distinguen propia/presente. Revisión independiente admite un límite nuevo, no capacidad/modelo ni enseñanza.",
       "repair_context": {
         "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
         "failed_repairs": 1,
@@ -2319,16 +2338,115 @@
         "title": "Comprobar el significado antes de tocar código",
         "outcome": "Una siguiente corrección se basa en una regla demostrada, con riesgos conocidos antes de editar.",
         "area": "Motor · interpretación",
-        "cause_status": "Prueba previa pendiente",
+        "cause_status": "Causa comprobada; implementación pendiente",
         "symptom": "Una señal lingüística se tomó por autoridad del significado.",
         "cause": "No se demostró si la pregunta pertenecía al alumno en el turno actual.",
         "change": "Solo diagnóstico acotado; no hay edición de motor, cartucho, parser o modelo.",
         "check": "T3 propio conservado; citas, planes e hipótesis no crean duda actual; ACK y matemática desconocida sin cambios.",
-        "next": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
+        "next": "Conservar diagnóstico; siguiente tarea Q2-INTERPRET, segundo intento de la misma incidencia.",
         "owner": "Luna",
         "blocker": null
       },
-      "admission_scope": "Solo evidencia/baseline y revisión. Prohíbe código, nuevas reglas de frases, arquitectura, parser, modelo y llamadas de producto."
+      "admission_scope": "Solo evidencia/baseline y revisión. Prohíbe código, nuevas reglas de frases, arquitectura, parser, modelo y llamadas de producto.",
+      "factory_task_id": "R4-Q2-CURRENT-INQUIRY-SEMANTIC-BASELINE",
+      "packet": "data/development-factory/packets/sdd-q2-current-inquiry-semantic-baseline.json",
+      "attempt_id": "d50da41a-c4ea-4630-b7de-ba9199b145e1",
+      "started_at": "2026-10-03T01:57:58.952Z",
+      "deadline": "2026-10-03T02:17:58.952Z"
+    },
+    {
+      "id": "Q2-INTERPRET",
+      "title": "Entender la pregunta actual y usarla para enseñar y registrar",
+      "outcomes": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "reviewer": "GPT-6.1 Sol independent reviewer",
+      "depends_on": [
+        "Q2-INQUIRY",
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "status": "ACTIVE",
+      "strategy_id": "single-response-bound-current-inquiry",
+      "resources": {
+        "required": [
+          "Primera inferencia contextual existente, fuente Q2 y estado canónico",
+          "Controles retenidos15 e independientes8, errores/ACK/restauración",
+          "Luna propietaria única; revisión GPT-6.1 Sol"
+        ],
+        "budget": {
+          "admitted": true,
+          "max_provider_calls": 64,
+          "max_elapsed_ms": 2400000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        },
+        "used_runs": []
+      },
+      "acceptance": [
+        {
+          "id": "interpret-path",
+          "check": "Antes de editar, demostrar inferencia única, staging de la misma interpretación y consumidores Tutor/persistencia; sin llamada previa ni controlador nuevo.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "interpret-consumer",
+          "check": "La misma interpretación validada y ligada al mensaje/turno/solicitud distingue propia presente, reportada no actual e incierta en generación, registro y proyección. T3 y variaciones positivas/negativas ejecutan el consumidor real. Matemática UNKNOWN no es error ni veto de ayuda.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "interpret-safety",
+          "check": "Cita ajena, hipótesis, futuro, incertidumbre, JSON incorrecto, cita fuera del mensaje, identidad obsoleta y fallo/rechazo no crean duda/ayuda/resolución falsas ni borran dudas anteriores. ACK, matemáticas, finalización y restauración vigentes conservados; sin dominio inventado.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        },
+        {
+          "id": "interpret-review",
+          "check": "Código exacto y controles afectados pasan revisión independiente. Los mocks prueban consumidores, nunca precisión semántica del modelo ni Q2 completo. Nueva lección real obligatoria en Q2-NORMAL.",
+          "status": "UNVERIFIED",
+          "evidence": []
+        }
+      ],
+      "evidence": [
+        "inquiry-independent-cases",
+        "inquiry-independent-review",
+        "inquiry-semantic-baseline-controls-result",
+        "inquiry-semantic-baseline-controls",
+        "inquiry-semantic-baseline-result"
+      ],
+      "blocker": null,
+      "next_action": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real.",
+      "completion_basis": null,
+      "repair_context": {
+        "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
+        "failed_repairs": 1,
+        "max_failed_repairs": 2,
+        "attempt_number": 2,
+        "scope": "Nueva estrategia justificada por diagnóstico; mismo contador. Tras segundo fallo parar esa incidencia y escalar.",
+        "archived_attempt_card": "Q2-CHECK"
+      },
+      "human": {
+        "title": "Entender qué pregunta el alumno ahora",
+        "outcome": "La ayuda responde a esa pregunta y Tutor conserva la misma duda y su turno.",
+        "area": "Motor · interpretación → enseñanza → evidencia",
+        "cause_status": "Causa comprobada; segundo intento pendiente",
+        "symptom": "T3 pide revisar un signo y recibe una instrucción repetida.",
+        "cause": "Las señales actuales reconocen palabras de pregunta, pero no representan quién pregunta ni si lo pregunta ahora.",
+        "change": "Interpretación y respuesta juntas en la primera inferencia existente; registro/proyección usan esa misma interpretación.",
+        "check": "Preguntas propias reciben ayuda; citas, futuros e hipótesis no se convierten en dudas actuales. Sin crédito matemático del modelo.",
+        "next": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real.",
+        "owner": "Luna",
+        "blocker": null
+      },
+      "admission_scope": "Cinco archivos existentes; una capacidad coherente.0llamadas reales/externas/pago; máximo64mocks/40min. Código y controles; lección nativa separada después de revisión.",
+      "factory_task_id": "R4-Q2-BOUND-INQUIRY-FIRST-REPLY",
+      "packet": "data/development-factory/packets/sdd-q2-bound-inquiry-first-reply.json",
+      "attempt_id": "d2ddff71-5566-4ebd-a728-7d7d4ac349a3",
+      "started_at": "2026-10-03T02:21:15.687Z",
+      "deadline": "2026-10-03T03:01:15.687Z"
     }
   ],
   "history": [
@@ -7489,19 +7607,64 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Estado actual leído en el navegador tras archivo de intentos."
+    },
+    {
+      "id": "inquiry-independent-cases",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-inquiry-independent-cases.json",
+      "sha256": "914060f9c19c123e9c17844958176089663d512a1ed22a246c7f7ed1ecbce8b4",
+      "scope": "Diagnóstico y revisión de propiedad de pregunta; controles reales de preinscripción, sin generación/entrega ni lección completa.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Causa comprobada y límite de siguiente corrección; no PASS pedagógico."
+    },
+    {
+      "id": "inquiry-independent-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-inquiry-independent-review.json",
+      "sha256": "0cb15fb6abda2d55b48a415af02fb11dc4306da4f4fdca0c4eddb86545d8c567",
+      "scope": "Diagnóstico y revisión de propiedad de pregunta; controles reales de preinscripción, sin generación/entrega ni lección completa.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Causa comprobada y límite de siguiente corrección; no PASS pedagógico."
+    },
+    {
+      "id": "inquiry-semantic-baseline-controls-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-inquiry-semantic-baseline-controls-result.json",
+      "sha256": "db790f60b0b94b8583ecfcd8b9b6c1d4364f6307295a60dad04dbf622c88467d",
+      "scope": "Diagnóstico y revisión de propiedad de pregunta; controles reales de preinscripción, sin generación/entrega ni lección completa.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Causa comprobada y límite de siguiente corrección; no PASS pedagógico."
+    },
+    {
+      "id": "inquiry-semantic-baseline-controls",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-inquiry-semantic-baseline-controls.mjs",
+      "sha256": "0ee10aeaddfc0f6ffeb56362e71bccbd9ccbdbe9aa2a31bc057b2ef38892bf4c",
+      "scope": "Diagnóstico y revisión de propiedad de pregunta; controles reales de preinscripción, sin generación/entrega ni lección completa.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Causa comprobada y límite de siguiente corrección; no PASS pedagógico."
+    },
+    {
+      "id": "inquiry-semantic-baseline-result",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-inquiry-semantic-baseline-result.json",
+      "sha256": "320a0359742ed694fe1f2934de4bd16eb164be1b2a62fb8184d2873227d38888",
+      "scope": "Diagnóstico y revisión de propiedad de pregunta; controles reales de preinscripción, sin generación/entrega ni lección completa.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Causa comprobada y límite de siguiente corrección; no PASS pedagógico."
     }
   ],
   "ledger_anchor": {
-    "event_count": 438,
-    "last_event_sha256": "5ed6174a61122003651aaf84f7769592e2366596b7ce7ef01a4c9a2fdb7539da",
-    "latest_occurred_at": "2026-10-03T01:30:56.924Z"
+    "event_count": 448,
+    "last_event_sha256": "432af26d15d007e05c8f3a70e69568d99851619de6ee9d7e514112ab06e73a59",
+    "latest_occurred_at": "2026-10-03T02:21:15.687Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; GPT-6.1 Sol independent reviewer",
       "problem": "T3 real sigue sin respuesta pertinente; el guard posterior produjo tres falsas dudas actuales y se revirtió.",
-      "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.",
+      "next_action": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real.",
       "description": "Motor: clasificación de cierre usada para registro universal de preguntas. Indicador de pregunta no demuestra autoría/tiempo actual. El catálogo permanece conservado; no se admitió ampliación."
     },
     {
@@ -7529,7 +7692,7 @@
       "reset_credits": 0,
       "attribution": "Sharedaccountallowance, notprojecttokens/spend. No renewal or additional credits."
     },
-    "measured": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
+    "measured": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido. Diagnóstico:23 controles de preinscripción,0 llamadas de producto; sin nueva lección.",
     "unknowns": "Consumo total de ingeniería, coste total y truncación real de entrada del modelo: desconocidos. Controles y sesiones anteriores conservan sus cifras separadas."
   },
   "resource_runs": [
@@ -7668,6 +7831,16 @@
       "total_tokens": null,
       "cost_usd": null,
       "scope": "0llamadas de producto/externas/pago; coste y tokens de ingeniería desconocidos. Solo validación/revisión/tablero, no avance pedagógico."
+    },
+    {
+      "id": "inquiry-semantic-baseline",
+      "evidence": "inquiry-independent-review",
+      "tutor_calls": 0,
+      "mock_provider_calls": 0,
+      "external_learner_calls": 0,
+      "total_tokens": null,
+      "cost_usd": 0,
+      "scope": "23 observaciones de preinscripción:6/15 y6/8.0producto/modelos/mocks/externas; controles propietario0.957s; ingeniería desconocida."
     }
   ],
   "performance": [
@@ -7797,12 +7970,12 @@
   ],
   "last_cycle": {
     "goal": "MAESTRO-WIN-EN-RELEASE",
-    "verified_progress": "Base revertida a fb6/fcf3; confirmación, vista, restauración y matemáticas anteriores conservadas. Ningún nuevo resultado pedagógico completo. Tablero corregido:27tareas actuales; cinco requisitos transferidos intactos; fallos archivados y GitHub807855e verificado.",
-    "problems": "Q2-CHECK rechazado:12/15; citas, planes e hipótesis se convierten en dudas propias actuales. Lección real sigue fallidaT3.",
-    "resources": "Última lección real: 3 llamadas locales, 4.141 tokens; 16,14s / 2,17s / 2,71s. Se detuvo en T3. Último parche: 3 llamadas simuladas, 0 reales/externas, $0 adicional; rechazado y revertido.",
-    "performance": "Ganancia positiva de ruta solo en replay simulado; tres regresiones invalidan el parche. No éxito de Q2 ni mejora de enseñanza demostrada.",
-    "decision": "CONTROL-SYNC VERIFIED solo como reconciliación. Q2-CHECK rechazado y archivado; cinco obligaciones permanecen UNVERIFIED en Q2-NORMAL. Q2-INQUIRY READY solo para prueba semántica sin editar.",
-    "next_action": "Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche."
+    "verified_progress": "Diagnóstico y revisión independientes aceptados:señales actuales pierden la propiedad presente. Fundación y evidencias conservadas. No nuevo PASS de enseñanza.",
+    "problems": "T3 real sigue fallida. Citas/futuro/hipótesis comparten señales de pregunta propia; una regla superficial no puede resolverlo.",
+    "resources": "23 controles reales de preinscripción;0modelos/mocks/externas/$0. Última lección real3llamadas/4141tokens, sin cierre.",
+    "performance": "Baseline6/15; independiente6/8. Son diagnóstico, no ganancia ni precisión del modelo.",
+    "decision": "Admitir segundo intento de la misma incidencia, una interpretación ligada al mensaje en la primera respuesta existente; cinco archivos, sin controlador adicional.",
+    "next_action": "Identificar el transporte exacto y corregir una interpretación ligada al mensaje en la primera respuesta existente; verificar consumidor, revisión independiente y después lección real."
   },
   "user_stories": [
     {
@@ -7960,6 +8133,26 @@
           "task_id": "Q2-INQUIRY",
           "criterion_id": "inquiry-rule",
           "observable": "Proponer una regla reusable sustentada en representaciones existentes, con prueba discriminante para T3 y las tres regresiones; revisión independiente con variaciones nuevas antes de admitir una implementación."
+        },
+        {
+          "task_id": "Q2-INTERPRET",
+          "criterion_id": "interpret-path",
+          "observable": "Antes de editar, demostrar inferencia única, staging de la misma interpretación y consumidores Tutor/persistencia; sin llamada previa ni controlador nuevo."
+        },
+        {
+          "task_id": "Q2-INTERPRET",
+          "criterion_id": "interpret-consumer",
+          "observable": "La misma interpretación validada y ligada al mensaje/turno/solicitud distingue propia presente, reportada no actual e incierta en generación, registro y proyección. T3 y variaciones positivas/negativas ejecutan el consumidor real. Matemática UNKNOWN no es error ni veto de ayuda."
+        },
+        {
+          "task_id": "Q2-INTERPRET",
+          "criterion_id": "interpret-safety",
+          "observable": "Cita ajena, hipótesis, futuro, incertidumbre, JSON incorrecto, cita fuera del mensaje, identidad obsoleta y fallo/rechazo no crean duda/ayuda/resolución falsas ni borran dudas anteriores. ACK, matemáticas, finalización y restauración vigentes conservados; sin dominio inventado."
+        },
+        {
+          "task_id": "Q2-INTERPRET",
+          "criterion_id": "interpret-review",
+          "observable": "Código exacto y controles afectados pasan revisión independiente. Los mocks prueban consumidores, nunca precisión semántica del modelo ni Q2 completo. Nueva lección real obligatoria en Q2-NORMAL."
         }
       ],
       "evidence_refs": [
@@ -7967,9 +8160,14 @@
         "concern-decision",
         "actual-five-turns",
         "normal-native-current",
-        "normal-native-decision"
+        "normal-native-decision",
+        "inquiry-independent-cases",
+        "inquiry-independent-review",
+        "inquiry-semantic-baseline-controls-result",
+        "inquiry-semantic-baseline-controls",
+        "inquiry-semantic-baseline-result"
       ],
-      "current_observation": "T1/T2 reales pasan en su alcance. T3 no recibe ayuda pertinente. El guard probado después se rechazó: inventa dudas actuales en tres controles. Base revertida; prueba semántica antes de editar.",
+      "current_observation": "Diagnóstico aceptado:6/15 y6/8; las señales no distinguen propiedad actual. Segundo intento usará una interpretación ligada al turno; Q2 sigue fallidaT3.",
       "title": "Resolver mi duda sin perder el hilo"
     },
     {
@@ -8318,7 +8516,8 @@
         "Q2-CONFIRM",
         "Q2-RESTORE",
         "Q2-VIEW",
-        "Q2-INQUIRY"
+        "Q2-INQUIRY",
+        "Q2-INTERPRET"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",
       "approach": [

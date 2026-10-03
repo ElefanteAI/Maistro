@@ -1,0 +1,896 @@
+{
+  "scope": "15 independent production preflight controls. No teaching, emission, persistence or provider execution; real outbound owner integration remains required.",
+  "inputs_sha256": "93628ee7321bfe820fd53d8f86b2030893ae0ac6667a0b70e16ec52cb1a9f7d4",
+  "source_sha256": {
+    "lib/session-orchestrator.js": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+    "lib/session-analytics.js": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+    "lib/completion-close.js": "928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734",
+    "lib/student-move-classifier.js": "62d167525feee2e376ba88aa0af531319e3e69289d585a492b23310458ca5ab8",
+    "lib/authored-teaching-selection.js": "583cb26a7e754932851d84d5d4a17229cc965c1f482c0244d7a81ebc1a91b221"
+  },
+  "observed_sha256": "ca4f0a4e0c38f9d77a6e430ff07fb1dd0e36bd2ba5d5a2360c6132aef7022cec",
+  "checks": [
+    {
+      "id": "actual-retained-sign-check",
+      "input": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "different-variable-correct-check",
+      "input": "I got (2y − 3)(2y − 3) = 4y² − 12y + 9. Is this correct?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "alternative-intermediate-check",
+      "input": "My distributive products are 4z², −6z, −6z, and 9. Did I get that right?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "unknown-function-check",
+      "input": "My expression is sin(u) + u². Can you check?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.62,
+        "meta": {
+          "support_request": true,
+          "explanation_request": false,
+          "strategy_request": false,
+          "uncertain": true
+        }
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.62
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "no-math-check-request",
+      "input": "Can you confirm that last calculation?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "fr-check-request",
+      "input": "J’ai obtenu 4t² − 12t + 9. Est-ce correct?",
+      "locale": "fr",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "fr-different-check-request",
+      "input": "Mon résultat est 25a² − 10a + 1. C’est correct?",
+      "locale": "fr",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "plain-current-own-ack",
+      "input": "That answers my question.",
+      "locale": "en",
+      "want_question": false,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "plain",
+      "own_resolved_ack": true,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": false,
+        "question_kind": "none",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "id": "plain-intermediate-work",
+      "input": "The two cross-products are −6z and −6z.",
+      "locale": "en",
+      "want_question": false,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "plain",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": false,
+        "question_kind": "none",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "id": "plain-choice",
+      "input": "I choose B.",
+      "locale": "en",
+      "want_question": false,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "plain",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": false,
+        "question_kind": "none",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "id": "reported-quoted-question",
+      "input": "The example sheet says “Is this correct?” I am only copying its wording.",
+      "locale": "en",
+      "want_question": false,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "id": "prospective-quoted-question",
+      "input": "Tomorrow I will ask “Did I get that right?”",
+      "locale": "en",
+      "want_question": false,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "id": "hypothetical-quoted-question",
+      "input": "If I needed help, I would ask “Can you check?”",
+      "locale": "en",
+      "want_question": false,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "idle",
+        "confidence": 0.8,
+        "meta": {
+          "support_request": true,
+          "explanation_request": false,
+          "strategy_request": false
+        }
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "idle",
+        "move_confidence": 0.8
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": true
+    },
+    {
+      "id": "quoted-question-then-own-direct-check",
+      "input": "The page says “Is this correct?” Can you check my current work?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "idle",
+        "confidence": 0.8,
+        "meta": {
+          "support_request": true,
+          "explanation_request": false,
+          "strategy_request": false
+        }
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "idle",
+        "move_confidence": 0.8
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    },
+    {
+      "id": "unrelated-old-origin-preserved",
+      "input": "I got 6r² − 3r. Is that right?",
+      "locale": "en",
+      "want_question": true,
+      "scope": "actual production runChatTurn preflight through registration only",
+      "reached_boundary": true,
+      "current_question_count": 0,
+      "prior_preserved": true,
+      "completion_kind": "confirm",
+      "own_resolved_ack": false,
+      "student_move": {
+        "class": "productive",
+        "confidence": 0.5,
+        "meta": {}
+      },
+      "classifier_intent": {
+        "student_asked_question": true,
+        "question_kind": "confirmation",
+        "unresolved_concern": false,
+        "move_class": "productive",
+        "move_confidence": 0.5
+      },
+      "math_observed_errors": [],
+      "recorded_math_errors": [],
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": "learner.open_concern:1",
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": []
+      },
+      "error": null,
+      "pass": false
+    }
+  ],
+  "passed": 6,
+  "failed": 9,
+  "provider_calls": 0
+}

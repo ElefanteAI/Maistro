@@ -1,0 +1,88 @@
+{
+  "schema": "maestro-development-factory-task-packet-v1",
+  "scope_revision": {
+    "revision_id": "q2-v7-only-20260930",
+    "previous_revision_id": "win-en-release-2026-09-27",
+    "version": "2026-09-30",
+    "reason": "User explicitly resumes one-question SEC3Q2 V7 redesign; prior STOP and old qualification remain retained.",
+    "approved_by": "user SEC3Q2-only7.0.0 direction",
+    "added": [],
+    "removed": [],
+    "deferred": [
+      "96-lesson campaign"
+    ],
+    "reopened": [
+      "R3",
+      "R4"
+    ]
+  },
+  "task": {
+    "task_id": "R4-Q2-BOUND-INQUIRY-FIRST-REPLY",
+    "title": "Bound current inquiry and natural teaching in the existing first response",
+    "requirement_ids": [
+      "R4"
+    ],
+    "requirement_version": "2026-10-03-existing-Q2-contract",
+    "depends_on": [
+      "R4-Q2-CURRENT-INQUIRY-SEMANTIC-BASELINE",
+      "R4-Q2-CURRENT-TEACHING-VIEW-OWNERSHIP",
+      "R4-Q2-CANONICAL-RESTORE-AUTHORITY"
+    ],
+    "acceptance_criteria": [
+      "Antes de editar, demostrar inferencia única, staging de la misma interpretación y consumidores Tutor/persistencia; sin llamada previa ni controlador nuevo.",
+      "La misma interpretación validada y ligada al mensaje/turno/solicitud distingue propia presente, reportada no actual e incierta en generación, registro y proyección. T3 y variaciones positivas/negativas ejecutan el consumidor real. Matemática UNKNOWN no es error ni veto de ayuda.",
+      "Cita ajena, hipótesis, futuro, incertidumbre, JSON incorrecto, cita fuera del mensaje, identidad obsoleta y fallo/rechazo no crean duda/ayuda/resolución falsas ni borran dudas anteriores. ACK, matemáticas, finalización y restauración vigentes conservados; sin dominio inventado.",
+      "Código exacto y controles afectados pasan revisión independiente. Los mocks prueban consumidores, nunca precisión semántica del modelo ni Q2 completo. Nueva lección real obligatoria en Q2-NORMAL."
+    ],
+    "baseline_paths": [
+      "lib/session-orchestrator.js",
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js",
+      "lib/session-analytics.js",
+      "lib/turn-bundle.js"
+    ],
+    "allowed_paths": [
+      "lib/session-orchestrator.js",
+      "lib/interpretation-clarification.js",
+      "lib/tutor-prompt.js",
+      "lib/session-analytics.js",
+      "lib/turn-bundle.js",
+      "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/"
+    ],
+    "execution": {
+      "allowed_actors": [
+        "luna-bounded-worker"
+      ],
+      "allowed_providers": [
+        "local-tooling"
+      ],
+      "data_scope": "Current retained synthetic Q2 text and fixed-source affected checks.0real/external/paid model calls; up to64mock calls only, explicitly not semantic model/product qualification. Single owner five existing source files, no cartridge/parser/math/model/settings/factory/UI/new module changes. Show exact one-call staging and persistence/projection reuse before editing.",
+      "max_attempts": 1,
+      "resource_limits": {
+        "max_provider_calls": 64,
+        "max_elapsed_ms": 2400000,
+        "max_cost_usd": 0
+      }
+    },
+    "identity_requirements": {
+      "expected_runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
+      "cartridge_version": "7.0.0",
+      "locale": "en"
+    },
+    "expected_evidence": [
+      "Before-edit source-path/staging/persistence packet",
+      "One coherent bound inquiry implementation with exact hashes",
+      "Real imported consumer controls including retained/unseen/identity/failure guards",
+      "Independent review; native journey remains separately required"
+    ],
+    "review_policy": {
+      "criteria_version": "Q2-bound-inquiry-first-reply-v1",
+      "independent_reviewer": true,
+      "allowed_reviewers": [
+        "gpt-6.1-sol-reviewer"
+      ]
+    },
+    "failure_action": "Same issue failed1of2; this is attempt2. If hypothesis false/scope impossible/controls regress, STOP and retain or revert using evidence; second failure closes issue repair loop and requires stronger escalation. No third renamed patch. No handoff to user for technical design.",
+    "resume_point": "Source4de3/runtimebf2 unchanged; diagnosis320a/db790 and independent0cb15 admit one first-response interpretation capability, not semantic reliability. RetainedT3 request missed;3citednegatives shareflags; independentfuture-only falseorigin. Preserve ownACK and priorQ2MATH/VIEW/RESTORE. Native fullnormal/Tutor/save/restart/reopen required afterreview."
+  }
+}

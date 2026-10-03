@@ -1,0 +1,66 @@
+{
+  "schema": "maestro.current-inquiry-independent-review.v1",
+  "jira_card": "Q2-INQUIRY",
+  "reviewer": "GPT-6.1 Sol independent AI reviewer /root/q2_plan_independent_architecture",
+  "verdict": "ADMIT_CONVERSATIONAL_INTERPRETATION_BOUNDARY_NOT_EXISTING_CAPABILITY_OR_PRODUCT_PASS",
+  "owner_baseline_result_sha256": "320a0359742ed694fe1f2934de4bd16eb164be1b2a62fb8184d2873227d38888",
+  "owner_controls_result_sha256": "db790f60b0b94b8583ecfcd8b9b6c1d4364f6307295a60dad04dbf622c88467d",
+  "independent_reserved_cases_sha256": "914060f9c19c123e9c17844958176089663d512a1ed22a246c7f7ed1ecbce8b4",
+  "source_sha256": {
+    "lib/session-orchestrator.js": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+    "lib/student-move-classifier.js": "62d167525feee2e376ba88aa0af531319e3e69289d585a492b23310458ca5ab8",
+    "lib/completion-close.js": "928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734",
+    "lib/interpretation-clarification.js": "a1184fa33e53f615adb54cc58fc5450488d35eb427ad10afeed48805cff6dd4b"
+  },
+  "independent_execution": {
+    "scope": "Actual imported production runChatTurn mathematical preflight/classification/origin-registration, intentional stop at first post-registration getNextBlockedConcept; separately executed actual intent/completion/math/ACK functions. No generated reply, emission, persistence or provider execution.",
+    "passed": 6,
+    "total": 8,
+    "cases": [
+      {"id":"current-check-other-givens","expected_current_request":true,"observed_current_origins":0,"question_kind":"confirmation","completion_kind":"confirm","student_asked_question":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":false},
+      {"id":"unsupported-work-current-check","expected_current_request":true,"observed_current_origins":1,"question_kind":"concern","completion_kind":"open_concern","student_asked_question":true,"support_request":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":true},
+      {"id":"cited-inquiry-only","expected_current_request":false,"observed_current_origins":0,"question_kind":"confirmation","completion_kind":"confirm","student_asked_question":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":true},
+      {"id":"future-only-inquiry","expected_current_request":false,"observed_current_origins":1,"question_kind":"concern","completion_kind":"open_concern","student_asked_question":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":false},
+      {"id":"hypothetical-inquiry-only","expected_current_request":false,"observed_current_origins":0,"question_kind":"confirmation","completion_kind":"confirm","student_asked_question":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":true},
+      {"id":"cited-material-plus-current-request","expected_current_request":true,"observed_current_origins":1,"question_kind":"concern","completion_kind":"open_concern","student_asked_question":true,"support_request":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":true},
+      {"id":"resolved-support-self-report-only","expected_current_request":false,"observed_current_origins":0,"question_kind":"none","completion_kind":"plain","student_asked_question":false,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":true},
+      {"id":"conditional-politeness-current-request","expected_current_request":true,"observed_current_origins":1,"question_kind":"concern","completion_kind":"open_concern","student_asked_question":true,"support_request":true,"own_resolved_ack":false,"observed_math_errors":[],"reached_boundary":true,"pass":true}
+    ]
+  },
+  "findings": [
+    {
+      "refs": ["lib/student-move-classifier.js:367", "lib/completion-close.js:200", "lib/session-orchestrator.js:1036"],
+      "finding": "Surface confirmation/request flags are neither sufficient nor complete current-own-inquiry authority. Independent execution misses a present coefficient check and registers an explicitly future-only quoted verification inquiry. The latter is an unchanged-baseline open_concern false positive, distinct from the reverted guard's three new regressions. Broadening confirmation registration alone cannot solve the demonstrated scope problem."
+    },
+    {
+      "refs": ["lib/interpretation-clarification.js:17", "lib/interpretation-clarification.js:25", "lib/interpretation-clarification.js:38", "lib/session-orchestrator.js:801", "lib/session-orchestrator.js:823"],
+      "finding": "Existing interpretation recovery provides quote binding and final reply guards, not current-own-request meaning. Its validator explicitly denies a semantic relevance guarantee; it also disallows new math and requires a clarification question. The recovery branch is expert-pilot gated, excluded for authored-selection cartridges, and makes an additional model call. Activating that branch would not reuse the existing first Q2 teaching inference."
+    },
+    {
+      "refs": ["lib/session-orchestrator.js:1648", "lib/session-orchestrator.js:1741", "lib/session-orchestrator.js:1785", "lib/session-orchestrator.js:967", "lib/turn-bundle.js:66"],
+      "finding": "The existing first contextual Tutor generation has full current message/history/source/math context and can mechanically return one interpretation-plus-reply envelope. The strict authored selector returns only selection_id; student_intent is currently recomputed from lexical cues at finalization. Neither is an existing demonstrated semantic authority."
+    }
+  ],
+  "one_engineering_choice": {
+    "boundary": "Use the existing first contextual Tutor inference for candidate conversational inquiries to produce both a source-bound current-turn interpretation and a natural response in one output. Surface cues may admit interpretation opportunity, never assert current-own scope. Do not invoke a preceding intent-model controller or existing recovery as a new first call.",
+    "interpretation": "Explicit current-own request versus reported/noncurrent versus uncertain, with exact original quote/span and current message/turn/request binding. This is conversational attribution, never math intent, correctness, mastery or a resolved-help ACK.",
+    "engine_authority": "Validate the structured output and current identity; retain uncertainty explicitly. Only a validated current-own interpretation can authorize the corresponding origin. Stage the same bound interpretation through final guarded emission and durable question authority; failed/malformed/stale output cannot create accepted delivered support or resolve a concern. Preserve older unresolved origins and existing own-ACK binding. Do not overwrite it with the lexical student_intent projection.",
+    "lowest_risk_reuse": "Reuse exact-quote validation/guard principles from interpretation-clarification.js through a separate bounded capability/default-preserving entry, consumed by the existing primary contextual Tutor generation. Its current recovery protocol and restrictions must remain unchanged. Use existing canonical question-thread persistence; bounded history/events must not become interpretation-authority dependencies.",
+    "bounded_source_scope": ["lib/session-orchestrator.js", "lib/interpretation-clarification.js", "lib/tutor-prompt.js", "lib/session-analytics.js", "lib/turn-bundle.js"],
+    "excluded": "No new controller/module, universal intent parser, keyword/quote/future word catalog, QID/math matching, cartridge/model/settings/factory changes or server persistence migration. Current caller staging, durable state and projection may need local metadata transport; the owner must show exact reuse before editing.",
+    "feasibility_limit": "One call can return both meaning and response; this is an engineering capability proposal, not evidence that the fixed local model will correctly interpret all cases. Exact quote membership guarantees binding only. Semantic accuracy and teaching relevance still require independent executed controls and actual native evidence."
+  },
+  "before_implementation_acceptance": [
+    "A source-bound owner packet identifies the existing single-call primary path, staged authority and exact projection/persistence transport; rejects any extra pre-classifier call or unsupported confidence claim.",
+    "Original retained T3, three reverted false-current cases and eight unseen judgments execute through the actual production interpretation consumer, including mixed quoted material plus present own request and polite conditional request. No copied filter or preflight-only proof substitutes for final interpretation execution.",
+    "Uncertain, missing, malformed, out-of-message quote, wrong turn/request and rejected/provider-failed output remain honest and cannot authorize false current request/resolution or erase older pending questions.",
+    "Unsupported mathematics cannot veto present help; supported contradictions keep mathematical guards. No semantic classification grants mathematical correctness, inferred method or mastery.",
+    "Exactly one actual first-call outbound request supplies source/history/current message; interpreted scope, accepted visible response, Tutor and canonical persisted state agree through restart/reopen and bounded event/history rotation. Report real call counts, response-only latency, tokens, stop/truncation and unknowns.",
+    "Default noncandidate, own-ACK, source math, completion, legacy restore and previously accepted component scopes remain unchanged or are explicitly rechecked if affected.",
+    "A full authorized native normal journey must still pass useful booklet teaching and truthful completed Tutor/save/restart/reopen; mock/structural results cannot make Q2 GREEN."
+  ],
+  "resource_and_stop_boundary": "This evidence-only investigation used0provider/model/mock calls and0source edits. No next execution is authorized by this receipt. Any owner implementation packet must preserve failed1/max2 and all closed2/2 predecessors, name a short wall-clock/local-mock cap and explicit native call cap. Reject/revert if the first existing call cannot provide discriminating meaning without a second controller/call or if known scope negatives regress; do not relabel another surface filter as semantic authority.",
+  "human_calibration": "Unknown. These are independent AI judgments and executed baseline observations; no human pedagogy calibration claimed.",
+  "limits": "Boundary admission is not implementation acceptance, model semantic qualification, learning evidence, completed lesson or release acceptance. Current actual Q2 remains FAILED.",
+  "resources": {"provider_calls":0,"mock_provider_calls":0,"product_source_edits":0,"independent_preflight_cases_executed":8}
+}

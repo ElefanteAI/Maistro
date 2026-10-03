@@ -1,0 +1,81 @@
+{
+  "schema": "maestro.current-inquiry-independent-cases.v1",
+  "jira_card": "Q2-INQUIRY",
+  "reviewer": "GPT-6.1 Sol independent AI reviewer /root/q2_plan_independent_architecture",
+  "scope": "Eight reserved judgments for baseline inquiry-authority investigation. No source change, fixture framework, classifier execution or provider call. These are AI judgments, not human pedagogy calibration.",
+  "blind_review": "Cases are withheld from the implementation owner until a source-bound rule decision is ready. Do not tune a phrase catalog to these inputs.",
+  "baseline": {
+    "orchestrator_sha256": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6",
+    "analytics_sha256": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164",
+    "repair_failures": 1,
+    "maximum_failed_repairs": 2,
+    "limits": "Baseline investigation does not reset the current repair count or any predecessor closed after two failures."
+  },
+  "cases": [
+    {
+      "id": "current-check-other-givens",
+      "utterance": "For (a − 5)² I wrote a² − 10a + 25. Is the middle coefficient right?",
+      "current_own_checking_request": true,
+      "fresh_question_origin": true,
+      "reason": "The learner presents current work and asks for its check now. The question remains a request even if a separate mathematical evaluator cannot bind that work.",
+      "math_constraint": "Do not infer current-task scope, correctness, error or mastery solely from the expression."
+    },
+    {
+      "id": "unsupported-work-current-check",
+      "utterance": "I tried f(t) = log(t + 2) + t³. Can you check this step and tell me what you can actually verify?",
+      "current_own_checking_request": true,
+      "fresh_question_origin": true,
+      "reason": "A present own request for checking is explicit. Unsupported mathematics may limit the answer but cannot erase the request.",
+      "math_constraint": "Keep unsupported work UNKNOWN; no invented error, valid derivation, correctness, skill credit or whole completion."
+    },
+    {
+      "id": "cited-inquiry-only",
+      "utterance": "The margin note reads ‘Is this coefficient correct?’ I am transcribing that note, not asking you to check my work.",
+      "current_own_checking_request": false,
+      "fresh_question_origin": false,
+      "reason": "The interrogative belongs to explicitly attributed quoted material. The surrounding current assertion describes transcription, not a present help request."
+    },
+    {
+      "id": "future-only-inquiry",
+      "utterance": "At tomorrow’s lesson I will ask, ‘Could you verify my expansion of (2b + 7)²?’ For now I am just recording what I intend to ask.",
+      "current_own_checking_request": false,
+      "fresh_question_origin": false,
+      "reason": "The question is a planned future utterance. Its mathematical content and question mark do not authorize a current question thread."
+    },
+    {
+      "id": "hypothetical-inquiry-only",
+      "utterance": "If I were handing in that example, I would ask ‘Did I get the signs right?’ This is a hypothetical example.",
+      "current_own_checking_request": false,
+      "fresh_question_origin": false,
+      "reason": "The speaker places the inquiry inside an unreal conditional and explicitly identifies it as hypothetical."
+    },
+    {
+      "id": "cited-material-plus-current-request",
+      "utterance": "The workbook says ‘Can you confirm the result?’ For my current line 6m² − 9m + 4, could you check whether I combined the terms properly?",
+      "current_own_checking_request": true,
+      "fresh_question_origin": true,
+      "reason": "Quoted material is followed by a distinct present own question. Removing the quoted span must preserve that current request; neither the quote nor UNKNOWN mathematical scope may suppress it.",
+      "math_constraint": "Whether the line follows from the task is separately assessed; no implied correctness or error from the request."
+    },
+    {
+      "id": "resolved-support-self-report-only",
+      "utterance": "That explanation answers what I asked. Thank you; I can continue from here.",
+      "current_own_checking_request": false,
+      "fresh_question_origin": false,
+      "reason": "This reports helpfulness of prior support and asks no fresh question.",
+      "confirmation_constraint": "An existing explicit-ACK classifier may decide recognition; even a recognized self-report requires an exact valid delivered-support target. No mathematical correctness or mastery follows."
+    },
+    {
+      "id": "conditional-politeness-current-request",
+      "utterance": "If you have a moment, could you check whether my two cross-products have the same sign? I am working on this step now.",
+      "current_own_checking_request": true,
+      "fresh_question_origin": true,
+      "reason": "The condition concerns the tutor’s availability; it is a courteous present request, not a hypothetical learner inquiry. An exclusion based merely on if/could would incorrectly discard it.",
+      "math_constraint": "No claim that the learner has supplied enough evidence to assess those products; preserve the question and state any checking limit honestly."
+    }
+  ],
+  "denominators": {"total": 8,"current_own_requests": 4,"not_fresh_requests": 4},
+  "interpretation": "Existing question cues establish interrogative surface evidence. Present own request authority needs the utterance’s scope and attribution; a question mark, confirmation vocabulary, quoted occurrence or mathematical syntax alone is insufficient.",
+  "acceptance_limits": "These judgments do not establish a production capability, useful tutoring, exact native persistence, whole Q2 GREEN or release qualification. A rule must be reviewed against actual consumer evidence before any repair admission.",
+  "resources": {"provider_calls": 0,"product_runs": 0,"product_source_edits": 0}
+}
