@@ -17,15 +17,15 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:e0154fc49efc814f8148e5eac764897beeff6830837bd05b94dd4c78577fadd1 -->
+<!-- project-control-sha256:a5809a85aed4a489e0d057ffa45ab7893610024c11870289530a2ac4004b5a77 -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
 **State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 4de3c31f / runtime bf2e68fb; recovery caae431f.
-**Active work:** CONTROL-SYNC: cerrar y reflejar el intento rechazado; fuente ya revertida. Ninguna nueva reparación activa.
+**Candidate:** 4de3c31f / runtime bf2e68fb; recovery 1b4c32fa.
+**Active work:** CONTROL-SYNC: corregir dependencia de intentos históricos, cerrar revisión y checkpoint. Ninguna reparación de producto activa.
 **Next:** CONTROL-SYNC (Sol integration owner) — Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta.
 
 ## Release milestone map
@@ -98,12 +98,10 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-RELIABILITY | R4 | Sol integration owner; Luna measures retained run telemetry | Q2-NORMAL, Q2-PERSONAS | WAITING | Conservar las tres llamadas reales medidas y sus salidas; completar ausencia de truncación y fallos al verificar una lección completa y variaciones, sin cambiar configuración. |
 | TRACKING-STORIES | R1 | Sol integration owner | TRACKING | VERIFIED | Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa. |
 | BOARD-LOCAL | R1 | Luna implementation owner | TRACKING-STORIES | VERIFIED | Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa. |
-| Q2-THREAD | R4 | Luna implementation owner | Q2-MATH | FAILED | Conservar la base durable y los controles válidos. Estrategia cerrada tras el segundo intento; seguir la separación de responsabilidades revisada, sin otro parche del mismo enfoque. |
 | Q2-DECISION | R4 | Sol integration owner | none | VERIFIED | Diagnóstico anterior cerrado: sus dos fallos están corregidos en Q2-CONFIRM y Q2-RESTORE. Conservar evidencia; siguiente causa actual en Q2-INQUIRY. |
 | Q2-CONFIRM | R4 | Luna implementation owner | Q2-MATH, Q2-DECISION | VERIFIED | Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa. |
 | Q2-RESTORE | R4 | Luna implementation owner | Q2-VIEW | VERIFIED | Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa. |
 | Q2-VIEW | R4 | Luna implementation owner | Q2-CONFIRM | VERIFIED | Conservar la corrección y su evidencia válidas. Próxima prioridad: Q2-INQUIRY → corrección revisada → lección real completa. |
-| Q2-CHECK | R4 | Luna implementation owner | Q2-VIEW, Q2-RESTORE | FAILED | Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio. |
 | CONTROL-SYNC | R0, R1 | Sol integration owner | TRACKING-STORIES, BOARD-LOCAL | ACTIVE | Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta. |
 | Q2-INQUIRY | R4 | Luna evidence owner | CONTROL-SYNC, Q2-VIEW, Q2-RESTORE | WAITING | Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche. |
 
@@ -116,19 +114,19 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 - **Decision:** REJECT_REVERT. No nueva reparación mientras la propiedad actual no esté demostrada en baseline y revisada. Todas las actividades quedan en tarjetas.
 - **Next action:** Probar, sin editar, qué distingue una pregunta propia actual de una cita, un plan o una hipótesis; conservar T3, ACK y matemática desconocida. Revisión independiente antes de otro parche.
 
-**History:** 75 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
+**History:** 77 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
 **Cycle:** Goal | Verified progress | Problems | Resources | Performance | Decision | Next action
 <!-- project-dashboard:end -->
 
 ## Resume checkpoint
 
-- **Task:** CONTROL-SYNC ACTIVE: reconciliar rechazo, fuente, métricas e historial en el tablero. Q2-CHECK FAILED/REJECT_REVERT, intento362fe9d8 terminado; 1 fallo del límite2. Q2-INQUIRY WAITING es diagnóstico previo sin edición; no nueva reparación admitida.
-- **Baseline:** Fuente4de3c31f/runtimebf2e68fb; recuperación GitHubcaae431f verificada. Orchestratorfb6cef02 y analyticsfcf3eceb restaurados/iguales a HEAD; helper928ad5/Q2V7hash5482ddd7 conservados. Canonical2679dirty/instalación intactos.
+- **Task:** CONTROL-SYNC ACTIVE: reconciliar rechazo, fuente, métricas e historial en el tablero. Q2-CHECK y Q2-THREAD en archivo, FAILED/REJECT_REVERT, intento362fe9d8 terminado; 1 fallo del límite2. Q2-INQUIRY WAITING es diagnóstico previo sin edición; no nueva reparación admitida.
+- **Baseline:** Fuente4de3c31f/runtimebf2e68fb; recuperación GitHub1b4c32f verificada. Orchestratorfb6cef02 y analyticsfcf3eceb restaurados/iguales a HEAD; helper928ad5/Q2V7hash5482ddd7 conservados. Canonical2679dirty/instalación intactos.
 - **Evidence:** Lección realca4f0a4e/proveedor708b5857/revisión2f0fea4b: T1/T2 útiles en su alcance; T3 no responde la pregunta del signo. Nueva revisión81fb0d66:12/15 controles; cita/futuro/hipótesis generan tres dudas propias falsas. ReplayHTTP0bcfea53 demuestra ruta únicamente. Parcheca68 rechazado conservado; recibo de reversión exacta registrado.
 - **Verified foundation:** Matemáticas, ratio13/13 y prueba real, ACK33/33, vista33/33 y dos capturas, restauración20/20 y reinicio real14/14 quedan válidos en su alcance. No confundirlos con una lección Q2 completa.
 - **First divergence:** Clasificación de cierre confirm se usó para registro de dudas. El guard propuesto activó la ruta contextual, pero student_asked_question no demuestra que sea una pregunta propia actual: también acepta citas, planes e hipótesis. Esto es fallo de interpretación/autoridad; no demuestra defecto de parser ni de proveedor.
-- **Decisions:** REJECT_REVERT de una sola guardia; cero código retenido de ese intento. La admisión estáticace53 fue insuficiente para demostrar semántica. Antes de otro cambio, comprobar qué significan las señales existentes y sus consumidores sobre baseline exacto, con positivos/negativos y revisión independiente. Sin parches de frases/IDs/respuestas. Todo trabajo requiere tarjeta vigente.
+- **Decisions:** REJECT_REVERT de una sola guardia; cero código retenido de ese intento. La admisión estáticace53 fue insuficiente para demostrar semántica. Cinco obligaciones de los intentos archivados quedan literales y UNVERIFIED en Q2-NORMAL; no se exige falsear intentos antiguos para cerrar. Antes de otro cambio, comprobar qué significan las señales existentes y sus consumidores sobre baseline exacto, con positivos/negativos y revisión independiente. Sin parches de frases/IDs/respuestas. Todo trabajo requiere tarjeta vigente.
 - **Resources:** Última lección real3llamadas locales/4141tokens (3912input229output),506491ms; latencias16140/2170/2710ms. 0externas/reintentos/$0adicional. Intento rechazado3llamadas simuladas/0reales/externas/$0. Tiempo y tokens de ingeniería desconocidos; no sumar allowance del plan como coste del proyecto.
 - **Blockers:** T3 sin enseñanza pertinente y sin origen de pregunta actual; nuevo guard produjo falsas dudas. Siguen pendientes lección completa/Tutor/reopen, personas, reutilización, freeze, gates150/96 y Windows firmado/prístino. Calibración humana y acceso de firma/máquinas se mantienen como dependencias posteriores.
 - **Next action:** Cerrar CONTROL-SYNC con revisión/tablero visible/GitHub. Después Q2-INQUIRY: demostrar propiedad actual sin editar; solo una decisión causal revisada puede admitir implementación y una nueva lección real completa.

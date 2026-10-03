@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T01:40:00.419Z",
+  "updated_at": "2026-10-03T01:48:24.932Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -10,7 +10,7 @@
   },
   "candidate": {
     "source_commit": "4de3c31f101ea90f804527008db240bda40f0372",
-    "recovery_commit": "caae431f30a67bc5577bdfbbd4d34a79019d465f",
+    "recovery_commit": "1b4c32fa9e45581065075c7ce2b97aaa0ab293ab",
     "runtime_sha256": "bf2e68fbc730f2505ec69ae6f41a1d12ae4be6c75b2d840bb5ad436a52ad1203",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -21,7 +21,7 @@
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT; confirmación/contexto/restauración revisados. Lección completa y entrega pendientes."
   },
-  "active_work": "CONTROL-SYNC: cerrar y reflejar el intento rechazado; fuente ya revertida. Ninguna nueva reparación activa.",
+  "active_work": "CONTROL-SYNC: corregir dependencia de intentos históricos, cerrar revisión y checkpoint. Ninguna reparación de producto activa.",
   "next_task_id": "CONTROL-SYNC",
   "outcomes": [
     {
@@ -495,6 +495,78 @@
             "normal-owned-state-current",
             "normal-owned-state-review"
           ]
+        },
+        {
+          "id": "normal-concern-identity",
+          "check": "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "thread-http-final",
+            "thread-http-review",
+            "normal-native-current",
+            "normal-native-decision"
+          ],
+          "transferred_from": {
+            "task_id": "Q2-THREAD",
+            "criterion_id": "concern-identity",
+            "reason": "El requisito de producto permanece obligatorio; el intento fallido original se conserva sin exigir convertirlo en éxito."
+          }
+        },
+        {
+          "id": "normal-concern-negative",
+          "check": "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "thread-http-final",
+            "thread-http-review"
+          ],
+          "transferred_from": {
+            "task_id": "Q2-THREAD",
+            "criterion_id": "concern-negative",
+            "reason": "El requisito de producto permanece obligatorio; el intento fallido original se conserva sin exigir convertirlo en éxito."
+          }
+        },
+        {
+          "id": "normal-concern-review",
+          "check": "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "thread-final-source-review",
+            "thread-http-review"
+          ],
+          "transferred_from": {
+            "task_id": "Q2-THREAD",
+            "criterion_id": "concern-review",
+            "reason": "El requisito de producto permanece obligatorio; el intento fallido original se conserva sin exigir convertirlo en éxito."
+          }
+        },
+        {
+          "id": "normal-check-current-question",
+          "check": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "check-question-review",
+            "check-question-controls"
+          ],
+          "transferred_from": {
+            "task_id": "Q2-CHECK",
+            "criterion_id": "check-current-question",
+            "reason": "El requisito de producto permanece obligatorio; el intento fallido original se conserva sin exigir convertirlo en éxito."
+          }
+        },
+        {
+          "id": "normal-check-current-teaching",
+          "check": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado.",
+          "status": "UNVERIFIED",
+          "evidence": [
+            "check-question-http",
+            "check-question-review"
+          ],
+          "transferred_from": {
+            "task_id": "Q2-CHECK",
+            "criterion_id": "check-current-teaching",
+            "reason": "El requisito de producto permanece obligatorio; el intento fallido original se conserva sin exigir convertirlo en éxito."
+          }
         }
       ],
       "evidence": [
@@ -1727,111 +1799,6 @@
       }
     },
     {
-      "id": "Q2-THREAD",
-      "title": "Carry question meaning through one durable state and all consumers",
-      "outcomes": [
-        "R4"
-      ],
-      "owner": "Luna implementation owner",
-      "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
-      "depends_on": [
-        "Q2-MATH"
-      ],
-      "status": "FAILED",
-      "strategy_id": "Q2-durable-thread-canonical-authority",
-      "resources": {
-        "required": [
-          "Existing isolated candidate and retained evidence",
-          "Remaining subscription allowance; no renewal or extra credits"
-        ],
-        "budget": {
-          "admitted": true,
-          "max_attempts": 2,
-          "max_provider_calls": 0,
-          "max_elapsed_ms": 600000,
-          "max_cost_usd": 0,
-          "additional_credits_allowed": false
-        },
-        "used_runs": [
-          "thread-repair1"
-        ]
-      },
-      "acceptance": [
-        {
-          "id": "concern-identity",
-          "check": "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
-          "status": "FAIL",
-          "evidence": [
-            "thread-http-final",
-            "thread-http-review",
-            "normal-native-current",
-            "normal-native-decision"
-          ]
-        },
-        {
-          "id": "concern-negative",
-          "check": "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
-          "status": "PASS",
-          "evidence": [
-            "thread-http-final",
-            "thread-http-review"
-          ]
-        },
-        {
-          "id": "concern-review",
-          "check": "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved.",
-          "status": "PASS",
-          "evidence": [
-            "thread-final-source-review",
-            "thread-http-review"
-          ]
-        }
-      ],
-      "evidence": [
-        "concern-trace",
-        "concern-attempt1-rejected",
-        "concern-attempt2-rejected",
-        "thread-design-admission",
-        "thread-attempt1-review",
-        "thread-final-source-review",
-        "thread-http-stopping",
-        "thread-http-final",
-        "thread-http-review",
-        "thread-evaluator-diagnosis",
-        "normal-native-current",
-        "normal-native-decision"
-      ],
-      "blocker": "En el producto real, el ACK reconocido no llega a confirmación; al reabrir se duplica ayuda. Controles anteriores limitados a sus entradas.",
-      "next_action": "Conservar la base durable y los controles válidos. Estrategia cerrada tras el segundo intento; seguir la separación de responsabilidades revisada, sin otro parche del mismo enfoque.",
-      "completion_basis": null,
-      "factory_task_id": "R4-Q2-DURABLE-THREAD-AUTHORITY-ATTEMPT2",
-      "packet": "data/development-factory/packets/sdd-q2-durable-thread-authority-attempt2.json",
-      "human": {
-        "title": "Conservar cada duda durante toda la lección",
-        "outcome": "Student, Tutor y reapertura usan la misma pregunta, ayuda y confirmación, sin perder su identidad.",
-        "area": "Motor · continuidad y persistencia",
-        "cause_status": "Falló la integración real",
-        "symptom": "Los parches anteriores podían atribuir una confirmación a otra duda o perder dudas al reabrir.",
-        "cause": "Un veto matemático global bloquea la confirmación; la restauración reinterpreta eventos derivados como ayuda antigua.",
-        "change": "Tres correcciones implementadas y revisadas. No más cambios de esta fuente durante la verificación.",
-        "check": "Controles anteriores10/10y12/12 conservados. La sesión real invalida cierre y fidelidad del informe.",
-        "next": "Conservar la base durable y los controles válidos. Estrategia cerrada tras el segundo intento; seguir la separación de responsabilidades revisada, sin otro parche del mismo enfoque.",
-        "owner": "Luna",
-        "blocker": "En el producto real, el ACK reconocido no llega a confirmación; al reabrir se duplica ayuda. Controles anteriores limitados a sus entradas.",
-        "scope_note": "Revisión de código terminada; Q2 sigue incompleta. El fallo de configuración de una prueba no acredita un fallo del producto."
-      },
-      "repair_attempts": {
-        "issue_id": "R4-Q2-CONCERN",
-        "strategy_id": "Q2-durable-thread-canonical-authority",
-        "prior_closed_strategy_failures": 2,
-        "failed": 2,
-        "maximum": 2,
-        "current_attempt": "1794b0f0-46ac-45b0-8278-30d508e96d71",
-        "deadline": "2026-10-02T22:13:10Z",
-        "closed_by": "normal-native-decision"
-      }
-    },
-    {
       "id": "Q2-DECISION",
       "title": "Localizar las dos pérdidas en el flujo real",
       "outcomes": [
@@ -2160,99 +2127,6 @@
       "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic"
     },
     {
-      "id": "Q2-CHECK",
-      "title": "Conservar la petición de comprobar el trabajo",
-      "outcomes": [
-        "R4"
-      ],
-      "owner": "Luna implementation owner",
-      "reviewer": "GPT-6.1 Sol independent reviewer",
-      "depends_on": [
-        "Q2-VIEW",
-        "Q2-RESTORE"
-      ],
-      "status": "FAILED",
-      "strategy_id": "current-check-question-consumer-ownership",
-      "factory_task_id": "R4-Q2-CURRENT-CONFIRMATION-QUESTION-OWNERSHIP",
-      "packet": "data/development-factory/packets/sdd-q2-current-confirmation-question-ownership.json",
-      "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
-      "resources": {
-        "required": [
-          "Conversación real T3 y decisión causal ce53",
-          "Una Luna implementa; Sol revisa",
-          "Usar la ruta contextual existente; sin nuevos componentes"
-        ],
-        "budget": {
-          "admitted": true,
-          "max_attempts": 2,
-          "max_provider_calls": 0,
-          "max_elapsed_ms": 1200000,
-          "max_cost_usd": 0,
-          "additional_credits_allowed": false
-        },
-        "used_runs": [
-          "check-question-attempt1"
-        ]
-      },
-      "acceptance": [
-        {
-          "id": "check-current-question",
-          "check": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito.",
-          "status": "FAIL",
-          "evidence": [
-            "check-question-review",
-            "check-question-controls"
-          ]
-        },
-        {
-          "id": "check-current-teaching",
-          "check": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado.",
-          "status": "UNVERIFIED",
-          "evidence": [
-            "check-question-http",
-            "check-question-review"
-          ]
-        }
-      ],
-      "evidence": [
-        "normal-owned-causal",
-        "check-question-decision",
-        "check-question-review",
-        "check-question-controls",
-        "check-question-http",
-        "check-question-reversion",
-        "check-question-rejected-patch"
-      ],
-      "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
-      "next_action": "Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio.",
-      "completion_basis": null,
-      "repair_attempts": {
-        "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
-        "strategy_id": "current-check-question-consumer-ownership",
-        "failed": 1,
-        "maximum": 2,
-        "current_attempt": null,
-        "deadline": "2026-10-03T01:34:00Z",
-        "closed_predecessors": "Olddurable2fail/inlineverification2fail remainclosed; this observedcheckrequest consumer cause distinct.",
-        "last_attempt": "362fe9d8-d4de-41b6-8873-80b6da288784",
-        "last_decision": "REJECT_REVERT",
-        "strategy_admission": "No repetir el mismo indicador sin prueba previa de propiedad actual; ningún segundo parche admitido."
-      },
-      "human": {
-        "title": "Responder a la pregunta que el alumno realmente hizo",
-        "outcome": "Al pedir comprobar un paso, el alumno recibe ayuda pertinente y Tutor conserva esa pregunta.",
-        "area": "Motor · significado y enseñanza",
-        "cause_status": "Parche rechazado y revertido · intento 1",
-        "symptom": "El parche registra como dudas actuales tres preguntas citadas, futuras o hipotéticas.",
-        "cause": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
-        "change": "Ningún cambio retenido. Base verificada restaurada; correcciones anteriores conservadas.",
-        "check": "12 de 15 controles pasan; 3 regresiones bastan para rechazar. El replay simulado solo prueba ruta.",
-        "next": "Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio.",
-        "owner": "Luna",
-        "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora."
-      }
-    },
-    {
       "id": "CONTROL-SYNC",
       "title": "Reconciliar el tablero con el intento rechazado",
       "outcomes": [
@@ -2276,13 +2150,20 @@
         "budget": {
           "admitted": true,
           "max_provider_calls": 0,
-          "max_elapsed_ms": 900000,
+          "max_elapsed_ms": 1200000,
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
         "used_runs": [
           "jira-gate-reconciliation"
-        ]
+        ],
+        "budget_revision": {
+          "observed_at": "2026-10-03T01:46:52.125Z",
+          "previous_max_elapsed_ms": 900000,
+          "new_max_elapsed_ms": 1200000,
+          "reason": "Bloqueo adicional de cierre demostrado y revisado; preservar cinco obligaciones, verificar archivo y Git. Sin gasto/llamadas de producto.",
+          "limit_status": "Reconciliación sobrepasa el límite inicial de15min durante comprobación adicional; se informa, no se cuenta como ejecución dentro del límite."
+        }
       },
       "acceptance": [
         {
@@ -2301,7 +2182,9 @@
           "status": "PASS",
           "evidence": [
             "jira-sync-checks",
-            "jira-sync-visible"
+            "jira-sync-visible",
+            "jira-acceptance-history",
+            "jira-acceptance-checks"
           ]
         },
         {
@@ -2309,7 +2192,8 @@
           "check": "Revisión independiente compara tarjetas con evidencia y confirma conservación del trabajo válido y estrategias cerradas.",
           "status": "PASS",
           "evidence": [
-            "jira-sync-review"
+            "jira-sync-review",
+            "jira-acceptance-review"
           ]
         },
         {
@@ -2324,7 +2208,11 @@
         "check-question-reversion",
         "jira-sync-review",
         "jira-sync-checks",
-        "jira-sync-visible"
+        "jira-sync-visible",
+        "jira-acceptance-history",
+        "jira-acceptance-review",
+        "jira-acceptance-checks",
+        "jira-sync-github"
       ],
       "blocker": null,
       "next_action": "Guardar la evidencia y verificar el commit de recuperación en GitHub; después cerrar esta tarjeta.",
@@ -2349,6 +2237,12 @@
           "cause": "La actualización de referencias escribió otra instancia anterior del objeto; ninguna fuente de producto afectada.",
           "correction": "Registrar las tres referencias en el mismo objeto que se guarda.",
           "check": "Volver a validar el registro con el consumidor existente; sin cambiar criterios."
+        },
+        {
+          "observed_at": "2026-10-03T01:46:52.125Z",
+          "failure": "Proyección hipotética solo completó tareas de etapa, pero dejó criterios actuales de CONTROL pendientes.",
+          "cause": "Control del ensayo incompleto; el cálculo conservó correctamente ese bloqueo. No se eliminan esos requisitos.",
+          "correction": "Proyección de cierre completo sobre copia no persistida; controles actuales siguen obligatorios."
         }
       ]
     },
@@ -2410,7 +2304,8 @@
         "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
         "failed_repairs": 1,
         "max_failed_repairs": 2,
-        "scope": "Investigación previa sin edición; no reinicia el contador ni las estrategias cerradas."
+        "scope": "Investigación previa sin edición; no reinicia el contador ni las estrategias cerradas.",
+        "archived_attempt_card": "Q2-CHECK → history/R4-Q2-CURRENT-CONFIRMATION-QUESTION-OWNERSHIP"
       },
       "human": {
         "title": "Comprobar el significado antes de tocar código",
@@ -6501,6 +6396,367 @@
         "factory_task_id": "R4-Q2-NORMAL-NATIVE-FINAL",
         "packet": "data/development-factory/packets/sdd-q2-normal-native-final.json"
       }
+    },
+    {
+      "task_id": "R4-Q2-DURABLE-THREAD-AUTHORITY-ATTEMPT2",
+      "title": "Carry question meaning through one durable state and all consumers",
+      "requirement_ids": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Intento de estrategia fallido y conservado. Sus requisitos se verifican en el resultado actual, no forzando a que este intento histórico pase.",
+      "disposition": "RETAINED_FAILURE_DIAGNOSIS_ONLY",
+      "depends_on": [
+        "Q2-MATH"
+      ],
+      "acceptance_criteria": [
+        "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
+        "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
+        "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "admitted": true,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 600000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-green-concern-actual-causal-trace.json",
+          "sha256": "a0d04c6cbf1d914aba7d81d6896010f9375ea1bff1e070edcc1ee6b1e9e0fc40"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-attempt1-independent-review.json",
+          "sha256": "568e7528cb51ed10b333bfaca540e514735e9775d903d21138161e6a00f1c5dc"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-concern-identity-attempt2-independent-review.json",
+          "sha256": "3151e0c5ae52f20fa3403f8f54557e6a0690554400eb0257a1cbac75fa070df8"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-thread-causal-decision.json",
+          "sha256": "498d5c6743b83169bc979cbad6b7b5e13ca771a6bbb0010a099b025ff460a026"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-reserved-controls.json",
+          "sha256": "3c2fdd3ecc343127ae382b584f57a8a7b80ef50bfba0355de49fd2295a28db33"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-reserved-controls-attempt2.json",
+          "sha256": "9dbdeb3dc459898a12385e0a2b54e0a80f0d70010490c5261f6647e52ab4115e"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-thread-authority-attempt2-result.json",
+          "sha256": "3fb67fe83e23968af54a082bcfa7bd911dc8a3adff79ca907a16404400203d9e"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-thread-http-verified-result.json",
+          "sha256": "2fda2b634341e6ac0a271ab8b5cebf6b631185f7581632060aa625b92874517a"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-http-gate-review-attempt2.json",
+          "sha256": "580b01e25b4ed0687ef2327df9f24cccc3df70eb579cf090483ddb315d8ca686"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-durable-independent-evaluator-diagnosis-attempt2.json",
+          "sha256": "a3cf08c3a6fef376f34891430e3fabf24d3efb861edbde191f8fdbf7e091abe0"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-final-result.json",
+          "sha256": "32a8ec7a9b22b8e3c8b621cc3f422b146f959e255fd317a132d65ebaec822986"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-independent-causal-decision.json",
+          "sha256": "026412cda298a7b166affbc87214680790583b3f77203e9266e307c907251af0"
+        }
+      ],
+      "blocker": "En el producto real, el ACK reconocido no llega a confirmación; al reabrir se duplica ayuda. Controles anteriores limitados a sus entradas.",
+      "next_action": "Conservar como fallo; obligaciones actuales en Q2-NORMAL y diagnóstico Q2-INQUIRY.",
+      "project_task_snapshot": {
+        "id": "Q2-THREAD",
+        "title": "Carry question meaning through one durable state and all consumers",
+        "outcomes": [
+          "R4"
+        ],
+        "owner": "Luna implementation owner",
+        "reviewer": "GPT-6.1 Sol; Astra read-only fallback only if unavailable",
+        "depends_on": [
+          "Q2-MATH"
+        ],
+        "status": "FAILED",
+        "strategy_id": "Q2-durable-thread-canonical-authority",
+        "resources": {
+          "required": [
+            "Existing isolated candidate and retained evidence",
+            "Remaining subscription allowance; no renewal or extra credits"
+          ],
+          "budget": {
+            "admitted": true,
+            "max_attempts": 2,
+            "max_provider_calls": 0,
+            "max_elapsed_ms": 600000,
+            "max_cost_usd": 0,
+            "additional_credits_allowed": false
+          },
+          "used_runs": [
+            "thread-repair1"
+          ]
+        },
+        "acceptance": [
+          {
+            "id": "concern-identity",
+            "check": "Canonical selfcontained origins, actually delivered finalsupport and confirmation remain distinct and linked; Tutor andpendingstate are exact projections.",
+            "status": "FAIL",
+            "evidence": [
+              "thread-http-final",
+              "thread-http-review",
+              "normal-native-current",
+              "normal-native-decision"
+            ]
+          },
+          {
+            "id": "concern-negative",
+            "check": "Nine stoppingfamilies including>120event/>30historyrotation and idempotentconservativev1migration pass;zero falseclosure/lostchronology/inventedmathcredit.",
+            "status": "PASS",
+            "evidence": [
+              "thread-http-final",
+              "thread-http-review"
+            ]
+          },
+          {
+            "id": "concern-review",
+            "check": "Independent exact-source/heldoutreview beforeanyactuallesson; oldclosedstrategy andgoodmath/model/cartridge/transport preserved.",
+            "status": "PASS",
+            "evidence": [
+              "thread-final-source-review",
+              "thread-http-review"
+            ]
+          }
+        ],
+        "evidence": [
+          "concern-trace",
+          "concern-attempt1-rejected",
+          "concern-attempt2-rejected",
+          "thread-design-admission",
+          "thread-attempt1-review",
+          "thread-final-source-review",
+          "thread-http-stopping",
+          "thread-http-final",
+          "thread-http-review",
+          "thread-evaluator-diagnosis",
+          "normal-native-current",
+          "normal-native-decision"
+        ],
+        "blocker": "En el producto real, el ACK reconocido no llega a confirmación; al reabrir se duplica ayuda. Controles anteriores limitados a sus entradas.",
+        "next_action": "Conservar la base durable y los controles válidos. Estrategia cerrada tras el segundo intento; seguir la separación de responsabilidades revisada, sin otro parche del mismo enfoque.",
+        "completion_basis": null,
+        "factory_task_id": "R4-Q2-DURABLE-THREAD-AUTHORITY-ATTEMPT2",
+        "packet": "data/development-factory/packets/sdd-q2-durable-thread-authority-attempt2.json",
+        "human": {
+          "title": "Conservar cada duda durante toda la lección",
+          "outcome": "Student, Tutor y reapertura usan la misma pregunta, ayuda y confirmación, sin perder su identidad.",
+          "area": "Motor · continuidad y persistencia",
+          "cause_status": "Falló la integración real",
+          "symptom": "Los parches anteriores podían atribuir una confirmación a otra duda o perder dudas al reabrir.",
+          "cause": "Un veto matemático global bloquea la confirmación; la restauración reinterpreta eventos derivados como ayuda antigua.",
+          "change": "Tres correcciones implementadas y revisadas. No más cambios de esta fuente durante la verificación.",
+          "check": "Controles anteriores10/10y12/12 conservados. La sesión real invalida cierre y fidelidad del informe.",
+          "next": "Conservar la base durable y los controles válidos. Estrategia cerrada tras el segundo intento; seguir la separación de responsabilidades revisada, sin otro parche del mismo enfoque.",
+          "owner": "Luna",
+          "blocker": "En el producto real, el ACK reconocido no llega a confirmación; al reabrir se duplica ayuda. Controles anteriores limitados a sus entradas.",
+          "scope_note": "Revisión de código terminada; Q2 sigue incompleta. El fallo de configuración de una prueba no acredita un fallo del producto."
+        },
+        "repair_attempts": {
+          "issue_id": "R4-Q2-CONCERN",
+          "strategy_id": "Q2-durable-thread-canonical-authority",
+          "prior_closed_strategy_failures": 2,
+          "failed": 2,
+          "maximum": 2,
+          "current_attempt": "1794b0f0-46ac-45b0-8278-30d508e96d71",
+          "deadline": "2026-10-02T22:13:10Z",
+          "closed_by": "normal-native-decision"
+        }
+      },
+      "superseded_by": {
+        "task_id": "Q2-NORMAL",
+        "criteria": {
+          "concern-identity": "normal-concern-identity",
+          "concern-negative": "normal-concern-negative",
+          "concern-review": "normal-concern-review"
+        },
+        "limits": "No nuevo PASS, ningún contador de reparación reiniciado ni reducción del contrato."
+      }
+    },
+    {
+      "task_id": "R4-Q2-CURRENT-CONFIRMATION-QUESTION-OWNERSHIP",
+      "title": "Conservar la petición de comprobar el trabajo",
+      "requirement_ids": [
+        "R4"
+      ],
+      "owner": "Luna implementation owner",
+      "recorded_status": "failed",
+      "original_recorded_status": "failed",
+      "archived": true,
+      "archive_reason": "Intento de estrategia fallido y conservado. Sus requisitos se verifican en el resultado actual, no forzando a que este intento histórico pase.",
+      "disposition": "RETAINED_FAILURE_DIAGNOSIS_ONLY",
+      "depends_on": [
+        "Q2-VIEW",
+        "Q2-RESTORE"
+      ],
+      "acceptance_criteria": [
+        "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito.",
+        "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado."
+      ],
+      "resources": {
+        "recorded_budget": {
+          "admitted": true,
+          "max_attempts": 2,
+          "max_provider_calls": 0,
+          "max_elapsed_ms": 1200000,
+          "max_cost_usd": 0,
+          "additional_credits_allowed": false
+        }
+      },
+      "evidence": [
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-normal-native-owned-state-causal-review.json",
+          "sha256": "155f5c5a5881c76952f3d5a0e8202e68f68a2a94415917148806e6bcd56b99a9"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-decision.json",
+          "sha256": "ce53c3f233671f6c3d4cf5383ad0d4921541d44524c39dc36a716364e81382e3"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmation-question-independent-review-attempt1.json",
+          "sha256": "81fb0d66038b2491f5f73a89f928d3dd40d5ecaf04393712119b25fbdad28b33"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-confirmation-question-independent-controls-result.json",
+          "sha256": "a98643305b10019220bf1922b5707f1a2b75684b3af8b8b02a288ead5ea5f0b0"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-http-rerun-result.json",
+          "sha256": "0bcfea535638ab26166d1b7fd62c8bca7ae4ad76a436b727ed72deef02867380"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-reversion.json",
+          "sha256": "e92c2ee32ad7c04959b301c6c07b3ed0493c34c4b59937ca4a1590e61b723296"
+        },
+        {
+          "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-current-confirmation-question-ownership-rejected.patch",
+          "sha256": "f04910aa5705e9caf08e003f4a6acb2362df39e52ca5b2bbed3c5aa2e75d9064"
+        }
+      ],
+      "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
+      "next_action": "Conservar como fallo; obligaciones actuales en Q2-NORMAL y diagnóstico Q2-INQUIRY.",
+      "project_task_snapshot": {
+        "id": "Q2-CHECK",
+        "title": "Conservar la petición de comprobar el trabajo",
+        "outcomes": [
+          "R4"
+        ],
+        "owner": "Luna implementation owner",
+        "reviewer": "GPT-6.1 Sol independent reviewer",
+        "depends_on": [
+          "Q2-VIEW",
+          "Q2-RESTORE"
+        ],
+        "status": "FAILED",
+        "strategy_id": "current-check-question-consumer-ownership",
+        "factory_task_id": "R4-Q2-CURRENT-CONFIRMATION-QUESTION-OWNERSHIP",
+        "packet": "data/development-factory/packets/sdd-q2-current-confirmation-question-ownership.json",
+        "workspace": "C:/Users/PC-02/Documents/Maistro/.q2-usability-diagnostic",
+        "resources": {
+          "required": [
+            "Conversación real T3 y decisión causal ce53",
+            "Una Luna implementa; Sol revisa",
+            "Usar la ruta contextual existente; sin nuevos componentes"
+          ],
+          "budget": {
+            "admitted": true,
+            "max_attempts": 2,
+            "max_provider_calls": 0,
+            "max_elapsed_ms": 1200000,
+            "max_cost_usd": 0,
+            "additional_credits_allowed": false
+          },
+          "used_runs": [
+            "check-question-attempt1"
+          ]
+        },
+        "acceptance": [
+          {
+            "id": "check-current-question",
+            "check": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito.",
+            "status": "FAIL",
+            "evidence": [
+              "check-question-review",
+              "check-question-controls"
+            ]
+          },
+          {
+            "id": "check-current-teaching",
+            "check": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado.",
+            "status": "UNVERIFIED",
+            "evidence": [
+              "check-question-http",
+              "check-question-review"
+            ]
+          }
+        ],
+        "evidence": [
+          "normal-owned-causal",
+          "check-question-decision",
+          "check-question-review",
+          "check-question-controls",
+          "check-question-http",
+          "check-question-reversion",
+          "check-question-rejected-patch"
+        ],
+        "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
+        "next_action": "Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio.",
+        "completion_basis": null,
+        "repair_attempts": {
+          "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
+          "strategy_id": "current-check-question-consumer-ownership",
+          "failed": 1,
+          "maximum": 2,
+          "current_attempt": null,
+          "deadline": "2026-10-03T01:34:00Z",
+          "closed_predecessors": "Olddurable2fail/inlineverification2fail remainclosed; this observedcheckrequest consumer cause distinct.",
+          "last_attempt": "362fe9d8-d4de-41b6-8873-80b6da288784",
+          "last_decision": "REJECT_REVERT",
+          "strategy_admission": "No repetir el mismo indicador sin prueba previa de propiedad actual; ningún segundo parche admitido."
+        },
+        "human": {
+          "title": "Responder a la pregunta que el alumno realmente hizo",
+          "outcome": "Al pedir comprobar un paso, el alumno recibe ayuda pertinente y Tutor conserva esa pregunta.",
+          "area": "Motor · significado y enseñanza",
+          "cause_status": "Parche rechazado y revertido · intento 1",
+          "symptom": "El parche registra como dudas actuales tres preguntas citadas, futuras o hipotéticas.",
+          "cause": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora.",
+          "change": "Ningún cambio retenido. Base verificada restaurada; correcciones anteriores conservadas.",
+          "check": "12 de 15 controles pasan; 3 regresiones bastan para rechazar. El replay simulado solo prueba ruta.",
+          "next": "Q2-INQUIRY: demostrar propiedad actual en la base sin modificar código; revisión independiente antes de admitir otro cambio.",
+          "owner": "Luna",
+          "blocker": "El indicador detecta preguntas citadas, futuras o hipotéticas; no prueba que el alumno esté preguntando ahora."
+        }
+      },
+      "superseded_by": {
+        "task_id": "Q2-NORMAL",
+        "criteria": {
+          "check-current-question": "normal-check-current-question",
+          "check-current-teaching": "normal-check-current-teaching"
+        },
+        "limits": "No nuevo PASS, ningún contador de reparación reiniciado ni reducción del contrato."
+      }
     }
   ],
   "evidence": [
@@ -7150,8 +7406,8 @@
       "sha256": "5afb0f03f33bbb0d56723188d17d9b852f80577daaa54acb6c998e84113711cf",
       "scope": "Revisión GPT-6.1 Sol acotada:29/29 historias/tareas y estado/fuente; no certifica Git ni enseñanza.",
       "kind": "scoped_comparison_or_retained_failure",
-      "current_use": "CURRENT_SCOPED",
-      "current_use_reason": "Revisión GPT-6.1 Sol acotada:29/29 historias/tareas y estado/fuente; no certifica Git ni enseñanza."
+      "current_use": "EARLIER_STATE",
+      "current_use_reason": "Primera reconciliación29tareas. Archivo posterior27 y requisitos intactos verificados aparte; no se borra prueba anterior."
     },
     {
       "id": "jira-sync-checks",
@@ -7159,8 +7415,8 @@
       "sha256": "2739fec63935c06324d53e4c668af3b06e354a687aef5c9591b0bda30e6b012e",
       "scope": "Validador del registro original reconciliado, sin advertencias; source unchanged.",
       "kind": "scoped_comparison_or_retained_failure",
-      "current_use": "CURRENT_SCOPED",
-      "current_use_reason": "Validador del registro original reconciliado, sin advertencias; source unchanged."
+      "current_use": "EARLIER_STATE",
+      "current_use_reason": "Primera reconciliación29tareas. Archivo posterior27 y requisitos intactos verificados aparte; no se borra prueba anterior."
     },
     {
       "id": "jira-sync-visible",
@@ -7168,8 +7424,44 @@
       "sha256": "abb48df72e4aa3a11031a0fac3374e238d936821385d69fd033924d9be3d9176",
       "scope": "9/9 observaciones reales visibles del tablero.",
       "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "EARLIER_STATE",
+      "current_use_reason": "Primera reconciliación29tareas. Archivo posterior27 y requisitos intactos verificados aparte; no se borra prueba anterior."
+    },
+    {
+      "id": "jira-acceptance-history",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-acceptance-history.json",
+      "sha256": "36aab8dec0c2e2cc32c2c8c6e2a8f29f0763990f81f0419e91169c226080a5cf",
+      "scope": "Dependencia histórica corregida solo en datos; cinco obligaciones conservadas UNVERIFIED en Q2-NORMAL, ambos fallos intactos en archivo.",
+      "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
-      "current_use_reason": "9/9 observaciones reales visibles del tablero."
+      "current_use_reason": "Impide exigir falsificar intentos antiguos; no acepta Q2."
+    },
+    {
+      "id": "jira-acceptance-review",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-acceptance-review.json",
+      "sha256": "34686622fe48be1846f07ab83e5e361e1e6332f0bd318f37da104bc8eb93262b",
+      "scope": "Revisión independiente:27/27 tareas, cinco obligaciones idénticas, fallos y contadores archivados intactos, sin dependencia que fuerce a aprobar un fallo.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Revisión independiente:27/27 tareas, cinco obligaciones idénticas, fallos y contadores archivados intactos, sin dependencia que fuerce a aprobar un fallo."
+    },
+    {
+      "id": "jira-acceptance-checks",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-acceptance-checks.json",
+      "sha256": "6f9f2f41ddef493b6770ecec7482e93350fda71e80ae52ea5a4384fcb3cd9c94",
+      "scope": "Proyección del tracking en copia: requisitos actuales completos permiten cierre; falta de una obligación impide cierre. No se persistió ningún PASS de producto.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Proyección del tracking en copia: requisitos actuales completos permiten cierre; falta de una obligación impide cierre. No se persistió ningún PASS de producto."
+    },
+    {
+      "id": "jira-sync-github",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-jira-reconciliation-github-handoff.json",
+      "sha256": "4a26ca1664c5d2f8f7ad294660ef9d603dcf690930f40b2d1d6cbe325261031d",
+      "scope": "Commit1b4c32f del guard rechazado y primera reconciliación verificado en GitHub privado; actualización de archivo/aceptación aún pendiente.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Commit1b4c32f del guard rechazado y primera reconciliación verificado en GitHub privado; actualización de archivo/aceptación aún pendiente."
     }
   ],
   "ledger_anchor": {
@@ -7558,19 +7850,31 @@
       "purpose": "Continuar sin repetir aclaraciones ni perder otras dudas que siguen abiertas.",
       "acceptance": [
         {
-          "task_id": "Q2-THREAD",
-          "criterion_id": "concern-identity",
-          "observable": "La pregunta, la ayuda realmente entregada y la confirmación del alumno conservan sus identidades y quedan vinculadas."
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-concern-identity",
+          "observable": "La pregunta, la ayuda realmente entregada y la confirmación del alumno conservan sus identidades y quedan vinculadas.",
+          "archived_binding": {
+            "task_id": "Q2-THREAD",
+            "criterion_id": "concern-identity"
+          }
         },
         {
-          "task_id": "Q2-THREAD",
-          "criterion_id": "concern-negative",
-          "observable": "Las nueve familias de controles revisadas pasan: ninguna duda se cierra por error, no se pierde su turno y confirmar una explicación no otorga crédito matemático."
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-concern-negative",
+          "observable": "Las nueve familias de controles revisadas pasan: ninguna duda se cierra por error, no se pierde su turno y confirmar una explicación no otorga crédito matemático.",
+          "archived_binding": {
+            "task_id": "Q2-THREAD",
+            "criterion_id": "concern-negative"
+          }
         },
         {
-          "task_id": "Q2-THREAD",
-          "criterion_id": "concern-review",
-          "observable": "La modificación exacta pasa revisión independiente antes de una nueva lección."
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-concern-review",
+          "observable": "La modificación exacta pasa revisión independiente antes de una nueva lección.",
+          "archived_binding": {
+            "task_id": "Q2-THREAD",
+            "criterion_id": "concern-review"
+          }
         },
         {
           "task_id": "Q2-NORMAL",
@@ -7603,14 +7907,22 @@
           "observable": "17controles ejecutan esa función real; integración HTTP conserva contexto/turno/fallo de emisión; revisión independiente pasa. No se cuentan pruebas de otra capa."
         },
         {
-          "task_id": "Q2-CHECK",
-          "criterion_id": "check-current-question",
-          "observable": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito."
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-check-current-question",
+          "observable": "Una petición de comprobación conserva pregunta/origen/turno; no se confunde con confirmación de ayuda recibida ni convierte matemática desconocida en error o crédito.",
+          "archived_binding": {
+            "task_id": "Q2-CHECK",
+            "criterion_id": "check-current-question"
+          }
         },
         {
-          "task_id": "Q2-CHECK",
-          "criterion_id": "check-current-teaching",
-          "observable": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado."
+          "task_id": "Q2-NORMAL",
+          "criterion_id": "normal-check-current-teaching",
+          "observable": "Esa misma pregunta activa la enseñanza contextual existente con la fuente del cuadernillo; pruebas reales de consumidor y variaciones independientes pasan. No basta añadir texto a un selector cerrado.",
+          "archived_binding": {
+            "task_id": "Q2-CHECK",
+            "criterion_id": "check-current-teaching"
+          }
         },
         {
           "task_id": "Q2-INQUIRY",
@@ -7969,7 +8281,6 @@
       ],
       "task_ids": [
         "Q2-MATH",
-        "Q2-THREAD",
         "Q2-RATIO",
         "Q2-NORMAL",
         "Q2-TUTOR",
@@ -7980,7 +8291,6 @@
         "Q2-CONFIRM",
         "Q2-RESTORE",
         "Q2-VIEW",
-        "Q2-CHECK",
         "Q2-INQUIRY"
       ],
       "closure": "Todas las historias Q2 y los cinco gates deben pasar. Reparar el vínculo de dudas no prueba enseñanza suficiente.",

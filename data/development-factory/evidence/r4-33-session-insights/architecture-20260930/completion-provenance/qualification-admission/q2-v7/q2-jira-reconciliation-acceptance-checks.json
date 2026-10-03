@@ -1,0 +1,110 @@
+{
+  "schema": "maestro-tracking-projection-check-v1",
+  "observed_at": "2026-10-03T01:46:00.918Z",
+  "task_id": "CONTROL-SYNC",
+  "scope": "Existing tracking projection only; hypothetical clone never persisted as product evidence. All current prerequisite obligations set toPASS only in memory; historical failures remainFAILED. First incomplete control run also retained in CONTROL-SYNC observations.",
+  "current_project_warnings": [],
+  "copied_obligations": [
+    {
+      "old_task": "Q2-THREAD",
+      "old_id": "concern-identity",
+      "new_id": "normal-concern-identity",
+      "unchanged": true,
+      "new_status": "UNVERIFIED"
+    },
+    {
+      "old_task": "Q2-THREAD",
+      "old_id": "concern-negative",
+      "new_id": "normal-concern-negative",
+      "unchanged": true,
+      "new_status": "UNVERIFIED"
+    },
+    {
+      "old_task": "Q2-THREAD",
+      "old_id": "concern-review",
+      "new_id": "normal-concern-review",
+      "unchanged": true,
+      "new_status": "UNVERIFIED"
+    },
+    {
+      "old_task": "Q2-CHECK",
+      "old_id": "check-current-question",
+      "new_id": "normal-check-current-question",
+      "unchanged": true,
+      "new_status": "UNVERIFIED"
+    },
+    {
+      "old_task": "Q2-CHECK",
+      "old_id": "check-current-teaching",
+      "new_id": "normal-check-current-teaching",
+      "unchanged": true,
+      "new_status": "UNVERIFIED"
+    }
+  ],
+  "original_history_statuses": [
+    {
+      "task": "R4-Q2-DURABLE-THREAD-AUTHORITY-ATTEMPT2",
+      "status": "failed",
+      "attempts": {
+        "issue_id": "R4-Q2-CONCERN",
+        "strategy_id": "Q2-durable-thread-canonical-authority",
+        "prior_closed_strategy_failures": 2,
+        "failed": 2,
+        "maximum": 2,
+        "current_attempt": "1794b0f0-46ac-45b0-8278-30d508e96d71",
+        "deadline": "2026-10-02T22:13:10Z",
+        "closed_by": "normal-native-decision"
+      }
+    },
+    {
+      "task": "R4-Q2-CURRENT-CONFIRMATION-QUESTION-OWNERSHIP",
+      "status": "failed",
+      "attempts": {
+        "issue_id": "R4-Q2-CHECK-QUESTION-OWNERSHIP",
+        "strategy_id": "current-check-question-consumer-ownership",
+        "failed": 1,
+        "maximum": 2,
+        "current_attempt": null,
+        "deadline": "2026-10-03T01:34:00Z",
+        "closed_predecessors": "Olddurable2fail/inlineverification2fail remainclosed; this observedcheckrequest consumer cause distinct.",
+        "last_attempt": "362fe9d8-d4de-41b6-8873-80b6da288784",
+        "last_decision": "REJECT_REVERT",
+        "strategy_admission": "No repetir el mismo indicador sin prueba previa de propiedad actual; ningún segundo parche admitido."
+      }
+    }
+  ],
+  "hypothetical_all_current_requirements_pass": "VERIFIED",
+  "hypothetical_one_required_question_criterion_missing": "UNVERIFIED",
+  "actual_Q2_gate_statuses": [
+    {
+      "id": "Mathematics",
+      "status": "PASS"
+    },
+    {
+      "id": "Teaching",
+      "status": "FAIL"
+    },
+    {
+      "id": "Evaluator",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "Reliability",
+      "status": "UNVERIFIED"
+    },
+    {
+      "id": "Tutor/reopen",
+      "status": "FAIL"
+    }
+  ],
+  "source_files": [
+    {
+      "path": "lib/session-orchestrator.js",
+      "sha256": "fb6cef02d6bf9f45b5ea900ee886a5b3307d1291a5dbca9a7c96a4e8f4c2b6d6"
+    },
+    {
+      "path": "lib/session-analytics.js",
+      "sha256": "fcf3ecebd1db8ebf1e587b14a1698472a14dd4b38c33788136cd90c07cf56164"
+    }
+  ]
+}
