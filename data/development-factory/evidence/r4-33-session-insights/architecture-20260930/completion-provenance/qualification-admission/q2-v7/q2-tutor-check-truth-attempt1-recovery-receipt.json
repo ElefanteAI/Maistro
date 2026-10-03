@@ -1,0 +1,32 @@
+{
+  "requirement_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+  "action": "Rejected candidate source preserved, then only the two owned source files restored to exact HEAD.",
+  "head": "d7647f93a7d1427c53d2323514afd1f230ccc440",
+  "restored_source": {
+    "lib/tutor-claim-guard.js": {
+      "git_blob": "9b4dd682e3931d5986d6771df77160942303b12f",
+      "sha256": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+    },
+    "lib/session-orchestrator.js": {
+      "git_blob": "294426ed38cd65b193a282041fe0046e17bfefd6",
+      "sha256": "9f417f46cfa85d7baba6a736972dfd6c30d0b619da9e79c532a02dbc81a2161d"
+    }
+  },
+  "rejected_candidate_archive": {
+    "path": "q2-tutor-check-truth-attempt1-rejected-source.json",
+    "sha256": "943e3b45108bec021015832f4a5c04799dae09238525a8521d4e06b817a21dd1",
+    "contents": "Full candidate source buffers (base64), exact diff, candidate SHA256s, baseline HEAD and Git blob identities."
+  },
+  "verification": {
+    "owned_source_diff_vs_HEAD": "clean",
+    "baseline_verifier": {
+      "command": "node scripts/verify-tutor-claim-guard.js",
+      "exit_code": 1,
+      "failures": ["s3q02 French affirmed active-step reveal should block"],
+      "path": "q2-tutor-check-truth-attempt1-baseline-claim-verifier.txt",
+      "sha256": "70800fa7ffadccdfd27004129a136860bfc7f24e637de392472d687c537a52aa"
+    }
+  },
+  "resources": { "fake_provider_calls_retained_total": 17, "real_or_external_provider_calls": 0, "cost_usd": 0 },
+  "task_verdict": "REJECTED_AND_REVERTED; no second implementation started"
+}

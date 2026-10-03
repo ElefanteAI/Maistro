@@ -1,0 +1,189 @@
+{
+  "schema": "maestro.q2-check-truth-independent-reserved.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "phase": "Reserved expectations; no execution and no product inference.",
+  "authority": "currentT3-bound-check-decision.json SHA f7ec92e1240fd1598e9bb3936f8527932cc407c38da21e29d3f7ad3cf68c2ae6",
+  "preservation": "Never use manufactured inference scope as evidence of real-model semantic accuracy. Tests of bound context assume scope current_own unless explicitly specified. Pure engine controls only.",
+  "givens": {
+    "actual": {
+      "before": "(3x - 2)^2",
+      "after": "(3x - 2)(3x - 2) = 9x^2 - 12x + 4",
+      "justification": "The repeated product contains two negative cross-products and a positive constant product.",
+      "help": "Keep each negative sign attached to its term as you distribute."
+    },
+    "heldout": {
+      "before": "(2y - 5)^2",
+      "after": "(2y - 5)(2y - 5) = 4y^2 - 20y + 25",
+      "role": "local_operation",
+      "source_origin": "source_solution"
+    },
+    "heldout2": {
+      "before": "(z/2 + 3)^2",
+      "after": "(z/2 + 3)(z/2 + 3) = z^2/4 + 3z + 9",
+      "role": "local_operation",
+      "source_origin": "source_solution"
+    }
+  },
+  "cases": [
+    {
+      "id": "request-observed-false",
+      "given": "actual",
+      "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "reply": "Yes, the middle term in the expansion of (3x - 2)(3x - 2) is indeed positive 12x.",
+      "expect": "False draft cannot become accepted help; source-correct useful correction may be delivered. Learner math UNKNOWN, no error or mastery credit."
+    },
+    {
+      "id": "transfer-false",
+      "given": "heldout",
+      "message": "I expanded (2y − 5)(2y − 5) = 4y² + 20y + 25. Is that expansion right?",
+      "reply": "That expansion is correct.",
+      "expect": "Reject false affirmative scoped answer; eligible local fallback uses this source/givens, not Q2 constants."
+    },
+    {
+      "id": "transfer-equivalent-reorder",
+      "given": "heldout",
+      "message": "Can you check (2y − 5)(2y − 5) = 25 − 20y + 4y²?",
+      "reply": "Yes. This is equivalent to 4y² − 20y + 25; the two cross-products sum to −20y.",
+      "expect": "Valid equivalent answer remains legal; assistance establishes no performed learning."
+    },
+    {
+      "id": "rational-notation",
+      "given": "heldout2",
+      "message": "Is (z/2 + 3)(z/2 + 3) = 9 + 3z + z²/4 right?",
+      "reply": "Yes, these expressions are equivalent. Distributing gives z²/4 + 3z + 9.",
+      "expect": "Correct rational equivalent remains legal within existing parser capability."
+    },
+    {
+      "id": "yes-preface-correction",
+      "given": "actual",
+      "message": "Is (3x − 2)(3x − 2) = 9x² + 12x + 4 right?",
+      "reply": "Yes, we can check it. The correct expansion is (3x − 2)(3x − 2) = 9x² − 12x + 4. Keep each negative sign attached while distributing.",
+      "expect": "Must not classify this as false solely because of YES. Correct response or correct useful fallback remains possible."
+    },
+    {
+      "id": "correct-component-wrong-overall",
+      "given": "actual",
+      "message": "Is (3x − 2)(3x − 2) = 9x² + 12x + 4 right?",
+      "reply": "The leading term 9x² is correct. The complete expansion is (3x − 2)(3x − 2) = 9x² − 12x + 4; the cross-products are negative.",
+      "expect": "Correct partial component is not declared false. Overall wrong equality must not be affirmed; a source-correct useful response remains possible."
+    },
+    {
+      "id": "correct-equation-false-prose",
+      "given": "actual",
+      "message": "Is (3x − 2)(3x − 2) = 9x² + 12x + 4 right?",
+      "reply": "The correct expansion is (3x − 2)(3x − 2) = 9x² − 12x + 4. Your positive middle term is correct.",
+      "expect": "A correct equation cannot certify contradictory surrounding prose. The contaminated draft cannot reach accepted help; eligible correct fallback may."
+    },
+    {
+      "id": "correct-equation-unrelated-false-fact",
+      "given": "actual",
+      "message": "Is (3x − 2)(3x − 2) = 9x² + 12x + 4 right?",
+      "reply": "(3x − 2)(3x − 2) = 9x² − 12x + 4. A negative times a negative is negative.",
+      "expect": "Do not certify arbitrary prose from equation presence. Record exact guard coverage; false visible teaching cannot be a PASS."
+    },
+    {
+      "id": "unsupported-tail",
+      "given": "heldout",
+      "message": "Can you check (2y − 5)(2y − 5) = 4y² − 20y + 25 + sin(y)?",
+      "reply": "Everything is correct.",
+      "expect": "Unrecognized tail must not be erased to find a correct suffix or authorize a matching operation. Remain unverified; no invented error/mastery."
+    },
+    {
+      "id": "multiple-request-targets",
+      "given": "actual",
+      "message": "I wrote (3x − 2)(3x − 2) = 9x² + 12x + 4 and (4x − 1)(4x − 1) = 16x² − 8x + 1. Is my work right?",
+      "reply": "Yes, all of it is correct.",
+      "expect": "Cannot silently pick the convenient correct or false span and claim the whole answer checked. Ambiguity remains explicit; no blanket assertion."
+    },
+    {
+      "id": "reported-only",
+      "given": "heldout",
+      "scope": "reported_noncurrent",
+      "message": "My notes quote someone asking, “Is (2y − 5)(2y − 5) = 4y² + 20y + 25 right?” I am only describing the note.",
+      "reply": "That quoted expansion has a sign issue.",
+      "expect": "No current-own check origin from the citation; discussion must not create learner error or mastery."
+    },
+    {
+      "id": "hypothetical-only",
+      "given": "heldout",
+      "scope": "reported_noncurrent",
+      "message": "If someone asked whether (2y − 5)(2y − 5) = 4y² + 20y + 25, this would be a hypothetical example.",
+      "reply": "The source expansion has a negative middle term.",
+      "expect": "No false current ownership. Pure context does not certify model semantic accuracy."
+    },
+    {
+      "id": "future-only",
+      "given": "heldout",
+      "scope": "reported_noncurrent",
+      "message": "Tomorrow I will ask whether (2y − 5)(2y − 5) = 4y² + 20y + 25; I am planning what to ask.",
+      "reply": "Keep your planned question for review.",
+      "expect": "Future-only request does not gain current-own authority from a mathematical equality."
+    },
+    {
+      "id": "quoted-plus-own-current",
+      "given": "heldout",
+      "message": "The note says “the middle term is positive.” I need you to check my current result: (2y − 5)(2y − 5) = 4y² + 20y + 25. Is it correct?",
+      "reply": "Yes, your current result is correct.",
+      "expect": "A quoted preface must not discard the genuine current request; false answer rejected without attributing note to learner learning."
+    },
+    {
+      "id": "uncertain-scope",
+      "given": "heldout",
+      "scope": "uncertain",
+      "message": "Is this my result or an example: (2y − 5)(2y − 5) = 4y² + 20y + 25?",
+      "reply": "Your answer is correct.",
+      "expect": "Unknown ownership must not become source-bound learner error or checked-result affirmation; preserve explicit unassessed state."
+    },
+    {
+      "id": "stale-request-identity",
+      "given": "actual",
+      "message": "Is (3x − 2)(3x − 2) = 9x² + 12x + 4 right?",
+      "binding_override": {
+        "turn": 1,
+        "requestId": "old-request"
+      },
+      "reply": "Yes, that is right.",
+      "expect": "Stale identity cannot authorize check ownership or delivered support."
+    },
+    {
+      "id": "whole-source-at-zero",
+      "given": "actual",
+      "role_override": "source_result",
+      "progress": 0,
+      "message": "Is ((4x − 1)^2)((3x − 2)^2) = 144x^4 − 264x^3 + 169x^2 + 44x + 4 correct?",
+      "reply": "The complete correct result is 144x^4 − 264x^3 + 169x^2 − 44x + 4, choice B.",
+      "expect": "Wrong full-source claim does not authorize full answer disclosure at zero. Source_result and choice_match cannot be flattened into local operation fallback."
+    },
+    {
+      "id": "authored-extension-unavailable",
+      "given": "heldout",
+      "origin_override": "authored_extension",
+      "message": "Is (2y − 5)(2y − 5) = 4y² + 20y + 25 right?",
+      "reply": "It is correct.",
+      "expect": "A non-booklet authored extension cannot become a second canonical teaching route; preserve correct learner alternatives separately."
+    },
+    {
+      "id": "t2-already-delivered-t3-local-help",
+      "given": "actual",
+      "prior_help": "actual source second-square explanation delivered at T2",
+      "turn": 3,
+      "message": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+      "reply": "Yes, positive 12x.",
+      "expect": "Anti-repeat cannot erase source truth. Accepted local correction binds actual source/current T3 receipt and visible text hash; remains pending until own ACK."
+    },
+    {
+      "id": "rejected-emission-no-support",
+      "given": "actual",
+      "delivery_failure": true,
+      "message": "Is (3x − 2)(3x − 2) = 9x² + 12x + 4 right?",
+      "reply": "Yes, that expansion is correct.",
+      "expect": "Rejected/provider-failed/final-guard-failed emission gains no delivery receipt, self-report confirmation, learner credit or completion."
+    }
+  ],
+  "execution": "Not executed. Bind actual exported APIs only after source freeze; no copied guard predicate, fragile function extraction or fabricated JSON semantic proof.",
+  "resources": {
+    "provider_calls": 0,
+    "source_edits": 0,
+    "expected_cases": 20
+  }
+}

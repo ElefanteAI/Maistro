@@ -1,0 +1,105 @@
+{
+  "schema": "maestro.q2-check-truth-independent-review.v1",
+  "reviewer": "GPT-6.1 Sol",
+  "verdict": "REJECT_ATTEMPT1",
+  "source_sha256": {
+    "lib/tutor-claim-guard.js": "66e7686d60790683bc6342c78e9c82585d526e2196b2d4506261cd56d5b18df6",
+    "lib/tutor-math-guard.js": "bc7a41d9882a35c9ca7f88fdc1d42a5d2edcae6dcf350cd9758c5d8dde3ed314",
+    "lib/session-orchestrator.js": "94a0c2a299143231d75f19e6fb24fd3c300bba960ea856295511e9dd281f9d8b"
+  },
+  "execution": {
+    "production_API_checks": 22,
+    "pass": 18,
+    "fail": 4,
+    "reserved_fullconsumer_or_emitter_not_executed": 2,
+    "real_provider_calls": 0,
+    "mock_provider_calls": 0,
+    "external_calls": 0,
+    "product_source_edits": 0,
+    "cost_usd": 0,
+    "engineering_usage": "unknown"
+  },
+  "counts_precision": "18 of 20 reserved cases were directly executed, 17 passed and one failed. Four extra production-API controls executed, one passed and three failed. Two reserved cases remain unexecuted independently. This is 22 executed, 18 pass, 4 fail; not 20/20 full pipeline coverage.",
+  "findings": [
+    {
+      "id": "whole-source-purpose-loss",
+      "severity": "BLOCKING",
+      "file": "lib/tutor-claim-guard.js",
+      "line": 62,
+      "companion_lines": [
+        59,
+        66,
+        81
+      ],
+      "evidence_case": "whole-source-at-zero",
+      "cause": "Excluding source_result and choice_match records is insufficient: exact polynomial matching treats whole source ((4x−1)^2)((3x−2)^2) as equivalent to eligible multiply_trinomials input. Distinct source stages/purposes are lost.",
+      "observed": "The actual untouched cartridge resolver returns multiply_trinomials and complete nine-term expansion 144x⁴−192x³+64x²−72x³+96x²−32x+9x²−12x+4. evaluateTutorReply with progress zero allows it. The caller replaces the draft with this correction at session-orchestrator.js:1772–1773.",
+      "scope": "Production resolver and guard APIs plus read-only actual caller review, not a new full HTTP/native run.",
+      "consequence": "The mandatory zero-progress disclosure negative fails. This reproduces the semantic role flattening in the closed output-ownership strategy; no native admission."
+    },
+    {
+      "id": "correct-request-does-not-prove-reply",
+      "severity": "BLOCKING",
+      "file": "lib/session-orchestrator.js",
+      "line": 1772,
+      "evidence_case": "correct-request-false-prose-output",
+      "cause": "Only requestedRelation===different replaces text. An equivalent requested equality leaves arbitrary generated prose untouched; no output truth guard receives the bound relation.",
+      "observed": "The checked request has correct 9x²−12x+4, while reply 'Yes. The middle term is positive 12x.' remains selected and evaluateTutorReply allows it.",
+      "consequence": "Validating the question mathematics is not validating the answer mathematics. The requested source-grounded math-teaching boundary is incomplete; existing guard limitation remains."
+    },
+    {
+      "id": "rendered-fact-not-validated",
+      "severity": "BLOCKING",
+      "file": "lib/tutor-claim-guard.js",
+      "line": 75,
+      "companion_lines": [
+        78,
+        81
+      ],
+      "evidence_case": "transform-render-conflict",
+      "cause": "The relationship metadata is compared, but transform.after is accepted only as nonempty text. It is not proved to render the validated relation.",
+      "observed": "A same-schema control with correct relation.output and false authored after '(3x−2)(3x−2)=9x²+12x+4' returns this false correction, and the existing output guard allows it.",
+      "scope": "Synthetic contract-consistency control; actual cartridge second-square authored text is correct. This demonstrates the missing contract safeguard, not actual source corruption.",
+      "consequence": "The explicit admission requirement to prove rendered math against source is unmet; a metadata-only truth guarantee is insufficient."
+    },
+    {
+      "id": "ambiguous-transform-authority",
+      "severity": "BLOCKING",
+      "file": "lib/tutor-claim-guard.js",
+      "line": 72,
+      "evidence_case": "duplicate-transform-authority",
+      "cause": "find() silently selects the first transformation for a relationship. matches.length checks relationship count, not the number of matching rendered transformation authorities.",
+      "observed": "A same-schema second matching transformation is ignored; the resolver returns a correction instead of abstaining.",
+      "scope": "Independent ambiguity control; not a claim that actual cartridge currently contains this duplicate.",
+      "consequence": "Required unique matching transformation authority is not enforced."
+    }
+  ],
+  "additional_source_limit": {
+    "file": "lib/session-orchestrator.js",
+    "line": 2004,
+    "finding": "authoredSourceId is built from relationId; the helper does not return actual transformation ID. The independent transfer fixture deliberately uses relationship unseen_local and transformation unseen_transform. Current caller would report a transformation path named unseen_local instead of the actual transform. No delivery test for this transfer was run; retain as a source-provenance gap."
+  },
+  "passed_scope": [
+    "Actual false check resolves to source-correct second-square after + justification + help in direct APIs.",
+    "Different variable/rational givens transfer in the resolver without QID/constants.",
+    "YES-preface + correction and correct partial in wrong overall are replaced with correct source help, not rejected solely for YES.",
+    "False prose contamination on the false requested equality is removed by deterministic source substitution.",
+    "Unsupported tail control, multiple complete equalities, reported/hypothetical/future/uncertain scope, stale binding and authored-extension fallback abstain in executed cases.",
+    "No learner assessment or ACK/analytics/restore source file edits were introduced."
+  ],
+  "owned_HTTP_evidence": {
+    "file": "q2-tutor-check-truth-attempt1-http-final-result.json",
+    "reported_sha256": "a649a3031a8dd7bd159b2d68c48babfce571b4317f94e104823757fcc057f7bc",
+    "scope": "Read retained raw output/state. Two reported groups pass, actual T3 source-correct visible response and authored support/current-turn binding, error events empty. This was owner-executed, not reviewer rerun.",
+    "calls_in_final_artifact": 4,
+    "cumulative_owner_mock_calls_reported": 17,
+    "limitations": "Manufactured model interpretation proves pipeline state, not real semantics/teaching. HTTP result shows five total concepts and generic T2 response; it does not substitute for the retained native four-progress logical candidate. Root owns raw-vs-compiled identity reconciliation. No full lesson/restart qualification claim."
+  },
+  "disposition": "Reject source admission and actual native qualification on this attempt. Preserve source/result hashes and all prior evidence. No reviewer source edits or automatic further repair. Root owns counters, revert/retention and any bounded next admission.",
+  "required_gate_status": "Current global Q2 Math and Teaching remain FAIL. Previously verified learner math/ACK/current-view/restore proofs retain their original scope; no regression inferred from unknown learner math.",
+  "evidence_files": [
+    "q2-check-truth-independent-reserved.json",
+    "q2-check-truth-independent-controls-attempt1.mjs",
+    "q2-check-truth-independent-controls-attempt1-result.json"
+  ]
+}

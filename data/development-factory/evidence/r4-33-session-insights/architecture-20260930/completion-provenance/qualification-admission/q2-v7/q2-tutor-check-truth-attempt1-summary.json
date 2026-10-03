@@ -1,0 +1,46 @@
+{
+  "requirement_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+  "candidate": {
+    "lib/tutor-claim-guard.js": "66e7686d60790683bc6342c78e9c82585d526e2196b2d4506261cd56d5b18df6",
+    "lib/tutor-math-guard.js": "bc7a41d9882a35c9ca7f88fdc1d42a5d2edcae6dcf350cd9758c5d8dde3ed314",
+    "lib/session-orchestrator.js": "94a0c2a299143231d75f19e6fb24fd3c300bba960ea856295511e9dd281f9d8b",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8"
+  },
+  "hypothesis": "A validated current-own inquiry containing one exact equality can be bound to a unique source_solution local transformation; when the requested equality is mathematically different, substituting that transformation's authored after/justification/help provides a source-correct tutor response without assessing the learner.",
+  "scope": [
+    "lib/tutor-claim-guard.js",
+    "lib/session-orchestrator.js",
+    "q2-v7 evidence prefixed q2-tutor-check-truth"
+  ],
+  "focused_checks": {
+    "source_api_controls": "PASS: false equality, equivalent equality, alternate y/givens, incompatible givens, unsupported function, duplicate source binding, stale identity, uncertain/reported scope",
+    "actual_http_consumer": "PASS: retained T1/T2/T3 sequence; incorrect positive-sign draft replaced by second_square source after+justification+help; correct authored_source_id support event; 0 learner-error events; session incomplete and only 1/5 concepts lit",
+    "syntax": "PASS: node --check on both changed source files and evidence harness",
+    "existing_tutor_claim_verifier": "One observed failure: s3q02 French affirmed active-step reveal should block; no baseline comparison was run, and the new helper is not called by this verifier. Treat baseline attribution as unknown. Other listed cases passed."
+  },
+  "resources": {
+    "fake_local_provider_calls_total_across_preserved_runs": 17,
+    "final_http_run_calls": 4,
+    "real_or_external_provider_calls": 0,
+    "cost_usd": 0,
+    "engineering_elapsed": "not measured"
+  },
+  "result_artifacts": {
+    "final": "q2-tutor-check-truth-attempt1-http-final-result.json",
+    "final_sha256": "a649a3031a8dd7bd159b2d68c48babfce571b4317f94e104823757fcc057f7bc",
+    "script": "q2-tutor-check-truth-attempt1-http.mjs",
+    "script_sha256": "fc1c5a1a098c616d2651b60de7d1981ad85f53d9a1f13f58453fdc6a582b37a7",
+    "retained_runner_failures": [
+      "q2-tutor-check-truth-attempt1-http-result.json: first harness response was not a valid bound-inquiry JSON envelope for T1",
+      "q2-tutor-check-truth-attempt1-http-rerun1-result.json: harness asserted source_id instead of existing authored_source_id provenance field",
+      "q2-tutor-check-truth-attempt1-http-rerun2-result.json: source API and actual HTTP criteria passed; retained separately"
+    ]
+  },
+  "limitations": [
+    "Mocked API evidence does not establish live-model teaching or full lesson completion.",
+    "No full correct-result disclosure analysis at zero progress was executed; observed fallback at 1/5 only contains the local second-square transformation.",
+    "The existing verifier's single failure has no unchanged-HEAD baseline comparison.",
+    "Independent source review and the separately owned native lesson journey remain required before acceptance."
+  ],
+  "verdict": "IMPLEMENTED_AND_FOCUSED_CHECKS_PASS; NOT_INDEPENDENTLY_ACCEPTED"
+}

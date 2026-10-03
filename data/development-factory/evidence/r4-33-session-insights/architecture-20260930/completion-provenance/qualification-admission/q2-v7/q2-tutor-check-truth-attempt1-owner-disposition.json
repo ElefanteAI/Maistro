@@ -1,0 +1,20 @@
+{
+  "requirement_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+  "candidate_source_hashes": {
+    "lib/tutor-claim-guard.js": "66e7686d60790683bc6342c78e9c82585d526e2196b2d4506261cd56d5b18df6",
+    "lib/tutor-math-guard.js": "bc7a41d9882a35c9ca7f88fdc1d42a5d2edcae6dcf350cd9758c5d8dde3ed314",
+    "lib/session-orchestrator.js": "94a0c2a299143231d75f19e6fb24fd3c300bba960ea856295511e9dd281f9d8b"
+  },
+  "independent_review": {
+    "verdict": "REJECT",
+    "production_api_controls": { "passed": 18, "failed": 4, "provider_calls": 0 },
+    "findings": [
+      "At zero progress, a whole-source request algebraically binds to multiply_trinomials and exposes the complete final polynomial; binding loses stage/purpose and the final guard allows the disclosure despite source_result exclusion.",
+      "A correct requested equality alongside false positive-12x tutor prose is still allowed.",
+      "A modified authored after-field containing a wrong equality is rendered and allowed because after is not verified against relationship.output.",
+      "Duplicate transformation authorities use first-match .find() rather than abstaining."
+    ]
+  },
+  "owner_disposition": "Candidate focused HTTP replay passed, but independent API review demonstrates consequential unsatisfied acceptance criteria. Source remains frozen at the reviewed hashes. No further source edit was made.",
+  "source_review_artifact": "Independent reviewer communicated the 18/22 result and findings directly; no reviewer artifact path was included in that message."
+}

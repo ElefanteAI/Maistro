@@ -1,0 +1,157 @@
+{
+  "requirement_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+  "attempt": 1,
+  "stage": "exact_t1_t2_t3_http",
+  "tests": [
+    {
+      "family": "exact_source_equality_false_correct_unknown_and_stale",
+      "pass": true,
+      "details": {
+        "relation": "different",
+        "source_id": "problem_contract.transformations.second_square",
+        "direct_final_guard": {
+          "allow": true,
+          "failures": []
+        },
+        "correction": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute."
+      }
+    }
+  ],
+  "fake_local_provider_calls": 4,
+  "external_provider_calls": 0,
+  "cost_usd": 0,
+  "input_identity": {
+    "t1": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+    "t2": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1.",
+    "t3": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+  },
+  "chat_observations": [
+    {
+      "turn": 1,
+      "body": {
+        "response": "Write the first squared bracket twice as a repeated product, then distribute each term across.",
+        "progress_label": "Step 1/5: Expands first square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 0,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "turn": 2,
+      "body": {
+        "response": "Yes, that moves the reasoning forward.\n\nNow try: **Expands second square**.\n\nUse what you have so far to work out the next step.\n\nWhat is the next value, equation, or relationship you can identify?",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    },
+    {
+      "turn": 3,
+      "body": {
+        "response": "(3x − 2)(3x − 2) = 9x² − 12x + 4 The repeated product contains two negative cross-products and a positive constant product. Keep each negative sign attached to its term as you distribute.",
+        "progress_label": "Step 2/5: Expands second square",
+        "input_affordances": [
+          {
+            "id": "stuck",
+            "label": "I'm stuck",
+            "payload": "I'm stuck"
+          },
+          {
+            "id": "guided",
+            "label": "Step by step",
+            "payload": "Step by step"
+          },
+          {
+            "id": "hint",
+            "label": "Hint",
+            "payload": "Hint"
+          }
+        ],
+        "lit_count": 1,
+        "total_concepts": 5,
+        "all_lit": false,
+        "session_complete": false
+      }
+    }
+  ],
+  "failure": {
+    "stage": "exact_t1_t2_t3_http",
+    "name": "AssertionError",
+    "message": "[{\"turn\":3,\"type\":\"teaching_support\",\"concept_id\":\"expands_second_square\",\"source_id\":\"completion.concern.authored_selection\",\"authored_source_id\":\"problem_contract.transformations.second_square\"}]\n\nfalse !== true\n",
+    "logs": "  sec3: 20 cartridges\n  sec4: 27 cartridges\nLoaded 47 cartridges total\nMAESTRO running on http://localhost:63281\n"
+  },
+  "shutdown": {
+    "pid": 2864,
+    "exit_code": null,
+    "signal": "SIGTERM",
+    "still_running": false
+  },
+  "server_stopped": true,
+  "outbound_model_requests": [
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.4,
+      "max_tokens": 900,
+      "last_user": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "max_tokens": 96,
+      "last_user": "That answers my question. I multiply each term in (4x − 1)(4x − 1): 16x² − 4x − 4x + 1, so the first square is 16x² − 8x + 1."
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.2,
+      "max_tokens": 96,
+      "last_user": "Return only {\"selection_id\":\"an exact catalog ID or __no_relevant_authored_support__\"}. No explanation or extra fields."
+    },
+    {
+      "model": "deepseek-v4-flash",
+      "temperature": 0.4,
+      "max_tokens": 900,
+      "last_user": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?"
+    }
+  ],
+  "source_sha256": {
+    "lib/tutor-claim-guard.js": "66e7686d60790683bc6342c78e9c82585d526e2196b2d4506261cd56d5b18df6",
+    "lib/session-orchestrator.js": "94a0c2a299143231d75f19e6fb24fd3c300bba960ea856295511e9dd281f9d8b"
+  }
+}
