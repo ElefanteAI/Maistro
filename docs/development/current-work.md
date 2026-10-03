@@ -17,16 +17,16 @@
 **Local project board:** [Open localhost](http://127.0.0.1:4317/). Reads this same project record every5seconds; human decisions are saved separately and never execute tasks or grant technical acceptance. Start from the active checkout with `node scripts/development-factory-dashboard-server.js --port 4317`. This is a development project view, not a released Maestro build.
 
 <!-- project-dashboard:start -->
-<!-- project-control-sha256:f07bf62d95194d9f68b55d525f0e02eabbe4b8d1ae8ba3d883216f68e51a57b3 -->
+<!-- project-control-sha256:3f6189622e8eb9990ada5eed0cc104745c1622c121618a540f6a717335ab7e2f -->
 ## Project dashboard
 
 **Vista clara:** [Abrir el tablero visual](../../data/development-factory/project-dashboard.html). Objetivo, siguiente tarea y detalles desplegables; mismos datos verificados.
 
 **Goal:** MAESTRO-WIN-EN-RELEASE — Deliver the finished Windows-English Maestro students and tutors can install and use.
-**State:** 2/9 scoped outcomes PASS; 1/5 Q2 gates PASS. These counts are not release readiness.
-**Candidate:** 673b93b2 / runtime 741e9218; recovery 3f551d42.
-**Active work:** Q2-TEACH-MATH: impedir afirmaciones matemáticas falsas en la explicación. T3 real falló; propiedad de la pregunta ya funciona.
-**Next:** Q2-TEACH-MATH (Luna implementation owner; Sol owns causal decision) — Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.
+**State:** 2/9 scoped outcomes PASS; 0/5 Q2 gates PASS. These counts are not release readiness.
+**Candidate:** 673b93b2 / runtime 741e9218; recovery 101e41d3.
+**Active work:** Q2-TEACH-MATH: Luna corrige la validación de la igualdad consultada y la entrega de apoyo de la fuente, sin otras modificaciones.
+**Next:** Q2-TEACH-MATH (Luna implementation owner; Sol owns causal decision) — Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real.
 
 ## Release milestone map
 
@@ -46,7 +46,7 @@
 
 | Gate | GREEN criterion | Current |
 |---|---|---|
-| Mathematics | No false errors/credit/regressions; supported current result and provenance preserved. | PASS |
+| Mathematics | No false errors/credit/regressions; supported current result and provenance preserved. | FAIL |
 | Teaching | Every critical planned need receives correct, relevant, usable booklet teaching; unresolved handoff fails. | FAIL |
 | Evaluator | Representative grader agrees with human judgments; repeated identical outputs have stable justified verdicts. | UNVERIFIED |
 | Reliability | Fixed model/settings; zero input/output truncation or provider failure counted as teaching; response latency measured. | UNVERIFIED |
@@ -54,7 +54,7 @@
 
 ### Blockers and resources
 
-- **B-Q2-TEACH / Luna implementation owner; GPT-6.1 Sol independent reviewer:** Maestro afirmó +12x aunque fuente e historial muestran −12x. Next: Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.
+- **B-Q2-TEACH / Luna implementation owner; GPT-6.1 Sol independent reviewer:** Maestro afirmó +12x aunque fuente e historial muestran −12x. Next: Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real.
 - **B-HUMAN / Human teaching expert; Sol prepares samples:** Human-labeled pedagogical grader calibration is not recorded. Next: Prepare representative transcripts for expert labels; AI reviews remain explicitly AI.
 - **B-WINDOWS / User/access owner plus release validation owner:** Signing and pristine native x64/ARM64 access unavailable in retained inventory; not rechecked here. Next: Resolve access when qualified artifact preparation is ready; no purchase or publication implied.
 - **Budget:** Remaining subscription only; no renewal, added credits or paid-model spending. Each execution packet needs an explicit cap. Unknown telemetry is not zero.. Account snapshot 2026-10-03T00:03:25.353Z: 6% used; no extra/reset credits. This is shared account allowance, not project spend.
@@ -106,7 +106,7 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 | Q2-INQUIRY | R4 | Luna evidence owner | CONTROL-SYNC, Q2-VIEW, Q2-RESTORE | VERIFIED | Conservar diagnóstico; siguiente tarea Q2-INTERPRET, segundo intento de la misma incidencia. |
 | Q2-INTERPRET | R4 | Luna implementation owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | BLOCKED | Evaluar T3 real sobre fuente congelada, sin otro parche; pendientes de consumidor conservados y sin calificación. |
 | Q2-T3-PROOF | R4 | Sol native integration owner | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | FAILED | Conservar fallo real; corregir validación matemática de la explicación en Q2-TEACH-MATH. No forzar confirmación ni continuar la lección fallida. |
-| Q2-TEACH-MATH | R4 | Luna implementation owner; Sol owns causal decision | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | ACTIVE | Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas. |
+| Q2-TEACH-MATH | R4 | Luna implementation owner; Sol owns causal decision | Q2-INQUIRY, Q2-VIEW, Q2-RESTORE | ACTIVE | Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real. |
 
 **Latest cycle:**
 - **Goal:** MAESTRO-WIN-EN-RELEASE
@@ -114,8 +114,8 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 - **Problems:** Maestro afirmó +12x aunque fuente e historial muestran −12x.
 - **Resources:** T3 actual:3 llamadas locales,6.375tokens,24,16s/1,93s/9,48s;$0externo,0reintentos. Se detuvo antesT4 por matemática falsa. Revisores0llamadas; ingeniería desconocida.
 - **Performance:** T3 útil/correctoFAIL; no fulljourney. Verificación40/40 fuente no demuestra enseñanza.
-- **Decision:** Detener lección fallida; conservar corrección depropiedad. Elegir otra intervención en validación matemática de la explicación, no tercerparche depropiedad.
-- **Next action:** Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.
+- **Decision:** Decisiónf7ec92e1 admite guard de solicitud de comprobación +fallback local; estrategias anteriores siguen cerradas. Luna25min/32mocks/0reales.
+- **Next action:** Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real.
 
 **History:** 77 prior factory tasks retained with their original attempts, reviews and identities; none is an automatic next action. Use factory:report -- --history.
 **Review cadence:** Before a task starts, after its stopping check, after independent review, and before every handoff/interruption. Update changed evidence and states together; no completion from activity counts.
@@ -124,13 +124,13 @@ Details: `npm run factory:report -- --task <ID>` includes acceptance, dependenci
 
 ## Resume checkpoint
 
-- **Task:** Q2-TEACH-MATH ACTIVE: decisión causal acotada sobre validación matemática del Tutor. No código nuevo admitido. Luna implementará una sola corrección después de revisión; Sol decide alcance.
+- **Task:** Q2-TEACH-MATH ACTIVE; Luna única propietaria de tutor-claim-guard/tutor-math-guard/session-orchestrator. FactoryR4-Q2-TUTOR-CHECK-TRUTH attempt92e1ba50, inicio03:40:57Z/deadline04:05:57Z;25min/32mocks/0modelos reales externos pago.
 - **Baseline:** Fuente673b93b2/runtime741e9218; Q2V7hash5482ddd7, Gemma4digest07ea59a4. Fuente/componentes congelados; primary2679dirty e instalación preservados.
 - **Evidence:** q2-t3-bound-native-observation-result.json99b48d81, provider-capture34e0acd8 y revisiónindependientee930fa50. Sesiónq2-t3-bound-native-1790997139890: Student/Tutorreal y export privado conservados.
 - **Verified foundation:** T1 explicación útil; T2 confirma pregunta propia y aporta primer cuadrado válido. T3 actual conserva pregunta/turno/apoyo en Tutor. Matemáticas del alumno/ratio/ACK/vista/restore y40/40fuente son pruebas acotadas conservadas; no lección completa.
 - **First divergence:** T3pide comprobar (3x−2)(3x−2)=9x²+12x+4. Fuente y respuesta anterior muestran−12x; modelo afirma+12x y guard lo acepta. Salida termina stop, no truncada. No error observado del alumno ni aprendizaje atribuido.
-- **Decisions:** Detener antesT4; no forzar ACK. Propiedad de pregunta funciona; nuevo límite demostrado es matemática de la explicación. Reutilizar relación de fuente y evaluador exacto para validar la afirmación antes de entregarla. Seleccionar alcance mínimo mediante revisión, sin otra reparación de propiedad/IDs/frases.
-- **Resources:** 3llamadaslocales/6375tokens(6122entrada253salida),latencias24162.60/1928.59/9479.21ms,0externas/reintentos/$0proveedor. Revisores0llamadas. Ingeniería acumulada y truncación de entrada backend desconocidas. Diagnóstico siguiente10min/0modelo/$0; ejecución requerirá admisión separada.
+- **Decisions:** Revisiónf7ec92e1 y16comparaciones7b2e74c2 admiten comprobar la igualdad consultada con fuente local como contexto deayuda. Si no hay corrección visible demostrablemente equivalente, entregar transformación local after+justification+help bajo guards/proveniencia. No error/domino del alumno; fuente_result/choice_match conservan divulgación. Protocolo universal de transformaciones y propiedad anteriores siguen cerrados.
+- **Resources:** 3llamadaslocales/6375tokens(6122entrada253salida),latencias24162.60/1928.59/9479.21ms,0externas/reintentos/$0proveedor. Revisores0llamadas. Ingeniería acumulada y truncación de entrada backend desconocidas. Corrección admitida25min/32mocks/0modelos reales/$0. Fuente aún sin verificar; lección real requiere revisión y nueva identidad congelada.
 - **Blockers:** T3enseña signo falso. No lección completa/Tutor/reinicio/personas/reutilización/freeze/150/96 ni Windows firmado-prístino. Calibración humana/firma/máquinas son dependencias posteriores.
 - **Next action:** Elegir corrección reusable del guard de afirmaciones matemáticas y probar falsedad retenida/correctas/desconocidas/hipótesis/datosdistintos; después T3real y recorrido completo si pasa.
 - **Invalidation:** Q2-INTERPRET fuente retenida pero packetcompletoUNVERIFIED,cap40minagotado; estrategia depropiedad2de2cerrada. T3nuevoFAILED factory456; no continuación actual ni calificación. Historicalb4/150 solo corresponde a b4. Fuenteactual40/40 no demuestra enseñanza correcta.

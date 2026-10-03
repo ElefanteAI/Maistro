@@ -1,6 +1,6 @@
 {
   "schema": "maestro-project-control-v1",
-  "updated_at": "2026-10-03T03:30:38.020Z",
+  "updated_at": "2026-10-03T03:48:21.427Z",
   "goal": {
     "id": "MAESTRO-WIN-EN-RELEASE",
     "title": "Deliver the finished Windows-English Maestro students and tutors can install and use.",
@@ -10,7 +10,7 @@
   },
   "candidate": {
     "source_commit": "673b93b2a1970d8209c2645bd2292e1c7e8ccec9",
-    "recovery_commit": "3f551d4248b23c3757f3892c108207a88851fde0",
+    "recovery_commit": "101e41d393235f9362402e57c28cb593be5583ca",
     "runtime_sha256": "741e9218deb2ccc3bd3fa08d3bbb5545760611be8d1bbe744baefbfeaafb2c8a",
     "branch": "codex/q2-usability-diagnostic",
     "workspace": ".q2-usability-diagnostic",
@@ -20,9 +20,9 @@
     "baseline_source_commit": "7c4561fd811d5d55d90ce9aa49d651251266b1b3",
     "baseline_runtime_sha256": "4b4810ec9d6f0872c19aa0f807d32c4103e42d0b488fbebcb9956e663e3dff48",
     "state": "IN_DEVELOPMENT; T3 real matemáticoFAIL. Fuente/componentes conservados; no lección completa/calificación/release.",
-    "working_tree_state": "Cinco archivos congelados para observación nativa; no nuevo parche."
+    "working_tree_state": "Tres archivos bajo una única propietaria Luna; nueva fuente aún sin verificar. Runtime741 es último baseline real."
   },
-  "active_work": "Q2-TEACH-MATH: impedir afirmaciones matemáticas falsas en la explicación. T3 real falló; propiedad de la pregunta ya funciona.",
+  "active_work": "Q2-TEACH-MATH: Luna corrige la validación de la igualdad consultada y la entrega de apoyo de la fuente, sin otras modificaciones.",
   "next_task_id": "Q2-TEACH-MATH",
   "outcomes": [
     {
@@ -232,12 +232,15 @@
     {
       "id": "Mathematics",
       "check": "No false errors/credit/regressions; supported current result and provenance preserved.",
-      "status": "PASS",
+      "status": "FAIL",
       "evidence": [
         "math-review-1",
         "math-review-2",
-        "actual-five-review"
-      ]
+        "actual-five-review",
+        "t3-actual-native",
+        "t3-actual-review"
+      ],
+      "scope_note": "El evaluador del alumno conserva sus pruebas válidas Q2-MATH; el gate de producto no está verde porque la explicación actual entrega un signo falso."
     },
     {
       "id": "Teaching",
@@ -246,7 +249,9 @@
       "evidence": [
         "persona-baseline",
         "normal-owned-state-current",
-        "normal-owned-state-review"
+        "normal-owned-state-review",
+        "t3-actual-native",
+        "t3-actual-review"
       ]
     },
     {
@@ -2601,13 +2606,14 @@
       "strategy_id": "source-bound-tutor-mathematical-truth",
       "resources": {
         "required": [
-          "FuenteQ2V7 y evaluador exacto existentes",
-          "Revisión del fallo realT3 y elección causal, sin otra reparación de propiedad"
+          "Decisión independiente f7ec92e1; diagnóstico exacto7b2e74c2; fallo real99b48d81",
+          "Una propietaria Luna: tutor-claim-guard/tutor-math-guard/session-orchestrator",
+          "32mockcalls/25min/0modelos reales, externos o pago"
         ],
         "budget": {
           "admitted": true,
-          "max_provider_calls": 0,
-          "max_elapsed_ms": 600000,
+          "max_provider_calls": 32,
+          "max_elapsed_ms": 1500000,
           "max_cost_usd": 0,
           "additional_credits_allowed": false
         },
@@ -2617,11 +2623,10 @@
         {
           "id": "math-cause",
           "check": "Demostrar cómo la afirmación entregada se comprueba contra la operación matemática de la fuente; elegir una corrección reusable acotada con transferencia y negativos.",
-          "status": "UNVERIFIED",
+          "status": "PASS",
           "evidence": [
-            "t3-actual-native",
-            "t3-actual-capture",
-            "t3-actual-review"
+            "t3-bound-check-decision",
+            "t3-source-binding-diagnosis"
           ]
         },
         {
@@ -2640,25 +2645,32 @@
       "evidence": [
         "t3-actual-native",
         "t3-actual-capture",
-        "t3-actual-review"
+        "t3-actual-review",
+        "t3-bound-check-decision",
+        "t3-source-binding-diagnosis"
       ],
       "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-      "next_action": "Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.",
+      "next_action": "Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real.",
       "completion_basis": null,
       "human": {
         "title": "Que Maestro no enseñe un signo falso",
         "outcome": "El alumno recibe una explicación matemática correcta de su duda.",
         "area": "Motor + explicación del LLM + fuente del cartucho",
-        "cause_status": "Fallo real confirmado; diseño mínimo en revisión",
+        "cause_status": "Causa y corrección mínima admitidas por revisión independiente",
         "symptom": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
         "cause": "El guard comprueba resultados completos, pero dejó pasar una afirmación sobre un término de la operación.",
         "change": "Validar la afirmación usando la relación de la fuente y el evaluador existentes.",
         "check": "Misma duda real resuelta correctamente, transferencia y Tutor/reapertura verificados.",
-        "next": "Elegir y admitir corrección mínima; no otro parche de palabras.",
+        "next": "Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real.",
         "owner": "Luna; Sol decide y revisa",
         "blocker": "Maestro afirmó +12x aunque fuente e historial muestran −12x."
       },
-      "admission_scope": "Read-only diagnosis of actual FAILED Q2-T3-PROOF from retained evidence. Verified technical foundations are execution dependencies; failed T3 is diagnosis input, not an admission PASS."
+      "admission_scope": "Read-only diagnosis of actual FAILED Q2-T3-PROOF from retained evidence. Verified technical foundations are execution dependencies; failed T3 is diagnosis input, not an admission PASS.",
+      "factory_task_id": "R4-Q2-TUTOR-CHECK-TRUTH",
+      "packet": "data/development-factory/packets/sdd-q2-tutor-check-truth.json",
+      "attempt_id": "92e1ba50-6961-40d4-acbf-f6e8b42a9a64",
+      "started_at": "2026-10-03T03:40:57.321Z",
+      "deadline": "2026-10-03T04:05:57.321Z"
     }
   ],
   "history": [
@@ -8053,19 +8065,37 @@
       "kind": "scoped_comparison_or_retained_failure",
       "current_use": "CURRENT_SCOPED",
       "current_use_reason": "Current source-bound product failure; foundation ownership proof retained."
+    },
+    {
+      "id": "t3-bound-check-decision",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/currentT3-bound-check-decision.json",
+      "sha256": "f7ec92e1240fd1598e9bb3936f8527932cc407c38da21e29d3f7ad3cf68c2ae6",
+      "scope": "CurrentT3 source-linkedcheckrequest design/evidence only; no implementation/teachingadmission.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Current independentadmission retains oldclosedstrategies/disclosure/UNKNOWN."
+    },
+    {
+      "id": "t3-source-binding-diagnosis",
+      "path": "data/development-factory/evidence/r4-33-session-insights/architecture-20260930/completion-provenance/qualification-admission/q2-v7/q2-t3-exact-equality-source-binding-diagnosis.json",
+      "sha256": "7b2e74c204cf249f15f6d82ddd9a14316bec2d83713ac388b696a0edc99c211f",
+      "scope": "CurrentT3 source-linkedcheckrequest design/evidence only; no implementation/teachingadmission.",
+      "kind": "scoped_comparison_or_retained_failure",
+      "current_use": "CURRENT_SCOPED",
+      "current_use_reason": "Current independentadmission retains oldclosedstrategies/disclosure/UNKNOWN."
     }
   ],
   "ledger_anchor": {
-    "event_count": 456,
-    "latest_occurred_at": "2026-10-03T03:28:22.333Z",
-    "last_event_sha256": "d9e6056b0a17f295b8e1c8472fa543267b787fc74547e57939ddab12f5ed0520"
+    "event_count": 460,
+    "last_event_sha256": "311467f0c08ca6010e6f3a60b4cb1fc5ccf7ce272f0fbe20d3042d6795e14a7f",
+    "latest_occurred_at": "2026-10-03T03:40:57.321Z"
   },
   "blockers": [
     {
       "id": "B-Q2-TEACH",
       "owner": "Luna implementation owner; GPT-6.1 Sol independent reviewer",
       "problem": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
-      "next_action": "Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas.",
+      "next_action": "Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real.",
       "description": "Modelo contradijo fuente; control de afirmaciones matemáticas no cubrió el término referido. Propiedad de pregunta preservada."
     },
     {
@@ -8415,8 +8445,8 @@
     "problems": "Maestro afirmó +12x aunque fuente e historial muestran −12x.",
     "resources": "T3 actual:3 llamadas locales,6.375tokens,24,16s/1,93s/9,48s;$0externo,0reintentos. Se detuvo antesT4 por matemática falsa. Revisores0llamadas; ingeniería desconocida.",
     "performance": "T3 útil/correctoFAIL; no fulljourney. Verificación40/40 fuente no demuestra enseñanza.",
-    "decision": "Detener lección fallida; conservar corrección depropiedad. Elegir otra intervención en validación matemática de la explicación, no tercerparche depropiedad.",
-    "next_action": "Decisión técnica acotada sobre guard de afirmaciones matemáticas; implementar solo después de admitir alcance y pruebas."
+    "decision": "Decisiónf7ec92e1 admite guard de solicitud de comprobación +fallback local; estrategias anteriores siguen cerradas. Luna25min/32mocks/0reales.",
+    "next_action": "Una corrección en guard/emisión; comprobar igualdad local, fallback útil y transferencia. Congelar y revisión antes de nueva lección real."
   },
   "user_stories": [
     {

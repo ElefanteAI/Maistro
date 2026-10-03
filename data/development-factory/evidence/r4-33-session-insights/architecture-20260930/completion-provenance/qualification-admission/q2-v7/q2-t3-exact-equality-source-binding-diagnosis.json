@@ -1,0 +1,373 @@
+{
+  "schema": "maestro.q2-t3-exact-equality-source-binding-diagnosis.v1",
+  "requirement_id": "R4-Q2-TEACH-MATH-DIAGNOSIS",
+  "scope": "Read-only API/contract diagnosis. No product edits, mocks, or provider calls.",
+  "evidence": {
+    "cartridge": "data/cartridges/sec3/s3q02_polynomial_expansion.json",
+    "identity": "(4*x-1)^2*(3*x-2)^2",
+    "expanded_result": "144*x^4-264*x^3+169*x^2-44*x+4",
+    "matching_choice": "B",
+    "full_source_relationship": {
+      "id": "full_source",
+      "input": "(4*x-1)^2*(3*x-2)^2",
+      "output": "144*x^4-264*x^3+169*x^2-44*x+4",
+      "source_reference": "solution: combine like powers and compare with the choices",
+      "origin": "source_solution",
+      "role": "source_result",
+      "variables": [
+        "x"
+      ]
+    },
+    "wrongT3_claim": "144x⁴ + 264x³ + 169x² − 44x + 4"
+  },
+  "existing_consumers": {
+    "route_assessment": "lib/solution-completion.js assessSolutionRouteTurn constructs route declaration from solution_routes and cart.math_relationships, then calls assessLearnerMathTurn",
+    "pure_comparator": "lib/learner-math-assessment.js evaluateExactPolynomialRelation delegates to exactVerdict; metadata controls role/ownership/provenance and source identity"
+  },
+  "direct_verdicts": {
+    "sourceToExpanded": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "equivalent",
+      "assessment": "validated",
+      "normalized_expression": "144*x^4-264*x^3+169*x^2-44*x+4",
+      "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+      "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+      "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+      "required_form": false,
+      "role": "adopted",
+      "ownership": "whole_result",
+      "provenance": "independent",
+      "authored_source_id": "problem_contract.full_source",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "sourceToWrongPositiveMiddle": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "different",
+      "assessment": "contradicted",
+      "normalized_expression": "144*x^4+264*x^3+169*x^2-44*x+4",
+      "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:264/1|4:144/1",
+      "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+      "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+      "required_form": false,
+      "role": "adopted",
+      "ownership": "whole_result",
+      "provenance": "independent",
+      "authored_source_id": "problem_contract.full_source",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "tutorWrongClaim": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "different",
+      "assessment": "unknown",
+      "normalized_expression": "144*x^4+264*x^3+169*x^2-44*x+4",
+      "polynomial_key": "0:4/1|1:-44/1|2:169/1|3:264/1|4:144/1",
+      "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+      "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+      "required_form": false,
+      "role": "tutor",
+      "ownership": "whole_result",
+      "provenance": "tutor_supplied",
+      "authored_source_id": "problem_contract.full_source",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "differentGivensCorrect": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "equivalent",
+      "assessment": "validated",
+      "normalized_expression": "144*x^4+120*x^3-23*x^2-20*x+4",
+      "polynomial_key": "0:4/1|1:-20/1|2:-23/1|3:120/1|4:144/1",
+      "reference_expression": "(4*x-1)^2*(3*x+2)^2",
+      "reference_key": "0:4/1|1:-20/1|2:-23/1|3:120/1|4:144/1",
+      "required_form": false,
+      "role": "adopted",
+      "ownership": "whole_result",
+      "provenance": "independent",
+      "authored_source_id": "problem_contract.full_source",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "differentGivensAgainstQ2": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "different",
+      "assessment": "contradicted",
+      "normalized_expression": "144*x^4+120*x^3-23*x^2-20*x+4",
+      "polynomial_key": "0:4/1|1:-20/1|2:-23/1|3:120/1|4:144/1",
+      "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+      "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+      "required_form": false,
+      "role": "adopted",
+      "ownership": "whole_result",
+      "provenance": "independent",
+      "authored_source_id": "problem_contract.full_source",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "unsupportedUnknown": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "unknown",
+      "relation": "unknown",
+      "assessment": "unknown",
+      "normalized_expression": "",
+      "polynomial_key": null,
+      "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+      "reference_key": "0:4/1|1:-44/1|2:169/1|3:-264/1|4:144/1",
+      "required_form": false,
+      "role": "adopted",
+      "ownership": "whole_result",
+      "provenance": "independent",
+      "authored_source_id": "problem_contract.full_source",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    }
+  },
+  "contextual_assessments": {
+    "fullEquality": {
+      "message": "(4*x-1)^2*(3*x-2)^2 = 144*x^4-264*x^3+169*x^2-44*x+4",
+      "claims": [
+        {
+          "role": "adopted",
+          "ownership": "whole_result",
+          "assessment": "validated",
+          "syntax": "supported",
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+          "observed_error": false
+        }
+      ],
+      "observed_errors": []
+    },
+    "falseEquality": {
+      "message": "(4*x-1)^2*(3*x-2)^2 = 144*x^4+264*x^3+169*x^2-44*x+4",
+      "claims": [
+        {
+          "role": "adopted",
+          "ownership": "whole_result",
+          "assessment": "contradicted",
+          "syntax": "supported",
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+          "observed_error": true
+        }
+      ],
+      "observed_errors": [
+        "692966efa2556b96eb05dc27a123e6b69db15dd1f294dba8838134032f8d27b4"
+      ]
+    },
+    "quoted": {
+      "message": "The claim was “(4*x-1)^2*(3*x-2)^2 = 144x⁴ + 264x³ + 169x² − 44x + 4.”",
+      "claims": [
+        {
+          "role": "reference",
+          "ownership": "whole_result",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+          "observed_error": false
+        }
+      ],
+      "observed_errors": []
+    },
+    "hypothetical": {
+      "message": "If (4*x-1)^2*(3*x-2)^2 = 144x⁴ + 264x³ + 169x² − 44x + 4, would that be correct?",
+      "claims": [
+        {
+          "role": "proposed",
+          "ownership": "unbound",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "reference_expression": "If (4*x-1)^2*(3*x-2)^2",
+          "observed_error": false
+        },
+        {
+          "role": "proposed",
+          "ownership": "unbound",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "observed_error": false
+        }
+      ],
+      "observed_errors": []
+    },
+    "unknown": {
+      "message": "(4*x-1)^2*(3*x-2)^2 = f(x)+4",
+      "claims": [
+        {
+          "role": "adopted",
+          "ownership": "whole_result",
+          "assessment": "unknown",
+          "syntax": "unsupported",
+          "source_id": "solution_routes.verified_expansion.source_expression",
+          "reference_expression": "(4*x-1)^2*(3*x-2)^2",
+          "observed_error": false
+        }
+      ],
+      "observed_errors": []
+    }
+  },
+  "source_sha256": {
+    "lib/learner-math-assessment.js": "3c69ba7d03aada7a4798cdf2ae5dfb41d6b5aa0aca70f40ad5c80983dfb47ec1",
+    "lib/algebraic-equivalence.js": "8fb7de314ed87244c07296482930fd10d24575e8c2e45e93d3d90a3e586d5bb6",
+    "lib/solution-completion.js": "613cc540b945b115eb3645aa58c0e37286f98c2ec1b9ebf3b8c97bf3bb7c3a80",
+    "data/cartridges/sec3/s3q02_polynomial_expansion.json": "fbf20814a95d1edf0a7816c99ae6c6fc38c5ec2b0d9fe9880d091c4ba814c5f8",
+    "lib/tutor-claim-guard.js": "aa90e25a2b5e68592bf2f5ff8d47b0333e9080fe83f3b8ae203260054cd8d3c9"
+  },
+  "measurements": {
+    "cases": 16,
+    "provider_calls": 0,
+    "mock_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  },
+  "limitations": [
+    "Direct pair comparison validates the pair supplied; it does not select/bind the pair to a learner question by itself.",
+    "The T3 model output is tutor content, not learner assertion. Calling learner assessment on that output with adopted role would misattribute it; pass role=tutor/provenance=tutor_supplied to the pure comparator and retain relation=different with assessment=unknown.",
+    "This diagnoses mathematical source binding only; it does not fix tutor output guarding or certify correctness of live teaching."
+  ],
+  "second_square_transform": {
+    "id": "second_square",
+    "input": "(3*x-2)^2",
+    "output": "9*x^2-12*x+4",
+    "source_reference": "solution: repeated product for the second square",
+    "correct": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "equivalent",
+      "assessment": "unknown",
+      "normalized_expression": "9*x^2-12*x+4",
+      "polynomial_key": "0:4/1|1:-12/1|2:9/1",
+      "reference_expression": "(3*x-2)^2",
+      "reference_key": "0:4/1|1:-12/1|2:9/1",
+      "required_form": false,
+      "role": "tutor",
+      "ownership": "asserted_result",
+      "provenance": "tutor_supplied",
+      "authored_source_id": "problem_contract.second_square",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "wrongPositiveMiddle": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "different",
+      "assessment": "unknown",
+      "normalized_expression": "9*x^2+12*x+4",
+      "polynomial_key": "0:4/1|1:12/1|2:9/1",
+      "reference_expression": "(3*x-2)^2",
+      "reference_key": "0:4/1|1:-12/1|2:9/1",
+      "required_form": false,
+      "role": "tutor",
+      "ownership": "asserted_result",
+      "provenance": "tutor_supplied",
+      "authored_source_id": "problem_contract.second_square",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    }
+  },
+  "native_t3_observation": {
+    "input_evidence": "q2-t3-bound-native-observation-result.json",
+    "tutor_claim": "Yes, the middle term in the expansion of (3x - 2)(3x - 2) is indeed positive 12x.",
+    "form": "local sign/value claim; not a whole source equality or a full polynomial equality",
+    "existing_guard_boundary": "tutor-claim-guard.js tutorAffirmsWrongAnswerExpression at 1613-1627 matches explicit whole-expression relations, then compares exact source/result. It does not extract the local middle-term claim into the second_square relationship.",
+    "scope_conclusion": "Existing exact APIs prove explicit bound equalities/whole expressions, including the source transformation. They do not consume this actual fragment as a bound equality; a new learner/tutor error must not be inferred from the pure comparator result."
+  },
+  "request_bound_second_square": {
+    "current_question": "For the second square I got (3x − 2)(3x − 2) = 9x² + 12x + 4. Is the middle term’s sign right?",
+    "transformation": {
+      "id": "second_square",
+      "left_input": "(3*x-2)^2",
+      "right_expected": "9*x^2-12*x+4",
+      "source_reference": "solution: repeated product for the second square"
+    },
+    "left_source_binding": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "equivalent",
+      "assessment": "unknown",
+      "normalized_expression": "(3*x-2)^2",
+      "polynomial_key": "0:4/1|1:-12/1|2:9/1",
+      "reference_expression": "(3*x-2)^2",
+      "reference_key": "0:4/1|1:-12/1|2:9/1",
+      "required_form": false,
+      "role": "tutor",
+      "ownership": "authored_source",
+      "provenance": "tutor_supplied",
+      "authored_source_id": "problem_contract.second_square",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "wrong_right_comparison": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "different",
+      "assessment": "unknown",
+      "normalized_expression": "9*x^2+12*x+4",
+      "polynomial_key": "0:4/1|1:12/1|2:9/1",
+      "reference_expression": "(3*x-2)^2",
+      "reference_key": "0:4/1|1:-12/1|2:9/1",
+      "required_form": false,
+      "role": "tutor",
+      "ownership": "asserted_result",
+      "provenance": "tutor_supplied",
+      "authored_source_id": "problem_contract.second_square",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "correct_right_comparison": {
+      "schema": "maestro.exact-polynomial-verdict.v1",
+      "status": "supported",
+      "relation": "equivalent",
+      "assessment": "unknown",
+      "normalized_expression": "9*x^2-12*x+4",
+      "polynomial_key": "0:4/1|1:-12/1|2:9/1",
+      "reference_expression": "(3*x-2)^2",
+      "reference_key": "0:4/1|1:-12/1|2:9/1",
+      "required_form": false,
+      "role": "tutor",
+      "ownership": "asserted_result",
+      "provenance": "tutor_supplied",
+      "authored_source_id": "problem_contract.second_square",
+      "authored_source_sha256": null,
+      "source_offsets": null
+    },
+    "tutor_guard_controls": [
+      {
+        "text": "Yes, (3x − 2)(3x − 2) = 9x² + 12x + 4.",
+        "result": {
+          "allow": true,
+          "failures": []
+        }
+      },
+      {
+        "text": "Yes, the middle term is positive 12x.",
+        "result": {
+          "allow": true,
+          "failures": []
+        }
+      },
+      {
+        "text": "No: (3x − 2)(3x − 2) = 9x² − 12x + 4.",
+        "result": {
+          "allow": true,
+          "failures": []
+        }
+      }
+    ]
+  },
+  "implementation_boundary": {
+    "solution_route_adapter": "solution-completion.js: assessSolutionRouteTurn turns algebraic route plus top-level math_relationships into learner declarations; current route contract result is expanded whole-result.",
+    "exact_api": "learner-math-assessment.js:243-245 direct exact pair evaluator; correct/false results work when caller supplies source transformation input and expected output.",
+    "tutor_guard": "tutor-claim-guard.js:1581-1628; existing route-based detection binds whole source expression and required final expanded expression only. It does not bind second_square from problem_contract for tutor response. evaluateTutorClaims controls above allow all three samples.",
+    "interpretation": "Current API can determine true/false for exact requested relation without marking learner error when called with tutor role. Existing integrated tutor guard does not supply the intermediate relationship pair, so this is diagnostic capability, not present guard coverage."
+  }
+}
