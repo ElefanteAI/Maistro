@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "requirement_id": "R4",
+  "task_id": "R4-Q2-NO-CURRENT-INQUIRY-AUTHORITY",
+  "source_sha256": {
+    "lib/interpretation-clarification.js": "dc5316b176e8b389a1bda78a520d171d6375181077ec962c5b7daab971004f3f",
+    "lib/tutor-prompt.js": "4308b8eb33dc57127a0fe781932111f3605c469cfbe85a5e2f40ffb7c4f7f182",
+    "lib/session-analytics.js": "10fd2715a532953137f66e22385638d5db42cc23a12504449dea753368da3954",
+    "lib/session-orchestrator.js": "0115d086b053acf139eddfe3bd493eef180c4e9b993ce0ce628b0e612ee19497",
+    "lib/leakage-redaction.js": "4b77b1031a25db24ec298fde4d070c30e1b1148054d8291990754087b3cf3784"
+  },
+  "focused_verifiers": [
+    {
+      "command": "node scripts/verify-completion-close.js",
+      "exit_code": 1,
+      "first_failure": "ENOENT: missing data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260926-s3q15-recovery-r5/s3q15_misconception.json",
+      "baseline_attribution": "Not present in the referenced adjacent baseline receipt; unclassified here."
+    },
+    {
+      "command": "node scripts/verify-solution-completion.js",
+      "exit_code": 1,
+      "first_failure": "scripts/verify-solution-completion.js:108 mutates evidence_requirements[1], but the selected one-requirement route has no index 1.",
+      "baseline_attribution": "Matches q2-canonical-result-facts-independent-bounded-addendum.json: baseline commit 6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0, SHA 0b94280339f7112cccf6f50f592f5760ddf910def5d558b46dbf745daa20b7eb."
+    },
+    {
+      "command": "node scripts/verify-solution-completion-integration.js",
+      "exit_code": 1,
+      "first_failure": "scripts/verify-solution-completion-integration.js:29 expects /Solved/ but receives 'Solution verified'.",
+      "baseline_attribution": "Matches q2-canonical-result-facts-independent-bounded-addendum.json: baseline commit 6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0, SHA 0b94280339f7112cccf6f50f592f5760ddf910def5d558b46dbf745daa20b7eb."
+    }
+  ],
+  "verification": {
+    "source_syntax": "PASS for all five assigned source files",
+    "git_diff_check_assigned_files": "PASS",
+    "owner_api_smokes": "12/12 PASS; result in q2-no-current-inquiry-authority-owner-smokes-result.json",
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  },
+  "limits": [
+    "The two cited failures are adjudicated adjacent baseline-verifier failures; they do not demonstrate all later assertions pass.",
+    "The missing completion-close fixture failure is unclassified against baseline.",
+    "No model classification, actual HTTP turn, Tutor export, native session, restart, or new lesson was run by this owner."
+  ]
+}

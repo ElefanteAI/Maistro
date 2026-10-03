@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "reviewer": "GPT-6.1 Sol",
+  "source_sha256": {
+    "lib/session-orchestrator.js": "0115d086b053acf139eddfe3bd493eef180c4e9b993ce0ce628b0e612ee19497",
+    "lib/leakage-redaction.js": "4b77b1031a25db24ec298fde4d070c30e1b1148054d8291990754087b3cf3784"
+  },
+  "records": [
+    {
+      "id": "saved-certified-English",
+      "scope": "redaction",
+      "pass": false,
+      "actual": {
+        "pass": false,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed.",
+        "facts": 2
+      }
+    },
+    {
+      "id": "saved-certified-French",
+      "scope": "redaction",
+      "pass": false,
+      "actual": {
+        "pass": false,
+        "reply": "Le résultat correspond à la l’expression à vérifier. Les étapes non présentées restent non évaluées."
+      }
+    },
+    {
+      "id": "no-proof-no-choice",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "tampered-proof",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "changed-source",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "unknown-whole-display",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "later-wrong-current-result",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "later-unsupported-result",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "neighbor-unearned-leak",
+      "scope": "redaction",
+      "pass": false,
+      "actual": {
+        "pass": false,
+        "reply": "The result matches the expression to check. The the expression to check is known."
+      }
+    },
+    {
+      "id": "zero-graph-certified-choice",
+      "scope": "redaction",
+      "pass": false,
+      "actual": {
+        "pass": false,
+        "reply": "The result matches the expression to check. Steps you did not show remain unassessed."
+      }
+    },
+    {
+      "id": "read-only-saved-view",
+      "scope": "immutability",
+      "pass": true,
+      "actual": {
+        "pass": true
+      }
+    },
+    {
+      "id": "all-method-limits-preserved",
+      "scope": "immutability",
+      "pass": true,
+      "actual": {
+        "pass": true
+      }
+    },
+    {
+      "id": "renamed-givens-option",
+      "scope": "redaction",
+      "pass": false,
+      "actual": {
+        "pass": false,
+        "reply": "The result matches the expression to check. Unshown steps remain unassessed."
+      }
+    },
+    {
+      "id": "reordered-equivalent-transfer",
+      "scope": "redaction",
+      "pass": false,
+      "actual": {
+        "pass": false,
+        "reply": "The result matches the expression to check."
+      }
+    },
+    {
+      "id": "transfer-wrong-choice",
+      "scope": "redaction",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "reply": "The result matches the expression to check."
+      }
+    },
+    {
+      "id": "existing-numeric-certificate-exceptions",
+      "scope": "numeric",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "expected": [
+          "70.45",
+          "49.33",
+          "0.4778",
+          "28.54",
+          "29.25",
+          "20.68",
+          "1659.15"
+        ],
+        "exceptions": [
+          "29.25",
+          "29.3",
+          "29",
+          "20.68",
+          "20.7",
+          "21",
+          "1659.15",
+          "1659.2",
+          "1659",
+          "1 659",
+          "1,659",
+          "1 659"
+        ],
+        "reply": "The supported area is 1659.15."
+      }
+    },
+    {
+      "id": "old-identical-proof-redaction-not-current-gate",
+      "scope": "redaction-only",
+      "pass": true,
+      "actual": {
+        "pass": true,
+        "facts_turns": [
+          7,
+          7
+        ],
+        "limits": "Historical accepted result may stay visible. No claim of current terminal authority from this pure redaction check."
+      }
+    }
+  ],
+  "counts": {
+    "executed": 17,
+    "passed": 11,
+    "failed": 6
+  },
+  "resources": {
+    "mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0
+  },
+  "limits": [
+    "Production redaction/certificate/classification API checks; classification cases alone do not prove orchestrator dispatch.",
+    "Terminal positive, pending/uncertainty, stale-current gate and rejected-emission need concrete source/consumer evidence separately."
+  ]
+}

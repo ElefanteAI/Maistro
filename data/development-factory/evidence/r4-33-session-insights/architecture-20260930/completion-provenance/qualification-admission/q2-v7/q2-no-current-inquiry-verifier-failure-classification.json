@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task_id": "R4-Q2-NO-CURRENT-INQUIRY-AUTHORITY",
+  "observed_at": "2026-10-03T08:34:44.073Z",
+  "source_freeze": "Owner smokes exact five hashes, no post-freeze source edits",
+  "known_baseline": {
+    "receipt": "q2-canonical-result-facts-independent-adjacent-baseline-result.json",
+    "sha256": "0b94280339f7112cccf6f50f592f5760ddf910def5d558b46dbf745daa20b7eb",
+    "commit": "6117f07a820e1dd3f68ddfaae82e24d1ac27c6a0",
+    "matched_failures": [
+      {
+        "script": "verify-solution-completion.js",
+        "classification": "retained_exact_baseline_failure",
+        "signature": "TypeError undefined evidence_requirements[1], line108"
+      },
+      {
+        "script": "verify-solution-completion-integration.js",
+        "classification": "retained_exact_baseline_failure",
+        "signature": "expected /Solved/, actual Solution verified, line29"
+      }
+    ]
+  },
+  "new_observation": {
+    "script": "verify-completion-close.js",
+    "classification": "INFRASTRUCTURE_MISSING_RETAINED_RECORDING",
+    "path": "data/benchmarks/bank-recordings/expert-preview-local-gemma4-20260926-s3q15-recovery-r5/s3q15_misconception.json",
+    "active_file_exists": false,
+    "prechange_commit": "fafca6c7920f745ecd4f4b26e93c3ff8a60b21fa",
+    "prechange_git_tree_contains_file": false,
+    "basis": "Read exact test lines63–66 and git ls-tree of pre-source-change commit. No baseline test execution, no claim later assertions pass.",
+    "status": "NOT_PASSED"
+  },
+  "decision": "Keep all raw failures and do not weaken tests or invent fixtures. These blocked legacy scripts are not complete product checks; independent API/HTTP stopping matrix and actual fixed-model/native lesson remain mandatory.",
+  "resources": {
+    "new_test_runs": 0,
+    "new_mock_calls": 0,
+    "real_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  }
+}

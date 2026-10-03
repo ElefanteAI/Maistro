@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "requirement_id": "R4",
+  "task_id": "R4-Q2-NO-CURRENT-INQUIRY-AUTHORITY",
+  "sources": {
+    "lib/interpretation-clarification.js": "dc5316b176e8b389a1bda78a520d171d6375181077ec962c5b7daab971004f3f",
+    "lib/tutor-prompt.js": "4308b8eb33dc57127a0fe781932111f3605c469cfbe85a5e2f40ffb7c4f7f182",
+    "lib/session-analytics.js": "10fd2715a532953137f66e22385638d5db42cc23a12504449dea753368da3954",
+    "lib/session-orchestrator.js": "0115d086b053acf139eddfe3bd493eef180c4e9b993ce0ce628b0e612ee19497",
+    "lib/leakage-redaction.js": "4b77b1031a25db24ec298fde4d070c30e1b1148054d8291990754087b3cf3784"
+  },
+  "results": [
+    {
+      "id": "validator accepts exactly bound no-current meaning",
+      "pass": true,
+      "validation": {
+        "allow": true,
+        "inquiryScope": "no_current_inquiry",
+        "quote": "I have written the completed expression.",
+        "binding": {
+          "turn": 4,
+          "turnRequestId": "owner-request-4",
+          "messageSha256": "a92df3e1d738f5973f776bf1e5ed8372f7aabf0e5cf325916a644adb53fae8d7"
+        },
+        "reply": "I have recorded your current work."
+      }
+    },
+    {
+      "id": "prompt carries distinct no-current scope without math inference",
+      "pass": true
+    },
+    {
+      "id": "missing-scope-stays-invalid",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "invalid-scope-stays-invalid",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "wrong-quote-stays-invalid",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "invalid-current-turn-stays-invalid",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "accepted-no-current-commit-creates-no-question-or-credit",
+      "pass": true,
+      "recordedScope": "no_current_inquiry",
+      "status": "unassessed",
+      "threadCount": 0,
+      "deliveryCount": 0,
+      "pending": 0
+    },
+    {
+      "id": "explicit-current-request-still-records-unverified-origin",
+      "pass": true,
+      "originScope": "current_own",
+      "pending": 1
+    },
+    {
+      "id": "no-current-plus-target-clarification-does-not-retire-older-uncertainty",
+      "pass": true,
+      "oldResolution": null,
+      "uncertaintyRecordRetained": true,
+      "note": "Uncertainty interpretation is separately retained; it is not counted as a question-thread origin by pendingLearnerQuestions."
+    },
+    {
+      "id": "no-current-does-not-invent-help-but-real-support-metadata-survives",
+      "pass": true,
+      "threadCount": 0,
+      "recordedEmittedDelivery": true,
+      "note": "This is explicit existing delivery metadata, not credit inferred from no_current_inquiry."
+    },
+    {
+      "id": "result-close-no-current-omits-concern-help-credit",
+      "pass": true,
+      "threadCount": 0,
+      "deliveryCount": 0
+    },
+    {
+      "id": "restore-preserves-no-current-unassessed-without-pending",
+      "pass": true,
+      "restored": true,
+      "scope": "no_current_inquiry",
+      "pending": 0
+    }
+  ],
+  "counts": {
+    "executed": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "resources": {
+    "owner_local_mock_calls": 0,
+    "real_provider_calls": 0,
+    "external_calls": 0,
+    "cost_usd": 0
+  },
+  "limits": [
+    "API contract and commit/restore smokes only; not model classification or native lesson qualification.",
+    "No-source-close/no-pending gate and final guards require production-consumer review separately."
+  ]
+}

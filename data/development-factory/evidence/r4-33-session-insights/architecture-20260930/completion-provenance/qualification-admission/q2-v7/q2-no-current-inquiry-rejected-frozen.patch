@@ -1,0 +1,313 @@
+diff --git a/lib/interpretation-clarification.js b/lib/interpretation-clarification.js
+index 52a1f9b..029c0f7 100644
+--- a/lib/interpretation-clarification.js
++++ b/lib/interpretation-clarification.js
+@@ -61,7 +61,7 @@ export function validateBoundInquiryInterpretation(raw, { message, turn, turnReq
+   const hasClarificationFlag = Object.hasOwn(candidate || {}, 'clarifies_target');
+   if (!['inquiry_scope,learner_quote,reply', 'clarifies_target,inquiry_scope,learner_quote,reply'].includes(keys)
+     || (hasClarificationFlag && (!uncertainTarget || typeof candidate.clarifies_target !== 'boolean'))
+-    || !['current_own', 'reported_noncurrent', 'uncertain'].includes(inquiryScope)
++    || !['current_own', 'reported_noncurrent', 'uncertain', 'no_current_inquiry'].includes(inquiryScope)
+     || typeof quote !== 'string' || !quote.trim() || typeof message !== 'string' || !message.includes(quote)
+     || typeof reply !== 'string' || !reply.trim() || reply.length > 1200
+     || !Number.isInteger(turn) || turn < 1 || typeof turnRequestId !== 'string' || !turnRequestId) {
+diff --git a/lib/leakage-redaction.js b/lib/leakage-redaction.js
+index a82b859..54effd2 100644
+--- a/lib/leakage-redaction.js
++++ b/lib/leakage-redaction.js
+@@ -1,7 +1,7 @@
+ import { pick, pickArray, DEFAULT_LOCALE } from './i18n.js';
+ import { leakagePhraseSource, leakagePhraseRegExp, normalizeUnicode } from './matching.js';
+ import { isAnswerConceptId } from './concept-evidence.js';
+-import { acceptedSolutionCompletion } from './solution-completion.js';
++import { acceptedAlgebraicResultFacts, acceptedSolutionCompletion } from './solution-completion.js';
+ import { numericResultAssertionStatus } from './numeric-result-evidence.js';
+ 
+ function buildPreMasteryLeakagePhrases(cart, locale = DEFAULT_LOCALE) {
+@@ -151,7 +151,7 @@ function protectEarnedPhrases(reply, phrases) {
+   };
+ }
+ 
+-export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT_LOCALE) {
++export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT_LOCALE, { includeAcceptedAlgebraicFacts = false } = {}) {
+   if (!cart?.concepts || !session?.conceptStates) return new Set();
+   const phrases = new Set();
+   const owners = directEvidenceOwners(cart, locale);
+@@ -186,6 +186,13 @@ export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT
+       verifiedKeys.add(looseNumericKey(phrase));
+     }
+   }
++  if (includeAcceptedAlgebraicFacts) {
++    for (const fact of acceptedAlgebraicResultFacts(cart, session, locale)) {
++      for (const phrase of [fact.value, fact.quantity_label]) {
++        if (typeof phrase === 'string' && phrase.trim().length >= 2) phrases.add(phrase.trim());
++      }
++    }
++  }
+   return new Set([...phrases].filter((phrase) => {
+     if (verifiedKeys.has(looseNumericKey(phrase))) return true;
+     const owner = owners.get(earnedPhraseKey(phrase));
+@@ -193,7 +200,8 @@ export function buildLitConceptLeakageExceptions(cart, session, locale = DEFAULT
+   }));
+ }
+ 
+-export function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE, { studentMessage = '' } = {}) {
++export function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_LOCALE,
++  { studentMessage = '', includeAcceptedAlgebraicFacts = false } = {}) {
+   if (!reply || !cart || !session || session.litCount >= session.totalConcepts) return reply;
+   // An exact source-authored correction of a quantity the learner already
+   // attempted incorrectly is teaching, not an unearned answer disclosure.
+@@ -211,7 +219,7 @@ export function redactPreMasteryLeakage(reply, cart, session, locale = DEFAULT_L
+   // noun phrase in a numeric position, which produced broken sentences such as
+   // "y = 15 000 − 10(6) = the expression to check litres left."
+   const valueReplacement = locale === 'fr' ? '[valeur à calculer]' : '[value to compute]';
+-  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale);
++  const litExceptions = buildLitConceptLeakageExceptions(cart, session, locale, { includeAcceptedAlgebraicFacts });
+   // Disclosure and mastery are different questions. A source-validated number
+   // the learner already wrote in a prior turn is no longer hidden, even if the
+   // graph has not yet credited its concept. Keep that history out of graph
+diff --git a/lib/session-analytics.js b/lib/session-analytics.js
+index 7819b3d..0920d99 100644
+--- a/lib/session-analytics.js
++++ b/lib/session-analytics.js
+@@ -221,12 +221,14 @@ export function commitQuestionThreadTurn(session, { turn, message, turnRequestId
+     && options.deliveryFailure !== true
+     && ['validated_llm', 'authored_selection'].includes(options.pedagogy_source);
+   const interpretation = options.inquiryInterpretation;
+-  const boundInterpretation = acceptedConcernSupport && interpretation
++  const acceptedInterpretation = options.deliveryFailure !== true
++    && typeof visibleReply === 'string' && visibleReply.trim();
++  const boundInterpretation = acceptedInterpretation && interpretation
+     && Number.isInteger(interpretation.binding?.turn) && interpretation.binding.turn === n
+     && interpretation.binding.turnRequestId === turnRequestId
+     && interpretation.binding.messageSha256 === createHash('sha256').update(String(message || '')).digest('hex')
+     && typeof interpretation.quote === 'string' && interpretation.quote && String(message || '').includes(interpretation.quote)
+-    && ['current_own', 'reported_noncurrent', 'uncertain'].includes(interpretation.inquiryScope)
++    && ['current_own', 'reported_noncurrent', 'uncertain', 'no_current_inquiry'].includes(interpretation.inquiryScope)
+     ? interpretation : null;
+   const targetRef = boundInterpretation?.uncertaintyTarget;
+   const targetRecord = targetRef ? store.inquiry_interpretations.find(item => item.scope === 'uncertain'
+@@ -234,7 +236,7 @@ export function commitQuestionThreadTurn(session, { turn, message, turnRequestId
+     && item.turn === targetRef.turn && item.request_id === targetRef.request_id
+     && item.message_sha256 === targetRef.message_sha256) : null;
+   const clarifiesExactTarget = Boolean(targetRecord && n > targetRecord.turn
+-    && boundInterpretation.inquiryScope !== 'uncertain');
++    && ['current_own', 'reported_noncurrent'].includes(boundInterpretation.inquiryScope));
+   if (clarifiesExactTarget) {
+     targetRecord.resolved_by = { turn: n, request_id: turnRequestId,
+       scope: boundInterpretation.inquiryScope, quote: boundInterpretation.quote,
+@@ -267,7 +269,8 @@ export function commitQuestionThreadTurn(session, { turn, message, turnRequestId
+       interpretation: { scope: boundInterpretation.inquiryScope, quote: boundInterpretation.quote,
+         message_sha256: boundInterpretation.binding.messageSha256, request_id: turnRequestId,
+         status: 'unverified_model_interpretation' } });
+-  } else if (boundInterpretation && !clarifiesExactTarget && acceptedConcernSupport && typeof visibleReply === 'string' && visibleReply.trim()) {
++  } else if (boundInterpretation && boundInterpretation.resultCloseAuthorized !== true
++    && !clarifiesExactTarget && acceptedConcernSupport && typeof visibleReply === 'string' && visibleReply.trim()) {
+     const sourceId = options.completionConcernRouteId
+       ? `solution_routes.${options.completionConcernRouteId}.completion_concern_tutor`
+       : 'completion.open_concern.tutor';
+@@ -346,7 +349,7 @@ export function restoreQuestionThreads(session, candidate, legacyCandidate) {
+   };
+   const validInterpretation = item => item && typeof item === 'object' && !Array.isArray(item)
+     && Number.isInteger(item.turn) && item.turn > 0 && typeof item.request_id === 'string' && item.request_id
+-    && ['current_own', 'reported_noncurrent', 'uncertain'].includes(item.scope)
++    && ['current_own', 'reported_noncurrent', 'uncertain', 'no_current_inquiry'].includes(item.scope)
+     && typeof item.quote === 'string' && item.quote.trim()
+     && typeof item.message === 'string' && item.message.includes(item.quote)
+     && /^[a-f0-9]{64}$/.test(item.message_sha256)
+diff --git a/lib/session-orchestrator.js b/lib/session-orchestrator.js
+index a58eab6..f3ca2f0 100644
+--- a/lib/session-orchestrator.js
++++ b/lib/session-orchestrator.js
+@@ -7,7 +7,7 @@ import { emitTurnBundle } from './turn-bundle.js';
+ import { appendInsightEvent, nextSessionTurn,
+   pendingLearnerQuestions, projectLearnerQuestionPending,
+   resolveLearnerQuestion, markLegacyLearnerQuestionPending } from './session-analytics.js';
+-import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
++import { assessSolutionCompletion, assessSolutionRouteTurn, acceptedAlgebraicResultFacts, acceptedSolutionCompletion, authoredSolutionRouteSupport, createSolutionCompletionProvenance, isLessonComplete, solutionRouteProvenanceIdentity, solutionRouteTeachingContext } from './solution-completion.js';
+ import { pick } from './i18n.js';
+ import { evaluateTutorReply, tutorReplyRequiresActiveQuestion } from './tutor-math-guard.js';
+ import { boundSemanticFactAssistance, tutorTeachesListedMisconception } from './tutor-claim-guard.js';
+@@ -67,6 +67,22 @@ function guardFailureSummary(mathGuard) {
+     .join(', ') || 'guard_reject';
+ }
+ 
++function liveCurrentAlgebraicProofView(cart, session, message, turn) {
++  const receipt = acceptedSolutionCompletion(cart, session);
++  if (!receipt || receipt.schema !== 'maestro.solution-completion.v1'
++    || receipt.conclusion?.message !== String(message || '')
++    || receipt.conclusion?.history_index !== (Array.isArray(session.history) ? session.history.length : 0)) return null;
++  const provenance = createSolutionCompletionProvenance(receipt, turn);
++  if (!provenance) return null;
++  const proofSession = { ...session, solutionCompletionProvenance: provenance };
++  const facts = acceptedAlgebraicResultFacts(cart, proofSession);
++  if (facts.length !== 2 || facts.some(fact => fact.turn !== turn)
++    || new Set(facts.map(fact => fact.role)).size !== 2
++    || !facts.some(fact => fact.role === 'source_result')
++    || !facts.some(fact => fact.role === 'choice_match')) return null;
++  return { session: proofSession, facts, receipt, provenance };
++}
++
+ function guardFailureCodes(mathGuard) {
+   return guardFailureSummary(mathGuard).split(/,\s*/).filter(Boolean);
+ }
+@@ -481,6 +497,12 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+   const newlyCompleted = !wasAllLitAtTurnStart && lessonComplete;
+   let replyMode = mode;
+   let emitOptions = { ...options };
++  const currentProofView = emitOptions.inquiryInterpretation?.resultCloseAuthorized === true
++    ? liveCurrentAlgebraicProofView(cart, session, message, nextSessionTurn(session)) : null;
++  if (emitOptions.inquiryInterpretation?.resultCloseAuthorized === true && !currentProofView) {
++    throw new TutorReplyRejectedError(targetIdAtTurnStart, emitOptions);
++  }
++  const guardSession = currentProofView?.session || session;
+   // Selection metadata describes the selected authored reply. A completion,
+   // fallback or deeper scaffold replacing it cannot report that reply as help
+   // delivered to the learner. Observed learner errors live in separate events.
+@@ -543,7 +565,7 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+     const mathGuard = evaluateTutorReply(boundedReply, {
+       cart,
+       activeStepId: guardActiveId,
+-      session,
++      session: guardSession,
+       studentMessage: message,
+       requireActiveQuestion,
+       locale,
+@@ -565,12 +587,12 @@ export function prepareVisibleReply(reply, mode, options, ctx) {
+   const praiseNeutralized = skipPraiseNeutralize
+     ? boundedReply
+     : neutralizeDesyncPraise(boundedReply, conceptDelta, lessonComplete, acknowledgementSupported);
+-  let visibleReply = redactPreMasteryLeakage(stripInternalTrackerLanguage(praiseNeutralized), cart, session, locale,
+-    { studentMessage: message });
++  let visibleReply = redactPreMasteryLeakage(stripInternalTrackerLanguage(praiseNeutralized), cart, guardSession, locale,
++    { studentMessage: message, includeAcceptedAlgebraicFacts: Boolean(currentProofView) });
+   const finalGuard = evaluateTutorReply(visibleReply, {
+     cart,
+     activeStepId: guardActiveId,
+-    session,
++    session: guardSession,
+     studentMessage: message,
+     requireActiveQuestion,
+     locale,
+@@ -875,12 +897,7 @@ function createFinalizeReply(ctx) {
+ 
+   return async (reply, mode, options = {}) => {
+     const { visibleReply, replyMode, emitOptions, leakageRedacted } = await prepareReplyWithRecovery(reply, mode, options, ctx);
+-    if (emitOptions.inquiryInterpretation
+-      && (replyMode === 'guardrail'
+-        || String(visibleReply || '').trim() !== String(emitOptions.inquiryInterpretation.reply || '').trim())) {
+-      delete emitOptions.inquiryInterpretation;
+-      delete emitOptions.completionConcernSupport;
+-    }
++    if (emitOptions.deliveryFailure === true) delete emitOptions.inquiryInterpretation;
+     const tutorClient = deps.getTutorClient(req);
+     const deliveredCompletion = acceptedSolutionCompletion(cart, session);
+     if (deliveredCompletion?.schema === 'maestro.solution-completion.v1'
+@@ -1084,6 +1101,17 @@ export async function runChatTurn(ctx) {
+   const clarificationActiveId = relevantAttempt.conceptId || blockedStepId;
+   const clarificationAttempt = relevantAttempt.attempt;
+   const currentTurn = nextSessionTurn(session);
++  const currentProofView = currentTurnSolutionVerified
++    ? liveCurrentAlgebraicProofView(cart, session, message, currentTurn) : null;
++  const hasPendingQuestionOrUncertainty = session.questionThreads?.legacy_pending_unknown === true
++    || session.openConcernPending === true
++    || pendingLearnerQuestions(session).length > 0
++    || (session.questionThreads?.inquiry_interpretations || []).some(item => item.scope === 'uncertain'
++      && item.status === 'unassessed' && !item.resolved_by);
++  const currentResultCloseText = currentProofView && !hasPendingQuestionOrUncertainty
++    ? pick(cart.solution_routes?.find(item => item.id === currentProofView.receipt.route_id)?.completion_explanation, locale).value
++    : '';
++  const noCurrentResultCloseEligible = Boolean(currentProofView && currentResultCloseText);
+   const explicitConcernResolution = session.openConcernPending === true
+     && earlyCompletionKind !== 'open_concern'
+     && !boundInquiryOpportunity
+@@ -1756,6 +1784,10 @@ export async function runChatTurn(ctx) {
+           boundInterpretation = validated;
+           content = validated.reply;
+         }
++        if (boundInterpretation?.inquiryScope === 'no_current_inquiry' && noCurrentResultCloseEligible) {
++          content = currentResultCloseText;
++          boundInterpretation.resultCloseAuthorized = true;
++        }
+         if (workspace) {
+           // The model chooses responsive teaching, not a new mathematical rule.
+           // Never let a second language pass rewrite checked calculations or
+@@ -1773,7 +1805,8 @@ export async function runChatTurn(ctx) {
+         session.litCount === session.totalConcepts,
+         ['partial', 'complete'].includes(promptTurnContext.attempt?.level),
+         );
+-        if (boundInquiryOpportunity && boundInterpretation) {
++        if (boundInquiryOpportunity && boundInterpretation
++          && boundInterpretation.resultCloseAuthorized !== true) {
+           semanticFactAssistance = boundSemanticFactAssistance(cart, boundInterpretation, {
+             message, turn: currentTurn, turnRequestId, contextualMathCandidates: mathAssessment.claims, locale,
+           });
+@@ -1898,7 +1931,9 @@ export async function runChatTurn(ctx) {
+         authoredExplanationSelected: ctx.authoredExplanationSelected,
+         openConcernTurn: Boolean(completionConcern),
+       });
+-      let mathGuard = evaluateTutorReply(reply, { cart, activeStepId, session, studentMessage: message, requireActiveQuestion, locale });
++      let mathGuard = evaluateTutorReply(reply, { cart, activeStepId,
++        session: boundInterpretation?.resultCloseAuthorized ? currentProofView?.session || session : session,
++        studentMessage: message, requireActiveQuestion, locale });
+       if (mathEnvelopeFailure) mathGuard.failures.push({ code: 'unverified_math_delivery', severity: 'critical', reason: mathEnvelopeFailure });
+       if (!mathGuard.allow && !repeatExhausted && mode !== 'local-fallback' && mode !== 'guardrail') {
+         appendGuardDiagnostics(llmGuardDiagnostics, 'llm_draft', mathGuard, rejectedMathDraft || reply);
+@@ -1941,7 +1976,9 @@ export async function runChatTurn(ctx) {
+         usage = addUsage(usage, repairUsage);
+         deps.recordProviderSuccess(tutorProvider);
+         const repairedReply = cleanGeneratedReply(repairCompletion.choices[0]?.message?.content);
+-        const repairedGuard = evaluateTutorReply(repairedReply, { cart, activeStepId, session, studentMessage: message, requireActiveQuestion, locale });
++        const repairedGuard = evaluateTutorReply(repairedReply, { cart, activeStepId,
++          session: boundInterpretation?.resultCloseAuthorized ? currentProofView?.session || session : session,
++          studentMessage: message, requireActiveQuestion, locale });
+         if (!repairedGuard.allow) appendGuardDiagnostics(llmGuardDiagnostics, 'llm_repair', repairedGuard, repairedReply);
+         // A guard-legal repair can still be a verbatim repeat of the previous
+         // tutor turn: the math guard does not look at history. Without this
+@@ -2000,10 +2037,11 @@ export async function runChatTurn(ctx) {
+         reply = safeFinalContractFallback(locale, false, deps.buildLocalTutorReply, cart, session, message, coachedStepId);
+         mode = 'guardrail';
+       }
+-    return finalizeReply(reply, mode, {
++    return finalizeReply(reply, boundInterpretation?.resultCloseAuthorized === true ? 'local-fallback' : mode, {
+         ...llmGuardDiagnostics,
+         usage,
+-        pedagogy_source: mode === 'guardrail' ? 'contract_guard'
++        pedagogy_source: boundInterpretation?.resultCloseAuthorized === true ? 'cartridge'
++          : mode === 'guardrail' ? 'contract_guard'
+           : semanticFactAssistance ? 'authored_selection' : workspace ? 'math_workspace' : 'validated_llm',
+         ...(semanticFactAssistance && mode !== 'guardrail' ? {
+           authoredSourceId: `problem_contract.transformations.${semanticFactAssistance.transformationId}`,
+@@ -2014,14 +2052,14 @@ export async function runChatTurn(ctx) {
+           sourceDisplayReferenceStatus: semanticFactAssistance.displayStatus,
+           sourceDisplayReference: semanticFactAssistance.displayReference,
+         } : {}),
+-        ...(completionConcern && mode !== 'guardrail' ? {
++        ...(completionConcern && mode !== 'guardrail' && boundInterpretation?.resultCloseAuthorized !== true ? {
+           completionConcernSupport: true,
+           completionConcernRouteId: completionConcern.route?.id || null,
+           kind: 'completion_concern',
+         } : {}),
+-        ...(boundInquiryOpportunity && boundInterpretation && mode !== 'guardrail'
++        ...(boundInquiryOpportunity && boundInterpretation
+           ? { inquiryInterpretation: boundInterpretation } : {}),
+-        ...(completionConcern ? { openConcernTurn: true } : {}),
++        ...(completionConcern && boundInterpretation?.resultCloseAuthorized !== true ? { openConcernTurn: true } : {}),
+         coachedStepId,
+         moveClass: studentMove.class,
+         attemptLevel: promptTurnContext.attempt?.level || 'none',
+diff --git a/lib/tutor-prompt.js b/lib/tutor-prompt.js
+index 16218bc..085f16f 100644
+--- a/lib/tutor-prompt.js
++++ b/lib/tutor-prompt.js
+@@ -646,8 +646,8 @@ export function boundInquiryInterpretationPrompt(locale = DEFAULT_LOCALE, uncert
+   const targetFr = uncertainTarget
+     ? `\nLe moteur a sélectionné un ancien message incertain à clarifier : ${JSON.stringify(uncertainTarget.message)}. Ajoute le champ facultatif "clarifies_target":true seulement si le message actuel clarifie explicitement si cette question précise était actuelle ou rapportée. Omet-le autrement. Ne la résous pas à cause d’un travail sans lien, d’une réponse ou d’un simple accusé de réception.` : '';
+   return locale === 'fr'
+-    ? `INTERPRÉTATION LIÉE AU MESSAGE COURANT : Réponds naturellement et retourne uniquement un objet JSON avec les clés obligatoires {"inquiry_scope":"current_own|reported_noncurrent|uncertain","learner_quote":"extrait exact du message courant","reply":"réponse naturelle"}${targetFr}. Utilise current_own seulement si la demande appartient à l’élève maintenant; reported_noncurrent si elle est clairement rapportée comme appartenant à quelqu’un ou à un autre moment; uncertain si la portée n’est pas claire. La citation exacte relie seulement l’interprétation au message; elle ne prouve ni erreur, ni exactitude, ni compréhension. Ne déduis pas la portée à partir des mathématiques seules. Réponds à la demande courante avec un soutien bref et pertinent tiré de la source disponible. N’affirme pas que l’élève a appris ou compris.`
+-    : `CURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {"inquiry_scope":"current_own|reported_noncurrent|uncertain","learner_quote":"exact excerpt from the current message","reply":"natural response"}${targetEn}. Use current_own only when the inquiry belongs to the learner now; reported_noncurrent when it is clearly reported as someone else's or from another time; uncertain when scope is unclear. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer ownership from mathematics alone. Respond to the current request with brief relevant support from the available source. Do not claim the learner learned or understood.`;
++    ? `INTERPRÉTATION LIÉE AU MESSAGE COURANT : Réponds naturellement et retourne uniquement un objet JSON avec les clés obligatoires {"inquiry_scope":"current_own|reported_noncurrent|uncertain|no_current_inquiry","learner_quote":"extrait exact du message courant","reply":"réponse naturelle"}${targetFr}. Utilise current_own seulement si l’élève formule une demande qui lui appartient maintenant; reported_noncurrent si elle est clairement rapportée comme appartenant à quelqu’un ou à un autre moment; no_current_inquiry seulement si le message courant ne formule aucune nouvelle demande; uncertain si la portée reste incertaine. no_current_inquiry n’est ni un accusé de réception, ni une preuve de maîtrise, ni une raison d’effacer une ancienne question. La citation exacte relie seulement l’interprétation au message; elle ne prouve ni erreur, ni exactitude, ni compréhension. Ne déduis pas la portée à partir des mathématiques seules. Réponds à la demande courante avec un soutien bref et pertinent tiré de la source disponible. N’affirme pas que l’élève a appris ou compris.`
++    : `CURRENT-MESSAGE INTERPRETATION: Respond naturally and return only a JSON object with required keys {"inquiry_scope":"current_own|reported_noncurrent|uncertain|no_current_inquiry","learner_quote":"exact excerpt from the current message","reply":"natural response"}${targetEn}. Use current_own only when the learner makes a request that belongs to them now; reported_noncurrent when it is clearly reported as someone else's or from another time; no_current_inquiry only when the current message makes no new request; uncertain when scope is unclear. no_current_inquiry is not an acknowledgment, evidence of mastery, or permission to erase an earlier question. The exact quote binds only the interpretation to the message; it does not prove error, correctness, or understanding. Do not infer scope from mathematics alone. Respond to a current request with brief relevant support from the available source. Do not claim the learner learned or understood.`;
+ }
+ 
+ const GUARD_REPAIR_ACTIONS = Object.freeze({
