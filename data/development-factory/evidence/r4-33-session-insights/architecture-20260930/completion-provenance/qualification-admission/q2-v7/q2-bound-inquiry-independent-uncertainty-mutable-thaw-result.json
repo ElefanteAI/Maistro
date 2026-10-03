@@ -1,0 +1,257 @@
+{
+  "scope": "Independent actual validator/canonical commit/pending/restore APIs; manufactured semantics, no model or HTTP emission accuracy claim.",
+  "provider_calls": 0,
+  "mock_provider_calls": 0,
+  "source_sha256": {
+    "lib/session-orchestrator.js": "9f417f46cfa85d7baba6a736972dfd6c30d0b619da9e79c532a02dbc81a2161d",
+    "lib/interpretation-clarification.js": "2b353cb63c77f19510c8b778101306bd6459a2576a0faa31b5a3f3b0f5256cc8",
+    "lib/tutor-prompt.js": "56cbe2e50bc1864fcca068bfbcbe3673bb56e7bf144800f353f11558f479def9",
+    "lib/session-analytics.js": "8a39df2b9f99588ed2caa93752f1e02b41a8d4bf1a31a242025d7479dcb29ec7",
+    "lib/turn-bundle.js": "973d487bbbc9a2d93928df3ab1a8d70d025225be97eb669e56c72eb53bc19348"
+  },
+  "cases": [
+    {
+      "id": "uncertain-is-pending-without-asserted-own-origin",
+      "pass": true,
+      "state": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "00bb1f4e158e0301228a793bc5b5b8a0b0836144833b3c890812b4f917887c36",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "independent-1",
+            "scope": "uncertain",
+            "quote": "Is that a request from me?",
+            "message": "Is that a request from me?",
+            "message_sha256": "f6643438110dcf2779af8d61dba6ea417f2139120a80db3fa78483c9f5a7115b",
+            "status": "unassessed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reported-alone-is-not-pending",
+      "pass": true
+    },
+    {
+      "id": "unrelated-reported-does-not-retire-uncertainty",
+      "pass": true
+    },
+    {
+      "id": "unrelated-current-does-not-retire-uncertainty",
+      "pass": true
+    },
+    {
+      "id": "exact-explicit-reported-clarification-retires-only-target",
+      "pass": true,
+      "state": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "00bb1f4e158e0301228a793bc5b5b8a0b0836144833b3c890812b4f917887c36",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "independent-1",
+            "scope": "uncertain",
+            "quote": "Is that a request from me?",
+            "message": "Is that a request from me?",
+            "message_sha256": "f6643438110dcf2779af8d61dba6ea417f2139120a80db3fa78483c9f5a7115b",
+            "status": "unassessed",
+            "resolved_by": {
+              "turn": 2,
+              "request_id": "independent-2",
+              "scope": "reported_noncurrent",
+              "quote": "My earlier question was a quotation from someone else.",
+              "message": "My earlier question was a quotation from someone else.",
+              "message_sha256": "10db745c9c194ff5bf931061da56913a3295f17ce2cfb0bf2645208a7a64ba1a"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "own-clarification-is-not-learner-resolution",
+      "pass": false,
+      "state": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "00bb1f4e158e0301228a793bc5b5b8a0b0836144833b3c890812b4f917887c36",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "independent-1",
+            "scope": "uncertain",
+            "quote": "Is that a request from me?",
+            "message": "Is that a request from me?",
+            "message_sha256": "f6643438110dcf2779af8d61dba6ea417f2139120a80db3fa78483c9f5a7115b",
+            "status": "unassessed",
+            "resolved_by": {
+              "turn": 2,
+              "request_id": "independent-2",
+              "scope": "current_own",
+              "quote": "I was asking that earlier question for my own current work; could you explain it?",
+              "message": "I was asking that earlier question for my own current work; could you explain it?",
+              "message_sha256": "48e760203db9ce81e5b2f5e74bb458e81e1107876cba7a8e7579737ce5971a99"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "uncertain-clarification-cannot-remove-uncertainty",
+      "pass": true
+    },
+    {
+      "id": "rejected-clarification",
+      "pass": true
+    },
+    {
+      "id": "guardrail-clarification",
+      "pass": true
+    },
+    {
+      "id": "missing-accepted-support",
+      "pass": true
+    },
+    {
+      "id": "stale-current-request",
+      "pass": true
+    },
+    {
+      "id": "stale-current-hash",
+      "pass": true
+    },
+    {
+      "id": "wrong-target-hash-cannot-retire",
+      "pass": true
+    },
+    {
+      "id": "one-clarification-preserves-other-uncertainty",
+      "pass": true,
+      "state": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "00bb1f4e158e0301228a793bc5b5b8a0b0836144833b3c890812b4f917887c36",
+            "relation_status": "unbound_unknown"
+          },
+          {
+            "turn": 2,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "00bb1f4e158e0301228a793bc5b5b8a0b0836144833b3c890812b4f917887c36",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "independent-1",
+            "scope": "uncertain",
+            "quote": "Is that a request from me?",
+            "message": "Is that a request from me?",
+            "message_sha256": "f6643438110dcf2779af8d61dba6ea417f2139120a80db3fa78483c9f5a7115b",
+            "status": "unassessed",
+            "resolved_by": {
+              "turn": 3,
+              "request_id": "independent-3",
+              "scope": "reported_noncurrent",
+              "quote": "The first question was quoted.",
+              "message": "The first question was quoted.",
+              "message_sha256": "96e4178c547a2b27ffd234fcfbbe6283ac8ab106cae32a1a4361e9d3ceecfec4"
+            }
+          },
+          {
+            "turn": 2,
+            "request_id": "independent-2",
+            "scope": "uncertain",
+            "quote": "A second different attribution is unclear.",
+            "message": "A second different attribution is unclear.",
+            "message_sha256": "b53c25f562343ac54274f3ce3ce8ad958c48803f61028ef0b270c684037c5566",
+            "status": "unassessed"
+          }
+        ]
+      }
+    },
+    {
+      "id": "clarification-preserves-other-canonical-question",
+      "pass": true
+    },
+    {
+      "id": "clarification-roundtrip-does-not-reopen-or-migrate-help",
+      "pass": true,
+      "restored": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [
+          {
+            "turn": 1,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "00bb1f4e158e0301228a793bc5b5b8a0b0836144833b3c890812b4f917887c36",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 1,
+            "request_id": "independent-1",
+            "scope": "uncertain",
+            "quote": "Is that a request from me?",
+            "message": "Is that a request from me?",
+            "message_sha256": "f6643438110dcf2779af8d61dba6ea417f2139120a80db3fa78483c9f5a7115b",
+            "status": "unassessed",
+            "resolved_by": {
+              "turn": 2,
+              "request_id": "independent-2",
+              "scope": "reported_noncurrent",
+              "quote": "That exact earlier question was quoted.",
+              "message": "That exact earlier question was quoted.",
+              "message_sha256": "ad120248127de4b99cae6966929c56ac0cc8467526c9089014688f7a01ba103b"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "unresolved-uncertainty-survives-201-later-records",
+      "pass": true,
+      "count": 201
+    }
+  ],
+  "total": 17,
+  "passed": 16
+}

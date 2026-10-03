@@ -1,0 +1,84 @@
+{
+  "schema": "maestro.q2-native-assessment-independent-admission.v1",
+  "reviewer": "GPT-6.1 Sol independent consequential reviewer",
+  "reviewed_at": "2026-10-03T03:07:30.587Z",
+  "source_sha256": {
+    "lib/session-orchestrator.js": "9f417f46cfa85d7baba6a736972dfd6c30d0b619da9e79c532a02dbc81a2161d",
+    "lib/interpretation-clarification.js": "2b353cb63c77f19510c8b778101306bd6459a2576a0faa31b5a3f3b0f5256cc8",
+    "lib/tutor-prompt.js": "56cbe2e50bc1864fcca068bfbcbe3673bb56e7bf144800f353f11558f479def9",
+    "lib/session-analytics.js": "3c424dcc8dd57c1573881a8db27f004da24c14c9878534f69b0d5a8208c85772",
+    "lib/turn-bundle.js": "973d487bbbc9a2d93928df3ab1a8d70d025225be97eb669e56c72eb53bc19348",
+    "lib/completion-close.js": "928ad5f906433f735aad815a1d7c406ff889730304e6a4cd478e3daf0413e734"
+  },
+  "extension": {
+    "path": "q2-bound-inquiry-first-reply-verified-close-http-result.json",
+    "sha256": "d0da103064363d22efd9db3a0f51aeac38c4247f4244684a3d2e5ad108f4bd37",
+    "script": "q2-bound-inquiry-first-reply-verified-close-http.mjs",
+    "script_sha256": "345ec7fb16e612fc27d0a6166b98ac2a65a1ea7af5e8285a1cbb586f3ad59a51",
+    "mock_calls": 9,
+    "student_requests": 6,
+    "precondition": "FAILED",
+    "prior_verified_gate": "UNVERIFIED",
+    "public_completed": false,
+    "completion_turn": null,
+    "checks_labels": "Observed true flags do not establish the missing completed-state precondition."
+  },
+  "executed_classifier_evidence": {
+    "scope": "Pure unchanged production completion/ACK functions, no product/provider calls.",
+    "input": "That explains the sign. The second square is 9x² − 12x + 4, so both square expansions are correct.",
+    "completion_kind": "plain",
+    "own_resolved_ack": false
+  },
+  "causal_findings": [
+    {
+      "boundary": "T4 setup",
+      "source": "q2-bound-inquiry-first-reply-verified-close-http.mjs:45",
+      "input": "That explains the sign. The second square is 9x² − 12x + 4, so both square expansions are correct.",
+      "observed_reply": "Write the second squared bracket as a repeated product. Which cross-products appear when you distribute?",
+      "detail": "This input differs from the retained planned explicit own ACK. It is plain and not recognized as own ACK by unchanged helper. The mock routes both T2 and T4 to replies[1]; the dedicated replies[3] is never selected. The returned T2 wording is repeated and nonresponsive. Guardrail output is observed; complete guard route telemetry is not captured."
+    },
+    {
+      "boundary": "T5 manufactured interpretation",
+      "source": "q2-bound-inquiry-first-reply-verified-close-http.mjs:41",
+      "input": "Multiplying (16x² − 8x + 1)(9x² − 12x + 4), I get 144x⁴ − 264x³ + 169x² − 44x + 4, which matches option B. Finished.",
+      "manufactured_scope": "current_own",
+      "manufactured_quote": "Is the middle term’s sign right?",
+      "quote_is_current_substring": false,
+      "persisted_turn5_interpretation": false,
+      "persisted_turn5_origin": false,
+      "detail": "Default bound-mock branch returns replies[2], containing the old T3 quote, for T5. This fails exact-current-source binding; it is not a valid semantic interpretation of terminal text. Actual fallback records unresolved support and legacy pending, preventing completion."
+    },
+    {
+      "boundary": "T6",
+      "detail": "Fresh request creates a real current origin/support in mock HTTP, but this was never a session with completed prior outcome. It cannot prove the intended completed-then-new-question gate."
+    }
+  ],
+  "verdict": "ADMIT_RESTRICTED_NATIVE_DIAGNOSTIC",
+  "allowed_scope": "Actual fixed-model T1–T3 first. Continue the retained T4/full7/reopen only if teaching is actually correct, relevant and useful and canonical/Tutor meaning matches each actual message.",
+  "resource_ceiling": {
+    "max_local_final_product_calls": 14,
+    "max_elapsed_ms": 1200000,
+    "external_calls": 0,
+    "paid_calls": 0,
+    "retries": 0
+  },
+  "stop_conditions": [
+    "Incorrect or irrelevant teaching; do not script a resolution ACK after it.",
+    "Invalid/stale/incorrect model scope or source quote, invented method/mastery, or lost current question.",
+    "Student/Tutor/private pending or support identities disagree.",
+    "Provider rejection/truncation/failure or call/time cap."
+  ],
+  "limits": [
+    "Frozen source40/40 API controls retained only within their reviewed scopes; the full source packet remains UNVERIFIED.",
+    "No third repair, source edits, criterion weakening or fabricated completion admitted.",
+    "Model semantic accuracy and useful teaching remain unknown before this actual observation.",
+    "No general natural ACK coverage, human learning,96lesson or release qualification.",
+    "Final own result with no current inquiry must be observed without inventing a question/attribution; the three-scope prompt has not yet proved this terminal case."
+  ],
+  "resources_this_review": {
+    "provider_calls": 0,
+    "mock_provider_calls": 0,
+    "external_calls": 0,
+    "additional_cost_usd": 0
+  }
+}

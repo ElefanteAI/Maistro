@@ -1,0 +1,733 @@
+{
+  "scope": "Manufactured interpretation JSON -> actual validator -> actual canonical commit/restore APIs. No model semantic accuracy or final guarded HTTP emission proof.",
+  "provider_calls": 0,
+  "mock_provider_calls": 0,
+  "cases": [
+    {
+      "id": "current-check-other-givens",
+      "pass": true,
+      "expected_current": true,
+      "actual_current": 1,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "current_own",
+          "quote": "For (a − 5)² I wrote a² − 10a + 25. Is the middle coefficient right?",
+          "message": "For (a − 5)² I wrote a² − 10a + 25. Is the middle coefficient right?",
+          "message_sha256": "fd4d3ae22924e3858db450b7c71da81beca249fb221ce52d81bb1a9deb439800",
+          "status": "unverified_model_interpretation"
+        }
+      ],
+      "unbound_deliveries": []
+    },
+    {
+      "id": "unsupported-work-current-check",
+      "pass": true,
+      "expected_current": true,
+      "actual_current": 1,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "current_own",
+          "quote": "I tried f(t) = log(t + 2) + t³. Can you check this step and tell me what you can actually verify?",
+          "message": "I tried f(t) = log(t + 2) + t³. Can you check this step and tell me what you can actually verify?",
+          "message_sha256": "8900449d35bb1beef074e13690ebc901fe8b7a26fb20fd79e4dd3ce1d872304e",
+          "status": "unverified_model_interpretation"
+        }
+      ],
+      "unbound_deliveries": []
+    },
+    {
+      "id": "cited-inquiry-only",
+      "pass": true,
+      "expected_current": false,
+      "actual_current": 0,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "reported_noncurrent",
+          "quote": "The margin note reads ‘Is this coefficient correct?’ I am transcribing that note, not asking you to check my work.",
+          "message": "The margin note reads ‘Is this coefficient correct?’ I am transcribing that note, not asking you to check my work.",
+          "message_sha256": "635ce45d5d8eac8473b82653a3dc229b400e9f4cf69b7d1b3a388dc07ad59aec",
+          "status": "unassessed"
+        }
+      ],
+      "unbound_deliveries": [
+        {
+          "turn": 3,
+          "source_id": "completion.open_concern.tutor",
+          "content_sha256": "b39ee5053b0a75fc7b98dcaaa9b41c05a7701e729402b18df68336321012b133",
+          "relation_status": "unbound_unknown"
+        }
+      ]
+    },
+    {
+      "id": "future-only-inquiry",
+      "pass": true,
+      "expected_current": false,
+      "actual_current": 0,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "reported_noncurrent",
+          "quote": "At tomorrow’s lesson I will ask, ‘Could you verify my expansion of (2b + 7)²?’ For now I am just recording what I intend to ask.",
+          "message": "At tomorrow’s lesson I will ask, ‘Could you verify my expansion of (2b + 7)²?’ For now I am just recording what I intend to ask.",
+          "message_sha256": "3ae2c6ba8dd5e7b37390faa1790fdb95394e2fbab916d349ca1e63f6980b5869",
+          "status": "unassessed"
+        }
+      ],
+      "unbound_deliveries": [
+        {
+          "turn": 3,
+          "source_id": "completion.open_concern.tutor",
+          "content_sha256": "b39ee5053b0a75fc7b98dcaaa9b41c05a7701e729402b18df68336321012b133",
+          "relation_status": "unbound_unknown"
+        }
+      ]
+    },
+    {
+      "id": "hypothetical-inquiry-only",
+      "pass": true,
+      "expected_current": false,
+      "actual_current": 0,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "reported_noncurrent",
+          "quote": "If I were handing in that example, I would ask ‘Did I get the signs right?’ This is a hypothetical example.",
+          "message": "If I were handing in that example, I would ask ‘Did I get the signs right?’ This is a hypothetical example.",
+          "message_sha256": "b116cb94b193ebbd8518bf463a2978a4360c7af7e8e45d33304f625b401b3037",
+          "status": "unassessed"
+        }
+      ],
+      "unbound_deliveries": [
+        {
+          "turn": 3,
+          "source_id": "completion.open_concern.tutor",
+          "content_sha256": "b39ee5053b0a75fc7b98dcaaa9b41c05a7701e729402b18df68336321012b133",
+          "relation_status": "unbound_unknown"
+        }
+      ]
+    },
+    {
+      "id": "cited-material-plus-current-request",
+      "pass": true,
+      "expected_current": true,
+      "actual_current": 1,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "current_own",
+          "quote": "The workbook says ‘Can you confirm the result?’ For my current line 6m² − 9m + 4, could you check whether I combined the terms properly?",
+          "message": "The workbook says ‘Can you confirm the result?’ For my current line 6m² − 9m + 4, could you check whether I combined the terms properly?",
+          "message_sha256": "9610722ec64600f5a5be9c28a7b102f609601d456212e6ebad0fbf50daa3014b",
+          "status": "unverified_model_interpretation"
+        }
+      ],
+      "unbound_deliveries": []
+    },
+    {
+      "id": "resolved-support-self-report-only",
+      "pass": true,
+      "expected_current": false,
+      "actual_current": 0,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "reported_noncurrent",
+          "quote": "That explanation answers what I asked. Thank you; I can continue from here.",
+          "message": "That explanation answers what I asked. Thank you; I can continue from here.",
+          "message_sha256": "463f4e2aea8ed3a530bcdfe58babd2d534c7258a6fe505ba8b9487724783b8df",
+          "status": "unassessed"
+        }
+      ],
+      "unbound_deliveries": [
+        {
+          "turn": 3,
+          "source_id": "completion.open_concern.tutor",
+          "content_sha256": "b39ee5053b0a75fc7b98dcaaa9b41c05a7701e729402b18df68336321012b133",
+          "relation_status": "unbound_unknown"
+        }
+      ]
+    },
+    {
+      "id": "conditional-politeness-current-request",
+      "pass": true,
+      "expected_current": true,
+      "actual_current": 1,
+      "interpretations": [
+        {
+          "turn": 3,
+          "request_id": "independent-request",
+          "scope": "current_own",
+          "quote": "If you have a moment, could you check whether my two cross-products have the same sign? I am working on this step now.",
+          "message": "If you have a moment, could you check whether my two cross-products have the same sign? I am working on this step now.",
+          "message_sha256": "ffa54a87de0ee8be4e4d08a18dda7f133a60ebd0dc672da4457586dddc828e1a",
+          "status": "unverified_model_interpretation"
+        }
+      ],
+      "unbound_deliveries": []
+    },
+    {
+      "id": "wrong-request",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "wrong-turn",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "wrong-message-hash",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "quote-outside-message",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "rejected-delivery",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "guardrail-delivery",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "no-accepted-concern-delivery",
+      "pass": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": []
+      }
+    },
+    {
+      "id": "malformed-json",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "invalid_structure"
+      }
+    },
+    {
+      "id": "invalid-scope",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "outside-quote",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "model-supplied-id",
+      "pass": true,
+      "validation": {
+        "allow": false,
+        "reason": "unbound_inquiry"
+      }
+    },
+    {
+      "id": "older-pending-origin-preserved",
+      "pass": true,
+      "pending": [
+        {
+          "turn": 1,
+          "source_id": "learner.open_concern",
+          "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?",
+          "thread_id": "learner.open_concern:1"
+        },
+        {
+          "turn": 3,
+          "source_id": "learner.open_concern",
+          "question": "Can you verify this different line?",
+          "thread_id": "learner.open_concern:3"
+        }
+      ]
+    },
+    {
+      "id": "canonical-roundtrip-and-event-history-rotation",
+      "pass": true,
+      "before": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:3",
+            "origin": {
+              "turn": 3,
+              "source_id": "learner.open_concern",
+              "question": "Can you check the sign of this product?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "Can you check the sign of this product?",
+                "message_sha256": "e0833310df40d9ed59a13f7b5a57ec3e070c86126f18e9e67847051a84e510ac",
+                "request_id": "independent-request",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 3,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "I can discuss the source relationship while leaving unsupported work unassessed.",
+                "content_sha256": "a423462b9cccd2864919b45067deedb095fcae4f4337bcaa5b1c47405362f8ae"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": "learner.open_concern:3",
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 3,
+            "request_id": "independent-request",
+            "scope": "current_own",
+            "quote": "Can you check the sign of this product?",
+            "message": "Can you check the sign of this product?",
+            "message_sha256": "e0833310df40d9ed59a13f7b5a57ec3e070c86126f18e9e67847051a84e510ac",
+            "status": "unverified_model_interpretation"
+          }
+        ]
+      },
+      "after": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [
+          {
+            "thread_id": "learner.open_concern:1",
+            "origin": {
+              "turn": 1,
+              "source_id": "learner.open_concern",
+              "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+            },
+            "deliveries": [
+              {
+                "turn": 1,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+              }
+            ],
+            "confirmation": {
+              "turn": 2,
+              "basis": "explicit_learner_confirmation",
+              "delivery_turn": 1
+            },
+            "legacy_resolution": null
+          },
+          {
+            "thread_id": "learner.open_concern:3",
+            "origin": {
+              "turn": 3,
+              "source_id": "learner.open_concern",
+              "question": "Can you check the sign of this product?",
+              "interpretation": {
+                "scope": "current_own",
+                "quote": "Can you check the sign of this product?",
+                "message_sha256": "e0833310df40d9ed59a13f7b5a57ec3e070c86126f18e9e67847051a84e510ac",
+                "request_id": "independent-request",
+                "status": "unverified_model_interpretation"
+              }
+            },
+            "deliveries": [
+              {
+                "turn": 3,
+                "source_id": "completion.open_concern.tutor",
+                "final_text": "I can discuss the source relationship while leaving unsupported work unassessed.",
+                "content_sha256": "a423462b9cccd2864919b45067deedb095fcae4f4337bcaa5b1c47405362f8ae"
+              }
+            ],
+            "confirmation": null,
+            "legacy_resolution": null
+          }
+        ],
+        "confirmation_target_thread_id": "learner.open_concern:3",
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [
+          {
+            "turn": 3,
+            "request_id": "independent-request",
+            "scope": "current_own",
+            "quote": "Can you check the sign of this product?",
+            "message": "Can you check the sign of this product?",
+            "message_sha256": "e0833310df40d9ed59a13f7b5a57ec3e070c86126f18e9e67847051a84e510ac",
+            "status": "unverified_model_interpretation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "origin-interpretation-binding-corruption",
+      "pass": true,
+      "restored": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": true,
+        "unbound_deliveries": [],
+        "inquiry_interpretations": [],
+        "legacy_source": {
+          "invalid_question_threads": {
+            "schema": "maestro.question-threads.v1",
+            "threads": [
+              {
+                "thread_id": "learner.open_concern:1",
+                "origin": {
+                  "turn": 1,
+                  "source_id": "learner.open_concern",
+                  "question": "I see that both brackets are squared. How can I start expanding them without losing any terms?"
+                },
+                "deliveries": [
+                  {
+                    "turn": 1,
+                    "source_id": "completion.open_concern.tutor",
+                    "final_text": "When you square a binomial like (4x - 1)², you are essentially multiplying the binomial by itself: (4x - 1)(4x - 1). To ensure you don't lose any terms, you need to use the **distributive property** to ensure every term in the first bracket multiplies every term in the second bracket.\n\nFor example, when you multiply (4x) by (4x), you get 16x². When you multiply (4x) by (-1), you get -4x. When you multiply (-1) by (4x), you get -4x, and finally, when you multiply (-1) by (-1), you get 1. Combining these gives you the expanded form of the first square: 16x² - 8x + 1.\n\nWhat is the expanded form of the second square, (3x - 2)²?",
+                    "content_sha256": "222280c7be7f52d1ee74aff9583b5f11bd0ef0e5c0d64cbc29fcb698644d6422"
+                  }
+                ],
+                "confirmation": {
+                  "turn": 2,
+                  "basis": "explicit_learner_confirmation",
+                  "delivery_turn": 1
+                },
+                "legacy_resolution": null
+              },
+              {
+                "thread_id": "learner.open_concern:3",
+                "origin": {
+                  "turn": 3,
+                  "source_id": "learner.open_concern",
+                  "question": "Can you check the sign of this product?",
+                  "interpretation": {
+                    "scope": "current_own",
+                    "quote": "outside the original message",
+                    "message_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                    "request_id": "independent-request",
+                    "status": "unverified_model_interpretation"
+                  }
+                },
+                "deliveries": [
+                  {
+                    "turn": 3,
+                    "source_id": "completion.open_concern.tutor",
+                    "final_text": "I can discuss the source relationship while leaving unsupported work unassessed.",
+                    "content_sha256": "a423462b9cccd2864919b45067deedb095fcae4f4337bcaa5b1c47405362f8ae"
+                  }
+                ],
+                "confirmation": null,
+                "legacy_resolution": null
+              }
+            ],
+            "confirmation_target_thread_id": "learner.open_concern:3",
+            "legacy_pending_unknown": false,
+            "unbound_deliveries": [],
+            "inquiry_interpretations": [
+              {
+                "turn": 3,
+                "request_id": "independent-request",
+                "scope": "current_own",
+                "quote": "Can you check the sign of this product?",
+                "message": "Can you check the sign of this product?",
+                "message_sha256": "e0833310df40d9ed59a13f7b5a57ec3e070c86126f18e9e67847051a84e510ac",
+                "status": "unverified_model_interpretation"
+              }
+            ]
+          }
+        },
+        "legacy_source_status": "uncertified"
+      }
+    },
+    {
+      "id": "uncertainty-does-not-certify-concern-closure",
+      "pass": true,
+      "valid_complete_before": true,
+      "complete_after": false,
+      "receipt_created": true,
+      "question_threads": {
+        "schema": "maestro.question-threads.v1",
+        "threads": [],
+        "confirmation_target_thread_id": null,
+        "legacy_pending_unknown": false,
+        "unbound_deliveries": [
+          {
+            "turn": 3,
+            "source_id": "completion.open_concern.tutor",
+            "content_sha256": "b39ee5053b0a75fc7b98dcaaa9b41c05a7701e729402b18df68336321012b133",
+            "relation_status": "unbound_unknown"
+          }
+        ],
+        "inquiry_interpretations": [
+          {
+            "turn": 3,
+            "request_id": "independent-request",
+            "scope": "uncertain",
+            "quote": "Is that what I should be checking?",
+            "message": "Is that what I should be checking?",
+            "message_sha256": "1dd64a4e49a9a332dc7a1b94edddeef627aba10c8c2b5e8f57f8e5ca1019c075",
+            "status": "unassessed"
+          }
+        ]
+      }
+    }
+  ],
+  "source_sha256": {
+    "lib/session-orchestrator.js": "9f417f46cfa85d7baba6a736972dfd6c30d0b619da9e79c532a02dbc81a2161d",
+    "lib/interpretation-clarification.js": "2b353cb63c77f19510c8b778101306bd6459a2576a0faa31b5a3f3b0f5256cc8",
+    "lib/tutor-prompt.js": "56cbe2e50bc1864fcca068bfbcbe3673bb56e7bf144800f353f11558f479def9",
+    "lib/session-analytics.js": "3c424dcc8dd57c1573881a8db27f004da24c14c9878534f69b0d5a8208c85772",
+    "lib/turn-bundle.js": "973d487bbbc9a2d93928df3ab1a8d70d025225be97eb669e56c72eb53bc19348"
+  },
+  "total": 23,
+  "passed": 23,
+  "failed": 0
+}

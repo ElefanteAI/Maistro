@@ -1,0 +1,121 @@
+{
+  "schema": "maestro.q2-bound-inquiry-first-reply-controls.v1",
+  "task_id": "R4-Q2-BOUND-INQUIRY-FIRST-REPLY",
+  "scope": "Validator and production lifecycle/persistence/Tutor-debrief APIs; no actual model semantic claim.",
+  "source_sha256": {
+    "lib/session-orchestrator.js": "9f417f46cfa85d7baba6a736972dfd6c30d0b619da9e79c532a02dbc81a2161d",
+    "lib/interpretation-clarification.js": "2b353cb63c77f19510c8b778101306bd6459a2576a0faa31b5a3f3b0f5256cc8",
+    "lib/tutor-prompt.js": "56cbe2e50bc1864fcca068bfbcbe3673bb56e7bf144800f353f11558f479def9",
+    "lib/session-analytics.js": "3c424dcc8dd57c1573881a8db27f004da24c14c9878534f69b0d5a8208c85772",
+    "lib/turn-bundle.js": "973d487bbbc9a2d93928df3ab1a8d70d025225be97eb669e56c72eb53bc19348"
+  },
+  "cases": [
+    {
+      "id": "valid_current_own_exact_binding",
+      "pass": true
+    },
+    {
+      "id": "quoted_or_reported_scope_is_unassessed",
+      "pass": true,
+      "allow": true,
+      "interpretation_scope": "reported_noncurrent"
+    },
+    {
+      "id": "uncertain_scope_is_unassessed",
+      "pass": true,
+      "allow": true,
+      "interpretation_scope": "uncertain"
+    },
+    {
+      "id": "unknown_scope_rejected",
+      "pass": true,
+      "allow": false,
+      "interpretation_scope": null
+    },
+    {
+      "id": "out_of_message_quote_rejected",
+      "pass": true,
+      "allow": false,
+      "interpretation_scope": null
+    },
+    {
+      "id": "extra_model_identity_field_rejected",
+      "pass": true,
+      "allow": false,
+      "interpretation_scope": null
+    },
+    {
+      "id": "stale_turn_identity_rejected",
+      "pass": true,
+      "allow": false,
+      "interpretation_scope": null
+    },
+    {
+      "id": "missing_request_identity_rejected",
+      "pass": true,
+      "allow": false,
+      "interpretation_scope": null
+    },
+    {
+      "id": "malformed_json_rejected",
+      "pass": true,
+      "allow": false,
+      "interpretation_scope": null
+    },
+    {
+      "id": "accepted_current_own_persists_and_projects_unverified_origin_and_help",
+      "pass": true
+    },
+    {
+      "id": "restore_rejects_out_of_origin_quote_and_bad_origin_hash",
+      "pass": true,
+      "invalid_state_retained_as_uncertified_pending": true
+    },
+    {
+      "id": "restore_rejects_tampered_interpretation_message_hash",
+      "pass": true,
+      "invalid_state_retained_as_uncertified_pending": true
+    },
+    {
+      "id": "reported_noncurrent_remains_unassessed_without_origin_or_false_link",
+      "pass": true
+    },
+    {
+      "id": "uncertain_remains_unassessed_without_origin_or_false_link",
+      "pass": true
+    },
+    {
+      "id": "stale_turn_binding_cannot_commit",
+      "pass": true
+    },
+    {
+      "id": "rejected_delivery_cannot_commit_origin_or_support",
+      "pass": true
+    },
+    {
+      "id": "only_accepted_explicit_current_message_clarification_retires_exact_uncertainty",
+      "pass": true
+    },
+    {
+      "id": "uncertain_scope_cannot_retire_an_outstanding_uncertainty_even_if_flagged",
+      "pass": true
+    },
+    {
+      "id": "current_own_attribution_clarification_opens_own_pending_origin_and_help",
+      "pass": true
+    },
+    {
+      "id": "unrelated_reported_followup_cannot_clear_prior_uncertainty_by_order",
+      "pass": true
+    },
+    {
+      "id": "compaction_bounds_nonpending_history_but_preserves_open_uncertainty",
+      "pass": true
+    }
+  ],
+  "passed": 21,
+  "failed": 0,
+  "model_calls": 0,
+  "external_calls": 0,
+  "cost_usd": 0
+}
